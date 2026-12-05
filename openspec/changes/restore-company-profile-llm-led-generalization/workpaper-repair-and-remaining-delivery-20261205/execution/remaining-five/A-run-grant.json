@@ -1,0 +1,50 @@
+{
+  "owner": "A",
+  "authorized": true,
+  "action": "continue_original_unused_five",
+  "original_root": "/home/python/Quote/data/QuoteBak/company-profile-6gv-runtime-20261205",
+  "operator_root": "/home/python/Quote/data/QuoteBak/company-profile-6gv-unused-controller-20261205",
+  "operator_sha256": "ec0393ce1e80a749b7aca7f47c38c2fe68f58e55fabba0123a3f5a7c1e91b022",
+  "prepare_sha256": "1c41b3c6ff22398ae103137219160261bd51892ed60b2d63d2ba919573d0f181",
+  "verify_sha256": "1ce4d5d0deb8d45ce8161839d2a822320d1b20f4d9b3ac4474d840118a6a6329",
+  "source": {
+    "app": "/home/python/Quote/data/QuoteBak/company-profile-6gv-unused-controller-20261205/app",
+    "app_index_sha256": "ecb6b0bc8f6aa35ffcbb1e561c90a7afebda1cf3c399d9a1c1f91a537e55d9d5",
+    "old_app_index_sha256": "b84dc713a8e44a7d09be6a2073aa951f6538fab64ee8b8014992adcc905e6ae8",
+    "differing_files": [
+      "research/company_profile/workpaper_review.py"
+    ],
+    "review_sha256": "5107e55aa129de7abe8e7b924dc1b566654df35025b0fcc723ff69b54b1d5261",
+    "final_repaired_source": true
+  },
+  "policy_sha256": "cdfff2463702380ca99f8da785519c6b75e4df9ece02ab68b138d71423fd7a7b",
+  "original_stop_sha256": "5282fd5ffd1eee3033f6edd9d006d10b6d8dedf723bb4ffae5d8c03b7cb2cf1c",
+  "clock": {
+    "started_wall": 1796476409.0321379,
+    "total_seconds": 104400,
+    "dispatch_seconds": 86400,
+    "authority": "6.GV user authorized card"
+  },
+  "instrument_ids": [
+    "000157.SZ",
+    "300308.SZ",
+    "600004.SH",
+    "600926.SH",
+    "002091.SZ"
+  ],
+  "accepted_submissions": 8,
+  "max_submissions": 13,
+  "remaining_submissions": 5,
+  "approved_tool_environment": {
+    "tool": "functions.exec_command",
+    "permission_mode": "require_escalated",
+    "environment_id": "A-6gv-unused-five-same-window-approved-network"
+  },
+  "allowed_write_roots": [
+    "/home/python/Quote/data/QuoteBak/company-profile-6gv-runtime-20261205/output",
+    "/home/python/Quote/data/QuoteBak/company-profile-6gv-runtime-20261205/checkpoints",
+    "/home/python/Quote/data/QuoteBak/company-profile-6gv-runtime-20261205/db"
+  ],
+  "no_new_window": true,
+  "no_old_eight_resubmit": true
+}

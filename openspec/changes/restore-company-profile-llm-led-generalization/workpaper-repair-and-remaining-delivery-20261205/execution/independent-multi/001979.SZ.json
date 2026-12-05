@@ -1,0 +1,2598 @@
+{
+  "audit_role": "6.GV independent source reviewer A3; not B or tested model",
+  "instrument_id": "001979.SZ",
+  "scope": "只读当前可见实际对象census；独立来源判定供主A最终裁决",
+  "review_layer": "pending_first_draft_only",
+  "final_decision_owner": "A_main_thread",
+  "final_quality_adjudication": "pending_A_main_thread",
+  "identity": {
+    "helper_pack_sha256": "282ebac6a36f3322e4c7a6502f8a619453c32619f0a0e5f2c2a63e6ae026ab28",
+    "helper_observed_at": "2026-12-05T15:22:30.876900+00:00",
+    "frozen_reads_sha256": "df9ec13781ab3c6a2574aac3ec4343e4ce6c51731959c97dddfb414e6632fd93",
+    "base_work_id": "bp-work-459e228ed0af11f20d3d3338",
+    "latest_reading_work_id": "bp-work-459e228ed0af11f20d3d3338",
+    "readings": [
+      {
+        "work_id": "bp-work-459e228ed0af11f20d3d3338",
+        "workpaper_sha256": "728cd241c1a43395d53dcd1bd12c0b31b45b390c5a06e6bdff51d6ad284055b5",
+        "review_execution": "deferred"
+      }
+    ],
+    "report": {
+      "instrument_id": "001979.SZ",
+      "report_id": "asset_063b5ecc80be74ba9793cd709f6a97a9",
+      "document_version": "1ebfc806faa5b9436bb0eaba6dcffc9d99e0fedc577bbb36c14fc0bcf66a2085",
+      "report_period": "2025-12-31",
+      "published_at": "2026-03-16T16:00:00+00:00",
+      "document_type": "annual_report"
+    },
+    "reference_path": "openspec/changes/restore-company-profile-llm-led-generalization/workpaper-fixed20-live-source-follow-up-20261203/references/001979.SZ.json",
+    "reference_sha256": "4bc18140cf92efecb9eddc266936147164f22f1521e00279d55e75e394e5707f",
+    "reference_document_version": "1ebfc806faa5b9436bb0eaba6dcffc9d99e0fedc577bbb36c14fc0bcf66a2085",
+    "reference_hash_checked": true,
+    "official_pdf_hash_checked": true,
+    "official_pdf": "/home/python/Quote/data/filings/announcements/blobs/1e/1ebfc806faa5b9436bb0eaba6dcffc9d99e0fedc577bbb36c14fc0bcf66a2085.pdf"
+  },
+  "execution": {
+    "run_id": "profile-http-d99263610b37b2126884cfc767d40728",
+    "result_path": "/home/python/Quote/data/QuoteBak/company-profile-6gv-runtime-20261205/checkpoints/executions/profile-http-d99263610b37b2126884cfc767d40728/result.json",
+    "business_result_state": "incomplete",
+    "outer_task_status_at_assignment": "terminal_failed",
+    "review_not_started": true,
+    "review_batch_state": "incomplete",
+    "source_gap_follow_up_state": null,
+    "review_completed_with_open_findings": false,
+    "automatic_complete_layer_assessed": false
+  },
+  "method": {
+    "requirements_order": "产品总需求当前目标/主体/期间/原文不确定性 → 验收最新卡/4.2—4.3/5 → delivery最新卡 → A/B v3及6.GV实施卡；business-first-goal限制调查范围",
+    "source_binding": "每条只取同reading_work_id记录中的evidence_id及其source_span；相同source编号跨读次不共享真值。参考仅用于源先行漏项，不替代当前绑定证据。",
+    "human_reading": "已读全部当前可见正文、现存指标及所绑quote；对引用原页由本地pypdf按物理页只读提取，主要表格/疑点回原页核行列和单位。原页提取顺序/页眉差异不作语义评分器。未建测试/验证平台。",
+    "source_evidence_pages": [
+      2,
+      4,
+      6,
+      7,
+      8,
+      9,
+      10,
+      43,
+      44,
+      45,
+      46,
+      321
+    ],
+    "supplementary_target": 20,
+    "supplementary_actual_unique_population": 2,
+    "supplementary_actual_unique_reviewed": 2,
+    "supplementary_population_below_target": true,
+    "selection": "全查当前对象，不抽样/拆条/增写凑20；核心和高风险全查。组间可重叠，合计按reading_work_id+fact_id再人工aliases去重。",
+    "denominator": "仅实际可见经济对象；未评、历史被隔离及非经济定义不自动算正确。两failed链不能混入完整自动分母。"
+  },
+  "counts": {
+    "raw_visible_objects": 28,
+    "raw_reviewed_objects": 28,
+    "raw_source_supported": 27,
+    "raw_error": 0,
+    "raw_not_confirmed": 1,
+    "raw_not_assessed": 0,
+    "alias_records": 2,
+    "non_economic_report_definitions": 1,
+    "economic_unique_reviewed": 25,
+    "unique_source_supported": 24,
+    "unique_error": 0,
+    "unique_not_confirmed": 1,
+    "unique_not_assessed": 0,
+    "metric_count": 40,
+    "metric_value_null_count": 40,
+    "previously_excluded_projection_entries": 0
+  },
+  "group_counts": {
+    "core_support": {
+      "raw_population": 9,
+      "raw_reviewed": 9,
+      "canonical_unique_population": 9,
+      "canonical_unique_reviewed": 9,
+      "source_supported": 9,
+      "error": 0,
+      "not_confirmed": 0
+    },
+    "high_risk": {
+      "raw_population": 16,
+      "raw_reviewed": 16,
+      "canonical_unique_population": 14,
+      "canonical_unique_reviewed": 14,
+      "source_supported": 13,
+      "error": 0,
+      "not_confirmed": 1
+    },
+    "supplementary": {
+      "raw_population": 3,
+      "raw_reviewed": 3,
+      "canonical_unique_population": 2,
+      "canonical_unique_reviewed": 2,
+      "source_supported": 2,
+      "error": 0,
+      "not_confirmed": 0
+    }
+  },
+  "manual_dedup": {
+    "aliases": [
+      {
+        "alias": "sm-001",
+        "canonical_ids": [
+          "mc-001"
+        ],
+        "reason": "人工逐条比较：同一时期/对象的重复概述或被目标完整包含的经济断言，无新独立经济信息；只在审核统计去重，原记录/指标/来源均保留，不改业务投影。"
+      },
+      {
+        "alias": "mc-n1",
+        "canonical_ids": [
+          "mc-001",
+          "mc-003",
+          "mc-004",
+          "bs-002"
+        ],
+        "reason": "人工逐条比较：同一时期/对象的重复概述或被目标完整包含的经济断言，无新独立经济信息；只在审核统计去重，原记录/指标/来源均保留，不改业务投影。"
+      }
+    ],
+    "non_economic_excluded_ids": [
+      "bs-001"
+    ],
+    "known_error_never_hidden_by_aliases": true,
+    "view_separation": "行业/产品/地区及单体/集团、主营/全业务各自口径有意义的相同金额不机械去重。"
+  },
+  "core_assessment": [
+    {
+      "id": "C1",
+      "status": "supported",
+      "counted_met": true,
+      "ids": [
+        "bs-002",
+        "bs-003"
+      ],
+      "reason": "开发、资产运营和物业服务三主线及地产园区综合开发运营成立。"
+    },
+    {
+      "id": "C2",
+      "status": "supported",
+      "counted_met": true,
+      "ids": [
+        "bs-003",
+        "ps-001",
+        "ps-002",
+        "ps-003"
+      ],
+      "reason": "住宅开发/代建、持有物业多业态/会展邮轮、基础物业/增值服务有实质内容；不要求所有项目尾项。"
+    },
+    {
+      "id": "C3",
+      "status": "partial",
+      "counted_met": false,
+      "ids": [
+        "rm-001",
+        "rm-002",
+        "rm-003"
+      ],
+      "reason": "房产开发销售和物业收费成立；资产运营仍‘通过持有物业运营、资产管理…获取收入’，未说租金/对应经营管理对价；代建亦缺管理费角色解释。REITs退出有保，不能据此替代租金。"
+    }
+  ],
+  "core_diagnostic": {
+    "frozen_conditions": 3,
+    "met": 2,
+    "partial": 1,
+    "meaning": "只诊断首稿内容；完整自动核心分未评，不因A源核提升。"
+  },
+  "real_omissions_and_open_questions": [
+    {
+      "kind": "important_numbers",
+      "pages": [
+        45
+      ],
+      "quote": "开发业务 13,082,934.50 84.55%；资产运营 717,281.93 4.64%；物业服务 1,672,581.27 10.81%（单位万元）",
+      "reason": "当前只有sm-n1定性排序；sm-002被程序隔离，未借回已隔离对象，也没有由A填回模型稿。",
+      "quote_kind": "原表行的人工转录，空白/分隔符不是逐字符quote"
+    },
+    {
+      "kind": "core_partial",
+      "pages": [
+        6,
+        7,
+        8
+      ],
+      "quote": "开发业务主营以住宅为主的可售型商品房的开发与销售，此外还包括代建业务；资产运营业务包括集中商业、产业办公、公寓酒店等持有物业运营与资产管理以及会展和邮轮业务",
+      "reason": "三类业务标签之外，当前对持有物业租赁及代建服务对价的解释不充分；不要求补全合同结算条款。"
+    }
+  ],
+  "usage_limits": [
+    "terminal failed按任务指令；磁盘业务result=incomplete、review_plan.execution_started=false。本报告仅审待核首稿，完整自动层未评且不得晋级。",
+    "现存40个指标value全为null，正文/raw中的数字仍需核真且已核；可引用但不能作为标准化可计算覆盖。",
+    "76.3亿元为管理范围全口径，192.73亿元为招商积余子公司；不替代集团资产运营71.73/物业167.26亿元。",
+    "oi-n1仅供应商采购分句未确证；保其他有源内容，主A裁决具体可用边界。"
+  ],
+  "objects": [
+    {
+      "reading_work_id": "bp-work-459e228ed0af11f20d3d3338",
+      "fact_id": "bs-001",
+      "record_path": "/home/python/Quote/data/QuoteBak/company-profile-6gv-runtime-20261205/output/company_profile_common_core.v1/bp-work-459e228ed0af11f20d3d3338.json",
+      "record_sha256": "d3132faae58f5ed06e28026ee93ed7eaf3b19a54a36f6ac3694561ea53ada9ac",
+      "element": "business_structure",
+      "current_model_state": "pending",
+      "current_review_basis": "not_reviewed",
+      "current_fact": {
+        "fact_id": "bs-001",
+        "text": "释义将公司、招商蛇口界定为招商局蛇口工业区控股股份有限公司，即本公司。",
+        "subject_scope": "issuer",
+        "period": "2025年度",
+        "evidence_ids": [
+          "source-0001"
+        ],
+        "metrics": [],
+        "uncertainty_reason": null
+      },
+      "source_status": "source_supported",
+      "reason": "第2页释义明确公司法律名称及本公司称谓；不是集团/子公司经营总额断言。",
+      "evidence_keys": [
+        "bp-work-459e228ed0af11f20d3d3338::source-0001"
+      ],
+      "review_groups": [
+        "high_risk"
+      ],
+      "economic_counting": "excluded_report_definition",
+      "aliases_to": [],
+      "usage_restriction": [
+        "尚未源复核。"
+      ],
+      "manual_decision_does_not_change_runtime": true,
+      "current_fact_pointer": "workpaper中的当前fact_id；指标位置按current_fact.metrics零基索引，不借隔离原指标。"
+    },
+    {
+      "reading_work_id": "bp-work-459e228ed0af11f20d3d3338",
+      "fact_id": "bs-002",
+      "record_path": "/home/python/Quote/data/QuoteBak/company-profile-6gv-runtime-20261205/output/company_profile_common_core.v1/bp-work-459e228ed0af11f20d3d3338.json",
+      "record_sha256": "d3132faae58f5ed06e28026ee93ed7eaf3b19a54a36f6ac3694561ea53ada9ac",
+      "element": "business_structure",
+      "current_model_state": "pending",
+      "current_review_basis": "not_reviewed",
+      "current_fact": {
+        "fact_id": "bs-002",
+        "text": "公司持续贯彻并优化133341战略体系，以成为中国领先的地产园区综合开发运营服务商为目标，围绕开发业务、资产运营、物业服务三类业务推进由开发为主向开发与经营并重、由重资产为主向轻重资产结合、由同质化竞争向差异化发展转变。",
+        "subject_scope": "consolidated_group",
+        "period": "2025年度",
+        "evidence_ids": [
+          "source-0008"
+        ],
+        "metrics": [],
+        "uncertainty_reason": null
+      },
+      "source_status": "source_supported",
+      "reason": "第6页133341、三业务和三转变原文有据，目标与现状措辞分开。",
+      "evidence_keys": [
+        "bp-work-459e228ed0af11f20d3d3338::source-0008"
+      ],
+      "review_groups": [
+        "core_support"
+      ],
+      "economic_counting": "canonical",
+      "aliases_to": [],
+      "usage_restriction": [
+        "尚未源复核。"
+      ],
+      "manual_decision_does_not_change_runtime": true,
+      "current_fact_pointer": "workpaper中的当前fact_id；指标位置按current_fact.metrics零基索引，不借隔离原指标。"
+    },
+    {
+      "reading_work_id": "bp-work-459e228ed0af11f20d3d3338",
+      "fact_id": "bs-003",
+      "record_path": "/home/python/Quote/data/QuoteBak/company-profile-6gv-runtime-20261205/output/company_profile_common_core.v1/bp-work-459e228ed0af11f20d3d3338.json",
+      "record_sha256": "d3132faae58f5ed06e28026ee93ed7eaf3b19a54a36f6ac3694561ea53ada9ac",
+      "element": "business_structure",
+      "current_model_state": "pending",
+      "current_review_basis": "not_reviewed",
+      "current_fact": {
+        "fact_id": "bs-003",
+        "text": "开发业务主营以住宅为主的可售型商品房开发与销售，并包括代建；资产运营包括集中商业、产业办公、公寓酒店等持有物业运营与资产管理以及会展和邮轮；物业服务包括基础物业管理、平台增值服务及专业增值服务。",
+        "subject_scope": "consolidated_group",
+        "period": "2025年度",
+        "evidence_ids": [
+          "source-0009"
+        ],
+        "metrics": [],
+        "uncertainty_reason": null
+      },
+      "source_status": "source_supported",
+      "reason": "第6页直接说明开发销售/代建、持有运营及管理、物业/增值服务三主线。",
+      "evidence_keys": [
+        "bp-work-459e228ed0af11f20d3d3338::source-0009"
+      ],
+      "review_groups": [
+        "core_support"
+      ],
+      "economic_counting": "canonical",
+      "aliases_to": [],
+      "usage_restriction": [
+        "尚未源复核。"
+      ],
+      "manual_decision_does_not_change_runtime": true,
+      "current_fact_pointer": "workpaper中的当前fact_id；指标位置按current_fact.metrics零基索引，不借隔离原指标。"
+    },
+    {
+      "reading_work_id": "bp-work-459e228ed0af11f20d3d3338",
+      "fact_id": "bs-004",
+      "record_path": "/home/python/Quote/data/QuoteBak/company-profile-6gv-runtime-20261205/output/company_profile_common_core.v1/bp-work-459e228ed0af11f20d3d3338.json",
+      "record_sha256": "d3132faae58f5ed06e28026ee93ed7eaf3b19a54a36f6ac3694561ea53ada9ac",
+      "element": "business_structure",
+      "current_model_state": "pending",
+      "current_review_basis": "not_reviewed",
+      "current_fact": {
+        "fact_id": "bs-004",
+        "text": "公司成立资产管理部以强化资产统筹管理，并通过招商商管、招商产园、招商伊敦、招商邮轮等专业公司对资产运营业务进行全生命周期运营管理。",
+        "subject_scope": "consolidated_group",
+        "period": "2025年度",
+        "evidence_ids": [
+          "source-0011"
+        ],
+        "metrics": [],
+        "uncertainty_reason": null
+      },
+      "source_status": "source_supported",
+      "reason": "第7页资产管理部和商管/产园/伊敦/邮轮专业公司直接有源。",
+      "evidence_keys": [
+        "bp-work-459e228ed0af11f20d3d3338::source-0011"
+      ],
+      "review_groups": [
+        "high_risk"
+      ],
+      "economic_counting": "canonical",
+      "aliases_to": [],
+      "usage_restriction": [
+        "尚未源复核。"
+      ],
+      "manual_decision_does_not_change_runtime": true,
+      "current_fact_pointer": "workpaper中的当前fact_id；指标位置按current_fact.metrics零基索引，不借隔离原指标。"
+    },
+    {
+      "reading_work_id": "bp-work-459e228ed0af11f20d3d3338",
+      "fact_id": "ps-001",
+      "record_path": "/home/python/Quote/data/QuoteBak/company-profile-6gv-runtime-20261205/output/company_profile_common_core.v1/bp-work-459e228ed0af11f20d3d3338.json",
+      "record_sha256": "d3132faae58f5ed06e28026ee93ed7eaf3b19a54a36f6ac3694561ea53ada9ac",
+      "element": "products_services",
+      "current_model_state": "pending",
+      "current_review_basis": "not_reviewed",
+      "current_fact": {
+        "fact_id": "ps-001",
+        "text": "开发业务以住宅产品为主，包含玺系、揽阅系、启序系、天青系等住宅产品线；代建业务覆盖政府代建、商业代建，业态涵盖住宅公寓、产业商办、文体艺术等九大领域。",
+        "subject_scope": "business_segment",
+        "period": "2025年度",
+        "evidence_ids": [
+          "source-0009",
+          "source-0010"
+        ],
+        "metrics": [],
+        "uncertainty_reason": null
+      },
+      "source_status": "source_supported",
+      "reason": "第6—7页住宅产品线、政府商业代建及多业态相符；未将代建全部说成自有地产销售。",
+      "evidence_keys": [
+        "bp-work-459e228ed0af11f20d3d3338::source-0009",
+        "bp-work-459e228ed0af11f20d3d3338::source-0010"
+      ],
+      "review_groups": [
+        "core_support"
+      ],
+      "economic_counting": "canonical",
+      "aliases_to": [],
+      "usage_restriction": [
+        "尚未源复核。"
+      ],
+      "manual_decision_does_not_change_runtime": true,
+      "current_fact_pointer": "workpaper中的当前fact_id；指标位置按current_fact.metrics零基索引，不借隔离原指标。"
+    },
+    {
+      "reading_work_id": "bp-work-459e228ed0af11f20d3d3338",
+      "fact_id": "ps-002",
+      "record_path": "/home/python/Quote/data/QuoteBak/company-profile-6gv-runtime-20261205/output/company_profile_common_core.v1/bp-work-459e228ed0af11f20d3d3338.json",
+      "record_sha256": "d3132faae58f5ed06e28026ee93ed7eaf3b19a54a36f6ac3694561ea53ada9ac",
+      "element": "products_services",
+      "current_model_state": "pending",
+      "current_review_basis": "not_reviewed",
+      "current_fact": {
+        "fact_id": "ps-002",
+        "text": "资产运营涵盖集中商业、公寓、产业园、写字楼、酒店、会展及邮轮等多元业务。",
+        "subject_scope": "business_segment",
+        "period": "2025年度",
+        "evidence_ids": [
+          "source-0011"
+        ],
+        "metrics": [],
+        "uncertainty_reason": null
+      },
+      "source_status": "source_supported",
+      "reason": "第7页商业、公寓、产业园、办公、酒店、会展和邮轮完整保留。",
+      "evidence_keys": [
+        "bp-work-459e228ed0af11f20d3d3338::source-0011"
+      ],
+      "review_groups": [
+        "core_support"
+      ],
+      "economic_counting": "canonical",
+      "aliases_to": [],
+      "usage_restriction": [
+        "尚未源复核。"
+      ],
+      "manual_decision_does_not_change_runtime": true,
+      "current_fact_pointer": "workpaper中的当前fact_id；指标位置按current_fact.metrics零基索引，不借隔离原指标。"
+    },
+    {
+      "reading_work_id": "bp-work-459e228ed0af11f20d3d3338",
+      "fact_id": "ps-003",
+      "record_path": "/home/python/Quote/data/QuoteBak/company-profile-6gv-runtime-20261205/output/company_profile_common_core.v1/bp-work-459e228ed0af11f20d3d3338.json",
+      "record_sha256": "d3132faae58f5ed06e28026ee93ed7eaf3b19a54a36f6ac3694561ea53ada9ac",
+      "element": "products_services",
+      "current_model_state": "pending",
+      "current_review_basis": "not_reviewed",
+      "current_fact": {
+        "fact_id": "ps-003",
+        "text": "物业服务业态覆盖住宅、非住宅和城市空间服务，内容包括基础物业管理、平台增值服务及专业增值服务，并探索物业+康养社区居家养老业务。",
+        "subject_scope": "business_segment",
+        "period": "2025年度",
+        "evidence_ids": [
+          "source-0011"
+        ],
+        "metrics": [],
+        "uncertainty_reason": null
+      },
+      "source_status": "source_supported",
+      "reason": "第7页物业三类空间/服务和探索康养有据，保探索状态。",
+      "evidence_keys": [
+        "bp-work-459e228ed0af11f20d3d3338::source-0011"
+      ],
+      "review_groups": [
+        "core_support"
+      ],
+      "economic_counting": "canonical",
+      "aliases_to": [],
+      "usage_restriction": [
+        "尚未源复核。"
+      ],
+      "manual_decision_does_not_change_runtime": true,
+      "current_fact_pointer": "workpaper中的当前fact_id；指标位置按current_fact.metrics零基索引，不借隔离原指标。"
+    },
+    {
+      "reading_work_id": "bp-work-459e228ed0af11f20d3d3338",
+      "fact_id": "rm-001",
+      "record_path": "/home/python/Quote/data/QuoteBak/company-profile-6gv-runtime-20261205/output/company_profile_common_core.v1/bp-work-459e228ed0af11f20d3d3338.json",
+      "record_sha256": "d3132faae58f5ed06e28026ee93ed7eaf3b19a54a36f6ac3694561ea53ada9ac",
+      "element": "revenue_model",
+      "current_model_state": "pending",
+      "current_review_basis": "not_reviewed",
+      "current_fact": {
+        "fact_id": "rm-001",
+        "text": "开发业务通过可售型商品房开发销售及代建服务获取收入，报告期收入与项目结转规模相关；资产运营通过持有物业运营、资产管理以及会展和邮轮运营获取收入；物业服务通过基础物业管理、平台增值服务和专业增值服务收费。",
+        "subject_scope": "consolidated_group",
+        "period": "2025年度",
+        "evidence_ids": [
+          "source-0009",
+          "source-0011",
+          "source-0046"
+        ],
+        "metrics": [],
+        "uncertainty_reason": null
+      },
+      "source_status": "source_supported",
+      "reason": "第6—7及321页支持三业务/商品房结转及物业服务；仍未实质说清持有物业租金与代建管理费，不以业务标签判C3完整。",
+      "evidence_keys": [
+        "bp-work-459e228ed0af11f20d3d3338::source-0009",
+        "bp-work-459e228ed0af11f20d3d3338::source-0011",
+        "bp-work-459e228ed0af11f20d3d3338::source-0046"
+      ],
+      "review_groups": [
+        "core_support"
+      ],
+      "economic_counting": "canonical",
+      "aliases_to": [],
+      "usage_restriction": [
+        "尚未源复核。"
+      ],
+      "manual_decision_does_not_change_runtime": true,
+      "current_fact_pointer": "workpaper中的当前fact_id；指标位置按current_fact.metrics零基索引，不借隔离原指标。"
+    },
+    {
+      "reading_work_id": "bp-work-459e228ed0af11f20d3d3338",
+      "fact_id": "rm-002",
+      "record_path": "/home/python/Quote/data/QuoteBak/company-profile-6gv-runtime-20261205/output/company_profile_common_core.v1/bp-work-459e228ed0af11f20d3d3338.json",
+      "record_sha256": "d3132faae58f5ed06e28026ee93ed7eaf3b19a54a36f6ac3694561ea53ada9ac",
+      "element": "revenue_model",
+      "current_model_state": "pending",
+      "current_review_basis": "not_reviewed",
+      "current_fact": {
+        "fact_id": "rm-002",
+        "text": "资产运营已搭建主要持有经营业态的资本市场退出通道，构建投、融、建、管、退全生命周期发展模式与投融资机制，通过公募REITs推动存量资产价值释放。",
+        "subject_scope": "consolidated_group",
+        "period": "2025年度",
+        "evidence_ids": [
+          "source-0010",
+          "source-0012"
+        ],
+        "metrics": [],
+        "uncertainty_reason": null
+      },
+      "source_status": "source_supported",
+      "reason": "第7—8页投融建管退、REITs及资产退出通道有据；不将退出收益说成租金。",
+      "evidence_keys": [
+        "bp-work-459e228ed0af11f20d3d3338::source-0010",
+        "bp-work-459e228ed0af11f20d3d3338::source-0012"
+      ],
+      "review_groups": [
+        "core_support"
+      ],
+      "economic_counting": "canonical",
+      "aliases_to": [],
+      "usage_restriction": [
+        "尚未源复核。"
+      ],
+      "manual_decision_does_not_change_runtime": true,
+      "current_fact_pointer": "workpaper中的当前fact_id；指标位置按current_fact.metrics零基索引，不借隔离原指标。"
+    },
+    {
+      "reading_work_id": "bp-work-459e228ed0af11f20d3d3338",
+      "fact_id": "rm-003",
+      "record_path": "/home/python/Quote/data/QuoteBak/company-profile-6gv-runtime-20261205/output/company_profile_common_core.v1/bp-work-459e228ed0af11f20d3d3338.json",
+      "record_sha256": "d3132faae58f5ed06e28026ee93ed7eaf3b19a54a36f6ac3694561ea53ada9ac",
+      "element": "revenue_model",
+      "current_model_state": "pending",
+      "current_review_basis": "not_reviewed",
+      "current_fact": {
+        "fact_id": "rm-003",
+        "text": "物业服务以招商积余为平台，坚持轻型化、规模化、科技化、市场化发展原则，并通过第三方外拓和增值服务扩大收入来源。",
+        "subject_scope": "named_subsidiary",
+        "period": "2025年度",
+        "evidence_ids": [
+          "source-0014"
+        ],
+        "metrics": [],
+        "uncertainty_reason": null
+      },
+      "source_status": "source_supported",
+      "reason": "第9页招商积余平台、轻资产发展与第三方外拓有据。",
+      "evidence_keys": [
+        "bp-work-459e228ed0af11f20d3d3338::source-0014"
+      ],
+      "review_groups": [
+        "core_support"
+      ],
+      "economic_counting": "canonical",
+      "aliases_to": [],
+      "usage_restriction": [
+        "尚未源复核。"
+      ],
+      "manual_decision_does_not_change_runtime": true,
+      "current_fact_pointer": "workpaper中的当前fact_id；指标位置按current_fact.metrics零基索引，不借隔离原指标。"
+    },
+    {
+      "reading_work_id": "bp-work-459e228ed0af11f20d3d3338",
+      "fact_id": "sm-001",
+      "record_path": "/home/python/Quote/data/QuoteBak/company-profile-6gv-runtime-20261205/output/company_profile_common_core.v1/bp-work-459e228ed0af11f20d3d3338.json",
+      "record_sha256": "d3132faae58f5ed06e28026ee93ed7eaf3b19a54a36f6ac3694561ea53ada9ac",
+      "element": "scale_and_mix",
+      "current_model_state": "limited",
+      "current_review_basis": "not_reviewed",
+      "current_fact": {
+        "fact_id": "sm-001",
+        "text": "2025年公司实现营业收入1,547.28亿元，同比下降13.53%。",
+        "subject_scope": "consolidated_group",
+        "period": "2025年度",
+        "evidence_ids": [
+          "source-0004",
+          "source-0025"
+        ],
+        "metrics": [
+          {
+            "name": "营业收入",
+            "raw_value": "1,547.28亿元",
+            "value": null,
+            "unit": "亿元",
+            "source_unit": null,
+            "currency": null,
+            "subject_scope": "consolidated_group",
+            "period": "2025年度",
+            "comparison_basis": "同比下降13.53%",
+            "qualifier": "exact",
+            "uncertainty_reason": "程序说明：v4单指标格式保真；保留原文和null，不推断数值或符号。"
+          }
+        ],
+        "uncertainty_reason": null
+      },
+      "source_status": "source_supported",
+      "reason": "第4、44页1547.28亿元/-13.53%有据；value=null仅可引用正文/raw，不补计算值。",
+      "evidence_keys": [
+        "bp-work-459e228ed0af11f20d3d3338::source-0004",
+        "bp-work-459e228ed0af11f20d3d3338::source-0025"
+      ],
+      "review_groups": [
+        "high_risk"
+      ],
+      "economic_counting": "alias_only",
+      "aliases_to": [
+        "mc-001"
+      ],
+      "usage_restriction": [
+        "尚未源复核。",
+        "保留原文主体、数值或近似限定，不作为确定值使用。"
+      ],
+      "manual_decision_does_not_change_runtime": true,
+      "current_fact_pointer": "workpaper中的当前fact_id；指标位置按current_fact.metrics零基索引，不借隔离原指标。"
+    },
+    {
+      "reading_work_id": "bp-work-459e228ed0af11f20d3d3338",
+      "fact_id": "sm-004",
+      "record_path": "/home/python/Quote/data/QuoteBak/company-profile-6gv-runtime-20261205/output/company_profile_common_core.v1/bp-work-459e228ed0af11f20d3d3338.json",
+      "record_sha256": "d3132faae58f5ed06e28026ee93ed7eaf3b19a54a36f6ac3694561ea53ada9ac",
+      "element": "scale_and_mix",
+      "current_model_state": "limited",
+      "current_review_basis": "not_reviewed",
+      "current_fact": {
+        "fact_id": "sm-004",
+        "text": "报告期内公司管理范围内持有物业全口径收入76.3亿元，同比上涨2.2%；其中集中商业运营收入19.6亿元、产业园业务运营收入13亿元、公寓业务运营收入14亿元、写字楼业务运营收入12.2亿元、酒店业务运营收入11.1亿元。",
+        "subject_scope": "consolidated_group",
+        "period": "2025年度",
+        "evidence_ids": [
+          "source-0011",
+          "source-0012",
+          "source-0013"
+        ],
+        "metrics": [
+          {
+            "name": "持有物业全口径收入",
+            "raw_value": "76.3亿元",
+            "value": null,
+            "unit": "亿元",
+            "source_unit": null,
+            "currency": null,
+            "subject_scope": "consolidated_group",
+            "period": "2025年度",
+            "comparison_basis": "同比+2.2%",
+            "qualifier": "exact",
+            "uncertainty_reason": "程序说明：v4单指标格式保真；保留原文和null，不推断数值或符号。"
+          },
+          {
+            "name": "集中商业运营收入",
+            "raw_value": "19.6亿元",
+            "value": null,
+            "unit": "亿元",
+            "source_unit": null,
+            "currency": null,
+            "subject_scope": "business_segment",
+            "period": "2025年度",
+            "comparison_basis": null,
+            "qualifier": "exact",
+            "uncertainty_reason": "程序说明：v4单指标格式保真；保留原文和null，不推断数值或符号。"
+          },
+          {
+            "name": "产业园业务运营收入",
+            "raw_value": "13亿元",
+            "value": null,
+            "unit": "亿元",
+            "source_unit": null,
+            "currency": null,
+            "subject_scope": "business_segment",
+            "period": "2025年度",
+            "comparison_basis": null,
+            "qualifier": "exact",
+            "uncertainty_reason": "程序说明：v4单指标格式保真；保留原文和null，不推断数值或符号。"
+          },
+          {
+            "name": "公寓业务运营收入",
+            "raw_value": "14亿元",
+            "value": null,
+            "unit": "亿元",
+            "source_unit": null,
+            "currency": null,
+            "subject_scope": "business_segment",
+            "period": "2025年度",
+            "comparison_basis": null,
+            "qualifier": "exact",
+            "uncertainty_reason": "程序说明：v4单指标格式保真；保留原文和null，不推断数值或符号。"
+          },
+          {
+            "name": "写字楼业务运营收入",
+            "raw_value": "12.2亿元",
+            "value": null,
+            "unit": "亿元",
+            "source_unit": null,
+            "currency": null,
+            "subject_scope": "business_segment",
+            "period": "2025年度",
+            "comparison_basis": null,
+            "qualifier": "exact",
+            "uncertainty_reason": "程序说明：v4单指标格式保真；保留原文和null，不推断数值或符号。"
+          },
+          {
+            "name": "酒店业务运营收入",
+            "raw_value": "11.1亿元",
+            "value": null,
+            "unit": "亿元",
+            "source_unit": null,
+            "currency": null,
+            "subject_scope": "business_segment",
+            "period": "2025年度",
+            "comparison_basis": null,
+            "qualifier": "exact",
+            "uncertainty_reason": "程序说明：v4单指标格式保真；保留原文和null，不推断数值或符号。"
+          }
+        ],
+        "uncertainty_reason": null
+      },
+      "source_status": "source_supported",
+      "reason": "第7—9页是管理范围持有物业全口径76.3亿及各业态运营收入，不等于合并资产运营71.728193亿。保全口径限定，group标签不授权合并加总。",
+      "evidence_keys": [
+        "bp-work-459e228ed0af11f20d3d3338::source-0011",
+        "bp-work-459e228ed0af11f20d3d3338::source-0012",
+        "bp-work-459e228ed0af11f20d3d3338::source-0013"
+      ],
+      "review_groups": [
+        "high_risk"
+      ],
+      "economic_counting": "canonical",
+      "aliases_to": [],
+      "usage_restriction": [
+        "尚未源复核。",
+        "保留原文主体、数值或近似限定，不作为确定值使用。"
+      ],
+      "manual_decision_does_not_change_runtime": true,
+      "current_fact_pointer": "workpaper中的当前fact_id；指标位置按current_fact.metrics零基索引，不借隔离原指标。"
+    },
+    {
+      "reading_work_id": "bp-work-459e228ed0af11f20d3d3338",
+      "fact_id": "sm-005",
+      "record_path": "/home/python/Quote/data/QuoteBak/company-profile-6gv-runtime-20261205/output/company_profile_common_core.v1/bp-work-459e228ed0af11f20d3d3338.json",
+      "record_sha256": "d3132faae58f5ed06e28026ee93ed7eaf3b19a54a36f6ac3694561ea53ada9ac",
+      "element": "scale_and_mix",
+      "current_model_state": "limited",
+      "current_review_basis": "not_reviewed",
+      "current_fact": {
+        "fact_id": "sm-005",
+        "text": "报告期末集中商业在营项目54个，在营面积约340万平方米；产业园在营面积312万平方米；公寓已开业面积175万平方米、已开业房源4.2万间。",
+        "subject_scope": "consolidated_group",
+        "period": "2025年末",
+        "evidence_ids": [
+          "source-0012"
+        ],
+        "metrics": [
+          {
+            "name": "集中商业在营项目",
+            "raw_value": "54个",
+            "value": null,
+            "unit": "个",
+            "source_unit": null,
+            "currency": null,
+            "subject_scope": "business_segment",
+            "period": "2025年末",
+            "comparison_basis": null,
+            "qualifier": "exact",
+            "uncertainty_reason": "程序说明：v4单指标格式保真；保留原文和null，不推断数值或符号。"
+          },
+          {
+            "name": "集中商业在营面积",
+            "raw_value": "约340万平方米",
+            "value": null,
+            "unit": "万平方米",
+            "source_unit": null,
+            "currency": null,
+            "subject_scope": "business_segment",
+            "period": "2025年末",
+            "comparison_basis": null,
+            "qualifier": "approximate",
+            "uncertainty_reason": "程序说明：v4单指标格式保真；保留原文和null，不推断数值或符号。"
+          },
+          {
+            "name": "产业园在营面积",
+            "raw_value": "312万平方米",
+            "value": null,
+            "unit": "万平方米",
+            "source_unit": null,
+            "currency": null,
+            "subject_scope": "business_segment",
+            "period": "2025年末",
+            "comparison_basis": null,
+            "qualifier": "exact",
+            "uncertainty_reason": "程序说明：v4单指标格式保真；保留原文和null，不推断数值或符号。"
+          },
+          {
+            "name": "公寓已开业面积",
+            "raw_value": "175万平方米",
+            "value": null,
+            "unit": "万平方米",
+            "source_unit": null,
+            "currency": null,
+            "subject_scope": "business_segment",
+            "period": "2025年末",
+            "comparison_basis": null,
+            "qualifier": "exact",
+            "uncertainty_reason": "程序说明：v4单指标格式保真；保留原文和null，不推断数值或符号。"
+          },
+          {
+            "name": "公寓已开业房源",
+            "raw_value": "4.2万间",
+            "value": null,
+            "unit": "万间",
+            "source_unit": null,
+            "currency": null,
+            "subject_scope": "business_segment",
+            "period": "2025年末",
+            "comparison_basis": null,
+            "qualifier": "exact",
+            "uncertainty_reason": "程序说明：v4单指标格式保真；保留原文和null，不推断数值或符号。"
+          }
+        ],
+        "uncertainty_reason": null
+      },
+      "source_status": "source_supported",
+      "reason": "第8页54个/约340万平米、312万平米、175万平米和4.2万间均相符；约数及null保留。",
+      "evidence_keys": [
+        "bp-work-459e228ed0af11f20d3d3338::source-0012"
+      ],
+      "review_groups": [
+        "high_risk"
+      ],
+      "economic_counting": "canonical",
+      "aliases_to": [],
+      "usage_restriction": [
+        "尚未源复核。",
+        "保留原文主体、数值或近似限定，不作为确定值使用。"
+      ],
+      "manual_decision_does_not_change_runtime": true,
+      "current_fact_pointer": "workpaper中的当前fact_id；指标位置按current_fact.metrics零基索引，不借隔离原指标。"
+    },
+    {
+      "reading_work_id": "bp-work-459e228ed0af11f20d3d3338",
+      "fact_id": "sm-006",
+      "record_path": "/home/python/Quote/data/QuoteBak/company-profile-6gv-runtime-20261205/output/company_profile_common_core.v1/bp-work-459e228ed0af11f20d3d3338.json",
+      "record_sha256": "d3132faae58f5ed06e28026ee93ed7eaf3b19a54a36f6ac3694561ea53ada9ac",
+      "element": "scale_and_mix",
+      "current_model_state": "limited",
+      "current_review_basis": "not_reviewed",
+      "current_fact": {
+        "fact_id": "sm-006",
+        "text": "招商积余2025年实现营业收入192.73亿元，同比增长12.23%；归母净利润6.55亿元，同比下降22.12%；报告期末在管项目2,473个，管理面积3.77亿平方米。",
+        "subject_scope": "named_subsidiary",
+        "period": "2025年度",
+        "evidence_ids": [
+          "source-0014"
+        ],
+        "metrics": [
+          {
+            "name": "营业收入",
+            "raw_value": "192.73亿元",
+            "value": null,
+            "unit": "亿元",
+            "source_unit": null,
+            "currency": null,
+            "subject_scope": "named_subsidiary",
+            "period": "2025年度",
+            "comparison_basis": "同比+12.23%",
+            "qualifier": "exact",
+            "uncertainty_reason": "程序说明：v4单指标格式保真；保留原文和null，不推断数值或符号。"
+          },
+          {
+            "name": "归母净利润",
+            "raw_value": "6.55亿元",
+            "value": null,
+            "unit": "亿元",
+            "source_unit": null,
+            "currency": null,
+            "subject_scope": "named_subsidiary",
+            "period": "2025年度",
+            "comparison_basis": "同比-22.12%",
+            "qualifier": "exact",
+            "uncertainty_reason": "程序说明：v4单指标格式保真；保留原文和null，不推断数值或符号。"
+          },
+          {
+            "name": "在管项目",
+            "raw_value": "2,473个",
+            "value": null,
+            "unit": "个",
+            "source_unit": null,
+            "currency": null,
+            "subject_scope": "named_subsidiary",
+            "period": "2025年末",
+            "comparison_basis": null,
+            "qualifier": "exact",
+            "uncertainty_reason": "程序说明：v4单指标格式保真；保留原文和null，不推断数值或符号。"
+          },
+          {
+            "name": "管理面积",
+            "raw_value": "3.77亿平方米",
+            "value": null,
+            "unit": "亿平方米",
+            "source_unit": null,
+            "currency": null,
+            "subject_scope": "named_subsidiary",
+            "period": "2025年末",
+            "comparison_basis": null,
+            "qualifier": "exact",
+            "uncertainty_reason": "程序说明：v4单指标格式保真；保留原文和null，不推断数值或符号。"
+          }
+        ],
+        "uncertainty_reason": null
+      },
+      "source_status": "source_supported",
+      "reason": "第9页明确招商积余192.73亿/6.55亿、2473项目/3.77亿平米，正文和指标named_subsidiary未晋集团物业分部。",
+      "evidence_keys": [
+        "bp-work-459e228ed0af11f20d3d3338::source-0014"
+      ],
+      "review_groups": [
+        "high_risk"
+      ],
+      "economic_counting": "canonical",
+      "aliases_to": [],
+      "usage_restriction": [
+        "尚未源复核。",
+        "保留原文主体、数值或近似限定，不作为确定值使用。"
+      ],
+      "manual_decision_does_not_change_runtime": true,
+      "current_fact_pointer": "workpaper中的当前fact_id；指标位置按current_fact.metrics零基索引，不借隔离原指标。"
+    },
+    {
+      "reading_work_id": "bp-work-459e228ed0af11f20d3d3338",
+      "fact_id": "sm-n1",
+      "record_path": "/home/python/Quote/data/QuoteBak/company-profile-6gv-runtime-20261205/output/company_profile_common_core.v1/bp-work-459e228ed0af11f20d3d3338.json",
+      "record_sha256": "d3132faae58f5ed06e28026ee93ed7eaf3b19a54a36f6ac3694561ea53ada9ac",
+      "element": "scale_and_mix",
+      "current_model_state": "pending",
+      "current_review_basis": "not_reviewed",
+      "current_fact": {
+        "fact_id": "sm-n1",
+        "text": "报告期内公司收入覆盖开发销售、持有物业运营及物业服务三类来源，其中开发业务贡献主要收入，物业服务收入占比高于资产运营。",
+        "subject_scope": "consolidated_group",
+        "period": "2025年度",
+        "evidence_ids": [
+          "source-0026"
+        ],
+        "metrics": [],
+        "uncertainty_reason": null
+      },
+      "source_status": "source_supported",
+      "reason": "第45页三类收入及开发最大、物业高于资产运营的定性排序有据；三项主要金额/权重在当前可见事实缺失。",
+      "evidence_keys": [
+        "bp-work-459e228ed0af11f20d3d3338::source-0026"
+      ],
+      "review_groups": [
+        "core_support"
+      ],
+      "economic_counting": "canonical",
+      "aliases_to": [],
+      "usage_restriction": [
+        "尚未源复核。"
+      ],
+      "manual_decision_does_not_change_runtime": true,
+      "current_fact_pointer": "workpaper中的当前fact_id；指标位置按current_fact.metrics零基索引，不借隔离原指标。"
+    },
+    {
+      "reading_work_id": "bp-work-459e228ed0af11f20d3d3338",
+      "fact_id": "oi-n1",
+      "record_path": "/home/python/Quote/data/QuoteBak/company-profile-6gv-runtime-20261205/output/company_profile_common_core.v1/bp-work-459e228ed0af11f20d3d3338.json",
+      "record_sha256": "d3132faae58f5ed06e28026ee93ed7eaf3b19a54a36f6ac3694561ea53ada9ac",
+      "element": "operations_and_inputs",
+      "current_model_state": "pending",
+      "current_review_basis": "not_reviewed",
+      "current_fact": {
+        "fact_id": "oi-n1",
+        "text": "公司运营投入以土地获取、开发建设、持有物业运营及物业服务为主，并通过供应商采购和债务融资支持业务。",
+        "subject_scope": "consolidated_group",
+        "period": "2025年度",
+        "evidence_ids": [
+          "source-0011",
+          "source-0022"
+        ],
+        "metrics": [],
+        "uncertainty_reason": null
+      },
+      "source_status": "not_confirmed",
+      "reason": "第7页支持土地开发/持有运营，第43页支持债务融资；所绑两源未显示供应商采购/成本构成的具体依据。只限供应商采购这一分句为未确证，不认定整条捏造或撤全公司。",
+      "evidence_keys": [
+        "bp-work-459e228ed0af11f20d3d3338::source-0011",
+        "bp-work-459e228ed0af11f20d3d3338::source-0022"
+      ],
+      "review_groups": [
+        "high_risk"
+      ],
+      "economic_counting": "canonical",
+      "aliases_to": [],
+      "usage_restriction": [
+        "尚未源复核。"
+      ],
+      "manual_decision_does_not_change_runtime": true,
+      "current_fact_pointer": "workpaper中的当前fact_id；指标位置按current_fact.metrics零基索引，不借隔离原指标。"
+    },
+    {
+      "reading_work_id": "bp-work-459e228ed0af11f20d3d3338",
+      "fact_id": "ccm-001",
+      "record_path": "/home/python/Quote/data/QuoteBak/company-profile-6gv-runtime-20261205/output/company_profile_common_core.v1/bp-work-459e228ed0af11f20d3d3338.json",
+      "record_sha256": "d3132faae58f5ed06e28026ee93ed7eaf3b19a54a36f6ac3694561ea53ada9ac",
+      "element": "customers_channels_markets",
+      "current_model_state": "limited",
+      "current_review_basis": "not_reviewed",
+      "current_fact": {
+        "fact_id": "ccm-001",
+        "text": "2025年公司累计实现签约销售面积716.12万平方米，签约销售金额1,960.09亿元，行业整体排名提升至第四位；在上海、深圳、成都、西安、长沙、南京、郑州、苏州、佛山、南通10个城市实现全口径销售金额排名前三，重点30城中进入当地TOP5的城市共15个。",
+        "subject_scope": "consolidated_group",
+        "period": "2025年度",
+        "evidence_ids": [
+          "source-0011"
+        ],
+        "metrics": [
+          {
+            "name": "签约销售面积",
+            "raw_value": "716.12万平方米",
+            "value": null,
+            "unit": "万平方米",
+            "source_unit": null,
+            "currency": null,
+            "subject_scope": "consolidated_group",
+            "period": "2025年度",
+            "comparison_basis": null,
+            "qualifier": "exact",
+            "uncertainty_reason": "程序说明：v4单指标格式保真；保留原文和null，不推断数值或符号。"
+          },
+          {
+            "name": "签约销售金额",
+            "raw_value": "1,960.09亿元",
+            "value": null,
+            "unit": "亿元",
+            "source_unit": null,
+            "currency": null,
+            "subject_scope": "consolidated_group",
+            "period": "2025年度",
+            "comparison_basis": null,
+            "qualifier": "exact",
+            "uncertainty_reason": "程序说明：v4单指标格式保真；保留原文和null，不推断数值或符号。"
+          },
+          {
+            "name": "行业排名",
+            "raw_value": "第四位",
+            "value": null,
+            "unit": null,
+            "source_unit": null,
+            "currency": null,
+            "subject_scope": "consolidated_group",
+            "period": "2025年度",
+            "comparison_basis": null,
+            "qualifier": "exact",
+            "uncertainty_reason": "程序说明：v4单指标格式保真；保留原文和null，不推断数值或符号。"
+          },
+          {
+            "name": "全口径销售金额排名前三城市数",
+            "raw_value": "10个",
+            "value": null,
+            "unit": "个",
+            "source_unit": null,
+            "currency": null,
+            "subject_scope": "consolidated_group",
+            "period": "2025年度",
+            "comparison_basis": null,
+            "qualifier": "exact",
+            "uncertainty_reason": "程序说明：v4单指标格式保真；保留原文和null，不推断数值或符号。"
+          },
+          {
+            "name": "重点30城进入当地TOP5城市数",
+            "raw_value": "15个",
+            "value": null,
+            "unit": "个",
+            "source_unit": null,
+            "currency": null,
+            "subject_scope": "consolidated_group",
+            "period": "2025年度",
+            "comparison_basis": null,
+            "qualifier": "exact",
+            "uncertainty_reason": "程序说明：v4单指标格式保真；保留原文和null，不推断数值或符号。"
+          }
+        ],
+        "uncertainty_reason": null
+      },
+      "source_status": "source_supported",
+      "reason": "第7页716.12万平米与1960.09亿元为签约销售，排名及10城/15城有源；不是营业收入1547.28亿元。",
+      "evidence_keys": [
+        "bp-work-459e228ed0af11f20d3d3338::source-0011"
+      ],
+      "review_groups": [
+        "high_risk"
+      ],
+      "economic_counting": "canonical",
+      "aliases_to": [],
+      "usage_restriction": [
+        "尚未源复核。",
+        "保留原文主体、数值或近似限定，不作为确定值使用。"
+      ],
+      "manual_decision_does_not_change_runtime": true,
+      "current_fact_pointer": "workpaper中的当前fact_id；指标位置按current_fact.metrics零基索引，不借隔离原指标。"
+    },
+    {
+      "reading_work_id": "bp-work-459e228ed0af11f20d3d3338",
+      "fact_id": "ccm-004",
+      "record_path": "/home/python/Quote/data/QuoteBak/company-profile-6gv-runtime-20261205/output/company_profile_common_core.v1/bp-work-459e228ed0af11f20d3d3338.json",
+      "record_sha256": "d3132faae58f5ed06e28026ee93ed7eaf3b19a54a36f6ac3694561ea53ada9ac",
+      "element": "customers_channels_markets",
+      "current_model_state": "limited",
+      "current_review_basis": "not_reviewed",
+      "current_fact": {
+        "fact_id": "ccm-004",
+        "text": "物业服务通过招商积余开展第三方外拓，2025年实现第三方新签年度合同额41.69亿元，同比增长13%；航空、高校、IFM、市场化住宅等非住宅及住宅细分业态新签合同额分别同比增长85%、25%、15%、60%。",
+        "subject_scope": "named_subsidiary",
+        "period": "2025年度",
+        "evidence_ids": [
+          "source-0014"
+        ],
+        "metrics": [
+          {
+            "name": "第三方新签年度合同额",
+            "raw_value": "41.69亿元",
+            "value": null,
+            "unit": "亿元",
+            "source_unit": null,
+            "currency": null,
+            "subject_scope": "named_subsidiary",
+            "period": "2025年度",
+            "comparison_basis": "同比+13%",
+            "qualifier": "exact",
+            "uncertainty_reason": "程序说明：v4单指标格式保真；保留原文和null，不推断数值或符号。"
+          },
+          {
+            "name": "航空业态新签年度合同额",
+            "raw_value": "1.91亿元",
+            "value": null,
+            "unit": "亿元",
+            "source_unit": null,
+            "currency": null,
+            "subject_scope": "named_subsidiary",
+            "period": "2025年度",
+            "comparison_basis": "同比+85%",
+            "qualifier": "exact",
+            "uncertainty_reason": "程序说明：v4单指标格式保真；保留原文和null，不推断数值或符号。"
+          },
+          {
+            "name": "高校业态新签年度合同额",
+            "raw_value": "2.32亿元",
+            "value": null,
+            "unit": "亿元",
+            "source_unit": null,
+            "currency": null,
+            "subject_scope": "named_subsidiary",
+            "period": "2025年度",
+            "comparison_basis": "同比+25%",
+            "qualifier": "exact",
+            "uncertainty_reason": "程序说明：v4单指标格式保真；保留原文和null，不推断数值或符号。"
+          },
+          {
+            "name": "IFM业态新签年度合同额",
+            "raw_value": "3.69亿元",
+            "value": null,
+            "unit": "亿元",
+            "source_unit": null,
+            "currency": null,
+            "subject_scope": "named_subsidiary",
+            "period": "2025年度",
+            "comparison_basis": "同比+15%",
+            "qualifier": "exact",
+            "uncertainty_reason": "程序说明：v4单指标格式保真；保留原文和null，不推断数值或符号。"
+          },
+          {
+            "name": "市场化住宅新签年度合同额",
+            "raw_value": "4.74亿元",
+            "value": null,
+            "unit": "亿元",
+            "source_unit": null,
+            "currency": null,
+            "subject_scope": "named_subsidiary",
+            "period": "2025年度",
+            "comparison_basis": "同比+60%",
+            "qualifier": "exact",
+            "uncertainty_reason": "程序说明：v4单指标格式保真；保留原文和null，不推断数值或符号。"
+          }
+        ],
+        "uncertainty_reason": null
+      },
+      "source_status": "source_supported",
+      "reason": "第9页招商积余第三方41.69亿及航空1.91/高校2.32/IFM3.69/住宅4.74亿，85/25/15/60%对应准确；新签合同不是已确认收入。",
+      "evidence_keys": [
+        "bp-work-459e228ed0af11f20d3d3338::source-0014"
+      ],
+      "review_groups": [
+        "high_risk"
+      ],
+      "economic_counting": "canonical",
+      "aliases_to": [],
+      "usage_restriction": [
+        "尚未源复核。",
+        "保留原文主体、数值或近似限定，不作为确定值使用。"
+      ],
+      "manual_decision_does_not_change_runtime": true,
+      "current_fact_pointer": "workpaper中的当前fact_id；指标位置按current_fact.metrics零基索引，不借隔离原指标。"
+    },
+    {
+      "reading_work_id": "bp-work-459e228ed0af11f20d3d3338",
+      "fact_id": "ccm-n1",
+      "record_path": "/home/python/Quote/data/QuoteBak/company-profile-6gv-runtime-20261205/output/company_profile_common_core.v1/bp-work-459e228ed0af11f20d3d3338.json",
+      "record_sha256": "d3132faae58f5ed06e28026ee93ed7eaf3b19a54a36f6ac3694561ea53ada9ac",
+      "element": "customers_channels_markets",
+      "current_model_state": "pending",
+      "current_review_basis": "not_reviewed",
+      "current_fact": {
+        "fact_id": "ccm-n1",
+        "text": "公司销售聚焦核心城市，并通过代建和物业第三方外拓拓展轻资产渠道；客户集中度较低。",
+        "subject_scope": "consolidated_group",
+        "period": "2025年度",
+        "evidence_ids": [
+          "source-0011",
+          "source-0028",
+          "source-0014"
+        ],
+        "metrics": [],
+        "uncertainty_reason": null
+      },
+      "source_status": "source_supported",
+      "reason": "第7、9页聚焦核心/代建与第三方外拓，第46页前5客1.48%支持客户集中较低，不猜具体客户身份。",
+      "evidence_keys": [
+        "bp-work-459e228ed0af11f20d3d3338::source-0011",
+        "bp-work-459e228ed0af11f20d3d3338::source-0028",
+        "bp-work-459e228ed0af11f20d3d3338::source-0014"
+      ],
+      "review_groups": [
+        "high_risk"
+      ],
+      "economic_counting": "canonical",
+      "aliases_to": [],
+      "usage_restriction": [
+        "尚未源复核。"
+      ],
+      "manual_decision_does_not_change_runtime": true,
+      "current_fact_pointer": "workpaper中的当前fact_id；指标位置按current_fact.metrics零基索引，不借隔离原指标。"
+    },
+    {
+      "reading_work_id": "bp-work-459e228ed0af11f20d3d3338",
+      "fact_id": "od-002",
+      "record_path": "/home/python/Quote/data/QuoteBak/company-profile-6gv-runtime-20261205/output/company_profile_common_core.v1/bp-work-459e228ed0af11f20d3d3338.json",
+      "record_sha256": "d3132faae58f5ed06e28026ee93ed7eaf3b19a54a36f6ac3694561ea53ada9ac",
+      "element": "operating_drivers",
+      "current_model_state": "limited",
+      "current_review_basis": "not_reviewed",
+      "current_fact": {
+        "fact_id": "od-002",
+        "text": "公司构建招商蛇口好房子技术体系，涵盖7大维度、28个场景模块、485项技术细节，并在全国20余个标杆项目规模化落地。",
+        "subject_scope": "consolidated_group",
+        "period": "2025年度",
+        "evidence_ids": [
+          "source-0011",
+          "source-0023"
+        ],
+        "metrics": [
+          {
+            "name": "好房子技术体系维度",
+            "raw_value": "7大维度",
+            "value": null,
+            "unit": "个",
+            "source_unit": null,
+            "currency": null,
+            "subject_scope": "consolidated_group",
+            "period": "2025年度",
+            "comparison_basis": null,
+            "qualifier": "exact",
+            "uncertainty_reason": "程序说明：v4单指标格式保真；保留原文和null，不推断数值或符号。"
+          },
+          {
+            "name": "好房子技术体系场景模块",
+            "raw_value": "28个",
+            "value": null,
+            "unit": "个",
+            "source_unit": null,
+            "currency": null,
+            "subject_scope": "consolidated_group",
+            "period": "2025年度",
+            "comparison_basis": null,
+            "qualifier": "exact",
+            "uncertainty_reason": "程序说明：v4单指标格式保真；保留原文和null，不推断数值或符号。"
+          },
+          {
+            "name": "好房子技术体系技术细节",
+            "raw_value": "485项",
+            "value": null,
+            "unit": "项",
+            "source_unit": null,
+            "currency": null,
+            "subject_scope": "consolidated_group",
+            "period": "2025年度",
+            "comparison_basis": null,
+            "qualifier": "exact",
+            "uncertainty_reason": "程序说明：v4单指标格式保真；保留原文和null，不推断数值或符号。"
+          },
+          {
+            "name": "好房子体系标杆项目",
+            "raw_value": "20余个",
+            "value": null,
+            "unit": "个",
+            "source_unit": null,
+            "currency": null,
+            "subject_scope": "consolidated_group",
+            "period": "2025年度",
+            "comparison_basis": null,
+            "qualifier": "greater_than",
+            "uncertainty_reason": "程序说明：v4单指标格式保真；保留原文和null，不推断数值或符号。"
+          }
+        ],
+        "uncertainty_reason": null
+      },
+      "source_status": "source_supported",
+      "reason": "第7、43页好房子7维/28模块/485技术/20余项目一致；框架外特色可保，20余不当确定20。",
+      "evidence_keys": [
+        "bp-work-459e228ed0af11f20d3d3338::source-0011",
+        "bp-work-459e228ed0af11f20d3d3338::source-0023"
+      ],
+      "review_groups": [
+        "high_risk"
+      ],
+      "economic_counting": "canonical",
+      "aliases_to": [],
+      "usage_restriction": [
+        "尚未源复核。",
+        "保留原文主体、数值或近似限定，不作为确定值使用。"
+      ],
+      "manual_decision_does_not_change_runtime": true,
+      "current_fact_pointer": "workpaper中的当前fact_id；指标位置按current_fact.metrics零基索引，不借隔离原指标。"
+    },
+    {
+      "reading_work_id": "bp-work-459e228ed0af11f20d3d3338",
+      "fact_id": "od-004",
+      "record_path": "/home/python/Quote/data/QuoteBak/company-profile-6gv-runtime-20261205/output/company_profile_common_core.v1/bp-work-459e228ed0af11f20d3d3338.json",
+      "record_sha256": "d3132faae58f5ed06e28026ee93ed7eaf3b19a54a36f6ac3694561ea53ada9ac",
+      "element": "operating_drivers",
+      "current_model_state": "limited",
+      "current_review_basis": "not_reviewed",
+      "current_fact": {
+        "fact_id": "od-004",
+        "text": "数智化方面，公司将AI植入客户居家、物业、生活三大服务场景，AI物业工单助手一线录单提效90%，企微智能客服实现7×24小时服务，视频智能巡检识别准确率达97%，有效降低31%的停车场人工稽核工作量。",
+        "subject_scope": "consolidated_group",
+        "period": "2025年度",
+        "evidence_ids": [
+          "source-0015"
+        ],
+        "metrics": [
+          {
+            "name": "AI物业工单助手一线录单提效",
+            "raw_value": "90%",
+            "value": null,
+            "unit": "%",
+            "source_unit": null,
+            "currency": null,
+            "subject_scope": "consolidated_group",
+            "period": "2025年度",
+            "comparison_basis": null,
+            "qualifier": "exact",
+            "uncertainty_reason": "程序说明：v4单指标格式保真；保留原文和null，不推断数值或符号。"
+          },
+          {
+            "name": "视频智能巡检识别准确率",
+            "raw_value": "97%",
+            "value": null,
+            "unit": "%",
+            "source_unit": null,
+            "currency": null,
+            "subject_scope": "consolidated_group",
+            "period": "2025年度",
+            "comparison_basis": null,
+            "qualifier": "exact",
+            "uncertainty_reason": "程序说明：v4单指标格式保真；保留原文和null，不推断数值或符号。"
+          },
+          {
+            "name": "降低停车场人工稽核工作量",
+            "raw_value": "31%",
+            "value": null,
+            "unit": "%",
+            "source_unit": null,
+            "currency": null,
+            "subject_scope": "consolidated_group",
+            "period": "2025年度",
+            "comparison_basis": null,
+            "qualifier": "exact",
+            "uncertainty_reason": "程序说明：v4单指标格式保真；保留原文和null，不推断数值或符号。"
+          }
+        ],
+        "uncertainty_reason": null
+      },
+      "source_status": "source_supported",
+      "reason": "第9页三AI场景90%提效、97%识别、减少31%工作量和7×24有据，不当产品销售额或营收。",
+      "evidence_keys": [
+        "bp-work-459e228ed0af11f20d3d3338::source-0015"
+      ],
+      "review_groups": [
+        "high_risk"
+      ],
+      "economic_counting": "canonical",
+      "aliases_to": [],
+      "usage_restriction": [
+        "尚未源复核。",
+        "保留原文主体、数值或近似限定，不作为确定值使用。"
+      ],
+      "manual_decision_does_not_change_runtime": true,
+      "current_fact_pointer": "workpaper中的当前fact_id；指标位置按current_fact.metrics零基索引，不借隔离原指标。"
+    },
+    {
+      "reading_work_id": "bp-work-459e228ed0af11f20d3d3338",
+      "fact_id": "od-001",
+      "record_path": "/home/python/Quote/data/QuoteBak/company-profile-6gv-runtime-20261205/output/company_profile_common_core.v1/bp-work-459e228ed0af11f20d3d3338.json",
+      "record_sha256": "d3132faae58f5ed06e28026ee93ed7eaf3b19a54a36f6ac3694561ea53ada9ac",
+      "element": "operating_drivers",
+      "current_model_state": "pending",
+      "current_review_basis": "not_reviewed",
+      "current_fact": {
+        "fact_id": "od-001",
+        "text": "公司以全面聚焦、质效并驱、轻重共赢为策略，以精准投资、产品升级、运营增值、资产盘活为抓手，打造产品迭代力、内容运营力、服务增值力，推动开发与经营并重、轻重资产结合和差异化发展。",
+        "subject_scope": "consolidated_group",
+        "period": "2025年度",
+        "evidence_ids": [
+          "source-0008"
+        ],
+        "metrics": [],
+        "uncertainty_reason": null
+      },
+      "source_status": "source_supported",
+      "reason": "第6页三策略四抓手三能力及三个转变有源，是策略说明。",
+      "evidence_keys": [
+        "bp-work-459e228ed0af11f20d3d3338::source-0008"
+      ],
+      "review_groups": [
+        "supplementary"
+      ],
+      "economic_counting": "canonical",
+      "aliases_to": [],
+      "usage_restriction": [
+        "尚未源复核。"
+      ],
+      "manual_decision_does_not_change_runtime": true,
+      "current_fact_pointer": "workpaper中的当前fact_id；指标位置按current_fact.metrics零基索引，不借隔离原指标。"
+    },
+    {
+      "reading_work_id": "bp-work-459e228ed0af11f20d3d3338",
+      "fact_id": "od-003",
+      "record_path": "/home/python/Quote/data/QuoteBak/company-profile-6gv-runtime-20261205/output/company_profile_common_core.v1/bp-work-459e228ed0af11f20d3d3338.json",
+      "record_sha256": "d3132faae58f5ed06e28026ee93ed7eaf3b19a54a36f6ac3694561ea53ada9ac",
+      "element": "operating_drivers",
+      "current_model_state": "pending",
+      "current_review_basis": "not_reviewed",
+      "current_fact": {
+        "fact_id": "od-003",
+        "text": "公司通过公募REITs推动存量资产价值释放，2025年启动博时蛇口产园REIT第二次新购入基础设施项目，筹划以深圳市光明区招商局光明科技园B地块及南山区前海易保园区W6、W7仓库及辅助楼推进REITs扩募。",
+        "subject_scope": "consolidated_group",
+        "period": "2025年度",
+        "evidence_ids": [
+          "source-0012"
+        ],
+        "metrics": [],
+        "uncertainty_reason": null
+      },
+      "source_status": "source_supported",
+      "reason": "第8页REIT二次购入及具体B地块/W6W7为启动筹划状态，未当已完成退出。",
+      "evidence_keys": [
+        "bp-work-459e228ed0af11f20d3d3338::source-0012"
+      ],
+      "review_groups": [
+        "high_risk"
+      ],
+      "economic_counting": "canonical",
+      "aliases_to": [],
+      "usage_restriction": [
+        "尚未源复核。"
+      ],
+      "manual_decision_does_not_change_runtime": true,
+      "current_fact_pointer": "workpaper中的当前fact_id；指标位置按current_fact.metrics零基索引，不借隔离原指标。"
+    },
+    {
+      "reading_work_id": "bp-work-459e228ed0af11f20d3d3338",
+      "fact_id": "od-005",
+      "record_path": "/home/python/Quote/data/QuoteBak/company-profile-6gv-runtime-20261205/output/company_profile_common_core.v1/bp-work-459e228ed0af11f20d3d3338.json",
+      "record_sha256": "d3132faae58f5ed06e28026ee93ed7eaf3b19a54a36f6ac3694561ea53ada9ac",
+      "element": "operating_drivers",
+      "current_model_state": "pending",
+      "current_review_basis": "not_reviewed",
+      "current_fact": {
+        "fact_id": "od-005",
+        "text": "资产运营以多措并举实现多元化盘活，物业服务以专业能力谋求外延式发展；公司保持现金流稳健并执行以销定投、以销定产策略。",
+        "subject_scope": "consolidated_group",
+        "period": "2025年度",
+        "evidence_ids": [
+          "source-0011"
+        ],
+        "metrics": [],
+        "uncertainty_reason": null
+      },
+      "source_status": "source_supported",
+      "reason": "第7页多元盘活、物业外延及稳现金流/以销定投定产均明示。",
+      "evidence_keys": [
+        "bp-work-459e228ed0af11f20d3d3338::source-0011"
+      ],
+      "review_groups": [
+        "supplementary"
+      ],
+      "economic_counting": "canonical",
+      "aliases_to": [],
+      "usage_restriction": [
+        "尚未源复核。"
+      ],
+      "manual_decision_does_not_change_runtime": true,
+      "current_fact_pointer": "workpaper中的当前fact_id；指标位置按current_fact.metrics零基索引，不借隔离原指标。"
+    },
+    {
+      "reading_work_id": "bp-work-459e228ed0af11f20d3d3338",
+      "fact_id": "mc-001",
+      "record_path": "/home/python/Quote/data/QuoteBak/company-profile-6gv-runtime-20261205/output/company_profile_common_core.v1/bp-work-459e228ed0af11f20d3d3338.json",
+      "record_sha256": "d3132faae58f5ed06e28026ee93ed7eaf3b19a54a36f6ac3694561ea53ada9ac",
+      "element": "material_changes",
+      "current_model_state": "limited",
+      "current_review_basis": "not_reviewed",
+      "current_fact": {
+        "fact_id": "mc-001",
+        "text": "2025年公司营业收入1,547.28亿元，同比下降13.53%；归属于上市公司股东的净利润10.24亿元，同比下降74.65%，主要系开发业务项目结转规模同比下降及投资收益同比减少。",
+        "subject_scope": "consolidated_group",
+        "period": "2025年度",
+        "evidence_ids": [
+          "source-0004",
+          "source-0011"
+        ],
+        "metrics": [
+          {
+            "name": "营业收入",
+            "raw_value": "1,547.28亿元",
+            "value": null,
+            "unit": "亿元",
+            "source_unit": null,
+            "currency": null,
+            "subject_scope": "consolidated_group",
+            "period": "2025年度",
+            "comparison_basis": "同比-13.53%",
+            "qualifier": "exact",
+            "uncertainty_reason": "程序说明：v4单指标格式保真；保留原文和null，不推断数值或符号。"
+          },
+          {
+            "name": "归属于上市公司股东的净利润",
+            "raw_value": "10.24亿元",
+            "value": null,
+            "unit": "亿元",
+            "source_unit": null,
+            "currency": null,
+            "subject_scope": "consolidated_group",
+            "period": "2025年度",
+            "comparison_basis": "同比-74.65%",
+            "qualifier": "exact",
+            "uncertainty_reason": "程序说明：v4单指标格式保真；保留原文和null，不推断数值或符号。"
+          }
+        ],
+        "uncertainty_reason": null
+      },
+      "source_status": "source_supported",
+      "reason": "第4、7页收入1547.28/-13.53%、归母10.24/-74.65%及结转/投资收益原因相符；null不抹去正文。",
+      "evidence_keys": [
+        "bp-work-459e228ed0af11f20d3d3338::source-0004",
+        "bp-work-459e228ed0af11f20d3d3338::source-0011"
+      ],
+      "review_groups": [
+        "high_risk"
+      ],
+      "economic_counting": "canonical",
+      "aliases_to": [],
+      "usage_restriction": [
+        "尚未源复核。",
+        "保留原文主体、数值或近似限定，不作为确定值使用。"
+      ],
+      "manual_decision_does_not_change_runtime": true,
+      "current_fact_pointer": "workpaper中的当前fact_id；指标位置按current_fact.metrics零基索引，不借隔离原指标。"
+    },
+    {
+      "reading_work_id": "bp-work-459e228ed0af11f20d3d3338",
+      "fact_id": "mc-003",
+      "record_path": "/home/python/Quote/data/QuoteBak/company-profile-6gv-runtime-20261205/output/company_profile_common_core.v1/bp-work-459e228ed0af11f20d3d3338.json",
+      "record_sha256": "d3132faae58f5ed06e28026ee93ed7eaf3b19a54a36f6ac3694561ea53ada9ac",
+      "element": "material_changes",
+      "current_model_state": "limited",
+      "current_review_basis": "not_reviewed",
+      "current_fact": {
+        "fact_id": "mc-003",
+        "text": "报告期内公司完成120亿元存量永续债全面清零，落地经营性物业贷款141亿元；2025年新增公开市场融资179.4亿元，年末综合资金成本2.74%，较年初下降25BP。",
+        "subject_scope": "consolidated_group",
+        "period": "2025年度",
+        "evidence_ids": [
+          "source-0011"
+        ],
+        "metrics": [
+          {
+            "name": "存量永续债清零",
+            "raw_value": "120亿元",
+            "value": null,
+            "unit": "亿元",
+            "source_unit": null,
+            "currency": null,
+            "subject_scope": "consolidated_group",
+            "period": "2025年度",
+            "comparison_basis": null,
+            "qualifier": "exact",
+            "uncertainty_reason": "程序说明：v4单指标格式保真；保留原文和null，不推断数值或符号。"
+          },
+          {
+            "name": "经营性物业贷款",
+            "raw_value": "141亿元",
+            "value": null,
+            "unit": "亿元",
+            "source_unit": null,
+            "currency": null,
+            "subject_scope": "consolidated_group",
+            "period": "2025年度",
+            "comparison_basis": null,
+            "qualifier": "exact",
+            "uncertainty_reason": "程序说明：v4单指标格式保真；保留原文和null，不推断数值或符号。"
+          },
+          {
+            "name": "新增公开市场融资",
+            "raw_value": "179.4亿元",
+            "value": null,
+            "unit": "亿元",
+            "source_unit": null,
+            "currency": null,
+            "subject_scope": "consolidated_group",
+            "period": "2025年度",
+            "comparison_basis": null,
+            "qualifier": "exact",
+            "uncertainty_reason": "程序说明：v4单指标格式保真；保留原文和null，不推断数值或符号。"
+          },
+          {
+            "name": "综合资金成本",
+            "raw_value": "2.74%",
+            "value": null,
+            "unit": "%",
+            "source_unit": null,
+            "currency": null,
+            "subject_scope": "consolidated_group",
+            "period": "2025年末",
+            "comparison_basis": null,
+            "qualifier": "exact",
+            "uncertainty_reason": "程序说明：v4单指标格式保真；保留原文和null，不推断数值或符号。"
+          },
+          {
+            "name": "综合资金成本较年初下降",
+            "raw_value": "25BP",
+            "value": null,
+            "unit": "BP",
+            "source_unit": null,
+            "currency": null,
+            "subject_scope": "consolidated_group",
+            "period": "2025年末",
+            "comparison_basis": null,
+            "qualifier": "exact",
+            "uncertainty_reason": "程序说明：v4单指标格式保真；保留原文和null，不推断数值或符号。"
+          }
+        ],
+        "uncertainty_reason": null
+      },
+      "source_status": "source_supported",
+      "reason": "第7页120亿永续清零、141亿物业贷、179.4亿公开融资、年末2.74%及下降25BP相符；不是新收入。",
+      "evidence_keys": [
+        "bp-work-459e228ed0af11f20d3d3338::source-0011"
+      ],
+      "review_groups": [
+        "high_risk"
+      ],
+      "economic_counting": "canonical",
+      "aliases_to": [],
+      "usage_restriction": [
+        "尚未源复核。",
+        "保留原文主体、数值或近似限定，不作为确定值使用。"
+      ],
+      "manual_decision_does_not_change_runtime": true,
+      "current_fact_pointer": "workpaper中的当前fact_id；指标位置按current_fact.metrics零基索引，不借隔离原指标。"
+    },
+    {
+      "reading_work_id": "bp-work-459e228ed0af11f20d3d3338",
+      "fact_id": "mc-004",
+      "record_path": "/home/python/Quote/data/QuoteBak/company-profile-6gv-runtime-20261205/output/company_profile_common_core.v1/bp-work-459e228ed0af11f20d3d3338.json",
+      "record_sha256": "d3132faae58f5ed06e28026ee93ed7eaf3b19a54a36f6ac3694561ea53ada9ac",
+      "element": "material_changes",
+      "current_model_state": "pending",
+      "current_review_basis": "not_reviewed",
+      "current_fact": {
+        "fact_id": "mc-004",
+        "text": "报告期内公司推进组织变革：总部成立资产管理部，开发业务取消五大区域公司并落实二级管控，非开发业务做精专业公司并推动存量项目划入城市公司，压减管理层级、精简流程。",
+        "subject_scope": "consolidated_group",
+        "period": "2025年度",
+        "evidence_ids": [
+          "source-0018"
+        ],
+        "metrics": [],
+        "uncertainty_reason": null
+      },
+      "source_status": "source_supported",
+      "reason": "第10页组织变革条目相符，保专业公司及划城公司主体关系。",
+      "evidence_keys": [
+        "bp-work-459e228ed0af11f20d3d3338::source-0018"
+      ],
+      "review_groups": [
+        "high_risk"
+      ],
+      "economic_counting": "canonical",
+      "aliases_to": [],
+      "usage_restriction": [
+        "尚未源复核。"
+      ],
+      "manual_decision_does_not_change_runtime": true,
+      "current_fact_pointer": "workpaper中的当前fact_id；指标位置按current_fact.metrics零基索引，不借隔离原指标。"
+    },
+    {
+      "reading_work_id": "bp-work-459e228ed0af11f20d3d3338",
+      "fact_id": "mc-n1",
+      "record_path": "/home/python/Quote/data/QuoteBak/company-profile-6gv-runtime-20261205/output/company_profile_common_core.v1/bp-work-459e228ed0af11f20d3d3338.json",
+      "record_sha256": "d3132faae58f5ed06e28026ee93ed7eaf3b19a54a36f6ac3694561ea53ada9ac",
+      "element": "material_changes",
+      "current_model_state": "pending",
+      "current_review_basis": "not_reviewed",
+      "current_fact": {
+        "fact_id": "mc-n1",
+        "text": "报告期内公司收入与利润下降，同时主动优化债务结构、压降永续债、推进组织变革，并向新发展模式转型。",
+        "subject_scope": "consolidated_group",
+        "period": "2025年度",
+        "evidence_ids": [
+          "source-0004",
+          "source-0011",
+          "source-0018"
+        ],
+        "metrics": [],
+        "uncertainty_reason": null
+      },
+      "source_status": "source_supported",
+      "reason": "相同收入利润、融资组织与转型变化的跨项概述，无新经济断言，显式作aliases。",
+      "evidence_keys": [
+        "bp-work-459e228ed0af11f20d3d3338::source-0004",
+        "bp-work-459e228ed0af11f20d3d3338::source-0011",
+        "bp-work-459e228ed0af11f20d3d3338::source-0018"
+      ],
+      "review_groups": [
+        "supplementary"
+      ],
+      "economic_counting": "alias_only",
+      "aliases_to": [
+        "mc-001",
+        "mc-003",
+        "mc-004",
+        "bs-002"
+      ],
+      "usage_restriction": [
+        "尚未源复核。"
+      ],
+      "manual_decision_does_not_change_runtime": true,
+      "current_fact_pointer": "workpaper中的当前fact_id；指标位置按current_fact.metrics零基索引，不借隔离原指标。"
+    }
+  ],
+  "evidence_binding": [
+    {
+      "reading_work_id": "bp-work-459e228ed0af11f20d3d3338",
+      "evidence_id": "source-0001",
+      "document_version": "1ebfc806faa5b9436bb0eaba6dcffc9d99e0fedc577bbb36c14fc0bcf66a2085",
+      "physical_pages": [
+        2
+      ],
+      "source_refs": [
+        "span-0001"
+      ],
+      "referenced_by": [
+        "bs-001"
+      ]
+    },
+    {
+      "reading_work_id": "bp-work-459e228ed0af11f20d3d3338",
+      "evidence_id": "source-0008",
+      "document_version": "1ebfc806faa5b9436bb0eaba6dcffc9d99e0fedc577bbb36c14fc0bcf66a2085",
+      "physical_pages": [
+        6
+      ],
+      "source_refs": [
+        "span-0002"
+      ],
+      "referenced_by": [
+        "bs-002",
+        "od-001"
+      ]
+    },
+    {
+      "reading_work_id": "bp-work-459e228ed0af11f20d3d3338",
+      "evidence_id": "source-0009",
+      "document_version": "1ebfc806faa5b9436bb0eaba6dcffc9d99e0fedc577bbb36c14fc0bcf66a2085",
+      "physical_pages": [
+        6
+      ],
+      "source_refs": [
+        "span-0003"
+      ],
+      "referenced_by": [
+        "bs-003",
+        "ps-001",
+        "rm-001"
+      ]
+    },
+    {
+      "reading_work_id": "bp-work-459e228ed0af11f20d3d3338",
+      "evidence_id": "source-0011",
+      "document_version": "1ebfc806faa5b9436bb0eaba6dcffc9d99e0fedc577bbb36c14fc0bcf66a2085",
+      "physical_pages": [
+        7
+      ],
+      "source_refs": [
+        "span-0004"
+      ],
+      "referenced_by": [
+        "bs-004",
+        "ps-002",
+        "ps-003",
+        "rm-001",
+        "sm-004",
+        "oi-n1",
+        "ccm-001",
+        "ccm-n1",
+        "od-002",
+        "od-005",
+        "mc-001",
+        "mc-003",
+        "mc-n1"
+      ]
+    },
+    {
+      "reading_work_id": "bp-work-459e228ed0af11f20d3d3338",
+      "evidence_id": "source-0010",
+      "document_version": "1ebfc806faa5b9436bb0eaba6dcffc9d99e0fedc577bbb36c14fc0bcf66a2085",
+      "physical_pages": [
+        7
+      ],
+      "source_refs": [
+        "span-0005"
+      ],
+      "referenced_by": [
+        "ps-001",
+        "rm-002"
+      ]
+    },
+    {
+      "reading_work_id": "bp-work-459e228ed0af11f20d3d3338",
+      "evidence_id": "source-0046",
+      "document_version": "1ebfc806faa5b9436bb0eaba6dcffc9d99e0fedc577bbb36c14fc0bcf66a2085",
+      "physical_pages": [
+        321
+      ],
+      "source_refs": [
+        "span-0006"
+      ],
+      "referenced_by": [
+        "rm-001"
+      ]
+    },
+    {
+      "reading_work_id": "bp-work-459e228ed0af11f20d3d3338",
+      "evidence_id": "source-0012",
+      "document_version": "1ebfc806faa5b9436bb0eaba6dcffc9d99e0fedc577bbb36c14fc0bcf66a2085",
+      "physical_pages": [
+        8
+      ],
+      "source_refs": [
+        "span-0007"
+      ],
+      "referenced_by": [
+        "rm-002",
+        "sm-004",
+        "sm-005",
+        "od-003"
+      ]
+    },
+    {
+      "reading_work_id": "bp-work-459e228ed0af11f20d3d3338",
+      "evidence_id": "source-0014",
+      "document_version": "1ebfc806faa5b9436bb0eaba6dcffc9d99e0fedc577bbb36c14fc0bcf66a2085",
+      "physical_pages": [
+        9
+      ],
+      "source_refs": [
+        "span-0008"
+      ],
+      "referenced_by": [
+        "rm-003",
+        "sm-006",
+        "ccm-004",
+        "ccm-n1"
+      ]
+    },
+    {
+      "reading_work_id": "bp-work-459e228ed0af11f20d3d3338",
+      "evidence_id": "source-0004",
+      "document_version": "1ebfc806faa5b9436bb0eaba6dcffc9d99e0fedc577bbb36c14fc0bcf66a2085",
+      "physical_pages": [
+        4
+      ],
+      "source_refs": [
+        "span-0009"
+      ],
+      "referenced_by": [
+        "sm-001",
+        "mc-001",
+        "mc-n1"
+      ]
+    },
+    {
+      "reading_work_id": "bp-work-459e228ed0af11f20d3d3338",
+      "evidence_id": "source-0025",
+      "document_version": "1ebfc806faa5b9436bb0eaba6dcffc9d99e0fedc577bbb36c14fc0bcf66a2085",
+      "physical_pages": [
+        44
+      ],
+      "source_refs": [
+        "span-0010"
+      ],
+      "referenced_by": [
+        "sm-001"
+      ]
+    },
+    {
+      "reading_work_id": "bp-work-459e228ed0af11f20d3d3338",
+      "evidence_id": "source-0013",
+      "document_version": "1ebfc806faa5b9436bb0eaba6dcffc9d99e0fedc577bbb36c14fc0bcf66a2085",
+      "physical_pages": [
+        9
+      ],
+      "source_refs": [
+        "span-0011"
+      ],
+      "referenced_by": [
+        "sm-004"
+      ]
+    },
+    {
+      "reading_work_id": "bp-work-459e228ed0af11f20d3d3338",
+      "evidence_id": "source-0026",
+      "document_version": "1ebfc806faa5b9436bb0eaba6dcffc9d99e0fedc577bbb36c14fc0bcf66a2085",
+      "physical_pages": [
+        45
+      ],
+      "source_refs": [
+        "span-0012"
+      ],
+      "referenced_by": [
+        "sm-n1"
+      ]
+    },
+    {
+      "reading_work_id": "bp-work-459e228ed0af11f20d3d3338",
+      "evidence_id": "source-0022",
+      "document_version": "1ebfc806faa5b9436bb0eaba6dcffc9d99e0fedc577bbb36c14fc0bcf66a2085",
+      "physical_pages": [
+        43
+      ],
+      "source_refs": [
+        "span-0013"
+      ],
+      "referenced_by": [
+        "oi-n1"
+      ]
+    },
+    {
+      "reading_work_id": "bp-work-459e228ed0af11f20d3d3338",
+      "evidence_id": "source-0028",
+      "document_version": "1ebfc806faa5b9436bb0eaba6dcffc9d99e0fedc577bbb36c14fc0bcf66a2085",
+      "physical_pages": [
+        46
+      ],
+      "source_refs": [
+        "span-0014"
+      ],
+      "referenced_by": [
+        "ccm-n1"
+      ]
+    },
+    {
+      "reading_work_id": "bp-work-459e228ed0af11f20d3d3338",
+      "evidence_id": "source-0023",
+      "document_version": "1ebfc806faa5b9436bb0eaba6dcffc9d99e0fedc577bbb36c14fc0bcf66a2085",
+      "physical_pages": [
+        43
+      ],
+      "source_refs": [
+        "span-0015"
+      ],
+      "referenced_by": [
+        "od-002"
+      ]
+    },
+    {
+      "reading_work_id": "bp-work-459e228ed0af11f20d3d3338",
+      "evidence_id": "source-0015",
+      "document_version": "1ebfc806faa5b9436bb0eaba6dcffc9d99e0fedc577bbb36c14fc0bcf66a2085",
+      "physical_pages": [
+        9
+      ],
+      "source_refs": [
+        "span-0016"
+      ],
+      "referenced_by": [
+        "od-004"
+      ]
+    },
+    {
+      "reading_work_id": "bp-work-459e228ed0af11f20d3d3338",
+      "evidence_id": "source-0018",
+      "document_version": "1ebfc806faa5b9436bb0eaba6dcffc9d99e0fedc577bbb36c14fc0bcf66a2085",
+      "physical_pages": [
+        10
+      ],
+      "source_refs": [
+        "span-0017"
+      ],
+      "referenced_by": [
+        "mc-004",
+        "mc-n1"
+      ]
+    }
+  ],
+  "source_excerpts": {
+    "span-0001": {
+      "document_version": "1ebfc806faa5b9436bb0eaba6dcffc9d99e0fedc577bbb36c14fc0bcf66a2085",
+      "physical_pdf_page": 2,
+      "original_span_start": 168,
+      "original_span_end": 768,
+      "excerpts": [
+        {
+          "quote_start": 0,
+          "quote_end": 600,
+          "quote": "释义\n\n                 释义项                        指                                   释义内容\n  中国证监会                                     指      中国证券监督管理委员会\n  招商局集团                                     指      招商局集团有限公司\n  公司、招商蛇口                                   指      招商局蛇口工业区控股股份有限公司，即本公司\n  招商地产                                      指      招商局地产控股股份有限公司\n  招商局置地                                     指      招商局置地有限公司\n  招商积余                                      指      招商局积余产业运营服务股份有限公司\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n                                                          2"
+        }
+      ]
+    },
+    "span-0002": {
+      "document_version": "1ebfc806faa5b9436bb0eaba6dcffc9d99e0fedc577bbb36c14fc0bcf66a2085",
+      "physical_pdf_page": 6,
+      "original_span_start": 1400,
+      "original_span_end": 2036,
+      "excerpts": [
+        {
+          "quote_start": 0,
+          "quote_end": 123,
+          "quote": "（一）公司战略介绍\n\n    公司持续贯彻并优化“133341”战略体系，以“稳固行业五强，成为中国领先的地产园区综合开发运营服务商”为目\n标，围绕“开发业务、资产运营、物业服务”三类业务，通过“全面聚焦、质效并驱、轻重共赢”三大策略和“精准投资"
+        },
+        {
+          "quote_start": 24,
+          "quote_end": 171,
+          "quote": "“133341”战略体系，以“稳固行业五强，成为中国领先的地产园区综合开发运营服务商”为目\n标，围绕“开发业务、资产运营、物业服务”三类业务，通过“全面聚焦、质效并驱、轻重共赢”三大策略和“精准投资、\n产品升级、运营增值、资产盘活”四个抓手，打造“产品迭代力、内容运营力、服务增值力”三项核心能"
+        },
+        {
+          "quote_start": 139,
+          "quote_end": 292,
+          "quote": "”四个抓手，打造“产品迭代力、内容运营力、服务增值力”三项核心能力，以创新驱动\n为根本动力，着力推进“三个转变”，即由开发为主向开发与经营并重转变，由重资产为主向轻重资产结合转变，由同质\n化竞争向差异化发展转变，踔厉奋进推动高质量发展。\n\n    做优开发业务。聚焦核心城市，坚持以销定投、精挑细选、优中选"
+        }
+      ]
+    },
+    "span-0003": {
+      "document_version": "1ebfc806faa5b9436bb0eaba6dcffc9d99e0fedc577bbb36c14fc0bcf66a2085",
+      "physical_pdf_page": 6,
+      "original_span_start": 2036,
+      "original_span_end": 2343,
+      "excerpts": [
+        {
+          "quote_start": 0,
+          "quote_end": 113,
+          "quote": "（二）主营业务介绍\n\n    开发业务主营以住宅为主的可售型商品房的开发与销售，此外还包括代建业务；资产运营业务包括集中商业、产业办\n公、公寓酒店等持有物业运营与资产管理以及会展和邮轮业务；物业服务业务包括基础物业管理、平台增"
+        },
+        {
+          "quote_start": 0,
+          "quote_end": 163,
+          "quote": "（二）主营业务介绍\n\n    开发业务主营以住宅为主的可售型商品房的开发与销售，此外还包括代建业务；资产运营业务包括集中商业、产业办\n公、公寓酒店等持有物业运营与资产管理以及会展和邮轮业务；物业服务业务包括基础物业管理、平台增值服务及专业增\n值服务等。\n\n    1.开发业务\n\n    作为绿色人居的探路者、实践者和领跑者，"
+        },
+        {
+          "quote_start": 44,
+          "quote_end": 208,
+          "quote": "括代建业务；资产运营业务包括集中商业、产业办\n公、公寓酒店等持有物业运营与资产管理以及会展和邮轮业务；物业服务业务包括基础物业管理、平台增值服务及专业增\n值服务等。\n\n    1.开发业务\n\n    作为绿色人居的探路者、实践者和领跑者，公司坚持区域聚焦、城市深耕。深入贯彻“安全、舒适、绿色、智慧”的\n好房子国家标准，研发并落"
+        }
+      ]
+    },
+    "span-0004": {
+      "document_version": "1ebfc806faa5b9436bb0eaba6dcffc9d99e0fedc577bbb36c14fc0bcf66a2085",
+      "physical_pdf_page": 7,
+      "original_span_start": 140,
+      "original_span_end": 2346,
+      "excerpts": [
+        {
+          "quote_start": 0,
+          "quote_end": 148,
+          "quote": "2.资产运营\r\n资产运营涵盖集中商业、公寓、产业园、写字楼、酒店、会展及邮轮等多元业务。公司成立资产管理部，强化资产统\r\n筹管理能力，通过招商商管、招商产园、招商伊敦、招商邮轮等专业公司进行全生命周期的精细化运营管理。公司致力于\r\n在物业生命周期的每个阶段做到行业标杆水平，帮助客户与项目一同成长"
+        },
+        {
+          "quote_start": 194,
+          "quote_end": 347,
+          "quote": "经营业态的资本市场退出通道，构建了资产运营“投、融、建、管、\r\n退”全生命周期发展模式与投融资机制。\r\n3.物业服务\r\n公司持续挖掘开发业务和资产运营业务客户资源优势，构建物业管理与服务生态圈，不断巩固差异化竞争力。物业服\r\n务业态多元，覆盖住宅、非住宅和城市空间服务，内容涵盖基础物业管理、平台增值服务及"
+        },
+        {
+          "quote_start": 414,
+          "quote_end": 579,
+          "quote": "公司经营情况概述\r\n2025 年，公司开发业务项目结转规模同比下降，投资收益同比减少，公司全年实现营业收入 1,547.28 亿元，同比下降\r\n13.53%；实现归属于上市公司股东的净利润 10.24 亿元，同比下降 74.65%；加权平均净资产收益率 0.73%，同比下降 2.63\r\n个百分点。\r\n报告期内，公司通过改革提升管"
+        },
+        {
+          "quote_start": 1042,
+          "quote_end": 1211,
+          "quote": "业领先水平。\r\n1.开发业务\r\n2025 年公司累计实现签约销售面积 716.12 万平方米，累计实现签约销售金额 1,960.09 亿元，行业整体排名提升一位\r\n至第四位。公司在上海、深圳、成都、西安、长沙、南京、郑州、苏州、佛山、南通 10 个城市实现全口径销售金额排名\r\n前三，全国重点 30 城中进入当地 TOP5 的城市共计 1"
+        },
+        {
+          "quote_start": 844,
+          "quote_end": 1003,
+          "quote": "持\r\n绿档，债务结构稳健合理。公司积极落实房地产融资新模式要求，坚持简单、高效、安全的融资原则，年内完成 120 亿元\r\n存量永续债全面清零，落地经营性物业贷款 141 亿元，债务结构实现显著优化。同时，公司依托优质资信优势，持续优化\r\n融资成本，2025 年新增公开市场融资 179.4 亿元，票面利率均处于同期行业"
+        },
+        {
+          "quote_start": 929,
+          "quote_end": 1091,
+          "quote": "亿元，债务结构实现显著优化。同时，公司依托优质资信优势，持续优化\r\n融资成本，2025 年新增公开市场融资 179.4 亿元，票面利率均处于同期行业内最低区间；年末综合资金成本 2.74%，较年\r\n初下降 25BP，继续保持行业领先水平。\r\n1.开发业务\r\n2025 年公司累计实现签约销售面积 716.12 万平方米，累计"
+        },
+        {
+          "quote_start": 1513,
+          "quote_end": 1670,
+          "quote": "商蛇口好房子品质标准》，涵盖“安居无忧、舒适健\r\n康、绿色低碳、智能便捷、精工匠心、美学焕新、贴心服务”7 大维度，28 个场景模块，汇集 485 项技术细节，并在全国\r\n20 余个标杆项目中实现规模化落地，获得市场广泛认可。\r\n报告期内，公司标杆项目亮点纷呈，20 余个全国新作首开去化率超过可研预期。上海康定壹"
+        },
+        {
+          "quote_start": 1986,
+          "quote_end": 2152,
+          "quote": "约规模、综\r\n合能力及产品力均稳居行业 TOP10。\r\n2.资产运营\r\n报告期内，公司管理范围内持有物业全口径收入 76.3 亿元，同比上涨 2.2%。报告期内新入市 29 个项目，总建面 177\r\n万平方米，聚焦核心城市核心业态，其中包含 12 个公寓、8 个商业、3 个产业园。公司发挥多元业态协同优势，全年新增\r\n轻资产管理面"
+        }
+      ]
+    },
+    "span-0005": {
+      "document_version": "1ebfc806faa5b9436bb0eaba6dcffc9d99e0fedc577bbb36c14fc0bcf66a2085",
+      "physical_pdf_page": 7,
+      "original_span_start": 0,
+      "original_span_end": 548,
+      "excerpts": [
+        {
+          "quote_start": 0,
+          "quote_end": 131,
+          "quote": "招商局蛇口工业区控股股份有限公司 2025 年年度报告全文\r\n7\r\n“启序系”“天青系”等住宅产品，以持续迭代的品质升级居住体验。代建业务积极发挥核心开发能力优势，推动政府代\r\n建、商业代建等轻资产业务，业态涵盖住宅公寓、产业商办、文体艺术等九大领域，赋能公司多"
+        },
+        {
+          "quote_start": 9,
+          "quote_end": 166,
+          "quote": "股股份有限公司 2025 年年度报告全文\r\n7\r\n“启序系”“天青系”等住宅产品，以持续迭代的品质升级居住体验。代建业务积极发挥核心开发能力优势，推动政府代\r\n建、商业代建等轻资产业务，业态涵盖住宅公寓、产业商办、文体艺术等九大领域，赋能公司多业务协同发展。\r\n2.资产运营\r\n资产运营涵盖集中商业、公寓、产业园、"
+        }
+      ]
+    },
+    "span-0006": {
+      "document_version": "1ebfc806faa5b9436bb0eaba6dcffc9d99e0fedc577bbb36c14fc0bcf66a2085",
+      "physical_pdf_page": 321,
+      "original_span_start": 83,
+      "original_span_end": 656,
+      "excerpts": [
+        {
+          "quote_start": 107,
+          "quote_end": 284,
+          "quote": "这些分部的经营成果，以决定向其分配资源及评价业绩。在\n      经营分部的基础上，本集团确定了如下三个报告分部：\n\n      开发业务主营以住宅为主的可售型产品的开发与销售、代建等业务，现有公司主要包括深圳\n      招商房地产有限公司等从事住宅房地产开发建设、房地产投资的公司。\n\n      资产运营业务主营包括商业办公、公寓酒店、产业园区等持"
+        },
+        {
+          "quote_start": 193,
+          "quote_end": 379,
+          "quote": "销售、代建等业务，现有公司主要包括深圳\n      招商房地产有限公司等从事住宅房地产开发建设、房地产投资的公司。\n\n      资产运营业务主营包括商业办公、公寓酒店、产业园区等持有物业运营与资产管理，以及会\n      展、邮轮运营等业务，现有公司主要包括深圳市招商公寓发展有限公司、深圳招商商置投资\n      有限公司等。\n\n      物业服务业务主营包括物业管"
+        },
+        {
+          "quote_start": 294,
+          "quote_end": 487,
+          "quote": "，以及会\n      展、邮轮运营等业务，现有公司主要包括深圳市招商公寓发展有限公司、深圳招商商置投资\n      有限公司等。\n\n      物业服务业务主营包括物业管理与服务、康养等业务，现有公司主要包括招商局积余产业运\n      营服务股份有限公司等。\n\n      分部报告信息根据各分部向管理层报告时采用的会计政策及计量标准披露，这些计量基础与\n      编制财务报表时的"
+        }
+      ]
+    },
+    "span-0007": {
+      "document_version": "1ebfc806faa5b9436bb0eaba6dcffc9d99e0fedc577bbb36c14fc0bcf66a2085",
+      "physical_pdf_page": 8,
+      "original_span_start": 0,
+      "original_span_end": 3395,
+      "excerpts": [
+        {
+          "quote_start": 176,
+          "quote_end": 411,
+          "quote": "要名片”，探索片区融合的资产运营新模式，实现蛇口品牌价值和商业价值最大化为核心\n目标。\n\n    公司持续通过公募          REITs 推动存量资产价值释放。2025             年启动博时蛇口产园          REIT 第二次新购入基础设施项目，筹划\n以深圳市光明区招商局光明科技园                 B 地块及南山区前海易保园区              W6、W7    仓库及辅助楼推进          REITs 扩"
+        },
+        {
+          "quote_start": 502,
+          "quote_end": 739,
+          "quote": "中商业在营项目                        54 个，在营面积约         340 万平方米，在建项目面积约              185万平方米。\n全年集中商业运营收入为             19.6亿元，开业三年以上项目报告期末出租率                    93%。\n\n    公司全力推进“X+商业”核心战略，重资产与轻资产“双轮驱动”，在区域深耕、客群洞察、品牌联动、生态合作\n等维度持续破局和进阶。公司年内荣获中指院"
+        },
+        {
+          "quote_start": 1214,
+          "quote_end": 1409,
+          "quote": "2 万平方米，在建面积           61 万平方米，开业三年以上项目报告期末出租率                       88%。报告期内，产业园业务\n运营收入     13 亿元。\n\n    公司持续以新质生产力引领发展，聚焦数智科技、绿色科技、生命科技三大新兴产业方向，做实产业服务和完善产业\n生态，以空间运营向产业运营转型。凭借专业运营与产业生态构建，目前公司管理的园区"
+        },
+        {
+          "quote_start": 2208,
+          "quote_end": 2494,
+          "quote": "企业    TOP20”第一名，持续巩固行业领先优势。\n\n    3）公寓\n\n    公司管理范围内的公寓布局              21 个城市，已开业面积          175 万平方米，已开业房源            4.2万间；建设期项目规划面积              63 万\n平方米，规划房源1.4         万间。报告期内，公司公寓业务运营收入为                      14 亿元，开业      1年以上精品公寓报告期末出租率达                 93%。\n\n    全年新入市      12 个项目"
+        },
+        {
+          "quote_start": 3133,
+          "quote_end": 3395,
+          "quote": "业”、亿翰“2025\n中国租赁住房资管实力            TOP10”位居榜首。\n\n    4）写字楼\n\n    报告期末，写字楼业务运营收入12.2                亿元。公司积极整合内外部资源，从政策、产业和渠道资源多方入手，发力产业\n载体集聚打造。全年租赁成交面积超                  33 万平方米，净吸纳超          8 万平方米。\n\n    5）酒店\n\n                                                       8"
+        }
+      ]
+    },
+    "span-0008": {
+      "document_version": "1ebfc806faa5b9436bb0eaba6dcffc9d99e0fedc577bbb36c14fc0bcf66a2085",
+      "physical_pdf_page": 9,
+      "original_span_start": 1122,
+      "original_span_end": 2288,
+      "excerpts": [
+        {
+          "quote_start": 147,
+          "quote_end": 391,
+          "quote": "招商积余深化变革、严控现金流、提效提质，实现规模、质量与效益均衡增长。\n报告期内，招商积余实现营业收入                 192.73 亿元，同比增长        12.23%；归母净利润        6.55亿元，同比下降         22.12%，主要系招商\n积余处置所属衡阳中航项目一次性减少归母净利润                          2.56 亿元，剔除此影响因素后，归母净利润同比增长                         8."
+        },
+        {
+          "quote_start": 467,
+          "quote_end": 726,
+          "quote": "稳基固本、创新突破”深化市场拓展，聚焦核心区域与优质项目。招商积余                                                  2025 年实现第三\n方新签年度合同额          41.69亿元，同比增长         13%。精耕非住宅业态细分赛道，打造差异化市场竞争能力，其中航空业态新签\n年度合同额       1.91亿元，同比增长         85%，高校业态新签年度合同额                2.32亿元，同比增长         25%，IF"
+        },
+        {
+          "quote_start": 582,
+          "quote_end": 820,
+          "quote": "69亿元，同比增长         13%。精耕非住宅业态细分赛道，打造差异化市场竞争能力，其中航空业态新签\n年度合同额       1.91亿元，同比增长         85%，高校业态新签年度合同额                2.32亿元，同比增长         25%，IFM    业态新签年度合同额\n3.69亿元，同比增长         15%。市场化住宅业绩实现跨越增长，实现新签年度合同额                            4.74"
+        },
+        {
+          "quote_start": 617,
+          "quote_end": 861,
+          "quote": "造差异化市场竞争能力，其中航空业态新签\n年度合同额       1.91亿元，同比增长         85%，高校业态新签年度合同额                2.32亿元，同比增长         25%，IFM    业态新签年度合同额\n3.69亿元，同比增长         15%。市场化住宅业绩实现跨越增长，实现新签年度合同额                            4.74亿元，同比增长         60%。\n\n    招商积余以“服务延伸+场景创新"
+        },
+        {
+          "quote_start": 652,
+          "quote_end": 888,
+          "quote": "1亿元，同比增长         85%，高校业态新签年度合同额                2.32亿元，同比增长         25%，IFM    业态新签年度合同额\n3.69亿元，同比增长         15%。市场化住宅业绩实现跨越增长，实现新签年度合同额                            4.74亿元，同比增长         60%。\n\n    招商积余以“服务延伸+场景创新”为战略引领，持续深化增值业务战略布局，推动规模扩张与"
+        },
+        {
+          "quote_start": 724,
+          "quote_end": 927,
+          "quote": "IFM    业态新签年度合同额\n3.69亿元，同比增长         15%。市场化住宅业绩实现跨越增长，实现新签年度合同额                            4.74亿元，同比增长         60%。\n\n    招商积余以“服务延伸+场景创新”为战略引领，持续深化增值业务战略布局，推动规模扩张与业务创新协同发展，\n全面提升服务力。紧密围绕业主生活与资产运营核心需求，聚焦到"
+        }
+      ]
+    },
+    "span-0009": {
+      "document_version": "1ebfc806faa5b9436bb0eaba6dcffc9d99e0fedc577bbb36c14fc0bcf66a2085",
+      "physical_pdf_page": 4,
+      "original_span_start": 0,
+      "original_span_end": 3490,
+      "excerpts": [
+        {
+          "quote_start": 839,
+          "quote_end": 1307,
+          "quote": "大厦                                                                     12 月   31 日\n\n六、主要会计数据和财务指标\n\n                                        2025   年                      2024   年                 本年比上年增减                             2023  年\n 营业收入（元）                            154,727,977,005.92            178,947,546,568.86                         -13.53%          175,007,558,097.22\n 归属于上市公司股东                            1,023,784,320.62               4,038,571,564.37"
+        },
+        {
+          "quote_start": 1145,
+          "quote_end": 1463,
+          "quote": "8,947,546,568.86                         -13.53%          175,007,558,097.22\n 归属于上市公司股东                            1,023,784,320.62               4,038,571,564.37                        -74.65%             6,319,420,453.25\n 的净利润（元）\n 归属于上市公司股东\n 的扣除非经常性损益                               169,077,786.35              2,449,"
+        }
+      ]
+    },
+    "span-0010": {
+      "document_version": "1ebfc806faa5b9436bb0eaba6dcffc9d99e0fedc577bbb36c14fc0bcf66a2085",
+      "physical_pdf_page": 44,
+      "original_span_start": 1402,
+      "original_span_end": 1622,
+      "excerpts": [
+        {
+          "quote_start": 0,
+          "quote_end": 220,
+          "quote": "四、主营业务分析\n\n1、概述\n\n\n   2025年，公司实现营业收入          1,547.28亿元，同比下降     13.53%，实现归属于上市公司股东的净利润              10.24亿元，同比下\n降 74.65%，基本每股收益      0.08元/股，同比下降      78.38%。\n\n\n\n\n\n\n\n\n\n\n                                                 44"
+        }
+      ]
+    },
+    "span-0011": {
+      "document_version": "1ebfc806faa5b9436bb0eaba6dcffc9d99e0fedc577bbb36c14fc0bcf66a2085",
+      "physical_pdf_page": 9,
+      "original_span_start": 0,
+      "original_span_end": 1122,
+      "excerpts": [
+        {
+          "quote_start": 59,
+          "quote_end": 256,
+          "quote": "招商局蛇口工业区控股股份有限公司                   2025 年年度报告全文\n\n\n    报告期内，公司酒店业务实现运营收入为11.1                     亿元。新开业的深圳南山伊敦酒店，前身是承载改革开放历史的地标性\n建筑，历经      3 年改造、功能调整及空间扩容后蜕变为伊敦酒店品牌的旗舰之作，升级成集酒店、会议、服务公寓于一体的\n综合性国际化高"
+        }
+      ]
+    },
+    "span-0012": {
+      "document_version": "1ebfc806faa5b9436bb0eaba6dcffc9d99e0fedc577bbb36c14fc0bcf66a2085",
+      "physical_pdf_page": 45,
+      "original_span_start": 0,
+      "original_span_end": 4270,
+      "excerpts": [
+        {
+          "quote_start": 87,
+          "quote_end": 809,
+          "quote": "招商局蛇口工业区控股股份有限公司                                   2025   年年度报告全文\n\n\n2、收入与成本\n\n（1） 营业收入构成\n\n\n                                                                                                                                                 单位：万元\n                                                  2025   年                                                2024   年                                 同比增减\n                                      金额                  占营业收入比重                             金额                  占营业收入比重\n 营业收入合计                            15,472,797.70                          100%             17,894,754.66                          100%                    -13.53%\n 分行业\n 开发业务                              13,08"
+        },
+        {
+          "quote_start": 166,
+          "quote_end": 977,
+          "quote": "） 营业收入构成\n\n\n                                                                                                                                                 单位：万元\n                                                  2025   年                                                2024   年                                 同比增减\n                                      金额                  占营业收入比重                             金额                  占营业收入比重\n 营业收入合计                            15,472,797.70                          100%             17,894,754.66                          100%                    -13.53%\n 分行业\n 开发业务                              13,082,934.50                        84.55%             15,636,122.56                        87.38%                    -16.33%\n 资产运营                                  717,281"
+        },
+        {
+          "quote_start": 607,
+          "quote_end": 1170,
+          "quote": "合计                            15,472,797.70                          100%             17,894,754.66                          100%                    -13.53%\n 分行业\n 开发业务                              13,082,934.50                        84.55%             15,636,122.56                        87.38%                    -16.33%\n 资产运营                                  717,281.93                        4.64%                 714,963.12                        3.99%                       0.32%\n 物业服务                                1,672,581.27                       10.8"
+        },
+        {
+          "quote_start": 773,
+          "quote_end": 1337,
+          "quote": "务                              13,082,934.50                        84.55%             15,636,122.56                        87.38%                    -16.33%\n 资产运营                                  717,281.93                        4.64%                 714,963.12                        3.99%                       0.32%\n 物业服务                                1,672,581.27                       10.81%               1,543,668.98                        8.63%                       8.35%\n 分地区\n 北部地区                                1,656,888.03                       10."
+        },
+        {
+          "quote_start": 923,
+          "quote_end": 1473,
+          "quote": "-16.33%\n 资产运营                                  717,281.93                        4.64%                 714,963.12                        3.99%                       0.32%\n 物业服务                                1,672,581.27                       10.81%               1,543,668.98                        8.63%                       8.35%\n 分地区\n 北部地区                                1,656,888.03                       10.71%               1,500,318.60                        8.38%                      10.44%\n 东部地区                                6,463,110.5"
+        }
+      ]
+    },
+    "span-0013": {
+      "document_version": "1ebfc806faa5b9436bb0eaba6dcffc9d99e0fedc577bbb36c14fc0bcf66a2085",
+      "physical_pdf_page": 43,
+      "original_span_start": 0,
+      "original_span_end": 1400,
+      "excerpts": [
+        {
+          "quote_start": 107,
+          "quote_end": 785,
+          "quote": "资途径\n   融资途径          期末融资余额          融资成本区间/                                   期限结构\n                   （亿元）          平均融资成本            1 年之内             1-2年           2-3 年          3 年以上\n\n 银行贷款                    1,552     1.45%-7.05%             260             422             421             449\n 票据                          0               /               0               0               0               0\n 债券                        616     1.70%-3.80%             180             163             229              44\n 非银行类贷款                      0               /               0               0               0               0\n 信托融资                      124     2.85%-4.3"
+        },
+        {
+          "quote_start": 262,
+          "quote_end": 1041,
+          "quote": "2年           2-3 年          3 年以上\n\n 银行贷款                    1,552     1.45%-7.05%             260             422             421             449\n 票据                          0               /               0               0               0               0\n 债券                        616     1.70%-3.80%             180             163             229              44\n 非银行类贷款                      0               /               0               0               0               0\n 信托融资                      124     2.85%-4.30%              63              38               0              23\n 基金融资                        0               /               0               0               0               0\n 其他                        132     2.75%-4.65%              57               4"
+        },
+        {
+          "quote_start": 776,
+          "quote_end": 1255,
+          "quote": "2.85%-4.30%              63              38               0              23\n 基金融资                        0               /               0               0               0               0\n 其他                        132     2.75%-4.65%              57               4               0              71\n     合计                  2,424     1.45%-7.05%             560             627             650             587\n\n向商品房承购人因银行抵押贷款提供担保\n\n    本公司按行业惯例为购房客户的按揭贷款提供担保，主要为阶段性担保，担保期限自保证合同生效之日"
+        }
+      ]
+    },
+    "span-0014": {
+      "document_version": "1ebfc806faa5b9436bb0eaba6dcffc9d99e0fedc577bbb36c14fc0bcf66a2085",
+      "physical_pdf_page": 46,
+      "original_span_start": 1524,
+      "original_span_end": 3077,
+      "excerpts": [
+        {
+          "quote_start": 5,
+          "quote_end": 930,
+          "quote": "售客户情况\n\n 前五名客户合计销售金额（万元）                                                                                                                            230,293.59\n 前五名客户合计销售金额占年度销售总额比例                                                                                                                             1.48%\n 前五名客户销售额中关联方销售额占年度销售总额比例                                                                                                                             无\n\n公司前      5 大客户资料\n\n                序号                                   客户名称                                销售额（万元）                              占年度销售总额比例\n                   1                     客户一                                                              66,972.48                                  0.43%\n                   2                     客户二                                                              62,540.29                                  0.40"
+        }
+      ]
+    },
+    "span-0015": {
+      "document_version": "1ebfc806faa5b9436bb0eaba6dcffc9d99e0fedc577bbb36c14fc0bcf66a2085",
+      "physical_pdf_page": 43,
+      "original_span_start": 1400,
+      "original_span_end": 2430,
+      "excerpts": [
+        {
+          "quote_start": 305,
+          "quote_end": 518,
+          "quote": "响应国家政策导向，构建了业内首个完整契合“安全、舒适、绿色、智慧”政策要求的好房子\n技术体系，形成涵盖            7 大维度、28      个模块、485       项技术细节的完整架构。该体系已在上海、北京、成都、西安\n等  20 余个标杆项目规模化落地，多个项目入选行业“好房子”TOP20                                    榜单。凭借“招商好房子”的落地执行\n及良好口"
+        },
+        {
+          "quote_start": 316,
+          "quote_end": 528,
+          "quote": "了业内首个完整契合“安全、舒适、绿色、智慧”政策要求的好房子\n技术体系，形成涵盖            7 大维度、28      个模块、485       项技术细节的完整架构。该体系已在上海、北京、成都、西安\n等  20 余个标杆项目规模化落地，多个项目入选行业“好房子”TOP20                                    榜单。凭借“招商好房子”的落地执行\n及良好口碑，公司完成了住宅产"
+        }
+      ]
+    },
+    "span-0016": {
+      "document_version": "1ebfc806faa5b9436bb0eaba6dcffc9d99e0fedc577bbb36c14fc0bcf66a2085",
+      "physical_pdf_page": 9,
+      "original_span_start": 2288,
+      "original_span_end": 2668,
+      "excerpts": [
+        {
+          "quote_start": 81,
+          "quote_end": 342,
+          "quote": "全员创新氛围营造。公司将                                   AI 植入客户的居家、物业、生活三大服务场景，实\n现  AI 物业工单助手一线录单提效              90%，企微智能客服实现            7×24  小时服务不间断；视频智能巡检实现覆盖                     5大类特种车\n辆识别和自动稽核，识别准确率达到                   97%，有效降低        31%的停车场人工稽核工作量。公司积极推动智能工牌赋能营销案"
+        },
+        {
+          "quote_start": 191,
+          "quote_end": 374,
+          "quote": "智能客服实现            7×24  小时服务不间断；视频智能巡检实现覆盖                     5大类特种车\n辆识别和自动稽核，识别准确率达到                   97%，有效降低        31%的停车场人工稽核工作量。公司积极推动智能工牌赋能营销案\n场，实现盘客效率、客户信息完整度大幅提升，构建案场管理新范式。"
+        }
+      ]
+    },
+    "span-0017": {
+      "document_version": "1ebfc806faa5b9436bb0eaba6dcffc9d99e0fedc577bbb36c14fc0bcf66a2085",
+      "physical_pdf_page": 10,
+      "original_span_start": 415,
+      "original_span_end": 876,
+      "excerpts": [
+        {
+          "quote_start": 15,
+          "quote_end": 163,
+          "quote": "应行业深度调整趋势，围绕“优化管控模式、减少管理层级、强化非开发业务管理”深入推进组织变革。总部\n成立资产管理部强化非开发业务统筹管理；开发业务取消五大区域公司，落实二级管控，对重点城市及大盘项目提级管理；\n非开发业务做精专业公司、推动存量项目划入城市公司，深化开发与物管协同，推进持有业务划转与"
+        },
+        {
+          "quote_start": 36,
+          "quote_end": 188,
+          "quote": "少管理层级、强化非开发业务管理”深入推进组织变革。总部\n成立资产管理部强化非开发业务统筹管理；开发业务取消五大区域公司，落实二级管控，对重点城市及大盘项目提级管理；\n非开发业务做精专业公司、推动存量项目划入城市公司，深化开发与物管协同，推进持有业务划转与整合，压减管理层级、\n精简流程，提升经营效能。公司"
+        }
+      ]
+    }
+  },
+  "existing_information_gaps": [
+    {
+      "reading_work_id": "bp-work-459e228ed0af11f20d3d3338",
+      "element": "business_structure",
+      "status": "observed",
+      "reasons": [
+        "未选读完整组织架构图、全部子公司及参股公司明细；业务结构以报告披露的三类业务和主要专业公司为限。"
+      ],
+      "supplemental_reading_work_ids": [],
+      "follow_up_state": "no_supplement_yet"
+    },
+    {
+      "reading_work_id": "bp-work-459e228ed0af11f20d3d3338",
+      "element": "products_services",
+      "status": "observed",
+      "reasons": [
+        "未选读分产品收入、详细项目清单和全部持有物业项目明细；产品与服务描述以报告主营业务介绍为限。"
+      ],
+      "supplemental_reading_work_ids": [],
+      "follow_up_state": "no_supplement_yet"
+    },
+    {
+      "reading_work_id": "bp-work-459e228ed0af11f20d3d3338",
+      "element": "revenue_model",
+      "status": "observed",
+      "reasons": [
+        "未选读收入确认政策、合同履约义务及分产品定价明细；收入机制以主营业务介绍和分部说明为限。"
+      ],
+      "supplemental_reading_work_ids": [],
+      "follow_up_state": "no_supplement_yet"
+    },
+    {
+      "reading_work_id": "bp-work-459e228ed0af11f20d3d3338",
+      "element": "scale_and_mix",
+      "status": "observed",
+      "reasons": [
+        "未选读分产品收入、分地区毛利率、全部持有物业项目清单及详细出租率明细；规模与结构以主要收入构成和主要持有业态运营数据为限。",
+        "事实sm-001.metrics.0：程序说明：v4单指标格式保真；保留原文和null，不推断数值或符号。",
+        "事实sm-002.metrics.0：程序说明：v4单指标格式保真；保留原文和null，不推断数值或符号。",
+        "事实sm-002.metrics.1：程序说明：v4单指标格式保真；保留原文和null，不推断数值或符号。",
+        "事实sm-002.metrics.2：程序说明：v4单指标格式保真；保留原文和null，不推断数值或符号。",
+        "事实sm-003.metrics.0：程序说明：v4单指标格式保真；保留原文和null，不推断数值或符号。",
+        "事实sm-003.metrics.1：程序说明：v4单指标格式保真；保留原文和null，不推断数值或符号。",
+        "事实sm-003.metrics.2：程序说明：v4单指标格式保真；保留原文和null，不推断数值或符号。",
+        "事实sm-003.metrics.3：程序说明：v4单指标格式保真；保留原文和null，不推断数值或符号。",
+        "事实sm-004.metrics.0：程序说明：v4单指标格式保真；保留原文和null，不推断数值或符号。",
+        "事实sm-004.metrics.1：程序说明：v4单指标格式保真；保留原文和null，不推断数值或符号。",
+        "事实sm-004.metrics.2：程序说明：v4单指标格式保真；保留原文和null，不推断数值或符号。",
+        "事实sm-004.metrics.3：程序说明：v4单指标格式保真；保留原文和null，不推断数值或符号。",
+        "事实sm-004.metrics.4：程序说明：v4单指标格式保真；保留原文和null，不推断数值或符号。",
+        "事实sm-004.metrics.5：程序说明：v4单指标格式保真；保留原文和null，不推断数值或符号。",
+        "事实sm-005.metrics.0：程序说明：v4单指标格式保真；保留原文和null，不推断数值或符号。",
+        "事实sm-005.metrics.1：程序说明：v4单指标格式保真；保留原文和null，不推断数值或符号。",
+        "事实sm-005.metrics.2：程序说明：v4单指标格式保真；保留原文和null，不推断数值或符号。",
+        "事实sm-005.metrics.3：程序说明：v4单指标格式保真；保留原文和null，不推断数值或符号。",
+        "事实sm-005.metrics.4：程序说明：v4单指标格式保真；保留原文和null，不推断数值或符号。",
+        "事实sm-006.metrics.0：程序说明：v4单指标格式保真；保留原文和null，不推断数值或符号。",
+        "事实sm-006.metrics.1：程序说明：v4单指标格式保真；保留原文和null，不推断数值或符号。",
+        "事实sm-006.metrics.2：程序说明：v4单指标格式保真；保留原文和null，不推断数值或符号。",
+        "事实sm-006.metrics.3：程序说明：v4单指标格式保真；保留原文和null，不推断数值或符号。",
+        "事实sm-002已隔离，未作为结论采用：uncertain metric original wording is absent from cited source: 开发业务营业收入",
+        "事实sm-003已隔离，未作为结论采用：uncertain metric original wording is absent from cited source: 北部地区营业收入"
+      ],
+      "supplemental_reading_work_ids": [],
+      "follow_up_state": "no_supplement_yet"
+    },
+    {
+      "reading_work_id": "bp-work-459e228ed0af11f20d3d3338",
+      "element": "operations_and_inputs",
+      "status": "observed",
+      "reasons": [
+        "未选读土地一级开发项目明细、存货及投资性房地产抵押明细、全部借款期限结构和主要供应商名单；运营投入以土地获取、成本构成和供应商集中度为限。",
+        "事实oi-001.metrics.0：程序说明：v4单指标格式保真；保留原文和null，不推断数值或符号。",
+        "事实oi-001.metrics.1：程序说明：v4单指标格式保真；保留原文和null，不推断数值或符号。",
+        "事实oi-001.metrics.2：程序说明：v4单指标格式保真；保留原文和null，不推断数值或符号。",
+        "事实oi-001.metrics.3：程序说明：v4单指标格式保真；保留原文和null，不推断数值或符号。",
+        "事实oi-001.metrics.5：程序说明：v4单指标格式保真；保留原文和null，不推断数值或符号。",
+        "事实oi-002.metrics.0：程序说明：v4单指标格式保真；保留原文和null，不推断数值或符号。",
+        "事实oi-002.metrics.1：程序说明：v4单指标格式保真；保留原文和null，不推断数值或符号。",
+        "事实oi-002.metrics.2：程序说明：v4单指标格式保真；保留原文和null，不推断数值或符号。",
+        "事实oi-002.metrics.3：程序说明：v4单指标格式保真；保留原文和null，不推断数值或符号。",
+        "事实oi-003.metrics.0：程序说明：v4单指标格式保真；保留原文和null，不推断数值或符号。",
+        "事实oi-003.metrics.1：程序说明：v4单指标格式保真；保留原文和null，不推断数值或符号。",
+        "指标格式隔离：事实oi-001未作为结论采用；metrics.4: Value error, metric qualifier must match original raw value；原内容保留在模型回执。",
+        "事实oi-002已隔离，未作为结论采用：uncertain metric original wording is absent from cited source: 开发业务营业成本",
+        "事实oi-003已隔离，未作为结论采用：uncertain metric original wording is absent from cited source: 前五名供应商合计采购金额"
+      ],
+      "supplemental_reading_work_ids": [],
+      "follow_up_state": "no_supplement_yet"
+    },
+    {
+      "reading_work_id": "bp-work-459e228ed0af11f20d3d3338",
+      "element": "customers_channels_markets",
+      "status": "observed",
+      "reasons": [
+        "未选读全部客户与供应商名单、分渠道销售明细、项目去化及回款明细；客户与市场以主要销售、客户集中度、代建外拓和物业外拓数据为限。",
+        "事实ccm-001.metrics.0：程序说明：v4单指标格式保真；保留原文和null，不推断数值或符号。",
+        "事实ccm-001.metrics.1：程序说明：v4单指标格式保真；保留原文和null，不推断数值或符号。",
+        "事实ccm-001.metrics.2：程序说明：v4单指标格式保真；保留原文和null，不推断数值或符号。",
+        "事实ccm-001.metrics.3：程序说明：v4单指标格式保真；保留原文和null，不推断数值或符号。",
+        "事实ccm-001.metrics.4：程序说明：v4单指标格式保真；保留原文和null，不推断数值或符号。",
+        "事实ccm-002.metrics.0：程序说明：v4单指标格式保真；保留原文和null，不推断数值或符号。",
+        "事实ccm-002.metrics.1：程序说明：v4单指标格式保真；保留原文和null，不推断数值或符号。",
+        "事实ccm-003.metrics.0：程序说明：v4单指标格式保真；保留原文和null，不推断数值或符号。",
+        "事实ccm-003.metrics.1：程序说明：v4单指标格式保真；保留原文和null，不推断数值或符号。",
+        "事实ccm-003.metrics.2：程序说明：v4单指标格式保真；保留原文和null，不推断数值或符号。",
+        "事实ccm-003.metrics.3：程序说明：v4单指标格式保真；保留原文和null，不推断数值或符号。",
+        "事实ccm-003.metrics.4：程序说明：v4单指标格式保真；保留原文和null，不推断数值或符号。",
+        "事实ccm-004.metrics.0：程序说明：v4单指标格式保真；保留原文和null，不推断数值或符号。",
+        "事实ccm-004.metrics.1：程序说明：v4单指标格式保真；保留原文和null，不推断数值或符号。",
+        "事实ccm-004.metrics.2：程序说明：v4单指标格式保真；保留原文和null，不推断数值或符号。",
+        "事实ccm-004.metrics.3：程序说明：v4单指标格式保真；保留原文和null，不推断数值或符号。",
+        "事实ccm-004.metrics.4：程序说明：v4单指标格式保真；保留原文和null，不推断数值或符号。",
+        "事实ccm-002已隔离，未作为结论采用：uncertain metric original wording is absent from cited source: 前五名客户合计销售金额",
+        "事实ccm-003已隔离，未作为结论采用：uncertain metric original wording is absent from cited source: 累计代建规模"
+      ],
+      "supplemental_reading_work_ids": [],
+      "follow_up_state": "no_supplement_yet"
+    },
+    {
+      "reading_work_id": "bp-work-459e228ed0af11f20d3d3338",
+      "element": "operating_drivers",
+      "status": "observed",
+      "reasons": [
+        "未选读全部研发项目、数智化投入金额、REITs扩募交易条款及组织激励细节；经营驱动以战略、产品体系、REITs和数智化应用为限。",
+        "事实od-002.metrics.0：程序说明：v4单指标格式保真；保留原文和null，不推断数值或符号。",
+        "事实od-002.metrics.1：程序说明：v4单指标格式保真；保留原文和null，不推断数值或符号。",
+        "事实od-002.metrics.2：程序说明：v4单指标格式保真；保留原文和null，不推断数值或符号。",
+        "事实od-002.metrics.3：程序说明：v4单指标格式保真；保留原文和null，不推断数值或符号。",
+        "事实od-004.metrics.0：程序说明：v4单指标格式保真；保留原文和null，不推断数值或符号。",
+        "事实od-004.metrics.1：程序说明：v4单指标格式保真；保留原文和null，不推断数值或符号。",
+        "事实od-004.metrics.2：程序说明：v4单指标格式保真；保留原文和null，不推断数值或符号。"
+      ],
+      "supplemental_reading_work_ids": [],
+      "follow_up_state": "no_supplement_yet"
+    },
+    {
+      "reading_work_id": "bp-work-459e228ed0af11f20d3d3338",
+      "element": "material_changes",
+      "status": "observed",
+      "reasons": [
+        "未选读合并范围变化明细、重要事项、承诺、关联交易、募集资金、担保及债券条款；重大变化以收入利润、销售结转、融资和组织变革为限。",
+        "事实mc-001.metrics.0：程序说明：v4单指标格式保真；保留原文和null，不推断数值或符号。",
+        "事实mc-001.metrics.1：程序说明：v4单指标格式保真；保留原文和null，不推断数值或符号。",
+        "事实mc-002.metrics.0：程序说明：v4单指标格式保真；保留原文和null，不推断数值或符号。",
+        "事实mc-002.metrics.1：程序说明：v4单指标格式保真；保留原文和null，不推断数值或符号。",
+        "事实mc-003.metrics.0：程序说明：v4单指标格式保真；保留原文和null，不推断数值或符号。",
+        "事实mc-003.metrics.1：程序说明：v4单指标格式保真；保留原文和null，不推断数值或符号。",
+        "事实mc-003.metrics.2：程序说明：v4单指标格式保真；保留原文和null，不推断数值或符号。",
+        "事实mc-003.metrics.3：程序说明：v4单指标格式保真；保留原文和null，不推断数值或符号。",
+        "事实mc-003.metrics.4：程序说明：v4单指标格式保真；保留原文和null，不推断数值或符号。",
+        "事实mc-002已隔离，未作为结论采用：uncertain metric original wording is absent from cited source: 开发业务销售面积"
+      ],
+      "supplemental_reading_work_ids": [],
+      "follow_up_state": "no_supplement_yet"
+    }
+  ],
+  "not_assessed": {
+    "outside_current_visible_entries": 0,
+    "historical_rejected_objects": "仅登记现存gap/投影数量；未重新消费或恢复，历史语义正确性未评",
+    "full_report_recall": "未宣称全报告逐项召回，源先行C1—C3及所绑范围之外未知"
+  },
+  "authority_boundary": {
+    "new_provider_calls": 0,
+    "network_calls": 0,
+    "response_reconsume": 0,
+    "business_actions": 0,
+    "database_access": 0,
+    "code_configuration_originals_frozen_app_git_openspec_changes": 0,
+    "mutated_business_data": false
+  },
+  "cleanup": {
+    "helper_pack": "本人可重建-A3.json核输出身份后删除；保留本报告精确pack/record/workpaper哈希与必要短引文。",
+    "other_roots": "未清理他人或未知归属根。"
+  }
+}

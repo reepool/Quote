@@ -1,0 +1,31 @@
+{
+  "files": {
+    "source/assets.json": "a3ed8d3d7b66f968a85939247e43688118cad2fe52cf7dcc7cedb02a08f23419",
+    "source/cohort.json": "e24546548a8153fa23b6ccb2f1f69395b706219de70ce97f5042d83d450280bc",
+    "source/cache-index.json": "941c7c285ee6d23a98fc50220f6166dc6aa993fcc862309ad4b3eb279bdb906f",
+    "plans/tielong.authorized.json": "2d0726e04e8a69c1cc152f47929b6651d6dc532dae894872fb39416586eb072b",
+    "plans/jinhua.authorized.json": "b5dfc13880ae87c7ec5c0ba980397e3c142c68f1ccfe69c256aa26a76970b4aa",
+    "upstream/saved_review_operator.py": "280add4a0beb704a95e04c88fa8166bd5375b483d48649b07a2569f0a6d24dae",
+    "run_pair.py": "607f88e0c896294db9cfc0dd05c28036d527e508861ff579a830adbdd511de15"
+  },
+  "source_records": {
+    "/home/python/Quote/data/QuoteBak/company-profile-6gv-b2-20261205/plans/jinhua/output/company_profile_common_core.v1/bp-work-7a247da9ea5b29709a7afa4f.json": "b7b708be657527c949ad0672f917f6648a4414d96a14fc22f323c348ffb7562a",
+    "/home/python/Quote/data/QuoteBak/company-profile-6gv-b2-20261205/plans/jinhua/output/company_profile_common_core.v1/bp-work-d006c662cf17d2b7ce1fee11.json": "335aa3c4f1343bc556f05e9dbf6a045a8592a3ff1b0e59b4e1bc7a5ea89bba9e",
+    "/home/python/Quote/data/QuoteBak/company-profile-6gv-b2-20261205/plans/tielong/output/company_profile_common_core.v1/bp-work-f77933283cb7b6d6b7a5b15c.json": "cfce134a6537103770d803341c8a86e52328e7ac5d2c30974ce99ec4c8de2854",
+    "/home/python/Quote/data/QuoteBak/company-profile-6gv-b2-20261205/plans/tielong/output/company_profile_common_core.v1/bp-work-3fc7063233a3928e0ba2cf26.json": "0eb23445fa030058f3b4449949a5398e386f42cd27f5f94f2b1992d6d73d68da"
+  },
+  "remaining13_seal_sha256": "40ebe378ef234d7418860dfd54001f4f55891bf33986baea01614c8dc8fa2b0a",
+  "shared_read_only_app": "/home/python/Quote/data/QuoteBak/company-profile-6gv-runtime-20261205/app",
+  "user_authorized": true,
+  "old_GU_result_or_budget_reopened": false,
+  "per_company": {
+    "seconds": 6000,
+    "tokens": 1000000,
+    "physical_requests": 8,
+    "recoveries": 6,
+    "logical_seconds": 2700
+  },
+  "only_missing_repair_and_own_final": true,
+  "old_source_guide": "v9",
+  "new13_source_guide": "v10"
+}

@@ -1,0 +1,117 @@
+[
+  {
+    "instrument_id": "920015.BJ",
+    "work_id": "bp-work-8307345c594165d7ae5e68d7",
+    "runtime_json_sha256": "89bef9cf8f1cd47ebca7c8cb30feba60e75d912dff7443705b82e1976e0f0267",
+    "quality_status": "completed_with_open_findings",
+    "error": null,
+    "finding_count": 11,
+    "resolutions": {
+      "metrics_limited": 8,
+      "subject_scope_limited": 2,
+      "corrected_pending_trust": 1
+    },
+    "retained_request_ids": [
+      "bp-work-7a247da9ea5b29709a7afa4f:workpaper:review"
+    ],
+    "original_seed_sha256": "a3b8523cb707afee55ebea714c2b5aac181b47a75e4e3cd5c3aa93df5c5c09f1",
+    "checked_original_fact_hashes": 59,
+    "calls": [
+      {
+        "request_id": "bp-work-7a247da9ea5b29709a7afa4f:workpaper:review",
+        "purpose": "review_profile_workpaper",
+        "response_hash": "1ffeff09a0d1605ceea3185925325d294a8b707a74e17ea74da6bc06595fca2f",
+        "model": "grok-4.7",
+        "source_label": "scorpio:grok-4.7"
+      },
+      {
+        "request_id": "bp-work-8307345c594165d7ae5e68d7:workpaper:repair",
+        "purpose": "repair_profile_workpaper",
+        "response_hash": "b99007683722cfd212214630a828d50c2359978f9e2fd1b42d1d3e2ddd126a9c",
+        "model": "test-model",
+        "source_label": "openai_compatible:test-model"
+      },
+      {
+        "request_id": "bp-work-8307345c594165d7ae5e68d7:workpaper:repair-verify",
+        "purpose": "verify_profile_workpaper_repair",
+        "response_hash": "162a61b92b507b91a2e652d14758639190986c1016e78c6b9c58344c9568ba6d",
+        "model": "test-model",
+        "source_label": "openai_compatible:test-model"
+      }
+    ],
+    "new_candidate_ids": [
+      "scp-f1"
+    ],
+    "verification": "Actual TaskService review_batch; JSON reload; nonempty controlled missing stages; original writer; query/export/fresh/ASGI equality asserted",
+    "semantic_quality": "Not evaluated: missing stages use controlled transport, never original GU model outcomes"
+  },
+  {
+    "instrument_id": "600125.SH",
+    "work_id": "bp-work-9eb5b4f6f8579a1c1f45ae2a",
+    "runtime_json_sha256": "d9b17092a60340d8dd9f9097b02208a3fcf4d4cd01fecbfad7e5b404a07a494a",
+    "quality_status": "completed_with_open_findings",
+    "error": null,
+    "finding_count": 44,
+    "resolutions": {
+      "corrected_pending_trust": 30,
+      "subject_scope_limited": 2,
+      "metrics_limited": 4,
+      "repair_rejected": 1,
+      "unresolved": 7
+    },
+    "retained_request_ids": [
+      "bp-work-3fc7063233a3928e0ba2cf26:workpaper:review",
+      "bp-work-3fc7063233a3928e0ba2cf26:workpaper:repair",
+      "bp-work-3fc7063233a3928e0ba2cf26:workpaper:repair-verify"
+    ],
+    "original_seed_sha256": "313b4cc8dc413a28f86979b333dd90a89af87de9ab1cbb88e9e1dc51886fb187",
+    "checked_original_fact_hashes": 74,
+    "calls": [
+      {
+        "request_id": "bp-work-3fc7063233a3928e0ba2cf26:workpaper:review",
+        "purpose": "review_profile_workpaper",
+        "response_hash": "a30be996db7bd76fa434404835a6bcf2e60c83e2578216d5feb750bc40fab647",
+        "model": "gpt-6.2-sol",
+        "source_label": "scorpio:chatgpt-sol"
+      },
+      {
+        "request_id": "bp-work-3fc7063233a3928e0ba2cf26:workpaper:repair",
+        "purpose": "repair_profile_workpaper",
+        "response_hash": "79b99719754aa2c4cd5a3b6a1b812f2ce2da9b6b55534916ecc36cd4efc5061d",
+        "model": "deepseek-v4-flash",
+        "source_label": "scorpio:deepseek-flash"
+      },
+      {
+        "request_id": "bp-work-3fc7063233a3928e0ba2cf26:workpaper:repair-verify",
+        "purpose": "verify_profile_workpaper_repair",
+        "response_hash": "a49cd94bf5bc74a8d12df8558db4e1d61cdb708780ab76bbd791fdaaf70931ed",
+        "model": "grok-4.7",
+        "source_label": "scorpio:grok-4.7"
+      },
+      {
+        "request_id": "bp-work-9eb5b4f6f8579a1c1f45ae2a:workpaper:repair",
+        "purpose": "repair_profile_workpaper",
+        "response_hash": "a3d9049969acc8ca069ef673d9066ab85b35fbe37fbdda41678eb88784fa12fd",
+        "model": "test-model",
+        "source_label": "openai_compatible:test-model"
+      },
+      {
+        "request_id": "bp-work-9eb5b4f6f8579a1c1f45ae2a:workpaper:repair-verify",
+        "purpose": "verify_profile_workpaper_repair",
+        "response_hash": "ad270e53b835294967a4be5959421856bcf319343bd898e68ffa38a92e45a6cd",
+        "model": "test-model",
+        "source_label": "openai_compatible:test-model"
+      }
+    ],
+    "new_candidate_ids": [
+      "SC-P1",
+      "SC-P2",
+      "SC-U2",
+      "SC-U3",
+      "SC-D2",
+      "SC-D3"
+    ],
+    "verification": "Actual TaskService review_batch; JSON reload; nonempty controlled missing stages; original writer; query/export/fresh/ASGI equality asserted",
+    "semantic_quality": "Not evaluated: missing stages use controlled transport, never original GU model outcomes"
+  }
+]

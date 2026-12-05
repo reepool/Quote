@@ -38,6 +38,7 @@ EARNING_FIRST_SECTION_GUIDE_VERSION = "company_profile_section_guide.2026-12-01.
 EARNING_CONSIDERATION_SECTION_GUIDE_VERSION = "company_profile_section_guide.2026-12-01.earning-consideration.v7"
 EVIDENCE_REVIEW_SECTION_GUIDE_VERSION = "company_profile_section_guide.2026-12-02.evidence-review.v8"
 CORE_SOURCE_PAIRING_SECTION_GUIDE_VERSION = "company_profile_section_guide.2026-12-03.core-source-pairing.v9"
+TABLE_COLUMN_UNCERTAINTY_SECTION_GUIDE_VERSION = "company_profile_section_guide.2026-12-05.table-column-uncertainty.v10"
 NESTED_NUMBERING_PREPROCESSING_VERSION = "toc_sections_native_layout.v9.nested-parenthetical-items"
 SECTION_GUIDE = (
     {"questions": "做什么、产品/服务用途、怎么经营", "sources": "公司业务/经营模式；公司经营讨论/经营综述/业务回顾的实质子节，优先于纯行业背景和泛化核心竞争力", "priority": "primary"},
@@ -737,11 +738,13 @@ def run_workpaper(
     guide_version = processing_identity.get("section_guide_version")
     earning_first = guide_version == EARNING_FIRST_SECTION_GUIDE_VERSION
     earning_consideration = guide_version == EARNING_CONSIDERATION_SECTION_GUIDE_VERSION
-    core_source_pairing = guide_version == CORE_SOURCE_PAIRING_SECTION_GUIDE_VERSION
-    evidence_review = guide_version in {EVIDENCE_REVIEW_SECTION_GUIDE_VERSION, CORE_SOURCE_PAIRING_SECTION_GUIDE_VERSION}
+    table_column_uncertainty = source_identity.get("section_guide_version") == TABLE_COLUMN_UNCERTAINTY_SECTION_GUIDE_VERSION
+    core_source_pairing = guide_version in {CORE_SOURCE_PAIRING_SECTION_GUIDE_VERSION, TABLE_COLUMN_UNCERTAINTY_SECTION_GUIDE_VERSION}
+    evidence_review = guide_version in {EVIDENCE_REVIEW_SECTION_GUIDE_VERSION, CORE_SOURCE_PAIRING_SECTION_GUIDE_VERSION,
+                                       TABLE_COLUMN_UNCERTAINTY_SECTION_GUIDE_VERSION}
     new_guide = guide_version in {STAGE_SECTION_GUIDE_VERSION, EARNING_FIRST_SECTION_GUIDE_VERSION,
                                  EARNING_CONSIDERATION_SECTION_GUIDE_VERSION, EVIDENCE_REVIEW_SECTION_GUIDE_VERSION,
-                                 CORE_SOURCE_PAIRING_SECTION_GUIDE_VERSION}
+                                 CORE_SOURCE_PAIRING_SECTION_GUIDE_VERSION, TABLE_COLUMN_UNCERTAINTY_SECTION_GUIDE_VERSION}
     preprocessing = source_identity.get("preprocessing_version")
     nested_numbering = preprocessing == NESTED_NUMBERING_PREPROCESSING_VERSION
     note_markers = nested_numbering or preprocessing == "toc_sections_native_layout.v8.structured-note-markers"
@@ -751,7 +754,8 @@ def run_workpaper(
     index = index_sections(pages, legacy_numbered_only=not new_preprocessing, exclude_footer_labels=local_sections,
         nested_parenthetical_items=nested_numbering,
         include_report_definitions=source_identity.get("section_guide_version") in {
-            EVIDENCE_REVIEW_SECTION_GUIDE_VERSION, CORE_SOURCE_PAIRING_SECTION_GUIDE_VERSION})
+            EVIDENCE_REVIEW_SECTION_GUIDE_VERSION, CORE_SOURCE_PAIRING_SECTION_GUIDE_VERSION,
+            TABLE_COLUMN_UNCERTAINTY_SECTION_GUIDE_VERSION})
     selection_id = f"{work_id}:workpaper:sections"
     all_selection_ids = [selection_id]
     extraction_id = f"{work_id}:workpaper:extract"
@@ -919,6 +923,7 @@ def run_workpaper(
         max_characters=int(processing_identity.get("max_layout_characters", 500_000)) if remap else limit,
         skip_unlocatable_sections=local_sections,
         **({"preserve_note_markers": True} if remap and note_markers else {}),
+        **({"table_column_uncertainty": True} if table_column_uncertainty else {}),
     )
     if local_only:
         expected_source = extraction_resume.get("expected_source_packet_sha256")

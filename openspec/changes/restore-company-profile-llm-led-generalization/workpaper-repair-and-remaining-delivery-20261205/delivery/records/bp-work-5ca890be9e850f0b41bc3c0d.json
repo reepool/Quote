@@ -1,0 +1,2400 @@
+{
+  "schema_version": "company_profile_common_core_runtime.v3",
+  "storage_namespace": "company_profile_common_core.v1",
+  "writer": "company_profile_research_writer.v1",
+  "production_authorization": "not_authorized",
+  "work_id": "bp-work-5ca890be9e850f0b41bc3c0d",
+  "report": {
+    "instrument_id": "000626.SZ",
+    "report_id": "asset_a8f1d70a452839403a288288bcde6fc0",
+    "document_version": "87550480388a558010e710cbdcfd7a2693df1e5f36e3176882e70ade4ea37676",
+    "report_period": "2025-12-31",
+    "published_at": "2026-04-23T16:00:00+00:00",
+    "document_type": "annual_report"
+  },
+  "assessment": {
+    "mapping_version": "company_profile_common_core_mapping.v1",
+    "production_authorization": "not_authorized",
+    "report": {
+      "instrument_id": "000626.SZ",
+      "report_id": "asset_a8f1d70a452839403a288288bcde6fc0",
+      "document_version": "87550480388a558010e710cbdcfd7a2693df1e5f36e3176882e70ade4ea37676",
+      "report_period": "2025-12-31",
+      "published_at": "2026-04-23T16:00:00+00:00",
+      "document_type": "annual_report"
+    },
+    "principal_business": {
+      "dimension_id": "principal_business",
+      "answered": false,
+      "supporting_record_ids": [],
+      "evidence_ids": [],
+      "excerpt": null,
+      "anchor": null,
+      "missing_reason": "no_accepted_evidence"
+    },
+    "products_services": {
+      "dimension_id": "products_services",
+      "answered": false,
+      "supporting_record_ids": [],
+      "evidence_ids": [],
+      "excerpt": null,
+      "anchor": null,
+      "missing_reason": "no_accepted_evidence"
+    },
+    "revenue_model": {
+      "dimension_id": "revenue_model",
+      "answered": false,
+      "supporting_record_ids": [],
+      "evidence_ids": [],
+      "excerpt": null,
+      "anchor": null,
+      "missing_reason": "no_accepted_evidence"
+    },
+    "core_complete": false
+  },
+  "activated_chapters": [],
+  "evidence_gap_codes": [],
+  "provider_calls": [
+    "select_profile_sections",
+    "extract_profile_workpaper",
+    "review_profile_workpaper",
+    "repair_profile_workpaper",
+    "verify_profile_workpaper_repair"
+  ],
+  "provider_blocked": false,
+  "execution": {
+    "schema_version": "company_profile_execution_record.v1",
+    "production_authorization": "not_authorized",
+    "input_identity": {
+      "instrument_id": "000626.SZ",
+      "report_id": "asset_a8f1d70a452839403a288288bcde6fc0",
+      "document_version": "87550480388a558010e710cbdcfd7a2693df1e5f36e3176882e70ade4ea37676",
+      "report_period": "2025-12-31",
+      "policy_version": "company_profile_common_core_mapping.v2",
+      "processing_identity": {
+        "enrichment_unread_recovery": "empty_non_target_unread_status.v1",
+        "execution_mode": "provider",
+        "logical_request_timeout_seconds": 2700.0,
+        "max_layout_characters": 500000,
+        "max_section_characters": 160000,
+        "max_selected_total_characters": 80000,
+        "preprocessing_version": "toc_sections_native_layout.v9.nested-parenthetical-items",
+        "product_contract": "company_profile_product_contract.2026-11-11.chapter-workpaper.v9",
+        "prompt_version": "company_profile_workpaper.2026-12-01.stage-bound.v24",
+        "quality_review_profile": "workpaper_review",
+        "reading_strategy": "chapter_workpaper_v1",
+        "repair_profile": "semantic_extraction",
+        "review_max_output_tokens": 60000,
+        "section_guide_version": "company_profile_section_guide.2026-12-05.table-column-uncertainty.v10",
+        "semantic_policy": "company_profile_llm_led.v2",
+        "semantic_reuse": false,
+        "source_binding_policy": "company_workpaper_source_literals.equivalent-spellings.v9",
+        "task_route_snapshots": [
+          {
+            "config_fingerprint": "8b830b2f142dbf6234bdff6188265a1ec080c4fc0527a8ce7711a26eeb15120b",
+            "logical_seconds": 2700.0,
+            "members": [
+              {
+                "host": "scorpio.reepool.com",
+                "model": "deepseek-v4-flash",
+                "name": "semantic_extraction__scorpio_deepseek",
+                "resource": "scorpio:deepseek"
+              },
+              {
+                "host": "open.bigmodel.cn",
+                "model": "glm-5.3-flash",
+                "name": "semantic_extraction__zai",
+                "resource": "zai"
+              },
+              {
+                "host": "api.deepseek.com",
+                "model": "deepseek-flash",
+                "name": "semantic_extraction__deepseek",
+                "resource": "deepseek"
+              }
+            ],
+            "name": "semantic_extraction",
+            "pool": "shared_semantic",
+            "route_fingerprint": "071b70ff9d66daad2bc596512eb5cc12d4903d6b1880540d9533a743652f71d9"
+          },
+          {
+            "config_fingerprint": "8d003c6de499c2efe35f0a440f8ff39a789011088215193f0011e24aa6e8c6e9",
+            "logical_seconds": 2700.0,
+            "members": [
+              {
+                "host": "scorpio.reepool.com",
+                "model": "grok-4.7",
+                "name": "workpaper_review__scorpio_grok",
+                "resource": "scorpio:grok"
+              },
+              {
+                "host": "scorpio.reepool.com",
+                "model": "gpt-6.2-sol",
+                "name": "workpaper_review__scorpio_chatgpt_sol",
+                "resource": "scorpio:chatgpt"
+              },
+              {
+                "host": "scorpio.reepool.com",
+                "model": "deepseek-v4-flash",
+                "name": "workpaper_review__scorpio_deepseek",
+                "resource": "scorpio:deepseek"
+              },
+              {
+                "host": "api.deepseek.com",
+                "model": "deepseek-flash",
+                "name": "workpaper_review__deepseek",
+                "resource": "deepseek"
+              }
+            ],
+            "name": "workpaper_review",
+            "pool": "workpaper_review",
+            "route_fingerprint": "be576e9c85a9e5451cd787ce53d2961c01db33ba928e815b87b35390e6b4a69f"
+          }
+        ],
+        "workpaper_business_role_review_policy": "source_business_roles.v3.independent-narratives",
+        "workpaper_enrichment": {
+          "base_work_id": "bp-work-3acb24d9105da3e0a660179c",
+          "base_workpaper_sha256": "7326fb0d68ded8e2450f730ce9b52278d2b3ff6b3dfc8f661dc1f85c8e45cfeb",
+          "report": {
+            "document_type": "annual_report",
+            "document_version": "87550480388a558010e710cbdcfd7a2693df1e5f36e3176882e70ade4ea37676",
+            "instrument_id": "000626.SZ",
+            "published_at": "2026-04-23T16:00:00+00:00",
+            "report_id": "asset_a8f1d70a452839403a288288bcde6fc0",
+            "report_period": "2025-12-31"
+          },
+          "request_id": "source-gap-e857affb286902469e22cf11b6279b71594a168e4b72dd51b4422e21b94683ef",
+          "schema_version": "company_profile_enrichment.v1",
+          "targets": [
+            {
+              "element": "revenue_model",
+              "question": "2025年，远大物产及其子公司提供的物流配送、价格管理和进出口综合服务中，哪些作为独立服务向客户收取对价，哪些随商品购销一并交付和结算？"
+            },
+            {
+              "element": "revenue_model",
+              "question": "2025年，公司实际开展了哪些订单农业或种植配套业务？在已落地的业务中，公司与合作种植户分别承担哪些工作、交付哪些产品或服务，并如何结算？"
+            }
+          ]
+        },
+        "workpaper_explicit_run": true,
+        "workpaper_format_recovery": "local_shape_before_retry.v3",
+        "workpaper_gateway_json_contract": "json_object_local_shape.v1",
+        "workpaper_high_output_budget": "tiered_5x_10x.v1",
+        "workpaper_long_text_char_threshold": 40000,
+        "workpaper_long_text_max_output_tokens": 120000,
+        "workpaper_max_output_tokens": 60000,
+        "workpaper_metric_format_policy": "source_metric_unparsed_value_null.v4.local-preservation",
+        "workpaper_metric_limit_policy": "source_review_exact_metric_limits.v1",
+        "workpaper_output_format": "compact_minified_core.v1",
+        "workpaper_review_owner_binding_policy": "unique_existing_fact_id.v1",
+        "workpaper_review_policy": "company_profile_workpaper_review.v18.stage-bound",
+        "workpaper_source_acquisition_policy": "source_acquisition.v1",
+        "workpaper_source_follow_up": false,
+        "workpaper_source_request_context": {
+          "parent_work_id": "bp-work-3acb24d9105da3e0a660179c",
+          "parent_workpaper_sha256": "7326fb0d68ded8e2450f730ce9b52278d2b3ff6b3dfc8f661dc1f85c8e45cfeb",
+          "report": {
+            "document_type": "annual_report",
+            "document_version": "87550480388a558010e710cbdcfd7a2693df1e5f36e3176882e70ade4ea37676",
+            "instrument_id": "000626.SZ",
+            "published_at": "2026-04-23T16:00:00+00:00",
+            "report_id": "asset_a8f1d70a452839403a288288bcde6fc0",
+            "report_period": "2025-12-31"
+          },
+          "requests": [
+            {
+              "element": "revenue_model",
+              "priority": "supplementary",
+              "question": "2025年，远大物产及其子公司提供的物流配送、价格管理和进出口综合服务中，哪些作为独立服务向客户收取对价，哪些随商品购销一并交付和结算？",
+              "reason": "现有材料已说明期现结合的获利机制和综合服务内容，但不足以区分独立服务对价与商品交易对价。",
+              "request_id": "source-request-3099ce42c90597033b7eb08a"
+            },
+            {
+              "element": "revenue_model",
+              "priority": "supplementary",
+              "question": "2025年，公司实际开展了哪些订单农业或种植配套业务？在已落地的业务中，公司与合作种植户分别承担哪些工作、交付哪些产品或服务，并如何结算？",
+              "reason": "现有材料能说明生物农资产品销售及种业布局方向，但不足以区分报告期内已落地的业务和拟推进的方案，也不能确定相关交易如何取得对价。",
+              "request_id": "source-request-388054d2e10851001fcfa8a1"
+            }
+          ]
+        },
+        "workpaper_split_extraction_fallback": "two_phase_4plus4.v1",
+        "workpaper_subject_scope_limit_policy": "source_review_exact_subject_limits.v1"
+      }
+    },
+    "scope_digests": {},
+    "model_attempts": [],
+    "token_budget": {
+      "total_token_budget": 5000000,
+      "extract_max_output_tokens": 4000,
+      "verify_max_output_tokens": 2000,
+      "tokens_used": 355244,
+      "tokens_remaining": 4644756
+    },
+    "scope_token_allocations": {},
+    "transport_retries": 0,
+    "semantic_disputes": [],
+    "predecessor_lineage": []
+  },
+  "legacy_writers_invoked": [],
+  "workpaper": {
+    "schema_version": "company_profile_workpaper.v1",
+    "origin": "llm_generated",
+    "report": {
+      "instrument_id": "000626.SZ",
+      "report_id": "asset_a8f1d70a452839403a288288bcde6fc0",
+      "document_version": "87550480388a558010e710cbdcfd7a2693df1e5f36e3176882e70ade4ea37676",
+      "report_period": "2025-12-31",
+      "published_at": "2026-04-23T16:00:00+00:00",
+      "document_type": "annual_report"
+    },
+    "reading_scope": {
+      "sections": [
+        {
+          "section_id": "section-0005",
+          "section_path": [
+            "第一节 重要提示、目录和释义",
+            "释义"
+          ],
+          "start_page": 5,
+          "end_page": 6,
+          "rationale": "选择释义以明确远大物产等主体及统计口径；选择“报告期内公司从事的主要业务”覆盖作物科学、贸易、特种油脂三大业务的总体角色；选择“1.1 作物科学领域”和“1.2 贸易领域”详细子节，直接说明订单农业/种植配套的交付与结算，以及物流配送、价格管理、进出口综合服务中独立收费与随商品购销结算的区分；选择“2、收入与成本”补充营业收入构成、10%以上行业/产品/地区/销售模式及成本构成，用于判断收入权重和业务模式。未选行业背景、核心竞争力、特种油脂细节、客户供应商明细、未来展望和财务报表。"
+        },
+        {
+          "section_id": "section-0018",
+          "section_path": [
+            "第三节 管理层讨论与分析",
+            "一、报告期内公司从事的主要业务"
+          ],
+          "start_page": 11,
+          "end_page": 13,
+          "rationale": "选择释义以明确远大物产等主体及统计口径；选择“报告期内公司从事的主要业务”覆盖作物科学、贸易、特种油脂三大业务的总体角色；选择“1.1 作物科学领域”和“1.2 贸易领域”详细子节，直接说明订单农业/种植配套的交付与结算，以及物流配送、价格管理、进出口综合服务中独立收费与随商品购销结算的区分；选择“2、收入与成本”补充营业收入构成、10%以上行业/产品/地区/销售模式及成本构成，用于判断收入权重和业务模式。未选行业背景、核心竞争力、特种油脂细节、客户供应商明细、未来展望和财务报表。"
+        },
+        {
+          "section_id": "section-0046",
+          "section_path": [
+            "第三节 管理层讨论与分析",
+            "1.1 作物科学领域"
+          ],
+          "start_page": 26,
+          "end_page": 28,
+          "rationale": "选择释义以明确远大物产等主体及统计口径；选择“报告期内公司从事的主要业务”覆盖作物科学、贸易、特种油脂三大业务的总体角色；选择“1.1 作物科学领域”和“1.2 贸易领域”详细子节，直接说明订单农业/种植配套的交付与结算，以及物流配送、价格管理、进出口综合服务中独立收费与随商品购销结算的区分；选择“2、收入与成本”补充营业收入构成、10%以上行业/产品/地区/销售模式及成本构成，用于判断收入权重和业务模式。未选行业背景、核心竞争力、特种油脂细节、客户供应商明细、未来展望和财务报表。"
+        },
+        {
+          "section_id": "section-0052",
+          "section_path": [
+            "第三节 管理层讨论与分析",
+            "1.2 贸易领域"
+          ],
+          "start_page": 28,
+          "end_page": 29,
+          "rationale": "选择释义以明确远大物产等主体及统计口径；选择“报告期内公司从事的主要业务”覆盖作物科学、贸易、特种油脂三大业务的总体角色；选择“1.1 作物科学领域”和“1.2 贸易领域”详细子节，直接说明订单农业/种植配套的交付与结算，以及物流配送、价格管理、进出口综合服务中独立收费与随商品购销结算的区分；选择“2、收入与成本”补充营业收入构成、10%以上行业/产品/地区/销售模式及成本构成，用于判断收入权重和业务模式。未选行业背景、核心竞争力、特种油脂细节、客户供应商明细、未来展望和财务报表。"
+        },
+        {
+          "section_id": "section-0056",
+          "section_path": [
+            "第三节 管理层讨论与分析",
+            "1.3 特种油脂领域",
+            "2、收入与成本"
+          ],
+          "start_page": 30,
+          "end_page": 32,
+          "rationale": "选择释义以明确远大物产等主体及统计口径；选择“报告期内公司从事的主要业务”覆盖作物科学、贸易、特种油脂三大业务的总体角色；选择“1.1 作物科学领域”和“1.2 贸易领域”详细子节，直接说明订单农业/种植配套的交付与结算，以及物流配送、价格管理、进出口综合服务中独立收费与随商品购销结算的区分；选择“2、收入与成本”补充营业收入构成、10%以上行业/产品/地区/销售模式及成本构成，用于判断收入权重和业务模式。未选行业背景、核心竞争力、特种油脂细节、客户供应商明细、未来展望和财务报表。"
+        }
+      ],
+      "unread_or_deferred": [
+        "section-0022",
+        "section-0027",
+        "section-0055",
+        "section-0065",
+        "section-0066",
+        "section-0150",
+        "section-0295"
+      ],
+      "selection_rationale": "选择释义以明确远大物产等主体及统计口径；选择“报告期内公司从事的主要业务”覆盖作物科学、贸易、特种油脂三大业务的总体角色；选择“1.1 作物科学领域”和“1.2 贸易领域”详细子节，直接说明订单农业/种植配套的交付与结算，以及物流配送、价格管理、进出口综合服务中独立收费与随商品购销结算的区分；选择“2、收入与成本”补充营业收入构成、10%以上行业/产品/地区/销售模式及成本构成，用于判断收入权重和业务模式。未选行业背景、核心竞争力、特种油脂细节、客户供应商明细、未来展望和财务报表。",
+      "stop_reason": "已覆盖目标问题所需的业务模式、贸易服务与作物科学订单农业/种植配套说明，以及收入构成和销售模式；无需继续扩读行业背景、竞争力、特种油脂和财务报表。",
+      "transcription_version": "shared-pdf-pypdf-layout.structured-notes.v1.table-column-uncertainty.v10"
+    },
+    "elements": {
+      "business_structure": {
+        "status": "unclear",
+        "facts": [],
+        "limitations": [
+          "本次补充阅读仅针对指定收入模式问题，未读取或核对本要素；不能据此判断公司是否披露或披露内容。",
+          "独立业务叙述缺项：narrative_facts未提供、为空或格式错误；不代表核心完整。"
+        ]
+      },
+      "products_services": {
+        "status": "unclear",
+        "facts": [],
+        "limitations": [
+          "本次补充阅读仅针对指定收入模式问题，未读取或核对本要素；不能据此判断公司是否披露或披露内容。",
+          "独立业务叙述缺项：narrative_facts未提供、为空或格式错误；不代表核心完整。"
+        ]
+      },
+      "revenue_model": {
+        "status": "observed",
+        "facts": [
+          {
+            "fact_id": "RM-F1",
+            "text": "2025年营业收入构成中，“物流代理”作为分行业收入类别列示。",
+            "subject_scope": "business_segment",
+            "period": "2025年度",
+            "evidence_ids": [
+              "source-0011"
+            ],
+            "metrics": [
+              {
+                "name": "物流代理收入",
+                "raw_value": "55,336,087.23",
+                "value": "55336087.23",
+                "unit": "元",
+                "source_unit": "元",
+                "currency": "CNY",
+                "subject_scope": "business_segment",
+                "period": "2025年度",
+                "comparison_basis": null,
+                "qualifier": "exact",
+                "uncertainty_reason": null
+              },
+              {
+                "name": "物流代理收入占营业收入比重",
+                "raw_value": "0.07%",
+                "value": "0.07",
+                "unit": "%",
+                "source_unit": "%",
+                "currency": null,
+                "subject_scope": "business_segment",
+                "period": "2025年度",
+                "comparison_basis": "占营业收入比重",
+                "qualifier": "exact",
+                "uncertainty_reason": null
+              }
+            ],
+            "uncertainty_reason": null
+          },
+          {
+            "fact_id": "RM-N1",
+            "text": "公司贸易领域主要从事能源化工、各类金属、农产品、软商品等大宗商品贸易以及终端消费品外贸出口，定位为结合物流配送、价格管理、风险对冲、研究交易、期现套保等业务和服务的平台式贸易综合服务商。",
+            "subject_scope": "business_segment",
+            "period": "2025年度",
+            "evidence_ids": [
+              "source-0005"
+            ],
+            "metrics": [],
+            "uncertainty_reason": null
+          },
+          {
+            "fact_id": "RM-N2",
+            "text": "远大物产坚持进出口外贸综合服务，配套跨境电商运营，为国内外上千家中小企业提供商品、信息、物流配送、汇率管理等综合服务；并为上下游客户提供信息策略分享、库存及价格管理、物流优化等多方位服务。",
+            "subject_scope": "named_subsidiary",
+            "period": "2025年度",
+            "evidence_ids": [
+              "source-0005"
+            ],
+            "metrics": [],
+            "uncertainty_reason": null
+          },
+          {
+            "fact_id": "RM-N4",
+            "text": "公司称近年来在农业产业链和订单农业模式上有探索和尝试积累；中药材全产业链布局处于起步阶段、业务基础较为薄弱，远大种业（甘肃）于2026年2月设立。",
+            "subject_scope": "business_segment",
+            "period": "2025年度及期后",
+            "evidence_ids": [
+              "source-0003"
+            ],
+            "metrics": [],
+            "uncertainty_reason": null
+          },
+          {
+            "fact_id": "RM-N5",
+            "text": "公司在强化生物农业与种业联动协同、以期实现“种药肥一体化”深度发展的表述中提出：在种植环节为合作种植户提供“定制化种子+配套生物农药+专用微生物菌剂+精准植保服务”的全周期解决方案，并依托标准化种植流程保障中药材品质均一性；该内容属于拟推进的环节设计，不能据此确认2025年度已落地的分工、交付或结算。",
+            "subject_scope": "business_segment",
+            "period": "2025年度",
+            "evidence_ids": [
+              "source-0007"
+            ],
+            "metrics": [],
+            "uncertainty_reason": null
+          },
+          {
+            "fact_id": "RM-N6",
+            "text": "公司表示向种植户提供贯穿选种、栽培、管护的种植全周期综合解决方案，拓展农产品与中药材订单新业务，并以订单标准化体系衔接研发、生产、流通。",
+            "subject_scope": "business_segment",
+            "period": "2025年度",
+            "evidence_ids": [
+              "source-0007",
+              "source-0008"
+            ],
+            "metrics": [],
+            "uncertainty_reason": null
+          },
+          {
+            "fact_id": "RM-N7",
+            "text": "公司表示积极拓展马铃薯等经济作物全产业链合作模式，计划把中药材全产业链运营经验复制推广，形成从种子、农药、肥料等农资投入品到订单加工产品的全链条布局。",
+            "subject_scope": "business_segment",
+            "period": "2025年度",
+            "evidence_ids": [
+              "source-0007"
+            ],
+            "metrics": [],
+            "uncertainty_reason": null
+          }
+        ],
+        "limitations": [
+          "选定章节未明确远大物产及其子公司提供的物流配送、价格管理、进出口综合服务中哪些向客户独立收取对价、哪些随商品购销一并交付并结算；“物流代理”单列为收入类别不等同于对上述全部服务逐项收费安排的说明。",
+          "选定章节未披露2025年实际落地订单农业或种植配套的合同数量、合作种植户规模、交付量和结算方式；相关表述包含“计划”“积极拓展”及2026年2月设立主体等期后信息，不能据此确认2025年已完成业务量。"
+        ]
+      },
+      "scale_and_mix": {
+        "status": "unclear",
+        "facts": [],
+        "limitations": [
+          "本次补充阅读仅针对指定收入模式问题，未读取或核对本要素；不能据此判断公司是否披露或披露内容。",
+          "独立业务叙述缺项：narrative_facts未提供、为空或格式错误；不代表核心完整。"
+        ]
+      },
+      "operations_and_inputs": {
+        "status": "unclear",
+        "facts": [],
+        "limitations": [
+          "本次补充阅读仅针对指定收入模式问题，未读取或核对本要素；不能据此判断公司是否披露或披露内容。",
+          "独立业务叙述缺项：narrative_facts未提供、为空或格式错误；不代表核心完整。"
+        ]
+      },
+      "customers_channels_markets": {
+        "status": "unclear",
+        "facts": [],
+        "limitations": [
+          "本次补充阅读仅针对指定收入模式问题，未读取或核对本要素；不能据此判断公司是否披露或披露内容。",
+          "独立业务叙述缺项：narrative_facts未提供、为空或格式错误；不代表核心完整。"
+        ]
+      },
+      "operating_drivers": {
+        "status": "unclear",
+        "facts": [],
+        "limitations": [
+          "本次补充阅读仅针对指定收入模式问题，未读取或核对本要素；不能据此判断公司是否披露或披露内容。",
+          "独立业务叙述缺项：narrative_facts未提供、为空或格式错误；不代表核心完整。"
+        ]
+      },
+      "material_changes": {
+        "status": "unclear",
+        "facts": [],
+        "limitations": [
+          "本次补充阅读仅针对指定收入模式问题，未读取或核对本要素；不能据此判断公司是否披露或披露内容。",
+          "独立业务叙述缺项：narrative_facts未提供、为空或格式错误；不代表核心完整。"
+        ]
+      }
+    },
+    "evidence": [
+      {
+        "evidence_id": "source-0001",
+        "document_version": "87550480388a558010e710cbdcfd7a2693df1e5f36e3176882e70ade4ea37676",
+        "section_path": [
+          "第一节 重要提示、目录和释义",
+          "释义"
+        ],
+        "physical_pages": [
+          5
+        ],
+        "source_spans": [
+          {
+            "page": 5,
+            "start": 149,
+            "end": 1665,
+            "quote": "释义\n\n             释义项                                   指                                释义内容\n公司、本公司                                             指                   远大产业控股股份有限公司\n中国远大                                               指                   中国远大集团有限责任公司\n远大物产                                               指                   远大物产集团有限公司\n远大食品                                               指                   远大食品（广东）有限公司[曾用名：\n                                                                       远大鸿信食品（广东）有限公司]\n远大生物农业                                             指                   远大生物农业有限公司\n                                                                       远大作物科学（陕西）有限公司（曾\n远大作物科学（陕西）                                         指                   用名：陕西麦可罗生物科技有限公\n                                                                       司）\n远大作物科学（福建）                                         指                   远大作物科学（福建）有限公司（曾\n                                                                       用名：福建凯立生物制品有限公司）\n远大岐黄                                               指                   远大岐黄生物科技（北京）有限公司\n远大种业（甘肃）                                           指                   远大种业（甘肃）有限公司\n证监会                                                指                   中国证券监督管理委员会\n深交所                                                指                   深圳证券交易所\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n                                                                                                         5"
+          }
+        ],
+        "table_context": "相邻片段按原页顺序保留；续表的表头、单位与数据须共同引用。"
+      },
+      {
+        "evidence_id": "source-0002",
+        "document_version": "87550480388a558010e710cbdcfd7a2693df1e5f36e3176882e70ade4ea37676",
+        "section_path": [
+          "第一节 重要提示、目录和释义",
+          "释义"
+        ],
+        "physical_pages": [
+          6
+        ],
+        "source_spans": [
+          {
+            "page": 6,
+            "start": 0,
+            "end": 149,
+            "quote": "                                                                          远大产业控股股份有限公司                 2025 年年度报告全文\n\n\n                               "
+          }
+        ],
+        "table_context": "相邻片段按原页顺序保留；续表的表头、单位与数据须共同引用。"
+      },
+      {
+        "evidence_id": "source-0003",
+        "document_version": "87550480388a558010e710cbdcfd7a2693df1e5f36e3176882e70ade4ea37676",
+        "section_path": [
+          "第三节 管理层讨论与分析",
+          "一、报告期内公司从事的主要业务"
+        ],
+        "physical_pages": [
+          11
+        ],
+        "source_spans": [
+          {
+            "page": 11,
+            "start": 139,
+            "end": 1444,
+            "quote": "一、报告期内公司从事的主要业务\n\n\n    公司成立于     1994 年 6 月，1996   年 10 月在深圳证券交易所主板上市。公司历经                   31年的发展，主营\n\n业务涵盖作物科学、贸易、特种油脂三大领域，在境外多个国家和地区设立了业务机构，拥有全资及控\n\n股子公司    30 余家，位列     2025 年《财富》中国       500 强榜单    218位。公司在作物科学领域坚定布局并向产\n\n业链上下游延伸业务，核心产品微生物源生物杀菌剂春雷霉素市场领先、中生菌素市场独家拥有；在贸\n\n易领域坚持以产业为核心，基本形成了服务全国、走向世界的战略布局；聚焦特种油脂领域，旗下阿黛\n\n尔等品牌的特种油脂广受市场好评。公司坚守创新驱动理念，与国内诸多知名高校和科研院所建立了长\n\n期的合作关系，累计参与制定行业或国家标准                    7 项，获国家级科技奖项           1项，省部级科技奖项          9项，拥\n\n有各类发明专利、实用新型专利及公开在审发明专利多项，技术积淀深厚。未来，公司将聚焦“以作物\n\n为核心，打通全产业链价值”的战略主线，在大力发展大宗商品贸易的同时，深化贸产一体化转型，兼\n\n顾环境、社会、公司治理（ESG）三大维度，力争成为一家将贸易与产业、高科技深度融合的大型贸产\n\n一体化高科技企业集团。\n\n\n    （一）作物科学领域\n\n\n    作物科学领域是公司战略转型的核心方向，公司秉承“以创新高效的生物技术，服务于可持续发\n\n展的现代农业”使命，聚焦中药材种业和生物农药、化肥和刺激素等核心品类，构建从种质资源培育、\n\n绿色种植服务到终端产品销售的全产业链布局，其中中药材全产业链布局为核心方向。种业作为产业链\n\n源头的核心环节，是公司长期战略布局的关键抓手，对构建全产业链竞争壁垒、赋能绿色种植具有重要\n\n支撑作用。同时，我们也充分认识到，新品种的市场验证、规模化推广以及与现有业务的深度协同均需\n\n要合理周期，公司将围绕既定战略规划，在该领域稳步推进、长期培育。\n\n\n    远大生物农业是公司作物科学领域的持股与管理平台，下辖远大作物科学（陕西）、远大作物科\n\n学（福建）两个研、产、销一体化的高新技术企业的综合性作物科学领域的企业集团。远大作物科学\n\n（陕西）主营产品春雷霉素、多抗霉素等原药及制剂                        50 余种，产品远销日本、韩国、美国、台湾、越\n\n南、秘鲁等     30 多个国家和地区。远大作物科学（福建）以中生菌素为核心产品，独家拥有中生菌素专\n\n利及中生菌素原母药登记证，中生菌素是国家重点科技攻关项目和国家科技成果重点推广项目，该项目\n\n获农业部科技成果二等奖、国家科技进步二等奖。报告期内，公司作物科学板块通过进一步统一对外标\n\n\n\n                                                                                           11"
+          }
+        ],
+        "table_context": "相邻片段按原页顺序保留；续表的表头、单位与数据须共同引用。"
+      },
+      {
+        "evidence_id": "source-0004",
+        "document_version": "87550480388a558010e710cbdcfd7a2693df1e5f36e3176882e70ade4ea37676",
+        "section_path": [
+          "第三节 管理层讨论与分析",
+          "一、报告期内公司从事的主要业务"
+        ],
+        "physical_pages": [
+          12
+        ],
+        "source_spans": [
+          {
+            "page": 12,
+            "start": 0,
+            "end": 1434,
+            "quote": "                                                       远大产业控股股份有限公司         2025年年度报告全文\n\n\n识、整合内部资源，组织架构日渐完善，协同发展加快。同时，公司持续引入专业人才，加强组织建设，\n\n构建专业化队伍，并加大技术研发投入、丰富产品管线，同时注重市场应用推广与销售结合，推动生产\n\n供应链深挖产能、提高设备周转率，持续夯实体系化建设。\n\n\n    公司高度重视研发创新，建立了一支专业的研发和技术团队，具有微生物、生物工程、作物生物\n\n技术、植物保护、农业昆虫与害虫防治、农艺与种业、化学工程、合成生物学等交叉学科专业背景；\n\n确立了以企业自主研发为主体、以高校/科研院所合作研发为依托、与专业机构协同开发为补充的“产、\n\n学、研”合作模式，与国内诸多知名高校和科研院所建立了长期的合作关系；目前公司作物科学板块\n\n拥有发明专利      92 项、实用新型专利         39项，已公开的在审发明专利             41 项。主导产品为生物农药，包括\n\n拥有原母药登记证的春雷霉素、多抗霉素、中生菌素、淡紫拟青霉、谷维菌素、枯草芽孢杆菌等六大\n\n系列产品以及其相关的制剂产品，六大系列产品农药登记证共                            46个，远大作物科学（陕西）与远大作\n\n物科学（福建）全部产品拥有农药登记证                   84 个，肥料登记证        34个（包括：微生物浓缩制剂、微生物\n\n菌剂、土壤修复菌剂、根瘤菌菌剂、生物有机肥、有机水溶肥、复合微生物肥料等），备案的大、中、\n\n微量元素水溶肥证件         36 个。\n\n\n    公司基于近年来农业产业链上的探索和订单农业模式的尝试积累的经验与对中药材品质、标准和\n\n强化源头控制的了解开展中药材项目尽调，于                     2026年  2月成功设立远大种业（甘肃），公司布局中药\n\n材全产业链尚处于起步阶段，业务基础较为薄弱，将以开放姿态与产业链各方协同合作、共同发展，\n\n依托道地中药材种质研发与绿色种植技术，助力乡村振兴战略落地，推动区域中药材产业规范化发展。\n\n以期在甘肃省道地产区构建“种质研发-规范种植-加工销售-终端产品”的全闭环体系，实现中药材从\n\n源头到终端的全程可控。远大种业（甘肃）重点开展中药材种质创制与生物育种、现代农业设施无土\n\n种苗繁育技术体系研发与产业化、中药大健康产品深度开发及其商业化业务，顺应现代农业发展趋势\n\n精准布局中药材产业链，深挖高价值中药材细分市场潜力，进一步延伸产业价值链条，拓展业务边界，\n\n培育创新盈利增长点。同时，这一举措将有力推动公司作物产业向纵深发展，以标准化贯穿种质研发、\n\n种植管理、加工生产全环节，以品质化筑牢产品核心竞争力，以品牌化提升产业附加值与市场影响力，\n\n助力公司在作物科学领域构建              “标准引领、品质为王、品牌赋能”              的长效发展机制，夯实全产业链竞争\n\n优势。\n\n\n    （二）贸易领域\n\n\n\n\n\n\n\n                                                                                          12"
+          }
+        ],
+        "table_context": "相邻片段按原页顺序保留；续表的表头、单位与数据须共同引用。"
+      },
+      {
+        "evidence_id": "source-0005",
+        "document_version": "87550480388a558010e710cbdcfd7a2693df1e5f36e3176882e70ade4ea37676",
+        "section_path": [
+          "第三节 管理层讨论与分析",
+          "一、报告期内公司从事的主要业务"
+        ],
+        "physical_pages": [
+          13
+        ],
+        "source_spans": [
+          {
+            "page": 13,
+            "start": 0,
+            "end": 1111,
+            "quote": "                                                       远大产业控股股份有限公司         2025年年度报告全文\n\n\n    贸易领域，公司主要从事能源化工、各类金属、农产品、软商品等大宗商品贸易以及终端消费品\n\n的外贸出口业务，是一家以渠道客户和产业服务为基础，结合物流配送、价格管理、风险对冲、研究\n\n交易、期现套保等业务和服务的平台式贸易综合服务商。\n\n    远大物产是公司贸易领域的核心经营和管理平台，长期坚持大宗商品贸易综合服务商的市场定位，\n\n明确服务产业、管理风险、创造价值的战略目标，以产业和客户为核心、人才团队为导向、风控合规\n\n为基础，长期深耕贸易领域，与多家世界                   500 强企业和行业巨头建立战略伙伴关系。远大物产坚持进\n\n出口外贸综合服务，配套跨境电商运营，助力中小型外贸企业跨境出海和市场拓展，为国内外上千家\n\n中小企业提供商品、信息、物流配送、汇率管理等综合服务。远大物产以内生发展为基础，注重人才\n\n梯队建设和团队优化，在渠道维护基础上强化产业和宏观研究，为上下游客户提供信息策略分享、库\n\n存及价格管理、物流优化等多方位服务，以专业的运营效率、良好的风险管理和行业资源整合能力，\n\n提供更多服务、更大价值，进而稳定企业内在的盈利能力。\n\n    （三）特种油脂领域\n\n    特种油脂领域，公司旗下远大食品是专业生产食用特种油脂的高新技术企业，产品广泛应用于烘焙\n\n食品、乳制品、餐饮食品等多个领域。公司始终坚守安全与质量至上的原则，严格遵循国家油制品食品\n\n卫生标准开展生产设计，引进全套丹麦进口特种油脂生产设备，实现生产关键环节的自动调控与全程记\n\n录，保障产品的天然、安全及可追溯性；顺利通过                       ISO9001 质量管理体系、ISO22000        食品安全管理体\n\n系及  HACCP 危害分析与关键控制点等多项权威认证；研发实力突出，拥有广州研发中心，与国内相关食\n\n品院校、科研院所保持深度合作，在及时捕捉并掌握国际先进烘焙油脂专业技术的同时，高效推动科研\n\n技术成果的市场化转化；秉持天然、健康、创新的发展理念，针对不同来源油料的特性开展深入研究，\n\n在风味组合筛选、发酵技术研发、酶解技术应用等多个维度均取得显著突破，旗下卡米尔、阿黛尔、邦\n\n博、鸿信、京香等系列品牌，历经                20年市场沉淀，不仅获得广大合作伙伴的高度认可，更赢得国内大\n\n型食品企业、烘焙连锁企业及终端消费者的一致好评。\n\n\n"
+          }
+        ],
+        "table_context": "相邻片段按原页顺序保留；续表的表头、单位与数据须共同引用。"
+      },
+      {
+        "evidence_id": "source-0006",
+        "document_version": "87550480388a558010e710cbdcfd7a2693df1e5f36e3176882e70ade4ea37676",
+        "section_path": [
+          "第三节 管理层讨论与分析",
+          "1.1 作物科学领域"
+        ],
+        "physical_pages": [
+          26
+        ],
+        "source_spans": [
+          {
+            "page": 26,
+            "start": 170,
+            "end": 1380,
+            "quote": "1.1 作物科学领域\n\n\n    作物科学是公司贸产一体化转型的核心引擎，种业是全产业链布局的源头根基，中药材是战略落地\n\n的关键突破方向，三者以“作物”为核心形成深度协同、相互赋能的业务生态，共同构筑起“生物农业\n\n技术支撑+优质种质资源保障+特色作物全链运营”的核心竞争力。公司立足生物农业技术优势，延伸布\n\n局种业与中药材全产业链，从源头把控种质资源，以绿色农资产品与技术服务赋能种植环节，最终通过\n\n精深加工与终端销售实现价值闭环，形成贯穿“种质创新-种植赋能-产品变现”的完整产业逻辑，为公\n\n司长期高质量发展奠定坚实基础。公司作物科学板块聚焦农业产业链高价值环节深耕布局，持续加大研\n\n发创新投入，不断引进、转化、整合新产品、新技术、新资源，丰富产品管线，以技术与市场双轮驱动\n\n发展，致力于打造集研发、生产、市场推广、销售与服务于一体，兼具规模优势、高质量发展特性、成\n\n本领先能力且盈利能力突出的行业标杆企业。\n\n    （1）种业战略布局：筑牢全产业链源头根基\n\n    种业作为农业产业链的源头与核心环节，是保障国家粮食安全、提升农产品品质的战略基石，更是\n\n公司实现农业全产业链布局的关键抓手。公司将种业确立为未来重大战略布局方向，依托多年农业产业\n\n链探索经验与订单农业模式积累，精准把握中药材品质管控与源头控制核心需求，于                                       2026 年 2 月成功\n\n设立控股子公司远大种业（甘肃）。该子公司聚焦甘肃省道地产区，重点开展中药材种质创制与生物育\n\n种、现代农业设施无土种苗繁育技术体系研发与产业化、中药大健康产品深度开发及商业化业务，致力\n\n于构建“种子研发-规范种植-加工销售-终端产品”的全闭环体系，实现中药材从源头到终端的全程可\n\n控。种业布局的核心战略意义在于：一方面，掌控优质种质资源能够从源头锁定农产品（尤其是高价值\n\n中药材）的品质稳定性与稀缺性，为下游种植、加工、终端销售环节奠定核心基础；另一方面，通过种\n\n业与现有生物农业业务的深度协同，形成“定制化种子+配套生物农资+标准化种植技术”的一体化解决\n\n方案，显著提升产业竞争力与客户粘性，构筑难以复制的全产业链壁垒。同时，中药材种质研发、品种\n\n推广及市场验证需要合理周期，公司将稳步推进、长期培育。\n\n    （2）生物农业与种业协同：打造“种药肥一体化”核心能力\n\n    公司布局农业行业已逾五年，通过并购重组、产品研发与技术引进，在生物农药、微生物菌剂、生\n\n物肥料核心赛道精耕细作，形成了深厚的技术积淀与产品矩阵。当前，公司正持续强化生物农业与种业\n\n\n                                                                                           26"
+          }
+        ],
+        "table_context": "相邻片段按原页顺序保留；续表的表头、单位与数据须共同引用。"
+      },
+      {
+        "evidence_id": "source-0007",
+        "document_version": "87550480388a558010e710cbdcfd7a2693df1e5f36e3176882e70ade4ea37676",
+        "section_path": [
+          "第三节 管理层讨论与分析",
+          "1.1 作物科学领域"
+        ],
+        "physical_pages": [
+          27
+        ],
+        "source_spans": [
+          {
+            "page": 27,
+            "start": 0,
+            "end": 1520,
+            "quote": "                                                       远大产业控股股份有限公司         2025年年度报告全文\n\n\n的联动协同，以期实现“种药肥一体化”深度发展：在种质资源创新阶段，依托生物农业领域的发酵技\n\n术、生物活性检测技术，开展种子与生物农药、生物肥料的适配性研究，培育抗逆性强、有效成分含量\n\n高、适配绿色防控方案的优质中药材及经济作物品种；在种植环节，为合作种植户提供“定制化种子+\n\n配套生物农药+专用微生物菌剂+精准植保服务”的全周期解决方案，既确保种子优良性状充分发挥，又\n\n通过绿色农资产品实现提质增产与生态保护的双重目标，同时依托标准化种植流程保障中药材品质均一\n\n性；在技术迭代层面，借助种业的田间试验数据持续优化生物农药、肥料的配方与施用方案，形成“研\n\n发-应用-反馈-迭代”的良性循环，进一步巩固技术壁垒。\n\n    （3）中药材全产业链布局：从全球资源整合到终端闭环落地\n\n    公司以高价值中药材为核心突破口，坚定以种业为源头核心，稳步探索中药材全产业链布局，当前\n\n业务尚处起步阶段、基础薄弱，将与产业链各方开放协同、共同发展，依托绿色种植技术助力乡村振兴，\n\n不追求短期规模扩张。依托远大种业（甘肃）的优质种质资源、先进生物育种技术与无土种苗繁育体系，\n\n计划在甘肃道地产区推进中药材规范化种植基地建设，结合公司自主研发的生物农药、微生物菌剂等绿\n\n色农资产品，构建“良种            + 良法   + 绿色防控”一体化种植模式，从种植环节保障中药材有效成分含量\n\n与品质稳定性，形成可控、可追溯、可持续的原料供给生态，为下游加工销售与终端产品开发筑牢核心\n\n壁垒，全面提升产业链附加值与品牌竞争力。\n\n    （4）产业化基础夯实：支撑多板块协同落地\n\n    公司持续夯实作物科学、种业与中药材领域的工业管理体系，技术、研发、质量及生产管理等核心\n\n人才批量加盟，充实至生产制造各环节关键岗位，推动生产技术水平稳步提升，产能释放效率持续优化。\n\n远大作物科学（陕西）于年初立项建设四期工程，项目以扩大产能、提升制造能力、降低综合生产成本\n\n为核心目标，目前已完成前期立项、招标等筹备工作，正式进入施工建设阶段，将为种业与生物农业的\n\n协同发展、中药材种植的绿色农资配套提供坚实的产能支撑。同时，公司积极拓展马铃薯等经济作物全\n\n产业链合作模式，将中药材全产业链运营经验复制推广，实现从种子、农药、肥料等农资投入品到订单\n\n加工产品的全链条布局，进一步丰富全产业链运营能力，为多品类作物布局提供成熟借鉴。\n\n    （5）深化农业产业链布局，提供作物全周期解决方案\n\n    公司以种业为源头牵引，向农业产业链上下游延伸业务边界，同步覆盖粮食作物、经济作物及中药\n\n材领域，拓展农产品与中药材订单新业务，实现从优质种子、生物农药、微生物菌剂等农资投入品，到\n\n道地中药材及各类农产品的全链条深度布局。依托作物科学板块在绿色农资领域的生产优势与技术积淀，\n\n以生物农药、生物菌肥、生物刺激素为核心，融合专业植保服务与良种适配技术，为种植户提供贯穿选\n\n种、栽培、管护的种植全周期综合解决方案，既助力粮食作物、经济作物实现产量提升与品质优化，也\n\n为中药材规范化种植提供“良种+良法+绿色防控”一体化支持，保障道地药材有效成分含量与安全性。\n\n                                                                                          27"
+          }
+        ],
+        "table_context": "相邻片段按原页顺序保留；续表的表头、单位与数据须共同引用。"
+      },
+      {
+        "evidence_id": "source-0008",
+        "document_version": "87550480388a558010e710cbdcfd7a2693df1e5f36e3176882e70ade4ea37676",
+        "section_path": [
+          "第三节 管理层讨论与分析",
+          "1.1 作物科学领域"
+        ],
+        "physical_pages": [
+          28
+        ],
+        "source_spans": [
+          {
+            "page": 28,
+            "start": 0,
+            "end": 162,
+            "quote": "                                                       远大产业控股股份有限公司         2025年年度报告全文\n\n\n同时，公司凭借自身渠道资源优势，制定并严格把控订单标准化体系，持续拓展业务覆盖范围，构建起\n\n“研发-生产-流通”的完整产业体系。\n\n\n    "
+          }
+        ],
+        "table_context": "相邻片段按原页顺序保留；续表的表头、单位与数据须共同引用。"
+      },
+      {
+        "evidence_id": "source-0009",
+        "document_version": "87550480388a558010e710cbdcfd7a2693df1e5f36e3176882e70ade4ea37676",
+        "section_path": [
+          "第三节 管理层讨论与分析",
+          "1.2 贸易领域"
+        ],
+        "physical_pages": [
+          28
+        ],
+        "source_spans": [
+          {
+            "page": 28,
+            "start": 162,
+            "end": 1408,
+            "quote": "1.2 贸易领域\n\n\n    贸易领域是公司传统业务的核心支柱，长期稳居市场领先地位，与多家世界                                  500强企业及行业巨头\n\n建立战略合作伙伴关系，为国内上千家中小企业提供商品供应、信息咨询、物流仓储等一站式综合服务。\n\n报告期内，公司贸易板块坚守“以产业服务为基础、以风控合规为保障、以人才团队为核心”的发展原\n\n则，综合研判外部市场形势变化与企业经营实际，确立“防风险、练内功”的经营思路，在复杂多变的\n\n不利市场环境中实现经营稳中有进、整体发展态势平稳。\n\n    （1）强化风险预警体系建设，激活组织机制与发展活力\n\n    报告期内，国内市场整体需求增长放缓，中美贸易摩擦及全球地缘冲突持续加剧，大宗商品贸易行\n\n业整体盈利表现不佳，市场信用风险与外部不确定性因素显著增加。公司顺势将“防风险”置于更重要\n\n的战略位置，持续完善以客商信用管理、预付款授信、进项税管理为核心的风险预警体系，强化业务安\n\n全与合规经营的自查自纠工作，健全新引进、新开发业务的风险识别与应对体系，动态修订完善各项业\n\n务操作规范。针对潜在的异常数据与风险信号，结合团队专业能力及业务类型实施动态升级管理与前置\n\n干预，秉持先稳后进、稳中求进的原则推进各项经营工作。\n\n    在引进增设新业务团队的同时，公司进一步聚焦核心主业与优势业务赛道，明确团队优化标准，持\n\n续调整竞争力薄弱、经营效益不佳的业务团队；对经营成效优异、业绩表现突出的团队实施股权改革，\n\n赋予其更多自主经营权限并强化激励机制。同时，公司深入推行“守正创新、简单透明、结果导向、人\n\n才为本”的文化理念，通过举办各类文化活动凝聚组织合力、激活团队活力，持续优化组织运行机制，\n\n宣导积极向上、富有活力的企业文化，稳步提升各团队的经营管理能力与市场核心竞争力。\n\n    （2）坚守产业服务发展根基，聚焦人才团队核心建设\n\n    报告期内，面对外部风险加剧、行业盈利难度加大的市场环境，各业务团队保持战略定力，紧扣经\n\n营核心重点，聚焦主营品种深耕细作，聚力提升产业服务能力，持续巩固优势业务的市场竞争力，在行\n\n业周期底部逆周期夯实主营业务优势与市场份额，苦练内功以稳固上下游合作渠道与经营利润。报告期\n\n内，各下属业务团队的主营业务稳步推进，核心客户渠道持续巩固，整体经营保持稳健态势。\n\n    公司始终将人才团队建设作为核心发展抓手，深化与重点院校的校企合作与互动联系。报告期内，\n\n通过续办暑期大宗商品探索营、公司新人学习成长营，以及举办行业公益性“鲲鹏班”等多元形式，加\n\n快优秀青年人才的选拔、引进与培养；对近三年招聘的应届毕业生开展岗位匹配分析与职业发展访谈，\n\n\n\n                                                                                           28"
+          }
+        ],
+        "table_context": "相邻片段按原页顺序保留；续表的表头、单位与数据须共同引用。"
+      },
+      {
+        "evidence_id": "source-0010",
+        "document_version": "87550480388a558010e710cbdcfd7a2693df1e5f36e3176882e70ade4ea37676",
+        "section_path": [
+          "第三节 管理层讨论与分析",
+          "1.2 贸易领域"
+        ],
+        "physical_pages": [
+          29
+        ],
+        "source_spans": [
+          {
+            "page": 29,
+            "start": 0,
+            "end": 237,
+            "quote": "                                                       远大产业控股股份有限公司         2025年年度报告全文\n\n\n系统总结人才培养经验并优化培养体系；持续引进业绩扎实、理念契合、经营稳健的外部优秀专业团队，\n\n如钢铁出口、黑色期现与交易、农产品油粕等团队，进一步丰富公司业务版图与产品布局；同时以经营\n\n目标与业绩结果为导向，稳步推进存量人才结构优化与团队年轻化建设，为业务持续发展筑牢人才根基。\n\n    "
+          }
+        ],
+        "table_context": "相邻片段按原页顺序保留；续表的表头、单位与数据须共同引用。"
+      },
+      {
+        "evidence_id": "source-0011",
+        "document_version": "87550480388a558010e710cbdcfd7a2693df1e5f36e3176882e70ade4ea37676",
+        "section_path": [
+          "第三节 管理层讨论与分析",
+          "1.3 特种油脂领域",
+          "2、收入与成本"
+        ],
+        "physical_pages": [
+          30
+        ],
+        "source_spans": [
+          {
+            "page": 30,
+            "start": 538,
+            "end": 3865,
+            "quote": "2、收入与成本\n\n（1）      营业收入构成\n\n\n                                                                                                                                  单位：元\n                                             2025  年                                            2024  年                          同比增减\n                                  金额                 占营业收入比重                           金额                占营业收入比重\n 营业收入合计                   75,049,626,720.01                          100%     73,284,201,741.73                        100%            2.41%\n 分行业\n 商品贸易                     74,428,747,817.22                       99.17%      72,691,183,691.39                     99.19%             2.39%\n 特种油脂                         234,367,251.06                       0.31%          248,305,789.49                      0.34%           -5.61%\n 作物科学                         323,454,033.79                       0.43%          287,308,449.51                      0.39%           12.58%\n 物流代理                          55,336,087.23                       0.07%            47,742,649.86                     0.07%           15.90%\n 其他                             7,721,530.71                       0.01%             9,661,161.48                     0.01%          -20.08%\n 分产品\n 塑胶类商品贸易                   6,928,766,638.23                        9.23%        6,949,569,275.43                      9.72%           -0.30%\n 橡塑类商品贸易                   2,637,965,287.93                        3.51%        3,043,955,358.59                      4.28%          -13.34%\n 液化类商品贸易                  33,233,644,718.17                       44.28%      35,832,342,746.89                     48.08%            -7.25%\n 金属类商品贸易                  29,484,722,270.69                       39.29%      23,440,628,447.73                     32.29%            25.78%\n 农产品类商品贸                      725,251,100.13                       0.97%        2,450,109,803.47                      3.43%          -70.40%\n 易\n 其他类商品贸易                   1,418,397,802.07                        1.89%          974,578,059.28                      1.36%           45.54%\n 作物科学                         323,454,033.79                       0.43%          287,308,449.51                      0.40%           12.58%\n 特种油脂                         234,367,251.06                       0.31%          248,305,789.49                      0.35%           -5.61%\n 物流代理服务                        55,336,087.23                       0.07%            47,742,649.86                     0.07%           15.90%\n 其他                             7,721,530.71                       0.01%             9,661,161.48                     0.01%          -20.08%\n 分地区\n 国内销售                     69,949,931,710.70                       93.20%      68,490,701,563.11                     93.46%             2.13%\n 国外销售                      5,099,695,009.31                        6.80%        4,793,500,178.62                      6.54%            6.39%\n\n\n（2）     占公司营业收入或营业利润                     10%以上的行业、产品、地区、销售模式的情况\n\n\n适用      □不适用\n                                                                                                                                  单位：元\n\n\n                                                                                                                                             30"
+          }
+        ],
+        "table_context": "相邻片段按原页顺序保留；续表的表头、单位与数据须共同引用。"
+      },
+      {
+        "evidence_id": "source-0012",
+        "document_version": "87550480388a558010e710cbdcfd7a2693df1e5f36e3176882e70ade4ea37676",
+        "section_path": [
+          "第三节 管理层讨论与分析",
+          "1.3 特种油脂领域",
+          "2、收入与成本"
+        ],
+        "physical_pages": [
+          31
+        ],
+        "source_spans": [
+          {
+            "page": 31,
+            "start": 0,
+            "end": 4515,
+            "quote": "                                                                                                    远大产业控股股份有限公司                          2025   年年度报告全文\n\n\n                                                                                                        营业收入比                 营业成本比                 毛利率比上\n                                营业收入                            营业成本                     毛利率            上年同期增                 上年同期增                 年同期增减\n                                                                                                              减                     减\n 分行业\n 商品贸易                    74,428,747,817.22                74,081,522,484.71                0.47%                 2.39%                 2.49%                -0.09%\n 特种油脂                         234,367,251.06                   209,286,147.53            10.70%                -5.61%                 -2.54%                -2.82%\n 作物科学                         323,454,033.79                   203,420,459.54            37.11%                12.58%                  4.95%                 4.57%\n 分产品\n 塑胶类商品贸                    6,928,766,638.23                6,892,971,848.16                0.52%               -0.30%                  0.50%                -0.79%\n 易\n 液化类商品贸                  33,233,644,718.17                33,071,248,984.00                0.49%               -7.25%                 -7.23%                -0.02%\n 易\n 金属类商品贸                  29,484,722,270.69                29,284,775,880.34                0.68%               25.78%                 25.11%                 0.54%\n 易\n 农产品类商品                       725,251,100.13                   722,078,226.67              0.44%              -70.40%               -70.62%                  0.76%\n 贸易\n 作物科学                         323,454,033.79                   203,420,459.54            37.11%                12.58%                  4.95%                 4.57%\n 特种油脂                         234,367,251.06                   209,286,147.53            10.70%                -5.61%                 -2.54%                -2.82%\n 分地区\n 国内销售                    69,949,931,710.70                69,526,155,149.37                0.61%                 2.13%                 2.60%                -0.45%\n 国外销售                      5,099,695,009.31                4,990,003,610.23                2.15%                 6.39%                 0.89%                 5.33%\n\n公司主营业务数据统计口径在报告期发生调整的情况下，公司最近                                                              1 年按报告期末口径调整后的主营业务数据\n□适用       不适用\n\n\n（3）      公司实物销售收入是否大于劳务收入\n\n\n是     □否\n\n       行业分类                           项目                        单位                        2025   年                        2024   年                   同比增减\n 商品贸易                        销售量                         元                         74,428,747,817.22              72,691,183,691.39                          2.39%\n                             库存量                         元                          1,215,061,080.71                   938,994,286.70                       29.40%\n                             销售量                         元                             234,367,251.06                  248,305,789.49                       -5.61%\n 特种油脂                        生产量                         元                             205,225,293.81                  221,737,154.18                       -7.45%\n                             库存量                         元                               35,616,829.60                   40,704,062.31                    -12.50%\n                             销售量                         元                             323,454,033.79                  287,308,449.51                       12.58%\n 作物科学                        生产量                         元                             195,064,499.97                  195,508,535.73                       -0.23%\n                             库存量                         元                               64,457,273.71                   77,741,459.32                    -17.09%\n\n相关数据同比发生变动                      30%以上的原因说明\n□适用       不适用\n\n\n（4）      公司已签订的重大销售合同、重大采购合同截至本报告期的履行情况\n\n\n□适用       不适用\n\n\n（5）      营业成本构成\n\n\n行业和产品分类\n\n                                                                                                                                                       单位：元\n\n\n\n                                                                                                                                                                    31"
+          }
+        ],
+        "table_context": "相邻片段按原页顺序保留；续表的表头、单位与数据须共同引用。"
+      },
+      {
+        "evidence_id": "source-0013",
+        "document_version": "87550480388a558010e710cbdcfd7a2693df1e5f36e3176882e70ade4ea37676",
+        "section_path": [
+          "第三节 管理层讨论与分析",
+          "1.3 特种油脂领域",
+          "2、收入与成本"
+        ],
+        "physical_pages": [
+          32
+        ],
+        "source_spans": [
+          {
+            "page": 32,
+            "start": 0,
+            "end": 4327,
+            "quote": "                                                                                               远大产业控股股份有限公司                        2025   年年度报告全文\n\n\n                                                               2025   年                                     2024   年\n     行业分类                      项目                                              占营业                                          占营业              同比增减\n                                                          金额                   成本比                     金额                   成本比\n                                                                                  重                                            重\n 商品贸易                   营业成本                     74,081,522,484.71              99.42%        72,280,581,167.81              99.41%                  2.49%\n 特种油脂                   营业成本                          209,286,147.53             0.28%             214,731,894.98              0.30%                -2.54%\n 作物科学                   营业成本                          203,420,459.54             0.27%             193,826,099.11              0.27%                 4.95%\n 物流代理                   营业成本                           15,243,559.32             0.02%              14,514,439.00              0.02%                 5.02%\n 其他                     营业成本                             6,686,108.50            0.01%               4,584,196.68              0.01%                45.85%\n 合计                     营业成本                     74,516,158,759.60            100.00%         72,708,237,797.58             100.00%                  2.49%\n\n                                                                                                                                                单位：元\n\n                                                               2025   年                                     2024   年\n     产品分类                      项目                                              占营业                                          占营业              同比增减\n                                                          金额                   成本比                     金额                   成本比\n                                                                                  重                                            重\n 塑胶类商品贸                 营业成本                       6,892,971,848.16              9.25%          6,858,390,060.54               9.43%                 0.50%\n 易\n 橡塑类商品贸                 营业成本                       2,680,235,786.18              3.60%          2,942,890,743.96               4.05%                -8.93%\n 易\n 液化类商品贸                 营业成本                     33,071,248,984.00              44.38%        35,649,309,793.47              49.03%                 -7.23%\n 易\n 金属类商品贸                 营业成本                     29,284,775,880.34              39.30%        23,407,195,756.93              32.19%                 25.11%\n 易\n 农产品类商品                 营业成本                          722,078,226.67             0.97%          2,457,932,825.36               3.38%              -70.62%\n 贸易\n 其他类商品贸                 营业成本                       1,430,211,759.36              1.92%             964,861,987.55              1.33%                48.23%\n 易\n 特种油脂                   营业成本                          209,286,147.53             0.28%             214,731,894.98              0.30%                -2.54%\n 作物科学                   营业成本                          203,420,459.54             0.27%             193,826,099.11              0.27%                 4.95%\n 物流代理服务                 营业成本                           15,243,559.32             0.02%              14,514,439.00              0.02%                 5.02%\n 其他                     营业成本                             6,686,108.50            0.01%                4,584,196.68             0.01%                45.85%\n 合计                     营业成本                     74,516,158,759.60            100.00%         72,708,237,797.58             100.00%                  2.49%\n\n说明：营业成本主要为原材料。\n\n\n（6）     报告期内合并范围是否发生变动\n\n\n是     □否\n\n\n     截止     2025   年   12 月   31  日，本公司纳入合并范围的子公司共                                 39 户，详见第八节、十“在其他主体中的权益”。本年\n度合并范围比上年度增加子公司                            2 户，减少子公司               3 户；详见第八节、九“合并范围的变更”。\n\n\n（7）     公司报告期内业务、产品或服务发生重大变化或调整有关情况\n\n\n□适用       不适用\n\n\n（8）     主要销售客户和主要供应商情况\n\n\n"
+          }
+        ],
+        "table_context": "相邻片段按原页顺序保留；续表的表头、单位与数据须共同引用。"
+      }
+    ],
+    "limitations": [
+      "本次补充阅读仅针对指定收入模式问题，未读取或核对其他要素或未选章节，不构成对公司收入模式或订单农业执行情况的完整覆盖。"
+    ],
+    "supply_chain": null,
+    "generation": {
+      "prompt_version": "company_profile_workpaper.2026-12-01.stage-bound.v24",
+      "preprocessing_version": "toc_sections_native_layout.v9.nested-parenthetical-items",
+      "section_guide_version": "company_profile_section_guide.2026-12-05.table-column-uncertainty.v10",
+      "selection": {
+        "purpose": "select_profile_sections",
+        "request_id": "bp-work-5ca890be9e850f0b41bc3c0d:workpaper:sections",
+        "request_hash": "b86be4a8ee5e537068def0a26fdc135b7f934cd7382b0ceac866b733075a9112",
+        "response_hash": "357026f4aa1fc0fefad9f81dd68506d2d7900f0114029d1a23113fb3eb5ec802",
+        "source_label": "scorpio:deepseek-flash",
+        "model": "deepseek-v4-flash",
+        "selected_profile": "semantic_extraction__scorpio_deepseek",
+        "logical_profile": "semantic_extraction",
+        "route_fingerprint": "071b70ff9d66daad2bc596512eb5cc12d4903d6b1880540d9533a743652f71d9",
+        "finish_reason": "stop",
+        "reasoning_effort": "high",
+        "contract_status": "accepted",
+        "usage": {
+          "input_tokens": 22903,
+          "output_tokens": 3536,
+          "total_tokens": 26439
+        },
+        "scope_kind": "report_heading_index",
+        "heading_count": 900,
+        "section_ids": [
+          "section-0001",
+          "section-0002",
+          "section-0003",
+          "section-0004",
+          "section-0005",
+          "section-0006",
+          "section-0007",
+          "section-0008",
+          "section-0009",
+          "section-0010",
+          "section-0011",
+          "section-0012",
+          "section-0013",
+          "section-0014",
+          "section-0015",
+          "section-0016",
+          "section-0017",
+          "section-0018",
+          "section-0019",
+          "section-0020",
+          "section-0021",
+          "section-0022",
+          "section-0023",
+          "section-0024",
+          "section-0025",
+          "section-0026",
+          "section-0027",
+          "section-0028",
+          "section-0029",
+          "section-0030",
+          "section-0031",
+          "section-0032",
+          "section-0033",
+          "section-0034",
+          "section-0035",
+          "section-0036",
+          "section-0037",
+          "section-0038",
+          "section-0039",
+          "section-0040",
+          "section-0041",
+          "section-0042",
+          "section-0043",
+          "section-0044",
+          "section-0045",
+          "section-0046",
+          "section-0047",
+          "section-0048",
+          "section-0049",
+          "section-0050",
+          "section-0051",
+          "section-0052",
+          "section-0053",
+          "section-0054",
+          "section-0055",
+          "section-0056",
+          "section-0057",
+          "section-0058",
+          "section-0059",
+          "section-0060",
+          "section-0061",
+          "section-0062",
+          "section-0063",
+          "section-0064",
+          "section-0065",
+          "section-0066",
+          "section-0067",
+          "section-0068",
+          "section-0069",
+          "section-0070",
+          "section-0071",
+          "section-0072",
+          "section-0073",
+          "section-0074",
+          "section-0075",
+          "section-0076",
+          "section-0077",
+          "section-0078",
+          "section-0079",
+          "section-0080",
+          "section-0081",
+          "section-0082",
+          "section-0083",
+          "section-0084",
+          "section-0085",
+          "section-0086",
+          "section-0087",
+          "section-0088",
+          "section-0089",
+          "section-0090",
+          "section-0091",
+          "section-0092",
+          "section-0093",
+          "section-0094",
+          "section-0095",
+          "section-0096",
+          "section-0097",
+          "section-0098",
+          "section-0099",
+          "section-0100",
+          "section-0101",
+          "section-0102",
+          "section-0103",
+          "section-0104",
+          "section-0105",
+          "section-0106",
+          "section-0107",
+          "section-0108",
+          "section-0109",
+          "section-0110",
+          "section-0111",
+          "section-0112",
+          "section-0113",
+          "section-0114",
+          "section-0115",
+          "section-0116",
+          "section-0117",
+          "section-0118",
+          "section-0119",
+          "section-0120",
+          "section-0121",
+          "section-0122",
+          "section-0123",
+          "section-0124",
+          "section-0125",
+          "section-0126",
+          "section-0127",
+          "section-0128",
+          "section-0129",
+          "section-0130",
+          "section-0131",
+          "section-0132",
+          "section-0133",
+          "section-0134",
+          "section-0135",
+          "section-0136",
+          "section-0137",
+          "section-0138",
+          "section-0139",
+          "section-0140",
+          "section-0141",
+          "section-0142",
+          "section-0143",
+          "section-0144",
+          "section-0145",
+          "section-0146",
+          "section-0147",
+          "section-0148",
+          "section-0149",
+          "section-0150",
+          "section-0151",
+          "section-0152",
+          "section-0153",
+          "section-0154",
+          "section-0155",
+          "section-0156",
+          "section-0157",
+          "section-0158",
+          "section-0159",
+          "section-0160",
+          "section-0161",
+          "section-0162",
+          "section-0163",
+          "section-0164",
+          "section-0165",
+          "section-0166",
+          "section-0167",
+          "section-0168",
+          "section-0169",
+          "section-0170",
+          "section-0171",
+          "section-0172",
+          "section-0173",
+          "section-0174",
+          "section-0175",
+          "section-0176",
+          "section-0177",
+          "section-0178",
+          "section-0179",
+          "section-0180",
+          "section-0181",
+          "section-0182",
+          "section-0183",
+          "section-0184",
+          "section-0185",
+          "section-0186",
+          "section-0187",
+          "section-0188",
+          "section-0189",
+          "section-0190",
+          "section-0191",
+          "section-0192",
+          "section-0193",
+          "section-0194",
+          "section-0195",
+          "section-0196",
+          "section-0197",
+          "section-0198",
+          "section-0199",
+          "section-0200",
+          "section-0201",
+          "section-0202",
+          "section-0203",
+          "section-0204",
+          "section-0205",
+          "section-0206",
+          "section-0207",
+          "section-0208",
+          "section-0209",
+          "section-0210",
+          "section-0211",
+          "section-0212",
+          "section-0213",
+          "section-0214",
+          "section-0215",
+          "section-0216",
+          "section-0217",
+          "section-0218",
+          "section-0219",
+          "section-0220",
+          "section-0221",
+          "section-0222",
+          "section-0223",
+          "section-0224",
+          "section-0225",
+          "section-0226",
+          "section-0227",
+          "section-0228",
+          "section-0229",
+          "section-0230",
+          "section-0231",
+          "section-0232",
+          "section-0233",
+          "section-0234",
+          "section-0235",
+          "section-0236",
+          "section-0237",
+          "section-0238",
+          "section-0239",
+          "section-0240",
+          "section-0241",
+          "section-0242",
+          "section-0243",
+          "section-0244",
+          "section-0245",
+          "section-0246",
+          "section-0247",
+          "section-0248",
+          "section-0249",
+          "section-0250",
+          "section-0251",
+          "section-0252",
+          "section-0253",
+          "section-0254",
+          "section-0255",
+          "section-0256",
+          "section-0257",
+          "section-0258",
+          "section-0259",
+          "section-0260",
+          "section-0261",
+          "section-0262",
+          "section-0263",
+          "section-0264",
+          "section-0265",
+          "section-0266",
+          "section-0267",
+          "section-0268",
+          "section-0269",
+          "section-0270",
+          "section-0271",
+          "section-0272",
+          "section-0273",
+          "section-0274",
+          "section-0275",
+          "section-0276",
+          "section-0277",
+          "section-0278",
+          "section-0279",
+          "section-0280",
+          "section-0281",
+          "section-0282",
+          "section-0283",
+          "section-0284",
+          "section-0285",
+          "section-0286",
+          "section-0287",
+          "section-0288",
+          "section-0289",
+          "section-0290",
+          "section-0291",
+          "section-0292",
+          "section-0293",
+          "section-0294",
+          "section-0295",
+          "section-0296",
+          "section-0297",
+          "section-0298",
+          "section-0299",
+          "section-0300",
+          "section-0301",
+          "section-0302",
+          "section-0303",
+          "section-0304",
+          "section-0305",
+          "section-0306",
+          "section-0307",
+          "section-0308",
+          "section-0309",
+          "section-0310",
+          "section-0311",
+          "section-0312",
+          "section-0313",
+          "section-0314",
+          "section-0315",
+          "section-0316",
+          "section-0317",
+          "section-0318",
+          "section-0319",
+          "section-0320",
+          "section-0321",
+          "section-0322",
+          "section-0323",
+          "section-0324",
+          "section-0325",
+          "section-0326",
+          "section-0327",
+          "section-0328",
+          "section-0329",
+          "section-0330",
+          "section-0331",
+          "section-0332",
+          "section-0333",
+          "section-0334",
+          "section-0335",
+          "section-0336",
+          "section-0337",
+          "section-0338",
+          "section-0339",
+          "section-0340",
+          "section-0341",
+          "section-0342",
+          "section-0343",
+          "section-0344",
+          "section-0345",
+          "section-0346",
+          "section-0347",
+          "section-0348",
+          "section-0349",
+          "section-0350",
+          "section-0351",
+          "section-0352",
+          "section-0353",
+          "section-0354",
+          "section-0355",
+          "section-0356",
+          "section-0357",
+          "section-0358",
+          "section-0359",
+          "section-0360",
+          "section-0361",
+          "section-0362",
+          "section-0363",
+          "section-0364",
+          "section-0365",
+          "section-0366",
+          "section-0367",
+          "section-0368",
+          "section-0369",
+          "section-0370",
+          "section-0371",
+          "section-0372",
+          "section-0373",
+          "section-0374",
+          "section-0375",
+          "section-0376",
+          "section-0377",
+          "section-0378",
+          "section-0379",
+          "section-0380",
+          "section-0381",
+          "section-0382",
+          "section-0383",
+          "section-0384",
+          "section-0385",
+          "section-0386",
+          "section-0387",
+          "section-0388",
+          "section-0389",
+          "section-0390",
+          "section-0391",
+          "section-0392",
+          "section-0393",
+          "section-0394",
+          "section-0395",
+          "section-0396",
+          "section-0397",
+          "section-0398",
+          "section-0399",
+          "section-0400",
+          "section-0401",
+          "section-0402",
+          "section-0403",
+          "section-0404",
+          "section-0405",
+          "section-0406",
+          "section-0407",
+          "section-0408",
+          "section-0409",
+          "section-0410",
+          "section-0411",
+          "section-0412",
+          "section-0413",
+          "section-0414",
+          "section-0415",
+          "section-0416",
+          "section-0417",
+          "section-0418",
+          "section-0419",
+          "section-0420",
+          "section-0421",
+          "section-0422",
+          "section-0423",
+          "section-0424",
+          "section-0425",
+          "section-0426",
+          "section-0427",
+          "section-0428",
+          "section-0429",
+          "section-0430",
+          "section-0431",
+          "section-0432",
+          "section-0433",
+          "section-0434",
+          "section-0435",
+          "section-0436",
+          "section-0437",
+          "section-0438",
+          "section-0439",
+          "section-0440",
+          "section-0441",
+          "section-0442",
+          "section-0443",
+          "section-0444",
+          "section-0445",
+          "section-0446",
+          "section-0447",
+          "section-0448",
+          "section-0449",
+          "section-0450",
+          "section-0451",
+          "section-0452",
+          "section-0453",
+          "section-0454",
+          "section-0455",
+          "section-0456",
+          "section-0457",
+          "section-0458",
+          "section-0459",
+          "section-0460",
+          "section-0461",
+          "section-0462",
+          "section-0463",
+          "section-0464",
+          "section-0465",
+          "section-0466",
+          "section-0467",
+          "section-0468",
+          "section-0469",
+          "section-0470",
+          "section-0471",
+          "section-0472",
+          "section-0473",
+          "section-0474",
+          "section-0475",
+          "section-0476",
+          "section-0477",
+          "section-0478",
+          "section-0479",
+          "section-0480",
+          "section-0481",
+          "section-0482",
+          "section-0483",
+          "section-0484",
+          "section-0485",
+          "section-0486",
+          "section-0487",
+          "section-0488",
+          "section-0489",
+          "section-0490",
+          "section-0491",
+          "section-0492",
+          "section-0493",
+          "section-0494",
+          "section-0495",
+          "section-0496",
+          "section-0497",
+          "section-0498",
+          "section-0499",
+          "section-0500",
+          "section-0501",
+          "section-0502",
+          "section-0503",
+          "section-0504",
+          "section-0505",
+          "section-0506",
+          "section-0507",
+          "section-0508",
+          "section-0509",
+          "section-0510",
+          "section-0511",
+          "section-0512",
+          "section-0513",
+          "section-0514",
+          "section-0515",
+          "section-0516",
+          "section-0517",
+          "section-0518",
+          "section-0519",
+          "section-0520",
+          "section-0521",
+          "section-0522",
+          "section-0523",
+          "section-0524",
+          "section-0525",
+          "section-0526",
+          "section-0527",
+          "section-0528",
+          "section-0529",
+          "section-0530",
+          "section-0531",
+          "section-0532",
+          "section-0533",
+          "section-0534",
+          "section-0535",
+          "section-0536",
+          "section-0537",
+          "section-0538",
+          "section-0539",
+          "section-0540",
+          "section-0541",
+          "section-0542",
+          "section-0543",
+          "section-0544",
+          "section-0545",
+          "section-0546",
+          "section-0547",
+          "section-0548",
+          "section-0549",
+          "section-0550",
+          "section-0551",
+          "section-0552",
+          "section-0553",
+          "section-0554",
+          "section-0555",
+          "section-0556",
+          "section-0557",
+          "section-0558",
+          "section-0559",
+          "section-0560",
+          "section-0561",
+          "section-0562",
+          "section-0563",
+          "section-0564",
+          "section-0565",
+          "section-0566",
+          "section-0567",
+          "section-0568",
+          "section-0569",
+          "section-0570",
+          "section-0571",
+          "section-0572",
+          "section-0573",
+          "section-0574",
+          "section-0575",
+          "section-0576",
+          "section-0577",
+          "section-0578",
+          "section-0579",
+          "section-0580",
+          "section-0581",
+          "section-0582",
+          "section-0583",
+          "section-0584",
+          "section-0585",
+          "section-0586",
+          "section-0587",
+          "section-0588",
+          "section-0589",
+          "section-0590",
+          "section-0591",
+          "section-0592",
+          "section-0593",
+          "section-0594",
+          "section-0595",
+          "section-0596",
+          "section-0597",
+          "section-0598",
+          "section-0599",
+          "section-0600",
+          "section-0601",
+          "section-0602",
+          "section-0603",
+          "section-0604",
+          "section-0605",
+          "section-0606",
+          "section-0607",
+          "section-0608",
+          "section-0609",
+          "section-0610",
+          "section-0611",
+          "section-0612",
+          "section-0613",
+          "section-0614",
+          "section-0615",
+          "section-0616",
+          "section-0617",
+          "section-0618",
+          "section-0619",
+          "section-0620",
+          "section-0621",
+          "section-0622",
+          "section-0623",
+          "section-0624",
+          "section-0625",
+          "section-0626",
+          "section-0627",
+          "section-0628",
+          "section-0629",
+          "section-0630",
+          "section-0631",
+          "section-0632",
+          "section-0633",
+          "section-0634",
+          "section-0635",
+          "section-0636",
+          "section-0637",
+          "section-0638",
+          "section-0639",
+          "section-0640",
+          "section-0641",
+          "section-0642",
+          "section-0643",
+          "section-0644",
+          "section-0645",
+          "section-0646",
+          "section-0647",
+          "section-0648",
+          "section-0649",
+          "section-0650",
+          "section-0651",
+          "section-0652",
+          "section-0653",
+          "section-0654",
+          "section-0655",
+          "section-0656",
+          "section-0657",
+          "section-0658",
+          "section-0659",
+          "section-0660",
+          "section-0661",
+          "section-0662",
+          "section-0663",
+          "section-0664",
+          "section-0665",
+          "section-0666",
+          "section-0667",
+          "section-0668",
+          "section-0669",
+          "section-0670",
+          "section-0671",
+          "section-0672",
+          "section-0673",
+          "section-0674",
+          "section-0675",
+          "section-0676",
+          "section-0677",
+          "section-0678",
+          "section-0679",
+          "section-0680",
+          "section-0681",
+          "section-0682",
+          "section-0683",
+          "section-0684",
+          "section-0685",
+          "section-0686",
+          "section-0687",
+          "section-0688",
+          "section-0689",
+          "section-0690",
+          "section-0691",
+          "section-0692",
+          "section-0693",
+          "section-0694",
+          "section-0695",
+          "section-0696",
+          "section-0697",
+          "section-0698",
+          "section-0699",
+          "section-0700",
+          "section-0701",
+          "section-0702",
+          "section-0703",
+          "section-0704",
+          "section-0705",
+          "section-0706",
+          "section-0707",
+          "section-0708",
+          "section-0709",
+          "section-0710",
+          "section-0711",
+          "section-0712",
+          "section-0713",
+          "section-0714",
+          "section-0715",
+          "section-0716",
+          "section-0717",
+          "section-0718",
+          "section-0719",
+          "section-0720",
+          "section-0721",
+          "section-0722",
+          "section-0723",
+          "section-0724",
+          "section-0725",
+          "section-0726",
+          "section-0727",
+          "section-0728",
+          "section-0729",
+          "section-0730",
+          "section-0731",
+          "section-0732",
+          "section-0733",
+          "section-0734",
+          "section-0735",
+          "section-0736",
+          "section-0737",
+          "section-0738",
+          "section-0739",
+          "section-0740",
+          "section-0741",
+          "section-0742",
+          "section-0743",
+          "section-0744",
+          "section-0745",
+          "section-0746",
+          "section-0747",
+          "section-0748",
+          "section-0749",
+          "section-0750",
+          "section-0751",
+          "section-0752",
+          "section-0753",
+          "section-0754",
+          "section-0755",
+          "section-0756",
+          "section-0757",
+          "section-0758",
+          "section-0759",
+          "section-0760",
+          "section-0761",
+          "section-0762",
+          "section-0763",
+          "section-0764",
+          "section-0765",
+          "section-0766",
+          "section-0767",
+          "section-0768",
+          "section-0769",
+          "section-0770",
+          "section-0771",
+          "section-0772",
+          "section-0773",
+          "section-0774",
+          "section-0775",
+          "section-0776",
+          "section-0777",
+          "section-0778",
+          "section-0779",
+          "section-0780",
+          "section-0781",
+          "section-0782",
+          "section-0783",
+          "section-0784",
+          "section-0785",
+          "section-0786",
+          "section-0787",
+          "section-0788",
+          "section-0789",
+          "section-0790",
+          "section-0791",
+          "section-0792",
+          "section-0793",
+          "section-0794",
+          "section-0795",
+          "section-0796",
+          "section-0797",
+          "section-0798",
+          "section-0799",
+          "section-0800",
+          "section-0801",
+          "section-0802",
+          "section-0803",
+          "section-0804",
+          "section-0805",
+          "section-0806",
+          "section-0807",
+          "section-0808",
+          "section-0809",
+          "section-0810",
+          "section-0811",
+          "section-0812",
+          "section-0813",
+          "section-0814",
+          "section-0815",
+          "section-0816",
+          "section-0817",
+          "section-0818",
+          "section-0819",
+          "section-0820",
+          "section-0821",
+          "section-0822",
+          "section-0823",
+          "section-0824",
+          "section-0825",
+          "section-0826",
+          "section-0827",
+          "section-0828",
+          "section-0829",
+          "section-0830",
+          "section-0831",
+          "section-0832",
+          "section-0833",
+          "section-0834",
+          "section-0835",
+          "section-0836",
+          "section-0837",
+          "section-0838",
+          "section-0839",
+          "section-0840",
+          "section-0841",
+          "section-0842",
+          "section-0843",
+          "section-0844",
+          "section-0845",
+          "section-0846",
+          "section-0847",
+          "section-0848",
+          "section-0849",
+          "section-0850",
+          "section-0851",
+          "section-0852",
+          "section-0853",
+          "section-0854",
+          "section-0855",
+          "section-0856",
+          "section-0857",
+          "section-0858",
+          "section-0859",
+          "section-0860",
+          "section-0861",
+          "section-0862",
+          "section-0863",
+          "section-0864",
+          "section-0865",
+          "section-0866",
+          "section-0867",
+          "section-0868",
+          "section-0869",
+          "section-0870",
+          "section-0871",
+          "section-0872",
+          "section-0873",
+          "section-0874",
+          "section-0875",
+          "section-0876",
+          "section-0877",
+          "section-0878",
+          "section-0879",
+          "section-0880",
+          "section-0881",
+          "section-0882",
+          "section-0883",
+          "section-0884",
+          "section-0885",
+          "section-0886",
+          "section-0887",
+          "section-0888",
+          "section-0889",
+          "section-0890",
+          "section-0891",
+          "section-0892",
+          "section-0893",
+          "section-0894",
+          "section-0895",
+          "section-0896",
+          "section-0897",
+          "section-0898",
+          "section-0899",
+          "section-0900"
+        ],
+        "physical_pages": []
+      },
+      "extraction": {
+        "purpose": "extract_profile_workpaper",
+        "request_id": "bp-work-5ca890be9e850f0b41bc3c0d:workpaper:extract",
+        "request_hash": "012ee21425531d59712ca836c1ea82666f174024fee6f7c2588394a5d713e0d2",
+        "response_hash": "9e504165704e2141cc1916de25e6ba7b728ca55cfba7da3682bb4517e1a1ff6c",
+        "source_label": "scorpio:deepseek-flash",
+        "model": "deepseek-v4-flash",
+        "selected_profile": "semantic_extraction__scorpio_deepseek",
+        "logical_profile": "semantic_extraction",
+        "route_fingerprint": "071b70ff9d66daad2bc596512eb5cc12d4903d6b1880540d9533a743652f71d9",
+        "finish_reason": "stop",
+        "reasoning_effort": "high",
+        "contract_status": "accepted",
+        "usage": {
+          "input_tokens": 12028,
+          "output_tokens": 9772,
+          "total_tokens": 21800
+        },
+        "scope_kind": "selected_source_sections",
+        "heading_count": null,
+        "section_ids": [
+          "section-0005",
+          "section-0018",
+          "section-0046",
+          "section-0052",
+          "section-0056"
+        ],
+        "physical_pages": [
+          5,
+          6,
+          11,
+          12,
+          13,
+          26,
+          27,
+          28,
+          29,
+          30,
+          31,
+          32
+        ]
+      },
+      "local_metric_format_policy": "source_metric_unparsed_value_null.v4.local-preservation"
+    },
+    "quality_review": {
+      "status": "completed_with_open_findings",
+      "policy_version": "company_profile_workpaper_review.v18.stage-bound",
+      "original_draft_hash": "1de45683a9c2d14a9c3caaaf4606af6305547a193017f8ace2210e86fc79176d",
+      "findings": [
+        {
+          "finding_id": "F-RM-N5-prospective-mode",
+          "element": "revenue_model",
+          "severity": "material",
+          "issue_type": "unsupported_claim",
+          "affected_fact_id": "RM-N5",
+          "related_fact_id": null,
+          "evidence_ids": [
+            "source-0007"
+          ],
+          "explanation": "source-0007将“为合作种植户提供定制化种子+配套生物农药+专用微生物菌剂+精准植保服务”及“依托标准化种植流程保障中药材品质均一性”写在“公司正持续强化生物农业与种业的联动协同，以期实现种药肥一体化深度发展”之后，属于旨在实现的环节设计，不是已确认的2025年经营交付。RM-N5删去“以期实现”，并以2025年度写成已披露的种植配套模式，把目标方案写成了报告期运营事实。应恢复该限定，不能据此认定已落地的分工、交付或结算。",
+          "resolution": "corrected_pending_trust",
+          "original_fact": {
+            "fact_id": "RM-N5",
+            "text": "报告披露的种植配套模式为：为合作种植户提供“定制化种子+配套生物农药+专用微生物菌剂+精准植保服务”的全周期解决方案，并以标准化种植流程保障品质均一性。",
+            "subject_scope": "business_segment",
+            "period": "2025年度",
+            "evidence_ids": [
+              "source-0007"
+            ],
+            "metrics": [],
+            "uncertainty_reason": null
+          },
+          "revised_fact": {
+            "fact_id": "RM-N5",
+            "text": "公司在强化生物农业与种业联动协同、以期实现“种药肥一体化”深度发展的表述中提出：在种植环节为合作种植户提供“定制化种子+配套生物农药+专用微生物菌剂+精准植保服务”的全周期解决方案，并依托标准化种植流程保障中药材品质均一性；该内容属于拟推进的环节设计，不能据此确认2025年度已落地的分工、交付或结算。",
+            "subject_scope": "business_segment",
+            "period": "2025年度",
+            "evidence_ids": [
+              "source-0007"
+            ],
+            "metrics": [],
+            "uncertainty_reason": null
+          }
+        },
+        {
+          "finding_id": "F-RM-N4-scope-limit",
+          "element": "revenue_model",
+          "severity": "minor",
+          "issue_type": "other",
+          "affected_fact_id": "RM-N4",
+          "related_fact_id": null,
+          "evidence_ids": [
+            "source-0003"
+          ],
+          "explanation": "source-0003支持完整叙述、时期和引证：公司基于近年来农业产业链探索和订单农业尝试积累开展尽调，2026年2月设立远大种业（甘肃），中药材全产业链布局尚处起步、基础薄弱。但单一business_segment不能同时表达三种关系：行为主体是报告中的公司，中药材全产业链是尚未对应独立行业行的起步方向，远大种业（甘肃）是期后才设立的具名子公司且此处未给出持股或经营边界。不能归并为已指定业务分部，也不应改写成单一named_subsidiary或consolidated_group。",
+          "resolution": "subject_scope_limited",
+          "original_fact": {
+            "fact_id": "RM-N4",
+            "text": "公司称近年来在农业产业链和订单农业模式上有探索和尝试积累；中药材全产业链布局处于起步阶段、业务基础较为薄弱，远大种业（甘肃）于2026年2月设立。",
+            "subject_scope": "business_segment",
+            "period": "2025年度及期后",
+            "evidence_ids": [
+              "source-0003"
+            ],
+            "metrics": [],
+            "uncertainty_reason": null
+          },
+          "revised_fact": null,
+          "subject_scope_limit": {
+            "fact_sha256": "6a09b408f8493e6c98bd9274986d55eebc18a640f867202aa7c2621b2337c72f",
+            "narrative_supported": true,
+            "period_supported": true,
+            "evidence_supported": true
+          },
+          "subject_scope_evidence_policy": "source_review_known_context_evidence.v1"
+        }
+      ],
+      "checked_fact_ids": [
+        "RM-F1",
+        "RM-N1",
+        "RM-N2",
+        "RM-N4",
+        "RM-N5",
+        "RM-N6",
+        "RM-N7"
+      ],
+      "calls": [
+        {
+          "purpose": "review_profile_workpaper",
+          "request_id": "bp-work-5ca890be9e850f0b41bc3c0d:workpaper:review",
+          "request_hash": "b33d26c0396ba25ce1a054133a4a2426397988dff248091157fe03dd87ce6eae",
+          "response_hash": "dd379b9ea30f761a3521063b0125e453bbbc9626967c58437af22e584d108870",
+          "source_label": "scorpio:grok-4.7",
+          "model": "grok-4.7",
+          "selected_profile": "workpaper_review__scorpio_grok",
+          "logical_profile": "workpaper_review",
+          "route_fingerprint": "be576e9c85a9e5451cd787ce53d2961c01db33ba928e815b87b35390e6b4a69f",
+          "finish_reason": "stop",
+          "reasoning_effort": "high",
+          "contract_status": "accepted",
+          "usage": {
+            "input_tokens": 15526,
+            "output_tokens": 923,
+            "total_tokens": 42260
+          },
+          "scope_kind": "selected_source_sections",
+          "heading_count": null,
+          "section_ids": [
+            "section-0005",
+            "section-0018",
+            "section-0046",
+            "section-0052",
+            "section-0056"
+          ],
+          "physical_pages": [
+            5,
+            6,
+            11,
+            12,
+            13,
+            26,
+            27,
+            28,
+            29,
+            30,
+            31,
+            32
+          ]
+        },
+        {
+          "purpose": "repair_profile_workpaper",
+          "request_id": "bp-work-5ca890be9e850f0b41bc3c0d:workpaper:repair",
+          "request_hash": "c05c1590856344b60bf47687d1d99f1cf93ab19f1c927e87a1ecbb3930d63d28",
+          "response_hash": "915f02961c0d476a39e713a20cacf6f477e44484ff82f16228bd0b85892ce5d8",
+          "source_label": "scorpio:deepseek-flash",
+          "model": "deepseek-v4-flash",
+          "selected_profile": "semantic_extraction__scorpio_deepseek",
+          "logical_profile": "semantic_extraction",
+          "route_fingerprint": "071b70ff9d66daad2bc596512eb5cc12d4903d6b1880540d9533a743652f71d9",
+          "finish_reason": "stop",
+          "reasoning_effort": "high",
+          "contract_status": "accepted",
+          "usage": {
+            "input_tokens": 10177,
+            "output_tokens": 1411,
+            "total_tokens": 11588
+          },
+          "scope_kind": "selected_source_sections",
+          "heading_count": null,
+          "section_ids": [
+            "section-0005",
+            "section-0018",
+            "section-0046",
+            "section-0052",
+            "section-0056"
+          ],
+          "physical_pages": [
+            5,
+            6,
+            11,
+            12,
+            13,
+            26,
+            27,
+            28,
+            29,
+            30,
+            31,
+            32
+          ]
+        },
+        {
+          "purpose": "verify_profile_workpaper_repair",
+          "request_id": "bp-work-5ca890be9e850f0b41bc3c0d:workpaper:repair-verify",
+          "request_hash": "99d6ae8318ae038793dd49647f38d4334bd049d7db2f970f139d8b9feb6b132d",
+          "response_hash": "0dc54d27db874b1232396412763306dc3ab710574ab2d1358452797255808d3e",
+          "source_label": "scorpio:chatgpt-sol",
+          "model": "gpt-6.2-sol",
+          "selected_profile": "workpaper_review__scorpio_chatgpt_sol",
+          "logical_profile": "workpaper_review",
+          "route_fingerprint": "be576e9c85a9e5451cd787ce53d2961c01db33ba928e815b87b35390e6b4a69f",
+          "finish_reason": "stop",
+          "reasoning_effort": "xhigh",
+          "contract_status": "accepted",
+          "usage": {
+            "input_tokens": 14286,
+            "output_tokens": 2273,
+            "total_tokens": 16559
+          },
+          "scope_kind": "selected_source_sections",
+          "heading_count": null,
+          "section_ids": [
+            "section-0005",
+            "section-0018",
+            "section-0046",
+            "section-0052",
+            "section-0056"
+          ],
+          "physical_pages": [
+            5,
+            6,
+            11,
+            12,
+            13,
+            26,
+            27,
+            28,
+            29,
+            30,
+            31,
+            32
+          ]
+        }
+      ],
+      "retained_request_ids": [],
+      "locally_revalidated_request_ids": [],
+      "error": null,
+      "checked_fact_hashes": {
+        "RM-F1": "a6e5937bc7ccdd3cefe34ce1a8cd12448e73644a6bd7da0618ec348d8cebf079",
+        "RM-N1": "d6c9cd27ac7368ffd3112f1725e00de16bb6af1f9635a530d0971acf4a967f8d",
+        "RM-N2": "4b90ead846e51beb950dcfcc7024d91c787f917b76d490665ab90b98ebb9b423",
+        "RM-N4": "6a09b408f8493e6c98bd9274986d55eebc18a640f867202aa7c2621b2337c72f",
+        "RM-N5": "245f0332837df3661246ea02110001fccf7d4290f57f015154f48ec9bb22ac48",
+        "RM-N6": "1d4862f6320c3bfb9c1d4bfb4a930c9ee4c5d9bdb2a3d58dcc4110afdfc3b94b",
+        "RM-N7": "059de3f41c7353f885e1aa816714fe0dfbde73cebb38e15b0d19b4b3dc46c296"
+      },
+      "metric_limit_policy": "source_review_exact_metric_limits.v1",
+      "subject_scope_limit_policy": "source_review_exact_subject_limits.v1",
+      "local_metric_format_policy": "source_metric_unparsed_value_null.v4.local-preservation",
+      "source_acquisition_policy": "source_acquisition.v1",
+      "source_request_outcomes": [
+        {
+          "request_id": "source-request-3099ce42c90597033b7eb08a",
+          "status": "unresolved",
+          "supporting_fact_ids": [],
+          "supporting_fact_hashes": {},
+          "judgment_request_id": "bp-work-5ca890be9e850f0b41bc3c0d:workpaper:repair-verify",
+          "reason": "现有材料说明远大物产提供哪些综合服务，也在公司营业收入构成中按行业单列“物流代理”，但未将该收入行归属到所问主体的具体服务，也未说明物流配送、价格管理或进出口综合服务是单独收费还是随商品购销结算。",
+          "remaining_question": null
+        },
+        {
+          "request_id": "source-request-388054d2e10851001fcfa8a1",
+          "status": "partial",
+          "supporting_fact_ids": [
+            "RM-N6"
+          ],
+          "supporting_fact_hashes": {
+            "RM-N6": "1d4862f6320c3bfb9c1d4bfb4a930c9ee4c5d9bdb2a3d58dcc4110afdfc3b94b"
+          },
+          "judgment_request_id": "bp-work-5ca890be9e850f0b41bc3c0d:workpaper:repair-verify",
+          "reason": "材料说明公司面向种植户提供选种、栽培和管护方面的全周期支持，并在拓展农产品和中药材订单业务时把控订单标准。这说明了公司所述的服务内容和订单管理角色，但不能据此确认2025年有哪些具体业务已落地；RM-N5所述的配套方案也不能作为已落地的证据。",
+          "remaining_question": "2025年实际落地了哪些订单农业或种植配套业务？在这些业务中，公司与合作种植户各自负责什么、实际交付了什么、如何结算？"
+        }
+      ]
+    },
+    "standardization_notes": [],
+    "use_review": {
+      "report": {
+        "instrument_id": "000626.SZ",
+        "report_id": "asset_a8f1d70a452839403a288288bcde6fc0",
+        "document_version": "87550480388a558010e710cbdcfd7a2693df1e5f36e3176882e70ade4ea37676",
+        "report_period": "2025-12-31",
+        "published_at": "2026-04-23T16:00:00+00:00",
+        "document_type": "annual_report"
+      },
+      "reviewer": "A independent original-source review",
+      "reference": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-repair-and-remaining-delivery-20261205/execution/independent-multi/000626.SZ.json",
+      "reference_sha256": "597e90740c413e55208b891ae7ecc30c426e1f5becf7c7f6ce5947e57b031b3c",
+      "decisions": [
+        {
+          "fact_id": "RM-N4",
+          "fact_sha256": "6a09b408f8493e6c98bd9274986d55eebc18a640f867202aa7c2621b2337c72f",
+          "disposition": "source_only",
+          "evidence_ids": [
+            "source-0003"
+          ],
+          "reason": "该条唯一绑定物理11页，正文关于订单农业/起步薄弱/2026年2月种业设立位于物理12页，所绑引文覆盖不足。原报告可支持不等于本条已完成来源绑定。",
+          "limitation": "该条仅供源参考，不据此形成已核结论；未静默补引或改写正文，原自动稿和首次评分保留。"
+        }
+      ]
+    }
+  },
+  "workpaper_receipts": [
+    {
+      "request_id": "bp-work-5ca890be9e850f0b41bc3c0d:workpaper:sections",
+      "purpose": "select_profile_sections",
+      "request_hash": "b86be4a8ee5e537068def0a26fdc135b7f934cd7382b0ceac866b733075a9112",
+      "response_hash": "357026f4aa1fc0fefad9f81dd68506d2d7900f0114029d1a23113fb3eb5ec802",
+      "finish_reason": "stop",
+      "source_label": "scorpio:deepseek-flash",
+      "model": "deepseek-v4-flash",
+      "selected_profile": "semantic_extraction__scorpio_deepseek",
+      "logical_profile": "semantic_extraction",
+      "reasoning_effort": "high",
+      "route_fingerprint": "071b70ff9d66daad2bc596512eb5cc12d4903d6b1880540d9533a743652f71d9",
+      "contract_status": "accepted",
+      "raw_content": "{\"selected_section_ids\":[\"section-0005\",\"section-0018\",\"section-0046\",\"section-0052\",\"section-0056\"],\"rationale\":\"选择释义以明确远大物产等主体及统计口径；选择“报告期内公司从事的主要业务”覆盖作物科学、贸易、特种油脂三大业务的总体角色；选择“1.1 作物科学领域”和“1.2 贸易领域”详细子节，直接说明订单农业/种植配套的交付与结算，以及物流配送、价格管理、进出口综合服务中独立收费与随商品购销结算的区分；选择“2、收入与成本”补充营业收入构成、10%以上行业/产品/地区/销售模式及成本构成，用于判断收入权重和业务模式。未选行业背景、核心竞争力、特种油脂细节、客户供应商明细、未来展望和财务报表。\",\"stop_reason\":\"已覆盖目标问题所需的业务模式、贸易服务与作物科学订单农业/种植配套说明，以及收入构成和销售模式；无需继续扩读行业背景、竞争力、特种油脂和财务报表。\",\"deferred\":[\"section-0022\",\"section-0027\",\"section-0055\",\"section-0065\",\"section-0066\",\"section-0150\",\"section-0295\"]}",
+      "response_payload": {
+        "selected_section_ids": [
+          "section-0005",
+          "section-0018",
+          "section-0046",
+          "section-0052",
+          "section-0056"
+        ],
+        "rationale": "选择释义以明确远大物产等主体及统计口径；选择“报告期内公司从事的主要业务”覆盖作物科学、贸易、特种油脂三大业务的总体角色；选择“1.1 作物科学领域”和“1.2 贸易领域”详细子节，直接说明订单农业/种植配套的交付与结算，以及物流配送、价格管理、进出口综合服务中独立收费与随商品购销结算的区分；选择“2、收入与成本”补充营业收入构成、10%以上行业/产品/地区/销售模式及成本构成，用于判断收入权重和业务模式。未选行业背景、核心竞争力、特种油脂细节、客户供应商明细、未来展望和财务报表。",
+        "stop_reason": "已覆盖目标问题所需的业务模式、贸易服务与作物科学订单农业/种植配套说明，以及收入构成和销售模式；无需继续扩读行业背景、竞争力、特种油脂和财务报表。",
+        "deferred": [
+          "section-0022",
+          "section-0027",
+          "section-0055",
+          "section-0065",
+          "section-0066",
+          "section-0150",
+          "section-0295"
+        ]
+      },
+      "usage": {
+        "input_tokens": 22903,
+        "output_tokens": 3536,
+        "total_tokens": 26439
+      }
+    },
+    {
+      "request_id": "bp-work-5ca890be9e850f0b41bc3c0d:workpaper:extract",
+      "purpose": "extract_profile_workpaper",
+      "request_hash": "012ee21425531d59712ca836c1ea82666f174024fee6f7c2588394a5d713e0d2",
+      "response_hash": "9e504165704e2141cc1916de25e6ba7b728ca55cfba7da3682bb4517e1a1ff6c",
+      "finish_reason": "stop",
+      "source_label": "scorpio:deepseek-flash",
+      "model": "deepseek-v4-flash",
+      "selected_profile": "semantic_extraction__scorpio_deepseek",
+      "logical_profile": "semantic_extraction",
+      "reasoning_effort": "high",
+      "route_fingerprint": "071b70ff9d66daad2bc596512eb5cc12d4903d6b1880540d9533a743652f71d9",
+      "contract_status": "accepted",
+      "raw_content": "{\"limitations\":[\"本次补充阅读仅针对指定收入模式问题，未读取或核对其他要素或未选章节，不构成对公司收入模式或订单农业执行情况的完整覆盖。\"],\"elements\":{\"business_structure\":{\"status\":\"unclear\",\"narrative_facts\":[],\"limitations\":[\"本次补充阅读仅针对指定收入模式问题，未读取或核对本要素；不能据此判断公司是否披露或披露内容。\"]},\"products_services\":{\"status\":\"unclear\",\"narrative_facts\":[],\"limitations\":[\"本次补充阅读仅针对指定收入模式问题，未读取或核对本要素；不能据此判断公司是否披露或披露内容。\"]},\"revenue_model\":{\"status\":\"observed\",\"facts\":[{\"fact_id\":\"RM-F1\",\"text\":\"2025年营业收入构成中，“物流代理”作为分行业收入类别列示。\",\"subject_scope\":\"business_segment\",\"period\":\"2025年度\",\"evidence_ids\":[\"source-0011\"],\"metrics\":[{\"name\":\"物流代理收入\",\"raw_value\":\"55,336,087.23\",\"value\":\"55336087.23\",\"unit\":\"元\",\"source_unit\":\"元\",\"currency\":\"CNY\",\"subject_scope\":\"business_segment\",\"period\":\"2025年度\"},{\"name\":\"物流代理收入占营业收入比重\",\"raw_value\":\"0.07%\",\"value\":\"0.07\",\"unit\":\"%\",\"source_unit\":\"%\",\"subject_scope\":\"business_segment\",\"period\":\"2025年度\",\"comparison_basis\":\"占营业收入比重\"}]}],\"narrative_facts\":[{\"fact_id\":\"RM-N1\",\"text\":\"公司贸易领域主要从事能源化工、各类金属、农产品、软商品等大宗商品贸易以及终端消费品外贸出口，定位为结合物流配送、价格管理、风险对冲、研究交易、期现套保等业务和服务的平台式贸易综合服务商。\",\"subject_scope\":\"business_segment\",\"period\":\"2025年度\",\"evidence_ids\":[\"source-0005\"],\"metrics\":[]},{\"fact_id\":\"RM-N2\",\"text\":\"远大物产坚持进出口外贸综合服务，配套跨境电商运营，为国内外上千家中小企业提供商品、信息、物流配送、汇率管理等综合服务；并为上下游客户提供信息策略分享、库存及价格管理、物流优化等多方位服务。\",\"subject_scope\":\"named_subsidiary\",\"period\":\"2025年度\",\"evidence_ids\":[\"source-0005\"],\"metrics\":[]},{\"fact_id\":\"RM-N4\",\"text\":\"公司称近年来在农业产业链和订单农业模式上有探索和尝试积累；中药材全产业链布局处于起步阶段、业务基础较为薄弱，远大种业（甘肃）于2026年2月设立。\",\"subject_scope\":\"business_segment\",\"period\":\"2025年度及期后\",\"evidence_ids\":[\"source-0003\"],\"metrics\":[]},{\"fact_id\":\"RM-N5\",\"text\":\"报告披露的种植配套模式为：为合作种植户提供“定制化种子+配套生物农药+专用微生物菌剂+精准植保服务”的全周期解决方案，并以标准化种植流程保障品质均一性。\",\"subject_scope\":\"business_segment\",\"period\":\"2025年度\",\"evidence_ids\":[\"source-0007\"],\"metrics\":[]},{\"fact_id\":\"RM-N6\",\"text\":\"公司表示向种植户提供贯穿选种、栽培、管护的种植全周期综合解决方案，拓展农产品与中药材订单新业务，并以订单标准化体系衔接研发、生产、流通。\",\"subject_scope\":\"business_segment\",\"period\":\"2025年度\",\"evidence_ids\":[\"source-0007\",\"source-0008\"],\"metrics\":[]},{\"fact_id\":\"RM-N7\",\"text\":\"公司表示积极拓展马铃薯等经济作物全产业链合作模式，计划把中药材全产业链运营经验复制推广，形成从种子、农药、肥料等农资投入品到订单加工产品的全链条布局。\",\"subject_scope\":\"business_segment\",\"period\":\"2025年度\",\"evidence_ids\":[\"source-0007\"],\"metrics\":[]}],\"limitations\":[\"选定章节未明确远大物产及其子公司提供的物流配送、价格管理、进出口综合服务中哪些向客户独立收取对价、哪些随商品购销一并交付并结算；“物流代理”单列为收入类别不等同于对上述全部服务逐项收费安排的说明。\",\"选定章节未披露2025年实际落地订单农业或种植配套的合同数量、合作种植户规模、交付量和结算方式；相关表述包含“计划”“积极拓展”及2026年2月设立主体等期后信息，不能据此确认2025年已完成业务量。\"]},\"scale_and_mix\":{\"status\":\"unclear\",\"narrative_facts\":[],\"limitations\":[\"本次补充阅读仅针对指定收入模式问题，未读取或核对本要素；不能据此判断公司是否披露或披露内容。\"]},\"operations_and_inputs\":{\"status\":\"unclear\",\"narrative_facts\":[],\"limitations\":[\"本次补充阅读仅针对指定收入模式问题，未读取或核对本要素；不能据此判断公司是否披露或披露内容。\"]},\"customers_channels_markets\":{\"status\":\"unclear\",\"narrative_facts\":[],\"limitations\":[\"本次补充阅读仅针对指定收入模式问题，未读取或核对本要素；不能据此判断公司是否披露或披露内容。\"]},\"operating_drivers\":{\"status\":\"unclear\",\"narrative_facts\":[],\"limitations\":[\"本次补充阅读仅针对指定收入模式问题，未读取或核对本要素；不能据此判断公司是否披露或披露内容。\"]},\"material_changes\":{\"status\":\"unclear\",\"narrative_facts\":[],\"limitations\":[\"本次补充阅读仅针对指定收入模式问题，未读取或核对本要素；不能据此判断公司是否披露或披露内容。\"]}}}",
+      "response_payload": {
+        "limitations": [
+          "本次补充阅读仅针对指定收入模式问题，未读取或核对其他要素或未选章节，不构成对公司收入模式或订单农业执行情况的完整覆盖。"
+        ],
+        "elements": {
+          "business_structure": {
+            "status": "unclear",
+            "narrative_facts": [],
+            "limitations": [
+              "本次补充阅读仅针对指定收入模式问题，未读取或核对本要素；不能据此判断公司是否披露或披露内容。"
+            ]
+          },
+          "products_services": {
+            "status": "unclear",
+            "narrative_facts": [],
+            "limitations": [
+              "本次补充阅读仅针对指定收入模式问题，未读取或核对本要素；不能据此判断公司是否披露或披露内容。"
+            ]
+          },
+          "revenue_model": {
+            "status": "observed",
+            "facts": [
+              {
+                "fact_id": "RM-F1",
+                "text": "2025年营业收入构成中，“物流代理”作为分行业收入类别列示。",
+                "subject_scope": "business_segment",
+                "period": "2025年度",
+                "evidence_ids": [
+                  "source-0011"
+                ],
+                "metrics": [
+                  {
+                    "name": "物流代理收入",
+                    "raw_value": "55,336,087.23",
+                    "value": "55336087.23",
+                    "unit": "元",
+                    "source_unit": "元",
+                    "currency": "CNY",
+                    "subject_scope": "business_segment",
+                    "period": "2025年度"
+                  },
+                  {
+                    "name": "物流代理收入占营业收入比重",
+                    "raw_value": "0.07%",
+                    "value": "0.07",
+                    "unit": "%",
+                    "source_unit": "%",
+                    "subject_scope": "business_segment",
+                    "period": "2025年度",
+                    "comparison_basis": "占营业收入比重"
+                  }
+                ]
+              }
+            ],
+            "narrative_facts": [
+              {
+                "fact_id": "RM-N1",
+                "text": "公司贸易领域主要从事能源化工、各类金属、农产品、软商品等大宗商品贸易以及终端消费品外贸出口，定位为结合物流配送、价格管理、风险对冲、研究交易、期现套保等业务和服务的平台式贸易综合服务商。",
+                "subject_scope": "business_segment",
+                "period": "2025年度",
+                "evidence_ids": [
+                  "source-0005"
+                ],
+                "metrics": []
+              },
+              {
+                "fact_id": "RM-N2",
+                "text": "远大物产坚持进出口外贸综合服务，配套跨境电商运营，为国内外上千家中小企业提供商品、信息、物流配送、汇率管理等综合服务；并为上下游客户提供信息策略分享、库存及价格管理、物流优化等多方位服务。",
+                "subject_scope": "named_subsidiary",
+                "period": "2025年度",
+                "evidence_ids": [
+                  "source-0005"
+                ],
+                "metrics": []
+              },
+              {
+                "fact_id": "RM-N4",
+                "text": "公司称近年来在农业产业链和订单农业模式上有探索和尝试积累；中药材全产业链布局处于起步阶段、业务基础较为薄弱，远大种业（甘肃）于2026年2月设立。",
+                "subject_scope": "business_segment",
+                "period": "2025年度及期后",
+                "evidence_ids": [
+                  "source-0003"
+                ],
+                "metrics": []
+              },
+              {
+                "fact_id": "RM-N5",
+                "text": "报告披露的种植配套模式为：为合作种植户提供“定制化种子+配套生物农药+专用微生物菌剂+精准植保服务”的全周期解决方案，并以标准化种植流程保障品质均一性。",
+                "subject_scope": "business_segment",
+                "period": "2025年度",
+                "evidence_ids": [
+                  "source-0007"
+                ],
+                "metrics": []
+              },
+              {
+                "fact_id": "RM-N6",
+                "text": "公司表示向种植户提供贯穿选种、栽培、管护的种植全周期综合解决方案，拓展农产品与中药材订单新业务，并以订单标准化体系衔接研发、生产、流通。",
+                "subject_scope": "business_segment",
+                "period": "2025年度",
+                "evidence_ids": [
+                  "source-0007",
+                  "source-0008"
+                ],
+                "metrics": []
+              },
+              {
+                "fact_id": "RM-N7",
+                "text": "公司表示积极拓展马铃薯等经济作物全产业链合作模式，计划把中药材全产业链运营经验复制推广，形成从种子、农药、肥料等农资投入品到订单加工产品的全链条布局。",
+                "subject_scope": "business_segment",
+                "period": "2025年度",
+                "evidence_ids": [
+                  "source-0007"
+                ],
+                "metrics": []
+              }
+            ],
+            "limitations": [
+              "选定章节未明确远大物产及其子公司提供的物流配送、价格管理、进出口综合服务中哪些向客户独立收取对价、哪些随商品购销一并交付并结算；“物流代理”单列为收入类别不等同于对上述全部服务逐项收费安排的说明。",
+              "选定章节未披露2025年实际落地订单农业或种植配套的合同数量、合作种植户规模、交付量和结算方式；相关表述包含“计划”“积极拓展”及2026年2月设立主体等期后信息，不能据此确认2025年已完成业务量。"
+            ]
+          },
+          "scale_and_mix": {
+            "status": "unclear",
+            "narrative_facts": [],
+            "limitations": [
+              "本次补充阅读仅针对指定收入模式问题，未读取或核对本要素；不能据此判断公司是否披露或披露内容。"
+            ]
+          },
+          "operations_and_inputs": {
+            "status": "unclear",
+            "narrative_facts": [],
+            "limitations": [
+              "本次补充阅读仅针对指定收入模式问题，未读取或核对本要素；不能据此判断公司是否披露或披露内容。"
+            ]
+          },
+          "customers_channels_markets": {
+            "status": "unclear",
+            "narrative_facts": [],
+            "limitations": [
+              "本次补充阅读仅针对指定收入模式问题，未读取或核对本要素；不能据此判断公司是否披露或披露内容。"
+            ]
+          },
+          "operating_drivers": {
+            "status": "unclear",
+            "narrative_facts": [],
+            "limitations": [
+              "本次补充阅读仅针对指定收入模式问题，未读取或核对本要素；不能据此判断公司是否披露或披露内容。"
+            ]
+          },
+          "material_changes": {
+            "status": "unclear",
+            "narrative_facts": [],
+            "limitations": [
+              "本次补充阅读仅针对指定收入模式问题，未读取或核对本要素；不能据此判断公司是否披露或披露内容。"
+            ]
+          }
+        }
+      },
+      "usage": {
+        "input_tokens": 12028,
+        "output_tokens": 9772,
+        "total_tokens": 21800
+      }
+    },
+    {
+      "request_id": "bp-work-5ca890be9e850f0b41bc3c0d:workpaper:review",
+      "purpose": "review_profile_workpaper",
+      "request_hash": "b33d26c0396ba25ce1a054133a4a2426397988dff248091157fe03dd87ce6eae",
+      "response_hash": "dd379b9ea30f761a3521063b0125e453bbbc9626967c58437af22e584d108870",
+      "finish_reason": "stop",
+      "source_label": "scorpio:grok-4.7",
+      "model": "grok-4.7",
+      "selected_profile": "workpaper_review__scorpio_grok",
+      "logical_profile": "workpaper_review",
+      "reasoning_effort": "high",
+      "route_fingerprint": "be576e9c85a9e5451cd787ce53d2961c01db33ba928e815b87b35390e6b4a69f",
+      "contract_status": "accepted",
+      "raw_content": "{\"findings\":[{\"finding_id\":\"F-RM-N5-prospective-mode\",\"element\":\"revenue_model\",\"severity\":\"material\",\"issue_type\":\"unsupported_claim\",\"action\":\"correct\",\"affected_fact_id\":\"RM-N5\",\"evidence_ids\":[\"source-0007\"],\"explanation\":\"source-0007将“为合作种植户提供定制化种子+配套生物农药+专用微生物菌剂+精准植保服务”及“依托标准化种植流程保障中药材品质均一性”写在“公司正持续强化生物农业与种业的联动协同，以期实现种药肥一体化深度发展”之后，属于旨在实现的环节设计，不是已确认的2025年经营交付。RM-N5删去“以期实现”，并以2025年度写成已披露的种植配套模式，把目标方案写成了报告期运营事实。应恢复该限定，不能据此认定已落地的分工、交付或结算。\"},{\"finding_id\":\"F-RM-N4-scope-limit\",\"element\":\"revenue_model\",\"severity\":\"minor\",\"issue_type\":\"other\",\"action\":\"limit_subject_scope\",\"affected_fact_id\":\"RM-N4\",\"evidence_ids\":[\"source-0003\"],\"explanation\":\"source-0003支持完整叙述、时期和引证：公司基于近年来农业产业链探索和订单农业尝试积累开展尽调，2026年2月设立远大种业（甘肃），中药材全产业链布局尚处起步、基础薄弱。但单一business_segment不能同时表达三种关系：行为主体是报告中的公司，中药材全产业链是尚未对应独立行业行的起步方向，远大种业（甘肃）是期后才设立的具名子公司且此处未给出持股或经营边界。不能归并为已指定业务分部，也不应改写成单一named_subsidiary或consolidated_group。\",\"subject_scope_limit\":{\"fact_sha256\":\"6a09b408f8493e6c98bd9274986d55eebc18a640f867202aa7c2621b2337c72f\",\"narrative_supported\":true,\"period_supported\":true,\"evidence_supported\":true}}],\"reviewed_fact_ids\":[\"RM-F1\",\"RM-N1\",\"RM-N2\",\"RM-N4\",\"RM-N5\",\"RM-N6\",\"RM-N7\"],\"source_request_outcomes\":[{\"request_id\":\"source-request-3099ce42c90597033b7eb08a\",\"status\":\"unresolved\",\"supporting_fact_ids\":[],\"reason\":\"已核对RM-N1、RM-N2、RM-F1。贸易领域被描述为结合物流配送、价格管理、风险对冲、研究交易和期现套保的平台式综合服务，远大物产提供商品、信息、物流配送、汇率管理等综合服务，但原文未区分哪些单独收取对价、哪些随商品购销结算。分行业物流代理55,336,087.23元不能等同于远大物产的物流配送、价格管理或进出口综合服务，也不能证明收费安排。\"},{\"request_id\":\"source-request-388054d2e10851001fcfa8a1\",\"status\":\"partial\",\"supporting_fact_ids\":[\"RM-N4\",\"RM-N6\",\"RM-N7\"],\"reason\":\"RM-N4说明中药材全产业链尚处起步、基础薄弱，远大种业（甘肃）于2026年2月才设立，因此该子公司和完整中药材闭环不是2025年已落地经营主体。RM-N6、RM-N7只转述公司关于种植全周期方案、订单新业务和马铃薯等合作拓展的表述，没有已落地业务清单、双方分工、交付物或结算方式。RM-N5所引方案在原文中属于以期实现的目标设计，不能支持已落地业务。\",\"remaining_question\":\"2025年已实际落地的订单农业或种植配套具体有哪些；在这些业务中，公司与合作种植户各自承担什么工作、交付什么产品或服务，以及如何结算对价？\"}],\"source_requests\":null}",
+      "response_payload": {
+        "findings": [
+          {
+            "finding_id": "F-RM-N5-prospective-mode",
+            "element": "revenue_model",
+            "severity": "material",
+            "issue_type": "unsupported_claim",
+            "action": "correct",
+            "affected_fact_id": "RM-N5",
+            "evidence_ids": [
+              "source-0007"
+            ],
+            "explanation": "source-0007将“为合作种植户提供定制化种子+配套生物农药+专用微生物菌剂+精准植保服务”及“依托标准化种植流程保障中药材品质均一性”写在“公司正持续强化生物农业与种业的联动协同，以期实现种药肥一体化深度发展”之后，属于旨在实现的环节设计，不是已确认的2025年经营交付。RM-N5删去“以期实现”，并以2025年度写成已披露的种植配套模式，把目标方案写成了报告期运营事实。应恢复该限定，不能据此认定已落地的分工、交付或结算。"
+          },
+          {
+            "finding_id": "F-RM-N4-scope-limit",
+            "element": "revenue_model",
+            "severity": "minor",
+            "issue_type": "other",
+            "action": "limit_subject_scope",
+            "affected_fact_id": "RM-N4",
+            "evidence_ids": [
+              "source-0003"
+            ],
+            "explanation": "source-0003支持完整叙述、时期和引证：公司基于近年来农业产业链探索和订单农业尝试积累开展尽调，2026年2月设立远大种业（甘肃），中药材全产业链布局尚处起步、基础薄弱。但单一business_segment不能同时表达三种关系：行为主体是报告中的公司，中药材全产业链是尚未对应独立行业行的起步方向，远大种业（甘肃）是期后才设立的具名子公司且此处未给出持股或经营边界。不能归并为已指定业务分部，也不应改写成单一named_subsidiary或consolidated_group。",
+            "subject_scope_limit": {
+              "fact_sha256": "6a09b408f8493e6c98bd9274986d55eebc18a640f867202aa7c2621b2337c72f",
+              "narrative_supported": true,
+              "period_supported": true,
+              "evidence_supported": true
+            }
+          }
+        ],
+        "reviewed_fact_ids": [
+          "RM-F1",
+          "RM-N1",
+          "RM-N2",
+          "RM-N4",
+          "RM-N5",
+          "RM-N6",
+          "RM-N7"
+        ],
+        "source_request_outcomes": [
+          {
+            "request_id": "source-request-3099ce42c90597033b7eb08a",
+            "status": "unresolved",
+            "supporting_fact_ids": [],
+            "reason": "已核对RM-N1、RM-N2、RM-F1。贸易领域被描述为结合物流配送、价格管理、风险对冲、研究交易和期现套保的平台式综合服务，远大物产提供商品、信息、物流配送、汇率管理等综合服务，但原文未区分哪些单独收取对价、哪些随商品购销结算。分行业物流代理55,336,087.23元不能等同于远大物产的物流配送、价格管理或进出口综合服务，也不能证明收费安排。"
+          },
+          {
+            "request_id": "source-request-388054d2e10851001fcfa8a1",
+            "status": "partial",
+            "supporting_fact_ids": [
+              "RM-N4",
+              "RM-N6",
+              "RM-N7"
+            ],
+            "reason": "RM-N4说明中药材全产业链尚处起步、基础薄弱，远大种业（甘肃）于2026年2月才设立，因此该子公司和完整中药材闭环不是2025年已落地经营主体。RM-N6、RM-N7只转述公司关于种植全周期方案、订单新业务和马铃薯等合作拓展的表述，没有已落地业务清单、双方分工、交付物或结算方式。RM-N5所引方案在原文中属于以期实现的目标设计，不能支持已落地业务。",
+            "remaining_question": "2025年已实际落地的订单农业或种植配套具体有哪些；在这些业务中，公司与合作种植户各自承担什么工作、交付什么产品或服务，以及如何结算对价？"
+          }
+        ],
+        "source_requests": null
+      },
+      "usage": {
+        "input_tokens": 15526,
+        "output_tokens": 923,
+        "total_tokens": 42260
+      }
+    },
+    {
+      "request_id": "bp-work-5ca890be9e850f0b41bc3c0d:workpaper:repair",
+      "purpose": "repair_profile_workpaper",
+      "request_hash": "c05c1590856344b60bf47687d1d99f1cf93ab19f1c927e87a1ecbb3930d63d28",
+      "response_hash": "915f02961c0d476a39e713a20cacf6f477e44484ff82f16228bd0b85892ce5d8",
+      "finish_reason": "stop",
+      "source_label": "scorpio:deepseek-flash",
+      "model": "deepseek-v4-flash",
+      "selected_profile": "semantic_extraction__scorpio_deepseek",
+      "logical_profile": "semantic_extraction",
+      "reasoning_effort": "high",
+      "route_fingerprint": "071b70ff9d66daad2bc596512eb5cc12d4903d6b1880540d9533a743652f71d9",
+      "contract_status": "accepted",
+      "raw_content": "{\"repaired_facts\":[{\"fact_id\":\"RM-N5\",\"text\":\"公司在强化生物农业与种业联动协同、以期实现“种药肥一体化”深度发展的表述中提出：在种植环节为合作种植户提供“定制化种子+配套生物农药+专用微生物菌剂+精准植保服务”的全周期解决方案，并依托标准化种植流程保障中药材品质均一性；该内容属于拟推进的环节设计，不能据此确认2025年度已落地的分工、交付或结算。\",\"subject_scope\":\"business_segment\",\"period\":\"2025年度\",\"evidence_ids\":[\"source-0007\"],\"metrics\":[],\"uncertainty_reason\":null}]}",
+      "response_payload": {
+        "repaired_facts": [
+          {
+            "fact_id": "RM-N5",
+            "text": "公司在强化生物农业与种业联动协同、以期实现“种药肥一体化”深度发展的表述中提出：在种植环节为合作种植户提供“定制化种子+配套生物农药+专用微生物菌剂+精准植保服务”的全周期解决方案，并依托标准化种植流程保障中药材品质均一性；该内容属于拟推进的环节设计，不能据此确认2025年度已落地的分工、交付或结算。",
+            "subject_scope": "business_segment",
+            "period": "2025年度",
+            "evidence_ids": [
+              "source-0007"
+            ],
+            "metrics": [],
+            "uncertainty_reason": null
+          }
+        ]
+      },
+      "usage": {
+        "input_tokens": 10177,
+        "output_tokens": 1411,
+        "total_tokens": 11588
+      }
+    },
+    {
+      "request_id": "bp-work-5ca890be9e850f0b41bc3c0d:workpaper:repair-verify",
+      "purpose": "verify_profile_workpaper_repair",
+      "request_hash": "99d6ae8318ae038793dd49647f38d4334bd049d7db2f970f139d8b9feb6b132d",
+      "response_hash": "0dc54d27db874b1232396412763306dc3ab710574ab2d1358452797255808d3e",
+      "finish_reason": "stop",
+      "source_label": "scorpio:chatgpt-sol",
+      "model": "gpt-6.2-sol",
+      "selected_profile": "workpaper_review__scorpio_chatgpt_sol",
+      "logical_profile": "workpaper_review",
+      "reasoning_effort": "xhigh",
+      "route_fingerprint": "be576e9c85a9e5451cd787ce53d2961c01db33ba928e815b87b35390e6b4a69f",
+      "contract_status": "accepted",
+      "raw_content": "{\n  \"checked_fact_ids\": [\"RM-N5\"],\n  \"checks\": [\n    {\n      \"fact_id\": \"RM-N5\",\n      \"accepted\": true,\n      \"evidence_ids\": [\"source-0007\"],\n      \"explanation\": \"原文在作物科学板块“以期实现‘种药肥一体化’深度发展”的表述下，提出面向合作种植户的全周期方案及以标准化种植保障中药材品质均一性的安排。候选保留了这一限定，没有把拟推进的方案写成2025年已落地的分工、交付或结算。\"\n    }\n  ],\n  \"source_request_outcomes\": [\n    {\n      \"request_id\": \"source-request-3099ce42c90597033b7eb08a\",\n      \"status\": \"unresolved\",\n      \"supporting_fact_ids\": [],\n      \"reason\": \"现有材料说明远大物产提供哪些综合服务，也在公司营业收入构成中按行业单列“物流代理”，但未将该收入行归属到所问主体的具体服务，也未说明物流配送、价格管理或进出口综合服务是单独收费还是随商品购销结算。\"\n    },\n    {\n      \"request_id\": \"source-request-388054d2e10851001fcfa8a1\",\n      \"status\": \"partial\",\n      \"supporting_fact_ids\": [\"RM-N6\"],\n      \"reason\": \"材料说明公司面向种植户提供选种、栽培和管护方面的全周期支持，并在拓展农产品和中药材订单业务时把控订单标准。这说明了公司所述的服务内容和订单管理角色，但不能据此确认2025年有哪些具体业务已落地；RM-N5所述的配套方案也不能作为已落地的证据。\",\n      \"remaining_question\": \"2025年实际落地了哪些订单农业或种植配套业务？在这些业务中，公司与合作种植户各自负责什么、实际交付了什么、如何结算？\"\n    }\n  ]\n}",
+      "response_payload": {
+        "checked_fact_ids": [
+          "RM-N5"
+        ],
+        "checks": [
+          {
+            "fact_id": "RM-N5",
+            "accepted": true,
+            "evidence_ids": [
+              "source-0007"
+            ],
+            "explanation": "原文在作物科学板块“以期实现‘种药肥一体化’深度发展”的表述下，提出面向合作种植户的全周期方案及以标准化种植保障中药材品质均一性的安排。候选保留了这一限定，没有把拟推进的方案写成2025年已落地的分工、交付或结算。"
+          }
+        ],
+        "source_request_outcomes": [
+          {
+            "request_id": "source-request-3099ce42c90597033b7eb08a",
+            "status": "unresolved",
+            "supporting_fact_ids": [],
+            "reason": "现有材料说明远大物产提供哪些综合服务，也在公司营业收入构成中按行业单列“物流代理”，但未将该收入行归属到所问主体的具体服务，也未说明物流配送、价格管理或进出口综合服务是单独收费还是随商品购销结算。"
+          },
+          {
+            "request_id": "source-request-388054d2e10851001fcfa8a1",
+            "status": "partial",
+            "supporting_fact_ids": [
+              "RM-N6"
+            ],
+            "reason": "材料说明公司面向种植户提供选种、栽培和管护方面的全周期支持，并在拓展农产品和中药材订单业务时把控订单标准。这说明了公司所述的服务内容和订单管理角色，但不能据此确认2025年有哪些具体业务已落地；RM-N5所述的配套方案也不能作为已落地的证据。",
+            "remaining_question": "2025年实际落地了哪些订单农业或种植配套业务？在这些业务中，公司与合作种植户各自负责什么、实际交付了什么、如何结算？"
+          }
+        ]
+      },
+      "usage": {
+        "input_tokens": 14286,
+        "output_tokens": 2273,
+        "total_tokens": 16559
+      }
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "active_pair_seal_sha256": "3695f45d8e40250dc93bd35a6a5fe97911d409a105231ff6ac616c53e0a63ec1",
+  "remaining13_seal_sha256": "40ebe378ef234d7418860dfd54001f4f55891bf33986baea01614c8dc8fa2b0a",
+  "common_snapshot_sha256": "1d8d7bf34eb953bb587e24887c86d1d615888b863017719a010b16be8d32005d",
+  "old_two_guide": "v9",
+  "remaining13_guide": "v10",
+  "shared_config_modified": false,
+  "shared_clock_not_reset": true,
+  "same_card_authorized": true,
+  "zero_send_operator_corrections": 2
+}

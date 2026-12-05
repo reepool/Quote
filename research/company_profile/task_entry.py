@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+import math
 import os
 import time
 from collections.abc import Callable
@@ -39,10 +40,12 @@ def supported_task_section_guides() -> tuple[str, ...]:
         EARNING_CONSIDERATION_SECTION_GUIDE_VERSION,
         EARNING_FIRST_SECTION_GUIDE_VERSION,
         EVIDENCE_REVIEW_SECTION_GUIDE_VERSION,
+        TABLE_COLUMN_UNCERTAINTY_SECTION_GUIDE_VERSION,
     )
 
     return (EARNING_FIRST_SECTION_GUIDE_VERSION, EARNING_CONSIDERATION_SECTION_GUIDE_VERSION,
-        EVIDENCE_REVIEW_SECTION_GUIDE_VERSION, CORE_SOURCE_PAIRING_SECTION_GUIDE_VERSION)
+        EVIDENCE_REVIEW_SECTION_GUIDE_VERSION, CORE_SOURCE_PAIRING_SECTION_GUIDE_VERSION,
+        TABLE_COLUMN_UNCERTAINTY_SECTION_GUIDE_VERSION)
 
 
 class _PlanModel(BaseModel):
@@ -232,6 +235,14 @@ class CompanyProfileTaskPlan(_PlanModel):
         elif self.enrichment_plan is not None:
             raise ValueError("only enrich can load an enrichment plan")
         if self.action == "review_batch":
+            from .workpaper_review import SAVED_REVIEW_RESUME_POLICY, REVIEW_OWNER_BINDING_POLICY
+
+            saved_resumes = [p for p in self.review_plans
+                if p.get("source_recheck_policy") == SAVED_REVIEW_RESUME_POLICY]
+            if saved_resumes and (self.review_owner_binding_policy != REVIEW_OWNER_BINDING_POLICY
+                or self.source_gap_follow_up or len(self.instrument_ids) != 1
+                or any(not p.get("saved_review_input") for p in saved_resumes)):
+                raise ValueError("saved response resume requires explicit single-stock ownership and no source follow-up")
             if (len(self.review_plans) != len(self.instrument_ids)
                 or {p.get("instrument_id") for p in self.review_plans} != set(self.instrument_ids)
                 or any(not isinstance(p.get("report"), dict)
@@ -407,6 +418,7 @@ async def execute_configured_task(
     *, action: str, storage: Any, execution_plan_file: str | Path,
     shared_asset_access: Any = None, output_directory: str | Path | None = None,
     reason: str = "operator_request", page_source: Any = None, llm_config: Any = None,
+    shared_started_wall: float | None = None,
 ) -> dict[str, Any]:
     """Adapt an explicit job plan to the original application; never infer a run.
 
@@ -436,6 +448,18 @@ async def execute_configured_task(
 
         saved = load_saved_draft_input(plan, root)
     parameters = plan.model_dump(mode="json")
+    shared_remaining = None
+    if shared_started_wall is not None:
+        from .workpaper_review import SAVED_REVIEW_RESUME_POLICY
+
+        if (local or plan.action != "review_batch" or len(plan.review_plans) != 1
+            or plan.review_plans[0].get("source_recheck_policy") != SAVED_REVIEW_RESUME_POLICY
+            or not math.isfinite(shared_started_wall) or not 0 < shared_started_wall <= time.time()):
+            raise ValueError("shared card clock requires an explicit saved-response plan and A's started_wall")
+        shared_remaining = shared_started_wall + 104400 - time.time()
+        if shared_remaining <= 0:
+            raise TimeoutError("shared 6.GV business deadline exhausted")
+        parameters["shared_business_clock"] = {"started_wall": shared_started_wall, "total_seconds": 104400}
     if local and plan.consumption_mode == "local_format_only":
         parameters.pop("consumption_mode")  # Existing local fingerprints stay exact.
     if not local and plan.enrichment_plan is None:
@@ -519,6 +543,8 @@ async def execute_configured_task(
                 f"on all enabled profiles: {', '.join(missing_caps)}"
             )
     deadline = (entry_started if routed else time.monotonic()) + plan.budget.seconds
+    if shared_remaining is not None:
+        deadline = min(deadline, entry_started + shared_remaining)
     if deadline <= time.monotonic():
         raise TimeoutError("task budget expired while preparing route inputs")
     run_root.mkdir(parents=True, exist_ok=True)

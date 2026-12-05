@@ -1,0 +1,99 @@
+{
+  "schema": "6gv_A5_source_review_result",
+  "instrument_id": "000157.SZ",
+  "reviewer": "A5 independent of developer and tested LLM; final adjudication belongs to main A",
+  "layer": "current automatic research projection after entire company terminal; before A5 protection",
+  "terminal": {
+    "path": "/home/python/Quote/data/QuoteBak/company-profile-6gv-unused-controller-20261205/receipts/http/000157.SZ-terminal.json",
+    "sha256": "c8d2b66e17829006f8c83530d5d0108566112b0260a7492a2396cb8d013a96a8",
+    "task_id": "profile-http-3baf42fdd14526a50b4a5a24068053f2",
+    "state": "completed",
+    "execution_state": "completed",
+    "failure_code": null,
+    "updated_at": "2026-12-05T15:53:38.015235+00:00",
+    "quality_certificate": false
+  },
+  "binding": {
+    "document_version": "7337024c99356cb2087c09578525461334a1a8dee48f0aee3a61262e5fbba6ce",
+    "base_work_id": "bp-work-23e77653c8b1930ba4b797de",
+    "reading_work_id": "bp-work-c16c047954cf06e9fc1e07d3",
+    "workpaper_sha256": "2c5ebdbcd58d557bf5d4e065f3d3564e63d45250c332f317b82fc86e8960fa4d",
+    "record_path": "/home/python/Quote/data/QuoteBak/company-profile-6gv-runtime-20261205/output/company_profile_common_core.v1/bp-work-c16c047954cf06e9fc1e07d3.json",
+    "record_sha256": "c1d713b6b9e2cd1e660bbd01867d904e3100b199a32f6926ef0578f0759eb8c4",
+    "helper_pack_path_at_review": "/home/python/Quote/data/QuoteBak/company-profile-6gv-inspect-20261205/000157.SZ-A5.json",
+    "helper_pack_sha256": "da3d73354a9516c3e792c584e9d5f3a99e574760bf36284597b2e295abab59b5",
+    "model_review_status": "completed_with_open_findings",
+    "helper_issues": [],
+    "citation_rule": "All source-NNNN and span pointers below are strictly local to this reading_work_id. Quotes are literal excerpts of its evidence, not borrowed from another reading. The input record remains authoritative; reconstructible helper pack is removed at handoff."
+  },
+  "counts": {
+    "current_visible_records": 23,
+    "superseded_records_excluded": 23,
+    "reviewed_current_records": 23,
+    "unreviewed_current_records": 0,
+    "unique_economic_objects": 23,
+    "source_supported_objects": 22,
+    "source_uncertain_objects": 1,
+    "definite_wrong_objects": 0,
+    "surviving_metrics_reviewed": 32,
+    "surviving_metrics_source_supported_raw_and_unit": 32,
+    "surviving_metrics_value_null": 32,
+    "surviving_metrics_computable": 0,
+    "core_support_objects": 8,
+    "supplementary_target": 20,
+    "actual_noncore_population": 15,
+    "actual_noncore_reviewed": 15,
+    "noncore_coverage": 1.0,
+    "selection": "Census of current visible facts, no sampling or splitting to reach 20. High risk is an overlapping flag, never an extra denominator."
+  },
+  "core": {
+    "C1": {"assessment": "substantively_present", "fact_ids": ["bs-n2","ps-n1","od-n1"], "pages": [16,147,254], "reason": "Equipment R&D/manufacturing/sales/service and engineering/agricultural/mining scope are explicit; issuer identity alone is not used as C1."},
+    "C2": {"assessment": "substantively_present", "fact_ids": ["ps-n1","ps-n2","ps-n3","od-n1"], "pages": [11,16,254], "reason": "Concrete, lifting, earthmoving, aerial and agriculture all remain; representative pumps/cranes/platforms/excavators/tractors/harvesters explain products. Separate construction/agriculture full-process use sentences are not expanded; this is a useful omitted explanation, not disappearance of a major business or a new rejection threshold."},
+    "C3": {"assessment": "substantively_present_with_contract_timing_limit", "fact_ids": ["rm-n1","rm-n2","rm-n3","ps-n2"], "pages": [14,15,171,172,173,216,254], "reason": "Customer equipment purchases/delivery, credit, own/third-party leasing and bank mortgage arrangements are distinct. Small financial services do not become the group's entire interest-income model. Export timing summary must be read with contract-priority qualification in its own source."},
+    "core_support_ids": ["bs-n2","ps-n1","ps-n2","ps-n3","rm-n1","rm-n2","rm-n3","od-n1"],
+    "formal_core_score": "Main A to adjudicate; this is not a formal 5/13/20 same-version pass."
+  },
+  "object_reviews": [
+    {"fact_id":"bs-f1","assessment":"supported","pages":[146],"evidence_ids":["source-0042"],"quote":"本公司注册资本为人民币                       8,648,535,236.00      元，已发行股本数量为","reason":"Same issuer, year-end 2025; the same quote continues with 8,648,535,236 shares, A 7,096,027,688/82.05%, H 1,552,507,548/17.95%. All six raw values/units match; value=null stays noncomputable.","metrics_reviewed":[[0,"8,648,535,236.00","元","issuer","2025-12-31"],[1,"8,648,535,236","股","issuer","2025-12-31"],[2,"7,096,027,688","股","issuer","2025-12-31"],[3,"82.05","%","issuer","2025-12-31"],[4,"1,552,507,548","股","issuer","2025-12-31"],[5,"17.95","%","issuer","2025-12-31"]]},
+    {"fact_id":"bs-n1","assessment":"supported","pages":[146],"evidence_ids":["source-0042"],"quote":"本公司为国有参股公司，据此确定本公司无控股股东和实际控制人。","reason":"Same local paragraph supplies Shenzhen 000157 and Hong Kong H listing; company identity and no-controller status are not inferred from industry knowledge."},
+    {"fact_id":"bs-n2","assessment":"supported","pages":[147,254],"evidence_ids":["source-0043","source-0056"],"quote":"本公司合并财务报表的合并范围以控制为基础确定，包括本公司及其全部子公司的财务报表。","reason":"P254 explicitly presents engineering machinery, agricultural machinery and financial services as three reportable segments. Group consolidation and management segments are separate, compatible assertions."},
+    {"fact_id":"ps-n1","assessment":"supported","pages":[16],"evidence_ids":["source-0012"],"quote":"公司主要从事工程机械、农业机械及矿山机械的研发、制造、销售和服务。","reason":"Its following paragraph explicitly lists all engineering/agricultural/mining equipment families in the current text. Actual R&D/manufacturing/sales/service, not merely licensed activities."},
+    {"fact_id":"ps-n2","assessment":"supported","pages":[254],"evidence_ids":["source-0056"],"quote":"金融服务分部：为客户采购本公司及其他供货商的机械产品提供金融服务。","reason":"Same evidence lists concrete equipment, cranes, aerial platforms, earthmoving and farm equipment. It separates customer-finance service from equipment products; no whole-group interest-income promotion."},
+    {"fact_id":"ps-n3","assessment":"supported","pages":[11],"evidence_ids":["source-0006"],"quote":"已有数十台进入工厂作业，在机械加工、物流、装配、质检\n等环节开展试点，加速产业化落地。","reason":"New emergency/foundation/industrial-vehicle businesses and mining products are explicit. Robotics text only says accelerating commercialization, not a separately material revenue segment. Report self-descriptions are not externally verified rankings."},
+    {"fact_id":"rm-f1","assessment":"supported","pages":[15],"evidence_ids":["source-0010"],"quote":"亿元，占工程机械板块收入比例分别为                   9.42%、\n13.37%。","reason":"The preceding sentence explicitly gives mortgage 45.05亿元 and finance lease 63.94亿元; all four metrics retain engineering-segment denominator and 2025 period, not consolidated total revenue.","metrics_reviewed":[[0,"45.05","亿元","business_segment","2025年度"],[1,"9.42","%","business_segment","2025年度"],[2,"63.94","亿元","business_segment","2025年度"],[3,"13.37","%","business_segment","2025年度"]]},
+    {"fact_id":"rm-n1","assessment":"supported","pages":[14,15],"evidence_ids":["source-0009","source-0010"],"quote":"客户可选择公司自有平台融资租赁或第三方租赁两种方式开展融资租赁业务。","reason":"P14 explicitly has 1–6/6–48-month credit terms; p15 has 2–5-year bank loans and normal 2–5-year company guarantees. Company, leasing platform, customer and bank roles remain distinct; dates are contract durations, not report years."},
+    {"fact_id":"rm-n2","assessment":"supported_with_use_limit","pages":[15,171,172,173,216],"evidence_ids":["source-0010","source-0044","source-0045","source-0046","source-0055"],"quote":"若合同或协议有明确约定外销商品\n\n控制权转移时点的，按约定确认；若无明确约定的，按《国际贸易术语解释通则》中对各种贸易方式的","reason":"Five-step/control-transfer and domestic dispatch plus customer acceptance are supported. Export customs/bill-of-lading description is the source's general operational policy; its explicit contract-priority exception is not stated in the concise fact. Do not use this summary as a universal per-contract revenue recognition rule; the bound source preserves that qualification."},
+    {"fact_id":"rm-n3","assessment":"supported","pages":[15],"evidence_ids":["source-0010"],"quote":"即先以现销价格确\n定收入金额，再将该金额与合同对价金额的差异作为融资成分处理","reason":"Source continues actual-interest amortization over contract/agreement term. Text retains condition that a significant finance component exists; mortgage/leasing importance is supported by adjacent segment sales amounts."},
+    {"fact_id":"sc-n1","assessment":"supported","pages":[19],"evidence_ids":["source-0017"],"quote":"境外收入                           30,515,131,547.03                            58.56%","reason":"Whole table has growth14.58%, foreign58.56% versus domestic41.44%, lifting31.92/concrete19.30/earth18.56/aerial11.46. Fact does not say these are the only businesses; agriculture/other equipment remain elsewhere."},
+    {"fact_id":"oi-f2","assessment":"supported_with_existing_metric_withheld","pages":[55],"evidence_ids":["source-0040"],"quote":"报告期末主要子公司在职员工的数量（人）                                                                                  25,829","reason":"Narrative correctly says aggregate major-subsidiary staff, not one named subsidiary. Current metric index2 is already withheld for original named_subsidiary scope; do not restore it. Remaining seven metrics and all staff prose agree with same table.","metrics_reviewed":[[0,"35,344","人","consolidated_group","2025-12-31"],[1,"9,515","人","issuer","2025-12-31"],[3,"13,357","人","consolidated_group","2025-12-31"],[4,"5,704","人","consolidated_group","2025-12-31"],[5,"10,775","人","consolidated_group","2025-12-31"],[6,"668","人","consolidated_group","2025-12-31"],[7,"4,840","人","consolidated_group","2025-12-31"]],"metric_indices_are":"Original metric source indices retained by projection; surviving positions map through metric_source_indices."},
+    {"fact_id":"oi-n1","assessment":"supported","pages":[12,17,18],"evidence_ids":["source-0007","source-0014","source-0015"],"quote":"18个智能工厂、       420余条智能产线网络","reason":"P12 explicitly lists the seven countries and existing production bases. Preserve more-than420 production lines; no plan is upgraded to operating capacity."},
+    {"fact_id":"oi-n2","assessment":"supported","pages":[14,35],"evidence_ids":["source-0009","source-0039"],"quote":"如果钢材、石油等大宗商品价格上行，公司生产成本存在上升风险。","reason":"P14 procurement/supply-chain work is reported activity; p35 conditional future cost risk is retained as possible, not an already realized cost increase or a forecast certainty."},
+    {"fact_id":"cc-f2","assessment":"supported","pages":[11],"evidence_ids":["source-0006"],"quote":"全年累计新增建设网点超                        40 个","reason":"Same evidence gives Africa annual growth超157% and completed UK/Korea/Morocco layout. Greater-than qualifiers are preserved even though structured value is null.","metrics_reviewed":[[0,"超157%","%","consolidated_group","2025年度","greater_than"],[1,"超40","个","consolidated_group","2025年度","greater_than"]]},
+    {"fact_id":"cc-n1","assessment":"supported","pages":[12,16,19],"evidence_ids":["source-0007","source-0011","source-0016"],"quote":"服务备件仓库                220    多个，产品覆盖超                      170   个国家和地区","reason":"P12/p19 also support30余 hubs/430多 outlets/约6000 localized employees and self-built direct/local resources. P12 digital/local implementation and p16 end-to-end business management support synthesis; source itself says business aviation hubs, not passenger airport operation. Approximations remain."},
+    {"fact_id":"cc-n2","assessment":"supported","pages":[11],"evidence_ids":["source-0006"],"quote":"非洲、拉美、东南亚、中东等新兴区域高速增长。","reason":"The same span states UK/Korea/Morocco layout and market sinking. Its regional explanation is not wholly identical to cc-f2's measured Africa/new-outlet result; retain both objects."},
+    {"fact_id":"od-n1","assessment":"supported","pages":[10,11,16,17],"evidence_ids":["source-0005","source-0006","source-0012","source-0014"],"quote":"持续深耕传统优势板块，加速培育壮大新兴业务板块，积极孵化未\n来产业","reason":"Strategy, traditional concrete/engineering/building cranes, named emerging activities and separately discussed agriculture/earth/aerial/mining are all in own evidence. Robotics remains future-industry development, not a claimed major independent revenue business."},
+    {"fact_id":"od-n2","assessment":"supported","pages":[13,21],"evidence_ids":["source-0008","source-0021"],"quote":"搅拌车和矿卡的新能源渗透率分别提升至                            77%和 19%","reason":"P13 gives year-end240 on-sale new-energy models and technology work; p21 R&D expense increases4.56%, attributed to more projects/input. 77%/19% are different products, not total sales share; 240 is products, not factories or units sold."},
+    {"fact_id":"mc-f1","assessment":"supported","pages":[19],"evidence_ids":["source-0017"],"quote":"农业机械                             3,541,574,564.93                             6.80%         4,650,095,207.75                            10.22%            -23.84%","reason":"All nine 2025-vs2024 revenue change values match their own named group/segment/product rows; negative signs correctly remain declines. No revenue share is substituted for growth.","metrics_reviewed":[[0,"14.58","%","consolidated_group","2025年度"],[1,"19.23","%","business_segment","2025年度"],[2,"-23.84","%","business_segment","2025年度"],[3,"-5.20","%","business_segment","2025年度"],[4,"25.50","%","business_segment","2025年度"],[5,"12.52","%","business_segment","2025年度"],[6,"44.99","%","business_segment","2025年度"],[7,"-12.63","%","business_segment","2025年度"],[8,"42.66","%","business_segment","2025年度"]]},
+    {"fact_id":"mc-f2","assessment":"supported","pages":[19],"evidence_ids":["source-0017"],"quote":"境外收入                           30,515,131,547.03                            58.56%         23,380,109,174.73                            51.41%             30.52%","reason":"Foreign growth30.52 differs from current mix58.56; prior mix51.41 stays2024; domestic change-2.29 is not a revenue amount. No distinct region is recast as total group sales.","metrics_reviewed":[[0,"30.52","%","consolidated_group","2025年度"],[1,"-2.29","%","consolidated_group","2025年度"],[2,"51.41","%","consolidated_group","2024年度"],[3,"58.56","%","consolidated_group","2025年度"]]},
+    {"fact_id":"mc-n1","assessment":"supported","pages":[7,19],"evidence_ids":["source-0003","source-0017"],"quote":"4,858,487,017.80           3,520,377,530.14                         38.01%","reason":"P7 explicitly labels this parent-shareholder net profit; p19 supports sales growth14.58/foreign30.52 and product growth/decline direction. Additional profit perspective prevents whole-object dedup with mc-f1 or mc-f2."},
+    {"fact_id":"mc-n2","assessment":"uncertain_in_part","pages":[20,31],"evidence_ids":["source-0018","source-0033"],"output_text":"公司称报告期内业务、产品或服务未发生重大变化或调整，但合并范围发生变动，具体参见合并范围的变更；取得和处置子公司情况表标注不适用。","quote":"（7） 公司报告期内业务、产品或服务发生重大变化或调整有关情况\n\n\n□适用       R不适用","reason":"The first clause converts an item-applicability selection into a positive assertion that no changes occurred. The quote establishes disclosure status, not economic nonexistence. Treat that clause as uncertain/disclosure-status only. P20 separately marks consolidation-scope change yes; p31 acquisition/disposal table is explicitly N/A; those two clauses are supported. Do not fail the entire company or rewrite old scores.","recommended_main_A_use":"Limit first clause to report item N/A; retain separately supported consolidation/status content. A5 performs no data mutation."}
+  ],
+  "important_numbers_and_omissions": {
+    "bound_table_reviewed": "Own source-0017 p19: revenue52,107,129,173.91元; engineering48,118,195,043.05/92.34%; agriculture3,541,574,564.93/6.80%; finance447,359,565.93/0.86%; concrete19.30%, lifting31.92%, earth18.56%, aerial11.46%, other equipment11.10%; foreign30,515,131,547.03/58.56% versus growth30.52%.",
+    "actual_current_omission": "Current visible projection has qualitative sc-n1 and percentage-change facts, but sc-f1..sc-f5 quantitative scale rows are withheld with explicit source-format gaps. Do not count their values as currently delivered or revive them through context-only raw metrics. Main business identities survive; usable income scale/mix amounts remain a material research limitation, not an invented zero.",
+    "risk_complete_for_actual_current": "All32 surviving metrics and all numbers in narrative facts read against own quotations; periods, group/issuer/product roles, quantities, plans and negatives inspected. Reporting self-description is accepted as report-attributed, without external ranking work.",
+    "source_only_not_model_output": "Independent PDF/reference reading is only an omission/risk aid; it cannot supply missing answers or increase current automatic-layer recall."
+  },
+  "economic_dedup": {
+    "aliases": [],
+    "reason": "No two complete objects have the same subject/period/perspective and the same entire assertion. Product portfolio versus strategy, measured regional growth versus market explanation, and net-profit change versus revenue change are distinct despite overlapping clauses. Metrics are checked inside parent facts and never split to enlarge object counts. Superseded readings are not economic aliases of current findings."
+  },
+  "use_limits": [
+    "mc-n2 first clause not confirmed beyond disclosure N/A; preserve local uncertainty.",
+    "rm-n2 export timing is a concise general policy, subject to original explicit contract-control-transfer terms; not a universal contract accounting rule.",
+    "All32 surviving structured values are null; only raw/source wording supported, no calculable coverage.",
+    "Already withheld major-subsidiary metric and scale/other rejected facts remain withheld; no restoration from original/context fields.",
+    "Company terminal completed and independent source support are separate from formal quality/production approval; main A decides final consumption.",
+    "No claim for remaining5/13/20 same-version formal pass, full-report completeness or new production permission."
+  ]
+}

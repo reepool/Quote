@@ -1,0 +1,26 @@
+{
+  "scope": "A5 source audit of000157.SZ/300308.SZ/600004.SH only",
+  "semantic_review": "Independent manual reading of actual current facts, all surviving metrics and their own bound quotes. No program-generated source-support truth or accurate=true used.",
+  "environment": "Each command sourced scripts/quote_dev_env.sh; /home/python/miniconda3/envs/Quote/bin/python -B; TMPDIR/TMP/TEMP/SQLITE_TMPDIR all QuoteBak.",
+  "checks": [
+    {"company":"000157.SZ","current_ids_exactly_equal_audit_ids":true,"ids":23,"literal_excerpt_in_each_own_bound_span":23,"surviving_metric_rows":32,"audit_metric_tuples_match_current":true,"terminal_current_projection_matches_helper":true},
+    {"company":"300308.SZ","current_ids_exactly_equal_audit_ids":true,"ids":44,"literal_excerpt_in_each_own_bound_span":44,"surviving_metric_rows":93,"audit_metric_tuples_match_current":true,"terminal_current_projection_matches_helper":true},
+    {"company":"600004.SH","current_reading_workid_and_factid_exactly_equal_audit_ids":true,"ids":35,"literal_excerpt_in_each_own_bound_span":35,"surviving_metric_rows":21,"audit_metric_tuples_match_current":true,"terminal_current_projection_matches_helper":true}
+  ],
+  "methods": [
+    "sha256sum frozen reference JSON and original official PDFs; exact expected hashes retained in baseline and per-stock results.",
+    "Frozen read-only inspect.py stock CODE --root /home/python/Quote/data/QuoteBak/company-profile-6gv-runtime-20261205/output --format json --out helper-root/CODE-A5.json; each command only after that company's entire terminal existed.",
+    "jq comparison of current (reading_work_id,fact_id), facts/states/evidence_ids against terminal.result.result.profiles, then literal excerpts against that object's own source_refs.",
+    "jq comparison of manually recorded metric audit tuples against current surviving fact.metrics; original indices retained where projection has metric_source_indices.",
+    "Final git status fingerprint equals baseline3018e0795c4c5dfb468ccfb87d10975eb05c7843f5338dbab30440dd9466e009 with47 porcelain lines; no Git writes.",
+    "Pre-cleanup exact pack sizes and hashes verified; all own helper processes returned exit0. Process view showed only diagnostic shell/sandbox commands, no running inspect.py process. fuser is unavailable, so no claim of system-wide open-file scan."
+  ],
+  "routine_command_corrections": [
+    "pdftotext/pymupdf unavailable; used already installed pypdf offline, no install/download.",
+    "Optional metric arrays required jq[]?; corrected failed validation command, preserving actual fact/metric counts.",
+    "Two report excerpts in the written Zhongji audit initially joined source line breaks; restored exact original line breaks before the literal-excerpt check passed. No semantic or business input was changed.",
+    "Baiyun other-nonaviation amount143,643.46 was not extracted in rm-f1 (original metric count6, no gap). Audit wording corrected to not-extracted rather than incorrectly calling it withheld."
+  ],
+  "not_done": "No business tests, code checks, model/network calls, database queries, new tasks, STOP changes, source repair, production writes, external ranking lookups, Git commit/push or OpenSpec changes.",
+  "read_only_limits": "Hash/ID/literal matching proves identity and quote binding, not semantic support by itself. Decisions are the manual, per-object reasons in results. Existing model restrictions and all unassessed/rejected material remain outside current accuracy denominator; no formal quality or scale pass."
+}

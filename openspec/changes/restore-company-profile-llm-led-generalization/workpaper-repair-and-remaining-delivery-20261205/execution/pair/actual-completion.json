@@ -1,0 +1,290 @@
+{
+  "companies": [
+    {
+      "instrument_id": "920015.BJ",
+      "result_state": "completed",
+      "new_readings": [
+        {
+          "work_id": "bp-work-03f5f827267bac431e2ed189",
+          "quality_status": "completed_with_open_findings",
+          "error": null,
+          "resolutions": [
+            {
+              "finding_id": "f-ps-f1-limit-metrics",
+              "resolution": "metrics_limited"
+            },
+            {
+              "finding_id": "f-ps-f2-limit-metrics",
+              "resolution": "metrics_limited"
+            },
+            {
+              "finding_id": "f-rm-f1-limit-metrics",
+              "resolution": "metrics_limited"
+            },
+            {
+              "finding_id": "f-sm-f5-limit-metrics",
+              "resolution": "metrics_limited"
+            },
+            {
+              "finding_id": "f-sm-f6-limit-metrics",
+              "resolution": "metrics_limited"
+            },
+            {
+              "finding_id": "f-cm-f1-limit-subject",
+              "resolution": "subject_scope_limited"
+            },
+            {
+              "finding_id": "f-cm-f1-limit-metrics",
+              "resolution": "metrics_limited"
+            },
+            {
+              "finding_id": "f-cm-f2-limit-subject",
+              "resolution": "subject_scope_limited"
+            },
+            {
+              "finding_id": "f-cm-f2-limit-metrics",
+              "resolution": "metrics_limited"
+            },
+            {
+              "finding_id": "f-od-f1-limit-metrics",
+              "resolution": "metrics_limited"
+            },
+            {
+              "finding_id": "f-scp-f1-citation",
+              "resolution": "corrected_pending_trust"
+            }
+          ],
+          "retained_request_ids": [
+            "bp-work-7a247da9ea5b29709a7afa4f:workpaper:review"
+          ]
+        }
+      ],
+      "new_physical_receipts": [
+        {
+          "path": "/home/python/Quote/data/QuoteBak/company-profile-6gv-b2-20261205/plans/jinhua/checkpoints/executions/6gv-saved-jinhua/receipts/001.json",
+          "sha256": "7e70a761e08d60016050a169a8b55924c43e69cbe423f4dd52cbf94606feffd7",
+          "purpose": "repair_profile_workpaper"
+        },
+        {
+          "path": "/home/python/Quote/data/QuoteBak/company-profile-6gv-b2-20261205/plans/jinhua/checkpoints/executions/6gv-saved-jinhua/receipts/002.json",
+          "sha256": "787f082593b551f96b7883ef658e6a51608a745b097f744828c609e665c28cd4",
+          "purpose": "verify_profile_workpaper_repair"
+        }
+      ],
+      "original_records_unchanged": true
+    },
+    {
+      "instrument_id": "600125.SH",
+      "result_state": "completed",
+      "new_readings": [
+        {
+          "work_id": "bp-work-5013b09f3bf677eb34d9b169",
+          "quality_status": "completed_with_open_findings",
+          "error": null,
+          "resolutions": [
+            {
+              "finding_id": "R01",
+              "resolution": "corrected_pending_trust"
+            },
+            {
+              "finding_id": "R02",
+              "resolution": "subject_scope_limited"
+            },
+            {
+              "finding_id": "R03",
+              "resolution": "metrics_limited"
+            },
+            {
+              "finding_id": "R04",
+              "resolution": "corrected_pending_trust"
+            },
+            {
+              "finding_id": "R05",
+              "resolution": "corrected_pending_trust"
+            },
+            {
+              "finding_id": "R06",
+              "resolution": "corrected_pending_trust"
+            },
+            {
+              "finding_id": "R07",
+              "resolution": "corrected_pending_trust"
+            },
+            {
+              "finding_id": "R08",
+              "resolution": "repair_rejected"
+            },
+            {
+              "finding_id": "R09",
+              "resolution": "corrected_pending_trust"
+            },
+            {
+              "finding_id": "R10",
+              "resolution": "corrected_pending_trust"
+            },
+            {
+              "finding_id": "R11",
+              "resolution": "metrics_limited"
+            },
+            {
+              "finding_id": "R12",
+              "resolution": "corrected_pending_trust"
+            },
+            {
+              "finding_id": "R13",
+              "resolution": "corrected_pending_trust"
+            },
+            {
+              "finding_id": "R14",
+              "resolution": "corrected_pending_trust"
+            },
+            {
+              "finding_id": "R15",
+              "resolution": "corrected_pending_trust"
+            },
+            {
+              "finding_id": "R16",
+              "resolution": "corrected_pending_trust"
+            },
+            {
+              "finding_id": "R17",
+              "resolution": "corrected_pending_trust"
+            },
+            {
+              "finding_id": "R18",
+              "resolution": "corrected_pending_trust"
+            },
+            {
+              "finding_id": "R19",
+              "resolution": "corrected_pending_trust"
+            },
+            {
+              "finding_id": "R20",
+              "resolution": "subject_scope_limited"
+            },
+            {
+              "finding_id": "R21",
+              "resolution": "metrics_limited"
+            },
+            {
+              "finding_id": "R22",
+              "resolution": "metrics_limited"
+            },
+            {
+              "finding_id": "R23",
+              "resolution": "corrected_pending_trust"
+            },
+            {
+              "finding_id": "R24",
+              "resolution": "corrected_pending_trust"
+            },
+            {
+              "finding_id": "R25",
+              "resolution": "corrected_pending_trust"
+            },
+            {
+              "finding_id": "R26",
+              "resolution": "corrected_pending_trust"
+            },
+            {
+              "finding_id": "R27",
+              "resolution": "corrected_pending_trust"
+            },
+            {
+              "finding_id": "R28",
+              "resolution": "corrected_pending_trust"
+            },
+            {
+              "finding_id": "R29",
+              "resolution": "corrected_pending_trust"
+            },
+            {
+              "finding_id": "R30",
+              "resolution": "corrected_pending_trust"
+            },
+            {
+              "finding_id": "R31",
+              "resolution": "corrected_pending_trust"
+            },
+            {
+              "finding_id": "R32",
+              "resolution": "corrected_pending_trust"
+            },
+            {
+              "finding_id": "R33",
+              "resolution": "corrected_pending_trust"
+            },
+            {
+              "finding_id": "R34",
+              "resolution": "corrected_pending_trust"
+            },
+            {
+              "finding_id": "R35",
+              "resolution": "corrected_pending_trust"
+            },
+            {
+              "finding_id": "R36",
+              "resolution": "corrected_pending_trust"
+            },
+            {
+              "finding_id": "R37",
+              "resolution": "corrected_pending_trust"
+            },
+            {
+              "finding_id": "R38",
+              "resolution": "unresolved"
+            },
+            {
+              "finding_id": "R39",
+              "resolution": "unresolved"
+            },
+            {
+              "finding_id": "R40",
+              "resolution": "unresolved"
+            },
+            {
+              "finding_id": "R41",
+              "resolution": "unresolved"
+            },
+            {
+              "finding_id": "R42",
+              "resolution": "unresolved"
+            },
+            {
+              "finding_id": "R43",
+              "resolution": "unresolved"
+            },
+            {
+              "finding_id": "R44",
+              "resolution": "unresolved"
+            }
+          ],
+          "retained_request_ids": [
+            "bp-work-3fc7063233a3928e0ba2cf26:workpaper:review",
+            "bp-work-3fc7063233a3928e0ba2cf26:workpaper:repair",
+            "bp-work-3fc7063233a3928e0ba2cf26:workpaper:repair-verify"
+          ]
+        }
+      ],
+      "new_physical_receipts": [
+        {
+          "path": "/home/python/Quote/data/QuoteBak/company-profile-6gv-b2-20261205/plans/tielong/checkpoints/executions/6gv-saved-tielong/receipts/001.json",
+          "sha256": "31a8c73388b23e12d63d4753a7fa551f8949266c458bc8599515bd6c71eb6f0c",
+          "purpose": "repair_profile_workpaper"
+        },
+        {
+          "path": "/home/python/Quote/data/QuoteBak/company-profile-6gv-b2-20261205/plans/tielong/checkpoints/executions/6gv-saved-tielong/receipts/002.json",
+          "sha256": "989689ff6fa0edb1ad28f486d3317ab8ea367abd1d8f70ad7e935610d4c0c9c8",
+          "purpose": "verify_profile_workpaper_repair"
+        }
+      ],
+      "original_records_unchanged": true
+    }
+  ],
+  "shared_clock": {
+    "started_wall": 1796476409.0321379,
+    "total_seconds": 104400,
+    "dispatch_seconds": 86400,
+    "authority": "6.GV user authorized card"
+  }
+}

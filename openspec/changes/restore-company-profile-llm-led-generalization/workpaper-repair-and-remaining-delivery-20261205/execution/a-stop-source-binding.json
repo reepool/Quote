@@ -1,0 +1,14 @@
+{
+  "decision": "stop_new_dispatch_allow_inflight_to_finish_under_original_limits",
+  "author": "A",
+  "observed_root": "source span does not match supplied page",
+  "consecutive_failed_instruments": ["601555.SH", "600548.SH", "001979.SZ"],
+  "evidence_ids": ["source-0009", "source-0045", "source-0010"],
+  "failed_stage": "saved draft review startup before new reviewer response",
+  "initial_profiles_preserved": true,
+  "frozen_app_modified": false,
+  "inflight_instrument_at_decision": "000626.SZ",
+  "stop_detection_limitation": "The reused operator did not classify this nested stage ValueError from the outer generic task_execution_incomplete result. It dispatched the seventh and eighth tasks before A identified the common root. Preserve this stop-wiring failure; do not claim the original two-failure stop occurred on time.",
+  "prior_company_results_or_resource_ledgers_revised": false,
+  "new_window_or_failed_company_rerun_authorized_by_this_receipt": false
+}

@@ -10,6 +10,7 @@ import re
 from collections import Counter
 from collections.abc import Mapping
 from pathlib import Path
+from typing import Any
 from pydantic import Field, model_serializer
 
 from utils.llm.errors import LlmError
@@ -58,6 +59,7 @@ RECOVERED_REPAIR_POLICY = "source_review_recovered_repair_batch.v1"
 BATCH_STOP_POLICY = "consecutive_same_execution_failure.v1"
 REVIEW_OWNER_BINDING_FLAG = "workpaper_review_owner_binding_policy"
 REVIEW_OWNER_BINDING_POLICY = "unique_existing_fact_id.v1"
+SAVED_REVIEW_RESUME_POLICY = "source_review_saved_response_resume.v1"
 
 
 class ReviewRecoveryLink(_Model):
@@ -464,6 +466,17 @@ def plan_review_follow_up(paper: CompanyProfileWorkpaper, receipts=(), *, source
     Never return raw responses, proposed facts, or model error-body excerpts.
     """
     review = paper.quality_review
+    if source_recheck_policy == SAVED_REVIEW_RESUME_POLICY:
+        if review is None or review.status != "incomplete":
+            raise ValueError("saved response resume requires an incomplete original review")
+        retained = _saved_review_receipts(paper, receipts)
+        return {"state": "planned", "execution_started": False,
+            "next_purpose": "repair_profile_workpaper", "resume_mode": "repair_and_verify",
+            "max_new_logical_requests": 2, "binding_status": "required_before_execution",
+            "original_draft_sha256": review.original_draft_hash,
+            "retained_stages": [{"purpose": r["purpose"], "request_id": r["request_id"],
+                "response_sha256": r["response_hash"]} for r in retained],
+            "reason": SAVED_REVIEW_RESUME_POLICY}
     result = {
         "state": "blocked", "execution_started": False,
         "next_purpose": None, "resume_mode": None, "retained_stages": [],
@@ -599,6 +612,58 @@ def _retained_review_reply(review, receipts, purpose, response_type):
     return row
 
 
+def _saved_review_receipts(paper, receipts):
+    """Keep complete original stages, including their errors and supplier usage."""
+    review = paper.quality_review
+    purposes = [call.purpose for call in review.calls]
+    expected = ["review_profile_workpaper", "repair_profile_workpaper", "verify_profile_workpaper_repair"]
+    if purposes not in (expected[:1], expected):
+        raise ValueError("saved response resume requires initial only or a complete historical repair/final")
+    types = (_review_response_type(review.subject_scope_limit_policy),
+             WorkpaperRepairResponse, WorkpaperRepairVerificationResponse)
+    return tuple(dict(_retained_review_reply(review, receipts, purpose, kind),
+                      receipt_origin="retained_receipt") for purpose, kind in zip(purposes, types))
+
+
+def _reconsume_saved_review(seed, receipts, identity):
+    """Replay only retained model bytes through this same owner; never send."""
+    expected = ["review_profile_workpaper", "repair_profile_workpaper", "verify_profile_workpaper_repair"]
+    if [r.get("purpose") for r in receipts] not in (expected[:1], expected):
+        raise ValueError("saved review stage order or multiplicity changed")
+    for receipt in receipts:
+        raw = receipt.get("raw_content")
+        if (receipt.get("contract_status") != "accepted" or receipt.get("finish_reason") != "stop"
+            or not isinstance(raw, str) or hashlib.sha256(raw.encode()).hexdigest() != receipt.get("response_hash")
+            or json.loads(raw) != receipt.get("response_payload")):
+            raise ValueError("saved review response bytes/hash changed")
+    class RetainedProvider:
+        workpaper_receipts = receipts
+
+        def workpaper_request(self, **kwargs):
+            rows = [r for r in receipts if r["purpose"] == kwargs["purpose"]]
+            if len(rows) != 1:
+                raise ValueError("retained-only replay cannot create a missing response")
+            return rows[0]["response_payload"]
+
+    initial = receipts[0]
+    resume = {"mode": "verify_only" if len(receipts) == 3 else "repair_and_verify",
+        "original_draft_hash": workpaper_hash(seed), "document_version": seed.report.document_version,
+        "review_policy_version": identity["workpaper_review_policy"],
+        SUBJECT_LIMIT_FLAG: identity.get(SUBJECT_LIMIT_FLAG),
+        "receipts": receipts[:2] if len(receipts) == 3 else receipts,
+        "review_response": initial["response_payload"]}
+    if len(receipts) == 3:
+        resume["repair_response"] = receipts[1]["response_payload"]
+    replay_identity = {**identity, "execution_mode": "retained_response_replay"}
+    replay_identity.pop("workpaper_review_recovery", None)
+    packet = SectionPacket(report=seed.report, reading_scope=seed.reading_scope, evidence=seed.evidence)
+    paper, _ = review_workpaper(seed, packet=packet, provider=RetainedProvider(),
+        work_id="retained-response-replay", identity=replay_identity, resume=resume, _retained_only=True)
+    if paper.quality_review.error is not None:
+        raise ValueError("saved response reconsumption did not satisfy the current source contract")
+    return paper
+
+
 def review_execution_failure_signature(review: WorkpaperQualityReview | None) -> str | None:
     """Compare technical causes, not review completeness or optional gaps.
 
@@ -621,19 +686,51 @@ def review_execution_failure_signature(review: WorkpaperQualityReview | None) ->
     return json.dumps(cause, ensure_ascii=False, sort_keys=True)
 
 
-def prepare_review_recovery(record, *, source_recheck_policy=None, current_draft_base=None):
+def prepare_review_recovery(record, *, source_recheck_policy=None, current_draft_base=None, saved_review_input=None):
     """Reconstruct saved input, not the safe projection or caller-written facts."""
     from .workpaper import extraction_calls, normalize_workpaper_draft
     from .reads import _record_processing_identity
 
     paper = record.workpaper
     saved_identity = _record_processing_identity(record)
+    if source_recheck_policy == SAVED_REVIEW_RESUME_POLICY:
+        follow_up = plan_review_follow_up(paper, record.workpaper_receipts,
+            source_recheck_policy=source_recheck_policy)
+        if (not isinstance(saved_review_input, Mapping)
+            or saved_review_input.get("schema_version") != SAVED_REVIEW_RESUME_POLICY
+            or not saved_review_input.get("approval_reference")
+            or not saved_review_input.get("source_member")
+            or not re.fullmatch(r"[0-9a-f]{64}", saved_review_input.get("source_sha256", ""))):
+            raise ValueError("saved response resume requires explicit input provenance and authority")
+        seed = CompanyProfileWorkpaper.model_validate(saved_review_input.get("original_seed"))
+        if (seed.quality_review is not None or seed.use_review is not None
+            or workpaper_hash(seed) != paper.quality_review.original_draft_hash
+            or workpaper_hash(seed) != saved_review_input.get("original_seed_sha256")
+            or seed.report != paper.report or seed.generation != paper.generation
+            or seed.evidence != paper.evidence or seed.reading_scope != paper.reading_scope):
+            raise ValueError("saved original review seed/source/hash changed")
+        retained = _saved_review_receipts(paper, record.workpaper_receipts)
+        if [r["response_hash"] for r in retained] != saved_review_input.get("response_sha256s"):
+            raise ValueError("saved review response hashes changed")
+        identity = {**saved_identity, REVIEW_OWNER_BINDING_FLAG: REVIEW_OWNER_BINDING_POLICY}
+        reconsumed = _reconsume_saved_review(seed, retained, identity)
+        resume = {"mode": "repair_and_verify", "original_draft_hash": workpaper_hash(seed),
+            "review_policy_version": paper.quality_review.policy_version,
+            SUBJECT_LIMIT_FLAG: paper.quality_review.subject_scope_limit_policy,
+            "document_version": paper.report.document_version,
+            "receipts": retained, "review_response": retained[0]["response_payload"],
+            "saved_response_policy": SAVED_REVIEW_RESUME_POLICY,
+            "reconsumed_workpaper_sha256": workpaper_hash(reconsumed)}
+        review_ids = {r["request_id"] for r in retained}
+        author_receipts = tuple(dict(r, receipt_origin="retained_receipt")
+            for r in record.workpaper_receipts if r.get("request_id") not in review_ids)
+        return seed, resume, author_receipts
     metric_format_policy = saved_identity.get(METRIC_FORMAT_FLAG)
     recovered = source_recheck_policy == RECOVERED_REPAIR_POLICY
     follow_up = plan_review_follow_up(paper, record.workpaper_receipts,
         source_recheck_policy=source_recheck_policy)
     if source_recheck_policy is not None:
-        if source_recheck_policy not in {METRIC_LIMIT_POLICY, CURRENT_DRAFT_REVIEW_POLICY, RECOVERED_REPAIR_POLICY}:
+        if source_recheck_policy not in {METRIC_LIMIT_POLICY, CURRENT_DRAFT_REVIEW_POLICY, RECOVERED_REPAIR_POLICY, SAVED_REVIEW_RESUME_POLICY}:
             raise ValueError("unknown explicit source recheck policy")
         if not recovered:
             follow_up = {**follow_up, "state": "planned", "resume_mode": "review_saved_draft"}
@@ -1038,11 +1135,17 @@ def seed_material(seed, *, report, source_pdf_path, real: bool, native_pages=Non
         numbers = sorted({span.page for item in paper.evidence for span in item.source_spans})
         layout_options = {}
         from .workpaper_llm import (NESTED_NUMBERING_PREPROCESSING_VERSION, EVIDENCE_REVIEW_SECTION_GUIDE_VERSION,
-            CORE_SOURCE_PAIRING_SECTION_GUIDE_VERSION)
+            CORE_SOURCE_PAIRING_SECTION_GUIDE_VERSION, TABLE_COLUMN_UNCERTAINTY_SECTION_GUIDE_VERSION)
+        from .workpaper_sections import TABLE_COLUMN_UNCERTAINTY_TRANSCRIPTION_SUFFIX
         nested_numbering = bool(paper.generation and paper.generation.preprocessing_version == NESTED_NUMBERING_PREPROCESSING_VERSION)
         note_markers = bool(paper.generation and (nested_numbering or paper.generation.preprocessing_version == "toc_sections_native_layout.v8.structured-note-markers"))
-        fallback = paper.reading_scope.transcription_version in {
+        fallback_versions = {
             "shared-pdf-layout-with-native-fallback.v2", "shared-pdf-layout-with-native-fallback.structured-notes.v3"}
+        transcription_version = paper.reading_scope.transcription_version
+        if (paper.generation and paper.generation.section_guide_version == TABLE_COLUMN_UNCERTAINTY_SECTION_GUIDE_VERSION
+            and transcription_version in {version + TABLE_COLUMN_UNCERTAINTY_TRANSCRIPTION_SUFFIX for version in fallback_versions}):
+            transcription_version = transcription_version.removesuffix(TABLE_COLUMN_UNCERTAINTY_TRANSCRIPTION_SUFFIX)
+        fallback = transcription_version in fallback_versions
         if note_markers:
             layout_options["preserve_note_markers"] = True
         if (paper.generation and (note_markers or paper.generation.preprocessing_version == "toc_sections_native_layout.v7.ordered-section-remap")
@@ -1052,7 +1155,8 @@ def seed_material(seed, *, report, source_pdf_path, real: bool, native_pages=Non
             by_id = {section.section_id: section for section in index_sections(native_pages,
                 nested_parenthetical_items=nested_numbering,
                 include_report_definitions=paper.generation.section_guide_version in {
-                    EVIDENCE_REVIEW_SECTION_GUIDE_VERSION, CORE_SOURCE_PAIRING_SECTION_GUIDE_VERSION})}
+                    EVIDENCE_REVIEW_SECTION_GUIDE_VERSION, CORE_SOURCE_PAIRING_SECTION_GUIDE_VERSION,
+                    TABLE_COLUMN_UNCERTAINTY_SECTION_GUIDE_VERSION})}
             if any(section.section_id not in by_id for section in paper.reading_scope.sections):
                 raise ValueError("review source section IDs differ from the native index")
             layout_options["section_bounds"] = tuple(by_id[section.section_id] for section in paper.reading_scope.sections)
@@ -1137,7 +1241,7 @@ def _project(paper, *, review, findings, replacements, scope_note_ids=(), scope_
 
 def review_workpaper(
     paper, *, packet: SectionPacket, provider, work_id: str, identity: Mapping,
-    resume: Mapping | None = None,
+    resume: Mapping | None = None, _retained_only: bool = False,
 ):
     """Bounded local correction; any failure leaves a queryable limited projection."""
     from .workpaper_llm import (_model_call, METRIC_FORMAT_INSTRUCTIONS,
@@ -1211,6 +1315,20 @@ def review_workpaper(
     metric_instructions = SUBJECT_METRIC_LIMIT_INSTRUCTIONS if subject_limits_enabled else METRIC_LIMIT_INSTRUCTIONS
 
     prior_receipts = tuple((resume or {}).get("receipts") or ())
+    retained_quality = None
+    historical_receipts = ()
+    if (resume or {}).get("saved_response_policy") is not None:
+        if (resume["saved_response_policy"] != SAVED_REVIEW_RESUME_POLICY
+            or owner_binding != REVIEW_OWNER_BINDING_POLICY):
+            raise ValueError("saved response continuation requires explicit owner binding")
+        # Re-derive outcomes from the unchanged historical bytes on every fresh
+        # runtime, rather than trusting caller-provided completed facts/verdicts.
+        reconsumed = _reconsume_saved_review(paper, prior_receipts, identity)
+        if workpaper_hash(reconsumed) != resume.get("reconsumed_workpaper_sha256"):
+            raise ValueError("saved review input or reconsumed outcomes changed")
+        retained_quality = reconsumed.quality_review
+        historical_receipts = prior_receipts[1:]
+        prior_receipts = prior_receipts[:1]
     prior_by_purpose = {item.get("purpose"): item for item in prior_receipts}
     locally_revalidated = []
     resume_mode = (resume or {}).get("mode", "verify_only")
@@ -1269,6 +1387,10 @@ def review_workpaper(
                 pages=tuple(sorted({span.page for item in paper.evidence for span in item.source_spans})),
                 include_rejected=receipt["request_id"] in locally_revalidated,
             ))
+        for receipt in historical_receipts:
+            calls.append(_model_call((receipt,), purpose=receipt["purpose"], request_id=receipt["request_id"],
+                section_ids=tuple(item.section_id for item in paper.reading_scope.sections),
+                pages=tuple(sorted({span.page for item in paper.evidence for span in item.source_spans}))))
 
     def request(request_id, purpose, response_model, instructions, content):
         nonlocal active_purpose
@@ -1354,7 +1476,8 @@ def review_workpaper(
                 instructions += ("\nThis is a follow-up: new source suggestions may remain readable; "
                     "they do not trigger a second acquisition or another model call.")
         result = provider.workpaper_request(
-            request_id=request_id, purpose=purpose, report=paper.report,
+            request_id=(next(r["request_id"] for r in provider.workpaper_receipts if r["purpose"] == purpose)
+                        if _retained_only else request_id), purpose=purpose, report=paper.report,
             payload={"report": paper.report.model_dump(mode="json"),
                      "source_text": packet.model_text(), **content},
             instructions=instructions, response_model=response_model,
@@ -1363,7 +1486,9 @@ def review_workpaper(
             **options,
         )
         call = _model_call(
-            getattr(provider, "workpaper_receipts", ()), purpose=purpose, request_id=request_id,
+            getattr(provider, "workpaper_receipts", ()), purpose=purpose,
+            request_id=(next(r["request_id"] for r in provider.workpaper_receipts if r["purpose"] == purpose)
+                        if _retained_only else request_id),
             section_ids=tuple(item.section_id for item in paper.reading_scope.sections),
             pages=tuple(sorted({span.page for item in paper.evidence for span in item.source_spans})),
         )
@@ -1548,8 +1673,22 @@ def review_workpaper(
         target_notes.extend(contract_errors)
         error = "; ".join(contract_errors)[:800] or None
         status = "incomplete" if contract_errors else "completed"
+        if retained_quality is not None:
+            completed = {f.finding_id: f for f in retained_quality.findings
+                if f.revised_fact is not None and f.resolution in {"corrected_pending_trust", "repair_rejected"}}
+            for index, finding in enumerate(findings):
+                old = completed.get(finding.finding_id)
+                if old is None:
+                    continue
+                findings[index] = old
+                target = old.affected_fact_id or f"review-add:{old.finding_id}"
+                targets.pop(target, None)
+                if old.resolution == "corrected_pending_trust" and old.original_fact is not None:
+                    replacements[target] = old.revised_fact.model_dump(mode="json")
         if targets:
-            repaired = (repair_response_type.model_validate(resume["repair_response"])
+            repaired = (repair_response_type.model_validate({"repaired_facts": []})
+                        if _retained_only and resume_mode == "repair_and_verify" else
+                        repair_response_type.model_validate(resume["repair_response"])
                         if resume is not None and resume_mode == "verify_only" else request(repair_id, "repair_profile_workpaper", repair_response_type,
                                REPAIR_INSTRUCTIONS, {"repair_targets": [
                                    {"target_fact_id": target, "finding": issues[0].model_dump(mode="json"),
@@ -1691,11 +1830,12 @@ def review_workpaper(
     quality = WorkpaperQualityReview(
         status=status, policy_version=review_policy, original_draft_hash=original_hash,
         checked_fact_ids=checked, findings=tuple(findings), calls=tuple(calls), error=error,
-        retained_request_ids=tuple(item["request_id"] for item in prior_receipts),
+        retained_request_ids=tuple(item["request_id"] for item in (*prior_receipts, *historical_receipts)),
         locally_revalidated_request_ids=tuple(locally_revalidated),
-        # A retained initial reply did not necessarily read this rebound seed.
-        # Only a new initial call may bind current input hashes automatically.
-        checked_fact_hashes={fid: workpaper_fact_hash(facts[fid][1]) for fid in checked} if resume is None else None,
+        # Ordinary legacy resumes cannot rebind an initial opinion. The explicit
+        # saved-response path proves the exact original seed/source hash first.
+        checked_fact_hashes=({fid: workpaper_fact_hash(facts[fid][1]) for fid in checked}
+            if resume is None or retained_quality is not None or _retained_only else None),
         execution_failure=execution_failure,
         metric_limit_policy=METRIC_LIMIT_POLICY if metric_limits_enabled else None,
         subject_scope_limit_policy=SUBJECT_LIMIT_POLICY if subject_limits_enabled else None,
@@ -1735,7 +1875,7 @@ def review_workpaper(
             })})
     if target_notes:
         safe = safe.model_copy(update={"standardization_notes": (*safe.standardization_notes, *target_notes)})
-    receipts = (*(dict(item, receipt_origin="retained_receipt") for item in prior_receipts),
+    receipts = (*(dict(item, receipt_origin="retained_receipt") for item in (*prior_receipts, *historical_receipts)),
                 *(item for item in getattr(provider, "workpaper_receipts", ())
                   if item.get("request_id") in call_ids))
     return safe, receipts

@@ -1,0 +1,44 @@
+{
+  "task": "6.GV authorized remaining13 development delivery",
+  "cohort_id": "repair-and-remaining13-20261205",
+  "scope": {
+    "companies": 13,
+    "reused_unsubmitted": 13,
+    "new_replacements": 0,
+    "strata_counts_sorted": [
+      2,
+      3,
+      4,
+      4
+    ]
+  },
+  "per_company": {
+    "seconds": 18000,
+    "tokens": 5000000,
+    "physical_requests": 32,
+    "recoveries": 12,
+    "max_per_logical_request": 3,
+    "logical_seconds": 2700,
+    "priced_cost_cny": "20"
+  },
+  "group": {
+    "dispatch_seconds": 86400,
+    "tail_seconds": 18000,
+    "total_seconds": 104400,
+    "tokens": 65000000,
+    "physical_requests": 416,
+    "recoveries": 156,
+    "priced_cost_cny": "260"
+  },
+  "new_card_total": {
+    "tokens": 67000000,
+    "physical_requests": 432,
+    "recoveries": 168,
+    "priced_cost_cny": "280"
+  },
+  "old_GU_failure_unchanged": true,
+  "not_formal_twenty_acceptance": true,
+  "sending_requires_final_freeze_and_same_process_network_preflight": true,
+  "references_not_sent": true,
+  "shared_config_or_main_service_changes": false
+}

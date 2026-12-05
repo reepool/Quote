@@ -1,0 +1,62 @@
+{
+  "author": "A final independent source adjudication",
+  "prior_reviewer_inputs_preserved": true,
+  "scope": "Specific disputed findings and content-use boundaries; current GV only, never backdating GU results",
+  "decisions": [
+    {
+      "instrument_id": "000626.SZ",
+      "reading_work_id": "bp-work-5ca890be9e850f0b41bc3c0d",
+      "fact_id": "RM-N4",
+      "verdict": "citation_error",
+      "reason": "A directly read the entire bound source-0003 p11 and compared the independently verified original p12. The order-agriculture/early-stage/2026-Feb entity clause is not supported by its only bound p11. It is disclosed elsewhere in the report, so this is a binding failure, not fabrication.",
+      "use": "source_only entire original object; no silent added citation, changed text or higher automatic score"
+    },
+    {
+      "instrument_id": "300308.SZ",
+      "reading_work_id": "bp-work-7500960b8fc5def0eb594e82",
+      "fact_id": "F-OD-02",
+      "metric_index": 4,
+      "verdict": "metric_qualifier_error",
+      "reason": "A directly checked p16 source-0014: Lightcounting predicts about64%, while the original metric says exact64. Narrative already preserves约64% and industry/future scope. Treat as one local qualifier defect, not a wrong company revenue or a whole-profile rejection.",
+      "use": "source_checked narrative with one original metric position restricted; all other source-supported metrics and text retained"
+    },
+    {
+      "instrument_id": "600926.SH",
+      "reading_work_id": "bp-work-cffb032ff7cf1238e4b21c1a",
+      "fact_id": "od-n06",
+      "verdict": "period_error",
+      "reason": "A directly read source-0049 p57 under the2026经营管理措施 heading. Its intended future AI application clause was combined with valid2025 platform/branch-system actions and assigned one2025 annual period.",
+      "use": "source_only entire original object; other current bank facts unchanged"
+    },
+    {
+      "instrument_id": "600926.SH",
+      "reading_work_id": "bp-work-cffb032ff7cf1238e4b21c1a",
+      "fact_id": "oi-n03",
+      "original_A4_verdict": "unconfirmed_bound_citation",
+      "verdict": "citation_error",
+      "reason": "A directly read the entire only-bound source-0046 p50. Online/offline channels and Shanghai center are supported, but the customer-service center is on p51 and is not bound to this object. Apply the same own-citation standard as YuanDa, without calling the report claim fabricated.",
+      "use": "source_only entire original object; no paragraph deletion or implicit p51 rebinding"
+    },
+    {
+      "instrument_id": "002091.SZ",
+      "reading_work_id": "bp-work-51a82a009784099bf47545e5",
+      "fact_id": "od-5",
+      "original_A4_verdict": "unconfirmed_group_scope",
+      "verdict": "source_supported_with_report_default_group_scope",
+      "reason": "A read complete bound p18 and its p19 continuation. The subsection discusses chemical/new-energy technology and names subsidiaries explicitly where relevant, but starts a new公司 paragraph with the patents sentence and does not explicitly assign211/17 to a named subsidiary or assert a narrower conflicting total. Under product§13, report_default_group_scope remains legitimate; a topic heading alone does not prove subject error. Counts/period are literally supported. This is not used to force the aggregate to99%.",
+      "use": "Retain the report's公司 wording and chemical-technology context; do not promise that this is an independently reconciled exhaustive legal-group patent inventory. No raw fact or metric rewritten."
+    }
+  ],
+  "disclosure_state_policy": "N/A/no-applicability descriptions in603882/300413/000157/300308 and composite customer statements remain conservatively unconfirmed if expanded into broader negatives. Not fabricated and not a new core rejection rule; original source may be quoted.",
+  "core_decisions": {
+    "600109.SH": "Three earning/business questions substantively present. Missing five-segment revenue weights and detailed research/custody/outsourcing consideration remain explicit gaps rather than refusal of the profile.",
+    "600548.SH": "Pending first draft only. Core diagnostic2/3: important recycling/battery product role is not explained beyond a category label. Optional commodity-flow precision not required.",
+    "001979.SZ": "Pending first draft only. Core diagnostic2/3: asset operation/agent-building business names do not yet explain their rent/service consideration. Signed sales/subsidiary/current segment scope kept separate.",
+    "600004.SH": "Complete automatic chain but core diagnostic2/3: airport identity and major service categories exist; toll/royalty/rental roles improved, while important catering and other non-aeronautical delivery/consideration remain insufficient. No demand for every tiny service or supply-chain detail.",
+    "000157.SZ": "Core3/3: major construction/agricultural equipment and product sale/credit/mortgage/leasing roles described. Missing current quantitative scales not itself a profile refusal. Export timing must retain original contract-priority qualification.",
+    "other_completed_new_reports": "3/3 according to their actual source audits; does not imply formal cohort or full-report acceptance."
+  },
+  "source_review_effect_vs_remaining_risk": "Two saved-review owner failures now reach real own-final acceptance. Versioned source framing alone did not guarantee recovery compatibility; the native-fallback omission was proved and fixed before only unused slots continued. Models still miss some citation, period and qualifier defects. No new rules or paid repairs for every local error are added here.",
+  "new_model_calls_for_adjudication": 0,
+  "main_service_or_dataset_writes": 0
+}

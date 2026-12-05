@@ -1,0 +1,12 @@
+{
+  "official_pdf_hashes_checked": 13,
+  "native_cache_hashes_checked": 13,
+  "independent_references_checked": 13,
+  "core_conditions": 39,
+  "source_only_runtime": true,
+  "no_old_model_answers_or_A_reference_bodies_in_runtime": true,
+  "new_model_calls": 0,
+  "previous_GU_roots_already_clean": true,
+  "unknown_parallel_roots_untouched": true,
+  "archive_sha256": "11f075a99654efa9291e8e3c2db9855f4ecc2ddd9ead1ed21872768183e17647"
+}

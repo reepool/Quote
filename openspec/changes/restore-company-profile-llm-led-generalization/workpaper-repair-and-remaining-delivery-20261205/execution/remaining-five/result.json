@@ -1,0 +1,227 @@
+{
+  "schema_version": "6gv_b5_preparation_result.v1",
+  "status": "offline_verified_waiting_A_run_grant",
+  "scope": "6.GV same-card B5; original HTTP window unused five only",
+  "root": "/home/python/Quote/data/QuoteBak/company-profile-6gv-unused-controller-20261205",
+  "resources": {
+    "model_calls": 0,
+    "network_calls": 0,
+    "posts": 0,
+    "live_runs": 0
+  },
+  "source": {
+    "app": "/home/python/Quote/data/QuoteBak/company-profile-6gv-unused-controller-20261205/app",
+    "app_index_sha256": "ecb6b0bc8f6aa35ffcbb1e561c90a7afebda1cf3c399d9a1c1f91a537e55d9d5",
+    "old_app_index_sha256": "b84dc713a8e44a7d09be6a2073aa951f6538fab64ee8b8014992adcc905e6ae8",
+    "differing_files": [
+      "research/company_profile/workpaper_review.py"
+    ],
+    "review_sha256": "5107e55aa129de7abe8e7b924dc1b566654df35025b0fcc723ff69b54b1d5261",
+    "final_repaired_source": true,
+    "new_app_file_count": 404,
+    "original_review_sha256": "7249be228b53650c7f40654b579d5aa7e0bdff3f8a7bd17e4139a576f6738ace",
+    "app_copied_by": "A",
+    "B5_source_snapshot_performed": false
+  },
+  "assertions": {
+    "original_operator_exited_and_dispatched_present": true,
+    "old_window_read_by_original_http_get": true,
+    "accepted_submissions": 8,
+    "max_submissions": 13,
+    "remaining_submissions": 5,
+    "old_eight_terminal_states_preserved": true,
+    "old_eight_not_posted": true,
+    "cold_load_started_no_worker": true,
+    "original_policy_sha256": "cdfff2463702380ca99f8da785519c6b75e4df9ece02ab68b138d71423fd7a7b",
+    "original_output_checkpoint_db_reused": true,
+    "original_clock": {
+      "started_wall": 1796476409.0321379,
+      "dispatch_seconds": 86400,
+      "total_seconds": 104400
+    },
+    "all_13_plans_equal_original_frozen_parameters_and_serialization": true,
+    "remaining_five_preview_eligible": 5,
+    "original_state_files_hashed_before_after": 200,
+    "original_state_unchanged": true,
+    "new_policy_installed": false,
+    "old_STOP_unchanged": true,
+    "new_dispatch_STOP": "/home/python/Quote/data/QuoteBak/company-profile-6gv-unused-controller-20261205/STOP"
+  },
+  "request_ids": {
+    "000157.SZ": "repair-and-remaining13-20261205-000157.SZ",
+    "300308.SZ": "repair-and-remaining13-20261205-300308.SZ",
+    "600004.SH": "repair-and-remaining13-20261205-600004.SH",
+    "600926.SH": "repair-and-remaining13-20261205-600926.SH",
+    "002091.SZ": "repair-and-remaining13-20261205-002091.SZ"
+  },
+  "task_ids": {
+    "000157.SZ": "profile-http-3baf42fdd14526a50b4a5a24068053f2",
+    "300308.SZ": "profile-http-cf815d9dbd0a0b55fedd8e8ee39c7c78",
+    "600004.SH": "profile-http-0d8fe26113fda631f9cf13ef1f751769",
+    "600926.SH": "profile-http-588a26e2f270b1032941af1703486d0d",
+    "002091.SZ": "profile-http-be8bd766601c1ef28d77f7d2a31984bc"
+  },
+  "plan_serialized_sha256": {
+    "000157.SZ": "1d05720825338b7327b26735b0875350388dcca33baa425e90d6f192dc528bbd",
+    "300308.SZ": "47189bf7c202e70a35796d249aaf09c82f1f78c74841dfbfb150b957029ccede",
+    "600004.SH": "98939e897f171fec201a6b63f15dee9e8973c5ee703c4e23d4c4f80cfe209c9b",
+    "600926.SH": "bc7806761a686af57a06f9bdb2460cb92c28aeab30bece74eb9962969a5f1ba7",
+    "002091.SZ": "5293240187f111779ec7a0e6faa44b86ab779de1c31a3b939a58d01f6f3f0e51"
+  },
+  "stop_classification": {
+    "signature": "source_span_to_page_mismatch",
+    "proof_file": "verify.json",
+    "actual_proofs": [
+      {
+        "task_id": "profile-http-c03cc92cbd6692e19aa714410bc91d75",
+        "instrument_id": "601555.SH",
+        "result_path": "/home/python/Quote/data/QuoteBak/company-profile-6gv-runtime-20261205/checkpoints/executions/profile-http-c03cc92cbd6692e19aa714410bc91d75/result.json",
+        "result_sha256": "ecedfc77c74feb97ddc445a42792bd1da245bbadee4bc35eb6f076b2669352fc",
+        "associated_work_ids": [
+          "bp-work-3de40b445ae282daa90852da",
+          "bp-work-919564b1bd0d8b4434723892"
+        ],
+        "terminal_rows": [
+          {
+            "work_id": "bp-work-3de40b445ae282daa90852da",
+            "instrument_id": "601555.SH",
+            "status": "terminal_failure",
+            "last_error": "ValueError: source span does not match supplied page: source-0009"
+          }
+        ],
+        "old_explicit_cause": null,
+        "cause": [
+          "source_span_to_page_mismatch"
+        ],
+        "logs_used": false,
+        "database_mode": "ro",
+        "query_scope": "work_id IN exact_task_result_ids AND instrument_id=current_stock AND status=terminal_failure"
+      },
+      {
+        "task_id": "profile-http-65dc34b1de1c167a795545e1cbf18331",
+        "instrument_id": "600548.SH",
+        "result_path": "/home/python/Quote/data/QuoteBak/company-profile-6gv-runtime-20261205/checkpoints/executions/profile-http-65dc34b1de1c167a795545e1cbf18331/result.json",
+        "result_sha256": "be552349ba92240e396dc568612d5deb6375f2aa3ed70dc0f6ad9a60630252b7",
+        "associated_work_ids": [
+          "bp-work-b139f5c18e065c7a6164bda9",
+          "bp-work-e4201a887f99f9072e30c49d"
+        ],
+        "terminal_rows": [
+          {
+            "work_id": "bp-work-b139f5c18e065c7a6164bda9",
+            "instrument_id": "600548.SH",
+            "status": "terminal_failure",
+            "last_error": "ValueError: source span does not match supplied page: source-0045"
+          }
+        ],
+        "old_explicit_cause": null,
+        "cause": [
+          "source_span_to_page_mismatch"
+        ],
+        "logs_used": false,
+        "database_mode": "ro",
+        "query_scope": "work_id IN exact_task_result_ids AND instrument_id=current_stock AND status=terminal_failure"
+      },
+      {
+        "task_id": "profile-http-d99263610b37b2126884cfc767d40728",
+        "instrument_id": "001979.SZ",
+        "result_path": "/home/python/Quote/data/QuoteBak/company-profile-6gv-runtime-20261205/checkpoints/executions/profile-http-d99263610b37b2126884cfc767d40728/result.json",
+        "result_sha256": "9647e49a63874504d55d6a2d97dbdff8fafc0ba2fb8bb2b9a8aea69cdaab4aa5",
+        "associated_work_ids": [
+          "bp-work-38a55dc60aa65fbe9920e454",
+          "bp-work-459e228ed0af11f20d3d3338"
+        ],
+        "terminal_rows": [
+          {
+            "work_id": "bp-work-38a55dc60aa65fbe9920e454",
+            "instrument_id": "001979.SZ",
+            "status": "terminal_failure",
+            "last_error": "ValueError: source span does not match supplied page: source-0010"
+          }
+        ],
+        "old_explicit_cause": null,
+        "cause": [
+          "source_span_to_page_mismatch"
+        ],
+        "logs_used": false,
+        "database_mode": "ro",
+        "query_scope": "work_id IN exact_task_result_ids AND instrument_id=current_stock AND status=terminal_failure"
+      }
+    ],
+    "scope": "recursively collect IDs from exact task execution result; original DB mode=ro; work_id IN IDs + current instrument_id + terminal_failure",
+    "unknown_semantics_not_guessed": true,
+    "original_explicit_auth_and_source_fatal_checks_preserved": true,
+    "old_late_stop_fact_preserved": "openspec/changes/restore-company-profile-llm-led-generalization/workpaper-repair-and-remaining-delivery-20261205/execution/a-stop-source-binding.json"
+  },
+  "authoritative_files": {
+    "verify": "verify.json",
+    "prepare": "prepare.json",
+    "checks": "checks.json",
+    "grant_request": "grant-request.json",
+    "file_list": "files.json"
+  },
+  "hashes": {
+    "operator_sha256": "ec0393ce1e80a749b7aca7f47c38c2fe68f58e55fabba0123a3f5a7c1e91b022",
+    "prepare_sha256": "1c41b3c6ff22398ae103137219160261bd51892ed60b2d63d2ba919573d0f181",
+    "verify_sha256": "1ce4d5d0deb8d45ce8161839d2a822320d1b20f4d9b3ac4474d840118a6a6329",
+    "checks_sha256": "fc5d17f1def3f30436fc839aac2808025fee70a16377956f51a8f7418777672c"
+  },
+  "commands": {
+    "prepare": "source /home/python/Quote/scripts/quote_dev_env.sh\n/home/python/miniconda3/envs/Quote/bin/python -B /home/python/Quote/data/QuoteBak/company-profile-6gv-unused-controller-20261205/adapter.py prepare",
+    "verify": "source /home/python/Quote/scripts/quote_dev_env.sh\n/home/python/miniconda3/envs/Quote/bin/python -B /home/python/Quote/data/QuoteBak/company-profile-6gv-unused-controller-20261205/adapter.py verify --frozen-app /home/python/Quote/data/QuoteBak/company-profile-6gv-unused-controller-20261205/app --review-sha256 5107e55aa129de7abe8e7b924dc1b566654df35025b0fcc723ff69b54b1d5261",
+    "checks": "source /home/python/Quote/scripts/quote_dev_env.sh\n/home/python/miniconda3/envs/Quote/bin/python -B /home/python/Quote/data/QuoteBak/company-profile-6gv-unused-controller-20261205/checks.py",
+    "run_only_A_after_grant_in_approved_exec": "source /home/python/Quote/scripts/quote_dev_env.sh\n/home/python/miniconda3/envs/Quote/bin/python -B /home/python/Quote/data/QuoteBak/company-profile-6gv-unused-controller-20261205/adapter.py run --frozen-app /home/python/Quote/data/QuoteBak/company-profile-6gv-unused-controller-20261205/app --review-sha256 5107e55aa129de7abe8e7b924dc1b566654df35025b0fcc723ff69b54b1d5261 --grant /home/python/Quote/data/QuoteBak/company-profile-6gv-unused-controller-20261205/A-run-grant.json --network-environment '<A批准的实际environment_id，与grant一致>'"
+  },
+  "grant_handoff": {
+    "request": "grant-request.json",
+    "approved_file": "A-run-grant.json",
+    "only_A_changes": [
+      "authorized: false -> true",
+      "approved_tool_environment.environment_id: actual A-approved exec environment ID"
+    ],
+    "exact_key_and_value_check": true,
+    "extra_keys_rejected": true,
+    "run_grant_not_created_by_B5": true
+  },
+  "verification": {
+    "prepare": "passed",
+    "final_new_app_ASGI_GET_and_5_plan_and_preview": "passed",
+    "real_three_stop_proofs_and_narrow_negative_checks": "passed",
+    "syntax": "adapter.py and checks.py AST parse passed",
+    "broader_test_suite": "not run, out of scope",
+    "initial_environment_failure": "System /usr/bin/python3 lacks pandas; zero calls; resolved by existing /home/python/miniconda3/envs/Quote/bin/python. No installation."
+  },
+  "review": {
+    "scope": "finite local review of B5 adapter and write/dispatch boundary",
+    "blocking_findings_remaining": 0,
+    "production_changes": 0
+  },
+  "cleanup": {
+    "before": "B5 root did not exist; no B5 historical artifacts or DB copies to remove; original runtime and parallel roots retained",
+    "after": {
+      "deleted": [
+        "logs/sys.log",
+        "logs/task.log",
+        "logs/access.log"
+      ],
+      "released_logical_bytes": 5144,
+      "recoverability": "disposable import/GET logs; authoritative proofs retained in verify.json/checks.json"
+    },
+    "retained": "A-provided app and B5 scripts/receipts through A run/review; A coordinates cleanup after evidence is persisted; no new database copy"
+  },
+  "git": {
+    "baseline_branch": "master...origin/master",
+    "baseline_status_file": "git-baseline.txt",
+    "end_path_status_same_as_initial": true,
+    "existing_dirty_preserved": true,
+    "committed": false,
+    "pushed": false,
+    "reason": "user explicitly forbids Git writes and other-root edits"
+  },
+  "limitations": [
+    "No paid run, provider DNS/TLS, or new semantic quality was tested. A's approved sending process uses the old preflight after safe in-process dotenv loading.",
+    "Offline construction uses mode=ro database access and existing read-handle locks; all constructor/recovery/GET/plan/preview business methods remain original.",
+    "New source version is separate from original13; old failures, usage, started markers and late-stop history remain unchanged.",
+    "The prep result is not authorization; only A can issue the exact final grant and start the existing five slots."
+  ]
+}

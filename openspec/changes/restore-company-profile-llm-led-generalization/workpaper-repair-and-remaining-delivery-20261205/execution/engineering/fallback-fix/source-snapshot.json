@@ -1,0 +1,16 @@
+{
+  "kind": "B4 scoped source hashes; not a newly dispatched app",
+  "original_13_frozen": {
+    "manifest": "/home/python/Quote/data/QuoteBak/company-profile-6gv-runtime-20261205/source/snapshot-files.json",
+    "manifest_sha256": "1d8d7bf34eb953bb587e24887c86d1d615888b863017719a010b16be8d32005d",
+    "file_count": 404,
+    "all_hashes_preserved": true,
+    "workpaper_review_sha256": "7249be228b53650c7f40654b579d5aa7e0bdff3f8a7bd17e4139a576f6738ace",
+    "final_recheck_all_hashes_preserved": true
+  },
+  "B4_source": {
+    "research/company_profile/workpaper_review.py": "5107e55aa129de7abe8e7b924dc1b566654df35025b0fcc723ff69b54b1d5261",
+    "tests/unit/test_research/test_company_profile_6gv_fallback_review.py": "b079148c26f1bcbe9244ef569bcfa471aaa7a491eb3e2a3c2382b6e903ed9909"
+  },
+  "patch_sha256": "da5b99a5c2df4ec4326280c8e5e363ed52a6d62eda274ece2b97507a016ff45a"
+}

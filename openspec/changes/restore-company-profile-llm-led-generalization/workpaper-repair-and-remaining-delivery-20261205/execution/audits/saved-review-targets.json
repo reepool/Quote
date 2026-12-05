@@ -1,0 +1,39 @@
+{
+  "author": "A independent source review",
+  "scope": "seven newly repaired targets only; not whole-company or formal-cohort accuracy",
+  "original_GU_results_unchanged": true,
+  "real_new_physical_requests": 4,
+  "conservative_tokens": 150106,
+  "technical_recoveries": 0,
+  "cost_cny": "unknown",
+  "920015.BJ": {
+    "new_work_id": "bp-work-03f5f827267bac431e2ed189",
+    "targets": ["scp-f1"],
+    "actual_final_accepted": true,
+    "source_supported": true,
+    "original_physical_pages": [12, 48, 51],
+    "evidence_ids": ["source-0008", "source-0036", "source-0039"],
+    "assessment": "Corrected source binding adds the actual steam/electric procurement disclosure on p51. Product-specific upstream chemicals and downstream applications are supported on p48/p12; energy-power applications are not used as the energy-input evidence. No new quantity or counterparty inferred.",
+    "retained_limits": "8 original metric limits and 2 subject-scope limits remain; unchanged facts have not been independently promoted by this targeted audit."
+  },
+  "600125.SH": {
+    "new_work_id": "bp-work-5013b09f3bf677eb34d9b169",
+    "inspection_pack_sha256": "99c53b9997433b468f4f06dde2eba81f0a44e8770eaa97f811d552329008ca6a",
+    "targets": ["SC-P1", "SC-P2", "SC-U2", "SC-U3", "SC-D2", "SC-D3"],
+    "actual_final_accepted_count": 6,
+    "source_supported_count": 6,
+    "decisions": {
+      "SC-P1": "p7/p9 support rail special-container/full-process logistics, the Shaba branch linking the main railway and Bayuquan port, freight/port logistics and commodity trading; no manufacturer role invented.",
+      "SC-P2": "p4 definitions, p145 parent/ultimate controller and p146-147 related transactions support the railway group's control and clearing payments/income. Report-global actor definitions are legitimate context; no amount attributed to the whole railway group.",
+      "SC-U2": "p12/p13 show Ningbo Xinji Mining procurement 40854.10万元 and 4.28% of annual procurement. Currency, period and actual supplier role retained.",
+      "SC-U3": "p8 reports 2025 new special containers 2.1万只; p16 reports actual project investment63400.38万元; p7 explicitly describes Shaba capacity8500万吨/年 and cold-chain infrastructure. p13 supports five trade suppliers236116.39万元/24.71%. Capacity is not treated as actual freight volume; denominator remains the report's 年度采购总额, not a newly inferred trade-only denominator.",
+      "SC-D2": "The p8/p9 continuation jointly supports alumina/coiled steel/sulfuric acid market expansion and coal/ore/steel supply-chain activities; not product manufacturing or named customers.",
+      "SC-D3": "p13's trade-disclosure customer table reports62.84% of annual sales. Exact table category and annual denominator retained; not inferred as the share within trade revenue alone."
+    },
+    "retained_original_acceptances": 24,
+    "retained_original_rejection": 1,
+    "retained_other_unresolved_findings": 7,
+    "limits": "Newly bound targets do not require optional supply-chain completeness. Source table categories/annual denominators must be retained for research; this audit does not certify all76 visible facts or any previous independent enrichment."
+  },
+  "summary": "The concrete owner-consumption repair now reaches real repair and own-final stages, and all seven resulting revisions have the cited source support. Broader semantic quality remains independently assessed by company and actual scope."
+}

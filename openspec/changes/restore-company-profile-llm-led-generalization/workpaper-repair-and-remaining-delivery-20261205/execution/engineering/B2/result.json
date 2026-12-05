@@ -1,0 +1,290 @@
+{
+  "state": "offline_engineering_ready_for_A_review",
+  "version": "source_review_saved_response_resume.v1",
+  "v10_registration": {
+    "status": "registered by B2 at user/A explicit request; import/return only",
+    "constant": "company_profile_section_guide.2026-12-05.table-column-uncertainty.v10",
+    "saved_jinhua_tielong": "both original v9 plans unchanged and validated",
+    "new_v10_first_read": "ordinary v2 plan validation passed; A owns 13 HTTP/frame integration",
+    "verification": "direct registration/plan validation after 12+20+2 receipt reuse; no rerun of unchanged full resume chains"
+  },
+  "review_owner_binding_policy": "unique_existing_fact_id.v1",
+  "models": 0,
+  "network": 0,
+  "real_business_tasks": 0,
+  "actual_offline_chains": [
+    {
+      "instrument_id": "920015.BJ",
+      "work_id": "bp-work-8307345c594165d7ae5e68d7",
+      "runtime_json_sha256": "89bef9cf8f1cd47ebca7c8cb30feba60e75d912dff7443705b82e1976e0f0267",
+      "quality_status": "completed_with_open_findings",
+      "error": null,
+      "finding_count": 11,
+      "resolutions": {
+        "metrics_limited": 8,
+        "subject_scope_limited": 2,
+        "corrected_pending_trust": 1
+      },
+      "retained_request_ids": [
+        "bp-work-7a247da9ea5b29709a7afa4f:workpaper:review"
+      ],
+      "original_seed_sha256": "a3b8523cb707afee55ebea714c2b5aac181b47a75e4e3cd5c3aa93df5c5c09f1",
+      "checked_original_fact_hashes": 59,
+      "calls": [
+        {
+          "request_id": "bp-work-7a247da9ea5b29709a7afa4f:workpaper:review",
+          "purpose": "review_profile_workpaper",
+          "response_hash": "1ffeff09a0d1605ceea3185925325d294a8b707a74e17ea74da6bc06595fca2f",
+          "model": "grok-4.7",
+          "source_label": "scorpio:grok-4.7"
+        },
+        {
+          "request_id": "bp-work-8307345c594165d7ae5e68d7:workpaper:repair",
+          "purpose": "repair_profile_workpaper",
+          "response_hash": "b99007683722cfd212214630a828d50c2359978f9e2fd1b42d1d3e2ddd126a9c",
+          "model": "test-model",
+          "source_label": "openai_compatible:test-model"
+        },
+        {
+          "request_id": "bp-work-8307345c594165d7ae5e68d7:workpaper:repair-verify",
+          "purpose": "verify_profile_workpaper_repair",
+          "response_hash": "162a61b92b507b91a2e652d14758639190986c1016e78c6b9c58344c9568ba6d",
+          "model": "test-model",
+          "source_label": "openai_compatible:test-model"
+        }
+      ],
+      "new_candidate_ids": [
+        "scp-f1"
+      ],
+      "verification": "Actual TaskService review_batch; JSON reload; nonempty controlled missing stages; original writer; query/export/fresh/ASGI equality asserted",
+      "semantic_quality": "Not evaluated: missing stages use controlled transport, never original GU model outcomes"
+    },
+    {
+      "instrument_id": "600125.SH",
+      "work_id": "bp-work-9eb5b4f6f8579a1c1f45ae2a",
+      "runtime_json_sha256": "d9b17092a60340d8dd9f9097b02208a3fcf4d4cd01fecbfad7e5b404a07a494a",
+      "quality_status": "completed_with_open_findings",
+      "error": null,
+      "finding_count": 44,
+      "resolutions": {
+        "corrected_pending_trust": 30,
+        "subject_scope_limited": 2,
+        "metrics_limited": 4,
+        "repair_rejected": 1,
+        "unresolved": 7
+      },
+      "retained_request_ids": [
+        "bp-work-3fc7063233a3928e0ba2cf26:workpaper:review",
+        "bp-work-3fc7063233a3928e0ba2cf26:workpaper:repair",
+        "bp-work-3fc7063233a3928e0ba2cf26:workpaper:repair-verify"
+      ],
+      "original_seed_sha256": "313b4cc8dc413a28f86979b333dd90a89af87de9ab1cbb88e9e1dc51886fb187",
+      "checked_original_fact_hashes": 74,
+      "calls": [
+        {
+          "request_id": "bp-work-3fc7063233a3928e0ba2cf26:workpaper:review",
+          "purpose": "review_profile_workpaper",
+          "response_hash": "a30be996db7bd76fa434404835a6bcf2e60c83e2578216d5feb750bc40fab647",
+          "model": "gpt-6.2-sol",
+          "source_label": "scorpio:chatgpt-sol"
+        },
+        {
+          "request_id": "bp-work-3fc7063233a3928e0ba2cf26:workpaper:repair",
+          "purpose": "repair_profile_workpaper",
+          "response_hash": "79b99719754aa2c4cd5a3b6a1b812f2ce2da9b6b55534916ecc36cd4efc5061d",
+          "model": "deepseek-v4-flash",
+          "source_label": "scorpio:deepseek-flash"
+        },
+        {
+          "request_id": "bp-work-3fc7063233a3928e0ba2cf26:workpaper:repair-verify",
+          "purpose": "verify_profile_workpaper_repair",
+          "response_hash": "a49cd94bf5bc74a8d12df8558db4e1d61cdb708780ab76bbd791fdaaf70931ed",
+          "model": "grok-4.7",
+          "source_label": "scorpio:grok-4.7"
+        },
+        {
+          "request_id": "bp-work-9eb5b4f6f8579a1c1f45ae2a:workpaper:repair",
+          "purpose": "repair_profile_workpaper",
+          "response_hash": "a3d9049969acc8ca069ef673d9066ab85b35fbe37fbdda41678eb88784fa12fd",
+          "model": "test-model",
+          "source_label": "openai_compatible:test-model"
+        },
+        {
+          "request_id": "bp-work-9eb5b4f6f8579a1c1f45ae2a:workpaper:repair-verify",
+          "purpose": "verify_profile_workpaper_repair",
+          "response_hash": "ad270e53b835294967a4be5959421856bcf319343bd898e68ffa38a92e45a6cd",
+          "model": "test-model",
+          "source_label": "openai_compatible:test-model"
+        }
+      ],
+      "new_candidate_ids": [
+        "SC-P1",
+        "SC-P2",
+        "SC-U2",
+        "SC-U3",
+        "SC-D2",
+        "SC-D3"
+      ],
+      "verification": "Actual TaskService review_batch; JSON reload; nonempty controlled missing stages; original writer; query/export/fresh/ASGI equality asserted",
+      "semantic_quality": "Not evaluated: missing stages use controlled transport, never original GU model outcomes"
+    }
+  ],
+  "checks": {
+    "tests-final.xml": {
+      "tests": 12.0,
+      "failures": 0.0,
+      "errors": 0.0,
+      "skipped": 0.0,
+      "time": 174.237
+    },
+    "tests-compat.xml": {
+      "tests": 20.0,
+      "failures": 0.0,
+      "errors": 0.0,
+      "skipped": 0.0,
+      "time": 14.255
+    },
+    "tests-hash.xml": {
+      "tests": 2.0,
+      "failures": 0.0,
+      "errors": 0.0,
+      "skipped": 0.0,
+      "time": 5.075
+    }
+  },
+  "files_sha256": {
+    "research/company_profile/workpaper_review.py": "7249be228b53650c7f40654b579d5aa7e0bdff3f8a7bd17e4139a576f6738ace",
+    "research/company_profile/task_entry.py": "a571667b7f0d5bd5007abe9f1c7f9de7c0598d94ac95c03aefd17c7e68dd0707",
+    "research/company_profile/runtime.py": "851848ce1b726be714dc6671ab2a307e04e8790561a6ef51738946f289e7e794",
+    "research/company_profile/reads.py": "df9ec13781ab3c6a2574aac3ec4343e4ce6c51731959c97dddfb414e6632fd93",
+    "research/company_profile/operations.py": "068d15ef3cbb3815888ca6cb3770b5a52fe99fee4a488cbb685e65e9c5b33dd4",
+    "tests/unit/test_research/test_company_profile_6gv_saved_review_resume.py": "c7a24ab9a6d1d8de0a93bb1f6f832d4d4b0c7e457bbe54b1aa5e8dc1efafded6"
+  },
+  "operator_sha256": "280add4a0beb704a95e04c88fa8166bd5375b483d48649b07a2569f0a6d24dae",
+  "plans": {
+    "jinhua": {
+      "path": "/home/python/Quote/data/QuoteBak/company-profile-6gv-b2-20261205/plans/jinhua/task-plan.planned.json",
+      "sha256": "5fbab9a03d8a2ab7c09344b8da7d027adf4fddc142a4f27c2676436c19e0e3b1",
+      "authorization_status": "planned",
+      "source": {
+        "archive": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-high-output-fixed20-20261205/execution/original-execution.tar.gz",
+        "archive_sha256": "11f075a99654efa9291e8e3c2db9855f4ecc2ddd9ead1ed21872768183e17647",
+        "fixture_sha256": "14b1ca7e2e7e9e387a81af5e06328b526fa02206193f179bfc777d1dd7948cd9",
+        "record_sha256": "b7b708be657527c949ad0672f917f6648a4414d96a14fc22f323c348ffb7562a",
+        "checkpoint_sha256": "cbcd497621c2b56b1a8ef7360efbb2775b35d46b5c4752c1b6308b43e697cd87",
+        "parent_record_sha256": "335aa3c4f1343bc556f05e9dbf6a045a8592a3ff1b0e59b4e1bc7a5ea89bba9e",
+        "work_id": "bp-work-7a247da9ea5b29709a7afa4f",
+        "new_model_requests": 0,
+        "original_error": "复核意见隔离：f-scp-f1-citation；review finding names unknown element；原回复保留。",
+        "response_sha256s": [
+          "1ffeff09a0d1605ceea3185925325d294a8b707a74e17ea74da6bc06595fca2f"
+        ]
+      }
+    },
+    "tielong": {
+      "path": "/home/python/Quote/data/QuoteBak/company-profile-6gv-b2-20261205/plans/tielong/task-plan.planned.json",
+      "sha256": "c1aca8c9eda2d607c3b23a855b4d3aee79f0f4a7446cedd516d930d8b055a144",
+      "authorization_status": "planned",
+      "source": {
+        "archive": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-high-output-fixed20-20261205/execution/original-execution.tar.gz",
+        "archive_sha256": "11f075a99654efa9291e8e3c2db9855f4ecc2ddd9ead1ed21872768183e17647",
+        "fixture_sha256": "2ca6b3b219b802f9e9c527d4957f1094646f8ee2b708f26e6920da05490d28b7",
+        "record_sha256": "0eb23445fa030058f3b4449949a5398e386f42cd27f5f94f2b1992d6d73d68da",
+        "checkpoint_sha256": "e46ad5ef7516356a761d7c77b09b4470cf4a68fec8df1a1d39f23205c54ca66a",
+        "parent_record_sha256": "cfce134a6537103770d803341c8a86e52328e7ac5d2c30974ce99ec4c8de2854",
+        "work_id": "bp-work-3fc7063233a3928e0ba2cf26",
+        "new_model_requests": 0,
+        "original_error": "复核意见隔离：R32；review finding names unknown element；原回复保留。; 复核意见隔离：R33；review finding names unknown element；原回复保留。; 复核意见隔离：R34；review finding names unknown element；原回复保留。; 复核意见隔离：R35；review finding names unknown element；原回复保留。; 复核意见隔离：R36；review finding names unknown element；原回复保留。; 复核意见隔离：R37；review finding names unknown element；原回复保留。",
+        "response_sha256s": [
+          "a30be996db7bd76fa434404835a6bcf2e60c83e2578216d5feb750bc40fab647",
+          "79b99719754aa2c4cd5a3b6a1b812f2ce2da9b6b55534916ecc36cd4efc5061d",
+          "a49cd94bf5bc74a8d12df8558db4e1d61cdb708780ab76bbd791fdaaf70931ed"
+        ]
+      }
+    }
+  },
+  "shared_clock": {
+    "required_from_A": "started_wall before first actual send",
+    "total_business_seconds": 104400,
+    "dispatch_13_before_seconds": 86400,
+    "per_resume_seconds": 6000,
+    "implementation": "optional shared_started_wall argument clamps original LlmRunBudget deadline and execution fingerprint; operator requires it"
+  },
+  "review": {
+    "blocking_fixed": [
+      "contract_error recovery could only restart initial review",
+      "original incomplete hints and completed repair batch could not resume only unfinished targets",
+      "unchanged source-checked fact hashes lost on generic retained resume"
+    ],
+    "remaining_known_blockers": [],
+    "nonblocking": "Repository-wide style suggestions remain outside this task; targeted correctness lint and diff checks pass"
+  },
+  "limitations": [
+    "Controlled missing repair/final outcomes prove engineering only, not new real semantic quality.",
+    "A must freeze merged B1/B2 code, route/config snapshots, approved plans and original official PDF/native-cache page_source before real dispatch.",
+    "operator.execute requires A-supplied private storage/page_source/llm_config and shared started_wall; it does not create the 13-company dispatcher.",
+    "No new clock, no old GU budget continuation, no original score changes, no production enablement.",
+    "Handoff root is temporary: A must copy required evidence/operator/plans to its existing persistent delivery location before cleaning it."
+  ],
+  "other_owner_notice": {
+    "reads": "plan_review_recovery/_prepare_review_recovery forward explicit saved_review_input",
+    "operations": "execute_review_recovery validates original record and forwards original seed/resume policies; same queue/writer"
+  },
+  "git": {
+    "commit": null,
+    "push": "not attempted per user instruction",
+    "baseline_edits_preserved": true
+  },
+  "cleanup": {
+    "initial_own_garbage_bytes": 0,
+    "removed": [
+      {
+        "path": "/home/python/Quote/data/QuoteBak/company-profile-6gv-b2-20261205/tests-run2",
+        "reclaimed_bytes": 0,
+        "recoverable": "regenerate from permanent fixtures and test code"
+      },
+      {
+        "path": "/home/python/Quote/data/QuoteBak/company-profile-6gv-b2-20261205/tests-run3",
+        "reclaimed_bytes": 347331,
+        "recoverable": "regenerate from permanent fixtures and test code"
+      },
+      {
+        "path": "/home/python/Quote/data/QuoteBak/company-profile-6gv-b2-20261205/tests-run4",
+        "reclaimed_bytes": 3376095,
+        "recoverable": "regenerate from permanent fixtures and test code"
+      },
+      {
+        "path": "/home/python/Quote/data/QuoteBak/company-profile-6gv-b2-20261205/tests-run5",
+        "reclaimed_bytes": 5755244,
+        "recoverable": "regenerate from permanent fixtures and test code"
+      },
+      {
+        "path": "/home/python/Quote/data/QuoteBak/company-profile-6gv-b2-20261205/tests-run6",
+        "reclaimed_bytes": 16389310,
+        "recoverable": "regenerate from permanent fixtures and test code"
+      },
+      {
+        "path": "/home/python/Quote/data/QuoteBak/company-profile-6gv-b2-20261205/tests-extra",
+        "reclaimed_bytes": 7319120,
+        "recoverable": "regenerate from permanent fixtures and test code"
+      },
+      {
+        "path": "/home/python/Quote/data/QuoteBak/company-profile-6gv-b2-20261205/tests-final",
+        "reclaimed_bytes": 19963706,
+        "recoverable": "regenerate from permanent fixtures and test code"
+      },
+      {
+        "path": "/home/python/Quote/data/QuoteBak/company-profile-6gv-b2-20261205/tests-compat",
+        "reclaimed_bytes": 0,
+        "recoverable": "regenerate from permanent fixtures and test code"
+      },
+      {
+        "path": "/home/python/Quote/data/QuoteBak/company-profile-6gv-b2-20261205/pytest-cache",
+        "reclaimed_bytes": 2662,
+        "recoverable": "regenerate from permanent fixtures and test code"
+      }
+    ],
+    "reclaimed_bytes": 53153468,
+    "kept": "planned plans and exact original JSON lineage needed by A until dispatch/review; small test XML and compact offline/hash receipts; operator and handoff"
+  }
+}

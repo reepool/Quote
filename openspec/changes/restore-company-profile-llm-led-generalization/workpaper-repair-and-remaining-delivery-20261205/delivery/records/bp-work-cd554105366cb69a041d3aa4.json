@@ -1,0 +1,3837 @@
+{
+  "schema_version": "company_profile_common_core_runtime.v3",
+  "storage_namespace": "company_profile_common_core.v1",
+  "writer": "company_profile_research_writer.v1",
+  "production_authorization": "not_authorized",
+  "work_id": "bp-work-cd554105366cb69a041d3aa4",
+  "report": {
+    "instrument_id": "600131.SH",
+    "report_id": "asset_9236476c46e9c2e0c0984d2f070ca610",
+    "document_version": "9a137ab5089b9f936451c96cc81d12b1f266030f969aadc5b1e2046a32bd4091",
+    "report_period": "2025-12-31",
+    "published_at": "2026-04-24T16:00:00+00:00",
+    "document_type": "annual_report"
+  },
+  "assessment": {
+    "mapping_version": "company_profile_common_core_mapping.v1",
+    "production_authorization": "not_authorized",
+    "report": {
+      "instrument_id": "600131.SH",
+      "report_id": "asset_9236476c46e9c2e0c0984d2f070ca610",
+      "document_version": "9a137ab5089b9f936451c96cc81d12b1f266030f969aadc5b1e2046a32bd4091",
+      "report_period": "2025-12-31",
+      "published_at": "2026-04-24T16:00:00+00:00",
+      "document_type": "annual_report"
+    },
+    "principal_business": {
+      "dimension_id": "principal_business",
+      "answered": false,
+      "supporting_record_ids": [],
+      "evidence_ids": [],
+      "excerpt": null,
+      "anchor": null,
+      "missing_reason": "no_accepted_evidence"
+    },
+    "products_services": {
+      "dimension_id": "products_services",
+      "answered": false,
+      "supporting_record_ids": [],
+      "evidence_ids": [],
+      "excerpt": null,
+      "anchor": null,
+      "missing_reason": "no_accepted_evidence"
+    },
+    "revenue_model": {
+      "dimension_id": "revenue_model",
+      "answered": false,
+      "supporting_record_ids": [],
+      "evidence_ids": [],
+      "excerpt": null,
+      "anchor": null,
+      "missing_reason": "no_accepted_evidence"
+    },
+    "core_complete": false
+  },
+  "activated_chapters": [],
+  "evidence_gap_codes": [],
+  "provider_calls": [
+    "select_profile_sections",
+    "extract_profile_workpaper",
+    "review_profile_workpaper",
+    "repair_profile_workpaper",
+    "verify_profile_workpaper_repair"
+  ],
+  "provider_blocked": false,
+  "execution": {
+    "schema_version": "company_profile_execution_record.v1",
+    "production_authorization": "not_authorized",
+    "input_identity": {
+      "instrument_id": "600131.SH",
+      "report_id": "asset_9236476c46e9c2e0c0984d2f070ca610",
+      "document_version": "9a137ab5089b9f936451c96cc81d12b1f266030f969aadc5b1e2046a32bd4091",
+      "report_period": "2025-12-31",
+      "policy_version": "company_profile_common_core_mapping.v2",
+      "processing_identity": {
+        "enrichment_unread_recovery": "empty_non_target_unread_status.v1",
+        "execution_mode": "provider",
+        "logical_request_timeout_seconds": 2700.0,
+        "max_layout_characters": 500000,
+        "max_section_characters": 160000,
+        "max_selected_total_characters": 80000,
+        "preprocessing_version": "toc_sections_native_layout.v9.nested-parenthetical-items",
+        "product_contract": "company_profile_product_contract.2026-11-11.chapter-workpaper.v9",
+        "prompt_version": "company_profile_workpaper.2026-12-01.stage-bound.v24",
+        "quality_review_profile": "workpaper_review",
+        "reading_strategy": "chapter_workpaper_v1",
+        "repair_profile": "semantic_extraction",
+        "review_max_output_tokens": 60000,
+        "section_guide_version": "company_profile_section_guide.2026-12-03.core-source-pairing.v9",
+        "semantic_policy": "company_profile_llm_led.v2",
+        "semantic_reuse": false,
+        "source_binding_policy": "company_workpaper_source_literals.equivalent-spellings.v9",
+        "task_route_snapshots": [
+          {
+            "config_fingerprint": "8b830b2f142dbf6234bdff6188265a1ec080c4fc0527a8ce7711a26eeb15120b",
+            "logical_seconds": 2700.0,
+            "members": [
+              {
+                "host": "scorpio.reepool.com",
+                "model": "deepseek-v4-flash",
+                "name": "semantic_extraction__scorpio_deepseek",
+                "resource": "scorpio:deepseek"
+              },
+              {
+                "host": "open.bigmodel.cn",
+                "model": "glm-5.3-flash",
+                "name": "semantic_extraction__zai",
+                "resource": "zai"
+              },
+              {
+                "host": "api.deepseek.com",
+                "model": "deepseek-flash",
+                "name": "semantic_extraction__deepseek",
+                "resource": "deepseek"
+              }
+            ],
+            "name": "semantic_extraction",
+            "pool": "shared_semantic",
+            "route_fingerprint": "071b70ff9d66daad2bc596512eb5cc12d4903d6b1880540d9533a743652f71d9"
+          },
+          {
+            "config_fingerprint": "8d003c6de499c2efe35f0a440f8ff39a789011088215193f0011e24aa6e8c6e9",
+            "logical_seconds": 2700.0,
+            "members": [
+              {
+                "host": "scorpio.reepool.com",
+                "model": "grok-4.7",
+                "name": "workpaper_review__scorpio_grok",
+                "resource": "scorpio:grok"
+              },
+              {
+                "host": "scorpio.reepool.com",
+                "model": "gpt-6.2-sol",
+                "name": "workpaper_review__scorpio_chatgpt_sol",
+                "resource": "scorpio:chatgpt"
+              },
+              {
+                "host": "scorpio.reepool.com",
+                "model": "deepseek-v4-flash",
+                "name": "workpaper_review__scorpio_deepseek",
+                "resource": "scorpio:deepseek"
+              },
+              {
+                "host": "api.deepseek.com",
+                "model": "deepseek-flash",
+                "name": "workpaper_review__deepseek",
+                "resource": "deepseek"
+              }
+            ],
+            "name": "workpaper_review",
+            "pool": "workpaper_review",
+            "route_fingerprint": "be576e9c85a9e5451cd787ce53d2961c01db33ba928e815b87b35390e6b4a69f"
+          }
+        ],
+        "workpaper_business_role_review_policy": "source_business_roles.v3.independent-narratives",
+        "workpaper_enrichment": {
+          "base_work_id": "bp-work-f10a49798dda54446ed8d671",
+          "base_workpaper_sha256": "ac6e6b7fef4d3067f7fdb6a2522a739149310bb234ce8305faaa357afae833de",
+          "report": {
+            "document_type": "annual_report",
+            "document_version": "9a137ab5089b9f936451c96cc81d12b1f266030f969aadc5b1e2046a32bd4091",
+            "instrument_id": "600131.SH",
+            "published_at": "2026-04-24T16:00:00+00:00",
+            "report_id": "asset_9236476c46e9c2e0c0984d2f070ca610",
+            "report_period": "2025-12-31"
+          },
+          "request_id": "source-gap-552cee8f852a08df591fd664cda932449d85bedc6d772bec8ea50fac1da697f5",
+          "schema_version": "company_profile_enrichment.v1",
+          "targets": [
+            {
+              "element": "revenue_model",
+              "question": "年报对金川杨家湾水电力有限公司本期实际电力业务披露了哪些生产、销售或结算安排？如有披露，谁购买其交付的电力，电量、电价或其他条款如何决定其收入？"
+            },
+            {
+              "element": "revenue_model",
+              "question": "年报哪些长期股权投资或投资收益附注说明上市公司集团如何核算四川福堂水电有限公司的参股权益，以及本期是否有相关投资收益或分红？"
+            },
+            {
+              "element": "revenue_model",
+              "question": "年报对报告期贸易业务实际交付的商品或服务、公司在交易中的责任，以及向客户取得对价的方式有何说明？是否有附注能核对贸易业务收入表的金额口径和单位？"
+            }
+          ]
+        },
+        "workpaper_explicit_run": true,
+        "workpaper_format_recovery": "local_shape_before_retry.v3",
+        "workpaper_gateway_json_contract": "json_object_local_shape.v1",
+        "workpaper_high_output_budget": "tiered_5x_10x.v1",
+        "workpaper_long_text_char_threshold": 40000,
+        "workpaper_long_text_max_output_tokens": 120000,
+        "workpaper_max_output_tokens": 60000,
+        "workpaper_metric_format_policy": "source_metric_unparsed_value_null.v4.local-preservation",
+        "workpaper_metric_limit_policy": "source_review_exact_metric_limits.v1",
+        "workpaper_output_format": "compact_minified_core.v1",
+        "workpaper_review_policy": "company_profile_workpaper_review.v18.stage-bound",
+        "workpaper_source_acquisition_policy": "source_acquisition.v1",
+        "workpaper_source_follow_up": false,
+        "workpaper_source_request_context": {
+          "parent_work_id": "bp-work-f10a49798dda54446ed8d671",
+          "parent_workpaper_sha256": "ac6e6b7fef4d3067f7fdb6a2522a739149310bb234ce8305faaa357afae833de",
+          "report": {
+            "document_type": "annual_report",
+            "document_version": "9a137ab5089b9f936451c96cc81d12b1f266030f969aadc5b1e2046a32bd4091",
+            "instrument_id": "600131.SH",
+            "published_at": "2026-04-24T16:00:00+00:00",
+            "report_id": "asset_9236476c46e9c2e0c0984d2f070ca610",
+            "report_period": "2025-12-31"
+          },
+          "requests": [
+            {
+              "element": "revenue_model",
+              "priority": "core",
+              "question": "年报对金川杨家湾水电力有限公司本期实际电力业务披露了哪些生产、销售或结算安排？如有披露，谁购买其交付的电力，电量、电价或其他条款如何决定其收入？",
+              "reason": "现已取得电力开发生产的角色与当期收入，但尚不能解释该非全资子公司的电力交付和对价机制。",
+              "request_id": "source-request-6716c10a7f3fa7f878a05413"
+            },
+            {
+              "element": "revenue_model",
+              "priority": "supplementary",
+              "question": "年报哪些长期股权投资或投资收益附注说明上市公司集团如何核算四川福堂水电有限公司的参股权益，以及本期是否有相关投资收益或分红？",
+              "reason": "已取得参股公司自身的业务和财务摘要，尚不能把它与上市公司集团的投资回报对应。",
+              "request_id": "source-request-446a665a369c3686f5fd67af"
+            },
+            {
+              "element": "revenue_model",
+              "priority": "supplementary",
+              "question": "年报对报告期贸易业务实际交付的商品或服务、公司在交易中的责任，以及向客户取得对价的方式有何说明？是否有附注能核对贸易业务收入表的金额口径和单位？",
+              "reason": "现有材料确认有贸易收入，但未说明实际交易机制，且金额列示与表头单位需核对。",
+              "request_id": "source-request-f3414fba70731bb1d1f13a4e"
+            }
+          ]
+        },
+        "workpaper_split_extraction_fallback": "two_phase_4plus4.v1",
+        "workpaper_subject_scope_limit_policy": "source_review_exact_subject_limits.v1"
+      }
+    },
+    "scope_digests": {},
+    "model_attempts": [],
+    "token_budget": {
+      "total_token_budget": 5000000,
+      "extract_max_output_tokens": 4000,
+      "verify_max_output_tokens": 2000,
+      "tokens_used": 472650,
+      "tokens_remaining": 4527350
+    },
+    "scope_token_allocations": {},
+    "transport_retries": 0,
+    "semantic_disputes": [],
+    "predecessor_lineage": []
+  },
+  "legacy_writers_invoked": [],
+  "workpaper": {
+    "schema_version": "company_profile_workpaper.v1",
+    "origin": "llm_generated",
+    "report": {
+      "instrument_id": "600131.SH",
+      "report_id": "asset_9236476c46e9c2e0c0984d2f070ca610",
+      "document_version": "9a137ab5089b9f936451c96cc81d12b1f266030f969aadc5b1e2046a32bd4091",
+      "report_period": "2025-12-31",
+      "published_at": "2026-04-24T16:00:00+00:00",
+      "document_type": "annual_report"
+    },
+    "reading_scope": {
+      "sections": [
+        {
+          "section_id": "section-0013",
+          "section_path": [
+            "第一节 释义",
+            "一、 释义"
+          ],
+          "start_page": 6,
+          "end_page": 7,
+          "rationale": "本次为补充定向阅读，只选取与金川杨家湾水电经营/纠纷、四川福堂参股核算与投资收益、贸易业务收入口径直接相关的子节。0013提供报告内主体简称；0569说明公司实际经营活动；0063、1004、0645提供产品收入构成、营业收入成本附注及收入确认/责任口径；0107、0767、1016、1096覆盖主要控股参股公司、联营企业核算、重要联营企业信息和投资收益；1232至1234提供金川杨家湾水电力有限公司合同纠纷及电站相关事实。未选全文、行业背景、治理、其他关联方和大部分财务附注。"
+        },
+        {
+          "section_id": "section-0063",
+          "section_path": [
+            "第三节 管理层讨论与分析",
+            "主营业务分产品情况"
+          ],
+          "start_page": 24,
+          "end_page": 25,
+          "rationale": "本次为补充定向阅读，只选取与金川杨家湾水电经营/纠纷、四川福堂参股核算与投资收益、贸易业务收入口径直接相关的子节。0013提供报告内主体简称；0569说明公司实际经营活动；0063、1004、0645提供产品收入构成、营业收入成本附注及收入确认/责任口径；0107、0767、1016、1096覆盖主要控股参股公司、联营企业核算、重要联营企业信息和投资收益；1232至1234提供金川杨家湾水电力有限公司合同纠纷及电站相关事实。未选全文、行业背景、治理、其他关联方和大部分财务附注。"
+        },
+        {
+          "section_id": "section-0107",
+          "section_path": [
+            "第三节 管理层讨论与分析",
+            "衍生品投资情况",
+            "(七) 主要控股参股公司分析"
+          ],
+          "start_page": 32,
+          "end_page": 33,
+          "rationale": "本次为补充定向阅读，只选取与金川杨家湾水电经营/纠纷、四川福堂参股核算与投资收益、贸易业务收入口径直接相关的子节。0013提供报告内主体简称；0569说明公司实际经营活动；0063、1004、0645提供产品收入构成、营业收入成本附注及收入确认/责任口径；0107、0767、1016、1096覆盖主要控股参股公司、联营企业核算、重要联营企业信息和投资收益；1232至1234提供金川杨家湾水电力有限公司合同纠纷及电站相关事实。未选全文、行业背景、治理、其他关联方和大部分财务附注。"
+        },
+        {
+          "section_id": "section-0569",
+          "section_path": [
+            "第八节 财务报告",
+            "三、公司基本情况",
+            "2、 公司实际从事的主要经营活动"
+          ],
+          "start_page": 118,
+          "end_page": 118,
+          "rationale": "本次为补充定向阅读，只选取与金川杨家湾水电经营/纠纷、四川福堂参股核算与投资收益、贸易业务收入口径直接相关的子节。0013提供报告内主体简称；0569说明公司实际经营活动；0063、1004、0645提供产品收入构成、营业收入成本附注及收入确认/责任口径；0107、0767、1016、1096覆盖主要控股参股公司、联营企业核算、重要联营企业信息和投资收益；1232至1234提供金川杨家湾水电力有限公司合同纠纷及电站相关事实。未选全文、行业背景、治理、其他关联方和大部分财务附注。"
+        },
+        {
+          "section_id": "section-0645",
+          "section_path": [
+            "第八节 财务报告",
+            "重要在建工程项目本期变动情况",
+            "35、 收入"
+          ],
+          "start_page": 136,
+          "end_page": 137,
+          "rationale": "本次为补充定向阅读，只选取与金川杨家湾水电经营/纠纷、四川福堂参股核算与投资收益、贸易业务收入口径直接相关的子节。0013提供报告内主体简称；0569说明公司实际经营活动；0063、1004、0645提供产品收入构成、营业收入成本附注及收入确认/责任口径；0107、0767、1016、1096覆盖主要控股参股公司、联营企业核算、重要联营企业信息和投资收益；1232至1234提供金川杨家湾水电力有限公司合同纠纷及电站相关事实。未选全文、行业背景、治理、其他关联方和大部分财务附注。"
+        },
+        {
+          "section_id": "section-0767",
+          "section_path": [
+            "第八节 财务报告",
+            "二、联营企业"
+          ],
+          "start_page": 162,
+          "end_page": 164,
+          "rationale": "本次为补充定向阅读，只选取与金川杨家湾水电经营/纠纷、四川福堂参股核算与投资收益、贸易业务收入口径直接相关的子节。0013提供报告内主体简称；0569说明公司实际经营活动；0063、1004、0645提供产品收入构成、营业收入成本附注及收入确认/责任口径；0107、0767、1016、1096覆盖主要控股参股公司、联营企业核算、重要联营企业信息和投资收益；1232至1234提供金川杨家湾水电力有限公司合同纠纷及电站相关事实。未选全文、行业背景、治理、其他关联方和大部分财务附注。"
+        },
+        {
+          "section_id": "section-1004",
+          "section_path": [
+            "第八节 财务报告",
+            "递延收益情况",
+            "61、 营业收入和营业成本"
+          ],
+          "start_page": 188,
+          "end_page": 189,
+          "rationale": "本次为补充定向阅读，只选取与金川杨家湾水电经营/纠纷、四川福堂参股核算与投资收益、贸易业务收入口径直接相关的子节。0013提供报告内主体简称；0569说明公司实际经营活动；0063、1004、0645提供产品收入构成、营业收入成本附注及收入确认/责任口径；0107、0767、1016、1096覆盖主要控股参股公司、联营企业核算、重要联营企业信息和投资收益；1232至1234提供金川杨家湾水电力有限公司合同纠纷及电站相关事实。未选全文、行业背景、治理、其他关联方和大部分财务附注。"
+        },
+        {
+          "section_id": "section-1016",
+          "section_path": [
+            "第八节 财务报告",
+            "递延收益情况",
+            "68、 投资收益"
+          ],
+          "start_page": 191,
+          "end_page": 191,
+          "rationale": "本次为补充定向阅读，只选取与金川杨家湾水电经营/纠纷、四川福堂参股核算与投资收益、贸易业务收入口径直接相关的子节。0013提供报告内主体简称；0569说明公司实际经营活动；0063、1004、0645提供产品收入构成、营业收入成本附注及收入确认/责任口径；0107、0767、1016、1096覆盖主要控股参股公司、联营企业核算、重要联营企业信息和投资收益；1232至1234提供金川杨家湾水电力有限公司合同纠纷及电站相关事实。未选全文、行业背景、治理、其他关联方和大部分财务附注。"
+        },
+        {
+          "section_id": "section-1096",
+          "section_path": [
+            "第八节 财务报告",
+            "59.3 同一控制下企业合",
+            "3、 在合营企业或联营企业中的权益"
+          ],
+          "start_page": 207,
+          "end_page": 209,
+          "rationale": "本次为补充定向阅读，只选取与金川杨家湾水电经营/纠纷、四川福堂参股核算与投资收益、贸易业务收入口径直接相关的子节。0013提供报告内主体简称；0569说明公司实际经营活动；0063、1004、0645提供产品收入构成、营业收入成本附注及收入确认/责任口径；0107、0767、1016、1096覆盖主要控股参股公司、联营企业核算、重要联营企业信息和投资收益；1232至1234提供金川杨家湾水电力有限公司合同纠纷及电站相关事实。未选全文、行业背景、治理、其他关联方和大部分财务附注。"
+        },
+        {
+          "section_id": "section-1232",
+          "section_path": [
+            "第八节 财务报告",
+            "十八、 其他重要事项",
+            "3、金川杨家湾水电力有限公司委托合同及相关协议纠纷案"
+          ],
+          "start_page": 231,
+          "end_page": 231,
+          "rationale": "本次为补充定向阅读，只选取与金川杨家湾水电经营/纠纷、四川福堂参股核算与投资收益、贸易业务收入口径直接相关的子节。0013提供报告内主体简称；0569说明公司实际经营活动；0063、1004、0645提供产品收入构成、营业收入成本附注及收入确认/责任口径；0107、0767、1016、1096覆盖主要控股参股公司、联营企业核算、重要联营企业信息和投资收益；1232至1234提供金川杨家湾水电力有限公司合同纠纷及电站相关事实。未选全文、行业背景、治理、其他关联方和大部分财务附注。"
+        },
+        {
+          "section_id": "section-1233",
+          "section_path": [
+            "第八节 财务报告",
+            "十八、 其他重要事项",
+            "4、金川杨家湾水电力有限公司委托合同及相关协议纠纷案"
+          ],
+          "start_page": 231,
+          "end_page": 232,
+          "rationale": "本次为补充定向阅读，只选取与金川杨家湾水电经营/纠纷、四川福堂参股核算与投资收益、贸易业务收入口径直接相关的子节。0013提供报告内主体简称；0569说明公司实际经营活动；0063、1004、0645提供产品收入构成、营业收入成本附注及收入确认/责任口径；0107、0767、1016、1096覆盖主要控股参股公司、联营企业核算、重要联营企业信息和投资收益；1232至1234提供金川杨家湾水电力有限公司合同纠纷及电站相关事实。未选全文、行业背景、治理、其他关联方和大部分财务附注。"
+        },
+        {
+          "section_id": "section-1234",
+          "section_path": [
+            "第八节 财务报告",
+            "十八、 其他重要事项",
+            "（一）判决四川汇源能源有限公司向金川杨家湾水电力有限公司支付水电站修复费用"
+          ],
+          "start_page": 232,
+          "end_page": 233,
+          "rationale": "本次为补充定向阅读，只选取与金川杨家湾水电经营/纠纷、四川福堂参股核算与投资收益、贸易业务收入口径直接相关的子节。0013提供报告内主体简称；0569说明公司实际经营活动；0063、1004、0645提供产品收入构成、营业收入成本附注及收入确认/责任口径；0107、0767、1016、1096覆盖主要控股参股公司、联营企业核算、重要联营企业信息和投资收益；1232至1234提供金川杨家湾水电力有限公司合同纠纷及电站相关事实。未选全文、行业背景、治理、其他关联方和大部分财务附注。"
+        }
+      ],
+      "unread_or_deferred": [
+        "section-0051至section-0056行业情况、经营讨论与核心竞争力未选，因非本次定向问题所需",
+        "section-0065地区收入及section-0070等分产品成本明细未选，避免与0063产品收入表重复",
+        "section-1088、1089子公司清单未选，参股角色改由0107、1096覆盖",
+        "section-1162关联方交易、section-1194或有事项未选，与三个定向问题的直接性较弱",
+        "section-0646收入确认子类未单列，已由0645收入政策父节覆盖"
+      ],
+      "selection_rationale": "本次为补充定向阅读，只选取与金川杨家湾水电经营/纠纷、四川福堂参股核算与投资收益、贸易业务收入口径直接相关的子节。0013提供报告内主体简称；0569说明公司实际经营活动；0063、1004、0645提供产品收入构成、营业收入成本附注及收入确认/责任口径；0107、0767、1016、1096覆盖主要控股参股公司、联营企业核算、重要联营企业信息和投资收益；1232至1234提供金川杨家湾水电力有限公司合同纠纷及电站相关事实。未选全文、行业背景、治理、其他关联方和大部分财务附注。",
+      "stop_reason": "已选择能覆盖三个定向问题所需的业务/收入政策、参股核算、金川杨家湾纠纷事实的紧凑子节；未读全文及未选行业背景、治理和多数附注，不影响本次定向阅读。",
+      "transcription_version": "shared-pdf-pypdf-layout.structured-notes.v1"
+    },
+    "elements": {
+      "business_structure": {
+        "status": "not_applicable",
+        "facts": [],
+        "limitations": [
+          "原缺项说明因源审意见R-008暂停采用；仅核所选来源，未读范围仍未知。",
+          "独立业务叙述缺项：narrative_facts未提供、为空或格式错误；不代表核心完整。"
+        ]
+      },
+      "products_services": {
+        "status": "not_applicable",
+        "facts": [],
+        "limitations": [
+          "原缺项说明因源审意见R-008暂停采用；仅核所选来源，未读范围仍未知。",
+          "独立业务叙述缺项：narrative_facts未提供、为空或格式错误；不代表核心完整。"
+        ]
+      },
+      "revenue_model": {
+        "status": "observed",
+        "facts": [
+          {
+            "fact_id": "F-REV-001",
+            "text": "金川杨家湾水电力有限公司在主要控股参股公司表中列示为子公司，主要业务为电力开发生产；2025年度营业收入17,762,485.31元、营业利润525,552.00元、净利润525,552.00元。",
+            "subject_scope": "named_subsidiary",
+            "period": "2025年度",
+            "evidence_ids": [
+              "source-0005",
+              "source-0006"
+            ],
+            "metrics": [
+              {
+                "name": "营业收入",
+                "raw_value": "17,762,485.31",
+                "value": "17762485.31",
+                "unit": "元",
+                "source_unit": null,
+                "currency": "CNY",
+                "subject_scope": "named_subsidiary",
+                "period": "2025年度",
+                "comparison_basis": null,
+                "qualifier": "exact",
+                "uncertainty_reason": null
+              },
+              {
+                "name": "营业利润",
+                "raw_value": "525,552.00",
+                "value": "525552.00",
+                "unit": "元",
+                "source_unit": null,
+                "currency": "CNY",
+                "subject_scope": "named_subsidiary",
+                "period": "2025年度",
+                "comparison_basis": null,
+                "qualifier": "exact",
+                "uncertainty_reason": null
+              },
+              {
+                "name": "净利润",
+                "raw_value": "525,552.00",
+                "value": "525552.00",
+                "unit": "元",
+                "source_unit": null,
+                "currency": "CNY",
+                "subject_scope": "named_subsidiary",
+                "period": "2025年度",
+                "comparison_basis": null,
+                "qualifier": "exact",
+                "uncertainty_reason": null
+              }
+            ],
+            "uncertainty_reason": null
+          },
+          {
+            "fact_id": "F-REV-002",
+            "text": "四川福堂水电有限公司为重要联营企业，公司间接持股40%，采用权益法核算；2025年度四川福堂净利润354,643,256.30元，公司按持股比例计算的净资产份额及联营企业权益投资账面价值均为303,158,969.16元，本年度收到来自联营企业股利132,000,000.00元。",
+            "subject_scope": "unclear",
+            "period": "2025年度及2025年末",
+            "evidence_ids": [
+              "source-0016",
+              "source-0017"
+            ],
+            "metrics": [
+              {
+                "name": "四川福堂净利润",
+                "raw_value": "354,643,256.30",
+                "value": "354643256.30",
+                "unit": "元",
+                "source_unit": null,
+                "currency": "CNY",
+                "subject_scope": "unclear",
+                "period": "2025年度",
+                "comparison_basis": null,
+                "qualifier": "exact",
+                "uncertainty_reason": "四川福堂为联营企业，subject_scope枚举无联营企业专用项。"
+              },
+              {
+                "name": "按持股比例计算的净资产份额",
+                "raw_value": "303,158,969.16",
+                "value": "303158969.16",
+                "unit": "元",
+                "source_unit": null,
+                "currency": "CNY",
+                "subject_scope": "unclear",
+                "period": "2025年末",
+                "comparison_basis": null,
+                "qualifier": "exact",
+                "uncertainty_reason": "四川福堂为联营企业，subject_scope枚举无联营企业专用项。"
+              },
+              {
+                "name": "联营企业权益投资账面价值",
+                "raw_value": "303,158,969.16",
+                "value": "303158969.16",
+                "unit": "元",
+                "source_unit": null,
+                "currency": "CNY",
+                "subject_scope": "unclear",
+                "period": "2025年末",
+                "comparison_basis": null,
+                "qualifier": "exact",
+                "uncertainty_reason": "四川福堂为联营企业，subject_scope枚举无联营企业专用项。"
+              },
+              {
+                "name": "本年度收到的来自联营企业的股利",
+                "raw_value": "132,000,000.00",
+                "value": "132000000.00",
+                "unit": "元",
+                "source_unit": null,
+                "currency": "CNY",
+                "subject_scope": "unclear",
+                "period": "2025年度",
+                "comparison_basis": null,
+                "qualifier": "exact",
+                "uncertainty_reason": "四川福堂为联营企业，subject_scope枚举无联营企业专用项。"
+              }
+            ],
+            "uncertainty_reason": "四川福堂为联营企业，subject_scope枚举无联营企业专用项。"
+          },
+          {
+            "fact_id": "F-REV-003",
+            "text": "营业收入和营业成本附注按商品类型、经营地区、行业分类列示，单位均为人民币元；2025年度营业收入合计10,627,820,486.01元、营业成本合计8,803,568,978.72元，其中主营业务收入10,616,785,649.08元、主营业务成本8,795,462,300.00元。",
+            "subject_scope": "consolidated_group",
+            "period": "2025年度",
+            "evidence_ids": [
+              "source-0013"
+            ],
+            "metrics": [
+              {
+                "name": "营业收入合计",
+                "raw_value": "10,627,820,486.01",
+                "value": "10627820486.01",
+                "unit": "元",
+                "source_unit": null,
+                "currency": "CNY",
+                "subject_scope": "consolidated_group",
+                "period": "2025年度",
+                "comparison_basis": null,
+                "qualifier": "exact",
+                "uncertainty_reason": null
+              },
+              {
+                "name": "营业成本合计",
+                "raw_value": "8,803,568,978.72",
+                "value": "8803568978.72",
+                "unit": "元",
+                "source_unit": null,
+                "currency": "CNY",
+                "subject_scope": "consolidated_group",
+                "period": "2025年度",
+                "comparison_basis": null,
+                "qualifier": "exact",
+                "uncertainty_reason": null
+              },
+              {
+                "name": "主营业务收入",
+                "raw_value": "10,616,785,649.08",
+                "value": "10616785649.08",
+                "unit": "元",
+                "source_unit": null,
+                "currency": "CNY",
+                "subject_scope": "consolidated_group",
+                "period": "2025年度",
+                "comparison_basis": null,
+                "qualifier": "exact",
+                "uncertainty_reason": null
+              },
+              {
+                "name": "主营业务成本",
+                "raw_value": "8,795,462,300.00",
+                "value": "8795462300.00",
+                "unit": "元",
+                "source_unit": null,
+                "currency": "CNY",
+                "subject_scope": "consolidated_group",
+                "period": "2025年度",
+                "comparison_basis": null,
+                "qualifier": "exact",
+                "uncertainty_reason": null
+              }
+            ],
+            "uncertainty_reason": null
+          },
+          {
+            "fact_id": "N-REV-001",
+            "text": "收入确认政策按销售商品、系统集成/软件开发及服务、技术服务、使用费、利息收入分别规定；销售商品在商品交付且客户取得控制权时按合同或协议价款确认，系统集成/软件开发及服务满足时段条件按履约进度确认，否则在客户取得控制权时点确认。",
+            "subject_scope": "consolidated_group",
+            "period": "2025年度",
+            "evidence_ids": [
+              "source-0008"
+            ],
+            "metrics": [],
+            "uncertainty_reason": null
+          }
+        ],
+        "limitations": [
+          "选定章节未披露金川杨家湾水电力有限公司所交付电力的购买方、电量、电价或结算安排。",
+          "选定章节未单列贸易业务收入，也未披露贸易业务实际交付商品/服务、公司在交易中的责任及向客户取得对价的具体方式。",
+          "金川杨家湾相关纠纷章节主要涉及工程建设质量、修复费用及执行回款，未提供电力销售结算条款。"
+        ]
+      },
+      "scale_and_mix": {
+        "status": "not_applicable",
+        "facts": [],
+        "limitations": [
+          "原缺项说明因源审意见R-008暂停采用；仅核所选来源，未读范围仍未知。",
+          "独立业务叙述缺项：narrative_facts未提供、为空或格式错误；不代表核心完整。"
+        ]
+      },
+      "operations_and_inputs": {
+        "status": "not_applicable",
+        "facts": [],
+        "limitations": [
+          "原缺项说明因源审意见R-008暂停采用；仅核所选来源，未读范围仍未知。",
+          "独立业务叙述缺项：narrative_facts未提供、为空或格式错误；不代表核心完整。"
+        ]
+      },
+      "customers_channels_markets": {
+        "status": "not_applicable",
+        "facts": [],
+        "limitations": [
+          "原缺项说明因源审意见R-008暂停采用；仅核所选来源，未读范围仍未知。",
+          "独立业务叙述缺项：narrative_facts未提供、为空或格式错误；不代表核心完整。"
+        ]
+      },
+      "operating_drivers": {
+        "status": "not_applicable",
+        "facts": [],
+        "limitations": [
+          "原缺项说明因源审意见R-008暂停采用；仅核所选来源，未读范围仍未知。",
+          "独立业务叙述缺项：narrative_facts未提供、为空或格式错误；不代表核心完整。"
+        ]
+      },
+      "material_changes": {
+        "status": "not_applicable",
+        "facts": [],
+        "limitations": [
+          "原缺项说明因源审意见R-008暂停采用；仅核所选来源，未读范围仍未知。",
+          "独立业务叙述缺项：narrative_facts未提供、为空或格式错误；不代表核心完整。"
+        ]
+      }
+    },
+    "evidence": [
+      {
+        "evidence_id": "source-0001",
+        "document_version": "9a137ab5089b9f936451c96cc81d12b1f266030f969aadc5b1e2046a32bd4091",
+        "section_path": [
+          "第一节 释义",
+          "一、 释义"
+        ],
+        "physical_pages": [
+          6
+        ],
+        "source_spans": [
+          {
+            "page": 6,
+            "start": 107,
+            "end": 1063,
+            "quote": "一、   释义\n在本报告书中，除非文义另有所指，下列词语具有如下含义：\n 常用词语释义\n 公司、本公司、国网信通、上市                 指     国网信息通信股份有限公司\n 公司\n 国家电网、国家电网公司、国网                 指     国家电网有限公司\n 信产集团                           指     国网信息通信产业集团有限公司、本公司控股股东\n 国网四川省公司                        指     国网四川省电力公司\n 中电普华                           指     北京中电普华信息技术有限公司\n 继远软件                           指     安徽继远软件有限公司\n 中电飞华                           指     北京中电飞华通信有限公司\n 中电启明星                          指     四川中电启明星信息技术有限公司\n 亿力科技                           指     国网信通亿力科技有限责任公司\n 亿力电力                           指     福建亿力电力科技有限责任公司\n 亿榕信息                           指     福建亿榕信息技术有限公司\n 杨家湾公司                          指     金川杨家湾水电力有限公司\n 福堂水电                           指     四川福堂水电有限公司\n 中国证监会                          指     中国证券监督管理委员会\n 上交所                            指     上海证券交易所\n 元、万元、亿元                        指     人民币元、人民币万元、人民币亿元\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n                                        6/248"
+          }
+        ],
+        "table_context": "相邻片段按原页顺序保留；续表的表头、单位与数据须共同引用。"
+      },
+      {
+        "evidence_id": "source-0002",
+        "document_version": "9a137ab5089b9f936451c96cc81d12b1f266030f969aadc5b1e2046a32bd4091",
+        "section_path": [
+          "第一节 释义",
+          "一、 释义"
+        ],
+        "physical_pages": [
+          7
+        ],
+        "source_spans": [
+          {
+            "page": 7,
+            "start": 0,
+            "end": 88,
+            "quote": "                             国网信息通信股份有限公司2025            年年度报告\n\n                        "
+          }
+        ],
+        "table_context": "相邻片段按原页顺序保留；续表的表头、单位与数据须共同引用。"
+      },
+      {
+        "evidence_id": "source-0003",
+        "document_version": "9a137ab5089b9f936451c96cc81d12b1f266030f969aadc5b1e2046a32bd4091",
+        "section_path": [
+          "第三节 管理层讨论与分析",
+          "主营业务分产品情况"
+        ],
+        "physical_pages": [
+          24
+        ],
+        "source_spans": [
+          {
+            "page": 24,
+            "start": 2612,
+            "end": 3333,
+            "quote": "主营业务分产品情况\n                                                                             营业收入           营业成         毛利率比\n  分产品               营业收入                     营业成本                毛利率         比上年增           本比上         上年增减\n                                                                  （%）         减（%）          年增减           （%）\n                                                                                            （%）\n数字化基            5,378,019,659.36        4,735,662,939.01            11.94         12.01       16.36      减少   3.29\n础设施业                                                                                                     个百分点\n                                                       24 /248"
+          }
+        ],
+        "table_context": "相邻片段按原页顺序保留；续表的表头、单位与数据须共同引用。"
+      },
+      {
+        "evidence_id": "source-0004",
+        "document_version": "9a137ab5089b9f936451c96cc81d12b1f266030f969aadc5b1e2046a32bd4091",
+        "section_path": [
+          "第三节 管理层讨论与分析",
+          "主营业务分产品情况"
+        ],
+        "physical_pages": [
+          25
+        ],
+        "source_spans": [
+          {
+            "page": 25,
+            "start": 0,
+            "end": 1198,
+            "quote": "                                         国网信息通信股份有限公司2025                  年年度报告\n\n\n务\n大数据业                331,483,804.40            255,906,456.18              22.80          -9.64        -9.74       增加    0.09\n务                                                                                                                 个百分点\n前沿技术\n创新（人                663,173,015.68            518,416,216.12              21.83          38.21        27.98       增加    6.25\n工智能）                                                                                                              个百分点\n业务\n电力数字                                                                                                              减少    0.96\n化应用业             2,501,287,299.93           2,006,251,012.05              19.79        -17.89        -16.89       个百分点\n务\n企业数字                                                                                                              减少    5.64\n化应用业             1,445,167,573.38           1,066,378,524.45              26.21           2.76        11.26       个百分点\n务\n能源创新                297,654,296.33            212,847,152.19              28.49          -4.47        -2.71       减少    1.30\n"
+          }
+        ],
+        "table_context": "相邻片段按原页顺序保留；续表的表头、单位与数据须共同引用。"
+      },
+      {
+        "evidence_id": "source-0005",
+        "document_version": "9a137ab5089b9f936451c96cc81d12b1f266030f969aadc5b1e2046a32bd4091",
+        "section_path": [
+          "第三节 管理层讨论与分析",
+          "衍生品投资情况",
+          "(七) 主要控股参股公司分析"
+        ],
+        "physical_pages": [
+          32
+        ],
+        "source_spans": [
+          {
+            "page": 32,
+            "start": 254,
+            "end": 1365,
+            "quote": "(七)   主要控股参股公司分析\n\n   √适用      □不适用\n   主要子公司及对公司净利润影响达                        10%以上的参股公司情况\n   √适用      □不适用\n                                                                                                                                               单位：元         币种：人民币\n 公司名称          公司类型            主要业务                注册资本                    总资产                   净资产                  营业收入                  营业利润                  净利润\n北京中电普                      软件开发、技术\n华信息技术        子公司           服务、技术开发             1,273,197,400.00      4,034,508,079.42       2,323,401,012.79      2,513,345,016.82        231,163,574.18      203,241,295.80\n有限公司                       、技术咨询、技\n                           术交流等\n                           软件开发与销\n安徽继远软                      售、信息系统集\n件有限公司        子公司           成服务、信息系               550,498,100.00      1,901,480,945.42       1,052,448,745.32      1,411,134,656.46         62,369,677.30       56,452,780.79\n                           统运行维护服\n                           务等\n\n\n\n\n                                                                                   32 /248"
+          }
+        ],
+        "table_context": "相邻片段按原页顺序保留；续表的表头、单位与数据须共同引用。"
+      },
+      {
+        "evidence_id": "source-0006",
+        "document_version": "9a137ab5089b9f936451c96cc81d12b1f266030f969aadc5b1e2046a32bd4091",
+        "section_path": [
+          "第三节 管理层讨论与分析",
+          "衍生品投资情况",
+          "(七) 主要控股参股公司分析"
+        ],
+        "physical_pages": [
+          33
+        ],
+        "source_spans": [
+          {
+            "page": 33,
+            "start": 0,
+            "end": 1886,
+            "quote": "                                                                        国网信息通信股份有限公司2025                   年年度报告\n\n\n\n北京中电飞                         电信业务、基础\n华通信有限          子公司            软件服务、应用                 488,503,134.00        4,133,318,766.87         1,812,460,155.66         3,173,530,372.10          219,460,379.74       187,425,046.07\n公司                            软件服务等\n四川中电启                         软件开发、互联\n明星信息技          子公司            网数据服务、移                 371,150,000.00        1,784,780,864.92            768,379,554.17          808,196,677.68        -101,214,163.73        -97,497,909.42\n术有限公司                         动终端等设备\n                              制造\n国网信通亿                         软件开发与推\n力科技有限          子公司            广、产品研发与                 409,600,000.00        2,401,656,974.58            986,273,376.43        2,147,944,726.99          220,302,770.97       181,694,678.95\n责任公司                          制造等\n福建亿力电                         互联网信息服\n力科技有限          子公司            务、建设工程设                   50,000,000.00          174,634,383.31           102,704,396.06          110,433,003.22           26,521,705.22         22,544,046.37\n责任公司                          计、建设工程监\n                              理等\n福建亿榕信                         技术研究、应用\n息有限公司          子公司            开发和产品服                  105,000,000.00           848,337,987.24           445,592,770.45          492,296,490.11           73,017,667.22         62,051,337.84\n                              务\n金川杨家湾\n水电力有限          子公司            电力开发生产                    30,000,000.00          243,817,909.82            53,476,195.47            17,762,485.31              525,552.00            525,552.00\n公司\n四川福堂水          参股公司           电力开发生产                  400,000,000.00           804,897,886.81           757,897,422.91          511,428,640.32          417,112,323.68       354,643,256.30\n电有限公司\n\n   "
+          }
+        ],
+        "table_context": "相邻片段按原页顺序保留；续表的表头、单位与数据须共同引用。"
+      },
+      {
+        "evidence_id": "source-0007",
+        "document_version": "9a137ab5089b9f936451c96cc81d12b1f266030f969aadc5b1e2046a32bd4091",
+        "section_path": [
+          "第八节 财务报告",
+          "三、公司基本情况",
+          "2、 公司实际从事的主要经营活动"
+        ],
+        "physical_pages": [
+          118
+        ],
+        "source_spans": [
+          {
+            "page": 118,
+            "start": 711,
+            "end": 1005,
+            "quote": "2、  公司实际从事的主要经营活动\n    本公司属软件和信息技术服务业，经营范围包括：工程设计；软件开发；增值电信业务；技\n术开发、技术推广、技术转让、技术咨询、技术服务；专业承包；安全防范工程；电力生产、电\n力购售；电力工程勘察设计咨询；用电设备运行维护；电力设施承装（修、试）；电力表计、电\n流电压互感器检定、校准、检测、安装和调试；（以上项目凭相应资质许可证或审批文件经营）\n电力设备批发、零售及租赁；能源技术研究咨询服务，能源管理服务，合同能源管理，综合节\n能，合理用能咨询；零售计算机及配件、机械设备、仪器仪表、电子产品、通信设备；货物进出\n口、技术进出口；计算机技术培训。\n"
+          }
+        ],
+        "table_context": "相邻片段按原页顺序保留；续表的表头、单位与数据须共同引用。"
+      },
+      {
+        "evidence_id": "source-0008",
+        "document_version": "9a137ab5089b9f936451c96cc81d12b1f266030f969aadc5b1e2046a32bd4091",
+        "section_path": [
+          "第八节 财务报告",
+          "重要在建工程项目本期变动情况",
+          "35、 收入"
+        ],
+        "physical_pages": [
+          136
+        ],
+        "source_spans": [
+          {
+            "page": 136,
+            "start": 57,
+            "end": 1806,
+            "quote": "35、  收入\n\n(1). 按照业务类型披露收入确认和计量所采用的会计政策\n\n√适用    □不适用\n    本公司与客户之间的合同同时满足下列条件时，在客户取得相关商品控制权时确认收入：合\n同各方已批准该合同并承诺将履行各自义务；合同明确了合同各方与所转让商品或提供劳务相关\n的权利和义务；合同有明确的与所转让商品相关的支付条款；合同具有商业实质，即履行该合同\n将改变本公司未来现金流量的风险、时间分布或金额；本公司因向客户转让商品而有权取得的对\n价很可能收回。\n    在合同开始日，本公司识别合同中存在的各单项履约义务，并将交易价格按照各单项履约义\n务所承诺商品的单独售价的相对比例分摊至各单项履约义务。在确定交易价格时考虑了可变对价、\n合同中存在的重大融资成分、非现金对价、应付客户对价等因素的影响。\n    对于合同中的每个单项履约义务，如果满足下列条件之一的，本公司在相关履约时段内按照\n履约进度将分摊至该单项履约义务的交易价格确认为收入：客户在本公司履约的同时即取得并消\n耗本公司履约所带来的经济利益；客户能够控制本公司履约过程中在建的商品；本公司履约过程\n中所产出的商品具有不可替代用途，且本公司在整个合同期间内有权就累计至今已完成的履约部\n分收取款项。履约进度根据所转让商品的性质采用投入法确定，当履约进度不能合理确定                                        s时，\n本公司已经发生的成本预计能够得到补偿的，按照已经发生的成本金额确认收入，直到履约进度\n能够合理确定为止。\n    如果不满足上述条件之一，则本公司在客户取得相关商品控制权的时点将分摊至该单项履约\n义务的交易价格确认收入。在判断客户是否已取得商品控制权时，本公司考虑下列迹象：企业就\n该商品享有现时收款权利，即客户就该商品负有现时付款义务；企业已将该商品的法定所有权转\n移给客户，即客户已拥有该商品的法定所有权；企业已将该商品实物转移给客户，即客户已实物\n占有该商品；企业已将该商品所有权上的主要风险和报酬转移给客户，即客户已取得该商品所有\n权上的主要风险和报酬；客户已接受该商品；其他表明客户已取得商品控制权的迹象。\n    本公司收入确认的具体方法：\n    （1）销售商品\n    本公司销售的商品在满足下列条件时，在商品交付且客户取得相关商品的控制权时，按从客\n户方己收或应收的合同或协议价款的金额确认销售商品收入；公司系统类产品在安装调试完毕并\n经初验投运后确认收入，无需安装调试的产品在发货并验收时确认收入。\n    （2）提供系统集成、软件开发及服务\n    本公司对于提供系统集成、软件开发及服务类业务，公司在履行履约义务的过程中若满足以\n下任一条件：客户能够控制公司履约过程中在建的商品；或公司履约过程中所产出的商品具有不\n可替代用途，且公司在整个合同期间内有权就累计至今已完成的履约部分收取款项（成本和合理\n利润)。满足上述条件之一的，该项履约义务属于在某一时段内履行履约义务，公司在服务期内按\n照履约进度确认收入；履约进度不能合理确定且已经发生的成本预计能够得到补偿的，按照已经\n发生的成本金额确认收入，直到履约进度能够合理确定为止。对不满足某一时段内履行的履约义\n务，公司在客户取得相关商品控制权时点确认收入。\n    （3）技术服务类业务\n    对公司提供技术服务类业务，收入确认满足下列条件：公司已根据服务合同约定提供了相关\n服务，且客户在本公司履约的同时即取得并消耗本公司履约所带来的经济利益，与公司相关的经\n济利益很可能流入，服务成本能够可靠计量，公司按照合同约定在服务期内分期确认收入。不满\n足某一时段内履约条件的，本公司在服务完成后一次确认收入。\n    （4）使用费收入的确认和计量原则\n    根据有关合同或协议，按权责发生制确认收入。\n    （5）利息收入的确认和计量原则\n    满足某一时段履行条件，按照合同约定的期间及合同价格确认收入。\n\n(2). 同类业务采用不同经营模式涉及不同收入确认方式及计量方法\n\n□适用    √不适用\n                                       136/248"
+          }
+        ],
+        "table_context": "相邻片段按原页顺序保留；续表的表头、单位与数据须共同引用。"
+      },
+      {
+        "evidence_id": "source-0009",
+        "document_version": "9a137ab5089b9f936451c96cc81d12b1f266030f969aadc5b1e2046a32bd4091",
+        "section_path": [
+          "第八节 财务报告",
+          "重要在建工程项目本期变动情况",
+          "35、 收入"
+        ],
+        "physical_pages": [
+          137
+        ],
+        "source_spans": [
+          {
+            "page": 137,
+            "start": 0,
+            "end": 59,
+            "quote": "                         国网信息通信股份有限公司2025         年年度报告\n\n\n\n"
+          }
+        ],
+        "table_context": "相邻片段按原页顺序保留；续表的表头、单位与数据须共同引用。"
+      },
+      {
+        "evidence_id": "source-0010",
+        "document_version": "9a137ab5089b9f936451c96cc81d12b1f266030f969aadc5b1e2046a32bd4091",
+        "section_path": [
+          "第八节 财务报告",
+          "二、联营企业"
+        ],
+        "physical_pages": [
+          162
+        ],
+        "source_spans": [
+          {
+            "page": 162,
+            "start": 1515,
+            "end": 2445,
+            "quote": "二、联营企业\n四川\n福堂\n水电            293,211,016.83                          141,857,302.52                   90,649.82      132,000,000.00                                   303,158,969.17\n有限\n公司\n思极\n星能\n科技\n（四              20,671,427.12                         -21,516,633.80                                                                   845,206.68\n川）有\n限公\n司\n小计            313,882,443.95                          120,340,668.72                   90,649.82      132,000,000.00                   845,206.68      303,158,969.17\n 合计           313,882,443.95                          120,340,668.72                   90,649.82      132,000,000.00                   845,206.68      303,158,969.17\n     注：思极星能科技（四川）有限公司于                             2025  年   8 月  8 日向法院申请破产清算，并于                       2026  年  4 月   23 日收到四川天府新区人民法院民事裁定书，受理\n其破产清算申请。\n\n\n\n                                                                                     162 /248"
+          }
+        ],
+        "table_context": "相邻片段按原页顺序保留；续表的表头、单位与数据须共同引用。"
+      },
+      {
+        "evidence_id": "source-0011",
+        "document_version": "9a137ab5089b9f936451c96cc81d12b1f266030f969aadc5b1e2046a32bd4091",
+        "section_path": [
+          "第八节 财务报告",
+          "二、联营企业"
+        ],
+        "physical_pages": [
+          163
+        ],
+        "source_spans": [
+          {
+            "page": 163,
+            "start": 0,
+            "end": 2884,
+            "quote": "                                     国网信息通信股份有限公司2025             年年度报告\n\n\n      (2).长期股权投资的减值测试情况\n      □适用      √不适用\n\n      其他说明：\n      无\n\n      18、       其他权益工具投资\n\n      (1).其他权益工具投资情况\n      √适用      □不适用\n                                                                                单位：元        币种：人民币\n                                                                                                                    指定\n                                                                                                                    为以\n                                                                                                                    公允\n                                                                                                  累计      累计        价值\n                                                                                                  计入      计入        计量\n                                                                  期末            本期确认的股            其他      其他        且其\n                                  本期增减变动                          余额               利收入            综合      综合        变动\n                                                                                                  收益      收益        计入\n                                                                                                  的利      的损        其他\n项           期初                                                                                     得        失       综合\n目           余额                                                                                                      收益\n                                                                                                                    的原\n                                                                                                                     因\n                                              本期\n                          追   减    本期计        计入\n                          加   少    入其他        其他      其\n                          投   投    综合收        综合      他\n                          资   资    益的利        收益\n                                      得       的损\n                                               失\n四\n川\n西\n部\n阳\n光                                                                                                                 拟长期\n电      27,000,000.00                                         27,000,000.00      2,929,048.68                      持有该\n力                                                                                                                 股权投\n开                                                                                                                 资\n发\n有\n限\n公\n司\n合      27,000,000.00                                         27,000,000.00      2,929,048.68                      /\n计\n\n\n\n\n\n                                                     163 /248"
+          }
+        ],
+        "table_context": "相邻片段按原页顺序保留；续表的表头、单位与数据须共同引用。"
+      },
+      {
+        "evidence_id": "source-0012",
+        "document_version": "9a137ab5089b9f936451c96cc81d12b1f266030f969aadc5b1e2046a32bd4091",
+        "section_path": [
+          "第八节 财务报告",
+          "二、联营企业"
+        ],
+        "physical_pages": [
+          164
+        ],
+        "source_spans": [
+          {
+            "page": 164,
+            "start": 0,
+            "end": 437,
+            "quote": "                                 国网信息通信股份有限公司2025                年年度报告\n\n(2).本期存在终止确认的情况说明\n□适用      √不适用\n\n其他说明：\n□适用      √不适用\n\n19、       其他非流动金融资产\n□适用      √不适用\n\n其他说明：\n□适用      √不适用\n\n20、       投资性房地产\n投资性房地产计量模式\n(1).采用成本计量模式的投资性房地产\n                                                                                 单位：元         币种：人民币\n               项目                    房屋、建筑物               土地使用权                在建工程                   合计\n "
+          }
+        ],
+        "table_context": "相邻片段按原页顺序保留；续表的表头、单位与数据须共同引用。"
+      },
+      {
+        "evidence_id": "source-0013",
+        "document_version": "9a137ab5089b9f936451c96cc81d12b1f266030f969aadc5b1e2046a32bd4091",
+        "section_path": [
+          "第八节 财务报告",
+          "递延收益情况",
+          "61、 营业收入和营业成本"
+        ],
+        "physical_pages": [
+          188
+        ],
+        "source_spans": [
+          {
+            "page": 188,
+            "start": 88,
+            "end": 3428,
+            "quote": "61、         营业收入和营业成本\n\n(1).营业收入和营业成本情况\n√适用        □不适用\n                                                                                                  单位：元            币种：人民币\n     项目                                本期发生额                                                       上期发生额\n                             收入                            成本                            收入                            成本\n 主营业务              10,616,785,649.08              8,795,462,300.00             10,412,242,291.44              8,349,860,739.32\n 其他业务                     11,034,836.93                 8,106,678.72                   7,862,639.34               11,026,962.72\n     合计            10,627,820,486.01              8,803,568,978.72             10,420,104,930.78              8,360,887,702.04\n\n(2).营业收入、营业成本的分解信息\n\n√适用        □不适用\n                                                                                                  单位：元            币种：人民币\n                   合同分类                                                               合计\n                                                              营业收入                                  营业成本\n 商品类型\n        数字化基础设施业务                                         5,378,019,659.36                           4,735,662,939.01\n        大数据业务                                                331,483,804.40                             255,906,456.18\n        前沿技术创新（人工智能）业                                        663,173,015.68                             518,416,216.12\n 务\n        电力数字化应用业务                                         2,501,287,299.93                           2,006,251,012.05\n        企业数字化应用                                           1,445,167,573.38                           1,066,378,524.45\n        能源创新服务                                               297,654,296.33                             212,847,152.19\n        其他                                                     11,034,836.93                               8,106,678.72\n 按经营地区分类\n        东北                                                   622,548,445.68                             534,171,319.10\n        华北                                                3,850,915,313.27                           3,212,609,627.63\n        华东                                                2,907,614,061.49                           2,319,940,775.22\n        华南                                                     31,148,397.75                              25,627,960.57\n        华中                                                1,116,403,919.81                              928,902,359.53\n        西北                                                1,238,763,153.92                           1,040,551,171.46\n        西南                                                   860,427,194.09                             741,765,765.21\n 按行业分类\n        信息通信                                             10,616,785,649.08                           8,795,462,300.00\n        其他                                                     11,034,836.93                               8,106,678.72\n                      合计                                 10,627,820,486.01                           8,803,568,978.72\n\n其他说明：\n□适用        √不适用\n\n(3).履约义务的说明\n\n□适用        √不适用\n\n(4).分摊至剩余履约义务的说明\n\n√适用        □不适用\n\n\n                                                             188/  248"
+          }
+        ],
+        "table_context": "相邻片段按原页顺序保留；续表的表头、单位与数据须共同引用。"
+      },
+      {
+        "evidence_id": "source-0014",
+        "document_version": "9a137ab5089b9f936451c96cc81d12b1f266030f969aadc5b1e2046a32bd4091",
+        "section_path": [
+          "第八节 财务报告",
+          "递延收益情况",
+          "61、 营业收入和营业成本"
+        ],
+        "physical_pages": [
+          189
+        ],
+        "source_spans": [
+          {
+            "page": 189,
+            "start": 0,
+            "end": 253,
+            "quote": "                                      国网信息通信股份有限公司2025                    年年度报告\n\n     本报告期末已签订合同、但尚未履行或尚未履行完毕的履约义务所对应的收入金额为\n472,954.70万元，其中：\n     304,019.41万元预计将于2026年度确认收入\n     168,935.29万元预计将于2027及以后年度确认收入\n\n(5).重大合同变更或重大交易价格调整\n□适用       √不适用\n\n其他说明：无\n\n"
+          }
+        ],
+        "table_context": "相邻片段按原页顺序保留；续表的表头、单位与数据须共同引用。"
+      },
+      {
+        "evidence_id": "source-0015",
+        "document_version": "9a137ab5089b9f936451c96cc81d12b1f266030f969aadc5b1e2046a32bd4091",
+        "section_path": [
+          "第八节 财务报告",
+          "递延收益情况",
+          "68、 投资收益"
+        ],
+        "physical_pages": [
+          191
+        ],
+        "source_spans": [
+          {
+            "page": 191,
+            "start": 881,
+            "end": 1633,
+            "quote": "68、      投资收益\n\n√适用     □不适用\n                                                                             单位：元        币种：人民币\n                   项目                                本期发生额                           上期发生额\n 权益法核算的长期股权投资收益                                         120,340,668.72                  121,056,127.19\n 处置长期股权投资产生的投资收益                                         11,088,738.67\n 交易性金融资产在持有期间的投资收\n 益\n 其他权益工具投资在持有期间取得的                                          2,929,048.68                  22,181,992.06\n 股利收入\n 债权投资在持有期间取得的利息收入\n 其他债权投资在持有期间取得的利息\n 收入\n 处置交易性金融资产取得的投资收益\n 处置其他权益工具投资取得的投资收\n 益\n 处置债权投资取得的投资收益\n 处置其他债权投资取得的投资收益\n 债务重组收益\n                   合计                                   134,358,456.07                  143,238,119.25\n\n\n其他说明：无\n\n\n"
+          }
+        ],
+        "table_context": "相邻片段按原页顺序保留；续表的表头、单位与数据须共同引用。"
+      },
+      {
+        "evidence_id": "source-0016",
+        "document_version": "9a137ab5089b9f936451c96cc81d12b1f266030f969aadc5b1e2046a32bd4091",
+        "section_path": [
+          "第八节 财务报告",
+          "59.3 同一控制下企业合",
+          "3、 在合营企业或联营企业中的权益"
+        ],
+        "physical_pages": [
+          207
+        ],
+        "source_spans": [
+          {
+            "page": 207,
+            "start": 225,
+            "end": 1796,
+            "quote": "3、  在合营企业或联营企业中的权益\n\n√适用     □不适用\n(1).重要的合营企业或联营企业\n√适用      □不适用\n\n  合营企业                                                         持股比例(%)              对合营企业或联\n  或联营企         主要经营地            注册地          业务性质                                   营企业投资的会\n   业名称                                                       直接          间接           计处理方法\n 四川福堂          四川省汶川          四川省汶\n 水电有限          县              川县            水电开发                  40               权益法\n 公司\n在合营企业或联营企业的持股比例不同于表决权比例的说明：无\n\n持有   20%以下表决权但具有重大影响，或者持有                          20%或以上表决权但不具有重大影响的依据：无\n\n(2).重要合营企业的主要财务信息\n□适用      √不适用\n\n\n(3).重要联营企业的主要财务信息\n√适用      □不适用\n                                                                          单位：元        币种：人民币\n                                                期末余额/本期发生额                   期初余额/上期发生额\n                                               四川福堂水电有限公司                   四川福堂水电有限公司\n 流动资产                                                   366,486,244.40               319,455,470.74\n 非流动资产                                                  438,411,642.41               453,838,057.83\n 资产合计                                                   804,897,886.81               773,293,528.57\n\n 流动负债                                                    46,000,463.90                39,265,986.50\n 非流动负债                                                    1,000,000.00                 1,000,000.00\n 负债合计                                                    47,000,463.90                40,265,986.50\n\n 少数股东权益\n\n                                              207/ 248"
+          }
+        ],
+        "table_context": "相邻片段按原页顺序保留；续表的表头、单位与数据须共同引用。"
+      },
+      {
+        "evidence_id": "source-0017",
+        "document_version": "9a137ab5089b9f936451c96cc81d12b1f266030f969aadc5b1e2046a32bd4091",
+        "section_path": [
+          "第八节 财务报告",
+          "59.3 同一控制下企业合",
+          "3、 在合营企业或联营企业中的权益"
+        ],
+        "physical_pages": [
+          208
+        ],
+        "source_spans": [
+          {
+            "page": 208,
+            "start": 0,
+            "end": 1713,
+            "quote": "                                 国网信息通信股份有限公司2025                年年度报告\n\n\n 归属于母公司股东权益                                                  757,897,422.91                  733,027,542.07\n\n 按持股比例计算的净资产份额                                               303,158,969.16                  293,211,016.83\n 调整事项\n --商誉\n --内部交易未实现利润\n --其他\n 对联营企业权益投资的账面价值                                              303,158,969.16                  293,211,016.83\n 存在公开报价的联营企业权益投资的公\n 允价值\n\n 营业收入                                                        511,428,640.32                  481,808,163.96\n 净利润                                                         354,643,256.30                  331,322,494.34\n 终止经营的净利润\n 其他综合收益\n 综合收益总额                                                      354,643,256.30                  331,322,494.34\n\n 本年度收到的来自联营企业的股利                                             132,000,000.00                  146,400,000.00\n\n其他说明：无\n\n(4).不重要的合营企业和联营企业的汇总财务信息\n\n√适用       □不适用\n                                                                                 单位：元          币种：人民币\n                                         期末余额/本期发生额                             期初余额/上期发生额\n合营企业：\n投资账面价值合计\n下列各项按持股比例计算的合计数\n--净利润\n--其他综合收益\n--综合收益总额\n\n联营企业：\n投资账面价值合计                                                                                     20,671,427.12\n下列各项按持股比例计算的合计数\n--净利润                                                -21,516,633.80                         -11,673,193.18\n--其他综合收益\n--综合收益总额                                             -21,516,633.80                         -11,673,193.18\n\n其他说明：无\n\n(5).合营企业或联营企业向本公司转移资金的能力存在重大限制的说明\n□适用       √不适用\n\n(6).合营企业或联营企业发生的超额亏损\n□适用       √不适用\n\n\n\n                                                   208/ 248"
+          }
+        ],
+        "table_context": "相邻片段按原页顺序保留；续表的表头、单位与数据须共同引用。"
+      },
+      {
+        "evidence_id": "source-0018",
+        "document_version": "9a137ab5089b9f936451c96cc81d12b1f266030f969aadc5b1e2046a32bd4091",
+        "section_path": [
+          "第八节 财务报告",
+          "59.3 同一控制下企业合",
+          "3、 在合营企业或联营企业中的权益"
+        ],
+        "physical_pages": [
+          209
+        ],
+        "source_spans": [
+          {
+            "page": 209,
+            "start": 0,
+            "end": 187,
+            "quote": "                                      国网信息通信股份有限公司2025              年年度报告\n\n\n       (7).与合营企业投资相关的未确认承诺\n\n       □适用      √不适用\n\n       (8).与合营企业或联营企业投资相关的或有负债\n\n       □适用      √不适用\n\n       "
+          }
+        ],
+        "table_context": "相邻片段按原页顺序保留；续表的表头、单位与数据须共同引用。"
+      },
+      {
+        "evidence_id": "source-0019",
+        "document_version": "9a137ab5089b9f936451c96cc81d12b1f266030f969aadc5b1e2046a32bd4091",
+        "section_path": [
+          "第八节 财务报告",
+          "十八、 其他重要事项",
+          "3、金川杨家湾水电力有限公司委托合同及相关协议纠纷案"
+        ],
+        "physical_pages": [
+          231
+        ],
+        "source_spans": [
+          {
+            "page": 231,
+            "start": 214,
+            "end": 2794,
+            "quote": "3、金川杨家湾水电力有限公司委托合同及相关协议纠纷案\n    2007 年，汇源公司将其所持杨家湾公司股权转让给公司，根据《股权转让协议》约定：汇源\n公司在股权转让完成后，受杨家湾公司委托，继续对杨家湾水电站工程进行工程建设管理。另外，\n公司、杨家湾公司与汇源公司签订了《关于股权转让协议的补充协议》，约定汇源公司受杨家湾\n公司之托对杨家湾水电站进行管理，管理范围为：完成电站初步设计全部内容，总投资控制在\n12,500.00 万元内，利益风险为超出部分由汇源公司承担，节约部分归汇源公司所有。2009                                        年 4\n月 2 日，杨家湾公司与汇源公司、汇源集团、公司四方又签订了《关于股权转让协议的补充协议\n二》，约定该工程竣工日期为              2009 年  5 月 7 日，汇源集团对汇源公司履行协议的赔偿和违约责任\n承担连带保证责任。\n    合同履行过程中，被告汇源公司不按协议履行，对施工单位施工管理不到位，致使电站引水\n隧洞均存在严重的质量问题，并在工程逾期两年多时间里，被告拒不整改，使杨家湾水电站长期\n不能投产运行，造成杨家湾公司巨大经济损失。\n    为此，杨家湾公司向四川省高级人民法院提起诉讼，提出如下诉讼请求：a                                      请求依法判令汇\n源公司赔偿杨家湾公司因杨家湾水电站工程质量不合格缺陷处理费用人民币（下同）5,240.25                                           万\n元；b  请求依法判令被告汇源公司向杨家湾公司支付工程质量不合格违约金                                   524.025 万元；c    请求\n依法判令汇源公司向杨家湾公司支付从                    2009 年  5 月 8 日起至电站试运行成功之日止的电站逾期\n试运行成功损失赔偿款，按电站每逾期                    1 天支付    5 万元赔偿款计算，应从            2009 年  5月  8 日起计\n算至电站试运行成功之日止，现暂计至起诉日                       2012 年 4 月  16日，共    1074 天，赔偿款为       5,370.00\n万元；d   请求依法判令被告汇源公司按约定支付杨家湾公司应收款                              68,099.42 元；e  请求依法判令\n汇源集团对上述        a、b、c、d    项诉讼请求承担连带支付责任；f                 请求依法判令本案诉讼费用由两被\n告承担。2012     年  5月  14 日，子公司杨家湾公司收到四川省高级人民法院下达的（2012）川民初\n字第  15 号受理案件通知书，杨家湾公司诉汇源集团有限公司（下称“汇源集团”）、汇源公司委\n托合同纠纷一案已被受理。\n    2018 年 9 月  13日，四川省高级人民法院做出一审判决，判决如下：a                           四川汇源能源有限公司\n于本判决生效后十五日内向金川杨家湾水电力有限公司支付实际发生的水电站修复费                                                   用\n26,841,979.99 元；b   四川汇源能源有限公司于本判决生效后十五日内向金川杨家湾水电力有限\n公司支付交付质量不合格水电站的违约金                     2,684,197.999  元；c   四川汇源能源有限公司于本判决\n生效后十五日内向金川杨家湾水电力有限公司支付水电站逾期发电损失                                    3,600.00 万元；d    四川汇\n源能源有限公司于本判决生效后十五日内向金川杨家湾水电力有限公司支付遗留欠款                                            68,099.42\n元及资金利息(利息计算方法:以               68,099.42  元为基数,按照中国人民银行同期贷款基准利率标准，\n从 2013 年  3月  19 日计算至欠款实际付清之日止)；e                四川汇源能源有限公司于本判决生效后十五\n日内向金川杨家湾水电力有限公司支付诉讼保全担保费                            60 万元；f   汇源集团有限公司对本判决确\n定的四川汇源能源有限公司的前述五项义务承担连带保证责任；汇源集团有限公司承担连带保证\n责任后,有权向四川汇源能源有限公司追偿；g                      驳回金川杨家湾水电力有限公司的其他诉讼请求。\n    四川汇源能源有限公司不服一审判决遂提起上诉。2019                          年 12 月  31 日杨家湾公司收到最高人\n民法院送达的《民事判决书》（2019）最高法民终                        938号，对此案终审判决如下：驳回上诉，维\n持一审判决。汇源公司不服二审判决，向最高人民法院申请再审，最高人民法院于                                          2020 年 12 月\n24日做出（2020）最高法民申             2273 号民事裁定书，裁定驳回汇源公司再审申请。\n    截至   2023 年 12 月  31日止，杨家湾公司累计收到执行回款                   3,398,206.62 元。2024   年  1月  23\n日，杨家湾公司收到执行回款                  23,201,569.65  元。截至本报告报出日，累计收到执行回款\n26,599,776.27 元。\n    "
+          }
+        ],
+        "table_context": "相邻片段按原页顺序保留；续表的表头、单位与数据须共同引用。"
+      },
+      {
+        "evidence_id": "source-0020",
+        "document_version": "9a137ab5089b9f936451c96cc81d12b1f266030f969aadc5b1e2046a32bd4091",
+        "section_path": [
+          "第八节 财务报告",
+          "十八、 其他重要事项",
+          "4、金川杨家湾水电力有限公司委托合同及相关协议纠纷案"
+        ],
+        "physical_pages": [
+          231
+        ],
+        "source_spans": [
+          {
+            "page": 231,
+            "start": 2794,
+            "end": 3176,
+            "quote": "4、金川杨家湾水电力有限公司委托合同及相关协议纠纷案\n    2007 年，公司与西部汇源矿业有限公司（现名称为四川汇源能源有限公司，以下简称“汇源\n公司”）签订的股权转让协议约定：公司以                     1,530.00 万元受让汇源公司所持有的金川杨家湾水电\n力有限公司（以下简称“杨家湾公司”）51%的股权，股权交易价款中的                                   400.00 万元作为杨家湾\n电站全部机组按国家规定试运行成功                   2年内汇源公司对公司的保证金，在股权交易时公司暂不支\n付。同时约定，汇源公司保证在金川县投资设立一家高载能企业，该企业年耗电量应与杨家湾电\n\n                                         231 /248"
+          }
+        ],
+        "table_context": "相邻片段按原页顺序保留；续表的表头、单位与数据须共同引用。"
+      },
+      {
+        "evidence_id": "source-0021",
+        "document_version": "9a137ab5089b9f936451c96cc81d12b1f266030f969aadc5b1e2046a32bd4091",
+        "section_path": [
+          "第八节 财务报告",
+          "十八、 其他重要事项",
+          "4、金川杨家湾水电力有限公司委托合同及相关协议纠纷案"
+        ],
+        "physical_pages": [
+          232
+        ],
+        "source_spans": [
+          {
+            "page": 232,
+            "start": 0,
+            "end": 2025,
+            "quote": "                            国网信息通信股份有限公司2025          年年度报告\n\n\n站发电量相匹配，汇源公司向公司支付                    100 万元作为设立高载能企业的保证金。2007                    年，汇源公\n司将其所持杨家湾公司股权转让给公司，根据《股权转让协议》约定：汇源公司在股权转让完成\n后，受杨家湾公司委托，继续对杨家湾水电站工程进行工程建设管理。另外，公司、杨家湾公司\n与汇源公司签订了《关于股权转让协议的补充协议》，约定汇源公司受杨家湾公司之托对杨家湾\n水电站进行管理，管理范围为：完成电站初步设计全部内容，总投资控制在                                        12,500.00 万元内，\n利益风险为超出部分由汇源公司承担，节约部分归汇源公司所有。2009                                   年  4月  2 日，杨家湾公司\n与汇源公司、汇源集团、公司四方又签订了《关于股权转让协议的补充协议二》，约定该工程竣\n工日期为     2009 年  5月  7 日，汇源集团对汇源公司履行协议的赔偿和违约责任承担连带保证责任。\n    合同履行过程中，被告汇源公司不按协议履行，对施工单位施工管理不到位，致使电站引水\n隧洞均存在严重的质量问题，并在工程逾期两年多时间里，被告拒不整改，使杨家湾水电站长期\n不能投产运行，造成杨家湾公司巨大经济损失。\n    为此，杨家湾公司向四川省高级人民法院提起诉讼。在引水隧洞质量问题诉讼期间，在四川\n省高级人民法院主持下，杨家湾公司先行垫资完成了杨家湾水电站引水隧洞质量整改，于                                              2017 年\n12月正式投运。但因汇源公司没有按合同约定履行杨家湾水电站建设管理义务，杨家湾水电站又\n于 2018 年  1 月 10 日发生压力管道竖井及下平段洞埋部分漏水，造成电站压力管道、厂房、机组、\n电气设备等设备设施受损已暂停运行。\n    为此，杨家湾公司于           2018 年  6 月向四川省阿坝藏族羌族自治州中级人民法院对其提起诉讼，\n提出如下诉讼请求：\n    a 请求依法判令被告汇源公司赔偿原告杨家湾公司因杨家湾水电站压力管道漏水及因漏水事\n故导致的工程修复费用            3,542.54  万元；b    请求依法判令被告汇源能源赔偿原告金川水电自                           2018\n年 1 月  10 日起至杨家湾水电站           2018 年  1 月 10 日漏水事故质量问题处理完毕并试运行成功之日\n止的杨家湾水电站发电损失，按每一天支付                      5.19 万元（5,324.00    万元除以     2018.1.10-2020.10.31\n期间共计     1025 天，每天约等于         5.19 万元）赔偿款计算，暂计算至                2020 年  2 月  10日（共计      761\n天）为   3,949.59  万元；c    请求依法判令被告汇源能源向原告金川水电支付上述                            1、2  项之和    10%的\n违约金，暂计算至          2020 年 2 月  10 日为   749.21 万元[（3,542.54     万元+3,949.59    万元）*10%]；d\n请求依法判令被告汇源能源赔偿原告金川水电诉讼财产保全产生的诉讼财产保全担保费用                                                 5.00\n万元；e     请求依法判令被告汇源能源赔偿原告金川水电因杨家湾水电站漏水事故检测费用\n249.8617 万元、本案漏水事故鉴定费用                402.48 万元；f    本案诉讼费、保全费由被告汇源能源和汇\n源集团承担；g       请求依法判令被告汇源集团对上述                   a、b、c、d、e、f       项诉讼请求承担连带支付责\n任。\n    2018 年  7月，子公司杨家湾公司收到四川省阿坝藏族羌族自治州中级人民法院下达的（2018）\n川 32 民初   5 号受理通知书，于          2021 年  6 月 17 日收到四川省阿坝藏族羌族自治州中级人民法院\n送达的【（2018）川         32 民初   5号】民事判决书，经三次公开开庭审理，对此案件判决情况如下：\n"
+          }
+        ],
+        "table_context": "相邻片段按原页顺序保留；续表的表头、单位与数据须共同引用。"
+      },
+      {
+        "evidence_id": "source-0022",
+        "document_version": "9a137ab5089b9f936451c96cc81d12b1f266030f969aadc5b1e2046a32bd4091",
+        "section_path": [
+          "第八节 财务报告",
+          "十八、 其他重要事项",
+          "（一）判决四川汇源能源有限公司向金川杨家湾水电力有限公司支付水电站修复费用"
+        ],
+        "physical_pages": [
+          232
+        ],
+        "source_spans": [
+          {
+            "page": 232,
+            "start": 2025,
+            "end": 2963,
+            "quote": "（一）判决四川汇源能源有限公司向金川杨家湾水电力有限公司支付水电站修复费                                                      用\n35,425,400.00 元；（二）判决四川汇源能源有限公司向金川杨家湾水电力有限公司支付水电站\n逾期发电损失       22,500,000.00  元；（三）判决四川汇源能源有限公司向金川杨家湾水电力有限公\n司支付交付质量不合格水电站的违约金                     3,542,540.00 元；（四）判决四川汇源能源有限公司向金\n川杨家湾水电力有限公司支付诉讼保全担保费                        50,000.00  元；（五）判决四川汇源能源有限公司\n向金川杨家湾水电力有限公司支付检测费                      2,498,617.00 元；（六）判决汇源集团有限公司对本判\n决确定的四川汇源能源有限公司的前述五项义务承担连带保证责任；汇源集团有限公司承担连带\n保证责任后，有权向四川汇源能源有限公司追偿；（七）驳回金川杨家湾水电力有限公司的其他\n诉讼请求。本案一审案件受理费                486,735.00  元，鉴定费用       4,024,800.00  元，保全费      5,000.00 元，\n共计  4,516,535.00  元，由金川杨家湾水电力有限公司负担                     1,129,135.00  元，四川汇源能源有限\n公司、汇源集团有限公司共同负担                  3,387,400.00  元。\n    本次判决为一审判决，二审于                2021 年 9 月  9 日立案，于      2022 年  5月  19 日下判，判决驳回上\n诉，维持原判。2023        年  3 月 2 日收到再审裁定，裁定驳回汇源公司再审申请。截至本报告报出日，\n该案再审已结案，尚在执行中。\n\n\n\n\n\n\n                                          232/ 248"
+          }
+        ],
+        "table_context": "相邻片段按原页顺序保留；续表的表头、单位与数据须共同引用。"
+      },
+      {
+        "evidence_id": "source-0023",
+        "document_version": "9a137ab5089b9f936451c96cc81d12b1f266030f969aadc5b1e2046a32bd4091",
+        "section_path": [
+          "第八节 财务报告",
+          "十八、 其他重要事项",
+          "（一）判决四川汇源能源有限公司向金川杨家湾水电力有限公司支付水电站修复费用"
+        ],
+        "physical_pages": [
+          233
+        ],
+        "source_spans": [
+          {
+            "page": 233,
+            "start": 0,
+            "end": 84,
+            "quote": "                                       国网信息通信股份有限公司2025                     年年度报告\n\n\n"
+          }
+        ],
+        "table_context": "相邻片段按原页顺序保留；续表的表头、单位与数据须共同引用。"
+      }
+    ],
+    "limitations": [
+      "本次为补充定向阅读，仅回答targeted_reading问题；未选章节未读取，不构成对未披露事项的完整结论。"
+    ],
+    "supply_chain": null,
+    "generation": {
+      "prompt_version": "company_profile_workpaper.2026-12-01.stage-bound.v24",
+      "preprocessing_version": "toc_sections_native_layout.v9.nested-parenthetical-items",
+      "section_guide_version": "company_profile_section_guide.2026-12-03.core-source-pairing.v9",
+      "selection": {
+        "purpose": "select_profile_sections",
+        "request_id": "bp-work-cd554105366cb69a041d3aa4:workpaper:sections",
+        "request_hash": "e917a0846f1a6f1c57d472c17664653c62e2237c149142caf86ccb4652893b58",
+        "response_hash": "0850edca82c1581c46ce300e86fb13fe69aac9fb051b42b5aeae557c4d59026f",
+        "source_label": "scorpio:deepseek-flash",
+        "model": "deepseek-v4-flash",
+        "selected_profile": "semantic_extraction__scorpio_deepseek",
+        "logical_profile": "semantic_extraction",
+        "route_fingerprint": "071b70ff9d66daad2bc596512eb5cc12d4903d6b1880540d9533a743652f71d9",
+        "finish_reason": "stop",
+        "reasoning_effort": "high",
+        "contract_status": "accepted",
+        "usage": {
+          "input_tokens": 32624,
+          "output_tokens": 10333,
+          "total_tokens": 42957
+        },
+        "scope_kind": "report_heading_index",
+        "heading_count": 1283,
+        "section_ids": [
+          "section-0001",
+          "section-0002",
+          "section-0003",
+          "section-0004",
+          "section-0005",
+          "section-0006",
+          "section-0007",
+          "section-0008",
+          "section-0009",
+          "section-0010",
+          "section-0011",
+          "section-0012",
+          "section-0013",
+          "section-0014",
+          "section-0015",
+          "section-0016",
+          "section-0017",
+          "section-0018",
+          "section-0019",
+          "section-0020",
+          "section-0021",
+          "section-0022",
+          "section-0023",
+          "section-0024",
+          "section-0025",
+          "section-0026",
+          "section-0027",
+          "section-0028",
+          "section-0029",
+          "section-0030",
+          "section-0031",
+          "section-0032",
+          "section-0033",
+          "section-0034",
+          "section-0035",
+          "section-0036",
+          "section-0037",
+          "section-0038",
+          "section-0039",
+          "section-0040",
+          "section-0041",
+          "section-0042",
+          "section-0043",
+          "section-0044",
+          "section-0045",
+          "section-0046",
+          "section-0047",
+          "section-0048",
+          "section-0049",
+          "section-0050",
+          "section-0051",
+          "section-0052",
+          "section-0053",
+          "section-0054",
+          "section-0055",
+          "section-0056",
+          "section-0057",
+          "section-0058",
+          "section-0059",
+          "section-0060",
+          "section-0061",
+          "section-0062",
+          "section-0063",
+          "section-0064",
+          "section-0065",
+          "section-0066",
+          "section-0067",
+          "section-0068",
+          "section-0069",
+          "section-0070",
+          "section-0071",
+          "section-0072",
+          "section-0073",
+          "section-0074",
+          "section-0075",
+          "section-0076",
+          "section-0077",
+          "section-0078",
+          "section-0079",
+          "section-0080",
+          "section-0081",
+          "section-0082",
+          "section-0083",
+          "section-0084",
+          "section-0085",
+          "section-0086",
+          "section-0087",
+          "section-0088",
+          "section-0089",
+          "section-0090",
+          "section-0091",
+          "section-0092",
+          "section-0093",
+          "section-0094",
+          "section-0095",
+          "section-0096",
+          "section-0097",
+          "section-0098",
+          "section-0099",
+          "section-0100",
+          "section-0101",
+          "section-0102",
+          "section-0103",
+          "section-0104",
+          "section-0105",
+          "section-0106",
+          "section-0107",
+          "section-0108",
+          "section-0109",
+          "section-0110",
+          "section-0111",
+          "section-0112",
+          "section-0113",
+          "section-0114",
+          "section-0115",
+          "section-0116",
+          "section-0117",
+          "section-0118",
+          "section-0119",
+          "section-0120",
+          "section-0121",
+          "section-0122",
+          "section-0123",
+          "section-0124",
+          "section-0125",
+          "section-0126",
+          "section-0127",
+          "section-0128",
+          "section-0129",
+          "section-0130",
+          "section-0131",
+          "section-0132",
+          "section-0133",
+          "section-0134",
+          "section-0135",
+          "section-0136",
+          "section-0137",
+          "section-0138",
+          "section-0139",
+          "section-0140",
+          "section-0141",
+          "section-0142",
+          "section-0143",
+          "section-0144",
+          "section-0145",
+          "section-0146",
+          "section-0147",
+          "section-0148",
+          "section-0149",
+          "section-0150",
+          "section-0151",
+          "section-0152",
+          "section-0153",
+          "section-0154",
+          "section-0155",
+          "section-0156",
+          "section-0157",
+          "section-0158",
+          "section-0159",
+          "section-0160",
+          "section-0161",
+          "section-0162",
+          "section-0163",
+          "section-0164",
+          "section-0165",
+          "section-0166",
+          "section-0167",
+          "section-0168",
+          "section-0169",
+          "section-0170",
+          "section-0171",
+          "section-0172",
+          "section-0173",
+          "section-0174",
+          "section-0175",
+          "section-0176",
+          "section-0177",
+          "section-0178",
+          "section-0179",
+          "section-0180",
+          "section-0181",
+          "section-0182",
+          "section-0183",
+          "section-0184",
+          "section-0185",
+          "section-0186",
+          "section-0187",
+          "section-0188",
+          "section-0189",
+          "section-0190",
+          "section-0191",
+          "section-0192",
+          "section-0193",
+          "section-0194",
+          "section-0195",
+          "section-0196",
+          "section-0197",
+          "section-0198",
+          "section-0199",
+          "section-0200",
+          "section-0201",
+          "section-0202",
+          "section-0203",
+          "section-0204",
+          "section-0205",
+          "section-0206",
+          "section-0207",
+          "section-0208",
+          "section-0209",
+          "section-0210",
+          "section-0211",
+          "section-0212",
+          "section-0213",
+          "section-0214",
+          "section-0215",
+          "section-0216",
+          "section-0217",
+          "section-0218",
+          "section-0219",
+          "section-0220",
+          "section-0221",
+          "section-0222",
+          "section-0223",
+          "section-0224",
+          "section-0225",
+          "section-0226",
+          "section-0227",
+          "section-0228",
+          "section-0229",
+          "section-0230",
+          "section-0231",
+          "section-0232",
+          "section-0233",
+          "section-0234",
+          "section-0235",
+          "section-0236",
+          "section-0237",
+          "section-0238",
+          "section-0239",
+          "section-0240",
+          "section-0241",
+          "section-0242",
+          "section-0243",
+          "section-0244",
+          "section-0245",
+          "section-0246",
+          "section-0247",
+          "section-0248",
+          "section-0249",
+          "section-0250",
+          "section-0251",
+          "section-0252",
+          "section-0253",
+          "section-0254",
+          "section-0255",
+          "section-0256",
+          "section-0257",
+          "section-0258",
+          "section-0259",
+          "section-0260",
+          "section-0261",
+          "section-0262",
+          "section-0263",
+          "section-0264",
+          "section-0265",
+          "section-0266",
+          "section-0267",
+          "section-0268",
+          "section-0269",
+          "section-0270",
+          "section-0271",
+          "section-0272",
+          "section-0273",
+          "section-0274",
+          "section-0275",
+          "section-0276",
+          "section-0277",
+          "section-0278",
+          "section-0279",
+          "section-0280",
+          "section-0281",
+          "section-0282",
+          "section-0283",
+          "section-0284",
+          "section-0285",
+          "section-0286",
+          "section-0287",
+          "section-0288",
+          "section-0289",
+          "section-0290",
+          "section-0291",
+          "section-0292",
+          "section-0293",
+          "section-0294",
+          "section-0295",
+          "section-0296",
+          "section-0297",
+          "section-0298",
+          "section-0299",
+          "section-0300",
+          "section-0301",
+          "section-0302",
+          "section-0303",
+          "section-0304",
+          "section-0305",
+          "section-0306",
+          "section-0307",
+          "section-0308",
+          "section-0309",
+          "section-0310",
+          "section-0311",
+          "section-0312",
+          "section-0313",
+          "section-0314",
+          "section-0315",
+          "section-0316",
+          "section-0317",
+          "section-0318",
+          "section-0319",
+          "section-0320",
+          "section-0321",
+          "section-0322",
+          "section-0323",
+          "section-0324",
+          "section-0325",
+          "section-0326",
+          "section-0327",
+          "section-0328",
+          "section-0329",
+          "section-0330",
+          "section-0331",
+          "section-0332",
+          "section-0333",
+          "section-0334",
+          "section-0335",
+          "section-0336",
+          "section-0337",
+          "section-0338",
+          "section-0339",
+          "section-0340",
+          "section-0341",
+          "section-0342",
+          "section-0343",
+          "section-0344",
+          "section-0345",
+          "section-0346",
+          "section-0347",
+          "section-0348",
+          "section-0349",
+          "section-0350",
+          "section-0351",
+          "section-0352",
+          "section-0353",
+          "section-0354",
+          "section-0355",
+          "section-0356",
+          "section-0357",
+          "section-0358",
+          "section-0359",
+          "section-0360",
+          "section-0361",
+          "section-0362",
+          "section-0363",
+          "section-0364",
+          "section-0365",
+          "section-0366",
+          "section-0367",
+          "section-0368",
+          "section-0369",
+          "section-0370",
+          "section-0371",
+          "section-0372",
+          "section-0373",
+          "section-0374",
+          "section-0375",
+          "section-0376",
+          "section-0377",
+          "section-0378",
+          "section-0379",
+          "section-0380",
+          "section-0381",
+          "section-0382",
+          "section-0383",
+          "section-0384",
+          "section-0385",
+          "section-0386",
+          "section-0387",
+          "section-0388",
+          "section-0389",
+          "section-0390",
+          "section-0391",
+          "section-0392",
+          "section-0393",
+          "section-0394",
+          "section-0395",
+          "section-0396",
+          "section-0397",
+          "section-0398",
+          "section-0399",
+          "section-0400",
+          "section-0401",
+          "section-0402",
+          "section-0403",
+          "section-0404",
+          "section-0405",
+          "section-0406",
+          "section-0407",
+          "section-0408",
+          "section-0409",
+          "section-0410",
+          "section-0411",
+          "section-0412",
+          "section-0413",
+          "section-0414",
+          "section-0415",
+          "section-0416",
+          "section-0417",
+          "section-0418",
+          "section-0419",
+          "section-0420",
+          "section-0421",
+          "section-0422",
+          "section-0423",
+          "section-0424",
+          "section-0425",
+          "section-0426",
+          "section-0427",
+          "section-0428",
+          "section-0429",
+          "section-0430",
+          "section-0431",
+          "section-0432",
+          "section-0433",
+          "section-0434",
+          "section-0435",
+          "section-0436",
+          "section-0437",
+          "section-0438",
+          "section-0439",
+          "section-0440",
+          "section-0441",
+          "section-0442",
+          "section-0443",
+          "section-0444",
+          "section-0445",
+          "section-0446",
+          "section-0447",
+          "section-0448",
+          "section-0449",
+          "section-0450",
+          "section-0451",
+          "section-0452",
+          "section-0453",
+          "section-0454",
+          "section-0455",
+          "section-0456",
+          "section-0457",
+          "section-0458",
+          "section-0459",
+          "section-0460",
+          "section-0461",
+          "section-0462",
+          "section-0463",
+          "section-0464",
+          "section-0465",
+          "section-0466",
+          "section-0467",
+          "section-0468",
+          "section-0469",
+          "section-0470",
+          "section-0471",
+          "section-0472",
+          "section-0473",
+          "section-0474",
+          "section-0475",
+          "section-0476",
+          "section-0477",
+          "section-0478",
+          "section-0479",
+          "section-0480",
+          "section-0481",
+          "section-0482",
+          "section-0483",
+          "section-0484",
+          "section-0485",
+          "section-0486",
+          "section-0487",
+          "section-0488",
+          "section-0489",
+          "section-0490",
+          "section-0491",
+          "section-0492",
+          "section-0493",
+          "section-0494",
+          "section-0495",
+          "section-0496",
+          "section-0497",
+          "section-0498",
+          "section-0499",
+          "section-0500",
+          "section-0501",
+          "section-0502",
+          "section-0503",
+          "section-0504",
+          "section-0505",
+          "section-0506",
+          "section-0507",
+          "section-0508",
+          "section-0509",
+          "section-0510",
+          "section-0511",
+          "section-0512",
+          "section-0513",
+          "section-0514",
+          "section-0515",
+          "section-0516",
+          "section-0517",
+          "section-0518",
+          "section-0519",
+          "section-0520",
+          "section-0521",
+          "section-0522",
+          "section-0523",
+          "section-0524",
+          "section-0525",
+          "section-0526",
+          "section-0527",
+          "section-0528",
+          "section-0529",
+          "section-0530",
+          "section-0531",
+          "section-0532",
+          "section-0533",
+          "section-0534",
+          "section-0535",
+          "section-0536",
+          "section-0537",
+          "section-0538",
+          "section-0539",
+          "section-0540",
+          "section-0541",
+          "section-0542",
+          "section-0543",
+          "section-0544",
+          "section-0545",
+          "section-0546",
+          "section-0547",
+          "section-0548",
+          "section-0549",
+          "section-0550",
+          "section-0551",
+          "section-0552",
+          "section-0553",
+          "section-0554",
+          "section-0555",
+          "section-0556",
+          "section-0557",
+          "section-0558",
+          "section-0559",
+          "section-0560",
+          "section-0561",
+          "section-0562",
+          "section-0563",
+          "section-0564",
+          "section-0565",
+          "section-0566",
+          "section-0567",
+          "section-0568",
+          "section-0569",
+          "section-0570",
+          "section-0571",
+          "section-0572",
+          "section-0573",
+          "section-0574",
+          "section-0575",
+          "section-0576",
+          "section-0577",
+          "section-0578",
+          "section-0579",
+          "section-0580",
+          "section-0581",
+          "section-0582",
+          "section-0583",
+          "section-0584",
+          "section-0585",
+          "section-0586",
+          "section-0587",
+          "section-0588",
+          "section-0589",
+          "section-0590",
+          "section-0591",
+          "section-0592",
+          "section-0593",
+          "section-0594",
+          "section-0595",
+          "section-0596",
+          "section-0597",
+          "section-0598",
+          "section-0599",
+          "section-0600",
+          "section-0601",
+          "section-0602",
+          "section-0603",
+          "section-0604",
+          "section-0605",
+          "section-0606",
+          "section-0607",
+          "section-0608",
+          "section-0609",
+          "section-0610",
+          "section-0611",
+          "section-0612",
+          "section-0613",
+          "section-0614",
+          "section-0615",
+          "section-0616",
+          "section-0617",
+          "section-0618",
+          "section-0619",
+          "section-0620",
+          "section-0621",
+          "section-0622",
+          "section-0623",
+          "section-0624",
+          "section-0625",
+          "section-0626",
+          "section-0627",
+          "section-0628",
+          "section-0629",
+          "section-0630",
+          "section-0631",
+          "section-0632",
+          "section-0633",
+          "section-0634",
+          "section-0635",
+          "section-0636",
+          "section-0637",
+          "section-0638",
+          "section-0639",
+          "section-0640",
+          "section-0641",
+          "section-0642",
+          "section-0643",
+          "section-0644",
+          "section-0645",
+          "section-0646",
+          "section-0647",
+          "section-0648",
+          "section-0649",
+          "section-0650",
+          "section-0651",
+          "section-0652",
+          "section-0653",
+          "section-0654",
+          "section-0655",
+          "section-0656",
+          "section-0657",
+          "section-0658",
+          "section-0659",
+          "section-0660",
+          "section-0661",
+          "section-0662",
+          "section-0663",
+          "section-0664",
+          "section-0665",
+          "section-0666",
+          "section-0667",
+          "section-0668",
+          "section-0669",
+          "section-0670",
+          "section-0671",
+          "section-0672",
+          "section-0673",
+          "section-0674",
+          "section-0675",
+          "section-0676",
+          "section-0677",
+          "section-0678",
+          "section-0679",
+          "section-0680",
+          "section-0681",
+          "section-0682",
+          "section-0683",
+          "section-0684",
+          "section-0685",
+          "section-0686",
+          "section-0687",
+          "section-0688",
+          "section-0689",
+          "section-0690",
+          "section-0691",
+          "section-0692",
+          "section-0693",
+          "section-0694",
+          "section-0695",
+          "section-0696",
+          "section-0697",
+          "section-0698",
+          "section-0699",
+          "section-0700",
+          "section-0701",
+          "section-0702",
+          "section-0703",
+          "section-0704",
+          "section-0705",
+          "section-0706",
+          "section-0707",
+          "section-0708",
+          "section-0709",
+          "section-0710",
+          "section-0711",
+          "section-0712",
+          "section-0713",
+          "section-0714",
+          "section-0715",
+          "section-0716",
+          "section-0717",
+          "section-0718",
+          "section-0719",
+          "section-0720",
+          "section-0721",
+          "section-0722",
+          "section-0723",
+          "section-0724",
+          "section-0725",
+          "section-0726",
+          "section-0727",
+          "section-0728",
+          "section-0729",
+          "section-0730",
+          "section-0731",
+          "section-0732",
+          "section-0733",
+          "section-0734",
+          "section-0735",
+          "section-0736",
+          "section-0737",
+          "section-0738",
+          "section-0739",
+          "section-0740",
+          "section-0741",
+          "section-0742",
+          "section-0743",
+          "section-0744",
+          "section-0745",
+          "section-0746",
+          "section-0747",
+          "section-0748",
+          "section-0749",
+          "section-0750",
+          "section-0751",
+          "section-0752",
+          "section-0753",
+          "section-0754",
+          "section-0755",
+          "section-0756",
+          "section-0757",
+          "section-0758",
+          "section-0759",
+          "section-0760",
+          "section-0761",
+          "section-0762",
+          "section-0763",
+          "section-0764",
+          "section-0765",
+          "section-0766",
+          "section-0767",
+          "section-0768",
+          "section-0769",
+          "section-0770",
+          "section-0771",
+          "section-0772",
+          "section-0773",
+          "section-0774",
+          "section-0775",
+          "section-0776",
+          "section-0777",
+          "section-0778",
+          "section-0779",
+          "section-0780",
+          "section-0781",
+          "section-0782",
+          "section-0783",
+          "section-0784",
+          "section-0785",
+          "section-0786",
+          "section-0787",
+          "section-0788",
+          "section-0789",
+          "section-0790",
+          "section-0791",
+          "section-0792",
+          "section-0793",
+          "section-0794",
+          "section-0795",
+          "section-0796",
+          "section-0797",
+          "section-0798",
+          "section-0799",
+          "section-0800",
+          "section-0801",
+          "section-0802",
+          "section-0803",
+          "section-0804",
+          "section-0805",
+          "section-0806",
+          "section-0807",
+          "section-0808",
+          "section-0809",
+          "section-0810",
+          "section-0811",
+          "section-0812",
+          "section-0813",
+          "section-0814",
+          "section-0815",
+          "section-0816",
+          "section-0817",
+          "section-0818",
+          "section-0819",
+          "section-0820",
+          "section-0821",
+          "section-0822",
+          "section-0823",
+          "section-0824",
+          "section-0825",
+          "section-0826",
+          "section-0827",
+          "section-0828",
+          "section-0829",
+          "section-0830",
+          "section-0831",
+          "section-0832",
+          "section-0833",
+          "section-0834",
+          "section-0835",
+          "section-0836",
+          "section-0837",
+          "section-0838",
+          "section-0839",
+          "section-0840",
+          "section-0841",
+          "section-0842",
+          "section-0843",
+          "section-0844",
+          "section-0845",
+          "section-0846",
+          "section-0847",
+          "section-0848",
+          "section-0849",
+          "section-0850",
+          "section-0851",
+          "section-0852",
+          "section-0853",
+          "section-0854",
+          "section-0855",
+          "section-0856",
+          "section-0857",
+          "section-0858",
+          "section-0859",
+          "section-0860",
+          "section-0861",
+          "section-0862",
+          "section-0863",
+          "section-0864",
+          "section-0865",
+          "section-0866",
+          "section-0867",
+          "section-0868",
+          "section-0869",
+          "section-0870",
+          "section-0871",
+          "section-0872",
+          "section-0873",
+          "section-0874",
+          "section-0875",
+          "section-0876",
+          "section-0877",
+          "section-0878",
+          "section-0879",
+          "section-0880",
+          "section-0881",
+          "section-0882",
+          "section-0883",
+          "section-0884",
+          "section-0885",
+          "section-0886",
+          "section-0887",
+          "section-0888",
+          "section-0889",
+          "section-0890",
+          "section-0891",
+          "section-0892",
+          "section-0893",
+          "section-0894",
+          "section-0895",
+          "section-0896",
+          "section-0897",
+          "section-0898",
+          "section-0899",
+          "section-0900",
+          "section-0901",
+          "section-0902",
+          "section-0903",
+          "section-0904",
+          "section-0905",
+          "section-0906",
+          "section-0907",
+          "section-0908",
+          "section-0909",
+          "section-0910",
+          "section-0911",
+          "section-0912",
+          "section-0913",
+          "section-0914",
+          "section-0915",
+          "section-0916",
+          "section-0917",
+          "section-0918",
+          "section-0919",
+          "section-0920",
+          "section-0921",
+          "section-0922",
+          "section-0923",
+          "section-0924",
+          "section-0925",
+          "section-0926",
+          "section-0927",
+          "section-0928",
+          "section-0929",
+          "section-0930",
+          "section-0931",
+          "section-0932",
+          "section-0933",
+          "section-0934",
+          "section-0935",
+          "section-0936",
+          "section-0937",
+          "section-0938",
+          "section-0939",
+          "section-0940",
+          "section-0941",
+          "section-0942",
+          "section-0943",
+          "section-0944",
+          "section-0945",
+          "section-0946",
+          "section-0947",
+          "section-0948",
+          "section-0949",
+          "section-0950",
+          "section-0951",
+          "section-0952",
+          "section-0953",
+          "section-0954",
+          "section-0955",
+          "section-0956",
+          "section-0957",
+          "section-0958",
+          "section-0959",
+          "section-0960",
+          "section-0961",
+          "section-0962",
+          "section-0963",
+          "section-0964",
+          "section-0965",
+          "section-0966",
+          "section-0967",
+          "section-0968",
+          "section-0969",
+          "section-0970",
+          "section-0971",
+          "section-0972",
+          "section-0973",
+          "section-0974",
+          "section-0975",
+          "section-0976",
+          "section-0977",
+          "section-0978",
+          "section-0979",
+          "section-0980",
+          "section-0981",
+          "section-0982",
+          "section-0983",
+          "section-0984",
+          "section-0985",
+          "section-0986",
+          "section-0987",
+          "section-0988",
+          "section-0989",
+          "section-0990",
+          "section-0991",
+          "section-0992",
+          "section-0993",
+          "section-0994",
+          "section-0995",
+          "section-0996",
+          "section-0997",
+          "section-0998",
+          "section-0999",
+          "section-1000",
+          "section-1001",
+          "section-1002",
+          "section-1003",
+          "section-1004",
+          "section-1005",
+          "section-1006",
+          "section-1007",
+          "section-1008",
+          "section-1009",
+          "section-1010",
+          "section-1011",
+          "section-1012",
+          "section-1013",
+          "section-1014",
+          "section-1015",
+          "section-1016",
+          "section-1017",
+          "section-1018",
+          "section-1019",
+          "section-1020",
+          "section-1021",
+          "section-1022",
+          "section-1023",
+          "section-1024",
+          "section-1025",
+          "section-1026",
+          "section-1027",
+          "section-1028",
+          "section-1029",
+          "section-1030",
+          "section-1031",
+          "section-1032",
+          "section-1033",
+          "section-1034",
+          "section-1035",
+          "section-1036",
+          "section-1037",
+          "section-1038",
+          "section-1039",
+          "section-1040",
+          "section-1041",
+          "section-1042",
+          "section-1043",
+          "section-1044",
+          "section-1045",
+          "section-1046",
+          "section-1047",
+          "section-1048",
+          "section-1049",
+          "section-1050",
+          "section-1051",
+          "section-1052",
+          "section-1053",
+          "section-1054",
+          "section-1055",
+          "section-1056",
+          "section-1057",
+          "section-1058",
+          "section-1059",
+          "section-1060",
+          "section-1061",
+          "section-1062",
+          "section-1063",
+          "section-1064",
+          "section-1065",
+          "section-1066",
+          "section-1067",
+          "section-1068",
+          "section-1069",
+          "section-1070",
+          "section-1071",
+          "section-1072",
+          "section-1073",
+          "section-1074",
+          "section-1075",
+          "section-1076",
+          "section-1077",
+          "section-1078",
+          "section-1079",
+          "section-1080",
+          "section-1081",
+          "section-1082",
+          "section-1083",
+          "section-1084",
+          "section-1085",
+          "section-1086",
+          "section-1087",
+          "section-1088",
+          "section-1089",
+          "section-1090",
+          "section-1091",
+          "section-1092",
+          "section-1093",
+          "section-1094",
+          "section-1095",
+          "section-1096",
+          "section-1097",
+          "section-1098",
+          "section-1099",
+          "section-1100",
+          "section-1101",
+          "section-1102",
+          "section-1103",
+          "section-1104",
+          "section-1105",
+          "section-1106",
+          "section-1107",
+          "section-1108",
+          "section-1109",
+          "section-1110",
+          "section-1111",
+          "section-1112",
+          "section-1113",
+          "section-1114",
+          "section-1115",
+          "section-1116",
+          "section-1117",
+          "section-1118",
+          "section-1119",
+          "section-1120",
+          "section-1121",
+          "section-1122",
+          "section-1123",
+          "section-1124",
+          "section-1125",
+          "section-1126",
+          "section-1127",
+          "section-1128",
+          "section-1129",
+          "section-1130",
+          "section-1131",
+          "section-1132",
+          "section-1133",
+          "section-1134",
+          "section-1135",
+          "section-1136",
+          "section-1137",
+          "section-1138",
+          "section-1139",
+          "section-1140",
+          "section-1141",
+          "section-1142",
+          "section-1143",
+          "section-1144",
+          "section-1145",
+          "section-1146",
+          "section-1147",
+          "section-1148",
+          "section-1149",
+          "section-1150",
+          "section-1151",
+          "section-1152",
+          "section-1153",
+          "section-1154",
+          "section-1155",
+          "section-1156",
+          "section-1157",
+          "section-1158",
+          "section-1159",
+          "section-1160",
+          "section-1161",
+          "section-1162",
+          "section-1163",
+          "section-1164",
+          "section-1165",
+          "section-1166",
+          "section-1167",
+          "section-1168",
+          "section-1169",
+          "section-1170",
+          "section-1171",
+          "section-1172",
+          "section-1173",
+          "section-1174",
+          "section-1175",
+          "section-1176",
+          "section-1177",
+          "section-1178",
+          "section-1179",
+          "section-1180",
+          "section-1181",
+          "section-1182",
+          "section-1183",
+          "section-1184",
+          "section-1185",
+          "section-1186",
+          "section-1187",
+          "section-1188",
+          "section-1189",
+          "section-1190",
+          "section-1191",
+          "section-1192",
+          "section-1193",
+          "section-1194",
+          "section-1195",
+          "section-1196",
+          "section-1197",
+          "section-1198",
+          "section-1199",
+          "section-1200",
+          "section-1201",
+          "section-1202",
+          "section-1203",
+          "section-1204",
+          "section-1205",
+          "section-1206",
+          "section-1207",
+          "section-1208",
+          "section-1209",
+          "section-1210",
+          "section-1211",
+          "section-1212",
+          "section-1213",
+          "section-1214",
+          "section-1215",
+          "section-1216",
+          "section-1217",
+          "section-1218",
+          "section-1219",
+          "section-1220",
+          "section-1221",
+          "section-1222",
+          "section-1223",
+          "section-1224",
+          "section-1225",
+          "section-1226",
+          "section-1227",
+          "section-1228",
+          "section-1229",
+          "section-1230",
+          "section-1231",
+          "section-1232",
+          "section-1233",
+          "section-1234",
+          "section-1235",
+          "section-1236",
+          "section-1237",
+          "section-1238",
+          "section-1239",
+          "section-1240",
+          "section-1241",
+          "section-1242",
+          "section-1243",
+          "section-1244",
+          "section-1245",
+          "section-1246",
+          "section-1247",
+          "section-1248",
+          "section-1249",
+          "section-1250",
+          "section-1251",
+          "section-1252",
+          "section-1253",
+          "section-1254",
+          "section-1255",
+          "section-1256",
+          "section-1257",
+          "section-1258",
+          "section-1259",
+          "section-1260",
+          "section-1261",
+          "section-1262",
+          "section-1263",
+          "section-1264",
+          "section-1265",
+          "section-1266",
+          "section-1267",
+          "section-1268",
+          "section-1269",
+          "section-1270",
+          "section-1271",
+          "section-1272",
+          "section-1273",
+          "section-1274",
+          "section-1275",
+          "section-1276",
+          "section-1277",
+          "section-1278",
+          "section-1279",
+          "section-1280",
+          "section-1281",
+          "section-1282",
+          "section-1283"
+        ],
+        "physical_pages": []
+      },
+      "extraction": {
+        "purpose": "extract_profile_workpaper",
+        "request_id": "bp-work-cd554105366cb69a041d3aa4:workpaper:extract",
+        "request_hash": "610d335914db63fa51306e9f5ec8af1fd8e5385574e0c9017e5a47088adcdf94",
+        "response_hash": "730b38689de482b8d8ae23c971a20f0a60fc4d4459151aa9f3c3b30919b21ecc",
+        "source_label": "scorpio:deepseek-flash",
+        "model": "deepseek-v4-flash",
+        "selected_profile": "semantic_extraction__scorpio_deepseek",
+        "logical_profile": "semantic_extraction",
+        "route_fingerprint": "071b70ff9d66daad2bc596512eb5cc12d4903d6b1880540d9533a743652f71d9",
+        "finish_reason": "stop",
+        "reasoning_effort": "high",
+        "contract_status": "accepted",
+        "usage": {
+          "input_tokens": 14942,
+          "output_tokens": 9817,
+          "total_tokens": 24759
+        },
+        "scope_kind": "selected_source_sections",
+        "heading_count": null,
+        "section_ids": [
+          "section-0013",
+          "section-0063",
+          "section-0107",
+          "section-0569",
+          "section-0645",
+          "section-0767",
+          "section-1004",
+          "section-1016",
+          "section-1096",
+          "section-1232",
+          "section-1233",
+          "section-1234"
+        ],
+        "physical_pages": [
+          6,
+          7,
+          24,
+          25,
+          32,
+          33,
+          118,
+          136,
+          137,
+          162,
+          163,
+          164,
+          188,
+          189,
+          191,
+          207,
+          208,
+          209,
+          231,
+          232,
+          233
+        ]
+      },
+      "local_metric_format_policy": "source_metric_unparsed_value_null.v4.local-preservation"
+    },
+    "quality_review": {
+      "status": "completed_with_open_findings",
+      "policy_version": "company_profile_workpaper_review.v18.stage-bound",
+      "original_draft_hash": "891361c8adb1a2f02cea2e67657407455af2c47895bae4dea14d9cb61d929bcf",
+      "findings": [
+        {
+          "finding_id": "R-001",
+          "element": "revenue_model",
+          "severity": "material",
+          "issue_type": "other",
+          "affected_fact_id": "F-REV-001",
+          "related_fact_id": null,
+          "evidence_ids": [
+            "source-0005",
+            "source-0006"
+          ],
+          "explanation": "原绑定的source-0006为续表，可核对金川杨家湾水电力有限公司的子公司身份、主要业务原文“电力开发生产”及该行数值，但营业收入、营业利润、净利润的列名与人民币元单位在source-0005。须共同引用表头与续表。三项数值均为该子公司口径，营业收入不能进一步定性为售电结算收入。",
+          "resolution": "corrected_pending_trust",
+          "original_fact": {
+            "fact_id": "F-REV-001",
+            "text": "金川杨家湾水电力有限公司在主要控股参股公司表中列示为子公司，主要业务为电力开发生产；2025年度营业收入17,762,485.31元、营业利润525,552.00元、净利润525,552.00元。",
+            "subject_scope": "named_subsidiary",
+            "period": "2025年度",
+            "evidence_ids": [
+              "source-0006"
+            ],
+            "metrics": [
+              {
+                "name": "营业收入",
+                "raw_value": "17,762,485.31",
+                "value": "17762485.31",
+                "unit": "元",
+                "source_unit": null,
+                "currency": "CNY",
+                "subject_scope": "named_subsidiary",
+                "period": "2025年度",
+                "comparison_basis": null,
+                "qualifier": "exact",
+                "uncertainty_reason": null
+              },
+              {
+                "name": "营业利润",
+                "raw_value": "525,552.00",
+                "value": "525552.00",
+                "unit": "元",
+                "source_unit": null,
+                "currency": "CNY",
+                "subject_scope": "named_subsidiary",
+                "period": "2025年度",
+                "comparison_basis": null,
+                "qualifier": "exact",
+                "uncertainty_reason": null
+              },
+              {
+                "name": "净利润",
+                "raw_value": "525,552.00",
+                "value": "525552.00",
+                "unit": "元",
+                "source_unit": null,
+                "currency": "CNY",
+                "subject_scope": "named_subsidiary",
+                "period": "2025年度",
+                "comparison_basis": null,
+                "qualifier": "exact",
+                "uncertainty_reason": null
+              }
+            ],
+            "uncertainty_reason": null
+          },
+          "revised_fact": {
+            "fact_id": "F-REV-001",
+            "text": "金川杨家湾水电力有限公司在主要控股参股公司表中列示为子公司，主要业务为电力开发生产；2025年度营业收入17,762,485.31元、营业利润525,552.00元、净利润525,552.00元。",
+            "subject_scope": "named_subsidiary",
+            "period": "2025年度",
+            "evidence_ids": [
+              "source-0005",
+              "source-0006"
+            ],
+            "metrics": [
+              {
+                "name": "营业收入",
+                "raw_value": "17,762,485.31",
+                "value": "17762485.31",
+                "unit": "元",
+                "source_unit": null,
+                "currency": "CNY",
+                "subject_scope": "named_subsidiary",
+                "period": "2025年度",
+                "comparison_basis": null,
+                "qualifier": "exact",
+                "uncertainty_reason": null
+              },
+              {
+                "name": "营业利润",
+                "raw_value": "525,552.00",
+                "value": "525552.00",
+                "unit": "元",
+                "source_unit": null,
+                "currency": "CNY",
+                "subject_scope": "named_subsidiary",
+                "period": "2025年度",
+                "comparison_basis": null,
+                "qualifier": "exact",
+                "uncertainty_reason": null
+              },
+              {
+                "name": "净利润",
+                "raw_value": "525,552.00",
+                "value": "525552.00",
+                "unit": "元",
+                "source_unit": null,
+                "currency": "CNY",
+                "subject_scope": "named_subsidiary",
+                "period": "2025年度",
+                "comparison_basis": null,
+                "qualifier": "exact",
+                "uncertainty_reason": null
+              }
+            ],
+            "uncertainty_reason": null
+          }
+        },
+        {
+          "finding_id": "R-002",
+          "element": "revenue_model",
+          "severity": "material",
+          "issue_type": "wrong_column",
+          "affected_fact_id": "F-REV-002",
+          "related_fact_id": null,
+          "evidence_ids": [
+            "source-0010",
+            "source-0015",
+            "source-0016",
+            "source-0017"
+          ],
+          "explanation": "source-0016的40列在持股比例的“间接”栏，而非“直接”栏；该表支持重要联营企业身份和权益法核算。source-0016的表头、单位与source-0017的续表共同支持四川福堂自身的本期净利润、上市公司集团按持股比例计算的期末净资产份额和权益投资账面价值，以及本年度收到的股利。source-0010虽在四川福堂行列示141,857,302.52，但所给片段缺少该续表的列名、期间和单位，尚不能把该值核定为四川福堂本期权益法确认的投资损益；source-0015的权益法收益合计也不能代替单项列证。须纠正持股关系，并在取得对应表头前去掉未核定的损益断言及其指标。",
+          "resolution": "corrected_pending_trust",
+          "original_fact": {
+            "fact_id": "F-REV-002",
+            "text": "四川福堂水电有限公司为重要联营企业，公司直接持股40%，采用权益法核算；2025年度四川福堂净利润354,643,256.30元，公司按持股比例计算的净资产份额及联营企业权益投资账面价值均为303,158,969.16元，本年度收到来自联营企业股利132,000,000.00元，联营企业投资表列示本期权益法确认投资损益141,857,302.52元。",
+            "subject_scope": "unclear",
+            "period": "2025年度及2025年末",
+            "evidence_ids": [
+              "source-0010",
+              "source-0016",
+              "source-0017"
+            ],
+            "metrics": [
+              {
+                "name": "四川福堂净利润",
+                "raw_value": "354,643,256.30",
+                "value": "354643256.30",
+                "unit": "元",
+                "source_unit": null,
+                "currency": "CNY",
+                "subject_scope": "unclear",
+                "period": "2025年度",
+                "comparison_basis": null,
+                "qualifier": "exact",
+                "uncertainty_reason": "四川福堂为联营企业，subject_scope枚举无联营企业专用项。"
+              },
+              {
+                "name": "按持股比例计算的净资产份额",
+                "raw_value": "303,158,969.16",
+                "value": "303158969.16",
+                "unit": "元",
+                "source_unit": null,
+                "currency": "CNY",
+                "subject_scope": "unclear",
+                "period": "2025年末",
+                "comparison_basis": null,
+                "qualifier": "exact",
+                "uncertainty_reason": "四川福堂为联营企业，subject_scope枚举无联营企业专用项。"
+              },
+              {
+                "name": "联营企业权益投资账面价值",
+                "raw_value": "303,158,969.16",
+                "value": "303158969.16",
+                "unit": "元",
+                "source_unit": null,
+                "currency": "CNY",
+                "subject_scope": "unclear",
+                "period": "2025年末",
+                "comparison_basis": null,
+                "qualifier": "exact",
+                "uncertainty_reason": "四川福堂为联营企业，subject_scope枚举无联营企业专用项。"
+              },
+              {
+                "name": "本年度收到的来自联营企业的股利",
+                "raw_value": "132,000,000.00",
+                "value": "132000000.00",
+                "unit": "元",
+                "source_unit": null,
+                "currency": "CNY",
+                "subject_scope": "unclear",
+                "period": "2025年度",
+                "comparison_basis": null,
+                "qualifier": "exact",
+                "uncertainty_reason": "四川福堂为联营企业，subject_scope枚举无联营企业专用项。"
+              },
+              {
+                "name": "权益法下确认的投资损益（四川福堂）",
+                "raw_value": "141,857,302.52",
+                "value": "141857302.52",
+                "unit": "元",
+                "source_unit": null,
+                "currency": "CNY",
+                "subject_scope": "unclear",
+                "period": "2025年度",
+                "comparison_basis": null,
+                "qualifier": "exact",
+                "uncertainty_reason": "四川福堂为联营企业，subject_scope枚举无联营企业专用项。"
+              }
+            ],
+            "uncertainty_reason": "四川福堂为联营企业，subject_scope枚举无联营企业专用项。"
+          },
+          "revised_fact": {
+            "fact_id": "F-REV-002",
+            "text": "四川福堂水电有限公司为重要联营企业，公司间接持股40%，采用权益法核算；2025年度四川福堂净利润354,643,256.30元，公司按持股比例计算的净资产份额及联营企业权益投资账面价值均为303,158,969.16元，本年度收到来自联营企业股利132,000,000.00元。",
+            "subject_scope": "unclear",
+            "period": "2025年度及2025年末",
+            "evidence_ids": [
+              "source-0016",
+              "source-0017"
+            ],
+            "metrics": [
+              {
+                "name": "四川福堂净利润",
+                "raw_value": "354,643,256.30",
+                "value": "354643256.30",
+                "unit": "元",
+                "source_unit": null,
+                "currency": "CNY",
+                "subject_scope": "unclear",
+                "period": "2025年度",
+                "comparison_basis": null,
+                "qualifier": "exact",
+                "uncertainty_reason": "四川福堂为联营企业，subject_scope枚举无联营企业专用项。"
+              },
+              {
+                "name": "按持股比例计算的净资产份额",
+                "raw_value": "303,158,969.16",
+                "value": "303158969.16",
+                "unit": "元",
+                "source_unit": null,
+                "currency": "CNY",
+                "subject_scope": "unclear",
+                "period": "2025年末",
+                "comparison_basis": null,
+                "qualifier": "exact",
+                "uncertainty_reason": "四川福堂为联营企业，subject_scope枚举无联营企业专用项。"
+              },
+              {
+                "name": "联营企业权益投资账面价值",
+                "raw_value": "303,158,969.16",
+                "value": "303158969.16",
+                "unit": "元",
+                "source_unit": null,
+                "currency": "CNY",
+                "subject_scope": "unclear",
+                "period": "2025年末",
+                "comparison_basis": null,
+                "qualifier": "exact",
+                "uncertainty_reason": "四川福堂为联营企业，subject_scope枚举无联营企业专用项。"
+              },
+              {
+                "name": "本年度收到的来自联营企业的股利",
+                "raw_value": "132,000,000.00",
+                "value": "132000000.00",
+                "unit": "元",
+                "source_unit": null,
+                "currency": "CNY",
+                "subject_scope": "unclear",
+                "period": "2025年度",
+                "comparison_basis": null,
+                "qualifier": "exact",
+                "uncertainty_reason": "四川福堂为联营企业，subject_scope枚举无联营企业专用项。"
+              }
+            ],
+            "uncertainty_reason": "四川福堂为联营企业，subject_scope枚举无联营企业专用项。"
+          }
+        },
+        {
+          "finding_id": "R-003",
+          "element": "limitations",
+          "severity": "minor",
+          "issue_type": "contradicts_source",
+          "affected_fact_id": null,
+          "related_fact_id": null,
+          "evidence_ids": [
+            "source-0005",
+            "source-0006",
+            "source-0016"
+          ],
+          "explanation": "business_structure中的原限制为“本次补充定向阅读未读取该要素（非报告未披露）。” 已取得主要子公司和参股公司的关系及业务分工信息，包括杨家湾的子公司身份和四川福堂的重要联营企业身份。完整组织架构和各业务在集团内的分工仍未系统读取。",
+          "resolution": "unresolved",
+          "original_fact": null,
+          "revised_fact": null
+        },
+        {
+          "finding_id": "R-004",
+          "element": "limitations",
+          "severity": "minor",
+          "issue_type": "contradicts_source",
+          "affected_fact_id": null,
+          "related_fact_id": null,
+          "evidence_ids": [
+            "source-0005",
+            "source-0006",
+            "source-0013"
+          ],
+          "explanation": "products_services中的原限制为“本次补充定向阅读未读取该要素（非报告未披露）。” 已取得按商品类型划分的收入类别及主要子公司的具体业务描述，如软件开发与销售、信息系统集成和运行维护服务。各主要业务的典型交付物、项目责任和交付边界仍未系统读取。",
+          "resolution": "unresolved",
+          "original_fact": null,
+          "revised_fact": null
+        },
+        {
+          "finding_id": "R-005",
+          "element": "limitations",
+          "severity": "minor",
+          "issue_type": "contradicts_source",
+          "affected_fact_id": null,
+          "related_fact_id": null,
+          "evidence_ids": [
+            "source-0013"
+          ],
+          "explanation": "scale_and_mix中的原限制为“本次补充定向阅读未读取该要素（非报告未披露）。” 已取得集团营业收入和成本总额、主营业务小计，以及分商品类型、经营地区和行业的金额。未选章节中的其他规模和结构指标仍未读取。",
+          "resolution": "unresolved",
+          "original_fact": null,
+          "revised_fact": null
+        },
+        {
+          "finding_id": "R-006",
+          "element": "limitations",
+          "severity": "minor",
+          "issue_type": "contradicts_source",
+          "affected_fact_id": null,
+          "related_fact_id": null,
+          "evidence_ids": [
+            "source-0021"
+          ],
+          "explanation": "operations_and_inputs中的原限制为“本次补充定向阅读未读取该要素（非报告未披露）。” 杨家湾水电站历史上的受托工程建设管理、整改后正式投运和设备受损后暂停运行已有原文。这些是已取得的运营背景，不是2025年度的运行状态；本期生产安排、投入和运行数据仍未核实。",
+          "resolution": "unresolved",
+          "original_fact": null,
+          "revised_fact": null
+        },
+        {
+          "finding_id": "R-007",
+          "element": "limitations",
+          "severity": "minor",
+          "issue_type": "contradicts_source",
+          "affected_fact_id": null,
+          "related_fact_id": null,
+          "evidence_ids": [
+            "source-0013"
+          ],
+          "explanation": "customers_channels_markets中的原限制为“本次补充定向阅读未读取该要素（非报告未披露）。” 已取得营业收入和成本按经营地区的分布。该表说明经营地域口径，不能据此确定客户所在地、具体购买方或销售渠道；这些细节仍未取得。",
+          "resolution": "unresolved",
+          "original_fact": null,
+          "revised_fact": null
+        },
+        {
+          "finding_id": "R-008",
+          "element": "limitations",
+          "severity": "minor",
+          "issue_type": "contradicts_source",
+          "affected_fact_id": null,
+          "related_fact_id": null,
+          "evidence_ids": [
+            "source-0003",
+            "source-0004",
+            "source-0010"
+          ],
+          "explanation": "material_changes中的原限制为“本次补充定向阅读未读取该要素（非报告未披露）。” 已取得主营业务分产品的同比变动，以及思极星能科技（四川）有限公司本期申请破产清算、期后获法院受理的事项。尚未系统读取集团其他重大经营变化、变动原因及所列事项对主营业务的影响。",
+          "resolution": "unresolved",
+          "original_fact": null,
+          "revised_fact": null
+        }
+      ],
+      "checked_fact_ids": [
+        "F-REV-001",
+        "F-REV-002",
+        "F-REV-003",
+        "N-REV-001"
+      ],
+      "calls": [
+        {
+          "purpose": "review_profile_workpaper",
+          "request_id": "bp-work-cd554105366cb69a041d3aa4:workpaper:review",
+          "request_hash": "33864267ab0766955d5fa015ac52713389fe0fed33e6c8f05d48bb2a73519ff3",
+          "response_hash": "1bbda5586df3d937d0468131d9754c0827021b2f6f9e65dd6a9d9d0e34b17fe3",
+          "source_label": "scorpio:chatgpt-sol",
+          "model": "gpt-6.2-sol",
+          "selected_profile": "workpaper_review__scorpio_chatgpt_sol",
+          "logical_profile": "workpaper_review",
+          "route_fingerprint": "be576e9c85a9e5451cd787ce53d2961c01db33ba928e815b87b35390e6b4a69f",
+          "finish_reason": "stop",
+          "reasoning_effort": "xhigh",
+          "contract_status": "accepted",
+          "usage": {
+            "input_tokens": 19541,
+            "output_tokens": 8453,
+            "total_tokens": 27994
+          },
+          "scope_kind": "selected_source_sections",
+          "heading_count": null,
+          "section_ids": [
+            "section-0013",
+            "section-0063",
+            "section-0107",
+            "section-0569",
+            "section-0645",
+            "section-0767",
+            "section-1004",
+            "section-1016",
+            "section-1096",
+            "section-1232",
+            "section-1233",
+            "section-1234"
+          ],
+          "physical_pages": [
+            6,
+            7,
+            24,
+            25,
+            32,
+            33,
+            118,
+            136,
+            137,
+            162,
+            163,
+            164,
+            188,
+            189,
+            191,
+            207,
+            208,
+            209,
+            231,
+            232,
+            233
+          ]
+        },
+        {
+          "purpose": "repair_profile_workpaper",
+          "request_id": "bp-work-cd554105366cb69a041d3aa4:workpaper:repair",
+          "request_hash": "e4d7406b6b9d4fde8bcac48238df4f18c42a8603cb485d05b73f787a14416447",
+          "response_hash": "651c90ad43a08707437fad0be97bc474756a0ff23d70ad9526ea476fae9c9841",
+          "source_label": "scorpio:deepseek-flash",
+          "model": "deepseek-v4-flash",
+          "selected_profile": "semantic_extraction__scorpio_deepseek",
+          "logical_profile": "semantic_extraction",
+          "route_fingerprint": "071b70ff9d66daad2bc596512eb5cc12d4903d6b1880540d9533a743652f71d9",
+          "finish_reason": "stop",
+          "reasoning_effort": "high",
+          "contract_status": "accepted",
+          "usage": {
+            "input_tokens": 12829,
+            "output_tokens": 11857,
+            "total_tokens": 24686
+          },
+          "scope_kind": "selected_source_sections",
+          "heading_count": null,
+          "section_ids": [
+            "section-0013",
+            "section-0063",
+            "section-0107",
+            "section-0569",
+            "section-0645",
+            "section-0767",
+            "section-1004",
+            "section-1016",
+            "section-1096",
+            "section-1232",
+            "section-1233",
+            "section-1234"
+          ],
+          "physical_pages": [
+            6,
+            7,
+            24,
+            25,
+            32,
+            33,
+            118,
+            136,
+            137,
+            162,
+            163,
+            164,
+            188,
+            189,
+            191,
+            207,
+            208,
+            209,
+            231,
+            232,
+            233
+          ]
+        },
+        {
+          "purpose": "verify_profile_workpaper_repair",
+          "request_id": "bp-work-cd554105366cb69a041d3aa4:workpaper:repair-verify",
+          "request_hash": "d7300abb55cfb4da02598394f041491f2419d7e867e59e080e5df29624bf42bb",
+          "response_hash": "09bc44bb539d472d0db31e187e25a5654ee08b432bb19494f6d5ec111b9227e8",
+          "source_label": "scorpio:grok-4.7",
+          "model": "grok-4.7",
+          "selected_profile": "workpaper_review__scorpio_grok",
+          "logical_profile": "workpaper_review",
+          "route_fingerprint": "be576e9c85a9e5451cd787ce53d2961c01db33ba928e815b87b35390e6b4a69f",
+          "finish_reason": "stop",
+          "reasoning_effort": "high",
+          "contract_status": "accepted",
+          "usage": {
+            "input_tokens": 16911,
+            "output_tokens": 703,
+            "total_tokens": 32696
+          },
+          "scope_kind": "selected_source_sections",
+          "heading_count": null,
+          "section_ids": [
+            "section-0013",
+            "section-0063",
+            "section-0107",
+            "section-0569",
+            "section-0645",
+            "section-0767",
+            "section-1004",
+            "section-1016",
+            "section-1096",
+            "section-1232",
+            "section-1233",
+            "section-1234"
+          ],
+          "physical_pages": [
+            6,
+            7,
+            24,
+            25,
+            32,
+            33,
+            118,
+            136,
+            137,
+            162,
+            163,
+            164,
+            188,
+            189,
+            191,
+            207,
+            208,
+            209,
+            231,
+            232,
+            233
+          ]
+        }
+      ],
+      "retained_request_ids": [],
+      "locally_revalidated_request_ids": [],
+      "error": null,
+      "checked_fact_hashes": {
+        "F-REV-001": "b2a83676aa11fdf70f825eece8b35c3fbcbad1cc8e63bd7675fc58a9ead70c82",
+        "F-REV-002": "d968c937623e9b1237658a8ef114ac1c6eabf6cc1cdd48dee2ad6b2d2c4ebd1b",
+        "F-REV-003": "922daf5d991e7dd6f0aafc25c26b09ca63d057f8af955fee66dc7218141714e1",
+        "N-REV-001": "2ba9ab0dc3c516314b19bc1ffa9032091ae71c10ef4e2fa1754e51223c6fe133"
+      },
+      "metric_limit_policy": "source_review_exact_metric_limits.v1",
+      "subject_scope_limit_policy": "source_review_exact_subject_limits.v1",
+      "local_metric_format_policy": "source_metric_unparsed_value_null.v4.local-preservation",
+      "source_acquisition_policy": "source_acquisition.v1",
+      "source_requests": [
+        {
+          "request_id": "source-request-ba19c7e42de8824598ac6ec4",
+          "element": "revenue_model",
+          "question": "2025年度数字化基础设施业务的典型项目中，公司实际向客户交付什么、承担哪些实施或后续服务责任，客户就哪些交付或服务支付对价，合同如何约定计价或结算？",
+          "reason": "已取得该业务的收入类别和金额，也读到集团通用收入确认政策，但尚不能把这一主要业务的实际交付、责任和收费方式对应起来。",
+          "priority": "core"
+        }
+      ],
+      "source_request_outcomes": [
+        {
+          "request_id": "source-request-6716c10a7f3fa7f878a05413",
+          "status": "unresolved",
+          "supporting_fact_ids": [],
+          "supporting_fact_hashes": {},
+          "judgment_request_id": "bp-work-cd554105366cb69a041d3aa4:workpaper:repair-verify",
+          "reason": "已核内容只确认杨家湾公司的子公司身份、电力开发生产业务原文及当期收入利润金额，未说明本期生产、销售或结算安排、购电方、电量、电价或其他收入决定条款。未读内容不能当作未披露。",
+          "remaining_question": null
+        },
+        {
+          "request_id": "source-request-446a665a369c3686f5fd67af",
+          "status": "partial",
+          "supporting_fact_ids": [
+            "F-REV-002"
+          ],
+          "supporting_fact_hashes": {
+            "F-REV-002": "36a2eb9d57a82c58d229625541013507556f1952fcf85c1b962d2fd6012cc6b2"
+          },
+          "judgment_request_id": "bp-work-cd554105366cb69a041d3aa4:workpaper:repair-verify",
+          "reason": "重要联营企业附注已说明间接持股40%并以权益法核算，且确认期末权益账面价值及本年度收到股利132,000,000.00元。四川福堂本期单项权益法投资收益仍缺少带列名、期间和单位的附注，权益法收益合计不能归属于该公司。",
+          "remaining_question": "长期股权投资变动表或投资收益附注中，四川福堂水电有限公司本期权益法确认的投资收益对应哪一列、哪个期间，金额和单位是什么？"
+        },
+        {
+          "request_id": "source-request-f3414fba70731bb1d1f13a4e",
+          "status": "unresolved",
+          "supporting_fact_ids": [],
+          "supporting_fact_hashes": {},
+          "judgment_request_id": "bp-work-cd554105366cb69a041d3aa4:workpaper:repair-verify",
+          "reason": "当前材料没有说明贸易业务实际交付的商品或服务、公司在交易中的责任和对价取得方式，也没有可核对贸易业务收入表金额口径及单位的附注；一般收入确认政策和分产品收入不能代替该问题。",
+          "remaining_question": null
+        }
+      ],
+      "source_request_notes": [
+        "source_request_outcomes[1]隔离：supporting fact is absent, withheld, stale or lacks its own source check/final"
+      ]
+    },
+    "standardization_notes": [],
+    "use_review": {
+      "report": {
+        "instrument_id": "600131.SH",
+        "report_id": "asset_9236476c46e9c2e0c0984d2f070ca610",
+        "document_version": "9a137ab5089b9f936451c96cc81d12b1f266030f969aadc5b1e2046a32bd4091",
+        "report_period": "2025-12-31",
+        "published_at": "2026-04-24T16:00:00+00:00",
+        "document_type": "annual_report"
+      },
+      "reviewer": "A independent original-PDF review",
+      "reference": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-high-output-fixed20-20261205/execution/audits/600131.SH.json",
+      "reference_sha256": "0dcaec9cf615415195d4dde3faefc94092af01b9f5649a5bbad4b3709f21d665",
+      "decisions": [
+        {
+          "fact_id": "F-REV-002",
+          "fact_sha256": "36a2eb9d57a82c58d229625541013507556f1952fcf85c1b962d2fd6012cc6b2",
+          "disposition": "source_only",
+          "evidence_ids": [
+            "source-0016",
+            "source-0017"
+          ],
+          "reason": "原PDF物理207页40位于直接持股栏，间接栏为空；当前断言把持股路径写反，整条仅供源参考，不作为已核结论采用。",
+          "limitation": "联营权益持股路径及该对象数据待进一步核实；原自动稿、原响应和首次分数保留。"
+        }
+      ]
+    }
+  },
+  "workpaper_receipts": [
+    {
+      "request_id": "bp-work-cd554105366cb69a041d3aa4:workpaper:sections",
+      "purpose": "select_profile_sections",
+      "request_hash": "e917a0846f1a6f1c57d472c17664653c62e2237c149142caf86ccb4652893b58",
+      "response_hash": "0850edca82c1581c46ce300e86fb13fe69aac9fb051b42b5aeae557c4d59026f",
+      "finish_reason": "stop",
+      "source_label": "scorpio:deepseek-flash",
+      "model": "deepseek-v4-flash",
+      "selected_profile": "semantic_extraction__scorpio_deepseek",
+      "logical_profile": "semantic_extraction",
+      "reasoning_effort": "high",
+      "route_fingerprint": "071b70ff9d66daad2bc596512eb5cc12d4903d6b1880540d9533a743652f71d9",
+      "contract_status": "accepted",
+      "raw_content": "{\"selected_section_ids\":[\"section-0013\",\"section-0063\",\"section-0107\",\"section-0569\",\"section-0645\",\"section-0767\",\"section-1004\",\"section-1016\",\"section-1096\",\"section-1232\",\"section-1233\",\"section-1234\"],\"rationale\":\"本次为补充定向阅读，只选取与金川杨家湾水电经营/纠纷、四川福堂参股核算与投资收益、贸易业务收入口径直接相关的子节。0013提供报告内主体简称；0569说明公司实际经营活动；0063、1004、0645提供产品收入构成、营业收入成本附注及收入确认/责任口径；0107、0767、1016、1096覆盖主要控股参股公司、联营企业核算、重要联营企业信息和投资收益；1232至1234提供金川杨家湾水电力有限公司合同纠纷及电站相关事实。未选全文、行业背景、治理、其他关联方和大部分财务附注。\",\"deferred\":[\"section-0051至section-0056行业情况、经营讨论与核心竞争力未选，因非本次定向问题所需\",\"section-0065地区收入及section-0070等分产品成本明细未选，避免与0063产品收入表重复\",\"section-1088、1089子公司清单未选，参股角色改由0107、1096覆盖\",\"section-1162关联方交易、section-1194或有事项未选，与三个定向问题的直接性较弱\",\"section-0646收入确认子类未单列，已由0645收入政策父节覆盖\"],\"stop_reason\":\"已选择能覆盖三个定向问题所需的业务/收入政策、参股核算、金川杨家湾纠纷事实的紧凑子节；未读全文及未选行业背景、治理和多数附注，不影响本次定向阅读。\"}",
+      "response_payload": {
+        "selected_section_ids": [
+          "section-0013",
+          "section-0063",
+          "section-0107",
+          "section-0569",
+          "section-0645",
+          "section-0767",
+          "section-1004",
+          "section-1016",
+          "section-1096",
+          "section-1232",
+          "section-1233",
+          "section-1234"
+        ],
+        "rationale": "本次为补充定向阅读，只选取与金川杨家湾水电经营/纠纷、四川福堂参股核算与投资收益、贸易业务收入口径直接相关的子节。0013提供报告内主体简称；0569说明公司实际经营活动；0063、1004、0645提供产品收入构成、营业收入成本附注及收入确认/责任口径；0107、0767、1016、1096覆盖主要控股参股公司、联营企业核算、重要联营企业信息和投资收益；1232至1234提供金川杨家湾水电力有限公司合同纠纷及电站相关事实。未选全文、行业背景、治理、其他关联方和大部分财务附注。",
+        "deferred": [
+          "section-0051至section-0056行业情况、经营讨论与核心竞争力未选，因非本次定向问题所需",
+          "section-0065地区收入及section-0070等分产品成本明细未选，避免与0063产品收入表重复",
+          "section-1088、1089子公司清单未选，参股角色改由0107、1096覆盖",
+          "section-1162关联方交易、section-1194或有事项未选，与三个定向问题的直接性较弱",
+          "section-0646收入确认子类未单列，已由0645收入政策父节覆盖"
+        ],
+        "stop_reason": "已选择能覆盖三个定向问题所需的业务/收入政策、参股核算、金川杨家湾纠纷事实的紧凑子节；未读全文及未选行业背景、治理和多数附注，不影响本次定向阅读。"
+      },
+      "usage": {
+        "input_tokens": 32624,
+        "output_tokens": 10333,
+        "total_tokens": 42957
+      }
+    },
+    {
+      "request_id": "bp-work-cd554105366cb69a041d3aa4:workpaper:extract",
+      "purpose": "extract_profile_workpaper",
+      "request_hash": "610d335914db63fa51306e9f5ec8af1fd8e5385574e0c9017e5a47088adcdf94",
+      "response_hash": "730b38689de482b8d8ae23c971a20f0a60fc4d4459151aa9f3c3b30919b21ecc",
+      "finish_reason": "stop",
+      "source_label": "scorpio:deepseek-flash",
+      "model": "deepseek-v4-flash",
+      "selected_profile": "semantic_extraction__scorpio_deepseek",
+      "logical_profile": "semantic_extraction",
+      "reasoning_effort": "high",
+      "route_fingerprint": "071b70ff9d66daad2bc596512eb5cc12d4903d6b1880540d9533a743652f71d9",
+      "contract_status": "accepted",
+      "raw_content": "{\"limitations\":[\"本次为补充定向阅读，仅回答targeted_reading问题；未选章节未读取，不构成对未披露事项的完整结论。\"],\"elements\":{\"business_structure\":{\"status\":\"not_applicable\",\"narrative_facts\":[],\"limitations\":[\"本次补充定向阅读未读取该要素（非报告未披露）。\"]},\"products_services\":{\"status\":\"not_applicable\",\"narrative_facts\":[],\"limitations\":[\"本次补充定向阅读未读取该要素（非报告未披露）。\"]},\"revenue_model\":{\"status\":\"observed\",\"facts\":[{\"fact_id\":\"F-REV-001\",\"text\":\"金川杨家湾水电力有限公司在主要控股参股公司表中列示为子公司，主要业务为电力开发生产；2025年度营业收入17,762,485.31元、营业利润525,552.00元、净利润525,552.00元。\",\"subject_scope\":\"named_subsidiary\",\"period\":\"2025年度\",\"evidence_ids\":[\"source-0006\"],\"metrics\":[{\"name\":\"营业收入\",\"raw_value\":\"17,762,485.31\",\"value\":\"17762485.31\",\"unit\":\"元\",\"currency\":\"CNY\",\"subject_scope\":\"named_subsidiary\",\"period\":\"2025年度\"},{\"name\":\"营业利润\",\"raw_value\":\"525,552.00\",\"value\":\"525552.00\",\"unit\":\"元\",\"currency\":\"CNY\",\"subject_scope\":\"named_subsidiary\",\"period\":\"2025年度\"},{\"name\":\"净利润\",\"raw_value\":\"525,552.00\",\"value\":\"525552.00\",\"unit\":\"元\",\"currency\":\"CNY\",\"subject_scope\":\"named_subsidiary\",\"period\":\"2025年度\"}]},{\"fact_id\":\"F-REV-002\",\"text\":\"四川福堂水电有限公司为重要联营企业，公司直接持股40%，采用权益法核算；2025年度四川福堂净利润354,643,256.30元，公司按持股比例计算的净资产份额及联营企业权益投资账面价值均为303,158,969.16元，本年度收到来自联营企业股利132,000,000.00元，联营企业投资表列示本期权益法确认投资损益141,857,302.52元。\",\"subject_scope\":\"unclear\",\"period\":\"2025年度及2025年末\",\"evidence_ids\":[\"source-0010\",\"source-0016\",\"source-0017\"],\"uncertainty_reason\":\"四川福堂为联营企业，subject_scope枚举无联营企业专用项。\",\"metrics\":[{\"name\":\"四川福堂净利润\",\"raw_value\":\"354,643,256.30\",\"value\":\"354643256.30\",\"unit\":\"元\",\"currency\":\"CNY\",\"subject_scope\":\"unclear\",\"period\":\"2025年度\",\"uncertainty_reason\":\"四川福堂为联营企业，subject_scope枚举无联营企业专用项。\"},{\"name\":\"按持股比例计算的净资产份额\",\"raw_value\":\"303,158,969.16\",\"value\":\"303158969.16\",\"unit\":\"元\",\"currency\":\"CNY\",\"subject_scope\":\"unclear\",\"period\":\"2025年末\",\"uncertainty_reason\":\"四川福堂为联营企业，subject_scope枚举无联营企业专用项。\"},{\"name\":\"联营企业权益投资账面价值\",\"raw_value\":\"303,158,969.16\",\"value\":\"303158969.16\",\"unit\":\"元\",\"currency\":\"CNY\",\"subject_scope\":\"unclear\",\"period\":\"2025年末\",\"uncertainty_reason\":\"四川福堂为联营企业，subject_scope枚举无联营企业专用项。\"},{\"name\":\"本年度收到的来自联营企业的股利\",\"raw_value\":\"132,000,000.00\",\"value\":\"132000000.00\",\"unit\":\"元\",\"currency\":\"CNY\",\"subject_scope\":\"unclear\",\"period\":\"2025年度\",\"uncertainty_reason\":\"四川福堂为联营企业，subject_scope枚举无联营企业专用项。\"},{\"name\":\"权益法下确认的投资损益（四川福堂）\",\"raw_value\":\"141,857,302.52\",\"value\":\"141857302.52\",\"unit\":\"元\",\"currency\":\"CNY\",\"subject_scope\":\"unclear\",\"period\":\"2025年度\",\"uncertainty_reason\":\"四川福堂为联营企业，subject_scope枚举无联营企业专用项。\"}]},{\"fact_id\":\"F-REV-003\",\"text\":\"营业收入和营业成本附注按商品类型、经营地区、行业分类列示，单位均为人民币元；2025年度营业收入合计10,627,820,486.01元、营业成本合计8,803,568,978.72元，其中主营业务收入10,616,785,649.08元、主营业务成本8,795,462,300.00元。\",\"subject_scope\":\"consolidated_group\",\"period\":\"2025年度\",\"evidence_ids\":[\"source-0013\"],\"metrics\":[{\"name\":\"营业收入合计\",\"raw_value\":\"10,627,820,486.01\",\"value\":\"10627820486.01\",\"unit\":\"元\",\"currency\":\"CNY\",\"subject_scope\":\"consolidated_group\",\"period\":\"2025年度\"},{\"name\":\"营业成本合计\",\"raw_value\":\"8,803,568,978.72\",\"value\":\"8803568978.72\",\"unit\":\"元\",\"currency\":\"CNY\",\"subject_scope\":\"consolidated_group\",\"period\":\"2025年度\"},{\"name\":\"主营业务收入\",\"raw_value\":\"10,616,785,649.08\",\"value\":\"10616785649.08\",\"unit\":\"元\",\"currency\":\"CNY\",\"subject_scope\":\"consolidated_group\",\"period\":\"2025年度\"},{\"name\":\"主营业务成本\",\"raw_value\":\"8,795,462,300.00\",\"value\":\"8795462300.00\",\"unit\":\"元\",\"currency\":\"CNY\",\"subject_scope\":\"consolidated_group\",\"period\":\"2025年度\"}]}],\"narrative_facts\":[{\"fact_id\":\"N-REV-001\",\"text\":\"收入确认政策按销售商品、系统集成/软件开发及服务、技术服务、使用费、利息收入分别规定；销售商品在商品交付且客户取得控制权时按合同或协议价款确认，系统集成/软件开发及服务满足时段条件按履约进度确认，否则在客户取得控制权时点确认。\",\"subject_scope\":\"consolidated_group\",\"period\":\"2025年度\",\"evidence_ids\":[\"source-0008\"],\"metrics\":[]}],\"limitations\":[\"选定章节未披露金川杨家湾水电力有限公司所交付电力的购买方、电量、电价或结算安排。\",\"选定章节未单列贸易业务收入，也未披露贸易业务实际交付商品/服务、公司在交易中的责任及向客户取得对价的具体方式。\",\"金川杨家湾相关纠纷章节主要涉及工程建设质量、修复费用及执行回款，未提供电力销售结算条款。\"]},\"scale_and_mix\":{\"status\":\"not_applicable\",\"narrative_facts\":[],\"limitations\":[\"本次补充定向阅读未读取该要素（非报告未披露）。\"]},\"operations_and_inputs\":{\"status\":\"not_applicable\",\"narrative_facts\":[],\"limitations\":[\"本次补充定向阅读未读取该要素（非报告未披露）。\"]},\"customers_channels_markets\":{\"status\":\"not_applicable\",\"narrative_facts\":[],\"limitations\":[\"本次补充定向阅读未读取该要素（非报告未披露）。\"]},\"operating_drivers\":{\"status\":\"not_applicable\",\"narrative_facts\":[],\"limitations\":[\"本次补充定向阅读未读取该要素（非报告未披露）。\"]},\"material_changes\":{\"status\":\"not_applicable\",\"narrative_facts\":[],\"limitations\":[\"本次补充定向阅读未读取该要素（非报告未披露）。\"]}}}",
+      "response_payload": {
+        "limitations": [
+          "本次为补充定向阅读，仅回答targeted_reading问题；未选章节未读取，不构成对未披露事项的完整结论。"
+        ],
+        "elements": {
+          "business_structure": {
+            "status": "not_applicable",
+            "narrative_facts": [],
+            "limitations": [
+              "本次补充定向阅读未读取该要素（非报告未披露）。"
+            ]
+          },
+          "products_services": {
+            "status": "not_applicable",
+            "narrative_facts": [],
+            "limitations": [
+              "本次补充定向阅读未读取该要素（非报告未披露）。"
+            ]
+          },
+          "revenue_model": {
+            "status": "observed",
+            "facts": [
+              {
+                "fact_id": "F-REV-001",
+                "text": "金川杨家湾水电力有限公司在主要控股参股公司表中列示为子公司，主要业务为电力开发生产；2025年度营业收入17,762,485.31元、营业利润525,552.00元、净利润525,552.00元。",
+                "subject_scope": "named_subsidiary",
+                "period": "2025年度",
+                "evidence_ids": [
+                  "source-0006"
+                ],
+                "metrics": [
+                  {
+                    "name": "营业收入",
+                    "raw_value": "17,762,485.31",
+                    "value": "17762485.31",
+                    "unit": "元",
+                    "currency": "CNY",
+                    "subject_scope": "named_subsidiary",
+                    "period": "2025年度"
+                  },
+                  {
+                    "name": "营业利润",
+                    "raw_value": "525,552.00",
+                    "value": "525552.00",
+                    "unit": "元",
+                    "currency": "CNY",
+                    "subject_scope": "named_subsidiary",
+                    "period": "2025年度"
+                  },
+                  {
+                    "name": "净利润",
+                    "raw_value": "525,552.00",
+                    "value": "525552.00",
+                    "unit": "元",
+                    "currency": "CNY",
+                    "subject_scope": "named_subsidiary",
+                    "period": "2025年度"
+                  }
+                ]
+              },
+              {
+                "fact_id": "F-REV-002",
+                "text": "四川福堂水电有限公司为重要联营企业，公司直接持股40%，采用权益法核算；2025年度四川福堂净利润354,643,256.30元，公司按持股比例计算的净资产份额及联营企业权益投资账面价值均为303,158,969.16元，本年度收到来自联营企业股利132,000,000.00元，联营企业投资表列示本期权益法确认投资损益141,857,302.52元。",
+                "subject_scope": "unclear",
+                "period": "2025年度及2025年末",
+                "evidence_ids": [
+                  "source-0010",
+                  "source-0016",
+                  "source-0017"
+                ],
+                "uncertainty_reason": "四川福堂为联营企业，subject_scope枚举无联营企业专用项。",
+                "metrics": [
+                  {
+                    "name": "四川福堂净利润",
+                    "raw_value": "354,643,256.30",
+                    "value": "354643256.30",
+                    "unit": "元",
+                    "currency": "CNY",
+                    "subject_scope": "unclear",
+                    "period": "2025年度",
+                    "uncertainty_reason": "四川福堂为联营企业，subject_scope枚举无联营企业专用项。"
+                  },
+                  {
+                    "name": "按持股比例计算的净资产份额",
+                    "raw_value": "303,158,969.16",
+                    "value": "303158969.16",
+                    "unit": "元",
+                    "currency": "CNY",
+                    "subject_scope": "unclear",
+                    "period": "2025年末",
+                    "uncertainty_reason": "四川福堂为联营企业，subject_scope枚举无联营企业专用项。"
+                  },
+                  {
+                    "name": "联营企业权益投资账面价值",
+                    "raw_value": "303,158,969.16",
+                    "value": "303158969.16",
+                    "unit": "元",
+                    "currency": "CNY",
+                    "subject_scope": "unclear",
+                    "period": "2025年末",
+                    "uncertainty_reason": "四川福堂为联营企业，subject_scope枚举无联营企业专用项。"
+                  },
+                  {
+                    "name": "本年度收到的来自联营企业的股利",
+                    "raw_value": "132,000,000.00",
+                    "value": "132000000.00",
+                    "unit": "元",
+                    "currency": "CNY",
+                    "subject_scope": "unclear",
+                    "period": "2025年度",
+                    "uncertainty_reason": "四川福堂为联营企业，subject_scope枚举无联营企业专用项。"
+                  },
+                  {
+                    "name": "权益法下确认的投资损益（四川福堂）",
+                    "raw_value": "141,857,302.52",
+                    "value": "141857302.52",
+                    "unit": "元",
+                    "currency": "CNY",
+                    "subject_scope": "unclear",
+                    "period": "2025年度",
+                    "uncertainty_reason": "四川福堂为联营企业，subject_scope枚举无联营企业专用项。"
+                  }
+                ]
+              },
+              {
+                "fact_id": "F-REV-003",
+                "text": "营业收入和营业成本附注按商品类型、经营地区、行业分类列示，单位均为人民币元；2025年度营业收入合计10,627,820,486.01元、营业成本合计8,803,568,978.72元，其中主营业务收入10,616,785,649.08元、主营业务成本8,795,462,300.00元。",
+                "subject_scope": "consolidated_group",
+                "period": "2025年度",
+                "evidence_ids": [
+                  "source-0013"
+                ],
+                "metrics": [
+                  {
+                    "name": "营业收入合计",
+                    "raw_value": "10,627,820,486.01",
+                    "value": "10627820486.01",
+                    "unit": "元",
+                    "currency": "CNY",
+                    "subject_scope": "consolidated_group",
+                    "period": "2025年度"
+                  },
+                  {
+                    "name": "营业成本合计",
+                    "raw_value": "8,803,568,978.72",
+                    "value": "8803568978.72",
+                    "unit": "元",
+                    "currency": "CNY",
+                    "subject_scope": "consolidated_group",
+                    "period": "2025年度"
+                  },
+                  {
+                    "name": "主营业务收入",
+                    "raw_value": "10,616,785,649.08",
+                    "value": "10616785649.08",
+                    "unit": "元",
+                    "currency": "CNY",
+                    "subject_scope": "consolidated_group",
+                    "period": "2025年度"
+                  },
+                  {
+                    "name": "主营业务成本",
+                    "raw_value": "8,795,462,300.00",
+                    "value": "8795462300.00",
+                    "unit": "元",
+                    "currency": "CNY",
+                    "subject_scope": "consolidated_group",
+                    "period": "2025年度"
+                  }
+                ]
+              }
+            ],
+            "narrative_facts": [
+              {
+                "fact_id": "N-REV-001",
+                "text": "收入确认政策按销售商品、系统集成/软件开发及服务、技术服务、使用费、利息收入分别规定；销售商品在商品交付且客户取得控制权时按合同或协议价款确认，系统集成/软件开发及服务满足时段条件按履约进度确认，否则在客户取得控制权时点确认。",
+                "subject_scope": "consolidated_group",
+                "period": "2025年度",
+                "evidence_ids": [
+                  "source-0008"
+                ],
+                "metrics": []
+              }
+            ],
+            "limitations": [
+              "选定章节未披露金川杨家湾水电力有限公司所交付电力的购买方、电量、电价或结算安排。",
+              "选定章节未单列贸易业务收入，也未披露贸易业务实际交付商品/服务、公司在交易中的责任及向客户取得对价的具体方式。",
+              "金川杨家湾相关纠纷章节主要涉及工程建设质量、修复费用及执行回款，未提供电力销售结算条款。"
+            ]
+          },
+          "scale_and_mix": {
+            "status": "not_applicable",
+            "narrative_facts": [],
+            "limitations": [
+              "本次补充定向阅读未读取该要素（非报告未披露）。"
+            ]
+          },
+          "operations_and_inputs": {
+            "status": "not_applicable",
+            "narrative_facts": [],
+            "limitations": [
+              "本次补充定向阅读未读取该要素（非报告未披露）。"
+            ]
+          },
+          "customers_channels_markets": {
+            "status": "not_applicable",
+            "narrative_facts": [],
+            "limitations": [
+              "本次补充定向阅读未读取该要素（非报告未披露）。"
+            ]
+          },
+          "operating_drivers": {
+            "status": "not_applicable",
+            "narrative_facts": [],
+            "limitations": [
+              "本次补充定向阅读未读取该要素（非报告未披露）。"
+            ]
+          },
+          "material_changes": {
+            "status": "not_applicable",
+            "narrative_facts": [],
+            "limitations": [
+              "本次补充定向阅读未读取该要素（非报告未披露）。"
+            ]
+          }
+        }
+      },
+      "usage": {
+        "input_tokens": 14942,
+        "output_tokens": 9817,
+        "total_tokens": 24759
+      }
+    },
+    {
+      "request_id": "bp-work-cd554105366cb69a041d3aa4:workpaper:review",
+      "purpose": "review_profile_workpaper",
+      "request_hash": "33864267ab0766955d5fa015ac52713389fe0fed33e6c8f05d48bb2a73519ff3",
+      "response_hash": "1bbda5586df3d937d0468131d9754c0827021b2f6f9e65dd6a9d9d0e34b17fe3",
+      "finish_reason": "stop",
+      "source_label": "scorpio:chatgpt-sol",
+      "model": "gpt-6.2-sol",
+      "selected_profile": "workpaper_review__scorpio_chatgpt_sol",
+      "logical_profile": "workpaper_review",
+      "reasoning_effort": "xhigh",
+      "route_fingerprint": "be576e9c85a9e5451cd787ce53d2961c01db33ba928e815b87b35390e6b4a69f",
+      "contract_status": "accepted",
+      "raw_content": "{\n  \"reviewed_fact_ids\": [\"F-REV-001\", \"F-REV-002\", \"F-REV-003\", \"N-REV-001\"],\n  \"findings\": [\n    {\n      \"finding_id\": \"R-001\",\n      \"affected_fact_id\": \"F-REV-001\",\n      \"element\": \"revenue_model\",\n      \"severity\": \"material\",\n      \"issue_type\": \"other\",\n      \"action\": \"correct\",\n      \"evidence_ids\": [\"source-0005\", \"source-0006\"],\n      \"explanation\": \"原绑定的source-0006为续表，可核对金川杨家湾水电力有限公司的子公司身份、主要业务原文“电力开发生产”及该行数值，但营业收入、营业利润、净利润的列名与人民币元单位在source-0005。须共同引用表头与续表。三项数值均为该子公司口径，营业收入不能进一步定性为售电结算收入。\"\n    },\n    {\n      \"finding_id\": \"R-002\",\n      \"affected_fact_id\": \"F-REV-002\",\n      \"element\": \"revenue_model\",\n      \"severity\": \"material\",\n      \"issue_type\": \"wrong_column\",\n      \"action\": \"correct\",\n      \"evidence_ids\": [\"source-0010\", \"source-0015\", \"source-0016\", \"source-0017\"],\n      \"explanation\": \"source-0016的40列在持股比例的“间接”栏，而非“直接”栏；该表支持重要联营企业身份和权益法核算。source-0016的表头、单位与source-0017的续表共同支持四川福堂自身的本期净利润、上市公司集团按持股比例计算的期末净资产份额和权益投资账面价值，以及本年度收到的股利。source-0010虽在四川福堂行列示141,857,302.52，但所给片段缺少该续表的列名、期间和单位，尚不能把该值核定为四川福堂本期权益法确认的投资损益；source-0015的权益法收益合计也不能代替单项列证。须纠正持股关系，并在取得对应表头前去掉未核定的损益断言及其指标。\"\n    },\n    {\n      \"finding_id\": \"R-003\",\n      \"affected_fact_id\": null,\n      \"element\": \"limitations\",\n      \"severity\": \"minor\",\n      \"issue_type\": \"contradicts_source\",\n      \"action\": \"human_review\",\n      \"evidence_ids\": [\"source-0005\", \"source-0006\", \"source-0016\"],\n      \"explanation\": \"business_structure中的原限制为“本次补充定向阅读未读取该要素（非报告未披露）。” 已取得主要子公司和参股公司的关系及业务分工信息，包括杨家湾的子公司身份和四川福堂的重要联营企业身份。完整组织架构和各业务在集团内的分工仍未系统读取。\"\n    },\n    {\n      \"finding_id\": \"R-004\",\n      \"affected_fact_id\": null,\n      \"element\": \"limitations\",\n      \"severity\": \"minor\",\n      \"issue_type\": \"contradicts_source\",\n      \"action\": \"human_review\",\n      \"evidence_ids\": [\"source-0005\", \"source-0006\", \"source-0013\"],\n      \"explanation\": \"products_services中的原限制为“本次补充定向阅读未读取该要素（非报告未披露）。” 已取得按商品类型划分的收入类别及主要子公司的具体业务描述，如软件开发与销售、信息系统集成和运行维护服务。各主要业务的典型交付物、项目责任和交付边界仍未系统读取。\"\n    },\n    {\n      \"finding_id\": \"R-005\",\n      \"affected_fact_id\": null,\n      \"element\": \"limitations\",\n      \"severity\": \"minor\",\n      \"issue_type\": \"contradicts_source\",\n      \"action\": \"human_review\",\n      \"evidence_ids\": [\"source-0013\"],\n      \"explanation\": \"scale_and_mix中的原限制为“本次补充定向阅读未读取该要素（非报告未披露）。” 已取得集团营业收入和成本总额、主营业务小计，以及分商品类型、经营地区和行业的金额。未选章节中的其他规模和结构指标仍未读取。\"\n    },\n    {\n      \"finding_id\": \"R-006\",\n      \"affected_fact_id\": null,\n      \"element\": \"limitations\",\n      \"severity\": \"minor\",\n      \"issue_type\": \"contradicts_source\",\n      \"action\": \"human_review\",\n      \"evidence_ids\": [\"source-0021\"],\n      \"explanation\": \"operations_and_inputs中的原限制为“本次补充定向阅读未读取该要素（非报告未披露）。” 杨家湾水电站历史上的受托工程建设管理、整改后正式投运和设备受损后暂停运行已有原文。这些是已取得的运营背景，不是2025年度的运行状态；本期生产安排、投入和运行数据仍未核实。\"\n    },\n    {\n      \"finding_id\": \"R-007\",\n      \"affected_fact_id\": null,\n      \"element\": \"limitations\",\n      \"severity\": \"minor\",\n      \"issue_type\": \"contradicts_source\",\n      \"action\": \"human_review\",\n      \"evidence_ids\": [\"source-0013\"],\n      \"explanation\": \"customers_channels_markets中的原限制为“本次补充定向阅读未读取该要素（非报告未披露）。” 已取得营业收入和成本按经营地区的分布。该表说明经营地域口径，不能据此确定客户所在地、具体购买方或销售渠道；这些细节仍未取得。\"\n    },\n    {\n      \"finding_id\": \"R-008\",\n      \"affected_fact_id\": null,\n      \"element\": \"limitations\",\n      \"severity\": \"minor\",\n      \"issue_type\": \"contradicts_source\",\n      \"action\": \"human_review\",\n      \"evidence_ids\": [\"source-0003\", \"source-0004\", \"source-0010\"],\n      \"explanation\": \"material_changes中的原限制为“本次补充定向阅读未读取该要素（非报告未披露）。” 已取得主营业务分产品的同比变动，以及思极星能科技（四川）有限公司本期申请破产清算、期后获法院受理的事项。尚未系统读取集团其他重大经营变化、变动原因及所列事项对主营业务的影响。\"\n    }\n  ],\n  \"source_request_outcomes\": [\n    {\n      \"request_id\": \"source-request-6716c10a7f3fa7f878a05413\",\n      \"status\": \"unresolved\",\n      \"supporting_fact_ids\": [],\n      \"reason\": \"子公司表列示主要业务为电力开发生产，但不说明本期实际发电、交付或结算安排。纠纷附注记载的是历史投运、停运及协议中的高载能企业设立约定，不能证明2025年度的实际购买方、电量、电价或结算条件。\"\n    },\n    {\n      \"request_id\": \"source-request-446a665a369c3686f5fd67af\",\n      \"status\": \"partial\",\n      \"supporting_fact_ids\": [\"F-REV-002\"],\n      \"reason\": \"该事实中关于重要联营企业、权益法核算和本年度收到股利的条款已由绑定附注核实。持股的直接或间接关系写反，且长期股权投资续表缺少表头，不能核定所引单项权益法投资损益。此次进度仅以已核实条款为依据。\",\n      \"remaining_question\": \"长期股权投资续表的完整表头和单位是什么，四川福堂水电有限公司本期权益法确认的投资损益在该表中如何列示？\"\n    },\n    {\n      \"request_id\": \"source-request-f3414fba70731bb1d1f13a4e\",\n      \"status\": \"unresolved\",\n      \"supporting_fact_ids\": [],\n      \"reason\": \"营业收入和营业成本附注未将贸易业务单独列示，不能把“其他”行认定为贸易收入。通用商品销售确认政策也未将具体交付、交易责任或对价安排与本期贸易业务对应，尚不能核对其金额口径和单位。\"\n    }\n  ],\n  \"source_requests\": [\n    {\n      \"element\": \"revenue_model\",\n      \"question\": \"2025年度数字化基础设施业务的典型项目中，公司实际向客户交付什么、承担哪些实施或后续服务责任，客户就哪些交付或服务支付对价，合同如何约定计价或结算？\",\n      \"reason\": \"已取得该业务的收入类别和金额，也读到集团通用收入确认政策，但尚不能把这一主要业务的实际交付、责任和收费方式对应起来。\",\n      \"priority\": \"core\"\n    }\n  ]\n}",
+      "response_payload": {
+        "reviewed_fact_ids": [
+          "F-REV-001",
+          "F-REV-002",
+          "F-REV-003",
+          "N-REV-001"
+        ],
+        "findings": [
+          {
+            "finding_id": "R-001",
+            "affected_fact_id": "F-REV-001",
+            "element": "revenue_model",
+            "severity": "material",
+            "issue_type": "other",
+            "action": "correct",
+            "evidence_ids": [
+              "source-0005",
+              "source-0006"
+            ],
+            "explanation": "原绑定的source-0006为续表，可核对金川杨家湾水电力有限公司的子公司身份、主要业务原文“电力开发生产”及该行数值，但营业收入、营业利润、净利润的列名与人民币元单位在source-0005。须共同引用表头与续表。三项数值均为该子公司口径，营业收入不能进一步定性为售电结算收入。"
+          },
+          {
+            "finding_id": "R-002",
+            "affected_fact_id": "F-REV-002",
+            "element": "revenue_model",
+            "severity": "material",
+            "issue_type": "wrong_column",
+            "action": "correct",
+            "evidence_ids": [
+              "source-0010",
+              "source-0015",
+              "source-0016",
+              "source-0017"
+            ],
+            "explanation": "source-0016的40列在持股比例的“间接”栏，而非“直接”栏；该表支持重要联营企业身份和权益法核算。source-0016的表头、单位与source-0017的续表共同支持四川福堂自身的本期净利润、上市公司集团按持股比例计算的期末净资产份额和权益投资账面价值，以及本年度收到的股利。source-0010虽在四川福堂行列示141,857,302.52，但所给片段缺少该续表的列名、期间和单位，尚不能把该值核定为四川福堂本期权益法确认的投资损益；source-0015的权益法收益合计也不能代替单项列证。须纠正持股关系，并在取得对应表头前去掉未核定的损益断言及其指标。"
+          },
+          {
+            "finding_id": "R-003",
+            "affected_fact_id": null,
+            "element": "limitations",
+            "severity": "minor",
+            "issue_type": "contradicts_source",
+            "action": "human_review",
+            "evidence_ids": [
+              "source-0005",
+              "source-0006",
+              "source-0016"
+            ],
+            "explanation": "business_structure中的原限制为“本次补充定向阅读未读取该要素（非报告未披露）。” 已取得主要子公司和参股公司的关系及业务分工信息，包括杨家湾的子公司身份和四川福堂的重要联营企业身份。完整组织架构和各业务在集团内的分工仍未系统读取。"
+          },
+          {
+            "finding_id": "R-004",
+            "affected_fact_id": null,
+            "element": "limitations",
+            "severity": "minor",
+            "issue_type": "contradicts_source",
+            "action": "human_review",
+            "evidence_ids": [
+              "source-0005",
+              "source-0006",
+              "source-0013"
+            ],
+            "explanation": "products_services中的原限制为“本次补充定向阅读未读取该要素（非报告未披露）。” 已取得按商品类型划分的收入类别及主要子公司的具体业务描述，如软件开发与销售、信息系统集成和运行维护服务。各主要业务的典型交付物、项目责任和交付边界仍未系统读取。"
+          },
+          {
+            "finding_id": "R-005",
+            "affected_fact_id": null,
+            "element": "limitations",
+            "severity": "minor",
+            "issue_type": "contradicts_source",
+            "action": "human_review",
+            "evidence_ids": [
+              "source-0013"
+            ],
+            "explanation": "scale_and_mix中的原限制为“本次补充定向阅读未读取该要素（非报告未披露）。” 已取得集团营业收入和成本总额、主营业务小计，以及分商品类型、经营地区和行业的金额。未选章节中的其他规模和结构指标仍未读取。"
+          },
+          {
+            "finding_id": "R-006",
+            "affected_fact_id": null,
+            "element": "limitations",
+            "severity": "minor",
+            "issue_type": "contradicts_source",
+            "action": "human_review",
+            "evidence_ids": [
+              "source-0021"
+            ],
+            "explanation": "operations_and_inputs中的原限制为“本次补充定向阅读未读取该要素（非报告未披露）。” 杨家湾水电站历史上的受托工程建设管理、整改后正式投运和设备受损后暂停运行已有原文。这些是已取得的运营背景，不是2025年度的运行状态；本期生产安排、投入和运行数据仍未核实。"
+          },
+          {
+            "finding_id": "R-007",
+            "affected_fact_id": null,
+            "element": "limitations",
+            "severity": "minor",
+            "issue_type": "contradicts_source",
+            "action": "human_review",
+            "evidence_ids": [
+              "source-0013"
+            ],
+            "explanation": "customers_channels_markets中的原限制为“本次补充定向阅读未读取该要素（非报告未披露）。” 已取得营业收入和成本按经营地区的分布。该表说明经营地域口径，不能据此确定客户所在地、具体购买方或销售渠道；这些细节仍未取得。"
+          },
+          {
+            "finding_id": "R-008",
+            "affected_fact_id": null,
+            "element": "limitations",
+            "severity": "minor",
+            "issue_type": "contradicts_source",
+            "action": "human_review",
+            "evidence_ids": [
+              "source-0003",
+              "source-0004",
+              "source-0010"
+            ],
+            "explanation": "material_changes中的原限制为“本次补充定向阅读未读取该要素（非报告未披露）。” 已取得主营业务分产品的同比变动，以及思极星能科技（四川）有限公司本期申请破产清算、期后获法院受理的事项。尚未系统读取集团其他重大经营变化、变动原因及所列事项对主营业务的影响。"
+          }
+        ],
+        "source_request_outcomes": [
+          {
+            "request_id": "source-request-6716c10a7f3fa7f878a05413",
+            "status": "unresolved",
+            "supporting_fact_ids": [],
+            "reason": "子公司表列示主要业务为电力开发生产，但不说明本期实际发电、交付或结算安排。纠纷附注记载的是历史投运、停运及协议中的高载能企业设立约定，不能证明2025年度的实际购买方、电量、电价或结算条件。"
+          },
+          {
+            "request_id": "source-request-446a665a369c3686f5fd67af",
+            "status": "partial",
+            "supporting_fact_ids": [
+              "F-REV-002"
+            ],
+            "reason": "该事实中关于重要联营企业、权益法核算和本年度收到股利的条款已由绑定附注核实。持股的直接或间接关系写反，且长期股权投资续表缺少表头，不能核定所引单项权益法投资损益。此次进度仅以已核实条款为依据。",
+            "remaining_question": "长期股权投资续表的完整表头和单位是什么，四川福堂水电有限公司本期权益法确认的投资损益在该表中如何列示？"
+          },
+          {
+            "request_id": "source-request-f3414fba70731bb1d1f13a4e",
+            "status": "unresolved",
+            "supporting_fact_ids": [],
+            "reason": "营业收入和营业成本附注未将贸易业务单独列示，不能把“其他”行认定为贸易收入。通用商品销售确认政策也未将具体交付、交易责任或对价安排与本期贸易业务对应，尚不能核对其金额口径和单位。"
+          }
+        ],
+        "source_requests": [
+          {
+            "element": "revenue_model",
+            "question": "2025年度数字化基础设施业务的典型项目中，公司实际向客户交付什么、承担哪些实施或后续服务责任，客户就哪些交付或服务支付对价，合同如何约定计价或结算？",
+            "reason": "已取得该业务的收入类别和金额，也读到集团通用收入确认政策，但尚不能把这一主要业务的实际交付、责任和收费方式对应起来。",
+            "priority": "core"
+          }
+        ]
+      },
+      "usage": {
+        "input_tokens": 19541,
+        "output_tokens": 8453,
+        "total_tokens": 27994
+      }
+    },
+    {
+      "request_id": "bp-work-cd554105366cb69a041d3aa4:workpaper:repair",
+      "purpose": "repair_profile_workpaper",
+      "request_hash": "e4d7406b6b9d4fde8bcac48238df4f18c42a8603cb485d05b73f787a14416447",
+      "response_hash": "651c90ad43a08707437fad0be97bc474756a0ff23d70ad9526ea476fae9c9841",
+      "finish_reason": "stop",
+      "source_label": "scorpio:deepseek-flash",
+      "model": "deepseek-v4-flash",
+      "selected_profile": "semantic_extraction__scorpio_deepseek",
+      "logical_profile": "semantic_extraction",
+      "reasoning_effort": "high",
+      "route_fingerprint": "071b70ff9d66daad2bc596512eb5cc12d4903d6b1880540d9533a743652f71d9",
+      "contract_status": "accepted",
+      "raw_content": "{\"repaired_facts\":[{\"fact_id\":\"F-REV-001\",\"text\":\"金川杨家湾水电力有限公司在主要控股参股公司表中列示为子公司，主要业务为电力开发生产；2025年度营业收入17,762,485.31元、营业利润525,552.00元、净利润525,552.00元。\",\"subject_scope\":\"named_subsidiary\",\"period\":\"2025年度\",\"evidence_ids\":[\"source-0005\",\"source-0006\"],\"metrics\":[{\"name\":\"营业收入\",\"raw_value\":\"17,762,485.31\",\"value\":\"17762485.31\",\"unit\":\"元\",\"source_unit\":null,\"currency\":\"CNY\",\"subject_scope\":\"named_subsidiary\",\"period\":\"2025年度\",\"comparison_basis\":null,\"qualifier\":\"exact\",\"uncertainty_reason\":null},{\"name\":\"营业利润\",\"raw_value\":\"525,552.00\",\"value\":\"525552.00\",\"unit\":\"元\",\"source_unit\":null,\"currency\":\"CNY\",\"subject_scope\":\"named_subsidiary\",\"period\":\"2025年度\",\"comparison_basis\":null,\"qualifier\":\"exact\",\"uncertainty_reason\":null},{\"name\":\"净利润\",\"raw_value\":\"525,552.00\",\"value\":\"525552.00\",\"unit\":\"元\",\"source_unit\":null,\"currency\":\"CNY\",\"subject_scope\":\"named_subsidiary\",\"period\":\"2025年度\",\"comparison_basis\":null,\"qualifier\":\"exact\",\"uncertainty_reason\":null}],\"uncertainty_reason\":null},{\"fact_id\":\"F-REV-002\",\"text\":\"四川福堂水电有限公司为重要联营企业，公司间接持股40%，采用权益法核算；2025年度四川福堂净利润354,643,256.30元，公司按持股比例计算的净资产份额及联营企业权益投资账面价值均为303,158,969.16元，本年度收到来自联营企业股利132,000,000.00元。\",\"subject_scope\":\"unclear\",\"period\":\"2025年度及2025年末\",\"evidence_ids\":[\"source-0016\",\"source-0017\"],\"metrics\":[{\"name\":\"四川福堂净利润\",\"raw_value\":\"354,643,256.30\",\"value\":\"354643256.30\",\"unit\":\"元\",\"source_unit\":null,\"currency\":\"CNY\",\"subject_scope\":\"unclear\",\"period\":\"2025年度\",\"comparison_basis\":null,\"qualifier\":\"exact\",\"uncertainty_reason\":\"四川福堂为联营企业，subject_scope枚举无联营企业专用项。\"},{\"name\":\"按持股比例计算的净资产份额\",\"raw_value\":\"303,158,969.16\",\"value\":\"303158969.16\",\"unit\":\"元\",\"source_unit\":null,\"currency\":\"CNY\",\"subject_scope\":\"unclear\",\"period\":\"2025年末\",\"comparison_basis\":null,\"qualifier\":\"exact\",\"uncertainty_reason\":\"四川福堂为联营企业，subject_scope枚举无联营企业专用项。\"},{\"name\":\"联营企业权益投资账面价值\",\"raw_value\":\"303,158,969.16\",\"value\":\"303158969.16\",\"unit\":\"元\",\"source_unit\":null,\"currency\":\"CNY\",\"subject_scope\":\"unclear\",\"period\":\"2025年末\",\"comparison_basis\":null,\"qualifier\":\"exact\",\"uncertainty_reason\":\"四川福堂为联营企业，subject_scope枚举无联营企业专用项。\"},{\"name\":\"本年度收到的来自联营企业的股利\",\"raw_value\":\"132,000,000.00\",\"value\":\"132000000.00\",\"unit\":\"元\",\"source_unit\":null,\"currency\":\"CNY\",\"subject_scope\":\"unclear\",\"period\":\"2025年度\",\"comparison_basis\":null,\"qualifier\":\"exact\",\"uncertainty_reason\":\"四川福堂为联营企业，subject_scope枚举无联营企业专用项。\"}],\"uncertainty_reason\":\"四川福堂为联营企业，subject_scope枚举无联营企业专用项。\"}]}",
+      "response_payload": {
+        "repaired_facts": [
+          {
+            "fact_id": "F-REV-001",
+            "text": "金川杨家湾水电力有限公司在主要控股参股公司表中列示为子公司，主要业务为电力开发生产；2025年度营业收入17,762,485.31元、营业利润525,552.00元、净利润525,552.00元。",
+            "subject_scope": "named_subsidiary",
+            "period": "2025年度",
+            "evidence_ids": [
+              "source-0005",
+              "source-0006"
+            ],
+            "metrics": [
+              {
+                "name": "营业收入",
+                "raw_value": "17,762,485.31",
+                "value": "17762485.31",
+                "unit": "元",
+                "source_unit": null,
+                "currency": "CNY",
+                "subject_scope": "named_subsidiary",
+                "period": "2025年度",
+                "comparison_basis": null,
+                "qualifier": "exact",
+                "uncertainty_reason": null
+              },
+              {
+                "name": "营业利润",
+                "raw_value": "525,552.00",
+                "value": "525552.00",
+                "unit": "元",
+                "source_unit": null,
+                "currency": "CNY",
+                "subject_scope": "named_subsidiary",
+                "period": "2025年度",
+                "comparison_basis": null,
+                "qualifier": "exact",
+                "uncertainty_reason": null
+              },
+              {
+                "name": "净利润",
+                "raw_value": "525,552.00",
+                "value": "525552.00",
+                "unit": "元",
+                "source_unit": null,
+                "currency": "CNY",
+                "subject_scope": "named_subsidiary",
+                "period": "2025年度",
+                "comparison_basis": null,
+                "qualifier": "exact",
+                "uncertainty_reason": null
+              }
+            ],
+            "uncertainty_reason": null
+          },
+          {
+            "fact_id": "F-REV-002",
+            "text": "四川福堂水电有限公司为重要联营企业，公司间接持股40%，采用权益法核算；2025年度四川福堂净利润354,643,256.30元，公司按持股比例计算的净资产份额及联营企业权益投资账面价值均为303,158,969.16元，本年度收到来自联营企业股利132,000,000.00元。",
+            "subject_scope": "unclear",
+            "period": "2025年度及2025年末",
+            "evidence_ids": [
+              "source-0016",
+              "source-0017"
+            ],
+            "metrics": [
+              {
+                "name": "四川福堂净利润",
+                "raw_value": "354,643,256.30",
+                "value": "354643256.30",
+                "unit": "元",
+                "source_unit": null,
+                "currency": "CNY",
+                "subject_scope": "unclear",
+                "period": "2025年度",
+                "comparison_basis": null,
+                "qualifier": "exact",
+                "uncertainty_reason": "四川福堂为联营企业，subject_scope枚举无联营企业专用项。"
+              },
+              {
+                "name": "按持股比例计算的净资产份额",
+                "raw_value": "303,158,969.16",
+                "value": "303158969.16",
+                "unit": "元",
+                "source_unit": null,
+                "currency": "CNY",
+                "subject_scope": "unclear",
+                "period": "2025年末",
+                "comparison_basis": null,
+                "qualifier": "exact",
+                "uncertainty_reason": "四川福堂为联营企业，subject_scope枚举无联营企业专用项。"
+              },
+              {
+                "name": "联营企业权益投资账面价值",
+                "raw_value": "303,158,969.16",
+                "value": "303158969.16",
+                "unit": "元",
+                "source_unit": null,
+                "currency": "CNY",
+                "subject_scope": "unclear",
+                "period": "2025年末",
+                "comparison_basis": null,
+                "qualifier": "exact",
+                "uncertainty_reason": "四川福堂为联营企业，subject_scope枚举无联营企业专用项。"
+              },
+              {
+                "name": "本年度收到的来自联营企业的股利",
+                "raw_value": "132,000,000.00",
+                "value": "132000000.00",
+                "unit": "元",
+                "source_unit": null,
+                "currency": "CNY",
+                "subject_scope": "unclear",
+                "period": "2025年度",
+                "comparison_basis": null,
+                "qualifier": "exact",
+                "uncertainty_reason": "四川福堂为联营企业，subject_scope枚举无联营企业专用项。"
+              }
+            ],
+            "uncertainty_reason": "四川福堂为联营企业，subject_scope枚举无联营企业专用项。"
+          }
+        ]
+      },
+      "usage": {
+        "input_tokens": 12829,
+        "output_tokens": 11857,
+        "total_tokens": 24686
+      }
+    },
+    {
+      "request_id": "bp-work-cd554105366cb69a041d3aa4:workpaper:repair-verify",
+      "purpose": "verify_profile_workpaper_repair",
+      "request_hash": "d7300abb55cfb4da02598394f041491f2419d7e867e59e080e5df29624bf42bb",
+      "response_hash": "09bc44bb539d472d0db31e187e25a5654ee08b432bb19494f6d5ec111b9227e8",
+      "finish_reason": "stop",
+      "source_label": "scorpio:grok-4.7",
+      "model": "grok-4.7",
+      "selected_profile": "workpaper_review__scorpio_grok",
+      "logical_profile": "workpaper_review",
+      "reasoning_effort": "high",
+      "route_fingerprint": "be576e9c85a9e5451cd787ce53d2961c01db33ba928e815b87b35390e6b4a69f",
+      "contract_status": "accepted",
+      "raw_content": "{\"checked_fact_ids\":[\"F-REV-001\",\"F-REV-002\"],\"checks\":[{\"fact_id\":\"F-REV-001\",\"accepted\":true,\"evidence_ids\":[\"source-0005\",\"source-0006\"],\"explanation\":\"source-0006将金川杨家湾水电力有限公司列示为子公司，主要业务原文为电力开发生产；结合source-0005表头，该行17,762,485.31、525,552.00、525,552.00分别对应营业收入、营业利润、净利润，单位为人民币元。候选未把营业收入改写成售电结算收入，子公司口径与2025年年度报告当期列示相符，已解决表头与续表须共同引用的问题。\"},{\"fact_id\":\"F-REV-002\",\"accepted\":true,\"evidence_ids\":[\"source-0016\",\"source-0017\"],\"explanation\":\"source-0016将40%列于持股比例的间接栏而非直接栏，会计处理方法为权益法，且四川福堂列于重要联营企业财务信息。source-0017本期净利润354,643,256.30元、期末按持股比例计算的净资产份额及权益投资账面价值均为303,158,969.16元、本年度收到股利132,000,000.00元，单位为人民币元。候选已纠正持股关系并删除缺列名支持的单项权益法损益；联营企业无专用枚举而标为unclear，叙事中的主体关系未被改写。\"}],\"source_request_outcomes\":[{\"request_id\":\"source-request-6716c10a7f3fa7f878a05413\",\"status\":\"unresolved\",\"supporting_fact_ids\":[],\"reason\":\"已核内容只确认杨家湾公司的子公司身份、电力开发生产业务原文及当期收入利润金额，未说明本期生产、销售或结算安排、购电方、电量、电价或其他收入决定条款。未读内容不能当作未披露。\"},{\"request_id\":\"source-request-446a665a369c3686f5fd67af\",\"status\":\"partial\",\"supporting_fact_ids\":[\"F-REV-002\"],\"reason\":\"重要联营企业附注已说明间接持股40%并以权益法核算，且确认期末权益账面价值及本年度收到股利132,000,000.00元。四川福堂本期单项权益法投资收益仍缺少带列名、期间和单位的附注，权益法收益合计不能归属于该公司。\",\"remaining_question\":\"长期股权投资变动表或投资收益附注中，四川福堂水电有限公司本期权益法确认的投资收益对应哪一列、哪个期间，金额和单位是什么？\"},{\"request_id\":\"source-request-f3414fba70731bb1d1f13a4e\",\"status\":\"unresolved\",\"supporting_fact_ids\":[],\"reason\":\"当前材料没有说明贸易业务实际交付的商品或服务、公司在交易中的责任和对价取得方式，也没有可核对贸易业务收入表金额口径及单位的附注；一般收入确认政策和分产品收入不能代替该问题。\"}],\"source_requests\":null}",
+      "response_payload": {
+        "checked_fact_ids": [
+          "F-REV-001",
+          "F-REV-002"
+        ],
+        "checks": [
+          {
+            "fact_id": "F-REV-001",
+            "accepted": true,
+            "evidence_ids": [
+              "source-0005",
+              "source-0006"
+            ],
+            "explanation": "source-0006将金川杨家湾水电力有限公司列示为子公司，主要业务原文为电力开发生产；结合source-0005表头，该行17,762,485.31、525,552.00、525,552.00分别对应营业收入、营业利润、净利润，单位为人民币元。候选未把营业收入改写成售电结算收入，子公司口径与2025年年度报告当期列示相符，已解决表头与续表须共同引用的问题。"
+          },
+          {
+            "fact_id": "F-REV-002",
+            "accepted": true,
+            "evidence_ids": [
+              "source-0016",
+              "source-0017"
+            ],
+            "explanation": "source-0016将40%列于持股比例的间接栏而非直接栏，会计处理方法为权益法，且四川福堂列于重要联营企业财务信息。source-0017本期净利润354,643,256.30元、期末按持股比例计算的净资产份额及权益投资账面价值均为303,158,969.16元、本年度收到股利132,000,000.00元，单位为人民币元。候选已纠正持股关系并删除缺列名支持的单项权益法损益；联营企业无专用枚举而标为unclear，叙事中的主体关系未被改写。"
+          }
+        ],
+        "source_request_outcomes": [
+          {
+            "request_id": "source-request-6716c10a7f3fa7f878a05413",
+            "status": "unresolved",
+            "supporting_fact_ids": [],
+            "reason": "已核内容只确认杨家湾公司的子公司身份、电力开发生产业务原文及当期收入利润金额，未说明本期生产、销售或结算安排、购电方、电量、电价或其他收入决定条款。未读内容不能当作未披露。"
+          },
+          {
+            "request_id": "source-request-446a665a369c3686f5fd67af",
+            "status": "partial",
+            "supporting_fact_ids": [
+              "F-REV-002"
+            ],
+            "reason": "重要联营企业附注已说明间接持股40%并以权益法核算，且确认期末权益账面价值及本年度收到股利132,000,000.00元。四川福堂本期单项权益法投资收益仍缺少带列名、期间和单位的附注，权益法收益合计不能归属于该公司。",
+            "remaining_question": "长期股权投资变动表或投资收益附注中，四川福堂水电有限公司本期权益法确认的投资收益对应哪一列、哪个期间，金额和单位是什么？"
+          },
+          {
+            "request_id": "source-request-f3414fba70731bb1d1f13a4e",
+            "status": "unresolved",
+            "supporting_fact_ids": [],
+            "reason": "当前材料没有说明贸易业务实际交付的商品或服务、公司在交易中的责任和对价取得方式，也没有可核对贸易业务收入表金额口径及单位的附注；一般收入确认政策和分产品收入不能代替该问题。"
+          }
+        ],
+        "source_requests": null
+      },
+      "usage": {
+        "input_tokens": 16911,
+        "output_tokens": 703,
+        "total_tokens": 32696
+      }
+    }
+  ]
+}

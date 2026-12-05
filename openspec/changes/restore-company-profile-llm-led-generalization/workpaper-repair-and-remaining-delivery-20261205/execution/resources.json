@@ -1,0 +1,839 @@
+{
+  "scope": "this GV card only; old GU resource use retained separately",
+  "totals": {
+    "physical_requests": 75,
+    "conservative_tokens": 4108077,
+    "recoveries": 5,
+    "cost_cny": "unknown"
+  },
+  "companies": [
+    {
+      "instrument_id": "920015.BJ",
+      "task_id": "6gv-saved-jinhua",
+      "phase": "saved_response_missing_repair_and_final",
+      "state": "completed",
+      "physical_requests": 2,
+      "conservative_tokens": 69977,
+      "recoveries": 0,
+      "cost_cny": "unknown",
+      "actual_models": {
+        "deepseek-v4-flash": 1,
+        "grok-4.7": 1
+      },
+      "actual_profile_attempts": {
+        "semantic_extraction__scorpio_deepseek": 1,
+        "workpaper_review__scorpio_grok": 1
+      },
+      "reported_usage_sum": {
+        "input_tokens": 58491,
+        "output_tokens": 1912,
+        "total_tokens": 69977
+      },
+      "unknown_usage_attempts": 0,
+      "original_ledger_sha256": "1e3eaec0a9fb98d362b60a9b8a6d8e31c8e67851d79e4d595ffc87bb196aa0c3",
+      "retained_old_model_calls_charged_again": false,
+      "ledger_path": "/home/python/Quote/data/QuoteBak/company-profile-6gv-b2-20261205/plans/jinhua/checkpoints/executions/6gv-saved-jinhua/budget.json",
+      "new_physical_receipts": [
+        {
+          "path": "/home/python/Quote/data/QuoteBak/company-profile-6gv-b2-20261205/plans/jinhua/checkpoints/executions/6gv-saved-jinhua/receipts/001.json",
+          "sha256": "7e70a761e08d60016050a169a8b55924c43e69cbe423f4dd52cbf94606feffd7"
+        },
+        {
+          "path": "/home/python/Quote/data/QuoteBak/company-profile-6gv-b2-20261205/plans/jinhua/checkpoints/executions/6gv-saved-jinhua/receipts/002.json",
+          "sha256": "787f082593b551f96b7883ef658e6a51608a745b097f744828c609e665c28cd4"
+        }
+      ]
+    },
+    {
+      "instrument_id": "600125.SH",
+      "task_id": "6gv-saved-tielong",
+      "phase": "saved_response_missing_repair_and_final",
+      "state": "completed",
+      "physical_requests": 2,
+      "conservative_tokens": 80129,
+      "recoveries": 0,
+      "cost_cny": "unknown",
+      "actual_models": {
+        "deepseek-v4-flash": 1,
+        "gpt-6.2-sol": 1
+      },
+      "actual_profile_attempts": {
+        "semantic_extraction__scorpio_deepseek": 1,
+        "workpaper_review__scorpio_chatgpt_sol": 1
+      },
+      "reported_usage_sum": {
+        "input_tokens": 61551,
+        "output_tokens": 18578,
+        "total_tokens": 80129
+      },
+      "unknown_usage_attempts": 0,
+      "original_ledger_sha256": "bdfbf9180e73120520428999482685f014454f051a9dedf93a1a0db12da59c4c",
+      "retained_old_model_calls_charged_again": false,
+      "ledger_path": "/home/python/Quote/data/QuoteBak/company-profile-6gv-b2-20261205/plans/tielong/checkpoints/executions/6gv-saved-tielong/budget.json",
+      "new_physical_receipts": [
+        {
+          "path": "/home/python/Quote/data/QuoteBak/company-profile-6gv-b2-20261205/plans/tielong/checkpoints/executions/6gv-saved-tielong/receipts/001.json",
+          "sha256": "31a8c73388b23e12d63d4753a7fa551f8949266c458bc8599515bd6c71eb6f0c"
+        },
+        {
+          "path": "/home/python/Quote/data/QuoteBak/company-profile-6gv-b2-20261205/plans/tielong/checkpoints/executions/6gv-saved-tielong/receipts/002.json",
+          "sha256": "989689ff6fa0edb1ad28f486d3317ab8ea367abd1d8f70ad7e935610d4c0c9c8"
+        }
+      ]
+    },
+    {
+      "instrument_id": "603882.SH",
+      "task_id": "profile-http-e20acb859a6c7a4930bab9da7371d7ac",
+      "phase": "new_first_eight_original_app",
+      "state": "completed",
+      "physical_requests": 4,
+      "conservative_tokens": 267276,
+      "recoveries": 1,
+      "cost_cny": "unknown",
+      "actual_models": {
+        "deepseek-v4-flash": 3,
+        "grok-4.7": 1
+      },
+      "actual_profile_attempts": {
+        "semantic_extraction__scorpio_deepseek": 3,
+        "workpaper_review__scorpio_grok": 1
+      },
+      "reported_usage_sum": {
+        "input_tokens": 138653,
+        "output_tokens": 97016,
+        "total_tokens": 267276
+      },
+      "unknown_usage_attempts": 0,
+      "original_ledger_sha256": "fa7e25b4a08cb4a262092a6bf2563d766dea68b094c54a7a07a7c682128082ea",
+      "retained_old_model_calls_charged_again": false,
+      "ledger_path": "/home/python/Quote/data/QuoteBak/company-profile-6gv-runtime-20261205/checkpoints/executions/profile-http-e20acb859a6c7a4930bab9da7371d7ac/budget.json",
+      "new_physical_receipts": [
+        {
+          "path": "/home/python/Quote/data/QuoteBak/company-profile-6gv-runtime-20261205/checkpoints/executions/profile-http-e20acb859a6c7a4930bab9da7371d7ac/receipts/001.json",
+          "sha256": "1b809c33e8ea1eacb744f2160ff82a1e0d81ce3ee3fa25963949144e56db5d52"
+        },
+        {
+          "path": "/home/python/Quote/data/QuoteBak/company-profile-6gv-runtime-20261205/checkpoints/executions/profile-http-e20acb859a6c7a4930bab9da7371d7ac/receipts/002.json",
+          "sha256": "1ab29c2f4539451d28a6d76c679ea37e5e5d4281e16c698a25c0674ceb842697"
+        },
+        {
+          "path": "/home/python/Quote/data/QuoteBak/company-profile-6gv-runtime-20261205/checkpoints/executions/profile-http-e20acb859a6c7a4930bab9da7371d7ac/receipts/003.json",
+          "sha256": "cd3cdf2f7a5278671c891077cb94a8fa82fc3421b04771ee36480374e50af7df"
+        },
+        {
+          "path": "/home/python/Quote/data/QuoteBak/company-profile-6gv-runtime-20261205/checkpoints/executions/profile-http-e20acb859a6c7a4930bab9da7371d7ac/receipts/004.json",
+          "sha256": "2998f60e6cbc34f8a1376833e623d6017b164cb14da9acd1a22109c642ae8c2c"
+        }
+      ],
+      "created_at": "2026-12-05T13:31:03.400030+00:00",
+      "updated_at": "2026-12-05T13:48:23.355685+00:00",
+      "task_elapsed_seconds": 1039.955655
+    },
+    {
+      "instrument_id": "300413.SZ",
+      "task_id": "profile-http-571cbbe486516edbdde693bd9fae7fa3",
+      "phase": "new_first_eight_original_app",
+      "state": "completed",
+      "physical_requests": 10,
+      "conservative_tokens": 386257,
+      "recoveries": 0,
+      "cost_cny": "unknown",
+      "actual_models": {
+        "deepseek-v4-flash": 5,
+        "glm-5.3-flash": 1,
+        "gpt-6.2-sol": 2,
+        "grok-4.7": 2
+      },
+      "actual_profile_attempts": {
+        "semantic_extraction__scorpio_deepseek": 5,
+        "semantic_extraction__zai": 1,
+        "workpaper_review__scorpio_chatgpt_sol": 2,
+        "workpaper_review__scorpio_grok": 2
+      },
+      "reported_usage_sum": {
+        "input_tokens": 252124,
+        "output_tokens": 107215,
+        "total_tokens": 386257
+      },
+      "unknown_usage_attempts": 0,
+      "original_ledger_sha256": "05114741fca634b97aefeb18249c5b1fb8cde190abfc04b78088dfa34958c3d3",
+      "retained_old_model_calls_charged_again": false,
+      "ledger_path": "/home/python/Quote/data/QuoteBak/company-profile-6gv-runtime-20261205/checkpoints/executions/profile-http-571cbbe486516edbdde693bd9fae7fa3/budget.json",
+      "new_physical_receipts": [
+        {
+          "path": "/home/python/Quote/data/QuoteBak/company-profile-6gv-runtime-20261205/checkpoints/executions/profile-http-571cbbe486516edbdde693bd9fae7fa3/receipts/001.json",
+          "sha256": "bf249aabea3526968c151367a7c39c7016549126e1cb9f1792032bfa16963ee6"
+        },
+        {
+          "path": "/home/python/Quote/data/QuoteBak/company-profile-6gv-runtime-20261205/checkpoints/executions/profile-http-571cbbe486516edbdde693bd9fae7fa3/receipts/002.json",
+          "sha256": "26238ca95cc365910c434f9e4c9e883ae987d4e73b23e13e395388409b5c3281"
+        },
+        {
+          "path": "/home/python/Quote/data/QuoteBak/company-profile-6gv-runtime-20261205/checkpoints/executions/profile-http-571cbbe486516edbdde693bd9fae7fa3/receipts/003.json",
+          "sha256": "7e617cd043b299dd5e9df8d1e79eaeeab163dd9181621832257e4b618b884c66"
+        },
+        {
+          "path": "/home/python/Quote/data/QuoteBak/company-profile-6gv-runtime-20261205/checkpoints/executions/profile-http-571cbbe486516edbdde693bd9fae7fa3/receipts/004.json",
+          "sha256": "45c97c6fc665b5913d2efa4285e7fda250de02675267515d3f05081f5e78c88d"
+        },
+        {
+          "path": "/home/python/Quote/data/QuoteBak/company-profile-6gv-runtime-20261205/checkpoints/executions/profile-http-571cbbe486516edbdde693bd9fae7fa3/receipts/005.json",
+          "sha256": "51932e047b64ec2e186c9ce060e3a8acfae5eff97599e41dc59e9923c8867a96"
+        },
+        {
+          "path": "/home/python/Quote/data/QuoteBak/company-profile-6gv-runtime-20261205/checkpoints/executions/profile-http-571cbbe486516edbdde693bd9fae7fa3/receipts/006.json",
+          "sha256": "6d3ee12a4108b53e020f80ad12102b340b157fe443588bed2978f999bc420dc8"
+        },
+        {
+          "path": "/home/python/Quote/data/QuoteBak/company-profile-6gv-runtime-20261205/checkpoints/executions/profile-http-571cbbe486516edbdde693bd9fae7fa3/receipts/007.json",
+          "sha256": "f92bb187492a6981f8376fd9f4a5800f830147f3294fdf7fd8639873ff8beb6c"
+        },
+        {
+          "path": "/home/python/Quote/data/QuoteBak/company-profile-6gv-runtime-20261205/checkpoints/executions/profile-http-571cbbe486516edbdde693bd9fae7fa3/receipts/008.json",
+          "sha256": "712452226a6c8034b735a448cc017c310cd06d4eae4f987994b0696ff623b9d4"
+        },
+        {
+          "path": "/home/python/Quote/data/QuoteBak/company-profile-6gv-runtime-20261205/checkpoints/executions/profile-http-571cbbe486516edbdde693bd9fae7fa3/receipts/009.json",
+          "sha256": "0f5c6085ab60a3d9bcbf5eed7843443264590366a5f65f2a69d063898da0ebf3"
+        },
+        {
+          "path": "/home/python/Quote/data/QuoteBak/company-profile-6gv-runtime-20261205/checkpoints/executions/profile-http-571cbbe486516edbdde693bd9fae7fa3/receipts/010.json",
+          "sha256": "1d5d41ff6444f7d3f5fbea47beb4821a33f19d86c931bf836cbfcb0f968c77e2"
+        }
+      ],
+      "created_at": "2026-12-05T13:48:26.534372+00:00",
+      "updated_at": "2026-12-05T14:10:08.438057+00:00",
+      "task_elapsed_seconds": 1301.903685
+    },
+    {
+      "instrument_id": "002936.SZ",
+      "task_id": "profile-http-e254c01b8c47dd55dc85d0f838e48db7",
+      "phase": "new_first_eight_original_app",
+      "state": "completed",
+      "physical_requests": 5,
+      "conservative_tokens": 249801,
+      "recoveries": 0,
+      "cost_cny": "unknown",
+      "actual_models": {
+        "deepseek-v4-flash": 2,
+        "gpt-6.2-sol": 1,
+        "glm-5.3-flash": 1,
+        "grok-4.7": 1
+      },
+      "actual_profile_attempts": {
+        "semantic_extraction__scorpio_deepseek": 2,
+        "workpaper_review__scorpio_chatgpt_sol": 1,
+        "semantic_extraction__zai": 1,
+        "workpaper_review__scorpio_grok": 1
+      },
+      "reported_usage_sum": {
+        "input_tokens": 177396,
+        "output_tokens": 61693,
+        "total_tokens": 249801
+      },
+      "unknown_usage_attempts": 0,
+      "original_ledger_sha256": "b905d057a140ea801f8a339e65f4beefd775c8a18094c5b57ea4fdff23b87db0",
+      "retained_old_model_calls_charged_again": false,
+      "ledger_path": "/home/python/Quote/data/QuoteBak/company-profile-6gv-runtime-20261205/checkpoints/executions/profile-http-e254c01b8c47dd55dc85d0f838e48db7/budget.json",
+      "new_physical_receipts": [
+        {
+          "path": "/home/python/Quote/data/QuoteBak/company-profile-6gv-runtime-20261205/checkpoints/executions/profile-http-e254c01b8c47dd55dc85d0f838e48db7/receipts/001.json",
+          "sha256": "9ad33a156db6357a8a53c35511cab386b5393325b99e18be8d63035e3ff366f3"
+        },
+        {
+          "path": "/home/python/Quote/data/QuoteBak/company-profile-6gv-runtime-20261205/checkpoints/executions/profile-http-e254c01b8c47dd55dc85d0f838e48db7/receipts/002.json",
+          "sha256": "0ccd78d7e29a8bd187f5d752dc3f1c26fdd1660e492fa2457ba305e7ee1c2572"
+        },
+        {
+          "path": "/home/python/Quote/data/QuoteBak/company-profile-6gv-runtime-20261205/checkpoints/executions/profile-http-e254c01b8c47dd55dc85d0f838e48db7/receipts/003.json",
+          "sha256": "d8a399a4b769c7c0fdf0aa4513e2a29650fd89e16af49043cf38754cd50b2ea7"
+        },
+        {
+          "path": "/home/python/Quote/data/QuoteBak/company-profile-6gv-runtime-20261205/checkpoints/executions/profile-http-e254c01b8c47dd55dc85d0f838e48db7/receipts/004.json",
+          "sha256": "e03d3b0d503e4b25afd168952c48345a89f402c3b26c37f0a1a88bd580cfffdf"
+        },
+        {
+          "path": "/home/python/Quote/data/QuoteBak/company-profile-6gv-runtime-20261205/checkpoints/executions/profile-http-e254c01b8c47dd55dc85d0f838e48db7/receipts/005.json",
+          "sha256": "41b6c21755e217b4096c18acde9188b9de4df67e642df39abb8a5199c61ae5e6"
+        }
+      ],
+      "created_at": "2026-12-05T14:10:11.641451+00:00",
+      "updated_at": "2026-12-05T14:20:54.756449+00:00",
+      "task_elapsed_seconds": 643.114998
+    },
+    {
+      "instrument_id": "600109.SH",
+      "task_id": "profile-http-69100a51a2c90672037823fcea01a35c",
+      "phase": "new_first_eight_original_app",
+      "state": "completed",
+      "physical_requests": 8,
+      "conservative_tokens": 371607,
+      "recoveries": 0,
+      "cost_cny": "unknown",
+      "actual_models": {
+        "deepseek-v4-flash": 5,
+        "gpt-6.2-sol": 2,
+        "grok-4.7": 1
+      },
+      "actual_profile_attempts": {
+        "semantic_extraction__scorpio_deepseek": 5,
+        "workpaper_review__scorpio_chatgpt_sol": 2,
+        "workpaper_review__scorpio_grok": 1
+      },
+      "reported_usage_sum": {
+        "input_tokens": 260681,
+        "output_tokens": 91597,
+        "total_tokens": 371607
+      },
+      "unknown_usage_attempts": 0,
+      "original_ledger_sha256": "e6375fc5fa13ed0ecbfe86bebbfb5287971cddf717f8d6dab51790f0ec63cca7",
+      "retained_old_model_calls_charged_again": false,
+      "ledger_path": "/home/python/Quote/data/QuoteBak/company-profile-6gv-runtime-20261205/checkpoints/executions/profile-http-69100a51a2c90672037823fcea01a35c/budget.json",
+      "new_physical_receipts": [
+        {
+          "path": "/home/python/Quote/data/QuoteBak/company-profile-6gv-runtime-20261205/checkpoints/executions/profile-http-69100a51a2c90672037823fcea01a35c/receipts/001.json",
+          "sha256": "557ed588aacfd66e2f511643e4b7f418f9d149839e64d3340c5c4f77ed5b8601"
+        },
+        {
+          "path": "/home/python/Quote/data/QuoteBak/company-profile-6gv-runtime-20261205/checkpoints/executions/profile-http-69100a51a2c90672037823fcea01a35c/receipts/002.json",
+          "sha256": "e259641274a447c9054c38c6e6f8bb95274bc7a3e7afa7420638bad88b28cc7e"
+        },
+        {
+          "path": "/home/python/Quote/data/QuoteBak/company-profile-6gv-runtime-20261205/checkpoints/executions/profile-http-69100a51a2c90672037823fcea01a35c/receipts/003.json",
+          "sha256": "daae6718f7b52ef824d7f73504e3cd3c9efe31f15dd14f03e420672d7b0a5682"
+        },
+        {
+          "path": "/home/python/Quote/data/QuoteBak/company-profile-6gv-runtime-20261205/checkpoints/executions/profile-http-69100a51a2c90672037823fcea01a35c/receipts/004.json",
+          "sha256": "db874fd518cb8a4e479d1f5c46d91d4ca1e8f18a75d81f0369652962cbc3e5ec"
+        },
+        {
+          "path": "/home/python/Quote/data/QuoteBak/company-profile-6gv-runtime-20261205/checkpoints/executions/profile-http-69100a51a2c90672037823fcea01a35c/receipts/005.json",
+          "sha256": "9f4061fc2bf79fc691382cff603e14cc3a5912da07c71bb112d93732b3a31c74"
+        },
+        {
+          "path": "/home/python/Quote/data/QuoteBak/company-profile-6gv-runtime-20261205/checkpoints/executions/profile-http-69100a51a2c90672037823fcea01a35c/receipts/006.json",
+          "sha256": "d58eadcfb0ff618b7a368eec0a701e2339b530b3ad826b74e19d1449ed95b713"
+        },
+        {
+          "path": "/home/python/Quote/data/QuoteBak/company-profile-6gv-runtime-20261205/checkpoints/executions/profile-http-69100a51a2c90672037823fcea01a35c/receipts/007.json",
+          "sha256": "24af3bf87b5c1e355d7333752aa8e6c7625c5277bf77e53fdaee8c998eb056dd"
+        },
+        {
+          "path": "/home/python/Quote/data/QuoteBak/company-profile-6gv-runtime-20261205/checkpoints/executions/profile-http-69100a51a2c90672037823fcea01a35c/receipts/008.json",
+          "sha256": "431bc0f922bb7f2164fb685061f56af414bbd6e406e871ba8a0d2bc1fb0fb8c9"
+        }
+      ],
+      "created_at": "2026-12-05T14:20:58.667615+00:00",
+      "updated_at": "2026-12-05T14:36:33.510196+00:00",
+      "task_elapsed_seconds": 934.842581
+    },
+    {
+      "instrument_id": "601555.SH",
+      "task_id": "profile-http-c03cc92cbd6692e19aa714410bc91d75",
+      "phase": "new_first_eight_original_app",
+      "state": "failed",
+      "physical_requests": 3,
+      "conservative_tokens": 214890,
+      "recoveries": 1,
+      "cost_cny": "unknown",
+      "actual_models": {
+        "deepseek-v4-flash": 2,
+        "glm-5.3-flash": 1
+      },
+      "actual_profile_attempts": {
+        "semantic_extraction__scorpio_deepseek": 2,
+        "semantic_extraction__zai": 1
+      },
+      "reported_usage_sum": {
+        "input_tokens": 108867,
+        "output_tokens": 106023,
+        "total_tokens": 214890
+      },
+      "unknown_usage_attempts": 0,
+      "original_ledger_sha256": "de45eb54c8eb3d2c403e9834a1e9c089a038656e3a11eb1f20dbbaac8677ac63",
+      "retained_old_model_calls_charged_again": false,
+      "ledger_path": "/home/python/Quote/data/QuoteBak/company-profile-6gv-runtime-20261205/checkpoints/executions/profile-http-c03cc92cbd6692e19aa714410bc91d75/budget.json",
+      "new_physical_receipts": [
+        {
+          "path": "/home/python/Quote/data/QuoteBak/company-profile-6gv-runtime-20261205/checkpoints/executions/profile-http-c03cc92cbd6692e19aa714410bc91d75/receipts/001.json",
+          "sha256": "4746510c449d138193da3a5b9ca4542d14ff5231b8f85394b4d5beecc3cde5a5"
+        },
+        {
+          "path": "/home/python/Quote/data/QuoteBak/company-profile-6gv-runtime-20261205/checkpoints/executions/profile-http-c03cc92cbd6692e19aa714410bc91d75/receipts/002.json",
+          "sha256": "c69a5020552cc2c8cc3aa8cfce8e943c3f76658df34773ccb356bc725a422558"
+        },
+        {
+          "path": "/home/python/Quote/data/QuoteBak/company-profile-6gv-runtime-20261205/checkpoints/executions/profile-http-c03cc92cbd6692e19aa714410bc91d75/receipts/003.json",
+          "sha256": "259a8f8d26171097bada54df986ea3fe448e0a8b320fa0bbf0a8a1aa5be1393b"
+        }
+      ],
+      "created_at": "2026-12-05T14:36:37.189602+00:00",
+      "updated_at": "2026-12-05T14:49:58.466434+00:00",
+      "task_elapsed_seconds": 801.276832
+    },
+    {
+      "instrument_id": "600548.SH",
+      "task_id": "profile-http-65dc34b1de1c167a795545e1cbf18331",
+      "phase": "new_first_eight_original_app",
+      "state": "failed",
+      "physical_requests": 2,
+      "conservative_tokens": 107497,
+      "recoveries": 0,
+      "cost_cny": "unknown",
+      "actual_models": {
+        "deepseek-v4-flash": 2
+      },
+      "actual_profile_attempts": {
+        "semantic_extraction__scorpio_deepseek": 2
+      },
+      "reported_usage_sum": {
+        "input_tokens": 71431,
+        "output_tokens": 36066,
+        "total_tokens": 107497
+      },
+      "unknown_usage_attempts": 0,
+      "original_ledger_sha256": "ea5da4e09d0d80a933842720b8809cc7052797bc8a0f91df6dd223f2529f25b3",
+      "retained_old_model_calls_charged_again": false,
+      "ledger_path": "/home/python/Quote/data/QuoteBak/company-profile-6gv-runtime-20261205/checkpoints/executions/profile-http-65dc34b1de1c167a795545e1cbf18331/budget.json",
+      "new_physical_receipts": [
+        {
+          "path": "/home/python/Quote/data/QuoteBak/company-profile-6gv-runtime-20261205/checkpoints/executions/profile-http-65dc34b1de1c167a795545e1cbf18331/receipts/001.json",
+          "sha256": "7f6c5863a9265444e299ce889d779b8962792c438cfd1fecad3328d1c8b12497"
+        },
+        {
+          "path": "/home/python/Quote/data/QuoteBak/company-profile-6gv-runtime-20261205/checkpoints/executions/profile-http-65dc34b1de1c167a795545e1cbf18331/receipts/002.json",
+          "sha256": "fc29c8c9b777b3b3205c7b37a229599222b92186ee4656bdc0928b263c1d70dd"
+        }
+      ],
+      "created_at": "2026-12-05T14:50:02.428099+00:00",
+      "updated_at": "2026-12-05T14:54:15.270392+00:00",
+      "task_elapsed_seconds": 252.842293
+    },
+    {
+      "instrument_id": "001979.SZ",
+      "task_id": "profile-http-d99263610b37b2126884cfc767d40728",
+      "phase": "new_first_eight_original_app",
+      "state": "failed",
+      "physical_requests": 2,
+      "conservative_tokens": 117534,
+      "recoveries": 0,
+      "cost_cny": "unknown",
+      "actual_models": {
+        "deepseek-v4-flash": 2
+      },
+      "actual_profile_attempts": {
+        "semantic_extraction__scorpio_deepseek": 2
+      },
+      "reported_usage_sum": {
+        "input_tokens": 82511,
+        "output_tokens": 35023,
+        "total_tokens": 117534
+      },
+      "unknown_usage_attempts": 0,
+      "original_ledger_sha256": "2f1187c2918cfce1eaacff178846cbfd4bac7645f0fdc8c3c4141b82ed405396",
+      "retained_old_model_calls_charged_again": false,
+      "ledger_path": "/home/python/Quote/data/QuoteBak/company-profile-6gv-runtime-20261205/checkpoints/executions/profile-http-d99263610b37b2126884cfc767d40728/budget.json",
+      "new_physical_receipts": [
+        {
+          "path": "/home/python/Quote/data/QuoteBak/company-profile-6gv-runtime-20261205/checkpoints/executions/profile-http-d99263610b37b2126884cfc767d40728/receipts/001.json",
+          "sha256": "756caff1121e4f4afa743197df6dba1284155fa54ea29933245d5a0ebf80160c"
+        },
+        {
+          "path": "/home/python/Quote/data/QuoteBak/company-profile-6gv-runtime-20261205/checkpoints/executions/profile-http-d99263610b37b2126884cfc767d40728/receipts/002.json",
+          "sha256": "c393a887e997010fadc7ae12271950310d07f90b33a96a3edb9ff576d5438945"
+        }
+      ],
+      "created_at": "2026-12-05T14:54:18.515524+00:00",
+      "updated_at": "2026-12-05T14:58:13.936110+00:00",
+      "task_elapsed_seconds": 235.420586
+    },
+    {
+      "instrument_id": "000626.SZ",
+      "task_id": "profile-http-8f067028f1ac3d159a4ae8783d6a4320",
+      "phase": "new_first_eight_original_app",
+      "state": "completed",
+      "physical_requests": 10,
+      "conservative_tokens": 355244,
+      "recoveries": 0,
+      "cost_cny": "unknown",
+      "actual_models": {
+        "deepseek-v4-flash": 5,
+        "grok-4.7": 2,
+        "glm-5.3-flash": 1,
+        "gpt-6.2-sol": 2
+      },
+      "actual_profile_attempts": {
+        "semantic_extraction__scorpio_deepseek": 5,
+        "workpaper_review__scorpio_grok": 2,
+        "semantic_extraction__zai": 1,
+        "workpaper_review__scorpio_chatgpt_sol": 2
+      },
+      "reported_usage_sum": {
+        "input_tokens": 229880,
+        "output_tokens": 62815,
+        "total_tokens": 355244
+      },
+      "unknown_usage_attempts": 0,
+      "original_ledger_sha256": "b1d75f2c2c799e3f846da80fbed64d22baeb569b7c28bf6f95df4a2cda32fb0e",
+      "retained_old_model_calls_charged_again": false,
+      "ledger_path": "/home/python/Quote/data/QuoteBak/company-profile-6gv-runtime-20261205/checkpoints/executions/profile-http-8f067028f1ac3d159a4ae8783d6a4320/budget.json",
+      "new_physical_receipts": [
+        {
+          "path": "/home/python/Quote/data/QuoteBak/company-profile-6gv-runtime-20261205/checkpoints/executions/profile-http-8f067028f1ac3d159a4ae8783d6a4320/receipts/001.json",
+          "sha256": "02c36296b456caa8cda3527cfa719eb5b4cb2bc9134e0bcb3b32e00e867093cc"
+        },
+        {
+          "path": "/home/python/Quote/data/QuoteBak/company-profile-6gv-runtime-20261205/checkpoints/executions/profile-http-8f067028f1ac3d159a4ae8783d6a4320/receipts/002.json",
+          "sha256": "a1a3652be8391fb81e1991cdb3aa6d7cf902e70021c4ce3c0deff7f93dbf0bfd"
+        },
+        {
+          "path": "/home/python/Quote/data/QuoteBak/company-profile-6gv-runtime-20261205/checkpoints/executions/profile-http-8f067028f1ac3d159a4ae8783d6a4320/receipts/003.json",
+          "sha256": "dfc1703b98bdbb879d69426651f4b88c8c046fc1304b51c5c7c9e1edbac63df8"
+        },
+        {
+          "path": "/home/python/Quote/data/QuoteBak/company-profile-6gv-runtime-20261205/checkpoints/executions/profile-http-8f067028f1ac3d159a4ae8783d6a4320/receipts/004.json",
+          "sha256": "f700f496a8f8e40c7e314f100e79757e70d24c47a81d40c8b0b116f95f9358e7"
+        },
+        {
+          "path": "/home/python/Quote/data/QuoteBak/company-profile-6gv-runtime-20261205/checkpoints/executions/profile-http-8f067028f1ac3d159a4ae8783d6a4320/receipts/005.json",
+          "sha256": "0913e9632193c13524a125b36dfbe47c3fc2c5fef24fc72182ae30f6463f7e11"
+        },
+        {
+          "path": "/home/python/Quote/data/QuoteBak/company-profile-6gv-runtime-20261205/checkpoints/executions/profile-http-8f067028f1ac3d159a4ae8783d6a4320/receipts/006.json",
+          "sha256": "91d0e717d5aea91c611681dcdb5a66bc3822eb5b186c784ba6d1b2bdd55c56cd"
+        },
+        {
+          "path": "/home/python/Quote/data/QuoteBak/company-profile-6gv-runtime-20261205/checkpoints/executions/profile-http-8f067028f1ac3d159a4ae8783d6a4320/receipts/007.json",
+          "sha256": "894470a43ca632b0d82b264a6e700b448eaae66eb6d378959bd40700301f8067"
+        },
+        {
+          "path": "/home/python/Quote/data/QuoteBak/company-profile-6gv-runtime-20261205/checkpoints/executions/profile-http-8f067028f1ac3d159a4ae8783d6a4320/receipts/008.json",
+          "sha256": "6c1f59af383b2dcbd82c65acdbf183b9604a595fc45a5961f85cfdcd359ec40a"
+        },
+        {
+          "path": "/home/python/Quote/data/QuoteBak/company-profile-6gv-runtime-20261205/checkpoints/executions/profile-http-8f067028f1ac3d159a4ae8783d6a4320/receipts/009.json",
+          "sha256": "3eb23757e5264690bd7c1271de343bddae7593bffe9a75f6f39a336529202c8b"
+        },
+        {
+          "path": "/home/python/Quote/data/QuoteBak/company-profile-6gv-runtime-20261205/checkpoints/executions/profile-http-8f067028f1ac3d159a4ae8783d6a4320/receipts/010.json",
+          "sha256": "73fe378d59c59f5acb33c1183e09c4ac228cc3512026102793147582db97c4e5"
+        }
+      ],
+      "created_at": "2026-12-05T14:58:18.507938+00:00",
+      "updated_at": "2026-12-05T15:19:38.310161+00:00",
+      "task_elapsed_seconds": 1279.802223
+    },
+    {
+      "instrument_id": "000157.SZ",
+      "task_id": "profile-http-3baf42fdd14526a50b4a5a24068053f2",
+      "phase": "new_remaining_five_repaired_app",
+      "state": "completed",
+      "physical_requests": 6,
+      "conservative_tokens": 519030,
+      "recoveries": 1,
+      "cost_cny": "unknown",
+      "actual_models": {
+        "deepseek-v4-flash": 3,
+        "grok-4.7": 2,
+        "gpt-6.2-sol": 1
+      },
+      "actual_profile_attempts": {
+        "semantic_extraction__scorpio_deepseek": 3,
+        "workpaper_review__scorpio_grok": 2,
+        "workpaper_review__scorpio_chatgpt_sol": 1
+      },
+      "reported_usage_sum": {
+        "input_tokens": 188036,
+        "output_tokens": 39623,
+        "total_tokens": 267806
+      },
+      "unknown_usage_attempts": 1,
+      "original_ledger_sha256": "c2b0d738d069944af0b96237a5b968a4c9c9bdb5f57c04bd7cdce2499c8657df",
+      "retained_old_model_calls_charged_again": false,
+      "ledger_path": "/home/python/Quote/data/QuoteBak/company-profile-6gv-runtime-20261205/checkpoints/executions/profile-http-3baf42fdd14526a50b4a5a24068053f2/budget.json",
+      "new_physical_receipts": [
+        {
+          "path": "/home/python/Quote/data/QuoteBak/company-profile-6gv-runtime-20261205/checkpoints/executions/profile-http-3baf42fdd14526a50b4a5a24068053f2/receipts/001.json",
+          "sha256": "94bb1e1bdb3becfa006bf970a94de03829424a5ca6c8bf3b5fcf9a2aa9d575d5"
+        },
+        {
+          "path": "/home/python/Quote/data/QuoteBak/company-profile-6gv-runtime-20261205/checkpoints/executions/profile-http-3baf42fdd14526a50b4a5a24068053f2/receipts/002.json",
+          "sha256": "e2caf0072ab8358d8e56d3452014c01e0e55b5baf51d2c55a10cd9ce91afcd3a"
+        },
+        {
+          "path": "/home/python/Quote/data/QuoteBak/company-profile-6gv-runtime-20261205/checkpoints/executions/profile-http-3baf42fdd14526a50b4a5a24068053f2/receipts/003.json",
+          "sha256": "29f9901a2b6803d583c2e553d7b7b11a9320109ed01d6599b57aef00fc544894"
+        },
+        {
+          "path": "/home/python/Quote/data/QuoteBak/company-profile-6gv-runtime-20261205/checkpoints/executions/profile-http-3baf42fdd14526a50b4a5a24068053f2/receipts/004.json",
+          "sha256": "c790ab5b2a3e06c6dafc6d8619bd9537d575d0c9f752458754989c9be4c0008f"
+        },
+        {
+          "path": "/home/python/Quote/data/QuoteBak/company-profile-6gv-runtime-20261205/checkpoints/executions/profile-http-3baf42fdd14526a50b4a5a24068053f2/receipts/005.json",
+          "sha256": "05ef65c0d9e293390d3fc9005396884b9c3cc314af21ab4ddf444be9c75f2d6a"
+        },
+        {
+          "path": "/home/python/Quote/data/QuoteBak/company-profile-6gv-runtime-20261205/checkpoints/executions/profile-http-3baf42fdd14526a50b4a5a24068053f2/receipts/006.json",
+          "sha256": "2f927379bfe147d73126ef23fc6b7435ba539c3b586641bb9722701764f13ca4"
+        }
+      ],
+      "created_at": "2026-12-05T15:40:56.722994+00:00",
+      "updated_at": "2026-12-05T15:53:38.015235+00:00",
+      "task_elapsed_seconds": 761.292241
+    },
+    {
+      "instrument_id": "300308.SZ",
+      "task_id": "profile-http-cf815d9dbd0a0b55fedd8e8ee39c7c78",
+      "phase": "new_remaining_five_repaired_app",
+      "state": "completed",
+      "physical_requests": 3,
+      "conservative_tokens": 208810,
+      "recoveries": 0,
+      "cost_cny": "unknown",
+      "actual_models": {
+        "glm-5.3-flash": 1,
+        "deepseek-v4-flash": 1,
+        "grok-4.7": 1
+      },
+      "actual_profile_attempts": {
+        "semantic_extraction__zai": 1,
+        "semantic_extraction__scorpio_deepseek": 1,
+        "workpaper_review__scorpio_grok": 1
+      },
+      "reported_usage_sum": {
+        "input_tokens": 117488,
+        "output_tokens": 57002,
+        "total_tokens": 208810
+      },
+      "unknown_usage_attempts": 0,
+      "original_ledger_sha256": "8dec5fbca87b840e5d14f0f92af5ee147dbc21f599a108afb6a066a7ca526232",
+      "retained_old_model_calls_charged_again": false,
+      "ledger_path": "/home/python/Quote/data/QuoteBak/company-profile-6gv-runtime-20261205/checkpoints/executions/profile-http-cf815d9dbd0a0b55fedd8e8ee39c7c78/budget.json",
+      "new_physical_receipts": [
+        {
+          "path": "/home/python/Quote/data/QuoteBak/company-profile-6gv-runtime-20261205/checkpoints/executions/profile-http-cf815d9dbd0a0b55fedd8e8ee39c7c78/receipts/001.json",
+          "sha256": "20c6fc2f9b969507cff0140f8021c0c2c343a6eeb5ae7aa95fb75e8f93f752c4"
+        },
+        {
+          "path": "/home/python/Quote/data/QuoteBak/company-profile-6gv-runtime-20261205/checkpoints/executions/profile-http-cf815d9dbd0a0b55fedd8e8ee39c7c78/receipts/002.json",
+          "sha256": "09092568f5455468f5be406bb236a96b0bbe52fdb3faf2b21c689962f2045cef"
+        },
+        {
+          "path": "/home/python/Quote/data/QuoteBak/company-profile-6gv-runtime-20261205/checkpoints/executions/profile-http-cf815d9dbd0a0b55fedd8e8ee39c7c78/receipts/003.json",
+          "sha256": "79154206536cc80f747dd0c0c2c879ce000e8cad4a6769180fb4ce833cc910f3"
+        }
+      ],
+      "created_at": "2026-12-05T15:53:44.861131+00:00",
+      "updated_at": "2026-12-05T16:06:00.047730+00:00",
+      "task_elapsed_seconds": 735.186599
+    },
+    {
+      "instrument_id": "600004.SH",
+      "task_id": "profile-http-0d8fe26113fda631f9cf13ef1f751769",
+      "phase": "new_remaining_five_repaired_app",
+      "state": "completed",
+      "physical_requests": 8,
+      "conservative_tokens": 323383,
+      "recoveries": 0,
+      "cost_cny": "unknown",
+      "actual_models": {
+        "deepseek-v4-flash": 5,
+        "gpt-6.2-sol": 2,
+        "grok-4.7": 1
+      },
+      "actual_profile_attempts": {
+        "semantic_extraction__scorpio_deepseek": 5,
+        "workpaper_review__scorpio_chatgpt_sol": 2,
+        "workpaper_review__scorpio_grok": 1
+      },
+      "reported_usage_sum": {
+        "input_tokens": 227928,
+        "output_tokens": 77034,
+        "total_tokens": 323383
+      },
+      "unknown_usage_attempts": 0,
+      "original_ledger_sha256": "620e1a9747e024cc488a12e3b93f093ec5a2489a74a995b4f97cc1698721c108",
+      "retained_old_model_calls_charged_again": false,
+      "ledger_path": "/home/python/Quote/data/QuoteBak/company-profile-6gv-runtime-20261205/checkpoints/executions/profile-http-0d8fe26113fda631f9cf13ef1f751769/budget.json",
+      "new_physical_receipts": [
+        {
+          "path": "/home/python/Quote/data/QuoteBak/company-profile-6gv-runtime-20261205/checkpoints/executions/profile-http-0d8fe26113fda631f9cf13ef1f751769/receipts/001.json",
+          "sha256": "da5f609642b27f8e5536ee8667c47c5f02f1f54d6de54ebb25bd133eb14f7608"
+        },
+        {
+          "path": "/home/python/Quote/data/QuoteBak/company-profile-6gv-runtime-20261205/checkpoints/executions/profile-http-0d8fe26113fda631f9cf13ef1f751769/receipts/002.json",
+          "sha256": "5ab685ecf3eeb325ef1ddfe0ce015fb68b46c73af53362b6089cc40a4d7b6907"
+        },
+        {
+          "path": "/home/python/Quote/data/QuoteBak/company-profile-6gv-runtime-20261205/checkpoints/executions/profile-http-0d8fe26113fda631f9cf13ef1f751769/receipts/003.json",
+          "sha256": "a4d8251fd00913b4b06f5e0cc7041d926a97320050bb4ee0374c8a9a66056911"
+        },
+        {
+          "path": "/home/python/Quote/data/QuoteBak/company-profile-6gv-runtime-20261205/checkpoints/executions/profile-http-0d8fe26113fda631f9cf13ef1f751769/receipts/004.json",
+          "sha256": "3039bc47688274a451c2a508fbdee8af733fefb93605597b695591a4ebd12aa1"
+        },
+        {
+          "path": "/home/python/Quote/data/QuoteBak/company-profile-6gv-runtime-20261205/checkpoints/executions/profile-http-0d8fe26113fda631f9cf13ef1f751769/receipts/005.json",
+          "sha256": "943ed36d2bb3931954451fe51a01b55d484bc1d2ed858032d56fd8afd62b4c58"
+        },
+        {
+          "path": "/home/python/Quote/data/QuoteBak/company-profile-6gv-runtime-20261205/checkpoints/executions/profile-http-0d8fe26113fda631f9cf13ef1f751769/receipts/006.json",
+          "sha256": "7ea2a77da4d4f0260112c83ee206e57caf07fd63d575c4680ae4748d54921b7e"
+        },
+        {
+          "path": "/home/python/Quote/data/QuoteBak/company-profile-6gv-runtime-20261205/checkpoints/executions/profile-http-0d8fe26113fda631f9cf13ef1f751769/receipts/007.json",
+          "sha256": "abf7dbb3df00f9d3b5880495e76ddbdc9bdc11f7e1a32d9f7f20e2ec60bab147"
+        },
+        {
+          "path": "/home/python/Quote/data/QuoteBak/company-profile-6gv-runtime-20261205/checkpoints/executions/profile-http-0d8fe26113fda631f9cf13ef1f751769/receipts/008.json",
+          "sha256": "58d6336e04fcb90a97dd059ed5e7cb1cd70f9d138f13c5bf105500e93f59b785"
+        }
+      ],
+      "created_at": "2026-12-05T16:06:07.714117+00:00",
+      "updated_at": "2026-12-05T16:21:12.061944+00:00",
+      "task_elapsed_seconds": 904.347827
+    },
+    {
+      "instrument_id": "600926.SH",
+      "task_id": "profile-http-588a26e2f270b1032941af1703486d0d",
+      "phase": "new_remaining_five_repaired_app",
+      "state": "completed",
+      "physical_requests": 7,
+      "conservative_tokens": 673928,
+      "recoveries": 2,
+      "cost_cny": "unknown",
+      "actual_models": {
+        "glm-5.3-flash": 1,
+        "deepseek-v4-flash": 3,
+        "grok-4.7": 1,
+        "gpt-6.2-sol": 2
+      },
+      "actual_profile_attempts": {
+        "semantic_extraction__zai": 1,
+        "semantic_extraction__scorpio_deepseek": 2,
+        "workpaper_review__scorpio_grok": 1,
+        "workpaper_review__scorpio_chatgpt_sol": 2,
+        "workpaper_review__scorpio_deepseek": 1
+      },
+      "reported_usage_sum": {
+        "input_tokens": 260742,
+        "output_tokens": 108561,
+        "total_tokens": 369303
+      },
+      "unknown_usage_attempts": 1,
+      "original_ledger_sha256": "ba0e6379e9f487924f17b50b4c4fc88eb241dc1c04a8a2beca4f879a74fbcd94",
+      "retained_old_model_calls_charged_again": false,
+      "ledger_path": "/home/python/Quote/data/QuoteBak/company-profile-6gv-runtime-20261205/checkpoints/executions/profile-http-588a26e2f270b1032941af1703486d0d/budget.json",
+      "new_physical_receipts": [
+        {
+          "path": "/home/python/Quote/data/QuoteBak/company-profile-6gv-runtime-20261205/checkpoints/executions/profile-http-588a26e2f270b1032941af1703486d0d/receipts/001.json",
+          "sha256": "932ad403c867fe7a58236160979df9164d4f9cb945f9cfe61a2ebeb6ba79bfdb"
+        },
+        {
+          "path": "/home/python/Quote/data/QuoteBak/company-profile-6gv-runtime-20261205/checkpoints/executions/profile-http-588a26e2f270b1032941af1703486d0d/receipts/002.json",
+          "sha256": "121f61e8ec0408ecff3af6a927166cf675676a71a05465577dcb9b604ae574bd"
+        },
+        {
+          "path": "/home/python/Quote/data/QuoteBak/company-profile-6gv-runtime-20261205/checkpoints/executions/profile-http-588a26e2f270b1032941af1703486d0d/receipts/003.json",
+          "sha256": "85152c0ff63fc35c6356bafdb753cdd406c97570ca4005f746839d3d0fd2c638"
+        },
+        {
+          "path": "/home/python/Quote/data/QuoteBak/company-profile-6gv-runtime-20261205/checkpoints/executions/profile-http-588a26e2f270b1032941af1703486d0d/receipts/004.json",
+          "sha256": "5def39499e13221df79252cbdaa611b7e701af0a44acf318833c4ae178297769"
+        },
+        {
+          "path": "/home/python/Quote/data/QuoteBak/company-profile-6gv-runtime-20261205/checkpoints/executions/profile-http-588a26e2f270b1032941af1703486d0d/receipts/005.json",
+          "sha256": "395a60f5adc9bb3b5fb9ce28e085d780c9adacb81a0de0e71bc8e46b2a7371d2"
+        },
+        {
+          "path": "/home/python/Quote/data/QuoteBak/company-profile-6gv-runtime-20261205/checkpoints/executions/profile-http-588a26e2f270b1032941af1703486d0d/receipts/006.json",
+          "sha256": "e20893cc2ada362779ecefc5034f7fb7cba027c56be3d90f8025a3fc4df73890"
+        },
+        {
+          "path": "/home/python/Quote/data/QuoteBak/company-profile-6gv-runtime-20261205/checkpoints/executions/profile-http-588a26e2f270b1032941af1703486d0d/receipts/007.json",
+          "sha256": "a7151c28f382e3ee797007e82e939fa3777664be239e22fb8c83e93ea4687471"
+        }
+      ],
+      "created_at": "2026-12-05T16:21:19.898392+00:00",
+      "updated_at": "2026-12-05T16:45:08.110482+00:00",
+      "task_elapsed_seconds": 1428.21209
+    },
+    {
+      "instrument_id": "002091.SZ",
+      "task_id": "profile-http-be8bd766601c1ef28d77f7d2a31984bc",
+      "phase": "new_remaining_five_repaired_app",
+      "state": "completed",
+      "physical_requests": 3,
+      "conservative_tokens": 162714,
+      "recoveries": 0,
+      "cost_cny": "unknown",
+      "actual_models": {
+        "deepseek-v4-flash": 2,
+        "grok-4.7": 1
+      },
+      "actual_profile_attempts": {
+        "semantic_extraction__scorpio_deepseek": 2,
+        "workpaper_review__scorpio_grok": 1
+      },
+      "reported_usage_sum": {
+        "input_tokens": 106045,
+        "output_tokens": 29877,
+        "total_tokens": 162714
+      },
+      "unknown_usage_attempts": 0,
+      "original_ledger_sha256": "ea91884b3288094a94ae2de632f1ecd1c4bca249f5b5547bebcf6647da682680",
+      "retained_old_model_calls_charged_again": false,
+      "ledger_path": "/home/python/Quote/data/QuoteBak/company-profile-6gv-runtime-20261205/checkpoints/executions/profile-http-be8bd766601c1ef28d77f7d2a31984bc/budget.json",
+      "new_physical_receipts": [
+        {
+          "path": "/home/python/Quote/data/QuoteBak/company-profile-6gv-runtime-20261205/checkpoints/executions/profile-http-be8bd766601c1ef28d77f7d2a31984bc/receipts/001.json",
+          "sha256": "7f5e44cfd3f80d9ee66d7f99b88381743d66d6145b0ff73ec46ceffa5f31fcc2"
+        },
+        {
+          "path": "/home/python/Quote/data/QuoteBak/company-profile-6gv-runtime-20261205/checkpoints/executions/profile-http-be8bd766601c1ef28d77f7d2a31984bc/receipts/002.json",
+          "sha256": "d65636a35755a7615d81861d7c84016bd001b744bab0107d9761a595d6c410fe"
+        },
+        {
+          "path": "/home/python/Quote/data/QuoteBak/company-profile-6gv-runtime-20261205/checkpoints/executions/profile-http-be8bd766601c1ef28d77f7d2a31984bc/receipts/003.json",
+          "sha256": "0604ae3c8c4f173b6f2812941716ddc24b0624cf81856793d9dd1f9dec3b085c"
+        }
+      ],
+      "created_at": "2026-12-05T16:45:15.788562+00:00",
+      "updated_at": "2026-12-05T16:54:02.030072+00:00",
+      "task_elapsed_seconds": 526.24151
+    }
+  ],
+  "same_clock": {
+    "started_wall": 1796476409.0321379,
+    "total_seconds": 104400,
+    "dispatch_seconds": 86400,
+    "authority": "6.GV user authorized card"
+  },
+  "elapsed": {
+    "whole_business_wall_seconds": 13232.997934103012,
+    "start_Asia_Shanghai": "2026-12-05T21:13:29.032138+08:00",
+    "last_company_terminal_Asia_Shanghai": "2026-12-06T00:54:02.030072+08:00",
+    "summed_13_task_seconds": 10844.43912,
+    "offline_preparation_and_post_run_audit_included": false,
+    "manual_active_development_and_audit": "not_precisely_measured"
+  },
+  "states": {
+    "completed": 12,
+    "failed": 3
+  },
+  "phase_counts": {
+    "saved_response_missing_repair_and_final": 2,
+    "new_first_eight_original_app": 8,
+    "new_remaining_five_repaired_app": 5
+  },
+  "no_supplier_price_or_total_RMB_promise": true,
+  "reasoning_body": "not retained by protocol transport; numeric reasoning usage telemetry remains",
+  "same_HTTP_window": {
+    "original_max": 13,
+    "old_accepted": 8,
+    "new_accepted": 5,
+    "final_accepted": 13,
+    "old_eight_not_resubmitted": true,
+    "clock_reset": false
+  }
+}

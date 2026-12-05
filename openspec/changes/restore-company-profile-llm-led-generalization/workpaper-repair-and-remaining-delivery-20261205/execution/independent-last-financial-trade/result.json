@@ -1,0 +1,114 @@
+{
+  "reviewer": "6.GV independent source A4",
+  "state": "independent_audit_complete_main_A_safe_decisions_pending",
+  "root": "/home/python/Quote/data/QuoteBak/company-profile-6gv-review-last-financial-trade-20261205",
+  "companies": [
+    {
+      "instrument_id": "600926.SH",
+      "terminal_state": "completed",
+      "terminal_updated_at": "2026-12-05T16:45:08.110482+00:00",
+      "task_id": "profile-http-588a26e2f270b1032941af1703486d0d",
+      "reading_work_id": "bp-work-cffb032ff7cf1238e4b21c1a",
+      "audit_path": "/home/python/Quote/data/QuoteBak/company-profile-6gv-review-last-financial-trade-20261205/audit/600926.SH.json",
+      "audit_sha256": "5f951dab091c91e302141af3ef617773662bbfdcf8c721bf922c775fa5d12965",
+      "current_record_sha256": "a13f5b54bc9d9b902b1f64271cf687a27971ac1552e20fda8ebd9fc20fd442d0",
+      "records_audited": 76,
+      "economic_unique_objects": 75,
+      "supported": 73,
+      "errors": 1,
+      "unconfirmed": 1,
+      "core_supported": 3,
+      "core_denominator": 3,
+      "supplementary_target": 20,
+      "supplementary_population_and_census": 20,
+      "surviving_metrics": 67,
+      "non_null_standardized_values": 0,
+      "scope": "current visible company projection census; not full-report completeness or formal new-cohort accuracy",
+      "priority_for_main_A": [
+        {
+          "fact_id": "od-n06",
+          "kind": "proven_period_mismatch",
+          "source_pages": [47,50,56,57],
+          "binding": "source-0043/source-0046/source-0049 of this exact reading",
+          "reason": "Fact period=2025, but the AI wealth/marketing/risk/cost exploration clause comes from physical p57 under the p56 heading 2026 annual management measures.",
+          "safe_requirement": "Do not publish this mixed-period object as a confirmed 2025 activity; main A decides local protection and dependent use."
+        },
+        {
+          "fact_id": "oi-n03",
+          "kind": "self_citation_incomplete_not_fabricated",
+          "source_pages_bound": [50],
+          "corroborating_page": 51,
+          "reason": "The claim includes the customer service center, which is on p51; its own citation only binds p50. Original report supports the existence, but complete self-bound citation remains unconfirmed for main A."
+        }
+      ]
+    },
+    {
+      "instrument_id": "002091.SZ",
+      "terminal_state": "completed",
+      "terminal_updated_at": "2026-12-05T16:54:02.030072+00:00",
+      "task_id": "profile-http-be8bd766601c1ef28d77f7d2a31984bc",
+      "reading_work_id": "bp-work-51a82a009784099bf47545e5",
+      "audit_path": "/home/python/Quote/data/QuoteBak/company-profile-6gv-review-last-financial-trade-20261205/audit/002091.SZ.json",
+      "audit_sha256": "f1a50cb9cdb2f506e07f126576e33ffd41baffe7d18dcb598b7db0754e8776f2",
+      "current_record_sha256": "a6c66298a28f7b81180d4df919c6e1ae18e8bdd939e88f6f4c38819e3e7d49a5",
+      "records_audited": 32,
+      "economic_unique_objects": 31,
+      "supported": 30,
+      "errors": 0,
+      "unconfirmed": 1,
+      "core_supported": 3,
+      "core_denominator": 3,
+      "supplementary_target": 20,
+      "supplementary_population_and_census": 9,
+      "surviving_metrics": 40,
+      "non_null_standardized_values": 40,
+      "numeric_value_matches": 40,
+      "metrics_with_confirmed_local_subject_scope": 38,
+      "scope": "current visible company projection census; insufficient supplementary population fully checked, no split or number inflation",
+      "priority_for_main_A": [
+        {
+          "fact_id": "od-5",
+          "kind": "source_actor_uncertainty_not_proven_fabrication",
+          "source_pages": [18,19],
+          "reason": "Patent counts 211/17 and international subset 2 are supported, but the source-native company actor in the chemical/new-energy subsection does not independently disambiguate a whole-group total. Main A may assess report-default group scope under product policy §13.4.",
+          "safe_requirement": "Retain source wording; do not treat the unresolved actor as a proved error or reject C1-C3. Group-total comparability awaits main A."
+        }
+      ]
+    }
+  ],
+  "protection": {
+    "path": "/home/python/Quote/data/QuoteBak/company-profile-6gv-review-last-financial-trade-20261205/audit/inputs.json",
+    "sha256": "92b608436db0abbe5d747bb60380d0633c95c632fdda3f22aa18c0830fa85142",
+    "references_and_pdf_hashes_unchanged": true,
+    "four_seed_current_record_hashes_unchanged": true,
+    "two_terminal_hashes_unchanged": true,
+    "helper_code_hash_unchanged": true
+  },
+  "cleanup": {
+    "removed_owned_rebuildable_packs": [
+      "/home/python/Quote/data/QuoteBak/company-profile-6gv-inspect-20261205/600926.SH-A4.json",
+      "/home/python/Quote/data/QuoteBak/company-profile-6gv-inspect-20261205/002091.SZ-A4.json"
+    ],
+    "removed_logical_bytes": 783946,
+    "recovery": "Original records and helper are unchanged; exact projection can be regenerated, and original read hashes are retained in each audit.",
+    "retained": ["audit/inputs.json","audit/600926.SH.json","audit/002091.SZ.json","result.md","result.json"],
+    "unknown_parallel_or_original_artifacts_removed": false
+  },
+  "actions": {
+    "new_model_calls": 0,
+    "network_calls": 0,
+    "new_business_tasks": 0,
+    "database_connections": 0,
+    "new_test_framework": false,
+    "production_code_config_STOP_Git_OpenSpec_changed": false,
+    "commit_or_push": false,
+    "safe_output_or_use_review_changed": false
+  },
+  "limitations": [
+    "Only the two assigned stocks were audited, after each entire company terminal; first_read was never promoted to complete automatic quality.",
+    "Unknowns are retained in the conservative denominator; source-faithful nulls and local enum ambiguity are not treated as fabricated numbers or whole-company failures.",
+    "Only completely identical same-actor/period/view assertions were aliased; differing views of equal amounts were retained.",
+    "No GU or current first score is rewritten; no claim of 5/13 same-version or formal new20 acceptance.",
+    "Main A retains final responsibility for the three localized fidelity decisions and safe delivery."
+  ]
+}

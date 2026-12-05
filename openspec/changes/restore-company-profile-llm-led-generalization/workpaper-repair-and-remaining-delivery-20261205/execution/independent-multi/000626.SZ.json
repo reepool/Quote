@@ -1,0 +1,3359 @@
+{
+  "audit_role": "6.GV independent source reviewer A3; not B or tested model",
+  "instrument_id": "000626.SZ",
+  "scope": "只读当前可见实际对象census；独立来源判定供主A最终裁决",
+  "review_layer": "current_complete_automatic_workpaper_after_terminal",
+  "final_decision_owner": "A_main_thread",
+  "final_quality_adjudication": "pending_A_main_thread",
+  "identity": {
+    "helper_pack_sha256": "f4c0aae434dd61bfdd2be52f205bbcf32a89aadbf499a5f5556a045dc916e840",
+    "helper_observed_at": "2026-12-05T15:22:52.392421+00:00",
+    "frozen_reads_sha256": "df9ec13781ab3c6a2574aac3ec4343e4ce6c51731959c97dddfb414e6632fd93",
+    "base_work_id": "bp-work-ba973c4ec8faa2a98853ebdf",
+    "latest_reading_work_id": "bp-work-5ca890be9e850f0b41bc3c0d",
+    "readings": [
+      {
+        "work_id": "bp-work-ba973c4ec8faa2a98853ebdf",
+        "workpaper_sha256": "3612557227ea47fa42bd4e87cd916a190cbf8a666336e61f5c6295a44cec023e",
+        "review_execution": "deferred"
+      },
+      {
+        "work_id": "bp-work-3acb24d9105da3e0a660179c",
+        "workpaper_sha256": "7326fb0d68ded8e2450f730ce9b52278d2b3ff6b3dfc8f661dc1f85c8e45cfeb",
+        "review_execution": null
+      },
+      {
+        "work_id": "bp-work-5ca890be9e850f0b41bc3c0d",
+        "workpaper_sha256": "3d4b30de575eab449dddc599a60b07e15c72813f239d9dad8696600046979ba9",
+        "review_execution": null
+      }
+    ],
+    "report": {
+      "instrument_id": "000626.SZ",
+      "report_id": "asset_a8f1d70a452839403a288288bcde6fc0",
+      "document_version": "87550480388a558010e710cbdcfd7a2693df1e5f36e3176882e70ade4ea37676",
+      "report_period": "2025-12-31",
+      "published_at": "2026-04-23T16:00:00+00:00",
+      "document_type": "annual_report"
+    },
+    "reference_path": "openspec/changes/restore-company-profile-llm-led-generalization/workpaper-fixed20-live-source-follow-up-20261203/references/000626.SZ.json",
+    "reference_sha256": "c3198982fc1060d1f539f8f436aa12751d0bfe5a76cd9fd4d0e7e4ee9f427efc",
+    "reference_document_version": "87550480388a558010e710cbdcfd7a2693df1e5f36e3176882e70ade4ea37676",
+    "reference_hash_checked": true,
+    "official_pdf_hash_checked": true,
+    "official_pdf": "/home/python/Quote/data/filings/announcements/blobs/87/87550480388a558010e710cbdcfd7a2693df1e5f36e3176882e70ade4ea37676.pdf"
+  },
+  "execution": {
+    "run_id": "profile-http-8f067028f1ac3d159a4ae8783d6a4320",
+    "result_path": "/home/python/Quote/data/QuoteBak/company-profile-6gv-runtime-20261205/checkpoints/executions/profile-http-8f067028f1ac3d159a4ae8783d6a4320/result.json",
+    "business_result_state": "completed",
+    "outer_task_status_at_assignment": "inflight_then_terminal_completed_before_review",
+    "review_not_started": false,
+    "review_batch_state": "completed",
+    "source_gap_follow_up_state": "completed",
+    "review_completed_with_open_findings": true,
+    "automatic_complete_layer_assessed": true
+  },
+  "method": {
+    "requirements_order": "产品总需求当前目标/主体/期间/原文不确定性 → 验收最新卡/4.2—4.3/5 → delivery最新卡 → A/B v3及6.GV实施卡；business-first-goal限制调查范围",
+    "source_binding": "每条只取同reading_work_id记录中的evidence_id及其source_span；相同source编号跨读次不共享真值。参考仅用于源先行漏项，不替代当前绑定证据。",
+    "human_reading": "已读全部当前可见正文、现存指标及所绑quote；对引用原页由本地pypdf按物理页只读提取，主要表格/疑点回原页核行列和单位。原页提取顺序/页眉差异不作语义评分器。未建测试/验证平台。",
+    "source_evidence_pages": [
+      8,
+      11,
+      12,
+      13,
+      14,
+      17,
+      18,
+      19,
+      20,
+      24,
+      25,
+      26,
+      27,
+      28,
+      29,
+      30,
+      31,
+      32,
+      33
+    ],
+    "supplementary_target": 20,
+    "supplementary_actual_unique_population": 7,
+    "supplementary_actual_unique_reviewed": 7,
+    "supplementary_population_below_target": true,
+    "selection": "全查当前对象，不抽样/拆条/增写凑20；核心和高风险全查。组间可重叠，合计按reading_work_id+fact_id再人工aliases去重。",
+    "denominator": "仅实际可见经济对象；未评、历史被隔离及非经济定义不自动算正确。两failed链不能混入完整自动分母。"
+  },
+  "counts": {
+    "raw_visible_objects": 43,
+    "raw_reviewed_objects": 43,
+    "raw_source_supported": 42,
+    "raw_error": 1,
+    "raw_not_confirmed": 0,
+    "raw_not_assessed": 0,
+    "alias_records": 5,
+    "non_economic_report_definitions": 0,
+    "economic_unique_reviewed": 38,
+    "unique_source_supported": 37,
+    "unique_error": 1,
+    "unique_not_confirmed": 0,
+    "unique_not_assessed": 0,
+    "metric_count": 30,
+    "metric_value_null_count": 0,
+    "previously_excluded_projection_entries": 38
+  },
+  "group_counts": {
+    "core_support": {
+      "raw_population": 16,
+      "raw_reviewed": 16,
+      "canonical_unique_population": 14,
+      "canonical_unique_reviewed": 14,
+      "source_supported": 14,
+      "error": 0,
+      "not_confirmed": 0
+    },
+    "high_risk": {
+      "raw_population": 21,
+      "raw_reviewed": 21,
+      "canonical_unique_population": 20,
+      "canonical_unique_reviewed": 20,
+      "source_supported": 19,
+      "error": 1,
+      "not_confirmed": 0
+    },
+    "supplementary": {
+      "raw_population": 9,
+      "raw_reviewed": 9,
+      "canonical_unique_population": 7,
+      "canonical_unique_reviewed": 7,
+      "source_supported": 7,
+      "error": 0,
+      "not_confirmed": 0
+    }
+  },
+  "manual_dedup": {
+    "aliases": [
+      {
+        "alias": "cc-n2",
+        "canonical_ids": [
+          "rm-n3"
+        ],
+        "reason": "人工逐条比较：同一时期/对象的重复概述或被目标完整包含的经济断言，无新独立经济信息；只在审核统计去重，原记录/指标/来源均保留，不改业务投影。"
+      },
+      {
+        "alias": "cc-n3",
+        "canonical_ids": [
+          "ps-n2"
+        ],
+        "reason": "人工逐条比较：同一时期/对象的重复概述或被目标完整包含的经济断言，无新独立经济信息；只在审核统计去重，原记录/指标/来源均保留，不改业务投影。"
+      },
+      {
+        "alias": "mc-n3",
+        "canonical_ids": [
+          "ps-n6"
+        ],
+        "reason": "人工逐条比较：同一时期/对象的重复概述或被目标完整包含的经济断言，无新独立经济信息；只在审核统计去重，原记录/指标/来源均保留，不改业务投影。"
+      },
+      {
+        "alias": "RM-N1",
+        "canonical_ids": [
+          "ps-n5"
+        ],
+        "reason": "人工逐条比较：同一时期/对象的重复概述或被目标完整包含的经济断言，无新独立经济信息；只在审核统计去重，原记录/指标/来源均保留，不改业务投影。"
+      },
+      {
+        "alias": "sm-n1",
+        "canonical_ids": [
+          "sm-f2",
+          "sm-f5"
+        ],
+        "reason": "人工逐条比较：同一时期/对象的重复概述或被目标完整包含的经济断言，无新独立经济信息；只在审核统计去重，原记录/指标/来源均保留，不改业务投影。"
+      }
+    ],
+    "non_economic_excluded_ids": [],
+    "known_error_never_hidden_by_aliases": true,
+    "view_separation": "行业/产品/地区及单体/集团、主营/全业务各自口径有意义的相同金额不机械去重。"
+  },
+  "core_assessment": [
+    {
+      "id": "C1",
+      "status": "supported",
+      "counted_met": true,
+      "ids": [
+        "bs-n1",
+        "bs-n2",
+        "bs-n3",
+        "bs-n4",
+        "sm-f2"
+      ],
+      "reason": "三业务角色和商品贸易99.17%主导现期规模均明确，作物科学是战略方向不替代当前收入主次。"
+    },
+    {
+      "id": "C2",
+      "status": "supported",
+      "counted_met": true,
+      "ids": [
+        "ps-n1",
+        "ps-n2",
+        "ps-n3",
+        "ps-n4",
+        "ps-n5"
+      ],
+      "reason": "商品种类、原药制剂、食用特种油脂及用途均有实际内容，未省小收入但明确主业的作物和油脂。"
+    },
+    {
+      "id": "C3",
+      "status": "supported_with_limits",
+      "counted_met": true,
+      "ids": [
+        "bs-n2",
+        "bs-n3",
+        "bs-n4",
+        "ps-n2",
+        "ps-n5",
+        "rm-n3",
+        "sm-f2",
+        "RM-F1",
+        "RM-N2"
+      ],
+      "reason": "结合实际正文，商品贸易交付/商品销售收入、作物研产销、油脂生产销售及小额物流类别成立，没有全部佣金或全部自产错误。独立服务费与商品结算如何分开仍未知；不要求为基础角色补齐所有结算条款。rm-n1/rm-n2未恢复，不能声称价差公式或2025种药肥收入已证。C3取舍提交主A复核。"
+    }
+  ],
+  "core_diagnostic": {
+    "frozen_conditions": 3,
+    "met": 3,
+    "partial": 0,
+    "meaning": "当前完整自动稿基础内容A3源核建议；主A裁决前不替代正式首发分。"
+  },
+  "real_omissions_and_open_questions": [
+    {
+      "kind": "supplementary_open_question",
+      "pages": [
+        13,
+        27,
+        28,
+        30
+      ],
+      "quote": "物流代理 55,336,087.23 0.07%",
+      "reason": "自动补读仍无法分开物流/价格管理/进出口哪些独立收费、哪些随商品结算，保unresolved；不把0.07%类名当全部服务逐项收费说明。"
+    },
+    {
+      "kind": "supplementary_open_question",
+      "pages": [
+        12,
+        26,
+        27,
+        28
+      ],
+      "quote": "于2026年2月成功设立远大种业（甘肃）",
+      "reason": "订单农业/种植方案的2025落地合同/分工/结算仍partial，保期后/计划限定；不把未来种业当2025成熟板块。"
+    },
+    {
+      "kind": "source_binding_error",
+      "pages": [
+        11,
+        12
+      ],
+      "quote": "公司基于近年来农业产业链上的探索和订单农业模式的尝试积累的经验",
+      "reason": "该原句在第12页；RM-N4只绑第11页。局部错误不能靠另读次事实正确而洗掉。"
+    }
+  ],
+  "usage_limits": [
+    "已核整公司result=completed、review_batch=completed且source_gap_follow_up=completed后读取；源审/补读均completed_with_open_findings，终态不等于质量达标。",
+    "本读次RM-N4引用缺口单列error，不称事实编造；没有以它的主体unclear或另一读次同源正确项作免责，也没有去重隐藏它。",
+    "oi-n1/oi-n3保unclear，mc-f1保原文约数；可引有据正文，不按枚举作集团加总。RM-N5/6/7仍只作计划/公司表示。",
+    "38个投影excluded对象未纳入当前可见准确率，未审其历史正文正确性；历史首稿/模型隔离错误不抹去，不恢复rm-n1/rm-n2或其他被隔离对象。",
+    "全部已读输出中没有把贸易都说成佣金/自产；精细结算与订单农业落地缺项不独立否定基础业务角色，最终取舍由主A裁决。"
+  ],
+  "objects": [
+    {
+      "reading_work_id": "bp-work-3acb24d9105da3e0a660179c",
+      "fact_id": "bs-n1",
+      "record_path": "/home/python/Quote/data/QuoteBak/company-profile-6gv-runtime-20261205/output/company_profile_common_core.v1/bp-work-3acb24d9105da3e0a660179c.json",
+      "record_sha256": "1026db1791acfeeae26063f43d221a798c6384c2b3ef7845e23cd5b7f6126ab7",
+      "element": "business_structure",
+      "current_model_state": "reviewed",
+      "current_review_basis": "model_source_check",
+      "current_fact": {
+        "fact_id": "bs-n1",
+        "text": "公司成立于1994年6月，1996年10月在深交所主板上市，主营作物科学、贸易、特种油脂三大领域，在境外多个国家和地区设有业务机构，拥有全资及控股子公司30余家；2025年位列《财富》中国500强第218位。",
+        "subject_scope": "consolidated_group",
+        "period": "2025年",
+        "evidence_ids": [
+          "source-0005"
+        ],
+        "metrics": [],
+        "uncertainty_reason": null
+      },
+      "source_status": "source_supported",
+      "reason": "同读次source-0005第11页三领域、30余子公司、成立上市及218位均有据；不把该概述30余与年末准确39户当冲突。",
+      "evidence_keys": [
+        "bp-work-3acb24d9105da3e0a660179c::source-0005"
+      ],
+      "review_groups": [
+        "core_support"
+      ],
+      "economic_counting": "canonical",
+      "aliases_to": [],
+      "usage_restriction": [],
+      "manual_decision_does_not_change_runtime": true,
+      "current_fact_pointer": "workpaper中的当前fact_id；指标位置按current_fact.metrics零基索引，不借隔离原指标。"
+    },
+    {
+      "reading_work_id": "bp-work-3acb24d9105da3e0a660179c",
+      "fact_id": "bs-n2",
+      "record_path": "/home/python/Quote/data/QuoteBak/company-profile-6gv-runtime-20261205/output/company_profile_common_core.v1/bp-work-3acb24d9105da3e0a660179c.json",
+      "record_sha256": "1026db1791acfeeae26063f43d221a798c6384c2b3ef7845e23cd5b7f6126ab7",
+      "element": "business_structure",
+      "current_model_state": "reviewed",
+      "current_review_basis": "model_source_check",
+      "current_fact": {
+        "fact_id": "bs-n2",
+        "text": "远大生物农业是公司作物科学领域的持股与管理平台，下辖远大作物科学（陕西）、远大作物科学（福建）两个研、产、销一体化的高新技术企业。",
+        "subject_scope": "named_subsidiary",
+        "period": "2025年",
+        "evidence_ids": [
+          "source-0005"
+        ],
+        "metrics": [],
+        "uncertainty_reason": null
+      },
+      "source_status": "source_supported",
+      "reason": "第11页生物农业持股管理平台、陕西/福建研产销企业有据；保平台/子公司层次。",
+      "evidence_keys": [
+        "bp-work-3acb24d9105da3e0a660179c::source-0005"
+      ],
+      "review_groups": [
+        "core_support"
+      ],
+      "economic_counting": "canonical",
+      "aliases_to": [],
+      "usage_restriction": [],
+      "manual_decision_does_not_change_runtime": true,
+      "current_fact_pointer": "workpaper中的当前fact_id；指标位置按current_fact.metrics零基索引，不借隔离原指标。"
+    },
+    {
+      "reading_work_id": "bp-work-3acb24d9105da3e0a660179c",
+      "fact_id": "bs-n3",
+      "record_path": "/home/python/Quote/data/QuoteBak/company-profile-6gv-runtime-20261205/output/company_profile_common_core.v1/bp-work-3acb24d9105da3e0a660179c.json",
+      "record_sha256": "1026db1791acfeeae26063f43d221a798c6384c2b3ef7845e23cd5b7f6126ab7",
+      "element": "business_structure",
+      "current_model_state": "reviewed",
+      "current_review_basis": "model_source_check",
+      "current_fact": {
+        "fact_id": "bs-n3",
+        "text": "远大物产是公司贸易领域的核心经营和管理平台，长期坚持大宗商品贸易综合服务商的市场定位。",
+        "subject_scope": "named_subsidiary",
+        "period": "2025年",
+        "evidence_ids": [
+          "source-0007"
+        ],
+        "metrics": [],
+        "uncertainty_reason": null
+      },
+      "source_status": "source_supported",
+      "reason": "第13页远大物产贸易核心平台/综合服务商有据，不自动推成全部代理佣金。",
+      "evidence_keys": [
+        "bp-work-3acb24d9105da3e0a660179c::source-0007"
+      ],
+      "review_groups": [
+        "core_support"
+      ],
+      "economic_counting": "canonical",
+      "aliases_to": [],
+      "usage_restriction": [],
+      "manual_decision_does_not_change_runtime": true,
+      "current_fact_pointer": "workpaper中的当前fact_id；指标位置按current_fact.metrics零基索引，不借隔离原指标。"
+    },
+    {
+      "reading_work_id": "bp-work-3acb24d9105da3e0a660179c",
+      "fact_id": "bs-n4",
+      "record_path": "/home/python/Quote/data/QuoteBak/company-profile-6gv-runtime-20261205/output/company_profile_common_core.v1/bp-work-3acb24d9105da3e0a660179c.json",
+      "record_sha256": "1026db1791acfeeae26063f43d221a798c6384c2b3ef7845e23cd5b7f6126ab7",
+      "element": "business_structure",
+      "current_model_state": "reviewed",
+      "current_review_basis": "model_source_check",
+      "current_fact": {
+        "fact_id": "bs-n4",
+        "text": "远大食品是专业生产食用特种油脂的高新技术企业，产品广泛应用于烘焙食品、乳制品、餐饮食品等多个领域。",
+        "subject_scope": "named_subsidiary",
+        "period": "2025年",
+        "evidence_ids": [
+          "source-0007"
+        ],
+        "metrics": [],
+        "uncertainty_reason": null
+      },
+      "source_status": "source_supported",
+      "reason": "第13页远大食品是专业生产特种食用油脂企业，应用烘焙乳品餐饮；不把全部贸易商品也说自产。",
+      "evidence_keys": [
+        "bp-work-3acb24d9105da3e0a660179c::source-0007"
+      ],
+      "review_groups": [
+        "core_support"
+      ],
+      "economic_counting": "canonical",
+      "aliases_to": [],
+      "usage_restriction": [],
+      "manual_decision_does_not_change_runtime": true,
+      "current_fact_pointer": "workpaper中的当前fact_id；指标位置按current_fact.metrics零基索引，不借隔离原指标。"
+    },
+    {
+      "reading_work_id": "bp-work-3acb24d9105da3e0a660179c",
+      "fact_id": "bs-n5",
+      "record_path": "/home/python/Quote/data/QuoteBak/company-profile-6gv-runtime-20261205/output/company_profile_common_core.v1/bp-work-3acb24d9105da3e0a660179c.json",
+      "record_sha256": "1026db1791acfeeae26063f43d221a798c6384c2b3ef7845e23cd5b7f6126ab7",
+      "element": "business_structure",
+      "current_model_state": "reviewed",
+      "current_review_basis": "model_source_check",
+      "current_fact": {
+        "fact_id": "bs-n5",
+        "text": "公司战略主线为“以作物为核心，打通全产业链价值”，在大力发展大宗商品贸易的同时，深化贸产一体化转型，力争成为大型贸产一体化高科技企业集团。",
+        "subject_scope": "consolidated_group",
+        "period": "2025年",
+        "evidence_ids": [
+          "source-0005"
+        ],
+        "metrics": [],
+        "uncertainty_reason": null
+      },
+      "source_status": "source_supported",
+      "reason": "第11页未来战略主线及力争目标有据，不将贸产转型目标当已完成。",
+      "evidence_keys": [
+        "bp-work-3acb24d9105da3e0a660179c::source-0005"
+      ],
+      "review_groups": [
+        "supplementary"
+      ],
+      "economic_counting": "canonical",
+      "aliases_to": [],
+      "usage_restriction": [],
+      "manual_decision_does_not_change_runtime": true,
+      "current_fact_pointer": "workpaper中的当前fact_id；指标位置按current_fact.metrics零基索引，不借隔离原指标。"
+    },
+    {
+      "reading_work_id": "bp-work-3acb24d9105da3e0a660179c",
+      "fact_id": "ps-n1",
+      "record_path": "/home/python/Quote/data/QuoteBak/company-profile-6gv-runtime-20261205/output/company_profile_common_core.v1/bp-work-3acb24d9105da3e0a660179c.json",
+      "record_sha256": "1026db1791acfeeae26063f43d221a798c6384c2b3ef7845e23cd5b7f6126ab7",
+      "element": "products_services",
+      "current_model_state": "reviewed",
+      "current_review_basis": "model_source_check",
+      "current_fact": {
+        "fact_id": "ps-n1",
+        "text": "公司主导产品为生物农药，包括春雷霉素、多抗霉素、中生菌素、淡紫拟青霉、谷维菌素、枯草芽孢杆菌等六大系列产品及其相关制剂；六大系列产品农药登记证共46个，远大作物科学（陕西）与远大作物科学（福建）全部产品拥有农药登记证84个、肥料登记证34个、备案水溶肥证件36个。",
+        "subject_scope": "business_segment",
+        "period": "2025年",
+        "evidence_ids": [
+          "source-0006"
+        ],
+        "metrics": [],
+        "uncertainty_reason": null
+      },
+      "source_status": "source_supported",
+      "reason": "第12页六系列原药/制剂、46登记证及两子公司84/34/36证件原文支持；主导产品的公司表述是该板块语境，不抹贸易99.17%。",
+      "evidence_keys": [
+        "bp-work-3acb24d9105da3e0a660179c::source-0006"
+      ],
+      "review_groups": [
+        "core_support"
+      ],
+      "economic_counting": "canonical",
+      "aliases_to": [],
+      "usage_restriction": [],
+      "manual_decision_does_not_change_runtime": true,
+      "current_fact_pointer": "workpaper中的当前fact_id；指标位置按current_fact.metrics零基索引，不借隔离原指标。"
+    },
+    {
+      "reading_work_id": "bp-work-3acb24d9105da3e0a660179c",
+      "fact_id": "ps-n2",
+      "record_path": "/home/python/Quote/data/QuoteBak/company-profile-6gv-runtime-20261205/output/company_profile_common_core.v1/bp-work-3acb24d9105da3e0a660179c.json",
+      "record_sha256": "1026db1791acfeeae26063f43d221a798c6384c2b3ef7845e23cd5b7f6126ab7",
+      "element": "products_services",
+      "current_model_state": "reviewed",
+      "current_review_basis": "model_source_check",
+      "current_fact": {
+        "fact_id": "ps-n2",
+        "text": "远大作物科学（陕西）主营春雷霉素、多抗霉素等原药及制剂50余种，产品远销日本、韩国、美国、台湾、越南、秘鲁等30多个国家和地区。",
+        "subject_scope": "named_subsidiary",
+        "period": "2025年",
+        "evidence_ids": [
+          "source-0005"
+        ],
+        "metrics": [],
+        "uncertainty_reason": null
+      },
+      "source_status": "source_supported",
+      "reason": "第11页陕西春雷/多抗原药制剂50余、30多个市场均有据，保余数。",
+      "evidence_keys": [
+        "bp-work-3acb24d9105da3e0a660179c::source-0005"
+      ],
+      "review_groups": [
+        "core_support"
+      ],
+      "economic_counting": "canonical",
+      "aliases_to": [],
+      "usage_restriction": [],
+      "manual_decision_does_not_change_runtime": true,
+      "current_fact_pointer": "workpaper中的当前fact_id；指标位置按current_fact.metrics零基索引，不借隔离原指标。"
+    },
+    {
+      "reading_work_id": "bp-work-3acb24d9105da3e0a660179c",
+      "fact_id": "ps-n3",
+      "record_path": "/home/python/Quote/data/QuoteBak/company-profile-6gv-runtime-20261205/output/company_profile_common_core.v1/bp-work-3acb24d9105da3e0a660179c.json",
+      "record_sha256": "1026db1791acfeeae26063f43d221a798c6384c2b3ef7845e23cd5b7f6126ab7",
+      "element": "products_services",
+      "current_model_state": "reviewed",
+      "current_review_basis": "model_source_check",
+      "current_fact": {
+        "fact_id": "ps-n3",
+        "text": "远大作物科学（福建）以中生菌素为核心产品，独家拥有中生菌素专利及中生菌素原母药登记证；中生菌素是国家重点科技攻关项目和国家科技成果重点推广项目。",
+        "subject_scope": "named_subsidiary",
+        "period": "2025年",
+        "evidence_ids": [
+          "source-0005",
+          "source-0016"
+        ],
+        "metrics": [],
+        "uncertainty_reason": null
+      },
+      "source_status": "source_supported",
+      "reason": "第11、20页福建核心中生菌素独家专利/原母药登记证及项目属性有据。",
+      "evidence_keys": [
+        "bp-work-3acb24d9105da3e0a660179c::source-0005",
+        "bp-work-3acb24d9105da3e0a660179c::source-0016"
+      ],
+      "review_groups": [
+        "core_support"
+      ],
+      "economic_counting": "canonical",
+      "aliases_to": [],
+      "usage_restriction": [],
+      "manual_decision_does_not_change_runtime": true,
+      "current_fact_pointer": "workpaper中的当前fact_id；指标位置按current_fact.metrics零基索引，不借隔离原指标。"
+    },
+    {
+      "reading_work_id": "bp-work-3acb24d9105da3e0a660179c",
+      "fact_id": "ps-n4",
+      "record_path": "/home/python/Quote/data/QuoteBak/company-profile-6gv-runtime-20261205/output/company_profile_common_core.v1/bp-work-3acb24d9105da3e0a660179c.json",
+      "record_sha256": "1026db1791acfeeae26063f43d221a798c6384c2b3ef7845e23cd5b7f6126ab7",
+      "element": "products_services",
+      "current_model_state": "reviewed",
+      "current_review_basis": "model_source_check",
+      "current_fact": {
+        "fact_id": "ps-n4",
+        "text": "特种油脂产品包括烘焙油脂、稀奶油、发酵黄油等乳脂制品以及奶酪新品、预制蛋糕酱、天然黄油片等，应用于烘焙食品、乳制品、餐饮食品等领域；旗下卡米尔、阿黛尔、邦博、鸿信、京香等系列品牌。",
+        "subject_scope": "business_segment",
+        "period": "2025年",
+        "evidence_ids": [
+          "source-0007",
+          "source-0029"
+        ],
+        "metrics": [],
+        "uncertainty_reason": null
+      },
+      "source_status": "source_supported",
+      "reason": "第13、29页特种油脂品牌、烘焙/乳脂/奶酪、预制酱/天然黄油片及用途有据。",
+      "evidence_keys": [
+        "bp-work-3acb24d9105da3e0a660179c::source-0007",
+        "bp-work-3acb24d9105da3e0a660179c::source-0029"
+      ],
+      "review_groups": [
+        "core_support"
+      ],
+      "economic_counting": "canonical",
+      "aliases_to": [],
+      "usage_restriction": [],
+      "manual_decision_does_not_change_runtime": true,
+      "current_fact_pointer": "workpaper中的当前fact_id；指标位置按current_fact.metrics零基索引，不借隔离原指标。"
+    },
+    {
+      "reading_work_id": "bp-work-3acb24d9105da3e0a660179c",
+      "fact_id": "ps-n5",
+      "record_path": "/home/python/Quote/data/QuoteBak/company-profile-6gv-runtime-20261205/output/company_profile_common_core.v1/bp-work-3acb24d9105da3e0a660179c.json",
+      "record_sha256": "1026db1791acfeeae26063f43d221a798c6384c2b3ef7845e23cd5b7f6126ab7",
+      "element": "products_services",
+      "current_model_state": "reviewed",
+      "current_review_basis": "model_source_check",
+      "current_fact": {
+        "fact_id": "ps-n5",
+        "text": "贸易领域从事能源化工、各类金属、农产品、软商品等大宗商品贸易以及终端消费品外贸出口，并提供物流配送、价格管理、风险对冲、研究交易、期现套保等平台式贸易综合服务。",
+        "subject_scope": "business_segment",
+        "period": "2025年",
+        "evidence_ids": [
+          "source-0007"
+        ],
+        "metrics": [],
+        "uncertainty_reason": null
+      },
+      "source_status": "source_supported",
+      "reason": "第13页商品贸易类别、终端外贸及平台综合服务有实质原文；不是所有商品自产或仅收费的平台。",
+      "evidence_keys": [
+        "bp-work-3acb24d9105da3e0a660179c::source-0007"
+      ],
+      "review_groups": [
+        "core_support"
+      ],
+      "economic_counting": "canonical",
+      "aliases_to": [],
+      "usage_restriction": [],
+      "manual_decision_does_not_change_runtime": true,
+      "current_fact_pointer": "workpaper中的当前fact_id；指标位置按current_fact.metrics零基索引，不借隔离原指标。"
+    },
+    {
+      "reading_work_id": "bp-work-3acb24d9105da3e0a660179c",
+      "fact_id": "ps-n6",
+      "record_path": "/home/python/Quote/data/QuoteBak/company-profile-6gv-runtime-20261205/output/company_profile_common_core.v1/bp-work-3acb24d9105da3e0a660179c.json",
+      "record_sha256": "1026db1791acfeeae26063f43d221a798c6384c2b3ef7845e23cd5b7f6126ab7",
+      "element": "products_services",
+      "current_model_state": "reviewed",
+      "current_review_basis": "model_source_check",
+      "current_fact": {
+        "fact_id": "ps-n6",
+        "text": "公司于2026年2月设立控股子公司远大种业（甘肃），布局中药材种业，重点开展中药材种质创制与生物育种、现代农业设施无土种苗繁育技术体系研发与产业化、中药大健康产品深度开发及商业化；该业务尚处起步阶段、基础薄弱。",
+        "subject_scope": "named_subsidiary",
+        "period": "2026年2月",
+        "evidence_ids": [
+          "source-0006",
+          "source-0024"
+        ],
+        "metrics": [],
+        "uncertainty_reason": null
+      },
+      "source_status": "source_supported",
+      "reason": "本读次source-0006/0024准确绑定第12、26页，2026-02设立且起步弱基础明确；不当2025成熟业务。",
+      "evidence_keys": [
+        "bp-work-3acb24d9105da3e0a660179c::source-0006",
+        "bp-work-3acb24d9105da3e0a660179c::source-0024"
+      ],
+      "review_groups": [
+        "high_risk"
+      ],
+      "economic_counting": "canonical",
+      "aliases_to": [],
+      "usage_restriction": [],
+      "manual_decision_does_not_change_runtime": true,
+      "current_fact_pointer": "workpaper中的当前fact_id；指标位置按current_fact.metrics零基索引，不借隔离原指标。"
+    },
+    {
+      "reading_work_id": "bp-work-3acb24d9105da3e0a660179c",
+      "fact_id": "rm-n3",
+      "record_path": "/home/python/Quote/data/QuoteBak/company-profile-6gv-runtime-20261205/output/company_profile_common_core.v1/bp-work-3acb24d9105da3e0a660179c.json",
+      "record_sha256": "1026db1791acfeeae26063f43d221a798c6384c2b3ef7845e23cd5b7f6126ab7",
+      "element": "revenue_model",
+      "current_model_state": "reviewed",
+      "current_review_basis": "model_source_check",
+      "current_fact": {
+        "fact_id": "rm-n3",
+        "text": "特种油脂业务由远大食品生产食用特种油脂，以直销模式服务大型食品企业，同时依托经销商网络覆盖区域市场；稀奶油、发酵黄油等乳脂制品重点对接连锁烘焙终端，并通过电商渠道直达终端用户。",
+        "subject_scope": "named_subsidiary",
+        "period": "2025年",
+        "evidence_ids": [
+          "source-0029"
+        ],
+        "metrics": [],
+        "uncertainty_reason": null
+      },
+      "source_status": "source_supported",
+      "reason": "第29页远大食品生产销售、直销大食品企业/经销/烘焙连锁/电商有据，产品对价角色清楚。",
+      "evidence_keys": [
+        "bp-work-3acb24d9105da3e0a660179c::source-0029"
+      ],
+      "review_groups": [
+        "core_support"
+      ],
+      "economic_counting": "canonical",
+      "aliases_to": [],
+      "usage_restriction": [],
+      "manual_decision_does_not_change_runtime": true,
+      "current_fact_pointer": "workpaper中的当前fact_id；指标位置按current_fact.metrics零基索引，不借隔离原指标。"
+    },
+    {
+      "reading_work_id": "bp-work-3acb24d9105da3e0a660179c",
+      "fact_id": "sm-f1",
+      "record_path": "/home/python/Quote/data/QuoteBak/company-profile-6gv-runtime-20261205/output/company_profile_common_core.v1/bp-work-3acb24d9105da3e0a660179c.json",
+      "record_sha256": "1026db1791acfeeae26063f43d221a798c6384c2b3ef7845e23cd5b7f6126ab7",
+      "element": "scale_and_mix",
+      "current_model_state": "reviewed",
+      "current_review_basis": "model_source_check",
+      "current_fact": {
+        "fact_id": "sm-f1",
+        "text": "2025年公司营业收入75,049,626,720.01元，较上年同期调整后增长2.41%；2024年调整后营业收入为73,284,201,741.73元。",
+        "subject_scope": "consolidated_group",
+        "period": "2025年",
+        "evidence_ids": [
+          "source-0030"
+        ],
+        "metrics": [
+          {
+            "name": "营业收入",
+            "raw_value": "75,049,626,720.01",
+            "value": "75049626720.01",
+            "unit": "元",
+            "source_unit": "元",
+            "currency": null,
+            "subject_scope": "consolidated_group",
+            "period": "2025年",
+            "comparison_basis": null,
+            "qualifier": "exact",
+            "uncertainty_reason": null
+          },
+          {
+            "name": "营业收入同比增减",
+            "raw_value": "2.41%",
+            "value": "2.41",
+            "unit": "%",
+            "source_unit": "%",
+            "currency": null,
+            "subject_scope": "consolidated_group",
+            "period": "2025年",
+            "comparison_basis": "同比",
+            "qualifier": "exact",
+            "uncertainty_reason": null
+          },
+          {
+            "name": "营业收入",
+            "raw_value": "73,284,201,741.73",
+            "value": "73284201741.73",
+            "unit": "元",
+            "source_unit": "元",
+            "currency": null,
+            "subject_scope": "consolidated_group",
+            "period": "2024年",
+            "comparison_basis": null,
+            "qualifier": "exact",
+            "uncertainty_reason": null
+          }
+        ],
+        "uncertainty_reason": null
+      },
+      "source_status": "source_supported",
+      "reason": "第30页2025收入75049626720.01元、调整后2024为73284201741.73及2.41%一致；第8页追溯调整提供背景但未跨绑借作该数字证据。",
+      "evidence_keys": [
+        "bp-work-3acb24d9105da3e0a660179c::source-0030"
+      ],
+      "review_groups": [
+        "high_risk"
+      ],
+      "economic_counting": "canonical",
+      "aliases_to": [],
+      "usage_restriction": [],
+      "manual_decision_does_not_change_runtime": true,
+      "current_fact_pointer": "workpaper中的当前fact_id；指标位置按current_fact.metrics零基索引，不借隔离原指标。"
+    },
+    {
+      "reading_work_id": "bp-work-3acb24d9105da3e0a660179c",
+      "fact_id": "sm-f2",
+      "record_path": "/home/python/Quote/data/QuoteBak/company-profile-6gv-runtime-20261205/output/company_profile_common_core.v1/bp-work-3acb24d9105da3e0a660179c.json",
+      "record_sha256": "1026db1791acfeeae26063f43d221a798c6384c2b3ef7845e23cd5b7f6126ab7",
+      "element": "scale_and_mix",
+      "current_model_state": "reviewed",
+      "current_review_basis": "model_source_check",
+      "current_fact": {
+        "fact_id": "sm-f2",
+        "text": "分行业看，商品贸易收入74,428,747,817.22元，占营业收入99.17%；特种油脂收入234,367,251.06元，占0.31%；作物科学收入323,454,033.79元，占0.43%。",
+        "subject_scope": "business_segment",
+        "period": "2025年",
+        "evidence_ids": [
+          "source-0030"
+        ],
+        "metrics": [
+          {
+            "name": "商品贸易营业收入",
+            "raw_value": "74,428,747,817.22",
+            "value": "74428747817.22",
+            "unit": "元",
+            "source_unit": "元",
+            "currency": null,
+            "subject_scope": "business_segment",
+            "period": "2025年",
+            "comparison_basis": null,
+            "qualifier": "exact",
+            "uncertainty_reason": null
+          },
+          {
+            "name": "商品贸易收入占比",
+            "raw_value": "99.17%",
+            "value": "99.17",
+            "unit": "%",
+            "source_unit": "%",
+            "currency": null,
+            "subject_scope": "business_segment",
+            "period": "2025年",
+            "comparison_basis": null,
+            "qualifier": "exact",
+            "uncertainty_reason": null
+          },
+          {
+            "name": "特种油脂营业收入",
+            "raw_value": "234,367,251.06",
+            "value": "234367251.06",
+            "unit": "元",
+            "source_unit": "元",
+            "currency": null,
+            "subject_scope": "business_segment",
+            "period": "2025年",
+            "comparison_basis": null,
+            "qualifier": "exact",
+            "uncertainty_reason": null
+          },
+          {
+            "name": "特种油脂收入占比",
+            "raw_value": "0.31%",
+            "value": "0.31",
+            "unit": "%",
+            "source_unit": "%",
+            "currency": null,
+            "subject_scope": "business_segment",
+            "period": "2025年",
+            "comparison_basis": null,
+            "qualifier": "exact",
+            "uncertainty_reason": null
+          },
+          {
+            "name": "作物科学营业收入",
+            "raw_value": "323,454,033.79",
+            "value": "323454033.79",
+            "unit": "元",
+            "source_unit": "元",
+            "currency": null,
+            "subject_scope": "business_segment",
+            "period": "2025年",
+            "comparison_basis": null,
+            "qualifier": "exact",
+            "uncertainty_reason": null
+          },
+          {
+            "name": "作物科学收入占比",
+            "raw_value": "0.43%",
+            "value": "0.43",
+            "unit": "%",
+            "source_unit": "%",
+            "currency": null,
+            "subject_scope": "business_segment",
+            "period": "2025年",
+            "comparison_basis": null,
+            "qualifier": "exact",
+            "uncertainty_reason": null
+          }
+        ],
+        "uncertainty_reason": null
+      },
+      "source_status": "source_supported",
+      "reason": "第30页分行业商品贸易74428747817.22/99.17%、作物323454033.79/0.43%、油脂234367251.06/0.31%均核对，保三个业务不因小比例省略。",
+      "evidence_keys": [
+        "bp-work-3acb24d9105da3e0a660179c::source-0030"
+      ],
+      "review_groups": [
+        "core_support",
+        "high_risk"
+      ],
+      "economic_counting": "canonical",
+      "aliases_to": [],
+      "usage_restriction": [],
+      "manual_decision_does_not_change_runtime": true,
+      "current_fact_pointer": "workpaper中的当前fact_id；指标位置按current_fact.metrics零基索引，不借隔离原指标。"
+    },
+    {
+      "reading_work_id": "bp-work-3acb24d9105da3e0a660179c",
+      "fact_id": "sm-f3",
+      "record_path": "/home/python/Quote/data/QuoteBak/company-profile-6gv-runtime-20261205/output/company_profile_common_core.v1/bp-work-3acb24d9105da3e0a660179c.json",
+      "record_sha256": "1026db1791acfeeae26063f43d221a798c6384c2b3ef7845e23cd5b7f6126ab7",
+      "element": "scale_and_mix",
+      "current_model_state": "reviewed",
+      "current_review_basis": "model_source_check",
+      "current_fact": {
+        "fact_id": "sm-f3",
+        "text": "分产品看，液化类商品贸易收入33,233,644,718.17元，占44.28%；金属类商品贸易收入29,484,722,270.69元，占39.29%；塑胶类商品贸易收入6,928,766,638.23元，占9.23%。",
+        "subject_scope": "business_segment",
+        "period": "2025年",
+        "evidence_ids": [
+          "source-0030"
+        ],
+        "metrics": [
+          {
+            "name": "液化类商品贸易营业收入",
+            "raw_value": "33,233,644,718.17",
+            "value": "33233644718.17",
+            "unit": "元",
+            "source_unit": "元",
+            "currency": null,
+            "subject_scope": "business_segment",
+            "period": "2025年",
+            "comparison_basis": null,
+            "qualifier": "exact",
+            "uncertainty_reason": null
+          },
+          {
+            "name": "液化类商品贸易收入占比",
+            "raw_value": "44.28%",
+            "value": "44.28",
+            "unit": "%",
+            "source_unit": "%",
+            "currency": null,
+            "subject_scope": "business_segment",
+            "period": "2025年",
+            "comparison_basis": null,
+            "qualifier": "exact",
+            "uncertainty_reason": null
+          },
+          {
+            "name": "金属类商品贸易营业收入",
+            "raw_value": "29,484,722,270.69",
+            "value": "29484722270.69",
+            "unit": "元",
+            "source_unit": "元",
+            "currency": null,
+            "subject_scope": "business_segment",
+            "period": "2025年",
+            "comparison_basis": null,
+            "qualifier": "exact",
+            "uncertainty_reason": null
+          },
+          {
+            "name": "金属类商品贸易收入占比",
+            "raw_value": "39.29%",
+            "value": "39.29",
+            "unit": "%",
+            "source_unit": "%",
+            "currency": null,
+            "subject_scope": "business_segment",
+            "period": "2025年",
+            "comparison_basis": null,
+            "qualifier": "exact",
+            "uncertainty_reason": null
+          },
+          {
+            "name": "塑胶类商品贸易营业收入",
+            "raw_value": "6,928,766,638.23",
+            "value": "6928766638.23",
+            "unit": "元",
+            "source_unit": "元",
+            "currency": null,
+            "subject_scope": "business_segment",
+            "period": "2025年",
+            "comparison_basis": null,
+            "qualifier": "exact",
+            "uncertainty_reason": null
+          },
+          {
+            "name": "塑胶类商品贸易收入占比",
+            "raw_value": "9.23%",
+            "value": "9.23",
+            "unit": "%",
+            "source_unit": "%",
+            "currency": null,
+            "subject_scope": "business_segment",
+            "period": "2025年",
+            "comparison_basis": null,
+            "qualifier": "exact",
+            "uncertainty_reason": null
+          }
+        ],
+        "uncertainty_reason": null
+      },
+      "source_status": "source_supported",
+      "reason": "第30页分产品液化33233644718.17/44.28%、金属29484722270.69/39.29%、塑胶6928766638.23/9.23%相符；不叠加分行业与分产品。",
+      "evidence_keys": [
+        "bp-work-3acb24d9105da3e0a660179c::source-0030"
+      ],
+      "review_groups": [
+        "core_support",
+        "high_risk"
+      ],
+      "economic_counting": "canonical",
+      "aliases_to": [],
+      "usage_restriction": [],
+      "manual_decision_does_not_change_runtime": true,
+      "current_fact_pointer": "workpaper中的当前fact_id；指标位置按current_fact.metrics零基索引，不借隔离原指标。"
+    },
+    {
+      "reading_work_id": "bp-work-3acb24d9105da3e0a660179c",
+      "fact_id": "sm-f4",
+      "record_path": "/home/python/Quote/data/QuoteBak/company-profile-6gv-runtime-20261205/output/company_profile_common_core.v1/bp-work-3acb24d9105da3e0a660179c.json",
+      "record_sha256": "1026db1791acfeeae26063f43d221a798c6384c2b3ef7845e23cd5b7f6126ab7",
+      "element": "scale_and_mix",
+      "current_model_state": "reviewed",
+      "current_review_basis": "model_source_check",
+      "current_fact": {
+        "fact_id": "sm-f4",
+        "text": "分地区看，国内销售收入69,949,931,710.70元，占93.20%；国外销售收入5,099,695,009.31元，占6.80%。",
+        "subject_scope": "consolidated_group",
+        "period": "2025年",
+        "evidence_ids": [
+          "source-0030"
+        ],
+        "metrics": [
+          {
+            "name": "国内销售收入",
+            "raw_value": "69,949,931,710.70",
+            "value": "69949931710.70",
+            "unit": "元",
+            "source_unit": "元",
+            "currency": null,
+            "subject_scope": "consolidated_group",
+            "period": "2025年",
+            "comparison_basis": null,
+            "qualifier": "exact",
+            "uncertainty_reason": null
+          },
+          {
+            "name": "国内销售收入占比",
+            "raw_value": "93.20%",
+            "value": "93.20",
+            "unit": "%",
+            "source_unit": "%",
+            "currency": null,
+            "subject_scope": "consolidated_group",
+            "period": "2025年",
+            "comparison_basis": null,
+            "qualifier": "exact",
+            "uncertainty_reason": null
+          },
+          {
+            "name": "国外销售收入",
+            "raw_value": "5,099,695,009.31",
+            "value": "5099695009.31",
+            "unit": "元",
+            "source_unit": "元",
+            "currency": null,
+            "subject_scope": "consolidated_group",
+            "period": "2025年",
+            "comparison_basis": null,
+            "qualifier": "exact",
+            "uncertainty_reason": null
+          },
+          {
+            "name": "国外销售收入占比",
+            "raw_value": "6.80%",
+            "value": "6.80",
+            "unit": "%",
+            "source_unit": "%",
+            "currency": null,
+            "subject_scope": "consolidated_group",
+            "period": "2025年",
+            "comparison_basis": null,
+            "qualifier": "exact",
+            "uncertainty_reason": null
+          }
+        ],
+        "uncertainty_reason": null
+      },
+      "source_status": "source_supported",
+      "reason": "第30页国内69949931710.70/93.20%、国外5099695009.31/6.80%相符，非具名客户贡献。",
+      "evidence_keys": [
+        "bp-work-3acb24d9105da3e0a660179c::source-0030"
+      ],
+      "review_groups": [
+        "high_risk"
+      ],
+      "economic_counting": "canonical",
+      "aliases_to": [],
+      "usage_restriction": [],
+      "manual_decision_does_not_change_runtime": true,
+      "current_fact_pointer": "workpaper中的当前fact_id；指标位置按current_fact.metrics零基索引，不借隔离原指标。"
+    },
+    {
+      "reading_work_id": "bp-work-3acb24d9105da3e0a660179c",
+      "fact_id": "sm-f5",
+      "record_path": "/home/python/Quote/data/QuoteBak/company-profile-6gv-runtime-20261205/output/company_profile_common_core.v1/bp-work-3acb24d9105da3e0a660179c.json",
+      "record_sha256": "1026db1791acfeeae26063f43d221a798c6384c2b3ef7845e23cd5b7f6126ab7",
+      "element": "scale_and_mix",
+      "current_model_state": "reviewed",
+      "current_review_basis": "model_source_check",
+      "current_fact": {
+        "fact_id": "sm-f5",
+        "text": "分行业毛利率：商品贸易0.47%，特种油脂10.70%，作物科学37.11%。",
+        "subject_scope": "business_segment",
+        "period": "2025年",
+        "evidence_ids": [
+          "source-0031"
+        ],
+        "metrics": [
+          {
+            "name": "商品贸易毛利率",
+            "raw_value": "0.47%",
+            "value": "0.47",
+            "unit": "%",
+            "source_unit": "%",
+            "currency": null,
+            "subject_scope": "business_segment",
+            "period": "2025年",
+            "comparison_basis": null,
+            "qualifier": "exact",
+            "uncertainty_reason": null
+          },
+          {
+            "name": "特种油脂毛利率",
+            "raw_value": "10.70%",
+            "value": "10.70",
+            "unit": "%",
+            "source_unit": "%",
+            "currency": null,
+            "subject_scope": "business_segment",
+            "period": "2025年",
+            "comparison_basis": null,
+            "qualifier": "exact",
+            "uncertainty_reason": null
+          },
+          {
+            "name": "作物科学毛利率",
+            "raw_value": "37.11%",
+            "value": "37.11",
+            "unit": "%",
+            "source_unit": "%",
+            "currency": null,
+            "subject_scope": "business_segment",
+            "period": "2025年",
+            "comparison_basis": null,
+            "qualifier": "exact",
+            "uncertainty_reason": null
+          }
+        ],
+        "uncertainty_reason": null
+      },
+      "source_status": "source_supported",
+      "reason": "第31页行业毛利贸易0.47%、油脂10.70%、作物37.11%逐列对应，不当净利率。",
+      "evidence_keys": [
+        "bp-work-3acb24d9105da3e0a660179c::source-0031"
+      ],
+      "review_groups": [
+        "high_risk"
+      ],
+      "economic_counting": "canonical",
+      "aliases_to": [],
+      "usage_restriction": [],
+      "manual_decision_does_not_change_runtime": true,
+      "current_fact_pointer": "workpaper中的当前fact_id；指标位置按current_fact.metrics零基索引，不借隔离原指标。"
+    },
+    {
+      "reading_work_id": "bp-work-3acb24d9105da3e0a660179c",
+      "fact_id": "sm-n1",
+      "record_path": "/home/python/Quote/data/QuoteBak/company-profile-6gv-runtime-20261205/output/company_profile_common_core.v1/bp-work-3acb24d9105da3e0a660179c.json",
+      "record_sha256": "1026db1791acfeeae26063f43d221a798c6384c2b3ef7845e23cd5b7f6126ab7",
+      "element": "scale_and_mix",
+      "current_model_state": "reviewed",
+      "current_review_basis": "model_source_check",
+      "current_fact": {
+        "fact_id": "sm-n1",
+        "text": "公司收入规模主要来自商品贸易，2025年商品贸易收入占营业收入99.17%；作物科学和特种油脂收入占比分别为0.43%和0.31%，但毛利率分别为37.11%和10.70%，显著高于商品贸易的0.47%。",
+        "subject_scope": "consolidated_group",
+        "period": "2025年",
+        "evidence_ids": [
+          "source-0030",
+          "source-0031"
+        ],
+        "metrics": [],
+        "uncertainty_reason": null
+      },
+      "source_status": "source_supported",
+      "reason": "第30—31页收入权重及毛利率综合概述无新经济断言，指向sm-f2与sm-f5去重。",
+      "evidence_keys": [
+        "bp-work-3acb24d9105da3e0a660179c::source-0030",
+        "bp-work-3acb24d9105da3e0a660179c::source-0031"
+      ],
+      "review_groups": [
+        "core_support"
+      ],
+      "economic_counting": "alias_only",
+      "aliases_to": [
+        "sm-f2",
+        "sm-f5"
+      ],
+      "usage_restriction": [],
+      "manual_decision_does_not_change_runtime": true,
+      "current_fact_pointer": "workpaper中的当前fact_id；指标位置按current_fact.metrics零基索引，不借隔离原指标。"
+    },
+    {
+      "reading_work_id": "bp-work-3acb24d9105da3e0a660179c",
+      "fact_id": "oi-f1",
+      "record_path": "/home/python/Quote/data/QuoteBak/company-profile-6gv-runtime-20261205/output/company_profile_common_core.v1/bp-work-3acb24d9105da3e0a660179c.json",
+      "record_sha256": "1026db1791acfeeae26063f43d221a798c6384c2b3ef7845e23cd5b7f6126ab7",
+      "element": "operations_and_inputs",
+      "current_model_state": "reviewed",
+      "current_review_basis": "model_source_check",
+      "current_fact": {
+        "fact_id": "oi-f1",
+        "text": "2025年前五名供应商合计采购金额11,938,470,258.11元，占年度采购总额16.02%；其中第一大供应商浙江亚栋实业有限公司采购额4,077,612,979.86元，占5.47%。",
+        "subject_scope": "consolidated_group",
+        "period": "2025年",
+        "evidence_ids": [
+          "source-0035"
+        ],
+        "metrics": [
+          {
+            "name": "前五名供应商合计采购金额",
+            "raw_value": "11,938,470,258.11",
+            "value": "11938470258.11",
+            "unit": "元",
+            "source_unit": "元",
+            "currency": null,
+            "subject_scope": "consolidated_group",
+            "period": "2025年",
+            "comparison_basis": null,
+            "qualifier": "exact",
+            "uncertainty_reason": null
+          },
+          {
+            "name": "前五名供应商采购额占年度采购总额比例",
+            "raw_value": "16.02%",
+            "value": "16.02",
+            "unit": "%",
+            "source_unit": "%",
+            "currency": null,
+            "subject_scope": "consolidated_group",
+            "period": "2025年",
+            "comparison_basis": null,
+            "qualifier": "exact",
+            "uncertainty_reason": null
+          }
+        ],
+        "uncertainty_reason": null
+      },
+      "source_status": "source_supported",
+      "reason": "第33页前五供应11938470258.11/16.02%，首家浙江亚栋4077612979.86/5.47%有据；不推全部供应商。",
+      "evidence_keys": [
+        "bp-work-3acb24d9105da3e0a660179c::source-0035"
+      ],
+      "review_groups": [
+        "high_risk"
+      ],
+      "economic_counting": "canonical",
+      "aliases_to": [],
+      "usage_restriction": [],
+      "manual_decision_does_not_change_runtime": true,
+      "current_fact_pointer": "workpaper中的当前fact_id；指标位置按current_fact.metrics零基索引，不借隔离原指标。"
+    },
+    {
+      "reading_work_id": "bp-work-3acb24d9105da3e0a660179c",
+      "fact_id": "oi-n1",
+      "record_path": "/home/python/Quote/data/QuoteBak/company-profile-6gv-runtime-20261205/output/company_profile_common_core.v1/bp-work-3acb24d9105da3e0a660179c.json",
+      "record_sha256": "1026db1791acfeeae26063f43d221a798c6384c2b3ef7845e23cd5b7f6126ab7",
+      "element": "operations_and_inputs",
+      "current_model_state": "limited",
+      "current_review_basis": "model_source_check",
+      "current_fact": {
+        "fact_id": "oi-n1",
+        "text": "营业成本主要为原材料；特种油脂生产遵循国家油制品食品卫生标准，引进全套丹麦进口特种油脂生产设备，实现关键环节自动调控与全程记录，并通过ISO9001、ISO22000及HACCP等认证。",
+        "subject_scope": "unclear",
+        "period": "2025年",
+        "evidence_ids": [
+          "source-0032",
+          "source-0007"
+        ],
+        "metrics": [],
+        "uncertainty_reason": "叙述、期间和引文有据：source-0032说明合并营业成本主要为原材料；source-0007说明特种油脂生产遵循油制品卫生标准、引进丹麦设备并通过ISO9001、ISO22000及HACCP认证。单一subject_scope无法同时表达集团成本统计关系与远大食品/特种油脂生产主体的设备认证关系；consolidated_group会把后者误当成集团统一经营投入。仅限制主体枚举，不改写叙述。"
+      },
+      "source_status": "source_supported",
+      "reason": "第32页集团成本主要原材料、第13页油脂设备与认证分别有据；现有unclear主体限制合适，不能据此断言集团所有投入均为同一生产过程。",
+      "evidence_keys": [
+        "bp-work-3acb24d9105da3e0a660179c::source-0032",
+        "bp-work-3acb24d9105da3e0a660179c::source-0007"
+      ],
+      "review_groups": [
+        "high_risk"
+      ],
+      "economic_counting": "canonical",
+      "aliases_to": [],
+      "usage_restriction": [
+        "叙述、期间和引文有据：source-0032说明合并营业成本主要为原材料；source-0007说明特种油脂生产遵循油制品卫生标准、引进丹麦设备并通过ISO9001、ISO22000及HACCP认证。单一subject_scope无法同时表达集团成本统计关系与远大食品/特种油脂生产主体的设备认证关系；consolidated_group会把后者误当成集团统一经营投入。仅限制主体枚举，不改写叙述。",
+        "不得按事实主体作为合并口径加总或比较；指标须按各自主体及现有限制使用。"
+      ],
+      "manual_decision_does_not_change_runtime": true,
+      "current_fact_pointer": "workpaper中的当前fact_id；指标位置按current_fact.metrics零基索引，不借隔离原指标。"
+    },
+    {
+      "reading_work_id": "bp-work-3acb24d9105da3e0a660179c",
+      "fact_id": "oi-n2",
+      "record_path": "/home/python/Quote/data/QuoteBak/company-profile-6gv-runtime-20261205/output/company_profile_common_core.v1/bp-work-3acb24d9105da3e0a660179c.json",
+      "record_sha256": "1026db1791acfeeae26063f43d221a798c6384c2b3ef7845e23cd5b7f6126ab7",
+      "element": "operations_and_inputs",
+      "current_model_state": "reviewed",
+      "current_review_basis": "model_source_check",
+      "current_fact": {
+        "fact_id": "oi-n2",
+        "text": "远大作物科学（陕西）于2025年初立项建设四期工程，以扩大产能、提升制造能力、降低综合生产成本为目标，目前已完成前期立项、招标等筹备工作，正式进入施工建设阶段。",
+        "subject_scope": "named_subsidiary",
+        "period": "2025年",
+        "evidence_ids": [
+          "source-0025"
+        ],
+        "metrics": [],
+        "uncertainty_reason": null
+      },
+      "source_status": "source_supported",
+      "reason": "第27页陕西四期年初立项、已进入施工有据；不当已达产或形成新收入。",
+      "evidence_keys": [
+        "bp-work-3acb24d9105da3e0a660179c::source-0025"
+      ],
+      "review_groups": [
+        "supplementary"
+      ],
+      "economic_counting": "canonical",
+      "aliases_to": [],
+      "usage_restriction": [],
+      "manual_decision_does_not_change_runtime": true,
+      "current_fact_pointer": "workpaper中的当前fact_id；指标位置按current_fact.metrics零基索引，不借隔离原指标。"
+    },
+    {
+      "reading_work_id": "bp-work-3acb24d9105da3e0a660179c",
+      "fact_id": "oi-n3",
+      "record_path": "/home/python/Quote/data/QuoteBak/company-profile-6gv-runtime-20261205/output/company_profile_common_core.v1/bp-work-3acb24d9105da3e0a660179c.json",
+      "record_sha256": "1026db1791acfeeae26063f43d221a798c6384c2b3ef7845e23cd5b7f6126ab7",
+      "element": "operations_and_inputs",
+      "current_model_state": "limited",
+      "current_review_basis": "model_source_check",
+      "current_fact": {
+        "fact_id": "oi-n3",
+        "text": "研发资源分属不同板块：特种油脂领域，公司设立广州研发中心，组建专业应用研发团队并聘请国际行业顾问（远大食品拥有广州研发中心）；作物科学板块建立了具有微生物、生物工程、作物生物技术、植物保护等多学科交叉专业背景的研发和技术团队。",
+        "subject_scope": "unclear",
+        "period": "2025年",
+        "evidence_ids": [
+          "source-0020",
+          "source-0006",
+          "source-0007"
+        ],
+        "metrics": [],
+        "uncertainty_reason": "原条目合并了分属两个业务板块的研发资源：广州研发中心、专业应用研发团队与国际行业顾问属特种油脂领域（远大食品）范畴，作物科学多学科研发团队属作物科学板块，单一subject_scope枚举无法同时表达两个板块的归属，故保留unclear；正文已按原文分别归属，不再按公司整体（consolidated_group）表述。"
+      },
+      "source_status": "source_supported",
+      "reason": "第24/12/13页研发资源分别归油脂和作物，正文已修明归属，unclear枚举限制不损有据叙述。",
+      "evidence_keys": [
+        "bp-work-3acb24d9105da3e0a660179c::source-0020",
+        "bp-work-3acb24d9105da3e0a660179c::source-0006",
+        "bp-work-3acb24d9105da3e0a660179c::source-0007"
+      ],
+      "review_groups": [
+        "high_risk"
+      ],
+      "economic_counting": "canonical",
+      "aliases_to": [],
+      "usage_restriction": [
+        "原条目合并了分属两个业务板块的研发资源：广州研发中心、专业应用研发团队与国际行业顾问属特种油脂领域（远大食品）范畴，作物科学多学科研发团队属作物科学板块，单一subject_scope枚举无法同时表达两个板块的归属，故保留unclear；正文已按原文分别归属，不再按公司整体（consolidated_group）表述。"
+      ],
+      "manual_decision_does_not_change_runtime": true,
+      "current_fact_pointer": "workpaper中的当前fact_id；指标位置按current_fact.metrics零基索引，不借隔离原指标。"
+    },
+    {
+      "reading_work_id": "bp-work-3acb24d9105da3e0a660179c",
+      "fact_id": "cc-f1",
+      "record_path": "/home/python/Quote/data/QuoteBak/company-profile-6gv-runtime-20261205/output/company_profile_common_core.v1/bp-work-3acb24d9105da3e0a660179c.json",
+      "record_sha256": "1026db1791acfeeae26063f43d221a798c6384c2b3ef7845e23cd5b7f6126ab7",
+      "element": "customers_channels_markets",
+      "current_model_state": "reviewed",
+      "current_review_basis": "model_source_check",
+      "current_fact": {
+        "fact_id": "cc-f1",
+        "text": "2025年前五名客户合计销售金额7,790,183,077.38元，占年度销售总额10.38%；前五名客户中关联方销售额占年度销售总额0.00%。",
+        "subject_scope": "consolidated_group",
+        "period": "2025年",
+        "evidence_ids": [
+          "source-0033",
+          "source-0034"
+        ],
+        "metrics": [
+          {
+            "name": "前五名客户合计销售金额",
+            "raw_value": "7,790,183,077.38",
+            "value": "7790183077.38",
+            "unit": "元",
+            "source_unit": "元",
+            "currency": null,
+            "subject_scope": "consolidated_group",
+            "period": "2025年",
+            "comparison_basis": null,
+            "qualifier": "exact",
+            "uncertainty_reason": null
+          },
+          {
+            "name": "前五名客户销售额占年度销售总额比例",
+            "raw_value": "10.38%",
+            "value": "10.38",
+            "unit": "%",
+            "source_unit": "%",
+            "currency": null,
+            "subject_scope": "consolidated_group",
+            "period": "2025年",
+            "comparison_basis": null,
+            "qualifier": "exact",
+            "uncertainty_reason": null
+          }
+        ],
+        "uncertainty_reason": null
+      },
+      "source_status": "source_supported",
+      "reason": "第32—33页五客7790183077.38/10.38%、关联销售0%有据。",
+      "evidence_keys": [
+        "bp-work-3acb24d9105da3e0a660179c::source-0033",
+        "bp-work-3acb24d9105da3e0a660179c::source-0034"
+      ],
+      "review_groups": [
+        "high_risk"
+      ],
+      "economic_counting": "canonical",
+      "aliases_to": [],
+      "usage_restriction": [],
+      "manual_decision_does_not_change_runtime": true,
+      "current_fact_pointer": "workpaper中的当前fact_id；指标位置按current_fact.metrics零基索引，不借隔离原指标。"
+    },
+    {
+      "reading_work_id": "bp-work-3acb24d9105da3e0a660179c",
+      "fact_id": "cc-n1",
+      "record_path": "/home/python/Quote/data/QuoteBak/company-profile-6gv-runtime-20261205/output/company_profile_common_core.v1/bp-work-3acb24d9105da3e0a660179c.json",
+      "record_sha256": "1026db1791acfeeae26063f43d221a798c6384c2b3ef7845e23cd5b7f6126ab7",
+      "element": "customers_channels_markets",
+      "current_model_state": "reviewed",
+      "current_review_basis": "model_source_check",
+      "current_fact": {
+        "fact_id": "cc-n1",
+        "text": "贸易领域为国内上千家中小企业提供商品、信息、物流配送、汇率管理等综合服务，与多家世界500强企业及行业巨头建立战略合作伙伴关系；销售渠道包括渠道客户、产业服务、跨境电商运营等。",
+        "subject_scope": "business_segment",
+        "period": "2025年",
+        "evidence_ids": [
+          "source-0007",
+          "source-0027"
+        ],
+        "metrics": [],
+        "uncertainty_reason": null
+      },
+      "source_status": "source_supported",
+      "reason": "第13、28页商品/信息/物流/汇率服务、千家中小企业、世界500强伙伴及跨境渠道均有据。",
+      "evidence_keys": [
+        "bp-work-3acb24d9105da3e0a660179c::source-0007",
+        "bp-work-3acb24d9105da3e0a660179c::source-0027"
+      ],
+      "review_groups": [
+        "supplementary"
+      ],
+      "economic_counting": "canonical",
+      "aliases_to": [],
+      "usage_restriction": [],
+      "manual_decision_does_not_change_runtime": true,
+      "current_fact_pointer": "workpaper中的当前fact_id；指标位置按current_fact.metrics零基索引，不借隔离原指标。"
+    },
+    {
+      "reading_work_id": "bp-work-3acb24d9105da3e0a660179c",
+      "fact_id": "cc-n2",
+      "record_path": "/home/python/Quote/data/QuoteBak/company-profile-6gv-runtime-20261205/output/company_profile_common_core.v1/bp-work-3acb24d9105da3e0a660179c.json",
+      "record_sha256": "1026db1791acfeeae26063f43d221a798c6384c2b3ef7845e23cd5b7f6126ab7",
+      "element": "customers_channels_markets",
+      "current_model_state": "reviewed",
+      "current_review_basis": "model_source_check",
+      "current_fact": {
+        "fact_id": "cc-n2",
+        "text": "特种油脂烘焙油脂核心产品以直销模式服务大型食品企业，同时依托经销商网络实现区域市场全覆盖；稀奶油、发酵黄油等乳脂制品重点对接连锁烘焙终端，并通过电商渠道直达终端用户。",
+        "subject_scope": "business_segment",
+        "period": "2025年",
+        "evidence_ids": [
+          "source-0029"
+        ],
+        "metrics": [],
+        "uncertainty_reason": null
+      },
+      "source_status": "source_supported",
+      "reason": "第29页与rm-n3同一食品直销/经销/连锁/电商路径，无新增经济断言。",
+      "evidence_keys": [
+        "bp-work-3acb24d9105da3e0a660179c::source-0029"
+      ],
+      "review_groups": [
+        "supplementary"
+      ],
+      "economic_counting": "alias_only",
+      "aliases_to": [
+        "rm-n3"
+      ],
+      "usage_restriction": [],
+      "manual_decision_does_not_change_runtime": true,
+      "current_fact_pointer": "workpaper中的当前fact_id；指标位置按current_fact.metrics零基索引，不借隔离原指标。"
+    },
+    {
+      "reading_work_id": "bp-work-3acb24d9105da3e0a660179c",
+      "fact_id": "cc-n3",
+      "record_path": "/home/python/Quote/data/QuoteBak/company-profile-6gv-runtime-20261205/output/company_profile_common_core.v1/bp-work-3acb24d9105da3e0a660179c.json",
+      "record_sha256": "1026db1791acfeeae26063f43d221a798c6384c2b3ef7845e23cd5b7f6126ab7",
+      "element": "customers_channels_markets",
+      "current_model_state": "reviewed",
+      "current_review_basis": "model_source_check",
+      "current_fact": {
+        "fact_id": "cc-n3",
+        "text": "远大作物科学（陕西）主营产品春雷霉素、多抗霉素等原药及制剂远销日本、韩国、美国、台湾、越南、秘鲁等30多个国家和地区。",
+        "subject_scope": "named_subsidiary",
+        "period": "2025年",
+        "evidence_ids": [
+          "source-0005"
+        ],
+        "metrics": [],
+        "uncertainty_reason": null
+      },
+      "source_status": "source_supported",
+      "reason": "第11页同ps-n2陕西产品及外销市场，无新增经济断言。",
+      "evidence_keys": [
+        "bp-work-3acb24d9105da3e0a660179c::source-0005"
+      ],
+      "review_groups": [
+        "supplementary"
+      ],
+      "economic_counting": "alias_only",
+      "aliases_to": [
+        "ps-n2"
+      ],
+      "usage_restriction": [],
+      "manual_decision_does_not_change_runtime": true,
+      "current_fact_pointer": "workpaper中的当前fact_id；指标位置按current_fact.metrics零基索引，不借隔离原指标。"
+    },
+    {
+      "reading_work_id": "bp-work-3acb24d9105da3e0a660179c",
+      "fact_id": "cc-n4",
+      "record_path": "/home/python/Quote/data/QuoteBak/company-profile-6gv-runtime-20261205/output/company_profile_common_core.v1/bp-work-3acb24d9105da3e0a660179c.json",
+      "record_sha256": "1026db1791acfeeae26063f43d221a798c6384c2b3ef7845e23cd5b7f6126ab7",
+      "element": "customers_channels_markets",
+      "current_model_state": "reviewed",
+      "current_review_basis": "model_source_check",
+      "current_fact": {
+        "fact_id": "cc-n4",
+        "text": "前五大客户包括杭州热联集团股份有限公司、铜陵金誉铝基新材料有限公司、厦门象屿集团有限公司、中国石油化工股份有限公司、广东兴海投资集团有限公司。",
+        "subject_scope": "consolidated_group",
+        "period": "2025年",
+        "evidence_ids": [
+          "source-0034"
+        ],
+        "metrics": [],
+        "uncertainty_reason": null
+      },
+      "source_status": "source_supported",
+      "reason": "第33页五客名称逐名相符；不得把客户同时作为供应商的同名数据机械抵消。",
+      "evidence_keys": [
+        "bp-work-3acb24d9105da3e0a660179c::source-0034"
+      ],
+      "review_groups": [
+        "supplementary"
+      ],
+      "economic_counting": "canonical",
+      "aliases_to": [],
+      "usage_restriction": [],
+      "manual_decision_does_not_change_runtime": true,
+      "current_fact_pointer": "workpaper中的当前fact_id；指标位置按current_fact.metrics零基索引，不借隔离原指标。"
+    },
+    {
+      "reading_work_id": "bp-work-3acb24d9105da3e0a660179c",
+      "fact_id": "od-n1",
+      "record_path": "/home/python/Quote/data/QuoteBak/company-profile-6gv-runtime-20261205/output/company_profile_common_core.v1/bp-work-3acb24d9105da3e0a660179c.json",
+      "record_sha256": "1026db1791acfeeae26063f43d221a798c6384c2b3ef7845e23cd5b7f6126ab7",
+      "element": "operating_drivers",
+      "current_model_state": "reviewed",
+      "current_review_basis": "model_source_check",
+      "current_fact": {
+        "fact_id": "od-n1",
+        "text": "作物科学行业2025年向绿色、高质量转型，生物农药、种衣剂及海外登记成为增长引擎；公司聚焦生物农药、生物肥料、微生物菌剂、生物刺激剂，并将种业确立为战略核心布局。",
+        "subject_scope": "consolidated_group",
+        "period": "2025年",
+        "evidence_ids": [
+          "source-0009",
+          "source-0012"
+        ],
+        "metrics": [],
+        "uncertainty_reason": null
+      },
+      "source_status": "source_supported",
+      "reason": "第14、17页是行业转型趋势和公司的战略布局，保行业/公司分句；不称2025新种业已贡献收入。",
+      "evidence_keys": [
+        "bp-work-3acb24d9105da3e0a660179c::source-0009",
+        "bp-work-3acb24d9105da3e0a660179c::source-0012"
+      ],
+      "review_groups": [
+        "high_risk"
+      ],
+      "economic_counting": "canonical",
+      "aliases_to": [],
+      "usage_restriction": [],
+      "manual_decision_does_not_change_runtime": true,
+      "current_fact_pointer": "workpaper中的当前fact_id；指标位置按current_fact.metrics零基索引，不借隔离原指标。"
+    },
+    {
+      "reading_work_id": "bp-work-3acb24d9105da3e0a660179c",
+      "fact_id": "od-n2",
+      "record_path": "/home/python/Quote/data/QuoteBak/company-profile-6gv-runtime-20261205/output/company_profile_common_core.v1/bp-work-3acb24d9105da3e0a660179c.json",
+      "record_sha256": "1026db1791acfeeae26063f43d221a798c6384c2b3ef7845e23cd5b7f6126ab7",
+      "element": "operating_drivers",
+      "current_model_state": "reviewed",
+      "current_review_basis": "model_source_check",
+      "current_fact": {
+        "fact_id": "od-n2",
+        "text": "贸易行业金融化、国际化程度提升，传统渠道价差收窄，市场竞争白热化；公司以“防风险、练内功”为核心，强化客商信用、预付款授信、进项税管理及风控合规体系。",
+        "subject_scope": "business_segment",
+        "period": "2025年",
+        "evidence_ids": [
+          "source-0013",
+          "source-0027"
+        ],
+        "metrics": [],
+        "uncertainty_reason": null
+      },
+      "source_status": "source_supported",
+      "reason": "第18、28页行业金融化国际化及公司防风险信用/预付/税管理有据；不把套保都视投机。",
+      "evidence_keys": [
+        "bp-work-3acb24d9105da3e0a660179c::source-0013",
+        "bp-work-3acb24d9105da3e0a660179c::source-0027"
+      ],
+      "review_groups": [
+        "supplementary"
+      ],
+      "economic_counting": "canonical",
+      "aliases_to": [],
+      "usage_restriction": [],
+      "manual_decision_does_not_change_runtime": true,
+      "current_fact_pointer": "workpaper中的当前fact_id；指标位置按current_fact.metrics零基索引，不借隔离原指标。"
+    },
+    {
+      "reading_work_id": "bp-work-3acb24d9105da3e0a660179c",
+      "fact_id": "od-n3",
+      "record_path": "/home/python/Quote/data/QuoteBak/company-profile-6gv-runtime-20261205/output/company_profile_common_core.v1/bp-work-3acb24d9105da3e0a660179c.json",
+      "record_sha256": "1026db1791acfeeae26063f43d221a798c6384c2b3ef7845e23cd5b7f6126ab7",
+      "element": "operating_drivers",
+      "current_model_state": "reviewed",
+      "current_review_basis": "model_source_check",
+      "current_fact": {
+        "fact_id": "od-n3",
+        "text": "特种油脂行业消费向健康化、功能化、高端化发展，低反式脂肪酸、高不饱和脂肪酸、天然发酵类油脂需求提升；公司推进产品高端化升级，剔除防腐剂、优化配方实现清洁标签，并新增预制蛋糕酱、天然黄油片等产品。",
+        "subject_scope": "business_segment",
+        "period": "2025年",
+        "evidence_ids": [
+          "source-0015",
+          "source-0029"
+        ],
+        "metrics": [],
+        "uncertainty_reason": null
+      },
+      "source_status": "source_supported",
+      "reason": "第20、29页油脂行业趋势和公司高端化/清洁标签新品有据，保行业与公司区分。",
+      "evidence_keys": [
+        "bp-work-3acb24d9105da3e0a660179c::source-0015",
+        "bp-work-3acb24d9105da3e0a660179c::source-0029"
+      ],
+      "review_groups": [
+        "supplementary"
+      ],
+      "economic_counting": "canonical",
+      "aliases_to": [],
+      "usage_restriction": [],
+      "manual_decision_does_not_change_runtime": true,
+      "current_fact_pointer": "workpaper中的当前fact_id；指标位置按current_fact.metrics零基索引，不借隔离原指标。"
+    },
+    {
+      "reading_work_id": "bp-work-3acb24d9105da3e0a660179c",
+      "fact_id": "od-n4",
+      "record_path": "/home/python/Quote/data/QuoteBak/company-profile-6gv-runtime-20261205/output/company_profile_common_core.v1/bp-work-3acb24d9105da3e0a660179c.json",
+      "record_sha256": "1026db1791acfeeae26063f43d221a798c6384c2b3ef7845e23cd5b7f6126ab7",
+      "element": "operating_drivers",
+      "current_model_state": "reviewed",
+      "current_review_basis": "model_source_check",
+      "current_fact": {
+        "fact_id": "od-n4",
+        "text": "报告期内作物科学板块统一对外标识、整合内部资源，持续引入专业人才、加大研发投入、丰富产品管线，并推动生产供应链深挖产能、提高设备周转率。",
+        "subject_scope": "business_segment",
+        "period": "2025年",
+        "evidence_ids": [
+          "source-0006"
+        ],
+        "metrics": [],
+        "uncertainty_reason": null
+      },
+      "source_status": "source_supported",
+      "reason": "第12页报告期标识整合、人才研发产品与产能优化相符。",
+      "evidence_keys": [
+        "bp-work-3acb24d9105da3e0a660179c::source-0006"
+      ],
+      "review_groups": [
+        "supplementary"
+      ],
+      "economic_counting": "canonical",
+      "aliases_to": [],
+      "usage_restriction": [],
+      "manual_decision_does_not_change_runtime": true,
+      "current_fact_pointer": "workpaper中的当前fact_id；指标位置按current_fact.metrics零基索引，不借隔离原指标。"
+    },
+    {
+      "reading_work_id": "bp-work-3acb24d9105da3e0a660179c",
+      "fact_id": "od-n5",
+      "record_path": "/home/python/Quote/data/QuoteBak/company-profile-6gv-runtime-20261205/output/company_profile_common_core.v1/bp-work-3acb24d9105da3e0a660179c.json",
+      "record_sha256": "1026db1791acfeeae26063f43d221a798c6384c2b3ef7845e23cd5b7f6126ab7",
+      "element": "operating_drivers",
+      "current_model_state": "reviewed",
+      "current_review_basis": "model_source_check",
+      "current_fact": {
+        "fact_id": "od-n5",
+        "text": "2025年，棕榈油、椰子油等特种油脂行业核心基料油脂价格整体呈“先扬后抑”走势，给行业成本端带来较大经营压力，棕榈油全年均价较2024年仍有明显上涨，椰子油全年整体价格仍处于历史高位；面对成本压力，国内特种油脂企业普遍通过优化库存周转周期、拓展多元化原料采购渠道等方式，积极应对原料价格的不确定性。",
+        "subject_scope": "business_segment",
+        "period": "2025年",
+        "evidence_ids": [
+          "source-0014"
+        ],
+        "metrics": [],
+        "uncertainty_reason": null
+      },
+      "source_status": "source_supported",
+      "reason": "第19页原料走势和应对主体为行业/行业企业，当前正文保留，未误写为本公司实测收益。",
+      "evidence_keys": [
+        "bp-work-3acb24d9105da3e0a660179c::source-0014"
+      ],
+      "review_groups": [
+        "high_risk"
+      ],
+      "economic_counting": "canonical",
+      "aliases_to": [],
+      "usage_restriction": [],
+      "manual_decision_does_not_change_runtime": true,
+      "current_fact_pointer": "workpaper中的当前fact_id；指标位置按current_fact.metrics零基索引，不借隔离原指标。"
+    },
+    {
+      "reading_work_id": "bp-work-3acb24d9105da3e0a660179c",
+      "fact_id": "mc-f1",
+      "record_path": "/home/python/Quote/data/QuoteBak/company-profile-6gv-runtime-20261205/output/company_profile_common_core.v1/bp-work-3acb24d9105da3e0a660179c.json",
+      "record_sha256": "1026db1791acfeeae26063f43d221a798c6384c2b3ef7845e23cd5b7f6126ab7",
+      "element": "material_changes",
+      "current_model_state": "limited",
+      "current_review_basis": "model_source_check",
+      "current_fact": {
+        "fact_id": "mc-f1",
+        "text": "2025年度公司计提商誉减值准备1.47亿元，导致本报告期仍处于亏损状态；剔除商誉减值影响后归属于上市公司股东的净利润约1,310.96万元。",
+        "subject_scope": "consolidated_group",
+        "period": "2025年",
+        "evidence_ids": [
+          "source-0022"
+        ],
+        "metrics": [
+          {
+            "name": "商誉减值准备",
+            "raw_value": "1.47亿元",
+            "value": "1.47",
+            "unit": "亿元",
+            "source_unit": "亿元",
+            "currency": null,
+            "subject_scope": "consolidated_group",
+            "period": "2025年",
+            "comparison_basis": null,
+            "qualifier": "exact",
+            "uncertainty_reason": null
+          },
+          {
+            "name": "剔除商誉减值影响后归属于上市公司股东的净利润",
+            "raw_value": "约1,310.96万元",
+            "value": "1310.96",
+            "unit": "万元",
+            "source_unit": "万元",
+            "currency": null,
+            "subject_scope": "consolidated_group",
+            "period": "2025年",
+            "comparison_basis": null,
+            "qualifier": "approximate",
+            "uncertainty_reason": null
+          }
+        ],
+        "uncertainty_reason": null
+      },
+      "source_status": "source_supported",
+      "reason": "第25页商誉1.47亿及剔除影响后归母约1310.96万直接明示；不是实际归母盈利，约数保限用。",
+      "evidence_keys": [
+        "bp-work-3acb24d9105da3e0a660179c::source-0022"
+      ],
+      "review_groups": [
+        "high_risk"
+      ],
+      "economic_counting": "canonical",
+      "aliases_to": [],
+      "usage_restriction": [
+        "保留原文主体、数值或近似限定，不作为确定值使用。"
+      ],
+      "manual_decision_does_not_change_runtime": true,
+      "current_fact_pointer": "workpaper中的当前fact_id；指标位置按current_fact.metrics零基索引，不借隔离原指标。"
+    },
+    {
+      "reading_work_id": "bp-work-3acb24d9105da3e0a660179c",
+      "fact_id": "mc-n1",
+      "record_path": "/home/python/Quote/data/QuoteBak/company-profile-6gv-runtime-20261205/output/company_profile_common_core.v1/bp-work-3acb24d9105da3e0a660179c.json",
+      "record_sha256": "1026db1791acfeeae26063f43d221a798c6384c2b3ef7845e23cd5b7f6126ab7",
+      "element": "material_changes",
+      "current_model_state": "reviewed",
+      "current_review_basis": "model_source_check",
+      "current_fact": {
+        "fact_id": "mc-n1",
+        "text": "公司自2025年1月1日起执行标准仓单交易相关会计处理规定，对频繁买卖标准仓单以赚取差价、不提取商品实物的交易，改按收取对价与出售标准仓单账面价值的差额计入投资收益，不再确认销售收入，并对可比期间财务报表进行追溯调整。",
+        "subject_scope": "consolidated_group",
+        "period": "2025年",
+        "evidence_ids": [
+          "source-0004"
+        ],
+        "metrics": [],
+        "uncertainty_reason": null
+      },
+      "source_status": "source_supported",
+      "reason": "第8页2025-01-01起标准仓单不提实物交易差额进投资收益及追溯可比期间原文一致；不误扩全部贸易销售净额。",
+      "evidence_keys": [
+        "bp-work-3acb24d9105da3e0a660179c::source-0004"
+      ],
+      "review_groups": [
+        "high_risk"
+      ],
+      "economic_counting": "canonical",
+      "aliases_to": [],
+      "usage_restriction": [],
+      "manual_decision_does_not_change_runtime": true,
+      "current_fact_pointer": "workpaper中的当前fact_id；指标位置按current_fact.metrics零基索引，不借隔离原指标。"
+    },
+    {
+      "reading_work_id": "bp-work-3acb24d9105da3e0a660179c",
+      "fact_id": "mc-n2",
+      "record_path": "/home/python/Quote/data/QuoteBak/company-profile-6gv-runtime-20261205/output/company_profile_common_core.v1/bp-work-3acb24d9105da3e0a660179c.json",
+      "record_sha256": "1026db1791acfeeae26063f43d221a798c6384c2b3ef7845e23cd5b7f6126ab7",
+      "element": "material_changes",
+      "current_model_state": "reviewed",
+      "current_review_basis": "model_source_check",
+      "current_fact": {
+        "fact_id": "mc-n2",
+        "text": "截至2025年12月31日，公司纳入合并范围的子公司共39户，本年度合并范围比上年度增加子公司2户、减少3户。",
+        "subject_scope": "consolidated_group",
+        "period": "2025年",
+        "evidence_ids": [
+          "source-0032"
+        ],
+        "metrics": [],
+        "uncertainty_reason": null
+      },
+      "source_status": "source_supported",
+      "reason": "第32页年末39户、增2减3直接披露，年末时点明确。",
+      "evidence_keys": [
+        "bp-work-3acb24d9105da3e0a660179c::source-0032"
+      ],
+      "review_groups": [
+        "high_risk"
+      ],
+      "economic_counting": "canonical",
+      "aliases_to": [],
+      "usage_restriction": [],
+      "manual_decision_does_not_change_runtime": true,
+      "current_fact_pointer": "workpaper中的当前fact_id；指标位置按current_fact.metrics零基索引，不借隔离原指标。"
+    },
+    {
+      "reading_work_id": "bp-work-3acb24d9105da3e0a660179c",
+      "fact_id": "mc-n3",
+      "record_path": "/home/python/Quote/data/QuoteBak/company-profile-6gv-runtime-20261205/output/company_profile_common_core.v1/bp-work-3acb24d9105da3e0a660179c.json",
+      "record_sha256": "1026db1791acfeeae26063f43d221a798c6384c2b3ef7845e23cd5b7f6126ab7",
+      "element": "material_changes",
+      "current_model_state": "reviewed",
+      "current_review_basis": "model_source_check",
+      "current_fact": {
+        "fact_id": "mc-n3",
+        "text": "2026年2月公司成功设立控股子公司远大种业（甘肃），布局中药材全产业链，尚处起步阶段、基础薄弱。",
+        "subject_scope": "named_subsidiary",
+        "period": "2026年2月",
+        "evidence_ids": [
+          "source-0006",
+          "source-0024"
+        ],
+        "metrics": [],
+        "uncertainty_reason": null
+      },
+      "source_status": "source_supported",
+      "reason": "第12、26页2026-02种业设立及起步有据，重复ps-n6；不当2025成熟业务。",
+      "evidence_keys": [
+        "bp-work-3acb24d9105da3e0a660179c::source-0006",
+        "bp-work-3acb24d9105da3e0a660179c::source-0024"
+      ],
+      "review_groups": [
+        "high_risk"
+      ],
+      "economic_counting": "alias_only",
+      "aliases_to": [
+        "ps-n6"
+      ],
+      "usage_restriction": [],
+      "manual_decision_does_not_change_runtime": true,
+      "current_fact_pointer": "workpaper中的当前fact_id；指标位置按current_fact.metrics零基索引，不借隔离原指标。"
+    },
+    {
+      "reading_work_id": "bp-work-5ca890be9e850f0b41bc3c0d",
+      "fact_id": "RM-F1",
+      "record_path": "/home/python/Quote/data/QuoteBak/company-profile-6gv-runtime-20261205/output/company_profile_common_core.v1/bp-work-5ca890be9e850f0b41bc3c0d.json",
+      "record_sha256": "1958c250a6c0225e491336ef5a744c8a08fd6f4d2f3c3028cd544621b21eb0a7",
+      "element": "revenue_model",
+      "current_model_state": "reviewed",
+      "current_review_basis": "model_source_check",
+      "current_fact": {
+        "fact_id": "RM-F1",
+        "text": "2025年营业收入构成中，“物流代理”作为分行业收入类别列示。",
+        "subject_scope": "business_segment",
+        "period": "2025年度",
+        "evidence_ids": [
+          "source-0011"
+        ],
+        "metrics": [
+          {
+            "name": "物流代理收入",
+            "raw_value": "55,336,087.23",
+            "value": "55336087.23",
+            "unit": "元",
+            "source_unit": "元",
+            "currency": "CNY",
+            "subject_scope": "business_segment",
+            "period": "2025年度",
+            "comparison_basis": null,
+            "qualifier": "exact",
+            "uncertainty_reason": null
+          },
+          {
+            "name": "物流代理收入占营业收入比重",
+            "raw_value": "0.07%",
+            "value": "0.07",
+            "unit": "%",
+            "source_unit": "%",
+            "currency": null,
+            "subject_scope": "business_segment",
+            "period": "2025年度",
+            "comparison_basis": "占营业收入比重",
+            "qualifier": "exact",
+            "uncertainty_reason": null
+          }
+        ],
+        "uncertainty_reason": null
+      },
+      "source_status": "source_supported",
+      "reason": "补读本读次source-0011/第30页单列物流代理55336087.23/0.07%相符；不推全部服务均独立收费。",
+      "evidence_keys": [
+        "bp-work-5ca890be9e850f0b41bc3c0d::source-0011"
+      ],
+      "review_groups": [
+        "core_support",
+        "high_risk"
+      ],
+      "economic_counting": "canonical",
+      "aliases_to": [],
+      "usage_restriction": [],
+      "manual_decision_does_not_change_runtime": true,
+      "current_fact_pointer": "workpaper中的当前fact_id；指标位置按current_fact.metrics零基索引，不借隔离原指标。"
+    },
+    {
+      "reading_work_id": "bp-work-5ca890be9e850f0b41bc3c0d",
+      "fact_id": "RM-N1",
+      "record_path": "/home/python/Quote/data/QuoteBak/company-profile-6gv-runtime-20261205/output/company_profile_common_core.v1/bp-work-5ca890be9e850f0b41bc3c0d.json",
+      "record_sha256": "1958c250a6c0225e491336ef5a744c8a08fd6f4d2f3c3028cd544621b21eb0a7",
+      "element": "revenue_model",
+      "current_model_state": "reviewed",
+      "current_review_basis": "model_source_check",
+      "current_fact": {
+        "fact_id": "RM-N1",
+        "text": "公司贸易领域主要从事能源化工、各类金属、农产品、软商品等大宗商品贸易以及终端消费品外贸出口，定位为结合物流配送、价格管理、风险对冲、研究交易、期现套保等业务和服务的平台式贸易综合服务商。",
+        "subject_scope": "business_segment",
+        "period": "2025年度",
+        "evidence_ids": [
+          "source-0005"
+        ],
+        "metrics": [],
+        "uncertainty_reason": null
+      },
+      "source_status": "source_supported",
+      "reason": "补读本读次source-0005/第13页贸易品类/平台综合服务相符，与ps-n5为同一经济断言；去重不跨source IDs借引。",
+      "evidence_keys": [
+        "bp-work-5ca890be9e850f0b41bc3c0d::source-0005"
+      ],
+      "review_groups": [
+        "core_support"
+      ],
+      "economic_counting": "alias_only",
+      "aliases_to": [
+        "ps-n5"
+      ],
+      "usage_restriction": [],
+      "manual_decision_does_not_change_runtime": true,
+      "current_fact_pointer": "workpaper中的当前fact_id；指标位置按current_fact.metrics零基索引，不借隔离原指标。"
+    },
+    {
+      "reading_work_id": "bp-work-5ca890be9e850f0b41bc3c0d",
+      "fact_id": "RM-N2",
+      "record_path": "/home/python/Quote/data/QuoteBak/company-profile-6gv-runtime-20261205/output/company_profile_common_core.v1/bp-work-5ca890be9e850f0b41bc3c0d.json",
+      "record_sha256": "1958c250a6c0225e491336ef5a744c8a08fd6f4d2f3c3028cd544621b21eb0a7",
+      "element": "revenue_model",
+      "current_model_state": "reviewed",
+      "current_review_basis": "model_source_check",
+      "current_fact": {
+        "fact_id": "RM-N2",
+        "text": "远大物产坚持进出口外贸综合服务，配套跨境电商运营，为国内外上千家中小企业提供商品、信息、物流配送、汇率管理等综合服务；并为上下游客户提供信息策略分享、库存及价格管理、物流优化等多方位服务。",
+        "subject_scope": "named_subsidiary",
+        "period": "2025年度",
+        "evidence_ids": [
+          "source-0005"
+        ],
+        "metrics": [],
+        "uncertainty_reason": null
+      },
+      "source_status": "source_supported",
+      "reason": "补读第13页进出口/电商/千家企业、上下游信息策略库存价格与物流服务有据；不虚构收费拆分。",
+      "evidence_keys": [
+        "bp-work-5ca890be9e850f0b41bc3c0d::source-0005"
+      ],
+      "review_groups": [
+        "core_support"
+      ],
+      "economic_counting": "canonical",
+      "aliases_to": [],
+      "usage_restriction": [],
+      "manual_decision_does_not_change_runtime": true,
+      "current_fact_pointer": "workpaper中的当前fact_id；指标位置按current_fact.metrics零基索引，不借隔离原指标。"
+    },
+    {
+      "reading_work_id": "bp-work-5ca890be9e850f0b41bc3c0d",
+      "fact_id": "RM-N4",
+      "record_path": "/home/python/Quote/data/QuoteBak/company-profile-6gv-runtime-20261205/output/company_profile_common_core.v1/bp-work-5ca890be9e850f0b41bc3c0d.json",
+      "record_sha256": "1958c250a6c0225e491336ef5a744c8a08fd6f4d2f3c3028cd544621b21eb0a7",
+      "element": "revenue_model",
+      "current_model_state": "limited",
+      "current_review_basis": "model_source_check",
+      "current_fact": {
+        "fact_id": "RM-N4",
+        "text": "公司称近年来在农业产业链和订单农业模式上有探索和尝试积累；中药材全产业链布局处于起步阶段、业务基础较为薄弱，远大种业（甘肃）于2026年2月设立。",
+        "subject_scope": "unclear",
+        "period": "2025年度及期后",
+        "evidence_ids": [
+          "source-0003"
+        ],
+        "metrics": [],
+        "uncertainty_reason": "source-0003支持完整叙述、时期和引证：公司基于近年来农业产业链探索和订单农业尝试积累开展尽调，2026年2月设立远大种业（甘肃），中药材全产业链布局尚处起步、基础薄弱。但单一business_segment不能同时表达三种关系：行为主体是报告中的公司，中药材全产业链是尚未对应独立行业行的起步方向，远大种业（甘肃）是期后才设立的具名子公司且此处未给出持股或经营边界。不能归并为已指定业务分部，也不应改写成单一named_subsidiary或consolidated_group。"
+      },
+      "source_status": "error",
+      "reason": "本条只绑定补读source-0003/第11页，该实际quote没有‘农业产业链/订单农业尝试、起步薄弱、2026年2月设立’。这些句子实际在第12页。事实可由报告其他页证明，但自身引证覆盖错误；已有scope=unclear不修复引用。不可借主读次source-0006或其他同名source给本条补证。",
+      "evidence_keys": [
+        "bp-work-5ca890be9e850f0b41bc3c0d::source-0003"
+      ],
+      "review_groups": [
+        "high_risk"
+      ],
+      "economic_counting": "canonical",
+      "aliases_to": [],
+      "usage_restriction": [
+        "source-0003支持完整叙述、时期和引证：公司基于近年来农业产业链探索和订单农业尝试积累开展尽调，2026年2月设立远大种业（甘肃），中药材全产业链布局尚处起步、基础薄弱。但单一business_segment不能同时表达三种关系：行为主体是报告中的公司，中药材全产业链是尚未对应独立行业行的起步方向，远大种业（甘肃）是期后才设立的具名子公司且此处未给出持股或经营边界。不能归并为已指定业务分部，也不应改写成单一named_subsidiary或consolidated_group。",
+        "不得按事实主体作为合并口径加总或比较；指标须按各自主体及现有限制使用。"
+      ],
+      "manual_decision_does_not_change_runtime": true,
+      "current_fact_pointer": "workpaper中的当前fact_id；指标位置按current_fact.metrics零基索引，不借隔离原指标。"
+    },
+    {
+      "reading_work_id": "bp-work-5ca890be9e850f0b41bc3c0d",
+      "fact_id": "RM-N5",
+      "record_path": "/home/python/Quote/data/QuoteBak/company-profile-6gv-runtime-20261205/output/company_profile_common_core.v1/bp-work-5ca890be9e850f0b41bc3c0d.json",
+      "record_sha256": "1958c250a6c0225e491336ef5a744c8a08fd6f4d2f3c3028cd544621b21eb0a7",
+      "element": "revenue_model",
+      "current_model_state": "reviewed",
+      "current_review_basis": "model_source_check",
+      "current_fact": {
+        "fact_id": "RM-N5",
+        "text": "公司在强化生物农业与种业联动协同、以期实现“种药肥一体化”深度发展的表述中提出：在种植环节为合作种植户提供“定制化种子+配套生物农药+专用微生物菌剂+精准植保服务”的全周期解决方案，并依托标准化种植流程保障中药材品质均一性；该内容属于拟推进的环节设计，不能据此确认2025年度已落地的分工、交付或结算。",
+        "subject_scope": "business_segment",
+        "period": "2025年度",
+        "evidence_ids": [
+          "source-0007"
+        ],
+        "metrics": [],
+        "uncertainty_reason": null
+      },
+      "source_status": "source_supported",
+      "reason": "补读第27页方案属于以期实现/计划推进，当前正文显式保拟推进及不能确认2025落地，正确限用计划。",
+      "evidence_keys": [
+        "bp-work-5ca890be9e850f0b41bc3c0d::source-0007"
+      ],
+      "review_groups": [
+        "high_risk"
+      ],
+      "economic_counting": "canonical",
+      "aliases_to": [],
+      "usage_restriction": [],
+      "manual_decision_does_not_change_runtime": true,
+      "current_fact_pointer": "workpaper中的当前fact_id；指标位置按current_fact.metrics零基索引，不借隔离原指标。"
+    },
+    {
+      "reading_work_id": "bp-work-5ca890be9e850f0b41bc3c0d",
+      "fact_id": "RM-N6",
+      "record_path": "/home/python/Quote/data/QuoteBak/company-profile-6gv-runtime-20261205/output/company_profile_common_core.v1/bp-work-5ca890be9e850f0b41bc3c0d.json",
+      "record_sha256": "1958c250a6c0225e491336ef5a744c8a08fd6f4d2f3c3028cd544621b21eb0a7",
+      "element": "revenue_model",
+      "current_model_state": "reviewed",
+      "current_review_basis": "model_source_check",
+      "current_fact": {
+        "fact_id": "RM-N6",
+        "text": "公司表示向种植户提供贯穿选种、栽培、管护的种植全周期综合解决方案，拓展农产品与中药材订单新业务，并以订单标准化体系衔接研发、生产、流通。",
+        "subject_scope": "business_segment",
+        "period": "2025年度",
+        "evidence_ids": [
+          "source-0007",
+          "source-0008"
+        ],
+        "metrics": [],
+        "uncertainty_reason": null
+      },
+      "source_status": "source_supported",
+      "reason": "补读第27—28页‘公司表示’全周期方案与订单标准化有源；只能作公司方案/方向，不能确认2025落地交付结算，自动gap仍partial。",
+      "evidence_keys": [
+        "bp-work-5ca890be9e850f0b41bc3c0d::source-0007",
+        "bp-work-5ca890be9e850f0b41bc3c0d::source-0008"
+      ],
+      "review_groups": [
+        "high_risk"
+      ],
+      "economic_counting": "canonical",
+      "aliases_to": [],
+      "usage_restriction": [],
+      "manual_decision_does_not_change_runtime": true,
+      "current_fact_pointer": "workpaper中的当前fact_id；指标位置按current_fact.metrics零基索引，不借隔离原指标。"
+    },
+    {
+      "reading_work_id": "bp-work-5ca890be9e850f0b41bc3c0d",
+      "fact_id": "RM-N7",
+      "record_path": "/home/python/Quote/data/QuoteBak/company-profile-6gv-runtime-20261205/output/company_profile_common_core.v1/bp-work-5ca890be9e850f0b41bc3c0d.json",
+      "record_sha256": "1958c250a6c0225e491336ef5a744c8a08fd6f4d2f3c3028cd544621b21eb0a7",
+      "element": "revenue_model",
+      "current_model_state": "reviewed",
+      "current_review_basis": "model_source_check",
+      "current_fact": {
+        "fact_id": "RM-N7",
+        "text": "公司表示积极拓展马铃薯等经济作物全产业链合作模式，计划把中药材全产业链运营经验复制推广，形成从种子、农药、肥料等农资投入品到订单加工产品的全链条布局。",
+        "subject_scope": "business_segment",
+        "period": "2025年度",
+        "evidence_ids": [
+          "source-0007"
+        ],
+        "metrics": [],
+        "uncertainty_reason": null
+      },
+      "source_status": "source_supported",
+      "reason": "补读第27页积极拓展马铃薯及将复制推广的全链布局，正文保计划，不当已落地收入。",
+      "evidence_keys": [
+        "bp-work-5ca890be9e850f0b41bc3c0d::source-0007"
+      ],
+      "review_groups": [
+        "high_risk"
+      ],
+      "economic_counting": "canonical",
+      "aliases_to": [],
+      "usage_restriction": [],
+      "manual_decision_does_not_change_runtime": true,
+      "current_fact_pointer": "workpaper中的当前fact_id；指标位置按current_fact.metrics零基索引，不借隔离原指标。"
+    }
+  ],
+  "evidence_binding": [
+    {
+      "reading_work_id": "bp-work-3acb24d9105da3e0a660179c",
+      "evidence_id": "source-0005",
+      "document_version": "87550480388a558010e710cbdcfd7a2693df1e5f36e3176882e70ade4ea37676",
+      "physical_pages": [
+        11
+      ],
+      "source_refs": [
+        "span-0001"
+      ],
+      "referenced_by": [
+        "bs-n1",
+        "bs-n2",
+        "bs-n5",
+        "ps-n2",
+        "ps-n3",
+        "cc-n3"
+      ]
+    },
+    {
+      "reading_work_id": "bp-work-3acb24d9105da3e0a660179c",
+      "evidence_id": "source-0007",
+      "document_version": "87550480388a558010e710cbdcfd7a2693df1e5f36e3176882e70ade4ea37676",
+      "physical_pages": [
+        13
+      ],
+      "source_refs": [
+        "span-0002"
+      ],
+      "referenced_by": [
+        "bs-n3",
+        "bs-n4",
+        "ps-n4",
+        "ps-n5",
+        "oi-n1",
+        "oi-n3",
+        "cc-n1"
+      ]
+    },
+    {
+      "reading_work_id": "bp-work-3acb24d9105da3e0a660179c",
+      "evidence_id": "source-0006",
+      "document_version": "87550480388a558010e710cbdcfd7a2693df1e5f36e3176882e70ade4ea37676",
+      "physical_pages": [
+        12
+      ],
+      "source_refs": [
+        "span-0003"
+      ],
+      "referenced_by": [
+        "ps-n1",
+        "ps-n6",
+        "oi-n3",
+        "od-n4",
+        "mc-n3"
+      ]
+    },
+    {
+      "reading_work_id": "bp-work-3acb24d9105da3e0a660179c",
+      "evidence_id": "source-0016",
+      "document_version": "87550480388a558010e710cbdcfd7a2693df1e5f36e3176882e70ade4ea37676",
+      "physical_pages": [
+        20
+      ],
+      "source_refs": [
+        "span-0004"
+      ],
+      "referenced_by": [
+        "ps-n3"
+      ]
+    },
+    {
+      "reading_work_id": "bp-work-3acb24d9105da3e0a660179c",
+      "evidence_id": "source-0029",
+      "document_version": "87550480388a558010e710cbdcfd7a2693df1e5f36e3176882e70ade4ea37676",
+      "physical_pages": [
+        29
+      ],
+      "source_refs": [
+        "span-0005"
+      ],
+      "referenced_by": [
+        "ps-n4",
+        "rm-n3",
+        "cc-n2",
+        "od-n3"
+      ]
+    },
+    {
+      "reading_work_id": "bp-work-3acb24d9105da3e0a660179c",
+      "evidence_id": "source-0024",
+      "document_version": "87550480388a558010e710cbdcfd7a2693df1e5f36e3176882e70ade4ea37676",
+      "physical_pages": [
+        26
+      ],
+      "source_refs": [
+        "span-0006"
+      ],
+      "referenced_by": [
+        "ps-n6",
+        "mc-n3"
+      ]
+    },
+    {
+      "reading_work_id": "bp-work-3acb24d9105da3e0a660179c",
+      "evidence_id": "source-0030",
+      "document_version": "87550480388a558010e710cbdcfd7a2693df1e5f36e3176882e70ade4ea37676",
+      "physical_pages": [
+        30
+      ],
+      "source_refs": [
+        "span-0007"
+      ],
+      "referenced_by": [
+        "sm-f1",
+        "sm-f2",
+        "sm-f3",
+        "sm-f4",
+        "sm-n1"
+      ]
+    },
+    {
+      "reading_work_id": "bp-work-3acb24d9105da3e0a660179c",
+      "evidence_id": "source-0031",
+      "document_version": "87550480388a558010e710cbdcfd7a2693df1e5f36e3176882e70ade4ea37676",
+      "physical_pages": [
+        31
+      ],
+      "source_refs": [
+        "span-0008"
+      ],
+      "referenced_by": [
+        "sm-f5",
+        "sm-n1"
+      ]
+    },
+    {
+      "reading_work_id": "bp-work-3acb24d9105da3e0a660179c",
+      "evidence_id": "source-0035",
+      "document_version": "87550480388a558010e710cbdcfd7a2693df1e5f36e3176882e70ade4ea37676",
+      "physical_pages": [
+        33
+      ],
+      "source_refs": [
+        "span-0009"
+      ],
+      "referenced_by": [
+        "oi-f1"
+      ]
+    },
+    {
+      "reading_work_id": "bp-work-3acb24d9105da3e0a660179c",
+      "evidence_id": "source-0032",
+      "document_version": "87550480388a558010e710cbdcfd7a2693df1e5f36e3176882e70ade4ea37676",
+      "physical_pages": [
+        32
+      ],
+      "source_refs": [
+        "span-0010"
+      ],
+      "referenced_by": [
+        "oi-n1",
+        "mc-n2"
+      ]
+    },
+    {
+      "reading_work_id": "bp-work-3acb24d9105da3e0a660179c",
+      "evidence_id": "source-0025",
+      "document_version": "87550480388a558010e710cbdcfd7a2693df1e5f36e3176882e70ade4ea37676",
+      "physical_pages": [
+        27
+      ],
+      "source_refs": [
+        "span-0011"
+      ],
+      "referenced_by": [
+        "oi-n2"
+      ]
+    },
+    {
+      "reading_work_id": "bp-work-3acb24d9105da3e0a660179c",
+      "evidence_id": "source-0020",
+      "document_version": "87550480388a558010e710cbdcfd7a2693df1e5f36e3176882e70ade4ea37676",
+      "physical_pages": [
+        24
+      ],
+      "source_refs": [
+        "span-0012"
+      ],
+      "referenced_by": [
+        "oi-n3"
+      ]
+    },
+    {
+      "reading_work_id": "bp-work-3acb24d9105da3e0a660179c",
+      "evidence_id": "source-0033",
+      "document_version": "87550480388a558010e710cbdcfd7a2693df1e5f36e3176882e70ade4ea37676",
+      "physical_pages": [
+        32
+      ],
+      "source_refs": [
+        "span-0013"
+      ],
+      "referenced_by": [
+        "cc-f1"
+      ]
+    },
+    {
+      "reading_work_id": "bp-work-3acb24d9105da3e0a660179c",
+      "evidence_id": "source-0034",
+      "document_version": "87550480388a558010e710cbdcfd7a2693df1e5f36e3176882e70ade4ea37676",
+      "physical_pages": [
+        33
+      ],
+      "source_refs": [
+        "span-0014"
+      ],
+      "referenced_by": [
+        "cc-f1",
+        "cc-n4"
+      ]
+    },
+    {
+      "reading_work_id": "bp-work-3acb24d9105da3e0a660179c",
+      "evidence_id": "source-0027",
+      "document_version": "87550480388a558010e710cbdcfd7a2693df1e5f36e3176882e70ade4ea37676",
+      "physical_pages": [
+        28
+      ],
+      "source_refs": [
+        "span-0015"
+      ],
+      "referenced_by": [
+        "cc-n1",
+        "od-n2"
+      ]
+    },
+    {
+      "reading_work_id": "bp-work-3acb24d9105da3e0a660179c",
+      "evidence_id": "source-0009",
+      "document_version": "87550480388a558010e710cbdcfd7a2693df1e5f36e3176882e70ade4ea37676",
+      "physical_pages": [
+        14
+      ],
+      "source_refs": [
+        "span-0016"
+      ],
+      "referenced_by": [
+        "od-n1"
+      ]
+    },
+    {
+      "reading_work_id": "bp-work-3acb24d9105da3e0a660179c",
+      "evidence_id": "source-0012",
+      "document_version": "87550480388a558010e710cbdcfd7a2693df1e5f36e3176882e70ade4ea37676",
+      "physical_pages": [
+        17
+      ],
+      "source_refs": [
+        "span-0017"
+      ],
+      "referenced_by": [
+        "od-n1"
+      ]
+    },
+    {
+      "reading_work_id": "bp-work-3acb24d9105da3e0a660179c",
+      "evidence_id": "source-0013",
+      "document_version": "87550480388a558010e710cbdcfd7a2693df1e5f36e3176882e70ade4ea37676",
+      "physical_pages": [
+        18
+      ],
+      "source_refs": [
+        "span-0018"
+      ],
+      "referenced_by": [
+        "od-n2"
+      ]
+    },
+    {
+      "reading_work_id": "bp-work-3acb24d9105da3e0a660179c",
+      "evidence_id": "source-0015",
+      "document_version": "87550480388a558010e710cbdcfd7a2693df1e5f36e3176882e70ade4ea37676",
+      "physical_pages": [
+        20
+      ],
+      "source_refs": [
+        "span-0019"
+      ],
+      "referenced_by": [
+        "od-n3"
+      ]
+    },
+    {
+      "reading_work_id": "bp-work-3acb24d9105da3e0a660179c",
+      "evidence_id": "source-0014",
+      "document_version": "87550480388a558010e710cbdcfd7a2693df1e5f36e3176882e70ade4ea37676",
+      "physical_pages": [
+        19
+      ],
+      "source_refs": [
+        "span-0020"
+      ],
+      "referenced_by": [
+        "od-n5"
+      ]
+    },
+    {
+      "reading_work_id": "bp-work-3acb24d9105da3e0a660179c",
+      "evidence_id": "source-0022",
+      "document_version": "87550480388a558010e710cbdcfd7a2693df1e5f36e3176882e70ade4ea37676",
+      "physical_pages": [
+        25
+      ],
+      "source_refs": [
+        "span-0021"
+      ],
+      "referenced_by": [
+        "mc-f1"
+      ]
+    },
+    {
+      "reading_work_id": "bp-work-3acb24d9105da3e0a660179c",
+      "evidence_id": "source-0004",
+      "document_version": "87550480388a558010e710cbdcfd7a2693df1e5f36e3176882e70ade4ea37676",
+      "physical_pages": [
+        8
+      ],
+      "source_refs": [
+        "span-0022"
+      ],
+      "referenced_by": [
+        "mc-n1"
+      ]
+    },
+    {
+      "reading_work_id": "bp-work-5ca890be9e850f0b41bc3c0d",
+      "evidence_id": "source-0011",
+      "document_version": "87550480388a558010e710cbdcfd7a2693df1e5f36e3176882e70ade4ea37676",
+      "physical_pages": [
+        30
+      ],
+      "source_refs": [
+        "span-0023"
+      ],
+      "referenced_by": [
+        "RM-F1"
+      ]
+    },
+    {
+      "reading_work_id": "bp-work-5ca890be9e850f0b41bc3c0d",
+      "evidence_id": "source-0005",
+      "document_version": "87550480388a558010e710cbdcfd7a2693df1e5f36e3176882e70ade4ea37676",
+      "physical_pages": [
+        13
+      ],
+      "source_refs": [
+        "span-0002"
+      ],
+      "referenced_by": [
+        "RM-N1",
+        "RM-N2"
+      ]
+    },
+    {
+      "reading_work_id": "bp-work-5ca890be9e850f0b41bc3c0d",
+      "evidence_id": "source-0003",
+      "document_version": "87550480388a558010e710cbdcfd7a2693df1e5f36e3176882e70ade4ea37676",
+      "physical_pages": [
+        11
+      ],
+      "source_refs": [
+        "span-0001"
+      ],
+      "referenced_by": [
+        "RM-N4"
+      ]
+    },
+    {
+      "reading_work_id": "bp-work-5ca890be9e850f0b41bc3c0d",
+      "evidence_id": "source-0007",
+      "document_version": "87550480388a558010e710cbdcfd7a2693df1e5f36e3176882e70ade4ea37676",
+      "physical_pages": [
+        27
+      ],
+      "source_refs": [
+        "span-0011"
+      ],
+      "referenced_by": [
+        "RM-N5",
+        "RM-N6",
+        "RM-N7"
+      ]
+    },
+    {
+      "reading_work_id": "bp-work-5ca890be9e850f0b41bc3c0d",
+      "evidence_id": "source-0008",
+      "document_version": "87550480388a558010e710cbdcfd7a2693df1e5f36e3176882e70ade4ea37676",
+      "physical_pages": [
+        28
+      ],
+      "source_refs": [
+        "span-0024"
+      ],
+      "referenced_by": [
+        "RM-N6"
+      ]
+    }
+  ],
+  "source_excerpts": {
+    "span-0001": {
+      "document_version": "87550480388a558010e710cbdcfd7a2693df1e5f36e3176882e70ade4ea37676",
+      "physical_pdf_page": 11,
+      "original_span_start": 139,
+      "original_span_end": 1444,
+      "excerpts": [
+        {
+          "quote_start": 10,
+          "quote_end": 225,
+          "quote": "的主要业务\n\n\n    公司成立于     1994 年 6 月，1996   年 10 月在深圳证券交易所主板上市。公司历经                   31年的发展，主营\n\n业务涵盖作物科学、贸易、特种油脂三大领域，在境外多个国家和地区设立了业务机构，拥有全资及控\n\n股子公司    30 余家，位列     2025 年《财富》中国       500 强榜单    218位。公司在作物科学领域坚定布局并向产\n\n业"
+        },
+        {
+          "quote_start": 858,
+          "quote_end": 1044,
+          "quote": "均需\n\n要合理周期，公司将围绕既定战略规划，在该领域稳步推进、长期培育。\n\n\n    远大生物农业是公司作物科学领域的持股与管理平台，下辖远大作物科学（陕西）、远大作物科\n\n学（福建）两个研、产、销一体化的高新技术企业的综合性作物科学领域的企业集团。远大作物科学\n\n（陕西）主营产品春雷霉素、多抗霉素等原药及制剂                        50 余种，"
+        },
+        {
+          "quote_start": 962,
+          "quote_end": 1144,
+          "quote": "新技术企业的综合性作物科学领域的企业集团。远大作物科学\n\n（陕西）主营产品春雷霉素、多抗霉素等原药及制剂                        50 余种，产品远销日本、韩国、美国、台湾、越\n\n南、秘鲁等     30 多个国家和地区。远大作物科学（福建）以中生菌素为核心产品，独家拥有中生菌素专\n\n利及中生菌素原母药登记证，中生菌素是国家重点科技攻关项目"
+        }
+      ]
+    },
+    "span-0002": {
+      "document_version": "87550480388a558010e710cbdcfd7a2693df1e5f36e3176882e70ade4ea37676",
+      "physical_pdf_page": 13,
+      "original_span_start": 0,
+      "original_span_end": 1111,
+      "excerpts": [
+        {
+          "quote_start": 55,
+          "quote_end": 193,
+          "quote": "远大产业控股股份有限公司         2025年年度报告全文\n\n\n    贸易领域，公司主要从事能源化工、各类金属、农产品、软商品等大宗商品贸易以及终端消费品\n\n的外贸出口业务，是一家以渠道客户和产业服务为基础，结合物流配送、价格管理、风险对冲、研究\n\n交易、期现套保等业"
+        },
+        {
+          "quote_start": 373,
+          "quote_end": 525,
+          "quote": "出口外贸综合服务，配套跨境电商运营，助力中小型外贸企业跨境出海和市场拓展，为国内外上千家\n\n中小企业提供商品、信息、物流配送、汇率管理等综合服务。远大物产以内生发展为基础，注重人才\n\n梯队建设和团队优化，在渠道维护基础上强化产业和宏观研究，为上下游客户提供信息策略分享、库\n\n存及价格管理、物流优化等多方"
+        },
+        {
+          "quote_start": 551,
+          "quote_end": 714,
+          "quote": "合能力，\n\n提供更多服务、更大价值，进而稳定企业内在的盈利能力。\n\n    （三）特种油脂领域\n\n    特种油脂领域，公司旗下远大食品是专业生产食用特种油脂的高新技术企业，产品广泛应用于烘焙\n\n食品、乳制品、餐饮食品等多个领域。公司始终坚守安全与质量至上的原则，严格遵循国家油制品食品\n\n卫生标准开展生产设计，引进全套丹麦进"
+        },
+        {
+          "quote_start": 713,
+          "quote_end": 902,
+          "quote": "进口特种油脂生产设备，实现生产关键环节的自动调控与全程记\n\n录，保障产品的天然、安全及可追溯性；顺利通过                       ISO9001 质量管理体系、ISO22000        食品安全管理体\n\n系及  HACCP 危害分析与关键控制点等多项权威认证；研发实力突出，拥有广州研发中心，与国内相关食\n\n品院校、科研院所保持深度合作，在及时捕捉并掌"
+        },
+        {
+          "quote_start": 958,
+          "quote_end": 1108,
+          "quote": "来源油料的特性开展深入研究，\n\n在风味组合筛选、发酵技术研发、酶解技术应用等多个维度均取得显著突破，旗下卡米尔、阿黛尔、邦\n\n博、鸿信、京香等系列品牌，历经                20年市场沉淀，不仅获得广大合作伙伴的高度认可，更赢得国内大\n\n型食品企业、烘焙连锁企业及终端消费者的一致好评。"
+        }
+      ]
+    },
+    "span-0003": {
+      "document_version": "87550480388a558010e710cbdcfd7a2693df1e5f36e3176882e70ade4ea37676",
+      "physical_pdf_page": 12,
+      "original_span_start": 0,
+      "original_span_end": 1434,
+      "excerpts": [
+        {
+          "quote_start": 501,
+          "quote_end": 707,
+          "quote": "菌素、淡紫拟青霉、谷维菌素、枯草芽孢杆菌等六大\n\n系列产品以及其相关的制剂产品，六大系列产品农药登记证共                            46个，远大作物科学（陕西）与远大作\n\n物科学（福建）全部产品拥有农药登记证                   84 个，肥料登记证        34个（包括：微生物浓缩制剂、微生物\n\n菌剂、土壤修复菌剂、根瘤菌菌剂、生物有机肥、有机水溶肥、复合微"
+        },
+        {
+          "quote_start": 539,
+          "quote_end": 762,
+          "quote": "品，六大系列产品农药登记证共                            46个，远大作物科学（陕西）与远大作\n\n物科学（福建）全部产品拥有农药登记证                   84 个，肥料登记证        34个（包括：微生物浓缩制剂、微生物\n\n菌剂、土壤修复菌剂、根瘤菌菌剂、生物有机肥、有机水溶肥、复合微生物肥料等），备案的大、中、\n\n微量元素水溶肥证件         36 个。\n\n\n    公司基于近年来农业"
+        },
+        {
+          "quote_start": 548,
+          "quote_end": 771,
+          "quote": "药登记证共                            46个，远大作物科学（陕西）与远大作\n\n物科学（福建）全部产品拥有农药登记证                   84 个，肥料登记证        34个（包括：微生物浓缩制剂、微生物\n\n菌剂、土壤修复菌剂、根瘤菌菌剂、生物有机肥、有机水溶肥、复合微生物肥料等），备案的大、中、\n\n微量元素水溶肥证件         36 个。\n\n\n    公司基于近年来农业产业链上的探索和订"
+        },
+        {
+          "quote_start": 680,
+          "quote_end": 870,
+          "quote": "壤修复菌剂、根瘤菌菌剂、生物有机肥、有机水溶肥、复合微生物肥料等），备案的大、中、\n\n微量元素水溶肥证件         36 个。\n\n\n    公司基于近年来农业产业链上的探索和订单农业模式的尝试积累的经验与对中药材品质、标准和\n\n强化源头控制的了解开展中药材项目尽调，于                     2026年  2月成功设立远大种业（甘肃），公司布局中药\n\n材全"
+        },
+        {
+          "quote_start": 765,
+          "quote_end": 942,
+          "quote": "上的探索和订单农业模式的尝试积累的经验与对中药材品质、标准和\n\n强化源头控制的了解开展中药材项目尽调，于                     2026年  2月成功设立远大种业（甘肃），公司布局中药\n\n材全产业链尚处于起步阶段，业务基础较为薄弱，将以开放姿态与产业链各方协同合作、共同发展，\n\n依托道地中药材种质研发与绿色种植技术，助力乡村振兴战略落"
+        },
+        {
+          "quote_start": 801,
+          "quote_end": 975,
+          "quote": "控制的了解开展中药材项目尽调，于                     2026年  2月成功设立远大种业（甘肃），公司布局中药\n\n材全产业链尚处于起步阶段，业务基础较为薄弱，将以开放姿态与产业链各方协同合作、共同发展，\n\n依托道地中药材种质研发与绿色种植技术，助力乡村振兴战略落地，推动区域中药材产业规范化发展。\n\n以期在甘肃省道地产区构建“种"
+        }
+      ]
+    },
+    "span-0004": {
+      "document_version": "87550480388a558010e710cbdcfd7a2693df1e5f36e3176882e70ade4ea37676",
+      "physical_pdf_page": 20,
+      "original_span_start": 641,
+      "original_span_end": 1283,
+      "excerpts": [
+        {
+          "quote_start": 200,
+          "quote_end": 363,
+          "quote": "品种市场认可度提升及业务协同落地\n\n需要周期培育，公司将稳步推进技术转化与市场推广。\n\n    1、独家产品优势\n\n    公司独家持有中生菌素母药、谷维菌素原药的产品登记证，两大核心产品构筑了稀缺的产品壁垒。\n\n其中，中生菌素为国家重点科技攻关项目、国家科技成果重点推广项目（98110203A），斩获农业部科\n\n技成果二等"
+        },
+        {
+          "quote_start": 204,
+          "quote_end": 367,
+          "quote": "认可度提升及业务协同落地\n\n需要周期培育，公司将稳步推进技术转化与市场推广。\n\n    1、独家产品优势\n\n    公司独家持有中生菌素母药、谷维菌素原药的产品登记证，两大核心产品构筑了稀缺的产品壁垒。\n\n其中，中生菌素为国家重点科技攻关项目、国家科技成果重点推广项目（98110203A），斩获农业部科\n\n技成果二等奖、国家"
+        }
+      ]
+    },
+    "span-0005": {
+      "document_version": "87550480388a558010e710cbdcfd7a2693df1e5f36e3176882e70ade4ea37676",
+      "physical_pdf_page": 29,
+      "original_span_start": 237,
+      "original_span_end": 1501,
+      "excerpts": [
+        {
+          "quote_start": 992,
+          "quote_end": 1149,
+          "quote": "特种油脂核心业务，产品矩阵与应用场景不断拓展。其中，烘焙油脂核\n\n心产品作为面包、糕点生产的基础原料，以直销模式服务大型食品企业，同时依托经销商网络实现区域\n\n市场全覆盖；稀奶油、发酵黄油等乳脂制品则重点对接连锁烘焙终端，并通过电商渠道直达终端用户。\n\n远大食品于     10 月亮相武汉烘焙展会，集中展示奶酪新"
+        },
+        {
+          "quote_start": 1026,
+          "quote_end": 1264,
+          "quote": "产品作为面包、糕点生产的基础原料，以直销模式服务大型食品企业，同时依托经销商网络实现区域\n\n市场全覆盖；稀奶油、发酵黄油等乳脂制品则重点对接连锁烘焙终端，并通过电商渠道直达终端用户。\n\n远大食品于     10 月亮相武汉烘焙展会，集中展示奶酪新品、乳脂黄油等高性价比核心产品，进一步拉近\n\n                                                                                          29"
+        },
+        {
+          "quote_start": 806,
+          "quote_end": 959,
+          "quote": "有经典产品开展全面\n\n高端化升级，剔除防腐剂、优化产品配方实现清洁标签，同时升级动物油基油品配比；并新增预制蛋糕\n\n酱、天然黄油片等产品，实现高端与大众市场的双向发力。目前，升级后的经典产品与全新推出的产品\n\n在品质、口感及性价比方面均形成核心竞争优势，既为客户提供了更多元的选择，也为公司巩固市场份\n\n额"
+        },
+        {
+          "quote_start": 0,
+          "quote_end": 130,
+          "quote": "1.3 特种油脂领域\n\n    公司高度重视创新研发，设立广州研发中心，与国内相关食品院校、科研院所保持密切合作，在\n\n及时捕捉并掌握国际先进烘焙油脂专业技术的同时，高效推动科研技术成果的市场化转化。远大食品秉\n\n持天然、健康、技术革新的核心理念，深耕产品创新"
+        }
+      ]
+    },
+    "span-0006": {
+      "document_version": "87550480388a558010e710cbdcfd7a2693df1e5f36e3176882e70ade4ea37676",
+      "physical_pdf_page": 26,
+      "original_span_start": 170,
+      "original_span_end": 1380,
+      "excerpts": [
+        {
+          "quote_start": 522,
+          "quote_end": 718,
+          "quote": "布局方向，依托多年农业产业\n\n链探索经验与订单农业模式积累，精准把握中药材品质管控与源头控制核心需求，于                                       2026 年 2 月成功\n\n设立控股子公司远大种业（甘肃）。该子公司聚焦甘肃省道地产区，重点开展中药材种质创制与生物育\n\n种、现代农业设施无土种苗繁育技术体系研发与产业化、中药大健康产品深度开发及商业化业务，致"
+        }
+      ]
+    },
+    "span-0007": {
+      "document_version": "87550480388a558010e710cbdcfd7a2693df1e5f36e3176882e70ade4ea37676",
+      "physical_pdf_page": 30,
+      "original_span_start": 0,
+      "original_span_end": 3865,
+      "excerpts": [
+        {
+          "quote_start": 548,
+          "quote_end": 1238,
+          "quote": "1）      营业收入构成\n\n\n                                                                                                                                  单位：元\n                                             2025  年                                            2024  年                          同比增减\n                                  金额                 占营业收入比重                           金额                占营业收入比重\n 营业收入合计                   75,049,626,720.01                          100%     73,284,201,741.73                        100%            2.41%\n 分行业\n 商品贸易                     74,428,747,817.22                       99.17%      72,691,183,691.39                     99.19%             2.39%\n 特种油"
+        },
+        {
+          "quote_start": 973,
+          "quote_end": 1355,
+          "quote": "75,049,626,720.01                          100%     73,284,201,741.73                        100%            2.41%\n 分行业\n 商品贸易                     74,428,747,817.22                       99.17%      72,691,183,691.39                     99.19%             2.39%\n 特种油脂                         234,367,251.06                       0.31%          248,305,789.49                      0.3"
+        },
+        {
+          "quote_start": 1120,
+          "quote_end": 1514,
+          "quote": "4,428,747,817.22                       99.17%      72,691,183,691.39                     99.19%             2.39%\n 特种油脂                         234,367,251.06                       0.31%          248,305,789.49                      0.34%           -5.61%\n 作物科学                         323,454,033.79                       0.43%          287,308,449.51                      0.39%           12.58"
+        },
+        {
+          "quote_start": 1231,
+          "quote_end": 1659,
+          "quote": "9%\n 特种油脂                         234,367,251.06                       0.31%          248,305,789.49                      0.34%           -5.61%\n 作物科学                         323,454,033.79                       0.43%          287,308,449.51                      0.39%           12.58%\n 物流代理                          55,336,087.23                       0.07%            47,742,649.86                     0.07%           15.90%\n 其"
+        },
+        {
+          "quote_start": 1951,
+          "quote_end": 2313,
+          "quote": "易                   2,637,965,287.93                        3.51%        3,043,955,358.59                      4.28%          -13.34%\n 液化类商品贸易                  33,233,644,718.17                       44.28%      35,832,342,746.89                     48.08%            -7.25%\n 金属类商品贸易                  29,484,722,270.69                       39.29%      23,440,62"
+        },
+        {
+          "quote_start": 2113,
+          "quote_end": 2460,
+          "quote": ",233,644,718.17                       44.28%      35,832,342,746.89                     48.08%            -7.25%\n 金属类商品贸易                  29,484,722,270.69                       39.29%      23,440,628,447.73                     32.29%            25.78%\n 农产品类商品贸                      725,251,100.13                       0.97%        2,450,109,803"
+        },
+        {
+          "quote_start": 3070,
+          "quote_end": 3457,
+          "quote": ".90%\n 其他                             7,721,530.71                       0.01%             9,661,161.48                     0.01%          -20.08%\n 分地区\n 国内销售                     69,949,931,710.70                       93.20%      68,490,701,563.11                     93.46%             2.13%\n 国外销售                      5,099,695,009.31                        6.80%        4,793,500,178.6"
+        }
+      ]
+    },
+    "span-0008": {
+      "document_version": "87550480388a558010e710cbdcfd7a2693df1e5f36e3176882e70ade4ea37676",
+      "physical_pdf_page": 31,
+      "original_span_start": 0,
+      "original_span_end": 4515,
+      "excerpts": [
+        {
+          "quote_start": 148,
+          "quote_end": 858,
+          "quote": "报告全文\n\n\n                                                                                                        营业收入比                 营业成本比                 毛利率比上\n                                营业收入                            营业成本                     毛利率            上年同期增                 上年同期增                 年同期增减\n                                                                                                              减                     减\n 分行业\n 商品贸易                    74,428,747,817.22                74,081,522,484.71                0.47%                 2.39%                 2.49%                -0.09%\n 特种油脂                         234,367,251.06                   209,286,147.53            10.7"
+        },
+        {
+          "quote_start": 632,
+          "quote_end": 1040,
+          "quote": "8,747,817.22                74,081,522,484.71                0.47%                 2.39%                 2.49%                -0.09%\n 特种油脂                         234,367,251.06                   209,286,147.53            10.70%                -5.61%                 -2.54%                -2.82%\n 作物科学                         323,454,033.79                   203,420,459.54            37.11%                1"
+        },
+        {
+          "quote_start": 797,
+          "quote_end": 1171,
+          "quote": "4,367,251.06                   209,286,147.53            10.70%                -5.61%                 -2.54%                -2.82%\n 作物科学                         323,454,033.79                   203,420,459.54            37.11%                12.58%                  4.95%                 4.57%\n 分产品\n 塑胶类商品贸                    6,928,766,638.23                6,892,971,848.16"
+        }
+      ]
+    },
+    "span-0009": {
+      "document_version": "87550480388a558010e710cbdcfd7a2693df1e5f36e3176882e70ade4ea37676",
+      "physical_pdf_page": 33,
+      "original_span_start": 1272,
+      "original_span_end": 4555,
+      "excerpts": [
+        {
+          "quote_start": 0,
+          "quote_end": 600,
+          "quote": "公司主要供应商情况\n 前五名供应商合计采购金额（元）                                                                                                     11,938,470,258.11\n 前五名供应商合计采购金额占年度采购总额比例                                                                                                              16.02%\n 前五名供应商采购额中关联方采购额占年度采购总额比例                                                                                                           0.00%\n公司前     5 名供应商资料\n               序号                             供应商名称                             采购额（元）                          占年度采购总额比例\n                 1                   浙"
+        },
+        {
+          "quote_start": 298,
+          "quote_end": 976,
+          "quote": "采购额占年度采购总额比例                                                                                                           0.00%\n公司前     5 名供应商资料\n               序号                             供应商名称                             采购额（元）                          占年度采购总额比例\n                 1                   浙江亚栋实业有限公司                                    4,077,612,979.86                                  5.47%\n                 2                   杭州热联集团股份有限公司                                  2,946,023,489.30                                  3.95%\n                 3                   中哲物产集团有限公司                                    1,933,727,788.03                                  2.6"
+        },
+        {
+          "quote_start": 308,
+          "quote_end": 1069,
+          "quote": "比例                                                                                                           0.00%\n公司前     5 名供应商资料\n               序号                             供应商名称                             采购额（元）                          占年度采购总额比例\n                 1                   浙江亚栋实业有限公司                                    4,077,612,979.86                                  5.47%\n                 2                   杭州热联集团股份有限公司                                  2,946,023,489.30                                  3.95%\n                 3                   中哲物产集团有限公司                                    1,933,727,788.03                                  2.60%\n                 4                   浙江荣盛控股集团有限公司                                  1,566,2"
+        }
+      ]
+    },
+    "span-0010": {
+      "document_version": "87550480388a558010e710cbdcfd7a2693df1e5f36e3176882e70ade4ea37676",
+      "physical_pdf_page": 32,
+      "original_span_start": 0,
+      "original_span_end": 4327,
+      "excerpts": [
+        {
+          "quote_start": 3892,
+          "quote_end": 4202,
+          "quote": ",158,759.60            100.00%         72,708,237,797.58             100.00%                  2.49%\n\n说明：营业成本主要为原材料。\n\n\n（6）     报告期内合并范围是否发生变动\n\n\n是     □否\n\n\n     截止     2025   年   12 月   31  日，本公司纳入合并范围的子公司共                                 39 户，详见第八节、十“在其他主体中的权益”。本年\n度合并范围比上年度增加子公司                            2 户"
+        },
+        {
+          "quote_start": 4006,
+          "quote_end": 4279,
+          "quote": "。\n\n\n（6）     报告期内合并范围是否发生变动\n\n\n是     □否\n\n\n     截止     2025   年   12 月   31  日，本公司纳入合并范围的子公司共                                 39 户，详见第八节、十“在其他主体中的权益”。本年\n度合并范围比上年度增加子公司                            2 户，减少子公司               3 户；详见第八节、九“合并范围的变更”。\n\n\n（7）     公司报告期内业务、产品或服务发生重大变化或调整有"
+        },
+        {
+          "quote_start": 4081,
+          "quote_end": 4324,
+          "quote": "日，本公司纳入合并范围的子公司共                                 39 户，详见第八节、十“在其他主体中的权益”。本年\n度合并范围比上年度增加子公司                            2 户，减少子公司               3 户；详见第八节、九“合并范围的变更”。\n\n\n（7）     公司报告期内业务、产品或服务发生重大变化或调整有关情况\n\n\n□适用       不适用\n\n\n（8）     主要销售客户和主要供应商情况"
+        }
+      ]
+    },
+    "span-0011": {
+      "document_version": "87550480388a558010e710cbdcfd7a2693df1e5f36e3176882e70ade4ea37676",
+      "physical_pdf_page": 27,
+      "original_span_start": 0,
+      "original_span_end": 1520,
+      "excerpts": [
+        {
+          "quote_start": 55,
+          "quote_end": 195,
+          "quote": "远大产业控股股份有限公司         2025年年度报告全文\n\n\n的联动协同，以期实现“种药肥一体化”深度发展：在种质资源创新阶段，依托生物农业领域的发酵技\n\n术、生物活性检测技术，开展种子与生物农药、生物肥料的适配性研究，培育抗逆性强、有效成分含量\n\n高、适配绿色防控方案的"
+        },
+        {
+          "quote_start": 156,
+          "quote_end": 308,
+          "quote": "药、生物肥料的适配性研究，培育抗逆性强、有效成分含量\n\n高、适配绿色防控方案的优质中药材及经济作物品种；在种植环节，为合作种植户提供“定制化种子+\n\n配套生物农药+专用微生物菌剂+精准植保服务”的全周期解决方案，既确保种子优良性状充分发挥，又\n\n通过绿色农资产品实现提质增产与生态保护的双重目标，同时依托"
+        },
+        {
+          "quote_start": 847,
+          "quote_end": 998,
+          "quote": "造各环节关键岗位，推动生产技术水平稳步提升，产能释放效率持续优化。\n\n远大作物科学（陕西）于年初立项建设四期工程，项目以扩大产能、提升制造能力、降低综合生产成本\n\n为核心目标，目前已完成前期立项、招标等筹备工作，正式进入施工建设阶段，将为种业与生物农业的\n\n协同发展、中药材种植的绿色农资配套提供坚实的"
+        },
+        {
+          "quote_start": 960,
+          "quote_end": 1110,
+          "quote": "设阶段，将为种业与生物农业的\n\n协同发展、中药材种植的绿色农资配套提供坚实的产能支撑。同时，公司积极拓展马铃薯等经济作物全\n\n产业链合作模式，将中药材全产业链运营经验复制推广，实现从种子、农药、肥料等农资投入品到订单\n\n加工产品的全链条布局，进一步丰富全产业链运营能力，为多品类作物布局提供成熟借鉴。"
+        },
+        {
+          "quote_start": 1289,
+          "quote_end": 1520,
+          "quote": "农药、生物菌肥、生物刺激素为核心，融合专业植保服务与良种适配技术，为种植户提供贯穿选\n\n种、栽培、管护的种植全周期综合解决方案，既助力粮食作物、经济作物实现产量提升与品质优化，也\n\n为中药材规范化种植提供“良种+良法+绿色防控”一体化支持，保障道地药材有效成分含量与安全性。\n\n                                                                                          27"
+        }
+      ]
+    },
+    "span-0012": {
+      "document_version": "87550480388a558010e710cbdcfd7a2693df1e5f36e3176882e70ade4ea37676",
+      "physical_pdf_page": 24,
+      "original_span_start": 0,
+      "original_span_end": 1437,
+      "excerpts": [
+        {
+          "quote_start": 177,
+          "quote_end": 342,
+          "quote": "配套方案研发，为客户提供健康美味的食品配方开发\n\n定制化方案。\n\n    1、产品研发能力\n\n    公司高度重视创新研发，设立广州研发中心，与国内相关食品院校、科研院所保持长期深度合作，\n\n在及时捕捉并掌握国际先进烘焙油脂专业技术的同时，高效推动科研技术成果的市场化转化。公司秉持\n\n天然、健康、技术革新的核心理念，既在产品创新"
+        },
+        {
+          "quote_start": 384,
+          "quote_end": 549,
+          "quote": "解技术产业化应用等多个维度取得显著突破，树立了良好的产品市\n\n场口碑；更在产品落地化应用上加大投入，组建专业应用研发团队并聘请国际行业顾问，为客户提供从\n\n原料产品到烘焙成品的全流程落地方案服务，实现技术研发与市场应用的衔接。\n\n    2、技术与质量优势\n\n    公司始终坚守安全与质量至上的原则，建立并落地覆盖从原辅料采购到"
+        },
+        {
+          "quote_start": 395,
+          "quote_end": 558,
+          "quote": "维度取得显著突破，树立了良好的产品市\n\n场口碑；更在产品落地化应用上加大投入，组建专业应用研发团队并聘请国际行业顾问，为客户提供从\n\n原料产品到烘焙成品的全流程落地方案服务，实现技术研发与市场应用的衔接。\n\n    2、技术与质量优势\n\n    公司始终坚守安全与质量至上的原则，建立并落地覆盖从原辅料采购到产成品出厂的全流程"
+        }
+      ]
+    },
+    "span-0013": {
+      "document_version": "87550480388a558010e710cbdcfd7a2693df1e5f36e3176882e70ade4ea37676",
+      "physical_pdf_page": 32,
+      "original_span_start": 4327,
+      "original_span_end": 4804,
+      "excerpts": [
+        {
+          "quote_start": 0,
+          "quote_end": 477,
+          "quote": "公司主要销售客户情况\n\n 前五名客户合计销售金额（元）                                                                                                                      7,790,183,077.38\n 前五名客户合计销售金额占年度销售总额比例                                                                                                                               10.38%\n\n\n                                                                                                                                                            32"
+        }
+      ]
+    },
+    "span-0014": {
+      "document_version": "87550480388a558010e710cbdcfd7a2693df1e5f36e3176882e70ade4ea37676",
+      "physical_pdf_page": 33,
+      "original_span_start": 0,
+      "original_span_end": 1272,
+      "excerpts": [
+        {
+          "quote_start": 84,
+          "quote_end": 647,
+          "quote": "远大产业控股股份有限公司                     2025  年年度报告全文\n\n\n 前五名客户销售额中关联方销售额占年度销售总额比例                                                                                                            0.00%\n\n公司前     5 大客户资料\n\n             序号                              客户名称                               销售额（元）                          占年度销售总额比例\n              1                 杭州热联集团股份有限公司                                       1,953,748,499.72                                  2.60%\n              2                 铜陵金誉铝基新材料有限公司                                      1,845,349,441"
+        },
+        {
+          "quote_start": 144,
+          "quote_end": 789,
+          "quote": "联方销售额占年度销售总额比例                                                                                                            0.00%\n\n公司前     5 大客户资料\n\n             序号                              客户名称                               销售额（元）                          占年度销售总额比例\n              1                 杭州热联集团股份有限公司                                       1,953,748,499.72                                  2.60%\n              2                 铜陵金誉铝基新材料有限公司                                      1,845,349,441.39                                  2.46%\n              3                 厦门象屿集团有限公司                                         1,561,878,118.53"
+        },
+        {
+          "quote_start": 370,
+          "quote_end": 928,
+          "quote": "销售额（元）                          占年度销售总额比例\n              1                 杭州热联集团股份有限公司                                       1,953,748,499.72                                  2.60%\n              2                 铜陵金誉铝基新材料有限公司                                      1,845,349,441.39                                  2.46%\n              3                 厦门象屿集团有限公司                                         1,561,878,118.53                                  2.08%\n              4                 中国石油化工股份有限公司                                       1,272,910,817.14"
+        },
+        {
+          "quote_start": 502,
+          "quote_end": 1102,
+          "quote": "48,499.72                                  2.60%\n              2                 铜陵金誉铝基新材料有限公司                                      1,845,349,441.39                                  2.46%\n              3                 厦门象屿集团有限公司                                         1,561,878,118.53                                  2.08%\n              4                 中国石油化工股份有限公司                                       1,272,910,817.14                                  1.70%\n              5                 广东兴海投资集团有限公司                                       1,156,296,200.60                                  1"
+        },
+        {
+          "quote_start": 638,
+          "quote_end": 1251,
+          "quote": "5,349,441.39                                  2.46%\n              3                 厦门象屿集团有限公司                                         1,561,878,118.53                                  2.08%\n              4                 中国石油化工股份有限公司                                       1,272,910,817.14                                  1.70%\n              5                 广东兴海投资集团有限公司                                       1,156,296,200.60                                  1.54%\n             合计                                  --                                7,790,183,077.38                                 10.38%\n\n主要客户"
+        },
+        {
+          "quote_start": 779,
+          "quote_end": 1271,
+          "quote": "878,118.53                                  2.08%\n              4                 中国石油化工股份有限公司                                       1,272,910,817.14                                  1.70%\n              5                 广东兴海投资集团有限公司                                       1,156,296,200.60                                  1.54%\n             合计                                  --                                7,790,183,077.38                                 10.38%\n\n主要客户其他情况说明\n□适用      不适用"
+        }
+      ]
+    },
+    "span-0015": {
+      "document_version": "87550480388a558010e710cbdcfd7a2693df1e5f36e3176882e70ade4ea37676",
+      "physical_pdf_page": 28,
+      "original_span_start": 162,
+      "original_span_end": 1408,
+      "excerpts": [
+        {
+          "quote_start": 163,
+          "quote_end": 323,
+          "quote": "基础、以风控合规为保障、以人才团队为核心”的发展原\n\n则，综合研判外部市场形势变化与企业经营实际，确立“防风险、练内功”的经营思路，在复杂多变的\n\n不利市场环境中实现经营稳中有进、整体发展态势平稳。\n\n    （1）强化风险预警体系建设，激活组织机制与发展活力\n\n    报告期内，国内市场整体需求增长放缓，中美贸易摩擦"
+        },
+        {
+          "quote_start": 350,
+          "quote_end": 503,
+          "quote": "现不佳，市场信用风险与外部不确定性因素显著增加。公司顺势将“防风险”置于更重要\n\n的战略位置，持续完善以客商信用管理、预付款授信、进项税管理为核心的风险预警体系，强化业务安\n\n全与合规经营的自查自纠工作，健全新引进、新开发业务的风险识别与应对体系，动态修订完善各项业\n\n务操作规范。针对潜在的异常数据与风险"
+        },
+        {
+          "quote_start": 21,
+          "quote_end": 207,
+          "quote": "司传统业务的核心支柱，长期稳居市场领先地位，与多家世界                                  500强企业及行业巨头\n\n建立战略合作伙伴关系，为国内上千家中小企业提供商品供应、信息咨询、物流仓储等一站式综合服务。\n\n报告期内，公司贸易板块坚守“以产业服务为基础、以风控合规为保障、以人才团队为核心”的发展原\n\n则，综合研判外部市场形势变化与企业"
+        }
+      ]
+    },
+    "span-0016": {
+      "document_version": "87550480388a558010e710cbdcfd7a2693df1e5f36e3176882e70ade4ea37676",
+      "physical_pdf_page": 14,
+      "original_span_start": 0,
+      "original_span_end": 1385,
+      "excerpts": [
+        {
+          "quote_start": 55,
+          "quote_end": 181,
+          "quote": "远大产业控股股份有限公司         2025年年度报告全文\n\n\n    2025年，中国农药行业以“高质量发展”为主旋律，加速深度转型。行业在总量管控、绿色合规\n\n的发展框架下寻求增长突破，生物农药、种衣剂研发及海外登记布局等成为核心增长引擎，而"
+        },
+        {
+          "quote_start": 101,
+          "quote_end": 262,
+          "quote": "国农药行业以“高质量发展”为主旋律，加速深度转型。行业在总量管控、绿色合规\n\n的发展框架下寻求增长突破，生物农药、种衣剂研发及海外登记布局等成为核心增长引擎，而传统大宗\n\n农药产品则面临愈发激烈的市场竞争与严苛的环保管控压力。\n\n    2025年行业总体运行态势呈现稳中有进、结构优化的特征。\n\n    在生产与销售方面"
+        }
+      ]
+    },
+    "span-0017": {
+      "document_version": "87550480388a558010e710cbdcfd7a2693df1e5f36e3176882e70ade4ea37676",
+      "physical_pdf_page": 17,
+      "original_span_start": 0,
+      "original_span_end": 1310,
+      "excerpts": [
+        {
+          "quote_start": 398,
+          "quote_end": 563,
+          "quote": "造优质产品体系与植保技术服务能力，以创新高效的生\n\n物技术赋能现代农业可持续发展。\n\n    在此基础上，公司进一步将种业确立为战略核心布局，通过设立专业种业子公司深耕道地中药材种\n\n质创制与生物育种，以优质种质资源筑牢产业源头根基，联动生物农业技术形成“种药肥一体化”协同\n\n优势，向中药材全产业链拓展，通过种质研发、规范种植、"
+        },
+        {
+          "quote_start": 861,
+          "quote_end": 1014,
+          "quote": "化、信息传递高效化趋势凸\n\n显，传统贸易商依托信息不对称、时空差异、上下游渠道资源粘性及物流配送优势赚取购销服务价差的\n\n空间持续收窄。二是国内经济与产业结构持续升级，产业链上下游产能投放力度加大，头部企业加速产\n\n业链纵向整合，大宗商品尤其是国内工业品的供应能力显著提升，但市场总需求增速放缓，叠加多重因"
+        }
+      ]
+    },
+    "span-0018": {
+      "document_version": "87550480388a558010e710cbdcfd7a2693df1e5f36e3176882e70ade4ea37676",
+      "physical_pdf_page": 18,
+      "original_span_start": 0,
+      "original_span_end": 1304,
+      "excerpts": [
+        {
+          "quote_start": 276,
+          "quote_end": 435,
+          "quote": "外渠\n\n道布局、主动融入海外定价体系、全面服务中国出海企业及全球市场客户的明确发展趋势。\n\n\n    2025年，行业金融化进程持续加快：一方面，大宗商品期货、期权等金融工具体系不断丰富，上\n\n市品种与国际化品种布局逐年拓展，产业外宏观资金、量化资金及外资纷纷入场，现货定价愈发依托成\n\n交活跃、波动显著的期货主力合约"
+        },
+        {
+          "quote_start": 318,
+          "quote_end": 475,
+          "quote": "势。\n\n\n    2025年，行业金融化进程持续加快：一方面，大宗商品期货、期权等金融工具体系不断丰富，上\n\n市品种与国际化品种布局逐年拓展，产业外宏观资金、量化资金及外资纷纷入场，现货定价愈发依托成\n\n交活跃、波动显著的期货主力合约，产业自身及供需基本面的定价主导能力有所下降，商品价格更多受\n\n国内外宏观政策事"
+        }
+      ]
+    },
+    "span-0019": {
+      "document_version": "87550480388a558010e710cbdcfd7a2693df1e5f36e3176882e70ade4ea37676",
+      "physical_pdf_page": 20,
+      "original_span_start": 0,
+      "original_span_end": 641,
+      "excerpts": [
+        {
+          "quote_start": 104,
+          "quote_end": 258,
+          "quote": "到终端产品销售的全程可追溯，支持技术创新与产品升级，引导行业\n\n向绿色、低碳、高效的方向高质量发展，推动健康化、功能化烘焙油脂产品研发。\n\n    未来，烘焙特种油脂行业将持续向健康化、功能化、高端化方向迭代发展，无反式脂肪酸、高不\n\n饱和脂肪酸、天然发酵类烘焙油脂将成为市场主流，功能性油脂的研发与产业化应"
+        },
+        {
+          "quote_start": 145,
+          "quote_end": 299,
+          "quote": "的方向高质量发展，推动健康化、功能化烘焙油脂产品研发。\n\n    未来，烘焙特种油脂行业将持续向健康化、功能化、高端化方向迭代发展，无反式脂肪酸、高不\n\n饱和脂肪酸、天然发酵类烘焙油脂将成为市场主流，功能性油脂的研发与产业化应用将加速推进，天\n\n然乳脂类产品的进口替代进程也将持续深化。供应链整合与产业升级将"
+        }
+      ]
+    },
+    "span-0020": {
+      "document_version": "87550480388a558010e710cbdcfd7a2693df1e5f36e3176882e70ade4ea37676",
+      "physical_pdf_page": 19,
+      "original_span_start": 0,
+      "original_span_end": 1771,
+      "excerpts": [
+        {
+          "quote_start": 811,
+          "quote_end": 1005,
+          "quote": "5年，大宗原料价格波动仍是影响特种油脂行业核心经营压力来源，棕榈油、椰子油等核心基\n\n料油脂价格整体呈“先扬后抑”走势，给行业成本端带来较大经营压力。棕榈油作为最主要的基料之\n\n一，受印尼     B40 生物柴油政策、产地减产及全球能源政策影响，上半年价格震荡上行，2                                  月现货价格冲\n\n高至  10,290 元/吨，同比"
+        },
+        {
+          "quote_start": 789,
+          "quote_end": 983,
+          "quote": "长极，进一步拉动市场需求。\n\n    2025年，大宗原料价格波动仍是影响特种油脂行业核心经营压力来源，棕榈油、椰子油等核心基\n\n料油脂价格整体呈“先扬后抑”走势，给行业成本端带来较大经营压力。棕榈油作为最主要的基料之\n\n一，受印尼     B40 生物柴油政策、产地减产及全球能源政策影响，上半年价格震荡上行，2                                  月现货"
+        },
+        {
+          "quote_start": 1386,
+          "quote_end": 1551,
+          "quote": "84 美元/吨，同比上涨         24.1%。面对成本压力，国内特种油脂企业普遍强化市场监测与风险管理，\n\n通过优化库存周转周期、拓展多元化原料采购渠道等方式，积极应对原料价格的不确定性。\n\n    2025年，烘焙行业相关产业政策呈现“精细化、规范化、促创新”的鲜明特点，核心聚焦行业健\n\n康发展、产品质量安全提升与高质"
+        }
+      ]
+    },
+    "span-0021": {
+      "document_version": "87550480388a558010e710cbdcfd7a2693df1e5f36e3176882e70ade4ea37676",
+      "physical_pdf_page": 25,
+      "original_span_start": 92,
+      "original_span_end": 1482,
+      "excerpts": [
+        {
+          "quote_start": 789,
+          "quote_end": 1006,
+          "quote": "上市公司股东的所有者权益为                   21.46 亿元，较上年度末下降            8.66%。公\n\n司 2025 年度计提商誉减值准备           1.47 亿元，导致本报告期仍处于亏损状态，剔除商誉减值影响后归属于\n\n上市公司股东的净利润约            1,310.96 万元。\n\n\n    面对全球经济增速疲软、地缘冲突常态化、全球贸易战加剧、部分大宗商品价格大幅波动等复杂"
+        },
+        {
+          "quote_start": 869,
+          "quote_end": 1056,
+          "quote": "商誉减值准备           1.47 亿元，导致本报告期仍处于亏损状态，剔除商誉减值影响后归属于\n\n上市公司股东的净利润约            1,310.96 万元。\n\n\n    面对全球经济增速疲软、地缘冲突常态化、全球贸易战加剧、部分大宗商品价格大幅波动等复杂\n\n多变的外部环境，公司坚定不移地深入推进从贸易商向贸产一体化高科技企业的战略转型，核心是打通\n\n“"
+        }
+      ]
+    },
+    "span-0022": {
+      "document_version": "87550480388a558010e710cbdcfd7a2693df1e5f36e3176882e70ade4ea37676",
+      "physical_pdf_page": 8,
+      "original_span_start": 0,
+      "original_span_end": 1790,
+      "excerpts": [
+        {
+          "quote_start": 625,
+          "quote_end": 865,
+          "quote": "金融工具，并按照                                                         22\n号准则的规定进行会计处理。企业按照前述合同约定取得标准仓单后短期内再将其出售的，不应确认销售收入，而应将\n收取的对价与所出售标准仓单的账面价值的差额计入投资收益；企业期末持有尚未出售的标准仓单的，应将其列报为其\n他流动资产。\n\n    根据《关于严格执行企业会计准则切实做好企业                         2025年年报工"
+        },
+        {
+          "quote_start": 1018,
+          "quote_end": 1199,
+          "quote": "定，应当对财务报表可比期间信息进行调整，并在财务报表附注中披露相关情况。\n    根据上述政策文件精神，公司自                 2025年  1 月 1 日起对于频繁买卖标准仓单等以赚取差价、不提取该等仓单对应商\n品实物的交易，现改为按收取对价与所出售标准仓单的账面价值的差额计入投资收益，并对可比期间财务报表数据进行\n追溯调整。\n\n公司最近三个"
+        }
+      ]
+    },
+    "span-0023": {
+      "document_version": "87550480388a558010e710cbdcfd7a2693df1e5f36e3176882e70ade4ea37676",
+      "physical_pdf_page": 30,
+      "original_span_start": 538,
+      "original_span_end": 3865,
+      "excerpts": [
+        {
+          "quote_start": 834,
+          "quote_end": 1269,
+          "quote": "1%\n 作物科学                         323,454,033.79                       0.43%          287,308,449.51                      0.39%           12.58%\n 物流代理                          55,336,087.23                       0.07%            47,742,649.86                     0.07%           15.90%\n 其他                             7,721,530.71                       0.01%             9,661,161.48                     0.01%          -20.08%\n 分产品\n 塑胶类"
+        },
+        {
+          "quote_start": 840,
+          "quote_end": 1301,
+          "quote": "科学                         323,454,033.79                       0.43%          287,308,449.51                      0.39%           12.58%\n 物流代理                          55,336,087.23                       0.07%            47,742,649.86                     0.07%           15.90%\n 其他                             7,721,530.71                       0.01%             9,661,161.48                     0.01%          -20.08%\n 分产品\n 塑胶类商品贸易                   6,928,766"
+        }
+      ]
+    },
+    "span-0024": {
+      "document_version": "87550480388a558010e710cbdcfd7a2693df1e5f36e3176882e70ade4ea37676",
+      "physical_pdf_page": 28,
+      "original_span_start": 0,
+      "original_span_end": 162,
+      "excerpts": [
+        {
+          "quote_start": 55,
+          "quote_end": 155,
+          "quote": "远大产业控股股份有限公司         2025年年度报告全文\n\n\n同时，公司凭借自身渠道资源优势，制定并严格把控订单标准化体系，持续拓展业务覆盖范围，构建起\n\n“研发-生产-流通”的完整产业体系。"
+        }
+      ]
+    }
+  },
+  "existing_information_gaps": [
+    {
+      "reading_work_id": "bp-work-ba973c4ec8faa2a98853ebdf",
+      "active": false,
+      "superseded_by_review_work_id": "bp-work-3acb24d9105da3e0a660179c",
+      "element": "scale_and_mix",
+      "status": "observed",
+      "reasons": [
+        "指标格式隔离：事实sm-f7未作为结论采用；metrics.0: Value error, metric qualifier must match original raw value；原内容保留在模型回执。",
+        "事实sm-f6已隔离，未作为结论采用：metric number is absent from cited source: 贸易业务分部利润总额",
+        "事实sm-f8已隔离，未作为结论采用：metric number is absent from cited source: 总资产"
+      ],
+      "supplemental_reading_work_ids": [],
+      "follow_up_state": "superseded_by_review"
+    },
+    {
+      "reading_work_id": "bp-work-3acb24d9105da3e0a660179c",
+      "active": true,
+      "element": "scale_and_mix",
+      "status": "observed",
+      "reasons": [
+        "指标格式隔离：事实sm-f7未作为结论采用；metrics.0: Value error, metric qualifier must match original raw value；原内容保留在模型回执。",
+        "事实sm-f6已隔离，未作为结论采用：metric number is absent from cited source: 贸易业务分部利润总额",
+        "事实sm-f8已隔离，未作为结论采用：metric number is absent from cited source: 总资产"
+      ],
+      "supplemental_reading_work_ids": [],
+      "follow_up_state": "no_supplement_yet"
+    },
+    {
+      "reading_work_id": "bp-work-3acb24d9105da3e0a660179c",
+      "active": true,
+      "element": "revenue_model",
+      "fact_id": "rm-n2",
+      "status": "unclear",
+      "reasons": [
+        "通过子公司研发、生产并销售生物农药、微生物菌剂、生物肥料有原文支持。但source-0025将种药肥一体化写为持续强化协同、以期实现的方向，source-0022写的是形成解决方案而非收入来源；远大种业（甘肃）于2026年2月才设立，中药材全产业链布局尚处起步、基础薄弱（source-0006、source-0024）。把定制化种子加配套农资植保方案写成2025年已形成的种药肥一体化收入来源，是将规划及起步事项写成当期获利机制。"
+      ],
+      "model_finding_ids": [
+        "rev-rm-n2"
+      ],
+      "review_basis": "model_source_check",
+      "evidence_ids": [
+        "source-0025",
+        "source-0024",
+        "source-0006",
+        "source-0022"
+      ],
+      "supplemental_reading_work_ids": [
+        "bp-work-5ca890be9e850f0b41bc3c0d"
+      ],
+      "follow_up_state": "supplemented_not_fully_reassessed"
+    },
+    {
+      "reading_work_id": "bp-work-3acb24d9105da3e0a660179c",
+      "active": true,
+      "element": "revenue_model",
+      "fact_id": "rm-n1",
+      "status": "unclear",
+      "reasons": [
+        "source-0041支持远大物产及其子公司以期现结合管理价格波动并赚取合理商业利润；source-0007支持其提供商品、信息、物流配送、汇率管理等综合服务。购销服务价差并非这两处对获利机制的表述，source-0012只是描述传统贸易商购销服务价差空间收窄，不能据此认定本公司当期以该价差获利。"
+      ],
+      "model_finding_ids": [
+        "rev-rm-n1"
+      ],
+      "review_basis": "model_source_check",
+      "evidence_ids": [
+        "source-0041",
+        "source-0007",
+        "source-0012"
+      ],
+      "supplemental_reading_work_ids": [
+        "bp-work-5ca890be9e850f0b41bc3c0d"
+      ],
+      "follow_up_state": "supplemented_not_fully_reassessed"
+    },
+    {
+      "reading_work_id": "bp-work-3acb24d9105da3e0a660179c",
+      "active": true,
+      "element": "operations_and_inputs",
+      "fact_id": "oi-n1",
+      "status": "unclear",
+      "field": "subject_scope",
+      "state": "unclear",
+      "reason": "叙述、期间和引文有据：source-0032说明合并营业成本主要为原材料；source-0007说明特种油脂生产遵循油制品卫生标准、引进丹麦设备并通过ISO9001、ISO22000及HACCP认证。单一subject_scope无法同时表达集团成本统计关系与远大食品/特种油脂生产主体的设备认证关系；consolidated_group会把后者误当成集团统一经营投入。仅限制主体枚举，不改写叙述。",
+      "consolidated_aggregation_allowed": false,
+      "usage_restriction": "不得按事实主体作为合并口径加总或比较；指标须按各自主体及现有限制使用。",
+      "review_basis": "model_source_check",
+      "model_finding_ids": [
+        "rev-oi-n1"
+      ],
+      "model_reasons": [
+        "叙述、期间和引文有据：source-0032说明合并营业成本主要为原材料；source-0007说明特种油脂生产遵循油制品卫生标准、引进丹麦设备并通过ISO9001、ISO22000及HACCP认证。单一subject_scope无法同时表达集团成本统计关系与远大食品/特种油脂生产主体的设备认证关系；consolidated_group会把后者误当成集团统一经营投入。仅限制主体枚举，不改写叙述。"
+      ],
+      "evidence_ids": [
+        "source-0032",
+        "source-0007"
+      ],
+      "reasons": [
+        "叙述、期间和引文有据：source-0032说明合并营业成本主要为原材料；source-0007说明特种油脂生产遵循油制品卫生标准、引进丹麦设备并通过ISO9001、ISO22000及HACCP认证。单一subject_scope无法同时表达集团成本统计关系与远大食品/特种油脂生产主体的设备认证关系；consolidated_group会把后者误当成集团统一经营投入。仅限制主体枚举，不改写叙述。",
+        "不得按事实主体作为合并口径加总或比较；指标须按各自主体及现有限制使用。"
+      ],
+      "supplemental_reading_work_ids": [],
+      "follow_up_state": "no_supplement_yet"
+    },
+    {
+      "reading_work_id": "bp-work-3acb24d9105da3e0a660179c",
+      "active": true,
+      "element": "revenue_model",
+      "status": "not_acquired",
+      "source_request_id": "source-request-3099ce42c90597033b7eb08a",
+      "question": "2025年，远大物产及其子公司提供的物流配送、价格管理和进出口综合服务中，哪些作为独立服务向客户收取对价，哪些随商品购销一并交付和结算？",
+      "priority": "supplementary",
+      "reasons": [
+        "现有材料已说明期现结合的获利机制和综合服务内容，但不足以区分独立服务对价与商品交易对价。"
+      ],
+      "review_basis": "model_source_acquisition",
+      "supplemental_reading_work_ids": [
+        "bp-work-5ca890be9e850f0b41bc3c0d"
+      ],
+      "follow_up_state": "unresolved_after_model_source_acquisition",
+      "gap_resolution": {
+        "request_id": "source-request-3099ce42c90597033b7eb08a",
+        "status": "unresolved",
+        "supporting_fact_ids": [],
+        "supporting_fact_hashes": {},
+        "judgment_request_id": "bp-work-5ca890be9e850f0b41bc3c0d:workpaper:repair-verify",
+        "reason": "现有材料说明远大物产提供哪些综合服务，也在公司营业收入构成中按行业单列“物流代理”，但未将该收入行归属到所问主体的具体服务，也未说明物流配送、价格管理或进出口综合服务是单独收费还是随商品购销结算。",
+        "remaining_question": null,
+        "reading_work_id": "bp-work-5ca890be9e850f0b41bc3c0d",
+        "review_basis": "model_source_acquisition",
+        "parent_work_id": "bp-work-3acb24d9105da3e0a660179c",
+        "parent_workpaper_sha256": "7326fb0d68ded8e2450f730ce9b52278d2b3ff6b3dfc8f661dc1f85c8e45cfeb",
+        "remaining_questions": []
+      }
+    },
+    {
+      "reading_work_id": "bp-work-3acb24d9105da3e0a660179c",
+      "active": true,
+      "element": "revenue_model",
+      "status": "not_acquired",
+      "source_request_id": "source-request-388054d2e10851001fcfa8a1",
+      "question": "2025年，公司实际开展了哪些订单农业或种植配套业务？在已落地的业务中，公司与合作种植户分别承担哪些工作、交付哪些产品或服务，并如何结算？",
+      "priority": "supplementary",
+      "reasons": [
+        "现有材料能说明生物农资产品销售及种业布局方向，但不足以区分报告期内已落地的业务和拟推进的方案，也不能确定相关交易如何取得对价。"
+      ],
+      "review_basis": "model_source_acquisition",
+      "supplemental_reading_work_ids": [
+        "bp-work-5ca890be9e850f0b41bc3c0d"
+      ],
+      "follow_up_state": "partially_resolved_by_model_source_acquisition",
+      "gap_resolution": {
+        "request_id": "source-request-388054d2e10851001fcfa8a1",
+        "status": "partial",
+        "supporting_fact_ids": [
+          "RM-N6"
+        ],
+        "supporting_fact_hashes": {
+          "RM-N6": "1d4862f6320c3bfb9c1d4bfb4a930c9ee4c5d9bdb2a3d58dcc4110afdfc3b94b"
+        },
+        "judgment_request_id": "bp-work-5ca890be9e850f0b41bc3c0d:workpaper:repair-verify",
+        "reason": "材料说明公司面向种植户提供选种、栽培和管护方面的全周期支持，并在拓展农产品和中药材订单业务时把控订单标准。这说明了公司所述的服务内容和订单管理角色，但不能据此确认2025年有哪些具体业务已落地；RM-N5所述的配套方案也不能作为已落地的证据。",
+        "remaining_question": "2025年实际落地了哪些订单农业或种植配套业务？在这些业务中，公司与合作种植户各自负责什么、实际交付了什么、如何结算？",
+        "reading_work_id": "bp-work-5ca890be9e850f0b41bc3c0d",
+        "review_basis": "model_source_acquisition",
+        "parent_work_id": "bp-work-3acb24d9105da3e0a660179c",
+        "parent_workpaper_sha256": "7326fb0d68ded8e2450f730ce9b52278d2b3ff6b3dfc8f661dc1f85c8e45cfeb",
+        "remaining_questions": [
+          "2025年实际落地了哪些订单农业或种植配套业务？在这些业务中，公司与合作种植户各自负责什么、实际交付了什么、如何结算？"
+        ]
+      }
+    },
+    {
+      "reading_work_id": "bp-work-5ca890be9e850f0b41bc3c0d",
+      "active": true,
+      "element": "revenue_model",
+      "status": "observed",
+      "reasons": [
+        "选定章节未明确远大物产及其子公司提供的物流配送、价格管理、进出口综合服务中哪些向客户独立收取对价、哪些随商品购销一并交付并结算；“物流代理”单列为收入类别不等同于对上述全部服务逐项收费安排的说明。",
+        "选定章节未披露2025年实际落地订单农业或种植配套的合同数量、合作种植户规模、交付量和结算方式；相关表述包含“计划”“积极拓展”及2026年2月设立主体等期后信息，不能据此确认2025年已完成业务量。"
+      ],
+      "supplemental_reading_work_ids": [
+        "bp-work-3acb24d9105da3e0a660179c"
+      ],
+      "follow_up_state": "supplemented_not_fully_reassessed"
+    },
+    {
+      "reading_work_id": "bp-work-5ca890be9e850f0b41bc3c0d",
+      "active": true,
+      "element": "revenue_model",
+      "fact_id": "RM-N4",
+      "status": "unclear",
+      "field": "subject_scope",
+      "state": "unclear",
+      "reason": "source-0003支持完整叙述、时期和引证：公司基于近年来农业产业链探索和订单农业尝试积累开展尽调，2026年2月设立远大种业（甘肃），中药材全产业链布局尚处起步、基础薄弱。但单一business_segment不能同时表达三种关系：行为主体是报告中的公司，中药材全产业链是尚未对应独立行业行的起步方向，远大种业（甘肃）是期后才设立的具名子公司且此处未给出持股或经营边界。不能归并为已指定业务分部，也不应改写成单一named_subsidiary或consolidated_group。",
+      "consolidated_aggregation_allowed": false,
+      "usage_restriction": "不得按事实主体作为合并口径加总或比较；指标须按各自主体及现有限制使用。",
+      "review_basis": "model_source_check",
+      "model_finding_ids": [
+        "F-RM-N4-scope-limit"
+      ],
+      "model_reasons": [
+        "source-0003支持完整叙述、时期和引证：公司基于近年来农业产业链探索和订单农业尝试积累开展尽调，2026年2月设立远大种业（甘肃），中药材全产业链布局尚处起步、基础薄弱。但单一business_segment不能同时表达三种关系：行为主体是报告中的公司，中药材全产业链是尚未对应独立行业行的起步方向，远大种业（甘肃）是期后才设立的具名子公司且此处未给出持股或经营边界。不能归并为已指定业务分部，也不应改写成单一named_subsidiary或consolidated_group。"
+      ],
+      "evidence_ids": [
+        "source-0003"
+      ],
+      "reasons": [
+        "source-0003支持完整叙述、时期和引证：公司基于近年来农业产业链探索和订单农业尝试积累开展尽调，2026年2月设立远大种业（甘肃），中药材全产业链布局尚处起步、基础薄弱。但单一business_segment不能同时表达三种关系：行为主体是报告中的公司，中药材全产业链是尚未对应独立行业行的起步方向，远大种业（甘肃）是期后才设立的具名子公司且此处未给出持股或经营边界。不能归并为已指定业务分部，也不应改写成单一named_subsidiary或consolidated_group。",
+        "不得按事实主体作为合并口径加总或比较；指标须按各自主体及现有限制使用。"
+      ],
+      "supplemental_reading_work_ids": [
+        "bp-work-3acb24d9105da3e0a660179c"
+      ],
+      "follow_up_state": "supplemented_not_fully_reassessed"
+    }
+  ],
+  "not_assessed": {
+    "outside_current_visible_entries": 38,
+    "historical_rejected_objects": "仅登记现存gap/投影数量；未重新消费或恢复，历史语义正确性未评",
+    "full_report_recall": "未宣称全报告逐项召回，源先行C1—C3及所绑范围之外未知"
+  },
+  "authority_boundary": {
+    "new_provider_calls": 0,
+    "network_calls": 0,
+    "response_reconsume": 0,
+    "business_actions": 0,
+    "database_access": 0,
+    "code_configuration_originals_frozen_app_git_openspec_changes": 0,
+    "mutated_business_data": false
+  },
+  "cleanup": {
+    "helper_pack": "本人可重建-A3.json核输出身份后删除；保留本报告精确pack/record/workpaper哈希与必要短引文。",
+    "other_roots": "未清理他人或未知归属根。"
+  },
+  "independent_original_page_finding": {
+    "affected": {
+      "reading_work_id": "bp-work-5ca890be9e850f0b41bc3c0d",
+      "fact_id": "RM-N4",
+      "evidence_id": "source-0003",
+      "bound_physical_page": 11
+    },
+    "actual_supporting_physical_page": 12,
+    "original_wording": "公司基于近年来农业产业链上的探索和订单农业模式的尝试积累的经验与对中药材品质、标准和强化源头控制的了解开展中药材项目尽调，于2026年2月成功设立远大种业（甘肃），公司布局中药材全产业链尚处于起步阶段，业务基础较为薄弱",
+    "independent_A_only": true,
+    "does_not_rebind_model_fact": true,
+    "impact": "该事实正文的期后/起步说明在原报告有据，但本条唯一绑定引文不能证明；error是引用支持缺口而非事实捏造。另一读次ps-n6/mc-n3正确不能替它免错。"
+  }
+}

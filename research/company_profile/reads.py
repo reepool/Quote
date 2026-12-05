@@ -409,10 +409,14 @@ class CompanyProfileReadService:
         }
 
     def plan_review_recovery(self, instrument_id: str, *, request_id: str,
-                             reading_work_id: str | None = None, source_recheck_policy: str | None = None) -> dict[str, Any]:
+                             reading_work_id: str | None = None, source_recheck_policy: str | None = None,
+                             saved_review_input: Mapping[str, Any] | None = None) -> dict[str, Any]:
         """Bind a review-only follow-up plan; never enqueue or expose raw replies."""
         from .workpaper_review import (plan_review_follow_up, workpaper_hash,
-            CURRENT_DRAFT_REVIEW_POLICY, RECOVERED_REPAIR_POLICY, current_review_binding)
+            CURRENT_DRAFT_REVIEW_POLICY, RECOVERED_REPAIR_POLICY, SAVED_REVIEW_RESUME_POLICY, current_review_binding)
+
+        if saved_review_input is not None and source_recheck_policy != SAVED_REVIEW_RESUME_POLICY:
+            raise ValueError("saved review input requires its explicit consumption version")
 
         if not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9._-]{0,127}", request_id):
             raise ValueError("invalid review recovery request_id")
@@ -431,8 +435,11 @@ class CompanyProfileReadService:
                      else plan_review_follow_up(record.workpaper, record.workpaper_receipts))
         if source_recheck_policy is not None:
             seed, resume, receipts = self._prepare_review_recovery(record, source_recheck_policy=source_recheck_policy,
-                records=records)
-            if source_recheck_policy == RECOVERED_REPAIR_POLICY:
+                records=records, saved_review_input=saved_review_input)
+            if source_recheck_policy == SAVED_REVIEW_RESUME_POLICY:
+                follow_up = plan_review_follow_up(record.workpaper, record.workpaper_receipts,
+                    source_recheck_policy=source_recheck_policy)
+            elif source_recheck_policy == RECOVERED_REPAIR_POLICY:
                 follow_up = plan_review_follow_up(record.workpaper, record.workpaper_receipts,
                     source_recheck_policy=source_recheck_policy)
                 follow_up["batch_candidate_ids"] = sorted(f["fact_id"] for f in resume["repair_response"]["repaired_facts"])
@@ -446,10 +453,11 @@ class CompanyProfileReadService:
             "workpaper_sha256": workpaper_hash(record.workpaper), "review_follow_up": follow_up,
             "research_only": True, "production_authorization": PRODUCTION_AUTHORIZATION,
             **({"source_recheck_policy": source_recheck_policy} if source_recheck_policy is not None else {}),
+            **({"saved_review_input": dict(saved_review_input)} if saved_review_input is not None else {}),
             **({"current_review_binding": current_review_binding(seed)}
                if source_recheck_policy in {CURRENT_DRAFT_REVIEW_POLICY, RECOVERED_REPAIR_POLICY} else {})}
 
-    def _prepare_review_recovery(self, record, *, source_recheck_policy=None, records=None):
+    def _prepare_review_recovery(self, record, *, source_recheck_policy=None, records=None, saved_review_input=None):
         from .workpaper_review import CURRENT_DRAFT_REVIEW_POLICY, RECOVERED_REPAIR_POLICY, ReviewRecoveryLink, prepare_review_recovery
 
         saved = _record_processing_identity(record)
@@ -459,7 +467,8 @@ class CompanyProfileReadService:
             parent = self._latest_by_instrument(work_id=link.current_seed_work_id or link.base_work_id, include_enrichments=True,
                 records=records).get(
                 record.report.instrument_id)
-        return prepare_review_recovery(record, source_recheck_policy=source_recheck_policy, current_draft_base=parent)
+        return prepare_review_recovery(record, source_recheck_policy=source_recheck_policy,
+            current_draft_base=parent, saved_review_input=saved_review_input)
 
     def plan_enrichment(self, instrument_id: str, *, request_id: str, targets,
                         base_work_id: str | None = None) -> dict[str, Any]:

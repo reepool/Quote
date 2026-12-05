@@ -1,0 +1,32 @@
+--- original-13-frozen/research/company_profile/workpaper_review.py
++++ B4-source/research/company_profile/workpaper_review.py
+@@ -1135,11 +1135,17 @@
+         numbers = sorted({span.page for item in paper.evidence for span in item.source_spans})
+         layout_options = {}
+         from .workpaper_llm import (NESTED_NUMBERING_PREPROCESSING_VERSION, EVIDENCE_REVIEW_SECTION_GUIDE_VERSION,
+-            CORE_SOURCE_PAIRING_SECTION_GUIDE_VERSION)
++            CORE_SOURCE_PAIRING_SECTION_GUIDE_VERSION, TABLE_COLUMN_UNCERTAINTY_SECTION_GUIDE_VERSION)
++        from .workpaper_sections import TABLE_COLUMN_UNCERTAINTY_TRANSCRIPTION_SUFFIX
+         nested_numbering = bool(paper.generation and paper.generation.preprocessing_version == NESTED_NUMBERING_PREPROCESSING_VERSION)
+         note_markers = bool(paper.generation and (nested_numbering or paper.generation.preprocessing_version == "toc_sections_native_layout.v8.structured-note-markers"))
+-        fallback = paper.reading_scope.transcription_version in {
++        fallback_versions = {
+             "shared-pdf-layout-with-native-fallback.v2", "shared-pdf-layout-with-native-fallback.structured-notes.v3"}
++        transcription_version = paper.reading_scope.transcription_version
++        if (paper.generation and paper.generation.section_guide_version == TABLE_COLUMN_UNCERTAINTY_SECTION_GUIDE_VERSION
++            and transcription_version in {version + TABLE_COLUMN_UNCERTAINTY_TRANSCRIPTION_SUFFIX for version in fallback_versions}):
++            transcription_version = transcription_version.removesuffix(TABLE_COLUMN_UNCERTAINTY_TRANSCRIPTION_SUFFIX)
++        fallback = transcription_version in fallback_versions
+         if note_markers:
+             layout_options["preserve_note_markers"] = True
+         if (paper.generation and (note_markers or paper.generation.preprocessing_version == "toc_sections_native_layout.v7.ordered-section-remap")
+@@ -1149,7 +1155,8 @@
+             by_id = {section.section_id: section for section in index_sections(native_pages,
+                 nested_parenthetical_items=nested_numbering,
+                 include_report_definitions=paper.generation.section_guide_version in {
+-                    EVIDENCE_REVIEW_SECTION_GUIDE_VERSION, CORE_SOURCE_PAIRING_SECTION_GUIDE_VERSION})}
++                    EVIDENCE_REVIEW_SECTION_GUIDE_VERSION, CORE_SOURCE_PAIRING_SECTION_GUIDE_VERSION,
++                    TABLE_COLUMN_UNCERTAINTY_SECTION_GUIDE_VERSION})}
+             if any(section.section_id not in by_id for section in paper.reading_scope.sections):
+                 raise ValueError("review source section IDs differ from the native index")
+             layout_options["section_bounds"] = tuple(by_id[section.section_id] for section in paper.reading_scope.sections)

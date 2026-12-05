@@ -233,6 +233,29 @@ New processing identities MUST compose only the instructions applicable to their
 - **THEN** actual request boundaries must expose before/after instruction and schema burden, preserve optional features and uncertainty, and pass affected saved-response and negative checks
 - **AND** offline results MUST NOT revise historical scores, claim semantic improvement, publish changed business facts or create paid calls
 
+#### Scenario: Explicit saved-review continuation consumes exact retained opinions
+- **WHEN** an authorized single-stock v2 review batch explicitly selects `source_review_saved_response_resume.v1` and unique existing-fact ownership with an exact original seed and retained complete response bytes
+- **THEN** the existing review owner MUST verify original report, evidence, reading scope, generation, seed hash, response hashes and author metadata before locally reconsuming the saved initial opinion and any completed original repair/final
+- **AND** only unfinished original targets may enter the one new combined repair and its own final; previously accepted repairs and rejections remain derived from their original responses, new candidates without valid own-final acceptance remain limited, and no new selection, extraction, initial source review or acquisition occurs
+- **AND** fresh instances MUST load the persisted plan and binding through the original TaskService/runtime/writer; prior usage and failures remain historical and only new physical requests charge the new bounded ledger, whose deadline also respects the explicitly supplied shared business clock
+
+#### Scenario: A versioned source frame discloses ambiguous column ownership
+- **WHEN** an ordinary new plan explicitly selects the v10 table-column uncertainty guide
+- **THEN** the existing packet retains its original evidence, literal quotes and spans while recording the new transcription identity and truthfully stating that mixed-language spacing does not guarantee cell or column ownership
+- **AND** the model may retain source wording with uncertainty when the bound text and context do not establish a relationship or value column, without guessed columns, automatic value changes or rejection of unrelated supported content
+- **AND** v10 inherits v9 core source pairing and report definitions; selection/extraction/review/repair/final and saved packet reconstruction preserve the selected source frame, while omitted and v9 plans retain their original source bytes and hashes
+- **AND** this frame change MUST NOT be reported as restored table structure or proven model-quality improvement without corresponding evidence
+
+#### Scenario: Display framing does not erase the native fallback variant
+- **WHEN** a saved draft selected under the registered v10 guide carries a registered native-fallback transcription base decorated by the exact v10 source-frame suffix
+- **THEN** the original seed owner MUST recover that same native-fallback source variant, note-marker/nested-section parameters and report-definition indexing before validating the unchanged original source spans against supplied pages
+- **AND** original quote bytes, offsets, evidence, seed hash and own-final checks remain authoritative; unknown variants are not generally stripped or accepted and prior v9/default material retains its original behavior
+
+#### Scenario: Unused submissions continue without a new resource window
+- **WHEN** A explicitly rebinds only unused company submissions after a proved implementation defect within an authorized development card
+- **THEN** the existing HTTP window MUST preserve its original policy hash, accepted task rows, request IDs, remaining submission count and absolute business clock; previously started tasks and their original failures or ledgers MUST NOT be resubmitted, reset or recounted
+- **AND** execution code snapshots and observed results before and after the repair remain separately identified, and nested source-binding failures MUST be attributed from the exact current task's associated work IDs and terminal errors rather than global log timestamps
+
 #### Scenario: A subject limitation cites additional supplied governing context
 - **WHEN** a new processing identity receives a subject-only opinion with an exact current fact hash, all original evidence IDs and additional known evidence from the same supplied packet
 - **THEN** the original owner may consume the opinion while retaining every citation and checking uniqueness, typed support and compatible action

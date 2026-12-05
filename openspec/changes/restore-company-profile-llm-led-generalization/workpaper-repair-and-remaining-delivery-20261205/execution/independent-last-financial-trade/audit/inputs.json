@@ -1,0 +1,65 @@
+{
+  "reviewer": "6.GV independent A4",
+  "scope": ["600926.SH", "002091.SZ"],
+  "reference_first_read_before_model_semantics": true,
+  "source_reading_completed_by": "2026-12-05T23:51:00+08:00",
+  "python": "/home/python/miniconda3/envs/Quote/bin/python -B",
+  "TMPDIR_TMP_TEMP_SQLITE_TMPDIR": "/home/python/Quote/data/QuoteBak",
+  "reference_freeze": {
+    "path": "openspec/changes/restore-company-profile-llm-led-generalization/workpaper-repair-and-remaining-delivery-20261205/reference-freeze.json",
+    "sha256": "020ef6c7acbe3d7533140d6ad083cc1063070418b7cd55755ac686d720d9433d"
+  },
+  "references": {
+    "600926.SH": {
+      "path": "openspec/changes/restore-company-profile-llm-led-generalization/workpaper-high-output-fixed20-20261205/references/600926.SH.json",
+      "sha256": "7526163a2a9f342136d1f6398c2ddee8b29c2ce20043e086fe69e6ef0a553f7f",
+      "pdf": "data/filings/announcements/blobs/89/8969c2e4b35d820cb1ee90b2cd6b5a5625a4c1226bf3e092d69eceba8d72849b.pdf",
+      "pdf_sha256": "8969c2e4b35d820cb1ee90b2cd6b5a5625a4c1226bf3e092d69eceba8d72849b",
+      "physical_pages_independently_read": [9,10,17,18,19,20,228,229],
+      "period": "2025",
+      "core_denominator": ["C1","C2","C3"]
+    },
+    "002091.SZ": {
+      "path": "openspec/changes/restore-company-profile-llm-led-generalization/workpaper-high-output-fixed20-20261205/references/002091.SZ.json",
+      "sha256": "c123ff024e53447d28f4949f78257b5e7bb9c25f1e5af58651b6866c220831a7",
+      "pdf": "data/filings/announcements/blobs/bb/bb0011ef32e84c57ef474df7b739a3309929f4896cc3ef9d602be7c1ec2568cc.pdf",
+      "pdf_sha256": "bb0011ef32e84c57ef474df7b739a3309929f4896cc3ef9d602be7c1ec2568cc",
+      "physical_pages_independently_read": [10,11,12,17,18,19,21,25,184],
+      "period": "2025",
+      "core_denominator": ["C1","C2","C3"]
+    }
+  },
+  "helper": {
+    "path": "data/QuoteBak/company-profile-6gv-inspect-20261205/inspect.py",
+    "sha256": "5cdc49e71015f920c00dab4335db2560455e45d7fa56dc905c28839f32abe142"
+  },
+  "source_read_method": "local pypdf.PdfReader page extraction_mode=layout to stdout; post-terminal helper exact source-span reading plus targeted PDF corroboration; no OCR, provider, socket, SQLite or task execution",
+  "final_protection": {
+    "verified_at": "2026-12-06T01:00:00+08:00 (approximately)",
+    "independent_reference_freeze_and_two_references_unchanged": true,
+    "two_original_pdf_hashes_unchanged": true,
+    "helper_code_hash_unchanged": true,
+    "selected_seed_and_current_records_unchanged_from_helper_read": [
+      {"work_id":"bp-work-817dc2857c695a27775a5997","sha256":"995ab524cded170a948fe61cde1d941a535d9c00b072973a110b4209bc67286a"},
+      {"work_id":"bp-work-cffb032ff7cf1238e4b21c1a","sha256":"a13f5b54bc9d9b902b1f64271cf687a27971ac1552e20fda8ebd9fc20fd442d0"},
+      {"work_id":"bp-work-51c4c83d0179d9edcf28c761","sha256":"af579e53b258cbd0031ac5b31b065591ba90f2a6cfefb563c26a3572bd371529"},
+      {"work_id":"bp-work-51a82a009784099bf47545e5","sha256":"a6c66298a28f7b81180d4df919c6e1ae18e8bdd939e88f6f4c38819e3e7d49a5"}
+    ],
+    "terminal_receipts_unchanged_since_post_terminal_read": {
+      "600926.SH":"751c498a271278b1a2168ece4b604b7ff31527ea229b89b9ea3b2ecc389b9e13",
+      "002091.SZ":"810755db47f7db6038a964adb1e41ef4e35de7568cf03f9734bdb6e664e68f0a"
+    },
+    "additional_pdf_pages_corroborated": {
+      "600926.SH":[13,31,37,50,51,56,57],
+      "002091.SZ":[36,37,168]
+    },
+    "verification": "sha256sum compared to frozen reference and helper exact input_sha256 snapshots; audit JSON parsed and identity/verdict/metric counts reconciled; no new tests or business execution"
+  },
+  "preexisting_owned_review_directory": false,
+  "cleanup_before_start": "A4 target directory did not exist; no A4 predecessor artifacts to delete. Parallel and unknown roots preserved.",
+  "limitations": [
+    "Reference and PDF hashes matched the frozen inputs when independently read.",
+    "Source interpretation, model-output interpretation and complete-chain status must be judged separately.",
+    "No all-report completeness or 5/13 same-version/formal-new20 quality claim is authorized."
+  ]
+}

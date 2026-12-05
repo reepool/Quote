@@ -732,7 +732,8 @@ class CompanyProfileTaskService:
         from .models import ReportIdentity
         from .runtime import CompanyProfileRuntimeRecordV3
         from .workpaper_review import (ReviewRecoveryLink, prepare_review_recovery, workpaper_hash,
-            CURRENT_DRAFT_REVIEW_POLICY, METRIC_LIMIT_POLICY, RECOVERED_REPAIR_POLICY)
+            CURRENT_DRAFT_REVIEW_POLICY, METRIC_LIMIT_POLICY, RECOVERED_REPAIR_POLICY,
+            SAVED_REVIEW_RESUME_POLICY, REVIEW_OWNER_BINDING_FLAG, REVIEW_OWNER_BINDING_POLICY)
 
         instrument = str(plan.get("instrument_id") or "")
         base = self.reads._latest_by_instrument(work_id=plan.get("reading_work_id"), include_enrichments=True).get(instrument)
@@ -741,6 +742,9 @@ class CompanyProfileTaskService:
             or workpaper_hash(base.workpaper) != plan.get("workpaper_sha256")):
             raise ValueError("review recovery reading/report/hash changed")
         source_recheck_policy = plan.get("source_recheck_policy")
+        saved_response = source_recheck_policy == SAVED_REVIEW_RESUME_POLICY
+        if saved_response and self.processing_identity.get(REVIEW_OWNER_BINDING_FLAG) != REVIEW_OWNER_BINDING_POLICY:
+            raise ValueError("saved response resume requires its explicit owner binding policy")
         is_current = source_recheck_policy == CURRENT_DRAFT_REVIEW_POLICY
         recovered = source_recheck_policy == RECOVERED_REPAIR_POLICY
         saved_identity = _record_processing_identity(base)
@@ -766,11 +770,11 @@ class CompanyProfileTaskService:
                 return {"action": "review_recovery", "state": "already_processed", "work_id": prior.work_id,
                     "review_status": prior.workpaper.quality_review.status if prior.workpaper.quality_review else "not_reviewed",
                     "production_authorization": PRODUCTION_AUTHORIZATION}
-        required_policy = METRIC_LIMIT_POLICY if is_current or recovered else source_recheck_policy
+        required_policy = METRIC_LIMIT_POLICY if is_current or recovered or saved_response else source_recheck_policy
         if required_policy is not None and self.processing_identity.get("workpaper_metric_limit_policy") != required_policy:
             raise ValueError("explicit source recheck requires its new review processing policy")
         current = self.reads.plan_review_recovery(instrument, request_id=link.request_id, reading_work_id=base.work_id,
-            source_recheck_policy=source_recheck_policy)
+            source_recheck_policy=source_recheck_policy, saved_review_input=plan.get("saved_review_input"))
         if current != dict(plan) or current["state"] != "planned":
             raise ValueError("review recovery plan is stale, blocked or already superseded")
         if (self.processing_identity.get("reading_strategy") != "chapter_workpaper_v1"
@@ -784,7 +788,8 @@ class CompanyProfileTaskService:
             if max_elapsed_seconds <= 0:
                 raise ValueError("review recovery budget is exhausted")
         self._ensure_publication_allows_writes()
-        seed, resume, receipts = self.reads._prepare_review_recovery(base, source_recheck_policy=source_recheck_policy)
+        seed, resume, receipts = self.reads._prepare_review_recovery(base, source_recheck_policy=source_recheck_policy,
+            saved_review_input=plan.get("saved_review_input"))
         old_identity, old_hash = self.processing_identity, self.processing_identity_hash
         old_source, old_runtime_source = self.page_source, self.runtime.page_source
         identity = {key: value for key, value in old_identity.items() if key not in {
@@ -815,6 +820,18 @@ class CompanyProfileTaskService:
             identity.pop(METRIC_FORMAT_FLAG, None)
             if saved_policy is not None:
                 identity[METRIC_FORMAT_FLAG] = saved_policy
+        if saved_response:
+            # Bind the original source/schema policies; only the explicit ID
+            # ownership consumer changes. No initial review or follow-up read.
+            for key in ("prompt_version", "preprocessing_version", "section_guide_version",
+                "workpaper_review_policy", "workpaper_metric_limit_policy", METRIC_FORMAT_FLAG,
+                "workpaper_subject_scope_limit_policy", "workpaper_business_role_review_policy"):
+                identity.pop(key, None)
+                if key in saved_identity:
+                    identity[key] = saved_identity[key]
+            identity["source_recheck_policy"] = SAVED_REVIEW_RESUME_POLICY
+            identity["saved_review_input_binding"] = {k: v for k, v in plan["saved_review_input"].items()
+                if k != "original_seed"}
         if is_current:
             identity.update(source_recheck_policy=CURRENT_DRAFT_REVIEW_POLICY,
                 current_review_binding=plan["current_review_binding"])

@@ -1,0 +1,14 @@
+{
+  "B1_v10_tests_passed": 16,
+  "B2_saved_resume_targeted_checks_passed": 34,
+  "counts_reported_separately_not_summed_as_unique": true,
+  "code_review": "source receipt/seed/hash/owner/coverage/action/final guards and legacy paths preserved; no remaining known blocking defect",
+  "extra_direct_owners": "reads and operations only validate/forward the saved input through the same authoritative service",
+  "ordinary_HTTP_13": "GET200, actual13 plans/v10/high_output/unique-ID/budgets checked, zero accepted submissions",
+  "new_calls": 0,
+  "upstream_unknown_prices": "unknown",
+  "main_dataset_writes": 0,
+  "source_only_frozen_application_sha256": "1d8d7bf34eb953bb587e24887c86d1d615888b863017719a010b16be8d32005d",
+  "pair_seal_sha256": "fb4c2ceaa7cea7ebe3da8d97be0967640c54c44bf463fb900130b99e3109108f",
+  "remaining13_seal_sha256": "40ebe378ef234d7418860dfd54001f4f55891bf33986baea01614c8dc8fa2b0a"
+}

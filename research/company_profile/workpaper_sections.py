@@ -34,6 +34,14 @@ _PLAIN_HEADING = re.compile(
     r"(?:情况|分析|概览|综述|回顾|业务|经营模式|业务模式|财务报告|公司治理|重要事项|未来展望)$"
 )
 _REPORT_PAGE_FOOTER = re.compile(r"(?:年度报告|年报|annual\s+report).*\d\s*$", re.IGNORECASE)
+TABLE_COLUMN_UNCERTAINTY_TRANSCRIPTION_SUFFIX = ".table-column-uncertainty.v10"
+TABLE_COLUMN_UNCERTAINTY_FRAME = (
+    "本包保留原文与空格布局，但空格布局不保证表格单元格边界或列归属。"
+    "不能仅按字符位置、空白或数值出现来确认量值列、空单元格或直接/间接等关系；"
+    "须结合该事实所绑原文、表头与上下文。无法确认关系或量值列时，保留有据原文，"
+    "将相关结论保为unclear并说明具体限制；不猜列、不自动改值或关系，也不否定无关的有源内容。"
+    "相邻片段的金额须共同引用表头/单位。"
+)
 
 
 def _numeric_table_row(title: str, *, legacy: bool = False) -> bool:
@@ -94,7 +102,9 @@ class SectionPacket(_Model):
     def model_text(self) -> str:
         out = [
             "以下仅为本报告选定章节原文，不是候选答案。",
-            "正常页以等宽文本保留表格布局；若页内标明布局降级或未读，不能据此猜列。相邻片段的金额须共同引用表头/单位。",
+            TABLE_COLUMN_UNCERTAINTY_FRAME
+            if self.reading_scope.transcription_version.endswith(TABLE_COLUMN_UNCERTAINTY_TRANSCRIPTION_SUFFIX)
+            else "正常页以等宽文本保留表格布局；若页内标明布局降级或未读，不能据此猜列。相邻片段的金额须共同引用表头/单位。",
         ]
         for evidence in self.evidence:
             out.extend([
@@ -249,6 +259,7 @@ def build_section_packet(
     max_characters: int = 160_000,
     skip_unlocatable_sections: bool = False,
     preserve_note_markers: bool = False,
+    table_column_uncertainty: bool = False,
 ) -> SectionPacket:
     by_page = _source_pages(pages)
     page_metadata = {int(p.get("page", p.get("page_number"))): p for p in pages}
@@ -320,6 +331,8 @@ def build_section_packet(
     if remap_layout and preserve_note_markers:
         transcription = ("shared-pdf-layout-with-native-fallback.structured-notes.v3" if limitations
                          else "shared-pdf-pypdf-layout.structured-notes.v1")
+    if table_column_uncertainty:
+        transcription += TABLE_COLUMN_UNCERTAINTY_TRANSCRIPTION_SUFFIX
     return SectionPacket(
         report=report,
         reading_scope=WorkpaperReadingScope(

@@ -1,0 +1,276 @@
+{
+  "schema_version": "company_profile_GV_quality_scope.v1",
+  "companies": {
+    "603882.SH": {
+      "raw_current_records": 20,
+      "unique_audited": 19,
+      "supported": 18,
+      "errors": 0,
+      "uncertain": 1,
+      "conservative_source_confirmation": 0.9473684210526315,
+      "core_met": 3,
+      "core_denominator": 3,
+      "layer": "complete_automatic",
+      "audit_path": "execution/audits/603882.SH.json",
+      "all_current_objects_censused": true
+    },
+    "300413.SZ": {
+      "raw_current_records": 77,
+      "unique_audited": 71,
+      "supported": 70,
+      "errors": 0,
+      "uncertain": 1,
+      "conservative_source_confirmation": 0.9859154929577465,
+      "core_met": 3,
+      "core_denominator": 3,
+      "layer": "complete_automatic",
+      "audit_path": "execution/audits/300413.SZ.json",
+      "all_current_objects_censused": true
+    },
+    "002936.SZ": {
+      "raw_current_records": 36,
+      "unique_audited": 32,
+      "supported": 32,
+      "errors": 0,
+      "uncertain": 0,
+      "conservative_source_confirmation": 1.0,
+      "core_met": 3,
+      "core_denominator": 3,
+      "layer": "complete_automatic",
+      "audit_path": "execution/audits/002936.SZ.json",
+      "all_current_objects_censused": true
+    },
+    "600109.SH": {
+      "raw_current_records": 48,
+      "unique_audited": 43,
+      "supported": 43,
+      "errors": 0,
+      "uncertain": 0,
+      "conservative_source_confirmation": 1.0,
+      "core_met": 3,
+      "core_denominator": 3,
+      "layer": "complete_automatic",
+      "audit_path": "execution/independent-securities/600109.SH.json",
+      "all_current_objects_censused": true
+    },
+    "601555.SH": {
+      "raw_current_records": 81,
+      "unique_audited": 74,
+      "supported": 73,
+      "errors": 0,
+      "uncertain": 1,
+      "conservative_source_confirmation": 0.9864864864864865,
+      "core_met": 3,
+      "core_denominator": 3,
+      "layer": "pending_first_read",
+      "audit_path": "execution/independent-securities/601555.SH.json",
+      "all_current_objects_censused": true
+    },
+    "600548.SH": {
+      "raw_current_records": 48,
+      "unique_audited": 44,
+      "supported": 43,
+      "errors": 0,
+      "uncertain": 1,
+      "conservative_source_confirmation": 0.9772727272727273,
+      "core_met": 2,
+      "core_denominator": 3,
+      "layer": "pending_first_read",
+      "audit_path": "execution/independent-multi/600548.SH.json",
+      "all_current_objects_censused": true
+    },
+    "001979.SZ": {
+      "raw_current_records": 28,
+      "unique_audited": 25,
+      "supported": 24,
+      "errors": 0,
+      "uncertain": 1,
+      "conservative_source_confirmation": 0.96,
+      "core_met": 2,
+      "core_denominator": 3,
+      "layer": "pending_first_read",
+      "audit_path": "execution/independent-multi/001979.SZ.json",
+      "all_current_objects_censused": true
+    },
+    "000626.SZ": {
+      "raw_current_records": 43,
+      "unique_audited": 38,
+      "supported": 37,
+      "errors": 1,
+      "uncertain": 0,
+      "conservative_source_confirmation": 0.9736842105263158,
+      "core_met": 3,
+      "core_denominator": 3,
+      "layer": "complete_automatic",
+      "audit_path": "execution/independent-multi/000626.SZ.json",
+      "all_current_objects_censused": true
+    },
+    "000157.SZ": {
+      "raw_current_records": 23,
+      "unique_audited": 23,
+      "supported": 22,
+      "errors": 0,
+      "uncertain": 1,
+      "conservative_source_confirmation": 0.9565217391304348,
+      "core_met": 3,
+      "core_denominator": 3,
+      "layer": "complete_automatic",
+      "audit_path": "execution/independent-last-manufacturing/000157.SZ.json",
+      "all_current_objects_censused": true
+    },
+    "300308.SZ": {
+      "raw_current_records": 44,
+      "unique_audited": 43,
+      "supported": 41,
+      "errors": 1,
+      "uncertain": 1,
+      "conservative_source_confirmation": 0.9534883720930233,
+      "core_met": 3,
+      "core_denominator": 3,
+      "layer": "complete_automatic",
+      "audit_path": "execution/independent-last-manufacturing/300308.SZ.json",
+      "all_current_objects_censused": true
+    },
+    "600004.SH": {
+      "raw_current_records": 35,
+      "unique_audited": 35,
+      "supported": 35,
+      "errors": 0,
+      "uncertain": 0,
+      "conservative_source_confirmation": 1.0,
+      "core_met": 2,
+      "core_denominator": 3,
+      "layer": "complete_automatic",
+      "audit_path": "execution/independent-last-manufacturing/600004.SH.json",
+      "all_current_objects_censused": true
+    },
+    "600926.SH": {
+      "raw_current_records": 76,
+      "unique_audited": 75,
+      "supported": 73,
+      "errors": 2,
+      "uncertain": 0,
+      "conservative_source_confirmation": 0.9733333333333334,
+      "core_met": 3,
+      "core_denominator": 3,
+      "layer": "complete_automatic",
+      "audit_path": "execution/independent-last-financial-trade/audit/600926.SH.json",
+      "all_current_objects_censused": true
+    },
+    "002091.SZ": {
+      "raw_current_records": 32,
+      "unique_audited": 31,
+      "supported": 31,
+      "errors": 0,
+      "uncertain": 0,
+      "conservative_source_confirmation": 1.0,
+      "core_met": 3,
+      "core_denominator": 3,
+      "layer": "complete_automatic",
+      "audit_path": "execution/independent-last-financial-trade/audit/002091.SZ.json",
+      "all_current_objects_censused": true
+    }
+  },
+  "complete_new_chain_scope": {
+    "company_count": 10,
+    "raw_current_records": 434,
+    "unique_audited": 410,
+    "supported": 402,
+    "errors": 4,
+    "uncertain": 4,
+    "core_met": 29,
+    "core_denominator": 30,
+    "conservative_source_confirmation": 0.9804878048780488,
+    "conditional_confirmed_accuracy_diagnostic_only": 0.9901477832512315,
+    "formal_cohort_metric": false,
+    "reference_accuracy_threshold": 0.99,
+    "current_gap_to_99_percentage_points": 0.9512195121951228
+  },
+  "pending_first_read_scope": {
+    "company_count": 3,
+    "raw_current_records": 157,
+    "unique_audited": 143,
+    "supported": 140,
+    "errors": 0,
+    "uncertain": 3,
+    "core_met": 7,
+    "core_denominator": 9,
+    "not_promoted_to_complete_automatic": true
+  },
+  "implementation_phases": {
+    "first_eight_original_app": {
+      "submitted": 8,
+      "completed": 5,
+      "failed": 3,
+      "audited_completed": {
+        "raw_current_records": 224,
+        "unique_audited": 203,
+        "supported": 200,
+        "errors": 1,
+        "uncertain": 2,
+        "core_met": 15,
+        "core_denominator": 15,
+        "conservative_source_confirmation": 0.9852216748768473
+      },
+      "no_cross_version_improvement_claim": true
+    },
+    "unused_five_repaired_app": {
+      "submitted": 5,
+      "completed": 5,
+      "failed": 0,
+      "audited_completed": {
+        "raw_current_records": 210,
+        "unique_audited": 207,
+        "supported": 202,
+        "errors": 3,
+        "uncertain": 2,
+        "core_met": 14,
+        "core_denominator": 15,
+        "conservative_source_confirmation": 0.9758454106280193
+      },
+      "no_cross_version_improvement_claim": true
+    }
+  },
+  "core": {
+    "all13_automatic_before_protection_met": 29,
+    "all13_denominator": 39,
+    "all13_complete_chain_macro": 0.7435897435897436,
+    "completed_only_met": 29,
+    "completed_only_denominator": 30,
+    "pending_three_content_diagnostic": {
+      "met": 7,
+      "denominator": 9,
+      "not_automatic_credit": true
+    },
+    "scope": "diagnostic comparison only; not a same-version formal acceptance"
+  },
+  "saved_review_pair": {
+    "companies": 2,
+    "new_targets_independently_checked": 7,
+    "supported": 7,
+    "real_final_accepted": 7,
+    "old_24_Tielong_acceptances_preserved": true,
+    "whole_pair_profile_accuracy": "not_censused_this_card",
+    "old_GU_result_unchanged": true
+  },
+  "supplementary": {
+    "new13_target": 260,
+    "all_current_new13_records_audited": 591,
+    "new13_unique_economic_objects_audited": 553,
+    "each_actual_supplement_population_censused": true,
+    "less_than20_actual_population_allowed_without_invented_items": true,
+    "per_company_population_details": "individual audits; core/risk overlap does not add objects"
+  },
+  "uncertainty_policy": "Unknown/disclosure-state not counted correct; source-native approximations and legal scope defaults retained, no forced answers.",
+  "errors_before_independent_protection": [
+    "000626.SZ/RM-N4 citation",
+    "300308.SZ/F-OD-02/metrics[4] qualifier",
+    "600926.SH/od-n06 mixed period",
+    "600926.SH/oi-n03 citation"
+  ],
+  "original_independent_review_opinions_preserved": true,
+  "adjudication": "execution/audits/a-final-adjudication.json",
+  "historical_errors_in_current_denominator": false,
+  "formal20_pass": false,
+  "s3_or_production_authorized": false
+}

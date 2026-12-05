@@ -1,0 +1,40 @@
+{
+  "card": "company-profile-repair-and-remaining-delivery-card.md",
+  "user_authorization": "同意你的建议，授权执行。",
+  "authorized": true,
+  "scope": {
+    "saved_review_continuation": [
+      "920015.BJ",
+      "600125.SH"
+    ],
+    "fresh_complete_runs": [
+      "603882.SH",
+      "300413.SZ",
+      "002936.SZ",
+      "600109.SH",
+      "601555.SH",
+      "600548.SH",
+      "001979.SZ",
+      "000626.SZ",
+      "000157.SZ",
+      "300308.SZ",
+      "600004.SH",
+      "600926.SH",
+      "002091.SZ"
+    ],
+    "offline_only_ownership_table_diagnosis": "600131.SH",
+    "existing_safe_profiles_no_new_calls": 5
+  },
+  "cohort_is_development_successor_not_formal_20": true,
+  "old_GU_result_unchanged": true,
+  "group_limits": {
+    "tokens": 67000000,
+    "physical_requests": 432,
+    "recoveries": 168,
+    "business_seconds": 104400,
+    "priced_cost_cny": "280",
+    "unknown_prices": "unknown"
+  },
+  "production_authorization": "not_authorized",
+  "main_dataset_writes_allowed": false
+}

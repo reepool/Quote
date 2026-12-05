@@ -1,0 +1,10 @@
+{
+  "phase": "before_DNS_TLS_and_model_or_task_start",
+  "reason": "reused preflight requires explicit NETWORK=True in the already approved exec process; operator had not set it",
+  "model_calls": 0,
+  "network_preflight_calls": 0,
+  "business_task_started": false,
+  "shared_clock_started": false,
+  "original_source_or_app_changed": false,
+  "budget_or_entry_reset": false
+}

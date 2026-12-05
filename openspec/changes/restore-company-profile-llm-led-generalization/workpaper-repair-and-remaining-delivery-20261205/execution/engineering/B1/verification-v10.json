@@ -1,0 +1,33 @@
+{
+  "kind": "versioned_source_frame_offline_only",
+  "exit_code": 0,
+  "elapsed_seconds": 13.985598225030117,
+  "source_diagnosis_reused": "verification.json",
+  "protected_before": {
+    "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-high-output-fixed20-20261205/source/assets.json": "eb065b73d7b7b4780bb3637ed30ccebb5c9cf923c5c83ae5af21a899c8872b6c",
+    "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-high-output-fixed20-20261205/execution/delivery/records/bp-work-cd554105366cb69a041d3aa4.json": "07687fc7707c421a5c4a13485f0a4e5b21236cbccd8a188e9c32b7acece95af4",
+    "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-high-output-fixed20-20261205/execution/original-execution.tar.gz": "11f075a99654efa9291e8e3c2db9855f4ecc2ddd9ead1ed21872768183e17647",
+    "/home/python/Quote/data/filings/announcements/blobs/9a/9a137ab5089b9f936451c96cc81d12b1f266030f969aadc5b1e2046a32bd4091.pdf": "9a137ab5089b9f936451c96cc81d12b1f266030f969aadc5b1e2046a32bd4091",
+    "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-high-output-fixed20-20261205/execution/audits/images/600131-p207.png": "d238789f5df8e9f113ddd09375702954d0222d37bcd891814a348b85132c1518",
+    "/home/python/Quote/research/company_profile/core_evidence_selection.py": "ec85df0ec7f0c89e13f6dd1bbeecd4b4838f3af587819a8c4014c95fe60f5f1d",
+    "/home/python/Quote/research/company_profile/core_skeleton.py": "288c1e58ee1f4d94096a19bc5e27df516c49bc7a2caa6b3329414dd1756027bc"
+  },
+  "protected_after": {
+    "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-high-output-fixed20-20261205/source/assets.json": "eb065b73d7b7b4780bb3637ed30ccebb5c9cf923c5c83ae5af21a899c8872b6c",
+    "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-high-output-fixed20-20261205/execution/delivery/records/bp-work-cd554105366cb69a041d3aa4.json": "07687fc7707c421a5c4a13485f0a4e5b21236cbccd8a188e9c32b7acece95af4",
+    "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-high-output-fixed20-20261205/execution/original-execution.tar.gz": "11f075a99654efa9291e8e3c2db9855f4ecc2ddd9ead1ed21872768183e17647",
+    "/home/python/Quote/data/filings/announcements/blobs/9a/9a137ab5089b9f936451c96cc81d12b1f266030f969aadc5b1e2046a32bd4091.pdf": "9a137ab5089b9f936451c96cc81d12b1f266030f969aadc5b1e2046a32bd4091",
+    "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-high-output-fixed20-20261205/execution/audits/images/600131-p207.png": "d238789f5df8e9f113ddd09375702954d0222d37bcd891814a348b85132c1518",
+    "/home/python/Quote/research/company_profile/core_evidence_selection.py": "ec85df0ec7f0c89e13f6dd1bbeecd4b4838f3af587819a8c4014c95fe60f5f1d",
+    "/home/python/Quote/research/company_profile/core_skeleton.py": "288c1e58ee1f4d94096a19bc5e27df516c49bc7a2caa6b3329414dd1756027bc"
+  },
+  "protected_unchanged": true,
+  "code_sha256": {
+    "workpaper_llm.py": "a5db880106136d6183b30f31919fd5ff0e049a930ac3a6d6694b215d82da59ae",
+    "workpaper_sections.py": "52f270b37e8ab5d1443c55573e3adef756b927455e34e1fe98fdace7287d846b"
+  },
+  "test_sha256": "325a125309b2d16dfea6c7d497a90a74f93224911e5c9b8e81ef24c98e9d8825",
+  "network_attempts": [],
+  "new_model_requests": 0,
+  "new_business_tasks": 0
+}

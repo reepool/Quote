@@ -1,0 +1,714 @@
+{
+  "source": {
+    "app": "/home/python/Quote/data/QuoteBak/company-profile-6gv-unused-controller-20261205/app",
+    "app_index_sha256": "ecb6b0bc8f6aa35ffcbb1e561c90a7afebda1cf3c399d9a1c1f91a537e55d9d5",
+    "old_app_index_sha256": "b84dc713a8e44a7d09be6a2073aa951f6538fab64ee8b8014992adcc905e6ae8",
+    "differing_files": [
+      "research/company_profile/workpaper_review.py"
+    ],
+    "review_sha256": "5107e55aa129de7abe8e7b924dc1b566654df35025b0fcc723ff69b54b1d5261",
+    "final_repaired_source": true
+  },
+  "final_source_verified": true,
+  "operator_sha256": "ec0393ce1e80a749b7aca7f47c38c2fe68f58e55fabba0123a3f5a7c1e91b022",
+  "readiness": {
+    "window": {
+      "schema_version": "company_profile_http_window_status.v1",
+      "window_state": "ready",
+      "accepting_submissions": true,
+      "policy_id": "repair-and-remaining13-20261205",
+      "policy_sha256": "cdfff2463702380ca99f8da785519c6b75e4df9ece02ab68b138d71423fd7a7b",
+      "allowed_actions": [
+        "run"
+      ],
+      "instrument_ids": [
+        "603882.SH",
+        "300413.SZ",
+        "002936.SZ",
+        "600109.SH",
+        "601555.SH",
+        "600548.SH",
+        "001979.SZ",
+        "000626.SZ",
+        "000157.SZ",
+        "300308.SZ",
+        "600004.SH",
+        "600926.SH",
+        "002091.SZ"
+      ],
+      "plan_schema_version": "company_profile_task_plan.v2",
+      "section_guide": {
+        "configured_version": "company_profile_section_guide.2026-12-05.table-column-uncertainty.v10",
+        "effective_version": "company_profile_section_guide.2026-12-05.table-column-uncertainty.v10",
+        "selection": "explicit"
+      },
+      "supported_section_guides": [
+        "company_profile_section_guide.2026-12-01.earning-first.v6",
+        "company_profile_section_guide.2026-12-01.earning-consideration.v7",
+        "company_profile_section_guide.2026-12-02.evidence-review.v8",
+        "company_profile_section_guide.2026-12-03.core-source-pairing.v9",
+        "company_profile_section_guide.2026-12-05.table-column-uncertainty.v10"
+      ],
+      "allowance": {
+        "max_submissions": 13,
+        "accepted_submissions": 8,
+        "remaining_submissions": 5,
+        "per_task": {
+          "seconds": 18000.0,
+          "tokens": 5000000,
+          "physical_requests": 32
+        },
+        "aggregate_ceiling": {
+          "seconds": 234000.0,
+          "tokens": 65000000,
+          "physical_requests": 416
+        }
+      },
+      "queued_tasks": 0,
+      "running_tasks": 0,
+      "research_only": true,
+      "production_authorization": "not_authorized"
+    },
+    "preview": {
+      "eligible": 5,
+      "instrument_ids": [
+        "000157.SZ",
+        "002091.SZ",
+        "300308.SZ",
+        "600004.SH",
+        "600926.SH"
+      ],
+      "frontier_ids": [
+        "bp-frontier-4adda1e3a29b19665ec764b1",
+        "bp-frontier-ba4150a71d2aab7ba06bb836",
+        "bp-frontier-69ca9b858a27c46ac7d57c32",
+        "bp-frontier-1759fd3cd83d092b66a73853",
+        "bp-frontier-890f78c961bc75b542d71c9a"
+      ],
+      "knowledge_cutoff": "2026-11-25",
+      "inserted": 0
+    },
+    "cold_loaded_old_eight": [
+      {
+        "task_id": "profile-http-e20acb859a6c7a4930bab9da7371d7ac",
+        "state": "completed",
+        "failure_code": null
+      },
+      {
+        "task_id": "profile-http-571cbbe486516edbdde693bd9fae7fa3",
+        "state": "completed",
+        "failure_code": null
+      },
+      {
+        "task_id": "profile-http-e254c01b8c47dd55dc85d0f838e48db7",
+        "state": "completed",
+        "failure_code": null
+      },
+      {
+        "task_id": "profile-http-69100a51a2c90672037823fcea01a35c",
+        "state": "completed",
+        "failure_code": null
+      },
+      {
+        "task_id": "profile-http-c03cc92cbd6692e19aa714410bc91d75",
+        "state": "failed",
+        "failure_code": "task_execution_incomplete"
+      },
+      {
+        "task_id": "profile-http-65dc34b1de1c167a795545e1cbf18331",
+        "state": "failed",
+        "failure_code": "task_execution_incomplete"
+      },
+      {
+        "task_id": "profile-http-d99263610b37b2126884cfc767d40728",
+        "state": "failed",
+        "failure_code": "task_execution_incomplete"
+      },
+      {
+        "task_id": "profile-http-8f067028f1ac3d159a4ae8783d6a4320",
+        "state": "completed",
+        "failure_code": null
+      }
+    ],
+    "no_workers_after_cold_load": true,
+    "plans": {
+      "000157.SZ": {
+        "schema_version": "company_profile_task_plan.v2",
+        "run_id": "profile-http-3baf42fdd14526a50b4a5a24068053f2",
+        "authorization_status": "authorized",
+        "approval_reference": "6.GV user authorized repair and remaining13 delivery; A final frozen metadata grant required",
+        "action": "run",
+        "instrument_ids": [
+          "000157.SZ"
+        ],
+        "document_versions": {
+          "000157.SZ": "7337024c99356cb2087c09578525461334a1a8dee48f0aee3a61262e5fbba6ce"
+        },
+        "knowledge_cutoff": "2026-11-25",
+        "output_root": "/home/python/Quote/data/QuoteBak/company-profile-6gv-runtime-20261205/output",
+        "checkpoint_root": "/home/python/Quote/data/QuoteBak/company-profile-6gv-runtime-20261205/checkpoints",
+        "extract": {
+          "name": "semantic_extraction",
+          "pool": "shared_semantic",
+          "route_fingerprint": "071b70ff9d66daad2bc596512eb5cc12d4903d6b1880540d9533a743652f71d9",
+          "config_fingerprint": "8b830b2f142dbf6234bdff6188265a1ec080c4fc0527a8ce7711a26eeb15120b",
+          "logical_seconds": 2700.0,
+          "members": [
+            {
+              "name": "semantic_extraction__scorpio_deepseek",
+              "resource": "scorpio:deepseek",
+              "model": "deepseek-v4-flash",
+              "host": "scorpio.reepool.com"
+            },
+            {
+              "name": "semantic_extraction__zai",
+              "resource": "zai",
+              "model": "glm-5.3-flash",
+              "host": "open.bigmodel.cn"
+            },
+            {
+              "name": "semantic_extraction__deepseek",
+              "resource": "deepseek",
+              "model": "deepseek-flash",
+              "host": "api.deepseek.com"
+            }
+          ]
+        },
+        "review": {
+          "name": "workpaper_review",
+          "pool": "workpaper_review",
+          "route_fingerprint": "be576e9c85a9e5451cd787ce53d2961c01db33ba928e815b87b35390e6b4a69f",
+          "config_fingerprint": "8d003c6de499c2efe35f0a440f8ff39a789011088215193f0011e24aa6e8c6e9",
+          "logical_seconds": 2700.0,
+          "members": [
+            {
+              "name": "workpaper_review__scorpio_grok",
+              "resource": "scorpio:grok",
+              "model": "grok-4.7",
+              "host": "scorpio.reepool.com"
+            },
+            {
+              "name": "workpaper_review__scorpio_chatgpt_sol",
+              "resource": "scorpio:chatgpt",
+              "model": "gpt-6.2-sol",
+              "host": "scorpio.reepool.com"
+            },
+            {
+              "name": "workpaper_review__scorpio_deepseek",
+              "resource": "scorpio:deepseek",
+              "model": "deepseek-v4-flash",
+              "host": "scorpio.reepool.com"
+            },
+            {
+              "name": "workpaper_review__deepseek",
+              "resource": "deepseek",
+              "model": "deepseek-flash",
+              "host": "api.deepseek.com"
+            }
+          ]
+        },
+        "budget": {
+          "seconds": 18000.0,
+          "tokens": 5000000,
+          "physical_requests": 32,
+          "recoveries": 12,
+          "logical_seconds": 2700.0,
+          "priced_cost_cny": "20",
+          "billing_mode": "development_unpriced",
+          "max_per_logical_request": 3
+        },
+        "review_plans": [],
+        "enrichment_plan": null,
+        "subject_scope_limits": true,
+        "section_guide_version": "company_profile_section_guide.2026-12-05.table-column-uncertainty.v10",
+        "source_gap_follow_up": true,
+        "high_output_compact_mode": true,
+        "review_owner_binding_policy": "unique_existing_fact_id.v1"
+      },
+      "300308.SZ": {
+        "schema_version": "company_profile_task_plan.v2",
+        "run_id": "profile-http-cf815d9dbd0a0b55fedd8e8ee39c7c78",
+        "authorization_status": "authorized",
+        "approval_reference": "6.GV user authorized repair and remaining13 delivery; A final frozen metadata grant required",
+        "action": "run",
+        "instrument_ids": [
+          "300308.SZ"
+        ],
+        "document_versions": {
+          "300308.SZ": "0290f380253dde79613d43a1c6203674ae36cb89f849f063668ccde9a8789b5e"
+        },
+        "knowledge_cutoff": "2026-11-25",
+        "output_root": "/home/python/Quote/data/QuoteBak/company-profile-6gv-runtime-20261205/output",
+        "checkpoint_root": "/home/python/Quote/data/QuoteBak/company-profile-6gv-runtime-20261205/checkpoints",
+        "extract": {
+          "name": "semantic_extraction",
+          "pool": "shared_semantic",
+          "route_fingerprint": "071b70ff9d66daad2bc596512eb5cc12d4903d6b1880540d9533a743652f71d9",
+          "config_fingerprint": "8b830b2f142dbf6234bdff6188265a1ec080c4fc0527a8ce7711a26eeb15120b",
+          "logical_seconds": 2700.0,
+          "members": [
+            {
+              "name": "semantic_extraction__scorpio_deepseek",
+              "resource": "scorpio:deepseek",
+              "model": "deepseek-v4-flash",
+              "host": "scorpio.reepool.com"
+            },
+            {
+              "name": "semantic_extraction__zai",
+              "resource": "zai",
+              "model": "glm-5.3-flash",
+              "host": "open.bigmodel.cn"
+            },
+            {
+              "name": "semantic_extraction__deepseek",
+              "resource": "deepseek",
+              "model": "deepseek-flash",
+              "host": "api.deepseek.com"
+            }
+          ]
+        },
+        "review": {
+          "name": "workpaper_review",
+          "pool": "workpaper_review",
+          "route_fingerprint": "be576e9c85a9e5451cd787ce53d2961c01db33ba928e815b87b35390e6b4a69f",
+          "config_fingerprint": "8d003c6de499c2efe35f0a440f8ff39a789011088215193f0011e24aa6e8c6e9",
+          "logical_seconds": 2700.0,
+          "members": [
+            {
+              "name": "workpaper_review__scorpio_grok",
+              "resource": "scorpio:grok",
+              "model": "grok-4.7",
+              "host": "scorpio.reepool.com"
+            },
+            {
+              "name": "workpaper_review__scorpio_chatgpt_sol",
+              "resource": "scorpio:chatgpt",
+              "model": "gpt-6.2-sol",
+              "host": "scorpio.reepool.com"
+            },
+            {
+              "name": "workpaper_review__scorpio_deepseek",
+              "resource": "scorpio:deepseek",
+              "model": "deepseek-v4-flash",
+              "host": "scorpio.reepool.com"
+            },
+            {
+              "name": "workpaper_review__deepseek",
+              "resource": "deepseek",
+              "model": "deepseek-flash",
+              "host": "api.deepseek.com"
+            }
+          ]
+        },
+        "budget": {
+          "seconds": 18000.0,
+          "tokens": 5000000,
+          "physical_requests": 32,
+          "recoveries": 12,
+          "logical_seconds": 2700.0,
+          "priced_cost_cny": "20",
+          "billing_mode": "development_unpriced",
+          "max_per_logical_request": 3
+        },
+        "review_plans": [],
+        "enrichment_plan": null,
+        "subject_scope_limits": true,
+        "section_guide_version": "company_profile_section_guide.2026-12-05.table-column-uncertainty.v10",
+        "source_gap_follow_up": true,
+        "high_output_compact_mode": true,
+        "review_owner_binding_policy": "unique_existing_fact_id.v1"
+      },
+      "600004.SH": {
+        "schema_version": "company_profile_task_plan.v2",
+        "run_id": "profile-http-0d8fe26113fda631f9cf13ef1f751769",
+        "authorization_status": "authorized",
+        "approval_reference": "6.GV user authorized repair and remaining13 delivery; A final frozen metadata grant required",
+        "action": "run",
+        "instrument_ids": [
+          "600004.SH"
+        ],
+        "document_versions": {
+          "600004.SH": "9e0985f918abc4ac54ab33597cb56723545f242dff5a8bd859504b699f441099"
+        },
+        "knowledge_cutoff": "2026-11-25",
+        "output_root": "/home/python/Quote/data/QuoteBak/company-profile-6gv-runtime-20261205/output",
+        "checkpoint_root": "/home/python/Quote/data/QuoteBak/company-profile-6gv-runtime-20261205/checkpoints",
+        "extract": {
+          "name": "semantic_extraction",
+          "pool": "shared_semantic",
+          "route_fingerprint": "071b70ff9d66daad2bc596512eb5cc12d4903d6b1880540d9533a743652f71d9",
+          "config_fingerprint": "8b830b2f142dbf6234bdff6188265a1ec080c4fc0527a8ce7711a26eeb15120b",
+          "logical_seconds": 2700.0,
+          "members": [
+            {
+              "name": "semantic_extraction__scorpio_deepseek",
+              "resource": "scorpio:deepseek",
+              "model": "deepseek-v4-flash",
+              "host": "scorpio.reepool.com"
+            },
+            {
+              "name": "semantic_extraction__zai",
+              "resource": "zai",
+              "model": "glm-5.3-flash",
+              "host": "open.bigmodel.cn"
+            },
+            {
+              "name": "semantic_extraction__deepseek",
+              "resource": "deepseek",
+              "model": "deepseek-flash",
+              "host": "api.deepseek.com"
+            }
+          ]
+        },
+        "review": {
+          "name": "workpaper_review",
+          "pool": "workpaper_review",
+          "route_fingerprint": "be576e9c85a9e5451cd787ce53d2961c01db33ba928e815b87b35390e6b4a69f",
+          "config_fingerprint": "8d003c6de499c2efe35f0a440f8ff39a789011088215193f0011e24aa6e8c6e9",
+          "logical_seconds": 2700.0,
+          "members": [
+            {
+              "name": "workpaper_review__scorpio_grok",
+              "resource": "scorpio:grok",
+              "model": "grok-4.7",
+              "host": "scorpio.reepool.com"
+            },
+            {
+              "name": "workpaper_review__scorpio_chatgpt_sol",
+              "resource": "scorpio:chatgpt",
+              "model": "gpt-6.2-sol",
+              "host": "scorpio.reepool.com"
+            },
+            {
+              "name": "workpaper_review__scorpio_deepseek",
+              "resource": "scorpio:deepseek",
+              "model": "deepseek-v4-flash",
+              "host": "scorpio.reepool.com"
+            },
+            {
+              "name": "workpaper_review__deepseek",
+              "resource": "deepseek",
+              "model": "deepseek-flash",
+              "host": "api.deepseek.com"
+            }
+          ]
+        },
+        "budget": {
+          "seconds": 18000.0,
+          "tokens": 5000000,
+          "physical_requests": 32,
+          "recoveries": 12,
+          "logical_seconds": 2700.0,
+          "priced_cost_cny": "20",
+          "billing_mode": "development_unpriced",
+          "max_per_logical_request": 3
+        },
+        "review_plans": [],
+        "enrichment_plan": null,
+        "subject_scope_limits": true,
+        "section_guide_version": "company_profile_section_guide.2026-12-05.table-column-uncertainty.v10",
+        "source_gap_follow_up": true,
+        "high_output_compact_mode": true,
+        "review_owner_binding_policy": "unique_existing_fact_id.v1"
+      },
+      "600926.SH": {
+        "schema_version": "company_profile_task_plan.v2",
+        "run_id": "profile-http-588a26e2f270b1032941af1703486d0d",
+        "authorization_status": "authorized",
+        "approval_reference": "6.GV user authorized repair and remaining13 delivery; A final frozen metadata grant required",
+        "action": "run",
+        "instrument_ids": [
+          "600926.SH"
+        ],
+        "document_versions": {
+          "600926.SH": "8969c2e4b35d820cb1ee90b2cd6b5a5625a4c1226bf3e092d69eceba8d72849b"
+        },
+        "knowledge_cutoff": "2026-11-25",
+        "output_root": "/home/python/Quote/data/QuoteBak/company-profile-6gv-runtime-20261205/output",
+        "checkpoint_root": "/home/python/Quote/data/QuoteBak/company-profile-6gv-runtime-20261205/checkpoints",
+        "extract": {
+          "name": "semantic_extraction",
+          "pool": "shared_semantic",
+          "route_fingerprint": "071b70ff9d66daad2bc596512eb5cc12d4903d6b1880540d9533a743652f71d9",
+          "config_fingerprint": "8b830b2f142dbf6234bdff6188265a1ec080c4fc0527a8ce7711a26eeb15120b",
+          "logical_seconds": 2700.0,
+          "members": [
+            {
+              "name": "semantic_extraction__scorpio_deepseek",
+              "resource": "scorpio:deepseek",
+              "model": "deepseek-v4-flash",
+              "host": "scorpio.reepool.com"
+            },
+            {
+              "name": "semantic_extraction__zai",
+              "resource": "zai",
+              "model": "glm-5.3-flash",
+              "host": "open.bigmodel.cn"
+            },
+            {
+              "name": "semantic_extraction__deepseek",
+              "resource": "deepseek",
+              "model": "deepseek-flash",
+              "host": "api.deepseek.com"
+            }
+          ]
+        },
+        "review": {
+          "name": "workpaper_review",
+          "pool": "workpaper_review",
+          "route_fingerprint": "be576e9c85a9e5451cd787ce53d2961c01db33ba928e815b87b35390e6b4a69f",
+          "config_fingerprint": "8d003c6de499c2efe35f0a440f8ff39a789011088215193f0011e24aa6e8c6e9",
+          "logical_seconds": 2700.0,
+          "members": [
+            {
+              "name": "workpaper_review__scorpio_grok",
+              "resource": "scorpio:grok",
+              "model": "grok-4.7",
+              "host": "scorpio.reepool.com"
+            },
+            {
+              "name": "workpaper_review__scorpio_chatgpt_sol",
+              "resource": "scorpio:chatgpt",
+              "model": "gpt-6.2-sol",
+              "host": "scorpio.reepool.com"
+            },
+            {
+              "name": "workpaper_review__scorpio_deepseek",
+              "resource": "scorpio:deepseek",
+              "model": "deepseek-v4-flash",
+              "host": "scorpio.reepool.com"
+            },
+            {
+              "name": "workpaper_review__deepseek",
+              "resource": "deepseek",
+              "model": "deepseek-flash",
+              "host": "api.deepseek.com"
+            }
+          ]
+        },
+        "budget": {
+          "seconds": 18000.0,
+          "tokens": 5000000,
+          "physical_requests": 32,
+          "recoveries": 12,
+          "logical_seconds": 2700.0,
+          "priced_cost_cny": "20",
+          "billing_mode": "development_unpriced",
+          "max_per_logical_request": 3
+        },
+        "review_plans": [],
+        "enrichment_plan": null,
+        "subject_scope_limits": true,
+        "section_guide_version": "company_profile_section_guide.2026-12-05.table-column-uncertainty.v10",
+        "source_gap_follow_up": true,
+        "high_output_compact_mode": true,
+        "review_owner_binding_policy": "unique_existing_fact_id.v1"
+      },
+      "002091.SZ": {
+        "schema_version": "company_profile_task_plan.v2",
+        "run_id": "profile-http-be8bd766601c1ef28d77f7d2a31984bc",
+        "authorization_status": "authorized",
+        "approval_reference": "6.GV user authorized repair and remaining13 delivery; A final frozen metadata grant required",
+        "action": "run",
+        "instrument_ids": [
+          "002091.SZ"
+        ],
+        "document_versions": {
+          "002091.SZ": "bb0011ef32e84c57ef474df7b739a3309929f4896cc3ef9d602be7c1ec2568cc"
+        },
+        "knowledge_cutoff": "2026-11-25",
+        "output_root": "/home/python/Quote/data/QuoteBak/company-profile-6gv-runtime-20261205/output",
+        "checkpoint_root": "/home/python/Quote/data/QuoteBak/company-profile-6gv-runtime-20261205/checkpoints",
+        "extract": {
+          "name": "semantic_extraction",
+          "pool": "shared_semantic",
+          "route_fingerprint": "071b70ff9d66daad2bc596512eb5cc12d4903d6b1880540d9533a743652f71d9",
+          "config_fingerprint": "8b830b2f142dbf6234bdff6188265a1ec080c4fc0527a8ce7711a26eeb15120b",
+          "logical_seconds": 2700.0,
+          "members": [
+            {
+              "name": "semantic_extraction__scorpio_deepseek",
+              "resource": "scorpio:deepseek",
+              "model": "deepseek-v4-flash",
+              "host": "scorpio.reepool.com"
+            },
+            {
+              "name": "semantic_extraction__zai",
+              "resource": "zai",
+              "model": "glm-5.3-flash",
+              "host": "open.bigmodel.cn"
+            },
+            {
+              "name": "semantic_extraction__deepseek",
+              "resource": "deepseek",
+              "model": "deepseek-flash",
+              "host": "api.deepseek.com"
+            }
+          ]
+        },
+        "review": {
+          "name": "workpaper_review",
+          "pool": "workpaper_review",
+          "route_fingerprint": "be576e9c85a9e5451cd787ce53d2961c01db33ba928e815b87b35390e6b4a69f",
+          "config_fingerprint": "8d003c6de499c2efe35f0a440f8ff39a789011088215193f0011e24aa6e8c6e9",
+          "logical_seconds": 2700.0,
+          "members": [
+            {
+              "name": "workpaper_review__scorpio_grok",
+              "resource": "scorpio:grok",
+              "model": "grok-4.7",
+              "host": "scorpio.reepool.com"
+            },
+            {
+              "name": "workpaper_review__scorpio_chatgpt_sol",
+              "resource": "scorpio:chatgpt",
+              "model": "gpt-6.2-sol",
+              "host": "scorpio.reepool.com"
+            },
+            {
+              "name": "workpaper_review__scorpio_deepseek",
+              "resource": "scorpio:deepseek",
+              "model": "deepseek-v4-flash",
+              "host": "scorpio.reepool.com"
+            },
+            {
+              "name": "workpaper_review__deepseek",
+              "resource": "deepseek",
+              "model": "deepseek-flash",
+              "host": "api.deepseek.com"
+            }
+          ]
+        },
+        "budget": {
+          "seconds": 18000.0,
+          "tokens": 5000000,
+          "physical_requests": 32,
+          "recoveries": 12,
+          "logical_seconds": 2700.0,
+          "priced_cost_cny": "20",
+          "billing_mode": "development_unpriced",
+          "max_per_logical_request": 3
+        },
+        "review_plans": [],
+        "enrichment_plan": null,
+        "subject_scope_limits": true,
+        "section_guide_version": "company_profile_section_guide.2026-12-05.table-column-uncertainty.v10",
+        "source_gap_follow_up": true,
+        "high_output_compact_mode": true,
+        "review_owner_binding_policy": "unique_existing_fact_id.v1"
+      }
+    },
+    "task_ids": {
+      "000157.SZ": "profile-http-3baf42fdd14526a50b4a5a24068053f2",
+      "300308.SZ": "profile-http-cf815d9dbd0a0b55fedd8e8ee39c7c78",
+      "600004.SH": "profile-http-0d8fe26113fda631f9cf13ef1f751769",
+      "600926.SH": "profile-http-588a26e2f270b1032941af1703486d0d",
+      "002091.SZ": "profile-http-be8bd766601c1ef28d77f7d2a31984bc"
+    },
+    "request_ids": {
+      "000157.SZ": "repair-and-remaining13-20261205-000157.SZ",
+      "300308.SZ": "repair-and-remaining13-20261205-300308.SZ",
+      "600004.SH": "repair-and-remaining13-20261205-600004.SH",
+      "600926.SH": "repair-and-remaining13-20261205-600926.SH",
+      "002091.SZ": "repair-and-remaining13-20261205-002091.SZ"
+    },
+    "clock": {
+      "started_wall": 1796476409.0321379,
+      "total_seconds": 104400,
+      "dispatch_seconds": 86400,
+      "authority": "6.GV user authorized card"
+    },
+    "remaining_only_eligible": true,
+    "model_calls": 0,
+    "network_calls": 0,
+    "plan_serialized_sha256": {
+      "000157.SZ": "1d05720825338b7327b26735b0875350388dcca33baa425e90d6f192dc528bbd",
+      "300308.SZ": "47189bf7c202e70a35796d249aaf09c82f1f78c74841dfbfb150b957029ccede",
+      "600004.SH": "98939e897f171fec201a6b63f15dee9e8973c5ee703c4e23d4c4f80cfe209c9b",
+      "600926.SH": "bc7806761a686af57a06f9bdb2460cb92c28aeab30bece74eb9962969a5f1ba7",
+      "002091.SZ": "5293240187f111779ec7a0e6faa44b86ab779de1c31a3b939a58d01f6f3f0e51"
+    },
+    "offline_filesystem_adaptation": true
+  },
+  "stop_classification_proofs": [
+    {
+      "task_id": "profile-http-c03cc92cbd6692e19aa714410bc91d75",
+      "instrument_id": "601555.SH",
+      "result_path": "/home/python/Quote/data/QuoteBak/company-profile-6gv-runtime-20261205/checkpoints/executions/profile-http-c03cc92cbd6692e19aa714410bc91d75/result.json",
+      "result_sha256": "ecedfc77c74feb97ddc445a42792bd1da245bbadee4bc35eb6f076b2669352fc",
+      "associated_work_ids": [
+        "bp-work-3de40b445ae282daa90852da",
+        "bp-work-919564b1bd0d8b4434723892"
+      ],
+      "terminal_rows": [
+        {
+          "work_id": "bp-work-3de40b445ae282daa90852da",
+          "instrument_id": "601555.SH",
+          "status": "terminal_failure",
+          "last_error": "ValueError: source span does not match supplied page: source-0009"
+        }
+      ],
+      "old_explicit_cause": null,
+      "cause": [
+        "source_span_to_page_mismatch"
+      ],
+      "logs_used": false,
+      "database_mode": "ro",
+      "query_scope": "work_id IN exact_task_result_ids AND instrument_id=current_stock AND status=terminal_failure"
+    },
+    {
+      "task_id": "profile-http-65dc34b1de1c167a795545e1cbf18331",
+      "instrument_id": "600548.SH",
+      "result_path": "/home/python/Quote/data/QuoteBak/company-profile-6gv-runtime-20261205/checkpoints/executions/profile-http-65dc34b1de1c167a795545e1cbf18331/result.json",
+      "result_sha256": "be552349ba92240e396dc568612d5deb6375f2aa3ed70dc0f6ad9a60630252b7",
+      "associated_work_ids": [
+        "bp-work-b139f5c18e065c7a6164bda9",
+        "bp-work-e4201a887f99f9072e30c49d"
+      ],
+      "terminal_rows": [
+        {
+          "work_id": "bp-work-b139f5c18e065c7a6164bda9",
+          "instrument_id": "600548.SH",
+          "status": "terminal_failure",
+          "last_error": "ValueError: source span does not match supplied page: source-0045"
+        }
+      ],
+      "old_explicit_cause": null,
+      "cause": [
+        "source_span_to_page_mismatch"
+      ],
+      "logs_used": false,
+      "database_mode": "ro",
+      "query_scope": "work_id IN exact_task_result_ids AND instrument_id=current_stock AND status=terminal_failure"
+    },
+    {
+      "task_id": "profile-http-d99263610b37b2126884cfc767d40728",
+      "instrument_id": "001979.SZ",
+      "result_path": "/home/python/Quote/data/QuoteBak/company-profile-6gv-runtime-20261205/checkpoints/executions/profile-http-d99263610b37b2126884cfc767d40728/result.json",
+      "result_sha256": "9647e49a63874504d55d6a2d97dbdff8fafc0ba2fb8bb2b9a8aea69cdaab4aa5",
+      "associated_work_ids": [
+        "bp-work-38a55dc60aa65fbe9920e454",
+        "bp-work-459e228ed0af11f20d3d3338"
+      ],
+      "terminal_rows": [
+        {
+          "work_id": "bp-work-38a55dc60aa65fbe9920e454",
+          "instrument_id": "001979.SZ",
+          "status": "terminal_failure",
+          "last_error": "ValueError: source span does not match supplied page: source-0010"
+        }
+      ],
+      "old_explicit_cause": null,
+      "cause": [
+        "source_span_to_page_mismatch"
+      ],
+      "logs_used": false,
+      "database_mode": "ro",
+      "query_scope": "work_id IN exact_task_result_ids AND instrument_id=current_stock AND status=terminal_failure"
+    }
+  ],
+  "original_state_unchanged": true,
+  "old_failures_preserved": true,
+  "model_calls": 0,
+  "network_calls": 0
+}

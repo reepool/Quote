@@ -1,0 +1,185 @@
+{
+  "status": "root_cause_verified_pdf_owner_change_outside_b1_scope",
+  "git_baseline_at_verification": "## master...origin/master\n M config/11_futures.json\n M docs/development/common_llm_gateway_architecture.md\n M docs/development/company_profile_acceptance_program.md\n M docs/development/company_profile_delivery_plan.md\n M docs/development/pdf_engine_evaluation_local_corpus_20260825.json\n D openspec/changes/narrow-reconciliation-candidate-construction/design.md\n D openspec/changes/narrow-reconciliation-candidate-construction/proposal.md\n D openspec/changes/narrow-reconciliation-candidate-construction/specs/financial-readiness-query-performance/spec.md\n D openspec/changes/narrow-reconciliation-candidate-construction/tasks.md\n M openspec/changes/prepare-company-profile-s1-s2-bounded-acceptance/design.md\n M openspec/changes/prepare-company-profile-s1-s2-bounded-acceptance/proposal.md\n M openspec/changes/prepare-company-profile-s1-s2-bounded-acceptance/tasks.md\n M openspec/changes/restore-company-profile-llm-led-generalization/b3-s1-execution-card.md\n M openspec/changes/restore-company-profile-llm-led-generalization/design.md\n M openspec/changes/restore-company-profile-llm-led-generalization/proposal.md\n M openspec/changes/restore-company-profile-llm-led-generalization/review-submission.md\n M openspec/changes/restore-company-profile-llm-led-generalization/tasks.md\n M requirements.txt\n M research/company_profile/core_evidence_selection.py\n M research/company_profile/core_skeleton.py\n M research/company_profile/operations.py\n M research/company_profile/reads.py\n M research/company_profile/runtime.py\n M research/company_profile/task_entry.py\n M research/company_profile/workpaper_review.py\n M research/providers/official_futures.py\n M tests/unit/test_research/test_company_profile_core_skeleton.py\n M tests/unit/test_research/test_company_profile_owned_page_facts.py\n M tests/unit/test_research/test_futures_market_data.py\n?? .v2c/\n?? .video_agent/\n?? .zcode/\n?? docs/development/company_profile_manufacturing_materials_blind_review_submission.20260903.json\n?? docs/development/framework_audit_and_improvement_plan.md\n?? docs/development/pdf_parser_lab_handoff_600036_20260825.md\n?? docs/development/shareholder_exposure_supply_chain_code_review_20260828.md\n?? docs/development/shareholder_exposure_supply_chain_code_review_20260828_recheck.md\n?? docs/development/shareholder_exposure_supply_chain_code_review_20260828_recheck2.md\n?? docs/development/shareholder_exposure_supply_chain_code_review_20260828_recheck3.md\n?? \"docs/\\345\\220\\216\\347\\253\\257\\346\\225\\260\\346\\215\\256\\351\\227\\256\\351\\242\\230\\344\\270\\216\\346\\224\\271\\351\\200\\240\\351\\234\\200\\346\\261\\202_20261109.md\"\n?? tests/unit/test_research/test_company_profile_6fy_shared_phases.py\n?? tests/unit/test_research/test_company_profile_6gv_saved_review_resume.py\n?? tests/unit/test_research/test_company_profile_6gv_table_context.py\n",
+  "historical_checkpoint_member": "output/company_profile_common_core.v1/checkpoints/bp-work-cd554105366cb69a041d3aa4.json",
+  "historical_checkpoint_sha256": "59c2919ed2c2dc797dbb077d9fa02e620e6593423cc87dd2bcad672792c9a348",
+  "actual_packet_transcription": "shared-pdf-pypdf-layout.structured-notes.v1",
+  "source_span_0016_sha256": "09d01998b3f933f85aae82ddab32cd78d2758f528115568821189657f813509b",
+  "source_span_0017_sha256": "c259fd9c9523f5b953c2c10564731a590a56c5734e4a881f8358c53c80abe45e",
+  "layout_page_sha256": "dd5a1ed2555ea68e562be95126739caa540c979d33b883ab4826ef20db30c05f",
+  "layout_page_diagnostics": null,
+  "reextraction_equals_saved_span": true,
+  "saved_packet_equals_delivery_evidence": true,
+  "pdf_text_operations": [
+    {
+      "text": "直接间接",
+      "y": 444.65,
+      "glyphs": [
+        {
+          "txt": "直",
+          "tx": 360.0,
+          "displaced_tx": 370.45
+        },
+        {
+          "txt": "接",
+          "tx": 370.43985,
+          "displaced_tx": 380.88984999999997
+        },
+        {
+          "txt": "间",
+          "tx": 413.759,
+          "displaced_tx": 424.209
+        },
+        {
+          "txt": "接",
+          "tx": 424.19885,
+          "displaced_tx": 434.64885
+        }
+      ]
+    },
+    {
+      "text": "水电有限水电开发40权益法",
+      "y": 414.77,
+      "glyphs": [
+        {
+          "txt": "水",
+          "tx": 95.52,
+          "displaced_tx": 105.97
+        },
+        {
+          "txt": "电",
+          "tx": 105.95984999999999,
+          "displaced_tx": 116.40984999999999
+        },
+        {
+          "txt": "有",
+          "tx": 116.51925,
+          "displaced_tx": 126.96925
+        },
+        {
+          "txt": "限",
+          "tx": 126.9591,
+          "displaced_tx": 137.4091
+        },
+        {
+          "txt": "水",
+          "tx": 284.759,
+          "displaced_tx": 295.209
+        },
+        {
+          "txt": "电",
+          "tx": 295.19885,
+          "displaced_tx": 305.64885
+        },
+        {
+          "txt": "开",
+          "tx": 305.75825000000003,
+          "displaced_tx": 316.20825
+        },
+        {
+          "txt": "发",
+          "tx": 316.1981,
+          "displaced_tx": 326.6481
+        },
+        {
+          "txt": "4",
+          "tx": 381.0,
+          "displaced_tx": 386.225
+        },
+        {
+          "txt": "0",
+          "tx": 386.1594,
+          "displaced_tx": 391.3844
+        },
+        {
+          "txt": "权",
+          "tx": 456.959,
+          "displaced_tx": 467.409
+        },
+        {
+          "txt": "益",
+          "tx": 467.39885,
+          "displaced_tx": 477.84884999999997
+        },
+        {
+          "txt": "法",
+          "tx": 477.95825,
+          "displaced_tx": 488.40825
+        }
+      ]
+    }
+  ],
+  "original_fact": "四川福堂水电有限公司为重要联营企业，公司直接持股40%，采用权益法核算；2025年度四川福堂净利润354,643,256.30元，公司按持股比例计算的净资产份额及联营企业权益投资账面价值均为303,158,969.16元，本年度收到来自联营企业股利132,000,000.00元，联营企业投资表列示本期权益法确认投资损益141,857,302.52元。",
+  "revised_fact": "四川福堂水电有限公司为重要联营企业，公司间接持股40%，采用权益法核算；2025年度四川福堂净利润354,643,256.30元，公司按持股比例计算的净资产份额及联营企业权益投资账面价值均为303,158,969.16元，本年度收到来自联营企业股利132,000,000.00元。",
+  "existing_use_decision": {
+    "fact_id": "F-REV-002",
+    "fact_sha256": "36a2eb9d57a82c58d229625541013507556f1952fcf85c1b962d2fd6012cc6b2",
+    "disposition": "source_only",
+    "evidence_ids": [
+      "source-0016",
+      "source-0017"
+    ],
+    "reason": "原PDF物理207页40位于直接持股栏，间接栏为空；当前断言把持股路径写反，整条仅供源参考，不作为已核结论采用。",
+    "limitation": "联营权益持股路径及该对象数据待进一步核实；原自动稿、原响应和首次分数保留。"
+  },
+  "saved_calls": [
+    {
+      "purpose": "select_profile_sections",
+      "response_hash": "0850edca82c1581c46ce300e86fb13fe69aac9fb051b42b5aeae557c4d59026f",
+      "model": "deepseek-v4-flash",
+      "source_label": "scorpio:deepseek-flash"
+    },
+    {
+      "purpose": "extract_profile_workpaper",
+      "response_hash": "730b38689de482b8d8ae23c971a20f0a60fc4d4459151aa9f3c3b30919b21ecc",
+      "model": "deepseek-v4-flash",
+      "source_label": "scorpio:deepseek-flash"
+    },
+    {
+      "purpose": "review_profile_workpaper",
+      "response_hash": "1bbda5586df3d937d0468131d9754c0827021b2f6f9e65dd6a9d9d0e34b17fe3",
+      "model": "gpt-6.2-sol",
+      "source_label": "scorpio:chatgpt-sol"
+    },
+    {
+      "purpose": "repair_profile_workpaper",
+      "response_hash": "651c90ad43a08707437fad0be97bc474756a0ff23d70ad9526ea476fae9c9841",
+      "model": "deepseek-v4-flash",
+      "source_label": "scorpio:deepseek-flash"
+    },
+    {
+      "purpose": "verify_profile_workpaper_repair",
+      "response_hash": "09bc44bb539d472d0db31e187e25a5654ee08b432bb19494f6d5ec111b9227e8",
+      "model": "grok-4.7",
+      "source_label": "scorpio:grok-4.7"
+    }
+  ],
+  "new_business_network_requests": 0,
+  "new_model_requests": 0,
+  "network_attempts_during_guarded_verification": [],
+  "protected_before": {
+    "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-high-output-fixed20-20261205/source/assets.json": "eb065b73d7b7b4780bb3637ed30ccebb5c9cf923c5c83ae5af21a899c8872b6c",
+    "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-high-output-fixed20-20261205/execution/delivery/records/bp-work-cd554105366cb69a041d3aa4.json": "07687fc7707c421a5c4a13485f0a4e5b21236cbccd8a188e9c32b7acece95af4",
+    "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-high-output-fixed20-20261205/execution/original-execution.tar.gz": "11f075a99654efa9291e8e3c2db9855f4ecc2ddd9ead1ed21872768183e17647",
+    "/home/python/Quote/data/filings/announcements/blobs/9a/9a137ab5089b9f936451c96cc81d12b1f266030f969aadc5b1e2046a32bd4091.pdf": "9a137ab5089b9f936451c96cc81d12b1f266030f969aadc5b1e2046a32bd4091",
+    "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-high-output-fixed20-20261205/execution/audits/images/600131-p207.png": "d238789f5df8e9f113ddd09375702954d0222d37bcd891814a348b85132c1518",
+    "/home/python/Quote/research/company_profile/core_evidence_selection.py": "ec85df0ec7f0c89e13f6dd1bbeecd4b4838f3af587819a8c4014c95fe60f5f1d",
+    "/home/python/Quote/research/company_profile/core_skeleton.py": "288c1e58ee1f4d94096a19bc5e27df516c49bc7a2caa6b3329414dd1756027bc",
+    "/home/python/Quote/research/company_profile/workpaper_llm.py": "ea804fef82857a4b75db6b00f9ed8a081ca017c67aa30f8946f510d4d554fe90",
+    "/home/python/Quote/research/company_profile/workpaper_sections.py": "8a121bcd98bf04b7efd1f17e321d9e05e33aa1b1071ce8b69aeab9af354a03fe"
+  },
+  "test_exit_code": 0,
+  "protected_after": {
+    "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-high-output-fixed20-20261205/source/assets.json": "eb065b73d7b7b4780bb3637ed30ccebb5c9cf923c5c83ae5af21a899c8872b6c",
+    "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-high-output-fixed20-20261205/execution/delivery/records/bp-work-cd554105366cb69a041d3aa4.json": "07687fc7707c421a5c4a13485f0a4e5b21236cbccd8a188e9c32b7acece95af4",
+    "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-high-output-fixed20-20261205/execution/original-execution.tar.gz": "11f075a99654efa9291e8e3c2db9855f4ecc2ddd9ead1ed21872768183e17647",
+    "/home/python/Quote/data/filings/announcements/blobs/9a/9a137ab5089b9f936451c96cc81d12b1f266030f969aadc5b1e2046a32bd4091.pdf": "9a137ab5089b9f936451c96cc81d12b1f266030f969aadc5b1e2046a32bd4091",
+    "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-high-output-fixed20-20261205/execution/audits/images/600131-p207.png": "d238789f5df8e9f113ddd09375702954d0222d37bcd891814a348b85132c1518",
+    "/home/python/Quote/research/company_profile/core_evidence_selection.py": "ec85df0ec7f0c89e13f6dd1bbeecd4b4838f3af587819a8c4014c95fe60f5f1d",
+    "/home/python/Quote/research/company_profile/core_skeleton.py": "288c1e58ee1f4d94096a19bc5e27df516c49bc7a2caa6b3329414dd1756027bc",
+    "/home/python/Quote/research/company_profile/workpaper_llm.py": "ea804fef82857a4b75db6b00f9ed8a081ca017c67aa30f8946f510d4d554fe90",
+    "/home/python/Quote/research/company_profile/workpaper_sections.py": "8a121bcd98bf04b7efd1f17e321d9e05e33aa1b1071ce8b69aeab9af354a03fe"
+  },
+  "protected_unchanged": true,
+  "elapsed_seconds": 10.436075553996488
+}

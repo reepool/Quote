@@ -1,0 +1,32 @@
+{
+  "card": "6.GV",
+  "execution": "finished_with_recorded_failures_and_bounded_repair",
+  "research_delivery": "completed",
+  "research_profiles_available": 20,
+  "research_model_chain_complete_including_historical_five_and_two_continuations": 17,
+  "pending_first_read_profiles": 3,
+  "new13_complete": 10,
+  "new13_failed": 3,
+  "saved_pair_success": 2,
+  "no_new_company_or_window": true,
+  "same_HTTP_window_final_accepted": 13,
+  "old_failed_three_resubmitted": false,
+  "quality_reference_thresholds_met": false,
+  "complete_new10_source_confirmation": 0.9804878048780488,
+  "formal20_pass": false,
+  "formal20_unseen_claim_allowed": false,
+  "old_GU_pass_recalculated": false,
+  "resources": {
+    "physical_requests": 75,
+    "conservative_tokens": 4108077,
+    "recoveries": 5,
+    "cost_cny": "unknown"
+  },
+  "business_wall_seconds": 13232.997934103012,
+  "safe_delivery_checks": "execution/delivery-verification.json",
+  "quality": "quality.json",
+  "independent_protection_not_automatic_score": true,
+  "main_dataset_writes": 0,
+  "production_authorization": "not_authorized",
+  "future_new20_or100_authorized": false
+}

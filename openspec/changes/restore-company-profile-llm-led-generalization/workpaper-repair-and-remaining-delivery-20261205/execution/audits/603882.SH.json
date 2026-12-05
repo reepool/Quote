@@ -1,0 +1,45 @@
+{
+  "instrument_id": "603882.SH",
+  "author": "A independent source review",
+  "layer": "terminal complete automatic chain before independent protection",
+  "work_id": "bp-work-e5a6bebd94a94f4a63528967",
+  "inspection_pack_sha256": "884c682f5865095d4e21ba839d677238888c0f4be75ae6fd7135f9c2668d5f6f",
+  "core": {
+    "C1": true,
+    "C2": true,
+    "C3": true,
+    "supporting_ids": ["BF02", "PF01", "PF02", "RV01", "RV02", "RV03", "SF02"],
+    "assessment": "Independent third-party diagnostics through owned laboratories is clear, with diagnostics products, checkups and cold-chain services as disclosed. p117 explicitly covers sample/order receipt, testing/report, delivery/acceptance and service completion as earning/revenue mechanisms; this is not merely a list of product names or industry data."
+  },
+  "current_records_audited": 20,
+  "supported_current_records": ["BF01", "BF02", "PF01", "PF02", "RV01", "RV02", "RV03", "SF01", "SF02", "SF03", "SN01", "OF01", "OF02", "ON01", "CF02", "CF03", "OD01", "OD02", "OD03"],
+  "incorrect_current_records": [],
+  "uncertain_current_records": ["MC03"],
+  "duplicates": {
+    "SN01": {
+      "aliases": ["SF02", "SF03"],
+      "reason": "The product and seven-region overview restates those two more complete current assertions, without an additional economic event; retain raw output, count once."
+    }
+  },
+  "unique_objects_audited": 19,
+  "supported_unique_objects": 18,
+  "uncertain_unique_objects": 1,
+  "incorrect_unique_objects": 0,
+  "all_current_population_read": true,
+  "all_current_major_numbers_and_high_risk_read": true,
+  "source_checks": {
+    "identity_and_subsidiaries": "p7/8 definitions and p12 listing/p36 actual subsidiaries support BF01/BF02; no legal-name guess or separate issuer/group total inferred from a label.",
+    "products_and_features": "p19/20/25 support current clinical products,4300 tests and 超90 technical classes, food/public-health/forensic/checkup/logistics businesses. Model-selected clinical/AI features are retained without asserting a separate AI revenue segment.",
+    "earning_mechanisms": "p117 gives distinct actual diagnostic-service, reagent sales, checkup, logistics and consultation recognition flows; all three revenue narratives retain those distinctions.",
+    "financial_slices": "p27/28 support6030452713.41元 revenue,3935421700.54元 cost, declines16.12/18.12%, overall margin34.74 and1.59百分点 increase, diagnostic-services margin34.18 and1.37百分点 increase. Product/region/direct-sale slices are not added together; existing unclear fact labels do not erase correctly cited raw slice amounts.",
+    "cost_and_concentration": "p28/29 industry-cost table supports3583517038.87元 diagnostics cost and its reagent/labor/delivery/other split, distinct from total group cost. p29/30 support customer37688.21万元/6.25% and supplier68440.20万元/24.86%, including the correctly bounded related-party amounts8101.03/1.34% and23849.14/8.66%.",
+    "drivers": "p21 is explicitly industry policy context, not company measured revenue. p19/22/13 support specialized products, 超全国53%区县 coverage,3+N+X layout, automation/procurement efficiency and margin improvement. Approximate/over qualifiers remain source-native."
+  },
+  "uncertainty": {
+    "MC03": "p29 business/product/service major-change item and p20 important new non-main-business item are marked 不适用. Treat this as the report's disclosure state; the broader negative narrative is conservatively not a separately confirmed absence of all changes. It does not contradict or invalidate the main business profile; original checkboxes may be cited without forcing a definite answer."
+  },
+  "normalization": "All actual metric value fields are null; faithful raw values/units remain research-readable but are not automatically calculable. Accuracy of quoted raw information and normalized numerical coverage are separate.",
+  "review_and_resource": "Extraction once truncated and recovered within the same original logical request/budget, then source review completed. Original truncated receipt and billed usage must be retained; no claim of split fallback or universal upstream cap measured.",
+  "formal_acceptance": "not a formal20 score; independent current-company scope only",
+  "research_assessment": "Basic description complete and source-supported; retain explicit scope/normalization/disclosure-state limitations. No optional supply-chain completeness requirement."
+}

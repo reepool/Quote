@@ -1,0 +1,126 @@
+{
+  "card": "6.GV",
+  "execution_complete": true,
+  "research_delivery_complete": true,
+  "formal_quality_pass": false,
+  "authority_archive_all_files_hash_verified": 311,
+  "original_protocol_reasoning_body_scan": "passed",
+  "reasoning_numeric_usage_not_removed": true,
+  "delivery_query_export_fresh_and_offline_API20": "passed",
+  "main_service_changes": 0,
+  "main_dataset": {
+    "companies": 99,
+    "files": 555,
+    "sha256": "b1ccbbb42859ced6b3e216427249c1fea41eeece396e1f97acd17caa059d7542",
+    "unchanged": true,
+    "post_cleanup_hash_verified": true
+  },
+  "preexisting_dirty_cores_unchanged": {
+    "core_evidence_selection.py": "ec85df0ec7f0c89e13f6dd1bbeecd4b4838f3af587819a8c4014c95fe60f5f1d",
+    "core_skeleton.py": "288c1e58ee1f4d94096a19bc5e27df516c49bc7a2caa6b3329414dd1756027bc"
+  },
+  "own_sources": {
+    "operations.py": "068d15ef3cbb3815888ca6cb3770b5a52fe99fee4a488cbb685e65e9c5b33dd4",
+    "reads.py": "df9ec13781ab3c6a2574aac3ec4343e4ce6c51731959c97dddfb414e6632fd93",
+    "runtime.py": "851848ce1b726be714dc6671ab2a307e04e8790561a6ef51738946f289e7e794",
+    "task_entry.py": "a571667b7f0d5bd5007abe9f1c7f9de7c0598d94ac95c03aefd17c7e68dd0707",
+    "workpaper_llm.py": "a5db880106136d6183b30f31919fd5ff0e049a930ac3a6d6694b215d82da59ae",
+    "workpaper_review.py": "5107e55aa129de7abe8e7b924dc1b566654df35025b0fcc723ff69b54b1d5261",
+    "workpaper_sections.py": "52f270b37e8ab5d1443c55573e3adef756b927455e34e1fe98fdace7287d846b"
+  },
+  "review": {
+    "blocking_fixes": [
+      "exact original saved-response resumption",
+      "v10 native fallback and definitions reconstruction",
+      "nested current-task stop attribution"
+    ],
+    "remaining_known_blocking_implementation_issues": 0,
+    "model_errors": "original errors retained; local known-wrong facts/metric protected without new paid fixes",
+    "nonblocking_or_unrelated": "pre-existing structured-note test expected v2 versus v3 also fails on original seed; no expectation changed; old lint unused import preserved",
+    "review_expansion": "none, no framework/stock-specific rule/shared PDF engine change"
+  },
+  "verification": {
+    "saved_resume_targeted": 34,
+    "source_frame": 16,
+    "fallback_related": 23,
+    "not_sum_as_unique_or_semantic_accuracy": true,
+    "openspec_strict": "passed",
+    "ruff_correctness": "passed",
+    "narrow_diff_check": "passed",
+    "source_AST": "passed",
+    "generated_evidence_whitespace": "literal table spaces and diagnostic patch context kept as evidence; code/current-doc narrow diff checks pass"
+  },
+  "original_resource_failures_and_late_stop_preserved": true,
+  "original_old_eight_not_resubmitted": true,
+  "same_window_final_accepted": 13,
+  "no_new_model_requests_after_last_terminal": true,
+  "cleanup": {
+    "state": "completed_after_authority_delivery_verification_and_no_active_owners",
+    "targets": [
+      {
+        "path": "/home/python/Quote/data/QuoteBak/company-profile-6gv-a-20261205",
+        "files": 124,
+        "logical_bytes": 57639353
+      },
+      {
+        "path": "/home/python/Quote/data/QuoteBak/company-profile-6gv-b1-20261205",
+        "files": 7,
+        "logical_bytes": 48099
+      },
+      {
+        "path": "/home/python/Quote/data/QuoteBak/company-profile-6gv-b2-20261205",
+        "files": 37,
+        "logical_bytes": 7208444
+      },
+      {
+        "path": "/home/python/Quote/data/QuoteBak/company-profile-6gv-fallback-fix-20261205",
+        "files": 22,
+        "logical_bytes": 1974655
+      },
+      {
+        "path": "/home/python/Quote/data/QuoteBak/company-profile-6gv-inspect-20261205",
+        "files": 8,
+        "logical_bytes": 1644977
+      },
+      {
+        "path": "/home/python/Quote/data/QuoteBak/company-profile-6gv-pair-20261205",
+        "files": 25,
+        "logical_bytes": 5373776
+      },
+      {
+        "path": "/home/python/Quote/data/QuoteBak/company-profile-6gv-review-last-financial-trade-20261205",
+        "files": 5,
+        "logical_bytes": 555916
+      },
+      {
+        "path": "/home/python/Quote/data/QuoteBak/company-profile-6gv-review-last-manufacturing-airport-20261205",
+        "files": 8,
+        "logical_bytes": 102929
+      },
+      {
+        "path": "/home/python/Quote/data/QuoteBak/company-profile-6gv-review-multi-20261205",
+        "files": 4,
+        "logical_bytes": 523062
+      },
+      {
+        "path": "/home/python/Quote/data/QuoteBak/company-profile-6gv-review-securities-20261205",
+        "files": 6,
+        "logical_bytes": 1029538
+      },
+      {
+        "path": "/home/python/Quote/data/QuoteBak/company-profile-6gv-runtime-20261205",
+        "files": 712,
+        "logical_bytes": 126032581
+      },
+      {
+        "path": "/home/python/Quote/data/QuoteBak/company-profile-6gv-unused-controller-20261205",
+        "files": 440,
+        "logical_bytes": 23222633
+      }
+    ],
+    "logical_bytes": 225355963,
+    "retained": "one authority archive/hash index, safe research records/API/markdown, independent audits, minimal test receipts, official PDF/native caches",
+    "recoverability": "source assets retained, raw execution restored from archive, temporary application/test/DB/log copies rebuildable"
+  },
+  "git_boundary": "four own current-doc prefix patches plus exact owned clean-at-start sources/new tests/card/spec/result only; unrelated baseline dirty edits remain unstaged"
+}

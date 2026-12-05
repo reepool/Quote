@@ -1,0 +1,97 @@
+{
+  "actual_saved_failures": [
+    {
+      "task_id": "profile-http-c03cc92cbd6692e19aa714410bc91d75",
+      "instrument_id": "601555.SH",
+      "result_path": "/home/python/Quote/data/QuoteBak/company-profile-6gv-runtime-20261205/checkpoints/executions/profile-http-c03cc92cbd6692e19aa714410bc91d75/result.json",
+      "result_sha256": "ecedfc77c74feb97ddc445a42792bd1da245bbadee4bc35eb6f076b2669352fc",
+      "associated_work_ids": [
+        "bp-work-3de40b445ae282daa90852da",
+        "bp-work-919564b1bd0d8b4434723892"
+      ],
+      "terminal_rows": [
+        {
+          "work_id": "bp-work-3de40b445ae282daa90852da",
+          "instrument_id": "601555.SH",
+          "status": "terminal_failure",
+          "last_error": "ValueError: source span does not match supplied page: source-0009"
+        }
+      ],
+      "old_explicit_cause": null,
+      "cause": [
+        "source_span_to_page_mismatch"
+      ],
+      "logs_used": false,
+      "database_mode": "ro",
+      "query_scope": "work_id IN exact_task_result_ids AND instrument_id=current_stock AND status=terminal_failure"
+    },
+    {
+      "task_id": "profile-http-65dc34b1de1c167a795545e1cbf18331",
+      "instrument_id": "600548.SH",
+      "result_path": "/home/python/Quote/data/QuoteBak/company-profile-6gv-runtime-20261205/checkpoints/executions/profile-http-65dc34b1de1c167a795545e1cbf18331/result.json",
+      "result_sha256": "be552349ba92240e396dc568612d5deb6375f2aa3ed70dc0f6ad9a60630252b7",
+      "associated_work_ids": [
+        "bp-work-b139f5c18e065c7a6164bda9",
+        "bp-work-e4201a887f99f9072e30c49d"
+      ],
+      "terminal_rows": [
+        {
+          "work_id": "bp-work-b139f5c18e065c7a6164bda9",
+          "instrument_id": "600548.SH",
+          "status": "terminal_failure",
+          "last_error": "ValueError: source span does not match supplied page: source-0045"
+        }
+      ],
+      "old_explicit_cause": null,
+      "cause": [
+        "source_span_to_page_mismatch"
+      ],
+      "logs_used": false,
+      "database_mode": "ro",
+      "query_scope": "work_id IN exact_task_result_ids AND instrument_id=current_stock AND status=terminal_failure"
+    },
+    {
+      "task_id": "profile-http-d99263610b37b2126884cfc767d40728",
+      "instrument_id": "001979.SZ",
+      "result_path": "/home/python/Quote/data/QuoteBak/company-profile-6gv-runtime-20261205/checkpoints/executions/profile-http-d99263610b37b2126884cfc767d40728/result.json",
+      "result_sha256": "9647e49a63874504d55d6a2d97dbdff8fafc0ba2fb8bb2b9a8aea69cdaab4aa5",
+      "associated_work_ids": [
+        "bp-work-38a55dc60aa65fbe9920e454",
+        "bp-work-459e228ed0af11f20d3d3338"
+      ],
+      "terminal_rows": [
+        {
+          "work_id": "bp-work-38a55dc60aa65fbe9920e454",
+          "instrument_id": "001979.SZ",
+          "status": "terminal_failure",
+          "last_error": "ValueError: source span does not match supplied page: source-0010"
+        }
+      ],
+      "old_explicit_cause": null,
+      "cause": [
+        "source_span_to_page_mismatch"
+      ],
+      "logs_used": false,
+      "database_mode": "ro",
+      "query_scope": "work_id IN exact_task_result_ids AND instrument_id=current_stock AND status=terminal_failure"
+    }
+  ],
+  "exact_stock_and_task_isolation": true,
+  "unassociated_failures_not_classified": true,
+  "unknown_not_guessed": true,
+  "original_auth_and_source_scope_fatal_preserved": true,
+  "consecutive_core_signature": true,
+  "nested_work_id_collection": true,
+  "old_stop_preserved_new_stop_only": true,
+  "write_network_guards_denied": [
+    "open",
+    "open",
+    "socket.getaddrinfo",
+    "sqlite3.connect"
+  ],
+  "dev_null_allowed": true,
+  "readonly_sqlite_allowed": true,
+  "original_state_unchanged": true,
+  "model_calls": 0,
+  "network_calls": 0
+}

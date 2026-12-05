@@ -1,0 +1,9 @@
+{
+  "phase": "before_dependencies_ready_and_any_network_or_model",
+  "reason": "SSL library lookup opened /dev/null; narrowly allow the kernel null device in private-write guard",
+  "model_calls": 0,
+  "business_task_started": false,
+  "shared_clock_started": false,
+  "original_source_or_app_changed": false,
+  "budget_or_entry_reset": false
+}

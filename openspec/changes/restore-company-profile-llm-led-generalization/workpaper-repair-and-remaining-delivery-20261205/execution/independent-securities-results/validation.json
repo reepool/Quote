@@ -1,0 +1,78 @@
+{
+  "scope": "A2证券只读源核；不代表原span-match或自动链成功",
+  "four_tmp_required": "/home/python/Quote/data/QuoteBak",
+  "companies": {
+    "600109.SH": {
+      "audit_sha256": "43a1a3807639f069c1a5fc5f203f10432bf2e6320c04cd561e962c710ef9a293",
+      "current_ids_covered": 48,
+      "source_catalog_complete": true,
+      "record_hashes_unchanged": true,
+      "terminal_hash_and_state_unchanged": true,
+      "counts": {
+        "current_visible_records": 48,
+        "all_reviewed_records": 48,
+        "unique_objects_after_5_aliases": 43,
+        "source_supported_unique": 43,
+        "incorrect_unique": 0,
+        "uncertain_unique": 0,
+        "not_reviewed_current": 0,
+        "metric_instances": 80,
+        "metric_null_value_instances": 80,
+        "computable_numeric_value_instances": 0,
+        "core_support_unique": 15,
+        "supplementary_target": 20,
+        "supplementary_actual_unique": 28,
+        "supplementary_reviewed_unique": 28,
+        "supplementary_coverage": 1,
+        "industry_context_unique": 1,
+        "note": "43含1条明确标注的行业背景，另列；不以其当公司收入事实。准确性仅本次已审当前对象，不证明阈值/13家/20家公司通过。"
+      },
+      "temporary_pack_sha256": "71f077b7095c275d440ea0c7240fdbb82adf6d056548ef105446bc86f5fb4442"
+    },
+    "601555.SH": {
+      "audit_sha256": "63ca617641c99a361b4f2e220b5f4a65bbad1f17bb6e74f559ddd3cebf39342e",
+      "current_ids_covered": 81,
+      "source_catalog_complete": true,
+      "record_hashes_unchanged": true,
+      "terminal_hash_and_state_unchanged": true,
+      "counts": {
+        "current_visible_records": 81,
+        "all_reviewed_records": 81,
+        "unique_objects_after_7_aliases": 74,
+        "source_supported_unique": 73,
+        "incorrect_unique": 0,
+        "uncertain_unique": 1,
+        "not_reviewed_by_A2_current": 0,
+        "not_reviewed_by_business_model_current": 81,
+        "metric_instances": 157,
+        "metric_null_value_instances": 3,
+        "nonnull_value_instances": 154,
+        "exact_nonnull_value_instances": 146,
+        "qualified_nonnull_value_instances": 8,
+        "core_support_unique": 20,
+        "supplementary_target": 20,
+        "supplementary_actual_unique": 54,
+        "supplementary_reviewed_unique": 54,
+        "supplementary_coverage": 1,
+        "industry_context_unique": 3,
+        "definition_context_unique": 1,
+        "note": "独审73支持/0明确错/1未确证是首读内容诊断，绝不记入完整自动层准确率；所有正文数字一并核查。146 exact值亦未自动取得模型复核。"
+      },
+      "temporary_pack_sha256": "fac4abddd014fa84c65223c21d99fa9912824ec1f0623f0bba98f2b78fdbcbdd"
+    }
+  },
+  "cleanup_targets": [
+    {
+      "path": "data/QuoteBak/company-profile-6gv-review-securities-20261205/pack-600109.json",
+      "logical_bytes": 379580,
+      "rebuildable": true,
+      "retained_evidence": "audits/<CODE>.SH.json + original unchanged records/PDF"
+    },
+    {
+      "path": "data/QuoteBak/company-profile-6gv-review-securities-20261205/pack-601555.json",
+      "logical_bytes": 666629,
+      "rebuildable": true,
+      "retained_evidence": "audits/<CODE>.SH.json + original unchanged records/PDF"
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "state": "completed_research_delivery_formal_quality_not_passed",
+  "acceptance": "acceptance.json",
+  "quality": "quality.json",
+  "resources": "execution/resources.json",
+  "delivery": "delivery",
+  "original_execution_archive": "execution/original-execution.tar.gz",
+  "cleanup_verification": "execution/closeout-verification.json",
+  "same_version_or_population_overclaim": false
+}
