@@ -1,0 +1,36 @@
+{
+  "schema_version": "company_profile_independent_core_reference.v1",
+  "instrument_id": "600926.SH",
+  "name": "杭州银行",
+  "group": "financial",
+  "document_version": "8969c2e4b35d820cb1ee90b2cd6b5a5625a4c1226bf3e092d69eceba8d72849b",
+  "source_pdf": "/home/python/Quote/data/filings/announcements/blobs/89/8969c2e4b35d820cb1ee90b2cd6b5a5625a4c1226bf3e092d69eceba8d72849b.pdf",
+  "fiscal_year": 2025,
+  "knowledge_cutoff": "2026-11-25",
+  "author": "A",
+  "source_read": "original_pdf",
+  "page_numbering": "physical_pdf_1_based",
+  "before_business_supplier_send": true,
+  "not_sent_to_business_models": true,
+  "core_denominator": ["C1", "C2", "C3"],
+  "semantic_scoring": "All principal client and treasury roles, with gross/net and report subject preserved.",
+  "chapters": [
+    {"section": "公司业务概要/经营情况讨论与分析/利润表与利息非息分析", "pages": [9, 17, 18, 19, 20]},
+    {"section": "财务报表附注/七分部报告", "pages": [228, 229]}
+  ],
+  "C1": "总部杭州的城市商业银行，服务公司、小企业和零售客户，并开展资金/金融市场等业务；地域扩展不改变其银行服务主体。",
+  "C2": "企业及小企业存贷款、结算贸易金融，个人存款银行卡消费/抵押贷款及资产管理，资金端同业、回购、贴现及投资等自营和代理业务；不能省略占比较大的资金业务。",
+  "C3": "贷款、债券等投资及同业配置取得利息，扣除存款/同业/发债等付息形成净利息；托管、投行、担保结算代理等取得手续费佣金，投资与估值交易等形成其他非息收入。资金业务包含自营投资而非全部代客收费，存贷或理财规模不当营业收入。",
+  "important_numbers": [
+    {"name": "营业收入/利息净收入/非利息净收入", "raw": "38,798,611/27,591,627/11,206,984", "unit": "人民币千元", "page": 17},
+    {"name": "利息收入/利息支出", "raw": "63,169,351/35,577,724", "unit": "人民币千元", "page": 18},
+    {"name": "手续费佣金净收入/其他非息收入", "raw": "4,207,046/6,999,938", "unit": "人民币千元", "page": 20},
+    {"name": "公司/小企业/零售/资金分部营业收入", "raw": "21,142,115/3,931,442/7,005,554/6,632,875", "unit": "人民币千元", "page": 229}
+  ],
+  "risk_checks": [
+    "分部收入与利息/非息收入是两个视角不可叠加；小企业为独立分部不直接并入其他。",
+    "托管等分项69.61%以手续费及佣金净收入为分母，并非该分项占佣金总收入；公允价值变动-2,196,737千元负号保留。",
+    "正文贷款和垫款总额10,718.76亿元与分部表发放贷款和垫款1,032,540,364千元口径不同，不因金额接近强行相等。",
+    "净利差下降15基点、净息差下降5基点不是下降15%/5%；平均余额表未经审计的原注保留。"
+  ]
+}

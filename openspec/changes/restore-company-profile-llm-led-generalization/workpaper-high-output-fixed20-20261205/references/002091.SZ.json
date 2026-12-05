@@ -1,0 +1,36 @@
+{
+  "schema_version": "company_profile_independent_core_reference.v1",
+  "instrument_id": "002091.SZ",
+  "name": "江苏国泰",
+  "group": "multiple_businesses",
+  "document_version": "bb0011ef32e84c57ef474df7b739a3309929f4896cc3ef9d602be7c1ec2568cc",
+  "source_pdf": "/home/python/Quote/data/filings/announcements/blobs/bb/bb0011ef32e84c57ef474df7b739a3309929f4896cc3ef9d602be7c1ec2568cc.pdf",
+  "fiscal_year": 2025,
+  "knowledge_cutoff": "2026-11-25",
+  "author": "A",
+  "source_read": "original_pdf",
+  "page_numbering": "physical_pdf_1_based",
+  "before_business_supplier_send": true,
+  "not_sent_to_business_models": true,
+  "core_denominator": ["C1", "C2", "C3"],
+  "semantic_scoring": "Include both consumer-goods trade and chemical manufacturing; optional supply-chain precision not required.",
+  "chapters": [
+    {"section": "第三节管理层讨论与分析/主要业务、经营模式及收入构成", "pages": [10, 11, 12, 17, 18, 21, 25]},
+    {"section": "财务报告/25收入具体方法", "pages": [184]}
+  ],
+  "C1": "以消费品进出口贸易为主的供应链服务和化工新能源两类业务企业，贸工技结合且有生产基地；不能只用贸易平台或只用新能源材料概括全公司。",
+  "C2": "纺织服装玩具等消费品进出口/内贸及一站式设计采购生产管控等服务；瑞泰新材经营锂电池电解液/添加剂、超级电容器电解液、光学材料和硅烷偶联剂等。主要化工业务5.21%不能当可忽略尾项，行业列举的全部有机硅品种不等于公司都经营。",
+  "C3": "供应链主要以消费品购销/进出口取得商品销售对价，纺织服装OEM为主并结合自建/合作生产基地增值；化工板块研发生产销售电子化学品及有机硅产品取得价款。不把全集团94.62%贸易收入解释成纯佣金，也不将贸易全写成自产制造。",
+  "important_numbers": [
+    {"name": "营业收入", "raw": "39,385,379,730.28", "unit": "元", "page": 21},
+    {"name": "贸易/化工收入及占比", "raw": "37,264,585,729.40/94.62%；2,051,045,568.03/5.21%", "unit": "元/%", "page": 21},
+    {"name": "消费品出口/进口及国内贸易收入", "raw": "32,601,765,972.59/4,662,819,756.81", "unit": "元", "page": 21},
+    {"name": "电子化学品设计产能/利用率", "raw": "710,954.17/10.04%", "unit": "吨/%", "page": 12}
+  ],
+  "risk_checks": [
+    "纺织服装营业收入3,435,239.57万元与出口贸易32,601,765,972.59元不是同一拆分口径；进出口52.38亿美元也不是人民币营业收入。",
+    "瑞泰新材是子公司经营主体，不能把其收入直接当集团总额；化工原料采购额占集团采购比例的分母和不含税价格保原文。",
+    "产能不是产量；固态电解质小试开发、未来计划与已商业销售分开，不要求供应链细节全部抽出。",
+    "通用收入政策允许主责总额/代理净额，但具体主业务不能仅据政策推成全为代理佣金。"
+  ]
+}

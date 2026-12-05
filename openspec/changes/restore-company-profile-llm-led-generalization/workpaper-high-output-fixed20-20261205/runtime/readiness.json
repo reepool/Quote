@@ -1,0 +1,59 @@
+{
+  "status": "offline_frozen_ready_for_A_grant",
+  "seal_sha256": "e4a9cec35070a70cb007088371a08a89733dcd27162a4924246ec73f5c7fafeb",
+  "cohort_id": "high-output-fixed20-20261205",
+  "source_and_cache_hash_bound": 20,
+  "plans_verified": 20,
+  "HTTP_GET": 200,
+  "accepted_submissions": 0,
+  "business_work_items": 0,
+  "model_calls": 0,
+  "probes": 0,
+  "network_calls": 0,
+  "grant_created": false,
+  "final_runtime_environment_checked": false,
+  "reference_attestation": "pending_A_metadata_only",
+  "code_attestation": {
+    "snapshot_sha256": "0ef15c53bb7fcd1dd251698cc16e070e702e483bb533eb74965221c190cab33f",
+    "config_sha256": "236308c99dc263e435c71f0848a14cb7f5503e506a249ceb2c422013ce88d34e",
+    "source_manifest_sha256": "068f8f4eff26d4a8f26e55b5ac7923fb16a641ee483bf5433b0299a9f504b06c",
+    "runner_sha256": "acd030019b956743a2052645e15b1f677576e81270045107c0f8f65429f44821"
+  },
+  "final_GT_owner_hashes": {
+    "research/company_profile/saved_draft_input.py": "5cd302c98e861ce7e0e3e13ef51dbe1359c94c50106031719d05d6910a8763d6",
+    "research/company_profile/task_entry.py": "a50f1a27049c40cdb321d3ac9ba2c4ef61070ca5c055d5056a4df6c854a88330",
+    "research/company_profile/workpaper.py": "12e8906de6769c8f9d12a02b598d97c82f175e2f3da2dd76c4d311df146a8d66",
+    "research/company_profile/workpaper_llm.py": "f3fbf9ecae3c672bad162c13d19ec925f7c27c14aa77322d4b22a2336cd7acea",
+    "research/company_profile/workpaper_metric_format.py": "eb2415e1491a4af0c54e21ac91e78535d11ba712078bcb3d8cd140f3d4f3cf5f",
+    "research/company_profile/workpaper_review.py": "f442c75080ee6948c4ce27beebab4d8b8da92a0501412e13cc2080185463025a"
+  },
+  "controlled_transport": "receipts/controlled-transport.json",
+  "budgets": {
+    "per_company": {
+      "seconds": 18000,
+      "tokens": 5000000,
+      "physical_requests": 32,
+      "recoveries": 12,
+      "max_per_logical_request": 3,
+      "logical_seconds": 2700,
+      "priced_cost_cny": "20",
+      "billing_mode": "development_unpriced"
+    },
+    "dispatch_seconds": 86400,
+    "tail_seconds": 18000,
+    "group_seconds": 104400,
+    "group_tokens": 100000000,
+    "group_physical_requests": 640,
+    "group_recoveries": 240,
+    "group_priced_cost_cny": "400"
+  },
+  "same_hash_GT_initial_files": 398,
+  "full_suite_rerun": false,
+  "protected_dirty_bytes_unchanged": {
+    "research/company_profile/core_evidence_selection.py": "ec85df0ec7f0c89e13f6dd1bbeecd4b4838f3af587819a8c4014c95fe60f5f1d",
+    "research/company_profile/core_skeleton.py": "288c1e58ee1f4d94096a19bc5e27df516c49bc7a2caa6b3329414dd1756027bc"
+  },
+  "cache5_retain": "B1 native-cache remains required until A persists/rebinds it; do not delete",
+  "research_quality": "not assessed; no real cohort execution",
+  "live_authorized": false
+}

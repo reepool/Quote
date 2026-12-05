@@ -1,0 +1,35 @@
+{
+  "schema_version": "company_profile_independent_core_reference.v1",
+  "instrument_id": "300308.SZ",
+  "name": "中际旭创",
+  "group": "manufacturing",
+  "document_version": "0290f380253dde79613d43a1c6203674ae36cb89f849f063668ccde9a8789b5e",
+  "source_pdf": "/home/python/Quote/data/filings/announcements/blobs/02/0290f380253dde79613d43a1c6203674ae36cb89f849f063668ccde9a8789b5e.pdf",
+  "fiscal_year": 2025,
+  "knowledge_cutoff": "2026-11-25",
+  "author": "A",
+  "source_read": "original_pdf",
+  "page_numbering": "physical_pdf_1_based",
+  "before_business_supplier_send": true,
+  "not_sent_to_business_models": true,
+  "core_denominator": ["C1", "C2", "C3"],
+  "semantic_scoring": "Substantive business/product/consideration coverage; no model-name or keyword proxy.",
+  "chapters": [
+    {"section": "第三节管理层讨论与分析/主要业务、经营模式及收入构成", "pages": [11, 12, 13, 24]},
+    {"section": "财务报告/37收入", "pages": [131]}
+  ],
+  "C1": "高端光通信收发模块的研发、生产和销售企业，为国内外云数据中心及通信设备客户提供产品；不是自身经营全部云计算/电信网络的运营商。",
+  "C2": "高速光模块及相关光器件，涵盖100G至1.6T等，服务数据中心、数据通信、5G及电信传输和固网接入；主要产品用途须清楚，不要求抄齐型号、标准及全部速率。",
+  "C3": "以销定产、面向下游客户直接销售为主并有少量代理渠道，通过交付光通信模块/器件取得商品销售对价；不能把下游云或电信服务费当本公司收入，也不能仅写AI受益而无产品交易角色。",
+  "important_numbers": [
+    {"name": "营业收入", "raw": "38,239,935,640.67", "unit": "元", "page": 24},
+    {"name": "光通信收发模块收入/占比", "raw": "37,456,518,745.90/97.95%", "unit": "元/%", "page": 24},
+    {"name": "直销收入/占比", "raw": "37,738,951,113.82/98.69%", "unit": "元/%", "page": 24},
+    {"name": "光模块产能/产量/销量", "raw": "2,806/2,376/2,109", "unit": "万只", "page": 13}
+  ],
+  "risk_checks": [
+    "100G/800G/1.6T是产品传输速率，不是销售额或产量。",
+    "境外总收入34,636,523,292.07元不同于境外光模块销售34,613,665,877.00元。",
+    "客户1至5为匿名，不能补客户真名；产能、产量、销量分开；其他小业务不设齐全门槛。"
+  ]
+}

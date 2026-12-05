@@ -1,0 +1,393 @@
+{
+  "schema_version": "company_profile_independent_reference_freeze.v1",
+  "cohort_id": "high-output-fixed20-20261205",
+  "frozen_at": "2026-12-05T03:50:33.887386+00:00",
+  "knowledge_cutoff": "2026-11-25",
+  "author": "A",
+  "source_pdf_read": true,
+  "company_count": 20,
+  "core_conditions": 60,
+  "reused_reference_count": 15,
+  "new_reference_count": 5,
+  "not_sent_to_business_models": true,
+  "scoring_layer": "complete automatic chain before any A protection",
+  "comparison": "Current cohort only; earlier failures or human-protected outputs cannot change its scores.",
+  "semantic_rule": "Each C1/C2/C3 must substantively cover all source-important principal roles; no regex/field-presence scoring.",
+  "citation_rule": "Actual bound source must support every material assertion; necessary report-global definitions and table continuation remain usable context.",
+  "uncertainty": "Optional absence, approximate numbers and genuine source ambiguity remain explicit and do not independently reject a profile.",
+  "sample_seed": "high-output-fixed20-20261205",
+  "references": {
+    "601633.SH": {
+      "document_version": "5f1ef188878af8d585bd6fb8151146a720fe1a943f04d2090a29905c15457cdb",
+      "reference_path": "openspec/changes/restore-company-profile-llm-led-generalization/workpaper-fixed20-live-source-follow-up-20261203/references/601633.SH.json",
+      "reference_sha256": "279fcc6063f2f1666982043fed6445d4412043db1fa5873f4ba1c04051fef78e",
+      "core_denominator": [
+        "C1",
+        "C2",
+        "C3"
+      ],
+      "reused_same_source_A_reference": true,
+      "original_pdf_physical_pages": [
+        15,
+        27,
+        28,
+        29
+      ]
+    },
+    "603899.SH": {
+      "document_version": "2ac6b67f156167c5d791d8b2ea5890ad0bbdad6382954c0644b63360b9c7010a",
+      "reference_path": "openspec/changes/restore-company-profile-llm-led-generalization/workpaper-fixed20-live-source-follow-up-20261203/references/603899.SH.json",
+      "reference_sha256": "cf5ad9a5d12fb28d735c75eeec763ee60795e6118f8ed9efc9d7bac8fc6a6732",
+      "core_denominator": [
+        "C1",
+        "C2",
+        "C3"
+      ],
+      "reused_same_source_A_reference": true,
+      "original_pdf_physical_pages": [
+        10,
+        11,
+        20,
+        21,
+        22
+      ]
+    },
+    "920009.BJ": {
+      "document_version": "6b18df9c40d961c9839bf9bc259b1209a2cad98a88a0f15a4346504898539e3a",
+      "reference_path": "openspec/changes/restore-company-profile-llm-led-generalization/workpaper-fixed20-live-source-follow-up-20261203/references/920009.BJ.json",
+      "reference_sha256": "360208538078202ae1863d162c46151ab430ce8d0de38a864c475f6237687fbe",
+      "core_denominator": [
+        "C1",
+        "C2",
+        "C3"
+      ],
+      "reused_same_source_A_reference": true,
+      "original_pdf_physical_pages": [
+        14,
+        15,
+        16
+      ]
+    },
+    "920015.BJ": {
+      "document_version": "4d2c1612f6f62a9024b8947d7a01b70c40f8f347c2975fa1a05b908d0770695a",
+      "reference_path": "openspec/changes/restore-company-profile-llm-led-generalization/workpaper-fixed20-live-source-follow-up-20261203/references/920015.BJ.json",
+      "reference_sha256": "4d13fe80a65bac9f38e46097cec243d381662e5077ddbceb5ccb34054d925efb",
+      "core_denominator": [
+        "C1",
+        "C2",
+        "C3"
+      ],
+      "reused_same_source_A_reference": true,
+      "original_pdf_physical_pages": [
+        12,
+        13,
+        15,
+        16
+      ]
+    },
+    "000582.SZ": {
+      "document_version": "1866919a47ea00f29cada8a7039e82ba4817051f15964c2396a5f4f3faf695ce",
+      "reference_path": "openspec/changes/restore-company-profile-llm-led-generalization/workpaper-fixed20-live-source-follow-up-20261203/references/000582.SZ.json",
+      "reference_sha256": "651014a6400cf78546c9e9a40560d040da38d4c0a5adf5f3fc2a3890049a91b6",
+      "core_denominator": [
+        "C1",
+        "C2",
+        "C3"
+      ],
+      "reused_same_source_A_reference": true,
+      "original_pdf_physical_pages": [
+        10,
+        14,
+        15
+      ]
+    },
+    "600131.SH": {
+      "document_version": "9a137ab5089b9f936451c96cc81d12b1f266030f969aadc5b1e2046a32bd4091",
+      "reference_path": "openspec/changes/restore-company-profile-llm-led-generalization/workpaper-fixed20-live-source-follow-up-20261203/references/600131.SH.json",
+      "reference_sha256": "547852434d57b6a913e64388dba11ca14b16ed000be643d0863cf525ec93beb3",
+      "core_denominator": [
+        "C1",
+        "C2",
+        "C3"
+      ],
+      "reused_same_source_A_reference": true,
+      "original_pdf_physical_pages": [
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        24,
+        25,
+        136
+      ]
+    },
+    "600125.SH": {
+      "document_version": "272b4c819250aa6ffecfe0049ef01d955fef064c18b83d2eb6e62dd0fd0f13b0",
+      "reference_path": "openspec/changes/restore-company-profile-llm-led-generalization/workpaper-fixed20-live-source-follow-up-20261203/references/600125.SH.json",
+      "reference_sha256": "9f0d9dc7e52ca679ee97478333b50312ed586118efe437e199f05de958c3edca",
+      "core_denominator": [
+        "C1",
+        "C2",
+        "C3"
+      ],
+      "reused_same_source_A_reference": true,
+      "original_pdf_physical_pages": [
+        7,
+        8,
+        10
+      ]
+    },
+    "603882.SH": {
+      "document_version": "80b6e6d4b83b317fee6589c68457e7aedf0db2bdce0c192216e2640d1376350d",
+      "reference_path": "openspec/changes/restore-company-profile-llm-led-generalization/workpaper-fixed20-live-source-follow-up-20261203/references/603882.SH.json",
+      "reference_sha256": "498bb8500e2b40a35c749beb70d00131155a1f45935f23fe47871957006faafe",
+      "core_denominator": [
+        "C1",
+        "C2",
+        "C3"
+      ],
+      "reused_same_source_A_reference": true,
+      "original_pdf_physical_pages": [
+        19,
+        20,
+        27,
+        28,
+        116,
+        117
+      ]
+    },
+    "300413.SZ": {
+      "document_version": "cd0b370a2e8bd3396df09cdac1545f2e8fa3d842e5090f9e89afb5c1fd1ffdcc",
+      "reference_path": "openspec/changes/restore-company-profile-llm-led-generalization/workpaper-fixed20-live-source-follow-up-20261203/references/300413.SZ.json",
+      "reference_sha256": "964e37b294112db740310c699417d52bd84f70c869e67e32bff6b618e28c5665",
+      "core_denominator": [
+        "C1",
+        "C2",
+        "C3"
+      ],
+      "reused_same_source_A_reference": true,
+      "original_pdf_physical_pages": [
+        9,
+        13,
+        14
+      ]
+    },
+    "002936.SZ": {
+      "document_version": "97f6ae4dea8afd9dd6b1f76ee6e6dd01b613542fec26db09befac89167bf7833",
+      "reference_path": "openspec/changes/restore-company-profile-llm-led-generalization/workpaper-fixed20-live-source-follow-up-20261203/references/002936.SZ.json",
+      "reference_sha256": "1b071c40d9d901e5977a1c2988f5055fb9d1cc233f40f5e6ced7791918236ace",
+      "core_denominator": [
+        "C1",
+        "C2",
+        "C3"
+      ],
+      "reused_same_source_A_reference": true,
+      "original_pdf_physical_pages": [
+        15,
+        17,
+        18,
+        19,
+        36
+      ]
+    },
+    "600109.SH": {
+      "document_version": "140b5907032dfef9bde799b3d7668d329708d06806ef2eb8423954a5ef29c70d",
+      "reference_path": "openspec/changes/restore-company-profile-llm-led-generalization/workpaper-fixed20-live-source-follow-up-20261203/references/600109.SH.json",
+      "reference_sha256": "ee7cff473f16ce1174502885342b7e66d5a83e8f83d385bab624f01366a3c338",
+      "core_denominator": [
+        "C1",
+        "C2",
+        "C3"
+      ],
+      "reused_same_source_A_reference": true,
+      "original_pdf_physical_pages": [
+        17,
+        20,
+        26,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        43,
+        44
+      ]
+    },
+    "601555.SH": {
+      "document_version": "1acbe54e5c65fee0dfe5f8c7e5befb78dcca87eca714f2a7b91769f1e915eb1b",
+      "reference_path": "openspec/changes/restore-company-profile-llm-led-generalization/workpaper-fixed20-live-source-follow-up-20261203/references/601555.SH.json",
+      "reference_sha256": "60dd39858ea0cfdae8cc7503269af783cf11358c520341ac871081674f855c05",
+      "core_denominator": [
+        "C1",
+        "C2",
+        "C3"
+      ],
+      "reused_same_source_A_reference": true,
+      "original_pdf_physical_pages": [
+        24,
+        25,
+        26,
+        30,
+        31,
+        32,
+        34,
+        35
+      ]
+    },
+    "600548.SH": {
+      "document_version": "ec3c4a8c8754e9983e7fd0fbe177c9041488c42e1b8a9b4022bf8593b94e3b57",
+      "reference_path": "openspec/changes/restore-company-profile-llm-led-generalization/workpaper-fixed20-live-source-follow-up-20261203/references/600548.SH.json",
+      "reference_sha256": "298292a63af08aa1973154102643aa1ab20176a010a6e19bfed87a416867b1e8",
+      "core_denominator": [
+        "C1",
+        "C2",
+        "C3"
+      ],
+      "reused_same_source_A_reference": true,
+      "original_pdf_physical_pages": [
+        24,
+        25,
+        29,
+        30,
+        37,
+        38,
+        43,
+        44,
+        45
+      ]
+    },
+    "001979.SZ": {
+      "document_version": "1ebfc806faa5b9436bb0eaba6dcffc9d99e0fedc577bbb36c14fc0bcf66a2085",
+      "reference_path": "openspec/changes/restore-company-profile-llm-led-generalization/workpaper-fixed20-live-source-follow-up-20261203/references/001979.SZ.json",
+      "reference_sha256": "4bc18140cf92efecb9eddc266936147164f22f1521e00279d55e75e394e5707f",
+      "core_denominator": [
+        "C1",
+        "C2",
+        "C3"
+      ],
+      "reused_same_source_A_reference": true,
+      "original_pdf_physical_pages": [
+        6,
+        7,
+        8,
+        9,
+        45,
+        46
+      ]
+    },
+    "000626.SZ": {
+      "document_version": "87550480388a558010e710cbdcfd7a2693df1e5f36e3176882e70ade4ea37676",
+      "reference_path": "openspec/changes/restore-company-profile-llm-led-generalization/workpaper-fixed20-live-source-follow-up-20261203/references/000626.SZ.json",
+      "reference_sha256": "c3198982fc1060d1f539f8f436aa12751d0bfe5a76cd9fd4d0e7e4ee9f427efc",
+      "core_denominator": [
+        "C1",
+        "C2",
+        "C3"
+      ],
+      "reused_same_source_A_reference": true,
+      "original_pdf_physical_pages": [
+        11,
+        12,
+        13,
+        30
+      ]
+    },
+    "000157.SZ": {
+      "document_version": "7337024c99356cb2087c09578525461334a1a8dee48f0aee3a61262e5fbba6ce",
+      "reference_path": "openspec/changes/restore-company-profile-llm-led-generalization/workpaper-high-output-fixed20-20261205/references/000157.SZ.json",
+      "reference_sha256": "c5c0ad11872125adaf36deb47746617a3838c2024a1d2504f0efd98f28c0d750",
+      "core_denominator": [
+        "C1",
+        "C2",
+        "C3"
+      ],
+      "reused_same_source_A_reference": false,
+      "original_pdf_physical_pages": [
+        10,
+        11,
+        15,
+        19
+      ]
+    },
+    "300308.SZ": {
+      "document_version": "0290f380253dde79613d43a1c6203674ae36cb89f849f063668ccde9a8789b5e",
+      "reference_path": "openspec/changes/restore-company-profile-llm-led-generalization/workpaper-high-output-fixed20-20261205/references/300308.SZ.json",
+      "reference_sha256": "2853d4ef4fd9774f9ecf6cc6da4aa043f753b9813f4bb021706be8bdb4502006",
+      "core_denominator": [
+        "C1",
+        "C2",
+        "C3"
+      ],
+      "reused_same_source_A_reference": false,
+      "original_pdf_physical_pages": [
+        11,
+        12,
+        13,
+        24,
+        131
+      ]
+    },
+    "600004.SH": {
+      "document_version": "9e0985f918abc4ac54ab33597cb56723545f242dff5a8bd859504b699f441099",
+      "reference_path": "openspec/changes/restore-company-profile-llm-led-generalization/workpaper-high-output-fixed20-20261205/references/600004.SH.json",
+      "reference_sha256": "7442f8129042df25887d0b6bfa24a9dc813973ce4581ce24baf42939200faa2a",
+      "core_denominator": [
+        "C1",
+        "C2",
+        "C3"
+      ],
+      "reused_same_source_A_reference": false,
+      "original_pdf_physical_pages": [
+        8,
+        12,
+        104
+      ]
+    },
+    "600926.SH": {
+      "document_version": "8969c2e4b35d820cb1ee90b2cd6b5a5625a4c1226bf3e092d69eceba8d72849b",
+      "reference_path": "openspec/changes/restore-company-profile-llm-led-generalization/workpaper-high-output-fixed20-20261205/references/600926.SH.json",
+      "reference_sha256": "7526163a2a9f342136d1f6398c2ddee8b29c2ce20043e086fe69e6ef0a553f7f",
+      "core_denominator": [
+        "C1",
+        "C2",
+        "C3"
+      ],
+      "reused_same_source_A_reference": false,
+      "original_pdf_physical_pages": [
+        9,
+        17,
+        18,
+        19,
+        20,
+        228,
+        229
+      ]
+    },
+    "002091.SZ": {
+      "document_version": "bb0011ef32e84c57ef474df7b739a3309929f4896cc3ef9d602be7c1ec2568cc",
+      "reference_path": "openspec/changes/restore-company-profile-llm-led-generalization/workpaper-high-output-fixed20-20261205/references/002091.SZ.json",
+      "reference_sha256": "c123ff024e53447d28f4949f78257b5e7bb9c25f1e5af58651b6866c220831a7",
+      "core_denominator": [
+        "C1",
+        "C2",
+        "C3"
+      ],
+      "reused_same_source_A_reference": false,
+      "original_pdf_physical_pages": [
+        10,
+        11,
+        12,
+        17,
+        18,
+        21,
+        25,
+        184
+      ]
+    }
+  }
+}

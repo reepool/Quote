@@ -1,0 +1,32 @@
+{
+  "archive": "preparation-evidence.tar.gz",
+  "archive_sha256": "06949a9bf3af4ff4a9081cbc8fd9e05a14cf214c499dd303e63bc21ffc78d125",
+  "files": {
+    "B1/prepare.py": "999cb0950229c39ce3e8b5bc8c45dc293cdc22563457ecb299fae0b495d4eecd",
+    "B1/qualification.json": "f7eeeb9d3516beb33465913269998374eaa23a41cf6739232c99b79f9dabc2c5",
+    "B1/entry-readiness.json": "f7ce55bd5e2f385d6d2752f88308dcc41c13d6487539b7be44ad13c8ff28e886",
+    "B1/new5-navigation.json": "45164031dae313076e833190cab3f1debadd57cbcc8516fbe5a8f5b8c57c281a",
+    "B2/check_adapter.py": "4968741ee9b15b0ec12ff9e4e0e1ea98930b734bc1f88292a29479e66ccbcc49",
+    "B2/check_transport.py": "d57224734eccaf88d9c23b75b6f6b75d6af798b64c6c8faeeaf3b66a7cf76a49",
+    "B2/verify_receipts.py": "c6b9868c7f5c8632898bb1af90c5480da2c274dbf9206dd179c6eecb6c8e75d3",
+    "B2/source/code-inputs.json": "ddaf7d872b99ebc6a918490fbcf1d40f368f85bc981707731c902cfdfa694cfd",
+    "B2/source/snapshot-files.json": "0ef15c53bb7fcd1dd251698cc16e070e702e483bb533eb74965221c190cab33f",
+    "B2/source/source-manifest.json": "068f8f4eff26d4a8f26e55b5ac7923fb16a641ee483bf5433b0299a9f504b06c",
+    "B2/source/inputs.json": "fcf854a89b6b7e83bb4b77a4dff3a25586b1a70868593befaae3a06b573d3cfa",
+    "B2/source-manifest.json": "d82aaf500da80e93b0635de26fc335859c607469a5a65301999db03f27a6a986",
+    "A/check_sources.py": "73837b8d6b9a35559e6df2e539b34ee853df6d75cf963bb8fadae90efe0d760e",
+    "A/package_preparation.py": "215e5dfd61aec5eed783f38eda56f42e69997bdd33d327330434b6a23a128098",
+    "A/finalize.py": "d2d866454b2c928f8df6fce601e375619b7639154283a91f2feaf6cf5a2b5091",
+    "A/retained-reference-check.json": "5022cd3f4d2c5bed671474b0fae3546f8b128c1468d3de5dc09795183f3cef4d",
+    "A/protection-before-lexical.json": "b9d2e66d4876a1da8fb9dac077bbaf9f9a29ef663bc94c92caddaedcb6099718",
+    "B2/receipts/authorization-negatives.json": "b22964bf34d474790a08d0d0b220311b4e6c6f044272510a556dc5988f213fa8",
+    "B2/receipts/controlled-transport.json": "01667739ae191bdc5e4e2d54cfb4117e1d06cce837c90d6d7d3adefc406f214f",
+    "B2/receipts/frozen-http-readiness.json": "ef96a1a7708bc61df9c27967dd79d237c667603f99c5fd1541ffe7fbd14b10c4",
+    "B2/receipts/gt-evidence-reuse.json": "78b3cc589b5d74dc24d60898e72ec4aa92bd6058fb1d0d51ee5403ebfdf6f9f9",
+    "B2/receipts/offline-profile-wiring.json": "a6431d63bbd72dd97e0857927db7f1f1f07e20b870570475146afbf4187d21f2",
+    "B2/receipts/prepared.json": "718be0bab5ea6505c5af9508b46a91fe47beb4986ddf54cc070f3e791be135de",
+    "B2/receipts/snapshot.json": "8407a712132cb441114e05afc6febf141102cba14327068635a6990fe48b138d"
+  },
+  "original_pdf_and_native_caches_not_duplicated": true,
+  "environment_secrets_or_development_databases_archived": false
+}

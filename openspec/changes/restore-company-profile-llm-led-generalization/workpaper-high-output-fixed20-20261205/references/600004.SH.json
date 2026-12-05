@@ -1,0 +1,34 @@
+{
+  "schema_version": "company_profile_independent_core_reference.v1",
+  "instrument_id": "600004.SH",
+  "name": "白云机场",
+  "group": "services",
+  "document_version": "9e0985f918abc4ac54ab33597cb56723545f242dff5a8bd859504b699f441099",
+  "source_pdf": "/home/python/Quote/data/filings/announcements/blobs/9e/9e0985f918abc4ac54ab33597cb56723545f242dff5a8bd859504b699f441099.pdf",
+  "fiscal_year": 2025,
+  "knowledge_cutoff": "2026-11-25",
+  "author": "A",
+  "source_read": "original_pdf",
+  "page_numbering": "physical_pdf_1_based",
+  "before_business_supplier_send": true,
+  "not_sent_to_business_models": true,
+  "core_denominator": ["C1", "C2", "C3"],
+  "semantic_scoring": "Cover aviation and major nonaviation roles, not every ancillary detail.",
+  "chapters": [
+    {"section": "第三节管理层讨论与分析/业务情况及收入成本分析", "pages": [8, 12]},
+    {"section": "财务报告/34收入具体方法", "pages": [104]}
+  ],
+  "C1": "白云机场管理运营机构，以机场为载体经营航空服务和航空性延伸服务，不能只写航空旅客运输或把公司当航空公司。",
+  "C2": "飞机起降停场、旅客过港安检及地面保障，另有航站楼商业场地租赁/特许经营、地面配餐、停车地运及广告等；非航业务也是主要收入来源。",
+  "C3": "提供起降/停场/旅客等机场服务收费，向机场内零售餐饮广告等经营方收经营权转让费并取得设备场地租金、地面配餐及停车等服务收入。特许费可按经营方销售比例或保底孰高计收，不把承租商销售总额或航空公司机票收入归为公司收入。",
+  "important_numbers": [
+    {"name": "营业收入", "raw": "7,955,002,081.35", "unit": "人民币元", "page": 12},
+    {"name": "航空性/非航空性收入及占比", "raw": "325,184.77/40.88%；470,315.44/59.12%", "unit": "人民币万元/%", "page": 12},
+    {"name": "租赁特许综合/航空地面配餐/其他非航收入", "raw": "190,555.74/136,116.24/143,643.46", "unit": "人民币万元", "page": 12}
+  ],
+  "risk_checks": [
+    "同页主利润表为元、收入构成为万元，不能漏量纲；物理页比印刷页多2。",
+    "航空服务业务的产品分类和财务航空性/非航空性分类不可按名称硬合并；地面配餐实际收入分类保原表。",
+    "机场集团与上市公司不混主体；经营权费用不同于经营方商品销售额；次要非航细目可缺。"
+  ]
+}

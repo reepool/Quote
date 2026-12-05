@@ -1,0 +1,252 @@
+{
+  "schema_version": "company_profile_6gu_qualification_summary.v1",
+  "checked_at": "2026-12-05T03:46:22.189845+00:00",
+  "all_selected_eligible": true,
+  "selection_basis": "eligibility, existing official source and stratum; no model performance observed",
+  "historical_index": {
+    "path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-independent-core-prospective20-plan-20261130/b-qualification.json",
+    "sha256": "1cdd2983092aee8e7881d3341136e5f7d094187c6a6c5518f5d3f11569858dad",
+    "distinct_instrument_ids": 206
+  },
+  "refresh": {
+    "scope": [
+      "openspec",
+      "data/research",
+      "data/checkpoints"
+    ],
+    "json_inventory_count": 14063,
+    "matched_json_files": 401,
+    "errors": [],
+    "semantic_answer_fields_inspected": false
+  },
+  "database_query_only": true,
+  "selected": [
+    "601633.SH",
+    "603899.SH",
+    "920009.BJ",
+    "920015.BJ",
+    "000582.SZ",
+    "600131.SH",
+    "600125.SH",
+    "603882.SH",
+    "300413.SZ",
+    "002936.SZ",
+    "600109.SH",
+    "601555.SH",
+    "600548.SH",
+    "001979.SZ",
+    "000626.SZ",
+    "000157.SZ",
+    "300308.SZ",
+    "600004.SH",
+    "600926.SH",
+    "002091.SZ"
+  ],
+  "companies": {
+    "601633.SH": {
+      "eligible": true,
+      "historical_index_hit": false,
+      "blocking_witness_count": 0
+    },
+    "603899.SH": {
+      "eligible": true,
+      "historical_index_hit": false,
+      "blocking_witness_count": 0
+    },
+    "920009.BJ": {
+      "eligible": true,
+      "historical_index_hit": false,
+      "blocking_witness_count": 0
+    },
+    "920015.BJ": {
+      "eligible": true,
+      "historical_index_hit": false,
+      "blocking_witness_count": 0
+    },
+    "000582.SZ": {
+      "eligible": true,
+      "historical_index_hit": false,
+      "blocking_witness_count": 0
+    },
+    "600131.SH": {
+      "eligible": true,
+      "historical_index_hit": false,
+      "blocking_witness_count": 0
+    },
+    "600125.SH": {
+      "eligible": true,
+      "historical_index_hit": false,
+      "blocking_witness_count": 0
+    },
+    "603882.SH": {
+      "eligible": true,
+      "historical_index_hit": false,
+      "blocking_witness_count": 0
+    },
+    "300413.SZ": {
+      "eligible": true,
+      "historical_index_hit": false,
+      "blocking_witness_count": 0
+    },
+    "002936.SZ": {
+      "eligible": true,
+      "historical_index_hit": false,
+      "blocking_witness_count": 0
+    },
+    "600109.SH": {
+      "eligible": true,
+      "historical_index_hit": false,
+      "blocking_witness_count": 0
+    },
+    "601555.SH": {
+      "eligible": true,
+      "historical_index_hit": false,
+      "blocking_witness_count": 0
+    },
+    "600548.SH": {
+      "eligible": true,
+      "historical_index_hit": false,
+      "blocking_witness_count": 0
+    },
+    "001979.SZ": {
+      "eligible": true,
+      "historical_index_hit": false,
+      "blocking_witness_count": 0
+    },
+    "000626.SZ": {
+      "eligible": true,
+      "historical_index_hit": false,
+      "blocking_witness_count": 0
+    },
+    "000157.SZ": {
+      "eligible": true,
+      "historical_index_hit": false,
+      "blocking_witness_count": 0
+    },
+    "300308.SZ": {
+      "eligible": true,
+      "historical_index_hit": false,
+      "blocking_witness_count": 0
+    },
+    "600004.SH": {
+      "eligible": true,
+      "historical_index_hit": true,
+      "blocking_witness_count": 0
+    },
+    "600926.SH": {
+      "eligible": true,
+      "historical_index_hit": false,
+      "blocking_witness_count": 0
+    },
+    "002091.SZ": {
+      "eligible": true,
+      "historical_index_hit": false,
+      "blocking_witness_count": 0
+    }
+  },
+  "source_only_replay_exception": {
+    "instrument_id": "600004.SH",
+    "original_history_entries": 12,
+    "classification": "zero_model_rule_replay",
+    "A_independent_metadata_check": true
+  },
+  "excluded_started_gs": [
+    "300014.SZ",
+    "002555.SZ",
+    "601169.SH",
+    "600755.SH",
+    "300207.SZ"
+  ],
+  "rejected_preferred_candidates": {
+    "000089.SZ": {
+      "reason": "actual earlier profile attempts/provider stages",
+      "witness_count": 33,
+      "first_witness": {
+        "path": "data/checkpoints/company_profile_prospective20_20261122/000089/executions/6eu-000089-first_read/budget.json",
+        "sha256": "354e18e158c0f06f53623ca7ba1bd17cd2bc0e46c34240d30a195daf1f546be2",
+        "kind": "execution_attempt",
+        "instrument_ids": [
+          "000089.SZ"
+        ],
+        "document_hashes": [],
+        "current_sha256": "354e18e158c0f06f53623ca7ba1bd17cd2bc0e46c34240d30a195daf1f546be2",
+        "provider_calls": null,
+        "model_attempt_count": 0,
+        "tokens_used": null,
+        "processing_identity": null,
+        "classification": "started_or_consumed_profile_attempt"
+      }
+    },
+    "600153.SH": {
+      "reason": "actual earlier profile attempts/provider stages",
+      "witness_count": 15,
+      "first_witness": {
+        "path": "data/research/company_profile_research_v1_20261123/company_profile_common_core.v1/bp-work-862ee2f2a51376e353c98ed7.json",
+        "sha256": "5d8f2ade3f4f3a16a162f3bfce63263ca2363fceba1cd9f360382f80e3f7aafe",
+        "kind": "runtime_report",
+        "instrument_ids": [
+          "600153.SH"
+        ],
+        "document_hashes": [
+          "470448a5b8073540b0a6a722e1dded1558ab9dc06fb44347d0e91d2948b72df2"
+        ],
+        "current_sha256": "5d8f2ade3f4f3a16a162f3bfce63263ca2363fceba1cd9f360382f80e3f7aafe",
+        "provider_calls": [
+          "select_profile_sections",
+          "extract_profile_workpaper",
+          "review_profile_workpaper",
+          "repair_profile_workpaper",
+          "verify_profile_workpaper_repair"
+        ],
+        "model_attempt_count": 0,
+        "tokens_used": 161801,
+        "processing_identity": {
+          "execution_mode": "provider",
+          "logical_request_timeout_seconds": 2450,
+          "max_layout_characters": 500000,
+          "max_section_characters": 160000,
+          "preprocessing_version": "toc_sections_native_layout.v8.structured-note-markers",
+          "product_contract": "company_profile_product_contract.2026-11-11.chapter-workpaper.v9",
+          "prompt_version": "company_profile_workpaper.2026-11-19.independent-assertions.v21",
+          "quality_review_profile": "semantic_extraction__scorpio_grok",
+          "reading_strategy": "chapter_workpaper_v1",
+          "repair_profile": "semantic_extraction__deepseek",
+          "review_existing_draft_hash": "083435a8f09aaefc88508033d6cbb4fb130723b08e35d8ea7bc26704eaf0a000",
+          "review_max_output_tokens": 16384,
+          "review_seed_receipts_hash": "387deb6a9d821c6900337879cea7d64121f690b5ff2e6ff9e832770cad2ac3d8",
+          "section_guide_version": "company_profile_section_guide.2026-11-15.company-features.v4",
+          "semantic_policy": "company_profile_llm_led.v2",
+          "semantic_reuse": false,
+          "source_binding_policy": "company_workpaper_source_literals.column-wrapped-amounts.v8",
+          "workpaper_format_recovery": "local_shape_before_retry.v3",
+          "workpaper_max_output_tokens": 12000,
+          "workpaper_metric_format_policy": "source_metric_unparsed_value_null.v1",
+          "workpaper_metric_limit_policy": "source_review_exact_metric_limits.v1",
+          "workpaper_review_policy": "company_profile_workpaper_review.v13",
+          "workpaper_review_recovery": {
+            "base_work_id": "bp-work-fc3566d2cc59a5303e29916b",
+            "base_workpaper_sha256": "083435a8f09aaefc88508033d6cbb4fb130723b08e35d8ea7bc26704eaf0a000",
+            "plan_sha256": "ef4133922ecbb9e9cd384ba7ee216e57d6599fe2ffa64c7fe31cbb86352821c8",
+            "prior_use_review": null,
+            "report": {
+              "document_type": "annual_report",
+              "document_version": "470448a5b8073540b0a6a722e1dded1558ab9dc06fb44347d0e91d2948b72df2",
+              "instrument_id": "600153.SH",
+              "published_at": "2026-04-27T16:00:00+00:00",
+              "report_id": "asset_94b443d53bf23a353878f8af1bcb40f4",
+              "report_period": "2025-12-31"
+            },
+            "request_id": "6fn-review-600153-SH"
+          }
+        },
+        "classification": "actual_profile_provider_stage"
+      }
+    }
+  },
+  "resources": {
+    "network_calls": 0,
+    "model_calls": 0,
+    "paid_calls": 0,
+    "main_database_writes": 0
+  }
+}

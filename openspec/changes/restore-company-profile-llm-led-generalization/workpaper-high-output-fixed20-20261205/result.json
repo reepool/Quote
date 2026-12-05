@@ -1,0 +1,77 @@
+{
+  "schema_version": "company_profile_6gu_preparation_result.v1",
+  "prepared_at": "2026-12-05T04:01:26.295679+00:00",
+  "status": "preparation_complete_awaiting_one_fixed20_live_authorization",
+  "cohort_id": "high-output-fixed20-20261205",
+  "companies": 20,
+  "independent_references": 20,
+  "core_conditions": 60,
+  "reused_same_source_references": 15,
+  "new_original_pdf_references": 5,
+  "strata": {
+    "manufacturing": 6,
+    "services": 6,
+    "financial": 4,
+    "multiple_businesses": 4
+  },
+  "exchanges": {
+    "SH": 10,
+    "BJ": 2,
+    "SZ": 8
+  },
+  "financial_types": {
+    "banks": 2,
+    "securities": 2,
+    "insurance": 0
+  },
+  "official_pdf_hashes_verified": 20,
+  "original_owner_native_caches_verified": 20,
+  "ordinary_http_plans_verified": 20,
+  "controlled_complete_owner_chain": "passed",
+  "controlled_transport_calls": 8,
+  "real_model_calls": 0,
+  "supplier_network_calls": 0,
+  "real_company_runs": 0,
+  "main_research_writes": 0,
+  "automatic_quality": "not_measured_on_this_cohort",
+  "required_quality": {
+    "core_macro_recall": 0.95,
+    "audited_unique_accuracy": 0.99,
+    "first_usable": 18,
+    "final_usable": 19,
+    "known_bottom_line_errors_exposed": 0
+  },
+  "code_baseline": "8d35c0cee6db2422efad677e3263c893a500437b",
+  "runtime_seal_sha256": "e4a9cec35070a70cb007088371a08a89733dcd27162a4924246ec73f5c7fafeb",
+  "runtime_root": "/home/python/Quote/data/QuoteBak/company-profile-6gu-b2-runtime-20261205",
+  "budgets": {
+    "per_company": {
+      "seconds": 18000,
+      "tokens": 5000000,
+      "physical_requests": 32,
+      "recoveries": 12,
+      "max_per_logical_request": 3,
+      "logical_seconds": 2700,
+      "priced_cost_cny": "20",
+      "billing_mode": "development_unpriced"
+    },
+    "dispatch_seconds": 86400,
+    "tail_seconds": 18000,
+    "group_seconds": 104400,
+    "group_tokens": 100000000,
+    "group_physical_requests": 640,
+    "group_recoveries": 240,
+    "group_priced_cost_cny": "400"
+  },
+  "live_authorized": false,
+  "production_authorized": false,
+  "final_sending_environment_preflight": "required_in_same_approved_sending_process",
+  "review": {
+    "blocking_product_code_findings": 0,
+    "corrected_runbook_omission": "load .env safely with python-dotenv in the actual sending process; never shell-source or archive secrets",
+    "nonblocking": "configured cap maximum and untriggered split fallback remain empirically unproven; no capacity probes added"
+  },
+  "retain_until": "one fixed20 run and evidence persistence, or explicit abandonment of this prepared run",
+  "cleanup": "Keep only the sealed runtime and its explicitly hashed external cache/metadata dependencies; remove other owned scratch after persistence.",
+  "earlier_failures_and_scores_unchanged": true
+}

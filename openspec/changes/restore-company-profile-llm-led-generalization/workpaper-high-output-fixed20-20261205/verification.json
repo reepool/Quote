@@ -1,0 +1,75 @@
+{
+  "schema_version": "company_profile_6gu_preparation_verification.v1",
+  "strict": "passed",
+  "diff_check": "passed with core.whitespace=-blank-at-eof; byte-exact frozen runner evidence retains its original trailing blank line",
+  "A_review_blocking_product_code_findings": 0,
+  "source_reference_cache_and_runtime_hashes": "passed",
+  "archive_entries_verified": 24,
+  "independent_reference_count": 20,
+  "frozen_core_conditions": 60,
+  "ordinary_http_actual_plans": 20,
+  "final_offline_http_verify": "passed",
+  "controlled_original_http_complete_chain": "passed; only supplier transport replaced",
+  "authorization_negative_controls": 4,
+  "actual_review_physical_seconds": "899.95-899.97",
+  "live_model_calls": 0,
+  "live_company_runs": 0,
+  "production_authorized": false,
+  "protected_main": {
+    "root": "/home/python/Quote/data/research/company_profile_research_v1_20261123",
+    "files": 555,
+    "sha256": "b1ccbbb42859ced6b3e216427249c1fea41eeece396e1f97acd17caa059d7542",
+    "dirty_sources": {
+      "research/company_profile/core_evidence_selection.py": "ec85df0ec7f0c89e13f6dd1bbeecd4b4838f3af587819a8c4014c95fe60f5f1d",
+      "research/company_profile/core_skeleton.py": "288c1e58ee1f4d94096a19bc5e27df516c49bc7a2caa6b3329414dd1756027bc"
+    }
+  },
+  "unrelated_preexisting_tracked_diffs_unchanged_except_preserved_parallel": [
+    "requirements.txt"
+  ],
+  "parallel_change_inspected": "requirements.txt akshare 1.20.73 to 1.20.74; this task did not edit or stage it; frozen runtime source and main research unchanged",
+  "own_dirty_doc_delta": "staged from task-start baseline only; original lower hunks remain unstaged",
+  "cleanup": {
+    "closed_agents": true,
+    "active_business_runs": 0,
+    "removed_files": 64,
+    "logical_bytes_removed": 3502635,
+    "removed_paths": [
+      "/home/python/Quote/data/QuoteBak/company-profile-6gu-b-20261205/navigation",
+      "/home/python/Quote/data/QuoteBak/company-profile-6gu-b-20261205/new5-navigation.json",
+      "/home/python/Quote/data/QuoteBak/company-profile-6gu-b-20261205/entry-readiness.json",
+      "/home/python/Quote/data/QuoteBak/company-profile-6gu-b-20261205/qualification.json",
+      "/home/python/Quote/data/QuoteBak/company-profile-6gu-b-20261205/logs",
+      "/home/python/Quote/data/QuoteBak/company-profile-6gu-b-20261205/prepare.py",
+      "/home/python/Quote/data/QuoteBak/company-profile-6gu-b2-runtime-20261205/tmp/http-transport-omh1uu_8",
+      "/home/python/Quote/data/QuoteBak/company-profile-6gu-b2-runtime-20261205/logs/controlled-transport.log",
+      "/home/python/Quote/data/QuoteBak/company-profile-6gu-b2-runtime-20261205/logs/task.log",
+      "/home/python/Quote/data/QuoteBak/company-profile-6gu-b2-runtime-20261205/logs/access.log",
+      "/home/python/Quote/data/QuoteBak/company-profile-6gu-b2-runtime-20261205/logs/verify-receipts.log",
+      "/home/python/Quote/data/QuoteBak/company-profile-6gu-b2-runtime-20261205/logs/freeze.log",
+      "/home/python/Quote/data/QuoteBak/company-profile-6gu-b2-runtime-20261205/logs/sys.log",
+      "/home/python/Quote/data/QuoteBak/company-profile-6gu-b2-runtime-20261205/check_adapter.py",
+      "/home/python/Quote/data/QuoteBak/company-profile-6gu-b2-runtime-20261205/check_transport.py",
+      "/home/python/Quote/data/QuoteBak/company-profile-6gu-b2-runtime-20261205/verify_receipts.py",
+      "/home/python/Quote/data/QuoteBak/company-profile-6gu-b2-runtime-20261205/receipts/controlled-export",
+      "/home/python/Quote/data/QuoteBak/company-profile-6gu-b2-runtime-20261205/logs/task.log",
+      "/home/python/Quote/data/QuoteBak/company-profile-6gu-b2-runtime-20261205/logs/access.log",
+      "/home/python/Quote/data/QuoteBak/company-profile-6gu-b2-runtime-20261205/logs/sys.log"
+    ],
+    "recoverability": "Metadata/check scripts in the durable evidence archive; fixtures and logs reproducible; official sources untouched.",
+    "retained": {
+      "runtime": "/home/python/Quote/data/QuoteBak/company-profile-6gu-b2-runtime-20261205",
+      "source_metadata": "/home/python/Quote/data/QuoteBak/company-profile-6gu-b-20261205",
+      "private_native_cache_files": 4,
+      "cleanup_after": "fixed20 execution and durable evidence, or explicit abandonment"
+    },
+    "all_sealed_dependencies_verified_after_cleanup": true
+  },
+  "A_scratch_cleanup": "Remove own baseline/staging scratch after isolated normal commit/push; no unique business evidence remains there.",
+  "commands": [
+    "source scripts/quote_dev_env.sh; openspec validate restore-company-profile-llm-led-generalization --strict (OPENSPEC_TELEMETRY=0)",
+    "source scripts/quote_dev_env.sh; python -B <retained-runtime>/runner.py verify",
+    "source scripts/quote_dev_env.sh; git diff --check",
+    "A source/archive/reference/seal hashes; protected main and preexisting diff comparison"
+  ]
+}

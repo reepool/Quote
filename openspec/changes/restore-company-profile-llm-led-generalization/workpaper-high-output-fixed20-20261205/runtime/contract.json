@@ -1,0 +1,15 @@
+{
+  "task": "6.GU B2 offline ordinary HTTP runtime adapter",
+  "cohort_id": "high-output-fixed20-20261205",
+  "scope": {"companies": 20, "reused_unsubmitted": 15, "new_replacements": 5, "strata_counts_sorted": [4, 4, 6, 6]},
+  "per_company": {"seconds": 18000, "tokens": 5000000, "physical_requests": 32, "recoveries": 12, "max_per_logical_request": 3, "logical_seconds": 2700, "priced_cost_cny": "20"},
+  "group": {"dispatch_seconds": 86400, "tail_seconds": 18000, "total_seconds": 104400, "tokens": 100000000, "physical_requests": 640, "recoveries": 240, "priced_cost_cny": "400"},
+  "mode": {"http_action": "run", "schema_version": "company_profile_task_plan.v2", "high_output_compact_mode": true, "source_gap_follow_up": true, "serial": true, "one_run_per_company": true},
+  "profiles": {"shared_config_modified": false, "max_output_tokens_cap": 65536, "reasoning_effort": ["high", "xhigh"], "disable_thinking": false},
+  "authorization": {"this_task_live_authorized": false, "model_calls": 0, "probes": 0, "network_calls": 0, "grant_created": false, "future_live_requires_authorized_A_metadata_grant": true},
+  "stop": ["operator STOP file", "two consecutive terminal failures with same explicit cause", "at least two irrecoverably incomplete automatic chains make 95 percent core impossible", "dispatch deadline", "source or authorization failure"],
+  "references": "A owns source references; only document and reference hashes enter future grant",
+  "environment": "DNS/TLS/credential/proxy checks only in the approved actual sending process; sandbox environment is not final runtime evidence",
+  "workflow": ["docs/development/ab_role_development_workflow.md v3", "business-first-goal"],
+  "write_boundary": "/home/python/Quote/data/QuoteBak/company-profile-6gu-b2-runtime-20261205"
+}
