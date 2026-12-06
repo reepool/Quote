@@ -1,0 +1,47 @@
+{
+  "card": "6.GW",
+  "new_model_calls": 0,
+  "new_paid_windows": 0,
+  "formal_quality_score_changed": false,
+  "original_GV_score": {"supported":402,"errors":4,"unconfirmed":4,"denominator":410,"source_confirmation":0.9804878048780488},
+  "implementation": {
+    "v10_existing_evidence_guidance_reconnected": true,
+    "new_mandatory_fields_or_semantic_regex_rules": false,
+    "four_unconfirmed_API_objects_locally_restricted": true,
+    "saved_enrichment_identity_rewritten": false,
+    "read_only_original_unannotated_parent_hash_match": true,
+    "new_execution_requires_exact_current_full_hash": "research/company_profile/operations.py:1198",
+    "review_recovery_binding_relaxed": false
+  },
+  "checks": [
+    {"command":"python -B -m pytest tests/unit/test_research/test_company_profile_6gw_review_guidance.py","passed":2,"scope":"controlled original initial/repair/final wires; v9/v8 preservation"},
+    {"command":"python -B -m pytest tests/unit/test_research/test_company_profile_6gw_enrichment_restrictions.py","passed":7,"scope":"original owner saved supplement, current restriction, original child bytes/hash, fresh/export and content-drift rejection"},
+    {"command":"python -B -m pytest tests/unit/test_research/test_company_profile_6gp_gap_projection.py -k 'not API' tests/unit/test_research/test_company_profile_enrichment.py::test_enrichment_source_drift_is_rejected_before_any_model_call tests/unit/test_research/test_company_profile_enrichment.py::test_failed_supplement_keeps_the_previously_readable_profile tests/unit/test_research/test_company_profile_6gp_source_requests.py::test_independent_use_restriction_prevents_model_source_outcome_consumption","passed":14,"deselected":1,"scope":"current content/source bindings, gap judgments and independent restrictions"}
+  ],
+  "other_checks": {"targeted_ruff":"passed","openspec_strict":"passed","narrow_diff_check":"passed"},
+  "verification_limits": [
+    "B1 wider existing suite:36 passed/2 old v4-v8 complete-wire fingerprint assertions failed; baseline not rerun, expectations untouched. These failures are outside the changed v10 branch.",
+    "Two wider local attempts stalled in asynchronous API tests and were interrupted; no full-suite pass is claimed. Synchronous relevant checks above completed; actual LAN behavior is separately recorded.",
+    "Controlled replies and saved-response replay prove engineering behavior, not improved live model accuracy."
+  ],
+  "main_install": {
+    "state":"exact_append_completed",
+    "new_records":46,
+    "same_existing_skipped":0,
+    "files_before":555,
+    "files_after":601,
+    "companies_before":99,
+    "companies_after":119,
+    "original_555_unchanged":true,
+    "approved_manifest":"api/b2-preview-reader-fix.json",
+    "approval":"api/a-append-approval.json"
+  },
+  "restart_attempt": {"command":"sudo -n /usr/bin/systemctl restart quote-system","exit_code":1,"result":"sudo: a password is required","service_restarted_by_this_task":false},
+  "live_API":"see a-live-api.json; a local preview is not an online pass",
+  "production_task_enabled":false,
+  "shared_LLM_pool_or_configuration_changed":false,
+  "preexisting_dirty_cores":{
+    "core_evidence_selection.py":"ec85df0ec7f0c89e13f6dd1bbeecd4b4838f3af587819a8c4014c95fe60f5f1d",
+    "core_skeleton.py":"288c1e58ee1f4d94096a19bc5e27df516c49bc7a2caa6b3329414dd1756027bc"
+  }
+}

@@ -272,7 +272,7 @@ class CompanyProfileReadService:
         """Project one selected base and its exact supplemental-reading chain."""
         from .workpaper import workpaper_elements
         from .workpaper_delivery import project_workpaper_delivery
-        from .workpaper_enrichment import WorkpaperEnrichmentPlan
+        from .workpaper_enrichment import WorkpaperEnrichmentPlan, matches_enrichment_read_parent
         from .workpaper_review import ReviewRecoveryLink, plan_review_follow_up, workpaper_hash
 
         snapshot = self._validated_snapshot()[0] if records is None else records
@@ -296,7 +296,11 @@ class CompanyProfileReadService:
                 base = records.get(plan.base_work_id)
                 if base is None:
                     remaining.append((plan, record))
-                elif plan.report == root.report and plan.base_workpaper_sha256 == workpaper_hash(base.workpaper):
+                elif plan.report == root.report and (
+                    plan.base_workpaper_sha256 == workpaper_hash(base.workpaper)
+                    or isinstance(plan, WorkpaperEnrichmentPlan)
+                    and matches_enrichment_read_parent(base.workpaper, plan.base_workpaper_sha256)
+                ):
                     records.setdefault(record.work_id, record)
             if len(remaining) == len(candidates):
                 break

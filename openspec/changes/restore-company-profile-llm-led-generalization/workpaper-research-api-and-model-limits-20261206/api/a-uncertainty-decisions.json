@@ -1,0 +1,58 @@
+{
+  "card": "6.GW",
+  "authority": "A explicit source adjudication in task instructions",
+  "new_source_checks_by_B": 0,
+  "source_GV_quality_sha256": "dcb3e3d3605f305dbf03b19cde590542504306fb365a7fd7a1a468ccfb4abbce",
+  "decisions": [
+    {
+      "instrument_id": "603882.SH",
+      "work_id": "bp-work-e5a6bebd94a94f4a63528967",
+      "fact_id": "MC03",
+      "fact_sha256": "8b61a9531f4bd3cee95adafff989a9d4d3d15819255e743f2babe9aca82fcfe5",
+      "evidence_ids": [
+        "source-0024",
+        "source-0015"
+      ],
+      "disposition": "source_only",
+      "reason": "p29业务变更项目及p20新增非主营披露的“不适用”不证所有业务均无变化。",
+      "limitation": "该整对象含尚未确证的经济断言，仅供原文参考，不作为已确认确定结论；未认定整对象为硬错误，不删句、不补推断，其他内容及历史评分保持。"
+    },
+    {
+      "instrument_id": "300413.SZ",
+      "work_id": "bp-work-5a3352186073d5b79917fa36",
+      "fact_id": "MC-F2",
+      "fact_sha256": "0d3a3479bbf9a520812dd2841321a9d928c8dce39bd7aad73c5fca9b4e8fe2dc",
+      "evidence_ids": [
+        "source-0009"
+      ],
+      "disposition": "source_only",
+      "reason": "source-0009的“不适用”为披露项目状态，不足以确认没有重大变化。",
+      "limitation": "该整对象含尚未确证的经济断言，仅供原文参考，不作为已确认确定结论；未认定整对象为硬错误，不删句、不补推断，其他内容及历史评分保持。"
+    },
+    {
+      "instrument_id": "000157.SZ",
+      "work_id": "bp-work-c16c047954cf06e9fc1e07d3",
+      "fact_id": "mc-n2",
+      "fact_sha256": "f9a8774fc4f631f22027deca89383b1616e988abadae14871cfadfa7289f845b",
+      "evidence_ids": [
+        "source-0018",
+        "source-0033"
+      ],
+      "disposition": "source_only",
+      "reason": "合并范围变化和取得处置表状态有据，但“未发生变化”分句未确证；不自动删句。",
+      "limitation": "该整对象含尚未确证的经济断言，仅供原文参考，不作为已确认确定结论；未认定整对象为硬错误，不删句、不补推断，其他内容及历史评分保持。"
+    },
+    {
+      "instrument_id": "300308.SZ",
+      "work_id": "bp-work-7500960b8fc5def0eb594e82",
+      "fact_id": "MC-N1",
+      "fact_sha256": "149c9d717013ddb6cbc587b5e84d86baa9f09d111370108563334b86acb07e3d",
+      "evidence_ids": [
+        "source-0030"
+      ],
+      "disposition": "source_only",
+      "reason": "合并新增列表有据，但无重大变化分句仅有N/A披露状态依据；不自动删句。",
+      "limitation": "该整对象含尚未确证的经济断言，仅供原文参考，不作为已确认确定结论；未认定整对象为硬错误，不删句、不补推断，其他内容及历史评分保持。"
+    }
+  ]
+}

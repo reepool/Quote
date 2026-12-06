@@ -8,7 +8,7 @@ from typing import Literal
 from pydantic import BaseModel, ConfigDict, Field, model_validator
 
 from .models import ReportIdentity
-from .workpaper import ELEMENT_LABELS, SUPPLY_CHAIN_LABELS, FEATURE_ELEMENT
+from .workpaper import ELEMENT_LABELS, SUPPLY_CHAIN_LABELS, FEATURE_ELEMENT, CompanyProfileWorkpaper
 
 
 class EnrichmentTarget(BaseModel):
@@ -45,6 +45,21 @@ def enrichment_plan_from_record(record, *, request_id: str, targets) -> Workpape
         base_workpaper_sha256=workpaper_hash(record.workpaper), report=record.report, targets=targets)
 
 
+def matches_enrichment_read_parent(paper: CompanyProfileWorkpaper, expected_hash: str | None) -> bool:
+    """Read an old supplement after adding independent use restrictions.
+
+    A no-UseReview original must match byte-for-byte after removing only that
+    independent annotation. Authored content, evidence and model review remain
+    bound; task execution still requires the exact current full-paper hash.
+    """
+    from .workpaper_review import workpaper_hash
+
+    return expected_hash == workpaper_hash(paper) or (
+        paper.use_review is not None
+        and expected_hash == workpaper_hash(paper.model_copy(update={"use_review": None}))
+    )
+
+
 def workpaper_gap_hash(gap: dict) -> str:
     """Hash the original gap declaration, excluding aggregate follow-up state."""
     aggregate = {"reading_work_id", "active", "superseded_by_review_work_id",
@@ -55,8 +70,6 @@ def workpaper_gap_hash(gap: dict) -> str:
 
 def apply_enrichment_gap_decisions(records, facts, gaps, suggestions, superseded) -> list[dict]:
     """Apply exact local judgments; stale bindings stay visible and never close gaps."""
-    from .workpaper_review import workpaper_hash
-
     errors = []
     for record in records.values():
         review = record.workpaper.use_review
@@ -71,7 +84,8 @@ def apply_enrichment_gap_decisions(records, facts, gaps, suggestions, superseded
             valid = (plan is not None and parent is not None
                 and plan.report == decision.parent_report == parent.report == record.report
                 and plan.base_work_id == decision.parent_work_id
-                and plan.base_workpaper_sha256 == decision.parent_workpaper_sha256 == workpaper_hash(parent.workpaper)
+                and plan.base_workpaper_sha256 == decision.parent_workpaper_sha256
+                and matches_enrichment_read_parent(parent.workpaper, decision.parent_workpaper_sha256)
                 and len(matching) == 1 and decision.parent_work_id not in superseded)
             if valid:
                 gap = matching[0]
@@ -107,8 +121,6 @@ def apply_enrichment_gap_decisions(records, facts, gaps, suggestions, superseded
 def apply_source_request_outcomes(records, facts, gaps, suggestions, superseded) -> list[dict]:
     """Close only a model request with exact parent, call and supported-content links."""
     from .workpaper_source_requests import validated_source_request_outcomes
-    from .workpaper_review import workpaper_hash
-
     errors = []
     for record in records.values():
         paper = record.workpaper
@@ -127,8 +139,8 @@ def apply_source_request_outcomes(records, facts, gaps, suggestions, superseded)
         parent = records.get(context.get("parent_work_id")) if isinstance(context, dict) else None
         valid_parent = (plan is not None and base is not None and parent is not None
             and plan.report == parent.report == base.report == record.report
-            and plan.base_workpaper_sha256 == workpaper_hash(base.workpaper)
-            and context.get("parent_workpaper_sha256") == workpaper_hash(parent.workpaper)
+            and matches_enrichment_read_parent(base.workpaper, plan.base_workpaper_sha256)
+            and matches_enrichment_read_parent(parent.workpaper, context.get("parent_workpaper_sha256"))
             and context.get("report") == record.report.model_dump(mode="json")
             and parent.work_id not in superseded)
         parent_review = parent.workpaper.quality_review if valid_parent else None
@@ -160,7 +172,7 @@ def apply_source_request_outcomes(records, facts, gaps, suggestions, superseded)
                 continue  # A later limited packet does not erase earlier acquired support.
             resolution = {**outcome.model_dump(mode="json"), "reading_work_id": record.work_id,
                 "review_basis": "model_source_acquisition", "parent_work_id": parent.work_id,
-                "parent_workpaper_sha256": workpaper_hash(parent.workpaper),
+                "parent_workpaper_sha256": context["parent_workpaper_sha256"],
                 "remaining_questions": [outcome.remaining_question] if outcome.remaining_question else []}
             state = {"resolved": "resolved_by_model_source_acquisition",
                      "partial": "partially_resolved_by_model_source_acquisition",

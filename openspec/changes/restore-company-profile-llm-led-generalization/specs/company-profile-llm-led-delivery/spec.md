@@ -2,6 +2,31 @@ Current policy: product v9 (2026-11-11), acceptance section 7.109 and company-pr
 
 ## ADDED Requirements
 
+### Requirement: Fallible model review preserves uncertainty and bounded use
+The extraction and source-review stages MUST retain actual model/reasoning attribution. Logical pool names, cost, two agreeing responses and a completed review MUST NOT be represented as guarantees of semantic truth or independent error probabilities. Existing permitted fallback routing MAY select the same model; reports MUST disclose that observation without silently changing shared routing or adding another call. Demonstrated local defects MUST be distinguished from semantic mistakes already present in saved model output.
+
+Supported source-native approximations and disclosure states MUST remain usable with their original limits. Unconfirmed assertions and known errors MUST remain distinct; known errors MUST be restricted through the existing local-use owners without erasing unrelated supported content. The existing reader MUST preserve these restrictions, pending status and missing-information metadata when guarded research records are appended. Read-only queries MUST NOT trigger model work.
+
+#### Scenario: The reviewer misses a period or citation error
+- **WHEN** independent source checking finds that an automatically reviewed assertion mixes future plans with current actions or lacks its own supporting page
+- **THEN** the automatic residual and actual model attribution remain recorded, while the guarded research projection restricts the affected assertion through the existing owner
+- **AND** model agreement does not promote it to certain truth, and neither historical scores nor unrelated facts are rewritten
+
+#### Scenario: A report disclosure item is marked not applicable
+- **WHEN** the original item establishes only its disclosure applicability and a broader claim of no events cannot be confirmed
+- **THEN** research use may quote the original disclosure state with an explicit limitation rather than forcing a broader definite answer
+- **AND** unconfirmed objects are not called proved false or removed from the frozen quality denominator to manufacture a pass
+
+#### Scenario: Bounded optimization does not meet the automatic-quality target
+- **WHEN** the approved iteration or resource limit is reached without meeting the frozen target
+- **THEN** the current automatic-scale acceptance remains failed and useful guarded research content may still be delivered with its limitations
+- **AND** no recursive review, new cohort, threshold reduction or production enablement is implicitly authorized
+
+#### Scenario: Independent use restrictions are added after a saved supplement
+- **WHEN** a saved enrichment references an originally unannotated parent and only an independent UseReview has since been added
+- **THEN** the read owner may retain the supplement only if removing that annotation exactly reproduces the original complete parent hash, while applying all current restrictions
+- **AND** the child identity, original model context and judgment hashes remain unchanged, authored/source/model-review changes remain incompatible, and new task execution still binds the exact current full hash
+
 ### Requirement: New extraction identities retain gateway JSON recovery and local metric tolerance
 New workpaper extraction processing identities MUST declare `workpaper_gateway_json_contract=json_object_local_shape.v1` and request only a JSON object at the existing gateway boundary. The original gateway MUST own admitted parse/truncation recovery and charge it to the same company budget. Business fields and individual metrics MUST continue through the existing local standardization and source review; the gateway object check MUST NOT impose the full strict business schema before a safely limited metric can be retained. Legacy identities without this field MUST preserve their text/local-shape behavior. Truncated strings, values or missing business content MUST NOT be invented or completed locally, and offline replays MUST NOT alter original model failures or acceptance scores.
 

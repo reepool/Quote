@@ -1,0 +1,43 @@
+{
+  "card": "6.GW",
+  "review": "No remaining implementation blocker; service reload and final API equality remain GW3b.",
+  "removed_owned_roots": [
+    {
+      "path": "/home/python/Quote/data/QuoteBak/company-profile-6gw-a-enrichment-tests",
+      "entries": 18,
+      "logical_bytes_without_following_links": 138726
+    },
+    {
+      "path": "/home/python/Quote/data/QuoteBak/company-profile-6gw-b2-preview-o_hvq_q8",
+      "entries": 297,
+      "logical_bytes_without_following_links": 18210237
+    },
+    {
+      "path": "/home/python/Quote/data/QuoteBak/company-profile-6gw-a-baseline-cDMV2r",
+      "entries": 15,
+      "logical_bytes_without_following_links": 1444535
+    },
+    {
+      "path": "/home/python/Quote/data/QuoteBak/company-profile-6gw-a-sync-regression",
+      "entries": 136,
+      "logical_bytes_without_following_links": 957207
+    },
+    {
+      "path": "/home/python/Quote/data/QuoteBak/company-profile-6gw-a-targeted-regression",
+      "entries": 152,
+      "logical_bytes_without_following_links": 1087449
+    },
+    {
+      "path": "/home/python/Quote/data/QuoteBak/company-profile-6gw-b2-preview-bez8t0wy",
+      "entries": 222,
+      "logical_bytes_without_following_links": 54910
+    }
+  ],
+  "logical_bytes_removed": 21893064,
+  "main_dataset_source_and_old_GU_GV_evidence_deleted": false,
+  "unknown_or_parallel_temp_roots_deleted": false,
+  "retained": "One persistent GW evidence package; readonly post-restart verifier retained under api/.",
+  "new_model_calls": 0,
+  "service_restart_required": true,
+  "A_active_review_time": "not separately metered; do not equate this with elapsed tool/agent wait time"
+}

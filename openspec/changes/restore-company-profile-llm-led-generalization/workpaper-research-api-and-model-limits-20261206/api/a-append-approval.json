@@ -1,0 +1,9 @@
+{
+  "card": "6.GW",
+  "authorized": true,
+  "reviewer": "A; user-authorized research delivery implementation",
+  "operator_sha256": "27cf324a7a4bb92371aefe8e9c983dbf6eef1d8d795ce22f58840292295ad887",
+  "preview_sha256": "ef8384fe98a265d44fb852d0633a38276e4585ef321fcb400a20748055b40f3e",
+  "scope": "Append only the 46 exact manifest records for 20 research profiles; no model calls, service changes or overwritten original files.",
+  "review": "Current typed/query/export/fresh preview preserves original 555 files and 99 projections; four uncertainty reasons are visible, Mango three original supplements and Tielong sixteen remain, all prior restrictions persist. New model runs still require exact full-parent binding."
+}

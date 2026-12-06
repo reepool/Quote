@@ -1,0 +1,44 @@
+[
+  {
+    "path": "docs/development/company_profile_product_and_industry_semantic_requirements.md",
+    "original_bytes_preserved": true,
+    "baseline_sha256": "8eee41949abab90c1d5465765ac4d3d2346b5fa7696f4bca6a574028bd0afa6f",
+    "after_sha256": "8741a5444b1cf93fda0ede951b46ab2b00510c2a9f1a44a79e040a794a844804",
+    "insertions": 1
+  },
+  {
+    "path": "docs/development/company_profile_acceptance_program.md",
+    "original_bytes_preserved": true,
+    "baseline_sha256": "81ded053fe5abf6634dea515b4b4056f34bd8d8895b8c5641b202bd36079c3f5",
+    "after_sha256": "cdaaa54b6e9ef383e72dce39c31955223bb7ac4ba0d4fe6494f04fead8941ef5",
+    "insertions": 2
+  },
+  {
+    "path": "docs/development/company_profile_delivery_plan.md",
+    "original_bytes_preserved": true,
+    "baseline_sha256": "23b8ce6ec3e78f609b963b5b819e02d799e36a7d56b43a80a46c1b4152dfa744",
+    "after_sha256": "e711f646ca14c61565240bdc1a6d984d7d78aa16c9873e126d2474944c77d08d",
+    "insertions": 1
+  },
+  {
+    "path": "openspec/changes/restore-company-profile-llm-led-generalization/proposal.md",
+    "original_bytes_preserved": true,
+    "baseline_sha256": "4e5bfd8be29eba014665a5aff6cbccaff79d4a2e5b680f363918ecdc28ab35df",
+    "after_sha256": "07273761ea74e3ae1bca5d2ea92d1a0226509478b7712e1169c2d55cd18e3289",
+    "insertions": 1
+  },
+  {
+    "path": "openspec/changes/restore-company-profile-llm-led-generalization/design.md",
+    "original_bytes_preserved": true,
+    "baseline_sha256": "4530dd15d1a661f05d975b72cfa2b85e64efe109d675bb22a19369c3a438e97d",
+    "after_sha256": "ae226a320a255f3f2fd03737b869a4cb8c505d325b42eda76496e2c4ea7dd9ea",
+    "insertions": 1
+  },
+  {
+    "path": "openspec/changes/restore-company-profile-llm-led-generalization/tasks.md",
+    "original_bytes_preserved": true,
+    "baseline_sha256": "ead7145cef141796a029c323db663b153327f4da0fef14255a05b0ba82a2e781",
+    "after_sha256": "51a9f6d7d89320a252800fa3f1a5a7d8a2e9eefc6c8c7332bdc862e4e6b79d98",
+    "insertions": 1
+  }
+]

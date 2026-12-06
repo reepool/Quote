@@ -1,0 +1,614 @@
+{
+  "task": "6.GW2 / B1",
+  "permanent_regression_addendum": {
+    "file": "tests/unit/test_research/test_company_profile_6gw_review_guidance.py",
+    "command": "python -B -m pytest -q [task-local cache/basetemp] tests/unit/test_research/test_company_profile_6gw_review_guidance.py",
+    "passed": 2,
+    "failed": 0,
+    "duration_seconds": 3.97,
+    "scope": "Controlled original review_workpaper path; v10 initial/repair/final existing own-citation instructions, v9 complete semantic payloads equal existing v8. No new business code or real calls.",
+    "historical_fingerprint_failures": "Preserved unchanged; not rerun or expectations updated.",
+    "temporary_root_removed": "/home/python/Quote/data/QuoteBak/company-profile-6gw-b1-regression-yWDQJGMd",
+    "previous_counts_are_historical": true
+  },
+  "baseline_head": "09c0b5e4cce0b8be97555e50c5275332c257759b",
+  "archive": "openspec/changes/restore-company-profile-llm-led-generalization/workpaper-repair-and-remaining-delivery-20261205/execution/original-execution.tar.gz",
+  "archive_sha256": "8be7091777a931e1e5438c471d9487e131608104cfb7dafa4625746a24dd52d1",
+  "records": {
+    "bp-work-5ca890be9e850f0b41bc3c0d": {
+      "member": "remaining13/output/company_profile_common_core.v1/bp-work-5ca890be9e850f0b41bc3c0d.json",
+      "sha256": "1958c250a6c0225e491336ef5a744c8a08fd6f4d2f3c3028cd544621b21eb0a7",
+      "instrument_id": "000626.SZ",
+      "calls": [
+        {
+          "purpose": "extract_profile_workpaper",
+          "request_id": "bp-work-5ca890be9e850f0b41bc3c0d:workpaper:extract",
+          "response_hash": "9e504165704e2141cc1916de25e6ba7b728ca55cfba7da3682bb4517e1a1ff6c",
+          "source_label": "scorpio:deepseek-flash",
+          "selected_profile": "semantic_extraction__scorpio_deepseek",
+          "request_model": "deepseek-v4-flash",
+          "reported_model": "deepseek-v4-flash",
+          "reasoning_effort": "high",
+          "physical_receipt_member": "remaining13/checkpoints/executions/profile-http-8f067028f1ac3d159a4ae8783d6a4320/receipts/007.json",
+          "physical_receipt_sha256": "894470a43ca632b0d82b264a6e700b448eaae66eb6d378959bd40700301f8067",
+          "prompt_checks": {
+            "current_evidence_instructions_sent": true,
+            "explicit_clause_binding": true,
+            "explicit_approximation_reminder": false,
+            "explicit_checkbox_reminder": false,
+            "compact_omit_exact_default_instruction": true
+          }
+        },
+        {
+          "purpose": "review_profile_workpaper",
+          "request_id": "bp-work-5ca890be9e850f0b41bc3c0d:workpaper:review",
+          "response_hash": "dd379b9ea30f761a3521063b0125e453bbbc9626967c58437af22e584d108870",
+          "source_label": "scorpio:grok-4.7",
+          "selected_profile": "workpaper_review__scorpio_grok",
+          "request_model": "grok-4.7",
+          "reported_model": "grok-4.7",
+          "reasoning_effort": "high",
+          "physical_receipt_member": "remaining13/checkpoints/executions/profile-http-8f067028f1ac3d159a4ae8783d6a4320/receipts/008.json",
+          "physical_receipt_sha256": "6c1f59af383b2dcbd82c65acdbf183b9604a595fc45a5961f85cfdcd359ec40a",
+          "prompt_checks": {
+            "current_evidence_instructions_sent": false,
+            "own_bound_citation_check": false,
+            "explicit_other_source_is_citation_defect": false,
+            "whole_assertion_period_qualifications_check": true,
+            "do_not_turn_plans_into_operations": true,
+            "explicit_approximation_reminder": false,
+            "explicit_checkbox_reminder": false
+          }
+        },
+        {
+          "purpose": "verify_profile_workpaper_repair",
+          "request_id": "bp-work-5ca890be9e850f0b41bc3c0d:workpaper:repair-verify",
+          "response_hash": "0dc54d27db874b1232396412763306dc3ab710574ab2d1358452797255808d3e",
+          "source_label": "scorpio:chatgpt-sol",
+          "selected_profile": "workpaper_review__scorpio_chatgpt_sol",
+          "request_model": "gpt-6.2-sol",
+          "reported_model": "gpt-6.2-sol",
+          "reasoning_effort": "xhigh",
+          "physical_receipt_member": "remaining13/checkpoints/executions/profile-http-8f067028f1ac3d159a4ae8783d6a4320/receipts/010.json",
+          "physical_receipt_sha256": "73fe378d59c59f5acb33c1183e09c4ac228cc3512026102793147582db97c4e5"
+        }
+      ]
+    },
+    "bp-work-cffb032ff7cf1238e4b21c1a": {
+      "member": "remaining13/output/company_profile_common_core.v1/bp-work-cffb032ff7cf1238e4b21c1a.json",
+      "sha256": "a13f5b54bc9d9b902b1f64271cf687a27971ac1552e20fda8ebd9fc20fd442d0",
+      "instrument_id": "600926.SH",
+      "calls": [
+        {
+          "purpose": "extract_profile_workpaper",
+          "request_id": "bp-work-817dc2857c695a27775a5997:workpaper:extract",
+          "response_hash": "78fdc5d6ab2760fec8ee49e35e17837bf701e421798f6bcc20e1efdab648a5b9",
+          "source_label": "scorpio:deepseek-flash",
+          "selected_profile": "semantic_extraction__scorpio_deepseek",
+          "request_model": "deepseek-v4-flash",
+          "reported_model": "deepseek-v4-flash",
+          "reasoning_effort": "high",
+          "physical_receipt_member": "remaining13/checkpoints/executions/profile-http-588a26e2f270b1032941af1703486d0d/receipts/002.json",
+          "physical_receipt_sha256": "121f61e8ec0408ecff3af6a927166cf675676a71a05465577dcb9b604ae574bd",
+          "prompt_checks": {
+            "current_evidence_instructions_sent": true,
+            "explicit_clause_binding": true,
+            "explicit_approximation_reminder": false,
+            "explicit_checkbox_reminder": false,
+            "compact_omit_exact_default_instruction": true
+          }
+        },
+        {
+          "purpose": "review_profile_workpaper",
+          "request_id": "bp-work-cffb032ff7cf1238e4b21c1a:workpaper:review",
+          "response_hash": "d6ed441b9c44d8d12e9c2cf74c96ed226e1e81a97e127b6dd34ac4b5d7935d60",
+          "source_label": "scorpio:deepseek-flash",
+          "selected_profile": "workpaper_review__scorpio_deepseek",
+          "request_model": "deepseek-v4-flash",
+          "reported_model": "deepseek-v4-flash",
+          "reasoning_effort": "high",
+          "physical_receipt_member": "remaining13/checkpoints/executions/profile-http-588a26e2f270b1032941af1703486d0d/receipts/005.json",
+          "physical_receipt_sha256": "395a60f5adc9bb3b5fb9ce28e085d780c9adacb81a0de0e71bc8e46b2a7371d2",
+          "prompt_checks": {
+            "current_evidence_instructions_sent": false,
+            "own_bound_citation_check": false,
+            "explicit_other_source_is_citation_defect": false,
+            "whole_assertion_period_qualifications_check": true,
+            "do_not_turn_plans_into_operations": true,
+            "explicit_approximation_reminder": false,
+            "explicit_checkbox_reminder": false
+          }
+        },
+        {
+          "purpose": "verify_profile_workpaper_repair",
+          "request_id": "bp-work-cffb032ff7cf1238e4b21c1a:workpaper:repair-verify",
+          "response_hash": "e44a79889eb351c9d88b8625975b81f9bdda9f41f691a73eeb03528ba6fcf7bd",
+          "source_label": "scorpio:chatgpt-sol",
+          "selected_profile": "workpaper_review__scorpio_chatgpt_sol",
+          "request_model": "gpt-6.2-sol",
+          "reported_model": "gpt-6.2-sol",
+          "reasoning_effort": "xhigh",
+          "physical_receipt_member": "remaining13/checkpoints/executions/profile-http-588a26e2f270b1032941af1703486d0d/receipts/007.json",
+          "physical_receipt_sha256": "a7151c28f382e3ee797007e82e939fa3777664be239e22fb8c83e93ea4687471"
+        }
+      ]
+    },
+    "bp-work-7500960b8fc5def0eb594e82": {
+      "member": "remaining13/output/company_profile_common_core.v1/bp-work-7500960b8fc5def0eb594e82.json",
+      "sha256": "73bc0cde79711a43e46fa7e15380bb9afa6eb2afc3707c9fedaf071042cc3f3a",
+      "instrument_id": "300308.SZ",
+      "calls": [
+        {
+          "purpose": "extract_profile_workpaper",
+          "request_id": "bp-work-490b4c1e086165adbbdcafef:workpaper:extract",
+          "response_hash": "9c237024624300074729f8521b09d739400388c0c3103a6b216b21d3cfeada7e",
+          "source_label": "scorpio:deepseek-flash",
+          "selected_profile": "semantic_extraction__scorpio_deepseek",
+          "request_model": "deepseek-v4-flash",
+          "reported_model": "deepseek-v4-flash",
+          "reasoning_effort": "high",
+          "physical_receipt_member": "remaining13/checkpoints/executions/profile-http-cf815d9dbd0a0b55fedd8e8ee39c7c78/receipts/002.json",
+          "physical_receipt_sha256": "09092568f5455468f5be406bb236a96b0bbe52fdb3faf2b21c689962f2045cef",
+          "prompt_checks": {
+            "current_evidence_instructions_sent": true,
+            "explicit_clause_binding": true,
+            "explicit_approximation_reminder": false,
+            "explicit_checkbox_reminder": false,
+            "compact_omit_exact_default_instruction": true
+          }
+        },
+        {
+          "purpose": "review_profile_workpaper",
+          "request_id": "bp-work-7500960b8fc5def0eb594e82:workpaper:review",
+          "response_hash": "646e3c539a20ddc187eb6711c84cd99bd640b8b5ec1b0746a9a653e739314e8a",
+          "source_label": "scorpio:grok-4.7",
+          "selected_profile": "workpaper_review__scorpio_grok",
+          "request_model": "grok-4.7",
+          "reported_model": "grok-4.7",
+          "reasoning_effort": "high",
+          "physical_receipt_member": "remaining13/checkpoints/executions/profile-http-cf815d9dbd0a0b55fedd8e8ee39c7c78/receipts/003.json",
+          "physical_receipt_sha256": "79154206536cc80f747dd0c0c2c879ce000e8cad4a6769180fb4ce833cc910f3",
+          "prompt_checks": {
+            "current_evidence_instructions_sent": false,
+            "own_bound_citation_check": false,
+            "explicit_other_source_is_citation_defect": false,
+            "whole_assertion_period_qualifications_check": true,
+            "do_not_turn_plans_into_operations": true,
+            "explicit_approximation_reminder": false,
+            "explicit_checkbox_reminder": false
+          }
+        }
+      ]
+    },
+    "bp-work-e5a6bebd94a94f4a63528967": {
+      "member": "remaining13/output/company_profile_common_core.v1/bp-work-e5a6bebd94a94f4a63528967.json",
+      "sha256": "c0af16c0f12f05e4adae37813bdb540b2e061bd8846cf78514dc8ea4618d7349",
+      "instrument_id": "603882.SH",
+      "calls": [
+        {
+          "purpose": "extract_profile_workpaper",
+          "request_id": "bp-work-7ee0ca8ea984e6a1074a0acf:workpaper:extract",
+          "response_hash": "4b677ab0823c87b7ed7869b01f31df631d34ac753849139fdfe5ef773c82e326",
+          "source_label": "scorpio:deepseek-flash",
+          "selected_profile": "semantic_extraction__scorpio_deepseek",
+          "request_model": "deepseek-v4-flash",
+          "reported_model": "deepseek-v4-flash",
+          "reasoning_effort": "high",
+          "physical_receipt_member": "remaining13/checkpoints/executions/profile-http-e20acb859a6c7a4930bab9da7371d7ac/receipts/003.json",
+          "physical_receipt_sha256": "cd3cdf2f7a5278671c891077cb94a8fa82fc3421b04771ee36480374e50af7df",
+          "prompt_checks": {
+            "current_evidence_instructions_sent": true,
+            "explicit_clause_binding": true,
+            "explicit_approximation_reminder": false,
+            "explicit_checkbox_reminder": false,
+            "compact_omit_exact_default_instruction": true
+          }
+        },
+        {
+          "purpose": "review_profile_workpaper",
+          "request_id": "bp-work-e5a6bebd94a94f4a63528967:workpaper:review",
+          "response_hash": "c34129373c9167046f2937e36ae70ebec16e2eff5f1e4b4c7d30105885c4413f",
+          "source_label": "scorpio:grok-4.7",
+          "selected_profile": "workpaper_review__scorpio_grok",
+          "request_model": "grok-4.7",
+          "reported_model": "grok-4.7",
+          "reasoning_effort": "high",
+          "physical_receipt_member": "remaining13/checkpoints/executions/profile-http-e20acb859a6c7a4930bab9da7371d7ac/receipts/004.json",
+          "physical_receipt_sha256": "2998f60e6cbc34f8a1376833e623d6017b164cb14da9acd1a22109c642ae8c2c",
+          "prompt_checks": {
+            "current_evidence_instructions_sent": false,
+            "own_bound_citation_check": false,
+            "explicit_other_source_is_citation_defect": false,
+            "whole_assertion_period_qualifications_check": true,
+            "do_not_turn_plans_into_operations": true,
+            "explicit_approximation_reminder": false,
+            "explicit_checkbox_reminder": false
+          }
+        }
+      ]
+    },
+    "bp-work-5a3352186073d5b79917fa36": {
+      "member": "remaining13/output/company_profile_common_core.v1/bp-work-5a3352186073d5b79917fa36.json",
+      "sha256": "63ae61860c3aa946da4c0347f6a8dbf806597b077fe552eff6b60c48a33b9c21",
+      "instrument_id": "300413.SZ",
+      "calls": [
+        {
+          "purpose": "extract_profile_workpaper",
+          "request_id": "bp-work-a70f950223cadd2629b41c87:workpaper:extract",
+          "response_hash": "bc7d74137eb29229e7325d8999ea2539e80380118a55c9328590c5935c6ce016",
+          "source_label": "zai:glm-5.3-flash",
+          "selected_profile": "semantic_extraction__zai",
+          "request_model": "glm-5.3-flash",
+          "reported_model": "glm-5.3-flash",
+          "reasoning_effort": "high",
+          "physical_receipt_member": "remaining13/checkpoints/executions/profile-http-571cbbe486516edbdde693bd9fae7fa3/receipts/002.json",
+          "physical_receipt_sha256": "26238ca95cc365910c434f9e4c9e883ae987d4e73b23e13e395388409b5c3281",
+          "prompt_checks": {
+            "current_evidence_instructions_sent": true,
+            "explicit_clause_binding": true,
+            "explicit_approximation_reminder": false,
+            "explicit_checkbox_reminder": false,
+            "compact_omit_exact_default_instruction": true
+          }
+        },
+        {
+          "purpose": "review_profile_workpaper",
+          "request_id": "bp-work-5a3352186073d5b79917fa36:workpaper:review",
+          "response_hash": "d51158fa130e66df64dc2a471e49978e24d54a21bfd4e44f7b6669b1440c8949",
+          "source_label": "scorpio:chatgpt-sol",
+          "selected_profile": "workpaper_review__scorpio_chatgpt_sol",
+          "request_model": "gpt-6.2-sol",
+          "reported_model": "gpt-6.2-sol",
+          "reasoning_effort": "xhigh",
+          "physical_receipt_member": "remaining13/checkpoints/executions/profile-http-571cbbe486516edbdde693bd9fae7fa3/receipts/003.json",
+          "physical_receipt_sha256": "7e617cd043b299dd5e9df8d1e79eaeeab163dd9181621832257e4b618b884c66",
+          "prompt_checks": {
+            "current_evidence_instructions_sent": false,
+            "own_bound_citation_check": false,
+            "explicit_other_source_is_citation_defect": false,
+            "whole_assertion_period_qualifications_check": true,
+            "do_not_turn_plans_into_operations": true,
+            "explicit_approximation_reminder": false,
+            "explicit_checkbox_reminder": false
+          }
+        },
+        {
+          "purpose": "verify_profile_workpaper_repair",
+          "request_id": "bp-work-5a3352186073d5b79917fa36:workpaper:repair-verify",
+          "response_hash": "1269e277755a3fbe18b188f65d010ef969f627d931596073b18a003a7377d34f",
+          "source_label": "scorpio:grok-4.7",
+          "selected_profile": "workpaper_review__scorpio_grok",
+          "request_model": "grok-4.7",
+          "reported_model": "grok-4.7",
+          "reasoning_effort": "high",
+          "physical_receipt_member": "remaining13/checkpoints/executions/profile-http-571cbbe486516edbdde693bd9fae7fa3/receipts/005.json",
+          "physical_receipt_sha256": "51932e047b64ec2e186c9ce060e3a8acfae5eff97599e41dc59e9923c8867a96"
+        }
+      ]
+    },
+    "bp-work-c16c047954cf06e9fc1e07d3": {
+      "member": "remaining13/output/company_profile_common_core.v1/bp-work-c16c047954cf06e9fc1e07d3.json",
+      "sha256": "c1d713b6b9e2cd1e660bbd01867d904e3100b199a32f6926ef0578f0759eb8c4",
+      "instrument_id": "000157.SZ",
+      "calls": [
+        {
+          "purpose": "extract_profile_workpaper",
+          "request_id": "bp-work-23e77653c8b1930ba4b797de:workpaper:extract",
+          "response_hash": "4be33181379f115d80338b8f6466de4cc067ac58718e42af10649515bd7ee94a",
+          "source_label": "scorpio:deepseek-flash",
+          "selected_profile": "semantic_extraction__scorpio_deepseek",
+          "request_model": "deepseek-v4-flash",
+          "reported_model": "deepseek-v4-flash",
+          "reasoning_effort": "high",
+          "physical_receipt_member": "remaining13/checkpoints/executions/profile-http-3baf42fdd14526a50b4a5a24068053f2/receipts/002.json",
+          "physical_receipt_sha256": "e2caf0072ab8358d8e56d3452014c01e0e55b5baf51d2c55a10cd9ce91afcd3a",
+          "prompt_checks": {
+            "current_evidence_instructions_sent": true,
+            "explicit_clause_binding": true,
+            "explicit_approximation_reminder": false,
+            "explicit_checkbox_reminder": false,
+            "compact_omit_exact_default_instruction": true
+          }
+        },
+        {
+          "purpose": "review_profile_workpaper",
+          "request_id": "bp-work-c16c047954cf06e9fc1e07d3:workpaper:review",
+          "response_hash": "12f9268262fa52a1a1df9b0cfd5eadaf921e04f02d9265a6a72464ebbdeb6885",
+          "source_label": "scorpio:grok-4.7",
+          "selected_profile": "workpaper_review__scorpio_grok",
+          "request_model": "grok-4.7",
+          "reported_model": "grok-4.7",
+          "reasoning_effort": "high",
+          "physical_receipt_member": "remaining13/checkpoints/executions/profile-http-3baf42fdd14526a50b4a5a24068053f2/receipts/003.json",
+          "physical_receipt_sha256": "29f9901a2b6803d583c2e553d7b7b11a9320109ed01d6599b57aef00fc544894",
+          "prompt_checks": {
+            "current_evidence_instructions_sent": false,
+            "own_bound_citation_check": false,
+            "explicit_other_source_is_citation_defect": false,
+            "whole_assertion_period_qualifications_check": true,
+            "do_not_turn_plans_into_operations": true,
+            "explicit_approximation_reminder": false,
+            "explicit_checkbox_reminder": false
+          }
+        },
+        {
+          "purpose": "verify_profile_workpaper_repair",
+          "request_id": "bp-work-c16c047954cf06e9fc1e07d3:workpaper:repair-verify",
+          "response_hash": "393871a25ce114afc775f43ea0ebf053ef07cffbca2a5163ec0e9305031b0e51",
+          "source_label": "scorpio:grok-4.7",
+          "selected_profile": "workpaper_review__scorpio_grok",
+          "request_model": "grok-4.7",
+          "reported_model": "grok-4.7",
+          "reasoning_effort": "high",
+          "physical_receipt_member": "remaining13/checkpoints/executions/profile-http-3baf42fdd14526a50b4a5a24068053f2/receipts/006.json",
+          "physical_receipt_sha256": "2f927379bfe147d73126ef23fc6b7435ba539c3b586641bb9722701764f13ca4"
+        }
+      ]
+    }
+  },
+  "residuals": [
+    {
+      "instrument_id": "000626.SZ",
+      "reading_work_id": "bp-work-5ca890be9e850f0b41bc3c0d",
+      "fact_id": "RM-N4",
+      "kind": "citation",
+      "original_text": "公司称近年来在农业产业链和订单农业模式上有探索和尝试积累；中药材全产业链布局处于起步阶段、业务基础较为薄弱，远大种业（甘肃）于2026年2月设立。",
+      "original_period": "2025年度及期后",
+      "original_evidence_ids": [
+        "source-0003"
+      ],
+      "program_preserved_text_period_and_citations": true,
+      "raw_reviewer_checked_id": true,
+      "raw_reviewer_target_findings": [
+        {
+          "finding_id": "F-RM-N4-scope-limit",
+          "element": "revenue_model",
+          "severity": "minor",
+          "issue_type": "other",
+          "action": "limit_subject_scope",
+          "affected_fact_id": "RM-N4",
+          "evidence_ids": [
+            "source-0003"
+          ],
+          "explanation": "source-0003支持完整叙述、时期和引证：公司基于近年来农业产业链探索和订单农业尝试积累开展尽调，2026年2月设立远大种业（甘肃），中药材全产业链布局尚处起步、基础薄弱。但单一business_segment不能同时表达三种关系：行为主体是报告中的公司，中药材全产业链是尚未对应独立行业行的起步方向，远大种业（甘肃）是期后才设立的具名子公司且此处未给出持股或经营边界。不能归并为已指定业务分部，也不应改写成单一named_subsidiary或consolidated_group。",
+          "subject_scope_limit": {
+            "fact_sha256": "6a09b408f8493e6c98bd9274986d55eebc18a640f867202aa7c2621b2337c72f",
+            "narrative_supported": true,
+            "period_supported": true,
+            "evidence_supported": true
+          }
+        }
+      ],
+      "own_final_checked_this_unchanged_fact": false
+    },
+    {
+      "instrument_id": "600926.SH",
+      "reading_work_id": "bp-work-cffb032ff7cf1238e4b21c1a",
+      "fact_id": "oi-n03",
+      "kind": "citation",
+      "original_text": "公司通过分支机构、线上渠道和客服中心开展运营；线下分支机构覆盖杭州、浙江省内其他地区以及北京、上海、深圳、南京、合肥等重点城市，并在上海设立资金营运中心。",
+      "original_period": "2025年12月31日",
+      "original_evidence_ids": [
+        "source-0046"
+      ],
+      "program_preserved_text_period_and_citations": true,
+      "raw_reviewer_checked_id": true,
+      "raw_reviewer_target_findings": [],
+      "own_final_checked_this_unchanged_fact": false
+    },
+    {
+      "instrument_id": "600926.SH",
+      "reading_work_id": "bp-work-cffb032ff7cf1238e4b21c1a",
+      "fact_id": "od-n06",
+      "kind": "period",
+      "original_text": "公司推进数智赋能，上线“零售大模型助手”等平台，推进智慧柜台与网点转型，迭代升级“鹰眼系统”，探索AI在财富、营销、风控、降本等领域的应用。",
+      "original_period": "2025年度",
+      "original_evidence_ids": [
+        "source-0043",
+        "source-0046",
+        "source-0049"
+      ],
+      "program_preserved_text_period_and_citations": true,
+      "raw_reviewer_checked_id": true,
+      "raw_reviewer_target_findings": [],
+      "own_final_checked_this_unchanged_fact": false
+    },
+    {
+      "instrument_id": "300308.SZ",
+      "reading_work_id": "bp-work-7500960b8fc5def0eb594e82",
+      "fact_id": "F-OD-02",
+      "kind": "approximation",
+      "original_text": "Lightcounting预测2026年全球数通光模块市场规模228亿美元、2030年414亿美元、2025-2030年复合增长率20%；2026年800G和1.6T光模块合计市场规模146亿美元，占整体约64%。",
+      "original_period": "2025年度",
+      "original_evidence_ids": [
+        "source-0014"
+      ],
+      "program_preserved_text_period_and_citations": true,
+      "raw_reviewer_checked_id": true,
+      "raw_reviewer_target_findings": [],
+      "own_final_checked_this_unchanged_fact": null,
+      "metric_index": 4,
+      "raw_metric": {
+        "name": "2026年800G和1.6T光模块合计市场规模占整体比重",
+        "raw_value": "64%",
+        "subject_scope": "unclear",
+        "period": "2026年预测",
+        "unit": "%",
+        "value": "64",
+        "uncertainty_reason": "第三方行业/市场预测，非公司口径"
+      },
+      "consumed_metric": {
+        "name": "2026年800G和1.6T光模块合计市场规模占整体比重",
+        "raw_value": "64%",
+        "value": "64",
+        "unit": "%",
+        "source_unit": null,
+        "currency": null,
+        "subject_scope": "unclear",
+        "period": "2026年预测",
+        "comparison_basis": null,
+        "qualifier": "exact",
+        "uncertainty_reason": "第三方行业/市场预测，非公司口径"
+      }
+    },
+    {
+      "instrument_id": "603882.SH",
+      "reading_work_id": "bp-work-e5a6bebd94a94f4a63528967",
+      "fact_id": "MC03",
+      "kind": "unconfirmed_disclosure_state",
+      "original_text": "报告期内公司业务、产品或服务未发生重大变化或调整；新增重要非主营业务不适用。",
+      "original_period": "2025年度",
+      "original_evidence_ids": [
+        "source-0024",
+        "source-0015"
+      ],
+      "program_preserved_text_period_and_citations": true,
+      "raw_reviewer_checked_id": true,
+      "raw_reviewer_target_findings": [],
+      "own_final_checked_this_unchanged_fact": null
+    },
+    {
+      "instrument_id": "300413.SZ",
+      "reading_work_id": "bp-work-5a3352186073d5b79917fa36",
+      "fact_id": "MC-F2",
+      "kind": "unconfirmed_disclosure_state",
+      "original_text": "公司报告期内业务、产品或服务发生重大变化或调整有关情况：不适用（即未发生重大变化或调整）。",
+      "original_period": "2025年度",
+      "original_evidence_ids": [
+        "source-0009"
+      ],
+      "program_preserved_text_period_and_citations": true,
+      "raw_reviewer_checked_id": true,
+      "raw_reviewer_target_findings": [],
+      "own_final_checked_this_unchanged_fact": false
+    },
+    {
+      "instrument_id": "000157.SZ",
+      "reading_work_id": "bp-work-c16c047954cf06e9fc1e07d3",
+      "fact_id": "mc-n2",
+      "kind": "unconfirmed_disclosure_state",
+      "original_text": "公司称报告期内业务、产品或服务未发生重大变化或调整，但合并范围发生变动，具体参见合并范围的变更；取得和处置子公司情况表标注不适用。",
+      "original_period": "2025年度",
+      "original_evidence_ids": [
+        "source-0018",
+        "source-0033"
+      ],
+      "program_preserved_text_period_and_citations": true,
+      "raw_reviewer_checked_id": true,
+      "raw_reviewer_target_findings": [],
+      "own_final_checked_this_unchanged_fact": false
+    },
+    {
+      "instrument_id": "300308.SZ",
+      "reading_work_id": "bp-work-7500960b8fc5def0eb594e82",
+      "fact_id": "MC-N1",
+      "kind": "unconfirmed_disclosure_state",
+      "original_text": "本年度新纳入合并范围的子公司主要有旭创投资、深度智冷、Picmore Thailand、TeraHop Holdings、TeraHop Photonics、创泽云投资、重庆澈界、Vincrest Pte、Lunaris Holding等；报告期内公司业务、产品或服务未发生重大变化或调整。",
+      "original_period": "2025年度",
+      "original_evidence_ids": [
+        "source-0030"
+      ],
+      "program_preserved_text_period_and_citations": true,
+      "raw_reviewer_checked_id": true,
+      "raw_reviewer_target_findings": [],
+      "own_final_checked_this_unchanged_fact": null
+    }
+  ],
+  "original_api": {
+    "path": "openspec/changes/restore-company-profile-llm-led-generalization/workpaper-repair-and-remaining-delivery-20261205/delivery/api-batch.json",
+    "sha256": "19abfcbb532d85faae2b6cabe61ebe89247d7287a629868c83a556208d585384",
+    "unconfirmed_rows": [
+      {
+        "reading_work_id": "bp-work-e5a6bebd94a94f4a63528967",
+        "fact_id": "MC03",
+        "state": "reviewed",
+        "review_basis": "model_source_check",
+        "model_review_stage": "initial",
+        "reasons": []
+      },
+      {
+        "reading_work_id": "bp-work-5a3352186073d5b79917fa36",
+        "fact_id": "MC-F2",
+        "state": "reviewed",
+        "review_basis": "model_source_check",
+        "model_review_stage": "initial",
+        "reasons": []
+      },
+      {
+        "reading_work_id": "bp-work-c16c047954cf06e9fc1e07d3",
+        "fact_id": "mc-n2",
+        "state": "reviewed",
+        "review_basis": "model_source_check",
+        "model_review_stage": "initial",
+        "reasons": []
+      },
+      {
+        "reading_work_id": "bp-work-7500960b8fc5def0eb594e82",
+        "fact_id": "MC-N1",
+        "state": "reviewed",
+        "review_basis": "model_source_check",
+        "model_review_stage": "initial",
+        "reasons": []
+      }
+    ]
+  },
+  "verified_counts": {
+    "residual_objects": 8,
+    "owning_records": 6,
+    "matched_physical_receipts": 16,
+    "unconfirmed_api_rows": 4,
+    "new_model_calls": 0,
+    "new_tests": 0,
+    "production_files_changed": 1
+  },
+  "conclusion": {
+    "residual_origin": "八个目标的原始抽取响应已经含有当前偏差；text/period/evidence_ids在消费后保持。四明确错误与四未确证分开，不重判原分数。",
+    "actual_models": "六份残差所属稿件的抽取为DeepSeek v4 Flash high（五份）或GLM-5.3-Flash high（一份）。初核为Grok high（四份）、Sol xhigh（一份）、DeepSeek v4 Flash high（一份）。仅这六份，不外推20家或模型错误独立概率。",
+    "same_model_review": "600926.SH抽取与初核均为scorpio:deepseek-flash / deepseek-v4-flash / high；其后Sol xhigh只核修订候选，未核这两个未改对象。workpaper_review池不能称为每次高阶异模型。",
+    "exact_default": "300308.SZ/F-OD-02/metrics[4]原始raw_value已经是64%，且未提供qualifier。WorkpaperMetric.preserve_source_qualifier按raw字面推导exact；raw含近/约时会推导approximate。未见程序删约，不能靠强制null或跨句猜测修正这个语义遗漏。",
+    "direct_implementation_defect": "review_workpaper的evidence_review成员判断漏列既有v10，只含v8/v9；六份实际初核请求均未发送已有EVIDENCE_REVIEW_INSTRUCTIONS，而使用通用COMPACT_REVIEW_INSTRUCTIONS。抽取端已正确识别v10。此为可证接线遗漏，不等于已证明两引用错误完全由该遗漏造成。",
+    "fix": "仅workpaper_review.py增加既有TABLE_COLUMN_UNCERTAINTY_SECTION_GUIDE_VERSION导入及evidence_review集合成员，共4行新增/2行删除；无新guide/字段/语义正则/共享路由变动。",
+    "prompt_sufficiency": "引用要求抽取实际已发送；初核自身引用专门指令因上述遗漏未发送，已恢复。实际精简路径没有逐字带上旧长提示中的近/约/超和不适用示例，仍有原写法/完整断言/限定/期间及计划非实绩通用要求；这只是策略具体性差异，未据此强造更多提示修改或宣称模型能力上限已证。",
+    "api_label_omission": "四未确证对象在原GV api-batch确为reviewed且reasons空。模型过度概括是生成/漏检问题；已知未确证未通过UseReview进入API为独立交付标注遗漏。B2负责新GW副本精确source_only+limitation，B1不改消费者或原GV。",
+    "no_semantic_improvement_claim": "0新真实调用；保存响应和受控验证只能证明原因与接线，不证明源确认率改善、99%达标或模型错误不可避免。"
+  },
+  "validation": {
+    "archived_evidence": "只在内存读取权威tar；核archive SHA、六所属record SHA、raw_content/response_hash/response_payload及16个匹配物理回执。无解包或重复源。",
+    "existing_tests": {
+      "passed": 36,
+      "failed": 2,
+      "duration_seconds": 13.73,
+      "new_test_files": 0,
+      "failed_nodes": "test_company_profile_6go_core_source_pairing.py::test_old_complete_provider_wires_remain_byte_identical 的v4/v8两例",
+      "failure_detail": "均在未由本补丁修改的抽取wire index1的历史指纹断言处失败；未做基线重跑，不冒称全绿，不调整预期。其余现有v9/v10、源绑定/拒绝及v8指令验证通过。"
+    },
+    "controlled_existing_fixture": "复用6gl.exercise分别运行既有v9/v10，各selection/extract/review/repair/final共5次受控传输；两次均completed，修后初核/修订/终核分别含已有EVIDENCE_*指令。socket禁止联网；无新测试文件。",
+    "diff_check": "git diff --check -- research/company_profile/workpaper_review.py 通过。",
+    "new_paid_or_network_calls": 0,
+    "exact_and_readonly_evidence_scope": "仅8残差/6所属稿/4原API标注；未扩全20模型统计。",
+    "command_scope": [
+      "python -B -m pytest -q [task-local cache/basetemp] tests/unit/test_research/test_company_profile_6gv_table_context.py tests/unit/test_research/test_company_profile_6gv_fallback_review.py tests/unit/test_research/test_company_profile_6go_core_source_pairing.py::test_old_complete_provider_wires_remain_byte_identical tests/unit/test_research/test_company_profile_6go_core_source_pairing.py::test_v9_only_replaces_first_selection_guidance_and_inherits_v8_semantic_wires tests/unit/test_research/test_company_profile_6gm_source_review.py::test_v8_replaces_stage_guides_on_all_five_provider_wires",
+      "Reuse tests.unit.test_research.test_company_profile_6gl_earning_consideration.exercise(V9/V10), with socket denied, assert EVIDENCE_REVIEW/REPAIR/VERIFY_INSTRUCTIONS in corresponding system messages.",
+      "git diff --check -- research/company_profile/workpaper_review.py"
+    ]
+  },
+  "files": {
+    "modified": [
+      "research/company_profile/workpaper_review.py"
+    ],
+    "new": [
+      "openspec/changes/restore-company-profile-llm-led-generalization/workpaper-research-api-and-model-limits-20261206/model-residuals.md",
+      "openspec/changes/restore-company-profile-llm-led-generalization/workpaper-research-api-and-model-limits-20261206/model-residuals.json"
+    ],
+    "unchanged_allowed_files": {
+      "research/company_profile/workpaper_metric_format.py": "eb2415e1491a4af0c54e21ac91e78535d11ba712078bcb3d8cd140f3d4f3cf5f",
+      "research/company_profile/workpaper_llm.py": "a5db880106136d6183b30f31919fd5ff0e049a930ac3a6d6694b215d82da59ae"
+    },
+    "review_sha256_before": "5107e55aa129de7abe8e7b924dc1b566654df35025b0fcc723ff69b54b1d5261",
+    "review_sha256_after": "37a274bfa174645ddb41615591833fe1fdea1b23da9f613a4d8c0c704c91daa4",
+    "existing_dirty": "开始已记录git status --short --branch；既有dirty、A/B2并行文件及主数据未由B1修改。",
+    "git_actions": "无commit/push；交A独审与整卡收口。",
+    "temporary_root": "/home/python/Quote/data/QuoteBak/company-profile-6gw-b1-Gu2RvABe",
+    "cleanup": "证据持久后删除本人上述pytest/cache临时根；无新增源副本；释放字节未计量。"
+  }
+}

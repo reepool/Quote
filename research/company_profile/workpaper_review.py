@@ -1247,7 +1247,8 @@ def review_workpaper(
     from .workpaper_llm import (_model_call, METRIC_FORMAT_INSTRUCTIONS,
         EARNING_FIRST_SECTION_GUIDE_VERSION, EARNING_FIRST_INSTRUCTIONS,
         EARNING_CONSIDERATION_SECTION_GUIDE_VERSION, EARNING_CONSIDERATION_INSTRUCTIONS,
-        EVIDENCE_REVIEW_SECTION_GUIDE_VERSION, CORE_SOURCE_PAIRING_SECTION_GUIDE_VERSION)
+        EVIDENCE_REVIEW_SECTION_GUIDE_VERSION, CORE_SOURCE_PAIRING_SECTION_GUIDE_VERSION,
+        TABLE_COLUMN_UNCERTAINTY_SECTION_GUIDE_VERSION)
 
     facts = _fact_map(paper)
     sources = {item.evidence_id: item for item in paper.evidence}
@@ -1256,7 +1257,8 @@ def review_workpaper(
     target_notes = []
     scope_note_ids = set()
     evidence_review = identity.get("section_guide_version") in {
-        EVIDENCE_REVIEW_SECTION_GUIDE_VERSION, CORE_SOURCE_PAIRING_SECTION_GUIDE_VERSION}
+        EVIDENCE_REVIEW_SECTION_GUIDE_VERSION, CORE_SOURCE_PAIRING_SECTION_GUIDE_VERSION,
+        TABLE_COLUMN_UNCERTAINTY_SECTION_GUIDE_VERSION}
     scope_limitations = {} if evidence_review else None
     recovery = identity.get("workpaper_review_recovery") or {}
     author_notes = (evidence_review and paper.quality_review is None and paper.use_review is None

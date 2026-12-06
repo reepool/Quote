@@ -1,5 +1,11 @@
 ## Context
 
+
+### 6.GW research API delivery and fallible model review
+
+Reuse the existing writer and read projection to append the twenty GV guarded research profiles without changing any existing99/555 file or promoting pending readings. Preserve exact record bytes/identities, prior corrections, independent restrictions and explicit gaps; verify fresh queries/export and actual LAN detail/batch equality. The card introduces no supplier calls, model window, shared pool changes or production task enablement.
+
+Classify each residual against saved raw responses and actual members. A review pool is not evidence that a distinct high-capability model handled every request; correlated semantic errors may survive both stages. Fix only demonstrated implementation defects. Reuse source-native uncertainty and existing local restrictions instead of semantic regexes, new mandatory fields, recursive review or voting. Report supported/error/unconfirmed objects and coverage under the unchanged denominator; do not turn unknowns into errors or exclude them to claim99%. If bounded, evidenced improvements still cannot meet the frozen automatic-quality target, retain limited research use and stop expansion rather than repeatedly switching samples. See product3.2.6, acceptance4.4 and company-profile-research-api-and-model-limits-card.md.
 ### 6.GV saved-review repair and remaining research delivery
 
 The user authorized one combined delivery card: reconsume exact original Jinhua/Tielong opinions through the existing TaskService, send only their missing repair and own-final stages, diagnose the ownership-column input and process the thirteen undispatched reports once. An explicit saved-response policy binds the original seed/report/evidence/author/hash and preserves historical accepted/rejected corrections. A new optional v10 source frame inherits v9 selection and discloses the limits of mixed-language spacing; it does not restore cells or guess relationships. Two real continuations completed with four new physical requests; seven new revisions have independent source support. Old GU results remain failed.
