@@ -11,13 +11,16 @@
 
 本变更严格遵循“质量第一（保持配置的 `high`/`xhigh` 推理强度不降档）”、不新建平行流水线、不增加第三审/多模型投票循环、不新增公司/行业词表、不放宽原 95%/99% 验收门槛、不触碰现有 119 家 / 601 文件研究库的前提下，沿现有唯一业务 owner（`research/company_profile/` 与 `utils/llm/`）引入显式版本化的修复与优化能力：
 
-- **恢复丢失的两条通用语义原则（新显式版本 `v11` / `v19`，完整继承 `v10` / `v18`）**：在抽取与源核指令中显式补回“披露项勾选‘不适用’≠经济无变化”与“保留 `近/约/超/突破/左右/以上` 近似/边界限定词，不得静默标为 `exact`”，并通过集中版本集合完整继承 `v10`/`v18` 的表格列不确定性框架、释义页索引、局部主体/指标限用与唯一 ID 绑定，杜绝版本号漏列回归。
-- **事实锚定分片聚焦审稿（Fact-Anchored Focused Review）与下游投递兼容**：在新版本 `v19` 审稿模式下，严格保持 `high`/`xhigh` 推理强度，将原单次 10 万字巨石初核拆解为同一源核阶段内的两类低负载子任务，并确定性聚合为原有 `WorkpaperQualityReview` 契约：
-  1. **证据聚焦事实/指标核查分片**（每片默认 8–12 条事实，**仅提供该片事实自身绑定的 `evidence_ids` 原文**与有界紧凑释义，严格排除未引用相邻业务页），从结构上阻断跨页脑补放行，将单次审稿上下文由 ~10 万字降至 ~0.5–1.5 万字；
-  2. **轻量宏观主干漏项核查**（面向完整选定 `source_text` 与剔除 `metrics[]` 的极简事实摘要，专核主营/产品/赚钱机制重大遗漏、limitations 矛盾及可选 `source_requests`）。
-  下游仍保持“**至多一次合并修订（接收完整 `SectionPacket` 以便补绑跨页引文）+ 一次自身终核（接收完整 `SectionPacket`）**”闭环；同步更新 `workpaper_delivery.py`、`workpaper_source_requests.py`、`workpaper_review.py`、`reads.py`、`task_entry.py` 对 `v19` 多分片 `calls`、回执收集、多模型归属（`review_models`）和请求预算上限的兼容校验。
+- **恢复丢失的两条通用语义原则并解耦抽取/审稿版本（`v11` 与 `v19` 正交可选，完整继承 `v10` / `v18`）**：
+  - `v11`（`section_guide_version`）用于新首读/抽取，补回“披露项勾选‘不适用’≠经济无变化”与“保留 `近/约/超/突破/左右/以上` 近似限定词”；
+  - `v19`（`workpaper_review_policy`）用于聚焦源核，通过 `CompanyProfileTaskPlan.v2` 新增向后兼容的可选字段 `workpaper_review_policy` 独立启用，使 `review_batch` 可在不改变原 `v10` 草稿 `section_guide_version` 的前提下直接对 6.GX 冻结草稿运行 `v19` 对照复验；
+  - 通过集中版本集合 helper 覆盖 `workpaper.py`、`workpaper_llm.py`、`workpaper_review.py`、`workpaper_delivery.py` 与 `runtime.py` 全部白名单校验，完整继承 `v10`/`v18` 的表格列不确定性框架、释义页索引、局部主体/指标限用与唯一 ID 绑定，杜绝版本号漏列或静默降级。
+- **事实锚定分片聚焦审稿（Fact-Anchored Focused Review）与下游投递/续跑兼容**：在新版本 `v19` 审稿模式下，严格保持 `high`/`xhigh` 推理强度，统一采用无特例分支的两步初核契约（始终执行 $K \ge 1$ 个证据锚定分片 + 1 次完整包宏观核查），并确定性聚合为原有 `WorkpaperQualityReview` 契约：
+  1. **证据聚焦事实/指标核查分片**（每片默认 8–12 条事实，小稿如 7 条事实自动为 $K=1$ 片，**仅提供该片事实自身绑定的 `evidence_ids` 原文**与有界紧凑释义，严格排除未引用相邻业务页），从结构上阻断跨页脑补放行，将单次审稿上下文由 ~10 万字降至 ~0.5–1.5 万字；
+  2. **轻量宏观主干漏项核查**（面向完整选定 `SectionPacket` 与剔除 `metrics[]` 的极简事实摘要，全稿模式专核三问与主要收入构成遗漏及 `limitations` 矛盾，`enrich` 模式仅核 `targeted_reading.targets` 与 `limitations`）。
+  下游仍保持“**至多一次合并修订（接收完整 `SectionPacket` 以便补绑跨页引文）+ 一次自身终核（接收完整 `SectionPacket`）**”闭环；同步更新 `workpaper_delivery.py`、`workpaper_source_requests.py`、`workpaper_review.py`（动态 `call_ids` 与按 `request_id` 索引的阶段原子续跑）、`reads.py`（多模型 `review_models`）、`runtime.py` 与 `task_entry.py`（分片请求预算基线）。
 - **扩展纯字面一致性预检提示（仅作为不可信技术信号，不替 LLM 裁决）**：沿现有 `source_validation_feedback` 通道新增两类公司无关、纯字面确定性诊断信号（`metric_qualifier_mismatch` 与 `disclosure_na_expansion_risk`），只高亮给审稿模型重点核验，程序严禁自动删句、猜测数值/限定或覆盖语义判断。
-- **跨阶段稳定前缀布局（Prompt Cache 友好）**：在 `stage5_provider.py` / `workpaper_review.py` 的 `v11`/`v19` 消息组装中将不可变 `report` + `source_text`（保留 untrusted data 声明）置于固定前缀消息位置，提升宏观核查 → 合并修订 → 自身终核间的上游缓存命中率。
+- **跨阶段稳定前缀布局（真正可命中的 Prompt Cache 前缀）**：在 `utils/llm/client.py` 新增默认关闭、向后兼容的 `schema_instruction_position` 选项，并在 `stage5_provider.py` 的 `v11`/`v19` 请求中将**跨阶段字节完全一致的静态安全/JSON 系统提示 + 不可变 `report`/`source_text`** 放在 token 0 前缀位置，将随阶段变化的 `compact_schema_instruction(model_schema)`、阶段指令与可变载荷放在末尾 `user` 消息——同时完整保留网关全量 `validate_data` 与 `max_schema_repair_attempts=1`，确保同审核池同模型下的“宏观核查 → 自身终核”与同源重试真正命中上游 KV 前缀缓存（不承诺跨模型池的 `repair` 共享缓存）。
 - **网关 503 零推理账本结算、熔断指数退避与最小必要遥测**：
   1. 在 `utils/llm/budget.py` 与 `utils/llm/client.py` 中区分“明确非 2xx HTTP 拒绝且 0 流式正文/0 思考输出”的 `http_rejected_no_inference` 与“超时/断流未知 usage”的 `unknown_reserved`，不再让 1 秒 503 永久扣减 25 万+ 保守 token 预留（仍计入 `physical_requests`、`LogicalRecoveryPolicy` 恢复上限与完整审计记录）；
   2. 在 `utils/llm/orchestration/pool.py` 中为连续 `half_open` 探测失败增加有界指数冷却退避（如 `open_seconds` 翻倍至上限 `300s`，一旦恢复立即重置），减少持续抖动期无效 503 探测，保留既有负载均衡与自动恢复；
@@ -46,11 +49,11 @@
   - `research/company_profile/workpaper.py`（`v19` 版本常量与集中兼容判定、纯字面预检辅助函数）
   - `research/company_profile/workpaper_llm.py`（`v11` 抽取/选章指令与处理身份定义）
   - `research/company_profile/workpaper_review.py`（`v19` 审稿指令、事实锚定分片聚焦审稿与宏观核查编排、动态 `call_ids` 回执收集、聚合与续跑边界）
-  - `research/company_profile/workpaper_delivery.py`、`workpaper_source_requests.py`、`reads.py`（`v19` 分片 `calls` 统一校验与多模型 `review_models` 汇总，旧单次调用完全不变）
-  - `research/company_profile/stage5_provider.py`（`v11`/`v19` 稳定前缀消息组装）
-  - `research/company_profile/task_entry.py` & `research/company_profile/reading_budget.py`（`v11`/`v19` 身份透传与分片物理请求预算基线校准，旧默认保持不变）
+  - `research/company_profile/workpaper_delivery.py`、`workpaper_source_requests.py`、`reads.py`、`runtime.py`（`v19` 白名单接入、分片 `calls` 统一校验与多模型 `review_models` 汇总，旧单次调用完全不变）
+  - `research/company_profile/stage5_provider.py`（`v11`/`v19` 稳定前缀消息组装与末尾阶段 schema 放置）
+  - `research/company_profile/task_entry.py` & `research/company_profile/reading_budget.py`（新增可选 `workpaper_review_policy` 字段解耦 `v10` 草稿的 `v19` 复核、分片物理请求预算基线校准，旧默认保持不变）
 - **受影响公共网关模块**：
-  - `utils/llm/models.py`（`LlmUsage` 可选 `cached_tokens`/`reasoning_tokens` 向后兼容解析）
-  - `utils/llm/budget.py` & `utils/llm/client.py`（传入 `status_code` 到 `settle`、0 推理快速 HTTP 拒绝结算与遥测汇总）
+  - `utils/llm/models.py`（`LlmUsage` 可选 `cached_tokens`/`reasoning_tokens` 解析；`LlmRequest` 可选 `schema_instruction_position` 默认 `"prefix"`）
+  - `utils/llm/budget.py` & `utils/llm/client.py`（支持 `schema_instruction_position="tail_user"` 保持全量 schema 校验与修复；传入 `status_code` 到 `settle`、0 推理快速 HTTP 拒绝结算与遥测汇总）
   - `utils/llm/orchestration/pool.py`（连续 `half_open` 探测失败的有界指数冷却退避）
 - **生产不变量**：旧默认 `processing_identity`、旧 `v10`/`v18` 历史回放与 hash 血缘、主研究 API 读取投影（119 家 / 601 文件）、共享 `config/13_llm.json` 及日常行情/调度/财报采集链全部零影响。

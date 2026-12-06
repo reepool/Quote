@@ -46,3 +46,17 @@ In `utils/llm/orchestration/pool.py`, when an already-open member transitions to
 #### Scenario: Legacy provider response without detail fields remains fully backward-compatible
 - **WHEN** a provider returns only `prompt_tokens`, `completion_tokens`, and `total_tokens`
 - **THEN** `LlmUsage` defaults `cached_tokens` and `reasoning_tokens` to `None` and all existing usage/budget tests pass unchanged
+
+### Requirement: Structured json_object requests SHALL support opt-in tail-user schema placement without weakening validation
+`LlmRequest` (`utils/llm/models.py`) and `LlmClient._build_payload` (`utils/llm/client.py`) SHALL support an optional `schema_instruction_position: Literal["prefix", "tail_user"] = "prefix"` field for `json_object` / `prompt_only` structured output modes:
+1. When set to `"prefix"` (the default), `LlmClient._build_payload` MUST preserve exact legacy behavior by inserting `compact_schema_instruction(schema)` as a leading `system` message at index `0`.
+2. When explicitly set to `"tail_user"` and `response_schema` is supplied, `LlmClient._build_payload` MUST place `compact_schema_instruction(schema)` inside the final `user` message (never inserting a `system` message after `user` or `assistant` messages) so callers with shared static system + document prefixes preserve token-0 prefix cacheability across different stage schemas.
+3. Both modes MUST run identical `validate_data(data, schema)`, `response_format={"type":"json_object"}` (in `json_object` mode), untrusted-input safety checks, and bounded schema repair.
+
+#### Scenario: Opt-in tail_user schema placement preserves token-0 prefix and full schema validation
+- **WHEN** a caller submits a `json_object` `LlmRequest` with `schema_instruction_position="tail_user"`, a static `system` safety message, a static `user` document message, and a trailing `user` task message
+- **THEN** `LlmClient._build_payload` keeps `messages[0]` (`system`) and `messages[1]` (`user` document) untouched at the prefix, prepends `compact_schema_instruction(schema)` to the trailing `user` message, sends `response_format={"type":"json_object"}`, and runs full local `validate_data(data, schema)` and bounded schema repair on the response
+
+#### Scenario: Default prefix placement remains byte-identical for all existing callers
+- **WHEN** an existing caller constructs `LlmRequest` without specifying `schema_instruction_position`
+- **THEN** `schema_instruction_position` defaults to `"prefix"` and serialized payloads and request hashes remain byte-identical to pre-change behavior
