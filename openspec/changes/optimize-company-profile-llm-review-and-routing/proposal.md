@@ -22,7 +22,7 @@
 - **扩展纯字面一致性预检提示（仅作为不可信技术信号，不替 LLM 裁决）**：沿现有 `source_validation_feedback` 通道新增两类公司无关、纯字面确定性诊断信号（`metric_qualifier_mismatch` 与 `disclosure_na_expansion_risk`），只高亮给审稿模型重点核验，程序严禁自动删句、猜测数值/限定或覆盖语义判断。
 - **跨阶段稳定前缀布局（真正可命中的 Prompt Cache 前缀）**：在 `utils/llm/client.py` 新增默认关闭、向后兼容的 `schema_instruction_position` 选项，并在 `stage5_provider.py` 的 `v11`/`v19` 请求中将**跨阶段字节完全一致的静态安全/JSON 系统提示 + 不可变 `report`/`source_text`** 放在 token 0 前缀位置，将随阶段变化的 `compact_schema_instruction(model_schema)`、阶段指令与可变载荷放在末尾 `user` 消息——同时完整保留网关全量 `validate_data` 与 `max_schema_repair_attempts=1`，确保同审核池同模型下的“宏观核查 → 自身终核”与同源重试真正命中上游 KV 前缀缓存（不承诺跨模型池的 `repair` 共享缓存）。
 - **网关 503 零推理账本结算、熔断指数退避与最小必要遥测**：
-  1. 在 `utils/llm/budget.py` 与 `utils/llm/client.py` 中区分“明确非 2xx HTTP 拒绝且 0 流式正文/0 思考输出”的 `http_rejected_no_inference` 与“超时/断流未知 usage”的 `unknown_reserved`，不再让 1 秒 503 永久扣减 25 万+ 保守 token 预留（仍计入 `physical_requests`、`LogicalRecoveryPolicy` 恢复上限与完整审计记录）；
+  1. 在 `utils/llm/budget.py` 与 `utils/llm/client.py` 中区分“明确前置拒绝（HTTP `429`/`503`）且 0 流式正文/0 思考输出”的 `http_rejected_no_inference` 与“超时/断流/模糊 5xx 未知 usage”的 `unknown_reserved`，不再让 1 秒 503 永久扣减 25 万+ 保守 token 预留（仍计入 `physical_requests`、`LogicalRecoveryPolicy` 恢复上限与完整审计记录）；
   2. 在 `utils/llm/orchestration/pool.py` 中为连续 `half_open` 探测失败增加有界指数冷却退避（如 `open_seconds` 翻倍至上限 `300s`，一旦恢复立即重置），减少持续抖动期无效 503 探测，保留既有负载均衡与自动恢复；
   3. 在 `LlmUsage` 与预算快照中向后兼容地保留 `cached_tokens` 与 `reasoning_tokens`（用于直接观测前缀缓存命中与分片后思考量变化），不新增费用单价推算或新预检平台。
 

@@ -665,11 +665,17 @@ class LlmPoolCoordinator:
                                 base_open * (2 ** state.half_open_failures),
                                 max(base_open, 300.0),
                             )
+                            state.circuit_state = "open"
+                            state.open_until = max(
+                                state.open_until, self._clock() + cooldown
+                            )
+                        elif state.circuit_state == "open":
+                            cooldown = max(0.0, state.open_until - self._clock())
                         else:
                             state.half_open_failures = 0
                             cooldown = base_open
-                        state.circuit_state = "open"
-                        state.open_until = self._clock() + cooldown
+                            state.circuit_state = "open"
+                            state.open_until = self._clock() + cooldown
                         LOGGER.info(
                             "event=llm.circuit.opened pool=%s source_label=%s "
                             "error_code=%s open_seconds=%s half_open_failures=%s",

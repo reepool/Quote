@@ -378,26 +378,24 @@ Unread information is unknown; missing keywords do not prove nondisclosure.
 """
 FOCUSED_SHARD_REVIEW_INSTRUCTIONS = (
     WORKPAPER_SOURCE_CHECK_INSTRUCTIONS + "\n" + WORKPAPER_SEMANTIC_FIDELITY_INSTRUCTIONS + "\n"
-    + EVIDENCE_REVIEW_INSTRUCTIONS
-    + "\nYou are reviewing ONLY this shard's supplied facts against their OWN bound evidence_ids "
-    "and compact report-local definitions. Uncited report pages are deliberately omitted from this "
-    "shard: any asserted clause not supported by a fact's OWN bound evidence_ids MUST be flagged "
-    "as a citation defect (use action=correct to add the missing citation or narrow the fact, or "
-    "quarantine/human_review if unsupported). Check EVERY fact and metric in this shard and list "
-    "ONLY this shard's checked fact IDs in reviewed_fact_ids. Do NOT report whole-report omissions "
-    "or draft-level limitations in this shard; those are checked separately in the macro pass."
+    + """Check EVERY supplied fact and each original metric in this shard independently against its OWN bound evidence_ids and supplied compact report-local definitions.
+For EACH asserted clause, test support strictly in that fact's OWN bound evidence_ids (including actor definitions, local qualifications, period, headers and continuations).
+Uncited business pages are deliberately omitted from this shard: any asserted clause not supported by a fact's OWN bound evidence_ids MUST be flagged as a citation defect (use action=correct to add the missing citation or narrow the fact, or quarantine/human_review if unsupported).
+Read supplied report-local definitions; never guess company/group scope from a word.
+Use action=correct for source-fixable errors and quarantine/human_review for unsupported assertions; list ONLY this shard's actually checked fact IDs in reviewed_fact_ids.
+Do NOT report whole-report omissions or draft-level limitations in this shard; those are checked separately in the macro pass."""
 )
 FOCUSED_MACRO_REVIEW_INSTRUCTIONS = (
-    WORKPAPER_SOURCE_CHECK_INSTRUCTIONS + "\n" + WORKPAPER_SEMANTIC_FIDELITY_INSTRUCTIONS
-    + "\nYou are performing the lightweight macro source check over the COMPLETE selected source "
-    "packet and a compact draft summary (dense metrics[] are intentionally omitted). Check ONLY: "
-    "(1) material omissions in the company's main businesses, products/services, earning mechanisms, "
-    "and compact main income composition (use action=possible_omission with affected_fact_id=null), "
-    "(2) contradictions between supplied draft limitations and the supplied source "
-    "(element=limitations, affected_fact_id=null, action=human_review, quoting the COMPLETE original "
-    "limitation verbatim), and (3) optional source_requests / source_request_outcomes when enabled. "
-    "Return reviewed_fact_ids=[] and do NOT re-audit individual fact metrics or emit fact-level "
-    "correct/limit_metrics/limit_subject_scope findings."
+    WORKPAPER_SOURCE_CHECK_INSTRUCTIONS + "\n" + WORKPAPER_SEMANTIC_FIDELITY_INSTRUCTIONS + "\n"
+    + """You are performing the lightweight macro source check over the COMPLETE selected source packet and a compact draft summary (dense metrics[] are intentionally omitted). Check ONLY:
+(1) material omissions in the company's main businesses, products/services, earning mechanisms, and compact main income composition (use action=possible_omission with affected_fact_id=null),
+(2) contradictions between supplied draft limitations and the supplied source (element=limitations, affected_fact_id=null, action=human_review, quoting the COMPLETE original limitation verbatim), and
+(3) optional source_requests / source_request_outcomes when enabled.
+Return reviewed_fact_ids=[] and do NOT re-audit individual fact metrics or emit fact-level correct/quarantine/limit_metrics/limit_subject_scope findings."""
+)
+FOCUSED_MACRO_ENRICH_REVIEW_INSTRUCTIONS = FOCUSED_MACRO_REVIEW_INSTRUCTIONS.replace(
+    "(1) material omissions in the company's main businesses, products/services, earning mechanisms, and compact main income composition (use action=possible_omission with affected_fact_id=null),",
+    "(1) material omissions strictly against targeted_reading.targets (use action=possible_omission with affected_fact_id=null; deliberately unread non-target elements are NOT omissions to repair),",
 )
 FOCUSED_REPAIR_INSTRUCTIONS = (
     WORKPAPER_SOURCE_CHECK_INSTRUCTIONS + "\n" + WORKPAPER_SEMANTIC_FIDELITY_INSTRUCTIONS + "\n"
@@ -827,9 +825,14 @@ def plan_review_follow_up(paper: CompanyProfileWorkpaper, receipts=(), *, source
                 return {**result, "reason": "rejected_candidate_was_already_checked_by_final"}
             if not result["candidate_ids"]:
                 return {**result, "reason": "no_unchecked_locally_rejected_candidates"}
+    initial_budget = 3
+    if review is not None and review.policy_version == WORKPAPER_FOCUSED_REVIEW_POLICY:
+        fact_count = len(_fact_map(paper))
+        shard_count = (fact_count + DEFAULT_FOCUSED_REVIEW_SHARD_SIZE - 1) // DEFAULT_FOCUSED_REVIEW_SHARD_SIZE if fact_count > 0 else 0
+        initial_budget = shard_count + 3
     return {**result, "state": "planned", "next_purpose": purpose,
         "resume_mode": {initial: "review_saved_draft", repair: "repair_and_verify", final: "verify_only"}[purpose],
-        "max_new_logical_requests": {initial: 3, repair: 2, final: 1}[purpose],
+        "max_new_logical_requests": {initial: initial_budget, repair: 2, final: 1}[purpose],
         "reason": "locally_recovered_repair_requires_final" if recovered else "review_not_started" if review is None else "resume_failed_review_stage"}
 
 
@@ -1744,13 +1747,13 @@ def review_workpaper(
         active_purpose = purpose
         call_ids.add(request_id)
         if focused_mode is not None:
-            focused_stage_instructions = {
+            enrichment_flag = bool(identity.get("workpaper_enrichment"))
+            instructions = {
                 "shard": FOCUSED_SHARD_REVIEW_INSTRUCTIONS,
-                "macro": FOCUSED_MACRO_REVIEW_INSTRUCTIONS,
+                "macro": FOCUSED_MACRO_ENRICH_REVIEW_INSTRUCTIONS if enrichment_flag else FOCUSED_MACRO_REVIEW_INSTRUCTIONS,
                 "repair": FOCUSED_REPAIR_INSTRUCTIONS,
                 "verify": FOCUSED_VERIFY_INSTRUCTIONS,
             }[focused_mode]
-            instructions = WORKPAPER_SOURCE_CHECK_INSTRUCTIONS + "\n" + focused_stage_instructions
             if stage_bound:
                 content = {**content, "workpaper_prompt_version": WORKPAPER_STAGE_PROMPT_VERSION}
             if focused_mode == "shard":
@@ -1877,6 +1880,7 @@ def review_workpaper(
     try:
         shard_finding_facts: dict[str, set[str]] = {}
         shard_finding_eids: dict[str, set[str]] = {}
+        shard_coverage_errors: list[str] = []
         macro_id = f"{work_id}:workpaper:review:macro"
         if focused_review:
             shard_response_type = _review_response_type(subject_policy)
@@ -1917,6 +1921,20 @@ def review_workpaper(
                         shard_fact_ids=shard_fact_id_set,
                         stable_source_prefix=False,
                     )
+                    shard_counts = Counter(shard_resp.reviewed_fact_ids)
+                    out_of_shard = sorted(
+                        fid for fid, n in shard_counts.items()
+                        if fid not in shard_fact_id_set or n > 1
+                    )
+                    if out_of_shard:
+                        shard_coverage_errors.append(
+                            f"分片S{shard_idx:02d}越界或重复核查编号=" + ",".join(out_of_shard)
+                        )
+                        valid_ids = tuple(
+                            fid for fid in shard_resp.reviewed_fact_ids
+                            if fid in shard_fact_id_set and shard_counts[fid] == 1
+                        )
+                        shard_resp = shard_resp.model_copy(update={"reviewed_fact_ids": valid_ids})
                     prefix = f"S{shard_idx:02d}:"
                     for finding in shard_resp.findings:
                         shard_finding_facts[prefix + finding.finding_id] = shard_fact_id_set
@@ -1957,7 +1975,7 @@ def review_workpaper(
             source_notes.extend(notes)
         counts = Counter(initial.reviewed_fact_ids)
         checked = tuple(fid for fid in initial.reviewed_fact_ids if fid in facts and counts[fid] == 1)
-        contract_errors = []
+        contract_errors = list(shard_coverage_errors)
         if set(checked) != facts.keys() or set(counts) - facts.keys():
             contract_errors.append(
                 "复核覆盖不完整：未核编号=" + ",".join(sorted(facts.keys() - set(checked)))
@@ -2004,6 +2022,10 @@ def review_workpaper(
             elif (finding.finding_id in shard_finding_eids
                   and set(finding.evidence_ids) - shard_finding_eids[finding.finding_id]):
                 reason = "shard finding cites evidence outside its assigned shard packet"
+            elif (focused_review and finding.finding_id.startswith("M:")
+                  and finding.affected_fact_id is not None
+                  and finding.action != "possible_omission"):
+                reason = "macro review cannot modify or locally limit an existing fact without metrics/fact_hashes"
             elif finding.element not in {*ELEMENT_LABELS, *SUPPLY_CHAIN_LABELS, FEATURE_ELEMENT, "limitations"}:
                 reason = "review finding names unknown element"
             elif finding.affected_fact_id is not None and finding.affected_fact_id not in facts:

@@ -981,14 +981,14 @@ class CompanyProfileTaskService:
         from .reads import _record_processing_identity
         from .runtime import CompanyProfileRuntimeRecordV3
         from .workpaper_enrichment import EnrichmentTarget
-        from .workpaper_review import workpaper_hash
+        from .workpaper_review import initial_review_calls_valid, workpaper_hash
 
         if not isinstance(record, CompanyProfileRuntimeRecordV3):
             return {"state": "incomplete", "reason": "reviewed_record_not_saved"}
         quality = record.workpaper.quality_review
         if (quality is None or quality.source_acquisition_policy != SOURCE_ACQUISITION_POLICY
             or _record_processing_identity(record).get(SOURCE_ACQUISITION_FLAG) != SOURCE_ACQUISITION_POLICY
-            or not any(c.purpose == "review_profile_workpaper" and c.contract_status == "accepted" for c in quality.calls)):
+            or not initial_review_calls_valid(record.workpaper)):
             return {"state": "not_needed", "reason": "no_valid_source_review"}
         requests, seen = [], set()
         for value in quality.source_requests:

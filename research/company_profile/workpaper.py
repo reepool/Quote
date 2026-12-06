@@ -107,9 +107,9 @@ def _source_spelling_enabled(paper):
                 or paper.quality_review and paper.quality_review.policy_version in STAGE_BOUND_REVIEW_POLICIES)
 
 
-_APPROX_PREFIX_RE = r"(?:约|近|超过|超|突破)"
+_APPROX_PREFIX_RE = r"(?:约为?|近|超过?|突破)"
 _APPROX_SUFFIX_RE = r"(?:左右|以上)"
-_NA_EXPANSION_RE = re.compile(r"(?:未发生|无|没有发生)重大(?:变化|调整)")
+_NA_EXPANSION_RE = re.compile(r"(?:未发生|未出现|没有发生|没有|不存在|无)重大(?:变化|调整)")
 _NA_DISCLAIMER_RE = re.compile(
     r"(?:不能|无法|不应|不得|不代表|不意味着|不等于|是否|未确认|不能据此认定)\s*$"
 )
@@ -157,14 +157,21 @@ def collect_literal_consistency_advisories(paper: "CompanyProfileWorkpaper") -> 
                 if num_match is None:
                     continue
                 digits = num_match.group(1).replace(",", "").replace("，", "")
-                unit_lit = num_match.group(2) or (metric.unit if metric.unit in {"%", "％", "万亿元", "亿元", "百万元", "万元", "千元", "元", "百分点"} else "")
+                metric_unit = (metric.unit or "").strip()
+                valid_unit = (
+                    metric_unit
+                    if 1 <= len(metric_unit) <= 8
+                    and metric_unit.lower() not in {"unknown", "none", "null", "n/a"}
+                    else ""
+                )
+                unit_lit = num_match.group(2) or valid_unit
                 if not unit_lit:
                     continue
                 unit_pattern = r"[%％]" if unit_lit in {"%", "％"} else re.escape(unit_lit)
                 digit_pattern = r"[,，]?".join(re.escape(ch) for ch in digits)
                 val_pat = rf"(?<![\d.]){digit_pattern}\s*{unit_pattern}"
                 approx_re = re.compile(rf"(?:{_APPROX_PREFIX_RE}\s*{val_pat}|{val_pat}\s*{_APPROX_SUFFIX_RE})")
-                bare_re = re.compile(rf"(?<!约)(?<!近)(?<!超)(?<!超过)(?<!突破){val_pat}(?!\s*{_APPROX_SUFFIX_RE})")
+                bare_re = re.compile(rf"(?<!约)(?<!约为)(?<!近)(?<!超)(?<!超过)(?<!突破){val_pat}(?!\s*{_APPROX_SUFFIX_RE})")
                 # Check cited source first (authoritative), then fact prose.
                 # False-positive guard: if the checked text also contains an unqualified
                 # exact occurrence of the same value outside the approximate phrase, skip.

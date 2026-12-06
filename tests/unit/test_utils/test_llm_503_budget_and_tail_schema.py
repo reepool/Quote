@@ -422,3 +422,48 @@ async def test_tail_user_schema_placement_preserves_prefix_and_gateway_repair():
             stream_include_usage=False,
             schema_instruction_position="tail_user",
         )
+
+
+@pytest.mark.asyncio
+async def test_stale_inflight_failure_does_not_shrink_half_open_backoff():
+    """A late non-probe failure while already open must not reset half_open_failures or shrink open_until."""
+    now = [1000.0]
+    cfg = _base_config()
+    coord = LlmPoolCoordinator(cfg, cfg.pools["review_pool"], identity="test-stale", clock=lambda: now[0])
+
+    # Admit an in-flight lease on src:a while circuit is still closed.
+    async with await coord.acquire(deadline=now[0] + 30) as stale_lease:
+        sel_stale = await stale_lease.select_member(
+            logical_profile="review", excluded_sources=("src:b",), deadline=now[0] + 30
+        )
+        assert sel_stale.source_label == "src:a"
+        assert sel_stale.half_open_probe is False
+
+        # Two other requests hit failure_threshold=2 -> opens for 60s (open_until = 1060).
+        for _ in range(2):
+            async with await coord.acquire(deadline=now[0] + 30) as lease:
+                sel = await lease.select_member(
+                    logical_profile="review", excluded_sources=("src:b",), deadline=now[0] + 30
+                )
+                assert sel.source_label == "src:a"
+                await lease.finish_member(success=False, error_code="provider_error", status_code=503)
+
+        # Advance past 60s so a half-open probe fails -> extends backoff to 120s (open_until = 1181).
+        now[0] = 1061.0
+        async with await coord.acquire(deadline=now[0] + 30) as probe_lease:
+            sel_probe = await probe_lease.select_member(
+                logical_profile="review", excluded_sources=("src:b",), deadline=now[0] + 30
+            )
+            assert sel_probe.source_label == "src:a" and sel_probe.half_open_probe is True
+            await probe_lease.finish_member(success=False, error_code="provider_error", status_code=503)
+
+        state = coord._members["src:a"]
+        assert state.half_open_failures == 1
+        assert state.open_until == pytest.approx(1181.0)
+
+        # Stale concurrent non-probe request fails at t=1062: must NOT reset backoff or shrink open_until!
+        now[0] = 1062.0
+        await stale_lease.finish_member(success=False, error_code="provider_error", status_code=503)
+        assert state.half_open_failures == 1
+        assert state.circuit_state == "open"
+        assert state.open_until == pytest.approx(1181.0)

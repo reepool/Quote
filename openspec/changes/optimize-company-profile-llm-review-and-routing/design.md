@@ -80,7 +80,7 @@
 - **选择**：
   1. **0 推理快速 HTTP 拒绝释放 token 预留**：
      - 扩展 `LlmRunBudget.settle(..., status_code: int | None = None)`，由 `utils/llm/client.py` 传入 `response.status_code`。
-     - 仅当四重条件同时成立（`status == "http_failure"` + 非 2xx `status_code` + `usage is None` + `stream_summary` 为空或 0 正文/0 思考字符）时，标记 `usage_status = "http_rejected_no_inference"`、`http_status_code = status_code`、`charged_tokens = 0`、`charged_cost_cny = "0"`（不影响同账本内其他无单价成功调用维持 `cost_status="unknown"`）。
+     - 仅当四重条件同时成立（`status == "http_failure"` + 明确前置拒绝 `status_code in {429, 503}` + `usage is None` + `stream_summary` 为空或 0 正文/0 思考字符）时，标记 `usage_status = "http_rejected_no_inference"`、`http_status_code = status_code`、`charged_tokens = 0`、`charged_cost_cny = "0"`（不影响同账本内其他无单价成功调用维持 `cost_status="unknown"`；模糊 `500`/`502`/`504` 继续保留保守预留）。
      - `physical_requests` 与 `LogicalRecoveryPolicy` 恢复上限照常计数，防止异常通道死循环；超时、断流、取消或已有流式输出的无 usage 失败继续保持 `unknown_reserved` 全额预留。
   2. **连续 `half_open` 探测失败的有界指数熔断冷却**：
      - 在 `utils/llm/orchestration/pool.py` 的成员状态中记录 `half_open_failures`（初始 0）：普通达到 `failure_threshold` 首次打开仍用 `open_seconds`（60s）；若 `half_open` 探测再次失败，则 `half_open_failures += 1`，冷却时间按 `min(open_seconds * (2 ** half_open_failures), max(open_seconds, 300))` 增长（60s → 120s → 240s → 300s）；一旦成功恢复立即归零。

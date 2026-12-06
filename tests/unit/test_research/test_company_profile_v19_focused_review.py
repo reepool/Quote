@@ -868,3 +868,120 @@ async def test_v19_task_entry_review_batch_on_v10_draft_and_budget_checks(tmp_pa
     exported = reader.export(("600000.SH",), export_directory=root / "export")
     annual = next(Path(p) for p in exported["files"] if Path(p).name == "annual_profiles.json")
     assert json.loads(annual.read_text())["profiles"] == [reader.research_profile("600000.SH")]
+
+
+def test_v19_audit_guards_prompt_dedup_cross_shard_coverage_macro_isolation_and_expanded_advisories():
+    """Verify audit fixes: no duplicate instructions, per-shard coverage, macro fact-mutation block, expanded advisories."""
+    # 1. Expanded literal advisories: non-currency unit (吨), 约为, and 没有重大变化/不存在重大变化
+    ev_ton = _make_evidence("source-0030", 30, "公司年产能约为200吨，合作门店超500家。")
+    ev_na2 = _make_evidence("source-0031", 31, "重大变化情况 □适用 √不适用")
+    adv_paper = _make_workpaper(
+        facts_by_element={
+            "operations_and_inputs": [
+                _fact(
+                    "cap-1",
+                    "公司年产能200吨，合作门店500家。",
+                    ("source-0030",),
+                    metrics=(
+                        WorkpaperMetric(
+                            name="年产能", raw_value="200", value="200", unit="吨",
+                            qualifier="exact", subject_scope="consolidated_group", period="2025",
+                        ),
+                        WorkpaperMetric(
+                            name="合作门店", raw_value="500", value="500", unit="家",
+                            qualifier="exact", subject_scope="consolidated_group", period="2025",
+                        ),
+                    ),
+                )
+            ],
+            "material_changes": [
+                _fact("mc-no-1", "报告期内公司业务没有重大变化。", ("source-0031",)),
+                _fact("mc-no-2", "报告期内核心产品不存在重大调整。", ("source-0031",)),
+            ],
+        },
+        evidence=(ev_ton, ev_na2),
+    )
+    advisories = collect_literal_consistency_advisories(adv_paper)
+    kinds = [(a["fact_id"], a["kind"], a.get("metric_index")) for a in advisories]
+    assert ("cap-1", "metric_qualifier_mismatch", 0) in kinds
+    assert ("cap-1", "metric_qualifier_mismatch", 1) in kinds
+    assert ("mc-no-1", "disclosure_na_expansion_risk", None) in kinds
+    assert ("mc-no-2", "disclosure_na_expansion_risk", None) in kinds
+
+    # 2. Cross-shard reviewed_fact_ids hallucination + macro fact-level mutation + no duplicate source-check prompt
+    ev1 = _make_evidence("source-0010", 10, "业务A收入100万元。")
+    ev2 = _make_evidence("source-0020", 20, "业务B收入200万元。")
+    f1 = _fact("f1", "业务A收入100万元。", ("source-0010",))
+    f2 = _fact("f2", "业务B收入200万元。", ("source-0020",))
+    paper = _make_workpaper(
+        facts_by_element={"business_structure": [f1], "scale_and_mix": [f2]},
+        evidence=(ev1, ev2),
+    )
+    packet = SectionPacket(report=paper.report, reading_scope=paper.reading_scope, evidence=paper.evidence)
+    identity = _v19_identity(shard_size=1)
+    seen_payloads: list[dict[str, Any]] = []
+
+    class CrossShardAndMacroViolationWire(ScriptedTransport):
+        async def send(self, url, headers, payload, timeout_seconds):
+            seen_payloads.append(deepcopy(payload))
+            idx = len(self.calls)
+            if idx == 0:
+                # Shard 1 (assigned ONLY f1) hallucinates f2 too!
+                reply = {"reviewed_fact_ids": ["f1", "f2"], "findings": []}
+            elif idx == 1:
+                # Shard 2 (assigned f2) omits f2!
+                reply = {"reviewed_fact_ids": [], "findings": []}
+            else:
+                assert idx == 2
+                # Macro illegally attempts fact-level correct on f1!
+                reply = {
+                    "reviewed_fact_ids": [],
+                    "findings": [{
+                        "finding_id": "BAD-MACRO", "element": "business_structure",
+                        "severity": "material", "issue_type": "contradicts_source",
+                        "action": "correct", "affected_fact_id": "f1",
+                        "evidence_ids": ["source-0010"], "explanation": "macro should not mutate f1",
+                    }],
+                }
+            self.responses.append(_response(reply))
+            return await super().send(url, headers, payload, timeout_seconds)
+
+    wire = CrossShardAndMacroViolationWire([])
+    provider, _, _ = _build_provider(dual_config(), wire)
+    safe, _ = rev.review_workpaper(
+        paper, packet=packet, provider=provider, work_id="w-audit-guards", identity=identity,
+    )
+    # Prompt hygiene: WORKPAPER_SOURCE_CHECK_INSTRUCTIONS appears ONCE (never duplicated!),
+    # and shard prompt does NOT ask to compare draft limitations.
+    shard1_sys = "\n".join(m["content"] for m in seen_payloads[0]["messages"] if m["role"] == "system")
+    assert shard1_sys.count(wp.WORKPAPER_SOURCE_CHECK_INSTRUCTIONS) == 1
+    assert "compare EVERY supplied draft limitation" not in shard1_sys
+    macro_tail = seen_payloads[2]["messages"][2]["content"]
+    assert macro_tail.count(wp.WORKPAPER_SOURCE_CHECK_INSTRUCTIONS) == 1
+
+    # Cross-shard coverage caught: f2 is NOT certified by shard 1's out-of-shard hallucination!
+    assert safe.quality_review.status == "incomplete"
+    assert "f2" not in safe.quality_review.checked_fact_ids
+    assert "分片S01越界或重复核查编号=f2" in (safe.quality_review.error or "")
+
+    # Macro fact-level mutation blocked & quarantined (no repair call sent!).
+    assert len(wire.calls) == 3  # 2 shards + 1 macro; repair NOT triggered by illegal macro finding
+    macro_findings = [f for f in safe.quality_review.findings if f.finding_id == "M:BAD-MACRO"]
+    assert len(macro_findings) == 1
+    assert macro_findings[0].resolution == "quarantined"
+    assert "macro review cannot modify" in macro_findings[0].explanation
+
+    # 3. plan_review_follow_up estimates v19 logical requests accurately for failed v19 initial review
+    failed_v19 = safe.model_copy(update={
+        "quality_review": safe.quality_review.model_copy(update={
+            "status": "failed",
+            "checked_fact_ids": (),
+            "execution_failure": wp.WorkpaperReviewExecutionFailure(
+                purpose="review_profile_workpaper", kind="gateway_error", code="transient_transport_error",
+            ),
+        })
+    })
+    follow_up = rev.plan_review_follow_up(failed_v19, ())
+    assert follow_up["state"] == "planned"
+    assert follow_up["resume_mode"] == "review_saved_draft"
+    assert follow_up["max_new_logical_requests"] == 4  # ceil(2/10)=1 shard + 1 macro + 1 repair + 1 verify
