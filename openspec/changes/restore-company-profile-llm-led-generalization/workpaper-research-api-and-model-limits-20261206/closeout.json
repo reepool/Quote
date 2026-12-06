@@ -1,6 +1,6 @@
 {
   "card": "6.GW",
-  "review": "No remaining implementation blocker; service reload and final API equality remain GW3b.",
+  "review": "No remaining implementation or delivery blocker; user restart followed by full actual20 detail/batch equality completes GW3b and this card.",
   "removed_owned_roots": [
     {
       "path": "/home/python/Quote/data/QuoteBak/company-profile-6gw-a-enrichment-tests",
@@ -38,6 +38,19 @@
   "unknown_or_parallel_temp_roots_deleted": false,
   "retained": "One persistent GW evidence package; readonly post-restart verifier retained under api/.",
   "new_model_calls": 0,
-  "service_restart_required": true,
+  "service_restart_required": false,
+  "post_restart_closeout": {
+    "receipt":"a-live-api-after-restart.json",
+    "all20_details_and_batch_equal":true,
+    "catalog_companies":119,
+    "approved601_file_hashes_match":true,
+    "new_model_calls":0,
+    "new_task_submissions":0,
+    "new_research_writes":0,
+    "old_failure_and_quality_scores_preserved":true,
+    "reload_temporary_root_removed":"/home/python/Quote/data/QuoteBak/company-profile-6gw-reload-EILVUG",
+    "reload_reconstructable_temporary_bytes_removed":1129129,
+    "review":"Only actual read verification and delivery-state documentation changed; no new blocking finding, source change or model-quality claim."
+  },
   "A_active_review_time": "not separately metered; do not equate this with elapsed tool/agent wait time"
 }

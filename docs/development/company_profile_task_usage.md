@@ -1,6 +1,6 @@
 # 公司画像首读、复核与按需精读：日常命令
 
-2026-12-06，6.GW已把上一批20份安全研究稿沿原writer追加到同一研究根，当前119家公司、601文件，原555文件不改。四项未确证披露状态现有明确局部限用原因；原17份完整模型审核链/3份待核状态、旧核修和限制保持，不等于自动规模化验收通过。联网实测20详情均200、19份完整投影与交付相等；芒果超媒`300413.SZ`当前旧进程仍少读其3条已保存补读，需重启quote-system加载读取修复后完成最后核验。不要因此重抽模型或改原补读hash。见[本轮结果](../../openspec/changes/restore-company-profile-llm-led-generalization/workpaper-research-api-and-model-limits-20261206/result.md)。
+2026-12-06，6.GW的20份安全研究稿已接入并完成重启后核验：当前119家公司、601文件，20详情/批量均200且完整等于交付，芒果超媒`300413.SZ`原3条补读已恢复。四项未确证披露状态明确局部限用，原17份完整模型审核链/3份待核、旧核修和其他限制保持；原555文件未改，未重抽或重复写入。读取不触发模型；这次交付通过不等于自动规模化质量验收通过。见[本轮结果](../../openspec/changes/restore-company-profile-llm-led-generalization/workpaper-research-api-and-model-limits-20261206/result.md)及[重启后实际回执](../../openspec/changes/restore-company-profile-llm-led-generalization/workpaper-research-api-and-model-limits-20261206/a-live-api-after-restart.json)。
 
 后续新模型流程可显式选择`business_role_review_policy="source_business_roles.v2.qualitative-core"`，默认及旧v1不自动切换。它让模型优先保有源业务主干，数字不能可靠支持时可交不含该数字断言的定性说明/空metrics；仅新版本初核/修订收到程序源拒绝的技术反馈（不是原文证据）。不改变当前79画像、数值校验、读取API、来源或调用次数；本轮31项工程验证不证明模型真实提升，新的实际执行仍需有限授权，不能重开已结束计划。
 

@@ -1,0 +1,168 @@
+{
+  "card": "6.GW",
+  "model_calls": 0,
+  "task_submissions": 0,
+  "writes": 0,
+  "service_restarts": 0,
+  "endpoints": [
+    {
+      "method": "POST_read_only_query",
+      "status": 200,
+      "elapsed_seconds": 57.598,
+      "equal_expected": true,
+      "delivered": 20,
+      "sha256": "300a30f2bb4d0f8605591d3b39ae3c59263f032e9ab1fe8a9ac2e7f586109b1a",
+      "expected_sha256": "300a30f2bb4d0f8605591d3b39ae3c59263f032e9ab1fe8a9ac2e7f586109b1a"
+    },
+    {
+      "instrument_id": "601633.SH",
+      "status": 200,
+      "elapsed_seconds": 2.126,
+      "equal_expected": true,
+      "sha256": "48f12014806d63a566c65581ea45e1acf67cd8145b009c4473139bc3dcaccf84"
+    },
+    {
+      "instrument_id": "603899.SH",
+      "status": 200,
+      "elapsed_seconds": 2.008,
+      "equal_expected": true,
+      "sha256": "788d7004ecfbbaf91adec39ba6ab35b97aa68c53f83d538db60177c5ce4949d3"
+    },
+    {
+      "instrument_id": "920009.BJ",
+      "status": 200,
+      "elapsed_seconds": 2.634,
+      "equal_expected": true,
+      "sha256": "6dcbf06238f067d3d799bedc2ab8ea02035600fb68082f408f139d71d45c0c74"
+    },
+    {
+      "instrument_id": "920015.BJ",
+      "status": 200,
+      "elapsed_seconds": 2.131,
+      "equal_expected": true,
+      "sha256": "d0c1b605aac6ede531d7ed3d9fa3da7acc031b21f4e62b253ba68c65e0784887"
+    },
+    {
+      "instrument_id": "000582.SZ",
+      "status": 200,
+      "elapsed_seconds": 2.104,
+      "equal_expected": true,
+      "sha256": "4d1957ed4131102260ab0d496ff38c1fdf9e524366467692ebdef86d65fef0aa"
+    },
+    {
+      "instrument_id": "600131.SH",
+      "status": 200,
+      "elapsed_seconds": 2.206,
+      "equal_expected": true,
+      "sha256": "403f365d6ade7d423ea6ed732dfe9dfd3c066426d916f663aa87570eb91dea5f"
+    },
+    {
+      "instrument_id": "600125.SH",
+      "status": 200,
+      "elapsed_seconds": 2.319,
+      "equal_expected": true,
+      "sha256": "06c4b77e49df0aee34b09d25e40c61b4b1f2e143e63b2e677de71ba13b972858"
+    },
+    {
+      "instrument_id": "603882.SH",
+      "status": 200,
+      "elapsed_seconds": 2.089,
+      "equal_expected": true,
+      "sha256": "d4dd8cb399c17c59417cabf65fa6dc2df04fa787a8d52786e6c26da4b918fab9"
+    },
+    {
+      "instrument_id": "300413.SZ",
+      "status": 200,
+      "elapsed_seconds": 2.089,
+      "equal_expected": true,
+      "sha256": "b485ce8ee4346719654d8fb37de5f28222105be871570ec4dd0d9d52c4a2dd6e"
+    },
+    {
+      "instrument_id": "002936.SZ",
+      "status": 200,
+      "elapsed_seconds": 2.085,
+      "equal_expected": true,
+      "sha256": "9bfbe10ec277e6f796cea109265c792118371a28f6a25f56ee39a2499815b9d8"
+    },
+    {
+      "instrument_id": "600109.SH",
+      "status": 200,
+      "elapsed_seconds": 2.077,
+      "equal_expected": true,
+      "sha256": "c4b29e96afcc41aa9f0b4ca07f84de0cdd4f56de4d4ea9ac57c7a359f301f1ed"
+    },
+    {
+      "instrument_id": "601555.SH",
+      "status": 200,
+      "elapsed_seconds": 2.729,
+      "equal_expected": true,
+      "sha256": "78256dc6c15a3a682a1769537512faab5c689ebc57ef20eeb3b8405d32bcd022"
+    },
+    {
+      "instrument_id": "600548.SH",
+      "status": 200,
+      "elapsed_seconds": 2.108,
+      "equal_expected": true,
+      "sha256": "da78a9a1faedc41488d2946199f9c26d3c86ae3886788e0ccb0806c6294fe884"
+    },
+    {
+      "instrument_id": "001979.SZ",
+      "status": 200,
+      "elapsed_seconds": 1.97,
+      "equal_expected": true,
+      "sha256": "badef3d496e3f6fc6eb345ec542c66fd99a6837ae4f9fdd34432e40214d70135"
+    },
+    {
+      "instrument_id": "000626.SZ",
+      "status": 200,
+      "elapsed_seconds": 2.034,
+      "equal_expected": true,
+      "sha256": "55836d5f527d6d0daca0b7661cece1f212a0340ed6a2e79ac88b3457829a386e"
+    },
+    {
+      "instrument_id": "000157.SZ",
+      "status": 200,
+      "elapsed_seconds": 2.354,
+      "equal_expected": true,
+      "sha256": "29e697a7bcb1b38f64454449fb06d92c3b03498dbd58f0f5428dc14d8e5a5a4c"
+    },
+    {
+      "instrument_id": "300308.SZ",
+      "status": 200,
+      "elapsed_seconds": 2.06,
+      "equal_expected": true,
+      "sha256": "540e1ca5d1f92cc4e269184fec4c512900f9f353407dac461598576e5199c3f3"
+    },
+    {
+      "instrument_id": "600004.SH",
+      "status": 200,
+      "elapsed_seconds": 2.43,
+      "equal_expected": true,
+      "sha256": "268f2de6921b1641a4a0b45b7e185f61f519f120255424a52f09d8ce1836e8e2"
+    },
+    {
+      "instrument_id": "600926.SH",
+      "status": 200,
+      "elapsed_seconds": 2.175,
+      "equal_expected": true,
+      "sha256": "70d9db4e5613016f2df8803c654d68e705915a7daeb86d3da31b6f42598a8a61"
+    },
+    {
+      "instrument_id": "002091.SZ",
+      "status": 200,
+      "elapsed_seconds": 2.838,
+      "equal_expected": true,
+      "sha256": "ab8cb660c9a86e750d2b5c9d5cb84d704f8f71ad0774a9eaae553ba508d31e5e"
+    },
+    {
+      "method": "GET_catalog",
+      "status": 200,
+      "elapsed_seconds": 3.478,
+      "total": 119,
+      "all_twenty_present": true
+    }
+  ],
+  "state": "all20_actual_detail_and_batch_equal",
+  "mismatches": [],
+  "elapsed_seconds": 106.197
+}

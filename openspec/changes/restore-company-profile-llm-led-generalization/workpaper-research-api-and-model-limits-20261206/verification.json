@@ -37,7 +37,22 @@
     "approval":"api/a-append-approval.json"
   },
   "restart_attempt": {"command":"sudo -n /usr/bin/systemctl restart quote-system","exit_code":1,"result":"sudo: a password is required","service_restarted_by_this_task":false},
-  "live_API":"see a-live-api.json; a local preview is not an online pass",
+  "live_API":"a-live-api-after-restart.json:20 details and batch equal the approved full projection; a-live-api.json preserves the earlier difference",
+  "post_restart": {
+    "state":"all20_actual_detail_and_batch_equal",
+    "service_restart_by":"user",
+    "service_main_pid":3060203,
+    "service_start":"2026-12-06 13:39:51 HKT",
+    "health_HTTP":200,
+    "catalog_companies":119,
+    "approved601_files_hashes_unchanged":true,
+    "Mango_original3_supplements_recovered":true,
+    "new_model_calls":0,
+    "new_task_submissions":0,
+    "new_research_writes":0,
+    "elapsed_seconds":106.197,
+    "receipt":"a-live-api-after-restart.json"
+  },
   "production_task_enabled":false,
   "shared_LLM_pool_or_configuration_changed":false,
   "preexisting_dirty_cores":{
