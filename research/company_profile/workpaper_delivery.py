@@ -8,8 +8,9 @@ from collections.abc import Mapping
 from .workpaper import (
     CompanyProfileWorkpaper, WorkpaperUseReview, workpaper_elements, workpaper_fact_hash,
     WorkpaperMetricRestriction,
-    WORKPAPER_CONTEXT_EVIDENCE_POLICY, WORKPAPER_CONTEXT_REVIEW_POLICY, WORKPAPER_STAGE_REVIEW_POLICY,
+    WORKPAPER_CONTEXT_EVIDENCE_POLICY, CONTEXT_EVIDENCE_REVIEW_POLICIES,
 )
+from .workpaper_review import initial_review_calls_valid
 
 DELIVERY_LABELS = {
     "reviewed": "已核（研究用途，非正式接受）",
@@ -64,7 +65,7 @@ def project_workpaper_delivery(paper: CompanyProfileWorkpaper) -> dict:
             and set(c.section_ids) == sections and set(c.physical_pages) == pages
             for c in review.calls))
 
-    initial = valid_call("review_profile_workpaper")
+    initial = initial_review_calls_valid(paper)
     final = valid_call("verify_profile_workpaper_repair")
     legacy_unchanged = False
     retained_initial = bool(review and any(c.purpose == "review_profile_workpaper"
@@ -130,7 +131,7 @@ def project_workpaper_delivery(paper: CompanyProfileWorkpaper) -> dict:
                             and f.element == element and (
                                 set(fact.evidence_ids) <= set(f.evidence_ids)
                                 if (f.subject_scope_evidence_policy == WORKPAPER_CONTEXT_EVIDENCE_POLICY
-                                    and review.policy_version in {WORKPAPER_CONTEXT_REVIEW_POLICY, WORKPAPER_STAGE_REVIEW_POLICY})
+                                    and review.policy_version in CONTEXT_EVIDENCE_REVIEW_POLICIES)
                                 else set(f.evidence_ids) == set(fact.evidence_ids))
                             for f in subject_limits))
                 if valid_subject_limits:

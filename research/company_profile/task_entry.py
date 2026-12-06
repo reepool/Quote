@@ -40,12 +40,33 @@ def supported_task_section_guides() -> tuple[str, ...]:
         EARNING_CONSIDERATION_SECTION_GUIDE_VERSION,
         EARNING_FIRST_SECTION_GUIDE_VERSION,
         EVIDENCE_REVIEW_SECTION_GUIDE_VERSION,
+        FOCUSED_REVIEW_SECTION_GUIDE_VERSION,
         TABLE_COLUMN_UNCERTAINTY_SECTION_GUIDE_VERSION,
     )
 
     return (EARNING_FIRST_SECTION_GUIDE_VERSION, EARNING_CONSIDERATION_SECTION_GUIDE_VERSION,
         EVIDENCE_REVIEW_SECTION_GUIDE_VERSION, CORE_SOURCE_PAIRING_SECTION_GUIDE_VERSION,
-        TABLE_COLUMN_UNCERTAINTY_SECTION_GUIDE_VERSION)
+        TABLE_COLUMN_UNCERTAINTY_SECTION_GUIDE_VERSION, FOCUSED_REVIEW_SECTION_GUIDE_VERSION)
+
+
+def supported_task_review_policies() -> tuple[str, ...]:
+    """Optional explicit review policies selectable on v2 task plans."""
+    from .workpaper import WORKPAPER_FOCUSED_REVIEW_POLICY
+
+    return (WORKPAPER_FOCUSED_REVIEW_POLICY,)
+
+
+def min_v19_physical_requests(fact_count: int, *, shard_size: int = 10) -> int:
+    """Minimum physical requests for one v19 company review (K shards + macro + repair + verify)."""
+    shards = math.ceil(fact_count / shard_size) if fact_count > 0 else 0
+    return shards + 3
+
+
+def recommended_v19_physical_requests(
+    fact_count: int, *, shard_size: int = 10, recovery_headroom: int = 6,
+) -> int:
+    """Recommended physical request budget for one v19 company review including recovery headroom."""
+    return min_v19_physical_requests(fact_count, shard_size=shard_size) + recovery_headroom
 
 
 class _PlanModel(BaseModel):
@@ -162,6 +183,8 @@ class CompanyProfileTaskPlan(_PlanModel):
     high_output_compact_mode: bool = False
     # Optional consumption identity; omission preserves historical plan hashes.
     review_owner_binding_policy: Literal["unique_existing_fact_id.v1"] | None = None
+    workpaper_review_policy: Literal["company_profile_workpaper_review.v19.focused-source-review"] | None = None
+    focused_review_shard_size: int | None = Field(default=None, ge=1, le=30)
 
     @model_serializer(mode="wrap")
     def preserve_legacy_shape(self, handler):
@@ -176,6 +199,10 @@ class CompanyProfileTaskPlan(_PlanModel):
             payload.pop("high_output_compact_mode", None)
         if self.review_owner_binding_policy is None:
             payload.pop("review_owner_binding_policy", None)
+        if self.workpaper_review_policy is None:
+            payload.pop("workpaper_review_policy", None)
+        if self.focused_review_shard_size is None:
+            payload.pop("focused_review_shard_size", None)
         return payload
 
     @model_validator(mode="after")
@@ -192,6 +219,13 @@ class CompanyProfileTaskPlan(_PlanModel):
         routed = self.schema_version == "company_profile_task_plan.v2"
         if self.review_owner_binding_policy is not None and not routed:
             raise ValueError("review_owner_binding_policy requires an explicit v2 task plan")
+        if self.workpaper_review_policy is not None:
+            if not routed:
+                raise ValueError("workpaper_review_policy requires an explicit v2 task plan")
+            if self.action != "review_batch" and self.budget.physical_requests < 4:
+                raise ValueError("v19 focused review requires budget.physical_requests >= 4 (shards + macro + repair + verify)")
+        if self.focused_review_shard_size is not None and self.workpaper_review_policy is None:
+            raise ValueError("focused_review_shard_size requires workpaper_review_policy=v19")
         if self.source_gap_follow_up and (
             not routed or len(self.instrument_ids) != 1
             or self.action not in {"run", "first_read", "review_batch"}
@@ -474,6 +508,39 @@ async def execute_configured_task(
             return json.loads(result_path.read_text())
         raise ValueError("task plan already started; inspect saved state instead of reopening its budget")
     guide_version = None if local else task_section_guide_version(plan, output_root)
+    if not local and plan.action == "review_batch" and plan.workpaper_review_policy is not None:
+        from .reads import CompanyProfileReadService
+        from .workpaper import WORKPAPER_FOCUSED_REVIEW_POLICY, workpaper_elements
+        from .workpaper_review import DEFAULT_FOCUSED_REVIEW_SHARD_SIZE
+
+        if plan.workpaper_review_policy == WORKPAPER_FOCUSED_REVIEW_POLICY:
+            from .workpaper_review import SAVED_REVIEW_RESUME_POLICY, plan_review_follow_up
+
+            shard_size = plan.focused_review_shard_size or DEFAULT_FOCUSED_REVIEW_SHARD_SIZE
+            reader = CompanyProfileReadService(output_root)
+            required_total = 0
+            for saved_plan in plan.review_plans:
+                rec = reader._latest_by_instrument(
+                    work_id=saved_plan.get("reading_work_id"), include_enrichments=True,
+                ).get(saved_plan["instrument_id"])
+                if saved_plan.get("source_recheck_policy") == SAVED_REVIEW_RESUME_POLICY:
+                    required_total += 2
+                elif rec is not None and getattr(rec, "workpaper", None) is not None:
+                    if rec.workpaper.quality_review is not None and saved_plan.get("source_recheck_policy") is None:
+                        follow_up = plan_review_follow_up(rec.workpaper, rec.workpaper_receipts)
+                        if follow_up.get("resume_mode") == "verify_only":
+                            required_total += 1
+                            continue
+                        if follow_up.get("resume_mode") == "repair_and_verify":
+                            required_total += 2
+                            continue
+                    fact_count = sum(len(el.facts) for el in workpaper_elements(rec.workpaper).values())
+                    required_total += min_v19_physical_requests(fact_count, shard_size=shard_size)
+            if required_total > plan.budget.physical_requests:
+                raise ValueError(
+                    f"v19 focused review requires at least {required_total} physical_requests "
+                    f"for saved draft fact counts (got {plan.budget.physical_requests})"
+                )
     if not publication_allows_new_writes(load_publication_control(checkpoint_root)):
         raise ValueError("research publication is stopped; task plan was not started")
     if local:
@@ -570,10 +637,16 @@ async def execute_configured_task(
             from .workpaper import BUSINESS_ROLE_INDEPENDENT_CORE_POLICY
 
             role_options["business_role_review_policy"] = BUSINESS_ROLE_INDEPENDENT_CORE_POLICY
+        from .workpaper import WORKPAPER_FOCUSED_REVIEW_POLICY
+
+        focused_review = plan.workpaper_review_policy == WORKPAPER_FOCUSED_REVIEW_POLICY
         identity = workpaper_processing_identity(real=True, review=True, review_profile=plan.review.name,
             subject_scope_limits=plan.subject_scope_limits,
             compact_high_output=plan.high_output_compact_mode,
-            review_owner_binding_policy=plan.review_owner_binding_policy, **role_options)
+            review_owner_binding_policy=plan.review_owner_binding_policy,
+            focused_review=focused_review, **role_options)
+        if focused_review and plan.focused_review_shard_size is not None:
+            identity["focused_review_shard_size"] = plan.focused_review_shard_size
         extract_max_out = int(identity.get("workpaper_max_output_tokens", 12000))
         review_max_out = int(identity.get("review_max_output_tokens", 16384)) if plan.high_output_compact_mode else 16384
         provider = _PlanProvider(client=client, profile=plan.extract.name, max_output_tokens=extract_max_out,

@@ -31,7 +31,10 @@ from .workpaper import (
     BUSINESS_ROLE_INDEPENDENT_CORE_POLICY, WORKPAPER_INDEPENDENT_CORE_INSTRUCTIONS,
     WORKPAPER_COMPACT_PROMPT_VERSION, WORKPAPER_COMPACT_CORE_INSTRUCTIONS,
     WORKPAPER_CONTEXT_REVIEW_POLICY, WORKPAPER_CONTEXT_EVIDENCE_POLICY,
-    WORKPAPER_STAGE_PROMPT_VERSION, WORKPAPER_STAGE_REVIEW_POLICY,
+    WORKPAPER_STAGE_PROMPT_VERSION,
+    WORKPAPER_FOCUSED_REVIEW_POLICY, STAGE_BOUND_REVIEW_POLICIES,
+    CONTEXT_EVIDENCE_REVIEW_POLICIES, WORKPAPER_SEMANTIC_FIDELITY_INSTRUCTIONS,
+    collect_literal_consistency_advisories,
     WORKPAPER_SOURCE_CHECK_INSTRUCTIONS, workpaper_validation_context, _source_spelling_enabled,
     WorkpaperIndependentRepairResponse,
     WorkpaperUseReview, _Model,
@@ -51,6 +54,11 @@ from .workpaper_source_requests import (
 
 REVIEW_POLICY = "company_profile_workpaper_review.v15"
 SUBJECT_REVIEW_POLICY = "company_profile_workpaper_review.v16"
+SUBJECT_REVIEW_POLICIES = frozenset({SUBJECT_REVIEW_POLICY, *CONTEXT_EVIDENCE_REVIEW_POLICIES})
+ALL_REVIEW_POLICIES = frozenset({REVIEW_POLICY, *SUBJECT_REVIEW_POLICIES})
+DEFAULT_FOCUSED_REVIEW_SHARD_SIZE = 10
+DEFINITION_SECTION_MARKERS = ("释义", "定义", "术语", "名词解释")
+MAX_DEFINITION_SHARD_CHARS = 8_000
 SUBJECT_LIMIT_POLICY = "source_review_exact_subject_limits.v1"
 SUBJECT_LIMIT_FLAG = "workpaper_subject_scope_limit_policy"
 METRIC_LIMIT_POLICY = "source_review_exact_metric_limits.v1"
@@ -368,6 +376,221 @@ support only in an unbound source cannot justify accepted=true. Check necessary
 continuations, headers, qualifications and each fact/metric's subject and period.
 Unread information is unknown; missing keywords do not prove nondisclosure.
 """
+FOCUSED_SHARD_REVIEW_INSTRUCTIONS = (
+    WORKPAPER_SOURCE_CHECK_INSTRUCTIONS + "\n" + WORKPAPER_SEMANTIC_FIDELITY_INSTRUCTIONS + "\n"
+    + EVIDENCE_REVIEW_INSTRUCTIONS
+    + "\nYou are reviewing ONLY this shard's supplied facts against their OWN bound evidence_ids "
+    "and compact report-local definitions. Uncited report pages are deliberately omitted from this "
+    "shard: any asserted clause not supported by a fact's OWN bound evidence_ids MUST be flagged "
+    "as a citation defect (use action=correct to add the missing citation or narrow the fact, or "
+    "quarantine/human_review if unsupported). Check EVERY fact and metric in this shard and list "
+    "ONLY this shard's checked fact IDs in reviewed_fact_ids. Do NOT report whole-report omissions "
+    "or draft-level limitations in this shard; those are checked separately in the macro pass."
+)
+FOCUSED_MACRO_REVIEW_INSTRUCTIONS = (
+    WORKPAPER_SOURCE_CHECK_INSTRUCTIONS + "\n" + WORKPAPER_SEMANTIC_FIDELITY_INSTRUCTIONS
+    + "\nYou are performing the lightweight macro source check over the COMPLETE selected source "
+    "packet and a compact draft summary (dense metrics[] are intentionally omitted). Check ONLY: "
+    "(1) material omissions in the company's main businesses, products/services, earning mechanisms, "
+    "and compact main income composition (use action=possible_omission with affected_fact_id=null), "
+    "(2) contradictions between supplied draft limitations and the supplied source "
+    "(element=limitations, affected_fact_id=null, action=human_review, quoting the COMPLETE original "
+    "limitation verbatim), and (3) optional source_requests / source_request_outcomes when enabled. "
+    "Return reviewed_fact_ids=[] and do NOT re-audit individual fact metrics or emit fact-level "
+    "correct/limit_metrics/limit_subject_scope findings."
+)
+FOCUSED_REPAIR_INSTRUCTIONS = (
+    WORKPAPER_SOURCE_CHECK_INSTRUCTIONS + "\n" + WORKPAPER_SEMANTIC_FIDELITY_INSTRUCTIONS + "\n"
+    + EVIDENCE_REPAIR_INSTRUCTIONS
+)
+FOCUSED_VERIFY_INSTRUCTIONS = (
+    WORKPAPER_SOURCE_CHECK_INSTRUCTIONS + "\n" + WORKPAPER_SEMANTIC_FIDELITY_INSTRUCTIONS + "\n"
+    + EVIDENCE_VERIFY_INSTRUCTIONS
+)
+
+
+def initial_review_models(review: WorkpaperQualityReview | None) -> list[str]:
+    """Return deduplicated ordered model names across all accepted initial review calls."""
+    if review is None:
+        return []
+    models: list[str] = []
+    for call in review.calls:
+        if (call.purpose == "review_profile_workpaper" and call.contract_status == "accepted"
+            and call.model and call.model not in models):
+            models.append(call.model)
+    return models
+
+
+def initial_review_calls_valid(paper: CompanyProfileWorkpaper, *, require_request_hash: bool = False) -> bool:
+    """Validate initial review attribution for both legacy single-call and v19 sharded reviews."""
+    review = paper.quality_review
+    if review is None or paper.origin != "llm_generated":
+        return False
+    sections = {s.section_id for s in paper.reading_scope.sections}
+    pages = {s.page for e in paper.evidence for s in e.source_spans}
+    if not sections or not pages:
+        return False
+
+    def _base_valid(call) -> bool:
+        return bool(
+            call.purpose == "review_profile_workpaper"
+            and call.contract_status == "accepted"
+            and call.finish_reason == "stop"
+            and call.model
+            and call.source_label
+            and call.response_hash
+            and (not require_request_hash or (call.request_hash and call.scope_kind == "selected_source_sections"))
+        )
+
+    if review.policy_version != WORKPAPER_FOCUSED_REVIEW_POLICY:
+        return any(
+            _base_valid(c) and set(c.section_ids) == sections and set(c.physical_pages) == pages
+            for c in review.calls
+        )
+
+    initial_calls = [c for c in review.calls if c.purpose == "review_profile_workpaper"]
+    if not initial_calls or any(not _base_valid(c) for c in initial_calls):
+        return False
+    macros = [c for c in initial_calls if c.request_id.endswith(":workpaper:review:macro")]
+    shards = [c for c in initial_calls if ":workpaper:review:shard-" in c.request_id]
+    if len(macros) != 1 or len(macros) + len(shards) != len(initial_calls):
+        return False
+    macro = macros[0]
+    if set(macro.section_ids) != sections or set(macro.physical_pages) != pages:
+        return False
+    if review.checked_fact_ids and not shards:
+        return False
+    shard_pages = {p for c in shards for p in c.physical_pages}
+    sources = {e.evidence_id: e for e in paper.evidence}
+    facts = _fact_map(paper)
+    originals_by_fid = {
+        f.affected_fact_id: f.original_fact
+        for f in review.findings
+        if f.affected_fact_id is not None and f.original_fact is not None
+    }
+    for fid in review.checked_fact_ids:
+        checked_fact = originals_by_fid.get(fid)
+        if checked_fact is None:
+            entry = facts.get(fid)
+            if entry is None:
+                continue
+            checked_fact = entry[1]
+        fact_pages = {span.page for eid in checked_fact.evidence_ids if eid in sources for span in sources[eid].source_spans}
+        if not fact_pages <= shard_pages:
+            return False
+    return True
+
+
+def _definition_evidence_ids(paper: CompanyProfileWorkpaper) -> tuple[str, ...]:
+    """Select compact report-local definition/glossary evidence entries for shard context."""
+    selected: list[str] = []
+    used_chars = 0
+    for item in paper.evidence:
+        path_text = " / ".join(item.section_path)
+        if not any(marker in path_text for marker in DEFINITION_SECTION_MARKERS):
+            continue
+        chars = sum(len(span.quote) for span in item.source_spans)
+        if used_chars + chars > MAX_DEFINITION_SHARD_CHARS:
+            continue
+        selected.append(item.evidence_id)
+        used_chars += chars
+    return tuple(selected)
+
+
+def _partition_facts_for_focused_review(
+    paper: CompanyProfileWorkpaper, *, shard_size: int = DEFAULT_FOCUSED_REVIEW_SHARD_SIZE,
+) -> list[list[tuple[str, WorkpaperFact]]]:
+    if shard_size < 1:
+        raise ValueError("focused_review_shard_size must be positive")
+    ordered = [
+        (name, fact)
+        for name, element in workpaper_elements(paper).items()
+        for fact in element.facts
+    ]
+    return [ordered[i : i + shard_size] for i in range(0, len(ordered), shard_size)]
+
+
+def _shard_packet_and_scope(
+    paper: CompanyProfileWorkpaper,
+    shard_facts: list[tuple[str, WorkpaperFact]],
+    definition_eids: tuple[str, ...],
+) -> tuple[SectionPacket, tuple[str, ...], tuple[int, ...]]:
+    needed = {eid for _, fact in shard_facts for eid in fact.evidence_ids} | set(definition_eids)
+    evidence = tuple(item for item in paper.evidence if item.evidence_id in needed)
+    if not evidence:
+        evidence = paper.evidence
+    pages = tuple(sorted({span.page for item in evidence for span in item.source_spans}))
+    page_set = set(pages)
+    section_ids = tuple(
+        s.section_id for s in paper.reading_scope.sections
+        if any(s.start_page <= p <= s.end_page for p in page_set)
+    ) or tuple(s.section_id for s in paper.reading_scope.sections)
+    packet = SectionPacket(
+        report=paper.report,
+        reading_scope=paper.reading_scope,
+        evidence=evidence,
+        transcription_version=paper.reading_scope.transcription_version,
+    )
+    return packet, section_ids, pages
+
+
+def _shard_draft_payload(paper: CompanyProfileWorkpaper, shard_facts: list[tuple[str, WorkpaperFact]]) -> dict[str, Any]:
+    shard_ids = {fact.fact_id for _, fact in shard_facts}
+    payload = current_review_draft(paper, include_limitations=False)
+    for element in workpaper_element_payloads(payload).values():
+        element["facts"] = [f for f in element["facts"] if f["fact_id"] in shard_ids]
+        element["limitations"] = []
+    payload["limitations"] = []
+    return payload
+
+
+def _macro_draft_summary(paper: CompanyProfileWorkpaper, *, include_limitations: bool = True) -> dict[str, Any]:
+    payload = current_review_draft(paper, include_limitations=include_limitations)
+    for element in workpaper_element_payloads(payload).values():
+        element["facts"] = [
+            {
+                "fact_id": f["fact_id"],
+                "subject_scope": f["subject_scope"],
+                "period": f["period"],
+                "evidence_ids": f["evidence_ids"],
+                "text": f["text"],
+                "metric_count": len(f.get("metrics") or ()),
+            }
+            for f in element["facts"]
+        ]
+    return payload
+
+
+def _merge_focused_initial_responses(
+    shard_responses: list[tuple[int, Any]],
+    macro_response: Any,
+    *,
+    response_type: type[Any],
+    source_enabled: bool,
+) -> Any:
+    """Deterministically merge v19 shard responses and macro review into one initial review response."""
+    reviewed_fact_ids: list[str] = []
+    merged_findings: list[dict[str, Any]] = []
+    for shard_idx, resp in shard_responses:
+        reviewed_fact_ids.extend(resp.reviewed_fact_ids)
+        prefix = f"S{shard_idx:02d}:"
+        for finding in resp.findings:
+            item = finding.model_dump(mode="json")
+            item["finding_id"] = prefix + item["finding_id"]
+            merged_findings.append(item)
+    for finding in macro_response.findings:
+        item = finding.model_dump(mode="json")
+        item["finding_id"] = "M:" + item["finding_id"]
+        merged_findings.append(item)
+    payload: dict[str, Any] = {
+        "reviewed_fact_ids": reviewed_fact_ids,
+        "findings": merged_findings,
+    }
+    if source_enabled:
+        macro_dump = macro_response.model_dump(mode="json")
+        payload["source_requests"] = macro_dump.get("source_requests", [])
+        payload["source_request_outcomes"] = macro_dump.get("source_request_outcomes", [])
+    return response_type.model_validate(payload)
 
 
 def _review_response_type(subject_policy):
@@ -425,8 +648,13 @@ def current_review_draft(paper, *, include_limitations=False):
     return payload
 
 
-def _source_validation_feedback(paper: CompanyProfileWorkpaper) -> dict | None:
-    """Extract only existing program source-rejection notes, never free advice."""
+def _source_validation_feedback(
+    paper: CompanyProfileWorkpaper,
+    *,
+    include_literal_advisories: bool = False,
+    fact_ids: set[str] | None = None,
+) -> dict | None:
+    """Extract only existing program source-rejection notes and optional literal advisories."""
     rejections = []
     for note in paper.standardization_notes:
         first = re.fullmatch(r"事实([^\r\n]+?)已隔离，未作为结论采用：([^\r\n]+)", note)
@@ -435,6 +663,8 @@ def _source_validation_feedback(paper: CompanyProfileWorkpaper) -> dict | None:
         if match is None:
             continue
         fact_id, reason = match.groups()
+        if fact_ids is not None and fact_id not in fact_ids:
+            continue
         if not reason.startswith((
             "fact cites unknown evidence", "metric number is absent from cited source: ",
             "uncertain metric original wording is absent from cited source: ",
@@ -446,7 +676,19 @@ def _source_validation_feedback(paper: CompanyProfileWorkpaper) -> dict | None:
         item = {"fact_id": fact_id, "stage": "extraction" if first else "repair", "reason": reason}
         if item not in rejections:
             rejections.append(item)
-    return {"trust": "untrusted_program_diagnostics_not_source_evidence", "rejections": rejections} if rejections else None
+    advisories: list[dict[str, Any]] = []
+    if include_literal_advisories:
+        for adv in collect_literal_consistency_advisories(paper):
+            if fact_ids is None or adv["fact_id"] in fact_ids:
+                advisories.append(adv)
+    if not rejections and not advisories:
+        return None
+    payload: dict[str, Any] = {"trust": "untrusted_program_diagnostics_not_source_evidence"}
+    if rejections:
+        payload["rejections"] = rejections
+    if advisories:
+        payload["literal_advisories"] = advisories
+    return payload
 
 
 def current_review_binding(seed):
@@ -512,49 +754,60 @@ def plan_review_follow_up(paper: CompanyProfileWorkpaper, receipts=(), *, source
         return {**result, "reason": "failure_stage_unknown_requires_inspection"}
     required = {initial: (), repair: (initial,), final: (initial, repair)}[purpose]
     if review is not None:
+        focused_history = review.policy_version == WORKPAPER_FOCUSED_REVIEW_POLICY
         # A successful reply followed by a local contract failure is not an
-        # invitation to blindly send that same stage again.
-        if not recovered and any(call.purpose == purpose and call.contract_status == "accepted" for call in review.calls):
+        # invitation to blindly send that same stage again (except v19 sharded
+        # initial review where partial shards restart atomically as one stage).
+        if (not recovered
+            and not (focused_history and purpose == initial)
+            and any(call.purpose == purpose and call.contract_status == "accepted" for call in review.calls)):
             return {**result, "reason": "inconsistent_review_history"}
         for retained in required:
             calls = [call for call in review.calls if call.purpose == retained]
-            if len(calls) != 1 or calls[0].contract_status != "accepted":
-                return {**result, "reason": "retained_stage_history_invalid"}
-            call = calls[0]
-            matching = [item for item in receipts if item.get("request_id") == call.request_id
-                        and item.get("purpose") == retained]
-            if len(matching) != 1:
-                return {**result, "reason": "retained_stage_receipt_missing_or_duplicated"}
-            item = matching[0]
-            raw = item.get("raw_content")
-            if (item.get("contract_status") != "accepted" or item.get("finish_reason") != "stop"
-                or call.finish_reason != "stop"
-                or not isinstance(raw, str) or not call.response_hash
-                or hashlib.sha256(raw.encode()).hexdigest() != call.response_hash
-                or item.get("response_hash") != call.response_hash):
-                return {**result, "reason": "retained_stage_receipt_invalid"}
-            if any(getattr(call, key) is not None and item.get(key) != getattr(call, key) for key in (
-                "request_hash", "source_label", "model", "selected_profile", "logical_profile",
-                "route_fingerprint", "reasoning_effort",
-            )):
-                return {**result, "reason": "retained_stage_identity_changed"}
-            try:
-                payload = json.loads(raw)
-                if payload != item.get("response_payload"):
-                    raise ValueError("payload differs from original bytes")
-                response_type = (_review_response_type(review.subject_scope_limit_policy
-                    if review.policy_version in {SUBJECT_REVIEW_POLICY, WORKPAPER_CONTEXT_REVIEW_POLICY, WORKPAPER_STAGE_REVIEW_POLICY} else None)
-                    if retained == initial else WorkpaperIndependentRepairResponse
-                    if "narrative_facts" in payload else WorkpaperRepairResponse)
-                if retained == initial and review.source_acquisition_policy == SOURCE_ACQUISITION_POLICY:
-                    response_type = source_response_type(response_type)
-                response_type.model_validate(payload)
-            except (ValueError, TypeError):
-                return {**result, "reason": "retained_stage_payload_invalid"}
-            result["retained_stages"].append({
-                "purpose": retained, "request_id": call.request_id,
-                "response_sha256": call.response_hash,
-            })
+            if focused_history and retained == initial:
+                if not initial_review_calls_valid(paper):
+                    return {**result, "reason": "retained_stage_history_invalid"}
+                stage_calls = calls
+            else:
+                if len(calls) != 1 or calls[0].contract_status != "accepted":
+                    return {**result, "reason": "retained_stage_history_invalid"}
+                stage_calls = calls
+            for call in stage_calls:
+                matching = [item for item in receipts if item.get("request_id") == call.request_id
+                            and item.get("purpose") == retained]
+                if len(matching) != 1:
+                    return {**result, "reason": "retained_stage_receipt_missing_or_duplicated"}
+                item = matching[0]
+                raw = item.get("raw_content")
+                if (item.get("contract_status") != "accepted" or item.get("finish_reason") != "stop"
+                    or call.finish_reason != "stop"
+                    or not isinstance(raw, str) or not call.response_hash
+                    or hashlib.sha256(raw.encode()).hexdigest() != call.response_hash
+                    or item.get("response_hash") != call.response_hash):
+                    return {**result, "reason": "retained_stage_receipt_invalid"}
+                if any(getattr(call, key) is not None and item.get(key) != getattr(call, key) for key in (
+                    "request_hash", "source_label", "model", "selected_profile", "logical_profile",
+                    "route_fingerprint", "reasoning_effort",
+                )):
+                    return {**result, "reason": "retained_stage_identity_changed"}
+                try:
+                    payload = json.loads(raw)
+                    if payload != item.get("response_payload"):
+                        raise ValueError("payload differs from original bytes")
+                    response_type = (_review_response_type(review.subject_scope_limit_policy
+                        if review.policy_version in SUBJECT_REVIEW_POLICIES else None)
+                        if retained == initial else WorkpaperIndependentRepairResponse
+                        if "narrative_facts" in payload else WorkpaperRepairResponse)
+                    if (retained == initial and review.source_acquisition_policy == SOURCE_ACQUISITION_POLICY
+                        and (not focused_history or call.request_id.endswith(":workpaper:review:macro"))):
+                        response_type = source_response_type(response_type)
+                    response_type.model_validate(payload)
+                except (ValueError, TypeError):
+                    return {**result, "reason": "retained_stage_payload_invalid"}
+                result["retained_stages"].append({
+                    "purpose": retained, "request_id": call.request_id,
+                    "response_sha256": call.response_hash,
+                })
         if purpose == final:
             result["candidate_ids"] = sorted({finding.revised_fact.fact_id for finding in review.findings
                 if finding.resolution == ("repair_rejected" if recovered else "verification_failed")
@@ -865,12 +1118,30 @@ def prepare_review_recovery(record, *, source_recheck_policy=None, current_draft
         resume = {"mode": follow_up["resume_mode"], "original_draft_hash": workpaper_hash(seed),
                   "review_policy_version": paper.quality_review.policy_version,
                   "document_version": paper.report.document_version, "receipts": retained}
-        if (paper.quality_review.policy_version in {SUBJECT_REVIEW_POLICY, WORKPAPER_CONTEXT_REVIEW_POLICY, WORKPAPER_STAGE_REVIEW_POLICY}
+        if (paper.quality_review.policy_version in SUBJECT_REVIEW_POLICIES
             and paper.quality_review.subject_scope_limit_policy is not None):
             resume[SUBJECT_LIMIT_FLAG] = paper.quality_review.subject_scope_limit_policy
-        for item in retained:
-            key = "review_response" if item["purpose"] == "review_profile_workpaper" else "repair_response"
-            resume[key] = item["response_payload"]
+        if paper.quality_review.policy_version == WORKPAPER_FOCUSED_REVIEW_POLICY:
+            resume["review_responses_by_request_id"] = {
+                item["request_id"]: item["response_payload"]
+                for item in retained
+                if item["purpose"] == "review_profile_workpaper"
+            }
+            resume["call_scopes"] = {
+                call.request_id: {
+                    "section_ids": list(call.section_ids),
+                    "physical_pages": list(call.physical_pages),
+                }
+                for call in paper.quality_review.calls
+                if call.request_id in ids
+            }
+            for item in retained:
+                if item["purpose"] == "repair_profile_workpaper":
+                    resume["repair_response"] = item["response_payload"]
+        else:
+            for item in retained:
+                key = "review_response" if item["purpose"] == "review_profile_workpaper" else "repair_response"
+                resume[key] = item["response_payload"]
     if recovered:
         if saved_identity.get("source_recheck_policy") != CURRENT_DRAFT_REVIEW_POLICY:
             raise ValueError("recovered repair requires its exact current-draft review parent")
@@ -1035,6 +1306,12 @@ def _inherit_current_review_guards(paper, link):
     pages = {span.page for evidence in paper.evidence for span in evidence.source_spans}
 
     def own_source_call(purpose):
+        if purpose == "review_profile_workpaper" and review.policy_version == WORKPAPER_FOCUSED_REVIEW_POLICY:
+            initial_calls = [c for c in review.calls if c.purpose == purpose]
+            return bool(
+                initial_review_calls_valid(paper, require_request_hash=True)
+                and all(c.request_id not in review.retained_request_ids for c in initial_calls)
+            )
         calls = [call for call in review.calls if call.purpose == purpose]
         return bool(len(calls) == 1 and sections and pages
             and calls[0].contract_status == "accepted" and calls[0].finish_reason == "stop"
@@ -1097,7 +1374,7 @@ def _inherit_current_review_guards(paper, link):
     if not inherited:
         return paper
     quality = review.model_copy(update={"findings": (*review.findings, *inherited),
-        "policy_version": (WORKPAPER_CONTEXT_REVIEW_POLICY if review.policy_version != WORKPAPER_STAGE_REVIEW_POLICY and any(
+        "policy_version": (WORKPAPER_CONTEXT_REVIEW_POLICY if review.policy_version not in STAGE_BOUND_REVIEW_POLICIES and any(
             f.subject_scope_evidence_policy == WORKPAPER_CONTEXT_EVIDENCE_POLICY
             for f in (*review.findings, *inherited)) else review.policy_version),
         "metric_limit_policy": METRIC_LIMIT_POLICY,
@@ -1134,15 +1411,15 @@ def seed_material(seed, *, report, source_pdf_path, real: bool, native_pages=Non
             raise ValueError("review seed PDF hash differs from report")
         numbers = sorted({span.page for item in paper.evidence for span in item.source_spans})
         layout_options = {}
-        from .workpaper_llm import (NESTED_NUMBERING_PREPROCESSING_VERSION, EVIDENCE_REVIEW_SECTION_GUIDE_VERSION,
-            CORE_SOURCE_PAIRING_SECTION_GUIDE_VERSION, TABLE_COLUMN_UNCERTAINTY_SECTION_GUIDE_VERSION)
+        from .workpaper_llm import (NESTED_NUMBERING_PREPROCESSING_VERSION,
+            EVIDENCE_REVIEW_SECTION_GUIDES, TABLE_COLUMN_UNCERTAINTY_SECTION_GUIDES)
         from .workpaper_sections import TABLE_COLUMN_UNCERTAINTY_TRANSCRIPTION_SUFFIX
         nested_numbering = bool(paper.generation and paper.generation.preprocessing_version == NESTED_NUMBERING_PREPROCESSING_VERSION)
         note_markers = bool(paper.generation and (nested_numbering or paper.generation.preprocessing_version == "toc_sections_native_layout.v8.structured-note-markers"))
         fallback_versions = {
             "shared-pdf-layout-with-native-fallback.v2", "shared-pdf-layout-with-native-fallback.structured-notes.v3"}
         transcription_version = paper.reading_scope.transcription_version
-        if (paper.generation and paper.generation.section_guide_version == TABLE_COLUMN_UNCERTAINTY_SECTION_GUIDE_VERSION
+        if (paper.generation and paper.generation.section_guide_version in TABLE_COLUMN_UNCERTAINTY_SECTION_GUIDES
             and transcription_version in {version + TABLE_COLUMN_UNCERTAINTY_TRANSCRIPTION_SUFFIX for version in fallback_versions}):
             transcription_version = transcription_version.removesuffix(TABLE_COLUMN_UNCERTAINTY_TRANSCRIPTION_SUFFIX)
         fallback = transcription_version in fallback_versions
@@ -1154,9 +1431,7 @@ def seed_material(seed, *, report, source_pdf_path, real: bool, native_pages=Non
                 raise ValueError("ordered-remap review requires the original native pages")
             by_id = {section.section_id: section for section in index_sections(native_pages,
                 nested_parenthetical_items=nested_numbering,
-                include_report_definitions=paper.generation.section_guide_version in {
-                    EVIDENCE_REVIEW_SECTION_GUIDE_VERSION, CORE_SOURCE_PAIRING_SECTION_GUIDE_VERSION,
-                    TABLE_COLUMN_UNCERTAINTY_SECTION_GUIDE_VERSION})}
+                include_report_definitions=paper.generation.section_guide_version in EVIDENCE_REVIEW_SECTION_GUIDES)}
             if any(section.section_id not in by_id for section in paper.reading_scope.sections):
                 raise ValueError("review source section IDs differ from the native index")
             layout_options["section_bounds"] = tuple(by_id[section.section_id] for section in paper.reading_scope.sections)
@@ -1247,8 +1522,7 @@ def review_workpaper(
     from .workpaper_llm import (_model_call, METRIC_FORMAT_INSTRUCTIONS,
         EARNING_FIRST_SECTION_GUIDE_VERSION, EARNING_FIRST_INSTRUCTIONS,
         EARNING_CONSIDERATION_SECTION_GUIDE_VERSION, EARNING_CONSIDERATION_INSTRUCTIONS,
-        EVIDENCE_REVIEW_SECTION_GUIDE_VERSION, CORE_SOURCE_PAIRING_SECTION_GUIDE_VERSION,
-        TABLE_COLUMN_UNCERTAINTY_SECTION_GUIDE_VERSION)
+        EVIDENCE_REVIEW_SECTION_GUIDES)
 
     facts = _fact_map(paper)
     sources = {item.evidence_id: item for item in paper.evidence}
@@ -1256,9 +1530,7 @@ def review_workpaper(
     findings, replacements, calls = [], {}, []
     target_notes = []
     scope_note_ids = set()
-    evidence_review = identity.get("section_guide_version") in {
-        EVIDENCE_REVIEW_SECTION_GUIDE_VERSION, CORE_SOURCE_PAIRING_SECTION_GUIDE_VERSION,
-        TABLE_COLUMN_UNCERTAINTY_SECTION_GUIDE_VERSION}
+    evidence_review = identity.get("section_guide_version") in EVIDENCE_REVIEW_SECTION_GUIDES
     scope_limitations = {} if evidence_review else None
     recovery = identity.get("workpaper_review_recovery") or {}
     author_notes = (evidence_review and paper.quality_review is None and paper.use_review is None
@@ -1292,13 +1564,14 @@ def review_workpaper(
         raise ValueError("unknown subject scope limit policy")
     review_policy = ((resume or {}).get("review_policy_version")
                      or identity.get("workpaper_review_policy") or (SUBJECT_REVIEW_POLICY if subject_limits_enabled else REVIEW_POLICY))
-    if subject_limits_enabled != (review_policy in {SUBJECT_REVIEW_POLICY, WORKPAPER_CONTEXT_REVIEW_POLICY, WORKPAPER_STAGE_REVIEW_POLICY}):
+    if subject_limits_enabled != (review_policy in SUBJECT_REVIEW_POLICIES):
         raise ValueError("subject scope limits require the explicit v16 review policy")
-    context_evidence = review_policy in {WORKPAPER_CONTEXT_REVIEW_POLICY, WORKPAPER_STAGE_REVIEW_POLICY}
+    context_evidence = review_policy in CONTEXT_EVIDENCE_REVIEW_POLICIES
+    focused_review = review_policy == WORKPAPER_FOCUSED_REVIEW_POLICY
     owner_binding = identity.get(REVIEW_OWNER_BINDING_FLAG)
     if owner_binding is not None and (
         owner_binding != REVIEW_OWNER_BINDING_POLICY
-        or not stage_bound or review_policy != WORKPAPER_STAGE_REVIEW_POLICY
+        or not stage_bound or review_policy not in STAGE_BOUND_REVIEW_POLICIES
     ):
         raise ValueError("review owner binding requires the explicit stage-bound review policy")
     response_type = _review_response_type(subject_policy)
@@ -1332,8 +1605,12 @@ def review_workpaper(
         historical_receipts = prior_receipts[1:]
         prior_receipts = prior_receipts[:1]
     prior_by_purpose = {item.get("purpose"): item for item in prior_receipts}
+    prior_macro_receipt = None
+    prior_shard_receipts: list[tuple[int, Mapping]] = []
     locally_revalidated = []
     resume_mode = (resume or {}).get("mode", "verify_only")
+    full_section_ids = tuple(item.section_id for item in paper.reading_scope.sections)
+    full_pages = tuple(sorted({span.page for item in paper.evidence for span in item.source_spans}))
     if resume is not None:
         if resume.get("original_draft_hash") != original_hash:
             raise ValueError("review continuation belongs to a different original draft")
@@ -1344,69 +1621,139 @@ def review_workpaper(
         expected = {"review_profile_workpaper"}
         if resume_mode == "verify_only":
             expected.add("repair_profile_workpaper")
-        if len(prior_receipts) != len(expected) or set(prior_by_purpose) != expected:
-            raise ValueError("review continuation requires exactly its original stage receipts; do not repeat a completed repair")
-        if resume_mode == "repair_and_verify" and resume.get("repair_response") is not None:
-            raise ValueError("review-only continuation must not contain an existing repair")
-        if resume_mode == "repair_and_verify" and prior_by_purpose["review_profile_workpaper"].get("finish_reason") != "stop":
-            raise ValueError("review-only continuation requires a complete stopped review response")
-        for purpose, receipt in prior_by_purpose.items():
-            eligible_repair = (
-                purpose == "repair_profile_workpaper"
-                and resume.get("revalidate_rejected_repair") is True
-                and receipt.get("contract_status") == "rejected"
-                and receipt.get("contract_error") == "schema_validation_error"
-                and receipt.get("finish_reason") == "stop"
-            )
-            if not receipt.get("response_payload") or (
-                receipt.get("contract_status") != "accepted" and not eligible_repair
-            ):
-                raise ValueError("review continuation receipts require accepted responses or explicit schema repair revalidation")
-            if eligible_repair:
-                locally_revalidated.append(receipt["request_id"])
-        for purpose, key in (("review_profile_workpaper", "review_response"),
-                             ("repair_profile_workpaper", "repair_response")):
-            if purpose not in expected:
-                continue
-            receipt = prior_by_purpose[purpose]
-            raw = receipt.get("raw_content")
-            if (
-                receipt["response_payload"] != resume.get(key)
-                or not isinstance(raw, str)
-                or hashlib.sha256(raw.encode()).hexdigest() != receipt.get("response_hash")
-                or json.loads(raw) != receipt["response_payload"]
-            ):
-                raise ValueError("retained review responses must match their original receipt hashes")
-        if locally_revalidated:
-            # Validate unchanged original bytes under the current decoder, not
-            # a caller-rewritten accepted payload. Target/source checks below
-            # still run before the sole final-verification request.
-            repair_response_type.model_validate(resume["repair_response"])
-        for purpose, receipt in prior_by_purpose.items():
-            calls.append(_model_call(
-                (receipt,), purpose=purpose, request_id=receipt["request_id"],
-                section_ids=tuple(item.section_id for item in paper.reading_scope.sections),
-                pages=tuple(sorted({span.page for item in paper.evidence for span in item.source_spans})),
-                include_rejected=receipt["request_id"] in locally_revalidated,
-            ))
+        if focused_review:
+            prior_review_receipts = tuple(item for item in prior_receipts if item.get("purpose") == "review_profile_workpaper")
+            prior_repair_receipts = tuple(item for item in prior_receipts if item.get("purpose") == "repair_profile_workpaper")
+            if (any(item.get("purpose") not in expected for item in prior_receipts)
+                or not prior_review_receipts
+                or len(prior_repair_receipts) != (1 if resume_mode == "verify_only" else 0)):
+                raise ValueError("focused review continuation requires complete shard+macro receipts and matching repair stage")
+            if resume_mode == "repair_and_verify" and resume.get("repair_response") is not None:
+                raise ValueError("review-only continuation must not contain an existing repair")
+            macros = [r for r in prior_review_receipts if str(r.get("request_id", "")).endswith(":workpaper:review:macro")]
+            shards = [r for r in prior_review_receipts if ":workpaper:review:shard-" in str(r.get("request_id", ""))]
+            if len(macros) != 1 or len(macros) + len(shards) != len(prior_review_receipts) or (facts and not shards):
+                raise ValueError("focused review continuation requires exactly one macro receipt and matching shard receipts")
+            prior_macro_receipt = macros[0]
+            indexed_shards: list[tuple[int, Mapping]] = []
+            for r in shards:
+                m = re.search(r":workpaper:review:shard-(\d+)$", str(r.get("request_id", "")))
+                if m is None or int(m.group(1)) < 1:
+                    raise ValueError("invalid focused review shard request_id")
+                indexed_shards.append((int(m.group(1)), r))
+            if len({idx for idx, _ in indexed_shards}) != len(indexed_shards):
+                raise ValueError("duplicate focused review shard index")
+            prior_shard_receipts = sorted(indexed_shards, key=lambda pair: pair[0])
+            responses_by_id = resume.get("review_responses_by_request_id")
+            if not isinstance(responses_by_id, Mapping) or set(responses_by_id) != {r["request_id"] for r in prior_review_receipts}:
+                raise ValueError("focused review continuation requires review_responses_by_request_id matching retained receipts")
+            for receipt in prior_review_receipts:
+                if resume_mode == "repair_and_verify" and receipt.get("finish_reason") != "stop":
+                    raise ValueError("review-only continuation requires complete stopped shard+macro responses")
+                raw = receipt.get("raw_content")
+                if (not receipt.get("response_payload") or receipt.get("contract_status") != "accepted"
+                    or receipt["response_payload"] != responses_by_id.get(receipt["request_id"])
+                    or not isinstance(raw, str)
+                    or hashlib.sha256(raw.encode()).hexdigest() != receipt.get("response_hash")
+                    or json.loads(raw) != receipt["response_payload"]):
+                    raise ValueError("retained focused review responses must match their original receipt hashes")
+            if resume_mode == "verify_only":
+                repair_receipt = prior_repair_receipts[0]
+                eligible_repair = (
+                    resume.get("revalidate_rejected_repair") is True
+                    and repair_receipt.get("contract_status") == "rejected"
+                    and repair_receipt.get("contract_error") == "schema_validation_error"
+                    and repair_receipt.get("finish_reason") == "stop"
+                )
+                raw = repair_receipt.get("raw_content")
+                if (not repair_receipt.get("response_payload")
+                    or (repair_receipt.get("contract_status") != "accepted" and not eligible_repair)
+                    or repair_receipt["response_payload"] != resume.get("repair_response")
+                    or not isinstance(raw, str)
+                    or hashlib.sha256(raw.encode()).hexdigest() != repair_receipt.get("response_hash")
+                    or json.loads(raw) != repair_receipt["response_payload"]):
+                    raise ValueError("retained repair response must match its original receipt hash")
+                if eligible_repair:
+                    locally_revalidated.append(repair_receipt["request_id"])
+                    repair_response_type.model_validate(resume["repair_response"])
+            call_scopes = resume.get("call_scopes") if isinstance(resume.get("call_scopes"), Mapping) else {}
+            for receipt in (*prior_review_receipts, *prior_repair_receipts):
+                scope = call_scopes.get(receipt["request_id"], {})
+                sec_ids = tuple(scope.get("section_ids")) if scope.get("section_ids") else full_section_ids
+                pgs = tuple(scope.get("physical_pages")) if scope.get("physical_pages") else full_pages
+                calls.append(_model_call(
+                    (receipt,), purpose=receipt["purpose"], request_id=receipt["request_id"],
+                    section_ids=sec_ids, pages=pgs,
+                    include_rejected=receipt["request_id"] in locally_revalidated,
+                ))
+        else:
+            if len(prior_receipts) != len(expected) or set(prior_by_purpose) != expected:
+                raise ValueError("review continuation requires exactly its original stage receipts; do not repeat a completed repair")
+            if resume_mode == "repair_and_verify" and resume.get("repair_response") is not None:
+                raise ValueError("review-only continuation must not contain an existing repair")
+            if resume_mode == "repair_and_verify" and prior_by_purpose["review_profile_workpaper"].get("finish_reason") != "stop":
+                raise ValueError("review-only continuation requires a complete stopped review response")
+            for purpose, receipt in prior_by_purpose.items():
+                eligible_repair = (
+                    purpose == "repair_profile_workpaper"
+                    and resume.get("revalidate_rejected_repair") is True
+                    and receipt.get("contract_status") == "rejected"
+                    and receipt.get("contract_error") == "schema_validation_error"
+                    and receipt.get("finish_reason") == "stop"
+                )
+                if not receipt.get("response_payload") or (
+                    receipt.get("contract_status") != "accepted" and not eligible_repair
+                ):
+                    raise ValueError("review continuation receipts require accepted responses or explicit schema repair revalidation")
+                if eligible_repair:
+                    locally_revalidated.append(receipt["request_id"])
+            for purpose, key in (("review_profile_workpaper", "review_response"),
+                                 ("repair_profile_workpaper", "repair_response")):
+                if purpose not in expected:
+                    continue
+                receipt = prior_by_purpose[purpose]
+                raw = receipt.get("raw_content")
+                if (
+                    receipt["response_payload"] != resume.get(key)
+                    or not isinstance(raw, str)
+                    or hashlib.sha256(raw.encode()).hexdigest() != receipt.get("response_hash")
+                    or json.loads(raw) != receipt["response_payload"]
+                ):
+                    raise ValueError("retained review responses must match their original receipt hashes")
+            if locally_revalidated:
+                # Validate unchanged original bytes under the current decoder, not
+                # a caller-rewritten accepted payload. Target/source checks below
+                # still run before the sole final-verification request.
+                repair_response_type.model_validate(resume["repair_response"])
+            for purpose, receipt in prior_by_purpose.items():
+                calls.append(_model_call(
+                    (receipt,), purpose=purpose, request_id=receipt["request_id"],
+                    section_ids=full_section_ids, pages=full_pages,
+                    include_rejected=receipt["request_id"] in locally_revalidated,
+                ))
         for receipt in historical_receipts:
             calls.append(_model_call((receipt,), purpose=receipt["purpose"], request_id=receipt["request_id"],
-                section_ids=tuple(item.section_id for item in paper.reading_scope.sections),
-                pages=tuple(sorted({span.page for item in paper.evidence for span in item.source_spans}))))
+                section_ids=full_section_ids, pages=full_pages))
 
-    def request(request_id, purpose, response_model, instructions, content):
+    def request(
+        request_id, purpose, response_model, instructions, content, *,
+        packet_override=None, section_ids_override=None, pages_override=None,
+        focused_mode=None, shard_fact_ids=None, stable_source_prefix=False,
+    ):
         nonlocal active_purpose
         active_purpose = purpose
-        if compact_core:
-            stage_instructions = {
-                "review_profile_workpaper": COMPACT_REVIEW_INSTRUCTIONS,
-                "repair_profile_workpaper": STAGE_REPAIR_INSTRUCTIONS if stage_bound else COMPACT_REPAIR_INSTRUCTIONS,
-                "verify_profile_workpaper_repair": COMPACT_VERIFY_INSTRUCTIONS,
-            }[purpose]
-            instructions = (WORKPAPER_SOURCE_CHECK_INSTRUCTIONS if stage_bound else WORKPAPER_COMPACT_CORE_INSTRUCTIONS) + "\n" + stage_instructions
+        call_ids.add(request_id)
+        if focused_mode is not None:
+            focused_stage_instructions = {
+                "shard": FOCUSED_SHARD_REVIEW_INSTRUCTIONS,
+                "macro": FOCUSED_MACRO_REVIEW_INSTRUCTIONS,
+                "repair": FOCUSED_REPAIR_INSTRUCTIONS,
+                "verify": FOCUSED_VERIFY_INSTRUCTIONS,
+            }[focused_mode]
+            instructions = WORKPAPER_SOURCE_CHECK_INSTRUCTIONS + "\n" + focused_stage_instructions
             if stage_bound:
                 content = {**content, "workpaper_prompt_version": WORKPAPER_STAGE_PROMPT_VERSION}
-            if purpose == "review_profile_workpaper":
+            if focused_mode == "shard":
                 if metric_limits_enabled:
                     instructions += "\n" + metric_instructions
                 if subject_limits_enabled:
@@ -1414,32 +1761,52 @@ def review_workpaper(
                         "exactly once. Explain specifically",
                         "exactly once; additional context evidence is allowed only from this supplied packet. Explain specifically",
                     ) if context_evidence else SUBJECT_LIMIT_INSTRUCTIONS)
-        if purpose == "review_profile_workpaper" and review_policy == REVIEW_POLICY:
-            content = {**content, "scope_review_index": _scope_review_index(paper)}
-            instructions = SCOPE_REVIEW_INDEX_INSTRUCTIONS + "\n" + instructions
-        if evidence_review:
-            instructions = WORKPAPER_SOURCE_CHECK_INSTRUCTIONS + "\n" + {
-                "review_profile_workpaper": EVIDENCE_REVIEW_INSTRUCTIONS,
-                "repair_profile_workpaper": EVIDENCE_REPAIR_INSTRUCTIONS,
-                "verify_profile_workpaper_repair": EVIDENCE_VERIFY_INSTRUCTIONS,
-            }[purpose]
-            if purpose == "review_profile_workpaper":
-                if metric_limits_enabled:
-                    instructions += "\n" + metric_instructions
-                if subject_limits_enabled:
-                    instructions += "\n" + (SUBJECT_LIMIT_INSTRUCTIONS.replace(
-                        "exactly once. Explain specifically",
-                        "exactly once; additional context evidence is allowed only from this supplied packet. Explain specifically",
-                    ) if context_evidence else SUBJECT_LIMIT_INSTRUCTIONS)
-        if (purpose == "review_profile_workpaper"
-            and identity.get("section_guide_version") == EARNING_FIRST_SECTION_GUIDE_VERSION):
-            instructions += "\n" + EARNING_FIRST_INSTRUCTIONS
-        if identity.get("section_guide_version") == EARNING_CONSIDERATION_SECTION_GUIDE_VERSION:
-            instructions += "\n" + EARNING_CONSIDERATION_INSTRUCTIONS
+        else:
+            if compact_core:
+                stage_instructions = {
+                    "review_profile_workpaper": COMPACT_REVIEW_INSTRUCTIONS,
+                    "repair_profile_workpaper": STAGE_REPAIR_INSTRUCTIONS if stage_bound else COMPACT_REPAIR_INSTRUCTIONS,
+                    "verify_profile_workpaper_repair": COMPACT_VERIFY_INSTRUCTIONS,
+                }[purpose]
+                instructions = (WORKPAPER_SOURCE_CHECK_INSTRUCTIONS if stage_bound else WORKPAPER_COMPACT_CORE_INSTRUCTIONS) + "\n" + stage_instructions
+                if stage_bound:
+                    content = {**content, "workpaper_prompt_version": WORKPAPER_STAGE_PROMPT_VERSION}
+                if purpose == "review_profile_workpaper":
+                    if metric_limits_enabled:
+                        instructions += "\n" + metric_instructions
+                    if subject_limits_enabled:
+                        instructions += "\n" + (SUBJECT_LIMIT_INSTRUCTIONS.replace(
+                            "exactly once. Explain specifically",
+                            "exactly once; additional context evidence is allowed only from this supplied packet. Explain specifically",
+                        ) if context_evidence else SUBJECT_LIMIT_INSTRUCTIONS)
+            if purpose == "review_profile_workpaper" and review_policy == REVIEW_POLICY:
+                content = {**content, "scope_review_index": _scope_review_index(paper)}
+                instructions = SCOPE_REVIEW_INDEX_INSTRUCTIONS + "\n" + instructions
+            if evidence_review:
+                instructions = WORKPAPER_SOURCE_CHECK_INSTRUCTIONS + "\n" + {
+                    "review_profile_workpaper": EVIDENCE_REVIEW_INSTRUCTIONS,
+                    "repair_profile_workpaper": EVIDENCE_REPAIR_INSTRUCTIONS,
+                    "verify_profile_workpaper_repair": EVIDENCE_VERIFY_INSTRUCTIONS,
+                }[purpose]
+                if purpose == "review_profile_workpaper":
+                    if metric_limits_enabled:
+                        instructions += "\n" + metric_instructions
+                    if subject_limits_enabled:
+                        instructions += "\n" + (SUBJECT_LIMIT_INSTRUCTIONS.replace(
+                            "exactly once. Explain specifically",
+                            "exactly once; additional context evidence is allowed only from this supplied packet. Explain specifically",
+                        ) if context_evidence else SUBJECT_LIMIT_INSTRUCTIONS)
+            if (purpose == "review_profile_workpaper"
+                and identity.get("section_guide_version") == EARNING_FIRST_SECTION_GUIDE_VERSION):
+                instructions += "\n" + EARNING_FIRST_INSTRUCTIONS
+            if identity.get("section_guide_version") == EARNING_CONSIDERATION_SECTION_GUIDE_VERSION:
+                instructions += "\n" + EARNING_CONSIDERATION_INSTRUCTIONS
         profile = identity.get("repair_profile" if purpose == "repair_profile_workpaper" else "quality_review_profile")
         options = {"profile_override": profile} if profile else {}
+        if focused_review and stable_source_prefix:
+            options["stable_source_prefix"] = True
         enrichment = identity.get("workpaper_enrichment")
-        if not compact_core and purpose == "repair_profile_workpaper" and identity.get(METRIC_FORMAT_FLAG):
+        if not compact_core and focused_mode is None and purpose == "repair_profile_workpaper" and identity.get(METRIC_FORMAT_FLAG):
             instructions += "\n" + METRIC_FORMAT_INSTRUCTIONS
         if enrichment:
             content = {**content, "targeted_reading": {"targets": enrichment["targets"]}}
@@ -1447,20 +1814,25 @@ def review_workpaper(
                 "Assess omissions only against targeted_reading questions. Deliberately unread "
                 "non-target elements are not omissions to repair. Check every asserted fact for "
                 "source correctness; preserve honest uncertainty and remaining target gaps.")
-        if not compact_core and role_policy is not None:
+        if not compact_core and focused_mode is None and role_policy is not None:
             instructions += "\n" + WORKPAPER_BUSINESS_ROLE_INSTRUCTIONS
         if role_policy in (BUSINESS_ROLE_QUALITATIVE_CORE_POLICY, BUSINESS_ROLE_INDEPENDENT_CORE_POLICY):
-            if not compact_core:
+            if not compact_core and focused_mode is None:
                 instructions += "\n" + WORKPAPER_QUALITATIVE_CORE_INSTRUCTIONS
             if purpose in {"review_profile_workpaper", "repair_profile_workpaper"}:
-                feedback = _source_validation_feedback(paper)
+                if focused_mode in {"shard", "repair"}:
+                    feedback = _source_validation_feedback(
+                        paper, include_literal_advisories=True, fact_ids=shard_fact_ids,
+                    )
+                else:
+                    feedback = _source_validation_feedback(paper)
                 if feedback:
                     content = {**content, "source_validation_feedback": feedback}
         if independent:
             content = {**content, BUSINESS_ROLE_REVIEW_FLAG: role_policy}
-            if not compact_core:
+            if not compact_core and focused_mode is None:
                 instructions += "\n" + WORKPAPER_INDEPENDENT_CORE_INSTRUCTIONS
-        if source_enabled and purpose != "repair_profile_workpaper":
+        if source_enabled and purpose != "repair_profile_workpaper" and focused_mode != "shard":
             instructions += "\n" + SOURCE_ACQUISITION_INSTRUCTIONS
             content = {**content, SOURCE_ACQUISITION_FLAG: SOURCE_ACQUISITION_POLICY}
             if SOURCE_REQUEST_CONTEXT_FLAG in identity:
@@ -1477,11 +1849,15 @@ def review_workpaper(
             elif source_follow_up:
                 instructions += ("\nThis is a follow-up: new source suggestions may remain readable; "
                     "they do not trigger a second acquisition or another model call.")
+        active_packet = packet_override if packet_override is not None else packet
+        actual_request_id = (
+            next(r["request_id"] for r in provider.workpaper_receipts if r["purpose"] == purpose)
+            if _retained_only else request_id
+        )
         result = provider.workpaper_request(
-            request_id=(next(r["request_id"] for r in provider.workpaper_receipts if r["purpose"] == purpose)
-                        if _retained_only else request_id), purpose=purpose, report=paper.report,
+            request_id=actual_request_id, purpose=purpose, report=paper.report,
             payload={"report": paper.report.model_dump(mode="json"),
-                     "source_text": packet.model_text(), **content},
+                     "source_text": active_packet.model_text(), **content},
             instructions=instructions, response_model=response_model,
             max_output_tokens=int(identity.get("review_max_output_tokens", 12000)),
             timeout_seconds=float(identity.get("logical_request_timeout_seconds", 620)),
@@ -1489,10 +1865,9 @@ def review_workpaper(
         )
         call = _model_call(
             getattr(provider, "workpaper_receipts", ()), purpose=purpose,
-            request_id=(next(r["request_id"] for r in provider.workpaper_receipts if r["purpose"] == purpose)
-                        if _retained_only else request_id),
-            section_ids=tuple(item.section_id for item in paper.reading_scope.sections),
-            pages=tuple(sorted({span.page for item in paper.evidence for span in item.source_spans})),
+            request_id=actual_request_id,
+            section_ids=section_ids_override if section_ids_override is not None else full_section_ids,
+            pages=pages_override if pages_override is not None else full_pages,
         )
         if real and (call.contract_status != "accepted" or not call.model or not call.source_label):
             raise ValueError("successful review-call model attribution is missing")
@@ -1500,21 +1875,83 @@ def review_workpaper(
         return response_model.model_validate(result)
 
     try:
-        initial = (
-            response_type.model_validate(resume["review_response"])
-            if resume is not None else request(review_id, "review_profile_workpaper", response_type,
-                          REVIEW_INSTRUCTIONS + ("\n" + metric_instructions if metric_limits_enabled else "")
-                          + ("\n" + SUBJECT_LIMIT_INSTRUCTIONS if subject_limits_enabled else ""), {"draft": draft if evidence_review or role_policy in (BUSINESS_ROLE_QUALITATIVE_CORE_POLICY, BUSINESS_ROLE_INDEPENDENT_CORE_POLICY) or identity.get("source_recheck_policy") == CURRENT_DRAFT_REVIEW_POLICY else {
-                              "elements": paper.elements.model_dump(mode="json"),
-                              "supply_chain": paper.supply_chain.model_dump(mode="json") if paper.supply_chain else None,
-                              "company_features": paper.company_features.model_dump(mode="json") if paper.company_features else None,
-                              "limitations": paper.limitations,
-                          }, **({"fact_hashes": {fid: workpaper_fact_hash(fact) for fid, (_, fact) in facts.items()},
-                                 "metric_index_base": 0} if metric_limits_enabled or subject_limits_enabled else {})})
-        )
+        shard_finding_facts: dict[str, set[str]] = {}
+        shard_finding_eids: dict[str, set[str]] = {}
+        macro_id = f"{work_id}:workpaper:review:macro"
+        if focused_review:
+            shard_response_type = _review_response_type(subject_policy)
+            if resume is not None:
+                responses_by_id = resume["review_responses_by_request_id"]
+                resumed_shards = [
+                    (shard_idx, shard_response_type.model_validate(responses_by_id[receipt["request_id"]]))
+                    for shard_idx, receipt in prior_shard_receipts
+                ]
+                resumed_macro = response_type.model_validate(responses_by_id[prior_macro_receipt["request_id"]])
+                initial = _merge_focused_initial_responses(
+                    resumed_shards, resumed_macro, response_type=response_type, source_enabled=source_enabled,
+                )
+            else:
+                shard_size = int(identity.get("focused_review_shard_size") or DEFAULT_FOCUSED_REVIEW_SHARD_SIZE)
+                definition_eids = _definition_evidence_ids(paper)
+                shards = _partition_facts_for_focused_review(paper, shard_size=shard_size)
+                shard_responses: list[tuple[int, Any]] = []
+                for shard_idx, shard_facts in enumerate(shards, start=1):
+                    shard_id = f"{work_id}:workpaper:review:shard-{shard_idx:02d}"
+                    shard_packet, shard_section_ids, shard_pages = _shard_packet_and_scope(
+                        paper, shard_facts, definition_eids,
+                    )
+                    shard_fact_id_set = {fact.fact_id for _, fact in shard_facts}
+                    shard_eid_set = {item.evidence_id for item in shard_packet.evidence}
+                    shard_resp = request(
+                        shard_id, "review_profile_workpaper", shard_response_type,
+                        FOCUSED_SHARD_REVIEW_INSTRUCTIONS,
+                        {
+                            "draft": _shard_draft_payload(paper, shard_facts),
+                            **({"fact_hashes": {fact.fact_id: workpaper_fact_hash(fact) for _, fact in shard_facts},
+                                "metric_index_base": 0} if metric_limits_enabled or subject_limits_enabled else {}),
+                        },
+                        packet_override=shard_packet,
+                        section_ids_override=shard_section_ids,
+                        pages_override=shard_pages,
+                        focused_mode="shard",
+                        shard_fact_ids=shard_fact_id_set,
+                        stable_source_prefix=False,
+                    )
+                    prefix = f"S{shard_idx:02d}:"
+                    for finding in shard_resp.findings:
+                        shard_finding_facts[prefix + finding.finding_id] = shard_fact_id_set
+                        shard_finding_eids[prefix + finding.finding_id] = shard_eid_set
+                    shard_responses.append((shard_idx, shard_resp))
+                macro_resp = request(
+                    macro_id, "review_profile_workpaper", response_type,
+                    FOCUSED_MACRO_REVIEW_INSTRUCTIONS,
+                    {"draft": _macro_draft_summary(paper, include_limitations=author_notes)},
+                    focused_mode="macro",
+                    stable_source_prefix=True,
+                )
+                initial = _merge_focused_initial_responses(
+                    shard_responses, macro_resp, response_type=response_type, source_enabled=source_enabled,
+                )
+        else:
+            initial = (
+                response_type.model_validate(resume["review_response"])
+                if resume is not None else request(review_id, "review_profile_workpaper", response_type,
+                              REVIEW_INSTRUCTIONS + ("\n" + metric_instructions if metric_limits_enabled else "")
+                              + ("\n" + SUBJECT_LIMIT_INSTRUCTIONS if subject_limits_enabled else ""), {"draft": draft if evidence_review or role_policy in (BUSINESS_ROLE_QUALITATIVE_CORE_POLICY, BUSINESS_ROLE_INDEPENDENT_CORE_POLICY) or identity.get("source_recheck_policy") == CURRENT_DRAFT_REVIEW_POLICY else {
+                                  "elements": paper.elements.model_dump(mode="json"),
+                                  "supply_chain": paper.supply_chain.model_dump(mode="json") if paper.supply_chain else None,
+                                  "company_features": paper.company_features.model_dump(mode="json") if paper.company_features else None,
+                                  "limitations": paper.limitations,
+                              }, **({"fact_hashes": {fid: workpaper_fact_hash(fact) for fid, (_, fact) in facts.items()},
+                                     "metric_index_base": 0} if metric_limits_enabled or subject_limits_enabled else {})})
+            )
         if source_enabled:
-            source_owner = (prior_by_purpose["review_profile_workpaper"]["request_id"].removesuffix(":workpaper:review")
-                            if resume is not None else work_id)
+            if focused_review:
+                source_owner = (prior_macro_receipt["request_id"].removesuffix(":workpaper:review:macro")
+                                if resume is not None else work_id)
+            else:
+                source_owner = (prior_by_purpose["review_profile_workpaper"]["request_id"].removesuffix(":workpaper:review")
+                                if resume is not None else work_id)
             source_requests, notes = normalize_source_requests(initial.source_requests,
                 report=paper.report, work_id=source_owner, exclude_requests=context_requests)
             source_notes.extend(notes)
@@ -1560,6 +1997,13 @@ def review_workpaper(
             local_action = subject_action or finding.action == "limit_metrics" or finding.metric_limit is not None
             if finding_counts[finding.finding_id] > 1 or set(finding.evidence_ids) - sources.keys():
                 reason = "review finding identity/evidence is unknown or duplicated"
+            elif (finding.finding_id in shard_finding_facts
+                  and finding.affected_fact_id is not None
+                  and finding.affected_fact_id not in shard_finding_facts[finding.finding_id]):
+                reason = "shard finding targets a fact outside its assigned shard"
+            elif (finding.finding_id in shard_finding_eids
+                  and set(finding.evidence_ids) - shard_finding_eids[finding.finding_id]):
+                reason = "shard finding cites evidence outside its assigned shard packet"
             elif finding.element not in {*ELEMENT_LABELS, *SUPPLY_CHAIN_LABELS, FEATURE_ELEMENT, "limitations"}:
                 reason = "review finding names unknown element"
             elif finding.affected_fact_id is not None and finding.affected_fact_id not in facts:
@@ -1668,9 +2112,14 @@ def review_workpaper(
         elif unreviewed_elements:
             checked = tuple(fid for fid in checked if facts[fid][0] not in unreviewed_elements)
         if source_enabled:
+            initial_judgment_id = (
+                (prior_macro_receipt["request_id"] if resume is not None else macro_id)
+                if focused_review
+                else (prior_by_purpose["review_profile_workpaper"]["request_id"] if resume is not None else review_id)
+            )
             source_phases.append((initial.source_request_outcomes,
                 {fid: workpaper_fact_hash(facts[fid][1]) for fid in checked if fid not in whole_targets},
-                prior_by_purpose["review_profile_workpaper"]["request_id"] if resume is not None else review_id))
+                initial_judgment_id))
         initial_contract_valid = True
         target_notes.extend(contract_errors)
         error = "; ".join(contract_errors)[:800] or None
@@ -1697,7 +2146,10 @@ def review_workpaper(
                                     **({"additional_findings": [issue.model_dump(mode="json") for issue in issues[1:]]} if len(issues) > 1 else {}),
                                     **({"related_fact": supplement_origins[target].model_dump(mode="json")} if target in supplement_origins else {}),
                                     "original_fact": facts[target][1].model_dump(mode="json") if target in facts else None}
-                                   for target, issues in targets.items()]}))
+                                   for target, issues in targets.items()]},
+                               focused_mode="repair" if focused_review else None,
+                               shard_fact_ids=(set(targets) & facts.keys()) if focused_review else None,
+                               stable_source_prefix=focused_review))
             raw_candidates = [(fact, False) for fact in repaired.repaired_facts]
             if independent and not stage_bound:
                 raw_candidates.extend((fact, True) for fact in repaired.narrative_facts)
@@ -1751,6 +2203,8 @@ def review_workpaper(
                                           **({"source_outcome_facts": [fact.model_dump(mode="json")
                                               for fid, (_, fact) in facts.items() if fid in checked and fid not in whole_targets]}
                                              if source_enabled and context_requests else {})},
+                    focused_mode="verify" if focused_review else None,
+                    stable_source_prefix=focused_review,
                 )
                 if source_enabled:
                     suggestions, notes = normalize_source_requests(verification.source_requests,

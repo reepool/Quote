@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import asyncio
 from collections import deque
-from dataclasses import dataclass, field
+from dataclasses import dataclass
 import hashlib
 import json
 import logging
@@ -113,6 +113,7 @@ class _MemberState:
     circuit_state: str = "closed"
     open_until: float = 0.0
     half_open_active_probes: int = 0
+    half_open_failures: int = 0
 
 
 class LlmPoolLease:
@@ -640,11 +641,14 @@ class LlmPoolCoordinator:
                 if state.circuit_state != "closed":
                     state.circuit_state = "closed"
                     state.open_until = 0.0
+                    state.half_open_failures = 0
                     LOGGER.info(
                         "event=llm.circuit.recovered pool=%s source_label=%s",
                         self.config.name,
                         selection.source_label,
                     )
+                else:
+                    state.half_open_failures = 0
             else:
                 state.failures += 1
                 if affect_health and self._health_failure(error_code):
@@ -654,17 +658,26 @@ class LlmPoolCoordinator:
                         or state.consecutive_failures
                         >= self.config.failover.failure_threshold
                     ):
+                        base_open = float(self.config.failover.open_seconds)
+                        if selection.half_open_probe:
+                            state.half_open_failures += 1
+                            cooldown = min(
+                                base_open * (2 ** state.half_open_failures),
+                                max(base_open, 300.0),
+                            )
+                        else:
+                            state.half_open_failures = 0
+                            cooldown = base_open
                         state.circuit_state = "open"
-                        state.open_until = (
-                            self._clock() + self.config.failover.open_seconds
-                        )
+                        state.open_until = self._clock() + cooldown
                         LOGGER.info(
                             "event=llm.circuit.opened pool=%s source_label=%s "
-                            "error_code=%s open_seconds=%s",
+                            "error_code=%s open_seconds=%s half_open_failures=%s",
                             self.config.name,
                             selection.source_label,
                             error_code,
-                            self.config.failover.open_seconds,
+                            cooldown,
+                            state.half_open_failures,
                         )
             if attempt_failures:
                 for failure in attempt_failures:

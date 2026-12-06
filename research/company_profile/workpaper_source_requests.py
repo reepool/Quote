@@ -199,7 +199,10 @@ def source_checked_fact_hashes(paper):
             and set(c.section_ids) == sections and set(c.physical_pages) == pages
             for c in review.calls)
 
-    initial, final = valid_call("review_profile_workpaper"), valid_call("verify_profile_workpaper_repair")
+    from .workpaper_review import initial_review_calls_valid
+
+    initial = initial_review_calls_valid(paper, require_request_hash=True)
+    final = valid_call("verify_profile_workpaper_repair")
     checked = Counter(review.checked_fact_ids)
     decisions = {d.fact_id: d for d in paper.use_review.decisions} if paper.use_review else {}
     hashes = {}

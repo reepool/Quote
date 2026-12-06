@@ -418,26 +418,50 @@ class LlmRunBudget:
         usage: LlmUsage | None,
         *,
         status: str,
+        status_code: int | None = None,
         finish_reason: str | None = None,
         stream_summary: Mapping[str, Any] | None = None,
     ) -> None:
         with self._lock:
             item = self.attempts[ticket]
             item["status"] = status
+            if status_code is not None and not isinstance(status_code, bool):
+                item["http_status_code"] = int(status_code)
             if finish_reason:
                 item["finish_reason"] = finish_reason
             if stream_summary:
                 item["stream_summary"] = dict(stream_summary)
             if usage is not None:
-                item["usage"] = {
+                usage_payload: dict[str, Any] = {
                     "input_tokens": usage.input_tokens,
                     "output_tokens": usage.output_tokens,
                     "total_tokens": usage.total_tokens,
                 }
+                if usage.cached_tokens is not None:
+                    usage_payload["cached_tokens"] = usage.cached_tokens
+                if usage.reasoning_tokens is not None:
+                    usage_payload["reasoning_tokens"] = usage.reasoning_tokens
+                item["usage"] = usage_payload
             values = (
                 (usage.input_tokens, usage.output_tokens, usage.total_tokens)
                 if usage
                 else ()
+            )
+            has_streamed_output = bool(
+                stream_summary
+                and (
+                    int(stream_summary.get("content_chars") or 0) > 0
+                    or int(stream_summary.get("reasoning_chars") or 0) > 0
+                    or bool(stream_summary.get("reasoning_present"))
+                )
+            )
+            http_rejected_no_inference = (
+                status == "http_failure"
+                and status_code is not None
+                and not isinstance(status_code, bool)
+                and int(status_code) in {429, 503}
+                and usage is None
+                and not has_streamed_output
             )
             price = self.prices.get((item["provider_resource"], item["model"]))
             if (
@@ -472,6 +496,11 @@ class LlmRunBudget:
                 item["charged_tokens"] = usage.total_tokens
                 item["charged_cost_cny"] = "unknown"
                 item["cost_status"] = "unknown"
+            elif http_rejected_no_inference:
+                item["usage_status"] = "http_rejected_no_inference"
+                item["charged_tokens"] = 0
+                item["charged_cost_cny"] = "0"
+                item["cost_status"] = "zero_inference"
             else:
                 item["usage_status"] = "unknown_reserved"
             known_costs = [
@@ -573,6 +602,45 @@ class LlmRunBudget:
                 if x["charged_cost_cny"] != "unknown"
             ]
             cost_known = len(known_costs) == len(self.attempts)
+            reported_cached = 0
+            reported_reasoning = 0
+            http_rejected_no_inference_count = 0
+            pool_source_summary: dict[str, dict[str, Any]] = {}
+            for attempt in self.attempts:
+                usage_obj = attempt.get("usage")
+                if isinstance(usage_obj, Mapping):
+                    if isinstance(usage_obj.get("cached_tokens"), int):
+                        reported_cached += usage_obj["cached_tokens"]
+                    if isinstance(usage_obj.get("reasoning_tokens"), int):
+                        reported_reasoning += usage_obj["reasoning_tokens"]
+                if attempt.get("usage_status") == "http_rejected_no_inference":
+                    http_rejected_no_inference_count += 1
+                label = str(attempt.get("source_label") or attempt.get("model") or "unknown")
+                entry = pool_source_summary.setdefault(
+                    label,
+                    {
+                        "attempts": 0,
+                        "successes": 0,
+                        "http_failures": 0,
+                        "http_rejected_no_inference": 0,
+                        "other_failures": 0,
+                        "http_status_codes": [],
+                    },
+                )
+                entry["attempts"] += 1
+                st = attempt.get("status")
+                if st == "success":
+                    entry["successes"] += 1
+                elif st == "http_failure":
+                    entry["http_failures"] += 1
+                    if attempt.get("usage_status") == "http_rejected_no_inference":
+                        entry["http_rejected_no_inference"] += 1
+                    code = attempt.get("http_status_code")
+                    if isinstance(code, int) and code not in entry["http_status_codes"]:
+                        entry["http_status_codes"].append(code)
+                        entry["http_status_codes"].sort()
+                elif st in {"failed", "failed_or_cancelled"}:
+                    entry["other_failures"] += 1
             return {
                 "physical_requests": len(self.attempts),
                 "charged_tokens": sum(x["charged_tokens"] for x in self.attempts),
@@ -582,6 +650,10 @@ class LlmRunBudget:
                 "cost_status": "priced" if cost_known else "unknown",
                 "billing_mode": self.billing_mode,
                 "token_reservation_method": "utf8_payload_bytes_plus_256_framing",
+                "reported_cached_tokens": reported_cached,
+                "reported_reasoning_tokens": reported_reasoning,
+                "http_rejected_no_inference_count": http_rejected_no_inference_count,
+                "pool_source_summary": pool_source_summary,
                 "stopped_reason": self._stopped,
                 "denied_request": self._denied_request,
                 "attempts": [dict(x) for x in self.attempts],

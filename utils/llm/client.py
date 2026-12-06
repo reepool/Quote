@@ -800,6 +800,7 @@ class LlmClient:
                 stream_include_usage=profile.stream_include_usage,
                 disable_thinking=profile.disable_thinking,
                 reasoning_effort=profile.reasoning_effort,
+                schema_instruction_position=request.schema_instruction_position,
             )
             request_identity = {
                 "profile": profile.name,
@@ -815,6 +816,8 @@ class LlmClient:
                 "max_output_tokens": effective_max_output_tokens,
                 "max_output_tokens_field": profile.max_output_tokens_field,
             }
+            if request.schema_instruction_position != "prefix":
+                request_identity["schema_instruction_position"] = request.schema_instruction_position
             if profile.stream:
                 request_identity.update({
                     "stream": True,
@@ -1683,6 +1686,7 @@ class LlmClient:
             self.physical_budget.settle(
                 ticket, LlmUsage.from_mapping((response.data or {}).get("usage")),
                 status="success" if 200 <= response.status_code < 300 else "http_failure",
+                status_code=response.status_code,
                 finish_reason=finish_reason,
                 stream_summary=stream_summary,
             )
@@ -1829,8 +1833,13 @@ class LlmClient:
         stream_include_usage: bool,
         disable_thinking: bool = False,
         reasoning_effort: str = "",
+        schema_instruction_position: str = "prefix",
     ) -> dict[str, Any]:
-        provider_messages = list(messages)
+        if schema_instruction_position not in {"prefix", "tail_user"}:
+            raise LlmConfigurationError(
+                f"unsupported schema_instruction_position: {schema_instruction_position}"
+            )
+        provider_messages = [dict(message) for message in messages]
         payload: dict[str, Any] = {
             "model": model,
             "messages": provider_messages,
@@ -1856,10 +1865,26 @@ class LlmClient:
                 },
             }
         elif schema is not None and mode in {"json_object", "prompt_only"}:
-            provider_messages.insert(
-                0,
-                {"role": "system", "content": compact_schema_instruction(schema)},
-            )
+            schema_text = compact_schema_instruction(schema)
+            if schema_instruction_position == "tail_user":
+                user_indices = [
+                    idx for idx, msg in enumerate(provider_messages)
+                    if msg.get("role") == "user"
+                ]
+                if not user_indices:
+                    raise LlmConfigurationError(
+                        "tail_user schema_instruction_position requires a user message"
+                    )
+                last_user = provider_messages[user_indices[-1]]
+                existing = str(last_user.get("content") or "")
+                last_user["content"] = (
+                    f"{schema_text}\n\n{existing}" if existing else schema_text
+                )
+            else:
+                provider_messages.insert(
+                    0,
+                    {"role": "system", "content": schema_text},
+                )
             if mode == "json_object":
                 payload["response_format"] = {"type": "json_object"}
         return payload

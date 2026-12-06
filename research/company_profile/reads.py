@@ -732,8 +732,9 @@ class CompanyProfileReadService:
             ),
         }
         if isinstance(record, CompanyProfileRuntimeRecordV3):
-            from .workpaper import extraction_calls, workpaper_elements, render_workpaper
+            from .workpaper import extraction_calls, workpaper_elements, render_workpaper, WORKPAPER_FOCUSED_REVIEW_POLICY
             from .workpaper_delivery import project_workpaper_delivery
+            from .workpaper_review import initial_review_models
 
             profile["schema_version"] = "company_profile_common_core_profile.v3"
             profile["workpaper"] = record.workpaper.model_dump(mode="json")
@@ -761,6 +762,12 @@ class CompanyProfileReadService:
                 if len(extraction_models) > 1
                 else (generation.extraction.model if generation else None)
             )
+            review_models = initial_review_models(review)
+            review_model_summary = (
+                " + ".join(review_models)
+                if len(review_models) > 1
+                else (review_models[0] if review_models else None)
+            )
             profile["workpaper_summary"] = {
                 "origin": record.workpaper.origin,
                 "business_description": "\n".join(e["fact"]["text"] for e in delivery["facts"]
@@ -772,8 +779,10 @@ class CompanyProfileReadService:
                 "open_finding_count": sum(f.resolution != "corrected_pending_trust" for f in review.findings) if review else None,
                 "extraction_model": extraction_model_summary,
                 **({"extraction_models": extraction_models} if generation and generation.extraction_phases else {}),
-                "review_model": next((call.model for call in review.calls
-                                      if call.purpose == "review_profile_workpaper" and call.contract_status == "accepted"), None) if review else None,
+                "review_model": review_model_summary,
+                **({"review_models": review_models}
+                   if len(review_models) > 1 or (review is not None and review.policy_version == WORKPAPER_FOCUSED_REVIEW_POLICY)
+                   else {}),
                 "delivery_counts": delivery["counts"],
                 "delivery_pending_review_count": delivery["pending_review_count"],
                 **{f"delivery_{key}_count": value for key, value in delivery["counts"].items()},

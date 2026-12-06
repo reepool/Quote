@@ -23,8 +23,8 @@ from .workpaper import (
     BUSINESS_ROLE_QUALITATIVE_CORE_POLICY, WORKPAPER_QUALITATIVE_CORE_INSTRUCTIONS,
     BUSINESS_ROLE_INDEPENDENT_CORE_POLICY, WORKPAPER_INDEPENDENT_CORE_INSTRUCTIONS,
     WORKPAPER_COMPACT_PROMPT_VERSION, WORKPAPER_COMPACT_CORE_INSTRUCTIONS,
-    WORKPAPER_CONTEXT_REVIEW_POLICY,
-    WORKPAPER_STAGE_PROMPT_VERSION, WORKPAPER_STAGE_REVIEW_POLICY, workpaper_validation_context,
+    WORKPAPER_STAGE_PROMPT_VERSION, WORKPAPER_STAGE_REVIEW_POLICY, WORKPAPER_FOCUSED_REVIEW_POLICY,
+    WORKPAPER_SEMANTIC_FIDELITY_INSTRUCTIONS, workpaper_validation_context,
 )
 from .workpaper_sections import (
     SectionPacket, SectionSelection, build_section_packet,
@@ -39,6 +39,22 @@ EARNING_CONSIDERATION_SECTION_GUIDE_VERSION = "company_profile_section_guide.202
 EVIDENCE_REVIEW_SECTION_GUIDE_VERSION = "company_profile_section_guide.2026-12-02.evidence-review.v8"
 CORE_SOURCE_PAIRING_SECTION_GUIDE_VERSION = "company_profile_section_guide.2026-12-03.core-source-pairing.v9"
 TABLE_COLUMN_UNCERTAINTY_SECTION_GUIDE_VERSION = "company_profile_section_guide.2026-12-05.table-column-uncertainty.v10"
+FOCUSED_REVIEW_SECTION_GUIDE_VERSION = "company_profile_section_guide.2026-12-06.focused-review.v11"
+TABLE_COLUMN_UNCERTAINTY_SECTION_GUIDES = frozenset({
+    TABLE_COLUMN_UNCERTAINTY_SECTION_GUIDE_VERSION,
+    FOCUSED_REVIEW_SECTION_GUIDE_VERSION,
+})
+CORE_SOURCE_PAIRING_SECTION_GUIDES = frozenset({
+    CORE_SOURCE_PAIRING_SECTION_GUIDE_VERSION,
+    *TABLE_COLUMN_UNCERTAINTY_SECTION_GUIDES,
+})
+EVIDENCE_REVIEW_SECTION_GUIDES = frozenset({
+    EVIDENCE_REVIEW_SECTION_GUIDE_VERSION,
+    *CORE_SOURCE_PAIRING_SECTION_GUIDES,
+})
+FOCUSED_MINIFIED_QUALIFIER_NOTE = (
+    "Never omit qualifier when non-exact; retain literal 约/近/超/超过/突破 prefixes in raw_value."
+)
 NESTED_NUMBERING_PREPROCESSING_VERSION = "toc_sections_native_layout.v9.nested-parenthetical-items"
 SECTION_GUIDE = (
     {"questions": "做什么、产品/服务用途、怎么经营", "sources": "公司业务/经营模式；公司经营讨论/经营综述/业务回顾的实质子节，优先于纯行业背景和泛化核心竞争力", "priority": "primary"},
@@ -185,9 +201,15 @@ def workpaper_processing_identity(
     gateway_json_object: bool = True,
     compact_high_output: bool = False,
     review_owner_binding_policy: str | None = None,
+    focused_review: bool = False,
 ) -> dict[str, Any]:
     from .workpaper_review import REVIEW_OWNER_BINDING_FLAG, REVIEW_OWNER_BINDING_POLICY
 
+    if focused_review and (
+        not review or not subject_scope_limits
+        or business_role_review_policy != BUSINESS_ROLE_INDEPENDENT_CORE_POLICY
+    ):
+        raise ValueError("focused_review requires stage-bound source review with subject scope limits")
     if review_owner_binding_policy is not None and (
         review_owner_binding_policy != REVIEW_OWNER_BINDING_POLICY or not review
         or not subject_scope_limits or business_role_review_policy != BUSINESS_ROLE_INDEPENDENT_CORE_POLICY
@@ -199,6 +221,8 @@ def workpaper_processing_identity(
         raise ValueError("deferred workpaper review requires an enabled review policy")
     if subject_scope_limits and not review:
         raise ValueError("subject scope limits require an enabled source review")
+    if focused_review and (not review or not subject_scope_limits or business_role_review_policy != BUSINESS_ROLE_INDEPENDENT_CORE_POLICY):
+        raise ValueError("focused review requires stage-bound source review with subject scope limits")
     identity = {
         "semantic_policy": "company_profile_llm_led.v2",
         "reading_strategy": WORKPAPER_READING_STRATEGY,
@@ -242,7 +266,8 @@ def workpaper_processing_identity(
         if real and not review_profile:
             raise ValueError("real workpaper review requires an explicitly selected enabled profile")
         identity.update(
-            workpaper_review_policy=(WORKPAPER_STAGE_REVIEW_POLICY
+            workpaper_review_policy=(WORKPAPER_FOCUSED_REVIEW_POLICY if focused_review
+                else WORKPAPER_STAGE_REVIEW_POLICY
                 if subject_scope_limits and business_role_review_policy == BUSINESS_ROLE_INDEPENDENT_CORE_POLICY
                 else SUBJECT_REVIEW_POLICY if subject_scope_limits else REVIEW_POLICY),
             workpaper_metric_limit_policy=METRIC_LIMIT_POLICY,
@@ -738,13 +763,12 @@ def run_workpaper(
     guide_version = processing_identity.get("section_guide_version")
     earning_first = guide_version == EARNING_FIRST_SECTION_GUIDE_VERSION
     earning_consideration = guide_version == EARNING_CONSIDERATION_SECTION_GUIDE_VERSION
-    table_column_uncertainty = source_identity.get("section_guide_version") == TABLE_COLUMN_UNCERTAINTY_SECTION_GUIDE_VERSION
-    core_source_pairing = guide_version in {CORE_SOURCE_PAIRING_SECTION_GUIDE_VERSION, TABLE_COLUMN_UNCERTAINTY_SECTION_GUIDE_VERSION}
-    evidence_review = guide_version in {EVIDENCE_REVIEW_SECTION_GUIDE_VERSION, CORE_SOURCE_PAIRING_SECTION_GUIDE_VERSION,
-                                       TABLE_COLUMN_UNCERTAINTY_SECTION_GUIDE_VERSION}
+    table_column_uncertainty = source_identity.get("section_guide_version") in TABLE_COLUMN_UNCERTAINTY_SECTION_GUIDES
+    core_source_pairing = guide_version in CORE_SOURCE_PAIRING_SECTION_GUIDES
+    evidence_review = guide_version in EVIDENCE_REVIEW_SECTION_GUIDES
+    focused_guide = guide_version == FOCUSED_REVIEW_SECTION_GUIDE_VERSION
     new_guide = guide_version in {STAGE_SECTION_GUIDE_VERSION, EARNING_FIRST_SECTION_GUIDE_VERSION,
-                                 EARNING_CONSIDERATION_SECTION_GUIDE_VERSION, EVIDENCE_REVIEW_SECTION_GUIDE_VERSION,
-                                 CORE_SOURCE_PAIRING_SECTION_GUIDE_VERSION, TABLE_COLUMN_UNCERTAINTY_SECTION_GUIDE_VERSION}
+                                 EARNING_CONSIDERATION_SECTION_GUIDE_VERSION, *EVIDENCE_REVIEW_SECTION_GUIDES}
     preprocessing = source_identity.get("preprocessing_version")
     nested_numbering = preprocessing == NESTED_NUMBERING_PREPROCESSING_VERSION
     note_markers = nested_numbering or preprocessing == "toc_sections_native_layout.v8.structured-note-markers"
@@ -753,9 +777,7 @@ def run_workpaper(
     new_preprocessing = local_sections or preprocessing == "toc_sections_native_layout.v5.plain-headings-local-layout"
     index = index_sections(pages, legacy_numbered_only=not new_preprocessing, exclude_footer_labels=local_sections,
         nested_parenthetical_items=nested_numbering,
-        include_report_definitions=source_identity.get("section_guide_version") in {
-            EVIDENCE_REVIEW_SECTION_GUIDE_VERSION, CORE_SOURCE_PAIRING_SECTION_GUIDE_VERSION,
-            TABLE_COLUMN_UNCERTAINTY_SECTION_GUIDE_VERSION})
+        include_report_definitions=source_identity.get("section_guide_version") in EVIDENCE_REVIEW_SECTION_GUIDES)
     selection_id = f"{work_id}:workpaper:sections"
     all_selection_ids = [selection_id]
     extraction_id = f"{work_id}:workpaper:extract"
@@ -977,7 +999,9 @@ def run_workpaper(
             + ("\n" + WORKPAPER_INDEPENDENT_CORE_INSTRUCTIONS if role_policy == BUSINESS_ROLE_INDEPENDENT_CORE_POLICY else ""))
             + ("\n" + EARNING_FIRST_INSTRUCTIONS if earning_first else "")
             + ("\n" + EARNING_CONSIDERATION_INSTRUCTIONS if earning_consideration else "")
+            + ("\n" + WORKPAPER_SEMANTIC_FIDELITY_INSTRUCTIONS if focused_guide else "")
             + ("\n" + COMPACT_MINIFIED_OUTPUT_INSTRUCTIONS if output_format_policy == COMPACT_MINIFIED_OUTPUT_FORMAT else "")
+            + ("\n" + FOCUSED_MINIFIED_QUALIFIER_NOTE if focused_guide and output_format_policy == COMPACT_MINIFIED_OUTPUT_FORMAT else "")
             + ("\n" + SPLIT_EXTRACTION_PROTOCOL_INSTRUCTIONS if split_fallback_policy == SPLIT_FALLBACK_POLICY and not enrichment else "")
             + ("\nThis is a supplemental reading: answer only targeted_reading questions from these original sections. Do not regenerate unrelated profile content. Keep required element keys; non-target elements have no facts and an explicit not-read-for-this-task limitation. Retain any remaining uncertainty; an answer does not establish exhaustive coverage." if enrichment else "")
         )

@@ -7,7 +7,7 @@ import hashlib
 import json
 import math
 from pathlib import Path
-from typing import Any, Mapping, Optional, Sequence
+from typing import Any, Literal, Mapping, Optional, Sequence
 
 
 ALLOWED_OUTPUT_MODES = {"json_schema", "json_object", "prompt_only", "auto"}
@@ -155,27 +155,47 @@ class LlmUsage:
     input_tokens: Optional[int] = None
     output_tokens: Optional[int] = None
     total_tokens: Optional[int] = None
+    cached_tokens: Optional[int] = None
+    reasoning_tokens: Optional[int] = None
 
     @classmethod
     def from_mapping(cls, value: Any) -> Optional["LlmUsage"]:
         if not isinstance(value, Mapping):
             return None
 
-        def _int(name: str) -> Optional[int]:
-            raw = value.get(name)
+        def _int(mapping: Mapping[str, Any], name: str) -> Optional[int]:
+            raw = mapping.get(name)
+            if isinstance(raw, bool):
+                return None
             try:
-                return int(raw) if raw is not None else None
+                parsed = int(raw) if raw is not None else None
             except (TypeError, ValueError):
                 return None
+            return parsed if parsed is not None and parsed >= 0 else None
+
+        prompt_details = value.get("prompt_tokens_details")
+        completion_details = value.get("completion_tokens_details")
+        cached = _int(value, "cached_tokens")
+        if cached is None and isinstance(prompt_details, Mapping):
+            cached = _int(prompt_details, "cached_tokens")
+        reasoning = _int(value, "reasoning_tokens")
+        if reasoning is None and isinstance(completion_details, Mapping):
+            reasoning = _int(completion_details, "reasoning_tokens")
 
         return cls(
             input_tokens=(
-                _int("prompt_tokens") if "prompt_tokens" in value else _int("input_tokens")
+                _int(value, "prompt_tokens")
+                if "prompt_tokens" in value
+                else _int(value, "input_tokens")
             ),
             output_tokens=(
-                _int("completion_tokens") if "completion_tokens" in value else _int("output_tokens")
+                _int(value, "completion_tokens")
+                if "completion_tokens" in value
+                else _int(value, "output_tokens")
             ),
-            total_tokens=_int("total_tokens"),
+            total_tokens=_int(value, "total_tokens"),
+            cached_tokens=cached,
+            reasoning_tokens=reasoning,
         )
 
 
@@ -1685,6 +1705,7 @@ class LlmRequest:
     idempotency_key: Optional[str] = None
     metadata: Mapping[str, Any] = field(default_factory=dict)
     content_is_untrusted: bool = False
+    schema_instruction_position: Literal["prefix", "tail_user"] = "prefix"
 
 
 @dataclass(frozen=True)

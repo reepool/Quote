@@ -803,7 +803,8 @@ class CompanyProfileTaskService:
         from .workpaper_metric_format import METRIC_FORMAT_FLAG
 
         if source_recheck_policy is None:
-            from .workpaper_review import REVIEW_POLICY, SUBJECT_LIMIT_FLAG
+            from .workpaper import WORKPAPER_FOCUSED_REVIEW_POLICY
+            from .workpaper_review import REVIEW_POLICY, SUBJECT_LIMIT_FLAG, SUBJECT_LIMIT_POLICY
 
             identity.pop(SUBJECT_LIMIT_FLAG, None)
             if saved_identity.get(SUBJECT_LIMIT_FLAG) is not None:
@@ -814,8 +815,16 @@ class CompanyProfileTaskService:
                 # Local consumption has no executing review policy. This new
                 # explicitly requested review supplies its own compatible one.
                 saved_review_policy = old_identity.get("workpaper_review_policy")
-            identity["workpaper_review_policy"] = (resume["review_policy_version"] if resume is not None
-                else saved_review_policy or REVIEW_POLICY)
+            explicit_focused_upgrade = (
+                resume is None
+                and old_identity.get("workpaper_review_policy") == WORKPAPER_FOCUSED_REVIEW_POLICY
+                and identity.get(SUBJECT_LIMIT_FLAG) == SUBJECT_LIMIT_POLICY
+            )
+            identity["workpaper_review_policy"] = (
+                resume["review_policy_version"] if resume is not None
+                else WORKPAPER_FOCUSED_REVIEW_POLICY if explicit_focused_upgrade
+                else saved_review_policy or REVIEW_POLICY
+            )
             saved_policy = saved_identity.get(METRIC_FORMAT_FLAG)
             identity.pop(METRIC_FORMAT_FLAG, None)
             if saved_policy is not None:

@@ -2,7 +2,7 @@
 
 ### Requirement: Physical run budget SHALL distinguish pre-inference HTTP rejections from unknown-usage failures
 When `LlmClient` settles a failed physical send against `LlmRunBudget` (`utils/llm/budget.py`, `utils/llm/client.py`), the gateway SHALL pass the observed HTTP status code (when received) and stream-output telemetry into `LlmRunBudget.settle(...)`. If an attempt satisfies ALL of the following fail-closed conditions:
-1. An explicit HTTP error response was received (`status_code` outside `200..299`, such as `429`, `500`, `502`, `503`, `504`),
+1. An explicit pre-inference upstream rejection HTTP error response was received (`status_code in {429, 503}` — while ambiguous `500`/`502`/`504` failures retain conservative reservation in case upstream inference ran),
 2. `usage` is absent (`None`), AND
 3. `stream_summary` confirms zero model output and zero reasoning characters were streamed before rejection,
 
