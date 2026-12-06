@@ -467,3 +467,32 @@ async def test_stale_inflight_failure_does_not_shrink_half_open_backoff():
         assert state.half_open_failures == 1
         assert state.circuit_state == "open"
         assert state.open_until == pytest.approx(1181.0)
+
+    # Also verify stale non-probe failure while circuit is actively in half_open does not abort probe or reset count.
+    now[0] = 2000.0
+    coord2 = LlmPoolCoordinator(cfg, cfg.pools["review_pool"], identity="test-stale-ho", clock=lambda: now[0])
+    async with await coord2.acquire(deadline=now[0] + 30) as stale_lease:
+        sel_stale = await stale_lease.select_member(
+            logical_profile="review", excluded_sources=("src:b",), deadline=now[0] + 30
+        )
+        assert sel_stale.source_label == "src:a" and sel_stale.half_open_probe is False
+        for _ in range(2):
+            async with await coord2.acquire(deadline=now[0] + 30) as lease:
+                await lease.select_member(logical_profile="review", excluded_sources=("src:b",), deadline=now[0] + 30)
+                await lease.finish_member(success=False, error_code="provider_error", status_code=503)
+        now[0] = 2061.0
+        async with await coord2.acquire(deadline=now[0] + 30) as active_probe:
+            sel_probe = await active_probe.select_member(
+                logical_profile="review", excluded_sources=("src:b",), deadline=now[0] + 30
+            )
+            assert sel_probe.half_open_probe is True
+            state2 = coord2._members["src:a"]
+            state2.half_open_failures = 2
+            assert state2.circuit_state == "half_open"
+            # Stale non-probe fails while active_probe is still in flight: must keep half_open and count=2!
+            await stale_lease.finish_member(success=False, error_code="provider_error", status_code=503)
+            assert state2.circuit_state == "half_open"
+            assert state2.half_open_failures == 2
+            await active_probe.finish_member(success=True, error_code=None, status_code=200)
+        assert state2.circuit_state == "closed"
+        assert state2.half_open_failures == 0

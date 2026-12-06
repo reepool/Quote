@@ -249,6 +249,7 @@ def test_literal_advisories_negative_controls_no_false_positives():
         "source-0023", 23, "重大变化情况 □适用 √不适用；说明：公司主营业务未发生重大变化。",
     )
     ev_faithful_na = _make_evidence("source-0024", 24, "重大变化情况 □适用 √不适用")
+    ev_neg_metric = _make_evidence("source-0025", 25, "行业市占率约5%，同期公司营业收入同比-5%。")
     paper = _make_workpaper(
         facts_by_element={
             "scale_and_mix": [
@@ -285,13 +286,24 @@ def test_literal_advisories_negative_controls_no_false_positives():
                         ),
                     ),
                 ),
+                _fact(
+                    "signed-neg-ok",
+                    "公司营业收入同比-5%。",
+                    ("source-0025",),
+                    metrics=(
+                        WorkpaperMetric(
+                            name="营收同比", raw_value="-5%", value="-5", unit="%",
+                            qualifier="exact", subject_scope="consolidated_group", period="2025",
+                        ),
+                    ),
+                ),
             ],
             "material_changes": [
                 _fact("literal-no-change", "公司主营业务未发生重大变化。", ("source-0023",)),
                 _fact("faithful-na", "报告对重大变化情况披露为不适用。", ("source-0024",)),
             ],
         },
-        evidence=(ev_exact, ev_mixed, ev_approx, ev_literal_no_change, ev_faithful_na),
+        evidence=(ev_exact, ev_mixed, ev_approx, ev_literal_no_change, ev_faithful_na, ev_neg_metric),
     )
     assert collect_literal_consistency_advisories(paper) == []
 

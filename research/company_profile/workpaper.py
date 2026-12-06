@@ -151,7 +151,11 @@ def collect_literal_consistency_advisories(paper: "CompanyProfileWorkpaper") -> 
             # 2. Metric approximate/boundary qualifier mismatch
             for idx, metric in enumerate(fact.metrics):
                 raw = metric.raw_value.strip()
-                if metric.qualifier != "exact" or raw.startswith(("近", "约", "超", "超过", "突破")):
+                if (
+                    metric.qualifier != "exact"
+                    or raw.startswith(("近", "约", "超", "超过", "突破", "-", "－"))
+                    or (metric.value is not None and str(metric.value).lstrip().startswith("-"))
+                ):
                     continue
                 num_match = re.search(r"(\d[\d,，]*(?:\.\d+)?)\s*(%|％|万亿元|亿元|百万元|万元|千元|元|个百分点|百分点)?", raw)
                 if num_match is None:

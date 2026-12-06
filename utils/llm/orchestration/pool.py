@@ -669,22 +669,29 @@ class LlmPoolCoordinator:
                             state.open_until = max(
                                 state.open_until, self._clock() + cooldown
                             )
-                        elif state.circuit_state == "open":
-                            cooldown = max(0.0, state.open_until - self._clock())
-                        else:
+                            LOGGER.info(
+                                "event=llm.circuit.opened pool=%s source_label=%s "
+                                "error_code=%s open_seconds=%s half_open_failures=%s",
+                                self.config.name,
+                                selection.source_label,
+                                error_code,
+                                cooldown,
+                                state.half_open_failures,
+                            )
+                        elif state.circuit_state not in {"open", "half_open"}:
                             state.half_open_failures = 0
                             cooldown = base_open
                             state.circuit_state = "open"
                             state.open_until = self._clock() + cooldown
-                        LOGGER.info(
-                            "event=llm.circuit.opened pool=%s source_label=%s "
-                            "error_code=%s open_seconds=%s half_open_failures=%s",
-                            self.config.name,
-                            selection.source_label,
-                            error_code,
-                            cooldown,
-                            state.half_open_failures,
-                        )
+                            LOGGER.info(
+                                "event=llm.circuit.opened pool=%s source_label=%s "
+                                "error_code=%s open_seconds=%s half_open_failures=%s",
+                                self.config.name,
+                                selection.source_label,
+                                error_code,
+                                cooldown,
+                                state.half_open_failures,
+                            )
             if attempt_failures:
                 for failure in attempt_failures:
                     raw_status_code = failure.get("status_code")
