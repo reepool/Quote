@@ -1,0 +1,79 @@
+{
+  "role": "B1",
+  "card": "6.GY",
+  "date": "2026-12-07",
+  "head": "2160377b9ca0b7be48f2f7b757370a97ba1af1b5",
+  "verdict": "no_current_task_blocker_in_bounded_offline_review",
+  "blocking_findings": [],
+  "production_edits": [],
+  "network_calls": 0,
+  "model_calls": 0,
+  "commit_or_push": false,
+  "write_scope": "workpaper-v19-source-review-validation-20261207/review/",
+  "confirmed": [
+    "deterministic own-evidence shards and bounded definition context",
+    "per-shard ID coverage and macro existing-fact mutation guard",
+    "v10 draft explicitly selects v19 without v18 overwrite",
+    "request_id-indexed shard/macro receipts and actual ordered review_models",
+    "partial initial failure restarts initial stage; completed initial retains all receipts for repair/final",
+    "macro/repair/final stable first two messages with complete schema validation and bounded repair",
+    "literal diagnostics are advisory and non-mutating",
+    "429/503 local reservation release keeps physical/recovery counts; partial stream remains unknown_reserved",
+    "half_open bounded backoff, reset and stale failure protection"
+  ],
+  "limitations": [
+    "zero_inference is a gateway accounting label, not proof of no supplier inference or billing",
+    "stable prefix is not observed cache hit or cross-model cache sharing",
+    "no real semantic-effect result or overall accuracy claim",
+    "six original inputs and 78-fact configured readiness are B2 scope, not repeated here",
+    "exact real-call budgets and authorization remain A scope",
+    "protected 119-company/601-file store not written; full hash check not repeated by B1",
+    "legacy compatibility evidence limited to the two direct suites"
+  ],
+  "tests": {
+    "python": "/home/python/miniconda3/envs/Quote/bin/python -B",
+    "environment": "source scripts/quote_dev_env.sh; four TMP variables remain QuoteBak",
+    "timeout_seconds": 180,
+    "arguments": "-m pytest -q -o cache_dir=/home/python/Quote/data/QuoteBak/company-profile-6gy-b1-rnjTJu/pytest-cache --basetemp /home/python/Quote/data/QuoteBak/company-profile-6gy-b1-rnjTJu/pytest tests/unit/test_research/test_company_profile_v19_focused_review.py tests/unit/test_utils/test_llm_503_budget_and_tail_schema.py",
+    "exit_code": 0,
+    "passed": 14,
+    "profile_suite_passed": 8,
+    "gateway_suite_passed": 6,
+    "warnings": 7,
+    "elapsed_seconds": 59.89,
+    "slowest_configured_entry_seconds": 52.39,
+    "initial_collection_error": {
+      "exit_code": 4,
+      "reason": "-p no:cacheprovider conflicts with repository strict cache_dir option",
+      "tests_executed": 0,
+      "resolution": "restore plugin; override cache_dir into owned test root"
+    },
+    "no_test_edits": true,
+    "broad_suites_not_run": true
+  },
+  "reviewed_file_sha256": {
+    "research/company_profile/workpaper.py": "a8dc98a3d0e5ba4294993867965ad941dd5f0af3af59de5424e64556c06c746d",
+    "research/company_profile/workpaper_review.py": "2d649595d10dad1a25ab386dd9befa62a1639086386fbe1a0ee47f6c2e65b6fa",
+    "research/company_profile/stage5_provider.py": "a935535a3010beb135a5eba7dcef251f825a15b071faee8db1326f1b7870e8b4",
+    "research/company_profile/operations.py": "3334a2efad9f2b6c59baedc5ce95098a6ee6ca97506c63214015d3173142c27a",
+    "research/company_profile/task_entry.py": "098c38ef6fdb2edbafddc4afe4330825762bb56f44f8cbfeb37aca4718108bf1",
+    "research/company_profile/reads.py": "2893603520f098be5bf41df874f0945f1ce3c13199d8eee47e23592d6e780c01",
+    "research/company_profile/workpaper_delivery.py": "57d12889743caf7a9646a3dbfff1d4399796dd32c75f34b4cb3f7a9c478149c3",
+    "research/company_profile/workpaper_source_requests.py": "a75b1974a98d8ebabf32c331c631b1df8eb68cdd60b80c07e49f867a1789b47b",
+    "utils/llm/budget.py": "b662c9ef359d569b673b37b5340fa089e4c4264df15f2195744a61ad004e74a3",
+    "utils/llm/client.py": "45deaff3a10d9b5f96cb83445a19efae62ab6497f0d9c3bdb74a543d85e99a8c",
+    "utils/llm/models.py": "d8b3d783fa0b399c9a797a739ffc8c1b056df578627f08891af756d8f8a4c260",
+    "utils/llm/orchestration/pool.py": "6b88f4368df21dd47bf97e4a430dd940eec3cf83662f5ea5649a55325498cd07",
+    "tests/unit/test_research/test_company_profile_v19_focused_review.py": "d5ba5d1a01d51e41b74affd9d0abd12553bebe25a886b8cd34f29dcc68170eb8",
+    "tests/unit/test_utils/test_llm_503_budget_and_tail_schema.py": "ac5eb1765f91d5a509fb60d9b3b7a9e18ea36c58cacf0bb8f48d95d3f323c02c"
+  },
+  "cleanup": {
+    "owned_root": "/home/python/Quote/data/QuoteBak/company-profile-6gy-b1-rnjTJu",
+    "logical_bytes": 1651905,
+    "file_count": 30,
+    "rebuildable": true,
+    "persistent_receipt": "assessment.md and assessment.json",
+    "status": "removed_and_absence_verified"
+  },
+  "next_owner": "A merges B2 actual-input readiness, freezes budget/code and obtains concrete supplier-call authorization"
+}

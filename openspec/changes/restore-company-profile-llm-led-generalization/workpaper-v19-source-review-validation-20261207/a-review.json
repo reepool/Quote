@@ -1,0 +1,46 @@
+{
+  "card":"6.GY",
+  "upstream_head":"2160377b9ca0b7be48f2f7b757370a97ba1af1b5",
+  "upstream_change":"optimize-company-profile-llm-review-and-routing",
+  "decision":"Integration and finite source-identical review proposal ready; no supplier run authorized by this signoff.",
+  "new_business_basis":"Own-evidence focused shards plus bounded definitions, one full-source macro review, full-source repair/own-final and restored generic qualifier/disclosure principles. This changes actual request tasks/context, rather than repeating the ended GX strategy unchanged.",
+  "blocking_findings_remaining":0,
+  "independent_checks":{
+    "six_original_seed_and_full_source_hashes_equal_GX":true,
+    "eight_challenges_and24_controls_unchanged":true,
+    "original_two_positive_control_source_limitations_preserved":true,
+    "v10_generation_and_explicit_v19_plan_orthogonal":true,
+    "all_six_final_plans_planned_and_approval_reference_empty":true,
+    "all_six_plan_hashes_and_new_caps_match_manifest":true,
+    "GX_original_scores_resources_and_limitations_unchanged":true,
+    "main119_company601_file_hashes_unchanged":true,
+    "shared13_llm_json_sha256":"6d615109faa2ec6a0226e2062100d0dbdfa1b43b68128b2527160d1a3684e7d8",
+    "dirty_core_hashes_unchanged":true
+  },
+  "verification":{
+    "two_direct_existing_suites":"14 passed,59.89s; B1 report links exact commands, scope and warnings",
+    "original_configured_78_fact_slice":"8 shards+1macro+1repair+1ownfinal,11 controlled requests; v19 actual identity, originalv10 author/evidence, prefix equality and query/export/fresh verified",
+    "reference_hash_check":"32 objects unchanged; reference is never model input",
+    "capacity":"45 potential business calls including one necessary repair/final per company;81 physical cap with6 recovery headroom each, no mandatory filler calls",
+    "openspec_strict":"both current company delivery and upstream optimization changes passed",
+    "real_supplier_calls":0,
+    "business_network_calls":0,
+    "CLI_telemetry":"One prior OpenSpec default PostHog DNS attempt was blocked in the restricted environment; later invocations disable telemetry. No model or data-processing supplier call occurred."
+  },
+  "proposed_resources":{
+    "company_token_caps":{"000626.SZ":1600000,"600926.SH":3900000,"300308.SZ":3300000,"603882.SH":2700000,"300413.SZ":3900000,"000157.SZ":3100000},
+    "company_physical_caps":{"000626.SZ":10,"600926.SH":17,"300308.SZ":14,"603882.SH":11,"300413.SZ":17,"000157.SZ":12},
+    "group_tokens":18500000,"group_physical_requests":81,"company_seconds":12000,"group_seconds":36600,
+    "max_in_flight":2,"logical_seconds":2700,"company_recoveries":6,"max_recovery_per_logical":1,
+    "priced_company_CNY":"10","priced_group_CNY":"60","unpriced_cost":"unknown; no totalRMB promise"
+  },
+  "limits":[
+    "No semantics or cache hits have been measured with real suppliers under this new policy.",
+    "The token proposal is an explicit payload/variable-length engineering envelope, not a guarantee for arbitrary generated findings.",
+    "HTTP rejected-no-inference is a local ledger classification and does not prove a zero supplier invoice.",
+    "Do not claim population99%, unseen acceptance, production authorization or change any old result."
+  ],
+  "remaining":"Concrete new finite-call approval, final private code/config/plan freeze, authorized-network same-process preflight, then this one fixed-six real comparison and independent adjudication.",
+  "cleanup":"B1/B2 used test and controlled databases/logs removed; retain only eight exact seed/parent records2,902,728 bytes for this proposed card until execution/cancellation. A baseline removed after own-doc staging.",
+  "A_active_review_time":"not separately metered; no invented effort or timing claim"
+}

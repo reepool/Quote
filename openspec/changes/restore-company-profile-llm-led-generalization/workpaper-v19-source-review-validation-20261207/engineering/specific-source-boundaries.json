@@ -1,0 +1,44 @@
+{
+  "computed_by": "_shard_packet_and_scope + _definition_evidence_ids",
+  "objects": [
+    {
+      "instrument_id": "000626.SZ",
+      "fact_id": "RM-N4",
+      "shard_index": 1,
+      "definition_evidence_ids": [
+        "source-0001",
+        "source-0002"
+      ],
+      "actual_pages_including_definitions": [
+        5,
+        6,
+        11,
+        13,
+        27,
+        28,
+        30
+      ],
+      "excluded_adjacent_business_page": 12,
+      "limitation": "Facts in a shard still share a union of evidence. No general guarantee against cross-fact evidence borrowing."
+    },
+    {
+      "instrument_id": "600926.SH",
+      "fact_id": "oi-n03",
+      "shard_index": 5,
+      "definition_evidence_ids": [
+        "source-0001"
+      ],
+      "actual_pages_including_definitions": [
+        8,
+        21,
+        31,
+        42,
+        50,
+        229,
+        231
+      ],
+      "excluded_adjacent_business_page": 51,
+      "limitation": "Facts in a shard still share a union of evidence. No general guarantee against cross-fact evidence borrowing."
+    }
+  ]
+}

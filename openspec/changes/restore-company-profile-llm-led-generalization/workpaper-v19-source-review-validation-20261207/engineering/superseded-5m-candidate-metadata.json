@@ -1,0 +1,97 @@
+{
+  "state": "superseded_planned_engineering_candidate_not_sent",
+  "manifest_sha256": "441bf59a1963187ff25d94f76693c424bc338989160ec946fe27edb0aafaf294",
+  "controlled_run_ceiling_tokens": 5000000,
+  "plans": {
+    "000626.SZ": {
+      "plan_sha256": "5a23167aba24c5b6dad30bd8e25ed8f516bdc30e3d24c06435fbc90a2187c9b1",
+      "file_sha256": "e8eee56cf6f80f3989e4d982d2dfc20007a168138b10318afe25dc0c008db69a",
+      "budget": {
+        "seconds": 12000.0,
+        "tokens": 5000000,
+        "physical_requests": 10,
+        "recoveries": 6,
+        "logical_seconds": 2700.0,
+        "priced_cost_cny": "10",
+        "billing_mode": "development_unpriced",
+        "max_per_logical_request": 1
+      },
+      "run_id": "6gy-source-review-000626.SZ"
+    },
+    "600926.SH": {
+      "plan_sha256": "353882a6e97ccc76ecd32caebcb979bb2cd9cf6b0804768a965f5ce9cf6c8a15",
+      "file_sha256": "74ad10acc2f47d3d08524b86a18df3b56bd2e11e83dfe75ba9fb08792621447a",
+      "budget": {
+        "seconds": 12000.0,
+        "tokens": 5000000,
+        "physical_requests": 17,
+        "recoveries": 6,
+        "logical_seconds": 2700.0,
+        "priced_cost_cny": "10",
+        "billing_mode": "development_unpriced",
+        "max_per_logical_request": 1
+      },
+      "run_id": "6gy-source-review-600926.SH"
+    },
+    "300308.SZ": {
+      "plan_sha256": "50c7dbb5a45bf9e649a161dc3e59a8666787e5695a126ab9377e3c5aefdfa960",
+      "file_sha256": "88955d092d0788271cfa14ffacf1466f65141464700e1053b703aed6f2c64442",
+      "budget": {
+        "seconds": 12000.0,
+        "tokens": 5000000,
+        "physical_requests": 14,
+        "recoveries": 6,
+        "logical_seconds": 2700.0,
+        "priced_cost_cny": "10",
+        "billing_mode": "development_unpriced",
+        "max_per_logical_request": 1
+      },
+      "run_id": "6gy-source-review-300308.SZ"
+    },
+    "603882.SH": {
+      "plan_sha256": "24716f4aac55db160946d674f4801fb4a3fc01ed7098226519ae3e5af68a8802",
+      "file_sha256": "caed70564cae5677db9de348368fdf2482a67a98803afe2f2a1874f209561c3a",
+      "budget": {
+        "seconds": 12000.0,
+        "tokens": 5000000,
+        "physical_requests": 11,
+        "recoveries": 6,
+        "logical_seconds": 2700.0,
+        "priced_cost_cny": "10",
+        "billing_mode": "development_unpriced",
+        "max_per_logical_request": 1
+      },
+      "run_id": "6gy-source-review-603882.SH"
+    },
+    "300413.SZ": {
+      "plan_sha256": "65eccdf1776a51bec2c9048c809db1b9fe7d37250c7205dd683de7288c1a8bf9",
+      "file_sha256": "b09e5ee1ab3f0b150891a1708866d4901a8ec21588c934da93e976fb1824c2e0",
+      "budget": {
+        "seconds": 12000.0,
+        "tokens": 5000000,
+        "physical_requests": 17,
+        "recoveries": 6,
+        "logical_seconds": 2700.0,
+        "priced_cost_cny": "10",
+        "billing_mode": "development_unpriced",
+        "max_per_logical_request": 1
+      },
+      "run_id": "6gy-source-review-300413.SZ"
+    },
+    "000157.SZ": {
+      "plan_sha256": "13f51a424df34b8633e7d13a1b8a1593a936a4442b7b61647055a408be249515",
+      "file_sha256": "83dde4649f4325c98d7cebc292c3f1d08e1a72649f664d70b650771247d02167",
+      "budget": {
+        "seconds": 12000.0,
+        "tokens": 5000000,
+        "physical_requests": 12,
+        "recoveries": 6,
+        "logical_seconds": 2700.0,
+        "priced_cost_cny": "10",
+        "billing_mode": "development_unpriced",
+        "max_per_logical_request": 1
+      },
+      "run_id": "6gy-source-review-000157.SZ"
+    }
+  }
+}

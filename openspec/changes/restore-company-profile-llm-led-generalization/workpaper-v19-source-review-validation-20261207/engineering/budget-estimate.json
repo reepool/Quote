@@ -1,0 +1,190 @@
+{
+  "state": "estimate_not_authorization",
+  "method": "existing UTF8 payload+256 and effective concrete cap; no prices guessed",
+  "representative": {
+    "instrument_id": "600926.SH",
+    "physical_requests": 11,
+    "actual_reserved_tokens": 1684235,
+    "actual_largest_six_retry_tokens": 1134301,
+    "actual_plus_six_recoveries": 2818536,
+    "cap": 65536,
+    "cap_upgrade_additional_tokens": 94112
+  },
+  "profiles": [
+    {
+      "name": "semantic_extraction__scorpio_deepseek",
+      "model": "deepseek-v4-flash",
+      "min_output_tokens": 32768,
+      "max_output_tokens_cap": 65536
+    },
+    {
+      "name": "semantic_extraction__zai",
+      "model": "glm-5.3-flash",
+      "min_output_tokens": 32768,
+      "max_output_tokens_cap": 65536
+    },
+    {
+      "name": "semantic_extraction__deepseek",
+      "model": "deepseek-flash",
+      "min_output_tokens": 32768,
+      "max_output_tokens_cap": 65536
+    },
+    {
+      "name": "workpaper_review__scorpio_grok",
+      "model": "grok-4.7",
+      "min_output_tokens": 16384,
+      "max_output_tokens_cap": 65536
+    },
+    {
+      "name": "workpaper_review__scorpio_chatgpt_sol",
+      "model": "gpt-6.2-sol",
+      "min_output_tokens": 16384,
+      "max_output_tokens_cap": 65536
+    },
+    {
+      "name": "workpaper_review__scorpio_deepseek",
+      "model": "deepseek-v4-flash",
+      "min_output_tokens": 32768,
+      "max_output_tokens_cap": 65536
+    },
+    {
+      "name": "workpaper_review__deepseek",
+      "model": "deepseek-flash",
+      "min_output_tokens": 32768,
+      "max_output_tokens_cap": 65536
+    }
+  ],
+  "companies": {
+    "000626.SZ": {
+      "fact_count": 7,
+      "shard_count": 1,
+      "base_cap_reservations": [
+        100712,
+        124172,
+        122014,
+        121515
+      ],
+      "base_total": 468413,
+      "max_six_distinct_logical_recovery_reservation": 468413,
+      "all_original_facts_as_repair_targets_scenario": 936826,
+      "variable_payload_margin": 565248,
+      "suggested_engineering_tokens": 1600000,
+      "physical_requests": 10,
+      "note": "Original-fact size scenario; real findings, omissions and revised lengths vary. Enforced ledger may stop before completion."
+    },
+    "600926.SH": {
+      "fact_count": 78,
+      "shard_count": 8,
+      "base_cap_reservations": [
+        102129,
+        117138,
+        120424,
+        127408,
+        110507,
+        131931,
+        140499,
+        128642,
+        284093,
+        325811,
+        320903
+      ],
+      "base_total": 1909485,
+      "max_six_distinct_logical_recovery_reservation": 1331879,
+      "all_original_facts_as_repair_targets_scenario": 3241364,
+      "variable_payload_margin": 593920,
+      "suggested_engineering_tokens": 3900000,
+      "physical_requests": 17,
+      "note": "Original-fact size scenario; real findings, omissions and revised lengths vary. Enforced ledger may stop before completion."
+    },
+    "300308.SZ": {
+      "fact_count": 44,
+      "shard_count": 5,
+      "base_cap_reservations": [
+        129195,
+        119787,
+        133537,
+        125241,
+        100294,
+        254456,
+        294589,
+        291795
+      ],
+      "base_total": 1448894,
+      "max_six_distinct_logical_recovery_reservation": 1228813,
+      "all_original_facts_as_repair_targets_scenario": 2677707,
+      "variable_payload_margin": 581632,
+      "suggested_engineering_tokens": 3300000,
+      "physical_requests": 14,
+      "note": "Original-fact size scenario; real findings, omissions and revised lengths vary. Enforced ledger may stop before completion."
+    },
+    "603882.SH": {
+      "fact_count": 20,
+      "shard_count": 2,
+      "base_cap_reservations": [
+        137018,
+        143148,
+        244097,
+        256572,
+        255300
+      ],
+      "base_total": 1036135,
+      "max_six_distinct_logical_recovery_reservation": 1036135,
+      "all_original_facts_as_repair_targets_scenario": 2072270,
+      "variable_payload_margin": 569344,
+      "suggested_engineering_tokens": 2700000,
+      "physical_requests": 11,
+      "note": "Original-fact size scenario; real findings, omissions and revised lengths vary. Enforced ledger may stop before completion."
+    },
+    "300413.SZ": {
+      "fact_count": 73,
+      "shard_count": 8,
+      "base_cap_reservations": [
+        101765,
+        121682,
+        129333,
+        135886,
+        124368,
+        118473,
+        136309,
+        102288,
+        279030,
+        325034,
+        320504
+      ],
+      "base_total": 1894672,
+      "max_six_distinct_logical_recovery_reservation": 1326096,
+      "all_original_facts_as_repair_targets_scenario": 3220768,
+      "variable_payload_margin": 593920,
+      "suggested_engineering_tokens": 3900000,
+      "physical_requests": 17,
+      "note": "Original-fact size scenario; real findings, omissions and revised lengths vary. Enforced ledger may stop before completion."
+    },
+    "000157.SZ": {
+      "fact_count": 23,
+      "shard_count": 3,
+      "base_cap_reservations": [
+        132285,
+        146827,
+        97429,
+        284191,
+        284778,
+        283303
+      ],
+      "base_total": 1228813,
+      "max_six_distinct_logical_recovery_reservation": 1228813,
+      "all_original_facts_as_repair_targets_scenario": 2457626,
+      "variable_payload_margin": 573440,
+      "suggested_engineering_tokens": 3100000,
+      "physical_requests": 12,
+      "note": "Original-fact size scenario; real findings, omissions and revised lengths vary. Enforced ledger may stop before completion."
+    }
+  },
+  "suggested_group_tokens": 18500000,
+  "planned_files_unchanged_tokens": 5000000,
+  "final_budget_owner": "A after independent freeze and new user authorization",
+  "limitations": [
+    "Not an unconditional upper bound for arbitrary model-produced findings or omitted facts.",
+    "One recovery per logical request and six/company; small four/five-logical cases cannot consume all six recoveries.",
+    "Macro/repair/final reuse full source, cache is not assumed; unknown supplier prices remain unknown."
+  ]
+}

@@ -1,0 +1,212 @@
+{
+  "state": "completed_controlled_only",
+  "semantic_quality": "not_assessed",
+  "stock": "600926.SH",
+  "fact_count": 78,
+  "shards": 8,
+  "macro": 1,
+  "repairs": 1,
+  "own_finals": 1,
+  "unchanged_candidate": "bs-n01",
+  "original_v10_preserved": true,
+  "actual_review_policy": "company_profile_workpaper_review.v19.focused-source-review",
+  "shard_source_checks": [
+    {
+      "index": 1,
+      "fact_count": 10,
+      "exact_own_and_definition_evidence": true,
+      "source_text_sha256": "0bf6616ae08e3b8b375c319ea19cf3bae058bac3c50d6491a8c0c04b0c144479"
+    },
+    {
+      "index": 2,
+      "fact_count": 10,
+      "exact_own_and_definition_evidence": true,
+      "source_text_sha256": "2ed61ebe20cc18d305d0f30af6dda5340059fc96076348baada33555f38533ac"
+    },
+    {
+      "index": 3,
+      "fact_count": 10,
+      "exact_own_and_definition_evidence": true,
+      "source_text_sha256": "a2e6cd6a9c9ce084150c7d6ce916c9c5d428ec0770e3db3ec740466759d1f555"
+    },
+    {
+      "index": 4,
+      "fact_count": 10,
+      "exact_own_and_definition_evidence": true,
+      "source_text_sha256": "c94013730ef370e1cc5da30dd405a764601a58294d822e8e8abc2043c79d204e"
+    },
+    {
+      "index": 5,
+      "fact_count": 10,
+      "exact_own_and_definition_evidence": true,
+      "source_text_sha256": "9ae8c8cbf392a4e265dd26a3303f0c4f4722a73c6867e37d71f4c16fe6a2d6c8"
+    },
+    {
+      "index": 6,
+      "fact_count": 10,
+      "exact_own_and_definition_evidence": true,
+      "source_text_sha256": "12b741e4a4dbf2ba8e3a1896bae132b72133779281c5c9bd808c3111b569cc05"
+    },
+    {
+      "index": 7,
+      "fact_count": 10,
+      "exact_own_and_definition_evidence": true,
+      "source_text_sha256": "fbf1567ac02934887a81ca345d7f5d46b8d763eba33b8162ea2246be3db6dace"
+    },
+    {
+      "index": 8,
+      "fact_count": 8,
+      "exact_own_and_definition_evidence": true,
+      "source_text_sha256": "934c9cc630dc8e3b8c9806f099c4c0496d42c049683e3733e550002234fbfcf3"
+    }
+  ],
+  "last_three_token_zero_message_prefix_equal": true,
+  "stable_prefix_sha256": "dd01ee6b7772808de0f1a7e26f996bbfa5bfe8927f6db617b1d8e77102b77934",
+  "query_export_fresh_equal": true,
+  "all_downstream_call_ids": [
+    "bp-work-21032f6351462c434db6c83b:workpaper:review:shard-01",
+    "bp-work-21032f6351462c434db6c83b:workpaper:review:shard-02",
+    "bp-work-21032f6351462c434db6c83b:workpaper:review:shard-03",
+    "bp-work-21032f6351462c434db6c83b:workpaper:review:shard-04",
+    "bp-work-21032f6351462c434db6c83b:workpaper:review:shard-05",
+    "bp-work-21032f6351462c434db6c83b:workpaper:review:shard-06",
+    "bp-work-21032f6351462c434db6c83b:workpaper:review:shard-07",
+    "bp-work-21032f6351462c434db6c83b:workpaper:review:shard-08",
+    "bp-work-21032f6351462c434db6c83b:workpaper:review:macro",
+    "bp-work-21032f6351462c434db6c83b:workpaper:repair",
+    "bp-work-21032f6351462c434db6c83b:workpaper:repair-verify"
+  ],
+  "network_attempts": [],
+  "physical_requests": 11,
+  "call_reservations": [
+    {
+      "logical_request_id": "29317c4882876db677230dc3745ad04b9f8b5b05e56d6bfc13059bda921fd4c4",
+      "resource": null,
+      "model": "grok-4.7",
+      "payload_utf8_bytes": null,
+      "reserved_input_tokens": 36593,
+      "reserved_output_tokens": 60000,
+      "reserved_tokens": null
+    },
+    {
+      "logical_request_id": "3a4b244961ffbcb545724dd2d6b96615e8925a22b74dbb8e8111f6b138b9e4eb",
+      "resource": null,
+      "model": "gpt-6.2-sol",
+      "payload_utf8_bytes": null,
+      "reserved_input_tokens": 51606,
+      "reserved_output_tokens": 60000,
+      "reserved_tokens": null
+    },
+    {
+      "logical_request_id": "f75e900c411611d519e362fbdb59f4aacc01059b3cc3b92b8cb6e85cf5b2e304",
+      "resource": null,
+      "model": "grok-4.7",
+      "payload_utf8_bytes": null,
+      "reserved_input_tokens": 54888,
+      "reserved_output_tokens": 60000,
+      "reserved_tokens": null
+    },
+    {
+      "logical_request_id": "412b09d8ac268facc65d9d60139191bea4d06067286c63e2ebd3148aed6740dc",
+      "resource": null,
+      "model": "gpt-6.2-sol",
+      "payload_utf8_bytes": null,
+      "reserved_input_tokens": 61876,
+      "reserved_output_tokens": 60000,
+      "reserved_tokens": null
+    },
+    {
+      "logical_request_id": "a35bf5d75e7e041aeed5eb72c792c703acb92165534d22535bf0de6a2eaa5441",
+      "resource": null,
+      "model": "grok-4.7",
+      "payload_utf8_bytes": null,
+      "reserved_input_tokens": 44971,
+      "reserved_output_tokens": 60000,
+      "reserved_tokens": null
+    },
+    {
+      "logical_request_id": "bee01c0b62af23e39064d475d004f9b829a4c510273a09e79a48e243596732eb",
+      "resource": null,
+      "model": "gpt-6.2-sol",
+      "payload_utf8_bytes": null,
+      "reserved_input_tokens": 66399,
+      "reserved_output_tokens": 60000,
+      "reserved_tokens": null
+    },
+    {
+      "logical_request_id": "5da5a3b65b89d2b14f00238d8d94f470d0ea2d4d6ef98f0416bbab7e171c5b82",
+      "resource": null,
+      "model": "grok-4.7",
+      "payload_utf8_bytes": null,
+      "reserved_input_tokens": 74963,
+      "reserved_output_tokens": 60000,
+      "reserved_tokens": null
+    },
+    {
+      "logical_request_id": "7375f59056552b7ebf78d833824e2d6ae5df1135960e349a7cc06be82e9fe924",
+      "resource": null,
+      "model": "gpt-6.2-sol",
+      "payload_utf8_bytes": null,
+      "reserved_input_tokens": 62950,
+      "reserved_output_tokens": 60000,
+      "reserved_tokens": null
+    },
+    {
+      "logical_request_id": "80e894376d30396672fab02dd07b983b3169b3e8bb51b2757bac2702208d29ea",
+      "resource": null,
+      "model": "grok-4.7",
+      "payload_utf8_bytes": null,
+      "reserved_input_tokens": 218557,
+      "reserved_output_tokens": 60000,
+      "reserved_tokens": null
+    },
+    {
+      "logical_request_id": "8b654dc35bca45bddab930392bde689ba662c43857e400ba3044a0d1a123f491",
+      "resource": null,
+      "model": "deepseek-v4-flash",
+      "payload_utf8_bytes": null,
+      "reserved_input_tokens": 175783,
+      "reserved_output_tokens": 60000,
+      "reserved_tokens": null
+    },
+    {
+      "logical_request_id": "09b7fd16c2110e4b2514cdfc38511d5fb656453c29302e47882d77d953babf78",
+      "resource": null,
+      "model": "gpt-6.2-sol",
+      "payload_utf8_bytes": null,
+      "reserved_input_tokens": 175649,
+      "reserved_output_tokens": 60000,
+      "reserved_tokens": null
+    }
+  ],
+  "execution_result": {
+    "action": "review_batch",
+    "state": "completed",
+    "items": [
+      {
+        "instrument_id": "600926.SH",
+        "request_id": "6gy-source-review-600926.SH",
+        "state": "completed",
+        "work_id": "bp-work-21032f6351462c434db6c83b",
+        "review_status": "completed"
+      }
+    ],
+    "stop_reason": null,
+    "remaining_request_ids": [],
+    "research_only": true,
+    "production_authorization": "not_authorized",
+    "execution_plan": {
+      "run_id": "6gy-controlled-78",
+      "plan_sha256": "977df8522bba105854e9e6736dfc5faa491df6a254dababed7ebc9c05c0ae5a0",
+      "budget_path": "/home/python/Quote/data/QuoteBak/company-profile-6gy-b2-4zxhygef/controlled/checkpoints/executions/6gy-controlled-78/budget.json",
+      "production_authorization": "not_authorized",
+      "processing_policy": {
+        "section_guide_version": "company_profile_section_guide.2026-12-05.table-column-uncertainty.v10",
+        "prompt_version": "company_profile_workpaper.2026-12-01.stage-bound.v24",
+        "preprocessing_version": "toc_sections_native_layout.v9.nested-parenthetical-items",
+        "workpaper_review_policy": "company_profile_workpaper_review.v19.focused-source-review",
+        "workpaper_review_owner_binding_policy": "unique_existing_fact_id.v1"
+      }
+    }
+  }
+}

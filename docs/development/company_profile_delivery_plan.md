@@ -3,6 +3,8 @@
 
 
 
+
+2026-12-07 当前接续[6.GY v19接入与同源准备](../../openspec/changes/restore-company-profile-llm-led-generalization/company-profile-v19-source-review-validation-card.md)：用户交付LLM团队已合并新方案，核实后复用GX六原v10草稿，只显式升级源审v19/分片10；A保原8问题/24核心含义参考及其限制，B核关键契约/准备原owner大稿纵向证明和六planned。分片/宏观是实质策略变化，不以GX旧失败封死新方案，也不借旧额度或先发新20。先校准45容量基线/81物理建议和实际token/时限，再明确一次新外呼授权；当前0真实调用/主119601写入，旧分/账保持。
 2026-12-06 [6.GX有限执行/独审已结束](../../openspec/changes/restore-company-profile-llm-led-generalization/workpaper-review-effect-and-stage-decision-20261206/result.md)：六原稿各一次源核完整，2/4错误处理、0/4未确证收窄、24/24核心含义保留，18真实采纳独核但组合实效未过，结束此方向。24物理/2632631保守账/6恢复/2153.763业务秒、unknown；薄operator误停原件保留，仅续原四未用名额、不重跑/改app或重置clock。主119/601保持、六真实query/export/fresh一致，归档/清理及本人Git同卡收口。后续按现有研究用途和具体重要问题有界补读，不继续围八项堆规则/第三审，不自动新20/100或生产；正式95/99和旧成绩保持。
 2026-12-06 当前接续[6.GX审核修复实效与阶段裁决](../../openspec/changes/restore-company-profile-llm-led-generalization/company-profile-review-effect-and-stage-decision-card.md)：用户同意整卡推进，A冻实际六原初核输入/八目标及24正确对照，B准备原review_batch隔离计划和非空纵向证明；具体真实资源上限随可执行计划另明确，不借旧窗口。先验证GW接线修复的真实效果，不能用API一致或保存回放称准确率提高；主119/601、原98.05%和所有旧失败/限制保持。源审结果有据再裁决是否值得重新规划新未见20，未改善结束本方向，不自动扩样/100或生产。
 2026-12-06 [6.GW研究API与模型边界收口完成](../../openspec/changes/restore-company-profile-llm-led-generalization/workpaper-research-api-and-model-limits-20261206/result.md)：用户重启quote-system后，actual20详情/批量全部200且完整等于权威交付，芒果原3补读恢复，目录119家，601文件哈希与批准清单一致。原17完整/3待核、四未确证限用、旧核修及源审限制保持；0模型/重写/新任务，原98.0488%不变。GW3b已完成，保旧重载前差异及权限失败，不再重抽或重复追加。后续以现有研究使用和明确问题的有界补读为主；新自动质量验证须有据处理变化、固定合同及预算授权，不自动新20/100或生产。

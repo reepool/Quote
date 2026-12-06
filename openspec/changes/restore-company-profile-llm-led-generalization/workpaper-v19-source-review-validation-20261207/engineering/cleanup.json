@@ -1,0 +1,31 @@
+{
+  "state": "complete",
+  "runtime_root": "/home/python/Quote/data/QuoteBak/company-profile-6gy-b2-4zxhygef",
+  "removed_file_count": 34,
+  "removed_logical_bytes": 7143394,
+  "removed_categories": [
+    "controlled DB/journals",
+    "controlled output/checkpoints/receipts/export",
+    "dependency probe DB",
+    "transient preparation/budget logs"
+  ],
+  "retained_file_count": 8,
+  "retained_logical_bytes": 2902728,
+  "retained": [
+    "000157.SZ/output/company_profile_common_core.v1/bp-work-c16c047954cf06e9fc1e07d3.json",
+    "000626.SZ/output/company_profile_common_core.v1/bp-work-3acb24d9105da3e0a660179c.json",
+    "000626.SZ/output/company_profile_common_core.v1/bp-work-5ca890be9e850f0b41bc3c0d.json",
+    "000626.SZ/output/company_profile_common_core.v1/bp-work-ba973c4ec8faa2a98853ebdf.json",
+    "300308.SZ/output/company_profile_common_core.v1/bp-work-7500960b8fc5def0eb594e82.json",
+    "300413.SZ/output/company_profile_common_core.v1/bp-work-5a3352186073d5b79917fa36.json",
+    "600926.SH/output/company_profile_common_core.v1/bp-work-cffb032ff7cf1238e4b21c1a.json",
+    "603882.SH/output/company_profile_common_core.v1/bp-work-e5a6bebd94a94f4a63528967.json"
+  ],
+  "cleanup_condition": "A consumes these planned inputs, then removes after final execution/abandonment and evidence persistence; official PDF/native cache/GX archive unaffected",
+  "controlled_proof_retained": [
+    "controlled-result.json",
+    "controlled-ledger.json",
+    "controlled-wire-bindings.json"
+  ],
+  "no_live_business_or_model_process": true
+}

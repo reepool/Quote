@@ -1,0 +1,31 @@
+{
+  "card":"6.GY preparation",
+  "state":"integration_and_preparation_complete_real_validation_pending",
+  "new_model_calls":0,
+  "business_supplier_network_calls":0,
+  "main_company_count":119,
+  "main_file_count":601,
+  "all_original_main_files_match_approved_hashes":true,
+  "shared13_llm_configuration_changed":false,
+  "new_production_code_changes":false,
+  "old_GX_scores_resources_and_originals_changed":false,
+  "current_tests":"14 direct existing cases passed;78-fact original-owner11-request controlled chain passed; no new semantic score",
+  "review":"No remaining blocker in the scoped integration checks. Preserve real-effect, cache, variable-payload and unpriced-billing limitations rather than widening code review.",
+  "removed_reconstructable_temporary_bytes":{
+    "B1_tests":1651905,
+    "B2_controlled_database_exports_logs":7143394,
+    "A_baseline_after_own_block_staging":1407743
+  },
+  "A_removed_root":"/home/python/Quote/data/QuoteBak/company-profile-6gy-a-Yi8izY",
+  "required_retained_inputs":{
+    "root":"/home/python/Quote/data/QuoteBak/company-profile-6gy-b2-4zxhygef",
+    "file_count":8,
+    "logical_bytes":2902728,
+    "purpose":"Six exact original unreviewedv10 seeds and two required YuanDa parent records; no model judgments or new answers added.",
+    "cleanup_condition":"Remove after this one approved execution/archive, cancellation or superseding decision. Never treat retained preparation as a new model-call allowance."
+  },
+  "unknown_or_parallel_temp_roots_removed":false,
+  "formal_sources_cache_main_data_or_old_evidence_removed":false,
+  "existing_dirty_content":"Preserved byte-for-byte outside the isolated new document prefixes; not included in this card commit.",
+  "remaining":"Concrete new external-call approval, final frozen runtime and authorized-network preflight, then one fixed-six v19 source-review comparison. No automatic new20/100 or production."
+}

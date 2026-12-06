@@ -1,0 +1,70 @@
+{
+  "state": "ready_for_A_freeze_not_external_authorized",
+  "companies": {
+    "000626.SZ": {
+      "typed": true,
+      "state": "planned",
+      "tokens": 1600000,
+      "physical_requests": 10,
+      "minimum_physical": 4,
+      "modeled_all_target_plus_retry_tokens": 936826,
+      "cap_covers_modeled_scenario": true,
+      "seed_sha256_unchanged": "6554b47dc514aa97273ba161c668a5f58e65ecfb86804876db51db64e66ed386"
+    },
+    "600926.SH": {
+      "typed": true,
+      "state": "planned",
+      "tokens": 3900000,
+      "physical_requests": 17,
+      "minimum_physical": 11,
+      "modeled_all_target_plus_retry_tokens": 3241364,
+      "cap_covers_modeled_scenario": true,
+      "seed_sha256_unchanged": "4e82ae4a7715cf23e905f170c0453c172e406f7adefb1a135ada5d658df097d5"
+    },
+    "300308.SZ": {
+      "typed": true,
+      "state": "planned",
+      "tokens": 3300000,
+      "physical_requests": 14,
+      "minimum_physical": 8,
+      "modeled_all_target_plus_retry_tokens": 2677707,
+      "cap_covers_modeled_scenario": true,
+      "seed_sha256_unchanged": "1a498d8d93b546e5c1b760ff55a784af5c7fc833b64d56c8ef021037c4af17fb"
+    },
+    "603882.SH": {
+      "typed": true,
+      "state": "planned",
+      "tokens": 2700000,
+      "physical_requests": 11,
+      "minimum_physical": 5,
+      "modeled_all_target_plus_retry_tokens": 2072270,
+      "cap_covers_modeled_scenario": true,
+      "seed_sha256_unchanged": "afb4a5d662fbb1342b2154ffa3ead730f631628fcf9a8614800175e7539c6e5b"
+    },
+    "300413.SZ": {
+      "typed": true,
+      "state": "planned",
+      "tokens": 3900000,
+      "physical_requests": 17,
+      "minimum_physical": 11,
+      "modeled_all_target_plus_retry_tokens": 3220768,
+      "cap_covers_modeled_scenario": true,
+      "seed_sha256_unchanged": "df4da073578249b00a59fa924292e6e6dddb056c124824019fde322416f385c6"
+    },
+    "000157.SZ": {
+      "typed": true,
+      "state": "planned",
+      "tokens": 3100000,
+      "physical_requests": 12,
+      "minimum_physical": 6,
+      "modeled_all_target_plus_retry_tokens": 2457626,
+      "cap_covers_modeled_scenario": true,
+      "seed_sha256_unchanged": "712b4947f4e7a055d4b30862ad85677636e63bf2c994c8ffcfc9487e7aa50f2d"
+    }
+  },
+  "group_tokens": 18500000,
+  "group_physical_requests": 81,
+  "all_six_planned": true,
+  "controlled_chain_rerun": false,
+  "physical_external_requests": 0
+}

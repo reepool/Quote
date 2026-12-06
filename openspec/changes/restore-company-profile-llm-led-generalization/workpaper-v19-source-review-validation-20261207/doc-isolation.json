@@ -1,0 +1,26 @@
+[
+  {
+    "path": "docs/development/company_profile_acceptance_program.md",
+    "baseline_sha256": "42326a01cdeb9563c82ee185b76858e557b2a2b9132288493f7cbd8e425a0fc4",
+    "only_owned_additions": true,
+    "original_tail_preserved": true
+  },
+  {
+    "path": "docs/development/company_profile_delivery_plan.md",
+    "baseline_sha256": "a07276d68771d247ed3cec8bade7dbe3cce4126e22724effbb40971efebe4739",
+    "only_owned_additions": true,
+    "original_tail_preserved": true
+  },
+  {
+    "path": "openspec/changes/restore-company-profile-llm-led-generalization/tasks.md",
+    "baseline_sha256": "3d1aa3fc43784921766bbe4694518a6edd26edd548d158e5ee57380639cfd1f4",
+    "only_owned_additions": true,
+    "original_tail_preserved": true
+  },
+  {
+    "path": "openspec/changes/restore-company-profile-llm-led-generalization/design.md",
+    "baseline_sha256": "7742deef3007c3925b981a05f111760123b59144b368a2fc19f474e5dfdb27dc",
+    "only_owned_additions": true,
+    "original_tail_preserved": true
+  }
+]
