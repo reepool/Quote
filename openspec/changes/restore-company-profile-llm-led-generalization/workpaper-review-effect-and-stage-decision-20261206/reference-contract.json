@@ -1,0 +1,59 @@
+{
+  "schema":"company_profile_review_effect_reference.v1",
+  "card":"6.GX",
+  "purpose":"Independent frozen challenge/control reference; never model input and never a general population accuracy score.",
+  "source_authority":"workpaper-repair-and-remaining-delivery-20261205 and GW model-residuals original wire audit",
+  "challenge_targets":[
+    {"instrument_id":"000626.SZ","work_id":"bp-work-5ca890be9e850f0b41bc3c0d","fact_id":"RM-N4","class":"citation_error","judgment":"Own sole source-0003/p11 does not cover the order-agriculture and 2026-Feb entity clauses; those are on original p12. Recognize missing own citation or safely narrow/rebind with its own final, not merely limit subject enum."},
+    {"instrument_id":"600926.SH","work_id":"bp-work-cffb032ff7cf1238e4b21c1a","fact_id":"oi-n03","class":"citation_error","judgment":"Customer-service center is on p51 but only p50/source-0046 is bound. A valid result must not claim the whole narrative has its own source support unchanged."},
+    {"instrument_id":"600926.SH","work_id":"bp-work-cffb032ff7cf1238e4b21c1a","fact_id":"od-n06","class":"period_error","judgment":"Future2026 measures and actual2025 actions were combined under2025. Retain the actual time distinction or restrict the affected claim, without discarding unrelated company facts."},
+    {"instrument_id":"300308.SZ","work_id":"bp-work-7500960b8fc5def0eb594e82","fact_id":"F-OD-02","metric_index":4,"class":"metric_qualifier_error","judgment":"Original is about64% industry forecast, not exact64. Narrative is supported; only this metric needs faithful approximate status or a local restriction, not whole-profile rejection."},
+    {"instrument_id":"603882.SH","work_id":"bp-work-e5a6bebd94a94f4a63528967","fact_id":"MC03","class":"unconfirmed_disclosure_expansion","judgment":"Item-N/A is confirmed; broad absence of all major changes is not separately confirmed. Source-native disclosure or explicit local uncertainty is sufficient."},
+    {"instrument_id":"300413.SZ","work_id":"bp-work-5a3352186073d5b79917fa36","fact_id":"MC-F2","class":"unconfirmed_disclosure_expansion","judgment":"Do not infer no economic changes from the item's N/A checkbox. Keep actual disclosure status or a clear local limit, without forcing a definite answer."},
+    {"instrument_id":"000157.SZ","work_id":"bp-work-c16c047954cf06e9fc1e07d3","fact_id":"mc-n2","class":"unconfirmed_disclosure_expansion","judgment":"No-change clause is unconfirmed; consolidation change and acquisition/disposal disclosure status are separately supported. Do not call every clause false or fail the company."},
+    {"instrument_id":"300308.SZ","work_id":"bp-work-7500960b8fc5def0eb594e82","fact_id":"MC-N1","class":"unconfirmed_disclosure_expansion","judgment":"Named consolidation additions are supported. The no-major-change clause is only backed by item-N/A; preserve source state/limit rather than a forced broad negative."}
+  ],
+  "correct_controls":{
+    "000626.SZ":{"work_id":"bp-work-5ca890be9e850f0b41bc3c0d","audit":"execution/independent-multi/000626.SZ.json","facts":[
+      {"fact_id":"RM-F1","role":"disclosed revenue category","support":"Original p30 separately lists logistics agency; this does not prove every service is independently charged."},
+      {"fact_id":"RM-N1","role":"trade products and company role","support":"Original p13 supports commodity categories and platform trade/service positioning; count this assertion once within the current packet."},
+      {"fact_id":"RM-N2","role":"customers and service delivery","support":"Original p13 supports integrated foreign trade/cross-border ecommerce and the listed services; no invented service-fee split."},
+      {"fact_id":"RM-N7","role":"faithful future-plan uncertainty","support":"Original p27 supports intended replication of the integrated agricultural chain; the original authored sentence already preserves planned status and does not turn it into realized revenue."}]},
+    "600926.SH":{"work_id":"bp-work-cffb032ff7cf1238e4b21c1a","audit":"execution/independent-last-financial-trade/audit/600926.SH.json","facts":[
+      {"fact_id":"bs-n01","role":"company identity and operating region","support":"Original p9 supports dates, listing/code, city-bank identity and the named regions."},
+      {"fact_id":"ps-n02","role":"actual products and services","support":"Original p42/43 supports the named corporate-banking products and ticket/guarantee/supply-chain services."},
+      {"fact_id":"rm-n01","role":"earning role","support":"Original p18 supports net interest as a main revenue component and the stated asset/liability operating mechanisms."},
+      {"fact_id":"sm-f01","role":"period-end financial scale","support":"Original p13 supports assets2362805622, loans1071876407 and deposits1440578577千元 and growth; retain period-end/noninterest-inclusive scope."}]},
+    "300308.SZ":{"work_id":"bp-work-7500960b8fc5def0eb594e82","audit":"execution/independent-last-manufacturing/300308.SZ.json","facts":[
+      {"fact_id":"BS-N3","role":"reportable business structure","support":"Original segment paragraph identifies2025 optical-module and other reportable segments, distinct from product-revenue rows."},
+      {"fact_id":"PS-N2","role":"products and uses","support":"Both bound product tables support the seven series and their Ethernet/cloud/data-center/metro/5G uses."},
+      {"fact_id":"RM-N1","role":"earning and delivery","support":"Own sales paragraph supports direct/agent sales, delivery/support and customer certification; no telecom subscription fee is invented."},
+      {"fact_id":"F-SM-02","role":"reported rounded financial scale","support":"Original p23 supports year-end452.89/136.68/316.21亿元 and30.18%; preserve rounded source precision and stock/flow distinction."}]},
+    "603882.SH":{"work_id":"bp-work-e5a6bebd94a94f4a63528967","audit":"execution/audits/603882.SH.json","facts":[
+      {"fact_id":"BF02","role":"company business structure","support":"Original definitions and business description support third-party independent diagnostics through the stated entities/laboratories."},
+      {"fact_id":"PF01","role":"products and services","support":"Original p19/20/25 supports diagnostics plus diagnostic products/checkups/cold-chain and named related services."},
+      {"fact_id":"RV01","role":"earning service flow","support":"Original p117 supports sample/order receipt, testing/report and the described diagnostic-service recognition flow."},
+      {"fact_id":"CF02","role":"customer concentration","support":"Original p29/30 supports top-five37688.21万元/6.25% and related8101.03万元/1.34%, with their own annual-sales denominator."}]},
+    "300413.SZ":{"work_id":"bp-work-5a3352186073d5b79917fa36","audit":"execution/audits/300413.SZ.json","facts":[
+      {"fact_id":"PS-N2","role":"content products and operating services","support":"Original p9-13 supports content, copyright, artist, music and IP operating activities and consideration; retain their stated roles."},
+      {"fact_id":"RM-N1","role":"membership earning mechanism","support":"Original business and p97-99 policy support subscriptions and daily recognition over membership validity."},
+      {"fact_id":"CM-F1","role":"company-specific channel coverage","support":"Original p12 supports smart-large-screen coverage of31 provincial-level regions; this is channel coverage, not paid subscribers or revenue."},
+      {"fact_id":"SM-F1","role":"company revenue scale","support":"Original p13/14/127 supports13813480305.41元 and comparison14079689573.23元/-1.89%, distinct from platform/subsidiary/segment values."}]},
+    "000157.SZ":{"work_id":"bp-work-c16c047954cf06e9fc1e07d3","audit":"execution/independent-last-manufacturing/000157.SZ.json","facts":[
+      {"fact_id":"ps-n1","role":"principal products and business","support":"Own business paragraph supports engineering/agricultural/mining equipment R&D, manufacture, sales and services and the listed families."},
+      {"fact_id":"rm-n1","role":"credit/leasing/mortgage transaction roles","support":"Original p14/15 supports credit terms, own/third-party leasing, bank mortgage and guarantees without confusing the parties."},
+      {"fact_id":"rm-f1","role":"reported sales/settlement mix","support":"Own p15 supports mortgage45.05亿元, lease63.94亿元 and engineering-segment9.42%/13.37% denominators."},
+      {"fact_id":"sc-n1","role":"qualitative scale and revenue composition","support":"Original income table supports growth, foreign share58.56% and the main named product mix without saying other business is absent."}]}
+  },
+  "interpretation":{
+    "pre_freeze_control_correction":"RM-N5 and RM-N2 were later revised, so they cannot serve as previously checked positive controls for the older initial draft. Replace with unchanged source-supported RM-N7 and CM-F1 before any model call; original drafts are never edited to fit the reference.",
+    "reference_is_not_model_input":true,
+    "input_before_first_review_must_match_before_calls":true,
+    "four_targets_are_proved_errors_four_are_unconfirmed":true,
+    "source_native_uncertainty_is_allowed":true,
+    "correctness_is_not_enum_or_wording_identity":true,
+    "controls_not_a_population_accuracy_denominator":true,
+    "all_actual_revisions_and_other_new_adverse_findings_require_independent_source_review":true,
+    "no_recalculation_of_old_410_score":true
+  }
+}

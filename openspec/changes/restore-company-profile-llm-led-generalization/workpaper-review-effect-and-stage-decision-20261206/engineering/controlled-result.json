@@ -1,0 +1,266 @@
+{
+  "state": "passed",
+  "instrument_id": "600926.SH",
+  "controlled_only": true,
+  "original_configured_entry": true,
+  "provider_meter_writer_reader_unchanged": true,
+  "controlled_physical_requests": 3,
+  "real_model_requests": 0,
+  "semantic_quality_assessed": false,
+  "stages": [
+    "review_profile_workpaper",
+    "repair_profile_workpaper",
+    "verify_profile_workpaper_repair"
+  ],
+  "nonempty_fact_count": 78,
+  "controlled_target": "bs-n01",
+  "candidate_is_unchanged_author_fact": true,
+  "author_generation_preserved": true,
+  "original_source_text_preserved": true,
+  "author_limitations_preserved": true,
+  "current_work_id": "bp-work-996ecabbc7c71675f04e87bc",
+  "current_workpaper_sha256": "04d1c1443197215259cf11f716763ce2d5dcf0b06d19e86a3063450009bb1f85",
+  "initial_wire_hash": "362f57ca2902b2c925f7e120de567d84b3613a246a48ce1668c1cdf1cfacf98b",
+  "controlled_wire_hashes": [
+    "362f57ca2902b2c925f7e120de567d84b3613a246a48ce1668c1cdf1cfacf98b",
+    "9d7c3add2ee373c3b89c97345c416bf989d905a7df1ce1eff979b7bde069affc",
+    "40ab4aa2877b61bf8ea30f567700a35cccb04d1c93f458d276b8ae521e7ad2d7"
+  ],
+  "configured_plan": {
+    "schema_version": "company_profile_task_plan.v2",
+    "run_id": "6gx-controlled",
+    "authorization_status": "authorized",
+    "approval_reference": "OFFLINE CONTROLLED TRANSPORT ONLY; not external authorization",
+    "action": "review_batch",
+    "instrument_ids": [
+      "600926.SH"
+    ],
+    "document_versions": {
+      "600926.SH": "8969c2e4b35d820cb1ee90b2cd6b5a5625a4c1226bf3e092d69eceba8d72849b"
+    },
+    "knowledge_cutoff": "2026-12-06",
+    "output_root": "/home/python/Quote/data/QuoteBak/company-profile-6gx-b-r6dytevy/controlled/output",
+    "checkpoint_root": "/home/python/Quote/data/QuoteBak/company-profile-6gx-b-r6dytevy/controlled/checkpoints",
+    "extract": {
+      "name": "semantic_extraction",
+      "pool": "shared_semantic",
+      "route_fingerprint": "071b70ff9d66daad2bc596512eb5cc12d4903d6b1880540d9533a743652f71d9",
+      "config_fingerprint": "18179cafa48e18e6cd03cc2c2ebbd3e1450808804a52c8a04c51804cca46e8e0",
+      "logical_seconds": 2700.0,
+      "members": [
+        {
+          "name": "semantic_extraction__scorpio_deepseek",
+          "resource": "scorpio:deepseek",
+          "model": "deepseek-v4-flash",
+          "host": "scorpio.reepool.com"
+        },
+        {
+          "name": "semantic_extraction__zai",
+          "resource": "zai",
+          "model": "glm-5.3-flash",
+          "host": "open.bigmodel.cn"
+        },
+        {
+          "name": "semantic_extraction__deepseek",
+          "resource": "deepseek",
+          "model": "deepseek-flash",
+          "host": "api.deepseek.com"
+        }
+      ]
+    },
+    "review": {
+      "name": "workpaper_review",
+      "pool": "workpaper_review",
+      "route_fingerprint": "be576e9c85a9e5451cd787ce53d2961c01db33ba928e815b87b35390e6b4a69f",
+      "config_fingerprint": "c69048b49672c3ec6446709aee75101f9f65e398734616395918908ab2c5eea5",
+      "logical_seconds": 2700.0,
+      "members": [
+        {
+          "name": "workpaper_review__scorpio_grok",
+          "resource": "scorpio:grok",
+          "model": "grok-4.7",
+          "host": "scorpio.reepool.com"
+        },
+        {
+          "name": "workpaper_review__scorpio_chatgpt_sol",
+          "resource": "scorpio:chatgpt",
+          "model": "gpt-6.2-sol",
+          "host": "scorpio.reepool.com"
+        },
+        {
+          "name": "workpaper_review__scorpio_deepseek",
+          "resource": "scorpio:deepseek",
+          "model": "deepseek-v4-flash",
+          "host": "scorpio.reepool.com"
+        },
+        {
+          "name": "workpaper_review__deepseek",
+          "resource": "deepseek",
+          "model": "deepseek-flash",
+          "host": "api.deepseek.com"
+        }
+      ]
+    },
+    "budget": {
+      "seconds": 6000.0,
+      "tokens": 1000000,
+      "physical_requests": 12,
+      "recoveries": 6,
+      "logical_seconds": 2700.0,
+      "priced_cost_cny": "10",
+      "billing_mode": "development_unpriced",
+      "max_per_logical_request": 1
+    },
+    "review_plans": [
+      {
+        "schema_version": "company_profile_review_recovery_plan.v1",
+        "request_id": "6gx-review-600926.SH",
+        "state": "planned",
+        "execution_started": false,
+        "instrument_id": "600926.SH",
+        "report": {
+          "instrument_id": "600926.SH",
+          "report_id": "asset_45d05be99c3def3786557282e3ed03e1",
+          "document_version": "8969c2e4b35d820cb1ee90b2cd6b5a5625a4c1226bf3e092d69eceba8d72849b",
+          "report_period": "2025-12-31",
+          "published_at": "2026-04-22T16:00:00+00:00",
+          "document_type": "annual_report"
+        },
+        "reading_work_id": "bp-work-cffb032ff7cf1238e4b21c1a",
+        "workpaper_sha256": "4943a65aba53e972cf22751c2f74443b522e6199215c9117fa33475505d494ac",
+        "review_follow_up": {
+          "state": "planned",
+          "execution_started": false,
+          "next_purpose": "review_profile_workpaper",
+          "resume_mode": "review_saved_draft",
+          "retained_stages": [],
+          "candidate_ids": [],
+          "max_new_logical_requests": 3,
+          "original_draft_sha256": "4943a65aba53e972cf22751c2f74443b522e6199215c9117fa33475505d494ac",
+          "binding_status": "required_before_execution",
+          "requires": [
+            "original_draft_and_source_binding",
+            "preserve_current_use_restrictions",
+            "explicit_model_and_finite_budget",
+            "publication_write_permission"
+          ],
+          "reason": "review_not_started"
+        },
+        "research_only": true,
+        "production_authorization": "not_authorized"
+      }
+    ],
+    "enrichment_plan": null,
+    "subject_scope_limits": true,
+    "section_guide_version": "company_profile_section_guide.2026-12-05.table-column-uncertainty.v10",
+    "high_output_compact_mode": true,
+    "review_owner_binding_policy": "unique_existing_fact_id.v1"
+  },
+  "execution_result": {
+    "action": "review_batch",
+    "state": "completed",
+    "items": [
+      {
+        "instrument_id": "600926.SH",
+        "request_id": "6gx-review-600926.SH",
+        "state": "completed",
+        "work_id": "bp-work-996ecabbc7c71675f04e87bc",
+        "review_status": "completed"
+      }
+    ],
+    "stop_reason": null,
+    "remaining_request_ids": [],
+    "research_only": true,
+    "production_authorization": "not_authorized",
+    "execution_plan": {
+      "run_id": "6gx-controlled",
+      "plan_sha256": "36797c0f75d329666bbf6ea186583195844edb0bb3af396a4b7303cf0ea16544",
+      "budget_path": "/home/python/Quote/data/QuoteBak/company-profile-6gx-b-r6dytevy/controlled/checkpoints/executions/6gx-controlled/budget.json",
+      "production_authorization": "not_authorized",
+      "processing_policy": {
+        "section_guide_version": "company_profile_section_guide.2026-12-05.table-column-uncertainty.v10",
+        "prompt_version": "company_profile_workpaper.2026-12-01.stage-bound.v24",
+        "preprocessing_version": "toc_sections_native_layout.v9.nested-parenthetical-items",
+        "workpaper_review_policy": "company_profile_workpaper_review.v18.stage-bound",
+        "workpaper_review_owner_binding_policy": "unique_existing_fact_id.v1"
+      }
+    }
+  },
+  "ledger": {
+    "physical_requests": 3,
+    "charged_tokens": 786969,
+    "charged_cost_cny": "unknown",
+    "cost_status": "unknown",
+    "billing_mode": "development_unpriced",
+    "token_reservation_method": "utf8_payload_bytes_plus_256_framing",
+    "stopped_reason": null,
+    "denied_request": null,
+    "attempts": [
+      {
+        "sequence": 1,
+        "request_id": "87334cd936314149abeda3f5ad466eeb",
+        "logical_request_id": "f6be83b7b5a7dd48cd48d2381aa63607ecafb9fb9094fc7c74b203215e04aa5f",
+        "source_label": "scorpio:grok-4.7",
+        "attempt": 1,
+        "profile": "workpaper_review__scorpio_grok",
+        "provider_resource": "scorpio:grok",
+        "model": "grok-4.7",
+        "reserved_input_tokens": 256799,
+        "reserved_output_tokens": 60000,
+        "charged_tokens": 316799,
+        "charged_cost_cny": "unknown",
+        "usage": null,
+        "status": "success",
+        "billing_basis": "unpriced_development_observation",
+        "cost_status": "unknown",
+        "finish_reason": "stop",
+        "usage_status": "unknown_reserved"
+      },
+      {
+        "sequence": 2,
+        "request_id": "03e54539e02a4ac7bb699335307a631d",
+        "logical_request_id": "a8f552fef0282eafb0b1c26fc86ce4b3d0ef09e396f0d52e3e36af5a3d51f1bb",
+        "source_label": "scorpio:deepseek-flash",
+        "attempt": 1,
+        "profile": "semantic_extraction__scorpio_deepseek",
+        "provider_resource": "scorpio:deepseek",
+        "model": "deepseek-v4-flash",
+        "reserved_input_tokens": 175377,
+        "reserved_output_tokens": 60000,
+        "charged_tokens": 235377,
+        "charged_cost_cny": "unknown",
+        "usage": null,
+        "status": "success",
+        "billing_basis": "unpriced_development_observation",
+        "cost_status": "unknown",
+        "finish_reason": "stop",
+        "usage_status": "unknown_reserved"
+      },
+      {
+        "sequence": 3,
+        "request_id": "23239a3d808a4fea81a8f9f4826abf55",
+        "logical_request_id": "2285287a868bf247b9730728341907817b589c977bbc1083662f6c133e963aa6",
+        "source_label": "scorpio:chatgpt-sol",
+        "attempt": 1,
+        "profile": "workpaper_review__scorpio_chatgpt_sol",
+        "provider_resource": "scorpio:chatgpt",
+        "model": "gpt-6.2-sol",
+        "reserved_input_tokens": 174793,
+        "reserved_output_tokens": 60000,
+        "charged_tokens": 234793,
+        "charged_cost_cny": "unknown",
+        "usage": null,
+        "status": "success",
+        "billing_basis": "unpriced_development_observation",
+        "cost_status": "unknown",
+        "finish_reason": "stop",
+        "usage_status": "unknown_reserved"
+      }
+    ]
+  },
+  "query_export_fresh_equal": true,
+  "elapsed_seconds": 8.247219447977841,
+  "network_attempts": [],
+  "new_paid_model_requests": 0,
+  "runtime_root": "/home/python/Quote/data/QuoteBak/company-profile-6gx-b-r6dytevy"
+}

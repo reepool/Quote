@@ -1,6 +1,8 @@
 # 公司画像分阶段验收计划
 
 
+
+2026-12-06 [6.GX六份审核实效准备已完成](../../openspec/changes/restore-company-profile-llm-led-generalization/workpaper-review-effect-and-stage-decision-20261206/result.md)：六实际原初核draft/source对齐，8风险及24正确对照原hash全部匹配，原configured受控初核/修订/自身终核及三读通过，0真实模型/网络。具体六份planned/每股6000秒100万12物理、组18600秒600万72物理在途2已可审查，仍待具体资源授权及最终联网冻结；不把工程就绪当质量改善，不改119/601或旧98.05%。只验证实际接线修复及正确内容保留，有据改善再裁决是否值得新未见验收，不自动20/100/生产。
 2026-12-06 [6.GW研究API交付全部收口](../../openspec/changes/restore-company-profile-llm-led-generalization/workpaper-research-api-and-model-limits-20261206/result.md)：20安全稿46读次原writer追加，研究119/601，原99/555保持。用户重启后actual20详情/批量完整相等，芒果原3补读恢复；四未确证限用、原17完整/3待核和其他限制保持。601文件全部匹配批准哈希，0新模型/费用或重复写入，原98.0488%及旧失败不改。旧重载前差异/权限失败保留，后继回执a-live-api-after-restart.json通过；本卡交付完成不等于正式自动95/99/18/19通过，不自动新20/100/生产。模型能力边界仍按产品§3.2.6及本计划§4.4。
 2026-12-06 [6.GV研究交付收口](../../openspec/changes/restore-company-profile-llm-led-generalization/workpaper-repair-and-remaining-delivery-20261205/result.md)：锦华/铁龙两后段完成、7新增修订独审有据；原13新处理10完整/3待核，合并前五安全稿共20可读，非同版20未见通过。13当前591记录全查，完整10家410唯一对象402支持/4错/4未确证，保守98.0488%距99%0.9512个百分点；三待核143对象140支持/3未确证分列不升自动。完整自动核心诊断29/39，白云重要非航机制缺口等仍明示；可选供应链/次要补充不拒整份。v10恢复遗漏及晚停缺陷本卡有据修正后，只用同一HTTP窗口未用5名额、原时钟/预算不变，5/5完成；原三失败/旧GU分不改。75物理/4108077账/5恢复/约3小时41分、费用unknown；原UseReview局部限4条确定结论和1指标，query/export/fresh/批量及20详情相等。主99/555及LAN保持，无新20/100/生产；清理/保护及隔离Git见结果。
 

@@ -1,0 +1,29 @@
+{
+  "card":"6.GX",
+  "decision":"engineering_ready_real_execution_not_started",
+  "review_scope":"Actual six original initial-review seeds/sources, bounded planned task entries, positive-control content identity, existing-owner controlled nonempty repair/final/read path and delivery boundaries.",
+  "blocking_findings_remaining":0,
+  "preparation_corrections":[
+    "Use YuanDa original supplemental draft5ca containingRM-N4, not an unrelated unreviewed root without the challenge.",
+    "Before any send, replace two positive controls changed by old repairs with unchanged supportedRM-N7 andCM-F1; never edit model inputs to fit controls."
+  ],
+  "independent_reference_objects":{"proved_errors":4,"unconfirmed_disclosure_expansions":4,"positive_controls":24,"all32_present_and_original_hash_matched":true},
+  "controlled_verification":{"real_models":0,"supplier_network":0,"controlled_requests":3,"actual_nonempty_fact_count":78,"initial_repair_own_final":true,"query_export_fresh_equal":true},
+  "main119_601_hashes_unchanged":true,
+  "production_code_edits":false,
+  "shared_config_edits":false,
+  "old_scores_and_first_results_changed":false,
+  "validation":{"openspec_strict":"passed","targeted_correctness_ruff":"passed","frozen_reference_hash":"cf060d66aacd9d71918d678137afeeb049a309275d412d379f67ebd5a93b43e0"},
+  "not_claimed":["new live review quality","population99%","single-variable causal improvement","unseen20 readiness or pass","production permission"],
+  "new_model_and_network_calls":0,
+  "cleanup":{
+    "B_controlled_bytes_removed":6590998,
+    "A_reconstructable_baseline_root":"/home/python/Quote/data/QuoteBak/company-profile-6gx-a-hTjSIg",
+    "A_reconstructable_bytes_to_remove_after_isolated_staging":1320949,
+    "required_six_input_root_retained_bytes":2980552,
+    "no_source_or_parallel_roots_removed":true
+  },
+  "remaining":"Exact finite external-call approval, then final exclusive code/configuration/runtime freeze and same-process authorized-network preflight; execute this one card without per-company approval.",
+  "temporary_retention":{"root":"/home/python/Quote/data/QuoteBak/company-profile-6gx-b-r6dytevy","purpose":"Six exact restored original seed records and required YuanDa original read-lineage dependencies for this one card","remove_when":"After authorized run/archive, or when this prepared card is cancelled/superseded"},
+  "A_active_review_time":"not separately metered; wall time and model runtime are not developer work time"
+}

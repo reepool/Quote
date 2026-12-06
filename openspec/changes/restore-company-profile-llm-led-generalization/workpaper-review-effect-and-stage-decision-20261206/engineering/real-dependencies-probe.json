@@ -1,0 +1,10 @@
+{
+  "state": "passed",
+  "instrument_id": "600926.SH",
+  "native_pages": 278,
+  "source_pdf_path": "/home/python/Quote/data/filings/announcements/blobs/89/8969c2e4b35d820cb1ee90b2cd6b5a5625a4c1226bf3e092d69eceba8d72849b.pdf",
+  "same_original_report": true,
+  "private_real_frontier_registered": true,
+  "network_attempts": [],
+  "model_requests": 0
+}

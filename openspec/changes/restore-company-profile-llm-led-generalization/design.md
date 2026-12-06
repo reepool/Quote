@@ -1,6 +1,10 @@
 ## Context
 
 
+
+### 6.GX bounded review-effect validation and stage decision
+
+The user approved the combined next development slice after GW research delivery closed. Reuse the six actual original review-input drafts/sources behind GW's eight residuals, including the saved YuanDa supplemental draft rather than an unrelated unreviewed first-read root. Freeze eight challenge targets and twenty-four independently source-supported correct controls outside model inputs. Run only the original review_batch path with the repaired existing v10 guidance and unchanged source/identity checks; no new selection, extraction, enrichment, semantic rules or main-store writes. Actual models, source support, uncertainty, false restrictions and resources are separate observations, not a new overall99% or unseen20 score. Concrete supplier-call ceilings and authorization must match executable plans before sending. The card is company-profile-review-effect-and-stage-decision-card.md; if no meaningful improvement appears, close this direction rather than adding rounds.
 ### 6.GW research API delivery and fallible model review
 
 Reuse the existing writer and read projection to append the twenty GV guarded research profiles without changing any existing99/555 file or promoting pending readings. Preserve exact record bytes/identities, prior corrections, independent restrictions and explicit gaps; verify fresh queries/export and actual LAN detail/batch equality. The card introduces no supplier calls, model window, shared pool changes or production task enablement.

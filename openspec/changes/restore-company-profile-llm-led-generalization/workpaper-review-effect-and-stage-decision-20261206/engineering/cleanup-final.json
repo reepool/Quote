@@ -1,0 +1,24 @@
+{
+  "removed": [
+    {
+      "path": "/home/python/Quote/data/QuoteBak/company-profile-6gx-b-36uh2zjm",
+      "bytes": 454980,
+      "reason": "failed first preparation, no model send/no continuing dependency"
+    },
+    {
+      "path": "/home/python/Quote/data/QuoteBak/company-profile-6gx-b-r6dytevy/600926.SH/research.db",
+      "bytes": 1163264,
+      "reason": "offline real-dependency construction probe; rebuild through same owner"
+    }
+  ],
+  "removed_logical_bytes": 1618244,
+  "retained_root": "/home/python/Quote/data/QuoteBak/company-profile-6gx-b-r6dytevy",
+  "retained_purpose": "six exact planned seed outputs plus original YuanDa read-lineage dependencies; A freeze then remove at card close",
+  "controlled_artifacts_already_removed": {
+    "controlled_removed_bytes": 6590998,
+    "retained_root": "/home/python/Quote/data/QuoteBak/company-profile-6gx-b-r6dytevy",
+    "purpose": "Six exact prepared seed inputs for A review/final freeze; remove after card closes",
+    "network_attempts": []
+  },
+  "unknown_A_roots_untouched": true
+}

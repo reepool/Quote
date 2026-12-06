@@ -1,6 +1,8 @@
 # 公司画像交付路径与开发任务卡
 
 
+
+2026-12-06 当前接续[6.GX审核修复实效与阶段裁决](../../openspec/changes/restore-company-profile-llm-led-generalization/company-profile-review-effect-and-stage-decision-card.md)：用户同意整卡推进，A冻实际六原初核输入/八目标及24正确对照，B准备原review_batch隔离计划和非空纵向证明；具体真实资源上限随可执行计划另明确，不借旧窗口。先验证GW接线修复的真实效果，不能用API一致或保存回放称准确率提高；主119/601、原98.05%和所有旧失败/限制保持。源审结果有据再裁决是否值得重新规划新未见20，未改善结束本方向，不自动扩样/100或生产。
 2026-12-06 [6.GW研究API与模型边界收口完成](../../openspec/changes/restore-company-profile-llm-led-generalization/workpaper-research-api-and-model-limits-20261206/result.md)：用户重启quote-system后，actual20详情/批量全部200且完整等于权威交付，芒果原3补读恢复，目录119家，601文件哈希与批准清单一致。原17完整/3待核、四未确证限用、旧核修及源审限制保持；0模型/重写/新任务，原98.0488%不变。GW3b已完成，保旧重载前差异及权限失败，不再重抽或重复追加。后续以现有研究使用和明确问题的有界补读为主；新自动质量验证须有据处理变化、固定合同及预算授权，不自动新20/100或生产。
 2026-12-06 [6.GV合并研究交付完成](../../openspec/changes/restore-company-profile-llm-led-generalization/workpaper-repair-and-remaining-delivery-20261205/result.md)：两保存后段2/2、13新处理10完整/3待核，连前五共20画像及API缺项已交；两实现批次分列，不称20未见达标。独审10完整链402/410=98.05%，4错/4未确证，来源/期间/近似局部问题按原UseReview保护；重大收入解释缺项继续显示，普通供应链不追齐。已修唯一ID消费并真实闭环；本轮v10恢复遗漏/停止归因有据修正后，只续原窗口未用5名额，原8首次/3失败与原时钟/总额不变，旧app不热修。75物理/4108077账/5恢复/unknown、约3小时41分；读取/导出/fresh/API一致、主99/555和LAN不改，必要一套后清本人临时物并隔离Git收口。当前转研究使用/具体缺项；正式新验收须针对剩余根因说明实际变化，不复活本窗/重跑三失败或自动20/100/生产。
 

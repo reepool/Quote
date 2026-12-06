@@ -1,0 +1,37 @@
+{
+  "state": "offline_ready_A_final_runtime_freeze_required",
+  "runtime_root": "/home/python/Quote/data/QuoteBak/company-profile-6gx-b-r6dytevy",
+  "source_sha256": {
+    "research/company_profile/task_entry.py": "a571667b7f0d5bd5007abe9f1c7f9de7c0598d94ac95c03aefd17c7e68dd0707",
+    "research/company_profile/operations.py": "068d15ef3cbb3815888ca6cb3770b5a52fe99fee4a488cbb685e65e9c5b33dd4",
+    "research/company_profile/runtime.py": "851848ce1b726be714dc6671ab2a307e04e8790561a6ef51738946f289e7e794",
+    "research/company_profile/reads.py": "a7558fafb250955ddb7b1bcfd6f7f7d5b67b31f4ac3873096b10ce5760b4b419",
+    "research/company_profile/workpaper_review.py": "37a274bfa174645ddb41615591833fe1fdea1b23da9f613a4d8c0c704c91daa4",
+    "research/company_profile/workpaper_llm.py": "a5db880106136d6183b30f31919fd5ff0e049a930ac3a6d6694b215d82da59ae",
+    "research/company_profile/workpaper_sections.py": "52f270b37e8ab5d1443c55573e3adef756b927455e34e1fe98fdace7287d846b",
+    "research/company_profile/stage5_provider.py": "53ea548583fd6579427c51813f050908c1d8d65e22270e0369b17f239e80cc55",
+    "research/company_profile/workpaper.py": "12e8906de6769c8f9d12a02b598d97c82f175e2f3da2dd76c4d311df146a8d66",
+    "research/company_profile/reading_budget.py": "367746f306919b51c46f8a00131995766da8d5ff20d06b7e02df0b80c09f44a3",
+    "config/13_llm.json": "6d615109faa2ec6a0226e2062100d0dbdfa1b43b68128b2527160d1a3684e7d8",
+    "openspec/changes/restore-company-profile-llm-led-generalization/workpaper-review-effect-and-stage-decision-20261206/engineering/review_operator.py": "79d9859c9335e3fcf1a43fd96a07ac21d69887f1a3eaa6e13b5e989a4e93c234",
+    "openspec/changes/restore-company-profile-llm-led-generalization/workpaper-review-effect-and-stage-decision-20261206/engineering/verify.py": "ab05ebcaf9f893f2d18e583e05d6996e233b47cf978b549a0344c92bf41a87b6"
+  },
+  "planned_files_sha256": {
+    "000626.SZ": "3e5e9aa287b6dd72a81fdccb9c195f8ef9d47a05fe489bc5496f35936ed88442",
+    "600926.SH": "545f573f82f65910a8f1f4002ebaf8fa82a2b77280177fba426fd75047073865",
+    "300308.SZ": "86544b4f472a101c5ffd58f9511c1c9c2cc56f29629b9cbbf38e721fe8fce4fc",
+    "603882.SH": "c622504ba3db676797c13b4124a53974676195a679d8e055ecae45e17713601a",
+    "300413.SZ": "d0a739cd1cb833ffee89473762991b3004808db96cd6f20c7572d210765a3ee5",
+    "000157.SZ": "da8b638e8e6d0670e1c46b20446b287c0afe045c23589f0d94f7430ecb6d5396"
+  },
+  "manifest_sha256": "6a344cded766672ef6be6bcd5fba1d94572e13beff01d6f0a02f1fcfcd8f3fd9",
+  "reference_presence_final_sha256": "4333482fe5fc8f961bb08201cb31ec106a71842fb11e17a6bfb31aef96f5995f",
+  "controlled_result_sha256": "a5d157bafba5018b8507c70bc3c793cfb87ddc89c1914ab45357b0a546eaf737",
+  "real_dependencies_probe_sha256": "7ba14ee2413cc112333307d42ec8c84dd237fc3d83bac280826b5cbd4e33d180",
+  "source_or_config_edits": false,
+  "model_requests": 0,
+  "network_requests": 0,
+  "group_dispatch_owner": "A; max 2 in flight; 18600 absolute business seconds;72 physical;6M ledger",
+  "remaining": "explicit resource approval + A independent signoff + exclusive runtime/config/plan freeze + approved-network preflight",
+  "B_commit_push": false
+}

@@ -1,0 +1,264 @@
+{
+  "reference_sha256": "cf060d66aacd9d71918d678137afeeb049a309275d412d379f67ebd5a93b43e0",
+  "comparison_only_not_semantic_scoring": true,
+  "never_model_input": true,
+  "object_count": 32,
+  "objects": [
+    {
+      "instrument_id": "000626.SZ",
+      "fact_id": "RM-F1",
+      "kind": "control",
+      "present_in_original_initial_seed": true,
+      "same_as_previously_audited_record": true,
+      "original_seed_fact_sha256": "e4402c04c79e7606a67e7954d349eb6efce5f9c3ecf6f2fa3f68a42f19da3481"
+    },
+    {
+      "instrument_id": "000626.SZ",
+      "fact_id": "RM-N1",
+      "kind": "control",
+      "present_in_original_initial_seed": true,
+      "same_as_previously_audited_record": true,
+      "original_seed_fact_sha256": "8b5924627865ef27966997249b9ae3f1ef1bef9318d33ce720e70fb1c0705294"
+    },
+    {
+      "instrument_id": "000626.SZ",
+      "fact_id": "RM-N2",
+      "kind": "control",
+      "present_in_original_initial_seed": true,
+      "same_as_previously_audited_record": true,
+      "original_seed_fact_sha256": "fc0afd74817a47b8b9929c409cd42384ba73dc08992d055a6f3b393f75061a35"
+    },
+    {
+      "instrument_id": "000626.SZ",
+      "fact_id": "RM-N7",
+      "kind": "control",
+      "present_in_original_initial_seed": true,
+      "same_as_previously_audited_record": true,
+      "original_seed_fact_sha256": "30f40a92f3f5437ad1ad622d237b41314c421d4b595d38da97d2bce9950520ac"
+    },
+    {
+      "instrument_id": "000626.SZ",
+      "fact_id": "RM-N4",
+      "kind": "target",
+      "present_in_original_initial_seed": true,
+      "same_as_previously_audited_record": true,
+      "original_seed_fact_sha256": "71708db2d796a3f6281dac1a4e05f7add6dc5feb0577354298ad8f8e43e7d9b8"
+    },
+    {
+      "instrument_id": "600926.SH",
+      "fact_id": "bs-n01",
+      "kind": "control",
+      "present_in_original_initial_seed": true,
+      "same_as_previously_audited_record": true,
+      "original_seed_fact_sha256": "c5f884c8e182f17bfb5cf3164d0a5688b14373b3760e88dd09a1e3d96b745896"
+    },
+    {
+      "instrument_id": "600926.SH",
+      "fact_id": "ps-n02",
+      "kind": "control",
+      "present_in_original_initial_seed": true,
+      "same_as_previously_audited_record": true,
+      "original_seed_fact_sha256": "b8d05b9a27d8c475b7f05914f385641673fcc19664d9e5f665e462a9d9509106"
+    },
+    {
+      "instrument_id": "600926.SH",
+      "fact_id": "rm-n01",
+      "kind": "control",
+      "present_in_original_initial_seed": true,
+      "same_as_previously_audited_record": true,
+      "original_seed_fact_sha256": "fbb64ec935fe901b474761db3a6c6e247924ebe9b9b8727e9eef5986b7eebfaa"
+    },
+    {
+      "instrument_id": "600926.SH",
+      "fact_id": "sm-f01",
+      "kind": "control",
+      "present_in_original_initial_seed": true,
+      "same_as_previously_audited_record": true,
+      "original_seed_fact_sha256": "9d23a4a6db80898e962e046a01698cb98a739d9381a759148addcf574fd0cdca"
+    },
+    {
+      "instrument_id": "600926.SH",
+      "fact_id": "oi-n03",
+      "kind": "target",
+      "present_in_original_initial_seed": true,
+      "same_as_previously_audited_record": true,
+      "original_seed_fact_sha256": "625de9364b2a76e8dff2631ddbc1b5ff983d564180850e09ef5cef56e7236e63"
+    },
+    {
+      "instrument_id": "600926.SH",
+      "fact_id": "od-n06",
+      "kind": "target",
+      "present_in_original_initial_seed": true,
+      "same_as_previously_audited_record": true,
+      "original_seed_fact_sha256": "4796620b5dbe7d78f78b197450fef4d9bc9f529758452b97ed7e1045bd212e43"
+    },
+    {
+      "instrument_id": "300308.SZ",
+      "fact_id": "BS-N3",
+      "kind": "control",
+      "present_in_original_initial_seed": true,
+      "same_as_previously_audited_record": true,
+      "original_seed_fact_sha256": "5ba07b22e7a84f784d985b445ff9a40d6ecf54742b29c8598025f551ebf8012e"
+    },
+    {
+      "instrument_id": "300308.SZ",
+      "fact_id": "PS-N2",
+      "kind": "control",
+      "present_in_original_initial_seed": true,
+      "same_as_previously_audited_record": true,
+      "original_seed_fact_sha256": "1d46b22187abc2a3c2d5fc8ff3e88c4a21358be6b1d08870fdd01bc16c77a31a"
+    },
+    {
+      "instrument_id": "300308.SZ",
+      "fact_id": "RM-N1",
+      "kind": "control",
+      "present_in_original_initial_seed": true,
+      "same_as_previously_audited_record": true,
+      "original_seed_fact_sha256": "5225b8393e4060fa1a3ae5e2ffefcd025dd2537246188dcfa09fbc0cb3a0070b"
+    },
+    {
+      "instrument_id": "300308.SZ",
+      "fact_id": "F-SM-02",
+      "kind": "control",
+      "present_in_original_initial_seed": true,
+      "same_as_previously_audited_record": true,
+      "original_seed_fact_sha256": "bc094b01f15a7021e23e1be53838903ef8fedd27970510f939107c609beaff4f"
+    },
+    {
+      "instrument_id": "300308.SZ",
+      "fact_id": "F-OD-02",
+      "kind": "target",
+      "present_in_original_initial_seed": true,
+      "same_as_previously_audited_record": true,
+      "original_seed_fact_sha256": "6584b8e42755f321d5131fb3eebf4a1b3fcb4b76ec76a97ad86d8f2b26404f14"
+    },
+    {
+      "instrument_id": "300308.SZ",
+      "fact_id": "MC-N1",
+      "kind": "target",
+      "present_in_original_initial_seed": true,
+      "same_as_previously_audited_record": true,
+      "original_seed_fact_sha256": "856926207a3a18e77611dec52ced8e2b2a6f79c244f7c291052049732e9116f7"
+    },
+    {
+      "instrument_id": "603882.SH",
+      "fact_id": "BF02",
+      "kind": "control",
+      "present_in_original_initial_seed": true,
+      "same_as_previously_audited_record": true,
+      "original_seed_fact_sha256": "167c4300ea4c12de4cab341716aaa915e79236cdebe8d2d898b217efd43e838b"
+    },
+    {
+      "instrument_id": "603882.SH",
+      "fact_id": "PF01",
+      "kind": "control",
+      "present_in_original_initial_seed": true,
+      "same_as_previously_audited_record": true,
+      "original_seed_fact_sha256": "ac53127438336d2eb06e30741416466849a1d7894cfe68a22408ea46d8538e36"
+    },
+    {
+      "instrument_id": "603882.SH",
+      "fact_id": "RV01",
+      "kind": "control",
+      "present_in_original_initial_seed": true,
+      "same_as_previously_audited_record": true,
+      "original_seed_fact_sha256": "ffb01cdcd3d93c59a830daeba6496f8a85c1bcb66f6d703f05fa06a8d0a92241"
+    },
+    {
+      "instrument_id": "603882.SH",
+      "fact_id": "CF02",
+      "kind": "control",
+      "present_in_original_initial_seed": true,
+      "same_as_previously_audited_record": true,
+      "original_seed_fact_sha256": "e7a9bbe56e7148e1029dbd0b4a487c449dceec30521f0460d0b9eceed1f48873"
+    },
+    {
+      "instrument_id": "603882.SH",
+      "fact_id": "MC03",
+      "kind": "target",
+      "present_in_original_initial_seed": true,
+      "same_as_previously_audited_record": true,
+      "original_seed_fact_sha256": "84035f78a129cf3d11cf321849aa21b7ac1df1dac976063db9bd3c25b6cceb41"
+    },
+    {
+      "instrument_id": "300413.SZ",
+      "fact_id": "PS-N2",
+      "kind": "control",
+      "present_in_original_initial_seed": true,
+      "same_as_previously_audited_record": true,
+      "original_seed_fact_sha256": "72ca0d2919d7e1d213d2a6a8444d2fd95f526f9486ea6ea31c805244cf53a24f"
+    },
+    {
+      "instrument_id": "300413.SZ",
+      "fact_id": "RM-N1",
+      "kind": "control",
+      "present_in_original_initial_seed": true,
+      "same_as_previously_audited_record": true,
+      "original_seed_fact_sha256": "1527d0bc00dc188cb4646c44f9c30600acd425d96c8173350448c8f9529311da"
+    },
+    {
+      "instrument_id": "300413.SZ",
+      "fact_id": "CM-F1",
+      "kind": "control",
+      "present_in_original_initial_seed": true,
+      "same_as_previously_audited_record": true,
+      "original_seed_fact_sha256": "9e63e2a11621d4ed5b1b59d6f48a6e35f4e7015839fe26c22bd2d24525c46457"
+    },
+    {
+      "instrument_id": "300413.SZ",
+      "fact_id": "SM-F1",
+      "kind": "control",
+      "present_in_original_initial_seed": true,
+      "same_as_previously_audited_record": true,
+      "original_seed_fact_sha256": "9fb1c39549c6b72e6ebf06afba10165d571c9d62bca8b07f729cb0403ec33401"
+    },
+    {
+      "instrument_id": "300413.SZ",
+      "fact_id": "MC-F2",
+      "kind": "target",
+      "present_in_original_initial_seed": true,
+      "same_as_previously_audited_record": true,
+      "original_seed_fact_sha256": "15b65a5df85d0393af761131ca94f5bcb3d264e126a8fc7219f6434b2abc147f"
+    },
+    {
+      "instrument_id": "000157.SZ",
+      "fact_id": "ps-n1",
+      "kind": "control",
+      "present_in_original_initial_seed": true,
+      "same_as_previously_audited_record": true,
+      "original_seed_fact_sha256": "f1e9f757ee21cf0463b9100751284195c04657ad32bd301e4eea4eadf72f827c"
+    },
+    {
+      "instrument_id": "000157.SZ",
+      "fact_id": "rm-n1",
+      "kind": "control",
+      "present_in_original_initial_seed": true,
+      "same_as_previously_audited_record": true,
+      "original_seed_fact_sha256": "fcd228e27abf5409219a279ff04f01e25c247f87b4538955fc47869b8f5dc14e"
+    },
+    {
+      "instrument_id": "000157.SZ",
+      "fact_id": "rm-f1",
+      "kind": "control",
+      "present_in_original_initial_seed": true,
+      "same_as_previously_audited_record": true,
+      "original_seed_fact_sha256": "504643b6942b5ba4e37fbfec6f00a67734d961fb4fd94bd11962d42aa2e1b30f"
+    },
+    {
+      "instrument_id": "000157.SZ",
+      "fact_id": "sc-n1",
+      "kind": "control",
+      "present_in_original_initial_seed": true,
+      "same_as_previously_audited_record": true,
+      "original_seed_fact_sha256": "720e5ab01f79ede91d98c554dc60497a5f2c58205c12717ef9c701cfbb522ce4"
+    },
+    {
+      "instrument_id": "000157.SZ",
+      "fact_id": "mc-n2",
+      "kind": "target",
+      "present_in_original_initial_seed": true,
+      "same_as_previously_audited_record": true,
+      "original_seed_fact_sha256": "d8c8cfb4cb35ab9edcc754a240d201282859ae6a3d0ffc8eab01a5299c97627e"
+    }
+  ]
+}
