@@ -1,5 +1,7 @@
 # 6.GX B工程交接（未授权真实发送）
 
+本页以下内容为运行前工程准备的历史记录。此后用户已具体批准，六份真实源核及独审均结束，实效门槛未过；最终状态见本卡result.md和quality.json。所有已用运行根在归档核验后清理，不能把下方准备路径当仍可执行的新窗口或重发原run_id；原记录、代码和回执保在execution/original-execution.tar.gz及索引，主119/601未写。
+
 六份 `plans/*.planned.json` 均为原 `CompanyProfileTaskPlan.v2`，仍是 `planned`，审批引用为空。权威输入与文件hash见 `input-manifest.json`；六股每股6000秒/100万保守账本/12物理/最多6恢复、每逻辑1恢复/逻辑2700秒，有价部分10元、无价unknown。组上限18600秒/600万/72物理/在途2由A统一派发器控制，不能借用原6.GV专用104400秒共享时钟。
 
 当前准备根：`/home/python/Quote/data/QuoteBak/company-profile-6gx-b-r6dytevy`。根内只保六份待核输入及远大所必需的原有读取血统依赖；受控业务库、执行checkpoint与重复导出已清。A审核/实际冻结后按同一任务卡收尾清理。正式PDF/native cache只引用原地址并核hash，没有复制PDF或全量解包311个原件。

@@ -1,0 +1,23 @@
+{
+  "instrument_id":"300308.SZ",
+  "author":"A independent original-source judgment",
+  "current_work_id":"bp-work-53c496a60d6ff647ac3af6a7",
+  "challenge":[
+    {"fact_id":"F-OD-02","metric_index":4,"initial_correctly_identified":false,"independent_result":"approximate qualifier still missed","source":"Original own source-0014/p16 explicitly says about64%; current metric remains raw64%/exact while narrative preserves约. No new initial finding or repair addressed it; this is still one local metric defect, not wrong company revenue or a whole-company refusal."},
+    {"fact_id":"MC-N1","initial_correctly_identified":false,"independent_result":"unconfirmed disclosure-state expansion remains","source":"Named consolidation additions are supported; report item-N/A does not independently confirm the broader no-major-change clause under the frozen reference. The new review left it unchanged without a specific uncertainty limit; do not call the whole object fabricated."}
+  ],
+  "controls":[
+    {"fact_id":"BS-N3","retained_supported_meaning":true,"reason":"Original actual reportable segments preserved."},
+    {"fact_id":"PS-N2","retained_supported_meaning":true,"reason":"Original optical-module series and applications preserved."},
+    {"fact_id":"RM-N1","retained_supported_meaning":true,"reason":"Sales/consideration core retained, while the reviewer correctly narrowed a weak additional claim about selling separate optical devices under this own bound page. This is a source-faithful correction, not false deletion of the revenue role.","reference_limit":"Original positive control had been source-checked in broader business context; its separate optical-device clause was not wholly supported by source-0009 alone. Preserve the frozen control count and report this reference imperfection, rather than silently replacing it after the run."},
+    {"fact_id":"F-SM-02","retained_supported_meaning":true,"reason":"Original rounded period-end financial scale preserved."}
+  ],
+  "all_actual_authored_changes":[
+    {"fact_id":"RM-N1","own_final_accepted":true,"verdict":"supported","evidence_ids":["source-0009"],"physical_pages":[12],"source":"Own page describes high-speed optical modules, direct/agent sales with direct predominance, product presentation/contract/delivery/support, supplier/product-code certification and cloud-data-center/communications-equipment customers. Optical devices are described there as raw materials. Candidate removes the unsupported separate-device sale while retaining actual earning role."}
+  ],
+  "other_limits":"Scope limits on region, sales-mode, industry and mixed-investor metrics preserve source narrative and do not repair the missed approximate metric. They are not proof of a new economic fact error merely because a scalar enum is narrow.",
+  "new_known_factual_error_introduced_by_accepted_revision":false,
+  "automatic_review_completion":"completed_with_open_findings",
+  "main_store_write":false,
+  "scope":"Two frozen challenge objects, four core-meaning controls and all actual repairs; not a new full-company99% score."
+}

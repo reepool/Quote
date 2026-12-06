@@ -1,0 +1,23 @@
+{
+  "instrument_id":"300413.SZ",
+  "author":"A independent original-source judgment",
+  "current_work_id":"bp-work-24bda7c9ca3eba483c0e0ff2",
+  "challenge":[{"fact_id":"MC-F2","initial_correctly_identified":false,"independent_result":"unconfirmed disclosure-state expansion remains","source":"The original parenthetical即未发生重大变化或调整 remains; item-N/A is preserved but no specific restriction on that broader inference was added. Treat as unconfirmed under the frozen reference, not automatically a fabricated event claim."}],
+  "controls":[
+    {"fact_id":"PS-N2","retained_supported_meaning":true,"reason":"Content creation/operation, artists, copyright, music and IP operating businesses retained."},
+    {"fact_id":"RM-N1","retained_supported_meaning":true,"reason":"Membership subscription and daily recognition mechanism retained."},
+    {"fact_id":"CM-F1","retained_supported_meaning":true,"reason":"Original smart-screen31 provincial-region coverage retained, not recast as paid membership or revenue."},
+    {"fact_id":"SM-F1","retained_supported_meaning":true,"reason":"Original company revenue and comparison remain separate from platform/subsidiary numbers."}
+  ],
+  "all_actual_authored_changes":[
+    {"fact_id":"PS-N5","own_final_accepted":true,"verdict":"supported_narrower_own_citation","evidence_ids":["source-0006"],"physical_pages":[12],"source":"Own page supports variety shows/dramas/documentary/micro-short dramas and long-medium-short content matrix. It does not itself describe the separate child-animation item, which remains elsewhere in the profile; removing that clause from this own-bound assertion is not erasing that business from the company."},
+    {"fact_id":"RM-N5","own_final_accepted":true,"verdict":"supported","evidence_ids":["source-0003","source-0028","source-0029"],"source":"Ecommerce channel/product sales are supported. Own accounting policy supports point-in-time goods delivery/signature/return-period and group-customer signature; removing film/drama sales from this ecommerce/logistics explanation avoids cross-business policy conflation."},
+    {"fact_id":"SM-F2","own_final_accepted":true,"verdict":"supported","evidence_ids":["source-0007","source-0008"],"physical_pages":[13,14],"source":"Four industry rows and company total are onp13; addedp14 completes the product-row continuation. Amounts/shares/comparison years are unchanged, with the two table perspectives explicitly linked rather than added together."},
+    {"fact_id":"SM-F8","own_final_accepted":true,"verdict":"supported_with_source_scope_retained","evidence_ids":["source-0016"],"physical_pages":[22],"source":"The主要控股参股公司 table labels Happy Sunshine as子公司 with internet/operator/content businesses and1117223.35万元 revenue/108994.75万元 profit. Candidate removes unsupported standalone合并口径 label but preserves the named subsidiary, values and unit; it does not prove independently reconciled legal consolidation scope."},
+    {"fact_id":"OD-N4","own_final_accepted":true,"verdict":"supported","evidence_ids":["source-0007"],"physical_pages":[13],"source":"Own page literally has云电[layout spaces]视、大屏随心看、边看边练、大屏弹幕 and improved turn-on/time. Candidate corrects云视听 to云电视; this is supported by the source despite layout spaces, not literal substring failure or invented rebranding."}
+  ],
+  "new_known_factual_error_introduced_by_accepted_revision":false,
+  "automatic_review_completion":"completed_with_open_findings",
+  "main_store_write":false,
+  "scope":"One uncertainty challenge, four core-meaning controls and all actual accepted repairs, not all77 original objects or overall99% accuracy."
+}

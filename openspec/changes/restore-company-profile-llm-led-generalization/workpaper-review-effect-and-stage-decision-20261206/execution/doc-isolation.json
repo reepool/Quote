@@ -1,0 +1,22 @@
+[
+  {
+    "path": "docs/development/company_profile_acceptance_program.md",
+    "baseline_sha256": "699113c76de44299c61c19e5fcd8fb8708c2d8b94eaeb44b8ae3edf5fc29fff6",
+    "preexisting_tail_unchanged": true
+  },
+  {
+    "path": "docs/development/company_profile_delivery_plan.md",
+    "baseline_sha256": "c5e1c30aa4417196cbb2a2762ff7f1b67989d3fb1a33e4b7ed58833b09b36bac",
+    "preexisting_tail_unchanged": true
+  },
+  {
+    "path": "openspec/changes/restore-company-profile-llm-led-generalization/tasks.md",
+    "baseline_sha256": "c2cb1e03ee1dbd54a4262b8d85c72abe678bf871855b17e20682c7d5a536dae5",
+    "preexisting_tail_unchanged": true
+  },
+  {
+    "path": "openspec/changes/restore-company-profile-llm-led-generalization/design.md",
+    "baseline_sha256": "26fdb10e549c19106fd1a46bc04341d404393303d1e63082155741bcdc5104f9",
+    "preexisting_tail_unchanged": true
+  }
+]

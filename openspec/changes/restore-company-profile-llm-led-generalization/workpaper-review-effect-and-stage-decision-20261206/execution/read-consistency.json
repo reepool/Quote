@@ -1,0 +1,70 @@
+{
+  "state": "all6_saved_query_export_fresh_equal",
+  "companies": [
+    {
+      "instrument_id": "000626.SZ",
+      "query_export_fresh_equal": true,
+      "records_unchanged": true,
+      "research_profile_sha256": "cb7473a20efad37b67fa92afe886b525bc96aac62068f775080725bd3367aba3",
+      "latest_reading_work_id": "bp-work-adeb717c494b53921d5bf593",
+      "visible_fact_count": 43,
+      "actual_current_reading_count": 4,
+      "limits_and_gaps_not_asserted_closed": true
+    },
+    {
+      "instrument_id": "600926.SH",
+      "query_export_fresh_equal": true,
+      "records_unchanged": true,
+      "research_profile_sha256": "c758ec549a51b18d8086e4d64ab19a05a01fa639d4fc2c903ac7ab86ebbf0f60",
+      "latest_reading_work_id": "bp-work-f11bd27fcfd1bafa16112404",
+      "visible_fact_count": 77,
+      "actual_current_reading_count": 2,
+      "limits_and_gaps_not_asserted_closed": true
+    },
+    {
+      "instrument_id": "300308.SZ",
+      "query_export_fresh_equal": true,
+      "records_unchanged": true,
+      "research_profile_sha256": "28c076f964f8588c11ea1dc19d8ff3bd995dd9bfe27206c0f6896573fbfb2985",
+      "latest_reading_work_id": "bp-work-53c496a60d6ff647ac3af6a7",
+      "visible_fact_count": 44,
+      "actual_current_reading_count": 2,
+      "limits_and_gaps_not_asserted_closed": true
+    },
+    {
+      "instrument_id": "603882.SH",
+      "query_export_fresh_equal": true,
+      "records_unchanged": true,
+      "research_profile_sha256": "739a6e24e9e79b2d92c50d1dec8df2b9d1fc5336c6848ed3467e3d7c8e945463",
+      "latest_reading_work_id": "bp-work-26eef46387aec9bd81719089",
+      "visible_fact_count": 21,
+      "actual_current_reading_count": 2,
+      "limits_and_gaps_not_asserted_closed": true
+    },
+    {
+      "instrument_id": "300413.SZ",
+      "query_export_fresh_equal": true,
+      "records_unchanged": true,
+      "research_profile_sha256": "9c126368a8d9baf33086efe6e9016e9f5327741cba5c80fc86e96517e07bdf3f",
+      "latest_reading_work_id": "bp-work-24bda7c9ca3eba483c0e0ff2",
+      "visible_fact_count": 73,
+      "actual_current_reading_count": 2,
+      "limits_and_gaps_not_asserted_closed": true
+    },
+    {
+      "instrument_id": "000157.SZ",
+      "query_export_fresh_equal": true,
+      "records_unchanged": true,
+      "research_profile_sha256": "74cf8c8ba4521cd3f16179700b994985cb5f43a408775ec4a882f426c67af00f",
+      "latest_reading_work_id": "bp-work-d76fd70a4c58ab06939f91b3",
+      "visible_fact_count": 23,
+      "actual_current_reading_count": 2,
+      "limits_and_gaps_not_asserted_closed": true
+    }
+  ],
+  "new_model_calls": 0,
+  "network_calls": 0,
+  "main_store_writes": 0,
+  "temporary_exports_removed": true,
+  "scope": "Mechanical consistency only. Current isolated automatic observations contain declared residual errors/uncertainty; they were not installed into the guarded main research API."
+}

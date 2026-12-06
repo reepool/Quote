@@ -1,0 +1,17 @@
+{
+  "card":"6.GX",
+  "authorization":"approved",
+  "human_reply":"批准",
+  "approval_scope":"The immediately preceding explicit six-company finite source-review question and frozen6.GX task card.",
+  "instrument_ids":["000626.SZ","600926.SH","300308.SZ","603882.SH","300413.SZ","000157.SZ"],
+  "per_company":{"new_review_batch_entries":1,"seconds":6000,"conservative_tokens":1000000,"physical_requests":12,"recoveries":6,"max_per_logical_request":1,"logical_seconds":2700,"priced_cost_cny":"10","unpriced_cost":"unknown"},
+  "group":{"seconds":18600,"conservative_tokens":6000000,"physical_requests":72,"max_in_flight":2,"priced_cost_cny":"60","unpriced_cost":"unknown"},
+  "allowed":"Existing workpaper_review pool initial/own-final and semantic_extraction pool at most one merged necessary repair per company; only previously selected public2025 annual-report sections and public derived original drafts.",
+  "forbidden":["new selection","new extraction","new enrichment","prior review or human answers as model evidence","additional window or seventh company","shared configuration changes","top-ups","main119-company write","production enabling"],
+  "stop":"Same core root cause in two consecutive terminal failures stops undispatched companies; in-flight tasks finish under their original limits. Authentication, unapproved disclosure or unisolatable core contamination immediately blocks further sends.",
+  "network":"require_escalated authorized network environment; same-process dotenv/config/DNS/TLS preflight before actual supplier requests",
+  "fee_limit":"Known-priced portions capped as above; no total RMB cap is promised for unpriced providers.",
+  "original_scores_and_failures_preserved":true,
+  "not_authorized":"new unseen20,100-company operation or production",
+  "execution_gate":"Final code/config/source/plan hash freeze and A independent send signoff; authorization never resets previously used attempts or deadlines."
+}

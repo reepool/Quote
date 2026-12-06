@@ -1,0 +1,54 @@
+{
+  "card": "6.GX",
+  "execution_and_independent_assessment_complete": true,
+  "effect_gate_pass": false,
+  "original_clock_and_budget_preserved": true,
+  "main_company_count": 119,
+  "main_file_count": 601,
+  "main_files_match_original_approved601": true,
+  "main_file_set_sha256": "842b344d94563d586d6c613a365fe4d605b485603995838953004143bf5d233a",
+  "main_manifest_authority": "Prior GW api/b2-preview-reader-fix.json baseline_files plus exact46 increments",
+  "preexisting_dirty_cores_unchanged": true,
+  "archive_all477_hashes_verified": true,
+  "protocol_reasoning_body_fields_in_response_envelopes": 0,
+  "reasoning_numeric_usage_retained": true,
+  "removed_owned_roots": [
+    {
+      "path": "/home/python/Quote/data/QuoteBak/company-profile-6gx-b-r6dytevy",
+      "entries": 140,
+      "logical_bytes_without_following_links": 24312478
+    },
+    {
+      "path": "/home/python/Quote/data/QuoteBak/company-profile-6gx-live-2aubsrws",
+      "entries": 463,
+      "logical_bytes_without_following_links": 22234506
+    }
+  ],
+  "logical_temporary_bytes_removed": 46546984,
+  "unused_B_seal_cleanup":{
+    "path":"/home/python/Quote/data/QuoteBak/company-profile-6gx-live-y70wx_7o",
+    "logical_bytes_removed":11134316,
+    "no_send_freeze_group_start_or_model_requests":true,
+    "no_active_controller_processes":true,
+    "unused_parallel_runner_removed":true,
+    "original_sealed_GX_execution_unchanged":true
+  },
+  "duplicate_mechanical_inspections_removed": {
+    "files": 6,
+    "bytes": 1513319,
+    "recoverable_from": "original-execution.tar.gz original source-linked records plus inspect_result.py"
+  },
+  "original_PDF_native_cache_old_GU_GV_GW_or_parallel_data_removed": false,
+  "private_dotenv_copy_removed_not_archived": true,
+  "models_sent_after_last_company_terminal": 0,
+  "new_main_store_writes": 0,
+  "A_isolated_staging_baseline_cleanup":{
+    "path":"/home/python/Quote/data/QuoteBak/company-profile-6gx-a-run-lDffGt",
+    "reconstructable_bytes_removed_after_own_staging":1411966,
+    "durable_protection_and_isolation_proof":"execution/doc-isolation.json and main_manifest_authority above",
+    "no_user_or_parallel_changes_staged":true
+  },
+  "Review": "Finite review fixed the controller completed-state interpretation only; no new production change, rule platform or broader cohort. All eighteen accepted authored changes independently checked; remaining declared residuals prevent a quality pass.",
+  "A_active_development_and_independent_review_time": "not precisely metered; not represented by model business wall time",
+  "next": "Direction closed. Existing guarded research use and concrete important questions only; no automatic new20/100 or third review."
+}

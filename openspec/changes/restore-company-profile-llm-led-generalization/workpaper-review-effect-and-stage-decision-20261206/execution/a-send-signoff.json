@@ -1,0 +1,13 @@
+{
+  "card":"6.GX",
+  "reviewer":"A",
+  "decision":"send_the_once_authorized_fixed_six",
+  "operator":"engineering/live_operator.py",
+  "runtime":"execution/runtime.json",
+  "preflight":"execution/network-preflight.json",
+  "checks":["403 actual code/config files privately frozen","original six planned files retained; authorized copies match unchanged source/review scope and approved budgets","same-process dotenv and permitted-member credentials present","all three authorized hosts passed DNS/TLS","actual task entry loaded from private frozen app","main601 baseline unchanged and32 independent objects bound","no prior six live started markers"],
+  "limits":"Per company6000s/1M/12 physical/6 recoveries(max1 per logical); group18600s/6M/72/max2 in-flight. Old GV shared clock is not used.",
+  "deviation":"The B continuation spent excessive time without a concrete runner. A stopped that worker and implemented only this card's thin fixed dispatch around the existing configured owner, without changing production code. No model requests occurred during that preparation.",
+  "no_new_scope":"No extraction, selection, enrichment, main-store write, extra window/cohort or production. Reference/old judgments remain outside model requests.",
+  "score":"Independent diagnosis only; no population99% or causal single-variable claim. All new actual changes will be checked against original sources."
+}

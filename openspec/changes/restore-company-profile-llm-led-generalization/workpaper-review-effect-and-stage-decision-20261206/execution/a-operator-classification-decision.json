@@ -1,0 +1,12 @@
+{
+  "card":"6.GX",
+  "finding":"Thin operator incorrectly recognized only review_status=completed as a completed review and stopped after two completed_with_open_findings terminals.",
+  "evidence":"workpaper.py:1252 and existing review_workpaper completion handling accept completed_with_open_findings; both original TaskService result states are completed and quality_review.error=null.",
+  "classification":"operator implementation defect, not supplier/model execution failure or task budget exhaustion",
+  "decision":"Continue only the four not-yet-started approved companies with a new thin operator status classification. No production code or frozen app/config changes.",
+  "preserve":["original operator bytes/hash","original two terminal records and receipts","original erroneous stop and success flags","same original18600-second group started_wall","all original company budgets/plans/request IDs","main119/601 and old scores"],
+  "forbid":["rerunning first two","new clock or window","extra stock or request quota","hot editing the original frozen operator/app","changing model findings to manufacture success"],
+  "new_supplier_calls_for_diagnosis":0,
+  "new_operator":"engineering/resume_undispatched.py",
+  "existing_authorization":"User approved this one fixed-six card; routine correction and dispatch of four unused slots stays within that authorization."
+}

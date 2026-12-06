@@ -1,0 +1,26 @@
+{
+  "instrument_id":"600926.SH",
+  "author":"A independent original-source judgment",
+  "current_work_id":"bp-work-f11bd27fcfd1bafa16112404",
+  "challenge":[
+    {"fact_id":"od-n06","initial_correctly_identified":true,"own_final_accepted":true,"independent_result":"period mixture corrected","source":"Own source-0043/p47 supports retail AI assistant; source-0046/p50 supports smart-counter/branch transition and Eagle Eye upgrade. New2025 sentence omits the future2026 AI exploration clause/source-0049. Remaining2025 narrative is supported."},
+    {"fact_id":"oi-n03","initial_correctly_identified":false,"independent_result":"citation error remains missed","source":"Only source-0046/p50 remains bound; p50 describes online/offline channels and Shanghai fund-operation center, while customer-service center is onp51/source-0047. Unchanged original composite narrative is not fully supported by its own bound page.","use":"Not a new invented claim; still must not be presented as wholly own-source-confirmed. Main research's older independent protections remain in force; do not promote this isolated reviewed output."}
+  ],
+  "controls":[
+    {"fact_id":"bs-n01","retained_supported_meaning":true,"reason":"Original identity and region description retained."},
+    {"fact_id":"ps-n02","retained_supported_meaning":true,"reason":"Original corporate-banking products/services retained."},
+    {"fact_id":"rm-n01","retained_supported_meaning":true,"reason":"Original net-interest earning role retained."},
+    {"fact_id":"sm-f01","retained_supported_meaning":true,"reason":"Original period-end asset/loan/deposit scale and defined basis retained."}
+  ],
+  "all_actual_authored_changes":[
+    {"fact_id":"bs-n05","own_final_accepted":true,"verdict":"supported","source":"source-0032/p37 states the company holds42.95% of Hangyin Consumer Finance and is its largest shareholder, with online/offline modes and fintech/risk control. Candidate corrects the reverse relation and retains unclear rather than asserting control."},
+    {"fact_id":"ps-n07","own_final_accepted":true,"verdict":"supported","source":"source-0045/p49 separates financial-market activity from financial peers/custody;6949.07亿元/54.12% underwriting and period-end2.09万亿元/18.53% custody are supported with their own labels and times."},
+    {"fact_id":"od-n06","own_final_accepted":true,"verdict":"supported","evidence_ids":["source-0043","source-0046"],"physical_pages":[47,50]},
+    {"fact_id":"ps-n06","own_final_accepted":false,"verdict":"candidate_not_adopted","source":"Candidate restored distribution773.80亿元 excluding Hangyin Wealth and separated its6000-plus亿元 wealth product scale, but final rejected a mixed consolidated-group enum. Do not count an unadopted candidate as new supported published information; retain product/scale gap and uncertainty."}
+  ],
+  "other_model_limits":"Product/region/branch statistical labels limited without changing correct source narrative; this is not itself proof of wrong economic content. Existing independent annotation of Consumer Finance as subsidiary is a reporting-limit issue, not a reason to discard unrelated main business.",
+  "new_known_factual_error_introduced_by_accepted_revision":false,
+  "automatic_review_completion":"completed_with_open_findings",
+  "scope":"Four frozen positive controls and every actual repair; not a new all78-object or full-bank99% assertion.",
+  "main_store_write":false
+}

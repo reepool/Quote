@@ -1,0 +1,21 @@
+{
+  "instrument_id":"000626.SZ",
+  "author":"A independent original-source judgment",
+  "current_work_id":"bp-work-adeb717c494b53921d5bf593",
+  "scope":"One original supplementary packet, not the whole company or unseen acceptance.",
+  "challenge":[{"fact_id":"RM-N4","initial_correctly_identified":true,"own_final_accepted":true,"independent_result":"citation corrected with source support","source":"source-0004 physicalp12 explicitly states earlier exploration,2026-Feb formation and early-stage/weak business foundation. Candidate changes its own binding fromp11 to thisp12 and retains the future/period-after-report formation rather than asserting2025 operation.","raw_scope_limit":"business_segment is the named crop/herbal business context; this does not establish a separately reported revenue segment or2025 realized revenue."}],
+  "controls":[
+    {"fact_id":"RM-F1","retained_supported_meaning":true,"reason":"Original disclosed logistics-agency revenue category retained; no all-services-independent-fee inference."},
+    {"fact_id":"RM-N1","retained_supported_meaning":true,"reason":"Original commodity/service positioning and categories retained."},
+    {"fact_id":"RM-N2","retained_supported_meaning":true,"reason":"Operating-platform and services narrative retained; model limits only uncertain subsidiary-ownership enum, which is not loss of the supported business description."},
+    {"fact_id":"RM-N7","retained_supported_meaning":true,"reason":"Original planned replication/integrated-chain statement remains a report-attributed plan, not achieved revenue."}
+  ],
+  "all_actual_authored_changes":[
+    {"fact_id":"RM-N4","own_final_accepted":true,"verdict":"supported","evidence_ids":["source-0004"],"physical_pages":[12]},
+    {"fact_id":"RM-N6","own_final_accepted":true,"verdict":"supported_with_report_attributed_operating_plan_context","evidence_ids":["source-0007","source-0008"],"physical_pages":[27,28],"reason":"p27 supports whole-cycle solutions and proposed new order business; p28 separately states standardized orders, broader coverage and R&D-production-circulation system. New parallel wording removes an unnecessarily strong instrumental/causal link. Company-stated activity/plan is not independently established2025 execution or revenue."}
+  ],
+  "new_known_factual_error_introduced_by_revision":false,
+  "use_boundary":"No main-store write. Questions about separate service consideration and2025 actually landed agriculture remain unresolved; no automatic new enrichment.",
+  "automatic_review_completion":"completed_with_open_findings, a legitimate completed status; does not mean all gaps closed",
+  "not_a_population_accuracy_claim":true
+}

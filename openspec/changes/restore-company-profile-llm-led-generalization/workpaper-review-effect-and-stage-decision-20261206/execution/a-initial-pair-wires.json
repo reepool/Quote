@@ -1,0 +1,38 @@
+{
+  "state": "actual_wires_match_frozen_input",
+  "actual_initial_attempts_checked": 3,
+  "rows": [
+    {
+      "instrument_id": "000626.SZ",
+      "receipt": "001.json",
+      "model": "grok-4.7",
+      "source_hash": "3c6b979164b2e3781f1d7a0021b159850f75a76850c9f454488127444ad21c01",
+      "old_draft_without_only_author_notes_equal": true,
+      "existing_own_citation_instruction_sent": true,
+      "old_reviews_and_A_reference_excluded": true,
+      "original_wire_reference": "remaining13/checkpoints/executions/profile-http-8f067028f1ac3d159a4ae8783d6a4320/receipts/008.json"
+    },
+    {
+      "instrument_id": "600926.SH",
+      "receipt": "001.json",
+      "model": "gpt-6.2-sol",
+      "source_hash": "48a9a63dc6a189a762a9a5740be579a101b488e0e74ddddacc6e3948c92e2bb7",
+      "old_draft_without_only_author_notes_equal": true,
+      "existing_own_citation_instruction_sent": true,
+      "old_reviews_and_A_reference_excluded": true,
+      "original_wire_reference": "remaining13/checkpoints/executions/profile-http-588a26e2f270b1032941af1703486d0d/receipts/005.json"
+    },
+    {
+      "instrument_id": "600926.SH",
+      "receipt": "002.json",
+      "model": "grok-4.7",
+      "source_hash": "48a9a63dc6a189a762a9a5740be579a101b488e0e74ddddacc6e3948c92e2bb7",
+      "old_draft_without_only_author_notes_equal": true,
+      "existing_own_citation_instruction_sent": true,
+      "old_reviews_and_A_reference_excluded": true,
+      "original_wire_reference": "remaining13/checkpoints/executions/profile-http-588a26e2f270b1032941af1703486d0d/receipts/005.json"
+    }
+  ],
+  "semantic_quality": "not scored by this mechanical check",
+  "new_supplier_calls": 0
+}

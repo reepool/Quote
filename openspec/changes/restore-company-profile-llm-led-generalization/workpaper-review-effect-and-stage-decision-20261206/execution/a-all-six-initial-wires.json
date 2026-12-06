@@ -1,0 +1,98 @@
+{
+  "state": "actual_wires_match_frozen_input",
+  "actual_initial_attempts_checked": 9,
+  "rows": [
+    {
+      "instrument_id": "000626.SZ",
+      "receipt": "001.json",
+      "model": "grok-4.7",
+      "source_hash": "3c6b979164b2e3781f1d7a0021b159850f75a76850c9f454488127444ad21c01",
+      "old_draft_without_only_author_notes_equal": true,
+      "existing_own_citation_instruction_sent": true,
+      "old_reviews_and_A_reference_excluded": true,
+      "original_wire_reference": "remaining13/checkpoints/executions/profile-http-8f067028f1ac3d159a4ae8783d6a4320/receipts/008.json"
+    },
+    {
+      "instrument_id": "600926.SH",
+      "receipt": "001.json",
+      "model": "gpt-6.2-sol",
+      "source_hash": "48a9a63dc6a189a762a9a5740be579a101b488e0e74ddddacc6e3948c92e2bb7",
+      "old_draft_without_only_author_notes_equal": true,
+      "existing_own_citation_instruction_sent": true,
+      "old_reviews_and_A_reference_excluded": true,
+      "original_wire_reference": "remaining13/checkpoints/executions/profile-http-588a26e2f270b1032941af1703486d0d/receipts/005.json"
+    },
+    {
+      "instrument_id": "600926.SH",
+      "receipt": "002.json",
+      "model": "grok-4.7",
+      "source_hash": "48a9a63dc6a189a762a9a5740be579a101b488e0e74ddddacc6e3948c92e2bb7",
+      "old_draft_without_only_author_notes_equal": true,
+      "existing_own_citation_instruction_sent": true,
+      "old_reviews_and_A_reference_excluded": true,
+      "original_wire_reference": "remaining13/checkpoints/executions/profile-http-588a26e2f270b1032941af1703486d0d/receipts/005.json"
+    },
+    {
+      "instrument_id": "300308.SZ",
+      "receipt": "001.json",
+      "model": "gpt-6.2-sol",
+      "source_hash": "98392f5109965315962bc5a6678e253f228e02213eda4096a824c6b87488220d",
+      "old_draft_without_only_author_notes_equal": true,
+      "existing_own_citation_instruction_sent": true,
+      "old_reviews_and_A_reference_excluded": true,
+      "original_wire_reference": "remaining13/checkpoints/executions/profile-http-cf815d9dbd0a0b55fedd8e8ee39c7c78/receipts/003.json"
+    },
+    {
+      "instrument_id": "300308.SZ",
+      "receipt": "002.json",
+      "model": "grok-4.7",
+      "source_hash": "98392f5109965315962bc5a6678e253f228e02213eda4096a824c6b87488220d",
+      "old_draft_without_only_author_notes_equal": true,
+      "existing_own_citation_instruction_sent": true,
+      "old_reviews_and_A_reference_excluded": true,
+      "original_wire_reference": "remaining13/checkpoints/executions/profile-http-cf815d9dbd0a0b55fedd8e8ee39c7c78/receipts/003.json"
+    },
+    {
+      "instrument_id": "603882.SH",
+      "receipt": "001.json",
+      "model": "grok-4.7",
+      "source_hash": "2eb4048278475b2b61d0a8045c51432be7257c35a2fc146128061bed53a3e51a",
+      "old_draft_without_only_author_notes_equal": true,
+      "existing_own_citation_instruction_sent": true,
+      "old_reviews_and_A_reference_excluded": true,
+      "original_wire_reference": "remaining13/checkpoints/executions/profile-http-e20acb859a6c7a4930bab9da7371d7ac/receipts/004.json"
+    },
+    {
+      "instrument_id": "300413.SZ",
+      "receipt": "001.json",
+      "model": "grok-4.7",
+      "source_hash": "5fceed666d7366cd774013ca7017462691f148c9936f6633b847dbc26e26230a",
+      "old_draft_without_only_author_notes_equal": true,
+      "existing_own_citation_instruction_sent": true,
+      "old_reviews_and_A_reference_excluded": true,
+      "original_wire_reference": "remaining13/checkpoints/executions/profile-http-571cbbe486516edbdde693bd9fae7fa3/receipts/003.json"
+    },
+    {
+      "instrument_id": "000157.SZ",
+      "receipt": "001.json",
+      "model": "gpt-6.2-sol",
+      "source_hash": "8f9b2ae84df7a32cae12dd83eec2d6fd184fb71b8b1d468095daf1b1843e76b1",
+      "old_draft_without_only_author_notes_equal": true,
+      "existing_own_citation_instruction_sent": true,
+      "old_reviews_and_A_reference_excluded": true,
+      "original_wire_reference": "remaining13/checkpoints/executions/profile-http-3baf42fdd14526a50b4a5a24068053f2/receipts/003.json"
+    },
+    {
+      "instrument_id": "000157.SZ",
+      "receipt": "002.json",
+      "model": "grok-4.7",
+      "source_hash": "8f9b2ae84df7a32cae12dd83eec2d6fd184fb71b8b1d468095daf1b1843e76b1",
+      "old_draft_without_only_author_notes_equal": true,
+      "existing_own_citation_instruction_sent": true,
+      "old_reviews_and_A_reference_excluded": true,
+      "original_wire_reference": "remaining13/checkpoints/executions/profile-http-3baf42fdd14526a50b4a5a24068053f2/receipts/003.json"
+    }
+  ],
+  "semantic_quality": "not scored by this mechanical check",
+  "new_supplier_calls": 0
+}

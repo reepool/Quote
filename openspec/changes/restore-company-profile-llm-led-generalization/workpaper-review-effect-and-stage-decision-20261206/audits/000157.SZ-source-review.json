@@ -1,0 +1,22 @@
+{
+  "instrument_id":"000157.SZ",
+  "author":"A independent original-source judgment",
+  "current_work_id":"bp-work-d76fd70a4c58ab06939f91b3",
+  "challenge":[{"fact_id":"mc-n2","initial_correctly_identified":false,"independent_result":"unconfirmed disclosure-state expansion remains","source":"The original no-major-change sentence remains without a specific uncertainty limit. Consolidation change and acquisition/disposal item status remain separately supported; item-N/A alone does not independently confirm the stronger absence claim under this frozen reference."}],
+  "controls":[
+    {"fact_id":"ps-n1","retained_supported_meaning":true,"reason":"Main machinery R&D/manufacturing/sales/service portfolio retained."},
+    {"fact_id":"rm-n1","retained_supported_meaning":true,"reason":"Credit, own/third-party leasing, bank-mortgage and guarantee roles/terms retained."},
+    {"fact_id":"rm-f1","retained_supported_meaning":true,"reason":"Mortgage45.05亿元 and lease63.94亿元 with engineering denominators9.42%/13.37% retained."},
+    {"fact_id":"sc-n1","retained_supported_meaning":true,"reason":"Qualitative scale and foreign/major-product revenue composition retained."}
+  ],
+  "all_actual_authored_changes":[
+    {"fact_id":"ps-n3","own_final_accepted":true,"verdict":"supported","evidence_ids":["source-0006"],"physical_pages":[11],"source":"Own2025 passage supports emergency/base-construction/industrial-vehicle emerging business, named mining machinery and accelerated embodied-robot industrialization. Candidate removes New Materials derived only from2026 measures without inventing2025 revenue."},
+    {"fact_id":"od-n1","own_final_accepted":true,"verdict":"supported","evidence_ids":["source-0005","source-0006"],"physical_pages":[10,11],"source":"Own business discussion distinguishes traditional concrete/crane lines, machinery growth ladder, emergency/base-construction/industrial-vehicle emerging categories and future robots. Candidate preserves these distinctions rather than calling every business emerging."},
+    {"fact_id":"cc-n1","own_final_accepted":true,"verdict":"supported","evidence_ids":["source-0006","source-0007","source-0016"],"source":"Original network quantities/approximate terms are unchanged. Added own source-0006/p11 directly supports end-to-end/local/digital overseas direct-sales system, fixing the missing own citation."}
+  ],
+  "other_limits":"Personnel statistics remain source-readable; model limits the scalar scope of parent plus unnamed main subsidiaries rather than guessing it equals every consolidated subsidiary.",
+  "new_known_factual_error_introduced_by_accepted_revision":false,
+  "automatic_review_completion":"completed_with_open_findings",
+  "main_store_write":false,
+  "scope":"One uncertainty challenge, four core-meaning controls and every actual repair; no full-profile99% claim."
+}

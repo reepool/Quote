@@ -1,0 +1,226 @@
+{
+  "scope": "This one6.GX card only; six independent company ledgers; old retained author calls are not billed again.",
+  "companies": [
+    {
+      "instrument_id": "000626.SZ",
+      "state": "completed",
+      "items": [
+        {
+          "instrument_id": "000626.SZ",
+          "request_id": "6gx-review-000626.SZ",
+          "state": "completed",
+          "work_id": "bp-work-adeb717c494b53921d5bf593",
+          "review_status": "completed_with_open_findings"
+        }
+      ],
+      "physical_requests": 3,
+      "conservative_tokens": 82169,
+      "recoveries": 0,
+      "actual_models": {
+        "grok-4.7": 2,
+        "deepseek-v4-flash": 1
+      },
+      "actual_profiles": {
+        "workpaper_review__scorpio_grok": 2,
+        "semantic_extraction__scorpio_deepseek": 1
+      },
+      "reported_usage_sum": {
+        "input_tokens": 39571,
+        "output_tokens": 3314,
+        "total_tokens": 82169
+      },
+      "unknown_usage_attempts": 0,
+      "cost_cny": "unknown",
+      "ledger_sha256": "8fa4c1a831610ee3e12abdb5cd171b2d343be965c1f752cf92a73dc60a10eebc",
+      "old_retained_extraction_calls_charged_again": false
+    },
+    {
+      "instrument_id": "600926.SH",
+      "state": "completed",
+      "items": [
+        {
+          "instrument_id": "600926.SH",
+          "request_id": "6gx-review-600926.SH",
+          "state": "completed",
+          "work_id": "bp-work-f11bd27fcfd1bafa16112404",
+          "review_status": "completed_with_open_findings"
+        }
+      ],
+      "physical_requests": 5,
+      "conservative_tokens": 773251,
+      "recoveries": 2,
+      "actual_models": {
+        "gpt-6.2-sol": 2,
+        "grok-4.7": 2,
+        "deepseek-v4-flash": 1
+      },
+      "actual_profiles": {
+        "workpaper_review__scorpio_chatgpt_sol": 2,
+        "workpaper_review__scorpio_grok": 2,
+        "semantic_extraction__scorpio_deepseek": 1
+      },
+      "reported_usage_sum": {
+        "input_tokens": 138515,
+        "output_tokens": 17453,
+        "total_tokens": 217403
+      },
+      "unknown_usage_attempts": 2,
+      "cost_cny": "unknown",
+      "ledger_sha256": "84d644c35e5533ab00b7432e7c1c01594a28b2b066d4af6cefb88fdc0b256d6e",
+      "old_retained_extraction_calls_charged_again": false
+    },
+    {
+      "instrument_id": "300308.SZ",
+      "state": "completed",
+      "items": [
+        {
+          "instrument_id": "300308.SZ",
+          "request_id": "6gx-review-300308.SZ",
+          "state": "completed",
+          "work_id": "bp-work-53c496a60d6ff647ac3af6a7",
+          "review_status": "completed_with_open_findings"
+        }
+      ],
+      "physical_requests": 4,
+      "conservative_tokens": 459792,
+      "recoveries": 1,
+      "actual_models": {
+        "gpt-6.2-sol": 1,
+        "grok-4.7": 2,
+        "deepseek-v4-flash": 1
+      },
+      "actual_profiles": {
+        "workpaper_review__scorpio_chatgpt_sol": 1,
+        "workpaper_review__scorpio_grok": 2,
+        "semantic_extraction__scorpio_deepseek": 1
+      },
+      "reported_usage_sum": {
+        "input_tokens": 114927,
+        "output_tokens": 5267,
+        "total_tokens": 173420
+      },
+      "unknown_usage_attempts": 1,
+      "cost_cny": "unknown",
+      "ledger_sha256": "c69981a6dbe67d313128d8eb75b53c2c1e8d1abd912d520495a4f099497a7584",
+      "old_retained_extraction_calls_charged_again": false
+    },
+    {
+      "instrument_id": "603882.SH",
+      "state": "completed",
+      "items": [
+        {
+          "instrument_id": "603882.SH",
+          "request_id": "6gx-review-603882.SH",
+          "state": "completed",
+          "work_id": "bp-work-26eef46387aec9bd81719089",
+          "review_status": "completed_with_open_findings"
+        }
+      ],
+      "physical_requests": 4,
+      "conservative_tokens": 391858,
+      "recoveries": 1,
+      "actual_models": {
+        "grok-4.7": 2,
+        "deepseek-v4-flash": 1,
+        "gpt-6.2-sol": 1
+      },
+      "actual_profiles": {
+        "workpaper_review__scorpio_grok": 2,
+        "semantic_extraction__scorpio_deepseek": 1,
+        "workpaper_review__scorpio_chatgpt_sol": 1
+      },
+      "reported_usage_sum": {
+        "input_tokens": 113292,
+        "output_tokens": 10091,
+        "total_tokens": 167613
+      },
+      "unknown_usage_attempts": 1,
+      "cost_cny": "unknown",
+      "ledger_sha256": "b537d391f61cac73ea50ebd29ddf2d0f7595f34d4ae934d4d38b73ce276b0dad",
+      "old_retained_extraction_calls_charged_again": false
+    },
+    {
+      "instrument_id": "300413.SZ",
+      "state": "completed",
+      "items": [
+        {
+          "instrument_id": "300413.SZ",
+          "request_id": "6gx-review-300413.SZ",
+          "state": "completed",
+          "work_id": "bp-work-24bda7c9ca3eba483c0e0ff2",
+          "review_status": "completed_with_open_findings"
+        }
+      ],
+      "physical_requests": 4,
+      "conservative_tokens": 444404,
+      "recoveries": 1,
+      "actual_models": {
+        "grok-4.7": 2,
+        "glm-5.3-flash": 1,
+        "gpt-6.2-sol": 1
+      },
+      "actual_profiles": {
+        "workpaper_review__scorpio_grok": 2,
+        "semantic_extraction__zai": 1,
+        "workpaper_review__scorpio_chatgpt_sol": 1
+      },
+      "reported_usage_sum": {
+        "input_tokens": 129865,
+        "output_tokens": 11772,
+        "total_tokens": 198803
+      },
+      "unknown_usage_attempts": 1,
+      "cost_cny": "unknown",
+      "ledger_sha256": "0c5e5da61cfbc4a5c91f1642aefbea86341e4b84ce96e40da006f083ef17e805",
+      "old_retained_extraction_calls_charged_again": false
+    },
+    {
+      "instrument_id": "000157.SZ",
+      "state": "completed",
+      "items": [
+        {
+          "instrument_id": "000157.SZ",
+          "request_id": "6gx-review-000157.SZ",
+          "state": "completed",
+          "work_id": "bp-work-d76fd70a4c58ab06939f91b3",
+          "review_status": "completed_with_open_findings"
+        }
+      ],
+      "physical_requests": 4,
+      "conservative_tokens": 481157,
+      "recoveries": 1,
+      "actual_models": {
+        "gpt-6.2-sol": 1,
+        "grok-4.7": 2,
+        "deepseek-v4-flash": 1
+      },
+      "actual_profiles": {
+        "workpaper_review__scorpio_chatgpt_sol": 1,
+        "workpaper_review__scorpio_grok": 2,
+        "semantic_extraction__scorpio_deepseek": 1
+      },
+      "reported_usage_sum": {
+        "input_tokens": 128906,
+        "output_tokens": 6101,
+        "total_tokens": 185068
+      },
+      "unknown_usage_attempts": 1,
+      "cost_cny": "unknown",
+      "ledger_sha256": "ea1a52d7827874054ecc62e21686c289431175375e738c8c403494d91ed9be3f",
+      "old_retained_extraction_calls_charged_again": false
+    }
+  ],
+  "totals": {
+    "physical_requests": 24,
+    "conservative_tokens": 2632631,
+    "recoveries": 6
+  },
+  "cost_cny": "unknown",
+  "business_wall_seconds": 2153.7625482082367,
+  "same_original_group_started_wall": 1796542518.6526608,
+  "business_wall_includes_operator_pause_and_same_card_continuation": true,
+  "preparation_and_independent_audit_time_included": false,
+  "unpriced_cost_is_not_zero_or_a_total_RMB_cap": true,
+  "original_false_stop_preserved": "execution/final-status.json",
+  "final_status": "execution/final-status-resumed.json"
+}
