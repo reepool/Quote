@@ -2538,3 +2538,164 @@ async def test_primary_rebuild_propagates_official_reference_factor_override(
         "official_reference_price"
     )
     assert result["cninfo_path"]["derived_events"] == 1
+
+
+@pytest.mark.asyncio
+async def test_future_missing_ex_date_event_is_deferred_before_anchor_date():
+    manager = _manager_with_factor_evidence()
+    original_query = manager.db_ops.execute_read_query.side_effect
+
+    async def query_with_future_restructuring(query, params):
+        rows = await original_query(query, params)
+        if "FROM corporate_action_observations" in query:
+            return [
+                *rows,
+                {
+                    "instrument_id": "000001.SZ",
+                    "source_profile": "cninfo_dividend",
+                    "source_event_key": "future-restructuring-cap",
+                    "action_type": "capitalization",
+                    "fiscal_period": None,
+                    "announcement_date": datetime(2026, 7, 18),
+                    "record_date": datetime(2026, 7, 21),
+                    "ex_date": None,
+                    "pay_date": None,
+                    "share_arrival_date": None,
+                    "cash_dividend_per_share": None,
+                    "bonus_shares_per_share": None,
+                    "capitalization_shares_per_share": 1.0,
+                    "rights_shares_per_share": None,
+                    "rights_price": None,
+                    "event_status": "announced_incomplete",
+                    "quality_status": "partial_missing_ex_date",
+                    "is_current": 1,
+                },
+            ]
+        return rows
+
+    manager.db_ops.execute_read_query = AsyncMock(
+        side_effect=query_with_future_restructuring
+    )
+
+    before_record = await manager.rebuild_cninfo_primary_adjustment_factors(
+        start_date="1990-12-19",
+        end_date="2026-07-17",
+        exchanges=["SZSE"],
+        instrument_ids=["000001.SZ"],
+        dry_run=True,
+        build_canonical=True,
+        source_selection_mode="three_source",
+    )
+
+    assert (
+        before_record["source_events"]["deferred_future_missing_ex_date_events"]
+        == 1
+    )
+    assert before_record["cninfo_path"]["pending_count"] == 0
+    assert before_record["cninfo_path"]["derived_events"] == 1
+    assert before_record["candidate"]["blocked_segment_count"] == 0
+    assert before_record["candidate"]["incremental_merge_eligible"] is True
+
+    on_record_date = await manager.rebuild_cninfo_primary_adjustment_factors(
+        start_date="1990-12-19",
+        end_date="2026-07-21",
+        exchanges=["SZSE"],
+        instrument_ids=["000001.SZ"],
+        dry_run=True,
+        build_canonical=True,
+        source_selection_mode="three_source",
+    )
+
+    assert (
+        on_record_date["source_events"][
+            "deferred_future_missing_ex_date_events"
+        ]
+        == 0
+    )
+    assert on_record_date["cninfo_path"]["pending_count"] == 2
+    assert on_record_date["cninfo_path"]["pending_instrument_ids"] == [
+        "000001.SZ"
+    ]
+    assert (
+        on_record_date["candidate"]["blocking_quality_gates"][
+            "no_cninfo_pending_factor_events"
+        ]
+        is False
+    )
+    assert on_record_date["candidate"]["incremental_merge_eligible"] is False
+
+
+@pytest.mark.asyncio
+async def test_future_missing_ex_date_without_record_date_uses_announcement_date():
+    manager = _manager_with_factor_evidence()
+    original_query = manager.db_ops.execute_read_query.side_effect
+
+    async def query_with_future_announcement(query, params):
+        rows = await original_query(query, params)
+        if "FROM corporate_action_observations" in query:
+            return [
+                *rows,
+                {
+                    "instrument_id": "000001.SZ",
+                    "source_profile": "cninfo_dividend",
+                    "source_event_key": "future-announcement-only",
+                    "action_type": "capitalization",
+                    "fiscal_period": None,
+                    "announcement_date": datetime(2026, 7, 18),
+                    "record_date": None,
+                    "ex_date": None,
+                    "pay_date": None,
+                    "share_arrival_date": None,
+                    "cash_dividend_per_share": None,
+                    "bonus_shares_per_share": None,
+                    "capitalization_shares_per_share": 1.0,
+                    "rights_shares_per_share": None,
+                    "rights_price": None,
+                    "event_status": "announced_incomplete",
+                    "quality_status": "partial_missing_ex_date",
+                    "is_current": 1,
+                },
+            ]
+        return rows
+
+    manager.db_ops.execute_read_query = AsyncMock(
+        side_effect=query_with_future_announcement
+    )
+
+    before_announcement = await manager.rebuild_cninfo_primary_adjustment_factors(
+        start_date="1990-12-19",
+        end_date="2026-07-17",
+        exchanges=["SZSE"],
+        instrument_ids=["000001.SZ"],
+        dry_run=True,
+        build_canonical=True,
+        source_selection_mode="three_source",
+    )
+
+    assert (
+        before_announcement["source_events"][
+            "deferred_future_missing_ex_date_events"
+        ]
+        == 1
+    )
+    assert before_announcement["cninfo_path"]["pending_count"] == 0
+    assert before_announcement["candidate"]["incremental_merge_eligible"] is True
+
+    on_announcement = await manager.rebuild_cninfo_primary_adjustment_factors(
+        start_date="1990-12-19",
+        end_date="2026-07-18",
+        exchanges=["SZSE"],
+        instrument_ids=["000001.SZ"],
+        dry_run=True,
+        build_canonical=True,
+        source_selection_mode="three_source",
+    )
+
+    assert (
+        on_announcement["source_events"][
+            "deferred_future_missing_ex_date_events"
+        ]
+        == 0
+    )
+    assert on_announcement["cninfo_path"]["pending_count"] == 2
+    assert on_announcement["candidate"]["incremental_merge_eligible"] is False

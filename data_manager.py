@@ -23641,6 +23641,7 @@ class DataManager:
         cninfo_replacement_extra_keys: set[Tuple[str, date]] = set()
         cninfo_cleanup_source_event_keys: set[str] = set()
         resolved_outside_range = 0
+        deferred_future_missing_ex_date = 0
         for row in cninfo_rows:
             event_key = str(row.get("source_event_key") or "")
             resolved = resolved_date_evidence.get(event_key)
@@ -23766,6 +23767,22 @@ class DataManager:
             ):
                 resolved_outside_range += 1
                 continue
+            if selected_source_date is None and factor_effect != "none":
+                record_date = self._date_from_any(row.get("record_date"))
+                announcement_date = self._date_from_any(
+                    row.get("announcement_date")
+                )
+                future_anchor_date = (
+                    record_date
+                    if record_date is not None
+                    else announcement_date
+                )
+                if (
+                    future_anchor_date is not None
+                    and future_anchor_date > normalized_end
+                ):
+                    deferred_future_missing_ex_date += 1
+                    continue
             if authoritative_effective_date or factor_effect == "none":
                 cninfo_cleanup_source_event_keys.add(event_key)
             if factor_effect == "none":
@@ -24961,6 +24978,9 @@ class DataManager:
                 ),
                 "resolved_effective_date_events": len(resolved_date_evidence),
                 "resolved_effective_dates_outside_range": resolved_outside_range,
+                "deferred_future_missing_ex_date_events": (
+                    deferred_future_missing_ex_date
+                ),
             },
             "cninfo_path": {
                 "derived_events": len(cninfo_path["events"]),
@@ -25187,6 +25207,46 @@ class DataManager:
                       AND instrument_id IN ({placeholders})
                       AND date(ex_date) > :cutoff_date
                       AND date(ex_date) <= :cutoff_end_date
+                    UNION
+                    SELECT observation.instrument_id
+                    FROM corporate_action_observations AS observation
+                    LEFT JOIN corporate_action_resolution_states AS state
+                      ON state.source_event_key = observation.source_event_key
+                    WHERE observation.source = 'cninfo'
+                      AND observation.is_current = 1
+                      AND observation.instrument_id IN ({placeholders})
+                      AND observation.ex_date IS NULL
+                      AND COALESCE(LOWER(state.resolution_state), '') NOT IN (
+                          'archive_gap_ignored',
+                          'non_effective',
+                          'pre_listing',
+                          'scope_mismatch',
+                          'superseded'
+                      )
+                      AND (
+                            (
+                                observation.record_date IS NOT NULL
+                                AND date(observation.record_date) > :cutoff_date
+                            )
+                            OR (
+                                observation.record_date IS NULL
+                                AND observation.announcement_date IS NOT NULL
+                                AND date(observation.announcement_date)
+                                    > :cutoff_date
+                            )
+                      )
+                      AND (
+                            (
+                                observation.announcement_date IS NOT NULL
+                                AND date(observation.announcement_date)
+                                    <= :cutoff_end_date
+                            )
+                            OR (
+                                observation.record_date IS NOT NULL
+                                AND date(observation.record_date)
+                                    <= :cutoff_end_date
+                            )
+                      )
                     UNION
                     SELECT instrument_id
                     FROM corporate_action_resolution_states
@@ -28235,34 +28295,128 @@ class DataManager:
                         },
                     })
                     if not merge_eligible or not staging_version:
-                        candidate_retry_ids = {
+                        scope_id_set = set(canonical_scope_ids)
+                        blocked_scope_ids = {
                             str(item).strip()
                             for item in (
                                 canonical_candidate.get(
                                     "blocked_instrument_ids"
                                 ) or []
                             )
-                            if str(item).strip()
+                            if str(item).strip() in scope_id_set
                         }
-                        for path_name in ("cninfo_path", "tdx_path"):
-                            candidate_retry_ids.update(
-                                str(item).strip()
-                                for item in (
-                                    canonical_rebuild.get(path_name) or {}
-                                ).get("pending_instrument_ids", [])
-                                if str(item).strip()
+                        blocked_scope_ids.update(
+                            str(item).strip()
+                            for item in (
+                                canonical_rebuild.get("cninfo_path") or {}
+                            ).get("pending_instrument_ids", [])
+                            if str(item).strip() in scope_id_set
+                        )
+                        blocking_gates = (
+                            canonical_candidate.get("blocking_quality_gates")
+                            or {}
+                        )
+                        candidate_write_ok = (
+                            blocking_gates.get("candidate_write_success")
+                            is not False
+                        )
+                        mergeable_scope_ids = sorted(
+                            scope_id_set - blocked_scope_ids
+                        )
+                        isolated_merged = False
+                        if (
+                            blocked_scope_ids
+                            and mergeable_scope_ids
+                            and candidate_write_ok
+                        ):
+                            isolated_rebuild = (
+                                await self.rebuild_cninfo_primary_adjustment_factors(
+                                    start_date=date(1990, 12, 19),
+                                    end_date=factor_end_date,
+                                    exchanges=["SSE", "SZSE"],
+                                    instrument_ids=mergeable_scope_ids,
+                                    dry_run=False,
+                                    build_canonical=True,
+                                    series_version=active_canonical_version,
+                                    source_selection_mode="three_source",
+                                )
                             )
-                        if not candidate_retry_ids:
-                            candidate_retry_ids.update(canonical_scope_ids)
-                        canonical_retry_ids.update(candidate_retry_ids)
-                        canonical_maintenance["status"] = "partial"
-                        canonical_maintenance["blocker_reason"] = (
-                            "canonical_candidate_gate_failed"
-                        )
-                        canonical_maintenance["errors"].append(
-                            "targeted canonical candidate did not pass "
-                            "incremental merge gates"
-                        )
+                            isolated_candidate = (
+                                isolated_rebuild.get("candidate") or {}
+                            )
+                            isolated_staging_version = str(
+                                isolated_candidate.get(
+                                    "staging_series_version"
+                                )
+                                or ""
+                            ).strip()
+                            isolated_merge_eligible = bool(
+                                isolated_candidate.get(
+                                    "incremental_merge_eligible"
+                                )
+                            )
+                            if (
+                                isolated_merge_eligible
+                                and isolated_staging_version
+                            ):
+                                merge_result = (
+                                    await self._merge_promoted_canonical_target(
+                                        active_canonical_version=(
+                                            active_canonical_version
+                                        ),
+                                        staging_version=(
+                                            isolated_staging_version
+                                        ),
+                                        canonical_scope_ids=(
+                                            mergeable_scope_ids
+                                        ),
+                                    )
+                                )
+                                for instrument_id in mergeable_scope_ids:
+                                    self.invalidate_factor_cache(instrument_id)
+                                canonical_retry_ids.update(blocked_scope_ids)
+                                canonical_maintenance.update({
+                                    "status": "partial",
+                                    "staging_series_version": (
+                                        isolated_staging_version
+                                    ),
+                                    "incremental_merge_eligible": True,
+                                    "merge": merge_result,
+                                    "blocker_reason": None,
+                                    "merged_instrument_count": len(
+                                        mergeable_scope_ids
+                                    ),
+                                    "isolated_blocked_instrument_count": len(
+                                        blocked_scope_ids
+                                    ),
+                                    "isolated_blocked_instrument_ids": sorted(
+                                        blocked_scope_ids
+                                    )[:100],
+                                })
+                                canonical_maintenance["errors"].append(
+                                    "isolated blocked instruments deferred from "
+                                    "canonical incremental merge: "
+                                    + ", ".join(sorted(blocked_scope_ids)[:20])
+                                )
+                                dm_logger.warning(
+                                    "[DataManager] Daily canonical incremental "
+                                    "merge isolated %d blocked instrument(s) "
+                                    "and merged %d clean instrument(s): %s",
+                                    len(blocked_scope_ids),
+                                    len(mergeable_scope_ids),
+                                    sorted(blocked_scope_ids)[:20],
+                                )
+                                isolated_merged = True
+                        if not isolated_merged:
+                            canonical_retry_ids.update(canonical_scope_ids)
+                            canonical_maintenance["status"] = "partial"
+                            canonical_maintenance["blocker_reason"] = (
+                                "canonical_candidate_gate_failed"
+                            )
+                            canonical_maintenance["errors"].append(
+                                "targeted canonical candidate did not pass "
+                                "incremental merge gates"
+                            )
                     else:
                         merge_result = (
                             await self._merge_promoted_canonical_target(

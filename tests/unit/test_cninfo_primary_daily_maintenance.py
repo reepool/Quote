@@ -2337,3 +2337,328 @@ async def test_rolling_nightly_run_keeps_daily_window_and_watermark_resume():
     )
     assert result["parameters"]["announcement_start_date"] == "2026-07-28"
     assert result["parameters"]["announcement_replayed_history"] is False
+
+
+@pytest.mark.asyncio
+async def test_cutoff_deferred_loader_includes_future_missing_ex_date_events():
+    import sqlite3
+
+    conn = sqlite3.connect(":memory:")
+    conn.row_factory = sqlite3.Row
+    conn.executescript(
+        """
+        CREATE TABLE corporate_action_observations (
+            instrument_id TEXT,
+            source TEXT,
+            source_event_key TEXT,
+            is_current INTEGER,
+            announcement_date TEXT,
+            record_date TEXT,
+            ex_date TEXT
+        );
+        CREATE TABLE corporate_action_resolution_states (
+            instrument_id TEXT,
+            source_event_key TEXT,
+            resolution_state TEXT,
+            resolved_effective_date TEXT
+        );
+        CREATE TABLE corporate_action_effective_date_evidence (
+            instrument_id TEXT,
+            source_event_key TEXT,
+            observation_source TEXT,
+            resolution_status TEXT,
+            evidence_source TEXT,
+            effective_date TEXT
+        );
+        CREATE TABLE adjustment_factors_tdx (
+            instrument_id TEXT,
+            ex_date TEXT
+        );
+        """
+    )
+    conn.executemany(
+        """
+        INSERT INTO corporate_action_observations
+        (instrument_id, source, source_event_key, is_current, announcement_date, record_date, ex_date)
+        VALUES (?, 'cninfo', ?, 1, ?, ?, ?)
+        """,
+        [
+            # Future restructuring missing ex_date -> should be deferred
+            ("000972.SZ", "evt-future", "2026-12-08 00:00:00", "2026-12-11 00:00:00", None),
+            # Already excluded as non_effective -> should NOT be deferred
+            ("000973.SZ", "evt-non-eff", "2026-12-08 00:00:00", "2026-12-11 00:00:00", None),
+            # Historical missing ex_date (record_date <= cutoff) -> not future cutoff deferred
+            ("000974.SZ", "evt-hist", "2026-12-01 00:00:00", "2026-12-05 00:00:00", None),
+            # Normal ex_date == end_date > cutoff -> deferred as before
+            ("600388.SH", "evt-next-ex", "2026-12-02 00:00:00", "2026-12-07 00:00:00", "2026-12-08 00:00:00"),
+        ],
+    )
+    conn.execute(
+        """
+        INSERT INTO corporate_action_resolution_states
+        (instrument_id, source_event_key, resolution_state, resolved_effective_date)
+        VALUES ('000973.SZ', 'evt-non-eff', 'non_effective', NULL)
+        """
+    )
+
+    manager = DataManager()
+    manager.db_ops = Mock()
+
+    async def execute_sql(query, params):
+        rows = conn.execute(query, params).fetchall()
+        return [dict(row) for row in rows]
+
+    manager.db_ops.execute_read_query = AsyncMock(side_effect=execute_sql)
+
+    result = await manager._load_daily_factor_cutoff_deferred_instrument_ids(
+        ["000972.SZ", "000973.SZ", "000974.SZ", "600388.SH"],
+        cutoff_date=date(2026, 12, 7),
+        end_date=date(2026, 12, 8),
+    )
+
+    assert result == ["000972.SZ", "600388.SH"]
+    conn.close()
+
+
+def _canonical_maintenance_manager(instruments):
+    manager = DataManager()
+    manager._effective_adjustment_factor_governance = Mock(return_value=(
+        {
+            "read_dataset": "canonical",
+            "canonical_series_version": "v1",
+        },
+        {"source": "configured_default"},
+    ))
+    manager.invalidate_factor_cache = Mock()
+    manager.db_ops = Mock()
+
+    async def active_instruments(exchange, **_kwargs):
+        return [
+            item for item in instruments if item["exchange"] == exchange
+        ]
+
+    manager.db_ops.get_active_instruments = AsyncMock(
+        side_effect=active_instruments
+    )
+    manager.db_ops.get_previous_trading_day = AsyncMock(
+        return_value=date(2026, 12, 7)
+    )
+    manager.db_ops.get_adjustment_factor_series_status = AsyncMock(
+        return_value={"status": "promoted", "promotion_eligible": True}
+    )
+    manager.db_ops.list_adjustment_factor_instrument_statuses = AsyncMock(
+        return_value=[
+            {"instrument_id": item["instrument_id"]} for item in instruments
+        ]
+    )
+    manager.db_ops.get_operational_watermark = AsyncMock(return_value={
+        "successful_through": date(2026, 12, 8),
+        "last_status": "success",
+        "last_attempted_through": date(2026, 12, 8),
+    })
+    manager.db_ops.replace_corporate_action_daily_factor_retry_instruments = (
+        AsyncMock(return_value={})
+    )
+    manager.db_ops.merge_canonical_adjustment_factor_subset = AsyncMock(
+        return_value={"canonical_rows": 12, "instrument_statuses": 1}
+    )
+    all_ids = [item["instrument_id"] for item in instruments]
+    manager.discover_a_share_cninfo_daily_candidates = AsyncMock(return_value={
+        "status": "success",
+        "candidate_ids": all_ids,
+        "candidate_count": len(all_ids),
+    })
+    manager.backfill_a_share_cninfo_corporate_actions = AsyncMock(return_value={
+        "status": "success",
+        "affected_instrument_ids": all_ids,
+    })
+    manager.backfill_tdx_xdxr_history = AsyncMock(return_value={
+        "status": "success",
+        "event_instrument_ids": [],
+        "totals": {},
+    })
+    manager._load_daily_factor_cutoff_deferred_instrument_ids = AsyncMock(
+        return_value=[]
+    )
+    manager._govern_cninfo_daily_anomalies = AsyncMock(return_value={
+        "status": "success",
+        "execution_status": "success",
+        "readiness_status": "success",
+        "deferred_instrument_ids": [],
+        "promoted_instrument_ids": [],
+    })
+    return manager
+
+
+@pytest.mark.asyncio
+async def test_daily_maintenance_isolates_blocked_instrument_and_merges_clean_subset():
+    manager = _canonical_maintenance_manager([
+        {"instrument_id": "600377.SH", "symbol": "600377", "exchange": "SSE"},
+        {"instrument_id": "000972.SZ", "symbol": "000972", "exchange": "SZSE"},
+    ])
+    initial_rebuild = {
+        "status": "partial",
+        "cninfo_path": {
+            "pending_count": 10,
+            "pending_instrument_ids": ["000972.SZ"],
+        },
+        "tdx_path": {"pending_count": 0, "pending_instrument_ids": []},
+        "reconciliation": {"status": "success", "totals": {}},
+        "source_completeness": {
+            "cninfo": {
+                "status": "partial",
+                "incomplete_instruments": 1,
+                "all_instrument_ids": ["000972.SZ"],
+            },
+            "tdx_reference": {
+                "status": "success",
+                "incomplete_instruments": 0,
+                "all_instrument_ids": [],
+            },
+        },
+        "overall_completeness": {
+            "status": "partial",
+            "overall_incomplete_instruments": 1,
+        },
+    }
+    full_canonical_rebuild = {
+        **initial_rebuild,
+        "candidate": {
+            "staging_series_version": "v1__staging__full_blocked",
+            "incremental_merge_eligible": False,
+            "row_count": 12,
+            "blocked_segment_count": 1,
+            "low_confidence_segment_count": 0,
+            "blocked_instrument_ids": ["000972.SZ"],
+            "blocking_quality_gates": {
+                "candidate_write_success": True,
+                "no_blocked_selection_segments": False,
+                "no_cninfo_pending_factor_events": False,
+            },
+        },
+    }
+    clean_canonical_rebuild = {
+        "status": "success",
+        "cninfo_path": {"pending_count": 0, "pending_instrument_ids": []},
+        "tdx_path": {"pending_count": 0, "pending_instrument_ids": []},
+        "reconciliation": {"status": "success", "totals": {}},
+        "source_completeness": {
+            "cninfo": {"status": "success", "incomplete_instruments": 0},
+            "tdx_reference": {"status": "success", "incomplete_instruments": 0},
+        },
+        "candidate": {
+            "staging_series_version": "v1__staging__clean_subset",
+            "incremental_merge_eligible": True,
+            "row_count": 12,
+            "blocked_segment_count": 0,
+            "low_confidence_segment_count": 0,
+            "blocked_instrument_ids": [],
+            "blocking_quality_gates": {
+                "candidate_write_success": True,
+                "no_blocked_selection_segments": True,
+                "no_cninfo_pending_factor_events": True,
+            },
+        },
+    }
+    manager.rebuild_cninfo_primary_adjustment_factors = AsyncMock(
+        side_effect=[
+            initial_rebuild,
+            full_canonical_rebuild,
+            clean_canonical_rebuild,
+        ]
+    )
+
+    result = await manager.maintain_a_share_cninfo_primary_factors(
+        end_date="2026-12-08",
+        exchanges=["SSE", "SZSE"],
+        request_interval_seconds=0,
+    )
+
+    assert manager.rebuild_cninfo_primary_adjustment_factors.await_count == 3
+    isolated_call = (
+        manager.rebuild_cninfo_primary_adjustment_factors.await_args_list[
+            2
+        ].kwargs
+    )
+    assert isolated_call["instrument_ids"] == ["600377.SH"]
+    assert isolated_call["build_canonical"] is True
+    assert isolated_call["source_selection_mode"] == "three_source"
+
+    manager.db_ops.merge_canonical_adjustment_factor_subset.assert_awaited_once_with(
+        staging_series_version="v1__staging__clean_subset",
+        target_series_version="v1",
+        expected_instrument_ids=["600377.SH"],
+    )
+    manager.invalidate_factor_cache.assert_called_once_with("600377.SH")
+    canonical = result["canonical_maintenance"]
+    assert canonical["status"] == "partial"
+    assert canonical["blocker_reason"] is None
+    assert canonical["merge"] == {"canonical_rows": 12, "instrument_statuses": 1}
+    assert canonical["merged_instrument_count"] == 1
+    assert canonical["isolated_blocked_instrument_ids"] == ["000972.SZ"]
+    assert canonical["actionable_retry_instrument_ids"] == ["000972.SZ"]
+    assert result["production_isolation"] is False
+    retry_call = (
+        manager.db_ops
+        .replace_corporate_action_daily_factor_retry_instruments.await_args
+    )
+    assert retry_call.args[0] == ["000972.SZ"]
+
+
+@pytest.mark.asyncio
+async def test_daily_maintenance_retries_full_scope_when_canonical_gate_still_fails():
+    manager = _canonical_maintenance_manager([
+        {"instrument_id": "600377.SH", "symbol": "600377", "exchange": "SSE"},
+        {"instrument_id": "000972.SZ", "symbol": "000972", "exchange": "SZSE"},
+    ])
+    initial_rebuild = {
+        "status": "partial",
+        "cninfo_path": {
+            "pending_count": 1,
+            "pending_instrument_ids": ["000972.SZ"],
+        },
+        "tdx_path": {"pending_count": 0, "pending_instrument_ids": []},
+        "reconciliation": {"status": "success", "totals": {}},
+        "source_completeness": {
+            "cninfo": {"status": "partial", "incomplete_instruments": 1},
+            "tdx_reference": {"status": "success", "incomplete_instruments": 0},
+        },
+    }
+    failed_canonical_rebuild = {
+        **initial_rebuild,
+        "candidate": {
+            "staging_series_version": "v1__staging__write_failed",
+            "incremental_merge_eligible": False,
+            "row_count": 12,
+            "blocked_segment_count": 1,
+            "blocked_instrument_ids": ["000972.SZ"],
+            "blocking_quality_gates": {
+                "candidate_write_success": False,
+                "no_blocked_selection_segments": False,
+            },
+        },
+    }
+    manager.rebuild_cninfo_primary_adjustment_factors = AsyncMock(
+        side_effect=[initial_rebuild, failed_canonical_rebuild]
+    )
+
+    result = await manager.maintain_a_share_cninfo_primary_factors(
+        end_date="2026-12-08",
+        exchanges=["SSE", "SZSE"],
+        request_interval_seconds=0,
+    )
+
+    assert manager.rebuild_cninfo_primary_adjustment_factors.await_count == 2
+    manager.db_ops.merge_canonical_adjustment_factor_subset.assert_not_awaited()
+    canonical = result["canonical_maintenance"]
+    assert canonical["status"] == "partial"
+    assert canonical["blocker_reason"] == "canonical_candidate_gate_failed"
+    assert canonical["actionable_retry_instrument_ids"] == [
+        "000972.SZ",
+        "600377.SH",
+    ]
+    retry_call = (
+        manager.db_ops
+        .replace_corporate_action_daily_factor_retry_instruments.await_args
+    )
+    assert retry_call.args[0] == ["000972.SZ", "600377.SH"]
