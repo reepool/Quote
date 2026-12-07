@@ -25216,12 +25216,44 @@ class DataManager:
                       AND observation.is_current = 1
                       AND observation.instrument_id IN ({placeholders})
                       AND observation.ex_date IS NULL
+                      AND state.resolved_effective_date IS NULL
                       AND COALESCE(LOWER(state.resolution_state), '') NOT IN (
                           'archive_gap_ignored',
                           'non_effective',
                           'pre_listing',
                           'scope_mismatch',
                           'superseded'
+                      )
+                      AND NOT EXISTS (
+                          SELECT 1
+                          FROM corporate_action_resolved_terms AS terms
+                          WHERE terms.source_event_key
+                                = observation.source_event_key
+                            AND terms.is_active = 1
+                            AND LOWER(
+                                COALESCE(
+                                    json_extract(
+                                        terms.evidence_json,
+                                        '$.factor_effect'
+                                    ),
+                                    ''
+                                )
+                            ) = 'none'
+                      )
+                      AND NOT EXISTS (
+                          SELECT 1
+                          FROM corporate_action_effective_date_evidence
+                               AS resolved_ev
+                          WHERE resolved_ev.instrument_id
+                                = observation.instrument_id
+                            AND resolved_ev.source_event_key
+                                = observation.source_event_key
+                            AND resolved_ev.observation_source = 'cninfo'
+                            AND resolved_ev.resolution_status = 'resolved'
+                            AND resolved_ev.effective_date IS NOT NULL
+                            AND resolved_ev.evidence_source IN (
+                                {evidence_source_placeholders}
+                            )
                       )
                       AND (
                             (
@@ -28392,6 +28424,22 @@ class DataManager:
                                     "isolated_blocked_instrument_ids": sorted(
                                         blocked_scope_ids
                                     )[:100],
+                                    "candidate": {
+                                        **(
+                                            canonical_maintenance.get(
+                                                "candidate"
+                                            ) or {}
+                                        ),
+                                        "row_count": isolated_candidate.get(
+                                            "row_count", 0
+                                        ),
+                                        "low_confidence_segment_count": (
+                                            isolated_candidate.get(
+                                                "low_confidence_segment_count",
+                                                0,
+                                            )
+                                        ),
+                                    },
                                 })
                                 canonical_maintenance["errors"].append(
                                     "isolated blocked instruments deferred from "

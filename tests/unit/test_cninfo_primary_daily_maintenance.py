@@ -2370,6 +2370,12 @@ async def test_cutoff_deferred_loader_includes_future_missing_ex_date_events():
             evidence_source TEXT,
             effective_date TEXT
         );
+        CREATE TABLE corporate_action_resolved_terms (
+            instrument_id TEXT,
+            source_event_key TEXT,
+            is_active INTEGER,
+            evidence_json TEXT
+        );
         CREATE TABLE adjustment_factors_tdx (
             instrument_id TEXT,
             ex_date TEXT
@@ -2387,17 +2393,39 @@ async def test_cutoff_deferred_loader_includes_future_missing_ex_date_events():
             ("000972.SZ", "evt-future", "2026-12-08 00:00:00", "2026-12-11 00:00:00", None),
             # Already excluded as non_effective -> should NOT be deferred
             ("000973.SZ", "evt-non-eff", "2026-12-08 00:00:00", "2026-12-11 00:00:00", None),
+            # Resolved as factor_effect=none with resolution_state=resolved_evidence -> should NOT be deferred
+            ("000975.SZ", "evt-term-none", "2026-12-08 00:00:00", "2026-12-11 00:00:00", None),
+            # Already resolved to a concrete future effective_date beyond end_date -> should NOT be deferred via NULL branch
+            ("000976.SZ", "evt-resolved-date", "2026-12-08 00:00:00", "2026-12-11 00:00:00", None),
             # Historical missing ex_date (record_date <= cutoff) -> not future cutoff deferred
             ("000974.SZ", "evt-hist", "2026-12-01 00:00:00", "2026-12-05 00:00:00", None),
             # Normal ex_date == end_date > cutoff -> deferred as before
             ("600388.SH", "evt-next-ex", "2026-12-02 00:00:00", "2026-12-07 00:00:00", "2026-12-08 00:00:00"),
         ],
     )
-    conn.execute(
+    conn.executemany(
         """
         INSERT INTO corporate_action_resolution_states
         (instrument_id, source_event_key, resolution_state, resolved_effective_date)
-        VALUES ('000973.SZ', 'evt-non-eff', 'non_effective', NULL)
+        VALUES (?, ?, ?, ?)
+        """,
+        [
+            ("000973.SZ", "evt-non-eff", "non_effective", None),
+            ("000975.SZ", "evt-term-none", "resolved_evidence", None),
+        ],
+    )
+    conn.execute(
+        """
+        INSERT INTO corporate_action_resolved_terms
+        (instrument_id, source_event_key, is_active, evidence_json)
+        VALUES ('000975.SZ', 'evt-term-none', 1, '{"factor_effect": "none"}')
+        """
+    )
+    conn.execute(
+        """
+        INSERT INTO corporate_action_effective_date_evidence
+        (instrument_id, source_event_key, observation_source, resolution_status, evidence_source, effective_date)
+        VALUES ('000976.SZ', 'evt-resolved-date', 'cninfo', 'resolved', 'cninfo_operator_attestation', '2026-12-14 00:00:00')
         """
     )
 
@@ -2411,7 +2439,14 @@ async def test_cutoff_deferred_loader_includes_future_missing_ex_date_events():
     manager.db_ops.execute_read_query = AsyncMock(side_effect=execute_sql)
 
     result = await manager._load_daily_factor_cutoff_deferred_instrument_ids(
-        ["000972.SZ", "000973.SZ", "000974.SZ", "600388.SH"],
+        [
+            "000972.SZ",
+            "000973.SZ",
+            "000974.SZ",
+            "000975.SZ",
+            "000976.SZ",
+            "600388.SH",
+        ],
         cutoff_date=date(2026, 12, 7),
         end_date=date(2026, 12, 8),
     )
@@ -2526,9 +2561,9 @@ async def test_daily_maintenance_isolates_blocked_instrument_and_merges_clean_su
         "candidate": {
             "staging_series_version": "v1__staging__full_blocked",
             "incremental_merge_eligible": False,
-            "row_count": 12,
+            "row_count": 25,
             "blocked_segment_count": 1,
-            "low_confidence_segment_count": 0,
+            "low_confidence_segment_count": 3,
             "blocked_instrument_ids": ["000972.SZ"],
             "blocking_quality_gates": {
                 "candidate_write_success": True,
@@ -2596,6 +2631,9 @@ async def test_daily_maintenance_isolates_blocked_instrument_and_merges_clean_su
     assert canonical["merge"] == {"canonical_rows": 12, "instrument_statuses": 1}
     assert canonical["merged_instrument_count"] == 1
     assert canonical["isolated_blocked_instrument_ids"] == ["000972.SZ"]
+    assert canonical["candidate"]["row_count"] == 12
+    assert canonical["candidate"]["low_confidence_segment_count"] == 0
+    assert canonical["candidate"]["blocked_instrument_ids"] == ["000972.SZ"]
     assert canonical["actionable_retry_instrument_ids"] == ["000972.SZ"]
     assert result["production_isolation"] is False
     retry_call = (

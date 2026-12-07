@@ -1045,3 +1045,41 @@ async def test_scheduler_cninfo_primary_rebuild_delegates_manual_parameters(monk
     assert rebuild.await_args.kwargs["factor_relative_tolerance"] == 0.0002
     assert rebuild.await_args.kwargs["build_canonical"] is False
     assert "a_share_cninfo_adjustment_factor_rebuild" not in task._active_tasks
+
+
+def test_cninfo_daily_report_surfaces_isolated_blocked_instruments_on_partial_merge():
+    report = _format_cninfo_primary_factor_report({
+        "status": "partial",
+        "operation": "a_share_cninfo_primary_daily_maintenance",
+        "parameters": {
+            "start_date": "2026-12-01",
+            "end_date": "2026-12-08",
+            "exchanges": ["SSE", "SZSE", "BSE"],
+            "cninfo_exchanges": ["SSE", "SZSE"],
+        },
+        "candidate_discovery": {"status": "success", "candidate_count": 72},
+        "cninfo_refresh": {
+            "status": "partial",
+            "counters": {"requested_instruments": 72},
+        },
+        "factor_rebuild": {"status": "partial"},
+        "canonical_maintenance": {
+            "status": "partial",
+            "scope_instrument_count": 72,
+            "missing_coverage_count": 0,
+            "incremental_merge_eligible": True,
+            "merge": {"canonical_rows": 975},
+            "blocker_reason": None,
+            "merged_instrument_count": 71,
+            "isolated_blocked_instrument_count": 1,
+            "isolated_blocked_instrument_ids": ["000972.SZ"],
+        },
+        "factor_retry_state": {
+            "status": "success",
+            "actionable_retry_count": 1,
+        },
+    })
+
+    assert "结论: ❗ *部分完成*" in report
+    assert "生产复权表已定向更新，但隔离了 1 只受阻标的" in report
+    assert "生产复权表: 已定向更新 975 行（隔离 1 只受阻标的未合入：000972.SZ）" in report

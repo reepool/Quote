@@ -1641,8 +1641,16 @@ def _format_cninfo_primary_daily_report(result: Dict[str, Any]) -> str:
         else:
             issues.append("巨潮出现限流")
     blocker = str(canonical.get("blocker_reason") or "").strip()
+    isolated_blocked = _daily_count(
+        canonical.get("isolated_blocked_instrument_count")
+    )
     if canonical.get("merge"):
-        notes.append("生产复权表已定向更新")
+        if isolated_blocked:
+            issues.append(
+                f"生产复权表已定向更新，但隔离了 {isolated_blocked} 只受阻标的"
+            )
+        else:
+            notes.append("生产复权表已定向更新")
     elif blocker:
         issues.append(
             "生产复权表未更新："
@@ -1832,8 +1840,33 @@ def _format_cninfo_primary_daily_report(result: Dict[str, Any]) -> str:
         )
         coverage = _daily_count(canonical.get("missing_coverage_count"))
         canonical_line = f"生产复权表: 已定向更新 {merged_rows} 行"
+        canonical_extra = []
         if coverage:
-            canonical_line += f"（本轮补齐覆盖缺口 {coverage} 只）"
+            canonical_extra.append(f"本轮补齐覆盖缺口 {coverage} 只")
+        if isolated_blocked:
+            isolated_ids = [
+                str(item).strip()
+                for item in (
+                    canonical.get("isolated_blocked_instrument_ids") or []
+                )
+                if str(item).strip()
+            ]
+            if isolated_ids:
+                preview = "、".join(isolated_ids[:5])
+                if (
+                    len(isolated_ids) > 5
+                    or isolated_blocked > len(isolated_ids)
+                ):
+                    preview += " 等"
+                canonical_extra.append(
+                    f"隔离 {isolated_blocked} 只受阻标的未合入：{preview}"
+                )
+            else:
+                canonical_extra.append(
+                    f"隔离 {isolated_blocked} 只受阻标的未合入"
+                )
+        if canonical_extra:
+            canonical_line += "（" + "；".join(canonical_extra) + "）"
         lines.append(canonical_line)
     elif blocker:
         cutoff_bits = [_CANONICAL_BLOCKER_ZH.get(blocker, blocker)]
