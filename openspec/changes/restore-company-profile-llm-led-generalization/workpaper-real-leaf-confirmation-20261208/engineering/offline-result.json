@@ -1,0 +1,34 @@
+{
+  "state": "offline_direct_checks_only",
+  "tests": 7,
+  "failures": 0,
+  "errors": 0,
+  "passed": true,
+  "network_events": [],
+  "real_leaf_runs": 0,
+  "supplier_http": 0,
+  "llm_responses": 0,
+  "temporary_roots": "TemporaryDirectory company-profile-6hd-b1-* removed on exit",
+  "actual_captures": "two A original runs remain frozen at harness 6faf602e4d4add6e8df54c4926f74cb11a5634d68aab09b3dd1aaae472268deb; no reruns",
+  "prospective_fixes": [
+    "original reader distinguishes profiles from pending checkpoints",
+    "main + new worker profiling restored and first events deduplicated per thread",
+    "NFS cleanup closes worker lock before unlinking lock/removing root; active worker refused"
+  ],
+  "original_limitations": "original passed=false preserved: recursive-JSON misclassification AND main-thread-only profiler missed worker calls; no retroactive observed-event claim",
+  "source_sha256": {
+    "openspec/changes/restore-company-profile-llm-led-generalization/workpaper-real-leaf-confirmation-20261208/engineering/capture_leaf.py": "68e32622d10a683fecc5781ea1e23695245ae23f5e3ff7ccbc0ced02b9f30d02",
+    "openspec/changes/restore-company-profile-llm-led-generalization/workpaper-real-leaf-confirmation-20261208/engineering/test_capture_leaf.py": "f59ae70bc3fc551e2b51ed4b869ab7ef5275916f548c6b6560882400d89efa6d",
+    "openspec/changes/restore-company-profile-llm-led-generalization/workpaper-hosted-prospective20-20261207/engineering/hosted_run.py": "bd6231c4c30737e10da1ff73e6c810002499b3b2facef777b83810b0d42450c8",
+    "openspec/changes/restore-company-profile-llm-led-generalization/workpaper-v19-prospective20-20261207/engineering/live_operator.py": "7afd6f62c007a38e10a3f7e41c7c86ddf8d421aa86369767a040ba3ed205203e",
+    "research/company_profile/task_entry.py": "8b941b6d46484ce5df73f1d717647a58801685c553832b044507e5ab5ff3e146",
+    "utils/llm/client.py": "45deaff3a10d9b5f96cb83445a19efae62ab6497f0d9c3bdb74a543d85e99a8c",
+    "utils/llm/budget.py": "b662c9ef359d569b673b37b5340fa089e4c4264df15f2195744a61ad004e74a3"
+  },
+  "prepare": "bash scripts/quote_dev_env.sh /home/python/miniconda3/envs/Quote/bin/python -B /home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-real-leaf-confirmation-20261208/engineering/capture_leaf.py --prepare",
+  "capture": "same CLI --capture --root <returned private root> --stock <603181.SH|920020.BJ> --allow-dns-tls; A approved environment ONLY",
+  "roots": "one independent QuoteBak/company-profile-6hc-b2-6hd-b1-* per stock; no group/18/unit",
+  "cleanup": "same CLI --cleanup --root <root>, after A retained one compact capture-summary; removes app/native/test DB/receipts",
+  "authority": "no authority at prepare; controlled approval/freeze/group-start/first-run removed in capture finally; SIGTERM unwinds; SIGKILL requires explicit cleanup",
+  "limits": "not real DNS/TLS/leaf proof or semantic success; reuse HC 3/12mock and unchanged host evidence, not rerun"
+}

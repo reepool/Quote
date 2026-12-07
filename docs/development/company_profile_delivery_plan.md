@@ -1,5 +1,7 @@
 # 公司画像交付路径与开发任务卡
 
+2026-12-08 [6.HD真实登记入口确认与条件交付准备](../../openspec/changes/restore-company-profile-llm-led-generalization/workpaper-real-leaf-confirmation-20261208/result.md)：A冻范围、B1最低捕获/B2原薄派发并行，皇马/泰凯英真实asset登记/封存leaf/原owner及guard回执预算已到最低delegate；0模型HTTP/响应/画像。测试checkpoint/线程观察误判独核纠正，原结果一套保留，不为日志再跑。下一只提同名单修复后研究交付：先原两股完整链及A实际原文/当前稿/读取预算核验，再同次授权内放余18；组时钟不重置，失败或漂移停未派，在途原限收尾。不是新未见S2、HC重判或借旧余额；95/99/18/19与金融无保险限制保持，不自动100/主库/生产。有限Review/strict/601保护及本人测试根清理同卡；具体新资源批准前不可发送。
+
 2026-12-08 [6.HC原ID误绑定首发失败收口](../../openspec/changes/restore-company-profile-llm-led-generalization/workpaper-hosted-prospective20-20261207/execution-result.md)：2已用入口/18未派/0稿，原thin leaf预期report_id回退公告号与实际登记资产ID不一致，全部在发送前guard处拒绝，HTTP模型0；277901原未知预留保留、失败不退回。A已零网络复现并承认原fixture/人工匹配guard测试没覆盖真实登记链；仅工作区前瞻用source.asset_id精确身份和无稿原失败终态保真3直接case/12边界通过，原frozen302不动/不续run。368原件一套归档、原20查询notfound/主119601/shared13/旧分保护及本人清理/Git同卡；后续须针对ID真实入口有界验证再决定运行，不自动续18、凑新20/扩100或主API/生产，非模型问题不交LLM组乱改。
 
 2026-12-08 [6.HC固定20一次整包准备收口](../../openspec/changes/restore-company-profile-llm-led-generalization/workpaper-hosted-prospective20-20261207/result.md)：按用户同意合并原17未启动＋3未见制造（保隆603197/思源002028/精创920035），不先17再20、不重跑原3。A20/60独立源参考和95页/核心风险先冻；B1源/cache资格、B2原普通run有限托管/资源/加载准备同卡落实，12mock完整链+11/1直接边界及实际sealed helper/host/env装载通过。302文件/20planned/3新native唯一待批seal，真实0/20/0可发送授权。下一只需一次明确固定名单/银行证券限制/首发300M700物理180600秒两在途预算批准后整组冻结执行，不再拆准备小卡；旧失败/额度不复活、后继付费不暗增、100/主API发布/生产不自动放行。本人过程物一套后清，唯一seal取消或实跑归档后清，主119601/shared13及既有并行改动保护、有限Review/strict/隔离Git同卡收口。

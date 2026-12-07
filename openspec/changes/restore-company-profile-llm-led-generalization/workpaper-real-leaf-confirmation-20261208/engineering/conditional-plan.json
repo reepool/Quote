@@ -1,0 +1,133 @@
+{
+  "state": "proposed",
+  "authorization_status": "proposed",
+  "approval_reference": "",
+  "scope": "repair_delivery_first_two_then_rest",
+  "classification": "same-cohort corrected-entry research delivery and quality assessment; not HC first-run pass or new unseen S2",
+  "code": {
+    "baseline_head": "6d84f467b34725f1891c66717328f058374aa75e",
+    "baseline_hosted_run_git_blob": "02dab07a5ac657d95bef96db5ad6a61797f6e49b",
+    "baseline_hosted_run_sha256": "aa85c9c9d71afca149cefde17793e202eb89bf1f49d6c8cc715ed6b5ba9779c1",
+    "current_hosted_run_sha256": "bd6231c4c30737e10da1ff73e6c810002499b3b2facef777b83810b0d42450c8",
+    "delta": "+135/-8; existing verify, dispatcher bootstrap, one phase2 gate and optional seal-only prospective manifest; no helper file or release creator",
+    "prior_dispatch_and_capture_source_sha256": "f23d9a752679d5e7e7b9e9d27815f6e5372ec11ad24d3eeab1f1fb737f39239e",
+    "last_source_change": "Only seal(manifest_file=None)/seal-only --manifest: current identity and cohort/index/reference pins, plus manifest bytes binding; leaf/dispatch/phase2 behavior unchanged"
+  },
+  "inputs": {
+    "cohort": "workpaper-hosted-prospective20-20261207/source/cohort.json",
+    "references": "workpaper-hosted-prospective20-20261207/reference-freeze.json",
+    "native_index": "workpaper-hosted-prospective20-20261207/source/cache-index.json",
+    "knowledge_cutoff": "2026-12-07",
+    "first_two": ["603181.SH", "920020.BJ"],
+    "remaining_original_eighteen": [
+      "920029.BJ", "000428.SZ", "000507.SZ", "600787.SH", "603598.SH", "600368.SH",
+      "002707.SZ", "600919.SH", "601229.SH", "002797.SZ", "000686.SZ", "000027.SZ",
+      "000090.SZ", "600128.SH", "000301.SZ", "603197.SH", "002028.SZ", "920035.BJ"
+    ],
+    "models_and_policies": "unchanged original typed plans, dual pools, high/xhigh and original owner routing; references never enter model inputs"
+  },
+  "resources": {
+    "each": {
+      "seconds": 18000, "tokens": 15000000, "physical_requests": 35, "recoveries": 8,
+      "max_per_logical_request": 1, "logical_seconds": 2700, "priced_cost_cny": "10",
+      "billing_mode": "development_unpriced"
+    },
+    "group": {
+      "companies": 20, "tokens": 300000000, "physical_requests": 700, "recoveries": 160,
+      "seconds": 180600, "max_in_flight": 2, "successor_paid_entries": 0,
+      "priced_portion_cny": "200", "unpriced_total": "unknown"
+    },
+    "ownership": "original business owner retains company deadline/ledger/recovery/cost admission; no reset/refund of HC unknown277901",
+    "a_wait": "original group clock continues; require at least 18000+180 seconds for a new company; original leaf also checks after preflight"
+  },
+  "private_seal": {
+    "state": "explicit_prospective_manifest_seal_supported; actual A manifest/native seed/root not materialized by B2",
+    "historic_HC_manifest_plans_and_sealed_archive": "read-only; do not rewrite to fit current code",
+    "capture_roots_and_authority": "never reused",
+    "source_identity_entry": "HC engineering/prepare.py identities() reads current required files without changing manifest",
+    "regenerate_metadata_command": "source scripts/quote_dev_env.sh && /home/python/miniconda3/envs/Quote/bin/python -B -c 'import json,sys; sys.path.insert(0, \"openspec/changes/restore-company-profile-llm-led-generalization/workpaper-hosted-prospective20-20261207/engineering\"); import prepare as p; print(json.dumps(dict(state=\"proposed\", scope=\"repair_delivery_first_two_then_rest\", files=p.identities(), cohort_sha256=p.sha(p.CARD/\"source/cohort.json\"), plans_index_sha256=p.sha(p.HERE/\"plans-index.json\"), reference_freeze_sha256=p.sha(p.CARD/\"reference-freeze.json\")), sort_keys=True, indent=2))'",
+    "prospective_manifest": "A saves that exact current output as HD engineering/prospective-seal-manifest.json; no HC manifest/plans mutation. Explicit seal validates all pins, copies current files using existing code and includes this manifest hash in source_bindings. Default seal without --manifest keeps old behavior.",
+    "native_material": "reuse existing17 native pins; restore ONLY archived603197.SH/002028.SZ/920035.BJ compressed native packets into a fresh A-designated private0700 seed; verify cache-index hashes; no PDF/DB/full-root copy or capture root reuse",
+    "fresh_native_seed_shape": {
+      "file": "<fresh seed root>/seal.json; existing --native-seed-root input, no new API",
+      "app": "<fresh seed root>/app",
+      "files": {}, "plans": {}, "source_bindings": {},
+      "native": {
+        "603197.SH": {"artifact_path": "<fresh seed>/native/603197.SH.json.gz", "sealed_path": "<same path>", "artifact_sha256": "<exact cache-index hash>"},
+        "002028.SZ": {"artifact_path": "<fresh seed>/native/002028.SZ.json.gz", "sealed_path": "<same path>", "artifact_sha256": "<exact cache-index hash>"},
+        "920035.BJ": {"artifact_path": "<fresh seed>/native/920035.BJ.json.gz", "sealed_path": "<same path>", "artifact_sha256": "<exact cache-index hash>"}
+      },
+      "constraint": "Fresh immediate QuoteBak/company-profile-6hc-b2-* root, private0700; three native files plus metadata only, no approval.json/entry/group files; existing verify(authority=False) checks their hashes. Never use capture or historic authorized roots."
+    },
+    "seal_command": "/home/python/miniconda3/envs/Quote/bin/python -B openspec/changes/restore-company-profile-llm-led-generalization/workpaper-hosted-prospective20-20261207/engineering/hosted_run.py seal --root <new private0700 QuoteBak/company-profile-6hc-b2-6hd-A-assigned-root> --manifest <absolute HD engineering/prospective-seal-manifest.json> --native-seed-root <fresh private0700 QuoteBak/company-profile-6hc-b2-6hd-A-assigned-native-seed>",
+    "existing_execution_entry": "After planned seal, use app/HC engineering/hosted_run.py inspect --root <new root>; start/dispatch/leaf remain unavailable without actual new exact approval/freeze",
+    "limit": "B2 creates no actual source snapshot/root/freeze/approval and does not run seal/inspect on real reports. A can now freeze the current files and use the existing executable seal path with --manifest; no future adapter development is needed. Planned seal/inspection is not paid start authority."
+  },
+  "future_approval_shape_only": {
+    "authorization_status": "proposed",
+    "approval_reference": "",
+    "scope": "repair_delivery_first_two_then_rest",
+    "seal_sha256": "<new exact seal bytes sha256>",
+    "a_final_freeze_sha256": "<new exact A final-freeze bytes sha256>",
+    "order": "<exact original20 array above>",
+    "budget": "<exact resources.group object above>",
+    "note": "Not an approval.json and not send authority. A future new concrete human approval must bind actual seal/freeze/order/budget; absent/proposed/planned inputs cannot start."
+  },
+  "a_phase2_operator_input": {
+    "file": "<new private run root>/phase2-release.json",
+    "permissions": "regular file, owner=current operator uid, private0600; audits also within same private root; atomic complete write recommended",
+    "shape": {
+      "scope": "repair_delivery_first_two_then_rest",
+      "operator": "A",
+      "decision": "release_remaining_original_eighteen",
+      "seal_sha256": "<this run seal.json bytes hash>",
+      "group_start_sha256": "<this run group-start.json bytes hash>",
+      "approval_sha256": "<this run approval.json bytes hash>",
+      "bindings": {"603181.SH": "<binding below>", "920020.BJ": "<binding below>"},
+      "source_audits": {
+        "603181.SH": {"path": "a-review/603181.SH.json", "sha256": "<independent audit file bytes hash>"},
+        "920020.BJ": {"path": "a-review/920020.BJ.json", "sha256": "<independent audit file bytes hash>"}
+      }
+    },
+    "binding": {
+      "report": "<exact original reader full report object; report_id=registered source.asset_id, not announcement ID>",
+      "source_sha256": "<cohort document_version>",
+      "current_work_id": "<original research_profile latest_reading_work_id>",
+      "workpaper_sha256": "<that current reading workpaper_sha256 from original reader>",
+      "business_terminal_sha256": "<company business-terminal.json bytes hash>",
+      "owner_result_sha256": "<company owner-result.json bytes hash>",
+      "ledger_sha256": "<original checkpoint/executions/run_id/budget.json bytes hash>"
+    },
+    "independent_audit_shape": {
+      "operator": "A",
+      "basis": "independent_original_source_review",
+      "binding": "<same company's exact binding object above>",
+      "audited_scope": "<A actual core-three-question and audited source scope; not model self-review>",
+      "limitations": "<A actual limits and remaining unknowns>",
+      "decision": "core_three_questions_supported_no_unhandled_bottom_line_in_audited_scope"
+    },
+    "semantics": "A judges source truth of actual complete automatic drafts. Program only validates local operator input/hash/current reader and original technical results. No all-field completeness, initial-draft99 or model-agreement truth test.",
+    "failure_action": "On clearly failed core or unhandled bottom-line issues A writes original STOP_DISPATCH (or a rejecting release). One failed/unknown first2, block/stop, stale release/current draft or no full company window stops undispatched; original inflight drains. No per-stock user approval."
+  },
+  "quality_and_limits": "Old95/99,18initial/19eventual and source-audit sampling/insufficient-all-check remain; first-read/complete-auto/A-protected and HC-first-run/this-successor separate. No new unseenS2/second20/21st/100/main119601/shared13/production authority.",
+  "verification": {
+    "command": "source scripts/quote_dev_env.sh && /home/python/miniconda3/envs/Quote/bin/python -B openspec/changes/restore-company-profile-llm-led-generalization/workpaper-real-leaf-confirmation-20261208/engineering/test_conditional_dispatch.py",
+    "scope": "short fake host, original dispatcher/bootstrap and mocked reader identity only; no model response/profile semantics/HTTP/units; original12HC boundaries and full fixture reused, not rerun",
+    "status": "Prior unchanged dispatch/gate/bootstrap12/12 passed61.862seconds. After the sole seal change, only the new direct offline metadata case ran:1/1 passed6.940seconds; no broad/capture reruns. Ruff --select F and scoped diff --check passed on final source.",
+    "seal_test_command": "source scripts/quote_dev_env.sh && /home/python/miniconda3/envs/Quote/bin/python -B openspec/changes/restore-company-profile-llm-led-generalization/workpaper-real-leaf-confirmation-20261208/engineering/test_conditional_dispatch.py ConditionalDispatch.test_prospective_manifest_current_and_stale",
+    "test_source_sha256": "0eb6859241b897c02286b7d73d7eb5b31d9d8dfdbb9ac4216f88232aeb002e32",
+    "short_proof": [
+      "Exactly original first2 dispatch, two observed waiting iterations with remaining18 and no third admission; valid private A gate then exactly original remaining18",
+      "Missing release keeps waiting; A wait consumes original group clock, insufficient complete company window dispatches no remaining company",
+      "One first2 failure or unknown stops all remaining18; original inflight drains and unknown reservations stay charged",
+      "A core-failure STOP_DISPATCH and in-flight BLOCK_SENDS stop later dispatch",
+      "Stale group/seal/approval/report/source/work/workpaper binding, non-private file, incomplete owner, wrong audit decision/binding and model/accurate=true substitutes rejected",
+      "Ordinary scope compatible; duplicate group refused; missing/proposed authority cannot start; scope-authority positive fixtures exist only in memory, never as paid approval files",
+      "Actual dispatcher uses original app bootstrap and checks reader file path; fake host/reader identity stubs are not a sealed-capture or semantic-quality claim",
+      "New seal-only direct fixture accepts current prospective metadata into20planned paths without any sourcecopy; stale files/cohort/index/reference pins rejected before app creation; default old behavior/historic manifest unchanged; manifest hash retained as a source binding"
+    ],
+    "earlier_failures": "base conda lacked pandas; first corrected-env run behavior passed but NFS log handle cleanup failed (fixed shutdown); memory authority fixture path lacked slash (fixed test only); A standalone entry lacked research import path (fixed original bootstrap, no PYTHONPATH required)",
+    "network": "Python tests audit-deny sockets. Initial OpenSpec CLI attempted built-in telemetry DNS and failed; no model HTTP. No further CLI telemetry invoked."
+  },
+  "handoff": "Only HC hosted_run.py plus HD test_conditional_dispatch.py/conditional-plan.json. No commit/push. A reports both actualcapture completed and independently checked original receipt/payload/hash/budget and sealed reader query0; B1 summary false/profile-observation gaps are not model/quality success and no rerun is requested. Sole later source delta is prospective seal input. All self-created test directories cleaned, including first NFS log-cleanup failure's NOT_PAID_APPROVAL fixture (45 logical bytes) and empty logs/lock/root; no capture/B1 roots touched. Finite self-review found no outstanding blocker; actual A snapshot/paid approval and future source judgment remain distinct."
+}

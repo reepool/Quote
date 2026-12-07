@@ -1,0 +1,197 @@
+{
+  "stock": "920020.BJ",
+  "independent_passed": true,
+  "original_harness_passed": false,
+  "original_summary_sha256": "1b6c29d48d65ec55bd430d8ff2e6bf6c5fcbabadbaf0f60f8788cc1fe8496294",
+  "sealed_source_sha256": "11d2fba560eb8a366fca029466b85ad64c690b436acffbf6a3ce5581c2fd0f5d",
+  "delegate_calls": 1,
+  "capture": {
+    "url": "https://scorpio.reepool.com/v1/chat/completions",
+    "report": {
+      "instrument_id": "920020.BJ",
+      "report_id": "asset_27bac67dafb588fe820e29bb2c42db38",
+      "document_version": "cd4f495c519306020fd0be24234265df645592df1f385a40862fa0a4a9e675b0",
+      "report_period": "2025-12-31",
+      "published_at": "2026-04-14T16:00:00+00:00",
+      "document_type": "annual_report"
+    },
+    "model": "deepseek-v4-flash",
+    "heading_keys": [
+      "section_columns",
+      "sections"
+    ],
+    "heading_sha256": "3ed131f9a38e71ba4059a2d0170ba0f6dfc58dc3468c1852c2b133f501c6484b",
+    "heading_count": 1018,
+    "heading_preview": [
+      [
+        "section-0001",
+        null,
+        "第一节 重要提示、目录和释义"
+      ],
+      [
+        "section-0002",
+        "section-0001",
+        "1、是否存在退市风险"
+      ],
+      [
+        "section-0003",
+        "section-0001",
+        "2、本期重大风险是否发生重大变化"
+      ]
+    ],
+    "section_guide_version": "company_profile_section_guide.2026-12-06.focused-review.v11",
+    "payload_sha256": "c6ec45874217a143f0313fa64288fae1091bad3d688f62e381e25f4daa83b2c9",
+    "original_receipt_at_capture_sha256": "719450d956b71151c84ff7f672a92eeefea3fcfab958a28cd94b7275054d4fe1",
+    "reserved_ledger_at_capture_sha256": "1efd86edfd6e4a53a26ec864203d725598117c734b8814e1e3001c0c39646c07",
+    "physical_requests_at_capture": 1,
+    "headers_retained": false
+  },
+  "profiles": [],
+  "pending_files": [
+    "companies/920020.BJ/output/company_profile_common_core.v1/checkpoints/bp-work-f5018b70f3e86f1e18cdfa67.json"
+  ],
+  "ledger": {
+    "sha256": "da4c05e265e8ead4fd96d06a2ea92a04faae985c95eca0313fb8402c02e76fec",
+    "physical_requests": 1,
+    "statuses": [
+      "failed_or_cancelled"
+    ],
+    "charged_tokens": 131277,
+    "usage": "no supplier response; test reservation only"
+  },
+  "receipt": {
+    "sha256": "4740b0043c8d7a7de095e3576a881e36e0e7572086308ca063250bca25a7b08c",
+    "error_type": "BoundaryCaptured",
+    "has_response": false
+  },
+  "original_functions": {
+    "openspec/changes/restore-company-profile-llm-led-generalization/workpaper-hosted-prospective20-20261207/engineering/hosted_run.py:leaf": {
+      "source_sha256": "f23d9a752679d5e7e7b9e9d27815f6e5372ec11ad24d3eeab1f1fb737f39239e",
+      "code_sha256": "f1380ba62db3e9c15551ad55975eda06f659b966367538c0e19844ebf29e0b7e"
+    },
+    "openspec/changes/restore-company-profile-llm-led-generalization/workpaper-hosted-prospective20-20261207/engineering/hosted_run.py:verify": {
+      "source_sha256": "f23d9a752679d5e7e7b9e9d27815f6e5372ec11ad24d3eeab1f1fb737f39239e",
+      "code_sha256": "c4c7b13a937ab0b0f7e46ef3d13f63375c716539ed841f5b2145403870504a68"
+    },
+    "openspec/changes/restore-company-profile-llm-led-generalization/workpaper-v19-prospective20-20261207/engineering/live_operator.py:bootstrap": {
+      "source_sha256": "7afd6f62c007a38e10a3f7e41c7c86ddf8d421aa86369767a040ba3ed205203e",
+      "code_sha256": "e3c5cf6363445491983ec417e756191b22b908b2112a437b10f920e583e14eef"
+    },
+    "openspec/changes/restore-company-profile-llm-led-generalization/workpaper-hosted-prospective20-20261207/engineering/hosted_run.py:expected_wire_report": {
+      "source_sha256": "f23d9a752679d5e7e7b9e9d27815f6e5372ec11ad24d3eeab1f1fb737f39239e",
+      "code_sha256": "e88bf68821dabc28611157177756f83bb6019627cbbb5e24e9cbbcb32606712a"
+    },
+    "openspec/changes/restore-company-profile-llm-led-generalization/workpaper-hosted-prospective20-20261207/engineering/hosted_run.py:dns_tls": {
+      "source_sha256": "f23d9a752679d5e7e7b9e9d27815f6e5372ec11ad24d3eeab1f1fb737f39239e",
+      "code_sha256": "019c908bb8858d6d65e6084eac5d6a929a63801b848022383be5fcc42c8a97b9"
+    },
+    "openspec/changes/restore-company-profile-llm-led-generalization/workpaper-hosted-prospective20-20261207/engineering/hosted_run.py:send_guard": {
+      "source_sha256": "f23d9a752679d5e7e7b9e9d27815f6e5372ec11ad24d3eeab1f1fb737f39239e",
+      "code_sha256": "66a53b4318eac784ea90f9eda35e48ded37fa18b7404421be155b1000e7d2c70"
+    },
+    "openspec/changes/restore-company-profile-llm-led-generalization/workpaper-v19-prospective20-20261207/engineering/live_operator.py:dependencies": {
+      "source_sha256": "7afd6f62c007a38e10a3f7e41c7c86ddf8d421aa86369767a040ba3ed205203e",
+      "code_sha256": "178e7990502424cc468678ced1d8b9c0ff3349003dc7548f91cd6ee3e3228ea5"
+    },
+    "research/business_profile_production_operations.py:register_business_profile_shared_annual_report_asset": {
+      "source_sha256": "e4827d7a11a42338bf0f2be0e7bcc16945c85669001ae2ae85b07a66ccf6aea6",
+      "code_sha256": "87dd48b9f6172be12b938700f523784f51b8f0fc8bf607283db87d374a6fa96d"
+    },
+    "research/company_profile/task_entry.py:execute_configured_task": {
+      "source_sha256": "8b941b6d46484ce5df73f1d717647a58801685c553832b044507e5ab5ff3e146",
+      "code_sha256": "38bbc81507fa39caa5996ea7b8dd8689de78123bb78402e3106dde60cc68c51d"
+    },
+    "utils/llm/client.py:LlmClient.__init__": {
+      "source_sha256": "45deaff3a10d9b5f96cb83445a19efae62ab6497f0d9c3bdb74a543d85e99a8c",
+      "code_sha256": "2f4232b831e189f6d1b2c9e34e5342b31ddff003b9b055270447b9c7f9ccd442"
+    }
+  },
+  "called_required": [
+    "LlmClient.__init__",
+    "bootstrap",
+    "dns_tls",
+    "execute_configured_task",
+    "expected_wire_report",
+    "register_business_profile_shared_annual_report_asset",
+    "verify"
+  ],
+  "captured_harness_sha256": "6faf602e4d4add6e8df54c4926f74cb11a5634d68aab09b3dd1aaae472268deb",
+  "worker_thread_observation": "sys.setprofile did not sample guard/receipt/budget worker calls; original receipt and ledger plus unchanged source construction establish boundary, not fabricated trace events",
+  "request_receipt_payload_equal": true,
+  "dns_tls": {
+    "hosts": {
+      "api.deepseek.com": {
+        "dns": true,
+        "tls": "TLSv1.3"
+      },
+      "open.bigmodel.cn": {
+        "dns": true,
+        "tls": "TLSv1.3"
+      },
+      "scorpio.reepool.com": {
+        "dns": true,
+        "tls": "TLSv1.3"
+      }
+    },
+    "same_process": true,
+    "supplier_requests": 0
+  },
+  "socket_events": [
+    {
+      "event": "socket.bind",
+      "allowed": false,
+      "phase": "closed"
+    },
+    {
+      "event": "socket.getaddrinfo",
+      "allowed": true,
+      "phase": "dns_tls"
+    },
+    {
+      "event": "socket.getaddrinfo",
+      "allowed": true,
+      "phase": "dns_tls"
+    },
+    {
+      "event": "socket.connect",
+      "allowed": true,
+      "phase": "dns_tls"
+    },
+    {
+      "event": "socket.getaddrinfo",
+      "allowed": true,
+      "phase": "dns_tls"
+    },
+    {
+      "event": "socket.getaddrinfo",
+      "allowed": true,
+      "phase": "dns_tls"
+    },
+    {
+      "event": "socket.connect",
+      "allowed": true,
+      "phase": "dns_tls"
+    },
+    {
+      "event": "socket.getaddrinfo",
+      "allowed": true,
+      "phase": "dns_tls"
+    },
+    {
+      "event": "socket.getaddrinfo",
+      "allowed": true,
+      "phase": "dns_tls"
+    },
+    {
+      "event": "socket.connect",
+      "allowed": true,
+      "phase": "dns_tls"
+    }
+  ],
+  "termination": "BoundaryCaptured",
+  "duplicate_leaf": "FileExistsError",
+  "authority_removed": true,
+  "supplier_http": 0,
+  "llm_responses": 0,
+  "old_hc_ledger_reused": false
+}

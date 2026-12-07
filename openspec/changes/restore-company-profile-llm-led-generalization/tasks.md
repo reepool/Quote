@@ -1,5 +1,12 @@
 # 实施任务：A/B 连续开发与末端审核
 
+### 6.HD 真实登记leaf修复确认与同名单条件交付准备
+
+- [x] 6.HD1 用户继续后A冻结零LLM真实登记/封存leaf/原owner/guard/回执直至最底transport捕获的范围，B1capture/B2同名单条件派发并行；不绕verify/guard、不手填匹配身份、不借HC原授权，主119601/shared13/旧失败与未知账保护。
+- [x] 6.HD2 皇马/泰凯英经当前sealed实际leaf真实源登记和原configured链，原报告资产ID自动构造、guard/原回执/预算后最底delegate各捕获一次；0模型HTTP/响应/画像，实际DNS/TLS与capture严格分列，错误报告/版本仍拒绝、重复身份marker保持。原harness checkpoint/线程观察误判保留，A按原reader和实际回执/账本独核通过，测试前瞻修正不重跑。
+- [x] 6.HD3 原HC薄适配显式新增同名单修复后先2/经A实际原文及版本/预算/读取核验再18的scope/一次gate，原ordinary兼容，原组clock不重置；无新付费批准不能启动，旧首发与后继分列、不称新未见S2或自动100。显式prospective manifest保旧清单不改且允许新源码封存，302当前身份和20原计划/参考绑定已备，无可发送authority。
+- [x] 6.HD4 A独立核capture真实源/载荷/已落原回执和0实际HTTP、有限正反例/Review/strict及601/旧证据/dirty保护；必要证据一套后清受控authority/测试库/副本，隔离普通Git。7项capture/清理与13项条件派发通过；NFS打开锁清理缺陷已修，原两根已删，旧证据/601基线不变。只有具体新同名单条件预算批准后才可实际发，不追加样本或未批准窗口。
+
 ### 6.HC 原17未派＋3未见制造一次同版完整验收/交付准备
 
 - [x] 6.HC1 用户同意合并方案，A冻同卡/标准/既有主119601和GZ/HB原失败保护，B1核资格源/cache、B2原run/有限host/资源并行；本轮0新供应商/可发送绑定，不沿旧余额或自动S3/生产。

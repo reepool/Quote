@@ -1,7 +1,7 @@
 """6.HC finite max-two host dispatch; each leaf invokes the original run once.
 
 No grant creator is supplied. seal() only creates private planned inputs.
-Actual start requires A's final freeze and a later exact, first-run-only approval.
+Actual start requires A's final freeze and a later exact scope-specific approval.
 HB operator is imported unchanged; no threads, business loops or HTTP lock patch.
 """
 from __future__ import annotations
@@ -22,6 +22,7 @@ from urllib.parse import urlsplit
 
 from prepare import (
     BAK,
+    BUDGET,
     CARD,
     HERE,
     REPO,
@@ -35,6 +36,8 @@ from prepare import (
 
 GROUP_SECONDS = 180600
 MAX_IN_FLIGHT = 2
+REPAIR_SCOPE = 'repair_delivery_first_two_then_rest'
+FIRST_TWO = ['603181.SH', '920020.BJ']
 HOSTS = {'scorpio.reepool.com', 'api.deepseek.com', 'open.bigmodel.cn'}
 COMPLETE = {'completed', 'completed_with_open_findings'}
 ENGINEERING_REL = Path('openspec/changes/restore-company-profile-llm-led-generalization/workpaper-hosted-prospective20-20261207/engineering')
@@ -88,16 +91,23 @@ def seal_native(original, code, root, *, sealed_source=None):
     return result
 
 
-def seal(root, *, native_seed_root=None):
+def seal(root, *, native_seed_root=None, manifest_file=None):
     """One disposable application snapshot, no secrets or authorized plans."""
     if (root/'seal.json').exists():
         raise FileExistsError('seal is exclusive')
     lock = (root/'seal.lock').open('x')
     with lock:
         fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
-        manifest = read(HERE/'seal-manifest.json')
+        manifest_path = Path(manifest_file).resolve(strict=True) if manifest_file else HERE/'seal-manifest.json'
+        manifest = read(manifest_path)
         if manifest['files'] != identities():
             raise ValueError('preparation identity drift; regenerate before A freeze')
+        if manifest_file and (
+            manifest.get('state') != 'proposed' or manifest.get('scope') != REPAIR_SCOPE
+            or manifest.get('cohort_sha256') != sha(CARD/'source/cohort.json')
+            or manifest.get('plans_index_sha256') != sha(HERE/'plans-index.json')
+            or manifest.get('reference_freeze_sha256') != sha(CARD/'reference-freeze.json')):
+            raise ValueError('prospective manifest must pin current cohort/index/references')
         index = read(HERE/'plans-index.json')
         cohort = read(CARD/'source/cohort.json')
         cache_path = CARD/'source/cache-index.json'
@@ -147,6 +157,8 @@ def seal(root, *, native_seed_root=None):
                              str(CARD/'reference-freeze.json'):sha(CARD/'reference-freeze.json')},
             host_root=str(BAK/('company-profile-6hb-b2-6hc-'+root.name.removeprefix('company-profile-6hc-b2-'))),
             authorization_status='planned', supplier_calls=0, secrets_copied=False)
+        if manifest_file:
+            result['source_bindings'][str(manifest_path)] = sha(manifest_path)
         write(root/'seal.json', result)
         return dict(state='sealed_planned_only', seal_sha256=sha(root/'seal.json'), plans=20)
 
@@ -176,16 +188,21 @@ def verify(root, *, authority=True):
                         priced_portion_cny='200', unpriced_total='unknown')
         if (approval.get('authorization_status') != 'authorized' or not approval.get('approval_reference')
             or approval.get('seal_sha256') != sha(root/'seal.json') or approval.get('order') != frozen['order']
-            or approval.get('budget') != expected or approval.get('scope') != 'ordinary_first_run_only'
+            or approval.get('budget') != expected
+            or approval.get('scope') not in {'ordinary_first_run_only', REPAIR_SCOPE}
             or approval.get('a_final_freeze_sha256') != sha(root/'a-final-freeze.json')
             or freeze.get('seal_sha256') != sha(root/'seal.json')
             or freeze.get('core_conditions') != 60 or freeze.get('company_count') != 20
             or freeze.get('human_references_excluded_from_model') is not True
             or freeze.get('reference_files')!=expected_references):
-            raise ValueError('exact final A freeze and new first-run-only approval required')
+            raise ValueError('exact final A freeze and new scope-specific approval required')
+        if approval['scope'] == REPAIR_SCOPE and (
+            frozen['order'][:2] != FIRST_TWO or len(set(frozen['order'])) != 20):
+            raise ValueError('repair delivery requires the original fixed20 and first two')
         for path, digest in freeze['reference_files'].items():
             if sha(path) != digest:
                 raise ValueError('independent reference freeze drift')
+        frozen = {**frozen, 'dispatch_scope': approval['scope']}
     return frozen
 
 
@@ -369,9 +386,95 @@ def command(frozen, action, root, code=None):
 
 def dispatch(root):
     frozen = verify(root)
+    if frozen.get('dispatch_scope') == REPAIR_SCOPE:
+        app = Path(frozen['app'])
+        helper = module('sealed_phase2_reader_dependency', app/GZ_REL/'live_operator.py')
+        helper.bootstrap(app, root)  # dispatcher is a fresh process, not a leaf
+        from research.company_profile import reads
+        if Path(reads.__file__).resolve() != app/'research/company_profile/reads.py':
+            raise ValueError('phase2 reader must resolve inside this sealed application')
     with (root/'dispatch.lock').open('a') as owner:
         fcntl.flock(owner, fcntl.LOCK_EX | fcntl.LOCK_NB)
         return _dispatch(root,frozen)
+
+
+def phase2_gate(root, frozen, rows):
+    """Check A's private local input, not the truth of model/source assertions.
+
+    A judges the current complete automatic draft's three core questions and
+    unhandled bottom-line errors within the declared audited scope. No initial
+    draft accuracy threshold, all-field completeness or model vote is inferred.
+    """
+    from research.company_profile.reads import CompanyProfileReadService
+
+    def trusted(path):
+        path = Path(path)
+        if (path.is_symlink() or not path.resolve().is_relative_to(root.resolve())
+            or not path.is_file() or path.stat().st_mode & 0o077
+            or path.stat().st_uid != os.getuid()):
+            raise ValueError('A input must be a private local operator file')
+        return read(path)
+
+    if len(rows) < 2 or {r['instrument_id'] for r in rows[:2]} != set(FIRST_TWO):
+        raise ValueError('first two technical chains not complete')
+    bindings = {}
+    for code in FIRST_TWO:
+        row = next(r for r in rows if r['instrument_id'] == code)
+        base = root/'companies'/code
+        terminal = read(base/'business-terminal.json')
+        result = read(base/'owner-result.json')
+        plan = read(frozen['plans'][code]['path'])
+        ledger_path = Path(plan['checkpoint_root'])/'executions'/plan['run_id']/'budget.json'
+        ledger = read(ledger_path)
+        items = (result.get('review_batch') or {}).get('items') or []
+        item = items[0] if len(items) == 1 else {}
+        if (row.get('success') is not True or row.get('outcome') != 'completed'
+            or row.get('host_terminal', {}).get('result') != 'normal'
+            or terminal.get('instrument_id') != code
+            or terminal.get('success') is not True or terminal.get('state') != 'completed'
+            or terminal.get('query_export_fresh_equal') is not True
+            or result.get('state') != 'completed' or terminal.get('item') != item
+            or item.get('review_status') not in COMPLETE
+            or (item.get('source_gap_follow_up') or {}).get('state') in {
+                'failed', 'incomplete', 'paused', 'unknown', 'blocked', 'stopped'}
+            or plan.get('budget') != BUDGET
+            or ledger.get('stopped_reason')
+            or not 0 < ledger['physical_requests'] <= 35
+            or not 0 < ledger['charged_tokens'] <= 15000000
+            or ledger['physical_requests'] != terminal.get('physical_requests')
+            or ledger['charged_tokens'] != terminal.get('conservative_tokens')):
+            raise ValueError('first two require complete original owner/read/ledger results')
+        current = CompanyProfileReadService(Path(plan['output_root'])).research_profile(code)
+        exported = read(base/'export'/'annual_profiles.json')['profiles']
+        company = next(c for c in frozen['companies'] if c['instrument_id'] == code)
+        if current['report'] != expected_wire_report(company) or exported != [current]:
+            raise ValueError('current original reading/report differs from completed delivery')
+        latest = current['latest_reading_work_id']
+        reading = next(r for r in current['readings'] if r['work_id'] == latest)
+        bindings[code] = dict(report=current['report'], source_sha256=company['document_version'],
+            current_work_id=latest, workpaper_sha256=reading['workpaper_sha256'],
+            business_terminal_sha256=sha(base/'business-terminal.json'),
+            owner_result_sha256=sha(base/'owner-result.json'), ledger_sha256=sha(ledger_path))
+    path = root/'phase2-release.json'
+    if not path.exists():
+        return None
+    release = trusted(path)
+    if (release.get('scope') != REPAIR_SCOPE or release.get('operator') != 'A'
+        or release.get('decision') != 'release_remaining_original_eighteen'
+        or release.get('seal_sha256') != sha(root/'seal.json')
+        or release.get('group_start_sha256') != sha(root/'group-start.json')
+        or release.get('approval_sha256') != sha(root/'approval.json')
+        or release.get('bindings') != bindings or set(release.get('source_audits', {})) != set(FIRST_TWO)):
+        raise ValueError('stale or unbound A phase2 release')
+    for code, ref in release['source_audits'].items():
+        audit_path = root/ref['path']
+        audit = trusted(audit_path)
+        if (sha(audit_path) != ref['sha256'] or audit.get('operator') != 'A'
+            or audit.get('basis') != 'independent_original_source_review'
+            or audit.get('binding') != bindings[code] or not audit.get('audited_scope')
+            or audit.get('decision') != 'core_three_questions_supported_no_unhandled_bottom_line_in_audited_scope'):
+            raise ValueError('A independent source audit does not bind this current draft')
+    return sha(path)
 
 
 def _dispatch(root,frozen):
@@ -381,6 +484,8 @@ def _dispatch(root,frozen):
     host = hb()
     host_root = Path(frozen['host_root'])
     pending, active, rows, stop = list(frozen['order']), {}, [], None
+    conditional = frozen.get('dispatch_scope') == REPAIR_SCOPE
+    release_sha = None
     while pending or active:
         for code, admission in list(active.items()):
             path=Path(admission['path'])
@@ -418,7 +523,21 @@ def _dispatch(root,frozen):
             stop = 'unexpected_group_ledger_overrun'
         if time.monotonic()+18000+180 > start+GROUP_SECONDS:
             stop = stop or 'no_remaining_full_company_window'
+        if conditional and any(r['instrument_id'] in FIRST_TWO and not r['success'] for r in rows):
+            stop = stop or 'first_phase_chain_failed'
+        phase_ready = not conditional
+        if conditional and len(rows) >= 2 and stop is None:
+            try:
+                current_release = phase2_gate(root, frozen, rows)
+                if release_sha and current_release != release_sha:
+                    raise ValueError('released A gate changed or disappeared')
+                release_sha = current_release
+                phase_ready = release_sha is not None
+            except (ValueError, KeyError, OSError, StopIteration, TypeError):
+                stop = 'invalid_first_two_or_a_phase2_release'
         while pending and len(active)<MAX_IN_FLIGHT and stop is None:
+            if conditional and pending[0] not in FIRST_TWO and not phase_ready:
+                break
             code = pending.pop(0)
             path = host_root/code
             verify(root)
@@ -434,15 +553,20 @@ def _dispatch(root,frozen):
             if submission.get('submission',{}).get('state')=='unknown':
                 stop='host_submission_unknown'
                 break
-        status = dict(state='running' if active else 'terminal', results=rows, undispatched=pending,
+        waiting = conditional and len(rows) == 2 and not active and stop is None and not phase_ready
+        status = dict(state='awaiting_a_phase2_release' if waiting else ('running' if active else 'terminal'),
+                      results=rows, undispatched=pending,
                       in_flight=list(active), stop_reason=stop, fixed_denominator=20,
                       max_in_flight=2, completed_ledger=totals,
                       inflight_reserved=dict(tokens=len(active)*15000000, physical=len(active)*35),
                       terminal_unknown_reserved=dict(tokens=sum(r.get('uncertain_reserved_tokens',0) for r in rows),
                            physical=sum(r.get('uncertain_reserved_physical',0) for r in rows)),
                       admissions={c:a['submission'] for c,a in active.items()})
+        if conditional:
+            status.update(scope=REPAIR_SCOPE, phase2_release_sha256=release_sha,
+                          result_classification='same_cohort_repair_delivery_not_hc_first_run_or_unseen_s2')
         write(root/'status.json', status, once=False)
-        if not active:
+        if not active and not waiting:
             write(root/'group-terminal.json', status)
             return status
         time.sleep(0.2)  # submitted workers are supervised independently by HB
@@ -516,11 +640,14 @@ if __name__ == '__main__':
     parser.add_argument('--root', type=Path, required=True)
     parser.add_argument('--stock')
     parser.add_argument('--native-seed-root',type=Path)
+    parser.add_argument('--manifest',type=Path,help='seal only: explicit prospective current-identity manifest')
     args = parser.parse_args()
+    if args.manifest is not None and args.action != 'seal':
+        parser.error('--manifest is only valid for seal')
     environment()
     root = private_root(args.root)
     if args.action == 'seal':
-        result = seal(root,native_seed_root=args.native_seed_root)
+        result = seal(root,native_seed_root=args.native_seed_root,manifest_file=args.manifest)
     elif args.action == 'inspect':
         result=inspect(root)
     elif args.action == 'start':

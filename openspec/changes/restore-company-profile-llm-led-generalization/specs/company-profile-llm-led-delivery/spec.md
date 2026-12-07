@@ -10,6 +10,17 @@ An explicitly authorized hosted research execution MUST delegate to the existing
 - **THEN** its identity, effective lifetime and output ownership are recorded and later status/stop refer to that exact worker
 - **AND** a repeated start cannot execute the same task again, and business deadlines and request/token limits remain enforced by the original owner
 
+#### Scenario: A local guard fix needs real-entry integration evidence
+- **WHEN** a registered report identity was falsely rejected by a new execution adapter and a prospective correction is validated
+- **THEN** the direct integration check MUST include actual source registration and the sealed leaf/configured-task/guard/request-receipt composition, with only the lowest HTTP transport replaced for a zero-model capture
+- **AND** it MUST NOT bypass identity/authority checks, hand-author a conveniently matching report, send model HTTP or turn the capture into a fabricated model response, profile or successful original batch
+
+#### Scenario: An explicitly authorized same-cohort successor pauses after the first two
+- **WHEN** its declared scope requires two complete corrected-entry deliveries before the remaining original companies
+- **THEN** the existing dispatcher MUST withhold the remaining companies until an A source-audit release is bound to both exact current report/reading/content identities and valid technical/read/resource results
+- **AND** a missing or stale release, failed/unknown first-phase task or insufficient unchanged group time MUST NOT permit later dispatch, and the release MUST NOT be inferred from model agreement or a general accurate flag
+- **AND** historical first-run failures and supplier grants remain separate, with no automatic new sample group, paid successor, hundred-company run or production use
+
 #### Scenario: The hosted process is stopped or reaches its lifetime
 - **WHEN** an explicit stop or runtime limit ends the worker
 - **THEN** the terminal cause remains inspectable even if the host collects the transient unit
