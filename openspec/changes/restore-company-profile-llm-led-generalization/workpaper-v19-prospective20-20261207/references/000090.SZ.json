@@ -1,0 +1,58 @@
+{
+  "schema_version": "company_profile_independent_core_reference.v1",
+  "instrument_id": "000090.SZ",
+  "name": "天健集团",
+  "group": "mixed",
+  "document_version": "64ecdad2e6395d1f9f94137ad4a13619e823c05150b87fe9d50f55d9040e33d6",
+  "source_pdf": "/home/python/Quote/data/filings/announcements/blobs/64/64ecdad2e6395d1f9f94137ad4a13619e823c05150b87fe9d50f55d9040e33d6.pdf",
+  "fiscal_year": 2025,
+  "knowledge_cutoff": "2026-12-07",
+  "author": "A",
+  "source_read": "original_pdf_using_pypdfium2_not_model_output",
+  "page_numbering": "physical_pdf_1_based",
+  "before_business_supplier_send": true,
+  "not_sent_to_business_models": true,
+  "core_denominator": [
+    "C1",
+    "C2",
+    "C3"
+  ],
+  "eligibility": "eligible_under_checked_history",
+  "pages": [
+    10,
+    11,
+    19,
+    105
+  ],
+  "C1": "覆盖城市建设、综合开发和城市服务的建设开发集团，以工程施工和房地产为主要收入业务，同时有管养物业/商业运营。",
+  "C2": "EPC及施工总包的市政房建/轨交等工程，住宅/写字楼/综合体/产业园等地产开发，以及基础设施管养、土地整备/代建、商业物业租赁运营和城市服务。",
+  "C3": "通过招投标取得工程合同，按约建设履约取得施工对价；地产开发完成交付取得房产销售收入；城市服务/物业出租管理取得相应服务/租赁收入。按进度确认施工与时点交付地产不混，不把工程中标金额/在建未完工额当当期收入。",
+  "important_numbers": [
+    {
+      "name": "集团营业收入",
+      "raw": "22,501,056,669.43",
+      "unit": "元",
+      "page": 19
+    },
+    {
+      "name": "建筑施工/房地产销售/其他城市服务/合并抵消",
+      "raw": "10,665,986,838.46/11,888,259,100.97/1,523,158,010.26/-2,016,652,524.72",
+      "unit": "元",
+      "page": 19
+    }
+  ],
+  "anchors": [
+    {
+      "page": 10,
+      "quote": "主要业务模式包括工程总承包（EPC）、施工总承包等模式"
+    },
+    {
+      "page": 105,
+      "quote": "并按履约进度确认收入"
+    }
+  ],
+  "risks": [
+    "营业收入构成43.50%和48.49%不能不经核口径就改用抵销后总额重算，合并抵消保负号。",
+    "工程EPC的责任和发包方/公司角色分开，资质范围不代表每项在报告期实现业务。"
+  ]
+}

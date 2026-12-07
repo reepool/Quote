@@ -1,0 +1,56 @@
+{
+  "schema_version": "company_profile_independent_core_reference.v1",
+  "instrument_id": "002020.SZ",
+  "name": "京新药业",
+  "group": "manufacturing",
+  "document_version": "35526030f527ca995827da4859e2dba38fb02c2a57749cceff158890cc51c99d",
+  "source_pdf": "/home/python/Quote/data/filings/announcements/blobs/35/35526030f527ca995827da4859e2dba38fb02c2a57749cceff158890cc51c99d.pdf",
+  "fiscal_year": 2025,
+  "knowledge_cutoff": "2026-12-07",
+  "author": "A",
+  "source_read": "original_pdf_using_pypdfium2_not_model_output",
+  "page_numbering": "physical_pdf_1_based",
+  "before_business_supplier_send": true,
+  "not_sent_to_business_models": true,
+  "core_denominator": [
+    "C1",
+    "C2",
+    "C3"
+  ],
+  "eligibility": "pending_final_B1_history_check_before_freeze",
+  "pages": [
+    10,
+    11,
+    12,
+    15
+  ],
+  "C1": "研发、生产和销售成品药（化学制剂、中成药、生物制剂）、化学原料药与医疗器械的医药企业，不能只写成药或忽略医用显示器业务。",
+  "C2": "药物围绕精神神经、心脑血管和消化等领域；原料药包括喹诺酮、他汀及精神类；医疗器械包括定制和标准医用显示器、HMI及医学影像方案。具体药品名是示例，不要求全部列举。",
+  "C3": "通过自有药品、原料药及医用显示器/影像产品销售取得收入。原料药内销以对制剂厂直销为主，成品药经自营/招商和医药经营公司进入医疗/OTC终端，器械有直销/代理/伙伴渠道；制剂与原料药出口。三个主要收入板块均应有实质说明，不能把显示器子公司收入混作集团药品收入。",
+  "important_numbers": [
+    {
+      "name": "营业收入/成品药/原料药/医疗器械",
+      "raw": "40.69/24.69/8.14/6.96",
+      "unit": "亿元",
+      "page": 15
+    }
+  ],
+  "anchors": [
+    {
+      "page": 10,
+      "quote": "主要从事化学制剂、传统中药、生物制剂、化学原料药、医疗器械的研发、生产及销售"
+    },
+    {
+      "page": 11,
+      "quote": "原料药销售分内销与外销"
+    },
+    {
+      "page": 12,
+      "quote": "主要采用直销、代理商销售及战略伙伴合作等模式进行销售"
+    }
+  ],
+  "risks": [
+    "三板块金额不凭加总强行等于集团总收入；子公司医用显示器为实际业务，不是药品器械行业背景。",
+    "批准上市、研发管线与已实现销售分别表达，国内药品配送终端不误作全部直接客户。"
+  ]
+}

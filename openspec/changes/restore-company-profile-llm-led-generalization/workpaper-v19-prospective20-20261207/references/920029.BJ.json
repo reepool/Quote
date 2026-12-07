@@ -1,0 +1,51 @@
+{
+  "schema_version": "company_profile_independent_core_reference.v1",
+  "instrument_id": "920029.BJ",
+  "name": "开发科技",
+  "group": "manufacturing",
+  "document_version": "b69d9c9e265668fa73187ba29f581f247cd687328fc2ae65835762ece7e54e0c",
+  "source_pdf": "/home/python/Quote/data/filings/announcements/blobs/b6/b69d9c9e265668fa73187ba29f581f247cd687328fc2ae65835762ece7e54e0c.pdf",
+  "fiscal_year": 2025,
+  "knowledge_cutoff": "2026-12-07",
+  "author": "A",
+  "source_read": "original_pdf_using_pypdfium2_not_model_output",
+  "page_numbering": "physical_pdf_1_based",
+  "before_business_supplier_send": true,
+  "not_sent_to_business_models": true,
+  "core_denominator": [
+    "C1",
+    "C2",
+    "C3"
+  ],
+  "eligibility": "pending_final_B1_history_check_before_freeze",
+  "pages": [
+    13,
+    14,
+    21
+  ],
+  "C1": "研发制造销售智能计量终端并提供智慧能源管理方案，基于智能电、水、气表及通讯/数据管理拓展能源管理系统，非发售电运营商。",
+  "C2": "核心智能计量终端，配套系统软件、服务与智慧能源方案；用电侧至配电侧的拓展如实保留，不以AI表述替代计量产品主体。",
+  "C3": "主要通过参与全球智能计量/系统部署供应项目招投标获取订单，按订单生产，以直销为主向公用事业、电信、工程总包或仪表厂等销售计量终端，并有系统软件与服务收入。不能把工程总包客户角色变成自身所有项目施工或用电收费。",
+  "important_numbers": [
+    {
+      "name": "营业收入/智能计量终端/系统软件/服务收入",
+      "raw": "3,020,483,237.81/2,888,093,191.39/68,393,915.20/62,309,450.97",
+      "unit": "元",
+      "page": 21
+    }
+  ],
+  "anchors": [
+    {
+      "page": 13,
+      "quote": "公司采取“以销定产”的生产模式，根据客户订单需求组织生产"
+    },
+    {
+      "page": 14,
+      "quote": "报告期内，公司主要销售模式为直销"
+    }
+  ],
+  "risks": [
+    "智能计量终端、软件、服务分项与境内外地域切片不相加。",
+    "公司名称含开发不等于房地产；电网客户与公司经营主体、配网目标和已实现项目分开。"
+  ]
+}

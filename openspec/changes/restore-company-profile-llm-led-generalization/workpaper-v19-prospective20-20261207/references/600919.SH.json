@@ -1,0 +1,62 @@
+{
+  "schema_version": "company_profile_independent_core_reference.v1",
+  "instrument_id": "600919.SH",
+  "name": "江苏银行",
+  "group": "financial",
+  "document_version": "63f6612a6d97530a7572ddf7ead66e8b61c97d7b5c72197e2d0ed94b7c36d566",
+  "source_pdf": "/home/python/Quote/data/filings/announcements/blobs/63/63f6612a6d97530a7572ddf7ead66e8b61c97d7b5c72197e2d0ed94b7c36d566.pdf",
+  "fiscal_year": 2025,
+  "knowledge_cutoff": "2026-12-07",
+  "author": "A",
+  "source_read": "original_pdf_using_pypdfium2_not_model_output",
+  "page_numbering": "physical_pdf_1_based",
+  "before_business_supplier_send": true,
+  "not_sent_to_business_models": true,
+  "core_denominator": [
+    "C1",
+    "C2",
+    "C3"
+  ],
+  "eligibility": "eligible_under_checked_history",
+  "pages": [
+    29,
+    30,
+    31,
+    32,
+    44,
+    45,
+    46,
+    53
+  ],
+  "C1": "面向对公、零售与财富客户提供银行金融服务，并开展金融市场/同业及集团相关金融业务的银行，不是只做存贷款中介。",
+  "C2": "公司信贷/结算交易银行/投行/小微等，个人消费信贷与财富管理，金融市场自营配置交易、同业和托管；子公司还涉及金融租赁、理财与消费金融，不能把第三方管理资产当自有资产。",
+  "C3": "贷款、债务工具与同业等生息资产取得利息，扣除存款、发债及同业等付息形成利息净收入；代理/信用承诺/托管/承销结算等取得手续费佣金，金融市场投资交易另形成收益。资产/存贷/托管规模不是收入，不能省掉自营投资角色或将全部金融市场收益写成代客收费。",
+  "important_numbers": [
+    {
+      "name": "营业收入/利息净收入/手续费及佣金净收入",
+      "raw": "87,942,367/67,517,837/5,655,012",
+      "unit": "人民币千元",
+      "page": 29
+    },
+    {
+      "name": "利息收入/利息支出",
+      "raw": "142,656,683/75,138,846",
+      "unit": "人民币千元",
+      "page": 30
+    }
+  ],
+  "anchors": [
+    {
+      "page": 44,
+      "quote": "为企业提供全生命周期、全产品、全渠道的综合金融服务"
+    },
+    {
+      "page": 46,
+      "quote": "持续完善投资研究体系，积极把握大类资产配置交易机会"
+    }
+  ],
+  "risks": [
+    "报告表格千元与正文亿元不混；集团/本行/苏银子公司及受托资产不同。",
+    "利息收入的贷款70.27%分母不是营业收入；净手续费与佣金收入总额不能互换；净息差变化用百分点。"
+  ]
+}

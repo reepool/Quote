@@ -1,0 +1,51 @@
+{
+  "schema_version": "company_profile_independent_core_reference.v1",
+  "instrument_id": "600368.SH",
+  "name": "五洲交通",
+  "group": "services",
+  "document_version": "a308bb784f622b0b52f71eb6c7c73a8ddec474d6a5140f4e0c018d23d4abf8e9",
+  "source_pdf": "/home/python/Quote/data/filings/announcements/blobs/a3/a308bb784f622b0b52f71eb6c7c73a8ddec474d6a5140f4e0c018d23d4abf8e9.pdf",
+  "fiscal_year": 2025,
+  "knowledge_cutoff": "2026-12-07",
+  "author": "A",
+  "source_read": "original_pdf_using_pypdfium2_not_model_output",
+  "page_numbering": "physical_pdf_1_based",
+  "before_business_supplier_send": true,
+  "not_sent_to_business_models": true,
+  "core_denominator": [
+    "C1",
+    "C2",
+    "C3"
+  ],
+  "eligibility": "eligible_under_checked_history",
+  "pages": [
+    8,
+    9,
+    13
+  ],
+  "C1": "以高速公路投资运营为核心，并经营商贸物流园区及物业/交通配套资产；自营坛百、岑罗道路与参股及代管道路的角色分开。",
+  "C2": "收费公路通行服务，金桥农产品市场/凭祥物流园的租赁、冷链仓储、报关等物流和商贸业务，写字楼及停车区等资产经营。详细路段/公司名单是辅助，不要求全部穷举。",
+  "C3": "拥有收费公路经营权并按通行取得收费现金流；物流园区以设施租赁/仓储冷链/车辆管理/报关服务并结合商贸购销取得收入，物业资产以出租和配套服务取得收益。不是只有工程建设收入，也不把参股道路全部收入并入自身通行费。",
+  "important_numbers": [
+    {
+      "name": "主营合计/交通运输/商贸物流/资产经营",
+      "raw": "1,273,385,296.02/1,063,250,533.24/196,412,743.92/12,948,021.24",
+      "unit": "元",
+      "page": 13
+    }
+  ],
+  "anchors": [
+    {
+      "page": 8,
+      "quote": "公司以高速公路投资运营为核心主业"
+    },
+    {
+      "page": 9,
+      "quote": "通过写字楼租赁及配套服务获取稳定收益"
+    }
+  ],
+  "risks": [
+    "坛百路施工分流和货运需求影响为当期解释，未来运河机会不当现成业务。",
+    "2024/2025通行费表顺序与常见本年在前不同，不能错列；少数股权和代管道路不当全资自营。"
+  ]
+}

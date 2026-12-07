@@ -1,0 +1,58 @@
+{
+  "schema_version": "company_profile_independent_core_reference.v1",
+  "instrument_id": "000428.SZ",
+  "name": "华天酒店",
+  "group": "services",
+  "document_version": "2dee94336e8a911b9d45029b7844a84dad7b2c4a36835e276aabbdf554df39ed",
+  "source_pdf": "/home/python/Quote/data/filings/announcements/blobs/2d/2dee94336e8a911b9d45029b7844a84dad7b2c4a36835e276aabbdf554df39ed.pdf",
+  "fiscal_year": 2025,
+  "knowledge_cutoff": "2026-12-07",
+  "author": "A",
+  "source_read": "original_pdf_using_pypdfium2_not_model_output",
+  "page_numbering": "physical_pdf_1_based",
+  "before_business_supplier_send": true,
+  "not_sent_to_business_models": true,
+  "core_denominator": [
+    "C1",
+    "C2",
+    "C3"
+  ],
+  "eligibility": "pending_final_B1_history_check_before_freeze",
+  "pages": [
+    10,
+    11,
+    12,
+    107
+  ],
+  "C1": "以酒店服务为主，洗涤、家政、物业、团餐等生活服务和物资商贸为辅，推进自营加托管及轻资产运营的酒店/生活服务企业。",
+  "C2": "酒店住宿、餐饮与托管/品牌管理，生活服务涵盖洗涤保洁、物业、团餐配送等；不能仅写房租或酒店地产。具体品牌、全部小业态及数量为补充。",
+  "C3": "直营酒店取得客房、餐饮等服务收入，加盟/托管按合同收使用费或管理费；生活服务提供洗涤/物业/团餐等取得对价，另有租赁收入。客房/生活娱乐按服务进度、餐饮商品在提供时点、管理使用费按合同确认；具体会计方法不是必须逐句复制，但各主要经营/收费角色不能误写。",
+  "important_numbers": [
+    {
+      "name": "营业收入/酒店/生活服务",
+      "raw": "528,225,502.28/448,799,368.90/74,004,214.34",
+      "unit": "元",
+      "page": 12
+    },
+    {
+      "name": "餐饮/客房/租赁收入",
+      "raw": "201,078,463.89/176,187,064.72/37,249,064.63",
+      "unit": "元",
+      "page": 12
+    }
+  ],
+  "anchors": [
+    {
+      "page": 10,
+      "quote": "酒店业以“自营+托管”的轻资产模式运营发展"
+    },
+    {
+      "page": 107,
+      "quote": "加盟（托管）费收入"
+    }
+  ],
+  "risks": [
+    "55家直营加托管中只有48已开业，不能把7未开业酒店算当期运营。",
+    "房地产退出目标/原会计政策不直接证明当期房地产仍是主业；客房餐饮收入和物业租赁、托管费不得混作同一种收费。"
+  ]
+}

@@ -1,0 +1,60 @@
+{
+  "schema_version": "company_profile_independent_core_reference.v1",
+  "instrument_id": "000301.SZ",
+  "name": "东方盛虹",
+  "group": "mixed",
+  "document_version": "da3ed137a85d3217cc60a56dfa656268423831fbeb194b3be9658b3ea1b8d2fc",
+  "source_pdf": "/home/python/Quote/data/filings/announcements/blobs/da/da3ed137a85d3217cc60a56dfa656268423831fbeb194b3be9658b3ea1b8d2fc.pdf",
+  "fiscal_year": 2025,
+  "knowledge_cutoff": "2026-12-07",
+  "author": "A",
+  "source_read": "original_pdf_using_pypdfium2_not_model_output",
+  "page_numbering": "physical_pdf_1_based",
+  "before_business_supplier_send": true,
+  "not_sent_to_business_models": true,
+  "core_denominator": [
+    "C1",
+    "C2",
+    "C3"
+  ],
+  "eligibility": "eligible_under_checked_history",
+  "pages": [
+    12,
+    13,
+    14,
+    15,
+    24,
+    25
+  ],
+  "C1": "以炼化一体化为原料平台，纵向贯通石化化工新材料和聚酯化纤的综合工业集团，不能简化成只卖涤纶或新能源发电。",
+  "C2": "炼油及乙烯丙烯/PX等基础化工，EVA/POE/丙烯腈等化工新材料和PTA，涤纶长丝/差异化与再生纤维；主要板块均保留，具体化学品清单和全部产能可择重点。",
+  "C3": "采购原油、甲醇/丙烷等经炼化MTO/PDH生产化工和新材料，再加工聚酯纤维，向下游客户销售产品获取利润；直销为主，部分经贸易商，通常款到发货且少量信用账期。上游对下游是原料保障，不能将内部链条每段产值或设计产能当外部收入。",
+  "important_numbers": [
+    {
+      "name": "营业收入/石化及化工新材料/化纤",
+      "raw": "125,587,320,327.07/99,471,958,660.57/23,957,344,277.38",
+      "unit": "元",
+      "page": 24
+    },
+    {
+      "name": "炼油产品/其他石化化工新材料/涤纶丝",
+      "raw": "27,086,885,626.33/72,385,073,034.24/22,893,473,187.86",
+      "unit": "元",
+      "page": 24
+    }
+  ],
+  "anchors": [
+    {
+      "page": 15,
+      "quote": "公司主要将产品销售给下游各个应用领域的客户从而获得利润"
+    },
+    {
+      "page": 15,
+      "quote": "通过采购PTA、MEG或者塑料瓶片等原材料加工为涤纶长丝产品"
+    }
+  ],
+  "risks": [
+    "1600万吨/年等为设计加工能力，不是2025生产量或销量，约360万吨产能近似保留。",
+    "油煤气路线不等于公司煤矿/天然气开采；新能源新材料不代表生产光伏组件或拥有客户全部发电项目；印刷页少1。"
+  ]
+}

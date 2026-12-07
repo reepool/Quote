@@ -1,0 +1,58 @@
+{
+  "schema_version": "company_profile_independent_core_reference.v1",
+  "instrument_id": "603181.SH",
+  "name": "皇马科技",
+  "group": "manufacturing",
+  "document_version": "282aa7ba7585fb73aa5b3cb7462c62b48a93729c7b72297ee000a96757a9612f",
+  "source_pdf": "/home/python/Quote/data/filings/announcements/blobs/28/282aa7ba7585fb73aa5b3cb7462c62b48a93729c7b72297ee000a96757a9612f.pdf",
+  "fiscal_year": 2025,
+  "knowledge_cutoff": "2026-12-07",
+  "author": "A",
+  "source_read": "original_pdf_using_pypdfium2_not_model_output",
+  "page_numbering": "physical_pdf_1_based",
+  "before_business_supplier_send": true,
+  "not_sent_to_business_models": true,
+  "core_denominator": [
+    "C1",
+    "C2",
+    "C3"
+  ],
+  "eligibility": "pending_final_B1_history_check_before_freeze",
+  "pages": [
+    8,
+    9,
+    13,
+    14
+  ],
+  "C1": "专注特种表面活性剂及功能性聚醚等精细化学品的研发、生产和销售，以专业化/定制化产品服务多个工业应用领域。",
+  "C2": "以非离子表面活性剂为主，涵盖功能性高分子聚醚及其他表面活性剂；主要服务功能性新材料树脂、电子化学品、氟硅改性、润滑加工、涂料等应用板块。十八板块1800余品种是范围描述，不要求全部列出。",
+  "C3": "以订单式经营、按客户需求定制开发和生产特种表面活性剂，再通过分行业专业团队面向国内及外贸客户销售取得收入；主要收益来自特种表面活性剂产品，不能将下游十八应用板块当十八个独立披露收入分部或臆造单独研发服务费。",
+  "important_numbers": [
+    {
+      "name": "集团营业收入/特种表面活性剂收入",
+      "raw": "2,404,399,560.31/2,403,078,612.09",
+      "unit": "元",
+      "page": 14
+    },
+    {
+      "name": "特种表面活性剂生产能力",
+      "raw": "近30万吨",
+      "unit": "年产能",
+      "page": 8
+    }
+  ],
+  "anchors": [
+    {
+      "page": 9,
+      "quote": "实施以计划管理为龙头的订单式经营模式"
+    },
+    {
+      "page": 9,
+      "quote": "为不同客户量身定制个性化的特种表面活性剂"
+    }
+  ],
+  "risks": [
+    "年产近30万吨是产能及近似值，不是销量或精确产量。",
+    "环氧乙烷/环氧丙烷是投入原料，行业应用的航空/新能源不能直接升级为本公司整机或能源销售业务。"
+  ]
+}

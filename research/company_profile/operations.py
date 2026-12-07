@@ -980,6 +980,7 @@ class CompanyProfileTaskService:
         """Consume saved reviewer questions once through the existing enrich owner."""
         from .reads import _record_processing_identity
         from .runtime import CompanyProfileRuntimeRecordV3
+        from .workpaper import WORKPAPER_FOCUSED_REVIEW_POLICY
         from .workpaper_enrichment import EnrichmentTarget
         from .workpaper_review import initial_review_calls_valid, workpaper_hash
 
@@ -990,12 +991,15 @@ class CompanyProfileTaskService:
             or _record_processing_identity(record).get(SOURCE_ACQUISITION_FLAG) != SOURCE_ACQUISITION_POLICY
             or not initial_review_calls_valid(record.workpaper)):
             return {"state": "not_needed", "reason": "no_valid_source_review"}
+        core_only = quality.policy_version == WORKPAPER_FOCUSED_REVIEW_POLICY
         requests, seen = [], set()
         for value in quality.source_requests:
             raw = value.model_dump(mode="json") if hasattr(value, "model_dump") else value
             if (not isinstance(raw, Mapping) or not isinstance(raw.get("request_id"), str)
                 or not raw["request_id"] or raw.get("priority") not in {"core", "supplementary"}
                 or not isinstance(raw.get("reason"), str) or not raw["reason"].strip()):
+                continue
+            if core_only and raw["priority"] != "core":
                 continue
             try:
                 target = EnrichmentTarget.model_validate({key: raw.get(key) for key in ("element", "question")})
@@ -1008,7 +1012,8 @@ class CompanyProfileTaskService:
         requests.sort(key=lambda request: request["priority"] != "core")
         requests = requests[:6]
         if not requests:
-            return {"state": "not_needed", "reason": "no_valid_source_requests"}
+            return {"state": "not_needed", "reason": (
+                "no_core_source_requests" if core_only else "no_valid_source_requests")}
         parent_hash = workpaper_hash(record.workpaper)
         request_id = "source-gap-" + _stable_hash({"work_id": record.work_id, "workpaper_sha256": parent_hash})
         try:

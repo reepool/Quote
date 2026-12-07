@@ -1,0 +1,63 @@
+{
+  "schema_version": "company_profile_independent_core_reference.v1",
+  "instrument_id": "000027.SZ",
+  "name": "深圳能源",
+  "group": "mixed",
+  "document_version": "f44dd074f730046eb6775e90b183ebc5b625de3aa6a34ef6f78f35fbef7780ba",
+  "source_pdf": "/home/python/Quote/data/filings/announcements/blobs/f4/f44dd074f730046eb6775e90b183ebc5b625de3aa6a34ef6f78f35fbef7780ba.pdf",
+  "fiscal_year": 2025,
+  "knowledge_cutoff": "2026-12-07",
+  "author": "A",
+  "source_read": "original_pdf_using_pypdfium2_not_model_output",
+  "page_numbering": "physical_pdf_1_based",
+  "before_business_supplier_send": true,
+  "not_sent_to_business_models": true,
+  "core_denominator": [
+    "C1",
+    "C2",
+    "C3"
+  ],
+  "eligibility": "eligible_under_checked_history",
+  "pages": [
+    10,
+    11,
+    16
+  ],
+  "C1": "开发运营常规与新能源电力，并提供固废/废水等生态环保、城市燃气和数智综合能源服务的能源环境集团，非仅新能源电站。",
+  "C2": "低碳电力含煤电/气电/水风光等，生态环保含固废处置/垃圾发电/环卫等，天然气供应与贸易，数智综合能源为新整合板块；不能省略大额煤气电或环保和燃气。",
+  "C3": "通过发电售电、固废及相关环境处理服务/能源回收、城市燃气供应和天然气贸易取得收入，数字综合能源等提供项目或服务；各板块盈利角色分别表达，不能把全部收入理解为电费或环保政府补贴。自营电站与参股接收站不等价。",
+  "important_numbers": [
+    {
+      "name": "营业收入",
+      "raw": "43,429,622,180.48",
+      "unit": "元",
+      "page": 16
+    },
+    {
+      "name": "煤电/气电/生态环保/天然气收入",
+      "raw": "9,324,367,361.29/12,108,806,611.05/8,781,395,676.22/5,380,041,348.73",
+      "unit": "元",
+      "page": 16
+    },
+    {
+      "name": "可控装机容量",
+      "raw": "2,559.40",
+      "unit": "万千瓦",
+      "page": 11
+    }
+  ],
+  "anchors": [
+    {
+      "page": 10,
+      "quote": "主要业务是各种常规能源和新能源的开发、生产、购销，以及城市固体废物处理、废水处理和城市燃气供应等"
+    },
+    {
+      "page": 11,
+      "quote": "公司燃气板块实现销售气量40.09亿标准立方米"
+    }
+  ],
+  "risks": [
+    "源表装机容量/电量/含税售价与财务不含税收入不互换；在建/已核准与投运分开。",
+    "垃圾发电装机亦出现在能源技术构成，不应与环保分部简单再加；板块归母利润并不相加直接等于集团归母。"
+  ]
+}

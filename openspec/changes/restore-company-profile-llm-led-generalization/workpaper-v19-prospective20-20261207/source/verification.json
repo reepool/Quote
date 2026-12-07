@@ -1,0 +1,112 @@
+{
+  "schema_version": "company_profile_6gz_B1_verification.v1",
+  "verified_at": "2026-12-07T04:44:58.846977+00:00",
+  "result": "pass_with_explicit_scope_and_native_readiness_limits",
+  "checks": {
+    "python_AST": "pass; parsed only, no import/parser execution",
+    "json_files_parsed": 5,
+    "distinct_fixed_companies": 20,
+    "groups": {
+      "manufacturing": 6,
+      "services": 6,
+      "financial": 4,
+      "mixed": 4
+    },
+    "exchanges": {
+      "SZ": 10,
+      "SH": 8,
+      "BJ": 2
+    },
+    "sw_l1_count": 14,
+    "pdf_hash_evidence": "20 verified during candidate/reserve preparation; final verification reuses those byte hashes, checks source identity/registered size and version binding; no duplicate all-PDF hashing",
+    "source_version_available_before_cutoff": 20,
+    "existing_native_sha256_rechecked": 2,
+    "missing_native_at_B1_snapshot": 18,
+    "qualification_and_cohort_hash_bindings": "pass",
+    "insurance_actual_witness_hashes": "5/5 pass",
+    "A_attribution_corrected": true,
+    "read_only_database": {
+      "business_profile_work_items": {
+        "rows": 0,
+        "query": "SELECT count(*) FROM business_profile_work_items WHERE instrument_id IN (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?) AND attempt_count>0"
+      },
+      "business_profile_semantic_runs": {
+        "rows": 0,
+        "query": "SELECT count(*) FROM business_profile_semantic_runs WHERE instrument_id IN (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)"
+      },
+      "business_profile_semantic_artifacts": {
+        "rows": 0,
+        "query": "SELECT count(*) FROM business_profile_semantic_artifacts WHERE instrument_id IN (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)"
+      }
+    },
+    "model_input_ready": false,
+    "formal_original_scope_ready": false
+  },
+  "initial_validation_failure": {
+    "reason": "First check assumed retrieval_status=success only; 000686 has legitimate adopted source status.",
+    "resolution": "Checked ADOPTED enum at research/announcement_assets/models.py:618; retained registered valid blob and actual PDF hash. Read-only verification now permits success/adopted; no business source changed."
+  },
+  "execution": {
+    "model_calls": 0,
+    "network_calls": 0,
+    "business_execution": 0,
+    "parser_runs": 0,
+    "commit": false,
+    "push": false
+  },
+  "cleanup": {
+    "temporary_roots_created": [],
+    "deleted": [],
+    "bytes_released": 0,
+    "cache_deleted": false
+  },
+  "review": {
+    "blocking_data_issues_addressed": [
+      "Exclude actual-used600138",
+      "Hold unknown002649 and use frozen reserves",
+      "Correct human-user attribution to A precedent decision",
+      "Exclude unavailable/ineligible reserves from eligible reserve order",
+      "Mark native18 missing and model_input_ready=false"
+    ],
+    "nonblocking_scope_expansion": false,
+    "unrelated_existing_dirty_files_modified": false
+  },
+  "artifacts": {
+    "README.md": {
+      "bytes": 6649,
+      "sha256": "4e644680dd05ec98250c8880bcbea937cf3bf1f5ba71eeec7680f25455c42e7f"
+    },
+    "candidate20.json": {
+      "bytes": 49654,
+      "sha256": "0d3dd37f772e65fdf539f384fbc51939369086b5c20b4e301dcf42ad127a324e"
+    },
+    "candidate20.md": {
+      "bytes": 6096,
+      "sha256": "07a261dad364d4372eabdfe639aa3eeee8e91416cb417d070a44ae1a9266b0ac"
+    },
+    "cohort.json": {
+      "bytes": 64902,
+      "sha256": "987c9930f8a2412d0d23437d81ed3658513195905328bf793b7acab2df7b339f"
+    },
+    "cohort.md": {
+      "bytes": 6793,
+      "sha256": "bbc6814366c09ddcedc6502bc81c3de5d3cd9ac2a6b590f112c06b2adfed52d0"
+    },
+    "prepare_sources.py": {
+      "bytes": 21228,
+      "sha256": "1d7ef0d2f2329d5915fdecbd8fceeb14ee03e5afedee5aab729b619631f6464a"
+    },
+    "qualification-summary.json": {
+      "bytes": 13207,
+      "sha256": "70052cf45658d39f7f276fde6cea37f348a0a6983399dab2e0523655642d5d64"
+    },
+    "qualification.json": {
+      "bytes": 131516,
+      "sha256": "52f0d4a3bb5200523bee3a66f0053a8391c3205af6da37e6f070aac0178a6de8"
+    },
+    "selection-policy.json": {
+      "bytes": 3012,
+      "sha256": "abd7971de13877843fc9631e76bb121aa45bdd274a0c26e5d9e8d764b8f5c01c"
+    }
+  }
+}

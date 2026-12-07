@@ -1,0 +1,309 @@
+{
+  "schema_version": "company_profile_6gz_qualification_summary.v1",
+  "state": "fixed_metadata20_accepted_by_A_for_independent_reference_only",
+  "cohort_sha256": "987c9930f8a2412d0d23437d81ed3658513195905328bf793b7acab2df7b339f",
+  "qualification_sha256": "52f0d4a3bb5200523bee3a66f0053a8391c3205af6da37e6f070aac0178a6de8",
+  "counts": {
+    "companies": 20,
+    "groups": {
+      "manufacturing": 6,
+      "services": 6,
+      "financial": 4,
+      "mixed": 4
+    },
+    "exchanges": {
+      "SZ": 10,
+      "SH": 8,
+      "BJ": 2
+    },
+    "pdf_hash_verified": 20,
+    "existing_native": 2,
+    "sw_l1_count": 14,
+    "sw_l1": [
+      "交通运输",
+      "传媒",
+      "公用事业",
+      "医药生物",
+      "商贸零售",
+      "国防军工",
+      "基础化工",
+      "房地产",
+      "汽车",
+      "电力设备",
+      "石油石化",
+      "社会服务",
+      "银行",
+      "非银金融"
+    ],
+    "financial_subtypes": {
+      "bank": 2,
+      "securities": 2,
+      "insurance": 0
+    },
+    "eligible_under_checked_history": 20
+  },
+  "actual_model_network_business_calls_this_B1": 0,
+  "prior_semantic_answers_loaded": false,
+  "all20_checked_history_eligible": true,
+  "unseen_special_cases": {
+    "920020.BJ": "Historical shadow selection receipt lists it only in excluded identities, not selected reports; no actual-use witness in old206/current DB/runtime refresh. A confirms manufacturing product-operation category despite outsourced production.",
+    "601229.SH": "Old 6.EU sample-manifest reserves, not selected; current refresh has source shortlist/manifest only, no actual runtime/use row.",
+    "002797.SZ": "Old 6.GE evaluated_candidates explicitly qualified=True, unused bounded fallback; only deterministic disclosure/plan/select artifacts in refresh, no extract/runtime/use row.",
+    "000686.SZ": "Old broad303 exclusion came from source-preparation reserve metadata; no actual-use witness in old206/current DB/runtime refresh.",
+    "000027.SZ": "A decision citing GU unstarted precedent; EA executed identities=15, absent, old detail404, DB/runtime negative. No new human-user clarification.",
+    "000090.SZ": "A decision citing GU unstarted precedent; EA executed identities=15, absent, old detail404, DB/runtime negative. No new human-user clarification."
+  },
+  "pre_freeze_replacements": [
+    {
+      "excluded": "002649.SZ",
+      "replacement": "600368.SH",
+      "reason": "Historical extract provenance unresolved; unknown is not declared unseen.",
+      "reserve_priority": 1
+    },
+    {
+      "excluded": "600138.SH",
+      "replacement": "002707.SZ",
+      "reason": "Actual historical 6.GF/GE runtime use and tokens; excluded by company identity.",
+      "reserve_priority": 2
+    }
+  ],
+  "insurance_requirement": {
+    "met": false,
+    "original_required_subtypes": [
+      "bank",
+      "insurance",
+      "securities"
+    ],
+    "actual_subtypes": {
+      "bank": 2,
+      "securities": 2,
+      "insurance": 0
+    },
+    "local_registry_universe_query": "SELECT instrument_id,industry_name,sw_l1_name,sw_l2_name,sw_l3_name,data_as_of,row_hash FROM industry_memberships WHERE sw_l2_name LIKE '%保险%' OR sw_l3_name LIKE '%保险%' ORDER BY instrument_id",
+    "current_registered_insurers": [
+      {
+        "instrument_id": "601318.SH",
+        "name": "中国平安",
+        "classification": {
+          "instrument_id": "601318.SH",
+          "industry_name": "保险Ⅲ",
+          "sw_l1_name": "非银金融",
+          "sw_l2_name": "保险Ⅱ",
+          "sw_l3_name": "保险Ⅲ",
+          "data_as_of": "2026-12-04T19:19:05.797967+08:00",
+          "row_hash": "57a19ca52c92862b33f58d3c124bc5da603a4555c87f1b0a2c800714cfef6770"
+        },
+        "status": "excluded_actual_profile_use_or_attempt",
+        "existing_2025_asset": {
+          "asset_id": "asset_502014c0f11bb2cf3e010db9ddc1eb6e",
+          "instrument_id": "601318.SH",
+          "fiscal_year": 2025,
+          "content_hash": "860c455bbad9be59d3d1bf64bf683733feb79157212532df44b91d49a0b03c2a",
+          "availability": "local_valid",
+          "is_full_report": 1,
+          "visibility_state": "production"
+        },
+        "history_witness_count": 8,
+        "first_actual_witness": {
+          "path": "data/research/company_profile_pingan_20261119/company_profile_common_core.v1/bp-work-ad2413861ca4930f9b8d48dd.json",
+          "sha256": "c6d86d656c4f1db15d4e1911570a970cc429c0edd31cce3b4e778994826ee7a4",
+          "kind": "runtime_report",
+          "instrument_ids": [
+            "601318.SH"
+          ],
+          "document_hashes": [
+            "860c455bbad9be59d3d1bf64bf683733feb79157212532df44b91d49a0b03c2a"
+          ],
+          "current_sha256": "c6d86d656c4f1db15d4e1911570a970cc429c0edd31cce3b4e778994826ee7a4",
+          "matches_historical_sha256": true
+        }
+      },
+      {
+        "instrument_id": "601319.SH",
+        "name": "中国人保",
+        "classification": {
+          "instrument_id": "601319.SH",
+          "industry_name": "保险Ⅲ",
+          "sw_l1_name": "非银金融",
+          "sw_l2_name": "保险Ⅱ",
+          "sw_l3_name": "保险Ⅲ",
+          "data_as_of": "2026-12-04T19:19:05.852026+08:00",
+          "row_hash": "6f3b7ac005b362af56f081bd6919ea2189381cf9390b34ec633596a6a5ce8e9f"
+        },
+        "status": "excluded_actual_profile_use_or_attempt",
+        "existing_2025_asset": {
+          "asset_id": "asset_ab3e9a94e3862d0173fbf46216d950c6",
+          "instrument_id": "601319.SH",
+          "fiscal_year": 2025,
+          "content_hash": "c8e5ed5435197ff0c056ee9ad6aa630b6e7a655a47ba61e18d352e89745791fe",
+          "availability": "local_valid",
+          "is_full_report": 1,
+          "visibility_state": "production"
+        },
+        "history_witness_count": 19,
+        "first_actual_witness": {
+          "path": "data/checkpoints/company_profile_prospective20_20261122/601319/executions/6eu-601319-first_read/budget.json",
+          "sha256": "c4e43bd4a87051240c1af3da584aca496ef778f9a1f711e72d5fb5cd05d1fdda",
+          "kind": "execution_attempt",
+          "instrument_ids": [
+            "601319.SH"
+          ],
+          "document_hashes": [],
+          "current_sha256": "c4e43bd4a87051240c1af3da584aca496ef778f9a1f711e72d5fb5cd05d1fdda",
+          "matches_historical_sha256": true
+        }
+      },
+      {
+        "instrument_id": "601336.SH",
+        "name": "新华保险",
+        "classification": {
+          "instrument_id": "601336.SH",
+          "industry_name": "保险Ⅲ",
+          "sw_l1_name": "非银金融",
+          "sw_l2_name": "保险Ⅱ",
+          "sw_l3_name": "保险Ⅲ",
+          "data_as_of": "2026-12-04T19:19:06.233736+08:00",
+          "row_hash": "6c94efc5cd80497fd8458f33804d791bed735bae7bb9e9ed968a087c0ca17136"
+        },
+        "status": "excluded_actual_profile_use_or_attempt",
+        "existing_2025_asset": {
+          "asset_id": "asset_7dfa55216253948350c368466383da45",
+          "instrument_id": "601336.SH",
+          "fiscal_year": 2025,
+          "content_hash": "4a5d6ee54dc0a351acac6d9d3ce1d0eee6d4a388c4c36c1668a35d5ffd35c528",
+          "availability": "local_valid",
+          "is_full_report": 1,
+          "visibility_state": "production"
+        },
+        "history_witness_count": 6,
+        "first_actual_witness": {
+          "path": "data/research/company_profile_research_v1_20261123/company_profile_common_core.v1/bp-work-333c540601b9ccb09a5647f1.json",
+          "sha256": "9aeeb4879dd14df5ab13bfd5321b25838298a43e50999735b1746d02efeec38b",
+          "kind": "runtime_report",
+          "instrument_ids": [
+            "601336.SH"
+          ],
+          "document_hashes": [
+            "4a5d6ee54dc0a351acac6d9d3ce1d0eee6d4a388c4c36c1668a35d5ffd35c528"
+          ],
+          "current_sha256": "9aeeb4879dd14df5ab13bfd5321b25838298a43e50999735b1746d02efeec38b",
+          "matches_historical_sha256": true
+        }
+      },
+      {
+        "instrument_id": "601601.SH",
+        "name": "中国太保",
+        "classification": {
+          "instrument_id": "601601.SH",
+          "industry_name": "保险Ⅲ",
+          "sw_l1_name": "非银金融",
+          "sw_l2_name": "保险Ⅱ",
+          "sw_l3_name": "保险Ⅲ",
+          "data_as_of": "2026-12-04T19:19:08.210228+08:00",
+          "row_hash": "3bc25555d9c6b4c0d1b5f4f71628f50d2dda178001b1d870de9a495a97e70c87"
+        },
+        "status": "excluded_actual_profile_use_or_attempt",
+        "existing_2025_asset": {
+          "asset_id": "asset_63c18027279be38b8a799d0694729926",
+          "instrument_id": "601601.SH",
+          "fiscal_year": 2025,
+          "content_hash": "3787b6a6ec1bf480be2092e7bae156bd0f1d1b7f9f28bd9226d038951c788dee",
+          "availability": "local_valid",
+          "is_full_report": 1,
+          "visibility_state": "production"
+        },
+        "history_witness_count": 9,
+        "first_actual_witness": {
+          "path": "data/research/company_profile_batch_reviewed_20261121/company_profile_common_core.v1/bp-work-e27361c6f6d02924c70764e2.json",
+          "sha256": "74e165b81195e192d533b48b918e57d2ca9b27992f18802a5decfb089fb4b04d",
+          "kind": "runtime_report",
+          "instrument_ids": [
+            "601601.SH"
+          ],
+          "document_hashes": [
+            "3787b6a6ec1bf480be2092e7bae156bd0f1d1b7f9f28bd9226d038951c788dee"
+          ],
+          "current_sha256": "74e165b81195e192d533b48b918e57d2ca9b27992f18802a5decfb089fb4b04d",
+          "matches_historical_sha256": true
+        }
+      },
+      {
+        "instrument_id": "601628.SH",
+        "name": "中国人寿",
+        "classification": {
+          "instrument_id": "601628.SH",
+          "industry_name": "保险Ⅲ",
+          "sw_l1_name": "非银金融",
+          "sw_l2_name": "保险Ⅱ",
+          "sw_l3_name": "保险Ⅲ",
+          "data_as_of": "2026-12-04T19:19:08.800558+08:00",
+          "row_hash": "bd25f5de09b257ea7ee2b283f84f3ba7ff3a59ff6f7a57a0378743e87d263943"
+        },
+        "status": "excluded_actual_profile_use_or_attempt",
+        "existing_2025_asset": {
+          "asset_id": "asset_6559b00550026add1c22f989a809c54d",
+          "instrument_id": "601628.SH",
+          "fiscal_year": 2025,
+          "content_hash": "575a833fd7b83ad3568483273645236eddb751a92ab89f7e1c09105d92cedb27",
+          "availability": "local_valid",
+          "is_full_report": 1,
+          "visibility_state": "production"
+        },
+        "history_witness_count": 9,
+        "first_actual_witness": {
+          "path": "data/research/company_profile_research_v1_20261123/company_profile_common_core.v1/bp-work-258f35a5274cfd89f1fd04d0.json",
+          "sha256": "17df53627572dbac4757653b3040b51f2c10afdd95e9304858b323ebe8d0f23a",
+          "kind": "runtime_report",
+          "instrument_ids": [
+            "601628.SH"
+          ],
+          "document_hashes": [
+            "575a833fd7b83ad3568483273645236eddb751a92ab89f7e1c09105d92cedb27"
+          ],
+          "current_sha256": "17df53627572dbac4757653b3040b51f2c10afdd95e9304858b323ebe8d0f23a",
+          "matches_historical_sha256": true
+        }
+      }
+    ],
+    "delisted_other": {
+      "instrument_id": "000627.SZ",
+      "name": "*ST天茂",
+      "status": "delisted",
+      "is_active": 0,
+      "listed_date": "1996-11-12 00:00:00.000000",
+      "delisted_date": "2025-09-30 00:00:00.000000",
+      "source_symbol": "sz.000627"
+    },
+    "delisted_other_effective_2025_asset": null,
+    "decision": "No eligible unseen current insurance company with a local official2025 source in the checked registry; bank/securities-only prospective scope must be explicitly declared to human user in concrete run authorization. Not original insurance-inclusive S2 pass."
+  },
+  "model_input_ready": false,
+  "native_preparation": {
+    "existing_hash_checked": 2,
+    "missing_at_B1_snapshot": 18,
+    "parser_executed_by_B1": false,
+    "state": "not_ready_pending_engineering_native_generation",
+    "scope_reason": "B1 is metadata-only and can write only source/; shared derived cache writes belong to engineering in this same card."
+  },
+  "readiness_limits": [
+    "B1 does not parse source text; local parser call and shared-cache writes deferred to engineering under this same card.",
+    "Independent A references/actual selected source packets, code/model/resources and final run freeze are separate work; metadata20 is not send-ready."
+  ],
+  "cleanup": {
+    "B1_temporary_roots_created": [],
+    "B1_temporary_files_deleted": [],
+    "bytes_released": 0,
+    "existing_cache_deleted": false,
+    "GY_roots": "Reported already cleaned by A/user; no removal attempted.",
+    "retained": "Only scoped persistent source preparation artifacts; no duplicated PDFs/DBs."
+  },
+  "git": {
+    "commit": false,
+    "push": false,
+    "existing_dirty_files": "untouched; initial tracked/untracked/deleted status preserved"
+  },
+  "limitations": [
+    "Bounded existing local metadata registries and identity refresh; not a statement about unregistered external experiments.",
+    "Mixed is an exclusive planning group; source_group retains original multiple_businesses. A accepted this list for source reference preparation."
+  ]
+}

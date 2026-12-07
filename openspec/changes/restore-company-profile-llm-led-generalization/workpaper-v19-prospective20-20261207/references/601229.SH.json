@@ -1,0 +1,59 @@
+{
+  "schema_version": "company_profile_independent_core_reference.v1",
+  "instrument_id": "601229.SH",
+  "name": "上海银行",
+  "group": "financial",
+  "document_version": "ee03fef968462982fd65e5f5f39aa77fe9cc7731bfb51f9b97e3feafdc271d3e",
+  "source_pdf": "/home/python/Quote/data/filings/announcements/blobs/ee/ee03fef968462982fd65e5f5f39aa77fe9cc7731bfb51f9b97e3feafdc271d3e.pdf",
+  "fiscal_year": 2025,
+  "knowledge_cutoff": "2026-12-07",
+  "author": "A",
+  "source_read": "original_pdf_using_pypdfium2_not_model_output",
+  "page_numbering": "physical_pdf_1_based",
+  "before_business_supplier_send": true,
+  "not_sent_to_business_models": true,
+  "core_denominator": [
+    "C1",
+    "C2",
+    "C3"
+  ],
+  "eligibility": "eligible_under_checked_history",
+  "pages": [
+    12,
+    13,
+    47,
+    50,
+    51
+  ],
+  "C1": "总部上海、面向公司/小微与个人客户提供银行和综合金融服务的上市银行，地域网络和子公司布局服务银行业务，不是上海全市金融业总体。",
+  "C2": "交易银行/融资和投行服务、财富管理/消费与养老金融，贷款及债务工具投资/同业等资金运作，托管、代理与结算等中间业务；不能只写零售而略去企业和投资资产。",
+  "C3": "贷款、债务投资及同业配置形成利息收入，扣除存款/债券/同业等付息形成净利息；财富代理、信用承诺、托管结算等取得手续费佣金；金融资产投资交易和估值形成其他非息净收入，不能把自营资产收益说成全为理财管理费。",
+  "important_numbers": [
+    {
+      "name": "营业收入/利息净收入/手续费净收入/其他非息净收入",
+      "raw": "54,761,019/33,344,162/3,707,007/17,709,850",
+      "unit": "人民币千元",
+      "page": 47
+    },
+    {
+      "name": "投资收益/公允价值变动损益",
+      "raw": "20,807,899/-2,560,859",
+      "unit": "人民币千元",
+      "page": 50
+    }
+  ],
+  "anchors": [
+    {
+      "page": 12,
+      "quote": "以财富管理和消费金融为驱动的零售金融服务体系"
+    },
+    {
+      "page": 50,
+      "quote": "加快金融资产流转，带动投资收益同比增长"
+    }
+  ],
+  "risks": [
+    "投资收益与公允价值负变动等为非息构成，不把单项20,807,899当其他非息净总额。",
+    "生息资产平均余额/利率和期末贷款额不同；受托理财/托管不当公司自有投资；印刷页比物理页少1。"
+  ]
+}

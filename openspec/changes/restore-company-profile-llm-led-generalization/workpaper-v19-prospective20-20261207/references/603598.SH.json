@@ -1,0 +1,52 @@
+{
+  "schema_version": "company_profile_independent_core_reference.v1",
+  "instrument_id": "603598.SH",
+  "name": "引力传媒",
+  "group": "services",
+  "document_version": "a70f1d11c06407f2ea0cb816e0889a4e1de3db6beec412b9353ffea302b22afa",
+  "source_pdf": "/home/python/Quote/data/filings/announcements/blobs/a7/a70f1d11c06407f2ea0cb816e0889a4e1de3db6beec412b9353ffea302b22afa.pdf",
+  "fiscal_year": 2025,
+  "knowledge_cutoff": "2026-12-07",
+  "author": "A",
+  "source_read": "original_pdf_using_pypdfium2_not_model_output",
+  "page_numbering": "physical_pdf_1_based",
+  "before_business_supplier_send": true,
+  "not_sent_to_business_models": true,
+  "core_denominator": [
+    "C1",
+    "C2",
+    "C3"
+  ],
+  "eligibility": "pending_final_B1_history_check_before_freeze",
+  "pages": [
+    12,
+    13,
+    25,
+    108
+  ],
+  "C1": "连接互联网媒体平台与品牌客户的全域数字营销/媒介代理和广告服务企业，不是拥有全部媒体平台或客户商品销售的互联网平台。",
+  "C2": "品牌营销、社交营销、电商营销与运营、数据咨询；媒介投放/创意内容/达人内容及店铺运营等服务为主要内容。原业务描述与财务品牌/数字/专项三分类可并存，不强行逐项一一对应。",
+  "C3": "按客户广告需求向媒体安排投放并取得广告营销收入，数字营销按排期或实际消耗结算；店铺/直播代运营与数据策略咨询有约定服务费（如按月或投放比例）。主要收入为数字营销，不能用广告主电商销售额或媒体全部广告收入当本公司营收，也不能全部编成佣金净额。",
+  "important_numbers": [
+    {
+      "name": "广告业收入/数字营销收入",
+      "raw": "8,282,762,612.62/8,234,165,336.11",
+      "unit": "元",
+      "page": 25
+    }
+  ],
+  "anchors": [
+    {
+      "page": 12,
+      "quote": "公司业务包括：品牌营销、社交营销、电商营销与运营服务、数据咨询服务"
+    },
+    {
+      "page": 108,
+      "quote": "公司每月根据实际成交销售额，按照双方确认后的结算单确认收入"
+    }
+  ],
+  "risks": [
+    "2026推出AI用研平台不算2025已落地收入；行业广告市场规模不归公司。",
+    "代运营按成交额确认服务费不等于取得全部客户GMV；不适用勾选不能推无经济变化。"
+  ]
+}

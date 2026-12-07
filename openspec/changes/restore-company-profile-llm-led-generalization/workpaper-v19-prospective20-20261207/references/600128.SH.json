@@ -1,0 +1,64 @@
+{
+  "schema_version": "company_profile_independent_core_reference.v1",
+  "instrument_id": "600128.SH",
+  "name": "苏豪弘业",
+  "group": "mixed",
+  "document_version": "8f2e0e012d719b307ac33587f61e46b388ce9c0867823cad4abb8ac13fe0e9b1",
+  "source_pdf": "/home/python/Quote/data/filings/announcements/blobs/8f/8f2e0e012d719b307ac33587f61e46b388ce9c0867823cad4abb8ac13fe0e9b1.pdf",
+  "fiscal_year": 2025,
+  "knowledge_cutoff": "2026-12-07",
+  "author": "A",
+  "source_read": "original_pdf_using_pypdfium2_not_model_output",
+  "page_numbering": "physical_pdf_1_based",
+  "before_business_supplier_send": true,
+  "not_sent_to_business_models": true,
+  "core_denominator": [
+    "C1",
+    "C2",
+    "C3"
+  ],
+  "eligibility": "eligible_under_checked_history",
+  "pages": [
+    10,
+    11,
+    14,
+    15
+  ],
+  "C1": "以国内外贸易为核心、文化产业为特色、投资为辅助的商贸集团，非能源化工生产制造商。",
+  "C2": "进出口及内贸覆盖能源化工、轻工工艺品、机电设备，跨境电商平台/渠道；文化艺术工程的设计施工及文化商业和相关投资业务。文化与投资虽占比小仍为原文明示角色，但不要求全部投资明细。",
+  "C3": "一般贸易以销定采、协同供应商采购后对客户销售取得商品收入，跨境电商经第三方/自营渠道；文化工程通过投标取得设计施工项目并结算，投资围绕主业取得相关回报。贸易占营收90%以上，不把煤炭液氨尿素或机械客户采购误成公司自有矿山/化工生产。",
+  "important_numbers": [
+    {
+      "name": "营业收入",
+      "raw": "7,734,774,728.73",
+      "unit": "元",
+      "page": 14
+    },
+    {
+      "name": "进出口/国内销售",
+      "raw": "2,933,117,300.90/4,596,301,250.84",
+      "unit": "元",
+      "page": 15
+    },
+    {
+      "name": "能源化工/轻工工艺/机电/文化工程收入",
+      "raw": "4,383,858,872.09/1,614,445,410.26/944,964,876.56/148,979,146.57",
+      "unit": "元",
+      "page": 15
+    }
+  ],
+  "anchors": [
+    {
+      "page": 10,
+      "quote": "以国内外贸易为核心，文化产业为特色，投资业务为辅助"
+    },
+    {
+      "page": 10,
+      "quote": "一般贸易业务主要为“以销定采”模式"
+    }
+  ],
+  "risks": [
+    "进出口销售不等于按境外地区营业收入，外贸出口额美元不当人民币营收。",
+    "主营业务未重大变化有原文明示，不能统一看到不适用就删除该明确句；三种分项切片不相加重复。"
+  ]
+}

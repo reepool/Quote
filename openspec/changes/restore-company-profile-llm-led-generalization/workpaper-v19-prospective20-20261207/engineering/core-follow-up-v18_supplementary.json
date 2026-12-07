@@ -1,0 +1,278 @@
+{
+  "state": "passed_controlled_old_fixture_only",
+  "verified_operations_sha256": "aa0af4b07f560a4bf9be39d908a22c5a363b93afe85191465c33824933717e17",
+  "real_model_calls": 0,
+  "network_attempts": [],
+  "case": "v18_supplementary",
+  "ordinary_run": true,
+  "section_guide_version": "company_profile_section_guide.2026-12-05.table-column-uncertainty.v10",
+  "review_policy": "company_profile_workpaper_review.v18.stage-bound",
+  "shard_size": null,
+  "source_gap_follow_up": true,
+  "one_pending_first_read_persisted": true,
+  "parent_unchanged": true,
+  "one_enrichment_only": true,
+  "follow_up_observations": [
+    {
+      "result": {
+        "state": "completed",
+        "enrichment_plan": {
+          "schema_version": "company_profile_enrichment.v1",
+          "request_id": "source-gap-2e70a85e877e0576fe9ad1410159a8ab8ef0c88cb78d49bffc57b76f132af397",
+          "base_work_id": "bp-work-cfc48b49b0c0f49ca153aae1",
+          "base_workpaper_sha256": "8a0fa7d560cabf3579289443f8caddff4ac789371b6aae6ed04c289882b34f9d",
+          "report": {
+            "instrument_id": "600000.SH",
+            "report_id": "asset-annual-2025",
+            "document_version": "2774dacac130e2ee0ebb12cb65867b751f2532c2e41152ce16cbfd6f98cd5aac",
+            "report_period": "2025-12-31",
+            "published_at": "2026-03-20T08:00:00+08:00",
+            "document_type": "annual_report"
+          },
+          "targets": [
+            {
+              "element": "revenue_model",
+              "question": "How do customers pay for the services?"
+            }
+          ]
+        },
+        "work_id": "bp-work-fbe3a3d46da4efa4e2123486",
+        "review_status": "completed"
+      },
+      "mock_sends": 5,
+      "persisted_suggestions_unchanged": true,
+      "shared_company_budget": true,
+      "deadline_unchanged": true,
+      "original_suggestions": [
+        {
+          "request_id": "source-request-235d2795a5e7c24506fb06bb",
+          "element": "revenue_model",
+          "question": "How do customers pay for the services?",
+          "reason": "Controlled source question.",
+          "priority": "supplementary"
+        }
+      ]
+    }
+  ],
+  "optional_gaps_preserved": false,
+  "nonempty_repair_and_own_final_each_reading": true,
+  "one_client_one_budget": true,
+  "query_export_fresh_equal": true,
+  "calls": [
+    {
+      "stage": "select",
+      "reading": 1,
+      "model": "deepseek-v4-flash",
+      "max_output": 32768,
+      "payload_bytes": 5370,
+      "request_sha256": "db93bc9b3d16ca1ff15bd817677e9f1364dba349c0d30d0cfae41df9e37c7089",
+      "physical": 1
+    },
+    {
+      "stage": "extract",
+      "reading": 1,
+      "model": "deepseek-v4-flash",
+      "max_output": 60000,
+      "payload_bytes": 12966,
+      "request_sha256": "e3ed0a6a2aaf015afe86fb6abf5b01d08eb9f8df3257d81396ec5aa2b8c9b673",
+      "physical": 2
+    },
+    {
+      "stage": "review",
+      "reading": 1,
+      "model": "grok-4.7",
+      "max_output": 60000,
+      "payload_bytes": 17559,
+      "request_sha256": "3075250f5565ee83c86953fae8d5d82e9381ff35a893d92b1f262cc587465234",
+      "physical": 3
+    },
+    {
+      "stage": "repair",
+      "reading": 1,
+      "model": "deepseek-v4-flash",
+      "max_output": 60000,
+      "payload_bytes": 9312,
+      "request_sha256": "af2af9e501b83ff474bad32444382432f63a98e0606807d84224e76c178d795d",
+      "physical": 4
+    },
+    {
+      "stage": "final",
+      "reading": 1,
+      "model": "gpt-6.2-sol",
+      "max_output": 60000,
+      "payload_bytes": 9207,
+      "request_sha256": "8653889e7d1cae7fc8be83a1dc0fe0e90031f896a70b1001f5681a25a530bf3f",
+      "physical": 5
+    },
+    {
+      "stage": "select",
+      "reading": 2,
+      "model": "glm-5.3-flash",
+      "max_output": 32768,
+      "payload_bytes": 5147,
+      "request_sha256": "215a92b1ed22c2db6c0bbe5177a44dc2217291ee6c936adea084b5a9e376437c",
+      "physical": 6
+    },
+    {
+      "stage": "extract",
+      "reading": 2,
+      "model": "deepseek-v4-flash",
+      "max_output": 60000,
+      "payload_bytes": 13106,
+      "request_sha256": "d2d82d3d990210fabade4cc22ea9ac0765c91a728cc850eaba6d485a96508a1e",
+      "physical": 7
+    },
+    {
+      "stage": "review",
+      "reading": 2,
+      "model": "grok-4.7",
+      "max_output": 60000,
+      "payload_bytes": 17869,
+      "request_sha256": "2207922c074572344fd6fcf99e096071697bb25530dea3d95e8bcea19b647006",
+      "physical": 8
+    },
+    {
+      "stage": "repair",
+      "reading": 2,
+      "model": "deepseek-v4-flash",
+      "max_output": 60000,
+      "payload_bytes": 9756,
+      "request_sha256": "7a35e3a323163a70f503fb06f47e9aa10732ed12692def498d7e501ceb79d916",
+      "physical": 9
+    },
+    {
+      "stage": "final",
+      "reading": 2,
+      "model": "gpt-6.2-sol",
+      "max_output": 60000,
+      "payload_bytes": 10382,
+      "request_sha256": "d5ebdfd5a0a28b4b73063a0bc704ae0c68ec5f914dae149eca137544925fbd5d",
+      "physical": 10
+    }
+  ],
+  "ledger": {
+    "physical_requests": 10,
+    "charged_tokens": 658770,
+    "charged_cost_cny": "unknown",
+    "cost_status": "unknown",
+    "billing_mode": "development_unpriced",
+    "token_reservation_method": "utf8_payload_bytes_plus_256_framing",
+    "reported_cached_tokens": 0,
+    "reported_reasoning_tokens": 0,
+    "http_rejected_no_inference_count": 0,
+    "pool_source_summary": {
+      "scorpio:deepseek-flash": {
+        "attempts": 5,
+        "successes": 5,
+        "http_failures": 0,
+        "http_rejected_no_inference": 0,
+        "other_failures": 0,
+        "http_status_codes": []
+      },
+      "scorpio:grok-4.7": {
+        "attempts": 2,
+        "successes": 2,
+        "http_failures": 0,
+        "http_rejected_no_inference": 0,
+        "other_failures": 0,
+        "http_status_codes": []
+      },
+      "scorpio:chatgpt-sol": {
+        "attempts": 2,
+        "successes": 2,
+        "http_failures": 0,
+        "http_rejected_no_inference": 0,
+        "other_failures": 0,
+        "http_status_codes": []
+      },
+      "zai:glm-5.3-flash": {
+        "attempts": 1,
+        "successes": 1,
+        "http_failures": 0,
+        "http_rejected_no_inference": 0,
+        "other_failures": 0,
+        "http_status_codes": []
+      }
+    },
+    "stopped_reason": null,
+    "denied_request": null
+  },
+  "execution_result": {
+    "action": "run",
+    "state": "completed",
+    "execution_plan": {
+      "run_id": "6gz-core-only-v18_supplementary",
+      "plan_sha256": "8d220926c09d88fd3466b93bc0020c4f3e093042653f49870f7d45875efeeebf",
+      "budget_path": "/home/python/Quote/data/QuoteBak/company-profile-6gz-engineering-mqdz94hh/checkpoints/executions/6gz-core-only-v18_supplementary/budget.json",
+      "production_authorization": "not_authorized",
+      "processing_policy": {
+        "section_guide_version": "company_profile_section_guide.2026-12-05.table-column-uncertainty.v10",
+        "prompt_version": "company_profile_workpaper.2026-12-01.stage-bound.v24",
+        "preprocessing_version": "toc_sections_native_layout.v9.nested-parenthetical-items",
+        "workpaper_review_policy": "company_profile_workpaper_review.v18.stage-bound",
+        "workpaper_review_owner_binding_policy": "unique_existing_fact_id.v1"
+      }
+    },
+    "first_work_ids": [
+      "bp-work-5f5eb29e2fd3a3c1d6d0b917"
+    ],
+    "review_items": [
+      {
+        "instrument_id": "600000.SH",
+        "request_id": "source-review-b62a5d0cf28f3ef6eef84312ef206c6574f7b32db6091997eaa6db8211974d63",
+        "state": "completed",
+        "work_id": "bp-work-cfc48b49b0c0f49ca153aae1",
+        "review_status": "completed",
+        "source_gap_follow_up": {
+          "state": "completed",
+          "enrichment_plan": {
+            "schema_version": "company_profile_enrichment.v1",
+            "request_id": "source-gap-2e70a85e877e0576fe9ad1410159a8ab8ef0c88cb78d49bffc57b76f132af397",
+            "base_work_id": "bp-work-cfc48b49b0c0f49ca153aae1",
+            "base_workpaper_sha256": "8a0fa7d560cabf3579289443f8caddff4ac789371b6aae6ed04c289882b34f9d",
+            "report": {
+              "instrument_id": "600000.SH",
+              "report_id": "asset-annual-2025",
+              "document_version": "2774dacac130e2ee0ebb12cb65867b751f2532c2e41152ce16cbfd6f98cd5aac",
+              "report_period": "2025-12-31",
+              "published_at": "2026-03-20T08:00:00+08:00",
+              "document_type": "annual_report"
+            },
+            "targets": [
+              {
+                "element": "revenue_model",
+                "question": "How do customers pay for the services?"
+              }
+            ]
+          },
+          "work_id": "bp-work-fbe3a3d46da4efa4e2123486",
+          "review_status": "completed"
+        }
+      }
+    ]
+  },
+  "semantic_quality": "not_assessed",
+  "new20_touched": false,
+  "harness_history": [
+    {
+      "kind": "startup_import_failure",
+      "business_started": false
+    },
+    {
+      "kind": "fixture_message_discriminator",
+      "trials": 2,
+      "mock_physical_per_trial": 4,
+      "cause": "Three messages can also mean system/system/user shard. Application unchanged."
+    },
+    {
+      "kind": "fixture_read_assertion",
+      "ordinary_run_completed": true,
+      "mock_physical": 12,
+      "cause": "query/export profiles are original single-reading projection; annual_profiles and research_profile are merged research projection. Corrected to the existing GY contract; no owner change."
+    }
+  ],
+  "cleanup": {
+    "path": "/home/python/Quote/data/QuoteBak/company-profile-6gz-engineering-mqdz94hh",
+    "bytes": 1999397
+  }
+}

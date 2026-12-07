@@ -1,0 +1,58 @@
+{
+  "schema_version": "company_profile_independent_core_reference.v1",
+  "instrument_id": "603040.SH",
+  "name": "新坐标",
+  "group": "manufacturing",
+  "document_version": "80d84f585df7563d2fddb3e62c6460353e4496b8f7022968daa8a864b76a243a",
+  "source_pdf": "/home/python/Quote/data/filings/announcements/blobs/80/80d84f585df7563d2fddb3e62c6460353e4496b8f7022968daa8a864b76a243a.pdf",
+  "fiscal_year": 2025,
+  "knowledge_cutoff": "2026-12-07",
+  "author": "A",
+  "source_read": "original_pdf_using_pypdfium2_not_model_output",
+  "page_numbering": "physical_pdf_1_based",
+  "before_business_supplier_send": true,
+  "not_sent_to_business_models": true,
+  "core_denominator": [
+    "C1",
+    "C2",
+    "C3"
+  ],
+  "eligibility": "pending_final_B1_history_check_before_freeze",
+  "pages": [
+    11,
+    12,
+    16,
+    17
+  ],
+  "C1": "从事冷精密成形精密零部件研发、生产和销售，主要服务汽车、摩托车等发动机配气机构；不是整车制造。",
+  "C2": "气门传动组、气门组、其他精密零部件（含高压泵挺柱、变速器零件等）；另有冷锻精制线材相关业务。主营收入中传动组占主要部分，气门组及其他重要部分不能消失；线材细节为补充。",
+  "C3": "为汽车/摩托车及相关客户制造销售精密零件并取得相关产品开发收入，收入分产品体现传动组、气门组和其他零件等，境内外客户销售而非车辆运营或专利授权主导。不强制从产销量标题的“线材加工”推断全部来料加工收费。",
+  "important_numbers": [
+    {
+      "name": "集团营业收入",
+      "raw": "80,414.59",
+      "unit": "万元",
+      "page": 12
+    },
+    {
+      "name": "气门传动组/气门组/其他精密零件营业收入",
+      "raw": "614,616,503.92/82,361,352.79/66,971,534.42",
+      "unit": "元",
+      "page": 16
+    }
+  ],
+  "anchors": [
+    {
+      "page": 11,
+      "quote": "公司主营业务为精密零部件的研发、生产和销售"
+    },
+    {
+      "page": 17,
+      "quote": "其他精密零部件（包括高压泵挺柱、变速器零部件、产品开发收入等）"
+    }
+  ],
+  "risks": [
+    "主营表分行业/分产品/分地区是不同切片，不能叠加收入；营业收入总额与主营表合计不强迫相等。",
+    "行业对机器人航空的可应用领域与公司当前量产业务区分；收入占比与同比变化分开。"
+  ]
+}

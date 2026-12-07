@@ -1,0 +1,542 @@
+{
+  "state": "planned_only_pending_A_scope_and_execution_freeze",
+  "authorization_status": "planned",
+  "approval_reference": "",
+  "external_execution_authorized": false,
+  "new_model_calls": 0,
+  "network_attempts": [],
+  "plans_count": 20,
+  "plans": [
+    {
+      "instrument_id": "002020.SZ",
+      "document_version": "35526030f527ca995827da4859e2dba38fb02c2a57749cceff158890cc51c99d",
+      "plan_path": "engineering/plans/002020.SZ.planned.json",
+      "plan_sha256": "be722e8be886ec3c80c6a508c696e2ba8ced6c2513d493c6b14db448dda0e36f",
+      "prepared_operations_sha256": "aa0af4b07f560a4bf9be39d908a22c5a363b93afe85191465c33824933717e17",
+      "source_pdf": "/home/python/Quote/data/filings/announcements/blobs/35/35526030f527ca995827da4859e2dba38fb02c2a57749cceff158890cc51c99d.pdf",
+      "source_asset_id": "asset_6d58ec40185867c4aa769d612c88e792",
+      "existing_native_cache": [],
+      "runtime_initialized": false,
+      "typed_roundtrip": true
+    },
+    {
+      "instrument_id": "002025.SZ",
+      "document_version": "9f1d91ef5bf36bf0f8d8bbf128389031dd6a1b89995cb897b92becc1fc9a0507",
+      "plan_path": "engineering/plans/002025.SZ.planned.json",
+      "plan_sha256": "5cdfcd895b36b5053dfbc7d9a7c1b59a1e2ff4b4f727ad34c1c1213fcb7ddc11",
+      "prepared_operations_sha256": "aa0af4b07f560a4bf9be39d908a22c5a363b93afe85191465c33824933717e17",
+      "source_pdf": "/home/python/Quote/data/filings/announcements/blobs/9f/9f1d91ef5bf36bf0f8d8bbf128389031dd6a1b89995cb897b92becc1fc9a0507.pdf",
+      "source_asset_id": "asset_f369ebeeb21ab597f3da8e2f031943d9",
+      "existing_native_cache": [],
+      "runtime_initialized": false,
+      "typed_roundtrip": true
+    },
+    {
+      "instrument_id": "603040.SH",
+      "document_version": "80d84f585df7563d2fddb3e62c6460353e4496b8f7022968daa8a864b76a243a",
+      "plan_path": "engineering/plans/603040.SH.planned.json",
+      "plan_sha256": "49bafb23dfe14ae447d7ee23fdb257b124a0cc311d99ca2b947a750af7caf155",
+      "prepared_operations_sha256": "aa0af4b07f560a4bf9be39d908a22c5a363b93afe85191465c33824933717e17",
+      "source_pdf": "/home/python/Quote/data/filings/announcements/blobs/80/80d84f585df7563d2fddb3e62c6460353e4496b8f7022968daa8a864b76a243a.pdf",
+      "source_asset_id": "asset_915c7778cabdc70a40e44d421d3907a5",
+      "existing_native_cache": [],
+      "runtime_initialized": false,
+      "typed_roundtrip": true
+    },
+    {
+      "instrument_id": "603181.SH",
+      "document_version": "282aa7ba7585fb73aa5b3cb7462c62b48a93729c7b72297ee000a96757a9612f",
+      "plan_path": "engineering/plans/603181.SH.planned.json",
+      "plan_sha256": "70ca30e961c44cb84b81822913ec4aeee8fe755bcefbd29fb53a4a4da214e7a5",
+      "prepared_operations_sha256": "aa0af4b07f560a4bf9be39d908a22c5a363b93afe85191465c33824933717e17",
+      "source_pdf": "/home/python/Quote/data/filings/announcements/blobs/28/282aa7ba7585fb73aa5b3cb7462c62b48a93729c7b72297ee000a96757a9612f.pdf",
+      "source_asset_id": "asset_7f945179da482a61765875cc318ddcac",
+      "existing_native_cache": [],
+      "runtime_initialized": false,
+      "typed_roundtrip": true
+    },
+    {
+      "instrument_id": "920020.BJ",
+      "document_version": "cd4f495c519306020fd0be24234265df645592df1f385a40862fa0a4a9e675b0",
+      "plan_path": "engineering/plans/920020.BJ.planned.json",
+      "plan_sha256": "75969c8acd1a1b6306188127799bb6a22f12215f8116c8888a2870fc0d1995d8",
+      "prepared_operations_sha256": "aa0af4b07f560a4bf9be39d908a22c5a363b93afe85191465c33824933717e17",
+      "source_pdf": "/home/python/Quote/data/filings/announcements/blobs/cd/cd4f495c519306020fd0be24234265df645592df1f385a40862fa0a4a9e675b0.pdf",
+      "source_asset_id": "asset_27bac67dafb588fe820e29bb2c42db38",
+      "existing_native_cache": [],
+      "runtime_initialized": false,
+      "typed_roundtrip": true
+    },
+    {
+      "instrument_id": "920029.BJ",
+      "document_version": "b69d9c9e265668fa73187ba29f581f247cd687328fc2ae65835762ece7e54e0c",
+      "plan_path": "engineering/plans/920029.BJ.planned.json",
+      "plan_sha256": "f0efff51d85a6a9ac01b1fc6a9e6ad02742951db77488270c45d62350720485c",
+      "prepared_operations_sha256": "aa0af4b07f560a4bf9be39d908a22c5a363b93afe85191465c33824933717e17",
+      "source_pdf": "/home/python/Quote/data/filings/announcements/blobs/b6/b69d9c9e265668fa73187ba29f581f247cd687328fc2ae65835762ece7e54e0c.pdf",
+      "source_asset_id": "asset_3ee312367c402115bae7f8c4f4c1f6d5",
+      "existing_native_cache": [],
+      "runtime_initialized": false,
+      "typed_roundtrip": true
+    },
+    {
+      "instrument_id": "000428.SZ",
+      "document_version": "2dee94336e8a911b9d45029b7844a84dad7b2c4a36835e276aabbdf554df39ed",
+      "plan_path": "engineering/plans/000428.SZ.planned.json",
+      "plan_sha256": "43eb0b3e96c3b1e8e59974d1af737212992698f7ab4bb2c38bc911c9e61fa88d",
+      "prepared_operations_sha256": "aa0af4b07f560a4bf9be39d908a22c5a363b93afe85191465c33824933717e17",
+      "source_pdf": "/home/python/Quote/data/filings/announcements/blobs/2d/2dee94336e8a911b9d45029b7844a84dad7b2c4a36835e276aabbdf554df39ed.pdf",
+      "source_asset_id": "asset_4f0632445a837fad975b0e1012640154",
+      "existing_native_cache": [],
+      "runtime_initialized": false,
+      "typed_roundtrip": true
+    },
+    {
+      "instrument_id": "000507.SZ",
+      "document_version": "32ded672c198a15b905224c2b19329d7e17e34e7b9b524f4f03444bce448c91b",
+      "plan_path": "engineering/plans/000507.SZ.planned.json",
+      "plan_sha256": "0db36492ad1dbdbc818033b262f3bd0e40a9a7ac72e252e00e2eb64766bfcc73",
+      "prepared_operations_sha256": "aa0af4b07f560a4bf9be39d908a22c5a363b93afe85191465c33824933717e17",
+      "source_pdf": "/home/python/Quote/data/filings/announcements/blobs/32/32ded672c198a15b905224c2b19329d7e17e34e7b9b524f4f03444bce448c91b.pdf",
+      "source_asset_id": "asset_0f3910d349d0473bef3497341c838167",
+      "existing_native_cache": [],
+      "runtime_initialized": false,
+      "typed_roundtrip": true
+    },
+    {
+      "instrument_id": "600787.SH",
+      "document_version": "ebdc360f42b2f1484a99b9982681e263c2f0a9a3190e1f160e575b289ebfc1d3",
+      "plan_path": "engineering/plans/600787.SH.planned.json",
+      "plan_sha256": "a8def98b3392937025aaa7a54fe4a3d6c676ea319415e22078895713b5930f86",
+      "prepared_operations_sha256": "aa0af4b07f560a4bf9be39d908a22c5a363b93afe85191465c33824933717e17",
+      "source_pdf": "/home/python/Quote/data/filings/announcements/blobs/eb/ebdc360f42b2f1484a99b9982681e263c2f0a9a3190e1f160e575b289ebfc1d3.pdf",
+      "source_asset_id": "asset_4784e585a59748342f9b77aad3b2f401",
+      "existing_native_cache": [],
+      "runtime_initialized": false,
+      "typed_roundtrip": true
+    },
+    {
+      "instrument_id": "603598.SH",
+      "document_version": "a70f1d11c06407f2ea0cb816e0889a4e1de3db6beec412b9353ffea302b22afa",
+      "plan_path": "engineering/plans/603598.SH.planned.json",
+      "plan_sha256": "bd24412b18baa4a5e69071574b0a6e56d93b84da33f6f18e1552d7e90d6fac19",
+      "prepared_operations_sha256": "aa0af4b07f560a4bf9be39d908a22c5a363b93afe85191465c33824933717e17",
+      "source_pdf": "/home/python/Quote/data/filings/announcements/blobs/a7/a70f1d11c06407f2ea0cb816e0889a4e1de3db6beec412b9353ffea302b22afa.pdf",
+      "source_asset_id": "asset_d4ecca137bd614ed7a0d5c08e3c0af47",
+      "existing_native_cache": [],
+      "runtime_initialized": false,
+      "typed_roundtrip": true
+    },
+    {
+      "instrument_id": "600368.SH",
+      "document_version": "a308bb784f622b0b52f71eb6c7c73a8ddec474d6a5140f4e0c018d23d4abf8e9",
+      "plan_path": "engineering/plans/600368.SH.planned.json",
+      "plan_sha256": "bfa8fe6d01e8e3f0448ea2c4e70c007683008ef7ddac1f64f9858fd882a5a502",
+      "prepared_operations_sha256": "aa0af4b07f560a4bf9be39d908a22c5a363b93afe85191465c33824933717e17",
+      "source_pdf": "/home/python/Quote/data/filings/announcements/blobs/a3/a308bb784f622b0b52f71eb6c7c73a8ddec474d6a5140f4e0c018d23d4abf8e9.pdf",
+      "source_asset_id": "asset_97fbea9d9be04496bab41328ba3130af",
+      "existing_native_cache": [],
+      "runtime_initialized": false,
+      "typed_roundtrip": true
+    },
+    {
+      "instrument_id": "002707.SZ",
+      "document_version": "035838b57e4502c6e9294c6ed9bb89c2de50dd37aa0cc03662156a84d6ab4348",
+      "plan_path": "engineering/plans/002707.SZ.planned.json",
+      "plan_sha256": "f73cc870073f0ab0e0c928550847c3ee09188934ac4e7b383d221ccb55e5baeb",
+      "prepared_operations_sha256": "aa0af4b07f560a4bf9be39d908a22c5a363b93afe85191465c33824933717e17",
+      "source_pdf": "/home/python/Quote/data/filings/announcements/blobs/03/035838b57e4502c6e9294c6ed9bb89c2de50dd37aa0cc03662156a84d6ab4348.pdf",
+      "source_asset_id": "asset_c84e124143fcd9d79e3292530b60bb4e",
+      "existing_native_cache": [],
+      "runtime_initialized": false,
+      "typed_roundtrip": true
+    },
+    {
+      "instrument_id": "600919.SH",
+      "document_version": "63f6612a6d97530a7572ddf7ead66e8b61c97d7b5c72197e2d0ed94b7c36d566",
+      "plan_path": "engineering/plans/600919.SH.planned.json",
+      "plan_sha256": "f72ae8ac55417b59011f5f67bbe8bff6606a13334eec0ca63ca90b0b055a2c47",
+      "prepared_operations_sha256": "aa0af4b07f560a4bf9be39d908a22c5a363b93afe85191465c33824933717e17",
+      "source_pdf": "/home/python/Quote/data/filings/announcements/blobs/63/63f6612a6d97530a7572ddf7ead66e8b61c97d7b5c72197e2d0ed94b7c36d566.pdf",
+      "source_asset_id": "asset_ddffa4934f93871ebc3a56fbee9bd509",
+      "existing_native_cache": [],
+      "runtime_initialized": false,
+      "typed_roundtrip": true
+    },
+    {
+      "instrument_id": "601229.SH",
+      "document_version": "ee03fef968462982fd65e5f5f39aa77fe9cc7731bfb51f9b97e3feafdc271d3e",
+      "plan_path": "engineering/plans/601229.SH.planned.json",
+      "plan_sha256": "c998703128b94027eeb8d810fa461dd40ba56f2dccfc253ae2275c72a4e78da5",
+      "prepared_operations_sha256": "aa0af4b07f560a4bf9be39d908a22c5a363b93afe85191465c33824933717e17",
+      "source_pdf": "/home/python/Quote/data/filings/announcements/blobs/ee/ee03fef968462982fd65e5f5f39aa77fe9cc7731bfb51f9b97e3feafdc271d3e.pdf",
+      "source_asset_id": "asset_b488a5c06b4df26e4daef6a40e1cf475",
+      "existing_native_cache": [],
+      "runtime_initialized": false,
+      "typed_roundtrip": true
+    },
+    {
+      "instrument_id": "002797.SZ",
+      "document_version": "396c735b923c8f1b49caa4a9fdb70c79d045c0732d2ba63d3bacafb8fe43965f",
+      "plan_path": "engineering/plans/002797.SZ.planned.json",
+      "plan_sha256": "6b3a049f2c7677fdacca554b82cb34e43e32876bf2964d2054aed1e98461b543",
+      "prepared_operations_sha256": "aa0af4b07f560a4bf9be39d908a22c5a363b93afe85191465c33824933717e17",
+      "source_pdf": "/home/python/Quote/data/filings/announcements/blobs/39/396c735b923c8f1b49caa4a9fdb70c79d045c0732d2ba63d3bacafb8fe43965f.pdf",
+      "source_asset_id": "asset_f927d70e643e812757d3f832f31fa3d5",
+      "existing_native_cache": [],
+      "runtime_initialized": false,
+      "typed_roundtrip": true
+    },
+    {
+      "instrument_id": "000686.SZ",
+      "document_version": "acd6a7bac624bb2f5e15fd04a6a122b4d13d239d08636c4a8776eea4936d00a6",
+      "plan_path": "engineering/plans/000686.SZ.planned.json",
+      "plan_sha256": "95a60403776209b35f0a40c976d9f86e41d8f7249d7e82f578187db3c84bbf9a",
+      "prepared_operations_sha256": "aa0af4b07f560a4bf9be39d908a22c5a363b93afe85191465c33824933717e17",
+      "source_pdf": "/home/python/Quote/data/filings/announcements/blobs/ac/acd6a7bac624bb2f5e15fd04a6a122b4d13d239d08636c4a8776eea4936d00a6.pdf",
+      "source_asset_id": "asset_6ce772c197af58849e012ea941558e9d",
+      "existing_native_cache": [],
+      "runtime_initialized": false,
+      "typed_roundtrip": true
+    },
+    {
+      "instrument_id": "000027.SZ",
+      "document_version": "f44dd074f730046eb6775e90b183ebc5b625de3aa6a34ef6f78f35fbef7780ba",
+      "plan_path": "engineering/plans/000027.SZ.planned.json",
+      "plan_sha256": "504a19c5e3b8b00e43bb50758b85d40aa0250ee601abfb50e7d775bb184eb10d",
+      "prepared_operations_sha256": "aa0af4b07f560a4bf9be39d908a22c5a363b93afe85191465c33824933717e17",
+      "source_pdf": "/home/python/Quote/data/filings/announcements/blobs/f4/f44dd074f730046eb6775e90b183ebc5b625de3aa6a34ef6f78f35fbef7780ba.pdf",
+      "source_asset_id": "asset_3fb104f28030426e04d2b2a2b10db9c0",
+      "existing_native_cache": [
+        {
+          "path": "/home/python/Quote/data/filings/announcements/blobs/f4/derived/business_profile_pdfium_recovery.v4/f44dd074f730046eb6775e90b183ebc5b625de3aa6a34ef6f78f35fbef7780ba_57e1dd4f16ef40ff.json.gz",
+          "sha256": "ce86f87dfd0aed6e006d950253cd2c9a332134dfccc74a5fb9969b5484fbb95e",
+          "owner_version": "business_profile_pdfium_recovery.v4"
+        }
+      ],
+      "runtime_initialized": false,
+      "typed_roundtrip": true
+    },
+    {
+      "instrument_id": "000090.SZ",
+      "document_version": "64ecdad2e6395d1f9f94137ad4a13619e823c05150b87fe9d50f55d9040e33d6",
+      "plan_path": "engineering/plans/000090.SZ.planned.json",
+      "plan_sha256": "7babd955d45a999ee4f59db24cecc517f1bcaec739bc96380aa374a915aef880",
+      "prepared_operations_sha256": "aa0af4b07f560a4bf9be39d908a22c5a363b93afe85191465c33824933717e17",
+      "source_pdf": "/home/python/Quote/data/filings/announcements/blobs/64/64ecdad2e6395d1f9f94137ad4a13619e823c05150b87fe9d50f55d9040e33d6.pdf",
+      "source_asset_id": "asset_7199be8e3640cea030aa3fd5fb0a7fda",
+      "existing_native_cache": [
+        {
+          "path": "/home/python/Quote/data/filings/announcements/blobs/64/derived/business_profile_pdfium_recovery.v4/64ecdad2e6395d1f9f94137ad4a13619e823c05150b87fe9d50f55d9040e33d6_57e1dd4f16ef40ff.json.gz",
+          "sha256": "14b4fab4aa1e56d945d13ddc3bdf6af9ab6582290b5c3038b0d7f156ddd89b7d",
+          "owner_version": "business_profile_pdfium_recovery.v4"
+        }
+      ],
+      "runtime_initialized": false,
+      "typed_roundtrip": true
+    },
+    {
+      "instrument_id": "600128.SH",
+      "document_version": "8f2e0e012d719b307ac33587f61e46b388ce9c0867823cad4abb8ac13fe0e9b1",
+      "plan_path": "engineering/plans/600128.SH.planned.json",
+      "plan_sha256": "33ec3c2c3db79723dcb79d25cd79b626cd4b47b1d384ae7ed0788ac5d868ab5e",
+      "prepared_operations_sha256": "aa0af4b07f560a4bf9be39d908a22c5a363b93afe85191465c33824933717e17",
+      "source_pdf": "/home/python/Quote/data/filings/announcements/blobs/8f/8f2e0e012d719b307ac33587f61e46b388ce9c0867823cad4abb8ac13fe0e9b1.pdf",
+      "source_asset_id": "asset_2e748a5abd018c96edd1acf1864c8436",
+      "existing_native_cache": [],
+      "runtime_initialized": false,
+      "typed_roundtrip": true
+    },
+    {
+      "instrument_id": "000301.SZ",
+      "document_version": "da3ed137a85d3217cc60a56dfa656268423831fbeb194b3be9658b3ea1b8d2fc",
+      "plan_path": "engineering/plans/000301.SZ.planned.json",
+      "plan_sha256": "7c0e86c3cf977b9b6fe8c0c659f1f11f80e0eb370861eae5e9b4f98e7359b92a",
+      "prepared_operations_sha256": "aa0af4b07f560a4bf9be39d908a22c5a363b93afe85191465c33824933717e17",
+      "source_pdf": "/home/python/Quote/data/filings/announcements/blobs/da/da3ed137a85d3217cc60a56dfa656268423831fbeb194b3be9658b3ea1b8d2fc.pdf",
+      "source_asset_id": "asset_325928f4d239f2a6be9f24e8d0adeac7",
+      "existing_native_cache": [],
+      "runtime_initialized": false,
+      "typed_roundtrip": true
+    }
+  ],
+  "cohort_path": "source/cohort.json",
+  "cohort_sha256": "987c9930f8a2412d0d23437d81ed3658513195905328bf793b7acab2df7b339f",
+  "B1_source_state": "fixed_metadata_cohort_insurance_scope_decision_required",
+  "B1_counts": {
+    "companies": 20,
+    "groups": {
+      "manufacturing": 6,
+      "services": 6,
+      "financial": 4,
+      "mixed": 4
+    },
+    "exchanges": {
+      "SZ": 10,
+      "SH": 8,
+      "BJ": 2
+    },
+    "pdf_hash_verified": 20,
+    "existing_native": 2,
+    "sw_l1_count": 14,
+    "sw_l1": [
+      "交通运输",
+      "传媒",
+      "公用事业",
+      "医药生物",
+      "商贸零售",
+      "国防军工",
+      "基础化工",
+      "房地产",
+      "汽车",
+      "电力设备",
+      "石油石化",
+      "社会服务",
+      "银行",
+      "非银金融"
+    ],
+    "financial_subtypes": {
+      "bank": 2,
+      "securities": 2,
+      "insurance": 0
+    },
+    "eligible_under_checked_history": 20
+  },
+  "B1_formal_original_scope_ready": false,
+  "B1_limitations": [
+    "Insurance requirement NOT satisfied: all five locally registered current insurers have actual profile history; delisted 000627 has no effective local 2025 annual asset. A/user scope decision required; no original-scope pass claimed.",
+    "Mixed assignments remain planning categories for A original-source confirmation. Original source_group metadata retained with multiple_businesses -> mixed mapping.",
+    "A retained source-only 000027/000090 by applying the existing GU unstarted precedent, not a new human-user clarification: EA actual 15 dispatched identities exclude both, old HTTP status 404, no current identity query use/attempt witness.",
+    "First-20 source/native hashes are reused from candidate20 verification; newly selected reserves are checked from source bytes now. Native cache absence does not block PDF reading.",
+    "No model, network, business execution, commit or production authorization; all quality metrics remain unevaluated."
+  ],
+  "real20_input_readiness": {
+    "path": "engineering/input-readiness.json",
+    "sha256": "91f19d16eb85dd730c1b9a822e9444541814e9f5849ef6f1c6dfccad58fa5a08",
+    "cohort_binding_current": true,
+    "real_native_schema_directory_verified": 20,
+    "not_yet_verified": 0,
+    "B1_cache_index_sha256": "c0dee48232fbc955263f78af5d483cd40baf8c388694588b708680d94843ce86",
+    "B1_cache_counts": {
+      "validated": 20,
+      "new_canonical": 18,
+      "original_read_only_reused": 2,
+      "parsed": 19,
+      "has_native_diagnostics": 1
+    },
+    "companies_with_native_diagnostics": [
+      "000301.SZ"
+    ],
+    "note": "Native cache absence is supported by the original PDF parser entry, but is not per-PDF parsing success. B1 owns the single cache fill; this report only reads actual native artifacts/indexes, never new20 semantic answers."
+  },
+  "entry": {
+    "owner": "CompanyProfileTaskService",
+    "adapter": "execute_configured_task",
+    "action": "run",
+    "section_guide_version": "company_profile_section_guide.2026-12-06.focused-review.v11",
+    "workpaper_review_policy": "company_profile_workpaper_review.v19.focused-source-review",
+    "focused_review_shard_size": 10,
+    "source_gap_follow_up": true,
+    "ordinary_read_then_review": true,
+    "one_merged_enrichment": true,
+    "shared_original_absolute_deadline_tokens_physical_recoveries": true
+  },
+  "validation": {
+    "controlled_file": "engineering/controlled-result.json",
+    "controlled_sha256": "3249a7a175a6d0d90ef305333e0b207139b393d8ef9b28ff8244b9381c2d400a",
+    "controlled_state": "passed_controlled_old_fixture_only",
+    "reused_GY_14_and_six_real": true,
+    "no_broad_suite_rerun": true,
+    "original_controlled_before_P1_preserved": true,
+    "original_controlled_does_not_prove_new_core_filter": true,
+    "core_follow_up_direct_cases": {
+      "v19_supplementary": {
+        "path": "engineering/core-follow-up-v19_supplementary.json",
+        "sha256": "3acb624a00fe3a89d1ddc5ddd0d45c895253bcaabe069574ac2fb04594837b87",
+        "state": "passed_controlled_old_fixture_only",
+        "mock_physical": 6,
+        "verified_operations_sha256": "aa0af4b07f560a4bf9be39d908a22c5a363b93afe85191465c33824933717e17",
+        "matches_current_source": true
+      },
+      "v19_core": {
+        "path": "engineering/core-follow-up-v19_core.json",
+        "sha256": "412c2b9eea8af3d33952e5ca207125d26951b6dc4a6ebb4ca25b91cd91e76d42",
+        "state": "passed_controlled_old_fixture_only",
+        "mock_physical": 12,
+        "verified_operations_sha256": "aa0af4b07f560a4bf9be39d908a22c5a363b93afe85191465c33824933717e17",
+        "matches_current_source": true
+      },
+      "v18_supplementary": {
+        "path": "engineering/core-follow-up-v18_supplementary.json",
+        "sha256": "3722d70d92490be90f6872712d4d7b28fa02de0fe678ede61f1faa7c649d7823",
+        "state": "passed_controlled_old_fixture_only",
+        "mock_physical": 10,
+        "verified_operations_sha256": "aa0af4b07f560a4bf9be39d908a22c5a363b93afe85191465c33824933717e17",
+        "matches_current_source": true
+      }
+    },
+    "GY_reused_owner_gateway_hashes_unchanged": {
+      "research/company_profile/task_entry.py": true,
+      "research/company_profile/operations.py": false,
+      "research/company_profile/workpaper_llm.py": true,
+      "research/company_profile/workpaper_review.py": true,
+      "research/company_profile/workpaper.py": true,
+      "research/company_profile/workpaper_delivery.py": true,
+      "research/company_profile/reads.py": true,
+      "research/company_profile/http_tasks.py": true,
+      "research/company_profile/workpaper_sections.py": true,
+      "utils/llm/client.py": true,
+      "utils/llm/budget.py": true
+    },
+    "GY_a_review_sha256": "f279addf5b8a675c26548b739be23fcf645f378d5a1fb7d57b5cd8d4715854f9",
+    "GY_result_sha256": "1017453d1738fbb1ffb050fa90ea19795ff5bbd6be759a774ab608832804d02e"
+  },
+  "current_source_hashes": {
+    "research/company_profile/task_entry.py": "098c38ef6fdb2edbafddc4afe4330825762bb56f44f8cbfeb37aca4718108bf1",
+    "research/company_profile/operations.py": "aa0af4b07f560a4bf9be39d908a22c5a363b93afe85191465c33824933717e17",
+    "research/company_profile/workpaper_llm.py": "9eb696787ac084439a76c5d86808fea8b2cc2bd5d1453aff02294196314f0169",
+    "research/company_profile/workpaper_review.py": "2d649595d10dad1a25ab386dd9befa62a1639086386fbe1a0ee47f6c2e65b6fa",
+    "research/company_profile/workpaper.py": "a8dc98a3d0e5ba4294993867965ad941dd5f0af3af59de5424e64556c06c746d",
+    "research/company_profile/workpaper_delivery.py": "57d12889743caf7a9646a3dbfff1d4399796dd32c75f34b4cb3f7a9c478149c3",
+    "research/company_profile/reads.py": "2893603520f098be5bf41df874f0945f1ce3c13199d8eee47e23592d6e780c01",
+    "research/company_profile/http_tasks.py": "e41700c0eb0112ddc3020e8b44bf14b276e9b709d043b73df37bd093c3200cd9",
+    "research/company_profile/workpaper_sections.py": "52f270b37e8ab5d1443c55573e3adef756b927455e34e1fe98fdace7287d846b"
+  },
+  "engineering_helper_sha256": {
+    "prepare_plans.py": "d0b438526e5de6f1d8e6b835bfea26639a6983c16c1bc606177229a08c3bf778",
+    "controlled_verify.py": "5e0d263158e4f5576c100e1459df86f540712ccae4883fb5186f5d9ec8d2adb3",
+    "verify_inputs.py": "bdb4cf0b9f1beba29f85d68fca0c5c083c225de5406c30513e1036bab13a6990"
+  },
+  "config_files_sha256": {
+    "config/00_sys.json": "3e93d17dd1fee7f60c7c956ae03dad69272e28b501aa8ae3c285f0119bb20a6f",
+    "config/01_log.json": "d701ffd8669a81bd626a4ef6f108be035502608dfd3207dd1d89a8997cc16ed2",
+    "config/02_tg.json": "bb59f2dec1f589f95282befe6423f9cbe3517318c71a5ee2e0d36f51fa070d80",
+    "config/03_data.json": "cc454454ee3ab9655bd0faa8288a05a62cbf01085811c9fc9d70897f5ec4f6e7",
+    "config/04_database.json": "3b4eae19abfbaa13103cf74aaf29a444f1ddd1ee8fce249f9edc94298d4b6ad5",
+    "config/05_scheduler.json": "7a975726851011d0886388091aeeb782918dbd478db8e3056615f251ec4f7b3b",
+    "config/06_monitor.json": "17108cacfc6fa3aa11aadb5007dc001f86b5d74644deb9d49e2af8df0dee212c",
+    "config/07_api.json": "776101648b35fbd25060c9077903f7958747de7e1257eb89bbb79ecd72a18ff4",
+    "config/08_cache.json": "3e2d3c6d7d511df61164fdfe6aea0cbebbeea702732d147feba75c896e27a8cc",
+    "config/09_report.json": "14e978e28cb6ca3eb53882e5645a7f8524cd92d8f999dd36c91826d57410ec60",
+    "config/10_research.json": "5276473312249bac77ec2f4aac74a181e9b3d5f4bed7a9c7e183e943093abb01",
+    "config/11_futures.json": "83510aafce4d3f8b92946b25de8ef54ed8ca6d04797abb27cf2f7068c0752c0b",
+    "config/12_fx.json": "765f0fe45a722cc374c3c7c2ca9f0e54d1e8a42c50bd86c2d1a5b18591c20e62",
+    "config/13_llm.json": "6d615109faa2ec6a0226e2062100d0dbdfa1b43b68128b2527160d1a3684e7d8",
+    "config/a_share_canonical_factor_source_overrides.json": "6e7f2b2589e10498a91fcd49f0102598c6367dca8f769dfe1eb77403611da58d",
+    "config/a_share_code_lineage.json": "0606a3fc5a8ef3223b7e7cf0c5a048908da04fdfbb3d7c8d252afeedaf29a738",
+    "config/backtest_data_resources.json": "92ab06019682094ea2c62aa9c9782d3e43c1b9f0b02fd8c3313a3398201f6f32",
+    "config/backtest_data_rollout.json": "03b9db90b0135b70cf4cc4a355eaf7a92229420fe65b7634185a33c3506d1adb",
+    "config/business_profile_annotation_schema.json": "2058cb1aba19392c55ec2b9e318b3b63964858e2f5837b6ebc8d6613bb85fb34",
+    "config/business_profile_disclosure_template_catalog.json": "69f91bf564c5b591a7d69ab899a1cf3494097a77c577ac9f21b0287d1f03a8fb",
+    "config/business_profile_fact_catalog.json": "36349f7ecf70f7ab37dc93f462cbe3b44e68efc8f50d1e2ed00a0d18113f946a",
+    "config/business_profile_product_catalog.json": "a01f9cccc83227899391327b44eca308a3d5b2dd4ba95c906993bfc4727c9e1d",
+    "config/business_profile_production_rollout.json": "59bf837fbbb7869c5d41a50b695b8711b625ab19dadedf32069e8c71c68c8090",
+    "config/business_profile_unit_conversion_catalog.json": "fcbf843f8394a405ee5a1a98b31dd748cf89e7075dfc76d0f9efd7043f0bc364",
+    "config/listed_broker_dealer_scope.json": "3e72e20187ba1d771eb3154d825118d71ec909ff0051326d929a064fc73b8967"
+  },
+  "concurrency": {
+    "recommended": 2,
+    "existing_pattern": "GY engineering/live_operator.py ThreadPoolExecutor(max_workers=2), independent company storage/output/checkpoint roots",
+    "HTTP_same_output_or_checkpoint_serialized": true,
+    "HTTP_lock_source": "research/company_profile/http_tasks.py:582",
+    "note": "Do not advertise HTTP max_in_flight2 on one shared root; do not remove the lock or build another scheduler."
+  },
+  "freeze": {
+    "state": "not_final_execution_freeze",
+    "same_version_all20": true,
+    "hotfix": false,
+    "source_references_excluded_from_model": true,
+    "required_before_send": [
+      "A independent references and source qualification verdict",
+      "frozen private code/config/allowed route members and all20 plan hashes",
+      "concrete group budget/model/network authorization",
+      "same authorized-network process DNS/TLS/config preflight at later execution only"
+    ]
+  },
+  "stop": [
+    "same core technical root cause in two consecutive companies stops undispatched work",
+    "authentication/disclosure-scope/unisolatable core contamination blocks sends",
+    "in-flight companies retain original budgets; open findings and optional gaps are not technical failure",
+    "provably unreachable required threshold stops batch; failed/unstarted remain in fixed20 denominator",
+    "at resource cap retain draft; no truncation, extra window, third review or recursive enrich"
+  ],
+  "scope": {
+    "no_application_source_changes": false,
+    "application_source_change": "A-authorized P1 only: operations._source_gap_follow_up v19 model-priority core-only scheduling; legacy v18/default unchanged",
+    "no_new_response_fields_or_semantic_rules": true,
+    "no_shared_config_changes": true,
+    "no_main119_601_writes": true,
+    "no_old_results_changes": true,
+    "no_new20_answers": true,
+    "commit": false,
+    "push": false
+  },
+  "business_scoring": "First complete automatic ordinary run, including its allowed source-question follow-up and own original review, before A/manual safeguards; first-read pending is diagnostic. 18/20 first,19/20 eventual,95% macro,99% audited, original view/strata/negative-case/remedy conditions unchanged.",
+  "limits": [
+    "Plans are typed but intentionally non-sendable; runtime roots are names only and are not initialized.",
+    "Company facts/source lengths are unknown before first read. Capacity120+20 is a scenario, not an output restriction.",
+    "Large-source/shared-evidence/large-enrich scenarios can exhaust15M; no universal completion guarantee.",
+    "No supplier cap, new-model quality or throughput was probed; GY evidence remains seen-sample only."
+  ],
+  "application_contract_evidence": [
+    {
+      "file": "research/company_profile/operations.py",
+      "lines": [
+        994,
+        1016
+      ],
+      "observation": "A-authorized P1: only actual saved WORKPAPER_FOCUSED_REVIEW_POLICY(v19) review schedules core-priority targets, before deduplication and the unchanged six-target cap. With none, return not_needed/no_core_source_requests. Saved suggestions and gaps are not mutated; v18/default scheduling is unchanged.",
+      "implication": "This is a local scheduling-policy correction under existing v19, not a new model/prompt/response field or measured semantic improvement. GY original freeze remains unchanged and no live new20 results exist.",
+      "source_sha256": "aa0af4b07f560a4bf9be39d908a22c5a363b93afe85191465c33824933717e17",
+      "prior_GY_source_sha256": "3334a2efad9f2b6c59baedc5ce95098a6ee6ca97506c63214015d3173142c27a",
+      "action": "implemented_local_direct_cases_only_no_commit_no_push"
+    }
+  ],
+  "finite_review": {
+    "scope": "A-authorized core-only scheduling P1 and directly affected engineering evidence only",
+    "result": "no_remaining_blocking_findings",
+    "checked": [
+      "operations.py clean against HEAD before this task; diff only focused-policy priority filter and reason",
+      "filter before deduplication and unchanged six-target limit; no semantic inference or source-question mutation",
+      "three old-fixture full-entry direct cases passed; legacy v18 plan omits explicit focused policy",
+      "single shared client/budget, one merged pass, nonrecursive child, query/export/fresh and saved suggestions/gaps retained",
+      "20 original native/schema/v11-directory checks; native diagnostics remain explicit, selected layout/LLM effects untested",
+      "20 plans stay planned/empty approval,18k time and15M/35/8 ceilings unchanged; no GY original freeze or shared config changes"
+    ],
+    "blockers_fixed": [
+      "P1: v19 optional-only source requests could schedule unnecessary automatic enrichment"
+    ],
+    "nonblocking_suggestions_added_to_scope": false,
+    "static_baseline": {
+      "helper_ruff_F401": "Counter unused import removed; targeted F401 helper checks passed",
+      "helper_full_ruff": "Full configured rules report71 style/test-helper advisories, not claimed clean; no automatic fixes or scope expansion.",
+      "operations_ruff": "Two pre-existing F401 retained, not introduced by this P1",
+      "findings": [
+        {
+          "rule": "F401",
+          "name": "ReportIdentity",
+          "HEAD_line": 268
+        },
+        {
+          "rule": "F401",
+          "name": "prepare_review_recovery",
+          "HEAD_line": 734
+        }
+      ],
+      "baseline_source": "A final review; same findings checked against HEAD and current source",
+      "original_HEAD_F401_not_fixed": true,
+      "openspec_strict": "A final review passed; not rerun by B2"
+    },
+    "unrelated_existing_dirty_changes": "preserved; not included in candidate submission paths"
+  },
+  "P1_cleanup": {
+    "owned_old_fixture_roots_removed": true,
+    "released_bytes_post_exit": 4825743,
+    "note": "Three exact mktemp roots, process fd ownership checked before deletion; recreate from inline fixture. Additional finally-cleaned bytes not counted twice.",
+    "candidate_submission_paths": [
+      "research/company_profile/operations.py",
+      "openspec/changes/restore-company-profile-llm-led-generalization/workpaper-v19-prospective20-20261207/engineering/"
+    ],
+    "git_note": "openspec is ignored by .gitignore:206; artifacts need explicit approved force-add if later committed. This task performs no staging/commit/push."
+  }
+}

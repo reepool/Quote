@@ -1,0 +1,55 @@
+{
+  "schema_version": "company_profile_independent_core_reference.v1",
+  "instrument_id": "920020.BJ",
+  "name": "泰凯英",
+  "group": "manufacturing",
+  "document_version": "cd4f495c519306020fd0be24234265df645592df1f385a40862fa0a4a9e675b0",
+  "source_pdf": "/home/python/Quote/data/filings/announcements/blobs/cd/cd4f495c519306020fd0be24234265df645592df1f385a40862fa0a4a9e675b0.pdf",
+  "fiscal_year": 2025,
+  "knowledge_cutoff": "2026-12-07",
+  "author": "A",
+  "source_read": "original_pdf_using_pypdfium2_not_model_output",
+  "page_numbering": "physical_pdf_1_based",
+  "before_business_supplier_send": true,
+  "not_sent_to_business_models": true,
+  "core_denominator": [
+    "C1",
+    "C2",
+    "C3"
+  ],
+  "eligibility": "pending_final_B1_history_check_before_freeze",
+  "pages": [
+    11,
+    12,
+    17
+  ],
+  "C1": "专业从事全球矿山及建筑场景轮胎设计、研发、销售与服务，以代工实现产品生产，不能误写成全部自有工厂制造。",
+  "C2": "矿山轮胎、建筑轮胎、矿建混合轮胎；另有TIKS轮胎数字化管理系统与综合管理服务，提供场景选配和全生命周期服务。",
+  "C3": "通过外包制造商生产后，以直销为主、兼经销和贸易商销售自有场景化轮胎，并配套本地服务及管理业务取得收益；矿山/建筑/混合轮胎为三项主要收入产品，不凭配套服务推断每项都独立收费。",
+  "important_numbers": [
+    {
+      "name": "营业收入/矿山/建筑/混合轮胎收入",
+      "raw": "2,580,843,470.20/1,716,305,860.82/646,028,174.05/138,555,703.29",
+      "unit": "元",
+      "page": 17
+    }
+  ],
+  "anchors": [
+    {
+      "page": 11,
+      "quote": "通过代工方式实现产品生产"
+    },
+    {
+      "page": 11,
+      "quote": "公司采用直销、经销和贸易商相结合的销售模式，以直销模式为主"
+    },
+    {
+      "page": 12,
+      "quote": "为客户提供包括轮胎选配、数据采集、故障监测、轮胎维修等全生命周期的运营服务"
+    }
+  ],
+  "risks": [
+    "集团客户名单不等于全部关联方；代工模式不应被宣传为自建轮胎厂。",
+    "矿山、建筑和混合三个互斥产品分类不将混合重复归入前两项；销量/金额与轮胎全生命周期服务内容分开。"
+  ]
+}

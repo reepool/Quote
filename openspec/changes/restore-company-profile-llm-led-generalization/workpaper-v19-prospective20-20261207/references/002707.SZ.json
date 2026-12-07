@@ -1,0 +1,54 @@
+{
+  "schema_version": "company_profile_independent_core_reference.v1",
+  "instrument_id": "002707.SZ",
+  "name": "众信旅游",
+  "group": "services",
+  "document_version": "035838b57e4502c6e9294c6ed9bb89c2de50dd37aa0cc03662156a84d6ab4348",
+  "source_pdf": "/home/python/Quote/data/filings/announcements/blobs/03/035838b57e4502c6e9294c6ed9bb89c2de50dd37aa0cc03662156a84d6ab4348.pdf",
+  "fiscal_year": 2025,
+  "knowledge_cutoff": "2026-12-07",
+  "author": "A",
+  "source_read": "original_pdf_using_pypdfium2_not_model_output",
+  "page_numbering": "physical_pdf_1_based",
+  "before_business_supplier_send": true,
+  "not_sent_to_business_models": true,
+  "core_denominator": [
+    "C1",
+    "C2",
+    "C3"
+  ],
+  "eligibility": "eligible_under_checked_history",
+  "pages": [
+    10,
+    14,
+    15,
+    16,
+    17,
+    122
+  ],
+  "C1": "综合旅游服务运营商，旅游批发、旅游零售和整合营销为三大核心业务，以出境游为优势并拓展其他旅游细分服务，非仅景区门票平台。",
+  "C2": "旅游线路/目的地产品批发、门店及线上零售，企业客户会奖/会展等整合营销，另有高端、游学/入境等细分旅游服务。主要三项收入板块均要有角色说明，不能把整合营销当普通互联网广告投放。",
+  "C3": "整合航空/目的地等上游资源，自主旅游产品通过批发和零售渠道销售，旅游服务完成后按总额确认；代理业务按佣金/手续费确认，并通过企业会奖会展活动全案服务取得整合营销收入。自营与加盟是销售模式切片，不代表加盟旅游收入全部是加盟费。",
+  "important_numbers": [
+    {
+      "name": "营业收入/旅游批发/旅游零售/整合营销",
+      "raw": "6,822,470,326.84/5,028,236,860.70/925,500,517.92/839,584,934.26",
+      "unit": "元",
+      "page": 17
+    }
+  ],
+  "anchors": [
+    {
+      "page": 10,
+      "quote": "巩固旅游批发、旅游零售、整合营销服务三大核心业务优势"
+    },
+    {
+      "page": 122,
+      "quote": "代理业务在相关服务完成后按照有权收取的佣金或手续费的金额确认收入"
+    }
+  ],
+  "risks": [
+    "3000多家门店与集团直营店不等价，游客量/GMV/客户广告曝光不当营收。",
+    "2025至2026航季与2025单年人次不同；旅游自主产品总额与代理佣金净额分别表达。"
+  ]
+}

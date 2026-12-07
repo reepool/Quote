@@ -722,6 +722,12 @@ An explicitly review-enabled workpaper MUST reuse the current gateway and writer
 
 The reviewer MUST identify checked fact IDs/elements and source-cited errors, ambiguity and material omissions within the supplied scope. Unknown references MUST NOT remove or approve facts. Validly flagged erroneous/ambiguous facts MUST leave the ordinary narrative while remaining auditable. Independent useful facts and all original sources MUST be retained. Optional omissions MUST NOT require repair. At most one combined local repair and one source-grounded verification of its proposed changes are allowed; repairs MUST preserve unrelated facts, report/source identity, exact numeric constraints and original responses. Only explicitly resolved issues with actually checked repaired objects may be applied. Failure, insufficient coverage, unresolved or newly found issues MUST remain visible and limited, never silently clear gaps. Review status MUST distinguish model-reviewed scope from trusted release and full-report completeness.
 
+#### Scenario: Explicit v19 automatic follow-up has only optional source suggestions
+- **WHEN** a v19-focused ordinary run has valid source-review receipts and only model-authored supplementary source requests
+- **THEN** the existing follow-up owner MUST preserve those suggestions and gaps without sending an automatic enrichment, reporting that no core source request needs the bounded follow-up
+- **AND** when valid core requests exist it MUST use only those core requests in its single merged follow-up, retaining the original cumulative company budget and absolute deadline without recursive reading
+- **AND** no program keyword or company-specific rule may reclassify open-language importance; earlier review policies retain their existing follow-up behavior and saved results are not rewritten
+
 #### Scenario: Clients plan recovery of a saved review execution failure
 - **WHEN** an API client inspects or explicitly plans follow-up for a persisted reading
 - **THEN** the original review/read owners MUST distinguish pending initial review, pending repair, pending final recheck, completed review with ordinary open findings, and failures requiring source/contract inspection

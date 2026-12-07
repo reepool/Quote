@@ -1,0 +1,257 @@
+{
+  "state": "passed_controlled_old_fixture_only",
+  "real_model_calls": 0,
+  "network_attempts": [],
+  "ordinary_run": true,
+  "section_guide_version": "company_profile_section_guide.2026-12-06.focused-review.v11",
+  "review_policy": "company_profile_workpaper_review.v19.focused-source-review",
+  "shard_size": 10,
+  "source_gap_follow_up": true,
+  "one_pending_first_read_persisted": true,
+  "parent_unchanged": true,
+  "one_enrichment_only": true,
+  "nonempty_repair_and_own_final_each_reading": true,
+  "one_client_one_budget": true,
+  "query_export_fresh_equal": true,
+  "calls": [
+    {
+      "stage": "select",
+      "reading": 1,
+      "model": "deepseek-v4-flash",
+      "max_output": 32768,
+      "payload_bytes": 5360,
+      "request_sha256": "9793d528b074d1ff8f07338fbce73c2ef34303a729a0f7bbd5d3c032b4081f80",
+      "physical": 1
+    },
+    {
+      "stage": "extract",
+      "reading": 1,
+      "model": "deepseek-v4-flash",
+      "max_output": 60000,
+      "payload_bytes": 13714,
+      "request_sha256": "b1f8d8b703499f4f92b61bc599ea30baf3f6067e9b4152dbb3617ed410813574",
+      "physical": 2
+    },
+    {
+      "stage": "shard",
+      "reading": 1,
+      "model": "grok-4.7",
+      "max_output": 60000,
+      "payload_bytes": 13647,
+      "request_sha256": "9ae7c6c71cb53a7937ae7628a250170724c807e7312a76ea92a3b599cf3cfb23",
+      "physical": 3
+    },
+    {
+      "stage": "macro",
+      "reading": 1,
+      "model": "gpt-6.2-sol",
+      "max_output": 60000,
+      "payload_bytes": 14341,
+      "request_sha256": "798dc2df5758756616aabf180148556e05c1dbe3fd8dff630badc908c41e5467",
+      "physical": 4
+    },
+    {
+      "stage": "repair",
+      "reading": 1,
+      "model": "deepseek-v4-flash",
+      "max_output": 60000,
+      "payload_bytes": 10184,
+      "request_sha256": "6c9eddb758fccf99f5047e1c6f7eaca6f6caa17f1469e246a8e5f9ec9a0a866e",
+      "physical": 5
+    },
+    {
+      "stage": "final",
+      "reading": 1,
+      "model": "grok-4.7",
+      "max_output": 60000,
+      "payload_bytes": 10048,
+      "request_sha256": "b368e1fbc105d2b57fed1e7b9c077f5d6999672012cad7c6a548f1419758fbdc",
+      "physical": 6
+    },
+    {
+      "stage": "select",
+      "reading": 2,
+      "model": "glm-5.3-flash",
+      "max_output": 32768,
+      "payload_bytes": 5137,
+      "request_sha256": "1f95fdd76345af399d25655e40374a38b527c5566da6c988658fa392e55ba632",
+      "physical": 7
+    },
+    {
+      "stage": "extract",
+      "reading": 2,
+      "model": "deepseek-v4-flash",
+      "max_output": 60000,
+      "payload_bytes": 13854,
+      "request_sha256": "51de61d04e59c4cbd8b6117c60393929b59457659f5470a9cd6846e6e4db24b5",
+      "physical": 8
+    },
+    {
+      "stage": "shard",
+      "reading": 2,
+      "model": "gpt-6.2-sol",
+      "max_output": 60000,
+      "payload_bytes": 13254,
+      "request_sha256": "247227f763a59fe14b01d13ba1b1457be6036bcd6b8bfcdf9ccb3e966cb67f22",
+      "physical": 9
+    },
+    {
+      "stage": "macro",
+      "reading": 2,
+      "model": "grok-4.7",
+      "max_output": 60000,
+      "payload_bytes": 14847,
+      "request_sha256": "e85aa15cae6e4ced7c9a8be49562180294670a5db1a0e6e0fd97a78bfb4bd103",
+      "physical": 10
+    },
+    {
+      "stage": "repair",
+      "reading": 2,
+      "model": "deepseek-v4-flash",
+      "max_output": 60000,
+      "payload_bytes": 10628,
+      "request_sha256": "7d2380ae64ebb153763b5915998d7481deccc2d95623f11d926bca4dbc574e28",
+      "physical": 11
+    },
+    {
+      "stage": "final",
+      "reading": 2,
+      "model": "gpt-6.2-sol",
+      "max_output": 60000,
+      "payload_bytes": 11216,
+      "request_sha256": "ba388e49b39ece5430b7e4da99b47fa45b94ceb86e5b07638489a471c3e45f2a",
+      "physical": 12
+    }
+  ],
+  "ledger": {
+    "physical_requests": 12,
+    "charged_tokens": 804838,
+    "charged_cost_cny": "unknown",
+    "cost_status": "unknown",
+    "billing_mode": "development_unpriced",
+    "token_reservation_method": "utf8_payload_bytes_plus_256_framing",
+    "reported_cached_tokens": 0,
+    "reported_reasoning_tokens": 0,
+    "http_rejected_no_inference_count": 0,
+    "pool_source_summary": {
+      "scorpio:deepseek-flash": {
+        "attempts": 5,
+        "successes": 5,
+        "http_failures": 0,
+        "http_rejected_no_inference": 0,
+        "other_failures": 0,
+        "http_status_codes": []
+      },
+      "scorpio:grok-4.7": {
+        "attempts": 3,
+        "successes": 3,
+        "http_failures": 0,
+        "http_rejected_no_inference": 0,
+        "other_failures": 0,
+        "http_status_codes": []
+      },
+      "scorpio:chatgpt-sol": {
+        "attempts": 3,
+        "successes": 3,
+        "http_failures": 0,
+        "http_rejected_no_inference": 0,
+        "other_failures": 0,
+        "http_status_codes": []
+      },
+      "zai:glm-5.3-flash": {
+        "attempts": 1,
+        "successes": 1,
+        "http_failures": 0,
+        "http_rejected_no_inference": 0,
+        "other_failures": 0,
+        "http_status_codes": []
+      }
+    },
+    "stopped_reason": null,
+    "denied_request": null
+  },
+  "execution_result": {
+    "action": "run",
+    "state": "completed",
+    "execution_plan": {
+      "run_id": "6gz-old-fixture-controlled",
+      "plan_sha256": "4106f36217f4f97a515c4adb5d1403684e62108105d1e9b0c4a7766a7094be12",
+      "budget_path": "/home/python/Quote/data/QuoteBak/company-profile-6gz-engineering-c53bjvns/checkpoints/executions/6gz-old-fixture-controlled/budget.json",
+      "production_authorization": "not_authorized",
+      "processing_policy": {
+        "section_guide_version": "company_profile_section_guide.2026-12-06.focused-review.v11",
+        "prompt_version": "company_profile_workpaper.2026-12-01.stage-bound.v24",
+        "preprocessing_version": "toc_sections_native_layout.v9.nested-parenthetical-items",
+        "workpaper_review_policy": "company_profile_workpaper_review.v19.focused-source-review",
+        "workpaper_review_owner_binding_policy": "unique_existing_fact_id.v1"
+      }
+    },
+    "first_work_ids": [
+      "bp-work-20976bd5753cc0440b08c2ba"
+    ],
+    "review_items": [
+      {
+        "instrument_id": "600000.SH",
+        "request_id": "source-review-81f0001b2ab44b83be76998d5cdb8a533a54415e19df9f07676600276ae171fb",
+        "state": "completed",
+        "work_id": "bp-work-c29352b14ea065915cdb73f6",
+        "review_status": "completed",
+        "source_gap_follow_up": {
+          "state": "completed",
+          "enrichment_plan": {
+            "schema_version": "company_profile_enrichment.v1",
+            "request_id": "source-gap-f69b3416a21d7f65e8bb5709af029f2993f2c2f29dd8bb5786a29ec301cb63a3",
+            "base_work_id": "bp-work-c29352b14ea065915cdb73f6",
+            "base_workpaper_sha256": "b149f57daa14b2a1b2d184bbc5da19e6658503be2bbb0b6448db9a62624e6ae4",
+            "report": {
+              "instrument_id": "600000.SH",
+              "report_id": "asset-annual-2025",
+              "document_version": "2774dacac130e2ee0ebb12cb65867b751f2532c2e41152ce16cbfd6f98cd5aac",
+              "report_period": "2025-12-31",
+              "published_at": "2026-03-20T08:00:00+08:00",
+              "document_type": "annual_report"
+            },
+            "targets": [
+              {
+                "element": "revenue_model",
+                "question": "How do customers pay for the services?"
+              }
+            ]
+          },
+          "work_id": "bp-work-d8da9ad3ce3095d856768683",
+          "review_status": "completed"
+        }
+      }
+    ]
+  },
+  "semantic_quality": "not_assessed",
+  "new20_touched": false,
+  "harness_history": [
+    {
+      "kind": "startup_import_failure",
+      "business_started": false
+    },
+    {
+      "kind": "fixture_message_discriminator",
+      "trials": 2,
+      "mock_physical_per_trial": 4,
+      "cause": "Three messages can also mean system/system/user shard. Application unchanged."
+    },
+    {
+      "kind": "fixture_read_assertion",
+      "ordinary_run_completed": true,
+      "mock_physical": 12,
+      "cause": "query/export profiles are original single-reading projection; annual_profiles and research_profile are merged research projection. Corrected to the existing GY contract; no owner change."
+    }
+  ],
+  "prior_harness_failure": {
+    "real_model_calls": 0,
+    "network_attempts": [],
+    "physical_mock_calls": 4,
+    "reason": "Fixture classified three-message [system,system,user] shard as [system,user,user] macro; corrected fixture discriminator only. Application unchanged."
+  },
+  "cleanup": {
+    "path": "/home/python/Quote/data/QuoteBak/company-profile-6gz-engineering-c53bjvns",
+    "bytes": 2051134
+  }
+}

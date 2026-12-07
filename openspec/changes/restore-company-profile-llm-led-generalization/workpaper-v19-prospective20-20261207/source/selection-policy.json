@@ -1,0 +1,24 @@
+{
+  "schema_version": "company_profile_6gz_selection_policy.v1",
+  "state": "priority_frozen_before_qualification_and_source_hash_checks",
+  "task": "6.GZ B1 metadata-only source preparation",
+  "knowledge_cutoff": "2026-12-07T23:59:59+08:00",
+  "fiscal_year": 2025,
+  "quotas": {"manufacturing": 6, "services": 6, "financial": 4, "multiple_businesses": 4},
+  "exchange_minimum": {"SH": 6, "SZ": 6, "BJ": 2},
+  "sw_l1_minimum": 8,
+  "financial_required_subtypes": ["bank", "insurance", "securities"],
+  "priority": {
+    "manufacturing": ["002020.SZ", "002025.SZ", "603040.SH", "603181.SH", "920020.BJ", "920029.BJ", "603197.SH", "002028.SZ", "920035.BJ", "920046.BJ"],
+    "services": ["000428.SZ", "000507.SZ", "002649.SZ", "600138.SH", "600787.SH", "603598.SH", "600368.SH", "002707.SZ", "920039.BJ"],
+    "financial": ["600919.SH", "601229.SH", "002797.SZ", "000686.SZ", "601997.SH", "601838.SH", "002926.SZ", "601990.SH"],
+    "multiple_businesses": ["000027.SZ", "000090.SZ", "600128.SH", "000301.SZ", "600124.SH", "000531.SZ", "600120.SH"]
+  },
+  "insurance_check_priority": ["601628.SH", "601336.SH", "601319.SH", "601318.SH", "601601.SH", "000627.SZ"],
+  "selection_rule": "Take the first quota entries per group as candidate suggestions. Check remaining entries as ordered reserves. Only disqualifying source/history evidence before final cohort freeze permits advancing to the next reserve, with a recorded reason. No changes after cohort freeze without A decision. Do not rank by output, difficulty, page count, model performance or native availability.",
+  "classification_rule": "Groups are mutually exclusive planning assignments based on existing security/industry metadata. A independently confirms the multiple_businesses grouping from original source; B1 does not read semantics or assert grouping acceptance.",
+  "eligibility_rule": "Exclude canonical company identities actually used/attempted/tuned for company-profile semantics, or with a previously frozen independent reference under this user's explicit instruction. Source-discovery-only metadata is not automatically seen; classify against the 6.GR precedent and record evidence. Unresolved matches stay pending and cannot be declared unseen. Aliases must be checked. Changing the PDF does not restore eligibility.",
+  "insurance_limitation": "The four financial suggestions currently comprise two banks and two securities firms, pending insurer checks. They do not satisfy or replace the insurance requirement. Do not claim formal preparation complete if no eligible insurer exists.",
+  "source_rule": "Existing production-visible effective full annual_report for fiscal_year 2025, valid local PDF, actual byte hash matches registered content_hash. Native cache is preferred but not a precondition for A reading PDF. No downloads, parsing, full-market PDF scan, business execution or source/cache writes.",
+  "authorization": {"model_calls": 0, "network_calls": 0, "business_execution": false, "commit": false, "production": false}
+}

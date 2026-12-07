@@ -1,0 +1,58 @@
+{
+  "schema_version": "company_profile_independent_core_reference.v1",
+  "instrument_id": "000686.SZ",
+  "name": "东北证券",
+  "group": "financial",
+  "document_version": "acd6a7bac624bb2f5e15fd04a6a122b4d13d239d08636c4a8776eea4936d00a6",
+  "source_pdf": "/home/python/Quote/data/filings/announcements/blobs/ac/acd6a7bac624bb2f5e15fd04a6a122b4d13d239d08636c4a8776eea4936d00a6.pdf",
+  "fiscal_year": 2025,
+  "knowledge_cutoff": "2026-12-07",
+  "author": "A",
+  "source_read": "original_pdf_using_pypdfium2_not_model_output",
+  "page_numbering": "physical_pdf_1_based",
+  "before_business_supplier_send": true,
+  "not_sent_to_business_models": true,
+  "core_denominator": [
+    "C1",
+    "C2",
+    "C3"
+  ],
+  "eligibility": "eligible_under_checked_history",
+  "pages": [
+    17,
+    18,
+    23,
+    34
+  ],
+  "C1": "以中小创新企业投行和财富管理为特色的全能型证券公司，提供投融资、投资交易及资产/基金管理服务。",
+  "C2": "财富管理含证券期货经纪、产品销售投顾及资本中介，投行含承销保荐/顾问；投资与销售交易含权益固收自营/做市和研究咨询；资产管理含券商、公募及私募基金。四经营业务体系与五项财务分类可并存。",
+  "C3": "财富/经纪取得佣金、手续费、顾问费及两融等利息；投行收承销保荐和财务顾问费；自营配置交易取得投资收益，机构研究咨询取得服务对价；受托资管/基金收管理顾问费及业绩报酬。不能把两融利息或自营收益遗漏成纯代销平台，也不把基金管理资产收益全部归公司。",
+  "important_numbers": [
+    {
+      "name": "营业总收入",
+      "raw": "5,068,936,529.86",
+      "unit": "元",
+      "page": 34
+    },
+    {
+      "name": "财富/投行/证券投资/资产管理/基金管理业务收入",
+      "raw": "2,502,860,971.77/132,278,937.81/1,517,616,322.19/795,318,865.88/653,021,400.95",
+      "unit": "元",
+      "page": 34
+    }
+  ],
+  "anchors": [
+    {
+      "page": 18,
+      "quote": "财富管理业务的收入来源为佣金、手续费、顾问费及利息收入等"
+    },
+    {
+      "page": 18,
+      "quote": "资产管理业务的收入来源为顾问费、管理费和业绩报酬等"
+    }
+  ],
+  "risks": [
+    "业务表项目之间是否抵销以原表为准，不用五项简单加总强迫等于集团营收。",
+    "市场两融25,406.82亿元不等于公司184.35亿元；产品保有量为存量非年度收费收入；印刷页比物理少1。"
+  ]
+}

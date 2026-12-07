@@ -1,0 +1,59 @@
+{
+  "schema_version": "company_profile_independent_core_reference.v1",
+  "instrument_id": "002797.SZ",
+  "name": "第一创业",
+  "group": "financial",
+  "document_version": "396c735b923c8f1b49caa4a9fdb70c79d045c0732d2ba63d3bacafb8fe43965f",
+  "source_pdf": "/home/python/Quote/data/filings/announcements/blobs/39/396c735b923c8f1b49caa4a9fdb70c79d045c0732d2ba63d3bacafb8fe43965f.pdf",
+  "fiscal_year": 2025,
+  "knowledge_cutoff": "2026-12-07",
+  "author": "A",
+  "source_read": "original_pdf_using_pypdfium2_not_model_output",
+  "page_numbering": "physical_pdf_1_based",
+  "before_business_supplier_send": true,
+  "not_sent_to_business_models": true,
+  "core_denominator": [
+    "C1",
+    "C2",
+    "C3"
+  ],
+  "eligibility": "eligible_under_checked_history",
+  "pages": [
+    21,
+    22,
+    37,
+    38,
+    209
+  ],
+  "C1": "具有固定收益特色的综合证券公司，经母公司与子公司为机构和个人提供证券金融及投资管理服务，非商业银行。",
+  "C2": "券商资管及创金合信公募/私募管理，固收自营及客需做市/债券销售，投行承销保荐/顾问，证券期货经纪与信用融资，私募股权/另类投资及权益自营交易；六项明示主业需要实质覆盖。",
+  "C3": "经纪、投行、资产/基金管理与咨询形成手续费佣金收入，信用业务取得融资利息；固定收益/权益与另类自有资金投资取得投资及交易收益。资管管理的客户资产不等于自营资金收益，固收客需销售/做市与承销和自营投资角色分开，不能把证券公司全部收入写成佣金。",
+  "important_numbers": [
+    {
+      "name": "营业总收入/手续费佣金净收入/投资收益",
+      "raw": "3,685,983,212.53/1,770,527,967.79/1,574,213,246.21",
+      "unit": "元",
+      "page": 37
+    },
+    {
+      "name": "利息净收入/公允价值变动收益",
+      "raw": "161,940,050.64/-43,694,724.93",
+      "unit": "元",
+      "page": 37
+    }
+  ],
+  "anchors": [
+    {
+      "page": 21,
+      "quote": "获取自有资金投资收益的业务"
+    },
+    {
+      "page": 209,
+      "quote": "基金管理业务净收入"
+    }
+  ],
+  "risks": [
+    "受托管理资金/公募规模与基金管理收入不同，净手续费与收入支出分开；固收行业市场数据不能当公司业绩。",
+    "2026发展规划与2025实绩分开，披露项不适用不扩义。"
+  ]
+}

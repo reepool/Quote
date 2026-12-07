@@ -1,0 +1,65 @@
+{
+  "schema_version": "company_profile_independent_core_reference.v1",
+  "instrument_id": "000507.SZ",
+  "name": "珠海港",
+  "group": "services",
+  "document_version": "32ded672c198a15b905224c2b19329d7e17e34e7b9b524f4f03444bce448c91b",
+  "source_pdf": "/home/python/Quote/data/filings/announcements/blobs/32/32ded672c198a15b905224c2b19329d7e17e34e7b9b524f4f03444bce448c91b.pdf",
+  "fiscal_year": 2025,
+  "knowledge_cutoff": "2026-12-07",
+  "author": "A",
+  "source_read": "original_pdf_using_pypdfium2_not_model_output",
+  "page_numbering": "physical_pdf_1_based",
+  "before_business_supplier_send": true,
+  "not_sent_to_business_models": true,
+  "core_denominator": [
+    "C1",
+    "C2",
+    "C3"
+  ],
+  "eligibility": "pending_final_B1_history_check_before_freeze",
+  "pages": [
+    20,
+    21,
+    23,
+    24
+  ],
+  "C1": "以港航物流和新能源双轮驱动，兼港口/航运/物流服务及能源投资运营，并含秀强玻璃深加工制造业务；不是只有港口装卸的单一运营商。",
+  "C2": "港口投资运营、船舶运输、仓储物流及船货代理/理货拖轮等港航配套；风电光伏、燃气供应/燃气发电等能源业务；控股秀强的家电玻璃和BIPV等玻璃产品。新能源为最大披露收入板块，不能省略或仅写成发展愿景。",
+  "C3": "通过港口装卸/仓储、航运运输和港航代理配套服务取得收入；能源发电售电、燃气运营供应及玻璃产品销售形成另一主要收入来源。收入按港口/航运/物流/港口服务/新能源等列示，不把新能源板块全部当电费或将玻璃客户业务误作本公司家电整机销售。",
+  "important_numbers": [
+    {
+      "name": "集团营业收入",
+      "raw": "4,386,840,886.95",
+      "unit": "元",
+      "page": 24
+    },
+    {
+      "name": "港口航运物流/新能源",
+      "raw": "1,814,428,537.24/2,471,703,088.88",
+      "unit": "元",
+      "page": 24
+    },
+    {
+      "name": "港口/航运/物流/港口服务收入",
+      "raw": "778,229,771.13/386,019,955.51/334,365,554.42/315,813,256.18",
+      "unit": "元",
+      "page": 24
+    }
+  ],
+  "anchors": [
+    {
+      "page": 20,
+      "quote": "深耕港航物流和新能源两大核心主业"
+    },
+    {
+      "page": 20,
+      "quote": "秀强股份主要从事玻璃深加工产品的研发、生产和销售"
+    }
+  ],
+  "risks": [
+    "物理页为20起，印刷页11起，相差9页；引文须以实际物理页定位。",
+    "采样归入服务只是港航/公用事业主标签，不得隐藏制造子公司和能源主业；港口城市/集团的全部吞吐不归为上市公司自身。",
+    "上网电量、装机容量、销气量、人民币收入是不同量，约等限定保留。"
+  ]
+}

@@ -1,0 +1,77 @@
+{
+  "schema_version": "company_profile_6gz_native_verification.v1",
+  "verified_at": "2026-12-07T04:58:54.382887+00:00",
+  "result": "20_canonical_identity_hash_checks_pass_with_one_native_diagnostic",
+  "cohort_sha256": "987c9930f8a2412d0d23437d81ed3658513195905328bf793b7acab2df7b339f",
+  "cache_index_sha256": "c0dee48232fbc955263f78af5d483cd40baf8c388694588b708680d94843ce86",
+  "helper_sha256": "404fa033bdd167173e02cfe3daa3b3b9656b8ba9540bf025042759b85a33a791",
+  "counts": {
+    "validated": 20,
+    "new_canonical": 18,
+    "original_read_only_reused": 2,
+    "parsed": 19,
+    "has_native_diagnostics": 1
+  },
+  "canonical_native_strict_readback": 20,
+  "source_extractor_parameter_artifact_and_file_hashes_verified": 20,
+  "original2_frozen_bytes_unchanged": 2,
+  "fixed_cohort_bytes_unchanged": true,
+  "part_paths_all_inside_owned_QuoteBak_stage": 18,
+  "part_files_remaining": 0,
+  "native_stage_root_exists": false,
+  "parser_source_git_diff_empty": true,
+  "no_clobber_direct_checks": {
+    "new_exclusive_target": "pass",
+    "concurrent_identical_bytes_reuse": "pass",
+    "concurrent_different_bytes_preserved_and_raises": "pass",
+    "fixture_temp_root_cleaned": true
+  },
+  "status_limits": {
+    "parsed": 19,
+    "ocr_required": {
+      "instrument_id": "000301.SZ",
+      "physical_pages_1based": [
+        1
+      ],
+      "page_count": 194,
+      "native_text_pages": 193,
+      "diagnostics": [
+        "glyph_decoding",
+        "ocr_required"
+      ],
+      "OCR_executed": false
+    },
+    "semantic_or_selected_layout_validation": "not_executed"
+  },
+  "native_preparation_seconds": 131.507,
+  "model_calls": 0,
+  "network_attempts": [],
+  "database_writes": 0,
+  "PDF_copies": 0,
+  "cleanup": {
+    "staged_duplicate_bytes_removed": 3332882,
+    "canonical_cache_files_preserved": 18,
+    "canonical_new_bytes_preserved": 3332882,
+    "old_cache_deleted_or_rewritten": false
+  },
+  "B2_handoff": {
+    "action": "Rerun engineering/verify_inputs.py on new canonical sources; retain 000301 physical-page1 native diagnostic and update own input-readiness/plan readiness. No rerun of old controlled semantic fixture needed.",
+    "notice_location": "source/README.md and current chat update",
+    "engineering_files_written_by_B1": false,
+    "cross_thread_delivery": "No B2 thread ID/tool discovery available; no cross-thread send claimed.",
+    "observed_B2_input_readiness": {
+      "path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-v19-prospective20-20261207/engineering/input-readiness.json",
+      "sha256": "91f19d16eb85dd730c1b9a822e9444541814e9f5849ef6f1c6dfccad58fa5a08",
+      "real_pdf_native_schema_directory_verified": 20,
+      "not_yet_verified": 0,
+      "B1_executed_or_wrote_it": false
+    }
+  },
+  "git": {
+    "commit": false,
+    "push": false,
+    "dirty_files": "not written by B1",
+    "concurrent_change_observed_at_final_status": "research/company_profile/operations.py additionally dirty since baseline; not touched by B1."
+  },
+  "preflight_failure": "System Python dependency-discovery check lacked project PDF dependencies; switched to the existing /home/python/miniconda3/envs/Quote/bin/python before parsing, no dependency installation or network."
+}

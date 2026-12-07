@@ -1,0 +1,66 @@
+{
+  "schema_version": "company_profile_independent_core_reference.v1",
+  "instrument_id": "600787.SH",
+  "name": "中储股份",
+  "group": "services",
+  "document_version": "ebdc360f42b2f1484a99b9982681e263c2f0a9a3190e1f160e575b289ebfc1d3",
+  "source_pdf": "/home/python/Quote/data/filings/announcements/blobs/eb/ebdc360f42b2f1484a99b9982681e263c2f0a9a3190e1f160e575b289ebfc1d3.pdf",
+  "fiscal_year": 2025,
+  "knowledge_cutoff": "2026-12-07",
+  "author": "A",
+  "source_read": "original_pdf_using_pypdfium2_not_model_output",
+  "page_numbering": "physical_pdf_1_based",
+  "before_business_supplier_send": true,
+  "not_sent_to_business_models": true,
+  "core_denominator": [
+    "C1",
+    "C2",
+    "C3"
+  ],
+  "eligibility": "pending_final_B1_history_check_before_freeze",
+  "pages": [
+    13,
+    14,
+    15,
+    16,
+    20,
+    21,
+    160,
+    161
+  ],
+  "C1": "仓储物流基础设施提供商和专业物流运营商，并围绕大宗商品提供供应链集成/商品流通服务，非仅收仓储租金的资产公司。",
+  "C2": "仓储/装卸/现货场地与期现交割、国际货代等综合物流，大宗商品贸易/采购与供应链集成，智慧运输平台建设运营；三项主要业务都需描述。具体货品及全部网点数量为补充。",
+  "C3": "仓储装卸/保管、场地租赁、货代及运输服务取得服务对价；智慧物流以承运人身份对托运人履约、委托实际司机承运，作为主要责任人按运输进度全额确认，并非仅撮合佣金。大宗商品流通有买卖/统购分销收入，按控制权和责任人/代理人分总额或净额，不能全写平台服务费或自产钢铁销售。",
+  "important_numbers": [
+    {
+      "name": "集团营业收入",
+      "raw": "676.85",
+      "unit": "亿元",
+      "page": 16
+    },
+    {
+      "name": "仓储物流基础设施综合服务/大宗商品供应链服务/智慧运输平台建设运营",
+      "raw": "3,548,501,310.67/17,496,304,807.72/46,419,821,579.69",
+      "unit": "元",
+      "page": 20
+    }
+  ],
+  "anchors": [
+    {
+      "page": 13,
+      "quote": "公司从事的主要业务包括"
+    },
+    {
+      "page": 160,
+      "quote": "以承运人身份与托运人签订运输合同，委托实际承运人（主要为个体司机）完成道路货物运输"
+    },
+    {
+      "page": 161,
+      "quote": "本集团系此类大宗商品贸易业务的主要责任人的，按照总额法确认收入"
+    }
+  ],
+  "risks": [
+    "智慧运输注册300多万辆不代表公司自有车辆；平台GMV/货值与收入、库容和货物吞吐分别处理。",
+    "正负的投资收益、归母净利与扣非净利不混；商品采购销售不属于纯物流收费。"
+  ]
+}

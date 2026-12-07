@@ -1,0 +1,57 @@
+{
+  "schema_version": "company_profile_independent_core_reference.v1",
+  "instrument_id": "002025.SZ",
+  "name": "航天电器",
+  "group": "manufacturing",
+  "document_version": "9f1d91ef5bf36bf0f8d8bbf128389031dd6a1b89995cb897b92becc1fc9a0507",
+  "source_pdf": "/home/python/Quote/data/filings/announcements/blobs/9f/9f1d91ef5bf36bf0f8d8bbf128389031dd6a1b89995cb897b92becc1fc9a0507.pdf",
+  "fiscal_year": 2025,
+  "knowledge_cutoff": "2026-12-07",
+  "author": "A",
+  "source_read": "original_pdf_using_pypdfium2_not_model_output",
+  "page_numbering": "physical_pdf_1_based",
+  "before_business_supplier_send": true,
+  "not_sent_to_business_models": true,
+  "core_denominator": [
+    "C1",
+    "C2",
+    "C3"
+  ],
+  "eligibility": "pending_final_B1_history_check_before_freeze",
+  "pages": [
+    9,
+    12,
+    13
+  ],
+  "C1": "面向防务及民用高技术领域研制、制造和销售电子元器件及互连/驱动控制解决方案，非整机航空器制造商。",
+  "C2": "连接器及互连一体化、微特电机与控制组件、继电器、光电/光通信器件四类均为明示主业；下游包括航空航天、防务、通信/数据中心等，细品类和客户名不强求穷举。",
+  "C3": "按客户订单以销定产，采用直销向防务及民用高端客户交付元器件/组件与系统互连方案取得销售收入，连接器/互连与电机/控制为主要收入支柱，不能写成授权费或整机运营服务费。",
+  "important_numbers": [
+    {
+      "name": "营业收入/连接器及互连一体化/电机与控制组件",
+      "raw": "5,819,834,373.25/3,984,202,412.52/1,357,940,460.07",
+      "unit": "元",
+      "page": 13
+    },
+    {
+      "name": "继电器/光通信器件收入",
+      "raw": "240,396,878.54/131,746,730.01",
+      "unit": "元",
+      "page": 13
+    }
+  ],
+  "anchors": [
+    {
+      "page": 9,
+      "quote": "公司产品生产采取“以销定产”模式、产品销售采取直销模式"
+    },
+    {
+      "page": 9,
+      "quote": "公司业务正加快从单一元器件向互连一体化、驱动控制整体解决方案转型升级"
+    }
+  ],
+  "risks": [
+    "行业需求/监管部门不能冒充公司经营活动；防务与民品均存在，不推成全部军品。",
+    "材料上涨、价格下降与利润变化的源归因不乱串；已披露收入和净利润不得混淆。"
+  ]
+}

@@ -1,0 +1,88 @@
+{
+  "card": "6.GZ preparation",
+  "reviewed_at": "2026-12-07T05:05:56.044158+00:00",
+  "state": "preparation_complete_pending_specific_live_and_financial_scope_approval",
+  "baseline_head": "d7c279828e95e4316abe22979ac4c38a61844e14",
+  "main_119_company_601_files_unchanged": true,
+  "main_file_count": 601,
+  "shared13_sha256_unchanged": "6d615109faa2ec6a0226e2062100d0dbdfa1b43b68128b2527160d1a3684e7d8",
+  "preexisting_dirty_cores_unchanged": {
+    "research/company_profile/core_skeleton.py": "288c1e58ee1f4d94096a19bc5e27df516c49bc7a2caa6b3329414dd1756027bc",
+    "research/company_profile/core_evidence_selection.py": "ec85df0ec7f0c89e13f6dd1bbeecd4b4838f3af587819a8c4014c95fe60f5f1d"
+  },
+  "document_isolation": [
+    {
+      "path": "docs/development/company_profile_acceptance_program.md",
+      "preexisting_tail_unchanged_and_not_staged": true,
+      "tail_sha256": "d9d0bad646a4067e88e152bcea40214766ef8af9cf2a520125d7bd372c86ecfc"
+    },
+    {
+      "path": "docs/development/company_profile_delivery_plan.md",
+      "preexisting_tail_unchanged_and_not_staged": true,
+      "tail_sha256": "d0498dcc3f8f9cb457c1fa175cbad9b3b4680a44c221efe7132da4d8e9d828e3"
+    },
+    {
+      "path": "openspec/changes/restore-company-profile-llm-led-generalization/tasks.md",
+      "preexisting_tail_unchanged_and_not_staged": true,
+      "tail_sha256": "5acd4ce40dc4efc852a6be65e36ddf96563f06978859c64e000c6bc84b9e1b97"
+    },
+    {
+      "path": "openspec/changes/restore-company-profile-llm-led-generalization/design.md",
+      "preexisting_tail_unchanged_and_not_staged": true,
+      "tail_sha256": "a3f3a39689b562eff99cd1f40d5a6f8e86ef31ed1928a1c391eed0eeeaed15c3"
+    }
+  ],
+  "business_verification": {
+    "independent_source_companies": 20,
+    "core_questions": 60,
+    "source_physical_pages_read": 89,
+    "references_hashes_and_source_anchors_verified": true,
+    "real_native_schema_v11_directory_verified": 20,
+    "native_cache_new": 18,
+    "native_cache_reused": 2,
+    "native_diagnostic": "000301.SZ physicalp1 cover OCR-required, retained without OCR",
+    "planned_empty_approval_company_plans": 20,
+    "live_calls": 0,
+    "live_companies_started": 0,
+    "complete_auto_accuracy": "not_evaluated"
+  },
+  "actual_fix": {
+    "file": "research/company_profile/operations.py",
+    "code_sha256": "aa0af4b07f560a4bf9be39d908a22c5a363b93afe85191465c33824933717e17",
+    "behavior": "Only explicitv19 model-prioritised core source questions trigger at most one merged follow-up; supplementary suggestions/gaps preserved; v18 unchanged",
+    "diff_added_lines": 6,
+    "diff_removed_lines": 1,
+    "new_semantic_rules_or_frameworks": false
+  },
+  "verification": {
+    "direct_old_fixture_cases": 3,
+    "case_results": "v19 supplementary0 follow-up sends; v19 core one merged pass; legacy v18 preserved; shared budget/deadline and query/export/fresh pass",
+    "old12_mock_combination": "valid before local P1; not relabelled as new core-filter proof",
+    "OpenSpec_strict": "passed",
+    "new_helpers_Ruff_F": "passed",
+    "operations_baseline_Ruff_F": "same two pre-existing F401 in HEAD/current, no new F-rule finding",
+    "AST_JSON_plan_bindings": "passed",
+    "broad_suite_rerun": false
+  },
+  "review": {
+    "blocking_found_and_fixed": 1,
+    "remaining_blocking": 0,
+    "nonblocking": "source-context/enum overrestriction remains an explicit measured risk, not an expansion to repair old six",
+    "unrelated": "preexisting files,2 lint findings and shared config unchanged"
+  },
+  "cleanup": {
+    "A_root": "/home/python/Quote/data/QuoteBak/company-profile-6gz-a-m_iklgkl",
+    "A_files_removed": 5,
+    "A_bytes_removed": 1377883,
+    "A_root_exists_after": false,
+    "B_roots": "removed by B after original-parser/native and fixture proof; see source/cache-index and engineering/readiness",
+    "retained_formal_native_cache_bytes": 3332882,
+    "retained_native_purpose": "content-addressed formal PDF inputs reusable by original business entry",
+    "PDF_database_main_or_old_evidence_deleted": false,
+    "unknown_parallel_roots_removed": false
+  },
+  "financial_scope": "Pending explicit forward-looking approval:2banks/2securities, no unseeninsurance; original insurance-inclusive stage not claimed complete",
+  "next": "One fixed20 current-version ordinary run only after specific supplier/resource/scope approval and final private execution freeze; no automatic new group,100,main publication or production",
+  "git": "Only own doc prefixes staged; own source7-line diff/new card/spec/evidence to commit and ordinary push. Preexisting dirty content preserved outside these blocks.",
+  "A_active_time": "not accurately metered; source-reading/review time is not supplier runtime"
+}
