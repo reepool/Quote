@@ -1,0 +1,27 @@
+{
+  "source_file": "/home/python/.codex/sessions/2026/11/27/rollout-2026-11-27T14-33-02-019fc5fc-8c04-7c50-8d25-9dbcc9035169_01a21bb5-17ee-7ce2-982e-e139526529e1.jsonl",
+  "source_line": 35156,
+  "source_event_sha256": "b96b6a26c2ec0369d52b47070e7c37d06d82ca2cc2a009c6c639ce3788755d6f",
+  "timestamp": "2026-12-07T06:03:43.636Z",
+  "payload_type": "item_completed",
+  "item": {
+    "id": "exec-956adaef-6a47-4c32-b40f-13128a836c7e",
+    "type": "CommandExecution",
+    "process_id": "57408",
+    "source": "unified_exec_startup",
+    "status": "failed",
+    "exit_code": 143,
+    "duration": {
+      "secs": 1803,
+      "nanos": 370506309
+    },
+    "command": [
+      "/bin/bash",
+      "-lc",
+      "source scripts/quote_dev_env.sh\n /home/python/miniconda3/envs/Quote/bin/python -B openspec/changes/restore-company-profile-llm-led-generalization/workpaper-v19-prospective20-20261207/engineering/live_operator.py run"
+    ]
+  },
+  "started_at_ms": 1796621608595,
+  "completed_at_ms": 1796623423636,
+  "claim_limit": "Tool completion duration and exit143 are directly recorded; original signal sender and exact signal delivery timestamp are not recorded."
+}

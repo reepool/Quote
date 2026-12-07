@@ -1,0 +1,187 @@
+{
+  "GY_session": "78835",
+  "GZ_session": "57408",
+  "polls": [
+    {
+      "line": 33063,
+      "timestamp": "2026-12-07T02:40:52.037Z",
+      "session_ids": [
+        "78835"
+      ],
+      "uses_write_stdin": true,
+      "tool_input_sha256": "7f7b3cfe22d397de9e9bb3ede53b2c56c4ed47fcaf6edd73e872ff2ec8ae2101"
+    },
+    {
+      "line": 33081,
+      "timestamp": "2026-12-07T02:42:45.385Z",
+      "session_ids": [
+        "78835"
+      ],
+      "uses_write_stdin": true,
+      "tool_input_sha256": "a572de62b1865f12459f3ba175e1549d1fd4a26ec0062b5f81ab92cf1ecfb4f3"
+    },
+    {
+      "line": 33104,
+      "timestamp": "2026-12-07T02:45:49.286Z",
+      "session_ids": [
+        "78835"
+      ],
+      "uses_write_stdin": true,
+      "tool_input_sha256": "f79721a24628188b2b7fbdc5138c86d2f449dac2612b79707ab340f231db1bb9"
+    },
+    {
+      "line": 33120,
+      "timestamp": "2026-12-07T02:48:24.720Z",
+      "session_ids": [
+        "78835"
+      ],
+      "uses_write_stdin": true,
+      "tool_input_sha256": "069ef1a681b518512a52e423372ea5c36dc316220f8756ca2425cd96dd387001"
+    },
+    {
+      "line": 33159,
+      "timestamp": "2026-12-07T02:55:18.717Z",
+      "session_ids": [
+        "78835"
+      ],
+      "uses_write_stdin": true,
+      "tool_input_sha256": "16bf79a30a785a59057bd1405d38779f9275b8bf8cde5090f8790a402ca5998e"
+    },
+    {
+      "line": 33172,
+      "timestamp": "2026-12-07T02:57:28.903Z",
+      "session_ids": [
+        "78835"
+      ],
+      "uses_write_stdin": true,
+      "tool_input_sha256": "2a33cab9b93e7ba860e0f3cbe1aaa6277bf61fcc30fde63bd1b413f6e6e5634f"
+    },
+    {
+      "line": 33197,
+      "timestamp": "2026-12-07T03:01:04.046Z",
+      "session_ids": [
+        "78835"
+      ],
+      "uses_write_stdin": true,
+      "tool_input_sha256": "ac44c6132773f0fa5cc480b54867d9e42cc85ef65b60ebf9aa3bf20704c771ad"
+    },
+    {
+      "line": 33213,
+      "timestamp": "2026-12-07T03:04:31.966Z",
+      "session_ids": [
+        "78835"
+      ],
+      "uses_write_stdin": true,
+      "tool_input_sha256": "eff6d337dcb4db0798a84d7f44e3623c378e56c3094900fe1de9cf98e89df926"
+    },
+    {
+      "line": 33240,
+      "timestamp": "2026-12-07T03:09:26.345Z",
+      "session_ids": [
+        "78835"
+      ],
+      "uses_write_stdin": true,
+      "tool_input_sha256": "f46060245a8534e13ee406a1a633be19bc3da250814f4cd92987c86516e2b3a5"
+    },
+    {
+      "line": 33263,
+      "timestamp": "2026-12-07T03:14:23.943Z",
+      "session_ids": [
+        "78835"
+      ],
+      "uses_write_stdin": true,
+      "tool_input_sha256": "ac44c6132773f0fa5cc480b54867d9e42cc85ef65b60ebf9aa3bf20704c771ad"
+    },
+    {
+      "line": 33288,
+      "timestamp": "2026-12-07T03:19:17.049Z",
+      "session_ids": [
+        "78835"
+      ],
+      "uses_write_stdin": true,
+      "tool_input_sha256": "3b37d8e4e761556bb447f0adbf9533c543b9cd4645f5660c21059149222ae715"
+    },
+    {
+      "line": 33343,
+      "timestamp": "2026-12-07T03:27:50.656Z",
+      "session_ids": [
+        "78835"
+      ],
+      "uses_write_stdin": true,
+      "tool_input_sha256": "0bc89a410de07049074812cd4403a19815e6a6d3df7f2d340341f2df35f4cafc"
+    },
+    {
+      "line": 33376,
+      "timestamp": "2026-12-07T03:33:37.559Z",
+      "session_ids": [
+        "78835"
+      ],
+      "uses_write_stdin": true,
+      "tool_input_sha256": "f173b8522fe1f4a2d2305b2825f91c4e9568550b62f17a74dba6efa7ad060165"
+    },
+    {
+      "line": 33412,
+      "timestamp": "2026-12-07T03:40:29.305Z",
+      "session_ids": [
+        "78835"
+      ],
+      "uses_write_stdin": true,
+      "tool_input_sha256": "2a82f7f3cd45c861f0fc01578cc85d97f06106887a6241c95e2712fe26cc2c20"
+    },
+    {
+      "line": 33445,
+      "timestamp": "2026-12-07T03:45:32.292Z",
+      "session_ids": [
+        "78835"
+      ],
+      "uses_write_stdin": true,
+      "tool_input_sha256": "0c0d992acba378cc34103411740158101f5f30f7521b5ac587af2cec0e7d5417"
+    },
+    {
+      "line": 33557,
+      "timestamp": "2026-12-07T03:50:03.081Z",
+      "session_ids": [
+        "78835"
+      ],
+      "uses_write_stdin": true,
+      "tool_input_sha256": "4ec0a7b9f2c601bb1336ccc52758f51caea4aa3be8c95a2cca0edc9046697180"
+    },
+    {
+      "line": 33674,
+      "timestamp": "2026-12-07T03:54:30.763Z",
+      "session_ids": [
+        "78835"
+      ],
+      "uses_write_stdin": true,
+      "tool_input_sha256": "30366240dd2cadcc7bf8025f91402eed7bd7470b1370da39631e8fd644777e92"
+    },
+    {
+      "line": 34968,
+      "timestamp": "2026-12-07T05:34:35.725Z",
+      "session_ids": [
+        "57408"
+      ],
+      "uses_write_stdin": true,
+      "tool_input_sha256": "7be50f0e459479903a47ce19b673f1386e04b6ff06be990f06a0a92cba1bff14"
+    },
+    {
+      "line": 35033,
+      "timestamp": "2026-12-07T05:41:08.231Z",
+      "session_ids": [
+        "57408"
+      ],
+      "uses_write_stdin": true,
+      "tool_input_sha256": "eef6b378926b2de00ff76e9738c0c347e21d9f6c01066d59a96bf5a52645446b"
+    },
+    {
+      "line": 35110,
+      "timestamp": "2026-12-07T05:53:36.651Z",
+      "session_ids": [
+        "57408"
+      ],
+      "uses_write_stdin": true,
+      "tool_input_sha256": "b01517c20193d06eb1df2bd1ee37dbb7b831d108775b326000f48e9e73ac0a8a"
+    }
+  ],
+  "claim_limit": "Only explicit write_stdin references in own recorded tool inputs; status commands and implicit tool-side activity not counted. Both GY and GZ were explicitly polled, so GZ was not simply left wholly unpolled. These observations do not establish any tool-side idle lease."
+}

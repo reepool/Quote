@@ -1,0 +1,24 @@
+{
+  "line": 33664,
+  "at": "2026-12-07T03:54:05.848Z",
+  "item": {
+    "id": "exec-9b3328dd-5f43-493c-9d05-1c870f212f65",
+    "type": "CommandExecution",
+    "process_id": "78835",
+    "source": "unified_exec_startup",
+    "status": "completed",
+    "exit_code": 0,
+    "duration": {
+      "secs": 4475,
+      "nanos": 56564167
+    },
+    "command": [
+      "/bin/bash",
+      "-lc",
+      "source scripts/quote_dev_env.sh\n/home/python/miniconda3/envs/Quote/bin/python -B openspec/changes/restore-company-profile-llm-led-generalization/workpaper-v19-source-review-validation-20261207/engineering/live_operator.py run"
+    ]
+  },
+  "started_at_ms": 1796611156678,
+  "completed_at_ms": 1796615645848,
+  "claim_limit": "A successful same-thread unified_exec_startup command ran4475.056564167seconds. Its shell command differed only by GY operator path. This is a counterexample to a universal30minute command limit, not proof that GZ had identical effective timeout or host state."
+}

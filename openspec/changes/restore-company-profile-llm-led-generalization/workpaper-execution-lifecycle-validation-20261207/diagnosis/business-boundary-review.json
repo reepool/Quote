@@ -1,0 +1,194 @@
+{
+  "schema_version": "company_profile_business_boundary_review.v1",
+  "date": "2026-12-07",
+  "role": "B只读根因侧车；供A独立归因，不代替A最终裁决",
+  "change": "restore-company-profile-llm-led-generalization",
+  "scope": "6.HA零LLM诊断：GZ画像/网关代码是否主动终止发送进程，以及毛利率变动歧义、od-f3本地隔离的owner。未执行生命周期模拟、run或prepare。",
+  "workspace": "/home/python/Quote",
+  "citation_convention": "file为仓库相对路径；member为归档内精确成员名；lines为该原件或成员自身的一基行号，非解包后的新文件。",
+  "authorities": {
+    "gz_original": {
+      "file": "openspec/changes/restore-company-profile-llm-led-generalization/workpaper-v19-prospective20-20261207/execution/original-execution.tar.gz",
+      "sha256": "3c9bcebb674108d3b80ab6dab5502291cdef905a65caf4498d234de30744abae",
+      "archive_hash_recomputed_and_matches_index": true,
+      "index_file": "openspec/changes/restore-company-profile-llm-led-generalization/workpaper-v19-prospective20-20261207/execution/original-evidence-index.json",
+      "indexed_files": 479,
+      "selected_member_hashes_checked_against_index": 108,
+      "selection": "归档company_profile/*.py、utils/llm/**/*.py、13_llm.json、3份budget、27份wire回执、controller终态/入口；只按member内存读取，没有整档解包落盘。另读取航天首稿中的保存原源片段/原响应。"
+    },
+    "operator": {
+      "file": "openspec/changes/restore-company-profile-llm-led-generalization/workpaper-v19-prospective20-20261207/engineering/live_operator.py",
+      "sha256": "7afd6f62c007a38e10a3f7e41c7c86ddf8d421aa86369767a040ba3ed205203e",
+      "matches_execution_runtime_operator_sha256": true
+    },
+    "current_source_comparison_only": {
+      "all_seven_match_corresponding_frozen_members": true,
+      "sha256": {
+        "research/company_profile/task_entry.py": "098c38ef6fdb2edbafddc4afe4330825762bb56f44f8cbfeb37aca4718108bf1",
+        "research/company_profile/operations.py": "aa0af4b07f560a4bf9be39d908a22c5a363b93afe85191465c33824933717e17",
+        "research/company_profile/workpaper.py": "a8dc98a3d0e5ba4294993867965ad941dd5f0af3af59de5424e64556c06c746d",
+        "research/company_profile/workpaper_metric_format.py": "eb2415e1491a4af0c54e21ac91e78535d11ba712078bcb3d8cd140f3d4f3cf5f",
+        "utils/llm/client.py": "45deaff3a10d9b5f96cb83445a19efae62ab6497f0d9c3bdb74a543d85e99a8c",
+        "utils/llm/budget.py": "b662c9ef359d569b673b37b5340fa089e4c4264df15f2195744a61ad004e74a3",
+        "utils/llm/transport.py": "b1186c3dc0f8081dc6f7a8b321b4ebe75017870937196f3a8ba8f87d076458f9"
+      }
+    }
+  },
+  "process_termination": {
+    "verdict": "可排除已核冻结应用路径内存在1800秒主动向自身发SIGTERM的实现；不能认定实际信号发送者。普通LLM超时/取消不等于SIGTERM/143。",
+    "executed_path": "live_operator.run -> ThreadPoolExecutor线程中的asyncio.run(execute_configured_task(action=run)) -> execute_published_task -> CompanyProfileTaskService._run_source_gap_follow_up -> first_read/review_batch -> LlmClient.complete -> _send_attempt -> _TaskReceiptTransport.send",
+    "excluded_within_checked_code": [
+      "operator组期限是180600秒、公司绝对窗18000秒，不是1800秒；wait(active, timeout=30)只是轮询，未终止future或进程。停止派发只设stop变量/检查文件；认证阻断只拒绝后续发送。",
+      "task_entry依据plan生成monotonic deadline，向原operations/provider传递同一budget；该路径没有os.kill、killpg、sys.exit、SystemExit或进程terminate调用。",
+      "网关业务截止使用asyncio.timeout；物理截止使用asyncio.wait_for。触发后为LlmDeadlineExceededError、LlmTransientTransportError或取消异常，预算cancel仅设stopped_reason并持久化，均不发送OS信号。",
+      "旧bounded_entry.supervise确有os.killpg，但它是独立旧入口对子进程组的SIGKILL，不是SIGTERM；GZ operator未调用该入口。不能把仓库里存在kill代码等同本次执行它。",
+      "workpaper_llm高输出默认identity中确有1800这个逻辑请求值，但task_entry随后用plan.budget.logical_seconds=2700覆盖；即使逻辑到期也走异常，不是进程143。"
+    ],
+    "not_excluded_or_not_established": [
+      "谁发送SIGTERM、宿主/工具会话时限、操作者、其他监督进程或系统原因：本侧车不查宿主日志，无权据退出码定因。",
+      "25份已返回成功不能证明另外2份供应商后台已成功或未计费；它们保持reserved/usage未知。",
+      "静态已核路径无主动SIGTERM，不是对宿主、所有第三方运行时或未知外部状态的全称排除。归档PDF helper等有子进程terminate代码，也不能据此认定其终止发送主进程。"
+    ],
+    "evidence": [
+      {"authority": "operator", "lines": [279, 289], "meaning": "发送阻断只raise PermissionError，无信号"},
+      {"authority": "operator", "lines": [322, 349], "meaning": "组180600/公司18000，线程内直接执行原TaskService；异常保存"},
+      {"authority": "operator", "lines": [360, 389], "meaning": "30秒轮询/停止派发，没有kill或1800定时器"},
+      {"authority": "gz_original", "member": "frozen_app/research/company_profile/task_entry.py", "lines": [612, 626], "meaning": "公司deadline/共享预算"},
+      {"authority": "gz_original", "member": "frozen_app/research/company_profile/task_entry.py", "lines": [652, 659], "meaning": "provider和identity逻辑时限取计划值2700"},
+      {"authority": "gz_original", "member": "frozen_app/research/company_profile/task_entry.py", "lines": [681, 706], "meaning": "原owner执行/异常结果/预算finally落盘"},
+      {"authority": "gz_original", "member": "frozen_app/research/company_profile/operations.py", "lines": [1063, 1092], "meaning": "首读后保存稿接源审；异常保首稿并标incomplete"},
+      {"authority": "gz_original", "member": "frozen_app/research/company_profile/operations.py", "lines": [2244, 2250], "meaning": "耗尽/人工停止是布尔停止，不是OS信号"},
+      {"authority": "gz_original", "member": "frozen_app/utils/llm/client.py", "lines": [123, 143], "meaning": "业务deadline/取消为异常"},
+      {"authority": "gz_original", "member": "frozen_app/utils/llm/client.py", "lines": [1204, 1239], "meaning": "物理/逻辑超时分类，不发送信号"},
+      {"authority": "gz_original", "member": "frozen_app/utils/llm/client.py", "lines": [1632, 1681], "meaning": "物理wait_for，异常应将reserved结为failed_or_cancelled"},
+      {"authority": "gz_original", "member": "frozen_app/utils/llm/budget.py", "lines": [234, 258], "meaning": "cancel仅持久化停止原因；remaining到期raise"},
+      {"authority": "gz_original", "member": "frozen_app/utils/llm/transport.py", "lines": [346, 376], "meaning": "流取消/网络超时均记诊断并抛异常"},
+      {"authority": "gz_original", "member": "frozen_app/research/company_profile/workpaper_llm.py", "lines": [252, 262], "meaning": "1800只是高输出默认逻辑时限，非进程终止器"},
+      {"authority": "gz_original", "member": "frozen_app/research/company_profile/bounded_entry.py", "lines": [953, 971], "meaning": "未被本次operator调用的旧子进程SIGKILL监督器"}
+    ]
+  },
+  "original_requests_and_time": {
+    "independently_reconciled_from_archived_receipts_and_ledgers": {
+      "physical_receipts": 27,
+      "http_200_and_finish_stop": 25,
+      "request_only_receipts_without_response_error_or_elapsed": 2,
+      "recoveries": 0,
+      "reported_total_tokens": 881228,
+      "unknown_reserved_tokens": 380298,
+      "conservative_ledger_tokens": 1261526,
+      "max_completed_physical_elapsed_seconds": 506.3141836699797,
+      "cost_cny": "unknown",
+      "all_three_ledger_stopped_reasons": null
+    },
+    "per_company": [
+      {"instrument_id": "002020.SZ", "success": 10, "reserved": 1, "ledger_tokens": 661425, "unknown_reserved_tokens": 271924},
+      {"instrument_id": "002025.SZ", "success": 9, "reserved": 0, "ledger_tokens": 305971, "unknown_reserved_tokens": 0},
+      {"instrument_id": "603040.SH", "success": 6, "reserved": 1, "ledger_tokens": 294130, "unknown_reserved_tokens": 108374}
+    ],
+    "group_start_wall": 1796621625.3446932,
+    "group_start_utc": "2026-12-07T05:33:45.344693+00:00",
+    "last_heartbeat_elapsed_seconds": 1790.1699032783508,
+    "first_absence_wall": 1796623507.1907585,
+    "first_absence_utc": "2026-12-07T06:05:07.190758+00:00",
+    "first_absence_elapsed_upper_bound_seconds": 1881.8460652828217,
+    "exact_signal_time": "unknown；仅沿原观测区间，不将上界当精确终止时间",
+    "inflight": [
+      {
+        "instrument_id": "002020.SZ",
+        "stage": "own-final repair verification",
+        "authority": "gz_original",
+        "member": "companies/002020.SZ/checkpoints/executions/6gz-v19-coreonly-aa0af4b0-002020.SZ/receipts/011.json",
+        "physical_timeout_line": 30,
+        "physical_timeout_seconds": 899.999951260048,
+        "reserved_budget_member": "companies/002020.SZ/checkpoints/executions/6gz-v19-coreonly-aa0af4b0-002020.SZ/budget.json",
+        "reserved_status_line": 449,
+        "stopped_reason_null_line": 45,
+        "receipt_archive_mtime": 1796623305.277077,
+        "mtime_to_first_absence_seconds": 201.9136815071106
+      },
+      {
+        "instrument_id": "603040.SH",
+        "stage": "initial source-review shard",
+        "authority": "gz_original",
+        "member": "companies/603040.SH/checkpoints/executions/6gz-v19-coreonly-aa0af4b0-603040.SH/receipts/007.json",
+        "physical_timeout_line": 30,
+        "physical_timeout_seconds": 899.999904446071,
+        "reserved_budget_member": "companies/603040.SH/checkpoints/executions/6gz-v19-coreonly-aa0af4b0-603040.SH/budget.json",
+        "reserved_status_line": 284,
+        "stopped_reason_null_line": 37,
+        "receipt_archive_mtime": 1796623416.6474125,
+        "mtime_to_first_absence_seconds": 90.54334592819214
+      }
+    ],
+    "mtime_caution": "mtime是原回执归档元数据，只作时间旁证，不是应用显式recorded_at或精确信号时钟。若其保留原写入时刻，两请求在首次消失前仅约202/91秒，远未达各900物理秒；不能拿全组约1800秒当这两次物理请求各已1800秒。",
+    "exception_artifact_caution": "controller/terminals/002020.SZ.exception.json及603040.SH.exception.json的第2行明确是A观察后制作的中断说明，第9行original_task_result_present=false；不是TaskService自己返回ExecutionProcessTerminated，也不是LLM返回143。",
+    "evidence": [
+      {"file": "openspec/changes/restore-company-profile-llm-led-generalization/workpaper-v19-prospective20-20261207/execution/process-interruption.json", "lines": [2, 18]},
+      {"file": "openspec/changes/restore-company-profile-llm-led-generalization/workpaper-v19-prospective20-20261207/execution/group-started.json", "lines": [2, 3]},
+      {"file": "openspec/changes/restore-company-profile-llm-led-generalization/workpaper-v19-prospective20-20261207/execution/status.json", "lines": [33, 57]},
+      {"authority": "gz_original", "member": "frozen_app/research/company_profile/task_entry.py", "lines": [417, 440], "meaning": "正常异常/取消会写error_type及finally elapsed；两笔均无，符合进程级中断而非正常异常展开；本身不识别信号发送者"},
+      {"authority": "gz_original", "member": "frozen_app/config/13_llm.json", "lines": [732, 738], "meaning": "实际在途Grok review profile：2700逻辑/900物理"}
+    ]
+  },
+  "ownership": [
+    {
+      "issue": "SIGTERM/143进程中断",
+      "primary_follow_up_owner": "执行运营；A负责长任务托管/停止与可观察性的执行设计裁决",
+      "business_profile_consumer": "未见主动杀进程；保留首稿/未知预留和失败状态，不把未完成源核晋升成功。",
+      "llm_gateway_team": "本次没有已证应修的主动终止/超时转143缺陷；若后续外部证据指向网关再按实际链归属。",
+      "source_data": "无该进程问题的归因证据",
+      "limit": "以上是后续调查/完善责任，不是已经证明某运营人员或宿主发送信号；宿主侧由A独核。"
+    },
+    {
+      "issue": "002025.SZ od-f2三项毛利率变动的%/百分点歧义",
+      "primary_follow_up_owner": "画像源审/消费owner负责使用边界；源数据owner负责原报告量纲解释或澄清",
+      "observed": "原表p14确印-7.95%、-9.61%、-4.94%，本期毛利率30.04%、29.07%、30.67%有据。既有独审按收入成本复算，变化接近-7.95/-9.60/-4.94个百分点，而相对变化约-20.92%/-24.83%/-13.87%；这不是网关凭空造出的数值或百分号。",
+      "business_profile_consumer": "模型源审未消除源生量纲歧义；保源字面与具体未确证/计算限制，不能默认当相对同比或凭正则改为百分点。已有精确UseReview限制3个指标，原值/原评分保持。",
+      "llm_gateway_team": "未见传输、Schema或网关数值改写问题；开放语义解释和消费者计算适用性属于画像层，非公共网关新增金融规则职责。",
+      "execution_operations": "不负责确定财务量纲，不以再跑模型替代源解释。",
+      "not_established": "没有原报告编制方的新增解释；不能宣称已消除源歧义，不能将3项未确证改记3个模型编造错误或100%正确。",
+      "evidence": [
+        {"file": "openspec/changes/restore-company-profile-llm-led-generalization/workpaper-v19-prospective20-20261207/audits/002025.SZ-independent-source-review.json", "lines": [6213, 6228]},
+        {"file": "openspec/changes/restore-company-profile-llm-led-generalization/workpaper-v19-prospective20-20261207/audits/002025.SZ-independent-source-review.json", "lines": [6229, 6282]},
+        {"file": "openspec/changes/restore-company-profile-llm-led-generalization/workpaper-v19-prospective20-20261207/research/002025.SZ-use-review.json", "lines": [15, 34]},
+        {"file": "openspec/changes/restore-company-profile-llm-led-generalization/workpaper-v19-prospective20-20261207/quality.json", "lines": [25, 38]}
+      ]
+    },
+    {
+      "issue": "002025.SZ od-f3负数同比被本地数字硬匹配隔离",
+      "primary_follow_up_owner": "画像消费/Workpaper源绑定与数字校验owner",
+      "observed": "原LLM响应已有现金净额-613727411.11元、同比-137.21%及采购/外协结算原因；绑定source-0015原p13叙述为较上年同期经营现金流净额-258727889.40元下降137.21%。源码只承认特定比较词紧接下降的负向比例拼写，中间有科目、前期金额等文字时未匹配该-137.21；不是源文没有这个经济事实。",
+      "failure_path": "workpaper._check_fact_source:764-785 -> ValueError(metric number is absent...) -> bind_workpaper_draft:1857-1862整事实隔离；不是workpaper_metric_format把正负号改错，也不是网络拒绝。",
+      "information_loss": "有源正文/原因及2指标均在首稿保存前缺失，原响应41事实/58指标，保存40/56；未进入当前审后稿，不能记源审成功纠错。",
+      "llm_gateway_team": "响应已经包含该对象，现有证据不要求公共网关团队修符号、重试或模型遗漏。",
+      "source_data": "p13明示下降、p7/p18有-137.21%表列，既有证据不指向源缺失；不需要改源或复制PDF。",
+      "execution_operations": "与143中断不同环节，不能通过延长进程时限恢复该首读隔离。",
+      "boundary": "本侧车仅定位现有消费断点，不实现新的开放语义正则、不借别页自动补引用、不恢复单股或重跑。是否及如何完善由A另定。",
+      "evidence": [
+        {"file": "openspec/changes/restore-company-profile-llm-led-generalization/workpaper-v19-prospective20-20261207/audits/002025.SZ-independent-source-review.json", "lines": [6160, 6210]},
+        {"authority": "gz_original", "member": "companies/002025.SZ/output/company_profile_common_core.v1/bp-work-0e5aad0d1f17035a8b03b9c7.json", "lines": [4405, 4428], "meaning": "保存原响应中的od-f3/负数指标"},
+        {"authority": "gz_original", "member": "companies/002025.SZ/output/company_profile_common_core.v1/bp-work-0e5aad0d1f17035a8b03b9c7.json", "lines": [1928, 1942], "meaning": "source-0015及其p13原源quote；quote是单一JSON字符串行，含较上年同期科目/前期负额/元下降137.21%"},
+        {"authority": "gz_original", "member": "companies/002025.SZ/output/company_profile_common_core.v1/bp-work-0e5aad0d1f17035a8b03b9c7.json", "lines": [1480, 1480], "meaning": "首稿内实际隔离原因"},
+        {"authority": "gz_original", "member": "frozen_app/research/company_profile/workpaper.py", "lines": [760, 785], "meaning": "现有方向率匹配及数字不存在异常"},
+        {"authority": "gz_original", "member": "frozen_app/research/company_profile/workpaper.py", "lines": [1857, 1872], "meaning": "源校验异常导致整事实隔离"}
+      ]
+    }
+  ],
+  "scope_and_safety": {
+    "skill": "openspec-explore，只读调查；未实施功能或新语义规则",
+    "host_logs_read": false,
+    "network_or_model_calls": 0,
+    "run_or_prepare_executed": false,
+    "business_modules_imported_or_executed": false,
+    "originals_main_db_shared_config_or_source_modified": false,
+    "pdf_or_db_copies_created": 0,
+    "archive_extracted_to_disk": false,
+    "cross_task_messages": 0,
+    "git_commit_or_push": false,
+    "baseline": "master...origin/master；已有多处修改/删除/未跟踪内容均未触碰、未暂存。",
+    "only_authorized_output": "openspec/changes/restore-company-profile-llm-led-generalization/workpaper-execution-lifecycle-validation-20261207/diagnosis/business-boundary-review.json",
+    "temporary_cleanup": "开工盘点未见company-profile-6ha-peer-*；本次全内存检查，未创建临时目录/脚本/库/日志，需清理本人产物0字节；未清并行或未知归属材料。",
+    "historical_result": "GZ原批已止损失败；本诊断不重判95/99/18/19、未知usage、两未完成链/17未派，不授新付费后继、主119/601发布或生产权限。",
+    "diagnostic_command_note": "最初python命令不可用，原样失败后改用/usr/bin/python3标准库只读归档检查；未安装依赖、未运行业务入口。"
+  }
+}

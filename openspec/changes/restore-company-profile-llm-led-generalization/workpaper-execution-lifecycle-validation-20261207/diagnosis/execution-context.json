@@ -1,0 +1,146 @@
+{
+  "schema_version": "company_profile_execution_context.v1",
+  "date": "2026-12-07",
+  "source": "A scoped own-thread/tool/host read-only inspection",
+  "official_documentation": {
+    "url": "https://learn.chatgpt.com/docs/app-server#command-execution",
+    "established": "An omitted timeoutMs uses the server default. tty supports PTY sessions.",
+    "not_established": "No numeric1800second default or universal30minute lifetime is established by that fetched section."
+  },
+  "tool_version": "0.166.0",
+  "startup_comparison": {
+    "GY": {
+      "tool_input_line": 33050,
+      "source_event_sha256": "f472b4b14dd1d2b1652b0caada3c479f7571186a27489e2c27791e3e48674599",
+      "sandbox_permissions": "require_escalated",
+      "tty_parameter": "omitted",
+      "yield_time_ms": 1000,
+      "explicit_timeout_parameter": "none in recorded tool input",
+      "duration_seconds": 4475.056564167,
+      "exit_code": 0
+    },
+    "GZ": {
+      "tool_input_line": 34960,
+      "source_event_sha256": "439a15f34b72d3ba28da5e9a97d621f146ecc0192cd90945a3154039a6e94ce5",
+      "sandbox_permissions": "require_escalated",
+      "tty_parameter": "omitted",
+      "yield_time_ms": 1000,
+      "explicit_timeout_parameter": "none in recorded tool input",
+      "duration_seconds": 1803.370506309,
+      "exit_code": 143
+    }
+  },
+  "host_inspection": {
+    "current_probe_parent": {
+      "pid": 2736,
+      "comm": "codex",
+      "exe": "/home/python/.codex/packages/standalone/releases/0.166.0-x86_64-unknown-linux-musl/bin/codex",
+      "stdout_stderr_log": "/home/python/.codex/app-server-control/app-server.log"
+    },
+    "app_server_log_window": "2026-12-07T06:00:00Z through06:06:59Z",
+    "window_log_lines": 108,
+    "window_modules": {
+      "codex_login::auth::manager": 94,
+      "rmcp::transport::worker": 14
+    },
+    "matching_process_lifecycle_records": 0,
+    "direct_original_process_or_exec_id_matches": 0,
+    "journal": "Accessible user/kernel journal window yielded no relevant lifecycle record; system-wide kernel visibility was restricted, not an exhaustive OOM or external-kill exclusion.",
+    "namespace_caution": "Sandbox /proc absence is not host process absence; actual host metadata checked with approved elevated execution."
+  },
+  "probe_short_cases": {
+    "normal-short": {
+      "start": {
+        "schema_version": "zero_llm_lifecycle_probe.v1",
+        "label": "normal-short",
+        "started_at": "2026-12-07T08:13:05.076063+00:00",
+        "duration_seconds": 2,
+        "process_ancestry": [
+          {
+            "pid": 2,
+            "comm": "python",
+            "exe": "/home/python/miniconda3/envs/Quote/bin/python3.11",
+            "ppid": 1,
+            "process_group": 1,
+            "session": 1
+          },
+          {
+            "pid": 1,
+            "comm": "codex-linux-san",
+            "exe": "/home/python/.codex/packages/standalone/releases/0.166.0-x86_64-unknown-linux-musl/bin/codex",
+            "ppid": 0,
+            "process_group": 1,
+            "session": 1
+          }
+        ],
+        "network_or_model_calls": 0,
+        "signals": "sigtimedwait records sender and immediately exits; no detach or signal suppression"
+      },
+      "terminal": {
+        "status": "completed",
+        "completed_at": "2026-12-07T08:13:07.075367+00:00",
+        "elapsed_seconds": 2.0002778630005196,
+        "exit_code": 0
+      },
+      "wrapper_exit_code": 0
+    },
+    "controlled-term": {
+      "start": {
+        "schema_version": "zero_llm_lifecycle_probe.v1",
+        "label": "controlled-term",
+        "started_at": "2026-12-07T08:13:20.229499+00:00",
+        "duration_seconds": 8,
+        "process_ancestry": [
+          {
+            "pid": 5,
+            "comm": "python",
+            "exe": "/home/python/miniconda3/envs/Quote/bin/python3.11",
+            "ppid": 2,
+            "process_group": 2,
+            "session": 1
+          },
+          {
+            "pid": 2,
+            "comm": "timeout",
+            "exe": "/usr/bin/timeout",
+            "ppid": 1,
+            "process_group": 2,
+            "session": 1
+          },
+          {
+            "pid": 1,
+            "comm": "codex-linux-san",
+            "exe": "/home/python/.codex/packages/standalone/releases/0.166.0-x86_64-unknown-linux-musl/bin/codex",
+            "ppid": 0,
+            "process_group": 1,
+            "session": 1
+          }
+        ],
+        "network_or_model_calls": 0,
+        "signals": "sigtimedwait records sender and immediately exits; no detach or signal suppression"
+      },
+      "terminal": {
+        "status": "signaled",
+        "completed_at": "2026-12-07T08:13:22.106301+00:00",
+        "elapsed_seconds": 1.8781126700341702,
+        "signal": "SIGTERM",
+        "signal_number": 15,
+        "si_pid": 2,
+        "si_uid": 1000,
+        "si_code": 0,
+        "sender": {
+          "pid": 2,
+          "comm": "timeout",
+          "exe": "/usr/bin/timeout",
+          "ppid": 1,
+          "process_group": 2,
+          "session": 1
+        },
+        "exit_code": 143
+      },
+      "wrapper_exit_code": 124
+    }
+  },
+  "probe_source_sha256": "ab67b123cf5eccd3d5012940e66eeecb762ad78a4571abb5bfa32df8fdadc39e",
+  "network_scope": "The lifecycle probe makes no network or LLM call. Official docs were fetched. First OpenSpec CLI attempted optional telemetry and failed DNS; subsequent CLI uses OPENSPEC_TELEMETRY=0. No supplier business request was sent."
+}

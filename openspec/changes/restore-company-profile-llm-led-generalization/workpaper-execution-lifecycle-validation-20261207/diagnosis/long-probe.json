@@ -1,0 +1,51 @@
+{
+  "heartbeat": {
+    "at": "2026-12-07T08:44:38.194847+00:00",
+    "elapsed_seconds": 1865.380941485986,
+    "pid": 3869232
+  },
+  "started": {
+    "schema_version": "zero_llm_lifecycle_probe.v1",
+    "label": "original-nontty",
+    "started_at": "2026-12-07T08:13:32.815131+00:00",
+    "duration_seconds": 1875,
+    "process_ancestry": [
+      {
+        "pid": 3869232,
+        "comm": "python",
+        "exe": "/home/python/miniconda3/envs/Quote/bin/python3.11",
+        "ppid": 2736,
+        "process_group": 3869232,
+        "session": 3869232
+      },
+      {
+        "pid": 2736,
+        "comm": "codex",
+        "exe": "/home/python/.codex/packages/standalone/releases/0.166.0-x86_64-unknown-linux-musl/bin/codex",
+        "ppid": 1,
+        "process_group": 2455,
+        "session": 2455
+      },
+      {
+        "pid": 1,
+        "comm": "systemd",
+        "exe_unavailable": "PermissionError",
+        "ppid": 0,
+        "process_group": 1,
+        "session": 1
+      }
+    ],
+    "network_or_model_calls": 0,
+    "signals": "sigtimedwait records sender and immediately exits; no detach or signal suppression"
+  },
+  "terminal": {
+    "status": "completed",
+    "completed_at": "2026-12-07T08:44:47.814055+00:00",
+    "elapsed_seconds": 1875.0002587470226,
+    "exit_code": 0
+  },
+  "tool_session_id": 31387,
+  "probe_sha256": "ab67b123cf5eccd3d5012940e66eeecb762ad78a4571abb5bfa32df8fdadc39e",
+  "claim_limit": "Single non-TTY zero-model process crossed original1803second completion boundary and exited0 at1875seconds; no signal sender was observed. This does not identify historical sender, prove18k/180600second hosting or authorize another supplier request.",
+  "tool_exit_code": 0
+}

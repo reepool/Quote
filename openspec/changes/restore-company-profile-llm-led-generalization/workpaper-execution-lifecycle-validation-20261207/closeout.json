@@ -1,0 +1,83 @@
+{
+  "card": "6.HA",
+  "state": "diagnostic_validation_complete_historical_sender_unresolved",
+  "head_before": "5fa7e246b75426d06fec61cad807ea4c9879a6ce",
+  "supplier_business_requests": 0,
+  "new_supplier_tokens": 0,
+  "new_supplier_cost": 0,
+  "main_company_count": 119,
+  "main_file_count": 601,
+  "main_manifest_sha256": "fc92096dd2c487735e0104e476a570debcaec40145b32d5e7ee41abc7aec2313",
+  "main_all_files_unchanged": true,
+  "protected_sha256": {
+    "config/13_llm.json": "6d615109faa2ec6a0226e2062100d0dbdfa1b43b68128b2527160d1a3684e7d8",
+    "research/company_profile/core_skeleton.py": "288c1e58ee1f4d94096a19bc5e27df516c49bc7a2caa6b3329414dd1756027bc",
+    "research/company_profile/core_evidence_selection.py": "ec85df0ec7f0c89e13f6dd1bbeecd4b4838f3af587819a8c4014c95fe60f5f1d",
+    "openspec/changes/restore-company-profile-llm-led-generalization/workpaper-v19-prospective20-20261207/quality.json": "9b6f0c0bde3cc6f516ec8a7b61996a20cd42d1491d1ab04c62496719cffc31cc",
+    "openspec/changes/restore-company-profile-llm-led-generalization/workpaper-v19-prospective20-20261207/execution/original-execution.tar.gz": "3c9bcebb674108d3b80ab6dab5502291cdef905a65caf4498d234de30744abae"
+  },
+  "document_isolation": [
+    {
+      "path": "docs/development/company_profile_acceptance_program.md",
+      "old_dirty_tail_unchanged": true,
+      "sha256": "b9a40a8fd2275eac9a9d882cb6aa3aad5ad1a2d4f0f8e3aa59d07c5f0835b4aa"
+    },
+    {
+      "path": "docs/development/company_profile_delivery_plan.md",
+      "old_dirty_tail_unchanged": true,
+      "sha256": "15f6d7f70365c9f9e8a7a1f1657d220d426ba929bebdf594afe73cb86402c4a3"
+    },
+    {
+      "path": "openspec/changes/restore-company-profile-llm-led-generalization/tasks.md",
+      "old_dirty_tail_unchanged": true,
+      "sha256": "5356b3d45d9b9f86c4f0a7ffb7ca2581b4b4c98e6698ad9262a07df1c1332d7e"
+    },
+    {
+      "path": "openspec/changes/restore-company-profile-llm-led-generalization/design.md",
+      "old_dirty_tail_unchanged": true,
+      "sha256": "9db3b39b6e98cc7271a9619d12cfa3392ba7daeb8c97da435adad23c4ad268ad"
+    }
+  ],
+  "probe_results": {
+    "normal_short": 0,
+    "controlled_SIGTERM_probe": 143,
+    "controlled_timeout_wrapper": 124,
+    "long_1875_seconds": 0
+  },
+  "historical_sender": "unknown; original tool lacks signal metadata and host log lacks lifecycle records",
+  "responsibility": "A execution entry/operator design + tool/host maintainers for explicit lifecycle/termination evidence; no proved gateway change required",
+  "review": {
+    "independent_finite_probe_review": "no blocking issue",
+    "A_boundary_review": "No1800second active TERM found in checked frozen application; no universal host-limit or sender claim",
+    "optional_cashflow_binding": "profile consumer owner, deferred non-blocker",
+    "source_native_margin_ambiguity": "existing exact three-metric use restriction retained"
+  },
+  "validation": [
+    "three direct lifecycle cases",
+    "Ruff F probe",
+    "OpenSpec strict",
+    "full601hash comparison",
+    "protected originalGZ/shared13/dirty core hashes",
+    "four original dirty document tails exact"
+  ],
+  "cleanup": {
+    "root": "/home/python/Quote/data/QuoteBak/company-profile-6ha-a-65fc43vn",
+    "files": 14,
+    "logical_bytes": 1423266,
+    "contains_only_own_rebuildable_snapshots_and_probe_receipts": true,
+    "authoritative_probe_receipts_persisted": true,
+    "probe_pid3869232_absent_on_host": true,
+    "removed": true,
+    "cleanup_point": "after isolated staging consumed baseline and host probe PID was absent; before commit/push final handoff",
+    "recoverability": "Only owned diagnostic copies/receipts/baseline were removed. Canonical short/long receipts and hashes are persisted in this HA directory; main files and original documents still exist. No source assets or active/parallel materials removed."
+  },
+  "not_authorized": [
+    "new paid continuation",
+    "second long probe",
+    "GZ restart or resend",
+    "main research write",
+    "shared config or service change",
+    "new20/100/production"
+  ],
+  "git": "only current-owned prefixes and new HA directory/card; normal isolated commit/push follows, old dirty content excluded"
+}
