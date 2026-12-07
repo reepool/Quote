@@ -1,0 +1,20 @@
+{
+  "tests": 12,
+  "failures": 0,
+  "errors": 0,
+  "passed": true,
+  "network_attempts": [],
+  "real_supplier_calls": 0,
+  "files": {
+    "test_preparation.py": "b7e2cc8a28c5673ad8346831d1772d7aad154d57be8787a6669e8a959c22e249",
+    "hosted_run.py": "aa85c9c9d71afca149cefde17793e202eb89bf1f49d6c8cc715ed6b5ba9779c1"
+  },
+  "scope": "Post-stop prospective operator's original12dispatch boundaries; not the pre-send preparation receipt or a real supplier rerun.",
+  "additional_source_checks": {
+    "archived_fixture_cases": 3,
+    "passed": true,
+    "runtime_database_recreation": false,
+    "after_runtime_cleanup_rechecked": true,
+    "no_supplier_or_network_requests": true
+  }
+}
