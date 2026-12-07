@@ -1,0 +1,127 @@
+{
+  "card": "6.GZ live execution closeout",
+  "state": "closed_failed_at_frozen_impossibility_stop",
+  "baseline_head": "458fcd00b233e9ad7c6d9f3e6a30ef4e3a39ef3f",
+  "scope": "One approved fixed20 run; no model call after process termination or paid continuation.",
+  "entry_counts": {
+    "used": 3,
+    "complete": 1,
+    "interrupted": 2,
+    "undispatched": 17
+  },
+  "raw_archive": {
+    "files": 479,
+    "sha256": "3c9bcebb674108d3b80ab6dab5502291cdef905a65caf4498d234de30744abae",
+    "all_hashes_verified": true,
+    "no_credentials_databases_or_fullPDF_native_duplicates": true
+  },
+  "raw_original_task_results_or_responses_fabricated": false,
+  "last_live_status_raw_sha256_preserved": "2a8502a0c7c30a56137778bf85c1d4876d7b9ae7e8b6bbbc6b3bab3bb1e9ed1f",
+  "company_read_consistency": "3actual profiles/17not-found query/export/disk/fresh passed; no network/DB/model",
+  "main_company_count": 119,
+  "main_file_count": 601,
+  "main_all_files_unchanged": true,
+  "shared13_sha256_unchanged": "6d615109faa2ec6a0226e2062100d0dbdfa1b43b68128b2527160d1a3684e7d8",
+  "preexisting_dirty_cores_unchanged": {
+    "research/company_profile/core_evidence_selection.py": "ec85df0ec7f0c89e13f6dd1bbeecd4b4838f3af587819a8c4014c95fe60f5f1d",
+    "research/company_profile/core_skeleton.py": "288c1e58ee1f4d94096a19bc5e27df516c49bc7a2caa6b3329414dd1756027bc"
+  },
+  "document_isolation": [
+    {
+      "path": "docs/development/company_profile_acceptance_program.md",
+      "old_dirty_tail_unchanged_not_staged": true,
+      "tail_sha256": "d9d0bad646a4067e88e152bcea40214766ef8af9cf2a520125d7bd372c86ecfc"
+    },
+    {
+      "path": "docs/development/company_profile_delivery_plan.md",
+      "old_dirty_tail_unchanged_not_staged": true,
+      "tail_sha256": "d0498dcc3f8f9cb457c1fa175cbad9b3b4680a44c221efe7132da4d8e9d828e3"
+    },
+    {
+      "path": "openspec/changes/restore-company-profile-llm-led-generalization/tasks.md",
+      "old_dirty_tail_unchanged_not_staged": true,
+      "tail_sha256": "5acd4ce40dc4efc852a6be65e36ddf96563f06978859c64e000c6bc84b9e1b97"
+    },
+    {
+      "path": "openspec/changes/restore-company-profile-llm-led-generalization/design.md",
+      "old_dirty_tail_unchanged_not_staged": true,
+      "tail_sha256": "a3f3a39689b562eff99cd1f40d5a6f8e86ef31ed1928a1c391eed0eeeaed15c3"
+    }
+  ],
+  "all_new_wire_envelopes_without_protocol_reasoning_bodies": 27,
+  "quality": "One complete core3/3; full-source35economic bundles34supported/1unconfirmed, not20-company accuracy. Three metrics independently restricted; old automatic score/raw record untouched.",
+  "validation": [
+    "OpenSpec strict passed",
+    "new helper Ruff F passed",
+    "479archive member hashes verified",
+    "actual query/export/fresh three+17missing passed",
+    "27wire source/report/host pins verified",
+    "independent metric restriction leaves39other facts exact and3current margin levels intact"
+  ],
+  "review": {
+    "current_evidence_or_read_blocker": 0,
+    "next_live_blocker": "Persistent sending-process lifetime/supervision not yet proved; SIGTERM143 at about30minutes remains an execution-design failure, not a resolved model issue.",
+    "scope_not_expanded": "No business-code hotfix, new schema/semantic regex, third review, automatic new20 or100.",
+    "local_proof_first_failures": "Initial A null-versus-removed-index assumption corrected in verification only; overlarge source-embedding render omitted in favour of precise compact use limits."
+  },
+  "cleanup": [
+    {
+      "root": "/home/python/Quote/data/QuoteBak/company-profile-6gz-live-epvu8_oy",
+      "files": 548,
+      "logical_bytes": 56498705,
+      "active_references": [],
+      "removed": true
+    },
+    {
+      "root": "/home/python/Quote/data/QuoteBak/company-profile-6gz-a-live-zf5kzt26",
+      "files": 5,
+      "logical_bytes": 1381726,
+      "active_references": [],
+      "removed": true
+    },
+    {
+      "root": "/home/python/Quote/data/QuoteBak/company-profile-6gz-read-603040.SH-md5965tb",
+      "files": 12,
+      "logical_bytes": 1395701,
+      "active_references": [],
+      "removed": true
+    },
+    {
+      "root": "/home/python/Quote/data/QuoteBak/company-profile-6gz-read-002025.SZ-4m0tnuf8",
+      "files": 12,
+      "logical_bytes": 1480500,
+      "active_references": [],
+      "removed": true
+    },
+    {
+      "root": "/home/python/Quote/data/QuoteBak/company-profile-6gz-read-002020.SZ-sgz8unmz",
+      "files": 12,
+      "logical_bytes": 1461782,
+      "active_references": [],
+      "removed": true
+    },
+    {
+      "root": "/home/python/Quote/data/QuoteBak/company-profile-6gz-read-002025.SZ-mwjqp5o5",
+      "files": 12,
+      "logical_bytes": 1697652,
+      "active_references": [],
+      "removed": true
+    },
+    {
+      "root": "/home/python/Quote/data/QuoteBak/company-profile-6gz-read-safe-ra44l559",
+      "files": 3,
+      "logical_bytes": 94,
+      "active_references": [],
+      "removed": true
+    }
+  ],
+  "cleanup_logical_bytes": 63916160,
+  "additional_read_helper_auto_cleanup": "See actual-read-consistency-final and safe-projection-proof; not double-counted here.",
+  "B_audit_images_removed": true,
+  "formal_source_PDF_native_cache_or_old_evidence_deleted": false,
+  "unknown_parallel_roots_removed": false,
+  "recoverability": "Removed runtime/exports/databases are reconstructable from the exact authority archive and formal inputs. Credential copies intentionally not archived. Reconstruction never restores supplier-call allowance.",
+  "git": "Owned current prefixes already staged, remaining current-owned card/results/helpers/new evidence commit and ordinary push follow. Existing dirty content outside own blocks unchanged and excluded.",
+  "old_scores_or_main_API_or_shared_service_changed": false,
+  "100_fullmarket_or_production_authorized": false
+}

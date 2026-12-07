@@ -1,0 +1,129 @@
+{
+  "schema_version": "company_profile_6gz_b_send_review.v1",
+  "card": "6.GZ",
+  "reviewer": "B independent offline peer",
+  "reviewed_at": "2026-12-07T05:28:10Z",
+  "decision": "limited_pass_metadata_and_thin_adapter_no_direct_blocking_finding",
+  "blocking_findings": [],
+  "review_scope": "Read-only metadata/source identity and actual adapter call relations. No preparation, application execution, new20 semantic output, network or model request was performed by B.",
+  "authorization": {
+    "source": "../approval.json",
+    "sha256": "36a4e40ef6693377257c810f9b614321740deffd7b695e324c056e3db6e128b5",
+    "direct_human_approval": "approved / 批准授权",
+    "new_authority_granted_by_this_review": false,
+    "financial_scope": "Exactly 2 banks and 2 securities firms; no unseen insurance coverage claim. New explicit approval governs this prospective restriction; original insurance-inclusive acceptance text and historical results are not rewritten.",
+    "quality_thresholds_preserved": "18/20 initial, 19/20 eventual, 95% core macro recall, 99% audited unique-object accuracy, original strata/views/negative-case requirements and zero known bottom-line errors released as definite facts.",
+    "no_extra_paid_remedy_window": true
+  },
+  "reviewed_adapter": {
+    "path": "../engineering/live_operator.py",
+    "sha256": "7afd6f62c007a38e10a3f7e41c7c86ddf8d421aa86369767a040ba3ed205203e",
+    "lines": 407,
+    "actual_entry": "live_operator.one -> execute_configured_task(action='run', execution_plan_file=authorized single-stock v2 plan, llm_config=private config, private storage/shared_asset_access/page_source) -> original CompanyProfileTaskService",
+    "no_parallel_business_implementation": "The adapter freezes and schedules stocks only. Original owners retain selection, extraction, review, repair/final, source-question follow-up, persistence and budget accounting.",
+    "ordinary_run_does_not_require_universe_repository": true,
+    "per_company_parameters": {
+      "entries": 1,
+      "seconds": 18000,
+      "conservative_tokens": 15000000,
+      "physical_requests": 35,
+      "recoveries": 8,
+      "max_per_logical_request": 1,
+      "logical_seconds": 2700,
+      "known_priced_portion_cny": "10"
+    },
+    "group_parameters": {
+      "seconds": 180600,
+      "conservative_tokens": 300000000,
+      "physical_requests": 700,
+      "recoveries": 160,
+      "max_in_flight": 2,
+      "known_priced_portion_cny": "200"
+    },
+    "budget_enforcement": "task_entry.py builds one original LlmRunBudget and recovery policy for each ordinary run, including its permitted follow-up. Twenty once-only 15M/35/8 ceilings imply group ceilings 300M/700/160, including in-flight reservations; group accounting after terminal results is not relied upon as the primary send limit. No new full company window starts unless its full 18000 seconds fit before the original 180600-second deadline.",
+    "unpriced_cost": "unknown; no total RMB ceiling or measured cost claim",
+    "once_only_markers": "Adapter checks group started.json, creates it exclusively, and creates each entries/<stock>.json exclusively. Original task_entry also exclusively binds run_id/started.json to the authorized plan fingerprint and never reconstructs a fresh budget for a started task.",
+    "no_second_window_or_production": "No retry operator action, new cohort, 21st stock, paid extra remedy, recursive enrichment, third review, main119/601 publication, 100-company run or production activation is present. Original application production_authorization remains not_authorized."
+  },
+  "terminal_state_review": {
+    "adapter_lines": [294, 319],
+    "owner_lines": {
+      "research/company_profile/operations.py": [949, 976, 1056, 1092]
+    },
+    "actual_shape": "_run_source_gap_follow_up returns top-level state=batch['state'] and review_batch=batch. execute_review_batch places quality_review.status at items[0].review_status, with source_gap_follow_up nested on that item. Adapter reads this actual shape rather than expecting top-level items or a top-level review_status.",
+    "legal_open_findings": "COMPLETE includes completed and completed_with_open_findings. The original owner leaves the batch completed for either legal status. Optional-only v19 suggestions return not_needed/no_core_source_requests. Neither is classified as a technical failure by the adapter.",
+    "required_chain_failure": "Failed/incomplete/paused required run or follow-up cannot become successful merely because a first draft was saved. A missing or failed review is not promoted to complete automatic delivery.",
+    "stop_dispatch": "Two adjacent identical technical failure keys stop undispatched stocks. Independently, any two incomplete required chains trigger the frozen impossibility stop: 18*3=54/60=90%, below required 57/60=95%. Failed and undispatched stocks stay in the fixed20 denominator. Existing in-flight stocks retain original bounds.",
+    "send_blocking": "Send wrapper delegates to original _TaskReceiptTransport; nonapproved host or HTTP401/403 sets BLOCK, and BLOCK_SENDS prevents subsequent sends. STOP_DISPATCH stops new stocks without reopening in-flight budgets."
+  },
+  "source_and_isolation_review": {
+    "cohort_sha256": "987c9930f8a2412d0d23437d81ed3658513195905328bf793b7acab2df7b339f",
+    "approval_order_equals_fixed_cohort": true,
+    "fixed_company_count": 20,
+    "independent_reference_count": 20,
+    "independent_core_conditions": 60,
+    "reference_hashes_match_freeze": 20,
+    "original_pdf_hashes_match_document_versions": 20,
+    "native_file_hashes_match_cache_index": 20,
+    "input_readiness_native_version_and_artifact_hashes_match": 20,
+    "planned_v2_run_parameters_match": 20,
+    "metadata_checks_only": "Read bytes and join existing identities/hashes. Did not parse new PDFs, rebuild caches, select new chapters, score references or generate new20 answers.",
+    "source_call_relation": "FrozenAssets -> original register_business_profile_shared_annual_report_asset -> original BusinessProfileWorkRepository.get_bound_source_asset -> exact_observation_handle(EnsureRequest, allow_network=False) -> OfficialAnnualReportPageSource -> ensure_archived_pdf_page_artifact -> original store.read_artifact.",
+    "asset_pin": "asset_for maps observation_version=source.version_id and version_available_at=first_available_at; carries original asset/attachment/announcement/content hash and published time. Exact handle validates instrument, source, announcement, attachment, observation version and PDF content hash, and returns the file_handle/path/length shape consumed and closed by the original repository.",
+    "native_pin": "ReadOnlyStore permits only the company's original source PDF and document_version, verifies the frozen native-file hash and rejects writes. Original read_artifact still checks source_content_hash, extractor version, parameter hash and canonical artifact hash; adapter does not override those checks.",
+    "native_limit_retained": "000301.SZ cover physical page1 remains OCR-required in existing native diagnostics.20 native/schema/directory identities do not prove selected-layout or semantic quality; no new OCR or hidden completeness claim.",
+    "reference_exclusion": "prepare copies tracked code/config into private app while excluding openspec/docs/data/tests/scripts. References are read only for local hash checks, not copied into app or passed to the TaskService/provider. Private app has neither openspec nor references directory. Historical answers, controlled responses and independent review references are not request inputs.",
+    "private_storage": "Every stock has separate research.db, quotes.db, checkpoint and output paths. financials/valuation/interests are explicitly pointed to that same private research.db, attach_quotes_db=false. Only frozen original PDFs/native files are shared read-only; no main research writer or shared route/account mutation is invoked."
+  },
+  "private_preparation_observation": {
+    "root": "/home/python/Quote/data/QuoteBak/company-profile-6gz-live-epvu8_oy",
+    "authorized_plan_count": 20,
+    "authorized_plans_exact_planned_transform": 20,
+    "allowed_plan_differences_only": ["authorization_status", "approval_reference", "output_root", "checkpoint_root"],
+    "reviewed_owner_source_hashes_match_private_app": 9,
+    "operations_sha256": "aa0af4b07f560a4bf9be39d908a22c5a363b93afe85191465c33824933717e17",
+    "operations_is_current_v19_core_only_source": true,
+    "private_shared13_matches_frozen_config": true,
+    "group_started_marker_present": false,
+    "company_entry_markers": 0,
+    "private_databases_created_at_observation": 8,
+    "runtime_json_published_at_observation": false,
+    "interpretation": "A is sequentially initializing20 private schemas on NFS. Partial preparation is expected, not an adapter defect and not permission to send. B did not initialize or query those business schemas."
+  },
+  "reused_evidence": {
+    "input_readiness": {"path": "../engineering/input-readiness.json", "sha256": "91f19d16eb85dd730c1b9a822e9444541814e9f5849ef6f1c6dfccad58fa5a08", "companies": 20},
+    "engineering_readiness": {"path": "../engineering/readiness.json", "sha256": "dd74f15a0ce2f0e46328e9c3c995728ea7a1de2c7cf1d01bb6bb23b413d13356"},
+    "three_direct_old_fixture_cases": [
+      {"path": "../engineering/core-follow-up-v19_supplementary.json", "sha256": "3acb624a00fe3a89d1ddc5ddd0d45c895253bcaabe069574ac2fb04594837b87", "evidence": "v19 optional-only suggestions preserve gaps and perform0 follow-up sends"},
+      {"path": "../engineering/core-follow-up-v19_core.json", "sha256": "412c2b9eea8af3d33952e5ca207125d26951b6dc4a6ebb4ca25b91cd91e76d42", "evidence": "two core questions merged once; same budget/deadline; nonrecursive own review/final; query/export/fresh equal"},
+      {"path": "../engineering/core-follow-up-v18_supplementary.json", "sha256": "3722d70d92490be90f6872712d4d7b28fa02de0fe678ede61f1faa7c649d7823", "evidence": "legacyv18 optional follow-up preserved; same budget/deadline and query/export/fresh equal"}
+    ],
+    "GY": "Reuse existing GY integration/source-review evidence and its published six-chain4/4 error,4/4 uncertainty,24/24 core-meaning result only within its seen-sample scope. No GY suite, saved response or real run was replayed. GZ operations differs only by the separately evidenced core-only scheduling correction, so GY is not relabelled as proof of that correction or unseen20 quality.",
+    "new_tests_or_application_runs_by_B": 0
+  },
+  "protection": {
+    "main119_601": "Reused preparation a-review.json protection receipt and inspected explicit private storage wiring. No main business file/database was written by B; no independent all601 rehash was repeated in this narrow review.",
+    "shared13_sha256": "6d615109faa2ec6a0226e2062100d0dbdfa1b43b68128b2527160d1a3684e7d8",
+    "preexisting_dirty_core_sha256": {
+      "research/company_profile/core_skeleton.py": "288c1e58ee1f4d94096a19bc5e27df516c49bc7a2caa6b3329414dd1756027bc",
+      "research/company_profile/core_evidence_selection.py": "ec85df0ec7f0c89e13f6dd1bbeecd4b4838f3af587819a8c4014c95fe60f5f1d"
+    },
+    "preexisting_or_parallel_changes_touched": false,
+    "business_source_or_frozen_app_changed_by_B": false,
+    "commit": false,
+    "push": false
+  },
+  "remaining_A_pre_send_conditions_not_executed_by_B": [
+    "Finish the original sequential20 private schema initialization and publish the once-only runtime.json with the reviewed source/config/plan/operator bindings; current8-created observation is not a20-ready claim.",
+    "Use the original run's same-process authorized-network DNS/TLS/config/route preflight and frozen-byte verification before model sends. B performed no network check and does not certify current connectivity or provider availability.",
+    "Keep this reviewed adapter hash and the reviewed private business app unchanged for this fixed run; preserve the original once-only markers, budget and stops."
+  ],
+  "cleanup": {
+    "peer_temporary_directories_created": 0,
+    "peer_temporary_files_created": 0,
+    "bytes_removed": 0,
+    "other_actors_artifacts_removed": false,
+    "only_written_path": "openspec/changes/restore-company-profile-llm-led-generalization/workpaper-v19-prospective20-20261207/execution/b-send-review.json"
+  },
+  "limits": "This is an independent static metadata/adapter review, not a completed live freeze, network signoff, new20 test, provider-cap proof, semantic accuracy assessment or production authorization. No actionable blocking inline comments were found."
+}

@@ -1,0 +1,311 @@
+{
+  "scope": "Mechanical actual request/source/role observations, not semantic truth",
+  "wire_count": 27,
+  "http_status_counts": {
+    "200": 25,
+    "None": 2
+  },
+  "actual_model_attempts": {
+    "deepseek-v4-flash": 7,
+    "glm-5.3-flash": 1,
+    "gpt-6.2-sol": 9,
+    "grok-4.7": 10
+  },
+  "response_finish_reasons": {
+    "stop": 25
+  },
+  "unreturned_requests": [
+    {
+      "instrument_id": "002020.SZ",
+      "receipt": "011.json",
+      "phase": "own_final",
+      "physical_timeout_seconds": 899.999951260048,
+      "error_type": null,
+      "response_present": false
+    },
+    {
+      "instrument_id": "603040.SH",
+      "receipt": "007.json",
+      "phase": "shard",
+      "physical_timeout_seconds": 899.999904446071,
+      "error_type": null,
+      "response_present": false
+    }
+  ],
+  "all_report_instrument_and_document_pins_match": true,
+  "independent_reference_structural_keys_absent": true,
+  "selection_v11_observed": true,
+  "new_model_calls": 0,
+  "receipts": [
+    {
+      "instrument_id": "002020.SZ",
+      "receipt": "001.json",
+      "phase": "selection",
+      "host": "scorpio.reepool.com",
+      "model": "deepseek-v4-flash",
+      "status_code": 200,
+      "elapsed_seconds": 59.80416133394465,
+      "sha256": "87dbb02caf8e93bb9cef5145a7db0e7197dc542f2287953c385761523bc0f7a9"
+    },
+    {
+      "instrument_id": "002020.SZ",
+      "receipt": "002.json",
+      "phase": "extraction",
+      "host": "open.bigmodel.cn",
+      "model": "glm-5.3-flash",
+      "status_code": 200,
+      "elapsed_seconds": 506.3141836699797,
+      "sha256": "57c8653f136c7652b926771952a8aa1ec7cfc354b38d14c015427aa5889dc992"
+    },
+    {
+      "instrument_id": "002020.SZ",
+      "receipt": "003.json",
+      "phase": "shard",
+      "host": "scorpio.reepool.com",
+      "model": "gpt-6.2-sol",
+      "status_code": 200,
+      "elapsed_seconds": 71.58309880504385,
+      "sha256": "cd72ee4fbdb4f77bb9095ae15fe93586ad3bff7609c67b713e8bc1f3c783b593"
+    },
+    {
+      "instrument_id": "002020.SZ",
+      "receipt": "004.json",
+      "phase": "shard",
+      "host": "scorpio.reepool.com",
+      "model": "grok-4.7",
+      "status_code": 200,
+      "elapsed_seconds": 236.30915520898998,
+      "sha256": "3086b431352be02ac81ad16817286a22297f0abb16ecee3fa3339d22487e3230"
+    },
+    {
+      "instrument_id": "002020.SZ",
+      "receipt": "005.json",
+      "phase": "shard",
+      "host": "scorpio.reepool.com",
+      "model": "gpt-6.2-sol",
+      "status_code": 200,
+      "elapsed_seconds": 94.82509147003293,
+      "sha256": "330bc84cd453851eb9f091ac2b1b73d167bce9c2119d4abca07ed4c33784013c"
+    },
+    {
+      "instrument_id": "002020.SZ",
+      "receipt": "006.json",
+      "phase": "shard",
+      "host": "scorpio.reepool.com",
+      "model": "gpt-6.2-sol",
+      "status_code": 200,
+      "elapsed_seconds": 84.77107532601804,
+      "sha256": "3728fdcd1ae30c88587d38da2bf4bb937f46edf98cb04d3dbd705752cc32a645"
+    },
+    {
+      "instrument_id": "002020.SZ",
+      "receipt": "007.json",
+      "phase": "shard",
+      "host": "scorpio.reepool.com",
+      "model": "grok-4.7",
+      "status_code": 200,
+      "elapsed_seconds": 273.21574018499814,
+      "sha256": "4f20e88b77ade6894c2d2142558fed507fe846590d6de0c61b200c7c563b7ca7"
+    },
+    {
+      "instrument_id": "002020.SZ",
+      "receipt": "008.json",
+      "phase": "shard",
+      "host": "scorpio.reepool.com",
+      "model": "grok-4.7",
+      "status_code": 200,
+      "elapsed_seconds": 101.0579278159421,
+      "sha256": "21145fc7c05d4d7f63bfa54f0faab07db40871283292ae01a250b544e1f6d629"
+    },
+    {
+      "instrument_id": "002020.SZ",
+      "receipt": "009.json",
+      "phase": "macro",
+      "host": "scorpio.reepool.com",
+      "model": "grok-4.7",
+      "status_code": 200,
+      "elapsed_seconds": 104.49898751801811,
+      "sha256": "783e99b2a5c568f78ec1ecba73803df86acc140fb7b77aab7a800230f0615200"
+    },
+    {
+      "instrument_id": "002020.SZ",
+      "receipt": "010.json",
+      "phase": "repair",
+      "host": "scorpio.reepool.com",
+      "model": "deepseek-v4-flash",
+      "status_code": 200,
+      "elapsed_seconds": 80.28449265798554,
+      "sha256": "1bbe51aaae861f7e3007159fa4f045b0156643fa48e0687ba6bd0fc7b417a8d6"
+    },
+    {
+      "instrument_id": "002020.SZ",
+      "receipt": "011.json",
+      "phase": "own_final",
+      "host": "scorpio.reepool.com",
+      "model": "grok-4.7",
+      "status_code": null,
+      "elapsed_seconds": null,
+      "sha256": "b6678f8887cca986d54cdcfbe650cb3f68ce24bea033dd8ed7d71679702d5464"
+    },
+    {
+      "instrument_id": "002025.SZ",
+      "receipt": "001.json",
+      "phase": "selection",
+      "host": "scorpio.reepool.com",
+      "model": "deepseek-v4-flash",
+      "status_code": 200,
+      "elapsed_seconds": 57.82322868006304,
+      "sha256": "e572c43673f28b19255c363a2916f4a8f5f5e84b471ecae776f1ac18e3f937e1"
+    },
+    {
+      "instrument_id": "002025.SZ",
+      "receipt": "002.json",
+      "phase": "extraction",
+      "host": "scorpio.reepool.com",
+      "model": "deepseek-v4-flash",
+      "status_code": 200,
+      "elapsed_seconds": 119.12560935097281,
+      "sha256": "710199c32677280048f4591f06fb562759745b153b6a1e4e03798da3cb908b1a"
+    },
+    {
+      "instrument_id": "002025.SZ",
+      "receipt": "003.json",
+      "phase": "shard",
+      "host": "scorpio.reepool.com",
+      "model": "grok-4.7",
+      "status_code": 200,
+      "elapsed_seconds": 229.50156841799617,
+      "sha256": "c4de989080911a5243e527c7646347f8e041782cca3d1e135d702099953651d4"
+    },
+    {
+      "instrument_id": "002025.SZ",
+      "receipt": "004.json",
+      "phase": "shard",
+      "host": "scorpio.reepool.com",
+      "model": "gpt-6.2-sol",
+      "status_code": 200,
+      "elapsed_seconds": 61.810371467028745,
+      "sha256": "28eed9a35e4d88e78b4505ce2567f21cf8896683f3e83949ecc2ca39a2023d8c"
+    },
+    {
+      "instrument_id": "002025.SZ",
+      "receipt": "005.json",
+      "phase": "shard",
+      "host": "scorpio.reepool.com",
+      "model": "grok-4.7",
+      "status_code": 200,
+      "elapsed_seconds": 225.7325391951017,
+      "sha256": "07fa34e05ba35e797720b434773b147db81ddfc848a620166ff464bf3937b2e6"
+    },
+    {
+      "instrument_id": "002025.SZ",
+      "receipt": "006.json",
+      "phase": "shard",
+      "host": "scorpio.reepool.com",
+      "model": "gpt-6.2-sol",
+      "status_code": 200,
+      "elapsed_seconds": 36.768132611061446,
+      "sha256": "5b36e172b595d2a6162ba89991a90bf2f7920b459e170d264d6257112a1bba9d"
+    },
+    {
+      "instrument_id": "002025.SZ",
+      "receipt": "007.json",
+      "phase": "macro",
+      "host": "scorpio.reepool.com",
+      "model": "grok-4.7",
+      "status_code": 200,
+      "elapsed_seconds": 104.7228387449868,
+      "sha256": "27644cfc060f85e31284bb7239e5e5fe4228a3458b2e792556c262fe6de6e67d"
+    },
+    {
+      "instrument_id": "002025.SZ",
+      "receipt": "008.json",
+      "phase": "repair",
+      "host": "scorpio.reepool.com",
+      "model": "deepseek-v4-flash",
+      "status_code": 200,
+      "elapsed_seconds": 74.09252877696417,
+      "sha256": "75bc2002b73a2dddda514fc67e3db40c75960d73d91ac278bae9386417417432"
+    },
+    {
+      "instrument_id": "002025.SZ",
+      "receipt": "009.json",
+      "phase": "own_final",
+      "host": "scorpio.reepool.com",
+      "model": "grok-4.7",
+      "status_code": 200,
+      "elapsed_seconds": 54.93592474900652,
+      "sha256": "e2e1ac7e99c55e6b8c4e16cce3b8ff3cdfd02175d7a86ff8999664e13c0ab41a"
+    },
+    {
+      "instrument_id": "603040.SH",
+      "receipt": "001.json",
+      "phase": "selection",
+      "host": "scorpio.reepool.com",
+      "model": "deepseek-v4-flash",
+      "status_code": 200,
+      "elapsed_seconds": 61.82632162596565,
+      "sha256": "98f79891496d15832aaa6ee32930d82b65ddfaea0cc36bc1b6cd6914511367c0"
+    },
+    {
+      "instrument_id": "603040.SH",
+      "receipt": "002.json",
+      "phase": "extraction",
+      "host": "scorpio.reepool.com",
+      "model": "deepseek-v4-flash",
+      "status_code": 200,
+      "elapsed_seconds": 155.3501652169507,
+      "sha256": "4b5574335c60776b08062e868afa69c3ae58799b21ba655d35becfc5c33cb295"
+    },
+    {
+      "instrument_id": "603040.SH",
+      "receipt": "003.json",
+      "phase": "shard",
+      "host": "scorpio.reepool.com",
+      "model": "gpt-6.2-sol",
+      "status_code": 200,
+      "elapsed_seconds": 130.80697696609423,
+      "sha256": "50a26d94ce945d02e1b3cc92701a1be1bc64cdfe84da87da4cd279e351df497d"
+    },
+    {
+      "instrument_id": "603040.SH",
+      "receipt": "004.json",
+      "phase": "shard",
+      "host": "scorpio.reepool.com",
+      "model": "gpt-6.2-sol",
+      "status_code": 200,
+      "elapsed_seconds": 166.46550969802774,
+      "sha256": "3912778a6904d95aa9b00c544b2cb29e35df8103b15edcb5f120f7f2f9990e65"
+    },
+    {
+      "instrument_id": "603040.SH",
+      "receipt": "005.json",
+      "phase": "shard",
+      "host": "scorpio.reepool.com",
+      "model": "gpt-6.2-sol",
+      "status_code": 200,
+      "elapsed_seconds": 128.91172187705524,
+      "sha256": "e6bdbdd13ddddecff0e6d43ce53ef5e07992c4cb0a0229056c65674a2ce6d3d1"
+    },
+    {
+      "instrument_id": "603040.SH",
+      "receipt": "006.json",
+      "phase": "shard",
+      "host": "scorpio.reepool.com",
+      "model": "gpt-6.2-sol",
+      "status_code": 200,
+      "elapsed_seconds": 68.33968347299378,
+      "sha256": "c36cd40b514b1513d09aae0db56f9a570a65084695a6a781e675e433d8a1863c"
+    },
+    {
+      "instrument_id": "603040.SH",
+      "receipt": "007.json",
+      "phase": "shard",
+      "host": "scorpio.reepool.com",
+      "model": "grok-4.7",
+      "status_code": null,
+      "elapsed_seconds": null,
+      "sha256": "fe6e8630e074fc89f25c4f0d91043c3c212a805a51c23ee63aa9f930f4d31369"
+    }
+  ]
+}

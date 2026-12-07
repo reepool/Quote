@@ -1,0 +1,444 @@
+{
+  "schema_version": "company_profile_6gz_actual_read_consistency.v1",
+  "checked_at": "2026-12-07T06:12:16.681046+00:00",
+  "semantic_quality": "not_assessed",
+  "formal_acceptance": "not_assessed",
+  "production_authorization": "not_authorized",
+  "runtime": {
+    "path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-v19-prospective20-20261207/execution/runtime.json",
+    "sha256": "40dce7c8816a28a3b23719fcbf087314d6750f2395fc95d75b5cb3c68528f61d",
+    "json_pointer": ""
+  },
+  "final_status": {
+    "path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-v19-prospective20-20261207/execution/final-status.json",
+    "sha256": "4d10730e0e58d0d0e2bdf47d1e0197a140e4454ac684cf3a38cdea8f2e6a96c6",
+    "json_pointer": ""
+  },
+  "helper_sha256": "e94bed4a1fac90f407da7dd55abd810f096d64f4213859da1582a562e5239dac",
+  "inspect_helper_sha256": "07b27a4f62017102325a0685ebdd09bd91fabe77974e731b2f97d436bd60d337",
+  "companies": [
+    {
+      "instrument_id": "002020.SZ",
+      "terminal": {
+        "instrument_id": "002020.SZ",
+        "state": "failed",
+        "success": false,
+        "first_work_ids": [
+          "bp-work-d2c874a2cf67f4d4426127f2"
+        ],
+        "item": {},
+        "failure_detail": {
+          "error_type": "ExecutionProcessTerminated",
+          "signal": "SIGTERM",
+          "exit_code": 143,
+          "message": "Sending process exited unexpectedly; no live root process, no original task result or current response. Environment interruption, not a model rejection."
+        },
+        "failure_key": "environment_process_SIGTERM_143",
+        "physical_requests": 11,
+        "conservative_tokens": 661425,
+        "plan_path": "/home/python/Quote/data/QuoteBak/company-profile-6gz-live-epvu8_oy/plans/002020.SZ.authorized.json",
+        "run_root": "/home/python/Quote/data/QuoteBak/company-profile-6gz-live-epvu8_oy/companies/002020.SZ/checkpoints/executions/6gz-v19-coreonly-aa0af4b0-002020.SZ",
+        "terminal_wall": 1796623806.4387183,
+        "closure_origin": "A observed tool exit and stopped by frozen mandatory-threshold rule; no extra send or budget reset"
+      },
+      "terminal_files": [
+        {
+          "path": "/home/python/Quote/data/QuoteBak/company-profile-6gz-live-epvu8_oy/terminals/002020.SZ.exception.json",
+          "sha256": "f11bbd3afb5885f80716e0088f2ad677970a93cd089d2a8b36c9e8313413a1f8",
+          "json_pointer": ""
+        }
+      ],
+      "no_profile": false,
+      "query_work_id": "bp-work-d2c874a2cf67f4d4426127f2",
+      "base_work_id": "bp-work-d2c874a2cf67f4d4426127f2",
+      "latest_reading_work_id": "bp-work-d2c874a2cf67f4d4426127f2",
+      "review_models": [],
+      "query_sha256": "51b351d872beef307a3a7403417908c9c8c3a88e12b85980d9b67e2680b72c69",
+      "annual_sha256": "535c3fbde524bde7a4d9559fa0d44f1646bc9852fca55707755515fca08f425d",
+      "delivery_sha256": "f32cf91caacb76d1137a0379b5dd656e8b9c9db6998a7ade01631054deba7ba7",
+      "gap_count": 5,
+      "limitations_sha256": "f3962ae865317a5ecdebbf58d8c8b685ead422f81fc9683a13dc8a728e9b5bfb",
+      "lineage": [
+        {
+          "work_id": "bp-work-d2c874a2cf67f4d4426127f2",
+          "kind": "first_read",
+          "record": {
+            "path": "/home/python/Quote/data/QuoteBak/company-profile-6gz-live-epvu8_oy/companies/002020.SZ/output/company_profile_common_core.v1/bp-work-d2c874a2cf67f4d4426127f2.json",
+            "sha256": "0f8ed98fee1c027725794d82fc1f755e863547813d689bfeaf15b216c1e2493d",
+            "json_pointer": ""
+          }
+        }
+      ],
+      "export_hashes": {
+        "002020.SZ_2025-12-31.json": "9b5cb81e7d214c282dba4f17889673aa84aa2f4392bce66e9a80fa143bd97284",
+        "002020.SZ_2025-12-31.md": "46b5498e19b31bd7108bf1d6114527260411706fca7060be5f1cb7043aaa6025",
+        "research_profiles.json": "d7d31a287542154ab67eff4b19b898b28a75c05975d28f26b52d19b949057fb3",
+        "annual_profiles.json": "883fb9efe1a5263cccdb5493fb94b0da1021c9b1e9379667ceadd326d7cf0f30",
+        "annual_profiles.md": "3cb555486da5622b7011fc178aed0515c7f39a5c862c014f3ab7bd47f6cc3677",
+        "profiles.csv": "0e06a3c178b7fa24fc493b3e063c45c6c28121d3da9e971ad2c51ecc3a1bd039",
+        "profiles.md": "a9fd5d8eeecfca516af5d468e54ce7641c4c40e691b92e909cdb639186c97c07",
+        "export_manifest.json": "833dcfbb80eceb3f5ccc118bde95f5f473830ec02e67f938af2b863327e1c0db"
+      },
+      "disk_fresh_equal": true,
+      "state": "passed"
+    },
+    {
+      "instrument_id": "002025.SZ",
+      "terminal": {
+        "instrument_id": "002025.SZ",
+        "state": "completed",
+        "success": true,
+        "first_work_ids": [
+          "bp-work-0e5aad0d1f17035a8b03b9c7"
+        ],
+        "item": {
+          "instrument_id": "002025.SZ",
+          "request_id": "source-review-5e3b6e1bac41d167e1647064ade7a8af1a0887c0298d83b08084b5e4d044256e",
+          "state": "completed",
+          "work_id": "bp-work-95c56babf56b5721d9520875",
+          "review_status": "completed_with_open_findings",
+          "source_gap_follow_up": {
+            "state": "not_needed",
+            "reason": "no_core_source_requests"
+          }
+        },
+        "failure_detail": null,
+        "failure_key": null,
+        "physical_requests": 9,
+        "conservative_tokens": 305971,
+        "plan_path": "/home/python/Quote/data/QuoteBak/company-profile-6gz-live-epvu8_oy/plans/002025.SZ.authorized.json",
+        "run_root": "/home/python/Quote/data/QuoteBak/company-profile-6gz-live-epvu8_oy/companies/002025.SZ/checkpoints/executions/6gz-v19-coreonly-aa0af4b0-002025.SZ",
+        "terminal_wall": 1796622663.754832
+      },
+      "terminal_files": [
+        {
+          "path": "/home/python/Quote/data/QuoteBak/company-profile-6gz-live-epvu8_oy/terminals/002025.SZ.json",
+          "sha256": "5c25d46dc624529d4580f4177ae7400e1858859f3dac84b30a76c00ff60e6b3e",
+          "json_pointer": ""
+        }
+      ],
+      "no_profile": false,
+      "query_work_id": "bp-work-95c56babf56b5721d9520875",
+      "base_work_id": "bp-work-0e5aad0d1f17035a8b03b9c7",
+      "latest_reading_work_id": "bp-work-95c56babf56b5721d9520875",
+      "review_models": [
+        "grok-4.7",
+        "gpt-6.2-sol"
+      ],
+      "query_sha256": "ac19936b2207993945853b793123fec0ea658fe1ae9ae557b31de63f22062a92",
+      "annual_sha256": "5199d2c909384309df2b3c6caa834123452236913f8d8e383b8a5a07a430e0f8",
+      "delivery_sha256": "66328a8164bd8aef6f89dc0ec418225a90b8c7304f9a2a4f5f8ba22a8e7b103b",
+      "gap_count": 20,
+      "limitations_sha256": "3f7d6ad342f19dea2daa8815d6f576886737cde72e3d74cfc598719fca723453",
+      "lineage": [
+        {
+          "work_id": "bp-work-0e5aad0d1f17035a8b03b9c7",
+          "kind": "first_read",
+          "record": {
+            "path": "/home/python/Quote/data/QuoteBak/company-profile-6gz-live-epvu8_oy/companies/002025.SZ/output/company_profile_common_core.v1/bp-work-0e5aad0d1f17035a8b03b9c7.json",
+            "sha256": "e9c3ef92b69c396098ca6dbe1925cd5d97a8ed37eab34c1619871e17c17ac448",
+            "json_pointer": ""
+          }
+        },
+        {
+          "work_id": "bp-work-95c56babf56b5721d9520875",
+          "kind": "source_review",
+          "record": {
+            "path": "/home/python/Quote/data/QuoteBak/company-profile-6gz-live-epvu8_oy/companies/002025.SZ/output/company_profile_common_core.v1/bp-work-95c56babf56b5721d9520875.json",
+            "sha256": "ff88405ba72329371748baa09f8694d4d3da0e947a5932d21f7be77d5e134c37",
+            "json_pointer": ""
+          }
+        }
+      ],
+      "export_hashes": {
+        "002025.SZ_2025-12-31.json": "11ea100564c35217260fa3c118c73e93e01ad9a44833d5f96480d91d8ebbe984",
+        "002025.SZ_2025-12-31.md": "23cbbfd8943ccaf061395b9e570401ae1854be521974a64573bc643cd06a4fb8",
+        "research_profiles.json": "b9d11037d57e85586663b9722d4e009d79624dbc73a239b5b099f10b1624aa6e",
+        "annual_profiles.json": "818c447008f146e73dc83b848b62b5c2742df2af17b630d41cfbfaace0d76c23",
+        "annual_profiles.md": "8ee7a2984b508f8bf5057f26509de133a7f132939f3c190a24a3b4cd7664a7c9",
+        "profiles.csv": "f45f9b2471c9ca3985941e2e6d83ce8a0132fa617ab6dce70100c506c9635fee",
+        "profiles.md": "befcb62d2faebe17bb053b1755ae4a34474e8922ae54845962ca08393c22247a",
+        "export_manifest.json": "5c6f779e4759b566ec7f0259f5b1a8176d01dd1b80028de743458c856a539d47"
+      },
+      "disk_fresh_equal": true,
+      "state": "passed"
+    },
+    {
+      "instrument_id": "603040.SH",
+      "terminal": {
+        "instrument_id": "603040.SH",
+        "state": "failed",
+        "success": false,
+        "first_work_ids": [
+          "bp-work-27a20e41f2eeec9336e18713"
+        ],
+        "item": {},
+        "failure_detail": {
+          "error_type": "ExecutionProcessTerminated",
+          "signal": "SIGTERM",
+          "exit_code": 143,
+          "message": "Sending process exited unexpectedly; no live root process, no original task result or current response. Environment interruption, not a model rejection."
+        },
+        "failure_key": "environment_process_SIGTERM_143",
+        "physical_requests": 7,
+        "conservative_tokens": 294130,
+        "plan_path": "/home/python/Quote/data/QuoteBak/company-profile-6gz-live-epvu8_oy/plans/603040.SH.authorized.json",
+        "run_root": "/home/python/Quote/data/QuoteBak/company-profile-6gz-live-epvu8_oy/companies/603040.SH/checkpoints/executions/6gz-v19-coreonly-aa0af4b0-603040.SH",
+        "terminal_wall": 1796623806.4387183,
+        "closure_origin": "A observed tool exit and stopped by frozen mandatory-threshold rule; no extra send or budget reset"
+      },
+      "terminal_files": [
+        {
+          "path": "/home/python/Quote/data/QuoteBak/company-profile-6gz-live-epvu8_oy/terminals/603040.SH.exception.json",
+          "sha256": "f11bbd3afb5885f80716e0088f2ad677970a93cd089d2a8b36c9e8313413a1f8",
+          "json_pointer": ""
+        }
+      ],
+      "no_profile": false,
+      "query_work_id": "bp-work-27a20e41f2eeec9336e18713",
+      "base_work_id": "bp-work-27a20e41f2eeec9336e18713",
+      "latest_reading_work_id": "bp-work-27a20e41f2eeec9336e18713",
+      "review_models": [],
+      "query_sha256": "3c51081a4c81697706b03865779ea28489e0e547884ad770252ea040f7a2775c",
+      "annual_sha256": "8d5deaa7ad7305efafc8ab09fe5e512a7a76c91c11b0a7389993ef6e8078b4ad",
+      "delivery_sha256": "2049d5385f2d1f9209324d727f43d3c8970e338faed2ad6596f8fee1a55f569f",
+      "gap_count": 8,
+      "limitations_sha256": "2a0848c992fc1c94605c8ad8129cfe9b9c3c5afc1f62ad5988d5454e09f52563",
+      "lineage": [
+        {
+          "work_id": "bp-work-27a20e41f2eeec9336e18713",
+          "kind": "first_read",
+          "record": {
+            "path": "/home/python/Quote/data/QuoteBak/company-profile-6gz-live-epvu8_oy/companies/603040.SH/output/company_profile_common_core.v1/bp-work-27a20e41f2eeec9336e18713.json",
+            "sha256": "24b28a53469874427cdd91a86d6be4b71094eb3aafdaea525da79f5bcf71241f",
+            "json_pointer": ""
+          }
+        }
+      ],
+      "export_hashes": {
+        "603040.SH_2025-12-31.json": "b7c2fc849375ddea9f113f4b24a0de77ba4a20009dd381751e489cd63eaf5a34",
+        "603040.SH_2025-12-31.md": "183db5538523319b84623e9d37e97209e28a71b17603ad6e47a665031652d555",
+        "research_profiles.json": "39a8cb88ac43885dec164be4f4c3d2a8dbfcb27401525581421fc9c3954aa36e",
+        "annual_profiles.json": "74c71e8543c3a658db476159fab2e0aa2af63aa235ac36fa2208f6760b7b41f1",
+        "annual_profiles.md": "3087666d89f3f7d6a2ce1f8a7f0c47b14ba55e9ec4bdb3a5d2b2ff95d8806573",
+        "profiles.csv": "78585318c62d92d79b4975a3ce53ead46482b555cc43bd50cc85b743bbce6522",
+        "profiles.md": "168847a4a3b64aa9c09d131ced64c43abcea09e2d30039cc5f45ba2d590300f2",
+        "export_manifest.json": "3fb9cc9a52017038090af2818ed7bb3ffb2716065d1beefa21ce2e6171e2465d"
+      },
+      "disk_fresh_equal": true,
+      "state": "passed"
+    },
+    {
+      "instrument_id": "603181.SH",
+      "terminal": {
+        "state": "undispatched",
+        "stop_reason": "environment_SIGTERM_two_incomplete_chains_core_upper_bound_90_below_95"
+      },
+      "terminal_files": [],
+      "no_profile": true,
+      "query_sha256": "9ded4ae2ccb95cf3b95a44db4318429138ff12ca0adbda52165fa10a085d18a5",
+      "disk_fresh_equal": true,
+      "state": "passed"
+    },
+    {
+      "instrument_id": "920020.BJ",
+      "terminal": {
+        "state": "undispatched",
+        "stop_reason": "environment_SIGTERM_two_incomplete_chains_core_upper_bound_90_below_95"
+      },
+      "terminal_files": [],
+      "no_profile": true,
+      "query_sha256": "73b5c3b71ab09269550f074ffe42aaabfe212b94cb98af40126ab12239514704",
+      "disk_fresh_equal": true,
+      "state": "passed"
+    },
+    {
+      "instrument_id": "920029.BJ",
+      "terminal": {
+        "state": "undispatched",
+        "stop_reason": "environment_SIGTERM_two_incomplete_chains_core_upper_bound_90_below_95"
+      },
+      "terminal_files": [],
+      "no_profile": true,
+      "query_sha256": "b0eddb6b12a4f0502625c77da64453c7c0aa0778c8dbe13fb0c70d35426deb79",
+      "disk_fresh_equal": true,
+      "state": "passed"
+    },
+    {
+      "instrument_id": "000428.SZ",
+      "terminal": {
+        "state": "undispatched",
+        "stop_reason": "environment_SIGTERM_two_incomplete_chains_core_upper_bound_90_below_95"
+      },
+      "terminal_files": [],
+      "no_profile": true,
+      "query_sha256": "f9202cebd28fe2edf07c0b848354f1d7e08f46be93a2e30e9b713f17362fc2b1",
+      "disk_fresh_equal": true,
+      "state": "passed"
+    },
+    {
+      "instrument_id": "000507.SZ",
+      "terminal": {
+        "state": "undispatched",
+        "stop_reason": "environment_SIGTERM_two_incomplete_chains_core_upper_bound_90_below_95"
+      },
+      "terminal_files": [],
+      "no_profile": true,
+      "query_sha256": "721e368db8a49f1d047898cf4b886c0c94d5b94fbc0a59c04fb3685fb5f6bb69",
+      "disk_fresh_equal": true,
+      "state": "passed"
+    },
+    {
+      "instrument_id": "600787.SH",
+      "terminal": {
+        "state": "undispatched",
+        "stop_reason": "environment_SIGTERM_two_incomplete_chains_core_upper_bound_90_below_95"
+      },
+      "terminal_files": [],
+      "no_profile": true,
+      "query_sha256": "f7bb0b27faaf6c44efe806ca768339b25d40e511bf01dba9075ff072a3429a4c",
+      "disk_fresh_equal": true,
+      "state": "passed"
+    },
+    {
+      "instrument_id": "603598.SH",
+      "terminal": {
+        "state": "undispatched",
+        "stop_reason": "environment_SIGTERM_two_incomplete_chains_core_upper_bound_90_below_95"
+      },
+      "terminal_files": [],
+      "no_profile": true,
+      "query_sha256": "16d44972fe6fe0900d02086e34a8ebf57968b581dac116924111542426c22f36",
+      "disk_fresh_equal": true,
+      "state": "passed"
+    },
+    {
+      "instrument_id": "600368.SH",
+      "terminal": {
+        "state": "undispatched",
+        "stop_reason": "environment_SIGTERM_two_incomplete_chains_core_upper_bound_90_below_95"
+      },
+      "terminal_files": [],
+      "no_profile": true,
+      "query_sha256": "2953601a93bbab98e9f35ab6af0ce83d9d64ab8f8a13ce0bbeaa84730378c7c5",
+      "disk_fresh_equal": true,
+      "state": "passed"
+    },
+    {
+      "instrument_id": "002707.SZ",
+      "terminal": {
+        "state": "undispatched",
+        "stop_reason": "environment_SIGTERM_two_incomplete_chains_core_upper_bound_90_below_95"
+      },
+      "terminal_files": [],
+      "no_profile": true,
+      "query_sha256": "ad28b9464f9e8ed1c2321ff6a60fa0ce93838903690d78d7fa12fcd9986abf57",
+      "disk_fresh_equal": true,
+      "state": "passed"
+    },
+    {
+      "instrument_id": "600919.SH",
+      "terminal": {
+        "state": "undispatched",
+        "stop_reason": "environment_SIGTERM_two_incomplete_chains_core_upper_bound_90_below_95"
+      },
+      "terminal_files": [],
+      "no_profile": true,
+      "query_sha256": "249489d0ab5c6e5e01975963798a2242c82b7a7b480ae64f0b47c0f407679c67",
+      "disk_fresh_equal": true,
+      "state": "passed"
+    },
+    {
+      "instrument_id": "601229.SH",
+      "terminal": {
+        "state": "undispatched",
+        "stop_reason": "environment_SIGTERM_two_incomplete_chains_core_upper_bound_90_below_95"
+      },
+      "terminal_files": [],
+      "no_profile": true,
+      "query_sha256": "b8780fc4f4793daa3a66bd3fc5c818f9fc2c295a2504873b95ab4403f3bbaa51",
+      "disk_fresh_equal": true,
+      "state": "passed"
+    },
+    {
+      "instrument_id": "002797.SZ",
+      "terminal": {
+        "state": "undispatched",
+        "stop_reason": "environment_SIGTERM_two_incomplete_chains_core_upper_bound_90_below_95"
+      },
+      "terminal_files": [],
+      "no_profile": true,
+      "query_sha256": "b1adae9208bd99fbec0809ed3a7adca7e46f2b7a493a5eb704ed281769419b13",
+      "disk_fresh_equal": true,
+      "state": "passed"
+    },
+    {
+      "instrument_id": "000686.SZ",
+      "terminal": {
+        "state": "undispatched",
+        "stop_reason": "environment_SIGTERM_two_incomplete_chains_core_upper_bound_90_below_95"
+      },
+      "terminal_files": [],
+      "no_profile": true,
+      "query_sha256": "64d7edea912c832dfbab37d35d9e335395728beaf424ddf88c931a70de5714f9",
+      "disk_fresh_equal": true,
+      "state": "passed"
+    },
+    {
+      "instrument_id": "000027.SZ",
+      "terminal": {
+        "state": "undispatched",
+        "stop_reason": "environment_SIGTERM_two_incomplete_chains_core_upper_bound_90_below_95"
+      },
+      "terminal_files": [],
+      "no_profile": true,
+      "query_sha256": "ca853b9046660046486777188f5373414784de044cac5885edc0300a74ce94e4",
+      "disk_fresh_equal": true,
+      "state": "passed"
+    },
+    {
+      "instrument_id": "000090.SZ",
+      "terminal": {
+        "state": "undispatched",
+        "stop_reason": "environment_SIGTERM_two_incomplete_chains_core_upper_bound_90_below_95"
+      },
+      "terminal_files": [],
+      "no_profile": true,
+      "query_sha256": "494dcebe096d59519db19ce4eff0368319f93c4707377b9bda5c9419d8ed3813",
+      "disk_fresh_equal": true,
+      "state": "passed"
+    },
+    {
+      "instrument_id": "600128.SH",
+      "terminal": {
+        "state": "undispatched",
+        "stop_reason": "environment_SIGTERM_two_incomplete_chains_core_upper_bound_90_below_95"
+      },
+      "terminal_files": [],
+      "no_profile": true,
+      "query_sha256": "8fd98a1b18c96cb790fede2205d7c95d3b3bacbf7734a1e0c9c66a2faeba614b",
+      "disk_fresh_equal": true,
+      "state": "passed"
+    },
+    {
+      "instrument_id": "000301.SZ",
+      "terminal": {
+        "state": "undispatched",
+        "stop_reason": "environment_SIGTERM_two_incomplete_chains_core_upper_bound_90_below_95"
+      },
+      "terminal_files": [],
+      "no_profile": true,
+      "query_sha256": "191110efcd6c8d984b0146dafb072ec9366d899cf9bf1e1c23fb362cdefd9117",
+      "disk_fresh_equal": true,
+      "state": "passed"
+    }
+  ],
+  "input_hashes_unchanged": true,
+  "state": "passed",
+  "temporary_exports_removed": true,
+  "temporary_root": "/home/python/Quote/data/QuoteBak/company-profile-6gz-read-verify-qv0hjstr",
+  "network_requests": 0,
+  "database_opens": 0,
+  "business_entries_executed": 0,
+  "model_requests": 0
+}

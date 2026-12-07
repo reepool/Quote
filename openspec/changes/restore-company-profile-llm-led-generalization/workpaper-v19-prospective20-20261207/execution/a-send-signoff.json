@@ -1,0 +1,14 @@
+{
+  "state": "A_send_signoff_passed_pending_same_process_network_preflight",
+  "approved_companies": 20,
+  "frozen_app_files": 403,
+  "authorized_plan_bindings": 20,
+  "all_private_queues_empty": true,
+  "reference_files_not_in_app": 20,
+  "main601_and_shared13_and_dirty_cores_unchanged": true,
+  "new_model_requests": 0,
+  "runtime_sha256": "40dce7c8816a28a3b23719fcbf087314d6750f2395fc95d75b5cb3c68528f61d",
+  "operator_sha256": "7afd6f62c007a38e10a3f7e41c7c86ddf8d421aa86369767a040ba3ed205203e",
+  "B_review_sha256": "0735fbb494f3a6581b273db45e80fa7e28801167f5a93b861e809158f436af5b",
+  "no_new_window_or_production": true
+}

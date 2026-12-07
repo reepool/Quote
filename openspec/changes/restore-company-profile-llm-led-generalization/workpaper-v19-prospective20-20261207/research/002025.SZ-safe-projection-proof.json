@@ -1,0 +1,111 @@
+{
+  "schema_version": "company_profile_local_metric_use_limits.v1",
+  "instrument_id": "002025.SZ",
+  "original_record_sha256": "ff88405ba72329371748baa09f8694d4d3da0e947a5932d21f7be77d5e134c37",
+  "original_archive_member": "companies/002025.SZ/output/company_profile_common_core.v1/bp-work-95c56babf56b5721d9520875.json",
+  "projection_owner": "project_workpaper_delivery",
+  "limited_fact": {
+    "fact_id": "od-f2",
+    "element": "operating_drivers",
+    "state": "limited",
+    "label": "保真限用／独立源核",
+    "review_basis": "independent_source_check",
+    "model_review_stage": null,
+    "reasons": [
+      "A核原PDFp14及独立审计确认本期毛利率和原表字面，变动口径另限用。",
+      "原报告毛利率变动列印为%，经济含义为百分点变化而非通常相对同比%；保留原表数值，不将这3项作为确定相对百分比计算或比较。",
+      "独立源核仅支持原描述及未受限指标；部分原指标已隔离，不能视为完整数值覆盖。"
+    ],
+    "evidence_ids": [
+      "source-0016"
+    ],
+    "fact": {
+      "fact_id": "od-f2",
+      "text": "2025年电子元器件制造业毛利率30.04%，同比下降7.95%；连接器及互连一体化产品毛利率29.07%，同比下降9.61%；电机与控制组件毛利率30.67%，同比下降4.94%。",
+      "subject_scope": "business_segment",
+      "period": "2025年度",
+      "evidence_ids": [
+        "source-0016"
+      ],
+      "metrics": [
+        {
+          "name": "电子元器件制造业毛利率",
+          "raw_value": "30.04%",
+          "value": "30.04",
+          "unit": "%",
+          "source_unit": null,
+          "currency": null,
+          "subject_scope": "business_segment",
+          "period": "2025年度",
+          "comparison_basis": null,
+          "qualifier": "exact",
+          "uncertainty_reason": null
+        },
+        {
+          "name": "连接器及互连一体化产品毛利率",
+          "raw_value": "29.07%",
+          "value": "29.07",
+          "unit": "%",
+          "source_unit": null,
+          "currency": null,
+          "subject_scope": "business_segment",
+          "period": "2025年度",
+          "comparison_basis": null,
+          "qualifier": "exact",
+          "uncertainty_reason": null
+        },
+        {
+          "name": "电机与控制组件毛利率",
+          "raw_value": "30.67%",
+          "value": "30.67",
+          "unit": "%",
+          "source_unit": null,
+          "currency": null,
+          "subject_scope": "business_segment",
+          "period": "2025年度",
+          "comparison_basis": null,
+          "qualifier": "exact",
+          "uncertainty_reason": null
+        }
+      ],
+      "uncertainty_reason": null
+    },
+    "metric_gaps": [
+      {
+        "metric_index": 1,
+        "name": "电子元器件制造业毛利率同比增减",
+        "state": "withheld",
+        "reason": "原报告毛利率变动列印为%，经济含义为百分点变化而非通常相对同比%；保留原表数值，不将这3项作为确定相对百分比计算或比较。"
+      },
+      {
+        "metric_index": 3,
+        "name": "连接器及互连一体化产品毛利率同比增减",
+        "state": "withheld",
+        "reason": "原报告毛利率变动列印为%，经济含义为百分点变化而非通常相对同比%；保留原表数值，不将这3项作为确定相对百分比计算或比较。"
+      },
+      {
+        "metric_index": 5,
+        "name": "电机与控制组件毛利率同比增减",
+        "state": "withheld",
+        "reason": "原报告毛利率变动列印为%，经济含义为百分点变化而非通常相对同比%；保留原表数值，不将这3项作为确定相对百分比计算或比较。"
+      }
+    ],
+    "metric_source_indices": [
+      0,
+      2,
+      4
+    ]
+  },
+  "original_record_unchanged": true,
+  "unaffected39facts_exact": true,
+  "three_current_margin_levels_preserved": true,
+  "relative_change_metric_source_positions_1_3_5_withheld_by_existing_owner": true,
+  "existing_model_limits_and_gaps_preserved": true,
+  "new_model_calls": 0,
+  "main_publication": false,
+  "first_check_failure": "A first assertion assumed null rather than the original owner removing blocked indices; assertion corrected, no business code/record changed.",
+  "full_source_packet_duplicated": false,
+  "full_human_markdown_omitted": "Its original renderer embeds source text; only precise use limits and changed fact retained to avoid duplicating the authority archive.",
+  "temporary_root_removed": "/home/python/Quote/data/QuoteBak/company-profile-6gz-read-safe-p9rmp11w",
+  "temporary_bytes_removed": 94
+}

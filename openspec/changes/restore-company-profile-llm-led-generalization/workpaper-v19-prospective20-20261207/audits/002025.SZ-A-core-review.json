@@ -1,0 +1,62 @@
+{
+  "instrument_id": "002025.SZ",
+  "work_id": "bp-work-95c56babf56b5721d9520875",
+  "record_sha256": "ff88405ba72329371748baa09f8694d4d3da0e947a5932d21f7be77d5e134c37",
+  "document_version": "9f1d91ef5bf36bf0f8d8bbf128389031dd6a1b89995cb897b92becc1fc9a0507",
+  "supporting_fact_hashes": {
+    "bs-n1": "05756f89cd8cc2384b5ea73d76b54a2bea2983e2ee97b124f6eba1afbbd163e3",
+    "ps-n1": "878cd05ce8c8036b1166ce2d61dc9db8d6db896606c99efa7ec048634161560b",
+    "ps-f1": "d2593ff5483c445dd700727d8d1d3fbbf1ff58ab81711bb96f0a52bd4073e552",
+    "ps-f2": "b99b7480ade80cbe0de31522bf4344884cede0dc08e104cbd86dff5e3930525d",
+    "ps-f3": "8cfcb79fc0ac0a9500c94524c0fdc4310b6d805a2ce6d6354333d8132286f2fb",
+    "ps-f4": "078bb634ffbba1601fb6b4f42fc54500bc2526ceb71df9b3bcc515abf78e3c01",
+    "ps-n2": "204d86f759db279fc8c2031d36d2875d907ca7802fe4ccec8afaa360e74f2f29",
+    "rm-n1": "935fa6648103a5af89347959b9176bbf949ce4da00980f8f8c988254db9cad10",
+    "sc-f2": "ce20580eac0cf9c53e5b45b47af1a4ce9f329c091919aa67fa85f166ee136b56"
+  },
+  "reviewer": "A independent complete-automatic core/source review",
+  "reference": "references/002025.SZ.json",
+  "scoring_layer": "first complete automatic delivery before A restrictions",
+  "core": {
+    "C1": {
+      "score": 1,
+      "fact_ids": [
+        "ps-n1",
+        "bs-n1"
+      ],
+      "reason": "Ownp9 clearly describes component/solution research, production and sale to defence/civil customers. Ownp90 supports issuer name and industry. It is not aircraft/whole-system operation."
+    },
+    "C2": {
+      "score": 1,
+      "fact_ids": [
+        "ps-n1",
+        "ps-f1",
+        "ps-f2",
+        "ps-f3",
+        "ps-f4",
+        "ps-n2"
+      ],
+      "reason": "Ownp9 retains all four source-explicit principal product groups, system interconnect solutions and applications; relay/opto are not dropped merely for sub5% income."
+    },
+    "C3": {
+      "score": 1,
+      "fact_ids": [
+        "rm-n1",
+        "ps-n1",
+        "sc-f2"
+      ],
+      "reason": "Joint sourced prose establishes order-led direct sales of components/solutions; ownp13 retains principal interconnect3984202412.52/68.46% and motor1357940460.07/23.33%, plus relay240396878.54/4.13%, optical131746730.01/2.27% and other105547892.11/1.81%. Sales/earning role is substantive without requiring the exact phrase取得收入 in every sentence."
+    }
+  },
+  "physical_pages_checked": [
+    9,
+    13,
+    90
+  ],
+  "core_recall": 1,
+  "core_denominator": 3,
+  "whole_profile_accuracy": "Separate independent full-object audit pending; core success alone does not classify company as formally usable.",
+  "known_scope_limits": "bs-f2 mixed ownership/operating actor enum restriction remains local; raw supported prose not called false merely for enum imperfection.",
+  "main_write": false,
+  "new_model_calls": 0
+}

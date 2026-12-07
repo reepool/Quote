@@ -1,0 +1,60 @@
+{
+  "state": "running",
+  "started_wall": 1796621625.3446932,
+  "elapsed_seconds": 1790.1699032783508,
+  "results": [
+    {
+      "instrument_id": "002025.SZ",
+      "state": "completed",
+      "success": true,
+      "first_work_ids": [
+        "bp-work-0e5aad0d1f17035a8b03b9c7"
+      ],
+      "item": {
+        "instrument_id": "002025.SZ",
+        "request_id": "source-review-5e3b6e1bac41d167e1647064ade7a8af1a0887c0298d83b08084b5e4d044256e",
+        "state": "completed",
+        "work_id": "bp-work-95c56babf56b5721d9520875",
+        "review_status": "completed_with_open_findings",
+        "source_gap_follow_up": {
+          "state": "not_needed",
+          "reason": "no_core_source_requests"
+        }
+      },
+      "failure_detail": null,
+      "failure_key": null,
+      "physical_requests": 9,
+      "conservative_tokens": 305971,
+      "plan_path": "/home/python/Quote/data/QuoteBak/company-profile-6gz-live-epvu8_oy/plans/002025.SZ.authorized.json",
+      "run_root": "/home/python/Quote/data/QuoteBak/company-profile-6gz-live-epvu8_oy/companies/002025.SZ/checkpoints/executions/6gz-v19-coreonly-aa0af4b0-002025.SZ",
+      "terminal_wall": 1796622663.754832
+    }
+  ],
+  "in_flight": [
+    "002020.SZ",
+    "603040.SH"
+  ],
+  "undispatched": [
+    "603181.SH",
+    "920020.BJ",
+    "920029.BJ",
+    "000428.SZ",
+    "000507.SZ",
+    "600787.SH",
+    "603598.SH",
+    "600368.SH",
+    "002707.SZ",
+    "600919.SH",
+    "601229.SH",
+    "002797.SZ",
+    "000686.SZ",
+    "000027.SZ",
+    "000090.SZ",
+    "600128.SH",
+    "000301.SZ"
+  ],
+  "stop_reason": null,
+  "max_in_flight": 2,
+  "physical_requests": 9,
+  "conservative_tokens": 305971
+}

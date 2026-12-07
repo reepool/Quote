@@ -1,0 +1,45 @@
+{
+  "schema_version": "company_profile_6gz_read_helpers_static.v1",
+  "state": "static_checks_passed_helpers_not_executed",
+  "scope": ["inspect_result.py", "verify_actual_reads.py", "execution/actual-read-helper-static.json"],
+  "helpers": {
+    "inspect_result.py": "07b27a4f62017102325a0685ebdd09bd91fabe77974e731b2f97d436bd60d337",
+    "verify_actual_reads.py": "e94bed4a1fac90f407da7dd55abd810f096d64f4213859da1582a562e5239dac"
+  },
+  "validation": {
+    "python": "/home/python/miniconda3/envs/Quote/bin/python -B",
+    "ast_parse": "passed_both_helpers_without_importing_or_executing_them",
+    "ruff": "python -B -m ruff check --no-cache --select F inspect_result.py verify_actual_reads.py: passed",
+    "local_review": "No remaining blocking finding in the requested helper scope; no full suite, fixture replay or new20 output generated.",
+    "actual_reader_runtime_validation": "not_executed_by_B; A invokes the helpers when needed"
+  },
+  "modes": {
+    "saved_first_draft": "inspect_result.py --code 002025.SZ --first-draft; selects the actual original pending record, explicitly not a final/terminal claim",
+    "single_company_terminal": "inspect_result.py --code 002025.SZ; requires terminal summary and original result/exception plus checkpoint agreement",
+    "whole_group_terminal": "verify_actual_reads.py; all fixed20 accounted for, no in-flight work; explicitly stopped undispatched stocks must have no entry/profile; all actual deliveries including failed partial drafts are checked"
+  },
+  "read_contract": "Frozen private CompanyProfileReadService.query/research_profile/export and fresh instance; model_validate_json for v3 records; single-reading and merged annual projections are compared separately. Preserve review_models, gaps, limitations and production not_authorized. Stage/packet/text/evidence locators and hashes are not semantic scores.",
+  "protection": {
+    "operator_sha256_unchanged": "7afd6f62c007a38e10a3f7e41c7c86ddf8d421aa86369767a040ba3ed205203e",
+    "runtime_sha256_unchanged": "40dce7c8816a28a3b23719fcbf087314d6750f2395fc95d75b5cb3c68528f61d",
+    "preexisting_dirty_core_skeleton_sha256_unchanged": "288c1e58ee1f4d94096a19bc5e27df516c49bc7a2caa6b3329414dd1756027bc",
+    "preexisting_dirty_core_evidence_selection_sha256_unchanged": "ec85df0ec7f0c89e13f6dd1bbeecd4b4838f3af587819a8c4014c95fe60f5f1d",
+    "frozen_app_operator_approval_source_reference_or_business_files_written_by_B": false,
+    "main119_601_touched": false,
+    "database_opens": 0,
+    "model_or_network_calls": 0,
+    "run_prepare_or_real_entry_replay": false,
+    "other_thread_messages": 0,
+    "commit_or_push": false
+  },
+  "cleanup": {
+    "B_temporary_roots_created": 0,
+    "B_bytes_removed": 0,
+    "parallel_or_unknown_artifacts_removed": false,
+    "inspect_lifecycle": "Each invocation creates one new owned QuoteBak/company-profile-6gz-read-* root; log redirection precedes application imports; A removes the root after retaining necessary evidence. Source packets remain referenced, not duplicated in durable evidence.",
+    "verify_lifecycle": "New owned QuoteBak/company-profile-6gz-read-verify-* root is cleaned automatically; the one final execution/actual-read-consistency-final.json receipt contains hashes/counts/diagnostics, not full source text. Existing final receipt is never overwritten. No polling."
+  },
+  "semantic_quality": "not_assessed",
+  "formal_acceptance": "not_assessed",
+  "production_authorization": "not_authorized"
+}

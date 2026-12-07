@@ -1,0 +1,23 @@
+{
+  "event": "unexpected_exec_process_termination",
+  "tool_session": 57408,
+  "observed_exit_code": 143,
+  "observed_signal": "SIGTERM",
+  "sending_process_absent": true,
+  "old_status_sha256": "2a8502a0c7c30a56137778bf85c1d4876d7b9ae7e8b6bbbc6b3bab3bb1e9ed1f",
+  "last_live_elapsed_seconds": 1790.1699032783508,
+  "first_absence_observed_wall": 1796623507.1907585,
+  "first_absence_elapsed_upper_bound": 1881.8460652828217,
+  "exact_termination_timestamp": "unknown",
+  "two_unreturned_physical_calls": {
+    "002020.SZ": "011.json",
+    "603040.SH": "007.json"
+  },
+  "root_cause_category": "execution_environment_or_supervision",
+  "specific_sender_termination_reason": "unknown; exit code alone does not establish operator, tool TTL, OOM or upstream fault",
+  "possible_duration_limit": "Last heartbeat1790 seconds and exit near1800 seconds are consistent with a sending-command lifetime boundary; this is a hypothesis, not proved model timeout.",
+  "no_actual_task_result_or_response_fabricated": true,
+  "new_paid_requests_after_interruption": 0,
+  "known_inference_and_unknown_reservations_preserved": true,
+  "frozen_stop": "Two required chains incomplete imply at most54/60=90%, below95%;17undispatched remain in fixed denominator. No repeat or new window."
+}

@@ -1,0 +1,17 @@
+{
+  "card": "6.GZ",
+  "authorization": "approved",
+  "human_reply": "批准授权",
+  "reference": "Direct human reply to the immediately preceding fixed20 v11/v19 prospective acceptance question, including explicit bank/securities-only scope.",
+  "order": ["002020.SZ","002025.SZ","603040.SH","603181.SH","920020.BJ","920029.BJ","000428.SZ","000507.SZ","600787.SH","603598.SH","600368.SH","002707.SZ","600919.SH","601229.SH","002797.SZ","000686.SZ","000027.SZ","000090.SZ","600128.SH","000301.SZ"],
+  "per_company": {"entries":1,"seconds":18000,"conservative_tokens":15000000,"physical_requests":35,"recoveries":8,"max_per_logical_request":1,"logical_seconds":2700,"known_priced_portion_cny":"10"},
+  "group": {"seconds":180600,"conservative_tokens":300000000,"physical_requests":700,"recoveries":160,"max_in_flight":2,"known_priced_portion_cny":"200"},
+  "unpriced_cost": "unknown; no total RMB promise",
+  "allowed_data": "Only existing public2025 annual-report tables of contents, selected original chapters and their public derived drafts. No independent reference, controlled response, historical answer or review as model input.",
+  "models": "Existing semantic_extraction/shared_semantic and workpaper_review pools, configured high/xhigh, at api.deepseek.com, open.bigmodel.cn and scorpio.reepool.com; no shared route/account changes.",
+  "stages": "One ordinary TaskService run per stock: v11 first read, v19 own-evidence shards+macro, at most one necessary merged repair/own-final, and only core model source questions at most one merged enrich and its own original review. One original company budget and deadline.",
+  "financial_scope": "2banks+2securities, no unseen insurance coverage claim; keep95%/99%/18initial/19eventual thresholds and original old failures.",
+  "stop": "Two consecutive same-core technical failures stop undispatched work; in-flight work keeps original bounds. Authentication, disclosure-scope failure or unisolatable core contamination blocks sends. Legitimate open findings and optional gaps do not themselves count as technical failure.",
+  "network": "Only authorized require_escalated network; final private code/config/source/plan freeze and same-process DNS/TLS/route preflight before model sends.",
+  "forbidden": ["additional window","21st company","second confirmation cohort","paid extra remedy run","top-up","shared config/account change","main119/601 publication","100-company or full-market expansion","production enablement"]
+}

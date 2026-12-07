@@ -1,0 +1,39 @@
+{
+  "report": {
+    "instrument_id": "002025.SZ",
+    "report_id": "asset_f369ebeeb21ab597f3da8e2f031943d9",
+    "document_version": "9f1d91ef5bf36bf0f8d8bbf128389031dd6a1b89995cb897b92becc1fc9a0507",
+    "report_period": "2025-12-31",
+    "published_at": "2026-03-30T16:00:00+00:00",
+    "document_type": "annual_report"
+  },
+  "reviewer": "A independent source-limited research use",
+  "reference": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-v19-prospective20-20261207/audits/002025.SZ-independent-source-review.json",
+  "reference_sha256": "c32a8b2cd4bba05b6070c576ad4830e7f000ae5ecdf3bfbf94132176fec19bea",
+  "decisions": [
+    {
+      "fact_id": "od-f2",
+      "fact_sha256": "f6c809885e91edc302dac15277ab54a9bad93722d18062145434c201edd95483",
+      "disposition": "source_checked",
+      "evidence_ids": [
+        "source-0016"
+      ],
+      "reason": "A核原PDFp14及独立审计确认本期毛利率和原表字面，变动口径另限用。",
+      "limitation": "原报告毛利率变动列印为%，经济含义为百分点变化而非通常相对同比%；保留原表数值，不将这3项作为确定相对百分比计算或比较。",
+      "metric_restrictions": [
+        {
+          "metric_index": 1,
+          "reason": "原报告毛利率变动列印为%，经济含义为百分点变化而非通常相对同比%；保留原表数值，不将这3项作为确定相对百分比计算或比较。"
+        },
+        {
+          "metric_index": 3,
+          "reason": "原报告毛利率变动列印为%，经济含义为百分点变化而非通常相对同比%；保留原表数值，不将这3项作为确定相对百分比计算或比较。"
+        },
+        {
+          "metric_index": 5,
+          "reason": "原报告毛利率变动列印为%，经济含义为百分点变化而非通常相对同比%；保留原表数值，不将这3项作为确定相对百分比计算或比较。"
+        }
+      ]
+    }
+  ]
+}

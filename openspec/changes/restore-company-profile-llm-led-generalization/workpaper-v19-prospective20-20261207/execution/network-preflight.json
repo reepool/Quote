@@ -1,0 +1,79 @@
+{
+  "state": "passed",
+  "network_environment": "require_escalated",
+  "hosts": {
+    "api.deepseek.com": {
+      "DNS": true,
+      "TLS": "TLSv1.3"
+    },
+    "open.bigmodel.cn": {
+      "DNS": true,
+      "TLS": "TLSv1.3"
+    },
+    "scorpio.reepool.com": {
+      "DNS": true,
+      "TLS": "TLSv1.3"
+    }
+  },
+  "permitted_members": {
+    "semantic_extraction__scorpio_deepseek": {
+      "model": "deepseek-v4-flash",
+      "reasoning_effort": "high",
+      "credential_present": true,
+      "attempt_seconds": 600.0,
+      "min_output_tokens": 32768,
+      "cap": 65536
+    },
+    "semantic_extraction__zai": {
+      "model": "glm-5.3-flash",
+      "reasoning_effort": "high",
+      "credential_present": true,
+      "attempt_seconds": 900.0,
+      "min_output_tokens": 32768,
+      "cap": 65536
+    },
+    "semantic_extraction__deepseek": {
+      "model": "deepseek-flash",
+      "reasoning_effort": "high",
+      "credential_present": true,
+      "attempt_seconds": 600.0,
+      "min_output_tokens": 32768,
+      "cap": 65536
+    },
+    "workpaper_review__scorpio_grok": {
+      "model": "grok-4.7",
+      "reasoning_effort": "high",
+      "credential_present": true,
+      "attempt_seconds": 900.0,
+      "min_output_tokens": 16384,
+      "cap": 65536
+    },
+    "workpaper_review__scorpio_chatgpt_sol": {
+      "model": "gpt-6.2-sol",
+      "reasoning_effort": "xhigh",
+      "credential_present": true,
+      "attempt_seconds": 900.0,
+      "min_output_tokens": 16384,
+      "cap": 65536
+    },
+    "workpaper_review__scorpio_deepseek": {
+      "model": "deepseek-v4-flash",
+      "reasoning_effort": "high",
+      "credential_present": true,
+      "attempt_seconds": 600.0,
+      "min_output_tokens": 32768,
+      "cap": 65536
+    },
+    "workpaper_review__deepseek": {
+      "model": "deepseek-flash",
+      "reasoning_effort": "high",
+      "credential_present": true,
+      "attempt_seconds": 600.0,
+      "min_output_tokens": 32768,
+      "cap": 65536
+    }
+  },
+  "task_entry": "/home/python/Quote/data/QuoteBak/company-profile-6gz-live-epvu8_oy/app/research/company_profile/task_entry.py",
+  "checked_wall": 1796621625.3417032,
+  "new_model_requests": 0
+}
