@@ -31778,6 +31778,7 @@ class DataManager:
         title_max_titles_per_request: int = 80,
         title_max_concurrency: int = 50,
         title_llm_client: Optional[Any] = None,
+        reuse_existing_title_classifications: bool = False,
         on_event_ready: Optional[Callable[[Dict[str, Any]], Any]] = None,
         sample_limit: int = 20,
     ) -> Dict[str, Any]:
@@ -31795,6 +31796,8 @@ class DataManager:
             parse_date,
         )
         from data_sources.cninfo_announcement_title_llm import (
+            TITLE_CLASSIFICATION_PROMPT_VERSION,
+            TITLE_CLASSIFICATION_SCHEMA_VERSION,
             CninfoAnnouncementTitleClassifier,
             TitleClassificationEventOutcome,
         )
@@ -32268,17 +32271,253 @@ class DataManager:
         classification_items = [
             item for item in scan_items if item["records"]
         ]
+        reused_classification_events: Dict[str, Dict[str, Any]] = {}
+        reused_title_count = 0
+        pending_classification_items = list(classification_items)
         classified_event_state: Dict[str, Dict[str, Any]] = {}
-        prepersisted_evidence_keys: Set[str] = set()
+        prepersisted_evidence_keys: Set[Tuple[str, str]] = set()
         early_write_result = Counter({
             "inserted": 0,
             "changed": 0,
             "unchanged": 0,
             "failed": 0,
         })
+
+        if (
+            classify_titles_with_llm
+            and reuse_existing_title_classifications
+            and classification_items
+        ):
+            import html as _html
+            import unicodedata as _unicodedata
+
+            def _normalize_title_text(raw_title: Any) -> str:
+                cleaned = re.sub(r"<[^>]+>", "", str(raw_title or ""))
+                return _unicodedata.normalize(
+                    "NFKC",
+                    _html.unescape(cleaned),
+                ).strip()
+
+            execute_read_query = getattr(
+                self.db_ops, "execute_read_query", None
+            )
+            persisted_by_event: Dict[str, Dict[str, Dict[str, Any]]] = defaultdict(
+                dict
+            )
+            if inspect.iscoroutinefunction(execute_read_query):
+                event_keys_to_check = sorted({
+                    str(item["primary_target"].source_event_key or "").strip()
+                    for item in classification_items
+                    if str(item["primary_target"].source_event_key or "").strip()
+                })
+                for offset in range(0, len(event_keys_to_check), 400):
+                    chunk = event_keys_to_check[offset: offset + 400]
+                    if not chunk:
+                        continue
+                    placeholders = ", ".join(
+                        f":reuse_event_{idx}" for idx in range(len(chunk))
+                    )
+                    reuse_params = {
+                        f"reuse_event_{idx}": value
+                        for idx, value in enumerate(chunk)
+                    }
+                    try:
+                        persisted_rows = await execute_read_query(
+                            f"""
+                            SELECT source_event_key, evidence_key,
+                                   announcement_title, resolution_status,
+                                   raw_payload_json
+                            FROM corporate_action_effective_date_evidence
+                            WHERE observation_source = 'cninfo'
+                              AND evidence_source = 'cninfo_announcement_metadata'
+                              AND source_event_key IN ({placeholders})
+                            """,
+                            reuse_params,
+                        )
+                    except Exception as exc:
+                        dm_logger.warning(
+                            "[DataManager] CNInfo title classification cache "
+                            "lookup failed; falling back to LLM: %s",
+                            exc,
+                        )
+                        persisted_by_event.clear()
+                        break
+                    for persisted_row in persisted_rows or ():
+                        row_event_key = str(
+                            persisted_row.get("source_event_key") or ""
+                        ).strip()
+                        row_evidence_key = str(
+                            persisted_row.get("evidence_key") or ""
+                        ).strip()
+                        if row_event_key and row_evidence_key:
+                            persisted_by_event[row_event_key][
+                                row_evidence_key
+                            ] = dict(persisted_row)
+
+            remaining_to_classify: List[Dict[str, Any]] = []
+            for item in classification_items:
+                target = item["primary_target"]
+                event_key = str(target.source_event_key or "").strip()
+                existing_map = persisted_by_event.get(event_key) or {}
+                reused_decisions: Dict[str, Dict[str, Any]] = {}
+                reused_applicability: Dict[str, Any] = {}
+                reused_lineage: List[Dict[str, Any]] = []
+                can_reuse = bool(item["records"]) and bool(existing_map)
+                if can_reuse:
+                    for record in item["records"]:
+                        announcement_id = str(
+                            getattr(record, "source_announcement_id", "") or ""
+                        ).strip()
+                        persisted_row = existing_map.get(announcement_id)
+                        if not announcement_id or persisted_row is None:
+                            can_reuse = False
+                            break
+                        persisted_status = str(
+                            persisted_row.get("resolution_status") or ""
+                        ).strip().lower()
+                        if persisted_status not in {
+                            "candidate",
+                            "rejected",
+                            "resolved",
+                        }:
+                            can_reuse = False
+                            break
+                        expected_title = _normalize_title_text(
+                            getattr(record, "title", "")
+                        )
+                        persisted_title = _normalize_title_text(
+                            persisted_row.get("announcement_title")
+                        )
+                        if (
+                            expected_title
+                            and persisted_title
+                            and persisted_title != expected_title
+                        ):
+                            can_reuse = False
+                            break
+                        raw_payload_value = persisted_row.get(
+                            "raw_payload_json"
+                        )
+                        try:
+                            raw_payload = (
+                                json.loads(raw_payload_value)
+                                if isinstance(raw_payload_value, str)
+                                else dict(raw_payload_value or {})
+                            )
+                        except (TypeError, ValueError, json.JSONDecodeError):
+                            can_reuse = False
+                            break
+                        decision = raw_payload.get("title_classification")
+                        if (
+                            not isinstance(decision, Mapping)
+                            or str(decision.get("announcement_id") or "").strip()
+                            != announcement_id
+                            or not str(decision.get("relevance") or "").strip()
+                            or not str(
+                                decision.get("announcement_role") or ""
+                            ).strip()
+                        ):
+                            can_reuse = False
+                            break
+                        lineage_entries = raw_payload.get("llm_lineage")
+                        if not isinstance(lineage_entries, list) or not any(
+                            isinstance(entry, Mapping)
+                            and entry.get("prompt_version")
+                            == TITLE_CLASSIFICATION_PROMPT_VERSION
+                            and entry.get("schema_version")
+                            == TITLE_CLASSIFICATION_SCHEMA_VERSION
+                            and (
+                                not entry.get("profile")
+                                or entry.get("profile")
+                                == title_classification_profile
+                            )
+                            for entry in lineage_entries
+                        ):
+                            can_reuse = False
+                            break
+                        reused_decisions[announcement_id] = dict(decision)
+                        if not reused_applicability and isinstance(
+                            raw_payload.get("event_applicability"), Mapping
+                        ):
+                            reused_applicability = dict(
+                                raw_payload["event_applicability"]
+                            )
+                        if not reused_lineage:
+                            reused_lineage = [
+                                dict(entry)
+                                for entry in lineage_entries
+                                if isinstance(entry, Mapping)
+                            ]
+                if can_reuse:
+                    reused_evidence = build_classified_announcement_evidence(
+                        target,
+                        item["records"],
+                        decisions=reused_decisions,
+                        applicability=reused_applicability,
+                        lineage=reused_lineage,
+                        search_windows=item["search_windows"],
+                    )
+                    for row_ev in reused_evidence:
+                        ev_key = str(row_ev.get("evidence_key") or "").strip()
+                        persisted_status = str(
+                            (existing_map.get(ev_key) or {}).get(
+                                "resolution_status"
+                            )
+                            or ""
+                        ).strip().lower()
+                        if persisted_status in {
+                            "candidate",
+                            "rejected",
+                            "resolved",
+                        }:
+                            row_ev["resolution_status"] = persisted_status
+                        if ev_key:
+                            prepersisted_evidence_keys.add(
+                                (event_key, ev_key)
+                            )
+                    reused_classification_events[event_key] = {
+                        "decisions": reused_decisions,
+                        "applicability": reused_applicability,
+                        "lineage": reused_lineage,
+                        "event_evidence": reused_evidence,
+                    }
+                    reused_title_count += len(item["records"])
+                    if on_event_ready is not None and not dry_run:
+                        reused_candidate_count = sum(
+                            row_ev.get("resolution_status") == "candidate"
+                            for row_ev in reused_evidence
+                        )
+                        reused_app = str(
+                            reused_applicability.get("event_applicability")
+                            or ""
+                        ).strip()
+                        if (
+                            reused_candidate_count > 0
+                            and reused_app
+                            not in {"non_effective", "scope_mismatch"}
+                        ):
+                            callback_result = on_event_ready({
+                                "instrument_id": target.instrument_id,
+                                "source_event_key": event_key,
+                                "candidate_count": reused_candidate_count,
+                            })
+                            if inspect.isawaitable(callback_result):
+                                await callback_result
+                else:
+                    remaining_to_classify.append(item)
+            pending_classification_items = remaining_to_classify
+            if reused_classification_events:
+                dm_logger.info(
+                    "[DataManager] CNInfo title classification reused "
+                    "persisted decisions: events=%d titles=%d remaining_events=%d",
+                    len(reused_classification_events),
+                    reused_title_count,
+                    len(pending_classification_items),
+                )
+
         scan_item_by_event = {
             item["primary_target"].source_event_key: item
-            for item in classification_items
+            for item in pending_classification_items
         }
 
         async def publish_classified_event(
@@ -32333,7 +32572,10 @@ class DataManager:
             for key in early_write_result:
                 early_write_result[key] += int(saved.get(key, 0) or 0)
             prepersisted_evidence_keys.update(
-                str(row.get("evidence_key") or "")
+                (
+                    str(row.get("source_event_key") or ""),
+                    str(row.get("evidence_key") or ""),
+                )
                 for row in event_evidence
                 if row.get("evidence_key")
             )
@@ -32358,7 +32600,7 @@ class DataManager:
             if inspect.isawaitable(callback_result):
                 await callback_result
 
-        if classify_titles_with_llm and classification_items:
+        if classify_titles_with_llm and pending_classification_items:
             llm_config = self.config.get_llm_config()
             logical_profile_enabled = llm_config.is_logical_profile_enabled(
                 title_classification_profile
@@ -32386,7 +32628,7 @@ class DataManager:
                     max_concurrency=effective_title_max_concurrency,
                 )
                 classification_events = []
-                for item in classification_items:
+                for item in pending_classification_items:
                     row = item["row"]
                     target = item["primary_target"]
                     classification_events.append({
@@ -32485,6 +32727,14 @@ class DataManager:
             if classify_titles_with_llm:
                 if not item["records"]:
                     pass
+                elif event_key in reused_classification_events:
+                    reused = reused_classification_events[event_key]
+                    decisions = dict(reused.get("decisions") or {})
+                    applicability = dict(reused.get("applicability") or {})
+                    lineage = list(reused.get("lineage") or [])
+                    event_evidence.extend(
+                        reused.get("event_evidence") or ()
+                    )
                 elif title_batch is None:
                     errors.append({
                         "instrument_id": target.instrument_id,
@@ -32558,6 +32808,8 @@ class DataManager:
                 event_title_status = "lexical_fallback"
             elif not item["records"]:
                 event_title_status = "not_required"
+            elif event_key in reused_classification_events:
+                event_title_status = "reused"
             elif (
                 title_batch is None
                 or event_key in title_batch.errors_by_event
@@ -32704,7 +32956,7 @@ class DataManager:
                 "scan_complete": bool(
                     item["search_windows"]
                     and not item["errors"]
-                    and event_title_status in {"success", "not_required"}
+                    and event_title_status in {"success", "not_required", "reused"}
                     and all(
                         str(window.get("status") or "").lower()
                         in {"success", "success_empty"}
@@ -32732,7 +32984,10 @@ class DataManager:
         if not dry_run:
             remaining_evidence_rows = [
                 row for row in evidence_rows
-                if str(row.get("evidence_key") or "")
+                if (
+                    str(row.get("source_event_key") or ""),
+                    str(row.get("evidence_key") or ""),
+                )
                 not in prepersisted_evidence_keys
             ]
             try:
@@ -32897,8 +33152,16 @@ class DataManager:
                 "status": (
                     "not_required"
                     if classify_titles_with_llm and not classification_items
+                    else "reused"
+                    if (
+                        classify_titles_with_llm
+                        and not pending_classification_items
+                        and reused_classification_events
+                    )
                     else "failed" if (
-                        classify_titles_with_llm and title_batch is None
+                        classify_titles_with_llm
+                        and pending_classification_items
+                        and title_batch is None
                     )
                     else "partial" if (
                         title_batch is not None and title_batch.errors_by_event
@@ -32907,6 +33170,8 @@ class DataManager:
                     else "disabled"
                 ),
                 "error": title_classification_error,
+                "reused_event_count": len(reused_classification_events),
+                "reused_title_count": reused_title_count,
                 "event_errors": (
                     len(title_batch.errors_by_event) if title_batch else 0
                 ),
@@ -34180,6 +34445,9 @@ class DataManager:
                     ),
                 ),
                 title_llm_client=llm_client,
+                reuse_existing_title_classifications=bool(
+                    resume and not refresh_documents
+                ),
             )
             dm_logger.info(
                 "[DataManager] CNInfo LLM resolution candidate discovery completed: status=%s",

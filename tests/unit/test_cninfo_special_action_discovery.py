@@ -6,6 +6,7 @@ import pytest
 
 from data_manager import DataManager
 from data_sources.cninfo_announcement_title_llm import (
+    TITLE_CLASSIFICATION_PROMPT_VERSION,
     TITLE_CLASSIFICATION_SCHEMA_VERSION,
 )
 from data_sources.cninfo_special_action_resolution import (
@@ -964,3 +965,231 @@ async def test_llm_title_coverage_error_is_retryable_and_writes_no_evidence():
     assert "title_classification_failed" in result["errors"][0]["error"]
     assert result["target_samples"][0]["scan_complete"] is False
     manager.db_ops.save_corporate_action_effective_date_evidence.assert_not_awaited()
+
+
+def _persisted_title_evidence_row(
+    *,
+    source_event_key="event-1",
+    evidence_key="120220001",
+    title="股权分置改革方案实施公告",
+    resolution_status="candidate",
+    prompt_version=TITLE_CLASSIFICATION_PROMPT_VERSION,
+    schema_version=TITLE_CLASSIFICATION_SCHEMA_VERSION,
+    profile="corporate_action_title_classification",
+):
+    import json
+
+    return {
+        "source_event_key": source_event_key,
+        "evidence_key": evidence_key,
+        "announcement_title": title,
+        "resolution_status": resolution_status,
+        "raw_payload_json": json.dumps({
+            "title_classification": {
+                "announcement_id": evidence_key,
+                "relevance": "relevant",
+                "announcement_role": "implementation",
+                "confidence": 0.98,
+                "reason": "Persisted classification",
+            },
+            "event_applicability": {
+                "event_applicability": "effectful",
+                "applicability_reason": "Persisted applicability",
+            },
+            "llm_lineage": [{
+                "profile": profile,
+                "prompt_version": prompt_version,
+                "schema_version": schema_version,
+            }],
+        }, ensure_ascii=False),
+    }
+
+
+@pytest.mark.asyncio
+async def test_llm_title_discovery_reuses_persisted_decisions_when_no_new_announcements():
+    manager = _manager()
+    original_query = manager.db_ops.execute_read_query.side_effect
+
+    async def execute_read_query(query, params):
+        if "FROM corporate_action_effective_date_evidence" in query:
+            return [_persisted_title_evidence_row()]
+        return await original_query(query, params)
+
+    manager.db_ops.execute_read_query = AsyncMock(side_effect=execute_read_query)
+    client = SimpleNamespace(complete=AsyncMock())
+    on_event_ready = AsyncMock()
+
+    result = await manager.discover_cninfo_special_action_effective_dates(
+        start_date="1990-12-19",
+        end_date="2026-07-18",
+        exchanges=["SSE"],
+        dry_run=False,
+        classify_titles_with_llm=True,
+        reuse_existing_title_classifications=True,
+        title_llm_client=client,
+        on_event_ready=on_event_ready,
+    )
+
+    assert result["status"] == "success"
+    assert result["title_classification"]["status"] == "reused"
+    assert result["title_classification"]["reused_event_count"] == 1
+    assert result["title_classification"]["reused_title_count"] == 1
+    assert result["title_classification"]["request_count"] == 0
+    assert result["evidence"]["candidate_count"] == 1
+    assert result["target_samples"][0]["title_classification_status"] == "reused"
+    assert result["target_samples"][0]["scan_complete"] is True
+    client.complete.assert_not_awaited()
+    manager.db_ops.save_corporate_action_effective_date_evidence.assert_not_awaited()
+    on_event_ready.assert_awaited_once_with({
+        "instrument_id": "600108.SH",
+        "source_event_key": "event-1",
+        "candidate_count": 1,
+    })
+
+
+@pytest.mark.asyncio
+async def test_llm_title_discovery_reclassifies_when_new_announcement_appears():
+    class _TwoAnnouncementService(_FakeAnnouncementService):
+        def acquire(self, query, *, selectors=None):
+            base = super().acquire(query, selectors=selectors)
+            extra = AnnouncementRecord(
+                source="cninfo",
+                source_announcement_id="120220002",
+                announcement_key=build_announcement_key("cninfo", "120220002"),
+                title="关于除权参考价格计算结果的补充公告",
+                published_at="2006-06-10T08:00:00+08:00",
+                market=query.scope.market,
+                exchange=query.scope.exchange,
+                symbols=(query.scope.symbol or "600108",),
+                raw_payload={"announcementId": "120220002"},
+                attachments=(),
+            )
+            records = (*base.scan_result.records, extra)
+            scan_result = AnnouncementScanResult(
+                source="cninfo",
+                query=base.scan_result.query,
+                status="success",
+                records=records,
+                selected_records=(),
+                announcements_seen=2,
+                pages_scanned=1,
+                requests_made=1,
+                is_complete=True,
+                stop_reason=None,
+                errors=(),
+            )
+            return AnnouncementRouteResult(
+                query=base.query,
+                status="success",
+                selected_source="cninfo",
+                scan_result=scan_result,
+                attempts=(),
+                fallback_used=False,
+                fallback_reason=None,
+            )
+
+    manager = _manager(announcement_service=_TwoAnnouncementService())
+    original_query = manager.db_ops.execute_read_query.side_effect
+
+    async def execute_read_query(query, params):
+        if "FROM corporate_action_effective_date_evidence" in query:
+            # Only 120220001 was classified previously; 120220002 is new.
+            return [_persisted_title_evidence_row(evidence_key="120220001")]
+        return await original_query(query, params)
+
+    manager.db_ops.execute_read_query = AsyncMock(side_effect=execute_read_query)
+    two_item_response = _title_llm_response()
+    two_item_response.data["events"][0]["classifications"].append({
+        "announcement_id": "120220002",
+        "relevance": "relevant",
+        "announcement_role": "implementation",
+        "confidence": 0.99,
+        "reason": "New implementation pricing notice",
+    })
+    client = SimpleNamespace(complete=AsyncMock(return_value=two_item_response))
+
+    result = await manager.discover_cninfo_special_action_effective_dates(
+        start_date="1990-12-19",
+        end_date="2026-07-18",
+        exchanges=["SSE"],
+        dry_run=False,
+        classify_titles_with_llm=True,
+        reuse_existing_title_classifications=True,
+        title_llm_client=client,
+    )
+
+    assert result["status"] == "success"
+    assert result["title_classification"]["status"] == "success"
+    assert result["title_classification"]["reused_event_count"] == 0
+    assert result["evidence"]["candidate_count"] == 2
+    client.complete.assert_awaited_once()
+
+
+@pytest.mark.asyncio
+async def test_llm_title_discovery_reclassifies_when_prompt_version_changes():
+    manager = _manager()
+    original_query = manager.db_ops.execute_read_query.side_effect
+
+    async def execute_read_query(query, params):
+        if "FROM corporate_action_effective_date_evidence" in query:
+            return [_persisted_title_evidence_row(prompt_version="stale.v0")]
+        return await original_query(query, params)
+
+    manager.db_ops.execute_read_query = AsyncMock(side_effect=execute_read_query)
+    client = SimpleNamespace(
+        complete=AsyncMock(return_value=_title_llm_response())
+    )
+
+    result = await manager.discover_cninfo_special_action_effective_dates(
+        start_date="1990-12-19",
+        end_date="2026-07-18",
+        exchanges=["SSE"],
+        dry_run=False,
+        classify_titles_with_llm=True,
+        reuse_existing_title_classifications=True,
+        title_llm_client=client,
+    )
+
+    assert result["status"] == "success"
+    assert result["title_classification"]["status"] == "success"
+    assert result["title_classification"]["reused_event_count"] == 0
+    client.complete.assert_awaited_once()
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize(
+    ("resume", "refresh_documents", "expected_reuse"),
+    [
+        (True, False, True),
+        (False, False, False),
+        (True, True, False),
+    ],
+)
+async def test_analyze_candidates_enables_title_reuse_only_on_resume_without_refresh(
+    resume,
+    refresh_documents,
+    expected_reuse,
+):
+    manager = DataManager()
+    manager.db_ops = Mock()
+    manager.db_ops.execute_read_query = AsyncMock(return_value=[])
+    manager.discover_cninfo_special_action_effective_dates = AsyncMock(
+        return_value={"status": "success"}
+    )
+
+    await manager.analyze_cninfo_corporate_action_candidates(
+        start_date="2026-12-01",
+        end_date="2026-12-11",
+        exchanges=["SZSE"],
+        instrument_ids=["000972.SZ"],
+        max_events=1,
+        resume=resume,
+        refresh_documents=refresh_documents,
+        discover_candidates=True,
+        dry_run=True,
+    )
+
+    kwargs = (
+        manager.discover_cninfo_special_action_effective_dates.await_args.kwargs
+    )
+    assert kwargs["reuse_existing_title_classifications"] is expected_reuse
