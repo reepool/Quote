@@ -269,10 +269,10 @@ class CompanyProfileTaskPlan(_PlanModel):
         elif self.enrichment_plan is not None:
             raise ValueError("only enrich can load an enrichment plan")
         if self.action == "review_batch":
-            from .workpaper_review import SAVED_REVIEW_RESUME_POLICY, REVIEW_OWNER_BINDING_POLICY
+            from .workpaper_review import SAVED_REVIEW_RESUME_POLICY, SAVED_WIRE_FOLLOWUP_POLICY, REVIEW_OWNER_BINDING_POLICY
 
             saved_resumes = [p for p in self.review_plans
-                if p.get("source_recheck_policy") == SAVED_REVIEW_RESUME_POLICY]
+                if p.get("source_recheck_policy") in {SAVED_REVIEW_RESUME_POLICY, SAVED_WIRE_FOLLOWUP_POLICY}]
             if saved_resumes and (self.review_owner_binding_policy != REVIEW_OWNER_BINDING_POLICY
                 or self.source_gap_follow_up or len(self.instrument_ids) != 1
                 or any(not p.get("saved_review_input") for p in saved_resumes)):
@@ -514,7 +514,7 @@ async def execute_configured_task(
         from .workpaper_review import DEFAULT_FOCUSED_REVIEW_SHARD_SIZE
 
         if plan.workpaper_review_policy == WORKPAPER_FOCUSED_REVIEW_POLICY:
-            from .workpaper_review import SAVED_REVIEW_RESUME_POLICY, plan_review_follow_up
+            from .workpaper_review import SAVED_REVIEW_RESUME_POLICY, SAVED_WIRE_FOLLOWUP_POLICY, plan_review_follow_up
 
             shard_size = plan.focused_review_shard_size or DEFAULT_FOCUSED_REVIEW_SHARD_SIZE
             reader = CompanyProfileReadService(output_root)
@@ -523,7 +523,15 @@ async def execute_configured_task(
                 rec = reader._latest_by_instrument(
                     work_id=saved_plan.get("reading_work_id"), include_enrichments=True,
                 ).get(saved_plan["instrument_id"])
-                if saved_plan.get("source_recheck_policy") == SAVED_REVIEW_RESUME_POLICY:
+                if saved_plan.get("source_recheck_policy") == SAVED_WIRE_FOLLOWUP_POLICY:
+                    current = reader.plan_review_recovery(saved_plan["instrument_id"],
+                        request_id=saved_plan["request_id"], reading_work_id=saved_plan["reading_work_id"],
+                        source_recheck_policy=SAVED_WIRE_FOLLOWUP_POLICY,
+                        saved_review_input=saved_plan.get("saved_review_input"))
+                    if current != saved_plan:
+                        raise ValueError("saved-wire task plan is stale or its derived stage count changed")
+                    required_total += current["review_follow_up"]["max_new_logical_requests"]
+                elif saved_plan.get("source_recheck_policy") == SAVED_REVIEW_RESUME_POLICY:
                     required_total += 2
                 elif rec is not None and getattr(rec, "workpaper", None) is not None:
                     if rec.workpaper.quality_review is not None and saved_plan.get("source_recheck_policy") is None:

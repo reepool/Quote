@@ -733,7 +733,7 @@ class CompanyProfileTaskService:
         from .runtime import CompanyProfileRuntimeRecordV3
         from .workpaper_review import (ReviewRecoveryLink, prepare_review_recovery, workpaper_hash,
             CURRENT_DRAFT_REVIEW_POLICY, METRIC_LIMIT_POLICY, RECOVERED_REPAIR_POLICY,
-            SAVED_REVIEW_RESUME_POLICY, REVIEW_OWNER_BINDING_FLAG, REVIEW_OWNER_BINDING_POLICY)
+            SAVED_REVIEW_RESUME_POLICY, SAVED_WIRE_FOLLOWUP_POLICY, REVIEW_OWNER_BINDING_FLAG, REVIEW_OWNER_BINDING_POLICY)
 
         instrument = str(plan.get("instrument_id") or "")
         base = self.reads._latest_by_instrument(work_id=plan.get("reading_work_id"), include_enrichments=True).get(instrument)
@@ -742,7 +742,7 @@ class CompanyProfileTaskService:
             or workpaper_hash(base.workpaper) != plan.get("workpaper_sha256")):
             raise ValueError("review recovery reading/report/hash changed")
         source_recheck_policy = plan.get("source_recheck_policy")
-        saved_response = source_recheck_policy == SAVED_REVIEW_RESUME_POLICY
+        saved_response = source_recheck_policy in {SAVED_REVIEW_RESUME_POLICY, SAVED_WIRE_FOLLOWUP_POLICY}
         if saved_response and self.processing_identity.get(REVIEW_OWNER_BINDING_FLAG) != REVIEW_OWNER_BINDING_POLICY:
             raise ValueError("saved response resume requires its explicit owner binding policy")
         is_current = source_recheck_policy == CURRENT_DRAFT_REVIEW_POLICY
@@ -838,7 +838,7 @@ class CompanyProfileTaskService:
                 identity.pop(key, None)
                 if key in saved_identity:
                     identity[key] = saved_identity[key]
-            identity["source_recheck_policy"] = SAVED_REVIEW_RESUME_POLICY
+            identity["source_recheck_policy"] = source_recheck_policy
             identity["saved_review_input_binding"] = {k: v for k, v in plan["saved_review_input"].items()
                 if k != "original_seed"}
         if is_current:

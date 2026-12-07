@@ -1,0 +1,336 @@
+{
+  "state": "A_review_and_hosted_controlled_passed_pending_real_run_approval",
+  "real_dispatch_ready": false,
+  "schema": "spec-driven",
+  "openspec_progress_at_start": {
+    "complete": 638,
+    "total": 879,
+    "remaining": 241
+  },
+  "acceptance": "Two original saved successors only; own-final for Jingxin; remaining shards/macro and at most one repair/own-final for XZB",
+  "baseline": {
+    "git_status": "## master...origin/master\n M config/11_futures.json\n M docs/development/common_llm_gateway_architecture.md\n M docs/development/company_profile_acceptance_program.md\n M docs/development/company_profile_delivery_plan.md\n M docs/development/pdf_engine_evaluation_local_corpus_20260825.json\n D openspec/changes/narrow-reconciliation-candidate-construction/design.md\n D openspec/changes/narrow-reconciliation-candidate-construction/proposal.md\n D openspec/changes/narrow-reconciliation-candidate-construction/specs/financial-readiness-query-performance/spec.md\n D openspec/changes/narrow-reconciliation-candidate-construction/tasks.md\n M openspec/changes/prepare-company-profile-s1-s2-bounded-acceptance/design.md\n M openspec/changes/prepare-company-profile-s1-s2-bounded-acceptance/proposal.md\n M openspec/changes/prepare-company-profile-s1-s2-bounded-acceptance/tasks.md\n M openspec/changes/restore-company-profile-llm-led-generalization/b3-s1-execution-card.md\n M openspec/changes/restore-company-profile-llm-led-generalization/design.md\n M openspec/changes/restore-company-profile-llm-led-generalization/proposal.md\n M openspec/changes/restore-company-profile-llm-led-generalization/review-submission.md\n M openspec/changes/restore-company-profile-llm-led-generalization/specs/company-profile-llm-led-delivery/spec.md\n M openspec/changes/restore-company-profile-llm-led-generalization/tasks.md\n M requirements.txt\n M research/company_profile/core_evidence_selection.py\n M research/company_profile/core_skeleton.py\n M research/company_profile/operations.py\n M research/company_profile/reads.py\n M research/company_profile/runtime.py\n M research/company_profile/task_entry.py\n M research/company_profile/workpaper_review.py\n M research/providers/official_futures.py\n M tests/unit/test_research/test_company_profile_core_skeleton.py\n M tests/unit/test_research/test_company_profile_owned_page_facts.py\n M tests/unit/test_research/test_futures_market_data.py\n?? .v2c/\n?? .video_agent/\n?? .zcode/\n?? docs/development/company_profile_manufacturing_materials_blind_review_submission.20260903.json\n?? docs/development/framework_audit_and_improvement_plan.md\n?? docs/development/pdf_parser_lab_handoff_600036_20260825.md\n?? docs/development/shareholder_exposure_supply_chain_code_review_20260828.md\n?? docs/development/shareholder_exposure_supply_chain_code_review_20260828_recheck.md\n?? docs/development/shareholder_exposure_supply_chain_code_review_20260828_recheck2.md\n?? docs/development/shareholder_exposure_supply_chain_code_review_20260828_recheck3.md\n?? \"docs/\\345\\220\\216\\347\\253\\257\\346\\225\\260\\346\\215\\256\\351\\227\\256\\351\\242\\230\\344\\270\\216\\346\\224\\271\\351\\200\\240\\351\\234\\200\\346\\261\\202_20261109.md\"\n?? tests/unit/test_research/test_company_profile_6fy_shared_phases.py\n?? tests/unit/test_research/test_company_profile_saved_wire_followup.py\n",
+    "protected_files": {
+      "config/11_futures.json": "83510aafce4d3f8b92946b25de8ef54ed8ca6d04797abb27cf2f7068c0752c0b",
+      "docs/development/common_llm_gateway_architecture.md": "7f2ad8851c0bc2e8953afc7f5451911ebedecd220f159d68263470ef468609de",
+      "docs/development/company_profile_acceptance_program.md": "e0ffe18ea50c2a796a98aca6ea4c4cfb333a648dfea527556ca92fbef22a9130",
+      "docs/development/company_profile_delivery_plan.md": "8d1690139fae0958d76380a32137b7ef53bde1d1ea6495fd8d2e76066f567a2c",
+      "docs/development/pdf_engine_evaluation_local_corpus_20260825.json": "0ee90791f0e3eb1bca59e458a25ee19b7b4e05007127047ede21794f4aa6320e",
+      "openspec/changes/narrow-reconciliation-candidate-construction/design.md": null,
+      "openspec/changes/narrow-reconciliation-candidate-construction/proposal.md": null,
+      "openspec/changes/narrow-reconciliation-candidate-construction/specs/financial-readiness-query-performance/spec.md": null,
+      "openspec/changes/narrow-reconciliation-candidate-construction/tasks.md": null,
+      "openspec/changes/prepare-company-profile-s1-s2-bounded-acceptance/design.md": "7f53cc968168b01a7b6b15e40b79700ee7daac6bb6152a55fe2d6b16c7ac8c59",
+      "openspec/changes/prepare-company-profile-s1-s2-bounded-acceptance/proposal.md": "5f9799435b40d27c2c4f1a86cf350ba63c2924f0fd0dac7704989f677e5a37de",
+      "openspec/changes/prepare-company-profile-s1-s2-bounded-acceptance/tasks.md": "ba5c3fdd96c19f52e9ea838f16476a3991b6d5dd7b75718cd1029e3db0d1a766",
+      "openspec/changes/restore-company-profile-llm-led-generalization/b3-s1-execution-card.md": "915c36fa89081d0d874a59a34cfed1bb43b7614a4a8824a3eb6414fac5455be5",
+      "openspec/changes/restore-company-profile-llm-led-generalization/design.md": "2e46d99eccdd7cf411eccf1516156e257a7f5d885f3cd80c154f7856e5c39083",
+      "openspec/changes/restore-company-profile-llm-led-generalization/proposal.md": "07273761ea74e3ae1bca5d2ea92d1a0226509478b7712e1169c2d55cd18e3289",
+      "openspec/changes/restore-company-profile-llm-led-generalization/review-submission.md": "95802263ac73640a996a5c3c03fc4038499598f6ba680f1ce5ead907b906e635",
+      "openspec/changes/restore-company-profile-llm-led-generalization/specs/company-profile-llm-led-delivery/spec.md": "c622774024c225aee9a7e7f5610ab25a18f5663620682edb2a81e35106e8e0de",
+      "openspec/changes/restore-company-profile-llm-led-generalization/tasks.md": "1bcf7acce3d2e210032da586e0a9faec9c6097621b2b39ee347d78b4fe691ab0",
+      "requirements.txt": "0a0f0c4d34a4b232caa527daa9d3c7a4bd170241a7858651b30f14d6f0d66274",
+      "research/company_profile/core_evidence_selection.py": "ec85df0ec7f0c89e13f6dd1bbeecd4b4838f3af587819a8c4014c95fe60f5f1d",
+      "research/company_profile/core_skeleton.py": "288c1e58ee1f4d94096a19bc5e27df516c49bc7a2caa6b3329414dd1756027bc",
+      "research/company_profile/operations.py": "2843b880fdb4fcd1ae7bf9f5d71fb77cc8335bb905e46f1b24b9a99511fb95bc",
+      "research/company_profile/reads.py": "8fd731f2924d768f0caef045c0759ce56fd2d89419c64e17827f7aafa7c816ab",
+      "research/company_profile/runtime.py": "0df23e7e13a8861f7764b8960f3a372eb8d4769c85d361782d82e60e3b39e9f8",
+      "research/company_profile/task_entry.py": "8b941b6d46484ce5df73f1d717647a58801685c553832b044507e5ab5ff3e146",
+      "research/company_profile/workpaper_review.py": "ec9c94240d4cd4f164d86c3795c4bb86ca1be673952d441a249fe2825fbf8667",
+      "research/providers/official_futures.py": "b65e8f6bffa35a9aead5bab8f06d72e7a459690ac6febb9685b28e6dd4be24d9",
+      "tests/unit/test_research/test_company_profile_core_skeleton.py": "f33f5c1b7a21f83e290198f91933afc23ea7bac3d995d81161405e7f58d80182",
+      "tests/unit/test_research/test_company_profile_owned_page_facts.py": "835d3affe911ad88b52b623c1c1fde10c330941a8459765b3368a1631ada8f6a",
+      "tests/unit/test_research/test_futures_market_data.py": "f44d126b0d0f2e1664a5ca015f320647594514fc4a99a8370a8a267a4f5b2e5c",
+      "config/13_llm.json": "6d615109faa2ec6a0226e2062100d0dbdfa1b43b68128b2527160d1a3684e7d8",
+      "openspec/changes/restore-company-profile-llm-led-generalization/workpaper-v19-prospective20-20261207/execution/original-evidence-index.json": "6b604c0e902fb3dca907eeaeac7896705e65c3cf93ae175c4cdaf0452e60feaf",
+      "openspec/changes/restore-company-profile-llm-led-generalization/workpaper-v19-prospective20-20261207/execution/original-execution.tar.gz": "3c9bcebb674108d3b80ab6dab5502291cdef905a65caf4498d234de30744abae"
+    },
+    "main_root": "/home/python/Quote/data/research/company_profile_research_v1_20261123",
+    "main_files": 601,
+    "main_tree_sha256": "8fe9d80da29cdf3bda9f4411f9daef44647e57e5d6364f5f4638eac1967ddebb"
+  },
+  "temporary_inventory_at_start": [
+    "/home/python/Quote/data/QuoteBak/company-profile-6hb-b1-regression",
+    "/home/python/Quote/data/QuoteBak/company-profile-6hb-b1-pytest-cache",
+    "/home/python/Quote/data/QuoteBak/company-profile-6hb-b1-pytest"
+  ],
+  "removed_prior_unknown_roots": [],
+  "cleanup": {
+    "root": "company-profile-6hb-b1-final-runtime-20261207",
+    "removed": true,
+    "old_sources_or_other_roots_deleted": false,
+    "removed_test_roots": [
+      {
+        "path": "/home/python/Quote/data/QuoteBak/company-profile-6hb-b1-pytest",
+        "du_bytes": 69190917
+      },
+      {
+        "path": "/home/python/Quote/data/QuoteBak/company-profile-6hb-b1-pytest-cache",
+        "du_bytes": 24293
+      },
+      {
+        "path": "/home/python/Quote/data/QuoteBak/company-profile-6hb-b1-regression",
+        "du_bytes": 231900
+      }
+    ],
+    "apparent_test_bytes": 69447110,
+    "result_evidence": "Final generated 21126-byte CLI proof consolidated here and resource-proposal.json; its temporary duplicate was verified and removed. A-host proof is a separate A-owned root and was not touched.",
+    "all_B1_completed_temporary_roots_removed": true,
+    "recovery": "Removed only reproducible test DBs/exports/logs/cache and the consolidated duplicate CLI proof; originals remain in the authoritative archive."
+  },
+  "before_owner_blockers": [
+    {
+      "owner": "research/company_profile/workpaper_review.py:prepare_review_recovery + review_workpaper; operations.py:execute_review_recovery",
+      "actual": "Both actual GZ records/checkpoints have no quality_review; successful wire responses were not checkpointed as review calls. prepare_review_recovery returns resume=None.",
+      "effect": "Native review plan starts shard-01, repeating successful stages; v19 resume requires complete shards AND macro, so partial-shard reuse cannot be expressed.",
+      "smallest_change": "One explicit original-owner saved-wire intake: validate archived request/response/hash/report/draft/scope and ledger; derive retained calls inside owner, retain original request IDs/attribution, resume exact missing shard or own-final and persist retained/new receipts. Do not require caller-written quality_review.",
+      "authorization": "A explicitly expanded B1 scope to workpaper_review/operations/reads/task_entry/runtime and direct tests; only the new runtime policy/hash branch was added"
+    }
+  ],
+  "blockers": [],
+  "historical_GZ": "Failed: 1 complete / 2 interrupted / 17 not dispatched; 27 physical, 1261526 charged including 380298 unknown reserved; cost unknown. Not rescored.",
+  "network_attempts": [],
+  "model_calls": 0,
+  "git_commit": false,
+  "git_push": false,
+  "controlled_proof_passed": true,
+  "controlled": {
+    "002020.SZ": {
+      "state": "controlled_configured_entry_completed_NOT_REAL",
+      "owner_entry": "execute_configured_task -> original TaskService -> writer",
+      "controlled_requests": 1,
+      "request_kinds": [
+        "final"
+      ],
+      "retained_successful_calls": 8,
+      "retained_request_ids": [
+        "bp-work-a1ffeec61ca328f8ceec203c:workpaper:review:shard-01",
+        "bp-work-a1ffeec61ca328f8ceec203c:workpaper:review:shard-02",
+        "bp-work-a1ffeec61ca328f8ceec203c:workpaper:review:shard-03",
+        "bp-work-a1ffeec61ca328f8ceec203c:workpaper:review:shard-04",
+        "bp-work-a1ffeec61ca328f8ceec203c:workpaper:review:shard-05",
+        "bp-work-a1ffeec61ca328f8ceec203c:workpaper:review:shard-06",
+        "bp-work-a1ffeec61ca328f8ceec203c:workpaper:review:macro",
+        "bp-work-a1ffeec61ca328f8ceec203c:workpaper:repair"
+      ],
+      "successful_stages_resent": 0,
+      "checked_facts": 52,
+      "quality_status": "completed_with_open_findings",
+      "persisted_review_calls": 9,
+      "every_call_has_exact_persisted_receipt": true,
+      "own_final_candidates": [
+        "BIZ-01",
+        "BIZ-05",
+        "BIZ-06",
+        "DRV-03",
+        "DRV-04",
+        "DRV-05",
+        "FTR-03",
+        "MIX-06",
+        "OPS-01",
+        "OPS-08",
+        "PRD-01",
+        "PRD-02",
+        "PRD-03",
+        "PRD-04",
+        "REV-01"
+      ],
+      "own_final_accepted": 15,
+      "accepted_findings": 16,
+      "raw_record_sha256": "0f8ed98fee1c027725794d82fc1f755e863547813d689bfeaf15b216c1e2493d",
+      "controlled_workpaper_sha256": "8e3f97f19707c0771cde98952101c971563e8c3c84f84ffd824db395d0714fb3",
+      "author_source_scope_unchanged": true,
+      "query_export_fresh_disk_equal": true,
+      "original_input_unchanged": true,
+      "idempotent_no_second_send": true,
+      "owner_min_physical_preflight": 1,
+      "actual_request_sizes": [
+        {
+          "index": 1,
+          "kind": "final",
+          "payload_utf8_bytes": 211668,
+          "reserved_input_tokens": 211924,
+          "effective_output_tokens": 60000
+        }
+      ],
+      "original_quality_review_still_null": true,
+      "controlled_output_is_future_input": false
+    },
+    "603040.SH": {
+      "state": "controlled_configured_entry_completed_NOT_REAL",
+      "owner_entry": "execute_configured_task -> original TaskService -> writer",
+      "controlled_requests": 5,
+      "request_kinds": [
+        "shard",
+        "shard",
+        "macro",
+        "repair",
+        "final"
+      ],
+      "retained_successful_calls": 4,
+      "retained_request_ids": [
+        "bp-work-8ccf526d798b9bfc8a17209b:workpaper:review:shard-01",
+        "bp-work-8ccf526d798b9bfc8a17209b:workpaper:review:shard-02",
+        "bp-work-8ccf526d798b9bfc8a17209b:workpaper:review:shard-03",
+        "bp-work-8ccf526d798b9bfc8a17209b:workpaper:review:shard-04"
+      ],
+      "successful_stages_resent": 0,
+      "checked_facts": 52,
+      "quality_status": "completed_with_open_findings",
+      "persisted_review_calls": 9,
+      "every_call_has_exact_persisted_receipt": true,
+      "own_final_candidates": [
+        "F-BS-01",
+        "F-OI-05",
+        "F-PS-02",
+        "N-PS-02",
+        "N-PS-03",
+        "N-PS-05",
+        "N-RM-02",
+        "N-RM-03"
+      ],
+      "own_final_accepted": 8,
+      "accepted_findings": 8,
+      "raw_record_sha256": "24b28a53469874427cdd91a86d6be4b71094eb3aafdaea525da79f5bcf71241f",
+      "controlled_workpaper_sha256": "a43557e0604d59bbb18e91ae0224191269410985fb2189006997588e8e89aa79",
+      "author_source_scope_unchanged": true,
+      "query_export_fresh_disk_equal": true,
+      "original_input_unchanged": true,
+      "idempotent_no_second_send": true,
+      "owner_min_physical_preflight": 5,
+      "actual_request_sizes": [
+        {
+          "index": 1,
+          "kind": "shard",
+          "payload_utf8_bytes": 48122,
+          "reserved_input_tokens": 48378,
+          "effective_output_tokens": 60000
+        },
+        {
+          "index": 2,
+          "kind": "shard",
+          "payload_utf8_bytes": 32556,
+          "reserved_input_tokens": 32812,
+          "effective_output_tokens": 60000
+        },
+        {
+          "index": 3,
+          "kind": "macro",
+          "payload_utf8_bytes": 157963,
+          "reserved_input_tokens": 158219,
+          "effective_output_tokens": 60000
+        },
+        {
+          "index": 4,
+          "kind": "repair",
+          "payload_utf8_bytes": 144532,
+          "reserved_input_tokens": 144788,
+          "effective_output_tokens": 60000
+        },
+        {
+          "index": 5,
+          "kind": "final",
+          "payload_utf8_bytes": 143952,
+          "reserved_input_tokens": 144208,
+          "effective_output_tokens": 60000
+        }
+      ],
+      "original_quality_review_still_null": true,
+      "controlled_output_is_future_input": false
+    }
+  },
+  "main_root": "/home/python/Quote/data/research/company_profile_research_v1_20261123",
+  "main_files": 601,
+  "main_tree_sha256": "8fe9d80da29cdf3bda9f4411f9daef44647e57e5d6364f5f4638eac1967ddebb",
+  "protected_business_hashes_unchanged": true,
+  "cli": "controlled_verify.py --run-root /home/python/Quote/data/QuoteBak/company-profile-6hb-b1-<unique-host-proof>",
+  "new_real_model_calls": 0,
+  "implementation_snapshot": {
+    "research/company_profile/workpaper_review.py": "ec9c94240d4cd4f164d86c3795c4bb86ca1be673952d441a249fe2825fbf8667",
+    "research/company_profile/operations.py": "2843b880fdb4fcd1ae7bf9f5d71fb77cc8335bb905e46f1b24b9a99511fb95bc",
+    "research/company_profile/reads.py": "8fd731f2924d768f0caef045c0759ce56fd2d89419c64e17827f7aafa7c816ab",
+    "research/company_profile/task_entry.py": "8b941b6d46484ce5df73f1d717647a58801685c553832b044507e5ab5ff3e146",
+    "research/company_profile/runtime.py": "0df23e7e13a8861f7764b8960f3a372eb8d4769c85d361782d82e60e3b39e9f8",
+    "tests/unit/test_research/test_company_profile_saved_wire_followup.py": "7742624028e12ea29787a9c7c627f98dfeb23cadd57ee196a4a6dee31ca1f84a",
+    "openspec/changes/restore-company-profile-llm-led-generalization/workpaper-hosted-saved-follow-up-20261207/engineering/prepare_saved_followup.py": "34d901cfee9b1b3988052a18ccafe828e945e6bfe9dfa4445a74ef586d5e2a53",
+    "openspec/changes/restore-company-profile-llm-led-generalization/workpaper-hosted-saved-follow-up-20261207/engineering/controlled_verify.py": "32e6b19631bde7cf0196b626a0c31964194d504144ad9e1b370aea66eaa7d79c"
+  },
+  "engineering_ready": true,
+  "pending": [
+    "A final code/config/host freeze and one concrete external/budget approval"
+  ],
+  "validation": {
+    "unique_new_cases": 26,
+    "phases": [
+      {
+        "cases": 15,
+        "result": "passed",
+        "scope": "original-wire positive and tamper rejection"
+      },
+      {
+        "cases": 2,
+        "result": "passed",
+        "scope": "owner-derived physical capacity and caller-count rejection"
+      },
+      {
+        "cases": 9,
+        "result": "passed",
+        "seconds": 183.63,
+        "scope": "source-label tamper; runtime seed/source/descriptor/resume binding; two nonempty configured paths and own-final rejection"
+      }
+    ],
+    "compatible_cases": 50,
+    "compatible_seconds": 978.43,
+    "compatible_result": "passed",
+    "compatible_files": [
+      "test_company_profile_v19_focused_review.py",
+      "test_company_profile_6gv_saved_review_resume.py",
+      "test_company_profile_review_execution.py"
+    ],
+    "pytest_command": "source scripts/quote_dev_env.sh; /home/python/miniconda3/envs/Quote/bin/python -m pytest --confcutdir=tests/unit/test_research -o cache_dir=data/QuoteBak/company-profile-6hb-b1-pytest-cache --basetemp=data/QuoteBak/company-profile-6hb-b1-runtime-tests tests/unit/test_research/test_company_profile_saved_wire_followup.py -q (26 unique cases run in the recorded 17+9 phases, not added twice)",
+    "final_cli": "source scripts/quote_dev_env.sh; /home/python/miniconda3/envs/Quote/bin/python /home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-hosted-saved-follow-up-20261207/engineering/controlled_verify.py --run-root /home/python/Quote/data/QuoteBak/company-profile-6hb-b1-final-runtime-20261207 --result-file /home/python/Quote/data/QuoteBak/company-profile-6hb-b1-final-evidence-20261207/verification.json",
+    "final_cli_result": "exit 0; original configured owner; requests 1+5, retained 8+4, no repeated successful stage; all review calls have one persisted raw/hash/source receipt; query/export/fresh equal within their native projections; run root deleted",
+    "static_result": "targeted Ruff E9/F63/F7/F82/F401/F841 and git diff --check passed; only the two verified pre-existing operations F401 imports excluded",
+    "warnings": "Existing requests dependency warning; no test failure",
+    "A_cwd_followup": {
+      "original_host_failure": "A preserved unit exit1 at about 1.75 seconds and same-private-cwd ConfigurationError(CONFIG_FILE_NOT_FOUND); no timeout or supplier failure.",
+      "change_owner": "A added os.chdir(REPO) before any utils import in bootstrap; REPO is the runner's explicit frozen_app root.",
+      "previous_helper_sha256": "58b998c6070f9dda15d6330ccaf43a65b72c53c6f962294ee62ab3ebef06915d",
+      "current_helper_sha256": "34d901cfee9b1b3988052a18ccafe828e945e6bfe9dfa4445a74ef586d5e2a53",
+      "verification_boundary": "The recorded 26 dedicated checks, 50 compatibility checks and local controlled exit0 precede the single cwd fix. A confirmed the actual private-cwd hosted rerun passed for both stocks: normal exit0, about116 seconds, zero successful-stage resends, candidates' own final, three reads and persisted retained receipt hashes checked. Original cwd failure remains in host-business-first-failure.json. No additional B1 validation was started.",
+      "reported_by": "A final acceptance message in this task",
+      "hosted_controlled_status": "passed",
+      "elapsed_seconds_approx": 116
+    }
+  },
+  "review": {
+    "blocking_fixed": [
+      "No quality_review after hard interruption: new explicit owner intake validates unchanged archive members and derives retained calls",
+      "Partial v19 prefix and saved repair reused without resending; own-final remains required",
+      "Configured physical minimum derived from validated remaining stages, caller count/stale plan rejected before client or marker",
+      "Runtime new-policy seed/source/descriptor/resume hashes checked; retained and new receipts persisted"
+    ],
+    "remaining_blocking": [],
+    "non_blocking_preexisting": [
+      "Two operations.py F401 imports already present at HEAD; outside this task"
+    ],
+    "unrelated": "Existing dirty core_skeleton/core_evidence_selection/config/11_futures and documents protected; A-owned concurrent updates not attributed to B1",
+    "B_self_review_only": true,
+    "A_independent_review_pending": false,
+    "A_independent_review_result": "passed: shared owner/entry review and independent negative control retaining8 prior calls without accepting candidates before own-final"
+  },
+  "development_failure_history": [
+    {
+      "failure": "Checkpoint uses page rather than page_number; helper called a non-existent storage.close",
+      "resolution": "Corrected private helper; ResearchStorageManager connections are scoped; temporary roots cleaned"
+    },
+    {
+      "failure": "First configured acquisition rejected new policy at runtime's old whitelist",
+      "resolution": "A expressly added runtime.py scope; added only the new seed/source/input-hash branch; direct positive/negative checks passed"
+    },
+    {
+      "failure": "Verifier compared generic query profiles directly to annual_profiles.json",
+      "resolution": "Verified reader contract; compare generic query/export/fresh together and annual disk/current/fresh research projections together. No business implementation or baseline expectation relaxed"
+    }
+  ]
+}

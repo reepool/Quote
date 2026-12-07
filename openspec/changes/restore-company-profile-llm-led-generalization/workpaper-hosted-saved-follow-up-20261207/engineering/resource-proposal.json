@@ -1,0 +1,162 @@
+{
+  "state": "ENGINEERING_READY_PROPOSAL_NOT_AUTHORIZED",
+  "A_review_and_actual_hosted_controlled": "passed; real supplier dispatch remains not authorized",
+  "companies": {
+    "002020.SZ": {
+      "logical_stages": [
+        "final"
+      ],
+      "new_logical_max": 1,
+      "new_physical_max": 2,
+      "new_recoveries_max": 1,
+      "max_per_logical_request": 1,
+      "logical_seconds": 2700,
+      "task_seconds": 3300,
+      "new_tokens_max": 1000000,
+      "measured_controlled_reservation": 271924,
+      "full_draft_bytes": 274817,
+      "unknown_repair_length_scenario": [
+        {
+          "stage": "final",
+          "input_bytes_bound": 211924,
+          "output_bound": 120000
+        }
+      ],
+      "scenario_with_recovery_and_feedback": 667944,
+      "scenario_rounded_100k": 700000,
+      "old_ledger": {
+        "physical_requests": 11,
+        "charged_tokens": 661425,
+        "reported_tokens": 389501,
+        "unknown_reserved_tokens": 271924,
+        "unknown_attempts": [
+          {
+            "sequence": 11,
+            "request_id": "144d6ca3c0294342933f040eda3f43e9",
+            "logical_request_id": "5bb0396b05f4d3eb6b01a11173c0a5781aaa829b13e8f57ea879e6d1401555b5",
+            "source_label": "scorpio:grok-4.7",
+            "attempt": 1,
+            "profile": "workpaper_review__scorpio_grok",
+            "provider_resource": "scorpio:grok",
+            "model": "grok-4.7",
+            "reserved_input_tokens": 211924,
+            "reserved_output_tokens": 60000,
+            "charged_tokens": 271924,
+            "charged_cost_cny": "unknown",
+            "usage": null,
+            "status": "reserved",
+            "billing_basis": "unpriced_development_observation",
+            "cost_status": "unknown"
+          }
+        ],
+        "cost_cny": "unknown"
+      },
+      "old_plus_new_tokens_max": 1661425,
+      "old_plus_new_physical_max": 13,
+      "priced_portion_limit_cny": "10",
+      "unpriced_total_cny": "unknown"
+    },
+    "603040.SH": {
+      "logical_stages": [
+        "shard",
+        "shard",
+        "macro",
+        "repair",
+        "final"
+      ],
+      "new_logical_max": 5,
+      "new_physical_max": 10,
+      "new_recoveries_max": 5,
+      "max_per_logical_request": 1,
+      "logical_seconds": 2700,
+      "task_seconds": 14100,
+      "new_tokens_max": 4000000,
+      "measured_controlled_reservation": 828405,
+      "full_draft_bytes": 212306,
+      "unknown_repair_length_scenario": [
+        {
+          "stage": "shard",
+          "input_bytes_bound": 48378,
+          "output_bound": 120000
+        },
+        {
+          "stage": "shard",
+          "input_bytes_bound": 32812,
+          "output_bound": 120000
+        },
+        {
+          "stage": "macro",
+          "input_bytes_bound": 158219,
+          "output_bound": 120000
+        },
+        {
+          "stage": "repair",
+          "input_bytes_bound": 357094,
+          "output_bound": 120000
+        },
+        {
+          "stage": "final",
+          "input_bytes_bound": 356514,
+          "output_bound": 120000
+        }
+      ],
+      "scenario_with_recovery_and_feedback": 3126514,
+      "scenario_rounded_100k": 3200000,
+      "old_ledger": {
+        "physical_requests": 7,
+        "charged_tokens": 294130,
+        "reported_tokens": 185756,
+        "unknown_reserved_tokens": 108374,
+        "unknown_attempts": [
+          {
+            "sequence": 7,
+            "request_id": "4c7a62072ca14c76a37ebea8b7f1e1f8",
+            "logical_request_id": "2b53e8db31437913bf3e6103610f769cb279649284ced7724844b4b6361cd683",
+            "source_label": "scorpio:grok-4.7",
+            "attempt": 1,
+            "profile": "workpaper_review__scorpio_grok",
+            "provider_resource": "scorpio:grok",
+            "model": "grok-4.7",
+            "reserved_input_tokens": 48374,
+            "reserved_output_tokens": 60000,
+            "charged_tokens": 108374,
+            "charged_cost_cny": "unknown",
+            "usage": null,
+            "status": "reserved",
+            "billing_basis": "unpriced_development_observation",
+            "cost_status": "unknown"
+          }
+        ],
+        "cost_cny": "unknown"
+      },
+      "old_plus_new_tokens_max": 4294130,
+      "old_plus_new_physical_max": 17,
+      "priced_portion_limit_cny": "10",
+      "unpriced_total_cny": "unknown"
+    }
+  },
+  "group": {
+    "stocks": [
+      "002020.SZ",
+      "603040.SH"
+    ],
+    "max_in_flight": 1,
+    "seconds": 17400,
+    "new_logical_max": 6,
+    "new_physical_max": 12,
+    "new_recoveries_max": 6,
+    "new_tokens_max": 5000000,
+    "old_GZ_physical": 27,
+    "old_GZ_charged_tokens": 1261526,
+    "old_GZ_unknown_reserved_tokens": 380298,
+    "old_GZ_plus_new_tokens_max": 6261526,
+    "unpriced_total_cny": "unknown"
+  },
+  "caveats": [
+    "Actual wire sizes are conservative UTF8 admission reservations, not actual tokens or fees",
+    "New XZB repair scenario allows one complete original workpaper extra per repair/final and 120k output; reject any overrun",
+    "Original completed calls/unknown reservations stay charged; original failure not rescored",
+    "Original double-pool contracts retained; A owns final freeze, finite host and concrete external approval"
+  ],
+  "new_real_calls": 0
+}

@@ -1,0 +1,17 @@
+{
+  "card": "6.HB",
+  "date": "2026-12-07",
+  "inspection": "read-only commands in actual approved execution environment",
+  "uid": 1000,
+  "user_manager_state": "running",
+  "systemd_version": "252.38-1~deb12u1",
+  "default_timeout_start_seconds": 90,
+  "default_timeout_stop_seconds": 90,
+  "linger": false,
+  "limit": "User-manager/session shutdown can stop hosted work; no claim of logout/power-loss permanence. Linger and system configuration are not changed.",
+  "prospective_approach": "A card-specific finite transient user unit calls the existing TaskService; explicit RuntimeMaxSec, stop allowance, Restart=no, unique identity and durable termination receipt are required before supplier work.",
+  "live_units_started_by_this_preflight": 0,
+  "business_network_or_supplier_requests": 0,
+  "quote_system_or_shared_configuration_modified": false,
+  "next_check": "Short actual normal/nonzero/stop/runtime-limit/idempotency checks only after B2 direct tests. Original HA31minute observation reused, not repeated."
+}

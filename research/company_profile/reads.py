@@ -417,9 +417,10 @@ class CompanyProfileReadService:
                              saved_review_input: Mapping[str, Any] | None = None) -> dict[str, Any]:
         """Bind a review-only follow-up plan; never enqueue or expose raw replies."""
         from .workpaper_review import (plan_review_follow_up, workpaper_hash,
-            CURRENT_DRAFT_REVIEW_POLICY, RECOVERED_REPAIR_POLICY, SAVED_REVIEW_RESUME_POLICY, current_review_binding)
+            CURRENT_DRAFT_REVIEW_POLICY, RECOVERED_REPAIR_POLICY, SAVED_REVIEW_RESUME_POLICY,
+            SAVED_WIRE_FOLLOWUP_POLICY, current_review_binding)
 
-        if saved_review_input is not None and source_recheck_policy != SAVED_REVIEW_RESUME_POLICY:
+        if saved_review_input is not None and source_recheck_policy not in {SAVED_REVIEW_RESUME_POLICY, SAVED_WIRE_FOLLOWUP_POLICY}:
             raise ValueError("saved review input requires its explicit consumption version")
 
         if not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9._-]{0,127}", request_id):
@@ -440,7 +441,15 @@ class CompanyProfileReadService:
         if source_recheck_policy is not None:
             seed, resume, receipts = self._prepare_review_recovery(record, source_recheck_policy=source_recheck_policy,
                 records=records, saved_review_input=saved_review_input)
-            if source_recheck_policy == SAVED_REVIEW_RESUME_POLICY:
+            if source_recheck_policy == SAVED_WIRE_FOLLOWUP_POLICY:
+                follow_up = {"state": "planned", "execution_started": False,
+                    "resume_mode": SAVED_WIRE_FOLLOWUP_POLICY, "next_purpose": resume["next_purpose"],
+                    "max_new_logical_requests": resume["max_new_logical_requests"],
+                    "retained_stages": [{"purpose": r["purpose"], "request_id": r["request_id"],
+                        "response_sha256": r["response_hash"]} for r in resume["receipts"]],
+                    "original_draft_sha256": resume["original_draft_hash"],
+                    "binding_status": "validated_saved_wires", "reason": SAVED_WIRE_FOLLOWUP_POLICY}
+            elif source_recheck_policy == SAVED_REVIEW_RESUME_POLICY:
                 follow_up = plan_review_follow_up(record.workpaper, record.workpaper_receipts,
                     source_recheck_policy=source_recheck_policy)
             elif source_recheck_policy == RECOVERED_REPAIR_POLICY:

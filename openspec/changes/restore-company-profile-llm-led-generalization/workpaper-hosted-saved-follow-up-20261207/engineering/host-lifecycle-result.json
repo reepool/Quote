@@ -1,0 +1,168 @@
+{
+  "state": "short_host_checks_passed",
+  "scope": "4 finite transient user units; no models/network/main-store",
+  "first_caller_returned_at": 1796644351.3327115,
+  "worker_completed_after_return": {
+    "at": 1796644356.5255146,
+    "executions": 1,
+    "temp_values_fixed": true
+  },
+  "duplicate_blocked": true,
+  "stop_result": {
+    "finished_at": 1796644500.264578,
+    "result": "explicit-stop",
+    "runtime_limit_evidence": {
+      "earlier_effective_stop": true,
+      "latest_runtime_bound_monotonic": 966743.83402106,
+      "observed_monotonic": 966709.183212312
+    },
+    "runtime_max_sec": 35,
+    "session_limit": "Linger=no: user-manager/session shutdown may stop this run",
+    "state": "terminal",
+    "stop_grace_sec": 5,
+    "stop_requested": true,
+    "stop_response": null,
+    "telemetry": {
+      "EXIT_CODE": "killed",
+      "EXIT_STATUS": "TERM",
+      "SERVICE_RESULT": "success"
+    },
+    "unit": "quote-cp-6hb-49360a1c95214d262c2c9146.service"
+  },
+  "terminals": {
+    "normal": {
+      "finished_at": 1796644356.7436774,
+      "result": "normal",
+      "runtime_limit_evidence": {
+        "earlier_effective_stop": false,
+        "latest_runtime_bound_monotonic": 966585.201292266,
+        "observed_monotonic": 966565.662311304
+      },
+      "runtime_max_sec": 25,
+      "session_limit": "Linger=no: user-manager/session shutdown may stop this run",
+      "state": "terminal",
+      "stop_grace_sec": 5,
+      "stop_requested": false,
+      "stop_response": null,
+      "telemetry": {
+        "EXIT_CODE": "exited",
+        "EXIT_STATUS": "0",
+        "SERVICE_RESULT": "success"
+      },
+      "unit": "quote-cp-6hb-9af50fc45be3585f082674e1.service"
+    },
+    "nonzero": {
+      "finished_at": 1796644499.1250403,
+      "result": "failed",
+      "runtime_limit_evidence": {
+        "earlier_effective_stop": false,
+        "latest_runtime_bound_monotonic": 966727.724696254,
+        "observed_monotonic": 966708.043674734
+      },
+      "runtime_max_sec": 20,
+      "session_limit": "Linger=no: user-manager/session shutdown may stop this run",
+      "state": "terminal",
+      "stop_grace_sec": 5,
+      "stop_requested": false,
+      "stop_response": null,
+      "telemetry": {
+        "EXIT_CODE": "exited",
+        "EXIT_STATUS": "7",
+        "SERVICE_RESULT": "exit-code"
+      },
+      "unit": "quote-cp-6hb-1439d143ed27bb86d1371638.service"
+    },
+    "stopped": {
+      "finished_at": 1796644500.264578,
+      "result": "explicit-stop",
+      "runtime_limit_evidence": {
+        "earlier_effective_stop": true,
+        "latest_runtime_bound_monotonic": 966743.83402106,
+        "observed_monotonic": 966709.183212312
+      },
+      "runtime_max_sec": 35,
+      "session_limit": "Linger=no: user-manager/session shutdown may stop this run",
+      "state": "terminal",
+      "stop_grace_sec": 5,
+      "stop_requested": true,
+      "stop_response": null,
+      "telemetry": {
+        "EXIT_CODE": "killed",
+        "EXIT_STATUS": "TERM",
+        "SERVICE_RESULT": "success"
+      },
+      "unit": "quote-cp-6hb-49360a1c95214d262c2c9146.service"
+    },
+    "limited": {
+      "finished_at": 1796644505.638911,
+      "result": "runtime-limit",
+      "runtime_limit_evidence": {
+        "earlier_effective_stop": false,
+        "latest_runtime_bound_monotonic": 966714.319495346,
+        "observed_monotonic": 966714.557536542
+      },
+      "runtime_max_sec": 6,
+      "session_limit": "Linger=no: user-manager/session shutdown may stop this run",
+      "state": "terminal",
+      "stop_grace_sec": 5,
+      "stop_requested": false,
+      "stop_response": null,
+      "telemetry": {
+        "EXIT_CODE": "killed",
+        "EXIT_STATUS": "TERM",
+        "SERVICE_RESULT": "timeout"
+      },
+      "unit": "quote-cp-6hb-ba8887be280faecef77f7cc3.service"
+    }
+  },
+  "host_source_sha256": "ed3d4efa1b905ab96c42398b9b9dceb7c3f9a1074ef48257a5a2cb2c60a01cfb",
+  "session_limit": "Linger=no: user-manager/session shutdown may stop this run",
+  "no_signal_ignored": true,
+  "runtime_limit_label": "runtime-limit",
+  "submission": {
+    "returned_at": 1796644351.3327115,
+    "caller_pid": 3990439,
+    "result": {
+      "unit": "quote-cp-6hb-9af50fc45be3585f082674e1.service",
+      "result": "unknown",
+      "state": "not-terminal",
+      "submission": {
+        "returncode": 0,
+        "state": "submitted"
+      },
+      "worker_started": false,
+      "stop_requested": false,
+      "runtime_max_sec": 25,
+      "stop_grace_sec": 5,
+      "session_limit": "Linger=no: user-manager/session shutdown may stop this run"
+    }
+  },
+  "artifact_hashes": {
+    "host-smoke.json": "6d673263c56dd168922140bf65345cb38c9a7930038561ffebf58067da365c80",
+    "limited/command.json": "ecadf210bed5d677b3c24ed9d74def43819c8646a7e0bde266253a759741c088",
+    "limited/run.json": "9ffb14c4471bde9624a3b7e46f1dfbb41a92e7a7d2fb73083c5af62649954bff",
+    "limited/started.json": "d7a417d493b484909a2a09f911ca3062370711b19be214dd8fe72f0ce7922613",
+    "limited/submission.json": "a4e3356a0384502ca5a1b1ba56f101e312971ea364169228ef33e6d36d084562",
+    "limited/terminal.json": "c6d01b17bb34384baf40b9b1441334bb27dedbee5867019f015656606f914ed8",
+    "nonzero/command.json": "782d09b0c36db79d6138c2a1b0cf14268c52c9a433bcd5f3cdf135a3475208dd",
+    "nonzero/run.json": "60d0bf5cd399b47ba236f24cc2dbb1ae73dd89c8c8e863cc2bd7e39a48c91d9a",
+    "nonzero/started.json": "057925f78a667db3830f68e0bd4a03f7e418734f17014a09230b70b4824cdaac",
+    "nonzero/submission.json": "a4e3356a0384502ca5a1b1ba56f101e312971ea364169228ef33e6d36d084562",
+    "nonzero/terminal.json": "e3731a4511542b63ff38d6c6dfdfb27e052adba639ebaafed596177347413700",
+    "normal/command.json": "942f4a0f8db97e8530fe4ce0ae94ffb719f26db09ac65a9ab06dac992c35ead6",
+    "normal/run.json": "093f17c725291bd0536f22d4758c54fa3ff2b854925d54efbadc92620036e4a7",
+    "normal/started.json": "8c477ffc65d0482ed0727f4ff3d4d26451d38176426ebe4dd2b583f5ac0cad6c",
+    "normal/submission.json": "a4e3356a0384502ca5a1b1ba56f101e312971ea364169228ef33e6d36d084562",
+    "normal/terminal.json": "4964d55cd7742c77d6984c1c02a42f9b1783b93a89b0dad2e4f4346e62f785c7",
+    "normal/work/once.json": "f57a785a2e08ef5465b4701e4773c128ea362fb6f905a6e8371d0dec0cf2b26a",
+    "stopped/command.json": "ecadf210bed5d677b3c24ed9d74def43819c8646a7e0bde266253a759741c088",
+    "stopped/run.json": "178d1af88ed2ed505206c6d78afe24ee480ef328be0e957ad40ebd7c5ca41e15",
+    "stopped/started.json": "924100a3ed87c37de672243915c9aca62ad144299ff6289d43dcc229e7029053",
+    "stopped/stop-request.json": "ffced625439ee6b77748a1e0798475552d3e050a20acd7db5b67add29c9d2d5e",
+    "stopped/stop-response.json": "df4d721d233a2334088d2d2e0110346ae9e509ff46bf0b379fbcfa85c715af4d",
+    "stopped/submission.json": "a4e3356a0384502ca5a1b1ba56f101e312971ea364169228ef33e6d36d084562",
+    "stopped/terminal.json": "c67e8998b1ca82a3ce3def41f85a92a7d9267e1c4df529178a11c3606a820baa",
+    "submit.json": "a6756fc5b87fc940df46497dcc3827fc35f0c81c1f11f9ab9b9b71f4ec735025"
+  },
+  "interpretation": "Lifecycle test only. Supplied worker has no LLM/network/application import. No long-SLO/power-loss/logout guarantee or original historical signal-sender claim."
+}

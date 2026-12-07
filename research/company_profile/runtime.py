@@ -526,11 +526,19 @@ class CompanyProfileStageRuntime:
             ):
                 raise ValueError("explicit matching existing-draft review identity is required")
             if state.processing_identity.get("source_recheck_policy"):
-                from .workpaper_review import CURRENT_DRAFT_REVIEW_POLICY, SAVED_REVIEW_RESUME_POLICY, current_review_binding
+                from .workpaper_review import CURRENT_DRAFT_REVIEW_POLICY, SAVED_REVIEW_RESUME_POLICY, SAVED_WIRE_FOLLOWUP_POLICY, current_review_binding
 
                 if state.processing_identity["source_recheck_policy"] == SAVED_REVIEW_RESUME_POLICY:
                     if state.processing_identity.get("saved_review_input_binding", {}).get("original_seed_sha256") != workpaper_hash(seed):
                         raise ValueError("saved response seed differs from its explicit review binding")
+                elif state.processing_identity["source_recheck_policy"] == SAVED_WIRE_FOLLOWUP_POLICY:
+                    bound = state.processing_identity.get("saved_review_input_binding")
+                    saved = item.get("review_resume") or {}
+                    if (saved.get("mode") != SAVED_WIRE_FOLLOWUP_POLICY
+                        or saved.get("original_draft_hash") != workpaper_hash(seed)
+                        or saved.get("document_version") != seed.report.document_version
+                        or saved.get("input_sha256") != hashlib.sha256(json.dumps(bound, sort_keys=True).encode()).hexdigest()):
+                        raise ValueError("saved-wire seed/source/input differs from its explicit review binding")
                 elif (state.processing_identity["source_recheck_policy"] != CURRENT_DRAFT_REVIEW_POLICY
                     or state.processing_identity.get("current_review_binding") != current_review_binding(seed)):
                     raise ValueError("current draft/source packet differs from its explicit review binding")

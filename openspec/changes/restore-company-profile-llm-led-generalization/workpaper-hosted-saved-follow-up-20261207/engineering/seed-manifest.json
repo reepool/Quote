@@ -1,0 +1,572 @@
+{
+  "schema_version": "company_profile_6hb_selected_originals.v1",
+  "archive": {
+    "path": "openspec/changes/restore-company-profile-llm-led-generalization/workpaper-v19-prospective20-20261207/execution/original-execution.tar.gz",
+    "sha256": "3c9bcebb674108d3b80ab6dab5502291cdef905a65caf4498d234de30744abae",
+    "indexed_members": 479,
+    "index_sha256": "6b604c0e902fb3dca907eeaeac7896705e65c3cf93ae175c4cdaf0452e60feaf"
+  },
+  "authorization_status": "planned",
+  "real_model_requests": 0,
+  "network_requests": 0,
+  "records": {
+    "002020.SZ": {
+      "original_work_id": "bp-work-d2c874a2cf67f4d4426127f2",
+      "original_workpaper_sha256": "5b2234e39dc9d0345c463db3e49e6120aa2964abe5041ba2a63f64443a686c5b",
+      "plan_path": "openspec/changes/restore-company-profile-llm-led-generalization/workpaper-hosted-saved-follow-up-20261207/engineering/plans/002020.SZ.planned.json",
+      "plan_sha256": "55e5fd302cb6fa23769168d53a75a1e79791b823aeff3cb18ff9c1e8f8bd03a4",
+      "report": {
+        "instrument_id": "002020.SZ",
+        "report_id": "asset_6d58ec40185867c4aa769d612c88e792",
+        "document_version": "35526030f527ca995827da4859e2dba38fb02c2a57749cceff158890cc51c99d",
+        "report_period": "2025-12-31",
+        "published_at": "2026-04-23T16:00:00+00:00",
+        "document_type": "annual_report"
+      },
+      "original_quality_review": null,
+      "source_pdf": {
+        "path": "/home/python/Quote/data/filings/announcements/blobs/35/35526030f527ca995827da4859e2dba38fb02c2a57749cceff158890cc51c99d.pdf",
+        "sha256": "35526030f527ca995827da4859e2dba38fb02c2a57749cceff158890cc51c99d",
+        "copied": false
+      },
+      "source_spans_checked": 66,
+      "source_pages": 48,
+      "fact_count": 52,
+      "record_member": "companies/002020.SZ/output/company_profile_common_core.v1/bp-work-d2c874a2cf67f4d4426127f2.json",
+      "source_checkpoint": "companies/002020.SZ/output/company_profile_common_core.v1/checkpoints/bp-work-a1ffeec61ca328f8ceec203c.json",
+      "selected_members": [
+        {
+          "path": "companies/002020.SZ/output/company_profile_common_core.v1/bp-work-d2c874a2cf67f4d4426127f2.json",
+          "sha256": "0f8ed98fee1c027725794d82fc1f755e863547813d689bfeaf15b216c1e2493d",
+          "bytes": 427458
+        },
+        {
+          "path": "companies/002020.SZ/output/company_profile_common_core.v1/checkpoints/bp-work-a1ffeec61ca328f8ceec203c.json",
+          "sha256": "1998547df85ae21970f3898272e7c4c99fc9cfede51bf438af7833f7b3d0da4d",
+          "bytes": 1210070
+        },
+        {
+          "path": "companies/002020.SZ/checkpoints/executions/6gz-v19-coreonly-aa0af4b0-002020.SZ/budget.json",
+          "sha256": "271ba2fecba40dc4c6ceb42e6177fa70f690378c41a1189ddcacea01b43b6c2a",
+          "bytes": 15083
+        },
+        {
+          "path": "companies/002020.SZ/checkpoints/executions/6gz-v19-coreonly-aa0af4b0-002020.SZ/interruption-or-terminal-queue-snapshot.json",
+          "sha256": "56ec4310019d54e9ff7a2a25f1c774eeae26d24f9fe74e17c79e48c7bc9fc068",
+          "bytes": 49849
+        },
+        {
+          "path": "companies/002020.SZ/checkpoints/executions/6gz-v19-coreonly-aa0af4b0-002020.SZ/receipts/001.json",
+          "sha256": "87dbb02caf8e93bb9cef5145a7db0e7197dc542f2287953c385761523bc0f7a9",
+          "bytes": 91882
+        },
+        {
+          "path": "companies/002020.SZ/checkpoints/executions/6gz-v19-coreonly-aa0af4b0-002020.SZ/receipts/002.json",
+          "sha256": "57c8653f136c7652b926771952a8aa1ec7cfc354b38d14c015427aa5889dc992",
+          "bytes": 263088
+        },
+        {
+          "path": "companies/002020.SZ/checkpoints/executions/6gz-v19-coreonly-aa0af4b0-002020.SZ/receipts/003.json",
+          "sha256": "cd72ee4fbdb4f77bb9095ae15fe93586ad3bff7609c67b713e8bc1f3c783b593",
+          "bytes": 44043
+        },
+        {
+          "path": "companies/002020.SZ/checkpoints/executions/6gz-v19-coreonly-aa0af4b0-002020.SZ/receipts/004.json",
+          "sha256": "3086b431352be02ac81ad16817286a22297f0abb16ecee3fa3339d22487e3230",
+          "bytes": 54243
+        },
+        {
+          "path": "companies/002020.SZ/checkpoints/executions/6gz-v19-coreonly-aa0af4b0-002020.SZ/receipts/005.json",
+          "sha256": "330bc84cd453851eb9f091ac2b1b73d167bce9c2119d4abca07ed4c33784013c",
+          "bytes": 64751
+        },
+        {
+          "path": "companies/002020.SZ/checkpoints/executions/6gz-v19-coreonly-aa0af4b0-002020.SZ/receipts/006.json",
+          "sha256": "3728fdcd1ae30c88587d38da2bf4bb937f46edf98cb04d3dbd705752cc32a645",
+          "bytes": 60904
+        },
+        {
+          "path": "companies/002020.SZ/checkpoints/executions/6gz-v19-coreonly-aa0af4b0-002020.SZ/receipts/007.json",
+          "sha256": "4f20e88b77ade6894c2d2142558fed507fe846590d6de0c61b200c7c563b7ca7",
+          "bytes": 59448
+        },
+        {
+          "path": "companies/002020.SZ/checkpoints/executions/6gz-v19-coreonly-aa0af4b0-002020.SZ/receipts/008.json",
+          "sha256": "21145fc7c05d4d7f63bfa54f0faab07db40871283292ae01a250b544e1f6d629",
+          "bytes": 26158
+        },
+        {
+          "path": "companies/002020.SZ/checkpoints/executions/6gz-v19-coreonly-aa0af4b0-002020.SZ/receipts/009.json",
+          "sha256": "783e99b2a5c568f78ec1ecba73803df86acc140fb7b77aab7a800230f0615200",
+          "bytes": 220687
+        },
+        {
+          "path": "companies/002020.SZ/checkpoints/executions/6gz-v19-coreonly-aa0af4b0-002020.SZ/receipts/010.json",
+          "sha256": "1bbe51aaae861f7e3007159fa4f045b0156643fa48e0687ba6bd0fc7b417a8d6",
+          "bytes": 224068
+        },
+        {
+          "path": "companies/002020.SZ/checkpoints/executions/6gz-v19-coreonly-aa0af4b0-002020.SZ/receipts/011.json",
+          "sha256": "b6678f8887cca986d54cdcfbe650cb3f68ce24bea033dd8ed7d71679702d5464",
+          "bytes": 212034
+        },
+        {
+          "path": "authorized_plans/002020.SZ.authorized.json",
+          "sha256": "5f4cd3fef511b6f7880403e3735a3c8bf3a16474c0a5cdf7b22aed661bd34ed2",
+          "bytes": 3306
+        },
+        {
+          "path": "frozen_app/config/13_llm.json",
+          "sha256": "6d615109faa2ec6a0226e2062100d0dbdfa1b43b68128b2527160d1a3684e7d8",
+          "bytes": 38424
+        }
+      ],
+      "completed_saved_review_responses": 8,
+      "pending_request_member": "companies/002020.SZ/checkpoints/executions/6gz-v19-coreonly-aa0af4b0-002020.SZ/receipts/011.json",
+      "pending_request_has_response": false,
+      "saved_candidate_ids": [
+        "BIZ-01",
+        "BIZ-05",
+        "BIZ-06",
+        "PRD-01",
+        "PRD-02",
+        "PRD-03",
+        "PRD-04",
+        "REV-01",
+        "MIX-06",
+        "OPS-01",
+        "OPS-08",
+        "DRV-05",
+        "DRV-03",
+        "DRV-04",
+        "FTR-03"
+      ],
+      "recovery": {
+        "schema_version": "company_profile_review_recovery_plan.v1",
+        "request_id": "6hb-saved-002020.SZ",
+        "state": "planned",
+        "execution_started": false,
+        "instrument_id": "002020.SZ",
+        "report": {
+          "instrument_id": "002020.SZ",
+          "report_id": "asset_6d58ec40185867c4aa769d612c88e792",
+          "document_version": "35526030f527ca995827da4859e2dba38fb02c2a57749cceff158890cc51c99d",
+          "report_period": "2025-12-31",
+          "published_at": "2026-04-23T16:00:00+00:00",
+          "document_type": "annual_report"
+        },
+        "reading_work_id": "bp-work-d2c874a2cf67f4d4426127f2",
+        "workpaper_sha256": "5b2234e39dc9d0345c463db3e49e6120aa2964abe5041ba2a63f64443a686c5b",
+        "review_follow_up": {
+          "state": "planned",
+          "execution_started": false,
+          "resume_mode": "source_review_saved_wire_followup.v1",
+          "next_purpose": "verify_profile_workpaper_repair",
+          "max_new_logical_requests": 1,
+          "retained_stages": [
+            {
+              "purpose": "review_profile_workpaper",
+              "request_id": "bp-work-a1ffeec61ca328f8ceec203c:workpaper:review:shard-01",
+              "response_sha256": "3399bbc1c84b70bf1c94a85e209dce90b7ce9bf36175e7661886f02dc63f752c"
+            },
+            {
+              "purpose": "review_profile_workpaper",
+              "request_id": "bp-work-a1ffeec61ca328f8ceec203c:workpaper:review:shard-02",
+              "response_sha256": "f319a5562fff3216adff2106d1bb804eadc55cf2a9f8ef244037359dd4f124d1"
+            },
+            {
+              "purpose": "review_profile_workpaper",
+              "request_id": "bp-work-a1ffeec61ca328f8ceec203c:workpaper:review:shard-03",
+              "response_sha256": "cb24d2ea898b97b49c3d7a70abc1f1fca98cbb440a83a4ccdd9e26dc40a95d28"
+            },
+            {
+              "purpose": "review_profile_workpaper",
+              "request_id": "bp-work-a1ffeec61ca328f8ceec203c:workpaper:review:shard-04",
+              "response_sha256": "cf40b42477d23083fb80ef67e2d2aa14ec3c2d3ce4f880f12c18a50e9e373df1"
+            },
+            {
+              "purpose": "review_profile_workpaper",
+              "request_id": "bp-work-a1ffeec61ca328f8ceec203c:workpaper:review:shard-05",
+              "response_sha256": "a63ac25e755e7ab6a5effaa65872b9c2adea8383eeb627cf019d6973035b8177"
+            },
+            {
+              "purpose": "review_profile_workpaper",
+              "request_id": "bp-work-a1ffeec61ca328f8ceec203c:workpaper:review:shard-06",
+              "response_sha256": "79c7bffa1daf287337fc14a0d705b9e9b6732688e27158dc66efd44120722319"
+            },
+            {
+              "purpose": "review_profile_workpaper",
+              "request_id": "bp-work-a1ffeec61ca328f8ceec203c:workpaper:review:macro",
+              "response_sha256": "7d7a3a94cd496b925b6356e1295c8c9806056b4337abeb09382976ec614adfa7"
+            },
+            {
+              "purpose": "repair_profile_workpaper",
+              "request_id": "bp-work-a1ffeec61ca328f8ceec203c:workpaper:repair",
+              "response_sha256": "b4a8a7ab4e21d0bd4dac53bdd17a442aa357cd257f526041fb453f84acbc4a08"
+            }
+          ],
+          "original_draft_sha256": "5b2234e39dc9d0345c463db3e49e6120aa2964abe5041ba2a63f64443a686c5b",
+          "binding_status": "validated_saved_wires",
+          "reason": "source_review_saved_wire_followup.v1"
+        },
+        "research_only": true,
+        "production_authorization": "not_authorized",
+        "source_recheck_policy": "source_review_saved_wire_followup.v1",
+        "saved_review_input": {
+          "schema_version": "source_review_saved_wire_followup.v1",
+          "archive": {
+            "path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-v19-prospective20-20261207/execution/original-execution.tar.gz",
+            "sha256": "3c9bcebb674108d3b80ab6dab5502291cdef905a65caf4498d234de30744abae"
+          },
+          "record": {
+            "member": "companies/002020.SZ/output/company_profile_common_core.v1/bp-work-d2c874a2cf67f4d4426127f2.json",
+            "sha256": "0f8ed98fee1c027725794d82fc1f755e863547813d689bfeaf15b216c1e2493d"
+          },
+          "checkpoint": {
+            "member": "companies/002020.SZ/output/company_profile_common_core.v1/checkpoints/bp-work-a1ffeec61ca328f8ceec203c.json",
+            "sha256": "1998547df85ae21970f3898272e7c4c99fc9cfede51bf438af7833f7b3d0da4d"
+          },
+          "ledger": {
+            "member": "companies/002020.SZ/checkpoints/executions/6gz-v19-coreonly-aa0af4b0-002020.SZ/budget.json",
+            "sha256": "271ba2fecba40dc4c6ceb42e6177fa70f690378c41a1189ddcacea01b43b6c2a"
+          },
+          "config": {
+            "member": "frozen_app/config/13_llm.json",
+            "sha256": "6d615109faa2ec6a0226e2062100d0dbdfa1b43b68128b2527160d1a3684e7d8"
+          },
+          "wires": [
+            {
+              "member": "companies/002020.SZ/checkpoints/executions/6gz-v19-coreonly-aa0af4b0-002020.SZ/receipts/001.json",
+              "sha256": "87dbb02caf8e93bb9cef5145a7db0e7197dc542f2287953c385761523bc0f7a9"
+            },
+            {
+              "member": "companies/002020.SZ/checkpoints/executions/6gz-v19-coreonly-aa0af4b0-002020.SZ/receipts/002.json",
+              "sha256": "57c8653f136c7652b926771952a8aa1ec7cfc354b38d14c015427aa5889dc992"
+            },
+            {
+              "member": "companies/002020.SZ/checkpoints/executions/6gz-v19-coreonly-aa0af4b0-002020.SZ/receipts/003.json",
+              "sha256": "cd72ee4fbdb4f77bb9095ae15fe93586ad3bff7609c67b713e8bc1f3c783b593"
+            },
+            {
+              "member": "companies/002020.SZ/checkpoints/executions/6gz-v19-coreonly-aa0af4b0-002020.SZ/receipts/004.json",
+              "sha256": "3086b431352be02ac81ad16817286a22297f0abb16ecee3fa3339d22487e3230"
+            },
+            {
+              "member": "companies/002020.SZ/checkpoints/executions/6gz-v19-coreonly-aa0af4b0-002020.SZ/receipts/005.json",
+              "sha256": "330bc84cd453851eb9f091ac2b1b73d167bce9c2119d4abca07ed4c33784013c"
+            },
+            {
+              "member": "companies/002020.SZ/checkpoints/executions/6gz-v19-coreonly-aa0af4b0-002020.SZ/receipts/006.json",
+              "sha256": "3728fdcd1ae30c88587d38da2bf4bb937f46edf98cb04d3dbd705752cc32a645"
+            },
+            {
+              "member": "companies/002020.SZ/checkpoints/executions/6gz-v19-coreonly-aa0af4b0-002020.SZ/receipts/007.json",
+              "sha256": "4f20e88b77ade6894c2d2142558fed507fe846590d6de0c61b200c7c563b7ca7"
+            },
+            {
+              "member": "companies/002020.SZ/checkpoints/executions/6gz-v19-coreonly-aa0af4b0-002020.SZ/receipts/008.json",
+              "sha256": "21145fc7c05d4d7f63bfa54f0faab07db40871283292ae01a250b544e1f6d629"
+            },
+            {
+              "member": "companies/002020.SZ/checkpoints/executions/6gz-v19-coreonly-aa0af4b0-002020.SZ/receipts/009.json",
+              "sha256": "783e99b2a5c568f78ec1ecba73803df86acc140fb7b77aab7a800230f0615200"
+            },
+            {
+              "member": "companies/002020.SZ/checkpoints/executions/6gz-v19-coreonly-aa0af4b0-002020.SZ/receipts/010.json",
+              "sha256": "1bbe51aaae861f7e3007159fa4f045b0156643fa48e0687ba6bd0fc7b417a8d6"
+            },
+            {
+              "member": "companies/002020.SZ/checkpoints/executions/6gz-v19-coreonly-aa0af4b0-002020.SZ/receipts/011.json",
+              "sha256": "b6678f8887cca986d54cdcfbe650cb3f68ce24bea033dd8ed7d71679702d5464"
+            }
+          ]
+        }
+      },
+      "validated_retained_request_ids": [
+        "bp-work-a1ffeec61ca328f8ceec203c:workpaper:review:shard-01",
+        "bp-work-a1ffeec61ca328f8ceec203c:workpaper:review:shard-02",
+        "bp-work-a1ffeec61ca328f8ceec203c:workpaper:review:shard-03",
+        "bp-work-a1ffeec61ca328f8ceec203c:workpaper:review:shard-04",
+        "bp-work-a1ffeec61ca328f8ceec203c:workpaper:review:shard-05",
+        "bp-work-a1ffeec61ca328f8ceec203c:workpaper:review:shard-06",
+        "bp-work-a1ffeec61ca328f8ceec203c:workpaper:review:macro",
+        "bp-work-a1ffeec61ca328f8ceec203c:workpaper:repair"
+      ],
+      "desired_next_purpose": "verify_profile_workpaper_repair",
+      "desired_remaining_logical_requests": 1,
+      "original_ledger": {
+        "physical_requests": 11,
+        "charged_tokens": 661425,
+        "reported_tokens": 389501,
+        "unknown_reserved_tokens": 271924,
+        "unknown_attempts": [
+          {
+            "sequence": 11,
+            "request_id": "144d6ca3c0294342933f040eda3f43e9",
+            "logical_request_id": "5bb0396b05f4d3eb6b01a11173c0a5781aaa829b13e8f57ea879e6d1401555b5",
+            "source_label": "scorpio:grok-4.7",
+            "attempt": 1,
+            "profile": "workpaper_review__scorpio_grok",
+            "provider_resource": "scorpio:grok",
+            "model": "grok-4.7",
+            "reserved_input_tokens": 211924,
+            "reserved_output_tokens": 60000,
+            "charged_tokens": 271924,
+            "charged_cost_cny": "unknown",
+            "usage": null,
+            "status": "reserved",
+            "billing_basis": "unpriced_development_observation",
+            "cost_status": "unknown"
+          }
+        ],
+        "cost_cny": "unknown"
+      },
+      "dispatch_ready": false,
+      "engineering_ready": true,
+      "reason": "Explicit new saved-wire policy validated; planned only, concrete external approval and host freeze remain A-owned"
+    },
+    "603040.SH": {
+      "original_work_id": "bp-work-27a20e41f2eeec9336e18713",
+      "original_workpaper_sha256": "57ce38ae5686239ee8446d1b4fbf1bea63b1befb97468fe4347ee7f48cf5e2c1",
+      "plan_path": "openspec/changes/restore-company-profile-llm-led-generalization/workpaper-hosted-saved-follow-up-20261207/engineering/plans/603040.SH.planned.json",
+      "plan_sha256": "4857022c74c81cb27ebc4201c53f1359eb478950afab88b5338d673bce14f248",
+      "report": {
+        "instrument_id": "603040.SH",
+        "report_id": "asset_915c7778cabdc70a40e44d421d3907a5",
+        "document_version": "80d84f585df7563d2fddb3e62c6460353e4496b8f7022968daa8a864b76a243a",
+        "report_period": "2025-12-31",
+        "published_at": "2026-04-28T16:00:00+00:00",
+        "document_type": "annual_report"
+      },
+      "original_quality_review": null,
+      "source_pdf": {
+        "path": "/home/python/Quote/data/filings/announcements/blobs/80/80d84f585df7563d2fddb3e62c6460353e4496b8f7022968daa8a864b76a243a.pdf",
+        "sha256": "80d84f585df7563d2fddb3e62c6460353e4496b8f7022968daa8a864b76a243a",
+        "copied": false
+      },
+      "source_spans_checked": 50,
+      "source_pages": 38,
+      "fact_count": 52,
+      "record_member": "companies/603040.SH/output/company_profile_common_core.v1/bp-work-27a20e41f2eeec9336e18713.json",
+      "source_checkpoint": "companies/603040.SH/output/company_profile_common_core.v1/checkpoints/bp-work-8ccf526d798b9bfc8a17209b.json",
+      "selected_members": [
+        {
+          "path": "companies/603040.SH/output/company_profile_common_core.v1/bp-work-27a20e41f2eeec9336e18713.json",
+          "sha256": "24b28a53469874427cdd91a86d6be4b71094eb3aafdaea525da79f5bcf71241f",
+          "bytes": 367317
+        },
+        {
+          "path": "companies/603040.SH/output/company_profile_common_core.v1/checkpoints/bp-work-8ccf526d798b9bfc8a17209b.json",
+          "sha256": "bb53eedff8b06cd3fc6a0d358c597be654bf2b0bfabb474e4750afdc9c1df91e",
+          "bytes": 946613
+        },
+        {
+          "path": "companies/603040.SH/checkpoints/executions/6gz-v19-coreonly-aa0af4b0-603040.SH/budget.json",
+          "sha256": "109dd38171bfb0cd4f858abd2fa3ff66bfecd62057e5f000a4d9783b02353a47",
+          "bytes": 9596
+        },
+        {
+          "path": "companies/603040.SH/checkpoints/executions/6gz-v19-coreonly-aa0af4b0-603040.SH/interruption-or-terminal-queue-snapshot.json",
+          "sha256": "4852e87e3379d542156735fe17e698eac1cd42d6996b720bea727818fc0e6960",
+          "bytes": 49849
+        },
+        {
+          "path": "companies/603040.SH/checkpoints/executions/6gz-v19-coreonly-aa0af4b0-603040.SH/receipts/001.json",
+          "sha256": "98f79891496d15832aaa6ee32930d82b65ddfaea0cc36bc1b6cd6914511367c0",
+          "bytes": 118011
+        },
+        {
+          "path": "companies/603040.SH/checkpoints/executions/6gz-v19-coreonly-aa0af4b0-603040.SH/receipts/002.json",
+          "sha256": "4b5574335c60776b08062e868afa69c3ae58799b21ba655d35becfc5c33cb295",
+          "bytes": 193150
+        },
+        {
+          "path": "companies/603040.SH/checkpoints/executions/6gz-v19-coreonly-aa0af4b0-603040.SH/receipts/003.json",
+          "sha256": "50a26d94ce945d02e1b3cc92701a1be1bc64cdfe84da87da4cd279e351df497d",
+          "bytes": 52271
+        },
+        {
+          "path": "companies/603040.SH/checkpoints/executions/6gz-v19-coreonly-aa0af4b0-603040.SH/receipts/004.json",
+          "sha256": "3912778a6904d95aa9b00c544b2cb29e35df8103b15edcb5f120f7f2f9990e65",
+          "bytes": 59714
+        },
+        {
+          "path": "companies/603040.SH/checkpoints/executions/6gz-v19-coreonly-aa0af4b0-603040.SH/receipts/005.json",
+          "sha256": "e6bdbdd13ddddecff0e6d43ce53ef5e07992c4cb0a0229056c65674a2ce6d3d1",
+          "bytes": 71893
+        },
+        {
+          "path": "companies/603040.SH/checkpoints/executions/6gz-v19-coreonly-aa0af4b0-603040.SH/receipts/006.json",
+          "sha256": "c36cd40b514b1513d09aae0db56f9a570a65084695a6a781e675e433d8a1863c",
+          "bytes": 52427
+        },
+        {
+          "path": "companies/603040.SH/checkpoints/executions/6gz-v19-coreonly-aa0af4b0-603040.SH/receipts/007.json",
+          "sha256": "fe6e8630e074fc89f25c4f0d91043c3c212a805a51c23ee63aa9f930f4d31369",
+          "bytes": 48484
+        },
+        {
+          "path": "authorized_plans/603040.SH.authorized.json",
+          "sha256": "134561ec5c62221e3773aff43c4a16b7af79145984484054dd9a5024926bbe02",
+          "bytes": 3306
+        },
+        {
+          "path": "frozen_app/config/13_llm.json",
+          "sha256": "6d615109faa2ec6a0226e2062100d0dbdfa1b43b68128b2527160d1a3684e7d8",
+          "bytes": 38424
+        }
+      ],
+      "completed_saved_review_responses": 4,
+      "pending_request_member": "companies/603040.SH/checkpoints/executions/6gz-v19-coreonly-aa0af4b0-603040.SH/receipts/007.json",
+      "pending_request_has_response": false,
+      "saved_candidate_ids": [],
+      "recovery": {
+        "schema_version": "company_profile_review_recovery_plan.v1",
+        "request_id": "6hb-saved-603040.SH",
+        "state": "planned",
+        "execution_started": false,
+        "instrument_id": "603040.SH",
+        "report": {
+          "instrument_id": "603040.SH",
+          "report_id": "asset_915c7778cabdc70a40e44d421d3907a5",
+          "document_version": "80d84f585df7563d2fddb3e62c6460353e4496b8f7022968daa8a864b76a243a",
+          "report_period": "2025-12-31",
+          "published_at": "2026-04-28T16:00:00+00:00",
+          "document_type": "annual_report"
+        },
+        "reading_work_id": "bp-work-27a20e41f2eeec9336e18713",
+        "workpaper_sha256": "57ce38ae5686239ee8446d1b4fbf1bea63b1befb97468fe4347ee7f48cf5e2c1",
+        "review_follow_up": {
+          "state": "planned",
+          "execution_started": false,
+          "resume_mode": "source_review_saved_wire_followup.v1",
+          "next_purpose": "review_profile_workpaper",
+          "max_new_logical_requests": 5,
+          "retained_stages": [
+            {
+              "purpose": "review_profile_workpaper",
+              "request_id": "bp-work-8ccf526d798b9bfc8a17209b:workpaper:review:shard-01",
+              "response_sha256": "ae0b851826803e8c91dbc5e456a906390797b7eed5e128af6e07c829b308aa41"
+            },
+            {
+              "purpose": "review_profile_workpaper",
+              "request_id": "bp-work-8ccf526d798b9bfc8a17209b:workpaper:review:shard-02",
+              "response_sha256": "823b698d373b210e2b48193a63deec6010aed90afa602536e39b885efaa528c7"
+            },
+            {
+              "purpose": "review_profile_workpaper",
+              "request_id": "bp-work-8ccf526d798b9bfc8a17209b:workpaper:review:shard-03",
+              "response_sha256": "8313e34aa0a3ec4ce60e7f5fb56e36d477942bb31fe88bae69d27d2d122e64b8"
+            },
+            {
+              "purpose": "review_profile_workpaper",
+              "request_id": "bp-work-8ccf526d798b9bfc8a17209b:workpaper:review:shard-04",
+              "response_sha256": "7553ba52ba72e552c38fb64c1248f9cf06b986d68c37bb3fcb0facdf1b31c74f"
+            }
+          ],
+          "original_draft_sha256": "57ce38ae5686239ee8446d1b4fbf1bea63b1befb97468fe4347ee7f48cf5e2c1",
+          "binding_status": "validated_saved_wires",
+          "reason": "source_review_saved_wire_followup.v1"
+        },
+        "research_only": true,
+        "production_authorization": "not_authorized",
+        "source_recheck_policy": "source_review_saved_wire_followup.v1",
+        "saved_review_input": {
+          "schema_version": "source_review_saved_wire_followup.v1",
+          "archive": {
+            "path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-v19-prospective20-20261207/execution/original-execution.tar.gz",
+            "sha256": "3c9bcebb674108d3b80ab6dab5502291cdef905a65caf4498d234de30744abae"
+          },
+          "record": {
+            "member": "companies/603040.SH/output/company_profile_common_core.v1/bp-work-27a20e41f2eeec9336e18713.json",
+            "sha256": "24b28a53469874427cdd91a86d6be4b71094eb3aafdaea525da79f5bcf71241f"
+          },
+          "checkpoint": {
+            "member": "companies/603040.SH/output/company_profile_common_core.v1/checkpoints/bp-work-8ccf526d798b9bfc8a17209b.json",
+            "sha256": "bb53eedff8b06cd3fc6a0d358c597be654bf2b0bfabb474e4750afdc9c1df91e"
+          },
+          "ledger": {
+            "member": "companies/603040.SH/checkpoints/executions/6gz-v19-coreonly-aa0af4b0-603040.SH/budget.json",
+            "sha256": "109dd38171bfb0cd4f858abd2fa3ff66bfecd62057e5f000a4d9783b02353a47"
+          },
+          "config": {
+            "member": "frozen_app/config/13_llm.json",
+            "sha256": "6d615109faa2ec6a0226e2062100d0dbdfa1b43b68128b2527160d1a3684e7d8"
+          },
+          "wires": [
+            {
+              "member": "companies/603040.SH/checkpoints/executions/6gz-v19-coreonly-aa0af4b0-603040.SH/receipts/001.json",
+              "sha256": "98f79891496d15832aaa6ee32930d82b65ddfaea0cc36bc1b6cd6914511367c0"
+            },
+            {
+              "member": "companies/603040.SH/checkpoints/executions/6gz-v19-coreonly-aa0af4b0-603040.SH/receipts/002.json",
+              "sha256": "4b5574335c60776b08062e868afa69c3ae58799b21ba655d35becfc5c33cb295"
+            },
+            {
+              "member": "companies/603040.SH/checkpoints/executions/6gz-v19-coreonly-aa0af4b0-603040.SH/receipts/003.json",
+              "sha256": "50a26d94ce945d02e1b3cc92701a1be1bc64cdfe84da87da4cd279e351df497d"
+            },
+            {
+              "member": "companies/603040.SH/checkpoints/executions/6gz-v19-coreonly-aa0af4b0-603040.SH/receipts/004.json",
+              "sha256": "3912778a6904d95aa9b00c544b2cb29e35df8103b15edcb5f120f7f2f9990e65"
+            },
+            {
+              "member": "companies/603040.SH/checkpoints/executions/6gz-v19-coreonly-aa0af4b0-603040.SH/receipts/005.json",
+              "sha256": "e6bdbdd13ddddecff0e6d43ce53ef5e07992c4cb0a0229056c65674a2ce6d3d1"
+            },
+            {
+              "member": "companies/603040.SH/checkpoints/executions/6gz-v19-coreonly-aa0af4b0-603040.SH/receipts/006.json",
+              "sha256": "c36cd40b514b1513d09aae0db56f9a570a65084695a6a781e675e433d8a1863c"
+            },
+            {
+              "member": "companies/603040.SH/checkpoints/executions/6gz-v19-coreonly-aa0af4b0-603040.SH/receipts/007.json",
+              "sha256": "fe6e8630e074fc89f25c4f0d91043c3c212a805a51c23ee63aa9f930f4d31369"
+            }
+          ]
+        }
+      },
+      "validated_retained_request_ids": [
+        "bp-work-8ccf526d798b9bfc8a17209b:workpaper:review:shard-01",
+        "bp-work-8ccf526d798b9bfc8a17209b:workpaper:review:shard-02",
+        "bp-work-8ccf526d798b9bfc8a17209b:workpaper:review:shard-03",
+        "bp-work-8ccf526d798b9bfc8a17209b:workpaper:review:shard-04"
+      ],
+      "desired_next_purpose": "review_profile_workpaper:shard-05",
+      "desired_remaining_logical_requests": 5,
+      "original_ledger": {
+        "physical_requests": 7,
+        "charged_tokens": 294130,
+        "reported_tokens": 185756,
+        "unknown_reserved_tokens": 108374,
+        "unknown_attempts": [
+          {
+            "sequence": 7,
+            "request_id": "4c7a62072ca14c76a37ebea8b7f1e1f8",
+            "logical_request_id": "2b53e8db31437913bf3e6103610f769cb279649284ced7724844b4b6361cd683",
+            "source_label": "scorpio:grok-4.7",
+            "attempt": 1,
+            "profile": "workpaper_review__scorpio_grok",
+            "provider_resource": "scorpio:grok",
+            "model": "grok-4.7",
+            "reserved_input_tokens": 48374,
+            "reserved_output_tokens": 60000,
+            "charged_tokens": 108374,
+            "charged_cost_cny": "unknown",
+            "usage": null,
+            "status": "reserved",
+            "billing_basis": "unpriced_development_observation",
+            "cost_status": "unknown"
+          }
+        ],
+        "cost_cny": "unknown"
+      },
+      "dispatch_ready": false,
+      "engineering_ready": true,
+      "reason": "Explicit new saved-wire policy validated; planned only, concrete external approval and host freeze remain A-owned"
+    }
+  },
+  "controlled_outputs_are_inputs": false,
+  "shared_constructor": "prepare_saved_followup.dependencies_for_one",
+  "root_contract": "Explicit immediate QuoteBak/company-profile-6hb-b1-*; raw/<stock> for original inputs; controlled/ is never loaded",
+  "resume_contract": "Explicit saved-wire policy derives retained stages in the original owner; typed plans remain unsent pending A freeze and concrete external approval."
+}

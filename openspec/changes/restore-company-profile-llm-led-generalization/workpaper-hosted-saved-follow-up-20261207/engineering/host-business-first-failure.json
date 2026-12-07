@@ -1,0 +1,19 @@
+{
+  "card": "6.HB",
+  "state": "original_controlled_host_start_failed_preserved",
+  "unit": "quote-cp-6hb-7b8163836c49c44be1046cfd.service",
+  "worker_exit_status": "1",
+  "host_service_result": "exit-code",
+  "runtime_max_seconds": 630,
+  "failure_before_business_or_supplier": true,
+  "diagnostic": "The same absolute script and quote_dev_env wrapper from the actual private work directory reproduced ConfigurationError(CONFIG_FILE_NOT_FOUND): Configuration path is not a directory: config.",
+  "call_path": "controlled_verify.run -> prepare_saved_followup.bootstrap -> utils.logging_manager -> utils.config_manager global UnifiedConfigManager -> relative config/",
+  "root_cause": "Operator/bootstrap assumed project working directory, while finite hosted worker correctly starts in a private task work directory.",
+  "responsible_owner": "This card's company-profile input/bootstrap adapter, not LLM gateway or host timeout configuration.",
+  "minimal_fix": "Select the explicit project/frozen-app working directory before config/logging imports; keep source code and config bound to the same frozen root. Do not change shared config_manager, quote-system or system settings.",
+  "original_failed_proof_written": false,
+  "original_unit_terminal_preserved_in_this_record": true,
+  "new_supplier_requests": 0,
+  "old_GZ_or_main_data_changed": false,
+  "next": "One corresponding hosted nonempty business recheck after the local fix; retain this original failure."
+}

@@ -1,0 +1,128 @@
+{
+  "card": "6.HB",
+  "state": "engineering_and_frozen_plan_ready_real_calls_pending",
+  "head_before": "2a5d75a9cee1c13c12abe2c47f1e1300cb56c05d",
+  "supplier_requests": 0,
+  "new_supplier_cost": 0,
+  "main_company_count": 119,
+  "main_file_count": 601,
+  "main_files_unchanged": true,
+  "main_manifest_sha256": "fc92096dd2c487735e0104e476a570debcaec40145b32d5e7ee41abc7aec2313",
+  "protected_sha256": {
+    "config/13_llm.json": "6d615109faa2ec6a0226e2062100d0dbdfa1b43b68128b2527160d1a3684e7d8",
+    "research/company_profile/core_skeleton.py": "288c1e58ee1f4d94096a19bc5e27df516c49bc7a2caa6b3329414dd1756027bc",
+    "research/company_profile/core_evidence_selection.py": "ec85df0ec7f0c89e13f6dd1bbeecd4b4838f3af587819a8c4014c95fe60f5f1d",
+    "openspec/changes/restore-company-profile-llm-led-generalization/workpaper-v19-prospective20-20261207/quality.json": "9b6f0c0bde3cc6f516ec8a7b61996a20cd42d1491d1ab04c62496719cffc31cc",
+    "openspec/changes/restore-company-profile-llm-led-generalization/workpaper-v19-prospective20-20261207/execution/original-execution.tar.gz": "3c9bcebb674108d3b80ab6dab5502291cdef905a65caf4498d234de30744abae"
+  },
+  "document_isolation": [
+    {
+      "path": "docs/development/company_profile_acceptance_program.md",
+      "old_dirty_tail_sha256": "457b0151136ad9fb1f3de5bd1596e80feada4d5085053252b3cf126db4fa24f7",
+      "old_dirty_tail_unchanged": true
+    },
+    {
+      "path": "docs/development/company_profile_delivery_plan.md",
+      "old_dirty_tail_sha256": "8913dc2dd780e52097ad3e9938419c12d297fae36bc3df629a8c33f193906a10",
+      "old_dirty_tail_unchanged": true
+    },
+    {
+      "path": "openspec/changes/restore-company-profile-llm-led-generalization/tasks.md",
+      "old_dirty_tail_sha256": "62bc70aa47ffae7bc354af761bbb18793e5e200a22f2389fd21d84a352c3fa9a",
+      "old_dirty_tail_unchanged": true
+    },
+    {
+      "path": "openspec/changes/restore-company-profile-llm-led-generalization/design.md",
+      "old_dirty_tail_sha256": "38a58952442e852b00a4cb89a82d7fed70abe0b0445f272386c925e83a2a3de3",
+      "old_dirty_tail_unchanged": true
+    }
+  ],
+  "review": {
+    "A1": "finite shared-owner/sealed-entry review passed including missing-final and prior-success reuse negative controls",
+    "host_review": "finite independent review and4actual finite host cases passed",
+    "fixed_findings": [
+      "TMP variables must stay fixed QuoteBak",
+      "timeout cause must remain distinct from stop intent",
+      "host private cwd needs explicit app/config root",
+      "sealed input inspection uses existing controlled dependency purpose"
+    ],
+    "nonblocking": [
+      "Existing requests dependency warning",
+      "Known optional cashflow source-binding loss remains deferred; source margin ambiguity remains restricted"
+    ]
+  },
+  "checks": {
+    "new_saved_wire_cases": 26,
+    "direct_compatible_cases": 50,
+    "host_operator_cases": 31,
+    "sealed_entry_negative_cases": 7,
+    "actual_lifecycle_units": 4,
+    "actual_business_host_runs": 2,
+    "original_business_host_failure_preserved": true,
+    "fixed_original_owner_three_reads": true,
+    "sealed_original_inputs": true,
+    "strict_and_Ruff": true
+  },
+  "retained": {
+    "root": "/home/python/Quote/data/QuoteBak/company-profile-6hb-b1-ready-dz5PQm",
+    "purpose": "one current300file seal, original source inputs and planned two-stock files for pending approval",
+    "authorized": false,
+    "cleanup_point": "after approved real card ends, or if canceled/declined",
+    "only_current_pending_root": true
+  },
+  "baseline_temp_cleanup": "completed after isolated staging; original documents and old dirty tails unchanged",
+  "B1_cleanup_from_readiness": "69,447,110 apparent bytes in3owned completed test roots plus temporary proof/runtime; originals unaffected",
+  "old_GZ": "1complete/2interrupted/17undispatched;27physical/1261526ledger incl380298unknown; failed, unchanged",
+  "git": "normal isolated commit/push follows; five clean-at-baseline owner modules + dedicated tests/newHB files/spec and four owned document prefixes only; existing dirty excluded",
+  "cleanup": [
+    {
+      "root": "/home/python/Quote/data/QuoteBak/company-profile-6hb-b1-a-host-proof-YA58r5",
+      "files": 1,
+      "logical_bytes": 26653,
+      "owned_no_live_process_or_authority": true,
+      "reconstructable": true,
+      "removed": true
+    },
+    {
+      "root": "/home/python/Quote/data/QuoteBak/company-profile-6hb-b2-a-business-T1Rju9",
+      "files": 10,
+      "logical_bytes": 2965,
+      "owned_no_live_process_or_authority": true,
+      "reconstructable": true,
+      "removed": true
+    },
+    {
+      "root": "/home/python/Quote/data/QuoteBak/company-profile-6hb-b1-ready-5j2Rjf",
+      "files": 305,
+      "logical_bytes": 11537092,
+      "owned_no_live_process_or_authority": true,
+      "reconstructable": true,
+      "removed": true
+    },
+    {
+      "root": "/home/python/Quote/data/QuoteBak/company-profile-6hb-b1-ready-Pzzrdd",
+      "files": 308,
+      "logical_bytes": 12333306,
+      "owned_no_live_process_or_authority": true,
+      "reconstructable": true,
+      "removed": true
+    },
+    {
+      "root": "/home/python/Quote/data/QuoteBak/company-profile-6hb-b2-a-live-fFWHKJ",
+      "files": 26,
+      "logical_bytes": 9821,
+      "persistent_proof_verified": true,
+      "four_units_inactive_collected_MainPID0": true,
+      "residual": "72byte temporary hardlink to started.json; explicit TERM interrupted main _exec between publish and unlink; complete stop terminal preserved; no business bug or rerun needed.",
+      "removed": true
+    },
+    {
+      "root": "/home/python/Quote/data/QuoteBak/company-profile-6hb-a-PyBtIQ",
+      "files": 5,
+      "logical_bytes": 1424252,
+      "purpose": "Only owned A baseline and original dirty-document backups; isolated staging completed, original files remain.",
+      "removed": true
+    }
+  ],
+  "cleanup_logical_bytes": 25334089
+}

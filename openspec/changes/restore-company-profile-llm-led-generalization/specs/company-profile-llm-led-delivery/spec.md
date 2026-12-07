@@ -2,6 +2,30 @@ Current policy: product v9 (2026-11-11), acceptance section 7.109 and company-pr
 
 ## ADDED Requirements
 
+### Requirement: Finite research hosting preserves business ownership and interruption evidence
+An explicitly authorized hosted research execution MUST delegate to the existing company-profile task owner with its exact plan, output/checkpoint scope and cumulative business budget. A supported finite process host MAY retain that worker independently of its submitting terminal, but MUST expose an effective lifetime and stop grace, preserve terminal status/cause, refuse duplicate execution of the same hosted identity and disable automatic restart. It MUST NOT bypass tool or sandbox restrictions, alter production services, create a second business loop, reset a started task budget or infer a successful supplier response from process state. Host/session limitations MUST remain explicit.
+
+#### Scenario: The submitting command returns while the research worker continues
+- **WHEN** a finite approved research job is submitted to the supported host
+- **THEN** its identity, effective lifetime and output ownership are recorded and later status/stop refer to that exact worker
+- **AND** a repeated start cannot execute the same task again, and business deadlines and request/token limits remain enforced by the original owner
+
+#### Scenario: The hosted process is stopped or reaches its lifetime
+- **WHEN** an explicit stop or runtime limit ends the worker
+- **THEN** the terminal cause remains inspectable even if the host collects the transient unit
+- **AND** already completed work remains saved, unreturned supplier calls remain unknown, and neither automatic resend nor a new allowance is inferred
+
+#### Scenario: A saved-stage successor follows a failed batch
+- **WHEN** an explicitly approved bounded successor consumes original saved stages
+- **THEN** the original report, author, response/hash and stage lineage remain bound through the existing recovery and writer owners without repeating completed requests
+- **AND** its result is a separate continuation, not a retrospective pass of the failed original batch or permission to dispatch other companies
+
+#### Scenario: A process died before completed review metadata was persisted
+- **WHEN** a new explicitly selected saved-wire policy supplies the unchanged original reading and complete successful stage wires with matching request/response identities and original ledger attribution
+- **THEN** the existing review owner MUST validate and consume only that sequential accepted prefix and execute only unfinished shards/macro/repair/final stages, without caller-authored quality_review or another extraction
+- **AND** unfinished or inconsistent responses remain unknown or rejected, each repair still needs its own actual final acceptance, and duplicate/stale/cross-report/tampered inputs fail before any send
+- **AND** finite-request admission uses the validated remaining stages rather than the whole original review or an unchecked caller count; historical policies and failed records remain unchanged
+
 ### Requirement: Fallible model review preserves uncertainty and bounded use
 The extraction and source-review stages MUST retain actual model/reasoning attribution. Logical pool names, cost, two agreeing responses and a completed review MUST NOT be represented as guarantees of semantic truth or independent error probabilities. Existing permitted fallback routing MAY select the same model; reports MUST disclose that observation without silently changing shared routing or adding another call. Demonstrated local defects MUST be distinguished from semantic mistakes already present in saved model output.
 

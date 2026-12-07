@@ -1,0 +1,371 @@
+{
+  "schema_version": "company_profile_6hb_hosted_controlled.v1",
+  "state": "passed_after_explicit_cwd_bootstrap_fix",
+  "original_failure": {
+    "finished_at": 1796649103.6219444,
+    "result": "failed",
+    "runtime_limit_evidence": {
+      "earlier_effective_stop": false,
+      "latest_runtime_bound_monotonic": 971940.792490604,
+      "observed_monotonic": 971312.54058217
+    },
+    "runtime_max_sec": 630,
+    "session_limit": "Linger=no: user-manager/session shutdown may stop this run",
+    "state": "terminal",
+    "stop_grace_sec": 20,
+    "stop_requested": false,
+    "stop_response": null,
+    "telemetry": {
+      "EXIT_CODE": "exited",
+      "EXIT_STATUS": "1",
+      "SERVICE_RESULT": "exit-code"
+    },
+    "unit": "quote-cp-6hb-7b8163836c49c44be1046cfd.service"
+  },
+  "fixed_terminal": {
+    "finished_at": 1796650016.1853535,
+    "result": "normal",
+    "runtime_limit_evidence": {
+      "earlier_effective_stop": false,
+      "latest_runtime_bound_monotonic": 972738.954275134,
+      "observed_monotonic": 972225.103990445
+    },
+    "runtime_max_sec": 630,
+    "session_limit": "Linger=no: user-manager/session shutdown may stop this run",
+    "state": "terminal",
+    "stop_grace_sec": 20,
+    "stop_requested": false,
+    "stop_response": null,
+    "telemetry": {
+      "EXIT_CODE": "exited",
+      "EXIT_STATUS": "0",
+      "SERVICE_RESULT": "success"
+    },
+    "unit": "quote-cp-6hb-6e0d33945b4f4f24b7189424.service"
+  },
+  "same_private_cwd_diagnosis": "ConfigurationError(CONFIG_FILE_NOT_FOUND) before any supplier; explicit os.chdir(app_root) added in card bootstrap only",
+  "business_proof_sha256": "b3c079726981764a1794786d4e0980f3bbac0bdc559dc4f333a7aa0dbaff8268",
+  "controlled": {
+    "002020.SZ": {
+      "state": "controlled_configured_entry_completed_NOT_REAL",
+      "owner_entry": "execute_configured_task -> original TaskService -> writer",
+      "controlled_requests": 1,
+      "request_kinds": [
+        "final"
+      ],
+      "retained_successful_calls": 8,
+      "retained_request_ids": [
+        "bp-work-a1ffeec61ca328f8ceec203c:workpaper:review:shard-01",
+        "bp-work-a1ffeec61ca328f8ceec203c:workpaper:review:shard-02",
+        "bp-work-a1ffeec61ca328f8ceec203c:workpaper:review:shard-03",
+        "bp-work-a1ffeec61ca328f8ceec203c:workpaper:review:shard-04",
+        "bp-work-a1ffeec61ca328f8ceec203c:workpaper:review:shard-05",
+        "bp-work-a1ffeec61ca328f8ceec203c:workpaper:review:shard-06",
+        "bp-work-a1ffeec61ca328f8ceec203c:workpaper:review:macro",
+        "bp-work-a1ffeec61ca328f8ceec203c:workpaper:repair"
+      ],
+      "successful_stages_resent": 0,
+      "checked_facts": 52,
+      "quality_status": "completed_with_open_findings",
+      "persisted_review_calls": 9,
+      "every_call_has_exact_persisted_receipt": true,
+      "own_final_candidates": [
+        "BIZ-01",
+        "BIZ-05",
+        "BIZ-06",
+        "DRV-03",
+        "DRV-04",
+        "DRV-05",
+        "FTR-03",
+        "MIX-06",
+        "OPS-01",
+        "OPS-08",
+        "PRD-01",
+        "PRD-02",
+        "PRD-03",
+        "PRD-04",
+        "REV-01"
+      ],
+      "own_final_accepted": 15,
+      "accepted_findings": 16,
+      "raw_record_sha256": "0f8ed98fee1c027725794d82fc1f755e863547813d689bfeaf15b216c1e2493d",
+      "controlled_workpaper_sha256": "8e3f97f19707c0771cde98952101c971563e8c3c84f84ffd824db395d0714fb3",
+      "author_source_scope_unchanged": true,
+      "query_export_fresh_disk_equal": true,
+      "original_input_unchanged": true,
+      "idempotent_no_second_send": true,
+      "owner_min_physical_preflight": 1,
+      "actual_request_sizes": [
+        {
+          "index": 1,
+          "kind": "final",
+          "payload_utf8_bytes": 211668,
+          "reserved_input_tokens": 211924,
+          "effective_output_tokens": 60000
+        }
+      ],
+      "original_quality_review_still_null": true,
+      "controlled_output_is_future_input": false
+    },
+    "603040.SH": {
+      "state": "controlled_configured_entry_completed_NOT_REAL",
+      "owner_entry": "execute_configured_task -> original TaskService -> writer",
+      "controlled_requests": 5,
+      "request_kinds": [
+        "shard",
+        "shard",
+        "macro",
+        "repair",
+        "final"
+      ],
+      "retained_successful_calls": 4,
+      "retained_request_ids": [
+        "bp-work-8ccf526d798b9bfc8a17209b:workpaper:review:shard-01",
+        "bp-work-8ccf526d798b9bfc8a17209b:workpaper:review:shard-02",
+        "bp-work-8ccf526d798b9bfc8a17209b:workpaper:review:shard-03",
+        "bp-work-8ccf526d798b9bfc8a17209b:workpaper:review:shard-04"
+      ],
+      "successful_stages_resent": 0,
+      "checked_facts": 52,
+      "quality_status": "completed_with_open_findings",
+      "persisted_review_calls": 9,
+      "every_call_has_exact_persisted_receipt": true,
+      "own_final_candidates": [
+        "F-BS-01",
+        "F-OI-05",
+        "F-PS-02",
+        "N-PS-02",
+        "N-PS-03",
+        "N-PS-05",
+        "N-RM-02",
+        "N-RM-03"
+      ],
+      "own_final_accepted": 8,
+      "accepted_findings": 8,
+      "raw_record_sha256": "24b28a53469874427cdd91a86d6be4b71094eb3aafdaea525da79f5bcf71241f",
+      "controlled_workpaper_sha256": "a43557e0604d59bbb18e91ae0224191269410985fb2189006997588e8e89aa79",
+      "author_source_scope_unchanged": true,
+      "query_export_fresh_disk_equal": true,
+      "original_input_unchanged": true,
+      "idempotent_no_second_send": true,
+      "owner_min_physical_preflight": 5,
+      "actual_request_sizes": [
+        {
+          "index": 1,
+          "kind": "shard",
+          "payload_utf8_bytes": 48122,
+          "reserved_input_tokens": 48378,
+          "effective_output_tokens": 60000
+        },
+        {
+          "index": 2,
+          "kind": "shard",
+          "payload_utf8_bytes": 32556,
+          "reserved_input_tokens": 32812,
+          "effective_output_tokens": 60000
+        },
+        {
+          "index": 3,
+          "kind": "macro",
+          "payload_utf8_bytes": 157963,
+          "reserved_input_tokens": 158219,
+          "effective_output_tokens": 60000
+        },
+        {
+          "index": 4,
+          "kind": "repair",
+          "payload_utf8_bytes": 144532,
+          "reserved_input_tokens": 144788,
+          "effective_output_tokens": 60000
+        },
+        {
+          "index": 5,
+          "kind": "final",
+          "payload_utf8_bytes": 143952,
+          "reserved_input_tokens": 144208,
+          "effective_output_tokens": 60000
+        }
+      ],
+      "original_quality_review_still_null": true,
+      "controlled_output_is_future_input": false
+    }
+  },
+  "resources_proposal": {
+    "state": "ENGINEERING_READY_PROPOSAL_NOT_AUTHORIZED",
+    "companies": {
+      "002020.SZ": {
+        "logical_stages": [
+          "final"
+        ],
+        "new_logical_max": 1,
+        "new_physical_max": 2,
+        "new_recoveries_max": 1,
+        "max_per_logical_request": 1,
+        "logical_seconds": 2700,
+        "task_seconds": 3300,
+        "new_tokens_max": 1000000,
+        "measured_controlled_reservation": 271924,
+        "full_draft_bytes": 274817,
+        "unknown_repair_length_scenario": [
+          {
+            "stage": "final",
+            "input_bytes_bound": 211924,
+            "output_bound": 120000
+          }
+        ],
+        "scenario_with_recovery_and_feedback": 667944,
+        "scenario_rounded_100k": 700000,
+        "old_ledger": {
+          "physical_requests": 11,
+          "charged_tokens": 661425,
+          "reported_tokens": 389501,
+          "unknown_reserved_tokens": 271924,
+          "unknown_attempts": [
+            {
+              "sequence": 11,
+              "request_id": "144d6ca3c0294342933f040eda3f43e9",
+              "logical_request_id": "5bb0396b05f4d3eb6b01a11173c0a5781aaa829b13e8f57ea879e6d1401555b5",
+              "source_label": "scorpio:grok-4.7",
+              "attempt": 1,
+              "profile": "workpaper_review__scorpio_grok",
+              "provider_resource": "scorpio:grok",
+              "model": "grok-4.7",
+              "reserved_input_tokens": 211924,
+              "reserved_output_tokens": 60000,
+              "charged_tokens": 271924,
+              "charged_cost_cny": "unknown",
+              "usage": null,
+              "status": "reserved",
+              "billing_basis": "unpriced_development_observation",
+              "cost_status": "unknown"
+            }
+          ],
+          "cost_cny": "unknown"
+        },
+        "old_plus_new_tokens_max": 1661425,
+        "old_plus_new_physical_max": 13,
+        "priced_portion_limit_cny": "10",
+        "unpriced_total_cny": "unknown"
+      },
+      "603040.SH": {
+        "logical_stages": [
+          "shard",
+          "shard",
+          "macro",
+          "repair",
+          "final"
+        ],
+        "new_logical_max": 5,
+        "new_physical_max": 10,
+        "new_recoveries_max": 5,
+        "max_per_logical_request": 1,
+        "logical_seconds": 2700,
+        "task_seconds": 14100,
+        "new_tokens_max": 4000000,
+        "measured_controlled_reservation": 828405,
+        "full_draft_bytes": 212306,
+        "unknown_repair_length_scenario": [
+          {
+            "stage": "shard",
+            "input_bytes_bound": 48378,
+            "output_bound": 120000
+          },
+          {
+            "stage": "shard",
+            "input_bytes_bound": 32812,
+            "output_bound": 120000
+          },
+          {
+            "stage": "macro",
+            "input_bytes_bound": 158219,
+            "output_bound": 120000
+          },
+          {
+            "stage": "repair",
+            "input_bytes_bound": 357094,
+            "output_bound": 120000
+          },
+          {
+            "stage": "final",
+            "input_bytes_bound": 356514,
+            "output_bound": 120000
+          }
+        ],
+        "scenario_with_recovery_and_feedback": 3126514,
+        "scenario_rounded_100k": 3200000,
+        "old_ledger": {
+          "physical_requests": 7,
+          "charged_tokens": 294130,
+          "reported_tokens": 185756,
+          "unknown_reserved_tokens": 108374,
+          "unknown_attempts": [
+            {
+              "sequence": 7,
+              "request_id": "4c7a62072ca14c76a37ebea8b7f1e1f8",
+              "logical_request_id": "2b53e8db31437913bf3e6103610f769cb279649284ced7724844b4b6361cd683",
+              "source_label": "scorpio:grok-4.7",
+              "attempt": 1,
+              "profile": "workpaper_review__scorpio_grok",
+              "provider_resource": "scorpio:grok",
+              "model": "grok-4.7",
+              "reserved_input_tokens": 48374,
+              "reserved_output_tokens": 60000,
+              "charged_tokens": 108374,
+              "charged_cost_cny": "unknown",
+              "usage": null,
+              "status": "reserved",
+              "billing_basis": "unpriced_development_observation",
+              "cost_status": "unknown"
+            }
+          ],
+          "cost_cny": "unknown"
+        },
+        "old_plus_new_tokens_max": 4294130,
+        "old_plus_new_physical_max": 17,
+        "priced_portion_limit_cny": "10",
+        "unpriced_total_cny": "unknown"
+      }
+    },
+    "group": {
+      "stocks": [
+        "002020.SZ",
+        "603040.SH"
+      ],
+      "max_in_flight": 1,
+      "seconds": 17400,
+      "new_logical_max": 6,
+      "new_physical_max": 12,
+      "new_recoveries_max": 6,
+      "new_tokens_max": 5000000,
+      "old_GZ_physical": 27,
+      "old_GZ_charged_tokens": 1261526,
+      "old_GZ_unknown_reserved_tokens": 380298,
+      "old_GZ_plus_new_tokens_max": 6261526,
+      "unpriced_total_cny": "unknown"
+    },
+    "caveats": [
+      "Actual wire sizes are conservative UTF8 admission reservations, not actual tokens or fees",
+      "New XZB repair scenario allows one complete original workpaper extra per repair/final and 120k output; reject any overrun",
+      "Original completed calls/unknown reservations stay charged; original failure not rescored",
+      "Original double-pool contracts retained; A owns final freeze, finite host and concrete external approval"
+    ],
+    "new_real_calls": 0
+  },
+  "source_sha256": {
+    "research/company_profile/workpaper_review.py": "ec9c94240d4cd4f164d86c3795c4bb86ca1be673952d441a249fe2825fbf8667",
+    "research/company_profile/operations.py": "2843b880fdb4fcd1ae7bf9f5d71fb77cc8335bb905e46f1b24b9a99511fb95bc",
+    "research/company_profile/reads.py": "8fd731f2924d768f0caef045c0759ce56fd2d89419c64e17827f7aafa7c816ab",
+    "research/company_profile/task_entry.py": "8b941b6d46484ce5df73f1d717647a58801685c553832b044507e5ab5ff3e146",
+    "research/company_profile/runtime.py": "0df23e7e13a8861f7764b8960f3a372eb8d4769c85d361782d82e60e3b39e9f8",
+    "openspec/changes/restore-company-profile-llm-led-generalization/workpaper-hosted-saved-follow-up-20261207/engineering/hosted_execution.py": "ed3d4efa1b905ab96c42398b9b9dceb7c3f9a1074ef48257a5a2cb2c60a01cfb",
+    "openspec/changes/restore-company-profile-llm-led-generalization/workpaper-hosted-saved-follow-up-20261207/engineering/prepare_saved_followup.py": "34d901cfee9b1b3988052a18ccafe828e945e6bfe9dfa4445a74ef586d5e2a53",
+    "openspec/changes/restore-company-profile-llm-led-generalization/workpaper-hosted-saved-follow-up-20261207/engineering/controlled_verify.py": "32e6b19631bde7cf0196b626a0c31964194d504144ad9e1b370aea66eaa7d79c",
+    "openspec/changes/restore-company-profile-llm-led-generalization/workpaper-hosted-saved-follow-up-20261207/engineering/test_live_saved_followup.py": "bd9b07f346ec70aa5179b3b0d7cc82a47be03512016cb408df6d77a39d2c39b1",
+    "openspec/changes/restore-company-profile-llm-led-generalization/workpaper-hosted-saved-follow-up-20261207/engineering/verify_hosted_lifecycle.py": "ec15b7597c40ea0c707d13ddb95f056b742aa0186b18fedad387243dfa2b6501",
+    "openspec/changes/restore-company-profile-llm-led-generalization/workpaper-hosted-saved-follow-up-20261207/engineering/test_hosted_execution.py": "cbb61d0225e4134095a462cdd6c0cc8b004175c01eaabcf452699e1ac4fcaab9",
+    "openspec/changes/restore-company-profile-llm-led-generalization/workpaper-hosted-saved-follow-up-20261207/engineering/live_saved_followup.py": "7edc06c27508ff6f34d5be04be561ecc3efaa30a136849fc38f968c23cad96cc"
+  },
+  "network_attempts": [],
+  "supplier_requests": 0,
+  "interpretation": "Original real saved records, local original gateway validation and controlled missing responses exercise actual TaskService/writer/fresh reads. No current semantic quality claim; controlled outputs never become future live inputs."
+}

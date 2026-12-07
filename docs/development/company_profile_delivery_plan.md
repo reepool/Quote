@@ -1,5 +1,7 @@
 # 公司画像交付路径与开发任务卡
 
+2026-12-07 [6.HB工程/托管已可审，真实后段待批](../../openspec/changes/restore-company-profile-llm-led-generalization/workpaper-hosted-saved-follow-up-20261207/result.md)：同卡A冻/B1原owner保存wire接续/B2有限托管连续落实。京新8阶段保留只余final、新坐标4分片保留余5，26专项/50兼容及原TaskService实际host受控→writer/三读成立；host首config相对cwd故障已查明最小修正，历史143发送者不强猜。300代码/config/host封存和未授权两计划已备，0新供应商；下一仅一次具体批准的两股原后段，串行/5M/12物理/18000绝对组秒，有价各10元/无价unknown，原失败/未知预留不改。审批及结束清唯一待批根，其他本人测试物一套证据后清、隔离Git同卡；不自动17未派/新20/100/主119601发布或生产。
+
 2026-12-07 [6.HA零模型生命周期诊断已交](../../openspec/changes/restore-company-profile-llm-led-generalization/workpaper-execution-lifecycle-validation-20261207/result.md)：正常/受控TERM/1875秒三例通过，长例退出0未复现，原GZ143发送者仍未知；不把同线程4475秒成功反例忽略而断言固定30分钟。下一P2由执行工具/托管维护方补原终止、有效timeout和回收证据，A负责使用可明确支持长预算的入口；暂无交LLM组改网关的依据。毛利率既有三指标限用保持，可选现金流绑定损失登记画像owner后置，不扩语义规则/逐股付费。0新业务模型/主119601/共享13改动，旧失败不改；本卡不自动重发两在途或重开17未派/新20/100/生产。有限Review、strict、保护/本人清理及隔离Git同卡收口。
 
 2026-12-07 [6.GZ固定20一次执行已止损结束](../../openspec/changes/restore-company-profile-llm-led-generalization/workpaper-v19-prospective20-20261207/result.md)：授权后403app/config/20计划/源私有冻结及同进程联网预检，3入口实用，航天1完整、京新/新坐标2在途因发送进程SIGTERM143中断，17未派。27物理/1261526账本/0恢复/费用unknown，原95%核心最优上限已90%而止损；不重开/重发。航天核心3/3、4实际修订有据，全核35经济束34支持1未确证；3毛利率变动精确限用，三稿读取及479原件归档通过。明确未通过而非把环境中断当模型能力失败；A须先证长任务托管覆盖长预算，再另裁保存两稿后段/未派名额，不循环重抽20、堆语义规则或自动新组/100/主119601发布/生产。主601/shared13/旧分/dirty保护，末审及本人临时清理/Git沿同卡结果。
