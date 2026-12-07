@@ -1,0 +1,534 @@
+{
+  "state": "planned_resource_recommendation_not_authorization",
+  "method": "Existing ledger: actual compact UTF8 request payload bytes + 256 framing + effective output. Scenario payload lengths below are explicit estimates; real wire admission remains authoritative. The15M allowance is a conservative UTF8 ledger ceiling, not predicted supplier token demand.",
+  "profile_formula": "effective_output=min(max(requested_output, profile.min_output_tokens), profile.max_output_tokens_cap)",
+  "profiles": [
+    {
+      "name": "semantic_extraction__scorpio_deepseek",
+      "model": "deepseek-v4-flash",
+      "reasoning_effort": "high",
+      "logical_seconds": 1800.0,
+      "attempt_seconds": 600.0,
+      "min_output_tokens": 32768,
+      "cap": 65536,
+      "effective_selection": 32768,
+      "effective_standard": 60000,
+      "effective_long": 65536
+    },
+    {
+      "name": "semantic_extraction__zai",
+      "model": "glm-5.3-flash",
+      "reasoning_effort": "high",
+      "logical_seconds": 2700.0,
+      "attempt_seconds": 900.0,
+      "min_output_tokens": 32768,
+      "cap": 65536,
+      "effective_selection": 32768,
+      "effective_standard": 60000,
+      "effective_long": 65536
+    },
+    {
+      "name": "semantic_extraction__deepseek",
+      "model": "deepseek-flash",
+      "reasoning_effort": "high",
+      "logical_seconds": 1800.0,
+      "attempt_seconds": 600.0,
+      "min_output_tokens": 32768,
+      "cap": 65536,
+      "effective_selection": 32768,
+      "effective_standard": 60000,
+      "effective_long": 65536
+    },
+    {
+      "name": "workpaper_review__scorpio_grok",
+      "model": "grok-4.7",
+      "reasoning_effort": "high",
+      "logical_seconds": 2700.0,
+      "attempt_seconds": 900.0,
+      "min_output_tokens": 16384,
+      "cap": 65536,
+      "effective_selection": 16384,
+      "effective_standard": 60000,
+      "effective_long": 65536
+    },
+    {
+      "name": "workpaper_review__scorpio_chatgpt_sol",
+      "model": "gpt-6.2-sol",
+      "reasoning_effort": "xhigh",
+      "logical_seconds": 2700.0,
+      "attempt_seconds": 900.0,
+      "min_output_tokens": 16384,
+      "cap": 65536,
+      "effective_selection": 16384,
+      "effective_standard": 60000,
+      "effective_long": 65536
+    },
+    {
+      "name": "workpaper_review__scorpio_deepseek",
+      "model": "deepseek-v4-flash",
+      "reasoning_effort": "high",
+      "logical_seconds": 2700.0,
+      "attempt_seconds": 600.0,
+      "min_output_tokens": 32768,
+      "cap": 65536,
+      "effective_selection": 32768,
+      "effective_standard": 60000,
+      "effective_long": 65536
+    },
+    {
+      "name": "workpaper_review__deepseek",
+      "model": "deepseek-flash",
+      "reasoning_effort": "high",
+      "logical_seconds": 2700.0,
+      "attempt_seconds": 600.0,
+      "min_output_tokens": 32768,
+      "cap": 65536,
+      "effective_selection": 32768,
+      "effective_standard": 60000,
+      "effective_long": 65536
+    }
+  ],
+  "observed_old_GY": {
+    "archive_sha256": "4fc2643c261a01e8011effd054e2d02964bc53305f8b46f3cdb364849dd9c28c",
+    "companies": [
+      {
+        "instrument_id": "000626.SZ",
+        "facts": 7,
+        "fact_json_bytes": 3162,
+        "mean_fact_bytes": 452,
+        "full_source_bytes": 40392,
+        "largest_shard_source_bytes": 18344,
+        "largest_shard_source_fraction": 0.4541493365022777
+      },
+      {
+        "instrument_id": "600926.SH",
+        "facts": 78,
+        "fact_json_bytes": 53089,
+        "mean_fact_bytes": 681,
+        "full_source_bytes": 161802,
+        "largest_shard_source_bytes": 53809,
+        "largest_shard_source_fraction": 0.3325607841683045
+      },
+      {
+        "instrument_id": "300308.SZ",
+        "facts": 44,
+        "fact_json_bytes": 43983,
+        "mean_fact_bytes": 1000,
+        "full_source_bytes": 150926,
+        "largest_shard_source_bytes": 45180,
+        "largest_shard_source_fraction": 0.29935200031803666
+      },
+      {
+        "instrument_id": "603882.SH",
+        "facts": 20,
+        "fact_json_bytes": 22548,
+        "mean_fact_bytes": 1128,
+        "full_source_bytes": 146249,
+        "largest_shard_source_bytes": 51221,
+        "largest_shard_source_fraction": 0.35023145457404836
+      },
+      {
+        "instrument_id": "300413.SZ",
+        "facts": 73,
+        "fact_json_bytes": 51811,
+        "mean_fact_bytes": 710,
+        "full_source_bytes": 164192,
+        "largest_shard_source_bytes": 48258,
+        "largest_shard_source_fraction": 0.2939120054570259
+      },
+      {
+        "instrument_id": "000157.SZ",
+        "facts": 23,
+        "fact_json_bytes": 20038,
+        "mean_fact_bytes": 872,
+        "full_source_bytes": 175357,
+        "largest_shard_source_bytes": 56108,
+        "largest_shard_source_fraction": 0.3199644154496256
+      }
+    ],
+    "larger_draft_max_mean_fact_bytes": 1000,
+    "larger_draft_max_shard_source_fraction": 0.3325607841683045
+  },
+  "output_requests": {
+    "selection": 2500,
+    "standard_extraction_review_repair_final": 60000,
+    "long_extraction_source_characters_over": 40000,
+    "long_extraction": 120000,
+    "note": "All current caps clamp long 120000 requests to 65536. Selection reserves the profile floor; cap-escalation recovery is also included at cap."
+  },
+  "source_boundaries": {
+    "soft_target": [
+      35000,
+      55000
+    ],
+    "multi_section_aggregate": 80000,
+    "one_compact_reselection": true,
+    "one_indivisible_section_limit": 160000,
+    "selected_layout_packet_limit": 500000,
+    "enrichment_aggregate_80k_guard": false,
+    "note": "Single-section exception and PDF layout expansion are real. Small enrich 20k is a sizing assumption, not an enforced new source cap; large enrich can exhaust the original shared ledger."
+  },
+  "capacity_scenario": {
+    "main_facts": 120,
+    "main_K": 12,
+    "enrichment_facts": 20,
+    "enrichment_K": 2,
+    "main_ordinary": 17,
+    "one_enrichment": 7,
+    "compact_reselection_extra": 1,
+    "existing_split_fallback_extra": 2,
+    "logical_capacity": 27,
+    "recoveries": 8,
+    "physical_cap": 35,
+    "formula": "(2 + K_main + 3) + (2 + K_enrich + 3) + 1 compact reselect + 2 split phases + 8 recoveries = 35",
+    "note": "Capacity estimates are not fact count limits. Never drop facts at 120/20 or truncate shards. Counts remain dynamic; at a hard resource boundary retain pending/partial draft and stop without a new window."
+  },
+  "scenarios": [
+    {
+      "name": "normal_multi_section_80k",
+      "source_characters": 80000,
+      "main_source_bytes": 256384,
+      "shard_source_fraction": 0.4,
+      "draft_fact_mean_bytes": 1024,
+      "main_reservations": [
+        131328,
+        131328,
+        354944,
+        354944,
+        354944,
+        211354,
+        211354,
+        211354,
+        211354,
+        211354,
+        211354,
+        211354,
+        211354,
+        211354,
+        211354,
+        211354,
+        211354,
+        494208,
+        633472,
+        633472
+      ],
+      "enrichment_reservations": [
+        131328,
+        174944,
+        185184,
+        185184,
+        203616,
+        232288,
+        232288
+      ],
+      "main_base": 5624888,
+      "enrichment_base": 1344832,
+      "base_total": 6969720,
+      "eight_largest_distinct_logical_recoveries": 3290560,
+      "feedback_margin": 32768,
+      "total_conservative_reservation": 10293048,
+      "rounded_100k": 10300000,
+      "within_existing_15m_task_plan_cap": true
+    },
+    {
+      "name": "single_indivisible_section_160k",
+      "source_characters": 160000,
+      "main_source_bytes": 496384,
+      "shard_source_fraction": 0.4,
+      "draft_fact_mean_bytes": 1024,
+      "main_reservations": [
+        131328,
+        131328,
+        594944,
+        594944,
+        594944,
+        307354,
+        307354,
+        307354,
+        307354,
+        307354,
+        307354,
+        307354,
+        307354,
+        307354,
+        307354,
+        307354,
+        307354,
+        734208,
+        873472,
+        873472
+      ],
+      "enrichment_reservations": [
+        131328,
+        174944,
+        185184,
+        185184,
+        203616,
+        232288,
+        232288
+      ],
+      "main_base": 8216888,
+      "enrichment_base": 1344832,
+      "base_total": 9561720,
+      "eight_largest_distinct_logical_recoveries": 4880692,
+      "feedback_margin": 32768,
+      "total_conservative_reservation": 14475180,
+      "rounded_100k": 14500000,
+      "within_existing_15m_task_plan_cap": true
+    },
+    {
+      "name": "all_shards_share_entire_single_section",
+      "source_characters": 160000,
+      "main_source_bytes": 496384,
+      "shard_source_fraction": 1.0,
+      "draft_fact_mean_bytes": 1024,
+      "main_reservations": [
+        131328,
+        131328,
+        594944,
+        594944,
+        594944,
+        605184,
+        605184,
+        605184,
+        605184,
+        605184,
+        605184,
+        605184,
+        605184,
+        605184,
+        605184,
+        605184,
+        605184,
+        734208,
+        873472,
+        873472
+      ],
+      "enrichment_reservations": [
+        131328,
+        174944,
+        185184,
+        185184,
+        203616,
+        232288,
+        232288
+      ],
+      "main_base": 11790848,
+      "enrichment_base": 1344832,
+      "base_total": 13135680,
+      "eight_largest_distinct_logical_recoveries": 5507072,
+      "feedback_margin": 32768,
+      "total_conservative_reservation": 18675520,
+      "rounded_100k": 18700000,
+      "within_existing_15m_task_plan_cap": false
+    },
+    {
+      "name": "layout_packet_500k_character_stress",
+      "source_characters": 500000,
+      "main_source_bytes": 1516384,
+      "shard_source_fraction": 1.0,
+      "draft_fact_mean_bytes": 1024,
+      "main_reservations": [
+        131328,
+        131328,
+        1614944,
+        1614944,
+        1614944,
+        1625184,
+        1625184,
+        1625184,
+        1625184,
+        1625184,
+        1625184,
+        1625184,
+        1625184,
+        1625184,
+        1625184,
+        1625184,
+        1625184,
+        1754208,
+        1893472,
+        1893472
+      ],
+      "enrichment_reservations": [
+        131328,
+        174944,
+        185184,
+        185184,
+        203616,
+        232288,
+        232288
+      ],
+      "main_base": 30150848,
+      "enrichment_base": 1344832,
+      "base_total": 31495680,
+      "eight_largest_distinct_logical_recoveries": 13667072,
+      "feedback_margin": 32768,
+      "total_conservative_reservation": 45195520,
+      "rounded_100k": 45200000,
+      "within_existing_15m_task_plan_cap": false
+    }
+  ],
+  "recommended": {
+    "company_tokens": 15000000,
+    "company_physical": 35,
+    "company_recoveries": 8,
+    "max_recoveries_per_logical_request": 1,
+    "company_absolute_seconds": 18000,
+    "logical_seconds": 2700,
+    "max_in_flight": 2,
+    "company_priced_portion_cny": "10",
+    "group_companies": 20,
+    "group_tokens": 300000000,
+    "group_physical": 700,
+    "group_recoveries": 160,
+    "group_priced_portion_cny": "200",
+    "unpriced_total": "unknown",
+    "group_wall_seconds": 180600,
+    "group_wall_formula": "ceil(20/2)*18000+600 startup/drain; do not admit a company lacking its original full window",
+    "serial_HTTP_wall_seconds": 360600,
+    "time_basis": "A ruling: GY actual78-fact draft about2522s plus ordinary first-read and one small enrichment with realistic headroom.18,000/company and180,600/group are hard run ceilings, not expected durations;35 physical requests are not guaranteed900s each. Original deadlines never reset.",
+    "capacity_plan_changed_without_controlled_chain_rerun": true
+  },
+  "limitations": [
+    "These are finite preparation ceilings, not supplier authorization or a cost commitment.",
+    "A retained source/shard length scenario is not a schema upper bound for arbitrary new drafts, findings or repeated evidence.",
+    "Stress cases above15M cannot be guaranteed complete by the existing task-plan maximum; preserve partial output, never clip facts, extend a window or silently change the contract.",
+    "No cache savings or503 savings are assumed; usage/reservations/reasoning/cache and unknown billing remain separate.",
+    "execute_configured_task currently constructs LlmRunBudget(prices={}); priced_cost_cny=10 is the declared known-price allowance, not proof of enforceable all-provider invoiced cost. No known-price table or unknown total is invented."
+  ],
+  "card": "6.HC",
+  "authorization": "not_authorized",
+  "concrete_profiles": [
+    {
+      "model": "deepseek-v4-flash",
+      "reasoning_effort": "high",
+      "min_output_tokens": 32768,
+      "cap": 65536,
+      "effective_selection": 32768,
+      "effective_standard": 60000,
+      "effective_long": 65536,
+      "route_members": [
+        {
+          "name": "semantic_extraction__scorpio_deepseek",
+          "logical_seconds": 1800.0,
+          "attempt_seconds": 600.0
+        },
+        {
+          "name": "workpaper_review__scorpio_deepseek",
+          "logical_seconds": 2700.0,
+          "attempt_seconds": 600.0
+        }
+      ]
+    },
+    {
+      "model": "glm-5.3-flash",
+      "reasoning_effort": "high",
+      "min_output_tokens": 32768,
+      "cap": 65536,
+      "effective_selection": 32768,
+      "effective_standard": 60000,
+      "effective_long": 65536,
+      "route_members": [
+        {
+          "name": "semantic_extraction__zai",
+          "logical_seconds": 2700.0,
+          "attempt_seconds": 900.0
+        }
+      ]
+    },
+    {
+      "model": "deepseek-flash",
+      "reasoning_effort": "high",
+      "min_output_tokens": 32768,
+      "cap": 65536,
+      "effective_selection": 32768,
+      "effective_standard": 60000,
+      "effective_long": 65536,
+      "route_members": [
+        {
+          "name": "semantic_extraction__deepseek",
+          "logical_seconds": 1800.0,
+          "attempt_seconds": 600.0
+        },
+        {
+          "name": "workpaper_review__deepseek",
+          "logical_seconds": 2700.0,
+          "attempt_seconds": 600.0
+        }
+      ]
+    },
+    {
+      "model": "grok-4.7",
+      "reasoning_effort": "high",
+      "min_output_tokens": 16384,
+      "cap": 65536,
+      "effective_selection": 16384,
+      "effective_standard": 60000,
+      "effective_long": 65536,
+      "route_members": [
+        {
+          "name": "workpaper_review__scorpio_grok",
+          "logical_seconds": 2700.0,
+          "attempt_seconds": 900.0
+        }
+      ]
+    },
+    {
+      "model": "gpt-6.2-sol",
+      "reasoning_effort": "xhigh",
+      "min_output_tokens": 16384,
+      "cap": 65536,
+      "effective_selection": 16384,
+      "effective_standard": 60000,
+      "effective_long": 65536,
+      "route_members": [
+        {
+          "name": "workpaper_review__scorpio_chatgpt_sol",
+          "logical_seconds": 2700.0,
+          "attempt_seconds": 900.0
+        }
+      ]
+    }
+  ],
+  "observed_HB": {
+    "path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-hosted-saved-follow-up-20261207/execution/resources.json",
+    "sha256": "83056438c53b417a03db6b18947f11369e956a3bb5513aa243f5465d8bb05d8a",
+    "physical": 6,
+    "tokens": 238247,
+    "seconds": 1050.4779143333435,
+    "interpretation": "two saved suffixes, not a whole-run timing prediction"
+  },
+  "host_envelope": {
+    "company_business_seconds": 18000,
+    "company_runtime_max_sec": 18090,
+    "group_business_seconds": 180600,
+    "group_runtime_max_sec": 180720,
+    "stop_grace_sec": 30,
+    "extra_host_start_bound_sec": 15,
+    "terminal_graces": 2,
+    "restart": "no",
+    "max_in_flight": 2,
+    "roots": "separate process/storage/output/checkpoint per company; original HTTP lock unchanged"
+  },
+  "old_grants_reused": false,
+  "authorization_split": {
+    "ordinary_first_run": {
+      "entries": 20,
+      "proposed_only": true,
+      "tokens": 300000000,
+      "physical": 700,
+      "recoveries": 160,
+      "business_seconds": 180600,
+      "max_in_flight": 2
+    },
+    "successor_framework": {
+      "max_common_offline_corrections": 2,
+      "max_same_company_successors": 1,
+      "paid_entries_authorized": 0,
+      "reserved_additional_tokens": 0,
+      "reserved_additional_physical": 0,
+      "requires": "later concrete approval must explicitly cover any paid successor; no automatic second20"
+    }
+  }
+}

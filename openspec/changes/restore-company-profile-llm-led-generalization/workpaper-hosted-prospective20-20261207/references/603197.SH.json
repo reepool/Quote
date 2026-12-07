@@ -1,0 +1,41 @@
+{
+  "schema_version": "company_profile_independent_core_reference.v1",
+  "instrument_id": "603197.SH",
+  "name": "保隆科技",
+  "group": "manufacturing",
+  "document_version": "81292f2b6e20d876f6416a4b3f4070d7895b76b1fd460cf1bd8ba7120bf8dbb6",
+  "source_pdf": "/home/python/Quote/data/filings/announcements/blobs/81/81292f2b6e20d876f6416a4b3f4070d7895b76b1fd460cf1bd8ba7120bf8dbb6.pdf",
+  "fiscal_year": 2025,
+  "knowledge_cutoff": "2026-12-07",
+  "author": "A",
+  "source_read": "original_pdf_using_pypdfium2_not_model_output",
+  "page_numbering": "physical_pdf_1_based",
+  "physical_page_count": 195,
+  "before_business_supplier_send": true,
+  "not_sent_to_business_models": true,
+  "pages": [9, 10, 16, 17, 19, 20],
+  "eligibility": "B1_current_metadata_recheck_required_before_final_cohort_seal",
+  "core_denominator": ["C1", "C2", "C3"],
+  "C1": "研发、制造和销售汽车智能化和轻量化产品的汽车零部件企业，客户包含整车厂、一级供应商和独立售后流通商；不是整车生产或汽车运营。",
+  "C2": "主干产品须涵盖TPMS及配件/工具、智能悬架、汽车金属管件、气门嘴及配件、车用传感器及主要收入表中的其他类别。相关经营说明还列辅助驾驶、平衡块、BUSBAR/铝外饰件等，具体示例不要求逐型号全列，不将其他125513.27万元全部改名为ADAS。",
+  "C3": "以汽车零部件产品销售取得收入，既有OEM整车配套，也有AM售后市场；OEM客户经技术评审/定点/批准至批量供货，开口合同配年度或季度价格协议，AM按订单确认价格。不得只列行业汽车销量或把仓储销售等同收费仓储服务。",
+  "important_numbers": [
+    {"name": "2025营业收入", "raw": "8,747,278,762.43", "unit": "元", "page": 19},
+    {"name": "2025主营业务收入", "raw": "853,260.50", "unit": "万元", "page": 16},
+    {"name": "TPMS及配件和工具/智能悬架/汽车金属管件/气门嘴及配件/传感器/其他主营收入", "raw": "252326.18/160243.15/153712.98/82706.93/78757.99/125513.27", "unit": "万元", "page": 16},
+    {"name": "汽车OEM/汽车AM/非汽车主营收入占比", "raw": "81.27/17.78/0.95", "unit": "%", "page": 17}
+  ],
+  "anchors": [
+    {"page": 9, "quote": "公司致力于汽车智能化和轻量化产品的研发、制造和销售"},
+    {"page": 10, "quote": "主要客户包括全球主要的整车企业、一级供应商以及独立售后市场流通商"},
+    {"page": 10, "quote": "公司与客户签订的销售合同一般为开口合同"},
+    {"page": 16, "quote": "报告期内，公司主要产品的主营业务收入如下（单位：人民币万元）"}
+  ],
+  "risks": [
+    "营业收入8747278762.43元与主营业务853260.50万元不同，不能强行相等或把万元误作元。",
+    "产品/市场/地区/直发仓储是主营收入的交叉切片，不相加、不把统计切片当新法律实体。",
+    "第19页表头与第20页续表共同约束毛利率、金额和同比，毛利率变化原百分号不自动改成相对增速或百分点。",
+    "生产量只含自产、销售量含自产和外购，内部组件气门嘴在TPMS中的产销统计不同，不直接以销量减产量推库存。",
+    "未来海外工厂计划和预计投产与2025已实现经营分开，不以行业背景填公司当前产品或收入。"
+  ]
+}

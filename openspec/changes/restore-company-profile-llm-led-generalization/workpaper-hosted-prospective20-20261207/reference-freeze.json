@@ -1,0 +1,561 @@
+{
+  "schema_version": "company_profile_independent_reference_freeze.v1",
+  "cohort_id": "hosted-prospective20-20261207",
+  "frozen_at": "2026-12-07T15:50:55.534074+00:00",
+  "author": "A",
+  "company_count": 20,
+  "core_conditions": 60,
+  "reused_original_references": 17,
+  "new_original_PDF_references": 3,
+  "physical_page_read_count": 95,
+  "not_sent_to_business_models": true,
+  "cohort_sha256": "df57fd259b5d003a3264de70bd779192ed4b72e9d19ce4eaf6ae6c929f9a9461",
+  "scoring_layer": "first complete automatic chain before independent A protection; old failed scores excluded from current denominator",
+  "sample_seed": "6hc-hosted-prospective20-20261207-v1",
+  "references": {
+    "603181.SH": {
+      "path": "openspec/changes/restore-company-profile-llm-led-generalization/workpaper-v19-prospective20-20261207/references/603181.SH.json",
+      "sha256": "1778fa2fe7e9abf2c82bc22da5c774ac9b627f8cb444338ebd7910f8159e1dfd",
+      "document_version": "282aa7ba7585fb73aa5b3cb7462c62b48a93729c7b72297ee000a96757a9612f",
+      "core_denominator": [
+        "C1",
+        "C2",
+        "C3"
+      ],
+      "original_pdf_physical_pages": [
+        8,
+        9,
+        13,
+        14
+      ],
+      "source_read_by": "A",
+      "origin": "reused unchanged A reference from GZ before its supplier execution",
+      "source_page_text_sha256": {
+        "8": "b66166cd56a67477523910f8800dea14c53328f5bb6da27d8bda9740c949a659",
+        "9": "7a7566d8c9ffd146862c1e6f449ee48bbfee8a42f134b92f9e2c7a1e604a7d44",
+        "13": "1bd5c5436075a7bc4a873038857d54d4ae4eb76803af6417d22d5e4010df5a83",
+        "14": "63140950394874fff43524a7b09165a835a1f4bae11d4fc21010b2c5feffcd5c"
+      },
+      "not_sent_to_business_models": true
+    },
+    "920020.BJ": {
+      "path": "openspec/changes/restore-company-profile-llm-led-generalization/workpaper-v19-prospective20-20261207/references/920020.BJ.json",
+      "sha256": "64a183a00a408d6792cb487a6d7728863306b0f411c03fb768ee24ec2a8a730a",
+      "document_version": "cd4f495c519306020fd0be24234265df645592df1f385a40862fa0a4a9e675b0",
+      "core_denominator": [
+        "C1",
+        "C2",
+        "C3"
+      ],
+      "original_pdf_physical_pages": [
+        11,
+        12,
+        17
+      ],
+      "source_read_by": "A",
+      "origin": "reused unchanged A reference from GZ before its supplier execution",
+      "source_page_text_sha256": {
+        "11": "c183d54598789067e7b7e4f0549717edb7cf108aeec48e4617a61a48d2602cb9",
+        "12": "46219305f5a7f5b455e1167f06f2e38a6e93e510d47637260b5071a62a8825d9",
+        "17": "b71e1034f7f58fbe5e25799280244b9ab8d5b5f782d0cb8453fe52bcc505c38b"
+      },
+      "not_sent_to_business_models": true
+    },
+    "920029.BJ": {
+      "path": "openspec/changes/restore-company-profile-llm-led-generalization/workpaper-v19-prospective20-20261207/references/920029.BJ.json",
+      "sha256": "a35567e26a734915437f496b6afa1175076848ec7706ecf841584f8bac1c674d",
+      "document_version": "b69d9c9e265668fa73187ba29f581f247cd687328fc2ae65835762ece7e54e0c",
+      "core_denominator": [
+        "C1",
+        "C2",
+        "C3"
+      ],
+      "original_pdf_physical_pages": [
+        13,
+        14,
+        21
+      ],
+      "source_read_by": "A",
+      "origin": "reused unchanged A reference from GZ before its supplier execution",
+      "source_page_text_sha256": {
+        "13": "843d5273966c1f5ff3a6e330ea8ed34c9f7b6887aac8dd9250c839b346e8d06e",
+        "14": "aef939a0d14030c7c4af89914db79365ac59e1cb7edb252d6110101e5caaa750",
+        "21": "d67003a971753fd19ae942ac61bf8edcda026a20ee193e2999cf0d2c580a0692"
+      },
+      "not_sent_to_business_models": true
+    },
+    "000428.SZ": {
+      "path": "openspec/changes/restore-company-profile-llm-led-generalization/workpaper-v19-prospective20-20261207/references/000428.SZ.json",
+      "sha256": "3f976d887322c860170a585a19f5bd3cd0233f183626af3c03345b2b9a90abc6",
+      "document_version": "2dee94336e8a911b9d45029b7844a84dad7b2c4a36835e276aabbdf554df39ed",
+      "core_denominator": [
+        "C1",
+        "C2",
+        "C3"
+      ],
+      "original_pdf_physical_pages": [
+        10,
+        11,
+        12,
+        107
+      ],
+      "source_read_by": "A",
+      "origin": "reused unchanged A reference from GZ before its supplier execution",
+      "source_page_text_sha256": {
+        "10": "95c3086ccc32b52bedd8785d56f784c33589bf435e7c6c4a2befb500a9609d37",
+        "11": "1ec3c4137a067dd754edc72fdad19362768664bc880b0ab2917eef288848bd05",
+        "12": "a9b2008c4d41020b41a9a63f8b39ff423baec8ed49b09e09d7ba5c49d8489b9f",
+        "107": "72730e0f5053c30d25ab4ba64271ba3cf8f510926ef5ab3d94b73ce2e9af2de8"
+      },
+      "not_sent_to_business_models": true
+    },
+    "000507.SZ": {
+      "path": "openspec/changes/restore-company-profile-llm-led-generalization/workpaper-v19-prospective20-20261207/references/000507.SZ.json",
+      "sha256": "b5becacc55e7b21c979c17a3bf72682c5171c685473b79e9e90a12cd8c880143",
+      "document_version": "32ded672c198a15b905224c2b19329d7e17e34e7b9b524f4f03444bce448c91b",
+      "core_denominator": [
+        "C1",
+        "C2",
+        "C3"
+      ],
+      "original_pdf_physical_pages": [
+        20,
+        21,
+        23,
+        24
+      ],
+      "source_read_by": "A",
+      "origin": "reused unchanged A reference from GZ before its supplier execution",
+      "source_page_text_sha256": {
+        "20": "d2d55f82404bdeb8a5543006783513e805a357f75fecb3bcde73923c15ff550f",
+        "21": "eb57f6557e3fc09eb5640359ce11d35c95880295ed3930e508cf932b8ab5c40e",
+        "23": "e90c5447a02c1a17eb72aae3b3a9c6d3ce41e44527d87e9fcbc063516874bc84",
+        "24": "21cbc8ad79346c7247517750ef800e6dad6cff28beb131d62c500138e4415157"
+      },
+      "not_sent_to_business_models": true
+    },
+    "600787.SH": {
+      "path": "openspec/changes/restore-company-profile-llm-led-generalization/workpaper-v19-prospective20-20261207/references/600787.SH.json",
+      "sha256": "a002c7b1a08cb01a244c8642b762f8807cbab19e350eb04697d57d98f47c5408",
+      "document_version": "ebdc360f42b2f1484a99b9982681e263c2f0a9a3190e1f160e575b289ebfc1d3",
+      "core_denominator": [
+        "C1",
+        "C2",
+        "C3"
+      ],
+      "original_pdf_physical_pages": [
+        13,
+        14,
+        15,
+        16,
+        20,
+        21,
+        160,
+        161
+      ],
+      "source_read_by": "A",
+      "origin": "reused unchanged A reference from GZ before its supplier execution",
+      "source_page_text_sha256": {
+        "13": "fe9b674d1656754e740003466de943cb30faf4de1d9d5befd09aaa74fbc98fb6",
+        "14": "4e70a68a174d37b9baca0a8259b0c8b2f3f39a3acd59d8af6012287ec409ef72",
+        "15": "5ee9e9cb2ad61c51c5d9684a5c5a836b5a2b5c32587ebf2474ce0848437c66df",
+        "16": "cef32eef0f7bbd54e96e2a839a9d22b089b6ccd0edb05e36d5683d0f1013ec01",
+        "20": "160aaf8d096fbe6dd98e9f82eb949cee4d1f3163a8712cb92856c58ffb3afdf8",
+        "21": "e5e41403a1c65abeebe814d4588f6b9144e9a6e07ff73df50937564ce9a2a0c2",
+        "160": "598521c067d9856bab62cfd917f11dffb87fe348d5a2ef29bb6495d4ae8759b3",
+        "161": "5b05a870292fb633b92a6da11240f791bada15f85e0c49385d40eb5938859646"
+      },
+      "not_sent_to_business_models": true
+    },
+    "603598.SH": {
+      "path": "openspec/changes/restore-company-profile-llm-led-generalization/workpaper-v19-prospective20-20261207/references/603598.SH.json",
+      "sha256": "63965d3aca0385dfbbe7e86fdaa5d0648f3ba7937c52d5b7996f148810fed079",
+      "document_version": "a70f1d11c06407f2ea0cb816e0889a4e1de3db6beec412b9353ffea302b22afa",
+      "core_denominator": [
+        "C1",
+        "C2",
+        "C3"
+      ],
+      "original_pdf_physical_pages": [
+        12,
+        13,
+        25,
+        108
+      ],
+      "source_read_by": "A",
+      "origin": "reused unchanged A reference from GZ before its supplier execution",
+      "source_page_text_sha256": {
+        "12": "7a052e1aa558bab5d86de82c40d5ef433c834fec8aa2b4922739084295bf8d00",
+        "13": "186fea1a897ec041d25049fc72cb76eff2904788a7713965501fdbd77389f719",
+        "25": "8921a9fc99e454f3fe7d35dcb760f5e461917fc3fb6aa9e05be030933182d638",
+        "108": "fe900cf58eaf49c995850fc13e6946517b5f15992470c002f5047327b4132160"
+      },
+      "not_sent_to_business_models": true
+    },
+    "600368.SH": {
+      "path": "openspec/changes/restore-company-profile-llm-led-generalization/workpaper-v19-prospective20-20261207/references/600368.SH.json",
+      "sha256": "bb65296934f5833d0c927924e8e72e33c66d4dbfba21824a0286d124015daff0",
+      "document_version": "a308bb784f622b0b52f71eb6c7c73a8ddec474d6a5140f4e0c018d23d4abf8e9",
+      "core_denominator": [
+        "C1",
+        "C2",
+        "C3"
+      ],
+      "original_pdf_physical_pages": [
+        8,
+        9,
+        13
+      ],
+      "source_read_by": "A",
+      "origin": "reused unchanged A reference from GZ before its supplier execution",
+      "source_page_text_sha256": {
+        "8": "dbcd976da225de1a6bff4b2404ca9633c7da10d9441c2826fba2690cdd9d6a63",
+        "9": "60f37653e14899eeed32167856a980eae3f6e6c7e7fe3e2cedc70f4f56a55cf4",
+        "13": "fd5e5cb8b35d1b6d8106da59e3feb81e26e861d65b4d65bd9526daaedf05d85c"
+      },
+      "not_sent_to_business_models": true
+    },
+    "002707.SZ": {
+      "path": "openspec/changes/restore-company-profile-llm-led-generalization/workpaper-v19-prospective20-20261207/references/002707.SZ.json",
+      "sha256": "38762c2f6b7ecf9055010f86cee4ac7fc3bc6cf1eb93d1336540e4fec64341a5",
+      "document_version": "035838b57e4502c6e9294c6ed9bb89c2de50dd37aa0cc03662156a84d6ab4348",
+      "core_denominator": [
+        "C1",
+        "C2",
+        "C3"
+      ],
+      "original_pdf_physical_pages": [
+        10,
+        14,
+        15,
+        16,
+        17,
+        122
+      ],
+      "source_read_by": "A",
+      "origin": "reused unchanged A reference from GZ before its supplier execution",
+      "source_page_text_sha256": {
+        "10": "d372527c5700bd25c5a91da900a7034f0d4aea11b10c9cbd2a4925fccc2052b9",
+        "14": "1bb607aa352b101435c63a7d6fd2197fd4a5babddf6815085cdaa7a7768a0c14",
+        "15": "6988cb46e99c4520db9063d3d82908b98bb46db5cdbe7acdb5cc324041c4705b",
+        "16": "e23e0716c37f037da65feab5fa8c3ada361dbf08bfeab828b435b74f28b5d2e1",
+        "17": "1418e6d7c34a6436d52e82cb996feec7d0b978baecd9eef7d006e8ddb611b6ce",
+        "122": "695a0a096e2f199644bc13e612853987a7f4657b1d1b4e358c3a61875b2241b3"
+      },
+      "not_sent_to_business_models": true
+    },
+    "600919.SH": {
+      "path": "openspec/changes/restore-company-profile-llm-led-generalization/workpaper-v19-prospective20-20261207/references/600919.SH.json",
+      "sha256": "cd07fce41dcb182db196b25c634ca76d70452622f16ed13cbea496aeb52d5094",
+      "document_version": "63f6612a6d97530a7572ddf7ead66e8b61c97d7b5c72197e2d0ed94b7c36d566",
+      "core_denominator": [
+        "C1",
+        "C2",
+        "C3"
+      ],
+      "original_pdf_physical_pages": [
+        29,
+        30,
+        31,
+        32,
+        44,
+        45,
+        46,
+        53
+      ],
+      "source_read_by": "A",
+      "origin": "reused unchanged A reference from GZ before its supplier execution",
+      "source_page_text_sha256": {
+        "29": "373cb5136780d644b2f081b9a57efb1f8e49d6a932e73494ee63c8d6c700e18f",
+        "30": "c3d9972b18086fd71b760aba15144d3d25ab4169cc3df7291788cbc6d2720ae4",
+        "31": "6cf45710b33e909d2732ddb962d712fcdc89fd46c032db2f7390a48d9e2fc995",
+        "32": "7d4e78554739838900e55725cf147bd7f8ce2dd552fae753cb1798463a8ba96b",
+        "44": "52700429aefccc67edeb00465a304e7707470642db87c64d618bd1e6699c12a6",
+        "45": "329f918a1fba9edc604990e3806b9e2ac19ae3c1a5a41d02562184097b275cfc",
+        "46": "a01a17cc961f1a484005cfb3741f57c8badfd91d34b518cd1a9440c6c1011158",
+        "53": "0d7d23fdcd684c7604071b18aa41331f84a60fb0614d65d451bac29274edf452"
+      },
+      "not_sent_to_business_models": true
+    },
+    "601229.SH": {
+      "path": "openspec/changes/restore-company-profile-llm-led-generalization/workpaper-v19-prospective20-20261207/references/601229.SH.json",
+      "sha256": "3eb61e424abc5fecd6d550202e4638b8aa74e2dedbdc5a9037906f99fcf0e197",
+      "document_version": "ee03fef968462982fd65e5f5f39aa77fe9cc7731bfb51f9b97e3feafdc271d3e",
+      "core_denominator": [
+        "C1",
+        "C2",
+        "C3"
+      ],
+      "original_pdf_physical_pages": [
+        12,
+        13,
+        47,
+        50,
+        51
+      ],
+      "source_read_by": "A",
+      "origin": "reused unchanged A reference from GZ before its supplier execution",
+      "source_page_text_sha256": {
+        "12": "dc579e01af640e5a9ddb4771be5aa0a4e640c99e5b7141b4b5eb86e275c37151",
+        "13": "980d70400f3b30a467bc2d3341410250f7dd1909f95d03c95cf58a6a7ef62312",
+        "47": "e7ffb28cf4784c7a0b50733727c1046a01fca81f0039d7ac21233ff7837a478a",
+        "50": "513ebb0a579d8872e0abc0abe7b79d5c947674eae2b91b5471ab8eeeeb6b478b",
+        "51": "4d239447501168e4033d8915611110be4b89919c1a5de98feb525d57a775dff8"
+      },
+      "not_sent_to_business_models": true
+    },
+    "002797.SZ": {
+      "path": "openspec/changes/restore-company-profile-llm-led-generalization/workpaper-v19-prospective20-20261207/references/002797.SZ.json",
+      "sha256": "318b82b7b1fdd668542c3765a21fc63525fbf0724423c54b92706589e212acf2",
+      "document_version": "396c735b923c8f1b49caa4a9fdb70c79d045c0732d2ba63d3bacafb8fe43965f",
+      "core_denominator": [
+        "C1",
+        "C2",
+        "C3"
+      ],
+      "original_pdf_physical_pages": [
+        21,
+        22,
+        37,
+        38,
+        209
+      ],
+      "source_read_by": "A",
+      "origin": "reused unchanged A reference from GZ before its supplier execution",
+      "source_page_text_sha256": {
+        "21": "e890d9e723dba904db93188555162e0438dfbeb742b6a974e66797eae03cce27",
+        "22": "1d9819cdf930b5194d0152c6564e4919c33430422ad21bd4b95e71b58913c437",
+        "37": "e474aab89914acf2f4f4308ab50335c350c0028112656f4912b3b61b79b010f3",
+        "38": "77ebc62ed20067205e1cd4d454008c4ed462ab23ddee9ea7ed5d926b3eec3326",
+        "209": "8dac5e67cc29252fe5aaceab5b941e9dd965ee9f8f2726e237873fed51374fce"
+      },
+      "not_sent_to_business_models": true
+    },
+    "000686.SZ": {
+      "path": "openspec/changes/restore-company-profile-llm-led-generalization/workpaper-v19-prospective20-20261207/references/000686.SZ.json",
+      "sha256": "e37c9d00756eb62cc41998d98e681adce3c709161f12597e1875f2f380581d1f",
+      "document_version": "acd6a7bac624bb2f5e15fd04a6a122b4d13d239d08636c4a8776eea4936d00a6",
+      "core_denominator": [
+        "C1",
+        "C2",
+        "C3"
+      ],
+      "original_pdf_physical_pages": [
+        17,
+        18,
+        23,
+        34
+      ],
+      "source_read_by": "A",
+      "origin": "reused unchanged A reference from GZ before its supplier execution",
+      "source_page_text_sha256": {
+        "17": "95d9f56be7bc209ffcdb58ec8e7ed430f95778fb556bcd2c8523efc6f8a6cb1c",
+        "18": "91bcd2128d80121545b95bd74aa630188125d9b40776bf00eb050d7c7f4df038",
+        "23": "8caa6f4b3c20917dc6aeb56204e745d5153f91a51711aa30eb55e5cf3a1c8ccc",
+        "34": "65be1e6a8a8fe6d39056f338031ed825fc5629d874aa93d02ead2b745ded471d"
+      },
+      "not_sent_to_business_models": true
+    },
+    "000027.SZ": {
+      "path": "openspec/changes/restore-company-profile-llm-led-generalization/workpaper-v19-prospective20-20261207/references/000027.SZ.json",
+      "sha256": "8926376d90a874a0ca51c8209de8ff70761040d4c3235587c66aeca9f8e3a6ef",
+      "document_version": "f44dd074f730046eb6775e90b183ebc5b625de3aa6a34ef6f78f35fbef7780ba",
+      "core_denominator": [
+        "C1",
+        "C2",
+        "C3"
+      ],
+      "original_pdf_physical_pages": [
+        10,
+        11,
+        16
+      ],
+      "source_read_by": "A",
+      "origin": "reused unchanged A reference from GZ before its supplier execution",
+      "source_page_text_sha256": {
+        "10": "ae16682bb8cabc821b8952db95153fbd68ac1ff69b6f1128a4f5c86ed3111eb2",
+        "11": "de96b95c8f8e9d16c4b8e8e4567cea3c8e66f5f20e349f98808fb3688388a31b",
+        "16": "eb09bc1af1b871bcbeb04f236f25defb829663be0ae59b8b5662e67a53b527f6"
+      },
+      "not_sent_to_business_models": true
+    },
+    "000090.SZ": {
+      "path": "openspec/changes/restore-company-profile-llm-led-generalization/workpaper-v19-prospective20-20261207/references/000090.SZ.json",
+      "sha256": "a169f48cb50d297856bdefc9dc24a3b2af7bc1719ac094ebaa19b63819d45d87",
+      "document_version": "64ecdad2e6395d1f9f94137ad4a13619e823c05150b87fe9d50f55d9040e33d6",
+      "core_denominator": [
+        "C1",
+        "C2",
+        "C3"
+      ],
+      "original_pdf_physical_pages": [
+        10,
+        11,
+        19,
+        105
+      ],
+      "source_read_by": "A",
+      "origin": "reused unchanged A reference from GZ before its supplier execution",
+      "source_page_text_sha256": {
+        "10": "0974fd3c7a2792783cbb8dc338ca7cf5a5fcc03207332270fdb85407ed601903",
+        "11": "55369403262fdebc25cb2cce32291ba0ef02f9bb3c500f0fa1e12ffa070059ab",
+        "19": "bcafe5cbfa0627f9c134ac800f22f24da14f89aba64689be883a2403bc0de80b",
+        "105": "1e0e442fc09f31571f824d87a46f74732a9c14eb9da848b1f54eaa426e0a9f35"
+      },
+      "not_sent_to_business_models": true
+    },
+    "600128.SH": {
+      "path": "openspec/changes/restore-company-profile-llm-led-generalization/workpaper-v19-prospective20-20261207/references/600128.SH.json",
+      "sha256": "3e21590bbcf7462280f463cefd02a2297a297d5e7d11eadc925249496adeec0a",
+      "document_version": "8f2e0e012d719b307ac33587f61e46b388ce9c0867823cad4abb8ac13fe0e9b1",
+      "core_denominator": [
+        "C1",
+        "C2",
+        "C3"
+      ],
+      "original_pdf_physical_pages": [
+        10,
+        11,
+        14,
+        15
+      ],
+      "source_read_by": "A",
+      "origin": "reused unchanged A reference from GZ before its supplier execution",
+      "source_page_text_sha256": {
+        "10": "d8b3eb14572ec6493f787bd1bc4f89c62cc60844049933a0e67991a4e610d7a1",
+        "11": "b83720643f66ec25b2081d127880106ef7182ace9b5db6738d249195a7c49638",
+        "14": "7813aa61a0c9b18a17293dae32307f6b3ef249601468795bb019a628be14dfe1",
+        "15": "b9a88f6182ba3da34d6837bb1b1ae3cd7645fc6146b383a55b3284eb2d0b5a1e"
+      },
+      "not_sent_to_business_models": true
+    },
+    "000301.SZ": {
+      "path": "openspec/changes/restore-company-profile-llm-led-generalization/workpaper-v19-prospective20-20261207/references/000301.SZ.json",
+      "sha256": "ddf2a0f7411b53781de2c7e6a953044dae74d7a0a810e48897c45aa673aa40ec",
+      "document_version": "da3ed137a85d3217cc60a56dfa656268423831fbeb194b3be9658b3ea1b8d2fc",
+      "core_denominator": [
+        "C1",
+        "C2",
+        "C3"
+      ],
+      "original_pdf_physical_pages": [
+        12,
+        13,
+        14,
+        15,
+        24,
+        25
+      ],
+      "source_read_by": "A",
+      "origin": "reused unchanged A reference from GZ before its supplier execution",
+      "source_page_text_sha256": {
+        "12": "a2ec9b985089b7b5f9da643897bfcbc3d5448e002efbe2205954b83f6d75522a",
+        "13": "526cb039741677c30e398b60b2ba93d77d0128b75bae7bfd7b35262c8f0b28a1",
+        "14": "5360844f28658dad2f369617a15eaf03398bea5ecad2baef28f574e987f9aa6f",
+        "15": "7b8eef3e630794270e430df7d0f132158aa21f46dc0d9b4199aff697fba61227",
+        "24": "96d8b8ae75580df85e1c17e7c3e7f14e84a07b78e772762b7177cb9f203c3ed7",
+        "25": "a0d58592575fdd24449f45852fa3c7e2b9551f9ef701ea0428d6f29a35910049"
+      },
+      "not_sent_to_business_models": true
+    },
+    "603197.SH": {
+      "path": "openspec/changes/restore-company-profile-llm-led-generalization/workpaper-hosted-prospective20-20261207/references/603197.SH.json",
+      "sha256": "3efc8a9479d002394c836ade3eb867f911efc422890c1aa72ae298490fc30c6c",
+      "document_version": "81292f2b6e20d876f6416a4b3f4070d7895b76b1fd460cf1bd8ba7120bf8dbb6",
+      "core_denominator": [
+        "C1",
+        "C2",
+        "C3"
+      ],
+      "original_pdf_physical_pages": [
+        9,
+        10,
+        16,
+        17,
+        19,
+        20
+      ],
+      "source_read_by": "A",
+      "origin": "A personally read current original PDF physical pages in HC, not model output",
+      "source_page_text_sha256": {
+        "9": "3ee1b313754a513604bf42e2caaeb654abcd69d21f6bfcb78af7f414ee959fd0",
+        "10": "1aaddfc2c32d05351c8b161c7457e5561d6306e5d9bfb341fe144b6a244d73dc",
+        "16": "1eab9bdf7f7f9f762587043693dddbee5f9bc3d8e5c698f23b4409c5fc04ebb5",
+        "17": "09f05252df984809031a523557c92fca957167c20cd4370977dc34c32f92d51e",
+        "19": "43b5779cfbef42250172c48dea9a639d1534a4f887d004cabe7e3b1d45229893",
+        "20": "8f97001b358c8404d361d489eb48c56faeb82cbf346300ec2170664644028ea7"
+      },
+      "literal_anchors_match_original_pdf_ignoring_layout_whitespace": true,
+      "not_sent_to_business_models": true
+    },
+    "002028.SZ": {
+      "path": "openspec/changes/restore-company-profile-llm-led-generalization/workpaper-hosted-prospective20-20261207/references/002028.SZ.json",
+      "sha256": "d64c9f451c8f593df8228113958185adabcbcef74f1df953e7302e5b43ad372b",
+      "document_version": "ba7058e704759a6e59b21f5d4340dd8082eeec24839354bfece02c2ed4558ecd",
+      "core_denominator": [
+        "C1",
+        "C2",
+        "C3"
+      ],
+      "original_pdf_physical_pages": [
+        11,
+        16,
+        17,
+        18
+      ],
+      "source_read_by": "A",
+      "origin": "A personally read current original PDF physical pages in HC, not model output",
+      "source_page_text_sha256": {
+        "11": "1cec8aed3b1ca7e5d9b28347613b4c5360c98670dfc0d0059c03ad1d6053a0a5",
+        "16": "242a7e62f3563eacfe0efa0a41a59705c779e5270022330ce2d56e11769aea58",
+        "17": "403d96dfb8271b02b7836ec879f27a09f9c549c8316cc990dab8d47b87af1a21",
+        "18": "d72b7ec3b223cbe9814055a4de180c354bd6f75caf5191f6c3429bcf8ab55981"
+      },
+      "literal_anchors_match_original_pdf_ignoring_layout_whitespace": true,
+      "not_sent_to_business_models": true
+    },
+    "920035.BJ": {
+      "path": "openspec/changes/restore-company-profile-llm-led-generalization/workpaper-hosted-prospective20-20261207/references/920035.BJ.json",
+      "sha256": "044bd94fcc42410f79cc30022630a5333e300998c8c5590ed254b530c31ee79a",
+      "document_version": "bfc6f83109c13d86fa10948f5aa66c1a3268d39773bfa2ad1b18567eaf3da9b7",
+      "core_denominator": [
+        "C1",
+        "C2",
+        "C3"
+      ],
+      "original_pdf_physical_pages": [
+        14,
+        15,
+        17,
+        30,
+        31,
+        32,
+        81
+      ],
+      "source_read_by": "A",
+      "origin": "A personally read current original PDF physical pages in HC, not model output",
+      "source_page_text_sha256": {
+        "14": "368a567305b77cb671fba590c1c166d4c61d5f9e0a11d5ff0c60593325ad0600",
+        "15": "eef313fec346cd5d71d72b60ba13cef010ba96ec54e25b71ba621c9972018176",
+        "17": "b5f5ab8d1c40031a1e1b8ad86ce20c535f1c806e1f12979d0e3c9951eebb63ef",
+        "30": "aa51cbad2bbcf69c7c49c170ab2bf21c52def96eb1c75d8c801f1ba1a0d06afb",
+        "31": "3b872279cb36a7d2d527b139ae6976005c30128b0f4011f74e9ec7f6d973b3d6",
+        "32": "dce5842ae1ee1694f3df7a547300a6c9245a0ae0a5a9e0515195f3467b5d1a85",
+        "81": "c5d911ad78bc78cb7ee46b12b7b98b563ed57b41f5e6aadfdcbe283eae014c9d"
+      },
+      "literal_anchors_match_original_pdf_ignoring_layout_whitespace": true,
+      "not_sent_to_business_models": true
+    }
+  },
+  "supplementary_sampling": {
+    "target_per_company": 20,
+    "target_group": 400,
+    "unique_actual_objects_only": true,
+    "under_population": "audit all actual supplements; report target/population/audited/coverage separately, no output inflation",
+    "core_and_high_risk": "audit all substantive source-conditions, important numbers/actors/periods and material doubts",
+    "negative_scope": "real applicable negative cases and disclosures only; untriggered/missing outputs are not fabricated passing negatives"
+  },
+  "quality_denominator": "supported/error/unconfirmed actual audited unique economic assertions, core/supplement/doubt groups separate then deduplicate; unknown never defaultcorrect",
+  "source_provenance_limit": "Literal anchor/hash checks establish provenance; substantive reference is from A reading, not a deterministic semantic completeness matcher.",
+  "real_model_calls": 0
+}

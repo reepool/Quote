@@ -1,0 +1,93 @@
+{
+  "card": "6.HC B2 engineering preparation",
+  "state": "source_stable_unique_planned_seal_ready_for_A_final_review_not_authorized",
+  "knowledge_cutoff": "2026-12-07",
+  "cohort_sha256": "df57fd259b5d003a3264de70bd779192ed4b72e9d19ce4eaf6ae6c929f9a9461",
+  "reference_freeze_sha256": "b07d982376625a43e6bf344441d7e857c33c64246fe95919cbdbfc13e39a6088",
+  "cohort": {
+    "companies": 20,
+    "manufacturing_services_financial_composite": [6, 6, 4, 4],
+    "SH_SZ_BJ": [8, 9, 3],
+    "industries": 13,
+    "new_manufacturers": ["603197.SH", "002028.SZ", "920035.BJ"],
+    "core_conditions": 60,
+    "sample_seed": "6hc-hosted-prospective20-20261207-v1",
+    "supplementary_target_per_company": 20,
+    "below_target": "audit the whole actual unique supplementary population; do not manufacture objects"
+  },
+  "seal": {
+    "root": "/home/python/Quote/data/QuoteBak/company-profile-6hc-b2-seal-qjrrCK0p",
+    "sha256": "56fd0d91eda1d50d6e458807e01fd2dad0f8ae1b0d55565712b60916db60cf82",
+    "runner_sha256": "83b3851a71c56ee84c59f5d05760ce100f44ca7522bb79a88a855c1831fb091b",
+    "files": 302,
+    "planned_empty_approval_plans": 20,
+    "native": {"validated": 20, "original_canonical_reused": 17, "private_copied": 3, "copied_bytes": 470541},
+    "inspection": "inspection.json in this root",
+    "inspection_sha256": "9faceca050fcef8382ce10c51dca8eac59303eb2019baf8278893365fb0760ea",
+    "sealed_runner_itself_executed": true,
+    "GZ_helper_dynamic_import_from_app": true,
+    "HB_operator_dynamic_import_from_app": true,
+    "worker_environment_script_from_app": true,
+    "all20_typed_plan_route_and_native_pins_checked": true,
+    "human_reference_bodies_copied": false,
+    "credentials_loaded_or_copied": false,
+    "source_PDF_or_DB_copies": 0,
+    "cleanup_point": "cancel/decline or accepted actual execution archive; keep only this current seal meanwhile"
+  },
+  "verification": {
+    "actual_finite_host_old_fixture": "controlled-host-result.json",
+    "actual_host_result": "normal; inactive/dead/MainPID0 independently read before cleanup",
+    "mock_physical": 12,
+    "chain": "select/extract/shard/macro/nonempty repair/own final, plus exactly one core enrich with the same six stages",
+    "pending_and_parent_preserved": true,
+    "one_client_one_original_budget": true,
+    "query_export_annual_fresh_equal": true,
+    "whole_chain_runs": 1,
+    "short_boundaries": "11 passed before final dependency-path changes; one additional submitted-host-terminal-unknown/drain test passed after its one-line fix; no whole-chain rerun",
+    "latest_targeted_receipt": "short-tests.json",
+    "final_dependency_changes_validation": "actual sealed inspection, not another model or business-chain run",
+    "max_two": "two distinct leaf process/host commands and max-two/drain policy verified with short fake-host dispatch; one actual hosted ordinary fixture; not a two-stock live supplier throughput claim",
+    "strict": "openspec validate restore-company-profile-llm-led-generalization --strict --no-interactive passed with telemetry disabled",
+    "ruff": "check engineering --ignore C408,SIM117 passed; remaining ignores are nonblocking dict()/nested-with style",
+    "semantic_quality": "not_assessed"
+  },
+  "ordinary_first_run_proposal_only": {
+    "entries": 20,
+    "per_company": {"seconds": 18000, "tokens": 15000000, "physical": 35, "recoveries": 8, "recoveries_per_logical": 1, "logical_seconds": 2700},
+    "group": {"seconds": 180600, "tokens": 300000000, "physical": 700, "recoveries": 160, "max_in_flight": 2},
+    "host": {"company_RuntimeMaxSec": 18090, "group_RuntimeMaxSec": 180720, "TimeoutStopSec": 30, "Restart": "no", "start_bound_seconds": 15, "additional_stop_post_graces": 2},
+    "priced_portion_CNY_company_group": [10, 200],
+    "total_cost": "unknown; original owner prices={} does not prove an all-provider CNY ceiling",
+    "sizing": "resource-proposal.json; 120 main facts/K12 + 20 enrichment/K2 + one compact reselection + two existing split phases + eight recoveries = 35 physical capacity, not fact limits",
+    "conservative_scenarios_80k_160k": [10293048, 14475180],
+    "stress_exceeding_15M": "all-shard full-section and layout-expansion cases are not guaranteed complete; retain pending/partial and stop, never truncate facts or reset budgets"
+  },
+  "successor_framework_not_paid_authority": {
+    "max_common_offline_corrections": 2,
+    "max_same_company_successors": 1,
+    "additional_paid_entries_authorized": 0,
+    "additional_resource_reserved": 0,
+    "requires": "later concrete human approval explicitly covering paid successors; no automatic second20, 21st company, 100 or production"
+  },
+  "stop_rules": [
+    "Fixed20 denominator never drops failed, unknown or undispatched companies",
+    "Original terminal_summary.failure_key drives consecutive same technical root failures; two such consecutive failures stop new dispatch",
+    "Two known complete-chain failures imply at best54/60 core; stop on necessary metric impossibility; A may set STOP_DISPATCH for independent quality impossibility",
+    "completed_with_open_findings alone is not a failure",
+    "submission unknown immediately stops new dispatch, retains entry marker and never retries",
+    "Any host terminal unknown after its bounded start/runtime/stop margin stops new dispatch, remains unknown and keeps conservative uncertain reservations",
+    "Other inflight leaves drain under their original company limits; authentication/public-report scope/unisolatable identity contamination seals all further sends",
+    "No hotfix, budget reset, automatic restart, refund of uncertain usage or automatic new confirmation cohort"
+  ],
+  "actual_use": {"new20_run_entries": 0, "real_supplier_requests": 0, "authorized_send_bindings_created": 0, "new_supplier_cost": 0},
+  "network_disclosure": "Initial OpenSpec CLI telemetry unexpectedly attempted DNS to edge.openspec.dev and failed EAI_AGAIN before opt-out was set. No successful connection or supplier/model request. Thereafter telemetry disabled; preparation/fixture/sealed inspection audit hooks denied network, and same-process DNS/TLS code was only mocked in short tests. Do not label the entire session zero attempted DNS.",
+  "protection": "protection-result.json; main119/601, shared13 and old GZ/HB unchanged. Unrelated research/special_commodity_market_data.py changed in a parallel task; not written by B2. A documents/B1 source also owned by parallel actors, not changed by B2.",
+  "remaining": [
+    "A final independent review and a-final-freeze.json append in the same current seal root; no need to reseal",
+    "One exact human approval for this ordinary fixed20 first run, new finite resources and bank/securities-only financial scope; currently absent",
+    "Real same-process DNS/TLS preflight runs only after authorization, immediately before the original owner; no present network authorization",
+    "Live20 quality, actual concurrent supplier performance, long-host survival/cost remain unmeasured; Linger=no/host/storage loss may still leave unknown",
+    "API loading is manifest/projection preparation only, main writes/restart/production remain zero"
+  ],
+  "git": "No commit, stage or push; all B2 persistent edits confined to this engineering directory. Existing and parallel workspace edits preserved."
+}

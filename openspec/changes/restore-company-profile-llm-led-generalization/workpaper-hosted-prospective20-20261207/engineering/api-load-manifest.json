@@ -1,0 +1,38 @@
+{
+  "state": "projection_preparation_only",
+  "main_writes": 0,
+  "restart": false,
+  "companies": [
+    "603181.SH",
+    "920020.BJ",
+    "920029.BJ",
+    "000428.SZ",
+    "000507.SZ",
+    "600787.SH",
+    "603598.SH",
+    "600368.SH",
+    "002707.SZ",
+    "600919.SH",
+    "601229.SH",
+    "002797.SZ",
+    "000686.SZ",
+    "000027.SZ",
+    "000090.SZ",
+    "600128.SH",
+    "000301.SZ",
+    "603197.SH",
+    "002028.SZ",
+    "920035.BJ"
+  ],
+  "source": "future isolated output/common core records only",
+  "reader": "research.company_profile.reads.CompanyProfileReadService",
+  "required": [
+    "query profiles == export profiles",
+    "annual_profiles.json == research_profile",
+    "fresh reader == research_profile",
+    "preserve all gaps/use limits and failed/pending status",
+    "hash all accepted JSON/Markdown; A-approved append through existing writer only"
+  ],
+  "loaded": false,
+  "production_authorization": "not_authorized"
+}

@@ -1,0 +1,42 @@
+{
+  "schema_version": "company_profile_independent_core_reference.v1",
+  "instrument_id": "920035.BJ",
+  "name": "精创电气",
+  "group": "manufacturing",
+  "document_version": "bfc6f83109c13d86fa10948f5aa66c1a3268d39773bfa2ad1b18567eaf3da9b7",
+  "source_pdf": "/home/python/Quote/data/filings/announcements/blobs/bf/bfc6f83109c13d86fa10948f5aa66c1a3268d39773bfa2ad1b18567eaf3da9b7.pdf",
+  "fiscal_year": 2025,
+  "knowledge_cutoff": "2026-12-07",
+  "author": "A",
+  "source_read": "original_pdf_using_pypdfium2_not_model_output",
+  "page_numbering": "physical_pdf_1_based",
+  "physical_page_count": 173,
+  "before_business_supplier_send": true,
+  "not_sent_to_business_models": true,
+  "pages": [14, 15, 17, 30, 31, 32, 81],
+  "eligibility": "B1_current_metadata_recheck_required_before_final_cohort_seal",
+  "core_denominator": ["C1", "C2", "C3"],
+  "C1": "研发、生产和销售制冷热泵检测仪表、医药食品冷链监测记录仪、冷链设备智能控制器及环境颗粒物检测仪器，并提供物联网/云系统相关服务，不是冷链运输物流运营商。",
+  "C2": "主要有冷链智能控制及监测记录类产品、环境质量检测产品，以及原文明示的冷链智能控制/监测记录服务；示例含红外检漏仪、智能歧管仪、真空泵、冷链记录仪/数字温度标签、智能控制器/节能电控箱等。环境质量检测约9%不能漏掉，云服务按已披露保质性不强求虚构独立大板块。",
+  "C3": "通过智能硬件销售及物联网/云计算等服务取得收入，境内外、线上线下及ToB/ToC并行。线下兼标准品和ODM/OEM生产、贸易商买断；寄售仓按领用结算，不能把入仓当最终销售。线上B2C面向终端、京东FCS线上B2B直接客户是京东平台并向其结算，不混作公司直售所有终端。",
+  "important_numbers": [
+    {"name": "2025营业收入", "raw": "550,757,809.51", "unit": "元", "page": 30},
+    {"name": "冷链智能控制及监测记录类产品/环境质量检测产品/冷链服务/其他", "raw": "479263642.93/49606747.12/10329998.56/11557420.90", "unit": "元", "pages": [31, 32]},
+    {"name": "主营业务收入/其他业务收入", "raw": "539200388.61/11557420.90", "unit": "元", "page": 31},
+    {"name": "境内/境外收入", "raw": "246715642.87/304042166.64", "unit": "元", "page": 32}
+  ],
+  "anchors": [
+    {"page": 14, "quote": "公司采取销售智能硬件及服务的盈利模式"},
+    {"page": 14, "quote": "在贸易商模式下，公司与贸易商之间均为买断式销售"},
+    {"page": 15, "quote": "京东平台为公司的直接客户"},
+    {"page": 81, "quote": "在公司向客户交付商品并转移控制权时予以确认"}
+  ],
+  "risks": [
+    "其他收入含租赁准则相关收入，不能把其他11557420.90元全部解释成云平台服务。",
+    "产品销售与监测服务的时点/时段履约分别表达；寄售发货不等于客户已领用/控制权转移。",
+    "线上B2B平台买方与B2C终端买方不同，贸易商买断不凭常识改为代理佣金。",
+    "第31页产品续行接第32页，环境质量检测产品和百分点限定不得错配到服务行。",
+    "主要客户的“星星冷链”是原文明示合并名称及旗下多企业，不能凭简称推法律全称或单一对手；供应链细项可缺。",
+    "2026泰国工厂投产/美国布局等计划不写成2025已完成业务，行业IoT/AI背景不扩大为当前收入。"
+  ]
+}

@@ -1,0 +1,367 @@
+{
+  "started_at": "2026-12-07T15:46:27.529773+00:00",
+  "git_status": "## master...origin/master\n M config/11_futures.json\n M docs/development/common_llm_gateway_architecture.md\n M docs/development/company_profile_acceptance_program.md\n M docs/development/company_profile_delivery_plan.md\n M docs/development/pdf_engine_evaluation_local_corpus_20260825.json\n D openspec/changes/narrow-reconciliation-candidate-construction/design.md\n D openspec/changes/narrow-reconciliation-candidate-construction/proposal.md\n D openspec/changes/narrow-reconciliation-candidate-construction/specs/financial-readiness-query-performance/spec.md\n D openspec/changes/narrow-reconciliation-candidate-construction/tasks.md\n M openspec/changes/prepare-company-profile-s1-s2-bounded-acceptance/design.md\n M openspec/changes/prepare-company-profile-s1-s2-bounded-acceptance/proposal.md\n M openspec/changes/prepare-company-profile-s1-s2-bounded-acceptance/tasks.md\n M openspec/changes/restore-company-profile-llm-led-generalization/b3-s1-execution-card.md\n M openspec/changes/restore-company-profile-llm-led-generalization/design.md\n M openspec/changes/restore-company-profile-llm-led-generalization/proposal.md\n M openspec/changes/restore-company-profile-llm-led-generalization/review-submission.md\n M openspec/changes/restore-company-profile-llm-led-generalization/tasks.md\n M requirements.txt\n M research/company_profile/core_evidence_selection.py\n M research/company_profile/core_skeleton.py\n M research/providers/official_futures.py\n M tests/unit/test_research/test_company_profile_core_skeleton.py\n M tests/unit/test_research/test_company_profile_owned_page_facts.py\n M tests/unit/test_research/test_futures_market_data.py\n?? .v2c/\n?? .video_agent/\n?? .zcode/\n?? docs/development/company_profile_manufacturing_materials_blind_review_submission.20260903.json\n?? docs/development/framework_audit_and_improvement_plan.md\n?? docs/development/pdf_parser_lab_handoff_600036_20260825.md\n?? docs/development/shareholder_exposure_supply_chain_code_review_20260828.md\n?? docs/development/shareholder_exposure_supply_chain_code_review_20260828_recheck.md\n?? docs/development/shareholder_exposure_supply_chain_code_review_20260828_recheck2.md\n?? docs/development/shareholder_exposure_supply_chain_code_review_20260828_recheck3.md\n?? \"docs/\\345\\220\\216\\347\\253\\257\\346\\225\\260\\346\\215\\256\\351\\227\\256\\351\\242\\230\\344\\270\\216\\346\\224\\271\\351\\200\\240\\351\\234\\200\\346\\261\\202_20261109.md\"\n?? tests/unit/test_research/test_company_profile_6fy_shared_phases.py\n",
+  "git_head": "605afa972cdb901738598381e84c7e1cdbc82088",
+  "protected": [
+    {
+      "path": "/home/python/Quote/config/13_llm.json",
+      "sha256": "6d615109faa2ec6a0226e2062100d0dbdfa1b43b68128b2527160d1a3684e7d8"
+    },
+    {
+      "path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-v19-prospective20-20261207/execution/final-status.json",
+      "sha256": "4d10730e0e58d0d0e2bdf47d1e0197a140e4454ac684cf3a38cdea8f2e6a96c6"
+    },
+    {
+      "path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-v19-prospective20-20261207/source/cohort.json",
+      "sha256": "987c9930f8a2412d0d23437d81ed3658513195905328bf793b7acab2df7b339f"
+    },
+    {
+      "path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-v19-prospective20-20261207/source/qualification.json",
+      "sha256": "52f0d4a3bb5200523bee3a66f0053a8391c3205af6da37e6f070aac0178a6de8"
+    },
+    {
+      "path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-v19-prospective20-20261207/source/cache-index.json",
+      "sha256": "c0dee48232fbc955263f78af5d483cd40baf8c388694588b708680d94843ce86"
+    },
+    {
+      "path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-v19-prospective20-20261207/reference-freeze.json",
+      "sha256": "f14da584263e24e6b896e4438366ee7565fca0cd39fb12342d33ed9fd0ad9ee1"
+    },
+    {
+      "path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-hosted-saved-follow-up-20261207/execution/closeout.json",
+      "sha256": "9167277bff11dbdf4dfbbba1b72ba7e2ddf274ae9b7bd8cf20551c3a83fe517d"
+    },
+    {
+      "path": "/home/python/Quote/docs/development/company_profile_product_and_industry_semantic_requirements.md",
+      "sha256": "8741a5444b1cf93fda0ede951b46ab2b00510c2a9f1a44a79e040a794a844804"
+    },
+    {
+      "path": "/home/python/Quote/docs/development/company_profile_acceptance_program.md",
+      "sha256": "b63767b758e2d7bc781c7b107c053a2470a2a7c5c125a16dbaa86c086ffaa865"
+    },
+    {
+      "path": "/home/python/Quote/docs/development/company_profile_delivery_plan.md",
+      "sha256": "460595eaff30f441d8a038afd92658bebf753aa13614338b96f32791c842d823"
+    },
+    {
+      "path": "/home/python/Quote/docs/development/ab_role_development_workflow.md",
+      "sha256": "6e6e06b2a0d8c6eea99128b712fc41d089cf120fd3039979fa0b1a3de3162ecb"
+    }
+  ],
+  "hb_roots_absent": [
+    "/home/python/Quote/data/QuoteBak/company-profile-6hb-b1-ready-dz5PQm",
+    "/home/python/Quote/data/QuoteBak/company-profile-6hb-b2-live-002020-iPIh1T",
+    "/home/python/Quote/data/QuoteBak/company-profile-6hb-b2-live-603040-tEWAOJ",
+    "/home/python/Quote/data/QuoteBak/company-profile-6hb-live-a-z9s9efwl"
+  ],
+  "network_calls": 0,
+  "llm_calls": 0,
+  "dispatches": 0,
+  "protected_verification": [
+    {
+      "path": "/home/python/Quote/config/13_llm.json",
+      "sha256": "6d615109faa2ec6a0226e2062100d0dbdfa1b43b68128b2527160d1a3684e7d8",
+      "current_sha256": "6d615109faa2ec6a0226e2062100d0dbdfa1b43b68128b2527160d1a3684e7d8",
+      "unchanged": true
+    },
+    {
+      "path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-v19-prospective20-20261207/execution/final-status.json",
+      "sha256": "4d10730e0e58d0d0e2bdf47d1e0197a140e4454ac684cf3a38cdea8f2e6a96c6",
+      "current_sha256": "4d10730e0e58d0d0e2bdf47d1e0197a140e4454ac684cf3a38cdea8f2e6a96c6",
+      "unchanged": true
+    },
+    {
+      "path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-v19-prospective20-20261207/source/cohort.json",
+      "sha256": "987c9930f8a2412d0d23437d81ed3658513195905328bf793b7acab2df7b339f",
+      "current_sha256": "987c9930f8a2412d0d23437d81ed3658513195905328bf793b7acab2df7b339f",
+      "unchanged": true
+    },
+    {
+      "path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-v19-prospective20-20261207/source/qualification.json",
+      "sha256": "52f0d4a3bb5200523bee3a66f0053a8391c3205af6da37e6f070aac0178a6de8",
+      "current_sha256": "52f0d4a3bb5200523bee3a66f0053a8391c3205af6da37e6f070aac0178a6de8",
+      "unchanged": true
+    },
+    {
+      "path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-v19-prospective20-20261207/source/cache-index.json",
+      "sha256": "c0dee48232fbc955263f78af5d483cd40baf8c388694588b708680d94843ce86",
+      "current_sha256": "c0dee48232fbc955263f78af5d483cd40baf8c388694588b708680d94843ce86",
+      "unchanged": true
+    },
+    {
+      "path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-v19-prospective20-20261207/reference-freeze.json",
+      "sha256": "f14da584263e24e6b896e4438366ee7565fca0cd39fb12342d33ed9fd0ad9ee1",
+      "current_sha256": "f14da584263e24e6b896e4438366ee7565fca0cd39fb12342d33ed9fd0ad9ee1",
+      "unchanged": true
+    },
+    {
+      "path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-hosted-saved-follow-up-20261207/execution/closeout.json",
+      "sha256": "9167277bff11dbdf4dfbbba1b72ba7e2ddf274ae9b7bd8cf20551c3a83fe517d",
+      "current_sha256": "9167277bff11dbdf4dfbbba1b72ba7e2ddf274ae9b7bd8cf20551c3a83fe517d",
+      "unchanged": true
+    },
+    {
+      "path": "/home/python/Quote/docs/development/company_profile_product_and_industry_semantic_requirements.md",
+      "sha256": "8741a5444b1cf93fda0ede951b46ab2b00510c2a9f1a44a79e040a794a844804",
+      "current_sha256": "8741a5444b1cf93fda0ede951b46ab2b00510c2a9f1a44a79e040a794a844804",
+      "unchanged": true
+    },
+    {
+      "path": "/home/python/Quote/docs/development/company_profile_acceptance_program.md",
+      "sha256": "b63767b758e2d7bc781c7b107c053a2470a2a7c5c125a16dbaa86c086ffaa865",
+      "current_sha256": "b63767b758e2d7bc781c7b107c053a2470a2a7c5c125a16dbaa86c086ffaa865",
+      "unchanged": true
+    },
+    {
+      "path": "/home/python/Quote/docs/development/company_profile_delivery_plan.md",
+      "sha256": "460595eaff30f441d8a038afd92658bebf753aa13614338b96f32791c842d823",
+      "current_sha256": "460595eaff30f441d8a038afd92658bebf753aa13614338b96f32791c842d823",
+      "unchanged": true
+    },
+    {
+      "path": "/home/python/Quote/docs/development/ab_role_development_workflow.md",
+      "sha256": "6e6e06b2a0d8c6eea99128b712fc41d089cf120fd3039979fa0b1a3de3162ecb",
+      "current_sha256": "6e6e06b2a0d8c6eea99128b712fc41d089cf120fd3039979fa0b1a3de3162ecb",
+      "unchanged": true
+    }
+  ],
+  "sourcehash": {
+    "prepare_sources.py": "505f69b7abaf87536712daa00fbf80b2e577c7a137f47081b4d590efaa73768d",
+    "selection-policy.json": "79527971ce277b1a5fa6736eb7a4eee0d0f04405f01cb6c7ba38ce0782b04a41",
+    "cohort.json": "df57fd259b5d003a3264de70bd779192ed4b72e9d19ce4eaf6ae6c929f9a9461",
+    "qualification.json": "30648858e4498862a5905644c12840e307459d12246970b46d6e572321d114b1",
+    "cache-index.json": "e4d11d49129c4f047a020208605b0f7a0f80b1ae3696e04ebfa9fc92229ada70"
+  },
+  "new3_sources": [
+    {
+      "instrument_id": "603197.SH",
+      "name": "保隆科技",
+      "source_pdf": "/home/python/Quote/data/filings/announcements/blobs/81/81292f2b6e20d876f6416a4b3f4070d7895b76b1fd460cf1bd8ba7120bf8dbb6.pdf",
+      "sha256": "81292f2b6e20d876f6416a4b3f4070d7895b76b1fd460cf1bd8ba7120bf8dbb6",
+      "document_version_id": "ver_414f0a676c341bbbec9b644d99ec5a8a",
+      "source": "cninfo",
+      "source_announcement_id": "1225208822",
+      "published_at": "2026-04-27T16:00:00+00:00",
+      "available_at": "2026-08-14T22:07:49.874089+08:00",
+      "available_time_source": "first_observed",
+      "registered_industry": "制造业",
+      "eligibility": "No actual registered local semantic use/attempt or unresolved extract history; fixed first3 manufacturing priority."
+    },
+    {
+      "instrument_id": "002028.SZ",
+      "name": "思源电气",
+      "source_pdf": "/home/python/Quote/data/filings/announcements/blobs/ba/ba7058e704759a6e59b21f5d4340dd8082eeec24839354bfece02c2ed4558ecd.pdf",
+      "sha256": "ba7058e704759a6e59b21f5d4340dd8082eeec24839354bfece02c2ed4558ecd",
+      "document_version_id": "ver_b6a6310ab9aefefd22fc309829dbf90c",
+      "source": "cninfo",
+      "source_announcement_id": "1225117829",
+      "published_at": "2026-04-17T16:00:00+00:00",
+      "available_at": "2026-08-14T17:39:43.480873+08:00",
+      "available_time_source": "first_observed",
+      "registered_industry": "C 制造业",
+      "eligibility": "No actual registered local semantic use/attempt or unresolved extract history; fixed first3 manufacturing priority."
+    },
+    {
+      "instrument_id": "920035.BJ",
+      "name": "精创电气",
+      "source_pdf": "/home/python/Quote/data/filings/announcements/blobs/bf/bfc6f83109c13d86fa10948f5aa66c1a3268d39773bfa2ad1b18567eaf3da9b7.pdf",
+      "sha256": "bfc6f83109c13d86fa10948f5aa66c1a3268d39773bfa2ad1b18567eaf3da9b7",
+      "document_version_id": "ver_22cddce46ebecac4434a089b55aee989",
+      "source": "cninfo",
+      "source_announcement_id": "1225056815",
+      "published_at": "2026-03-29T16:00:00+00:00",
+      "available_at": "2026-08-17T12:40:24.787173+08:00",
+      "available_time_source": "first_observed",
+      "registered_industry": "仪器仪表制造业",
+      "eligibility": "No actual registered local semantic use/attempt or unresolved extract history; fixed first3 manufacturing priority."
+    }
+  ],
+  "counts": {
+    "companies": 20,
+    "groups": {
+      "manufacturing": 6,
+      "services": 6,
+      "financial": 4,
+      "mixed": 4
+    },
+    "exchanges": {
+      "SH": 8,
+      "BJ": 3,
+      "SZ": 9
+    },
+    "sw_l1_count": 13,
+    "sw_l1": [
+      "交通运输",
+      "传媒",
+      "公用事业",
+      "商贸零售",
+      "基础化工",
+      "房地产",
+      "机械设备",
+      "汽车",
+      "电力设备",
+      "石油石化",
+      "社会服务",
+      "银行",
+      "非银金融"
+    ],
+    "financial_subtypes": {
+      "bank": 2,
+      "securities": 2
+    }
+  },
+  "state": "B1_complete_fixed20_source_and_metadata_handoff_pending_A_final_scope_resource_dispatch_approval",
+  "cohort_bytes_unchanged_since_A_reference_freeze": true,
+  "financial_scope": {
+    "bank": 2,
+    "securities": 2,
+    "insurance": 0,
+    "original_insurance_inclusive_S2_requirement_met": false,
+    "requires": "Explicit prospective bank/securities-only user approval in the final whole-group authorization.",
+    "insurer_checks": [
+      {
+        "instrument_id": "601628.SH",
+        "name": "中国人寿",
+        "status": "active",
+        "is_active": 1,
+        "delisted_date": null,
+        "effective_2025_full_report_count": 1,
+        "reason": "Excluded: actual profile use/attempt in qualification.json"
+      },
+      {
+        "instrument_id": "601336.SH",
+        "name": "新华保险",
+        "status": "active",
+        "is_active": 1,
+        "delisted_date": null,
+        "effective_2025_full_report_count": 1,
+        "reason": "Excluded: actual profile use/attempt in qualification.json"
+      },
+      {
+        "instrument_id": "601319.SH",
+        "name": "中国人保",
+        "status": "active",
+        "is_active": 1,
+        "delisted_date": null,
+        "effective_2025_full_report_count": 1,
+        "reason": "Excluded: actual profile use/attempt in qualification.json"
+      },
+      {
+        "instrument_id": "601318.SH",
+        "name": "中国平安",
+        "status": "active",
+        "is_active": 1,
+        "delisted_date": null,
+        "effective_2025_full_report_count": 1,
+        "reason": "Excluded: actual profile use/attempt in qualification.json"
+      },
+      {
+        "instrument_id": "601601.SH",
+        "name": "中国太保",
+        "status": "active",
+        "is_active": 1,
+        "delisted_date": null,
+        "effective_2025_full_report_count": 1,
+        "reason": "Excluded: actual profile use/attempt in qualification.json"
+      },
+      {
+        "instrument_id": "000627.SZ",
+        "name": "*ST天茂",
+        "status": "delisted",
+        "is_active": 0,
+        "delisted_date": "2025-09-30 00:00:00.000000",
+        "effective_2025_full_report_count": 0,
+        "reason": "Ineligible: delisted and no effective local2025 annual report"
+      }
+    ],
+    "insurer_full_reports_read": 0
+  },
+  "cleanup": {
+    "HB_preflight_all_4_owned_roots_absent": true,
+    "temporary_root": "/home/python/Quote/data/QuoteBak/company-profile-6hc-b1-native-d27n7xm_",
+    "remaining_files": 3,
+    "logical_bytes": 470541,
+    "retained_purpose": "Only three necessary original-extractor native caches for B2/A private seal consumption; no PDF, database, .part, test, backup or repeated output files.",
+    "cleanup_when": "After B2/A verifies identical cache hashes in the private seal, or cancellation; cache-index paths must be mechanically rebound before deleting required caches.",
+    "unnecessary_owned_files_remaining": 0,
+    "removed_bytes_this_card": 0,
+    "unknown_parallel_roots_touched": false
+  },
+  "review": {
+    "blocking_findings": 0,
+    "nonblocking": "No semantic quality claim; low-text/native diagnostics retained.",
+    "implemented_scope": "Only new source directory and three native compressed files in owned QuoteBak root. No shared code, canonical cache, old source, A references or task docs edited.",
+    "source_helper_first_check": "Two local Ruff style findings fixed; initial verbose JSON stdout truncated, reran bounded projection; cache validation reused existing staged3 without regenerating."
+  },
+  "validation_commands": [
+    "Original BusinessProfilePdfArtifactStore.read_artifact read-only check for20; PDF/cache/reference byte hashes and source/extractor/parameter/schema/artifact identity checks.",
+    "ruff check --output-format concise source/prepare_sources.py: passed",
+    "ruff format --check source/prepare_sources.py: passed",
+    "OPENSPEC_TELEMETRY=0 DO_NOT_TRACK=1 openspec validate restore-company-profile-llm-led-generalization --strict: passed"
+  ],
+  "boundaries": {
+    "LLM_calls": 0,
+    "network_business_calls": 0,
+    "actual20_dispatches": 0,
+    "new_native_generations": 3,
+    "extra_native_generations_during_readonly_verification": 0,
+    "OCR_calls": 0,
+    "PDF_downloads_or_copies": 0,
+    "database_writes_or_initialization": 0,
+    "main_data_writes": 0,
+    "canonical_cache_writes": 0,
+    "commit": false,
+    "push": false,
+    "prior_worktree_changes_touched": false
+  },
+  "unknowns": [
+    "Unregistered external experiments cannot be excluded by a bounded local metadata audit.",
+    "All new20 semantic quality, usage/cost and runtime results remain unassessed; preparation is not actual execution approval.",
+    "Native identity/page inventory validation is not independent table/TOC or semantic completeness acceptance."
+  ],
+  "A_reference_scope": "A user-message confirms20/60 freeze,17old references reused by hash and3new PDFs independently read on17physical pages. B1 does not read those answers.",
+  "readonly_native_verification": {
+    "original_store_readonly_validated": 20,
+    "artifact_states": {
+      "parsed": 19,
+      "ocr_required": 1
+    },
+    "diagnostic_limits": {
+      "000301.SZ": {
+        "status": "ocr_required",
+        "ocr_required_pages": [
+          1
+        ],
+        "diagnostics": [
+          {
+            "stage": "page_text",
+            "outcome": "glyph_decoding",
+            "page_numbers": [
+              1
+            ],
+            "field_name": null,
+            "retryable": true,
+            "blocks_numeric_candidates": true,
+            "detail": null
+          },
+          {
+            "stage": "page_text",
+            "outcome": "ocr_required",
+            "page_numbers": [
+              1
+            ],
+            "field_name": null,
+            "retryable": true,
+            "blocks_numeric_candidates": true,
+            "detail": null
+          }
+        ]
+      }
+    },
+    "reused_reference_hashes": 17,
+    "pdf_hashes": 20,
+    "cohort_sha256": "df57fd259b5d003a3264de70bd779192ed4b72e9d19ce4eaf6ae6c929f9a9461",
+    "new_parse_or_OCR_or_model_or_network": 0,
+    "verification": "Original BusinessProfilePdfArtifactStore.read_artifact validates schema, source identity, extractor version, parameter hash and artifact hash; byte hash/page inventory checked separately."
+  }
+}

@@ -1,0 +1,153 @@
+{
+  "card": "6.HC prospective fixed20 preparation closeout",
+  "state": "ready_pending_one_concrete_first_run_approval",
+  "baseline_head": "605afa972cdb901738598381e84c7e1cdbc82088",
+  "new_business_entries": 0,
+  "supplier_requests": 0,
+  "supplier_cost": 0,
+  "main_companies": 119,
+  "main_files": 601,
+  "main_unchanged": true,
+  "main_manifest_sha256": "fc92096dd2c487735e0104e476a570debcaec40145b32d5e7ee41abc7aec2313",
+  "protected_sha256": {
+    "config/13_llm.json": "6d615109faa2ec6a0226e2062100d0dbdfa1b43b68128b2527160d1a3684e7d8",
+    "research/company_profile/core_skeleton.py": "288c1e58ee1f4d94096a19bc5e27df516c49bc7a2caa6b3329414dd1756027bc",
+    "research/company_profile/core_evidence_selection.py": "ec85df0ec7f0c89e13f6dd1bbeecd4b4838f3af587819a8c4014c95fe60f5f1d",
+    "openspec/changes/restore-company-profile-llm-led-generalization/workpaper-v19-prospective20-20261207/quality.json": "9b6f0c0bde3cc6f516ec8a7b61996a20cd42d1491d1ab04c62496719cffc31cc",
+    "openspec/changes/restore-company-profile-llm-led-generalization/workpaper-v19-prospective20-20261207/execution/original-execution.tar.gz": "3c9bcebb674108d3b80ab6dab5502291cdef905a65caf4498d234de30744abae",
+    "openspec/changes/restore-company-profile-llm-led-generalization/workpaper-hosted-saved-follow-up-20261207/execution/quality.json": "f80610c0e4fd6bad55101ba2fb62e9774802eea1412eeddff19328c7357c4c80",
+    "openspec/changes/restore-company-profile-llm-led-generalization/workpaper-hosted-saved-follow-up-20261207/execution/original-execution.tar.gz": "4eee3cc341f4b4a086a36026d91d67c0460b08dbfd0771d1dc58f650b0cf0acb"
+  },
+  "document_isolation": [
+    {
+      "path": "docs/development/company_profile_acceptance_program.md",
+      "original_dirty_tail_unchanged": true,
+      "original_tail_sha256": "c19a66b33e2542ec607f19ba2d2a35d020e6730ca7ba59c0675b3e0338aa8297"
+    },
+    {
+      "path": "docs/development/company_profile_delivery_plan.md",
+      "original_dirty_tail_unchanged": true,
+      "original_tail_sha256": "5efbb42753915bcff7b57cf491c83e24f10cd3096bc84a235a5176e1256e6990"
+    },
+    {
+      "path": "openspec/changes/restore-company-profile-llm-led-generalization/tasks.md",
+      "original_dirty_tail_unchanged": true,
+      "original_tail_sha256": "2995446914f1a1b052d3a94de5548445f53c27c169e22136ec0ef8ec3825b8d3"
+    },
+    {
+      "path": "openspec/changes/restore-company-profile-llm-led-generalization/design.md",
+      "original_dirty_tail_unchanged": true,
+      "original_tail_sha256": "bc69c860f24236ce6b99c06381627984e28681a7aa2d470d22f0f8d1a8334514"
+    }
+  ],
+  "original_dirty_nonowned_not_written_by_this_task": true,
+  "other_actor_updates_on_already_dirty_files": [
+    "config/11_futures.json"
+  ],
+  "new_parallel_unrelated_tracked_changes_not_staged": [
+    "config/05_scheduler.json",
+    "docs/development/special_commodity_market_data_requirements.md",
+    "docs/features/scheduler_system.md",
+    "research/special_commodity_market_data.py",
+    "tests/unit/test_research/test_special_commodity_market_data.py"
+  ],
+  "readiness": {
+    "PDF_native": 20,
+    "reference_companies": 20,
+    "source_core_meanings": 60,
+    "reference_pages": 95,
+    "new_original_pages_read": 17,
+    "cohort_sha256": "df57fd259b5d003a3264de70bd779192ed4b72e9d19ce4eaf6ae6c929f9a9461",
+    "sealed_files": 302,
+    "plans": 20,
+    "seal_sha256": "56fd0d91eda1d50d6e458807e01fd2dad0f8ae1b0d55565712b60916db60cf82",
+    "same_sealed_helper_host_env_leaf": true,
+    "authority_absent": true
+  },
+  "cleanup": {
+    "B1_summary": "source/summary.json",
+    "B2_evidence": "engineering/cleanup.json",
+    "controlled_and_obsolete_roots_removed": [
+      {
+        "roots": [
+          "/home/python/Quote/data/QuoteBak/company-profile-6hc-b2-controlled-p948bvs9",
+          "/home/python/Quote/data/QuoteBak/company-profile-6hb-b2-6hc-controlled-p948bvs9"
+        ],
+        "logical_bytes": 2071247,
+        "basis": "owned old-fixture DB/PDF/wire/logs and unchanged-HB operator instance; durable compact proof retained; actual unit normal, inactive/dead/MainPID0; duplicate start rejected"
+      },
+      {
+        "root": "/home/python/Quote/data/QuoteBak/company-profile-6hc-b2-seal-gLm3ULVu",
+        "seal_sha256": "5cb26c06382c2710b423d5f5fe66e98eeb02c0cee6ce9b2497daf0146fe9e8d1",
+        "du_apparent_bytes_including_directories": 12272815,
+        "basis": "obsolete B2-only planned seal; no approval/A-final-freeze/business entry; replacement native hashes verified; no open handles observed"
+      },
+      {
+        "root": "/home/python/Quote/data/QuoteBak/company-profile-6hc-b2-seal-Mawim7s2",
+        "seal_sha256": "ec005e72d4dd1f10c98096dd47593b71a764084d2b863698d952568aa196cab8",
+        "logical_bytes": 12154084,
+        "basis": "obsolete B2-only planned seal; no approval/business entry/companies; replacement native hashes verified; no open handles observed"
+      },
+      {
+        "root": "/home/python/Quote/data/QuoteBak/company-profile-6hc-b2-seal-9k9MCtZb",
+        "seal_sha256": "20b8bc9b129155aaa053d1b5e1ce53e525af20fcc073b1f0f3202305664a98bc",
+        "logical_bytes": 12181327,
+        "basis": "obsolete B2-only planned seal; no approval/business entry/companies; final sealed-path inspection verified before removal; no open handles observed"
+      },
+      {
+        "root": "/home/python/Quote/data/QuoteBak/company-profile-6hc-b1-native-d27n7xm_",
+        "native_file_bytes": 470541,
+        "du_apparent_bytes_including_directories": 478733,
+        "basis": "explicit A permission to clean after exact three private copies and original sha256 matches; originals recorded as provenance, source/cache-index unmodified; no open handles observed"
+      },
+      {
+        "root": "/home/python/Quote/data/QuoteBak/company-profile-6hc-b2-preparation-logs",
+        "basis": "B2 disposable preparation logs; closed processes, no needed evidence or authority; removed again after final prepare"
+      }
+    ],
+    "only_current_private_seal_retained": "/home/python/Quote/data/QuoteBak/company-profile-6hc-b2-seal-qjrrCK0p",
+    "retained_purpose": "one current302file code/config/20planned/native snapshot, no reference bodies/PDF/DB/credentials/sendapproval",
+    "retained_cleanup": "cancel/decline or approved actual execution/authority archive closeout",
+    "A_baseline_cleanup": {
+      "root": "/home/python/Quote/data/QuoteBak/company-profile-6hc-a-4rR0tB",
+      "files": 5,
+      "logical_bytes": 1436428,
+      "removed": true,
+      "reconstructable": true,
+      "original_documents_and_user_changes_preserved": true
+    },
+    "only_current_private_seal_retained_purpose_checked": true
+  },
+  "scope": "new fixed17untouched+3manufacturer replan;oldGZ/HBfailures/allowances/unknowncharges unchanged; insurance absent explicit limitation",
+  "validation": [
+    "actual finite-host oldfixture12mock ordinary full chain plus exactlyonecoreenrich nonempty repair/final",
+    "single-client/company-deadline/ledger and pendingparent preserved",
+    "query/export/combinedannual/fresh native projections exact",
+    "11short boundaries plus1newunknownterminal stop/drain directcase",
+    "sealed-self dynamic dependency import and20typed/route/native checks",
+    "A originalPDF references and literalanchors/time/hash checks",
+    "finiteindependentReview and narrow dependencydeltaReview no blocker",
+    "OpenSpec strict/direct Ruff",
+    "601/shared13/GZ/HB/existingdirtydocumenttails protected"
+  ],
+  "review": {
+    "fixed_real_preparation_defects": [
+      "host submission/terminal uncertainty must stop new dispatch and preserve unknown",
+      "actual failure_key drives same-root stop",
+      "missing actualGZdependency copied/hash-bound",
+      "host/env/leaf resolve same sealedapp, not workingtree"
+    ],
+    "unrelated": "Parallel futures/commodity/scheduler changes left untouched and excluded from staging; their concurrent byte changes are not falsely claimed unchanged",
+    "nonblocking": "requests dependency warning and dict()/nested-with style ignored; no platform/refactor expansion",
+    "final_result": "finite independent source/metadata/execution review and sealed dependency delta verification passed;0remainingP1/P2; no global semantic quality claim"
+  },
+  "next": "Ask fixed20 ordinary first-run approval with exact cohort/resources/financial limitation; no automatic paid successor/second20/100/mainpublication/production.",
+  "git": "Only owned6HCnewmaterial/spec and fourisolatedprefixes normalcommit/push after staging; olddirty and newparallel changes excluded.",
+  "pre_send_credentials_presence": {
+    "known_provider_slots_checked": 6,
+    "all_checked_present": true,
+    "values_printed": false,
+    "network_or_supplier_requests": 0,
+    "exact_per_route_credentials_checked_again_inside_actual_authorized_leaf": true
+  }
+}

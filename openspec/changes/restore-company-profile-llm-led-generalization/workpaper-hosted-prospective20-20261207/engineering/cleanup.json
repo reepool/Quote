@@ -1,0 +1,50 @@
+{
+  "state": "complete_only_current_planned_seal_retained",
+  "kept_root": "/home/python/Quote/data/QuoteBak/company-profile-6hc-b2-seal-qjrrCK0p",
+  "kept_seal_sha256": "56fd0d91eda1d50d6e458807e01fd2dad0f8ae1b0d55565712b60916db60cf82",
+  "keep_reason": "single current private planned code/plans/native snapshot pending A final review and concrete first-run approval",
+  "cleanup_point": "cancel/decline or completion and accepted original execution archive",
+  "removed": [
+    {
+      "roots": [
+        "/home/python/Quote/data/QuoteBak/company-profile-6hc-b2-controlled-p948bvs9",
+        "/home/python/Quote/data/QuoteBak/company-profile-6hb-b2-6hc-controlled-p948bvs9"
+      ],
+      "logical_bytes": 2071247,
+      "basis": "owned old-fixture DB/PDF/wire/logs and unchanged-HB operator instance; durable compact proof retained; actual unit normal, inactive/dead/MainPID0; duplicate start rejected"
+    },
+    {
+      "root": "/home/python/Quote/data/QuoteBak/company-profile-6hc-b2-seal-gLm3ULVu",
+      "seal_sha256": "5cb26c06382c2710b423d5f5fe66e98eeb02c0cee6ce9b2497daf0146fe9e8d1",
+      "du_apparent_bytes_including_directories": 12272815,
+      "basis": "obsolete B2-only planned seal; no approval/A-final-freeze/business entry; replacement native hashes verified; no open handles observed"
+    },
+    {
+      "root": "/home/python/Quote/data/QuoteBak/company-profile-6hc-b2-seal-Mawim7s2",
+      "seal_sha256": "ec005e72d4dd1f10c98096dd47593b71a764084d2b863698d952568aa196cab8",
+      "logical_bytes": 12154084,
+      "basis": "obsolete B2-only planned seal; no approval/business entry/companies; replacement native hashes verified; no open handles observed"
+    },
+    {
+      "root": "/home/python/Quote/data/QuoteBak/company-profile-6hc-b2-seal-9k9MCtZb",
+      "seal_sha256": "20b8bc9b129155aaa053d1b5e1ce53e525af20fcc073b1f0f3202305664a98bc",
+      "logical_bytes": 12181327,
+      "basis": "obsolete B2-only planned seal; no approval/business entry/companies; final sealed-path inspection verified before removal; no open handles observed"
+    },
+    {
+      "root": "/home/python/Quote/data/QuoteBak/company-profile-6hc-b1-native-d27n7xm_",
+      "native_file_bytes": 470541,
+      "du_apparent_bytes_including_directories": 478733,
+      "basis": "explicit A permission to clean after exact three private copies and original sha256 matches; originals recorded as provenance, source/cache-index unmodified; no open handles observed"
+    },
+    {
+      "root": "/home/python/Quote/data/QuoteBak/company-profile-6hc-b2-preparation-logs",
+      "basis": "B2 disposable preparation logs; closed processes, no needed evidence or authority; removed again after final prepare"
+    }
+  ],
+  "short_case_roots": "TemporaryDirectory company-profile-6hc-b2-test-* closed/removed on exit; no residual roots",
+  "lsof_limit": "No file handles reported under the exact cleanup roots; lsof warned unrelated /dev/mqueue and /dev/hugepages stat unavailable, not a complete host-wide forensic claim",
+  "recoverability": "old seals/test data regenerable from engineering scripts and frozen source hashes; actual fixture compact receipt retained; new native packets retained in the one current seal; no formal PDF/main DB/old original evidence deleted",
+  "final_inventory": ["company-profile-6hc-b2-seal-qjrrCK0p"],
+  "unrelated_or_parallel_roots_removed": false
+}

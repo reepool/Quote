@@ -1,0 +1,67 @@
+{
+  "fixture_ledger_tokens": 805820,
+  "mock_physical": 12,
+  "network_attempts": [],
+  "new20_source_or_answers_used": false,
+  "nonempty_repair_final": true,
+  "old_fixture": "GR only; GZ v19_core harness reused",
+  "one_budget": true,
+  "one_core_enrich": true,
+  "operations_sha256": "2843b880fdb4fcd1ae7bf9f5d71fb77cc8335bb905e46f1b24b9a99511fb95bc",
+  "optional_gaps_preserved": true,
+  "original_owner": "execute_configured_task(action=run)",
+  "pending_preserved": true,
+  "query_export_fresh_equal": true,
+  "real_supplier_calls": 0,
+  "semantic_quality": "not_assessed",
+  "stages": [
+    "select",
+    "extract",
+    "shard",
+    "macro",
+    "repair",
+    "final",
+    "select",
+    "extract",
+    "shard",
+    "macro",
+    "repair",
+    "final"
+  ],
+  "started_from": "HB actual finite transient worker",
+  "state": "passed",
+  "task_entry_sha256": "8b941b6d46484ce5df73f1d717647a58801685c553832b044507e5ab5ff3e146",
+  "host_terminal": {
+    "finished_at": 1796658892.475738,
+    "result": "normal",
+    "runtime_limit_evidence": {
+      "earlier_effective_stop": false,
+      "latest_runtime_bound_monotonic": 981122.557050901,
+      "observed_monotonic": 981101.394372861
+    },
+    "runtime_max_sec": 100,
+    "session_limit": "Linger=no: user-manager/session shutdown may stop this run",
+    "state": "terminal",
+    "stop_grace_sec": 5,
+    "stop_requested": false,
+    "stop_response": null,
+    "telemetry": {
+      "EXIT_CODE": "exited",
+      "EXIT_STATUS": "0",
+      "SERVICE_RESULT": "success"
+    },
+    "unit": "quote-cp-6hb-ca2a674d3da124ed3ef25651.service"
+  },
+  "hb_operator_sha256": "ed3d4efa1b905ab96c42398b9b9dceb7c3f9a1074ef48257a5a2cb2c60a01cfb",
+  "completed_after_submit": true,
+  "duplicate_host_start_rejected": true,
+  "cleanup": {
+    "roots": [
+      "/home/python/Quote/data/QuoteBak/company-profile-6hc-b2-controlled-p948bvs9",
+      "/home/python/Quote/data/QuoteBak/company-profile-6hb-b2-6hc-controlled-p948bvs9"
+    ],
+    "logical_bytes": 2071247,
+    "terminal_verified": true,
+    "reconstructable": true
+  }
+}

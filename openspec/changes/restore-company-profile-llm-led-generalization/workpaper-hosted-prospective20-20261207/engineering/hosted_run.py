@@ -1,0 +1,515 @@
+"""6.HC finite max-two host dispatch; each leaf invokes the original run once.
+
+No grant creator is supplied. seal() only creates private planned inputs.
+Actual start requires A's final freeze and a later exact, first-run-only approval.
+HB operator is imported unchanged; no threads, business loops or HTTP lock patch.
+"""
+from __future__ import annotations
+
+import argparse
+import asyncio
+import fcntl
+import json
+import os
+import shutil
+import socket
+import ssl
+import sys
+import tempfile
+import time
+from pathlib import Path
+from urllib.parse import urlsplit
+
+from prepare import (
+    BAK,
+    CARD,
+    HERE,
+    REPO,
+    environment,
+    identities,
+    module,
+    offline,
+    read,
+    sha,
+)
+
+GROUP_SECONDS = 180600
+MAX_IN_FLIGHT = 2
+HOSTS = {'scorpio.reepool.com', 'api.deepseek.com', 'open.bigmodel.cn'}
+COMPLETE = {'completed', 'completed_with_open_findings'}
+ENGINEERING_REL = Path('openspec/changes/restore-company-profile-llm-led-generalization/workpaper-hosted-prospective20-20261207/engineering')
+GZ_REL = Path('openspec/changes/restore-company-profile-llm-led-generalization/workpaper-v19-prospective20-20261207/engineering')
+HB_REL = Path('openspec/changes/restore-company-profile-llm-led-generalization/workpaper-hosted-saved-follow-up-20261207/engineering')
+APP_ROOT = HERE.parents[4]
+
+
+def hb():
+    return module('unchanged_hb_host', APP_ROOT/HB_REL/'hosted_execution.py')
+
+
+def write(path, value, *, once=True):
+    path.parent.mkdir(parents=True, exist_ok=True, mode=0o700)
+    host = hb()
+    if once:
+        host._write_once(path, value)
+    else:
+        fd, name = tempfile.mkstemp(prefix='.status-', dir=path.parent)
+        try:
+            with os.fdopen(fd, 'w') as stream:
+                json.dump(value, stream, ensure_ascii=False)
+                stream.flush()
+                os.fsync(stream.fileno())
+            os.replace(name, path)
+        finally:
+            if os.path.exists(name):
+                os.unlink(name)
+
+
+def private_root(path):
+    root = Path(path).resolve(strict=True)
+    if root.parent != BAK or not root.name.startswith('company-profile-6hc-b2-') or root.stat().st_mode & 0o077:
+        raise ValueError('requires immediate private 0700 QuoteBak/company-profile-6hc-b2-* root')
+    return root
+
+
+def seal_native(original, code, root, *, sealed_source=None):
+    """Copy only B1's three new native packets, preserving compression suffix."""
+    source=Path(original['artifact_path'])
+    result=dict(original)
+    if source.is_relative_to(BAK/'company-profile-6hc-b1-native-d27n7xm_'):
+        target=root/'native'/(code+''.join(source.suffixes))
+        target.parent.mkdir(mode=0o700,exist_ok=True)
+        copy_source=source if source.exists() else Path(sealed_source)
+        shutil.copyfile(copy_source,target)
+        if sha(target)!=original['artifact_sha256']:
+            raise ValueError('new native seal copy differs')
+        result.update(artifact_path=str(target),sealed_path=str(target),
+            original_artifact_path=str(source),original_artifact_sha256=original['artifact_sha256'])
+    return result
+
+
+def seal(root, *, native_seed_root=None):
+    """One disposable application snapshot, no secrets or authorized plans."""
+    if (root/'seal.json').exists():
+        raise FileExistsError('seal is exclusive')
+    lock = (root/'seal.lock').open('x')
+    with lock:
+        fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        manifest = read(HERE/'seal-manifest.json')
+        if manifest['files'] != identities():
+            raise ValueError('preparation identity drift; regenerate before A freeze')
+        index = read(HERE/'plans-index.json')
+        cohort = read(CARD/'source/cohort.json')
+        cache_path = CARD/'source/cache-index.json'
+        cache = read(cache_path)
+        seed=verify(private_root(native_seed_root),authority=False) if native_seed_root else None
+        if native_seed_root and (Path(native_seed_root)/'approval.json').exists():
+            raise ValueError('cannot recycle an authorized seal')
+        if len(index['plans']) != 20 or sha(CARD/'source/cohort.json') != index['cohort_sha256']:
+            raise ValueError('requires current metadata fixed20')
+        if cache['input_cohort_sha256'] != index['cohort_sha256']:
+            raise ValueError('native cache index must bind the same cohort')
+        app = root/'app'
+        for name, digest in manifest['files'].items():
+            target = app/name
+            target.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copyfile(REPO/name, target)
+            if sha(target) != digest:
+                raise ValueError('source changed during seal')
+        plans = {}
+        native = {}
+        companies = {c['instrument_id']: c for c in cohort['companies']}
+        for row in index['plans']:
+            code = row['instrument_id']
+            template = CARD/row['path']
+            plan = read(template)
+            if sha(template) != row['sha256'] or plan['authorization_status'] != 'planned' or plan['approval_reference']:
+                raise ValueError('only exact unapproved planned templates may be sealed')
+            base = root/'companies'/code
+            plan.update(output_root=str(base/'output'), checkpoint_root=str(base/'checkpoints'))
+            target = root/'planned'/f'{code}.json'
+            write(target, plan)
+            plans[code] = dict(path=str(target), sha256=sha(target))
+            c = companies[code]
+            if sha(c['source_pdf']) != c['document_version']:
+                raise ValueError('public PDF drift')
+            native_source=cache['assets'][code]['artifact_path']
+            if not Path(native_source).exists() and seed:
+                native_source=seed['native'][code]['artifact_path']
+            if sha(native_source) != cache['assets'][code]['artifact_sha256']:
+                raise ValueError('native artifact drift')
+            original=cache['assets'][code]
+            native[code]=seal_native(original,code,root,sealed_source=native_source)
+        result = dict(root=str(root), app=str(app), files=manifest['files'], plans=plans,
+            order=cohort['order'], companies=cohort['companies'], native=native,
+            source_bindings={str(CARD/'source/cohort.json'): index['cohort_sha256'], str(cache_path): sha(cache_path),
+                             str(REPO/GZ_REL/'live_operator.py'):sha(REPO/GZ_REL/'live_operator.py'),
+                             str(CARD/'reference-freeze.json'):sha(CARD/'reference-freeze.json')},
+            host_root=str(BAK/('company-profile-6hb-b2-6hc-'+root.name.removeprefix('company-profile-6hc-b2-'))),
+            authorization_status='planned', supplier_calls=0, secrets_copied=False)
+        write(root/'seal.json', result)
+        return dict(state='sealed_planned_only', seal_sha256=sha(root/'seal.json'), plans=20)
+
+
+def verify(root, *, authority=True):
+    frozen = read(root/'seal.json')
+    app = Path(frozen['app'])
+    for name, digest in frozen['files'].items():
+        if sha(app/name) != digest:
+            raise ValueError('frozen source drift')
+    for path, digest in frozen['source_bindings'].items():
+        if sha(path) != digest:
+            raise ValueError('source metadata drift')
+    for row in frozen['plans'].values():
+        if sha(row['path']) != row['sha256']:
+            raise ValueError('sealed planned identity drift')
+    for row in frozen.get('native',{}).values():
+        if row.get('sealed_path') and sha(row['sealed_path'])!=row['artifact_sha256']:
+            raise ValueError('sealed native artifact drift')
+    if authority:
+        approval = read(root/'approval.json')
+        freeze = read(root/'a-final-freeze.json')
+        references=read(next(p for p in frozen['source_bindings'] if p.endswith('/reference-freeze.json')))
+        expected_references={str(REPO/r['path']):r['sha256'] for r in references['references'].values()}
+        expected = dict(companies=20, tokens=300000000, physical_requests=700, recoveries=160,
+                        seconds=GROUP_SECONDS, max_in_flight=2, successor_paid_entries=0,
+                        priced_portion_cny='200', unpriced_total='unknown')
+        if (approval.get('authorization_status') != 'authorized' or not approval.get('approval_reference')
+            or approval.get('seal_sha256') != sha(root/'seal.json') or approval.get('order') != frozen['order']
+            or approval.get('budget') != expected or approval.get('scope') != 'ordinary_first_run_only'
+            or approval.get('a_final_freeze_sha256') != sha(root/'a-final-freeze.json')
+            or freeze.get('seal_sha256') != sha(root/'seal.json')
+            or freeze.get('core_conditions') != 60 or freeze.get('company_count') != 20
+            or freeze.get('human_references_excluded_from_model') is not True
+            or freeze.get('reference_files')!=expected_references):
+            raise ValueError('exact final A freeze and new first-run-only approval required')
+        for path, digest in freeze['reference_files'].items():
+            if sha(path) != digest:
+                raise ValueError('independent reference freeze drift')
+    return frozen
+
+
+def dns_tls(hosts):
+    """Same leaf process only; DNS + TLS handshake, no HTTP/model/body/key."""
+    result = {}
+    for hostname in sorted(hosts):
+        socket.getaddrinfo(hostname, 443, type=socket.SOCK_STREAM)
+        with socket.create_connection((hostname, 443), timeout=10) as raw:
+            with ssl.create_default_context().wrap_socket(raw, server_hostname=hostname) as tls:
+                result[hostname] = dict(dns=True, tls=tls.version())
+    return result
+
+
+def wire_report(payload):
+    decoder = json.JSONDecoder()
+    body = {}
+    for message in payload['messages']:
+        if message['role'] != 'user':
+            continue
+        content = message['content']
+        for i, char in enumerate(content):
+            if char != '{':
+                continue
+            try:
+                value, end = decoder.raw_decode(content[i:])
+            except ValueError:
+                continue
+            if isinstance(value, dict) and not content[i+end:].strip():
+                body.update(value)
+                break
+    return body.get('report')
+
+
+def blocked(root, reason):
+    try:
+        write(root/'BLOCK_SENDS', dict(reason=reason, at=time.time()))
+    except FileExistsError:
+        pass
+
+
+def send_guard(root, company, hosts, original):
+    async def send(self, url, headers, payload, timeout_seconds):
+        group = read(root/'group-start.json')
+        report = wire_report(payload)
+        if (root/'BLOCK_SENDS').exists():
+            raise PermissionError('group sends sealed shut')
+        if time.monotonic() >= group['deadline_monotonic']:
+            raise TimeoutError('original group deadline reached')
+        if (urlsplit(url).scheme != 'https' or urlsplit(url).hostname not in hosts
+            or report != company['expected_wire_report']):
+            blocked(root, 'public_host_or_exact_report_scope')
+            raise PermissionError('actual wire outside the approved public report')
+        try:
+            verify(root)
+        except Exception:
+            blocked(root, 'unisolatable_frozen_identity_contamination')
+            raise
+        response = await original(self, url, headers, payload, timeout_seconds)
+        if response.status_code in {401, 403}:
+            blocked(root, 'authentication_or_permission')
+        return response
+    return send
+
+
+def leaf(root, code):
+    """One stock, one configured owner call; budgets and enrich remain inside it."""
+    frozen = verify(root)
+    if code not in frozen['order']:
+        raise ValueError('outside fixed cohort')
+    base = root/'companies'/code
+    write(base/'entry.json', dict(at=time.time()))  # consumed even on preflight failure
+    company = next(c for c in frozen['companies'] if c['instrument_id']==code)
+    plan = read(frozen['plans'][code]['path'])
+    app = Path(frozen['app'])
+    if Path(__file__).resolve() != app/ENGINEERING_REL/'hosted_run.py':
+        raise ValueError('leaf must use the sealed runner')
+    helper = module('gz_dependencies_only', app/GZ_REL/'live_operator.py')
+    helper.bootstrap(app, root)
+    from research.company_profile import task_entry
+    from research.company_profile.models import ReportIdentity
+    from research.company_profile.reads import CompanyProfileReadService
+    from utils.llm.config import load_project_environment
+    from utils.llm.models import LlmConfig
+    load_project_environment(REPO)  # in-memory secrets; never copied or printed
+    config = LlmConfig.from_mapping(read(app/'config/13_llm.json')['llm'])
+    asset=helper.asset_for(company)
+    company={**company, 'expected_wire_report':ReportIdentity(
+        instrument_id=code, report_id=str(asset.get('source_asset_id') or asset.get('filing_id')
+                                          or asset['source_announcement_id']),
+        document_version=company['document_version'], report_period=asset['report_period'],
+        published_at=asset['published_at'], document_type='annual_report').model_dump(mode='json')}
+    hosts = {urlsplit(p.base_url).hostname for route in ('semantic_extraction', 'workpaper_review')
+             for p in config.concrete_profiles_for(route) if p.enabled}
+    if not hosts or not hosts <= HOSTS:
+        blocked(root, 'configured_host_scope')
+        raise ValueError('host not permitted')
+    for route in (plan['extract'], plan['review']):
+        for member in route['members']:
+            p = config.profiles[member['name']]
+            if not os.environ.get(p.api_key_env):
+                blocked(root, 'missing_authentication')
+                raise ValueError('credential missing')
+    write(base/'preflight.json', dict(hosts=dns_tls(hosts), supplier_requests=0, same_process=True))
+    group = read(root/'group-start.json')
+    if time.monotonic()+18000+150 > group['deadline_monotonic']:
+        raise TimeoutError('no full original company window after preflight')
+    # Authority files are external inputs. The only local plan materialization
+    # happens after the exact authority checks, never during preparation.
+    approval = read(root/'approval.json')
+    plan.update(authorization_status='authorized', approval_reference=approval['approval_reference'])
+    path = base/'first-run.json'
+    write(path, plan)
+    task_entry._TaskReceiptTransport.send = send_guard(root, company, hosts, task_entry._TaskReceiptTransport.send)
+    runtime = {**frozen, 'root':str(root)}
+    deps = helper.dependencies(runtime, company, initialize=True)
+    result = asyncio.run(task_entry.execute_configured_task(action='run', execution_plan_file=path,
+                                                           llm_config=config, **deps))
+    write(base/'owner-result.json', result)
+    reader = CompanyProfileReadService(Path(plan['output_root']))
+    profile = reader.research_profile(code)
+    query = reader.query(instrument_ids=(code,))['profiles']
+    export = reader.export((code,), export_directory=base/'export')
+    annual = next(Path(p) for p in export['files'] if Path(p).name=='annual_profiles.json')
+    equality = (query == export['profiles'] and read(annual)['profiles']==[profile]
+                and CompanyProfileReadService(Path(plan['output_root'])).research_profile(code)==profile)
+    summary = helper.terminal_summary(runtime, code, result)
+    summary.update(query_export_fresh_equal=equality)
+    if not equality:
+        blocked(root, 'unisolatable_persistent_projection_mismatch')
+        summary['success'] = False
+    write(base/'business-terminal.json', summary)
+    return summary
+
+
+def should_stop(rows, pending_count, *, block=False, requested=False):
+    """Fixed20 remains the denominator; open findings alone are not failures."""
+    if block:
+        return 'authentication_scope_or_contamination'
+    if requested:
+        return 'explicit_stop_dispatch'
+    failures = [r for r in rows if not r['success'] and r.get('outcome')!='unknown']
+    # Two complete-auto chain losses cap core at 54/60=90% <95%.
+    if len(rows)>=2 and all(not r['success'] for r in rows[-2:]):
+        key = rows[-1].get('failure_key')
+        if key and key == rows[-2].get('failure_key'):
+            return 'two_consecutive_same_technical_root_failures'
+    if len(failures) >= 2:
+        return 'necessary_core_best_case_below_95_percent'
+    return None
+
+
+def command(frozen, action, root, code=None):
+    script = Path(frozen['app'])/ENGINEERING_REL/'hosted_run.py'
+    return ['/bin/bash', str(Path(frozen['app'])/'scripts/quote_dev_env.sh'), sys.executable, str(script),
+            action, '--root', str(root), *(['--stock', code] if code else [])]
+
+
+def dispatch(root):
+    frozen = verify(root)
+    with (root/'dispatch.lock').open('a') as owner:
+        fcntl.flock(owner, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        return _dispatch(root,frozen)
+
+
+def _dispatch(root,frozen):
+    start = time.monotonic()
+    write(root/'group-start.json', dict(started_wall=time.time(), deadline_monotonic=start+GROUP_SECONDS,
+                                       business_seconds=GROUP_SECONDS))
+    host = hb()
+    host_root = Path(frozen['host_root'])
+    pending, active, rows, stop = list(frozen['order']), {}, [], None
+    while pending or active:
+        for code, admission in list(active.items()):
+            path=Path(admission['path'])
+            terminal = host.status(path)
+            expired=time.monotonic()>=admission['terminal_bound_monotonic']
+            if terminal['state'] != 'terminal' and not expired:
+                continue
+            business = root/'companies'/code/'business-terminal.json'
+            row = read(business) if business.exists() else dict(instrument_id=code, success=False,
+                 failure_key='host:'+terminal['result'])
+            row['host_terminal'] = terminal
+            row['outcome']='unknown' if terminal.get('result')=='unknown' else ('completed' if row['success'] else 'failed')
+            if row['outcome']=='unknown':
+                row.update(success=False, failure_key=None,
+                           uncertainty='missing terminal; no resend or refund',
+                           uncertain_reserved_tokens=15000000, uncertain_reserved_physical=35)
+                stop=stop or 'host_terminal_unknown'
+            if terminal['result'] != 'normal':
+                row['success'] = False
+            if not row['success']:
+                plan=read(frozen['plans'][code]['path']) if 'plans' in frozen else None
+                ledger=Path(plan['checkpoint_root'])/'executions'/plan['run_id']/'budget.json' if plan else None
+                if ledger and ledger.exists():
+                    charged=read(ledger)
+                    row.update(physical_requests=charged['physical_requests'],
+                               conservative_tokens=charged['charged_tokens'])
+            rows.append(row)
+            del active[code]
+        stop = stop or should_stop(rows, len(pending), block=(root/'BLOCK_SENDS').exists(),
+                                    requested=(root/'STOP_DISPATCH').exists())
+        totals = dict(physical=sum(r.get('physical_requests', 0) for r in rows),
+                      tokens=sum(r.get('conservative_tokens', 0) for r in rows))
+        if totals['physical']>700 or totals['tokens']>300000000:
+            blocked(root, 'unexpected_group_ledger_overrun')
+            stop = 'unexpected_group_ledger_overrun'
+        if time.monotonic()+18000+180 > start+GROUP_SECONDS:
+            stop = stop or 'no_remaining_full_company_window'
+        while pending and len(active)<MAX_IN_FLIGHT and stop is None:
+            code = pending.pop(0)
+            path = host_root/code
+            verify(root)
+            submitted=time.monotonic()
+            submission=host.start(path, command(frozen, 'leaf', root, code), business_window_sec=18000,
+                                  shutdown_margin_sec=90, stop_grace_sec=30)
+            # HB's RuntimeMaxSec plus start/submission/stop/post bounds. A missing
+            # terminal never turns into known failure, success or a retry grant.
+            admission=dict(path=str(path), submission=submission,
+                           terminal_bound_monotonic=submitted+20+15+18090+2*30)
+            write(root/'admissions'/f'{code}.json',admission)
+            active[code] = admission
+            if submission.get('submission',{}).get('state')=='unknown':
+                stop='host_submission_unknown'
+                break
+        status = dict(state='running' if active else 'terminal', results=rows, undispatched=pending,
+                      in_flight=list(active), stop_reason=stop, fixed_denominator=20,
+                      max_in_flight=2, completed_ledger=totals,
+                      inflight_reserved=dict(tokens=len(active)*15000000, physical=len(active)*35),
+                      terminal_unknown_reserved=dict(tokens=sum(r.get('uncertain_reserved_tokens',0) for r in rows),
+                           physical=sum(r.get('uncertain_reserved_physical',0) for r in rows)),
+                      admissions={c:a['submission'] for c,a in active.items()})
+        write(root/'status.json', status, once=False)
+        if not active:
+            write(root/'group-terminal.json', status)
+            return status
+        time.sleep(0.2)  # submitted workers are supervised independently by HB
+
+
+def start(root):
+    frozen = verify(root)
+    path = Path(frozen['host_root'])
+    path.mkdir(mode=0o700, exist_ok=False)  # irreversible group duplicate exclusion
+    return hb().start(path/'group', command(frozen, 'dispatch', root), business_window_sec=GROUP_SECONDS,
+                      shutdown_margin_sec=120, stop_grace_sec=30)
+
+
+def inspect(root):
+    """Load the real sealed leaf dependency, all typed plans and native pins offline."""
+    sys.addaudithook(offline)
+    frozen=verify(root,authority=False)
+    if (root/'approval.json').exists():
+        raise ValueError('planned inspection must have no send authority')
+    app=Path(frozen['app'])
+    if APP_ROOT!=app or Path(__file__).resolve()!=app/ENGINEERING_REL/'hosted_run.py':
+        raise ValueError('inspect must execute the sealed runner itself')
+    helper_path=app/GZ_REL/'live_operator.py'
+    helper=module('sealed_gz_leaf_dependency',helper_path)
+    helper.bootstrap(app,root)
+    from research.company_profile.task_entry import (
+        CompanyProfileTaskPlan,
+        _validate_route_snapshot,
+    )
+    from utils.llm.models import LlmConfig
+
+    config=LlmConfig.from_mapping(read(app/'config/13_llm.json')['llm'])
+    actual_host=hb()
+    argv=command(frozen,'leaf',root,frozen['order'][0])
+    if (actual_host.SCRIPT!=app/HB_REL/'hosted_execution.py'
+        or Path(argv[1])!=app/'scripts/quote_dev_env.sh'
+        or Path(argv[3])!=app/ENGINEERING_REL/'hosted_run.py'):
+        raise ValueError('sealed host/env/leaf dependency escaped the app root')
+    rows={}
+    companies={c['instrument_id']:c for c in frozen['companies']}
+    for code in frozen['order']:
+        plan=CompanyProfileTaskPlan.model_validate_json(Path(frozen['plans'][code]['path']).read_text())
+        if (plan.action!='run' or plan.authorization_status!='planned' or plan.approval_reference
+            or plan.document_versions!={code:companies[code]['document_version']}):
+            raise ValueError('sealed ordinary planned identity differs')
+        for route in (plan.extract,plan.review):
+            _validate_route_snapshot(config,route)
+        cache=frozen['native'][code]
+        if sha(cache['artifact_path'])!=cache['artifact_sha256']:
+            raise ValueError('sealed or reused native cache drift')
+        asset=helper.asset_for(companies[code])
+        if asset['content_hash']!=plan.document_versions[code]:
+            raise ValueError('sealed helper exact source projection differs')
+        rows[code]=dict(typed=True,planned=True,native_sha256=cache['artifact_sha256'])
+    result=dict(state='planned_sealed_leaf_dependencies_validated_no_authority',
+        seal_sha256=sha(root/'seal.json'),root=str(root),files=len(frozen['files']),plans=len(rows),
+        helper_path=str(helper_path),helper_sha256=sha(helper_path),dynamic_imported_from_seal=True,
+        hb_operator_path=str(actual_host.SCRIPT),hb_operator_sha256=sha(actual_host.SCRIPT),
+        frozen_environment_entry=argv[1],frozen_leaf_entry=argv[3],sealed_paths_verified=True,
+        plan_native_checks=rows,credentials_loaded=False,network_attempts=[],
+        copied_native={c:dict(path=r['sealed_path'],sha256=sha(r['sealed_path']))
+                      for c,r in frozen['native'].items() if r.get('sealed_path')},
+        authorized_bindings=0,supplier_calls=0)
+    write(root/'inspection.json',result)
+    return result
+
+
+if __name__ == '__main__':
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('action', choices=('seal', 'inspect', 'start', 'dispatch', 'leaf', 'status', 'stop-dispatch', 'block-sends'))
+    parser.add_argument('--root', type=Path, required=True)
+    parser.add_argument('--stock')
+    parser.add_argument('--native-seed-root',type=Path)
+    args = parser.parse_args()
+    environment()
+    root = private_root(args.root)
+    if args.action == 'seal':
+        result = seal(root,native_seed_root=args.native_seed_root)
+    elif args.action == 'inspect':
+        result=inspect(root)
+    elif args.action == 'start':
+        result = start(root)
+    elif args.action == 'dispatch':
+        result = dispatch(root)
+    elif args.action == 'leaf':
+        result = leaf(root, args.stock)
+    elif args.action == 'status':
+        result = read(root/'status.json') if (root/'status.json').exists() else {'state':'not_started'}
+    else:
+        marker = 'STOP_DISPATCH' if args.action=='stop-dispatch' else 'BLOCK_SENDS'
+        write(root/marker, dict(operator_request=True, at=time.time()))
+        result = dict(state='requested', action=args.action)
+    print(json.dumps(result, ensure_ascii=False))

@@ -1,0 +1,13 @@
+{
+  "tests": 1,
+  "failures": 0,
+  "errors": 0,
+  "passed": true,
+  "network_attempts": [],
+  "real_supplier_calls": 0,
+  "files": {
+    "test_preparation.py": "b7e2cc8a28c5673ad8346831d1772d7aad154d57be8787a6669e8a959c22e249",
+    "hosted_run.py": "15f6c5e76643cc2e83b33846ca229fb85e6b1be05cafb2563670a2234dcba88a"
+  },
+  "scope": "new finite dispatch/wire boundaries only; whole old fixture not rerun"
+}

@@ -1,0 +1,70 @@
+{
+  "current_vs_GZ": {
+    "research/company_profile/task_entry.py": {
+      "current": "8b941b6d46484ce5df73f1d717647a58801685c553832b044507e5ab5ff3e146",
+      "old": "098c38ef6fdb2edbafddc4afe4330825762bb56f44f8cbfeb37aca4718108bf1",
+      "equal": false
+    },
+    "research/company_profile/operations.py": {
+      "current": "2843b880fdb4fcd1ae7bf9f5d71fb77cc8335bb905e46f1b24b9a99511fb95bc",
+      "old": "aa0af4b07f560a4bf9be39d908a22c5a363b93afe85191465c33824933717e17",
+      "equal": false
+    },
+    "research/company_profile/workpaper_llm.py": {
+      "current": "9eb696787ac084439a76c5d86808fea8b2cc2bd5d1453aff02294196314f0169",
+      "old": "9eb696787ac084439a76c5d86808fea8b2cc2bd5d1453aff02294196314f0169",
+      "equal": true
+    },
+    "research/company_profile/workpaper_review.py": {
+      "current": "ec9c94240d4cd4f164d86c3795c4bb86ca1be673952d441a249fe2825fbf8667",
+      "old": "2d649595d10dad1a25ab386dd9befa62a1639086386fbe1a0ee47f6c2e65b6fa",
+      "equal": false
+    },
+    "research/company_profile/reads.py": {
+      "current": "8fd731f2924d768f0caef045c0759ce56fd2d89419c64e17827f7aafa7c816ab",
+      "old": "2893603520f098be5bf41df874f0945f1ce3c13199d8eee47e23592d6e780c01",
+      "equal": false
+    },
+    "research/company_profile/workpaper.py": {
+      "current": "a8dc98a3d0e5ba4294993867965ad941dd5f0af3af59de5424e64556c06c746d",
+      "old": "a8dc98a3d0e5ba4294993867965ad941dd5f0af3af59de5424e64556c06c746d",
+      "equal": true
+    },
+    "research/company_profile/workpaper_delivery.py": {
+      "current": "57d12889743caf7a9646a3dbfff1d4399796dd32c75f34b4cb3f7a9c478149c3",
+      "old": "57d12889743caf7a9646a3dbfff1d4399796dd32c75f34b4cb3f7a9c478149c3",
+      "equal": true
+    },
+    "research/company_profile/http_tasks.py": {
+      "current": "e41700c0eb0112ddc3020e8b44bf14b276e9b709d043b73df37bd093c3200cd9",
+      "old": "e41700c0eb0112ddc3020e8b44bf14b276e9b709d043b73df37bd093c3200cd9",
+      "equal": true
+    },
+    "research/company_profile/workpaper_sections.py": {
+      "current": "52f270b37e8ab5d1443c55573e3adef756b927455e34e1fe98fdace7287d846b",
+      "old": "52f270b37e8ab5d1443c55573e3adef756b927455e34e1fe98fdace7287d846b",
+      "equal": true
+    },
+    "utils/llm/client.py": {
+      "current": "45deaff3a10d9b5f96cb83445a19efae62ab6497f0d9c3bdb74a543d85e99a8c",
+      "old": "45deaff3a10d9b5f96cb83445a19efae62ab6497f0d9c3bdb74a543d85e99a8c",
+      "equal": true
+    },
+    "utils/llm/budget.py": {
+      "current": "b662c9ef359d569b673b37b5340fa089e4c4264df15f2195744a61ad004e74a3",
+      "old": "b662c9ef359d569b673b37b5340fa089e4c4264df15f2195744a61ad004e74a3",
+      "equal": true
+    }
+  },
+  "evidence": [
+    {
+      "path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-v19-prospective20-20261207/engineering/controlled-result.json",
+      "sha256": "3249a7a175a6d0d90ef305333e0b207139b393d8ef9b28ff8244b9381c2d400a"
+    },
+    {
+      "path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-v19-prospective20-20261207/engineering/core-follow-up-v19_core.json",
+      "sha256": "412c2b9eea8af3d33952e5ca207125d26951b6dc4a6ebb4ca25b91cd91e76d42"
+    }
+  ],
+  "note": "Changed saved-follow-up owners are not declared same-hash. One current ordinary chain revalidates composition."
+}

@@ -1,0 +1,19 @@
+{
+  "schema_version": "company_profile_6hc_selection_policy.v1",
+  "state": "priority_frozen_before_current_history_source_or_output_checks",
+  "frozen_date": "2026-12-07",
+  "knowledge_cutoff": "2026-12-07T23:59:59+08:00",
+  "fiscal_year": 2025,
+  "fixed_base": "../../workpaper-v19-prospective20-20261207/execution/final-status.json#/undispatched",
+  "base_count": 17,
+  "manufacturing_priority": ["603197.SH", "002028.SZ", "920035.BJ", "920046.BJ"],
+  "addition_count": 3,
+  "quotas": {"manufacturing": 6, "services": 6, "financial": 4, "mixed": 4},
+  "exchange_minimum": {"SH": 6, "SZ": 6, "BJ": 2},
+  "sw_l1_minimum": 8,
+  "rule": "Keep exact GZ undispatched17 in order; append first3 eligible manufacturing reserves in this frozen order. History unknown stays pending. No output/difficulty/cache-based ranking. If fewer than3 qualify, report evidence to A before bounded metadata-index additions or changing priority.",
+  "history_rule": "Actual canonical company semantic use/attempt/tuning disqualifies, including earlier PDF versions; source preparation or independent reference alone does not. Original17 approved source references may be reused by hash. Do not load semantic responses or manual reference answers.",
+  "financial_scope": "Two banks and two securities; insurance inclusion remains unsatisfied and needs prospective explicit user approval. No original insurance-inclusive S2 pass claim.",
+  "writes": "Only this source directory, plus original extractor-generated native cache for new3 within a task-owned QuoteBak/company-profile-6hc-b1-* root. No canonical cache publication outside this write set.",
+  "authorization": {"network_calls": 0, "llm_calls": 0, "dispatch": false, "main_data_writes": false, "commit": false, "push": false}
+}

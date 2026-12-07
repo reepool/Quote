@@ -1377,6 +1377,12 @@ Implementation and review MUST follow the product requirements, acceptance progr
 - **WHEN** the sole S2 confirmation group misses its frozen thresholds
 - **THEN** expansion stops without a forty-first company and a scoped failure/capability decision is recorded
 
+#### Scenario: A user requests a prospective replan after an execution failure is corrected
+- **WHEN** a stopped cohort has untouched companies and a real bounded follow-up has validated a concrete execution correction, and the user explicitly requests preparing a new prospective contract
+- **THEN** preparation MAY reuse those companies' unchanged public assets, valid parsing caches and independently frozen source references, qualify additional unseen companies in a predeclared order, and prepare one fixed same-version cohort without first processing the untouched companies as a separate development batch
+- **AND** any previous actual semantic attempt or tuning remains excluded from the new unseen group, prior failures/unknown costs/sample limits are preserved, and neither preparation nor a new card name resets an old paid window or authorizes further expansion
+- **AND** actual execution requires a separately explicit fixed-cohort/resource/scope approval, retains the current quality criteria and finite exit conditions, keeps independent reference answers outside model inputs, and does not automatically permit a second new cohort, hundred-company run or production use
+
 #### Scenario: Historical repaired tests pass
 - **WHEN** rule-path regressions pass without real model execution
 - **THEN** they remain useful regression evidence but do not advance real-LLM or unseen acceptance counts

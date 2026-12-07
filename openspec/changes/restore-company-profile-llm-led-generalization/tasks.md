@@ -1,5 +1,14 @@
 # 实施任务：A/B 连续开发与末端审核
 
+### 6.HC 原17未派＋3未见制造一次同版完整验收/交付准备
+
+- [x] 6.HC1 用户同意合并方案，A冻同卡/标准/既有主119601和GZ/HB原失败保护，B1核资格源/cache、B2原run/有限host/资源并行；本轮0新供应商/可发送绑定，不沿旧余额或自动S3/生产。
+- [x] 6.HC2 B1按预冻顺序核保隆603197/思源002028/精创920035均合格，原17顺序/PDF版本保持，6/6/4/4、沪8深9北3、13行业。20有效本地2025PDF和原store/native身份全部核实，17复用/3原owner本地生成待封缓存；19parsed、东方盛虹封面1页原OCR限制明示，0OCR/下载/LLM。金融2银行2证券不冒充保险覆盖，历史未知不纳入。
+- [x] 6.HC3 A本人独立读保隆/思源/精创新3PDF17物理页并冻9核心，原17参考/78源页按GZ同hash复用；总20/60、95参考源页、重要金额/风险/抽样seed及不足全查口径已冻，不送模型。候选资格及最终cohort/cache绑定仍以B1/最终freeze为准，不将准备称语义实效。
+- [x] 6.HC4 一次实际finite host旧fixture经当前原configured run完整12mock（首读/分片/macro/非空repair/final及一次core enrich）、同client/budget/父稿/缺项和原生query/export/annual/fresh成立；11边界+1unknown终态停派直接case通过。A末审修unknown/failure_key及sealed helper/host/env路径，302文件/20planned/3sealednative实际动态装载/route/hash成立，双池floor/cap/high/xhigh及300M/700物理/180600秒两在途首发提案/API准备可审，0可发送绑定/共享代码改动。
+- [x] 6.HC5 A独审与sealed依赖增量复核无阻塞，strict/直接Ruff及主601/shared13/GZ/HB/原dirty文档尾部保护成立；唯一302文件/20planned/3sealednative及A20/60最终freeze就绪，未创建approval/entry，0/20真实。受控及中间seal、重复新native用后清，只保待批root，隔离普通Git见closeout，其他并行改动不纳入。整组一次首发名单/300M700物理180600秒/银行证券范围待具体批准；旧失败/额度不重释，后继付费0，不自动第二20/21st/100/主库或生产。
+- [ ] 6.HC6 仅具体整组批准后冻结并执行一次完整自动同版20和源核裁决/研究交付；原95/99/18/19及有限补救保持，失败先查根因有据处理，不自动扩大样本或抹首发。
+
 ### 6.HB 可靠执行与两份保存稿后段交付
 
 - [x] 6.HB1 A按用户同意冻结同卡两稿/原owner/旧失败/主119601和共享13保护；B1保存后段、B2最小托管适配并行，先离线与零模型短验证，具体付费范围/预算另批，不重复HA长空等。

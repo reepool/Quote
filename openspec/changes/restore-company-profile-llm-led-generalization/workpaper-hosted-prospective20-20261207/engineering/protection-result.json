@@ -1,0 +1,8 @@
+{
+  "protected_changed": [
+    "research/special_commodity_market_data.py"
+  ],
+  "main_unchanged": true,
+  "main_file_count": 601,
+  "main_companies": 119
+}

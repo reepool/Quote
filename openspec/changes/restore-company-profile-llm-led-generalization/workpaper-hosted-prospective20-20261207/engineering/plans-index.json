@@ -1,0 +1,150 @@
+{
+  "state": "planned_not_authorized",
+  "cohort_sha256": "df57fd259b5d003a3264de70bd779192ed4b72e9d19ce4eaf6ae6c929f9a9461",
+  "plans": [
+    {
+      "instrument_id": "603181.SH",
+      "path": "engineering/plans/603181.SH.planned.json",
+      "sha256": "604e22d85af1601113668ed7dcbe0e59e9bb0942858aae3c99e7bd74cc62fabc",
+      "authorization_status": "planned",
+      "approval_reference": ""
+    },
+    {
+      "instrument_id": "920020.BJ",
+      "path": "engineering/plans/920020.BJ.planned.json",
+      "sha256": "8c6277c6d124b33b5507b2829517b621920cf514448b63ab799f872895ccb77c",
+      "authorization_status": "planned",
+      "approval_reference": ""
+    },
+    {
+      "instrument_id": "920029.BJ",
+      "path": "engineering/plans/920029.BJ.planned.json",
+      "sha256": "148a415ca4e939b192bc3e6ce1a1e24645a07077922f69a766b48badf3ba4e34",
+      "authorization_status": "planned",
+      "approval_reference": ""
+    },
+    {
+      "instrument_id": "000428.SZ",
+      "path": "engineering/plans/000428.SZ.planned.json",
+      "sha256": "f0269f03bd71e0e78df56ff8148c340f7a3a6fc143a6d7053b753cc4182a8eb5",
+      "authorization_status": "planned",
+      "approval_reference": ""
+    },
+    {
+      "instrument_id": "000507.SZ",
+      "path": "engineering/plans/000507.SZ.planned.json",
+      "sha256": "358d4dc22cb21766fdbd717b5f9623b05db70bc1739db832cd5658530bafc981",
+      "authorization_status": "planned",
+      "approval_reference": ""
+    },
+    {
+      "instrument_id": "600787.SH",
+      "path": "engineering/plans/600787.SH.planned.json",
+      "sha256": "4914fc7947b54d38637a699f1bc76401434708085b027d9ade66772e022c5773",
+      "authorization_status": "planned",
+      "approval_reference": ""
+    },
+    {
+      "instrument_id": "603598.SH",
+      "path": "engineering/plans/603598.SH.planned.json",
+      "sha256": "031181116efe3bbb70dfe32433baa5c79e8b1650924959b00d225aae16f16dbe",
+      "authorization_status": "planned",
+      "approval_reference": ""
+    },
+    {
+      "instrument_id": "600368.SH",
+      "path": "engineering/plans/600368.SH.planned.json",
+      "sha256": "e64fe8c5b1307b1db1925828cda6ff06229da6a73d347ffc8df0b05c1107639d",
+      "authorization_status": "planned",
+      "approval_reference": ""
+    },
+    {
+      "instrument_id": "002707.SZ",
+      "path": "engineering/plans/002707.SZ.planned.json",
+      "sha256": "3cd42f9ace48e78938164a2ac16d6f34233c354025c4f6153d69f428f4a4183e",
+      "authorization_status": "planned",
+      "approval_reference": ""
+    },
+    {
+      "instrument_id": "600919.SH",
+      "path": "engineering/plans/600919.SH.planned.json",
+      "sha256": "15b3896bd1807e9f07fb85a92df97dc0828eb0a1845821b82d1bfd4ac45ee6c2",
+      "authorization_status": "planned",
+      "approval_reference": ""
+    },
+    {
+      "instrument_id": "601229.SH",
+      "path": "engineering/plans/601229.SH.planned.json",
+      "sha256": "e1b3470dcb1d196badc2c8b640143f87168278d528b79de438aaa17029c38e1a",
+      "authorization_status": "planned",
+      "approval_reference": ""
+    },
+    {
+      "instrument_id": "002797.SZ",
+      "path": "engineering/plans/002797.SZ.planned.json",
+      "sha256": "34ef5eb96c5f3fcf608a6b40816372ed10edce4bc64f271beaffd7220d73452e",
+      "authorization_status": "planned",
+      "approval_reference": ""
+    },
+    {
+      "instrument_id": "000686.SZ",
+      "path": "engineering/plans/000686.SZ.planned.json",
+      "sha256": "a4e46971c20a00ff30d5faffc9204de61f327d6288a5e4fa6dde17aa6c7fe53f",
+      "authorization_status": "planned",
+      "approval_reference": ""
+    },
+    {
+      "instrument_id": "000027.SZ",
+      "path": "engineering/plans/000027.SZ.planned.json",
+      "sha256": "135fbef77a510f5a0777a1b86ba2be0eb47470acb2630e2eb668642f1a9873dd",
+      "authorization_status": "planned",
+      "approval_reference": ""
+    },
+    {
+      "instrument_id": "000090.SZ",
+      "path": "engineering/plans/000090.SZ.planned.json",
+      "sha256": "0992dd0d42272bf6855c5a0865f9764cac39e5d8456537d99da0f7de04e3e9af",
+      "authorization_status": "planned",
+      "approval_reference": ""
+    },
+    {
+      "instrument_id": "600128.SH",
+      "path": "engineering/plans/600128.SH.planned.json",
+      "sha256": "b3aaff71e7a936ca58969f13fa41c0c938e1ddbdf557ea5513b1b543b4046501",
+      "authorization_status": "planned",
+      "approval_reference": ""
+    },
+    {
+      "instrument_id": "000301.SZ",
+      "path": "engineering/plans/000301.SZ.planned.json",
+      "sha256": "aca53723eece176c319ba68de985cc4e4ab1fd1b0722bcda0572d30da7f6f931",
+      "authorization_status": "planned",
+      "approval_reference": ""
+    },
+    {
+      "instrument_id": "603197.SH",
+      "path": "engineering/plans/603197.SH.planned.json",
+      "sha256": "bd6bdf18b7d1db186b34a8796ec15315472c841d45fdec90d15f620696c4b4ca",
+      "authorization_status": "planned",
+      "approval_reference": ""
+    },
+    {
+      "instrument_id": "002028.SZ",
+      "path": "engineering/plans/002028.SZ.planned.json",
+      "sha256": "33e6795952bf666fe466c413bdb2ff01abf49fc9c1a97d935288e124e1d761ba",
+      "authorization_status": "planned",
+      "approval_reference": ""
+    },
+    {
+      "instrument_id": "920035.BJ",
+      "path": "engineering/plans/920035.BJ.planned.json",
+      "sha256": "f0dc5d3736bf3c9a1a7adcfad9222ac3ca2d7d1e09dc98678cb54ad4f838f4b4",
+      "authorization_status": "planned",
+      "approval_reference": ""
+    }
+  ],
+  "actual_run_entries": 0,
+  "network_attempts": [],
+  "runtime_initialized": false,
+  "authorized_bindings_created": 0
+}

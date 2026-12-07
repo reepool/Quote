@@ -1,0 +1,41 @@
+{
+  "schema_version": "company_profile_independent_core_reference.v1",
+  "instrument_id": "002028.SZ",
+  "name": "思源电气",
+  "group": "manufacturing",
+  "document_version": "ba7058e704759a6e59b21f5d4340dd8082eeec24839354bfece02c2ed4558ecd",
+  "source_pdf": "/home/python/Quote/data/filings/announcements/blobs/ba/ba7058e704759a6e59b21f5d4340dd8082eeec24839354bfece02c2ed4558ecd.pdf",
+  "fiscal_year": 2025,
+  "knowledge_cutoff": "2026-12-07",
+  "author": "A",
+  "source_read": "original_pdf_using_pypdfium2_not_model_output",
+  "page_numbering": "physical_pdf_1_based; printed page number is one smaller",
+  "physical_page_count": 192,
+  "before_business_supplier_send": true,
+  "not_sent_to_business_models": true,
+  "pages": [11, 16, 17, 18],
+  "eligibility": "B1_current_metadata_recheck_required_before_final_cohort_seal",
+  "core_denominator": ["C1", "C2", "C3"],
+  "C1": "输配电设备及核心零部件的研发、设计、制造、销售、服务和工程总包，兼有一次设备、二次设备、储能和电能质量治理等能力；不能写成售电公司或仅变压器厂。",
+  "C2": "主要业务类别包括开关、变压器、保护及自动化、电力电子、EPC、储能系统及元件六类。各类收入均超过集团5%或原文明示主要业务，不因只抓最大开关/变压器而丢EPC、电力电子或储能；0.18%租赁作为补充可缺。GIS/GIL、断路器、互感器、补偿系统、超级电容等是示例，不强求全部电压等级/型号。",
+  "C3": "主要通过输配电等设备/系统销售及EPC工程业务取得收入。产品个性化或客户定制程度较高，采用以销定产MTO/ETO；EPC含工程设计、采购、土建施工、安装调试且交付周期较长。不能把设备交货模式与工程完工/收费机制混成仅标准品经销。",
+  "important_numbers": [
+    {"name": "2025营业收入合计", "raw": "21,539,031,405.33", "unit": "元", "page": 17},
+    {"name": "开关/变压器/保护及自动化/电力电子/EPC/储能系统及元件收入", "raw": "8935235840.30/4633384382.40/2542240986.82/1525380833.85/2332317023.16/1531165144.30", "unit": "元", "page": 17},
+    {"name": "上述六类别占比", "raw": "41.49/21.51/11.80/7.08/10.83/7.11", "unit": "%", "page": 17},
+    {"name": "直销/经销占营业收入", "raw": "99.32/0.68", "unit": "%", "page": 17}
+  ],
+  "anchors": [
+    {"page": 11, "quote": "主营业务范围涵盖输配电设备及其核心零部件的研发、设计、制造、销售及服务与工程总包"},
+    {"page": 11, "quote": "公司主要收入来源于上述设备的销售及 EPC 业务"},
+    {"page": 11, "quote": "通常是按订单生产（MTO）或按订单设计（ETO）"},
+    {"page": 11, "quote": "公司工程总承包（EPC）业务涵盖工程设计、设备采购、土建施工、安装调试等环节"}
+  ],
+  "risks": [
+    "物理页与印刷页相差一页，来源定位使用物理页；第17页货币单位元不能和第18页产销金额万元互换。",
+    "业务类别与地区/销售模式为不同切片，直销99.32%不表示所有海外或EPC都是相同合同。",
+    "产品技术额定电压、行业市场规模和营业收入各自语义不同；不把kV规格解释为经营产能/收入。",
+    "超级电容相关试点转批量应用保持原文程度，不把未来探索场景全认定成已实现主营收入。",
+    "表格毛利率比上年增减与正文明确百分点分开，不凭百分号/金额接近替换量纲、主体或期间。"
+  ]
+}

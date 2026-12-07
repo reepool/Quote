@@ -1,0 +1,1100 @@
+{
+  "schema_version": "company_profile_6hc_qualification.v1",
+  "checked_at": "2026-12-07T15:47:16.510447+00:00",
+  "inputs": [
+    {
+      "path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-v19-prospective20-20261207/source/qualification.json",
+      "sha256": "52f0d4a3bb5200523bee3a66f0053a8391c3205af6da37e6f070aac0178a6de8"
+    },
+    {
+      "path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-independent-core-prospective20-plan-20261130/b-qualification.json",
+      "sha256": "1cdd2983092aee8e7881d3341136e5f7d094187c6a6c5518f5d3f11569858dad"
+    },
+    {
+      "path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-v19-prospective20-20261207/execution/final-status.json",
+      "sha256": "4d10730e0e58d0d0e2bdf47d1e0197a140e4454ac684cf3a38cdea8f2e6a96c6"
+    }
+  ],
+  "scan_command": [
+    "rg",
+    "--only-matching",
+    "--with-filename",
+    "--no-line-number",
+    "--threads",
+    "4",
+    "--hidden",
+    "--no-ignore",
+    "\"(?:603181\\.SH|920020\\.BJ|920029\\.BJ|000428\\.SZ|000507\\.SZ|600787\\.SH|603598\\.SH|600368\\.SH|002707\\.SZ|600919\\.SH|601229\\.SH|002797\\.SZ|000686\\.SZ|000027\\.SZ|000090\\.SZ|600128\\.SH|000301\\.SZ|603197\\.SH|002028\\.SZ|920035\\.BJ|601628\\.SH|601336\\.SH|601319\\.SH|601318\\.SH|601601\\.SH|000627\\.SZ)\"",
+    "openspec",
+    "data/research",
+    "data/checkpoints",
+    "-g",
+    "*.json",
+    "-g",
+    "*.jsonl",
+    "-g",
+    "!**/wires/**",
+    "-g",
+    "!**/raw/**",
+    "-g",
+    "!**/raw20/**",
+    "-g",
+    "!**/responses/**",
+    "-g",
+    "!**/*response*.json",
+    "-g",
+    "!**/workpaper-hosted-prospective20-20261207/**"
+  ],
+  "scan_method": "Exact quoted identity/path output only; no semantic JSON deserialization.",
+  "database_mode": "mode=ro; PRAGMA query_only=ON; no storage initialization",
+  "checks": {
+    "603181.SH": {
+      "status": "eligible_under_checked_local_history",
+      "aliases": [
+        {
+          "instrument_id": "603181.SH",
+          "canonical_instrument_id": "603181.SH",
+          "parser_version": "a_share_exchange_official_stock_master.v1"
+        }
+      ],
+      "previous_status": "eligible_under_checked_history",
+      "prior_actual_witness_count": 0,
+      "prior_witness_metadata": [],
+      "database_identity_queries": {
+        "business_profile_work_items": [],
+        "business_profile_semantic_runs": [],
+        "business_profile_semantic_artifacts": []
+      },
+      "actual_runtime_paths": [],
+      "unresolved_extract_paths": [],
+      "identity_match_count": 16,
+      "identity_match_paths": [
+        "openspec/changes/restore-company-profile-llm-led-generalization/workpaper-v19-prospective20-20261207/approval.json",
+        "openspec/changes/restore-company-profile-llm-led-generalization/workpaper-v19-prospective20-20261207/engineering/input-readiness.json",
+        "openspec/changes/restore-company-profile-llm-led-generalization/workpaper-v19-prospective20-20261207/engineering/plans/603181.SH.planned.json",
+        "openspec/changes/restore-company-profile-llm-led-generalization/workpaper-v19-prospective20-20261207/engineering/readiness.json",
+        "openspec/changes/restore-company-profile-llm-led-generalization/workpaper-v19-prospective20-20261207/execution/actual-read-consistency-final.json",
+        "openspec/changes/restore-company-profile-llm-led-generalization/workpaper-v19-prospective20-20261207/execution/final-status.json",
+        "openspec/changes/restore-company-profile-llm-led-generalization/workpaper-v19-prospective20-20261207/execution/resources.json",
+        "openspec/changes/restore-company-profile-llm-led-generalization/workpaper-v19-prospective20-20261207/execution/runtime.json"
+      ],
+      "all_identity_paths_sha256": "14bee28cab9f3fa4c01439262ced5e8fc22276bf5c7d71cc4d825cdf9096aba0",
+      "semantic_responses_loaded": false,
+      "manual_reference_answers_loaded": false,
+      "prior_source_only_precedent": null
+    },
+    "920020.BJ": {
+      "status": "eligible_under_checked_local_history",
+      "aliases": [
+        {
+          "instrument_id": "920020.BJ",
+          "canonical_instrument_id": "920020.BJ",
+          "parser_version": "a_share_exchange_official_stock_master.v1"
+        }
+      ],
+      "previous_status": "eligible_under_checked_history",
+      "prior_actual_witness_count": 0,
+      "prior_witness_metadata": [],
+      "database_identity_queries": {
+        "business_profile_work_items": [],
+        "business_profile_semantic_runs": [],
+        "business_profile_semantic_artifacts": []
+      },
+      "actual_runtime_paths": [],
+      "unresolved_extract_paths": [],
+      "identity_match_count": 18,
+      "identity_match_paths": [
+        "openspec/changes/archive/2026-09-09-validate-manufacturing-materials-company-profile-shadow-batch/selection-receipt.v1.json",
+        "openspec/changes/restore-company-profile-llm-led-generalization/workpaper-v19-prospective20-20261207/approval.json",
+        "openspec/changes/restore-company-profile-llm-led-generalization/workpaper-v19-prospective20-20261207/engineering/input-readiness.json",
+        "openspec/changes/restore-company-profile-llm-led-generalization/workpaper-v19-prospective20-20261207/engineering/plans/920020.BJ.planned.json",
+        "openspec/changes/restore-company-profile-llm-led-generalization/workpaper-v19-prospective20-20261207/engineering/readiness.json",
+        "openspec/changes/restore-company-profile-llm-led-generalization/workpaper-v19-prospective20-20261207/execution/actual-read-consistency-final.json",
+        "openspec/changes/restore-company-profile-llm-led-generalization/workpaper-v19-prospective20-20261207/execution/final-status.json",
+        "openspec/changes/restore-company-profile-llm-led-generalization/workpaper-v19-prospective20-20261207/execution/resources.json"
+      ],
+      "all_identity_paths_sha256": "dd047b6d1f781808651f20c90a2c259156ff614dbb12962e3697ab92a12baa82",
+      "semantic_responses_loaded": false,
+      "manual_reference_answers_loaded": false,
+      "prior_source_only_precedent": null
+    },
+    "920029.BJ": {
+      "status": "eligible_under_checked_local_history",
+      "aliases": [
+        {
+          "instrument_id": "920029.BJ",
+          "canonical_instrument_id": "920029.BJ",
+          "parser_version": "a_share_exchange_official_stock_master.v1"
+        }
+      ],
+      "previous_status": "eligible_under_checked_history",
+      "prior_actual_witness_count": 0,
+      "prior_witness_metadata": [],
+      "database_identity_queries": {
+        "business_profile_work_items": [],
+        "business_profile_semantic_runs": [],
+        "business_profile_semantic_artifacts": []
+      },
+      "actual_runtime_paths": [],
+      "unresolved_extract_paths": [],
+      "identity_match_count": 16,
+      "identity_match_paths": [
+        "openspec/changes/restore-company-profile-llm-led-generalization/workpaper-v19-prospective20-20261207/approval.json",
+        "openspec/changes/restore-company-profile-llm-led-generalization/workpaper-v19-prospective20-20261207/engineering/input-readiness.json",
+        "openspec/changes/restore-company-profile-llm-led-generalization/workpaper-v19-prospective20-20261207/engineering/plans/920029.BJ.planned.json",
+        "openspec/changes/restore-company-profile-llm-led-generalization/workpaper-v19-prospective20-20261207/engineering/readiness.json",
+        "openspec/changes/restore-company-profile-llm-led-generalization/workpaper-v19-prospective20-20261207/execution/actual-read-consistency-final.json",
+        "openspec/changes/restore-company-profile-llm-led-generalization/workpaper-v19-prospective20-20261207/execution/final-status.json",
+        "openspec/changes/restore-company-profile-llm-led-generalization/workpaper-v19-prospective20-20261207/execution/resources.json",
+        "openspec/changes/restore-company-profile-llm-led-generalization/workpaper-v19-prospective20-20261207/execution/runtime.json"
+      ],
+      "all_identity_paths_sha256": "9fac3b96036a3b9c02b348a50acdacfe9a7aeba4ec2519193551458ed3ca5f10",
+      "semantic_responses_loaded": false,
+      "manual_reference_answers_loaded": false,
+      "prior_source_only_precedent": null
+    },
+    "000428.SZ": {
+      "status": "eligible_under_checked_local_history",
+      "aliases": [
+        {
+          "instrument_id": "000428.SZ",
+          "canonical_instrument_id": "000428.SZ",
+          "parser_version": "a_share_exchange_official_stock_master.v1"
+        }
+      ],
+      "previous_status": "eligible_under_checked_history",
+      "prior_actual_witness_count": 0,
+      "prior_witness_metadata": [],
+      "database_identity_queries": {
+        "business_profile_work_items": [],
+        "business_profile_semantic_runs": [],
+        "business_profile_semantic_artifacts": []
+      },
+      "actual_runtime_paths": [],
+      "unresolved_extract_paths": [],
+      "identity_match_count": 16,
+      "identity_match_paths": [
+        "openspec/changes/restore-company-profile-llm-led-generalization/workpaper-v19-prospective20-20261207/approval.json",
+        "openspec/changes/restore-company-profile-llm-led-generalization/workpaper-v19-prospective20-20261207/engineering/input-readiness.json",
+        "openspec/changes/restore-company-profile-llm-led-generalization/workpaper-v19-prospective20-20261207/engineering/plans/000428.SZ.planned.json",
+        "openspec/changes/restore-company-profile-llm-led-generalization/workpaper-v19-prospective20-20261207/engineering/readiness.json",
+        "openspec/changes/restore-company-profile-llm-led-generalization/workpaper-v19-prospective20-20261207/execution/actual-read-consistency-final.json",
+        "openspec/changes/restore-company-profile-llm-led-generalization/workpaper-v19-prospective20-20261207/execution/final-status.json",
+        "openspec/changes/restore-company-profile-llm-led-generalization/workpaper-v19-prospective20-20261207/execution/resources.json",
+        "openspec/changes/restore-company-profile-llm-led-generalization/workpaper-v19-prospective20-20261207/execution/runtime.json"
+      ],
+      "all_identity_paths_sha256": "b61f2ec9f5f14c3a234cf06031fcb5fb56510383369b816de7409e1b7a460e17",
+      "semantic_responses_loaded": false,
+      "manual_reference_answers_loaded": false,
+      "prior_source_only_precedent": null
+    },
+    "000507.SZ": {
+      "status": "eligible_under_checked_local_history",
+      "aliases": [
+        {
+          "instrument_id": "000507.SZ",
+          "canonical_instrument_id": "000507.SZ",
+          "parser_version": "a_share_exchange_official_stock_master.v1"
+        }
+      ],
+      "previous_status": "eligible_under_checked_history",
+      "prior_actual_witness_count": 0,
+      "prior_witness_metadata": [],
+      "database_identity_queries": {
+        "business_profile_work_items": [],
+        "business_profile_semantic_runs": [],
+        "business_profile_semantic_artifacts": []
+      },
+      "actual_runtime_paths": [],
+      "unresolved_extract_paths": [],
+      "identity_match_count": 16,
+      "identity_match_paths": [
+        "openspec/changes/restore-company-profile-llm-led-generalization/workpaper-v19-prospective20-20261207/approval.json",
+        "openspec/changes/restore-company-profile-llm-led-generalization/workpaper-v19-prospective20-20261207/engineering/input-readiness.json",
+        "openspec/changes/restore-company-profile-llm-led-generalization/workpaper-v19-prospective20-20261207/engineering/plans/000507.SZ.planned.json",
+        "openspec/changes/restore-company-profile-llm-led-generalization/workpaper-v19-prospective20-20261207/engineering/readiness.json",
+        "openspec/changes/restore-company-profile-llm-led-generalization/workpaper-v19-prospective20-20261207/execution/actual-read-consistency-final.json",
+        "openspec/changes/restore-company-profile-llm-led-generalization/workpaper-v19-prospective20-20261207/execution/final-status.json",
+        "openspec/changes/restore-company-profile-llm-led-generalization/workpaper-v19-prospective20-20261207/execution/resources.json",
+        "openspec/changes/restore-company-profile-llm-led-generalization/workpaper-v19-prospective20-20261207/execution/runtime.json"
+      ],
+      "all_identity_paths_sha256": "b1a187183753cdf6ae6121c6baf7eebaa3b2ac3b821ca1dc0fb687fb7551e45d",
+      "semantic_responses_loaded": false,
+      "manual_reference_answers_loaded": false,
+      "prior_source_only_precedent": null
+    },
+    "600787.SH": {
+      "status": "eligible_under_checked_local_history",
+      "aliases": [
+        {
+          "instrument_id": "600787.SH",
+          "canonical_instrument_id": "600787.SH",
+          "parser_version": "a_share_exchange_official_stock_master.v1"
+        }
+      ],
+      "previous_status": "eligible_under_checked_history",
+      "prior_actual_witness_count": 0,
+      "prior_witness_metadata": [],
+      "database_identity_queries": {
+        "business_profile_work_items": [],
+        "business_profile_semantic_runs": [],
+        "business_profile_semantic_artifacts": []
+      },
+      "actual_runtime_paths": [],
+      "unresolved_extract_paths": [],
+      "identity_match_count": 16,
+      "identity_match_paths": [
+        "openspec/changes/restore-company-profile-llm-led-generalization/workpaper-v19-prospective20-20261207/approval.json",
+        "openspec/changes/restore-company-profile-llm-led-generalization/workpaper-v19-prospective20-20261207/engineering/input-readiness.json",
+        "openspec/changes/restore-company-profile-llm-led-generalization/workpaper-v19-prospective20-20261207/engineering/plans/600787.SH.planned.json",
+        "openspec/changes/restore-company-profile-llm-led-generalization/workpaper-v19-prospective20-20261207/engineering/readiness.json",
+        "openspec/changes/restore-company-profile-llm-led-generalization/workpaper-v19-prospective20-20261207/execution/actual-read-consistency-final.json",
+        "openspec/changes/restore-company-profile-llm-led-generalization/workpaper-v19-prospective20-20261207/execution/final-status.json",
+        "openspec/changes/restore-company-profile-llm-led-generalization/workpaper-v19-prospective20-20261207/execution/resources.json",
+        "openspec/changes/restore-company-profile-llm-led-generalization/workpaper-v19-prospective20-20261207/execution/runtime.json"
+      ],
+      "all_identity_paths_sha256": "be4efc646f320d89a64f0fcccc8c66c55dc95d38ccee28696a5cc8187083a5b6",
+      "semantic_responses_loaded": false,
+      "manual_reference_answers_loaded": false,
+      "prior_source_only_precedent": null
+    },
+    "603598.SH": {
+      "status": "eligible_under_checked_local_history",
+      "aliases": [
+        {
+          "instrument_id": "603598.SH",
+          "canonical_instrument_id": "603598.SH",
+          "parser_version": "a_share_exchange_official_stock_master.v1"
+        }
+      ],
+      "previous_status": "eligible_under_checked_history",
+      "prior_actual_witness_count": 0,
+      "prior_witness_metadata": [],
+      "database_identity_queries": {
+        "business_profile_work_items": [],
+        "business_profile_semantic_runs": [],
+        "business_profile_semantic_artifacts": []
+      },
+      "actual_runtime_paths": [],
+      "unresolved_extract_paths": [],
+      "identity_match_count": 16,
+      "identity_match_paths": [
+        "openspec/changes/restore-company-profile-llm-led-generalization/workpaper-v19-prospective20-20261207/approval.json",
+        "openspec/changes/restore-company-profile-llm-led-generalization/workpaper-v19-prospective20-20261207/engineering/input-readiness.json",
+        "openspec/changes/restore-company-profile-llm-led-generalization/workpaper-v19-prospective20-20261207/engineering/plans/603598.SH.planned.json",
+        "openspec/changes/restore-company-profile-llm-led-generalization/workpaper-v19-prospective20-20261207/engineering/readiness.json",
+        "openspec/changes/restore-company-profile-llm-led-generalization/workpaper-v19-prospective20-20261207/execution/actual-read-consistency-final.json",
+        "openspec/changes/restore-company-profile-llm-led-generalization/workpaper-v19-prospective20-20261207/execution/final-status.json",
+        "openspec/changes/restore-company-profile-llm-led-generalization/workpaper-v19-prospective20-20261207/execution/resources.json",
+        "openspec/changes/restore-company-profile-llm-led-generalization/workpaper-v19-prospective20-20261207/execution/runtime.json"
+      ],
+      "all_identity_paths_sha256": "40978758c2c2493fec11e96885546d22f9b12018f31afc000d3697f3d73fb9bc",
+      "semantic_responses_loaded": false,
+      "manual_reference_answers_loaded": false,
+      "prior_source_only_precedent": null
+    },
+    "600368.SH": {
+      "status": "eligible_under_checked_local_history",
+      "aliases": [
+        {
+          "instrument_id": "600368.SH",
+          "canonical_instrument_id": "600368.SH",
+          "parser_version": "a_share_exchange_official_stock_master.v1"
+        }
+      ],
+      "previous_status": "eligible_under_checked_history",
+      "prior_actual_witness_count": 0,
+      "prior_witness_metadata": [],
+      "database_identity_queries": {
+        "business_profile_work_items": [],
+        "business_profile_semantic_runs": [],
+        "business_profile_semantic_artifacts": []
+      },
+      "actual_runtime_paths": [],
+      "unresolved_extract_paths": [],
+      "identity_match_count": 16,
+      "identity_match_paths": [
+        "openspec/changes/restore-company-profile-llm-led-generalization/workpaper-v19-prospective20-20261207/approval.json",
+        "openspec/changes/restore-company-profile-llm-led-generalization/workpaper-v19-prospective20-20261207/engineering/input-readiness.json",
+        "openspec/changes/restore-company-profile-llm-led-generalization/workpaper-v19-prospective20-20261207/engineering/plans/600368.SH.planned.json",
+        "openspec/changes/restore-company-profile-llm-led-generalization/workpaper-v19-prospective20-20261207/engineering/readiness.json",
+        "openspec/changes/restore-company-profile-llm-led-generalization/workpaper-v19-prospective20-20261207/execution/actual-read-consistency-final.json",
+        "openspec/changes/restore-company-profile-llm-led-generalization/workpaper-v19-prospective20-20261207/execution/final-status.json",
+        "openspec/changes/restore-company-profile-llm-led-generalization/workpaper-v19-prospective20-20261207/execution/resources.json",
+        "openspec/changes/restore-company-profile-llm-led-generalization/workpaper-v19-prospective20-20261207/execution/runtime.json"
+      ],
+      "all_identity_paths_sha256": "52f1391db81a268f02e2f40fdaf4713f3486a3f6f5551d1f3ed889c5e61671f1",
+      "semantic_responses_loaded": false,
+      "manual_reference_answers_loaded": false,
+      "prior_source_only_precedent": null
+    },
+    "002707.SZ": {
+      "status": "eligible_under_checked_local_history",
+      "aliases": [
+        {
+          "instrument_id": "002707.SZ",
+          "canonical_instrument_id": "002707.SZ",
+          "parser_version": "a_share_exchange_official_stock_master.v1"
+        }
+      ],
+      "previous_status": "eligible_under_checked_history",
+      "prior_actual_witness_count": 0,
+      "prior_witness_metadata": [],
+      "database_identity_queries": {
+        "business_profile_work_items": [],
+        "business_profile_semantic_runs": [],
+        "business_profile_semantic_artifacts": []
+      },
+      "actual_runtime_paths": [],
+      "unresolved_extract_paths": [],
+      "identity_match_count": 16,
+      "identity_match_paths": [
+        "openspec/changes/restore-company-profile-llm-led-generalization/workpaper-v19-prospective20-20261207/approval.json",
+        "openspec/changes/restore-company-profile-llm-led-generalization/workpaper-v19-prospective20-20261207/engineering/input-readiness.json",
+        "openspec/changes/restore-company-profile-llm-led-generalization/workpaper-v19-prospective20-20261207/engineering/plans/002707.SZ.planned.json",
+        "openspec/changes/restore-company-profile-llm-led-generalization/workpaper-v19-prospective20-20261207/engineering/readiness.json",
+        "openspec/changes/restore-company-profile-llm-led-generalization/workpaper-v19-prospective20-20261207/execution/actual-read-consistency-final.json",
+        "openspec/changes/restore-company-profile-llm-led-generalization/workpaper-v19-prospective20-20261207/execution/final-status.json",
+        "openspec/changes/restore-company-profile-llm-led-generalization/workpaper-v19-prospective20-20261207/execution/resources.json",
+        "openspec/changes/restore-company-profile-llm-led-generalization/workpaper-v19-prospective20-20261207/execution/runtime.json"
+      ],
+      "all_identity_paths_sha256": "e1392fe9e83e6eadc624b8dd4dcb263ee894cefbf392c32afc78805b265a41fc",
+      "semantic_responses_loaded": false,
+      "manual_reference_answers_loaded": false,
+      "prior_source_only_precedent": null
+    },
+    "600919.SH": {
+      "status": "eligible_under_checked_local_history",
+      "aliases": [
+        {
+          "instrument_id": "600919.SH",
+          "canonical_instrument_id": "600919.SH",
+          "parser_version": "a_share_exchange_official_stock_master.v1"
+        }
+      ],
+      "previous_status": "eligible_under_checked_history",
+      "prior_actual_witness_count": 0,
+      "prior_witness_metadata": [],
+      "database_identity_queries": {
+        "business_profile_work_items": [],
+        "business_profile_semantic_runs": [],
+        "business_profile_semantic_artifacts": []
+      },
+      "actual_runtime_paths": [],
+      "unresolved_extract_paths": [],
+      "identity_match_count": 16,
+      "identity_match_paths": [
+        "openspec/changes/restore-company-profile-llm-led-generalization/workpaper-v19-prospective20-20261207/approval.json",
+        "openspec/changes/restore-company-profile-llm-led-generalization/workpaper-v19-prospective20-20261207/engineering/input-readiness.json",
+        "openspec/changes/restore-company-profile-llm-led-generalization/workpaper-v19-prospective20-20261207/engineering/plans/600919.SH.planned.json",
+        "openspec/changes/restore-company-profile-llm-led-generalization/workpaper-v19-prospective20-20261207/engineering/readiness.json",
+        "openspec/changes/restore-company-profile-llm-led-generalization/workpaper-v19-prospective20-20261207/execution/actual-read-consistency-final.json",
+        "openspec/changes/restore-company-profile-llm-led-generalization/workpaper-v19-prospective20-20261207/execution/final-status.json",
+        "openspec/changes/restore-company-profile-llm-led-generalization/workpaper-v19-prospective20-20261207/execution/resources.json",
+        "openspec/changes/restore-company-profile-llm-led-generalization/workpaper-v19-prospective20-20261207/execution/runtime.json"
+      ],
+      "all_identity_paths_sha256": "1fc274da688dfc93a4152e3ab8b6bd42600948002c20801677f20f4cd46c4e5a",
+      "semantic_responses_loaded": false,
+      "manual_reference_answers_loaded": false,
+      "prior_source_only_precedent": null
+    },
+    "601229.SH": {
+      "status": "eligible_under_checked_local_history",
+      "aliases": [
+        {
+          "instrument_id": "601229.SH",
+          "canonical_instrument_id": "601229.SH",
+          "parser_version": "a_share_exchange_official_stock_master.v1"
+        }
+      ],
+      "previous_status": "eligible_under_checked_history",
+      "prior_actual_witness_count": 0,
+      "prior_witness_metadata": [],
+      "database_identity_queries": {
+        "business_profile_work_items": [],
+        "business_profile_semantic_runs": [],
+        "business_profile_semantic_artifacts": []
+      },
+      "actual_runtime_paths": [],
+      "unresolved_extract_paths": [],
+      "identity_match_count": 19,
+      "identity_match_paths": [
+        "openspec/changes/restore-company-profile-llm-led-generalization/workpaper-prospective20-20261122/b-execution/metadata-shortlist.json",
+        "openspec/changes/restore-company-profile-llm-led-generalization/workpaper-prospective20-20261122/sample-manifest.json",
+        "openspec/changes/restore-company-profile-llm-led-generalization/workpaper-v19-prospective20-20261207/approval.json",
+        "openspec/changes/restore-company-profile-llm-led-generalization/workpaper-v19-prospective20-20261207/engineering/input-readiness.json",
+        "openspec/changes/restore-company-profile-llm-led-generalization/workpaper-v19-prospective20-20261207/engineering/plans/601229.SH.planned.json",
+        "openspec/changes/restore-company-profile-llm-led-generalization/workpaper-v19-prospective20-20261207/engineering/readiness.json",
+        "openspec/changes/restore-company-profile-llm-led-generalization/workpaper-v19-prospective20-20261207/execution/actual-read-consistency-final.json",
+        "openspec/changes/restore-company-profile-llm-led-generalization/workpaper-v19-prospective20-20261207/execution/final-status.json"
+      ],
+      "all_identity_paths_sha256": "5bc04ab5ed4e93e30f5755cd01fc533726c75c99fb4942b051ca71aa218445fa",
+      "semantic_responses_loaded": false,
+      "manual_reference_answers_loaded": false,
+      "prior_source_only_precedent": null
+    },
+    "002797.SZ": {
+      "status": "eligible_under_checked_local_history",
+      "aliases": [
+        {
+          "instrument_id": "002797.SZ",
+          "canonical_instrument_id": "002797.SZ",
+          "parser_version": "a_share_exchange_official_stock_master.v1"
+        }
+      ],
+      "previous_status": "eligible_under_checked_history",
+      "prior_actual_witness_count": 0,
+      "prior_witness_metadata": [],
+      "database_identity_queries": {
+        "business_profile_work_items": [],
+        "business_profile_semantic_runs": [],
+        "business_profile_semantic_artifacts": []
+      },
+      "actual_runtime_paths": [],
+      "unresolved_extract_paths": [],
+      "identity_match_count": 22,
+      "identity_match_paths": [
+        "data/checkpoints/business_profile_semantic/artifacts/disclosure_plans/002797.SZ/2026-08-06/1c91aca64e69144727a7de50faa56281fe8f1ce862a9456598c073884f407714.json",
+        "data/checkpoints/business_profile_semantic/artifacts/disclosure_plans/002797.SZ/2026-08-06/f49bfa077e85ae3242055f25c8deabcf4a0fc2a7a93de69d57969cd98887093e.json",
+        "data/checkpoints/business_profile_semantic/artifacts/stages/plan/36264f01723ed4d929c4928b9182195fd7df2fb409f31c34990bcfeab262cdc5.json",
+        "data/checkpoints/business_profile_semantic/artifacts/stages/select/d7f3c085802823c54fb3a97f61f5005b292bf03ec9be8a57663c242f734d9868.json",
+        "openspec/changes/restore-company-profile-llm-led-generalization/workpaper-independent-core-prospective20-plan-20261130/b-qualification.json",
+        "openspec/changes/restore-company-profile-llm-led-generalization/workpaper-v19-prospective20-20261207/approval.json",
+        "openspec/changes/restore-company-profile-llm-led-generalization/workpaper-v19-prospective20-20261207/engineering/input-readiness.json",
+        "openspec/changes/restore-company-profile-llm-led-generalization/workpaper-v19-prospective20-20261207/engineering/plans/002797.SZ.planned.json"
+      ],
+      "all_identity_paths_sha256": "0b4eec94f1a9d65ae7bdc67dac86d91891162ea34af4bb120dc3ca5a57dfce9e",
+      "semantic_responses_loaded": false,
+      "manual_reference_answers_loaded": false,
+      "prior_source_only_precedent": null
+    },
+    "000686.SZ": {
+      "status": "eligible_under_checked_local_history",
+      "aliases": [
+        {
+          "instrument_id": "000686.SZ",
+          "canonical_instrument_id": "000686.SZ",
+          "parser_version": "a_share_exchange_official_stock_master.v1"
+        }
+      ],
+      "previous_status": "eligible_under_checked_history",
+      "prior_actual_witness_count": 0,
+      "prior_witness_metadata": [],
+      "database_identity_queries": {
+        "business_profile_work_items": [],
+        "business_profile_semantic_runs": [],
+        "business_profile_semantic_artifacts": []
+      },
+      "actual_runtime_paths": [],
+      "unresolved_extract_paths": [],
+      "identity_match_count": 19,
+      "identity_match_paths": [
+        "openspec/changes/prepare-company-profile-s1-s2-bounded-acceptance/s2-source-preparation-manifest.json",
+        "openspec/changes/restore-company-profile-llm-led-generalization/workpaper-prospective20-20261122/b-execution/historical-exclusions.json",
+        "openspec/changes/restore-company-profile-llm-led-generalization/workpaper-v19-prospective20-20261207/approval.json",
+        "openspec/changes/restore-company-profile-llm-led-generalization/workpaper-v19-prospective20-20261207/engineering/input-readiness.json",
+        "openspec/changes/restore-company-profile-llm-led-generalization/workpaper-v19-prospective20-20261207/engineering/plans/000686.SZ.planned.json",
+        "openspec/changes/restore-company-profile-llm-led-generalization/workpaper-v19-prospective20-20261207/engineering/readiness.json",
+        "openspec/changes/restore-company-profile-llm-led-generalization/workpaper-v19-prospective20-20261207/execution/actual-read-consistency-final.json",
+        "openspec/changes/restore-company-profile-llm-led-generalization/workpaper-v19-prospective20-20261207/execution/final-status.json"
+      ],
+      "all_identity_paths_sha256": "36e0c62d26ee0e81410a5b2acbf832cdd9edc37916afca8d6fdd249a9e923ce4",
+      "semantic_responses_loaded": false,
+      "manual_reference_answers_loaded": false,
+      "prior_source_only_precedent": null
+    },
+    "000027.SZ": {
+      "status": "eligible_under_checked_local_history",
+      "aliases": [
+        {
+          "instrument_id": "000027.SZ",
+          "canonical_instrument_id": "000027.SZ",
+          "parser_version": "a_share_exchange_official_stock_master.v1"
+        }
+      ],
+      "previous_status": "eligible_under_checked_history",
+      "prior_actual_witness_count": 0,
+      "prior_witness_metadata": [],
+      "database_identity_queries": {
+        "business_profile_work_items": [],
+        "business_profile_semantic_runs": [],
+        "business_profile_semantic_artifacts": []
+      },
+      "actual_runtime_paths": [],
+      "unresolved_extract_paths": [],
+      "identity_match_count": 34,
+      "identity_match_paths": [
+        "openspec/changes/prepare-company-profile-s1-s2-bounded-acceptance/s2-source-preparation-manifest.json",
+        "openspec/changes/restore-company-profile-llm-led-generalization/workpaper-batch-query-20261121/saved-batch-verification.json",
+        "openspec/changes/restore-company-profile-llm-led-generalization/workpaper-general-closure-20261119/confirmation-source-plan.json",
+        "openspec/changes/restore-company-profile-llm-led-generalization/workpaper-prospective20-20261122/b-execution/historical-exclusions.json",
+        "openspec/changes/restore-company-profile-llm-led-generalization/workpaper-s2-confirmation-result-20261119/api-check.json",
+        "openspec/changes/restore-company-profile-llm-led-generalization/workpaper-s2-confirmation-result-20261119/approval.json",
+        "openspec/changes/restore-company-profile-llm-led-generalization/workpaper-s2-confirmation-result-20261119/authorization.json",
+        "openspec/changes/restore-company-profile-llm-led-generalization/workpaper-s2-confirmation-result-20261119/batch-assessment.json"
+      ],
+      "all_identity_paths_sha256": "eea3d44bfca89522e41e9d7edc09d0b5733e5f0a504eb0e832a413a68c1078a2",
+      "semantic_responses_loaded": false,
+      "manual_reference_answers_loaded": false,
+      "prior_source_only_precedent": {
+        "classification": "6EA_prepared_but_not_dispatched",
+        "authority": "A decision in this 6.GZ session, citing the existing GU15 unstarted precedent; not a new human-user clarification about 000027/000090.",
+        "dispatch_identity_path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-s2-confirmation-result-20261119/group-execution.json",
+        "dispatch_identity_sha256": "24f1d1a92928d33b669fd3b58bb8aa781274690ef945a8c7ca2db6f1265e5855",
+        "executed_identity_count": 15,
+        "present_in_executed_identities": false,
+        "api_status_evidence": {
+          "600309.SH": 200,
+          "600438.SH": 200,
+          "002594.SZ": 200,
+          "000725.SZ": 200,
+          "920002.BJ": 200,
+          "920005.BJ": 200,
+          "601021.SH": 200,
+          "601888.SH": 200,
+          "002352.SZ": 200,
+          "002027.SZ": 200,
+          "300144.SZ": 200,
+          "601111.SH": 200,
+          "601601.SH": 200,
+          "601881.SH": 200,
+          "002142.SZ": 200,
+          "601009.SH": 404,
+          "000027.SZ": 404,
+          "000090.SZ": 404,
+          "600663.SH": 404,
+          "600655.SH": 404
+        },
+        "api_evidence_path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-s2-confirmation-result-20261119/api-check.json",
+        "api_evidence_sha256": "8e1e0651260491867dd96fc883101aa0740b73f13d9a2a5ad4a0c81fa6a577f9",
+        "source_reference_not_automatic_seen": true
+      }
+    },
+    "000090.SZ": {
+      "status": "eligible_under_checked_local_history",
+      "aliases": [
+        {
+          "instrument_id": "000090.SZ",
+          "canonical_instrument_id": "000090.SZ",
+          "parser_version": "a_share_exchange_official_stock_master.v1"
+        }
+      ],
+      "previous_status": "eligible_under_checked_history",
+      "prior_actual_witness_count": 0,
+      "prior_witness_metadata": [],
+      "database_identity_queries": {
+        "business_profile_work_items": [],
+        "business_profile_semantic_runs": [],
+        "business_profile_semantic_artifacts": []
+      },
+      "actual_runtime_paths": [],
+      "unresolved_extract_paths": [],
+      "identity_match_count": 33,
+      "identity_match_paths": [
+        "openspec/changes/restore-company-profile-llm-led-generalization/workpaper-batch-query-20261121/saved-batch-verification.json",
+        "openspec/changes/restore-company-profile-llm-led-generalization/workpaper-general-closure-20261119/confirmation-source-plan.json",
+        "openspec/changes/restore-company-profile-llm-led-generalization/workpaper-prospective20-20261122/b-execution/historical-exclusions.json",
+        "openspec/changes/restore-company-profile-llm-led-generalization/workpaper-s2-confirmation-result-20261119/api-check.json",
+        "openspec/changes/restore-company-profile-llm-led-generalization/workpaper-s2-confirmation-result-20261119/approval.json",
+        "openspec/changes/restore-company-profile-llm-led-generalization/workpaper-s2-confirmation-result-20261119/authorization.json",
+        "openspec/changes/restore-company-profile-llm-led-generalization/workpaper-s2-confirmation-result-20261119/batch-assessment.json",
+        "openspec/changes/restore-company-profile-llm-led-generalization/workpaper-s2-confirmation-result-20261119/delivery/annual-api.json"
+      ],
+      "all_identity_paths_sha256": "af48d43abdc1cd49b048e1af4fc21d7a40ca426dc6ff6fe6e400b7a5280f527c",
+      "semantic_responses_loaded": false,
+      "manual_reference_answers_loaded": false,
+      "prior_source_only_precedent": {
+        "classification": "6EA_prepared_but_not_dispatched",
+        "authority": "A decision in this 6.GZ session, citing the existing GU15 unstarted precedent; not a new human-user clarification about 000027/000090.",
+        "dispatch_identity_path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-s2-confirmation-result-20261119/group-execution.json",
+        "dispatch_identity_sha256": "24f1d1a92928d33b669fd3b58bb8aa781274690ef945a8c7ca2db6f1265e5855",
+        "executed_identity_count": 15,
+        "present_in_executed_identities": false,
+        "api_status_evidence": {
+          "600309.SH": 200,
+          "600438.SH": 200,
+          "002594.SZ": 200,
+          "000725.SZ": 200,
+          "920002.BJ": 200,
+          "920005.BJ": 200,
+          "601021.SH": 200,
+          "601888.SH": 200,
+          "002352.SZ": 200,
+          "002027.SZ": 200,
+          "300144.SZ": 200,
+          "601111.SH": 200,
+          "601601.SH": 200,
+          "601881.SH": 200,
+          "002142.SZ": 200,
+          "601009.SH": 404,
+          "000027.SZ": 404,
+          "000090.SZ": 404,
+          "600663.SH": 404,
+          "600655.SH": 404
+        },
+        "api_evidence_path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-s2-confirmation-result-20261119/api-check.json",
+        "api_evidence_sha256": "8e1e0651260491867dd96fc883101aa0740b73f13d9a2a5ad4a0c81fa6a577f9",
+        "source_reference_not_automatic_seen": true
+      }
+    },
+    "600128.SH": {
+      "status": "eligible_under_checked_local_history",
+      "aliases": [
+        {
+          "instrument_id": "600128.SH",
+          "canonical_instrument_id": "600128.SH",
+          "parser_version": "a_share_exchange_official_stock_master.v1"
+        }
+      ],
+      "previous_status": "eligible_under_checked_history",
+      "prior_actual_witness_count": 0,
+      "prior_witness_metadata": [],
+      "database_identity_queries": {
+        "business_profile_work_items": [],
+        "business_profile_semantic_runs": [],
+        "business_profile_semantic_artifacts": []
+      },
+      "actual_runtime_paths": [],
+      "unresolved_extract_paths": [],
+      "identity_match_count": 16,
+      "identity_match_paths": [
+        "openspec/changes/restore-company-profile-llm-led-generalization/workpaper-v19-prospective20-20261207/approval.json",
+        "openspec/changes/restore-company-profile-llm-led-generalization/workpaper-v19-prospective20-20261207/engineering/input-readiness.json",
+        "openspec/changes/restore-company-profile-llm-led-generalization/workpaper-v19-prospective20-20261207/engineering/plans/600128.SH.planned.json",
+        "openspec/changes/restore-company-profile-llm-led-generalization/workpaper-v19-prospective20-20261207/engineering/readiness.json",
+        "openspec/changes/restore-company-profile-llm-led-generalization/workpaper-v19-prospective20-20261207/execution/actual-read-consistency-final.json",
+        "openspec/changes/restore-company-profile-llm-led-generalization/workpaper-v19-prospective20-20261207/execution/final-status.json",
+        "openspec/changes/restore-company-profile-llm-led-generalization/workpaper-v19-prospective20-20261207/execution/resources.json",
+        "openspec/changes/restore-company-profile-llm-led-generalization/workpaper-v19-prospective20-20261207/execution/runtime.json"
+      ],
+      "all_identity_paths_sha256": "226f5fd492dc6974c12f3e31bfa01debd43b8da9c34cf06d4d02b5a240e8eed1",
+      "semantic_responses_loaded": false,
+      "manual_reference_answers_loaded": false,
+      "prior_source_only_precedent": null
+    },
+    "000301.SZ": {
+      "status": "eligible_under_checked_local_history",
+      "aliases": [
+        {
+          "instrument_id": "000301.SZ",
+          "canonical_instrument_id": "000301.SZ",
+          "parser_version": "a_share_exchange_official_stock_master.v1"
+        }
+      ],
+      "previous_status": "eligible_under_checked_history",
+      "prior_actual_witness_count": 0,
+      "prior_witness_metadata": [],
+      "database_identity_queries": {
+        "business_profile_work_items": [],
+        "business_profile_semantic_runs": [],
+        "business_profile_semantic_artifacts": []
+      },
+      "actual_runtime_paths": [],
+      "unresolved_extract_paths": [],
+      "identity_match_count": 17,
+      "identity_match_paths": [
+        "openspec/changes/restore-company-profile-llm-led-generalization/workpaper-v19-prospective20-20261207/approval.json",
+        "openspec/changes/restore-company-profile-llm-led-generalization/workpaper-v19-prospective20-20261207/engineering/input-readiness.json",
+        "openspec/changes/restore-company-profile-llm-led-generalization/workpaper-v19-prospective20-20261207/engineering/plans/000301.SZ.planned.json",
+        "openspec/changes/restore-company-profile-llm-led-generalization/workpaper-v19-prospective20-20261207/engineering/readiness.json",
+        "openspec/changes/restore-company-profile-llm-led-generalization/workpaper-v19-prospective20-20261207/execution/actual-read-consistency-final.json",
+        "openspec/changes/restore-company-profile-llm-led-generalization/workpaper-v19-prospective20-20261207/execution/final-status.json",
+        "openspec/changes/restore-company-profile-llm-led-generalization/workpaper-v19-prospective20-20261207/execution/resources.json",
+        "openspec/changes/restore-company-profile-llm-led-generalization/workpaper-v19-prospective20-20261207/execution/runtime.json"
+      ],
+      "all_identity_paths_sha256": "52f152c05eb06db533bdb610f29f77001afb3c473f101092d76daa6db75d7577",
+      "semantic_responses_loaded": false,
+      "manual_reference_answers_loaded": false,
+      "prior_source_only_precedent": null
+    },
+    "603197.SH": {
+      "status": "eligible_under_checked_local_history",
+      "aliases": [
+        {
+          "instrument_id": "603197.SH",
+          "canonical_instrument_id": "603197.SH",
+          "parser_version": "a_share_exchange_official_stock_master.v1"
+        }
+      ],
+      "previous_status": "eligible_under_checked_history",
+      "prior_actual_witness_count": 0,
+      "prior_witness_metadata": [],
+      "database_identity_queries": {
+        "business_profile_work_items": [],
+        "business_profile_semantic_runs": [],
+        "business_profile_semantic_artifacts": []
+      },
+      "actual_runtime_paths": [],
+      "unresolved_extract_paths": [],
+      "identity_match_count": 3,
+      "identity_match_paths": [
+        "openspec/changes/restore-company-profile-llm-led-generalization/workpaper-v19-prospective20-20261207/source/cohort.json",
+        "openspec/changes/restore-company-profile-llm-led-generalization/workpaper-v19-prospective20-20261207/source/qualification.json",
+        "openspec/changes/restore-company-profile-llm-led-generalization/workpaper-v19-prospective20-20261207/source/selection-policy.json"
+      ],
+      "all_identity_paths_sha256": "fc96964a162de3627d8b41edebe515702c0c00ed8cb5e4e6209790529ff6675f",
+      "semantic_responses_loaded": false,
+      "manual_reference_answers_loaded": false,
+      "prior_source_only_precedent": null
+    },
+    "002028.SZ": {
+      "status": "eligible_under_checked_local_history",
+      "aliases": [
+        {
+          "instrument_id": "002028.SZ",
+          "canonical_instrument_id": "002028.SZ",
+          "parser_version": "a_share_exchange_official_stock_master.v1"
+        }
+      ],
+      "previous_status": "eligible_under_checked_history",
+      "prior_actual_witness_count": 0,
+      "prior_witness_metadata": [],
+      "database_identity_queries": {
+        "business_profile_work_items": [],
+        "business_profile_semantic_runs": [],
+        "business_profile_semantic_artifacts": []
+      },
+      "actual_runtime_paths": [],
+      "unresolved_extract_paths": [],
+      "identity_match_count": 3,
+      "identity_match_paths": [
+        "openspec/changes/restore-company-profile-llm-led-generalization/workpaper-v19-prospective20-20261207/source/cohort.json",
+        "openspec/changes/restore-company-profile-llm-led-generalization/workpaper-v19-prospective20-20261207/source/qualification.json",
+        "openspec/changes/restore-company-profile-llm-led-generalization/workpaper-v19-prospective20-20261207/source/selection-policy.json"
+      ],
+      "all_identity_paths_sha256": "fc96964a162de3627d8b41edebe515702c0c00ed8cb5e4e6209790529ff6675f",
+      "semantic_responses_loaded": false,
+      "manual_reference_answers_loaded": false,
+      "prior_source_only_precedent": null
+    },
+    "920035.BJ": {
+      "status": "eligible_under_checked_local_history",
+      "aliases": [
+        {
+          "instrument_id": "920035.BJ",
+          "canonical_instrument_id": "920035.BJ",
+          "parser_version": "a_share_exchange_official_stock_master.v1"
+        }
+      ],
+      "previous_status": "eligible_under_checked_history",
+      "prior_actual_witness_count": 0,
+      "prior_witness_metadata": [],
+      "database_identity_queries": {
+        "business_profile_work_items": [],
+        "business_profile_semantic_runs": [],
+        "business_profile_semantic_artifacts": []
+      },
+      "actual_runtime_paths": [],
+      "unresolved_extract_paths": [],
+      "identity_match_count": 3,
+      "identity_match_paths": [
+        "openspec/changes/restore-company-profile-llm-led-generalization/workpaper-v19-prospective20-20261207/source/cohort.json",
+        "openspec/changes/restore-company-profile-llm-led-generalization/workpaper-v19-prospective20-20261207/source/qualification.json",
+        "openspec/changes/restore-company-profile-llm-led-generalization/workpaper-v19-prospective20-20261207/source/selection-policy.json"
+      ],
+      "all_identity_paths_sha256": "fc96964a162de3627d8b41edebe515702c0c00ed8cb5e4e6209790529ff6675f",
+      "semantic_responses_loaded": false,
+      "manual_reference_answers_loaded": false,
+      "prior_source_only_precedent": null
+    },
+    "601628.SH": {
+      "status": "excluded_actual_profile_use_or_attempt",
+      "aliases": [
+        {
+          "instrument_id": "601628.SH",
+          "canonical_instrument_id": "601628.SH",
+          "parser_version": "a_share_exchange_official_stock_master.v1"
+        }
+      ],
+      "previous_status": "excluded_actual_profile_use_or_attempt",
+      "prior_actual_witness_count": 9,
+      "prior_witness_metadata": [
+        {
+          "path": "data/research/company_profile_research_v1_20261123/company_profile_common_core.v1/bp-work-258f35a5274cfd89f1fd04d0.json",
+          "sha256": "17df53627572dbac4757653b3040b51f2c10afdd95e9304858b323ebe8d0f23a",
+          "kind": "runtime_report",
+          "instrument_ids": [
+            "601628.SH"
+          ],
+          "document_hashes": [
+            "575a833fd7b83ad3568483273645236eddb751a92ab89f7e1c09105d92cedb27"
+          ]
+        }
+      ],
+      "database_identity_queries": {
+        "business_profile_work_items": [],
+        "business_profile_semantic_runs": [],
+        "business_profile_semantic_artifacts": []
+      },
+      "actual_runtime_paths": [
+        "data/research/company_profile_research_v1_20261123/company_profile_common_core.v1/bp-work-258f35a5274cfd89f1fd04d0.json",
+        "data/research/company_profile_research_v1_20261123/company_profile_common_core.v1/bp-work-7068e0776aa19710a81fb7c4.json",
+        "data/research/company_profile_v1_acceptance_20261125/company_profile_common_core.v1/bp-work-258f35a5274cfd89f1fd04d0.json",
+        "data/research/company_profile_v1_acceptance_20261125/company_profile_common_core.v1/bp-work-7068e0776aa19710a81fb7c4.json",
+        "data/research/company_profile_v1_acceptance_delivery_20261125/company_profile_common_core.v1/bp-work-258f35a5274cfd89f1fd04d0.json",
+        "data/research/company_profile_v1_acceptance_delivery_20261125/company_profile_common_core.v1/bp-work-7068e0776aa19710a81fb7c4.json"
+      ],
+      "unresolved_extract_paths": [],
+      "identity_match_count": 56,
+      "identity_match_paths": [
+        "data/checkpoints/company_profile_v1_acceptance_20261125/601628.SH/control/task_control.json",
+        "data/checkpoints/company_profile_v1_acceptance_20261125/601628.SH/execution/automatic-final-api.json"
+      ],
+      "all_identity_paths_sha256": "6d522910ba4b8e4fd37aca6e62c189a53c94904fc67d7c8b86eb0687f1a98cc9",
+      "semantic_responses_loaded": false,
+      "manual_reference_answers_loaded": false,
+      "prior_source_only_precedent": null
+    },
+    "601336.SH": {
+      "status": "excluded_actual_profile_use_or_attempt",
+      "aliases": [
+        {
+          "instrument_id": "601336.SH",
+          "canonical_instrument_id": "601336.SH",
+          "parser_version": "a_share_exchange_official_stock_master.v1"
+        }
+      ],
+      "previous_status": "excluded_actual_profile_use_or_attempt",
+      "prior_actual_witness_count": 6,
+      "prior_witness_metadata": [
+        {
+          "path": "data/research/company_profile_research_v1_20261123/company_profile_common_core.v1/bp-work-333c540601b9ccb09a5647f1.json",
+          "sha256": "9aeeb4879dd14df5ab13bfd5321b25838298a43e50999735b1746d02efeec38b",
+          "kind": "runtime_report",
+          "instrument_ids": [
+            "601336.SH"
+          ],
+          "document_hashes": [
+            "4a5d6ee54dc0a351acac6d9d3ce1d0eee6d4a388c4c36c1668a35d5ffd35c528"
+          ]
+        }
+      ],
+      "database_identity_queries": {
+        "business_profile_work_items": [],
+        "business_profile_semantic_runs": [],
+        "business_profile_semantic_artifacts": []
+      },
+      "actual_runtime_paths": [
+        "data/research/company_profile_research_v1_20261123/company_profile_common_core.v1/bp-work-333c540601b9ccb09a5647f1.json",
+        "data/research/company_profile_research_v1_20261123/company_profile_common_core.v1/bp-work-406e2ee2dd9631a69c4b76d8.json"
+      ],
+      "unresolved_extract_paths": [],
+      "identity_match_count": 37,
+      "identity_match_paths": [
+        "data/research/company_profile_research_v1_20261123/company_profile_common_core.v1/bp-work-333c540601b9ccb09a5647f1.json",
+        "data/research/company_profile_research_v1_20261123/company_profile_common_core.v1/bp-work-406e2ee2dd9631a69c4b76d8.json"
+      ],
+      "all_identity_paths_sha256": "03e67e7eb7fa4fe7b9add14532755cf84552ce768a0197ac3fccd6a49fadf303",
+      "semantic_responses_loaded": false,
+      "manual_reference_answers_loaded": false,
+      "prior_source_only_precedent": null
+    },
+    "601319.SH": {
+      "status": "excluded_actual_profile_use_or_attempt",
+      "aliases": [
+        {
+          "instrument_id": "601319.SH",
+          "canonical_instrument_id": "601319.SH",
+          "parser_version": "a_share_exchange_official_stock_master.v1"
+        }
+      ],
+      "previous_status": "excluded_actual_profile_use_or_attempt",
+      "prior_actual_witness_count": 19,
+      "prior_witness_metadata": [
+        {
+          "path": "data/checkpoints/company_profile_prospective20_20261122/601319/executions/6eu-601319-first_read/budget.json",
+          "sha256": "c4e43bd4a87051240c1af3da584aca496ef778f9a1f711e72d5fb5cd05d1fdda",
+          "kind": "execution_attempt",
+          "instrument_ids": [
+            "601319.SH"
+          ],
+          "document_hashes": []
+        }
+      ],
+      "database_identity_queries": {
+        "business_profile_work_items": [],
+        "business_profile_semantic_runs": [],
+        "business_profile_semantic_artifacts": []
+      },
+      "actual_runtime_paths": [
+        "data/research/company_profile_daily_release_20261122/company_profile_common_core.v1/bp-work-46742d3f87bc29c8d3afc798.json",
+        "data/research/company_profile_daily_release_20261122/company_profile_common_core.v1/bp-work-de39f8482299cb4412fafe32.json",
+        "data/research/company_profile_prospective20_20261122/601319/company_profile_common_core.v1/bp-work-46742d3f87bc29c8d3afc798.json",
+        "data/research/company_profile_prospective20_20261122/601319/company_profile_common_core.v1/bp-work-de39f8482299cb4412fafe32.json",
+        "data/research/company_profile_prospective20_release_20261122/company_profile_common_core.v1/bp-work-46742d3f87bc29c8d3afc798.json",
+        "data/research/company_profile_prospective20_release_20261122/company_profile_common_core.v1/bp-work-de39f8482299cb4412fafe32.json",
+        "data/research/company_profile_saved_draft_release_20261122/company_profile_common_core.v1/bp-work-46742d3f87bc29c8d3afc798.json",
+        "data/research/company_profile_saved_draft_release_20261122/company_profile_common_core.v1/bp-work-de39f8482299cb4412fafe32.json"
+      ],
+      "unresolved_extract_paths": [],
+      "identity_match_count": 55,
+      "identity_match_paths": [
+        "data/checkpoints/company_profile_prospective20_20261122/601319/control/task_control.json",
+        "data/checkpoints/company_profile_prospective20_20261122/601319/executions/6eu-601319-first_read/result.json"
+      ],
+      "all_identity_paths_sha256": "7888fad3185aa6cb1ec755db783c9a5d5da63e5a7cc4580256ccf9749210e921",
+      "semantic_responses_loaded": false,
+      "manual_reference_answers_loaded": false,
+      "prior_source_only_precedent": null
+    },
+    "601318.SH": {
+      "status": "excluded_actual_profile_use_or_attempt",
+      "aliases": [
+        {
+          "instrument_id": "601318.SH",
+          "canonical_instrument_id": "601318.SH",
+          "parser_version": "a_share_exchange_official_stock_master.v1"
+        }
+      ],
+      "previous_status": "excluded_actual_profile_use_or_attempt",
+      "prior_actual_witness_count": 8,
+      "prior_witness_metadata": [
+        {
+          "path": "data/research/company_profile_pingan_20261119/company_profile_common_core.v1/bp-work-ad2413861ca4930f9b8d48dd.json",
+          "sha256": "c6d86d656c4f1db15d4e1911570a970cc429c0edd31cce3b4e778994826ee7a4",
+          "kind": "runtime_report",
+          "instrument_ids": [
+            "601318.SH"
+          ],
+          "document_hashes": [
+            "860c455bbad9be59d3d1bf64bf683733feb79157212532df44b91d49a0b03c2a"
+          ]
+        }
+      ],
+      "database_identity_queries": {
+        "business_profile_work_items": [],
+        "business_profile_semantic_runs": [
+          {
+            "run_id": "bp-run-5947542bbb51c4da5beea150",
+            "instrument_id": "601318.SH",
+            "source_document_id": "shared-asset:asset_502014c0f11bb2cf3e010db9ddc1eb6e",
+            "status": "completed",
+            "started_at": "2026-08-29T11:48:34.459890+08:00"
+          }
+        ],
+        "business_profile_semantic_artifacts": [
+          {
+            "artifact_id": "bp-semantic-artifact-cd1ff5d25d8b3de5f01b9b19",
+            "instrument_id": "601318.SH",
+            "source_document_id": "shared-asset:asset_502014c0f11bb2cf3e010db9ddc1eb6e",
+            "document_hash": "860c455bbad9be59d3d1bf64bf683733feb79157212532df44b91d49a0b03c2a",
+            "report_period": "2025-12-31",
+            "received_at": "2026-08-29T11:48:34.409447+08:00"
+          }
+        ]
+      },
+      "actual_runtime_paths": [
+        "data/research/company_profile_pingan_20261119/company_profile_common_core.v1/bp-work-ad2413861ca4930f9b8d48dd.json",
+        "data/research/company_profile_pingan_recheck_20261119/company_profile_common_core.v1/bp-work-4d7dcc18f00f28dcd9c7d9b7.json",
+        "data/research/company_profile_s2_first_20261118/company_profile_common_core.v1/bp-work-15731a4fba688a9fa36b4a06.json"
+      ],
+      "unresolved_extract_paths": [
+        "data/checkpoints/business_profile_semantic/artifacts/stages/extract/458864fa78e7af68be9afe52f10cff95d990ba29df8a47da089d19c7d6fd5bdd.json",
+        "data/checkpoints/business_profile_semantic/artifacts/stages/extract/4faca8aab8ca007c7aea659fd8b5f86f0eee8955bf8597dcef1dc80234460a4f.json",
+        "data/checkpoints/business_profile_semantic/artifacts/stages/extract/8405fc8c2dba40a42a680444b9ee808c15c83b11339141fee6b097c764bcdad7.json",
+        "data/checkpoints/business_profile_semantic/artifacts/stages/extract/8bb10b74baa130a053c9a78be19f0c9169bdfbc89cde540367b289065eeec577.json",
+        "data/checkpoints/business_profile_semantic/artifacts/stages/extract/b5c1f047177a2a7bee0318b6309e137bd5288648d2d832bcb7231a63657f6b11.json",
+        "data/checkpoints/business_profile_semantic/artifacts/stages/extract/ee2a41e4ea547cf4a2b382b2e8e8103fc9c983d527bda3a348d3795716bcbe64.json",
+        "data/checkpoints/business_profile_semantic/artifacts/stages/extract/fd4406ceda18077353fd74dd8fa08ef44ca8860d1d7f9f89ac0af5af421822da.json"
+      ],
+      "identity_match_count": 124,
+      "identity_match_paths": [
+        "data/checkpoints/business_profile_async/bp-work-9dbcd921fcbb9ebec66e9958.force-replay-d58bf62e3dde.force-replay-db07221e791a.force-replay-1d40d1c1be9e.force-replay-0e5f6d5d16cc.force-replay-8b2ab86e8f66.force-replay-1b3515f2e39f.json",
+        "data/checkpoints/business_profile_semantic/artifacts/disclosure_plans/601318.SH/2026-08-24/214fbbfa8a92604c2b27443fec0dbbcf282fd0ff633a9683a2e5e814b5494943.json"
+      ],
+      "all_identity_paths_sha256": "ab162298bf251b1ad1b0a0f13b8b9fc6756c59a61b8696c651670beed7e52363",
+      "semantic_responses_loaded": false,
+      "manual_reference_answers_loaded": false,
+      "prior_source_only_precedent": null
+    },
+    "601601.SH": {
+      "status": "excluded_actual_profile_use_or_attempt",
+      "aliases": [
+        {
+          "instrument_id": "601601.SH",
+          "canonical_instrument_id": "601601.SH",
+          "parser_version": "a_share_exchange_official_stock_master.v1"
+        }
+      ],
+      "previous_status": "excluded_actual_profile_use_or_attempt",
+      "prior_actual_witness_count": 9,
+      "prior_witness_metadata": [
+        {
+          "path": "data/research/company_profile_batch_reviewed_20261121/company_profile_common_core.v1/bp-work-e27361c6f6d02924c70764e2.json",
+          "sha256": "74e165b81195e192d533b48b918e57d2ca9b27992f18802a5decfb089fb4b04d",
+          "kind": "runtime_report",
+          "instrument_ids": [
+            "601601.SH"
+          ],
+          "document_hashes": [
+            "3787b6a6ec1bf480be2092e7bae156bd0f1d1b7f9f28bd9226d038951c788dee"
+          ]
+        }
+      ],
+      "database_identity_queries": {
+        "business_profile_work_items": [],
+        "business_profile_semantic_runs": [],
+        "business_profile_semantic_artifacts": []
+      },
+      "actual_runtime_paths": [
+        "data/research/company_profile_batch_reviewed_20261121/company_profile_common_core.v1/bp-work-e27361c6f6d02924c70764e2.json",
+        "data/research/company_profile_galaxy_enriched_20261120/company_profile_common_core.v1/bp-work-e27361c6f6d02924c70764e2.json",
+        "data/research/company_profile_galaxy_v7_20261120/company_profile_common_core.v1/bp-work-e27361c6f6d02924c70764e2.json",
+        "data/research/company_profile_release_20261121/company_profile_common_core.v1/bp-work-e27361c6f6d02924c70764e2.json",
+        "data/research/company_profile_reviewed_20261120/company_profile_common_core.v1/bp-work-e27361c6f6d02924c70764e2.json",
+        "data/research/company_profile_s2_confirmation_20261119/company_profile_common_core.v1/bp-work-e27361c6f6d02924c70764e2.json",
+        "data/research/company_profile_sf_reviewed_20261120/company_profile_common_core.v1/bp-work-e27361c6f6d02924c70764e2.json"
+      ],
+      "unresolved_extract_paths": [],
+      "identity_match_count": 49,
+      "identity_match_paths": [
+        "data/research/company_profile_batch_reviewed_20261121/company_profile_common_core.v1/bp-work-e27361c6f6d02924c70764e2.json",
+        "data/research/company_profile_galaxy_enriched_20261120/company_profile_common_core.v1/bp-work-e27361c6f6d02924c70764e2.json"
+      ],
+      "all_identity_paths_sha256": "86ed83157ff9c3b812bac0f25280e9c7726ee27ab95c2d16f42ff4dcb563cb30",
+      "semantic_responses_loaded": false,
+      "manual_reference_answers_loaded": false,
+      "prior_source_only_precedent": null
+    },
+    "000627.SZ": {
+      "status": "eligible_under_checked_local_history",
+      "aliases": [
+        {
+          "instrument_id": "000627.SZ",
+          "canonical_instrument_id": "000627.SZ",
+          "parser_version": null
+        }
+      ],
+      "previous_status": "eligible_under_checked_history",
+      "prior_actual_witness_count": 0,
+      "prior_witness_metadata": [],
+      "database_identity_queries": {
+        "business_profile_work_items": [],
+        "business_profile_semantic_runs": [],
+        "business_profile_semantic_artifacts": []
+      },
+      "actual_runtime_paths": [],
+      "unresolved_extract_paths": [],
+      "identity_match_count": 4,
+      "identity_match_paths": [
+        "openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/a-sample-manifest.json",
+        "openspec/changes/restore-company-profile-llm-led-generalization/workpaper-v19-prospective20-20261207/source/qualification-summary.json"
+      ],
+      "all_identity_paths_sha256": "342ddf3589b6d6a806b1d0b69aab82ad36bcf5d62f269d4ab744ef10b22be207",
+      "semantic_responses_loaded": false,
+      "manual_reference_answers_loaded": false,
+      "prior_source_only_precedent": null
+    }
+  },
+  "new_companies_scanned": [
+    "603197.SH",
+    "002028.SZ",
+    "920035.BJ"
+  ],
+  "reserve_920046_not_scanned": true,
+  "limits": [
+    "Bounded registered local history, not unregistered external experiments.",
+    "Source/ref preparation alone is not actual semantic use; unresolved history remains pending.",
+    "Insurer status witnesses only; no insurer report text read."
+  ]
+}
