@@ -7,7 +7,7 @@
 - [x] 6.HC3 A本人独立读保隆/思源/精创新3PDF17物理页并冻9核心，原17参考/78源页按GZ同hash复用；总20/60、95参考源页、重要金额/风险/抽样seed及不足全查口径已冻，不送模型。候选资格及最终cohort/cache绑定仍以B1/最终freeze为准，不将准备称语义实效。
 - [x] 6.HC4 一次实际finite host旧fixture经当前原configured run完整12mock（首读/分片/macro/非空repair/final及一次core enrich）、同client/budget/父稿/缺项和原生query/export/annual/fresh成立；11边界+1unknown终态停派直接case通过。A末审修unknown/failure_key及sealed helper/host/env路径，302文件/20planned/3sealednative实际动态装载/route/hash成立，双池floor/cap/high/xhigh及300M/700物理/180600秒两在途首发提案/API准备可审，0可发送绑定/共享代码改动。
 - [x] 6.HC5 A独审与sealed依赖增量复核无阻塞，strict/直接Ruff及主601/shared13/GZ/HB/原dirty文档尾部保护成立；唯一302文件/20planned/3sealednative及A20/60最终freeze就绪，未创建approval/entry，0/20真实。受控及中间seal、重复新native用后清，只保待批root，隔离普通Git见closeout，其他并行改动不纳入。整组一次首发名单/300M700物理180600秒/银行证券范围待具体批准；旧失败/额度不重释，后继付费0，不自动第二20/21st/100/主库或生产。
-- [ ] 6.HC6 仅具体整组批准后冻结并执行一次完整自动同版20和源核裁决/研究交付；原95/99/18/19及有限补救保持，失败先查根因有据处理，不自动扩大样本或抹首发。
+- [x] 6.HC6 用户批准后一次组已启动且止损未通过：原leaf错误用公告号构预期report_id而业务登记为asset ID，2本地入口失败/18未派/0画像，HTTP供应商0；2笔277901未知保守预留保持，非实测token。零网络复现主因/独立边界核查及前瞻ID+无稿终态最小修复3直接case/12旧边界通过；原sealed302不动不重启，0/60核心、54/60最好上限不足95%，准确率未评不算模型0%。368原件一套/全20原reader notfound/主601/shared13/GZ/HB/dirty保护、本人运行清理/隔离Git同卡收口。不自动续18/换新20/付费后继/100/主API或生产。
 
 ### 6.HB 可靠执行与两份保存稿后段交付
 

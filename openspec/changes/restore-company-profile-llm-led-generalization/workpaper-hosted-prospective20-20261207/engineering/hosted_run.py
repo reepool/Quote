@@ -227,6 +227,24 @@ def blocked(root, reason):
         pass
 
 
+def expected_wire_report(company):
+    """Use the registered asset identity, never the provider announcement number.
+
+    The original source registration maps source.asset_id to source_asset_id;
+    the same asset is then used by OfficialAnnualReportPageSource. This check
+    stays exact and does not learn an arbitrary report identity from a request.
+    """
+    from research.company_profile.models import ReportIdentity
+
+    source=company['source']
+    asset_id=source['asset_id']
+    if not isinstance(asset_id,str) or not asset_id.strip():
+        raise ValueError('registered source asset identity is required')
+    return ReportIdentity(instrument_id=company['instrument_id'],report_id=asset_id,
+        document_version=company['document_version'],report_period=source['report_period'],
+        published_at=source['published_at'],document_type='annual_report').model_dump(mode='json')
+
+
 def send_guard(root, company, hosts, original):
     async def send(self, url, headers, payload, timeout_seconds):
         group = read(root/'group-start.json')
@@ -266,18 +284,11 @@ def leaf(root, code):
     helper = module('gz_dependencies_only', app/GZ_REL/'live_operator.py')
     helper.bootstrap(app, root)
     from research.company_profile import task_entry
-    from research.company_profile.models import ReportIdentity
-    from research.company_profile.reads import CompanyProfileReadService
     from utils.llm.config import load_project_environment
     from utils.llm.models import LlmConfig
     load_project_environment(REPO)  # in-memory secrets; never copied or printed
     config = LlmConfig.from_mapping(read(app/'config/13_llm.json')['llm'])
-    asset=helper.asset_for(company)
-    company={**company, 'expected_wire_report':ReportIdentity(
-        instrument_id=code, report_id=str(asset.get('source_asset_id') or asset.get('filing_id')
-                                          or asset['source_announcement_id']),
-        document_version=company['document_version'], report_period=asset['report_period'],
-        published_at=asset['published_at'], document_type='annual_report').model_dump(mode='json')}
+    company={**company, 'expected_wire_report':expected_wire_report(company)}
     hosts = {urlsplit(p.base_url).hostname for route in ('semantic_extraction', 'workpaper_review')
              for p in config.concrete_profiles_for(route) if p.enabled}
     if not hosts or not hosts <= HOSTS:
@@ -305,14 +316,26 @@ def leaf(root, code):
     result = asyncio.run(task_entry.execute_configured_task(action='run', execution_plan_file=path,
                                                            llm_config=config, **deps))
     write(base/'owner-result.json', result)
+    return finish_leaf_delivery(root,code,plan,result,helper,runtime)
+
+
+def finish_leaf_delivery(root,code,plan,result,helper,runtime):
+    """Preserve a failed original-owner result even when no reading was saved."""
+    from research.company_profile.reads import CompanyProfileReadService
+
+    base=root/'companies'/code
     reader = CompanyProfileReadService(Path(plan['output_root']))
-    profile = reader.research_profile(code)
     query = reader.query(instrument_ids=(code,))['profiles']
+    summary = helper.terminal_summary(runtime, code, result)
+    if not query:
+        summary.update(success=False,delivery_state='not_found',query_export_fresh_equal=None)
+        write(base/'business-terminal.json',summary)
+        return summary  # Not-found is not a successful equality or semantic result.
+    profile = reader.research_profile(code)
     export = reader.export((code,), export_directory=base/'export')
     annual = next(Path(p) for p in export['files'] if Path(p).name=='annual_profiles.json')
     equality = (query == export['profiles'] and read(annual)['profiles']==[profile]
                 and CompanyProfileReadService(Path(plan['output_root'])).research_profile(code)==profile)
-    summary = helper.terminal_summary(runtime, code, result)
     summary.update(query_export_fresh_equal=equality)
     if not equality:
         blocked(root, 'unisolatable_persistent_projection_mismatch')

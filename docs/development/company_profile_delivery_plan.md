@@ -1,5 +1,7 @@
 # 公司画像交付路径与开发任务卡
 
+2026-12-08 [6.HC原ID误绑定首发失败收口](../../openspec/changes/restore-company-profile-llm-led-generalization/workpaper-hosted-prospective20-20261207/execution-result.md)：2已用入口/18未派/0稿，原thin leaf预期report_id回退公告号与实际登记资产ID不一致，全部在发送前guard处拒绝，HTTP模型0；277901原未知预留保留、失败不退回。A已零网络复现并承认原fixture/人工匹配guard测试没覆盖真实登记链；仅工作区前瞻用source.asset_id精确身份和无稿原失败终态保真3直接case/12边界通过，原frozen302不动/不续run。368原件一套归档、原20查询notfound/主119601/shared13/旧分保护及本人清理/Git同卡；后续须针对ID真实入口有界验证再决定运行，不自动续18、凑新20/扩100或主API/生产，非模型问题不交LLM组乱改。
+
 2026-12-08 [6.HC固定20一次整包准备收口](../../openspec/changes/restore-company-profile-llm-led-generalization/workpaper-hosted-prospective20-20261207/result.md)：按用户同意合并原17未启动＋3未见制造（保隆603197/思源002028/精创920035），不先17再20、不重跑原3。A20/60独立源参考和95页/核心风险先冻；B1源/cache资格、B2原普通run有限托管/资源/加载准备同卡落实，12mock完整链+11/1直接边界及实际sealed helper/host/env装载通过。302文件/20planned/3新native唯一待批seal，真实0/20/0可发送授权。下一只需一次明确固定名单/银行证券限制/首发300M700物理180600秒两在途预算批准后整组冻结执行，不再拆准备小卡；旧失败/额度不复活、后继付费不暗增、100/主API发布/生产不自动放行。本人过程物一套后清，唯一seal取消或实跑归档后清，主119601/shared13及既有并行改动保护、有限Review/strict/隔离Git同卡收口。
 
 2026-12-07 [6.HB真实交付两画像收口](../../openspec/changes/restore-company-profile-llm-led-generalization/workpaper-hosted-saved-follow-up-20261207/execution-result.md)：按具体确认沿封存300文件串行1＋5实际调用，保京新8/新坐标4成功阶段，25唯一修订采纳全独核、3拒绝、缺项/局部限制及实际模型归属随JSON/人读版交。6物理/238247账/0恢复/约17分30秒，host均normal、原seed及原生两投影读取一致；A混比投影/已有导出拒绝首失败保留并只改验证。336必要原件一套后清本人全部运行副本，主119601/shared13/旧GZ失败未知账保持；本卡不追补尾项，下一仅考虑原17未派一次合并有限提案，不自动发送/新20/100或生产。

@@ -1,0 +1,366 @@
+{
+  "state": "failed_at_local_guard_no_supplier_semantic_evaluation",
+  "companies": {
+    "603181.SH": {
+      "entry": {
+        "at": 1796674886.877943
+      },
+      "preflight": {
+        "hosts": {
+          "api.deepseek.com": {
+            "dns": true,
+            "tls": "TLSv1.3"
+          },
+          "open.bigmodel.cn": {
+            "dns": true,
+            "tls": "TLSv1.3"
+          },
+          "scorpio.reepool.com": {
+            "dns": true,
+            "tls": "TLSv1.3"
+          }
+        },
+        "same_process": true,
+        "supplier_requests": 0
+      },
+      "owner_state": "incomplete",
+      "owner_original_result_path": "/home/python/Quote/data/QuoteBak/company-profile-6hc-b2-seal-qjrrCK0p/companies/603181.SH/owner-result.json",
+      "owner_result_sha256": "910d94b7ce4f25edc9de09e5420011af66001c0e2ff6756edabac9177f96fcdb",
+      "host_terminal": {
+        "finished_at": 1796674940.395738,
+        "result": "failed",
+        "runtime_limit_evidence": {
+          "earlier_effective_stop": false,
+          "latest_runtime_bound_monotonic": 1015185.041661787,
+          "observed_monotonic": 997149.314372574
+        },
+        "runtime_max_sec": 18090,
+        "session_limit": "Linger=no: user-manager/session shutdown may stop this run",
+        "state": "terminal",
+        "stop_grace_sec": 30,
+        "stop_requested": false,
+        "stop_response": null,
+        "telemetry": {
+          "EXIT_CODE": "exited",
+          "EXIT_STATUS": "1",
+          "SERVICE_RESULT": "exit-code"
+        },
+        "unit": "quote-cp-6hb-edc2632564fb0437545b8dfb.service"
+      },
+      "host_elapsed_seconds": 54.648773193359375,
+      "registered_actual_report": {
+        "instrument_id": "603181.SH",
+        "report_id": "asset_7f945179da482a61765875cc318ddcac",
+        "document_version": "282aa7ba7585fb73aa5b3cb7462c62b48a93729c7b72297ee000a96757a9612f",
+        "report_period": "2025-12-31",
+        "published_at": "2026-04-21T16:00:00+00:00",
+        "document_type": "annual_report"
+      },
+      "workpaper_present": false,
+      "queue": [
+        {
+          "work_id": "bp-work-f8d765e771631e3af32c20e6",
+          "stage": "semantic",
+          "status": "retry_due",
+          "last_error": "PermissionError: actual wire outside the approved public report"
+        }
+      ],
+      "physical_budget_attempts": 1,
+      "conservative_tokens": 146624,
+      "reported_tokens": 0,
+      "unknown_reserved_tokens": 146624,
+      "attempts": [
+        {
+          "sequence": 1,
+          "request_id": "2244c652b8af47ad89551de5863b0eb6",
+          "logical_request_id": "30114537c961042479c7794ddd346a6363e1dfd32e2ab2ee831f60603a07970a",
+          "source_label": "scorpio:deepseek-flash",
+          "attempt": 1,
+          "profile": "semantic_extraction__scorpio_deepseek",
+          "provider_resource": "scorpio:deepseek",
+          "model": "deepseek-v4-flash",
+          "reserved_input_tokens": 113856,
+          "reserved_output_tokens": 32768,
+          "charged_tokens": 146624,
+          "charged_cost_cny": "unknown",
+          "usage": null,
+          "status": "failed_or_cancelled",
+          "billing_basis": "unpriced_development_observation",
+          "cost_status": "unknown",
+          "usage_status": "unknown_reserved"
+        }
+      ],
+      "receipt_transport_entries": 0,
+      "supplier_HTTP_requests": 0,
+      "supplier_responses": 0,
+      "model_semantic_calls": 0,
+      "source_review_calls": 0,
+      "original_budget_status_preserved": true
+    },
+    "920020.BJ": {
+      "entry": {
+        "at": 1796674888.1885235
+      },
+      "preflight": {
+        "hosts": {
+          "api.deepseek.com": {
+            "dns": true,
+            "tls": "TLSv1.3"
+          },
+          "open.bigmodel.cn": {
+            "dns": true,
+            "tls": "TLSv1.3"
+          },
+          "scorpio.reepool.com": {
+            "dns": true,
+            "tls": "TLSv1.3"
+          }
+        },
+        "same_process": true,
+        "supplier_requests": 0
+      },
+      "owner_state": "incomplete",
+      "owner_original_result_path": "/home/python/Quote/data/QuoteBak/company-profile-6hc-b2-seal-qjrrCK0p/companies/920020.BJ/owner-result.json",
+      "owner_result_sha256": "d6a4bad369bb9f36d2a0c13b33f2dd3a9af1c401005f410fdb468435ee0e1d56",
+      "host_terminal": {
+        "finished_at": 1796674941.5251417,
+        "result": "failed",
+        "runtime_limit_evidence": {
+          "earlier_effective_stop": false,
+          "latest_runtime_bound_monotonic": 1015186.273509678,
+          "observed_monotonic": 997150.443776154
+        },
+        "runtime_max_sec": 18090,
+        "session_limit": "Linger=no: user-manager/session shutdown may stop this run",
+        "state": "terminal",
+        "stop_grace_sec": 30,
+        "stop_requested": false,
+        "stop_response": null,
+        "telemetry": {
+          "EXIT_CODE": "exited",
+          "EXIT_STATUS": "1",
+          "SERVICE_RESULT": "exit-code"
+        },
+        "unit": "quote-cp-6hb-105a95fcaec9a84de6b5702b.service"
+      },
+      "host_elapsed_seconds": 54.69595384597778,
+      "registered_actual_report": {
+        "instrument_id": "920020.BJ",
+        "report_id": "asset_27bac67dafb588fe820e29bb2c42db38",
+        "document_version": "cd4f495c519306020fd0be24234265df645592df1f385a40862fa0a4a9e675b0",
+        "report_period": "2025-12-31",
+        "published_at": "2026-04-14T16:00:00+00:00",
+        "document_type": "annual_report"
+      },
+      "workpaper_present": false,
+      "queue": [
+        {
+          "work_id": "bp-work-f5018b70f3e86f1e18cdfa67",
+          "stage": "semantic",
+          "status": "retry_due",
+          "last_error": "PermissionError: group sends sealed shut"
+        }
+      ],
+      "physical_budget_attempts": 1,
+      "conservative_tokens": 131277,
+      "reported_tokens": 0,
+      "unknown_reserved_tokens": 131277,
+      "attempts": [
+        {
+          "sequence": 1,
+          "request_id": "de51aff7d70e4bc6ae72bb174c6c9b63",
+          "logical_request_id": "504c0cdd5e6d02a122047935afb16ca5842f968f72f52d3299a1ba02be35d801",
+          "source_label": "scorpio:deepseek-flash",
+          "attempt": 1,
+          "profile": "semantic_extraction__scorpio_deepseek",
+          "provider_resource": "scorpio:deepseek",
+          "model": "deepseek-v4-flash",
+          "reserved_input_tokens": 98509,
+          "reserved_output_tokens": 32768,
+          "charged_tokens": 131277,
+          "charged_cost_cny": "unknown",
+          "usage": null,
+          "status": "failed_or_cancelled",
+          "billing_basis": "unpriced_development_observation",
+          "cost_status": "unknown",
+          "usage_status": "unknown_reserved"
+        }
+      ],
+      "receipt_transport_entries": 0,
+      "supplier_HTTP_requests": 0,
+      "supplier_responses": 0,
+      "model_semantic_calls": 0,
+      "source_review_calls": 0,
+      "original_budget_status_preserved": true
+    }
+  },
+  "totals": {
+    "entries": 2,
+    "completed_readings": 0,
+    "undispatched": 18,
+    "physical_budget_attempts": 2,
+    "conservative_tokens": 277901,
+    "unknown_reserved_tokens": 277901,
+    "reported_tokens": 0,
+    "supplier_HTTP_requests": 0,
+    "model_semantic_calls": 0,
+    "recoveries": 0
+  },
+  "group_status": {
+    "admissions": {},
+    "completed_ledger": {
+      "physical": 2,
+      "tokens": 277901
+    },
+    "fixed_denominator": 20,
+    "in_flight": [],
+    "inflight_reserved": {
+      "physical": 0,
+      "tokens": 0
+    },
+    "max_in_flight": 2,
+    "results": [
+      {
+        "conservative_tokens": 146624,
+        "failure_key": "host:failed",
+        "host_terminal": {
+          "finished_at": 1796674940.395738,
+          "result": "failed",
+          "runtime_limit_evidence": {
+            "earlier_effective_stop": false,
+            "latest_runtime_bound_monotonic": 1015185.041661787,
+            "observed_monotonic": 997149.314372574
+          },
+          "runtime_max_sec": 18090,
+          "session_limit": "Linger=no: user-manager/session shutdown may stop this run",
+          "state": "terminal",
+          "stop_grace_sec": 30,
+          "stop_requested": false,
+          "stop_response": null,
+          "telemetry": {
+            "EXIT_CODE": "exited",
+            "EXIT_STATUS": "1",
+            "SERVICE_RESULT": "exit-code"
+          },
+          "unit": "quote-cp-6hb-edc2632564fb0437545b8dfb.service"
+        },
+        "instrument_id": "603181.SH",
+        "outcome": "failed",
+        "physical_requests": 1,
+        "success": false
+      },
+      {
+        "conservative_tokens": 131277,
+        "failure_key": "host:failed",
+        "host_terminal": {
+          "finished_at": 1796674941.5251417,
+          "result": "failed",
+          "runtime_limit_evidence": {
+            "earlier_effective_stop": false,
+            "latest_runtime_bound_monotonic": 1015186.273509678,
+            "observed_monotonic": 997150.443776154
+          },
+          "runtime_max_sec": 18090,
+          "session_limit": "Linger=no: user-manager/session shutdown may stop this run",
+          "state": "terminal",
+          "stop_grace_sec": 30,
+          "stop_requested": false,
+          "stop_response": null,
+          "telemetry": {
+            "EXIT_CODE": "exited",
+            "EXIT_STATUS": "1",
+            "SERVICE_RESULT": "exit-code"
+          },
+          "unit": "quote-cp-6hb-105a95fcaec9a84de6b5702b.service"
+        },
+        "instrument_id": "920020.BJ",
+        "outcome": "failed",
+        "physical_requests": 1,
+        "success": false
+      }
+    ],
+    "state": "terminal",
+    "stop_reason": "authentication_scope_or_contamination",
+    "terminal_unknown_reserved": {
+      "physical": 0,
+      "tokens": 0
+    },
+    "undispatched": [
+      "920029.BJ",
+      "000428.SZ",
+      "000507.SZ",
+      "600787.SH",
+      "603598.SH",
+      "600368.SH",
+      "002707.SZ",
+      "600919.SH",
+      "601229.SH",
+      "002797.SZ",
+      "000686.SZ",
+      "000027.SZ",
+      "000090.SZ",
+      "600128.SH",
+      "000301.SZ",
+      "603197.SH",
+      "002028.SZ",
+      "920035.BJ"
+    ]
+  },
+  "block_send": {
+    "at": 1796674933.401315,
+    "reason": "public_host_or_exact_report_scope"
+  },
+  "group_host_terminal": {
+    "finished_at": 1796674942.2735486,
+    "result": "normal",
+    "runtime_limit_evidence": {
+      "earlier_effective_stop": false,
+      "latest_runtime_bound_monotonic": 1177812.849332874,
+      "observed_monotonic": 997151.192182988
+    },
+    "runtime_max_sec": 180720,
+    "session_limit": "Linger=no: user-manager/session shutdown may stop this run",
+    "state": "terminal",
+    "stop_grace_sec": 30,
+    "stop_requested": false,
+    "stop_response": null,
+    "telemetry": {
+      "EXIT_CODE": "exited",
+      "EXIT_STATUS": "0",
+      "SERVICE_RESULT": "success"
+    },
+    "unit": "quote-cp-6hb-51a3f6f36e7e743585d2f066.service"
+  },
+  "business_wall_seconds": 57.14799976348877,
+  "actual_first_delivery_count": 0,
+  "read_owner_not_found_consistent_for_all20": [
+    "603181.SH",
+    "920020.BJ",
+    "920029.BJ",
+    "000428.SZ",
+    "000507.SZ",
+    "600787.SH",
+    "603598.SH",
+    "600368.SH",
+    "002707.SZ",
+    "600919.SH",
+    "601229.SH",
+    "002797.SZ",
+    "000686.SZ",
+    "000027.SZ",
+    "000090.SZ",
+    "600128.SH",
+    "000301.SZ",
+    "603197.SH",
+    "002028.SZ",
+    "920035.BJ"
+  ],
+  "no_model_or_queue_work_in_this_read_check": true,
+  "fixed_denominator": 20,
+  "completed_auto_core": 0,
+  "core_denominator": 60,
+  "best_possible_core_after_two_failures": "54/60=90%<95%",
+  "quality_accuracy": "not_assessed/no assertions; not zero-percent LLM accuracy",
+  "cost_cny": "unknown original ledger; no supplier HTTP request observed or reachable after the local rejection",
+  "interpretation": "Budget attempts/unknown reservations remain exact. They are not supplier calls, invoices or semantic model failures. No reissue, refund or historical rescore."
+}

@@ -1,0 +1,194 @@
+{
+  "review": "6.HC B1 independent transport/ledger boundary review",
+  "status": "complete_read_only_diagnosis_original_group_stopped",
+  "cohort_id": "hosted-prospective20-20261207",
+  "knowledge_cutoff": "2026-12-07",
+  "scope": {
+    "companies": ["603181.SH", "920020.BJ"],
+    "authority": "用户将两股源审改为本次发送前阻塞、账本边界及停止/固定分母的只读诊断。",
+    "private_root": "/home/python/Quote/data/QuoteBak/company-profile-6hc-b2-seal-qjrrCK0p",
+    "host_evidence_root": "/home/python/Quote/data/QuoteBak/company-profile-6hb-b2-6hc-seal-qjrrCK0p",
+    "this_review_network_requests": 0,
+    "this_review_model_calls": 0,
+    "business_or_host_execution_started_by_reviewer": false,
+    "pdf_semantic_review_performed": false,
+    "request_reproduction_performed": false,
+    "business_database_opened": false,
+    "only_write": "execution/diagnosis/boundary-review.json",
+    "no_changes_to": ["frozen app", "runtime/ledger/receipts", "main data", "code", "configuration", "main result", "old scores", "other threads"]
+  },
+  "conclusion": {
+    "actual_supplier_llm_transport_sends_in_these_two_attempts": 0,
+    "basis": "不是仅凭缺回执推零发送：冻结代码先reserve，再调用被send_guard替换的_TaskReceiptTransport.send；两股实际错误分别命中guard的拒绝分支，均先于original及delegate.send；两股各仅一笔attempt，无receipts目录、HTTP状态或供应商回执。",
+    "failure_class": "local_pre_transport_scope_guard_rejection_and_group_block",
+    "not_evidence_of": ["supplier HTTP rejection", "supplier authentication failure", "supplier inference failure", "model semantic error", "actual report disclosure to supplier"],
+    "historical_preflight_is_distinct": "preflight.json记录各域名DNS/TLS成功及supplier_requests=0；历史运行并非零网络，但DNS/TLS握手不是携带报告的LLM HTTP发送。本审核没有执行网络检查。",
+    "vendor_account_or_invoice_independently_checked": false,
+    "provider_reported_usage": null,
+    "provider_cost_cny": "unknown",
+    "original_ledger_must_be_preserved": true
+  },
+  "independently_verified_boundary": [
+    {
+      "file_in_frozen_app": "utils/llm/client.py",
+      "lines": [1651, 1658, 1662, 1668, 1674, 1680],
+      "finding": "physical_budget.reserve先于transport.send；guard抛出的任何异常同样以settle(ticket,None,status=failed_or_cancelled)结算，因而有一笔失败账不证明delegate曾被调用。"
+    },
+    {
+      "file_in_frozen_app": "openspec/changes/restore-company-profile-llm-led-generalization/workpaper-hosted-prospective20-20261207/engineering/hosted_run.py",
+      "lines": [230, 241, 247, 302],
+      "finding": "leaf替换_TaskReceiptTransport.send；已有BLOCK_SENDS先抛group sends sealed shut；host/scheme/report不匹配写public_host_or_exact_report_scope后抛actual wire outside the approved public report；原send仅在全部guard通过后调用。marker本身是OR条件，不能单独区分host与report，更不是401/403证据。"
+    },
+    {
+      "file_in_frozen_app": "research/company_profile/task_entry.py",
+      "lines": [417, 426, 431, 440, 641, 642],
+      "finding": "原_TaskReceiptTransport.send在delegate.send之前建receipts目录并保存请求回执，之后才进入底层传输；本次guard在其外层，两个原send均未进入。缺回执与实际异常及调用顺序相互印证，不独立当作零发送的充分条件。"
+    },
+    {
+      "file_in_frozen_app": "utils/llm/budget.py",
+      "lines": [389, 413, 505, 645, 652],
+      "finding": "reserve即追加并持久化attempt；无usage结算保留unknown_reserved；physical_requests=len(attempts)，charged_tokens求和含预留，utf8_payload_bytes_plus_256_framing不是供应商实测token。"
+    }
+  ],
+  "per_company": [
+    {
+      "instrument_id": "603181.SH",
+      "run_id": "6hc-ordinary-603181.SH",
+      "request_id": "2244c652b8af47ad89551de5863b0eb6",
+      "observed_error": "PermissionError: actual wire outside the approved public report",
+      "error_pointer": "companies/603181.SH/owner-result.json#/drain/semantic/errors/0/error",
+      "budget_pointer": "companies/603181.SH/checkpoints/executions/6hc-ordinary-603181.SH/budget.json#/attempts/0",
+      "ledger_attempt_count": 1,
+      "ledger_physical_requests": 1,
+      "reserved_input_tokens": 113856,
+      "reserved_output_tokens": 32768,
+      "retained_conservative_tokens": 146624,
+      "ledger_status": "failed_or_cancelled",
+      "usage_status": "unknown_reserved",
+      "usage": null,
+      "receipt_directory_exists": false,
+      "http_status_record_count": 0,
+      "actual_supplier_llm_transport_sends": 0,
+      "workpaper": null,
+      "workpaper_receipts_count": 0,
+      "accepted_records_count": 0,
+      "owner_state": "incomplete",
+      "owner_stop_reason": "first_draft_not_readable",
+      "host_terminal": "failed/exit-code/1"
+    },
+    {
+      "instrument_id": "920020.BJ",
+      "run_id": "6hc-ordinary-920020.BJ",
+      "request_id": "de51aff7d70e4bc6ae72bb174c6c9b63",
+      "observed_error": "PermissionError: group sends sealed shut",
+      "error_pointer": "companies/920020.BJ/owner-result.json#/drain/semantic/errors/0/error",
+      "budget_pointer": "companies/920020.BJ/checkpoints/executions/6hc-ordinary-920020.BJ/budget.json#/attempts/0",
+      "ledger_attempt_count": 1,
+      "ledger_physical_requests": 1,
+      "reserved_input_tokens": 98509,
+      "reserved_output_tokens": 32768,
+      "retained_conservative_tokens": 131277,
+      "ledger_status": "failed_or_cancelled",
+      "usage_status": "unknown_reserved",
+      "usage": null,
+      "receipt_directory_exists": false,
+      "http_status_record_count": 0,
+      "actual_supplier_llm_transport_sends": 0,
+      "workpaper": null,
+      "workpaper_receipts_count": 0,
+      "accepted_records_count": 0,
+      "owner_state": "incomplete",
+      "owner_stop_reason": "first_draft_not_readable",
+      "host_terminal": "failed/exit-code/1"
+    }
+  ],
+  "ledger_ruling": {
+    "recorded_physical_requests": 2,
+    "actual_supplier_llm_transport_sends": 0,
+    "retained_conservative_tokens": 277901,
+    "reported_usage_record_count": 0,
+    "http_status_record_count": 0,
+    "interpretation": "146624+131277=277901为本次发送前失败后的保守预留，不应称为供应商实际消耗或已发送2物理。原账本不清零、不退款式回收、不释放为新调用授权；usage/cost未知仍照录，不填供应商实测0。",
+    "selected_model_label_not_actual_inference": "两笔账本requested model为deepseek-v4-flash；实际未进入LLM传输，无已执行模型/effort回执，不能按pool名推断实际推理。",
+    "terminal_unknown_reserved_note": "group-terminal的terminal_unknown_reserved=0是没有host终态未知的整公司保留额，不等于两笔usage已知或unknown_reserved已解除。"
+  },
+  "stop_and_denominator_ruling": {
+    "persisted_group_state": "terminal",
+    "persisted_stop_reason": "authentication_scope_or_contamination",
+    "actual_marker_reason": "public_host_or_exact_report_scope",
+    "elapsed_wall_seconds_to_last_host_terminal": 56.399592876434326,
+    "fixed_company_denominator": 20,
+    "frozen_core_condition_denominator": 60,
+    "company_entries_started": 2,
+    "company_entries_failed": 2,
+    "companies_undispatched": 18,
+    "in_flight": [],
+    "delivered_profiles": 0,
+    "first_complete_automatic_usable_companies": 0,
+    "first_complete_automatic_usable_fraction": "0/20",
+    "contract_scored_core_satisfied": 0,
+    "contract_scored_core_fraction": "0/60",
+    "contract_scored_core_macro_recall": 0,
+    "unique_output_accuracy": null,
+    "semantic_accuracy_status": "not_evaluable_no_output_objects",
+    "negative_example_status": "not_evaluated_not_passed_by_nonpublication",
+    "early_stop_independent_justification": "已有scope封发送即应停止，不需等待两次同根失败。即便其余18家全部完成，已失败两家的核心召回按0记，固定20宏召回上限18/20=90%<95%，必要门槛已无望；18/20仍可等于首发公司门槛，不能错误声称首发18家数量本身已不可能。",
+    "denominator_policy": "18未派是语义未评，不是18次模型错误；但不从本组20公司/60核心条件分母删除。0/60是未交付计零，不代表独立审出了60条错误。不得缩为2公司或以零供应商发送回退本组已启动首发。",
+    "outcome": "本次固定20正式首发停止且未通过；未完成20家语义验证，不能宣称已全审。",
+    "resume_or_hotfix_original_group": false,
+    "remaining_budget_is_new_authority": false,
+    "historical_scores_unchanged": true,
+    "live_host_monitoring": "复用持久host terminal与组终态；本侧不重新启动host/调度或代替A做实时host监控。"
+  },
+  "A_follow_up_attribution_not_reproduced_by_this_reviewer": {
+    "provenance": "本线程用户转述A的明确根因与零网络复现结论；与本侧独立边界证据分列。",
+    "root_cause_reported_by_A": "leaf的expected_report使用raw asset source_announcement_id（helper.asset_for无source_asset_id），实际registered source owner checkpoint report_id为company.source.asset_id；其他5字段相同。",
+    "fix_and_validation_reported_by_A": "A最新告知：工作区prospective expected_wire_report(company)仅用显式注册source.asset_id构完整ReportIdentity；实际两股checkpoint正例、公告号冒充反例、all20 assetID及空ID通过，no-profile失败结果保真3case通过，notfound不当equality pass。冻结app原hash不动，原运行结束不续；test_preparation 12case当时正跑，本侧不预判其结果、不重复复现或宽测，未run模型。",
+    "visibility_issue_separate_from_supplier": "A另报告无稿后wrapper仍reader.research_profile，引发二次hostexit1及business-summary缺失；本侧已见owner-result保存incomplete/guard错误而无business-terminal。该reader路径不提供供应商发送证据；A已告知工作区完成失败结果保真小修，此后置修复不改变原冻结首发或供应商归因。",
+    "limits": "本侧未读取A复现输出或再次构造请求；不冒称独立确认字段差异或新修复测试，不将工作区修复套到原冻结首发或改判原结果。"
+  },
+  "evidence_identity": {
+    "seal_sha256": "56fd0d91eda1d50d6e458807e01fd2dad0f8ae1b0d55565712b60916db60cf82",
+    "a_final_freeze_sha256": "6eadf8282dd78144c4715111f5eaa923476d4783e0faae131c09783569043696",
+    "seal_and_freeze_match_approved_identity": true,
+    "critical_frozen_file_hashes_match_seal": {
+      "utils/llm/client.py": "45deaff3a10d9b5f96cb83445a19efae62ab6497f0d9c3bdb74a543d85e99a8c",
+      "utils/llm/budget.py": "b662c9ef359d569b673b37b5340fa089e4c4264df15f2195744a61ad004e74a3",
+      "utils/llm/transport.py": "b1186c3dc0f8081dc6f7a8b321b4ebe75017870937196f3a8ba8f87d076458f9",
+      "research/company_profile/task_entry.py": "8b941b6d46484ce5df73f1d717647a58801685c553832b044507e5ab5ff3e146",
+      "openspec/changes/restore-company-profile-llm-led-generalization/workpaper-hosted-prospective20-20261207/engineering/hosted_run.py": "83b3851a71c56ee84c59f5d05760ce100f44ca7522bb79a88a855c1831fb091b"
+    },
+    "runtime_hashes_relative_to_private_root": {
+      "BLOCK_SENDS": "9992ad77526986bd3b8b7b2446e692c987fd9092e8c85c03ec106c313efb2ff5",
+      "group-start.json": "8d91693db222505f3f7bd73e0ae8a78c2a80b828ee3f97ece7c4528eb4ccd35a",
+      "group-terminal.json": "6a8b1582b3cd1785dae549eafdcc67bb710b0bf7a390526cc336cdc7a8f6e312",
+      "companies/603181.SH/checkpoints/executions/6hc-ordinary-603181.SH/budget.json": "9edfd42d09fff70903179a4c497563172feb45a44825e920e8d2602ee8e9fa8f",
+      "companies/920020.BJ/checkpoints/executions/6hc-ordinary-920020.BJ/budget.json": "1c531f4e74a128d3054dce684246aaf455c77d3a8031155f4e34d6b39e1de250",
+      "companies/603181.SH/owner-result.json": "910d94b7ce4f25edc9de09e5420011af66001c0e2ff6756edabac9177f96fcdb",
+      "companies/920020.BJ/owner-result.json": "d6a4bad369bb9f36d2a0c13b33f2dd3a9af1c401005f410fdb468435ee0e1d56"
+    },
+    "frozen_reference_metadata": {
+      "path_from_repository": "openspec/changes/restore-company-profile-llm-led-generalization/workpaper-hosted-prospective20-20261207/reference-freeze.json",
+      "sha256": "b07d982376625a43e6bf344441d7e857c33c64246fe95919cbdbfc13e39a6088",
+      "company_count": 20,
+      "core_conditions": 60,
+      "not_sent_to_business_models": true
+    }
+  },
+  "contract_basis": [
+    "company-profile-hosted-prospective20-card.md：scope/认证/不可隔离污染封发送、必要门槛无望止损；失败/未派保留固定分母；首发不热修。",
+    "company_profile_acceptance_program.md §2、§4.2、§4.3、§5.1：失败/未交付核心计零，未核对象不当正确，提前止损仍明确未评，完整自动稿与人工后置保护分开。",
+    "ab_role_development_workflow.md：只读/诊断不产生实现权限；实际usage与保守预留分列，既有失败和次数不退还。"
+  ],
+  "handoff": {
+    "no_per_company_empty_audits_created": true,
+    "raw_automatic_layer": "无首读/完整自动画像，不制造future审核、准确率或通过记录。",
+    "A_post_protection_layer": "本侧未写UseReview或人工保护，不把后置修复/裁决算原自动成绩。",
+    "temporary_artifacts_created": 0,
+    "temporary_artifacts_deleted": 0,
+    "space_released_bytes": 0,
+    "existing_runtime_retention": "运行根及其账本/失败原件归A统一持久化与清理，本侧不删除并行或未知归属产物。",
+    "git_commit_or_push": "not performed; read-only diagnosis with explicitly limited write set",
+    "existing_workspace_changes": "任务开始已有大量dirty改动；未暂存、提交、还原或修改。A同时修改的工作区文件亦未触碰。"
+  }
+}

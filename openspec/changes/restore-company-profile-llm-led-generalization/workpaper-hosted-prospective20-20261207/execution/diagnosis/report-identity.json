@@ -1,0 +1,81 @@
+{
+  "state": "root_cause_reproduced_without_network",
+  "at": "2026-12-07T20:26:20.356203+00:00",
+  "rows": [
+    {
+      "instrument_id": "603181.SH",
+      "checkpoint": "/home/python/Quote/data/QuoteBak/company-profile-6hc-b2-seal-qjrrCK0p/companies/603181.SH/output/company_profile_common_core.v1/checkpoints/bp-work-f8d765e771631e3af32c20e6.json",
+      "actual_report": {
+        "instrument_id": "603181.SH",
+        "report_id": "asset_7f945179da482a61765875cc318ddcac",
+        "document_version": "282aa7ba7585fb73aa5b3cb7462c62b48a93729c7b72297ee000a96757a9612f",
+        "report_period": "2025-12-31",
+        "published_at": "2026-04-21T16:00:00+00:00",
+        "document_type": "annual_report"
+      },
+      "stopped_guard_expected_report": {
+        "instrument_id": "603181.SH",
+        "report_id": "1225136186",
+        "document_version": "282aa7ba7585fb73aa5b3cb7462c62b48a93729c7b72297ee000a96757a9612f",
+        "report_period": "2025-12-31",
+        "published_at": "2026-04-21T16:00:00+00:00",
+        "document_type": "annual_report"
+      },
+      "differing": {
+        "report_id": {
+          "expected": "1225136186",
+          "actual": "asset_7f945179da482a61765875cc318ddcac"
+        }
+      },
+      "source_projection_keys": {
+        "asset_id": "asset_7f945179da482a61765875cc318ddcac",
+        "source_file_id": "asset_7f945179da482a61765875cc318ddcac",
+        "source_asset_id": null,
+        "filing_id": null,
+        "source_announcement_id": "1225136186"
+      },
+      "rejected_locally_without_delegate": true,
+      "delegate_invocations": 0
+    },
+    {
+      "instrument_id": "920020.BJ",
+      "checkpoint": "/home/python/Quote/data/QuoteBak/company-profile-6hc-b2-seal-qjrrCK0p/companies/920020.BJ/output/company_profile_common_core.v1/checkpoints/bp-work-f5018b70f3e86f1e18cdfa67.json",
+      "actual_report": {
+        "instrument_id": "920020.BJ",
+        "report_id": "asset_27bac67dafb588fe820e29bb2c42db38",
+        "document_version": "cd4f495c519306020fd0be24234265df645592df1f385a40862fa0a4a9e675b0",
+        "report_period": "2025-12-31",
+        "published_at": "2026-04-14T16:00:00+00:00",
+        "document_type": "annual_report"
+      },
+      "stopped_guard_expected_report": {
+        "instrument_id": "920020.BJ",
+        "report_id": "1225108347",
+        "document_version": "cd4f495c519306020fd0be24234265df645592df1f385a40862fa0a4a9e675b0",
+        "report_period": "2025-12-31",
+        "published_at": "2026-04-14T16:00:00+00:00",
+        "document_type": "annual_report"
+      },
+      "differing": {
+        "report_id": {
+          "expected": "1225108347",
+          "actual": "asset_27bac67dafb588fe820e29bb2c42db38"
+        }
+      },
+      "source_projection_keys": {
+        "asset_id": "asset_27bac67dafb588fe820e29bb2c42db38",
+        "source_file_id": "asset_27bac67dafb588fe820e29bb2c42db38",
+        "source_asset_id": null,
+        "filing_id": null,
+        "source_announcement_id": "1225108347"
+      },
+      "rejected_locally_without_delegate": true,
+      "delegate_invocations": 0
+    }
+  ],
+  "root_cause": "Operator independently constructed expected report_id from raw source_announcement_id; the application used the registered source_asset_id. All other ReportIdentity fields match. Public in-scope reports were falsely rejected before receipt/HTTP transport.",
+  "responsibility": "This card operator and A preflight composition coverage, not supplier/model semantic capability or shared gateway routing.",
+  "test_gap": "Old fixture exercised the original TaskService but not the new real leaf identity builder; boundary unit test used caller-authored matching expected report and never registered the actual asset.",
+  "ledger_caution": "Two budget reservations are retained as failed_or_cancelled/usage unknown; no actual supplier HTTP send is evidenced and the guard path delegates zero times. Do not describe reservations as two model calls or invent usage/refunds.",
+  "current_run": "Stopped, no hotfix/resend/approval extension. Any code correction applies prospectively only, never to the sealed current app."
+}

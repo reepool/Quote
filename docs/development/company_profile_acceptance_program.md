@@ -1,5 +1,7 @@
 # 公司画像分阶段验收计划
 
+2026-12-08 [6.HC实际首发已止损未通过](../../openspec/changes/restore-company-profile-llm-led-generalization/workpaper-hosted-prospective20-20261207/execution-result.md)：批准后首2在本地ReportIdentity检查误拒，公告号被当预期report_id而原业务登记asset ID，18未派/0画像。约57.148秒内按scope封发送停组，非LLM/供应商超时；supplier HTTP0、原2budgetfailed277901未知预留保持，不称已付模型token或清零新授权。固定20/60不缩、完整核心0/60/最好54/60不足95%；无断言准确率不可评，18未派不当模型错。A入口组合预检缺口归本卡执行适配，工作区只做前瞻ID及无稿失败摘要修复，3直接case/12旧边界/独审/strict通过，旧冻结/失败不热改。368必要原件一套后清本人根，主119601/shared13/GZ/HB不变；本卡结束不自动续18/新20/100或生产，具体下一验证须有实际改进和有限新授权，不再只改卡名试跑。
+
 2026-12-08 [6.HC重新规划固定20准备完成、真实0/20](../../openspec/changes/restore-company-profile-llm-led-generalization/workpaper-hosted-prospective20-20261207/result.md)：用户同意原17确未派＋按预冻后备保隆/思源/精创新3一次同版全流程验收交付，6/6/4/4、沪8深9北3、13行业；20PDF/native有效、17参考复用＋A新3PDF独读，20/60及95参考源页已冻，不送模型。旧GZ/HB失败/原次数及未知费用不重释，金融2银行2证券无保险须明确限定；首发18/20、最终19/20、95/99/底线/抽审与有限退出不降。原普通run12mock实际host及11+1有限派发边界/302封存动态依赖/20planned证明工程就绪，非语义成绩。首发提案每股18k秒15M35物理含8恢复每逻辑1/2700逻辑，组180600秒300M700物理160恢复最多2在途，有价10/200元、无价总unknown，具体批准前不发送；后继新增付费额度0，不自动下一20/21st/100/主119601加载或生产。
 
 2026-12-07 [6.HB两真实后段已完成](../../openspec/changes/restore-company-profile-llm-led-generalization/workpaper-hosted-saved-follow-up-20261207/execution-result.md)：京新1final/新坐标余5，12原成功阶段0重发、两host正常退出，6物理/238247已报及保守账/0恢复/1050.48业务秒，费用unknown。25唯一采纳修订全独核、3拒绝及主体/指标/来源限制保持，两基础三问各3/3有据；未全审原104对象，不称总体99%或GZ原首发/S2通过。单轮及合并API投影各自query/export/fresh相等，336原件一套；旧27物理/1261526含380298未知不冲销，累计33物理/1499773账。本卡结束清本人运行/封存副本，主119601/shared13及原95/99/18/19不变；原17未派仅可另提一次有限研究计划，不自动新20/100/主库发布/生产。
