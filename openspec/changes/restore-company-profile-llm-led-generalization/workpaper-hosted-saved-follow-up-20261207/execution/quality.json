@@ -1,0 +1,82 @@
+{
+  "card": "6.HB actual saved-stage follow-up",
+  "state": "two_actual_review_chains_complete_and_scoped_source_audit_complete",
+  "automatic_batch_acceptance": "not_a_new_unseen_batch; original GZ failed result unchanged",
+  "scope": "Actual adopted repairs plus substantive business/products/earning explanations and important source-number/scope checks; not every original fact or full-report accuracy.",
+  "layers": {
+    "original_seed": "Original extraction and GZ failed/interrupted stages remain immutable.",
+    "automatic_successor": "Both original TaskService review_batch tasks actually completed_with_open_findings; own-final acceptance determines adoption.",
+    "independent_source_audit": "Independent original-source checks of all25 unique actual adopted candidates and the core scope; not sent to business models, not substituted into their results.",
+    "manual_fact_rewrite_or_main_publication": false
+  },
+  "companies": {
+    "002020.SZ": {
+      "name": "京新药业",
+      "original_core_reference": "../../workpaper-v19-prospective20-20261207/references/002020.SZ.json",
+      "substantive_core_supported": 3,
+      "core_conditions": 3,
+      "core_basis": [
+        "C1: drug preparations, APIs and medical devices R&D/production/sales; actual display-device business retained rather than ignored as industry background.",
+        "C2: chemical preparations, traditional/biological preparations, APIs and customized/standard medical displays are described with their source product names and uses.",
+        "C3: finished-drug domestic/export channels, API direct/distributor/export sales and Shenzhen Jufeng display direct/agent/partner sales remain separately sourced."
+      ],
+      "actual_unique_final_candidates": 15,
+      "actual_unique_adopted_candidates": 14,
+      "adopted_finding_count": 15,
+      "deduplication": "PRD-02 resolves two findings but is one candidate; BIZ-06 and DRV-04 share strategy content and do not become two independent economic truth objects.",
+      "adopted_candidates_independently_supported": 14,
+      "not_adopted": [{"fact_id": "OPS-08", "reason": "The source's API-block capacity/utilization/operating-efficiency language cannot be promoted to the whole company; final refusal preserved."}],
+      "current_visible_fact_records": 51,
+      "current_visible_metrics": 30,
+      "remaining_limits": [
+        "Existing fact-subject and individual metric scope restrictions stay visible.",
+        "MIX-06 quotes the original table's0.16% gross-margin change, with raw/null metric and source wording retained; do not interpret it as an independently established relative growth rate or standardized calculated value.",
+        "R&D project identifiers and medicine/product category qualifiers retain their actual source identity and temporal limits."
+      ],
+      "independent_audit": "audits/002020-independent-candidates.json"
+    },
+    "603040.SH": {
+      "name": "新坐标",
+      "original_core_reference": "../../workpaper-v19-prospective20-20261207/references/603040.SH.json",
+      "substantive_core_supported": 3,
+      "core_conditions": 3,
+      "core_basis": [
+        "C1: precision-parts R&D/production/sales via cold precision forming; currently automotive/motorcycle engine valve mechanisms, not whole-vehicle manufacture.",
+        "C2: valve-train parts, valve-group parts and other precision parts remain, with cold-forged finished-wire processing as sourced additional business; screw development/patent applications are not asserted to be established major production revenue.",
+        "C3: product sales, related product-development revenue and disclosed processing services are described; accepted N-RM-02 retains the common domestic customer-confirmation condition, export and service delivery conditions."
+      ],
+      "actual_unique_final_candidates": 13,
+      "actual_unique_adopted_candidates": 11,
+      "adopted_candidates_independently_supported": 11,
+      "not_adopted": [
+        {"fact_id": "F-PS-02", "reason": "As-of-now patent applications and10 invention applications are not proved2025annual/end-period or granted patents; final refusal preserved."},
+        {"fact_id": "N-RM-03", "reason": "Remaining qualification/project and overseas-growth citation/meaning limitations were not resolved; final refusal preserved. Independent earning explanation does not rely on this candidate."}
+      ],
+      "current_visible_fact_records": 50,
+      "current_visible_metrics": 67,
+      "important_scope_checks": [
+        "Group revenue804145932.68CNY, principal-business796923521.64 and other-business7222411.04 stay distinct; principal-product and full-revenue product tables are not interchanged.",
+        "Main product/industry/geography rows are overlapping statistical cuts, never summed together; overseas and named Europe/Mexico subsidiaries are different scopes.",
+        "Source table has a money-unit header on the original page but the fact's bound excerpt can omit it; present restrictions mean citation context was not acquired, not report nondisclosure.",
+        "F-OD-01 revenue61461.65万元 and22.88%growth are bound to valve-train parts, not whole-company growth; N-MC-03 retains the280万元 increase,285.60万元 subscription and62.50%/37.50%post-transaction owners."
+      ],
+      "remaining_limits": "Original15 local limitations plus2 newly authored subject/metric limitations remain; preserve current source-native amounts/text while limiting affected metadata/calculation. No new money-value or semantic rule was introduced.",
+      "independent_audit": "audits/603040-independent-source-review.json"
+    }
+  },
+  "A_independent_acceptance": {
+    "read_core_references_and_current_business_products_revenue_sections": true,
+    "checked_important_sample_claims_against_actual_bound_source": [
+      "京新BIZ-05 actual-controller36.44% and year-end ownership quote from original physicalp91/168, not a parent-company legal-entity substitution.",
+      "京新MIX-06 p17/18 separate full-revenue and principal-business/product rows; raw0.16% remains source-native and null-standardized.",
+      "新坐标N-RM-02 sourcep156 retains common customer confirmation across domestic acceptance/use/installation alternatives.",
+      "新坐标F-OD-01 sourcep12 attributes61461.65万元/22.88%to valve-train products.",
+      "新坐标N-MC-03 sourcep170/172 distinguishes company/individual ownership after stock transfer and capital increase."
+    ],
+    "cross_checked_candidate_dedup_and_actual_adoption": true,
+    "unprocessed_known_baseline_error_found_in_this_audited_scope": false,
+    "full_original_fact_accuracy": "not_assessed",
+    "automatic_99percent_or_GZ_rescore_claim": false
+  },
+  "next_stage_decision": "The finite hosting and saved-stage recovery now have actual business evidence; stop this two-stock card without paid tail chasing. Prepare at most one explicit bounded research proposal for the original17undispatched reports if authorized later, reusing their source/reference preparation. Do not restart the failed20, silently label the combined successor results unseen first-pass acceptance, or automatically start100/production."
+}

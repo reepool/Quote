@@ -1,0 +1,258 @@
+{
+  "state": "actual_authorized_two_followups_complete",
+  "companies": {
+    "002020.SZ": {
+      "physical": 1,
+      "logical": 1,
+      "recoveries": 0,
+      "charged_tokens": 58539,
+      "reported_tokens": 58539,
+      "unknown_reserved": 0,
+      "budget_stopped_reason": null,
+      "host_terminal": {
+        "finished_at": 1796654480.2619236,
+        "result": "normal",
+        "runtime_limit_evidence": {
+          "earlier_effective_stop": false,
+          "latest_runtime_bound_monotonic": 979882.732933829,
+          "observed_monotonic": 976689.180557221
+        },
+        "runtime_max_sec": 3360,
+        "session_limit": "Linger=no: user-manager/session shutdown may stop this run",
+        "state": "terminal",
+        "stop_grace_sec": 30,
+        "stop_requested": false,
+        "stop_response": null,
+        "telemetry": {
+          "EXIT_CODE": "exited",
+          "EXIT_STATUS": "0",
+          "SERVICE_RESULT": "success"
+        },
+        "unit": "quote-cp-6hb-a651f5100b62b14063003812.service"
+      },
+      "host_elapsed_seconds": 166.83960032463074,
+      "actual_calls": [
+        {
+          "receipt": "001.json",
+          "sha256": "99733c48f4afbd1192a6ef79880517f7d7c307d0532fb171903fe90f93634213",
+          "host": "scorpio.reepool.com",
+          "model": "grok-4.7",
+          "reasoning_effort": "high",
+          "status_code": 200,
+          "finish_reason": "stop",
+          "elapsed_seconds": 107.00251998996828,
+          "reported_model": "grok-4.7",
+          "usage": {
+            "prompt_tokens": 44436,
+            "completion_tokens": 1617,
+            "total_tokens": 58539,
+            "prompt_tokens_details": {
+              "text_tokens": 44436,
+              "audio_tokens": 0,
+              "image_tokens": 0,
+              "cached_tokens": 1152
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 12486,
+              "audio_tokens": 0,
+              "accepted_prediction_tokens": 0,
+              "rejected_prediction_tokens": 0
+            },
+            "num_sources_used": 0,
+            "cost_in_usd_ticks": 583990800
+          },
+          "physical_timeout_seconds": 899.9999484330183
+        }
+      ],
+      "cost_cny": "unknown"
+    },
+    "603040.SH": {
+      "physical": 5,
+      "logical": 5,
+      "recoveries": 0,
+      "charged_tokens": 179708,
+      "reported_tokens": 179708,
+      "unknown_reserved": 0,
+      "budget_stopped_reason": null,
+      "host_terminal": {
+        "finished_at": 1796655365.216603,
+        "result": "normal",
+        "runtime_limit_evidence": {
+          "earlier_effective_stop": false,
+          "latest_runtime_bound_monotonic": 991180.473801056,
+          "observed_monotonic": 977574.135238197
+        },
+        "runtime_max_sec": 14160,
+        "session_limit": "Linger=no: user-manager/session shutdown may stop this run",
+        "state": "terminal",
+        "stop_grace_sec": 30,
+        "stop_requested": false,
+        "stop_response": null,
+        "telemetry": {
+          "EXIT_CODE": "exited",
+          "EXIT_STATUS": "0",
+          "SERVICE_RESULT": "success"
+        },
+        "unit": "quote-cp-6hb-593022d3571ba518c90bc486.service"
+      },
+      "host_elapsed_seconds": 553.988862991333,
+      "actual_calls": [
+        {
+          "receipt": "001.json",
+          "sha256": "2145c763dc15ec9c4a489efa8837555e39b4716676e583d7bf0eca7592a693a4",
+          "host": "scorpio.reepool.com",
+          "model": "grok-4.7",
+          "reasoning_effort": "high",
+          "status_code": 200,
+          "finish_reason": "stop",
+          "elapsed_seconds": 254.60910102899652,
+          "reported_model": "grok-4.7",
+          "usage": {
+            "prompt_tokens": 12091,
+            "completion_tokens": 1446,
+            "total_tokens": 42730,
+            "prompt_tokens_details": {
+              "text_tokens": 12091,
+              "audio_tokens": 0,
+              "image_tokens": 0,
+              "cached_tokens": 1152
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 29193,
+              "audio_tokens": 0,
+              "accepted_prediction_tokens": 0,
+              "rejected_prediction_tokens": 0
+            },
+            "num_sources_used": 0,
+            "cost_in_usd_ticks": 701379200
+          },
+          "physical_timeout_seconds": 899.9999085740419
+        },
+        {
+          "receipt": "002.json",
+          "sha256": "e071ec5e381156d84780958e9d4ad7b83f942ece5c6b265238372574e37ee5f4",
+          "host": "scorpio.reepool.com",
+          "model": "gpt-6.2-sol",
+          "reasoning_effort": "xhigh",
+          "status_code": 200,
+          "finish_reason": "stop",
+          "elapsed_seconds": 16.521972025977448,
+          "reported_model": "gpt-6.2-sol",
+          "usage": {
+            "prompt_tokens": 8781,
+            "completion_tokens": 510,
+            "total_tokens": 9291,
+            "completion_tokens_details": {
+              "reasoning_tokens": 309
+            }
+          },
+          "physical_timeout_seconds": 899.9999099059496
+        },
+        {
+          "receipt": "003.json",
+          "sha256": "fc8ebba2625d575ac2000971cd10a549a74680820852d5ea637136b5bf40e195",
+          "host": "scorpio.reepool.com",
+          "model": "grok-4.7",
+          "reasoning_effort": "high",
+          "status_code": 200,
+          "finish_reason": "stop",
+          "elapsed_seconds": 67.90907450008672,
+          "reported_model": "grok-4.7",
+          "usage": {
+            "prompt_tokens": 37154,
+            "completion_tokens": 28,
+            "total_tokens": 44409,
+            "prompt_tokens_details": {
+              "text_tokens": 37154,
+              "audio_tokens": 0,
+              "image_tokens": 0,
+              "cached_tokens": 1152
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 7227,
+              "audio_tokens": 0,
+              "accepted_prediction_tokens": 0,
+              "rejected_prediction_tokens": 0
+            },
+            "num_sources_used": 0,
+            "cost_in_usd_ticks": 394774000
+          },
+          "physical_timeout_seconds": 899.999906477984
+        },
+        {
+          "receipt": "004.json",
+          "sha256": "bc4a53f7e08a91b30899a51067382f5ee09b8c78a14722169e62f36ea7e63a04",
+          "host": "scorpio.reepool.com",
+          "model": "deepseek-v4-flash",
+          "reasoning_effort": "high",
+          "status_code": 200,
+          "finish_reason": "stop",
+          "elapsed_seconds": 70.27080990094692,
+          "reported_model": "deepseek-v4-flash",
+          "usage": {
+            "prompt_tokens": 29615,
+            "completion_tokens": 14745,
+            "total_tokens": 44360,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 12738
+            }
+          },
+          "physical_timeout_seconds": 600
+        },
+        {
+          "receipt": "005.json",
+          "sha256": "181232ece3dca415db8020e53de62c4c3a6083e63d6503b7224c3049df89512e",
+          "host": "scorpio.reepool.com",
+          "model": "gpt-6.2-sol",
+          "reasoning_effort": "xhigh",
+          "status_code": 200,
+          "finish_reason": "stop",
+          "elapsed_seconds": 86.04029819497373,
+          "reported_model": "gpt-6.2-sol",
+          "usage": {
+            "prompt_tokens": 34834,
+            "completion_tokens": 4084,
+            "total_tokens": 38918,
+            "completion_tokens_details": {
+              "reasoning_tokens": 2654
+            }
+          },
+          "physical_timeout_seconds": 899.9999481900595
+        }
+      ],
+      "cost_cny": "unknown"
+    }
+  },
+  "totals": {
+    "new_physical": 6,
+    "new_logical": 6,
+    "new_recoveries": 0,
+    "new_conservative_tokens": 238247,
+    "new_reported_tokens": 238247,
+    "new_unknown_reservations": 0
+  },
+  "business_group_started_wall": 1796654314.7386887,
+  "business_group_last_host_finished_wall": 1796655365.216603,
+  "business_wall_seconds": 1050.4779143333435,
+  "business_seconds_cap": 18000,
+  "old_GZ": {
+    "physical": 27,
+    "reported_tokens": 881228,
+    "unknown_reserved_tokens": 380298,
+    "conservative_tokens": 1261526,
+    "failed_result_unchanged": true
+  },
+  "old_plus_new": {
+    "physical": 33,
+    "reported_tokens": 1119475,
+    "unknown_reserved_tokens": 380298,
+    "conservative_tokens": 1499773
+  },
+  "all6HTTP200stop": true,
+  "no_protocol_reasoning_bodies_in_new_responses": true,
+  "cost_cny": "unknown",
+  "interpretation": "Current6logical=6physical; retained12successful stages locally consumed without supplier sends; prior interrupted reservations remain unknown and charged. Business wall excludes subsequent independent source audit and delivery cleanup; no total CNY cap claim."
+}

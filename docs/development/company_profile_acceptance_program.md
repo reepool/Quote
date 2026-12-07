@@ -1,5 +1,7 @@
 # 公司画像分阶段验收计划
 
+2026-12-07 [6.HB两真实后段已完成](../../openspec/changes/restore-company-profile-llm-led-generalization/workpaper-hosted-saved-follow-up-20261207/execution-result.md)：京新1final/新坐标余5，12原成功阶段0重发、两host正常退出，6物理/238247已报及保守账/0恢复/1050.48业务秒，费用unknown。25唯一采纳修订全独核、3拒绝及主体/指标/来源限制保持，两基础三问各3/3有据；未全审原104对象，不称总体99%或GZ原首发/S2通过。单轮及合并API投影各自query/export/fresh相等，336原件一套；旧27物理/1261526含380298未知不冲销，累计33物理/1499773账。本卡结束清本人运行/封存副本，主119601/shared13及原95/99/18/19不变；原17未派仅可另提一次有限研究计划，不自动新20/100/主库发布/生产。
+
 2026-12-07 [6.HB保存后段与有限托管工程已交](../../openspec/changes/restore-company-profile-llm-led-generalization/workpaper-hosted-saved-follow-up-20261207/result.md)：原无quality_review接续会重发成功分片，已在原owner显式新saved-wire策略校验原wire/源/hash/账本并复用京新8/新坐标4阶段；只余1/5逻辑，不重抽。26专项/50兼容及实际host两稿受控三读通过，首host相对config cwd故障有据修正保失败；300文件/双计划封存离线装载，真实0调用，非语义达标或原GZ改判。拟一次两股5M/12物理/6恢复/18000绝对组秒、每逻辑最多1恢复/2700秒，个股3300/14100及有价各10元/无价unknown，具体新批准仍待；旧27物理/1261526及380298未知不冲销，主119601/shared13/95/99/18/19保持，不自动17未派/新20/100或生产。
 
 2026-12-07 [6.HA零模型进程验证结束](../../openspec/changes/restore-company-profile-llm-led-generalization/workpaper-execution-lifecycle-validation-20261207/result.md)：两短例及1875.000秒原非TTY主例通过，未复现GZ143；本线程另有4475秒正常反例，不能认定固定30分钟上限。原工具确记1803.371秒/143，但历史发送者和有效终止策略仍未知，已核画像/网关路径无1800秒主动TERM。执行工具/托管侧补原取消/回收/timeout记录，A负责长任务入口设计；可选现金流消费损失与源生毛利率歧义分别归画像/源解释，不误交网关语义修补。0新供应商调用，不改原GZ失败、95/99/18/19、主119601或共享13；一次31分钟正常不等于18k/整组托管已证，不自动付费恢复、新20/100或生产。

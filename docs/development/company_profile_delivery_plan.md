@@ -1,5 +1,7 @@
 # 公司画像交付路径与开发任务卡
 
+2026-12-07 [6.HB真实交付两画像收口](../../openspec/changes/restore-company-profile-llm-led-generalization/workpaper-hosted-saved-follow-up-20261207/execution-result.md)：按具体确认沿封存300文件串行1＋5实际调用，保京新8/新坐标4成功阶段，25唯一修订采纳全独核、3拒绝、缺项/局部限制及实际模型归属随JSON/人读版交。6物理/238247账/0恢复/约17分30秒，host均normal、原seed及原生两投影读取一致；A混比投影/已有导出拒绝首失败保留并只改验证。336必要原件一套后清本人全部运行副本，主119601/shared13/旧GZ失败未知账保持；本卡不追补尾项，下一仅考虑原17未派一次合并有限提案，不自动发送/新20/100或生产。
+
 2026-12-07 [6.HB工程/托管已可审，真实后段待批](../../openspec/changes/restore-company-profile-llm-led-generalization/workpaper-hosted-saved-follow-up-20261207/result.md)：同卡A冻/B1原owner保存wire接续/B2有限托管连续落实。京新8阶段保留只余final、新坐标4分片保留余5，26专项/50兼容及原TaskService实际host受控→writer/三读成立；host首config相对cwd故障已查明最小修正，历史143发送者不强猜。300代码/config/host封存和未授权两计划已备，0新供应商；下一仅一次具体批准的两股原后段，串行/5M/12物理/18000绝对组秒，有价各10元/无价unknown，原失败/未知预留不改。审批及结束清唯一待批根，其他本人测试物一套证据后清、隔离Git同卡；不自动17未派/新20/100/主119601发布或生产。
 
 2026-12-07 [6.HA零模型生命周期诊断已交](../../openspec/changes/restore-company-profile-llm-led-generalization/workpaper-execution-lifecycle-validation-20261207/result.md)：正常/受控TERM/1875秒三例通过，长例退出0未复现，原GZ143发送者仍未知；不把同线程4475秒成功反例忽略而断言固定30分钟。下一P2由执行工具/托管维护方补原终止、有效timeout和回收证据，A负责使用可明确支持长预算的入口；暂无交LLM组改网关的依据。毛利率既有三指标限用保持，可选现金流绑定损失登记画像owner后置，不扩语义规则/逐股付费。0新业务模型/主119601/共享13改动，旧失败不改；本卡不自动重发两在途或重开17未派/新20/100/生产。有限Review、strict、保护/本人清理及隔离Git同卡收口。

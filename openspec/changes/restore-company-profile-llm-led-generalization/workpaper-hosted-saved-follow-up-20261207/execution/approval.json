@@ -1,0 +1,26 @@
+{
+  "authorization_status": "authorized",
+  "approval_reference": "user-confirmation-6HB-saved-followup-20261207",
+  "user_reply": "确认",
+  "in_reply_to": "6.HB exact two-stock finite real follow-up request immediately preceding this reply",
+  "seal_sha256": "ca42d727cf67fbd57dbd7c99499d50db6fc3c4a49835c2e37ab22eab1e411925",
+  "stocks": [
+    "002020.SZ",
+    "603040.SH"
+  ],
+  "plan_sha256": {
+    "002020.SZ": "45690f98684ea5f89d2b5df4724464d9dd5c576c8e61bc8d77b2cd2671c88bcf",
+    "603040.SH": "58ea6fef713f4a5ca8e7dd7eff83ecb22fcd5dad22da5c15794776e3e8e784f0"
+  },
+  "scope": {
+    "serial": true,
+    "logical": 6,
+    "physical": 12,
+    "recoveries": 6,
+    "max_recovery_per_logical": 1,
+    "conservative_tokens": 5000000,
+    "group_seconds": 18000,
+    "old_GZ_charges_retained": true,
+    "no_main_or_shared_config_write": true
+  }
+}

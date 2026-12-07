@@ -1,0 +1,1271 @@
+{
+  "schema_version": "company_profile_independent_candidate_source_audit.v1",
+  "task": "6.HB 京新002020.SZ保存真实候选独立源审侧车",
+  "scope": {
+    "instrument_id": "002020.SZ",
+    "report": {
+      "instrument_id": "002020.SZ",
+      "report_id": "asset_6d58ec40185867c4aa769d612c88e792",
+      "document_version": "35526030f527ca995827da4859e2dba38fb02c2a57749cceff158890cc51c99d",
+      "report_period": "2025-12-31",
+      "published_at": "2026-04-23T16:00:00+00:00",
+      "document_type": "annual_report"
+    },
+    "authority": "GZ权威archive/index、原初核及修订响应、原pending final request的15个candidates、同一公开2025年报所选原文与原稿；真实返回后只读本轮原TaskService输出交叉核实际采用。",
+    "boundary": "本文件是独立人工源核，不是模型响应、UseReview、owner状态写入、自动质量评分、主库发布或运行授权。",
+    "out_of_scope": [
+      "不扩审全52原对象或所有历史错误",
+      "不重建旧DB/整个归档",
+      "不启动任何模型、网络、业务任务或测试套件",
+      "不改运行、配置、主数据、旧成绩或其他线程",
+      "不向其他线程或团队发送消息",
+      "不强求可选供应链或追加药品细项来源"
+    ],
+    "reading_order": "AGENTS固定约束 → 产品总需求 → 验收计划相关标准/当前进度 → 交付计划当前卡 → A/B v3 → 当前HB卡/result → 原归档/原文 → 实际已返回输出"
+  },
+  "method": {
+    "independent_truth_basis": "逐候选检查所绑原页中的实际主体、期间、金额/单位、否定/计划/主要限定、原issue是否实质修正；初核、修订与final意见仅作血统和实际采用记录，不作为真值。",
+    "source_work_started_before_final_return": true,
+    "pdf_check": "只读原187页PDF；使用现有pypdf在内存抽取本次所涉11个物理页，12个归档证据片段忽略空白后均与原PDF对应片段一致。此机械比对只证明引文来源，语义判断仍为本文件各候选独立判断。",
+    "quote_format": "citations摘录原句/原表行，统一连续空白和换行以便阅读。table_cells_reassembled_by_row类型按原PDF表格行列关系重排单元格，不能当作归档纯文本连续子串；原布局及字符位置见selected_evidence_locations。表格物理列关系按所绑表头、单位、续行共同核对，不以重排引文本身证明列归属。",
+    "canonical_hash_method": "original_fact_canonical_sha256及candidate_canonical_sha256为UTF-8 JSON，ensure_ascii=false、sort_keys=true、separators=(',',':')的SHA-256；不是原文件字节hash。",
+    "deduplication": {
+      "unit": "15个唯一candidate fact_id；PRD-02两个finding只计一个修订。",
+      "actual_adopted_unique_candidates": 14,
+      "actual_adopted_findings": 15,
+      "actual_rejected_unique_candidates": 1,
+      "cross_candidate_overlap": [
+        {
+          "fact_ids": [
+            "BIZ-06",
+            "DRV-04"
+          ],
+          "overlap": "公司后续战略为相同经济断言；DRV-04另含行业背景。"
+        }
+      ],
+      "accuracy_denominator": "不把finding、重复战略或复合候选中的每条数字任意拆并成准确率分母；本次不计算经济对象/整稿/整组准确率，不作100%声明。"
+    }
+  },
+  "provenance": {
+    "archive": {
+      "path": "openspec/changes/restore-company-profile-llm-led-generalization/workpaper-v19-prospective20-20261207/execution/original-execution.tar.gz",
+      "sha256": "3c9bcebb674108d3b80ab6dab5502291cdef905a65caf4498d234de30744abae"
+    },
+    "index": {
+      "path": "openspec/changes/restore-company-profile-llm-led-generalization/workpaper-v19-prospective20-20261207/execution/original-evidence-index.json",
+      "sha256": "6b604c0e902fb3dca907eeaeac7896705e65c3cf93ae175c4cdaf0452e60feaf"
+    },
+    "indexed_members_byte_hash_verified": [
+      {
+        "member": "companies/002020.SZ/output/company_profile_common_core.v1/bp-work-d2c874a2cf67f4d4426127f2.json",
+        "sha256": "0f8ed98fee1c027725794d82fc1f755e863547813d689bfeaf15b216c1e2493d"
+      },
+      {
+        "member": "companies/002020.SZ/checkpoints/executions/6gz-v19-coreonly-aa0af4b0-002020.SZ/receipts/003.json",
+        "sha256": "cd72ee4fbdb4f77bb9095ae15fe93586ad3bff7609c67b713e8bc1f3c783b593"
+      },
+      {
+        "member": "companies/002020.SZ/checkpoints/executions/6gz-v19-coreonly-aa0af4b0-002020.SZ/receipts/004.json",
+        "sha256": "3086b431352be02ac81ad16817286a22297f0abb16ecee3fa3339d22487e3230"
+      },
+      {
+        "member": "companies/002020.SZ/checkpoints/executions/6gz-v19-coreonly-aa0af4b0-002020.SZ/receipts/005.json",
+        "sha256": "330bc84cd453851eb9f091ac2b1b73d167bce9c2119d4abca07ed4c33784013c"
+      },
+      {
+        "member": "companies/002020.SZ/checkpoints/executions/6gz-v19-coreonly-aa0af4b0-002020.SZ/receipts/006.json",
+        "sha256": "3728fdcd1ae30c88587d38da2bf4bb937f46edf98cb04d3dbd705752cc32a645"
+      },
+      {
+        "member": "companies/002020.SZ/checkpoints/executions/6gz-v19-coreonly-aa0af4b0-002020.SZ/receipts/007.json",
+        "sha256": "4f20e88b77ade6894c2d2142558fed507fe846590d6de0c61b200c7c563b7ca7"
+      },
+      {
+        "member": "companies/002020.SZ/checkpoints/executions/6gz-v19-coreonly-aa0af4b0-002020.SZ/receipts/008.json",
+        "sha256": "21145fc7c05d4d7f63bfa54f0faab07db40871283292ae01a250b544e1f6d629"
+      },
+      {
+        "member": "companies/002020.SZ/checkpoints/executions/6gz-v19-coreonly-aa0af4b0-002020.SZ/receipts/009.json",
+        "sha256": "783e99b2a5c568f78ec1ecba73803df86acc140fb7b77aab7a800230f0615200"
+      },
+      {
+        "member": "companies/002020.SZ/checkpoints/executions/6gz-v19-coreonly-aa0af4b0-002020.SZ/receipts/010.json",
+        "sha256": "1bbe51aaae861f7e3007159fa4f045b0156643fa48e0687ba6bd0fc7b417a8d6"
+      },
+      {
+        "member": "companies/002020.SZ/checkpoints/executions/6gz-v19-coreonly-aa0af4b0-002020.SZ/receipts/011.json",
+        "sha256": "b6678f8887cca986d54cdcfbe650cb3f68ce24bea033dd8ed7d71679702d5464"
+      }
+    ],
+    "original_pdf": {
+      "path": "data/filings/announcements/blobs/35/35526030f527ca995827da4859e2dba38fb02c2a57749cceff158890cc51c99d.pdf",
+      "sha256": "35526030f527ca995827da4859e2dba38fb02c2a57749cceff158890cc51c99d",
+      "physical_page_count": 187,
+      "byte_hash_verified": true,
+      "copied": false
+    },
+    "original_draft_member": "companies/002020.SZ/output/company_profile_common_core.v1/bp-work-d2c874a2cf67f4d4426127f2.json",
+    "original_initial_review_receipts": "companies/002020.SZ/checkpoints/executions/6gz-v19-coreonly-aa0af4b0-002020.SZ/receipts/003.json至009.json（009为无新finding的macro响应）",
+    "original_repair_receipt": "companies/002020.SZ/checkpoints/executions/6gz-v19-coreonly-aa0af4b0-002020.SZ/receipts/010.json",
+    "original_pending_final_receipt": "companies/002020.SZ/checkpoints/executions/6gz-v19-coreonly-aa0af4b0-002020.SZ/receipts/011.json",
+    "original_pending_final_has_response": false,
+    "original_repair_to_pending_candidate_difference": "仅MIX-06三项metric的uncertainty_reason由程序补入v4格式保真说明；其text、主体、期间、证据、raw_value、null value等保持。其余14候选逐字段相同。",
+    "actual_final_request_candidates_equal_original_pending_candidates": true,
+    "selected_evidence_locations": [
+      {
+        "evidence_id": "source-0004",
+        "physical_pages": [
+          10
+        ],
+        "source_spans": [
+          {
+            "page": 10,
+            "start": 146,
+            "end": 2856
+          }
+        ]
+      },
+      {
+        "evidence_id": "source-0005",
+        "physical_pages": [
+          11
+        ],
+        "source_spans": [
+          {
+            "page": 11,
+            "start": 0,
+            "end": 1207
+          }
+        ]
+      },
+      {
+        "evidence_id": "source-0007",
+        "physical_pages": [
+          12
+        ],
+        "source_spans": [
+          {
+            "page": 12,
+            "start": 701,
+            "end": 1281
+          }
+        ]
+      },
+      {
+        "evidence_id": "source-0011",
+        "physical_pages": [
+          15
+        ],
+        "source_spans": [
+          {
+            "page": 15,
+            "start": 0,
+            "end": 576
+          }
+        ]
+      },
+      {
+        "evidence_id": "source-0013",
+        "physical_pages": [
+          16
+        ],
+        "source_spans": [
+          {
+            "page": 16,
+            "start": 0,
+            "end": 1683
+          }
+        ]
+      },
+      {
+        "evidence_id": "source-0014",
+        "physical_pages": [
+          17
+        ],
+        "source_spans": [
+          {
+            "page": 17,
+            "start": 0,
+            "end": 3043
+          }
+        ]
+      },
+      {
+        "evidence_id": "source-0015",
+        "physical_pages": [
+          18
+        ],
+        "source_spans": [
+          {
+            "page": 18,
+            "start": 0,
+            "end": 468
+          }
+        ]
+      },
+      {
+        "evidence_id": "source-0016",
+        "physical_pages": [
+          18
+        ],
+        "source_spans": [
+          {
+            "page": 18,
+            "start": 468,
+            "end": 4276
+          }
+        ]
+      },
+      {
+        "evidence_id": "source-0020",
+        "physical_pages": [
+          20
+        ],
+        "source_spans": [
+          {
+            "page": 20,
+            "start": 0,
+            "end": 4050
+          }
+        ]
+      },
+      {
+        "evidence_id": "source-0032",
+        "physical_pages": [
+          74
+        ],
+        "source_spans": [
+          {
+            "page": 74,
+            "start": 2983,
+            "end": 4753
+          }
+        ]
+      },
+      {
+        "evidence_id": "source-0047",
+        "physical_pages": [
+          91
+        ],
+        "source_spans": [
+          {
+            "page": 91,
+            "start": 94,
+            "end": 824
+          }
+        ]
+      },
+      {
+        "evidence_id": "source-0059",
+        "physical_pages": [
+          168
+        ],
+        "source_spans": [
+          {
+            "page": 168,
+            "start": 1217,
+            "end": 1980
+          }
+        ]
+      }
+    ]
+  },
+  "actual_followup_observation": {
+    "snapshot_observed_at_utc": "2026-12-07T14:50:30.540216+00:00",
+    "files": [
+      {
+        "path": "data/QuoteBak/company-profile-6hb-b1-ready-dz5PQm/live/002020.SZ/output/company_profile_common_core.v1/bp-work-5d200298311a5b3d1b2fa96f.json",
+        "sha256": "0f9344cecc40124e5b5650a45fca933fca9e989b7c169ee259fceb46f1ffa3ce"
+      },
+      {
+        "path": "data/QuoteBak/company-profile-6hb-b1-ready-dz5PQm/live/002020.SZ/checkpoints/executions/6hb-saved-002020.SZ/receipts/001.json",
+        "sha256": "99733c48f4afbd1192a6ef79880517f7d7c307d0532fb171903fe90f93634213"
+      },
+      {
+        "path": "data/QuoteBak/company-profile-6hb-b1-ready-dz5PQm/live/002020.SZ/checkpoints/executions/6hb-saved-002020.SZ/result.json",
+        "sha256": "756ec7742175169f1964ca3617a12b7324175e36b010c0d296a86d2dffff7ec5"
+      }
+    ],
+    "work_id": "bp-work-5d200298311a5b3d1b2fa96f",
+    "task_state": "completed",
+    "owner_quality_review_status": "completed_with_open_findings",
+    "owner_checked_fact_ids_count": 52,
+    "checked_count_scope_note": "52为owner模型检查元数据；本侧车未独立全核52，也不以completed或checked当准确性证明。",
+    "actual_final_model": "grok-4.7",
+    "actual_request_reasoning_effort": "high",
+    "resource_note": "既有输出记录本轮1物理、58539账本；本侧车新增模型/网络/业务任务为0，未另监控进程资源或配置接线。",
+    "adopted_unique_candidate_ids": [
+      "BIZ-01",
+      "BIZ-05",
+      "BIZ-06",
+      "PRD-01",
+      "PRD-02",
+      "PRD-03",
+      "PRD-04",
+      "REV-01",
+      "MIX-06",
+      "OPS-01",
+      "DRV-05",
+      "DRV-03",
+      "DRV-04",
+      "FTR-03"
+    ],
+    "rejected_unique_candidate_ids": [
+      "OPS-08"
+    ],
+    "applied_content_verification": "14个被采用候选与当前workpaper对应事实逐字段相同；OPS-08不存在于当前elements事实集合，仅保留在审核血统，owner resolution=repair_rejected。",
+    "trust_note": "corrected_pending_trust不等于approved/生产可信；completed_with_open_findings及原局部subject/metric限制保持，本文件不解除任何限制。"
+  },
+  "summary": {
+    "unique_candidates_audited": 15,
+    "supported_candidates": 14,
+    "confirmed_wrong_candidates": 0,
+    "unconfirmed_candidates": 1,
+    "adopted_candidates_supported_by_selected_source": 14,
+    "unisolated_confirmed_error_found_in_adopted_candidates": false,
+    "unisolated_obviously_unconfirmed_assertion_found_in_adopted_candidates": false,
+    "rejected_candidate": "OPS-08的原产能/效率板块限定已部分修复，但完整改写将公司行动归到原料药板块仍未确证。保留本次拒绝/不采用合理，不将模型拒绝升级为独立已证经济错误。",
+    "source_cautions": [
+      "MIX-06的0.16%仅支持原表披露写法，不自行确认为相对增幅或精确百分点；三项标准化value仍null，不将格式保真算可计算性证明。",
+      "DRV-03两处Lp(a)/JX2201的身份与单一阶段未确证，但候选已明确分开且保留限制，不推为同一或两个不同项目。",
+      "FTR-03具体获奖年份未给；BIZ-06/DRV-04为后续方向，不是2025完成事项。"
+    ],
+    "handoff": "本卡指定候选源核已完成；不扩成全稿或历史质量审查，不对新坐标运行作授权/启动决定。主A据owner实际结果、既有限制与技术安全检查最终交叉核。原GZ失败、正式95%/99%门槛、主119/601及生产边界均不改。"
+  },
+  "candidates": [
+    {
+      "fact_id": "BIZ-01",
+      "initial_finding_ids": [
+        "S01:F-01"
+      ],
+      "original_subject_scope": "consolidated_group",
+      "original_period": "2025年度",
+      "original_fact_canonical_sha256": "3ac109fa2b36b84c079629fcc9099dd0199c39381c46e23a67fd90b68270ef46",
+      "candidate": {
+        "fact_id": "BIZ-01",
+        "text": "浙江京新药业股份有限公司（股票简称“京新药业”，股票代码002020）所属行业为医药制造业，2004年7月经中国证券监督管理委员会批准在深圳证券交易所上市，注册地和总部地址为浙江省新昌县羽林街道新昌大道东路800号，截至2025年12月31日累计发行股本总数86,102.914万股、注册资本86,102.914万元。",
+        "subject_scope": "issuer",
+        "period": "2025年度",
+        "evidence_ids": [
+          "source-0047"
+        ],
+        "metrics": [],
+        "uncertainty_reason": null
+      },
+      "candidate_canonical_sha256": "b433efd5137e28b0ade544de3f1d607f716b16b9a7d76a288748a181fee33b25",
+      "actual_observation": {
+        "final_accepted": true,
+        "owner_resolutions": [
+          "corrected_pending_trust"
+        ],
+        "present_in_current_fact_collection": true,
+        "candidate_equals_current_fact": true,
+        "final_evidence_ids": [
+          "source-0047"
+        ]
+      },
+      "independent_source_review": {
+        "verdict": "supported",
+        "original_issue_resolution": "resolved",
+        "original_issue": "上市、住所、股本及注册资本的对象是上市法人，原consolidated_group标签过宽。",
+        "subject_check": "修订为issuer；原页明确指浙江京新药业股份有限公司，不是把法人资本扩至合并集团。",
+        "period_check": "期末股本、资本明确截至2025-12-31；2004年7月上市在正文保留历史日期，未说成2025年上市。",
+        "amount_and_qualifier_check": "86,102.914万股与86,102.914万元的数值、单位分别正确；住所800号亦有据。",
+        "citations": [
+          {
+            "evidence_id": "source-0047",
+            "physical_page": 91,
+            "quote": "经中国证券监督管理委员会证监发[2004]102 号文批准，本公司于 2004 年 7 月在深圳证券交易所上市，所属行业为医药制造业，股票代码：002020，股票简称：京新药业。",
+            "quote_2": "截至 2025 年 12 月 31日止，本公司营业执照统一社会信用代码：91330000704503984N，累计发行股本总数 86,102.914 万股，注册资本为 86,102.914 万元，注册地和总部地址为浙江省新昌县羽林街道新昌大道东路 800 号。"
+          }
+        ],
+        "limitations": []
+      }
+    },
+    {
+      "fact_id": "BIZ-05",
+      "initial_finding_ids": [
+        "S01:F-02"
+      ],
+      "original_subject_scope": "consolidated_group",
+      "original_period": "2025年12月31日",
+      "original_fact_canonical_sha256": "5a8248669e33e5a634cb26337c4c42aad8f79756b090849ccd9f7dcfd0742d5b",
+      "candidate": {
+        "fact_id": "BIZ-05",
+        "text": "公司实际控制人为吕钢，截至2025年12月31日吕钢先生直接及与配偶间接通过京新控股合计持有本公司36.44%的股份，本企业最终控制方为吕钢先生。",
+        "subject_scope": "issuer",
+        "period": "2025年12月31日",
+        "evidence_ids": [
+          "source-0047",
+          "source-0059"
+        ],
+        "metrics": [],
+        "uncertainty_reason": null
+      },
+      "candidate_canonical_sha256": "c1b816d0e544bccdc8ba3518bb3eace2e1523a8dfdb88d90ac4a81b82986253f",
+      "actual_observation": {
+        "final_accepted": true,
+        "owner_resolutions": [
+          "corrected_pending_trust"
+        ],
+        "present_in_current_fact_collection": true,
+        "candidate_equals_current_fact": true,
+        "final_evidence_ids": [
+          "source-0047",
+          "source-0059"
+        ]
+      },
+      "independent_source_review": {
+        "verdict": "supported",
+        "original_issue_resolution": "resolved",
+        "original_issue": "实际控制关系及36.44%持股比例须绑定上市法人，不能解释为集团股本比例。",
+        "subject_check": "issuer与原页本公司股份/最终控制方对应；保留吕钢直接及与配偶间接通过京新控股的组合关系，不变成吕钢个人直接持股36.44%。",
+        "period_check": "2025-12-31与原文一致。",
+        "amount_and_qualifier_check": "36.44%忠实；没有将直接、间接、配偶关系相加重计或补推单一路径。",
+        "citations": [
+          {
+            "evidence_id": "source-0047",
+            "physical_page": 91,
+            "quote": "本公司的实际控制人为吕钢。"
+          },
+          {
+            "evidence_id": "source-0059",
+            "physical_page": 168,
+            "quote": "吕钢先生系本公司董事长、总裁、法定代表人和本公司的实际控制人，截至 2025 年 12 月 31 日止，吕钢先生直接及与配偶间接通过京新控股合计持有本公司 36.44%的股份。",
+            "quote_2": "本企业最终控制方是吕钢先生。"
+          }
+        ],
+        "limitations": []
+      }
+    },
+    {
+      "fact_id": "BIZ-06",
+      "initial_finding_ids": [
+        "S01:F-03"
+      ],
+      "original_subject_scope": "consolidated_group",
+      "original_period": "2025年度",
+      "original_fact_canonical_sha256": "c5fbc07cdb0a8fb38b881bd9280bfa879277b960b6ab41c1ccad9ae5e978be45",
+      "candidate": {
+        "fact_id": "BIZ-06",
+        "text": "公司将继续聚焦精神神经、心脑血管核心领域，坚持“化药为主、中药为辅，适时发展医疗器械”的方针，全面加强研发创新，坚定推进创新转型，同时加速原料、制剂一体化与创新药商业化落地。",
+        "subject_scope": "consolidated_group",
+        "period": "2025年度报告披露的后续方向",
+        "evidence_ids": [
+          "source-0007"
+        ],
+        "metrics": [],
+        "uncertainty_reason": "上述为报告披露的前瞻性后续方向，不是报告期内已完成事项。"
+      },
+      "candidate_canonical_sha256": "974da840e545cb82201e4173a2660a518261a28b9f83a5a44afcbf07937100e8",
+      "actual_observation": {
+        "final_accepted": true,
+        "owner_resolutions": [
+          "corrected_pending_trust"
+        ],
+        "present_in_current_fact_collection": true,
+        "candidate_equals_current_fact": true,
+        "final_evidence_ids": [
+          "source-0007"
+        ]
+      },
+      "independent_source_review": {
+        "verdict": "supported",
+        "original_issue_resolution": "resolved",
+        "original_issue": "原稿把将继续加强研发、推进转型等后续方向写成2025已完成行动。",
+        "subject_check": "原页公司战略可按报告默认集团经营范围表述；未改成具名子公司或特定项目的既成结果。",
+        "period_check": "期间明确为2025年度报告披露的后续方向，正文恢复将继续，并说明不是报告期已完成事项。",
+        "amount_and_qualifier_check": "将继续、适时等前瞻限定保留；未宣称创新药商业化或增长目标均已实现。",
+        "citations": [
+          {
+            "evidence_id": "source-0007",
+            "physical_page": 12,
+            "quote": "在此背景下，公司将继续聚焦精神神经、心脑血管核心领域，坚持“化药为主、中药为辅，适时发展医疗器械”的方针，全面加强研发创新，坚定推进创新转型，同时加速原料、制剂一体化与创新药商业化落地，以期实现营业收入与净利润的健康稳健增长。"
+          }
+        ],
+        "economic_overlap_with": [
+          "DRV-04"
+        ],
+        "limitations": [
+          "与DRV-04的公司后续战略为同一经济断言，不重复计准确率分母。"
+        ]
+      }
+    },
+    {
+      "fact_id": "PRD-01",
+      "initial_finding_ids": [
+        "S01:F-04"
+      ],
+      "original_subject_scope": "consolidated_group",
+      "original_period": "2025年度",
+      "original_fact_canonical_sha256": "76f302e6b45790b4aabfb919c4903a9d5d5b11b44aca9d80d32938ac7bb1f52e",
+      "candidate": {
+        "fact_id": "PRD-01",
+        "text": "主要产品表中的“化学制剂”类别覆盖心脑血管药物（瑞舒伐他汀钙片/分散片、辛伐他汀片、匹伐他汀钙分散片、阿托伐他汀钙片、阿司匹林肠溶片、苯磺酸氨氯地平片、厄贝沙坦片等，主要用于高血压、高血脂症及冠心病）和神经系统药物（地达西尼胶囊适用于失眠患者的短期治疗，盐酸舍曲林片/分散片用于抗抑郁，左乙拉西坦片/口服液用于成人及4岁以上儿童癫痫患者部分性发作，盐酸普拉克索片/缓释片治疗帕金森病，重酒石酸卡巴拉汀胶囊、盐酸美金刚缓释胶囊治疗轻中度、中重度阿尔茨海默型痴呆）。",
+        "subject_scope": "business_segment",
+        "period": "2025年度",
+        "evidence_ids": [
+          "source-0004"
+        ],
+        "metrics": [],
+        "uncertainty_reason": null
+      },
+      "candidate_canonical_sha256": "db4a89b883b44c30eca6f4e0f2281cd66e402380143f11a571c3f38d9f669fcd",
+      "actual_observation": {
+        "final_accepted": true,
+        "owner_resolutions": [
+          "corrected_pending_trust"
+        ],
+        "present_in_current_fact_collection": true,
+        "candidate_equals_current_fact": true,
+        "final_evidence_ids": [
+          "source-0004"
+        ]
+      },
+      "independent_source_review": {
+        "verdict": "supported",
+        "original_issue_resolution": "resolved",
+        "original_issue": "应明确原表化学制剂类别，而非将该类别内容误作集团全部产品组合。",
+        "subject_check": "修订正文显式限定主要产品表中的化学制剂类别；business_segment仅作产品类别投影，不据此推断独立法人或财务报告分部。",
+        "period_check": "2025年度主要产品表，未扩大为任何药品在2025新获批或新增用途。",
+        "amount_and_qualifier_check": "心脑血管产品名单、神经系统产品及相应用途与原表一致；保留主要、失眠患者短期治疗、成人及4岁以上儿童、部分性发作、轻中度/中重度等实质限定。未自行扩成全部适应症。",
+        "citations": [
+          {
+            "evidence_id": "source-0004",
+            "physical_page": 10,
+            "quote_kind": "table_cells_reassembled_by_row",
+            "quote": "报告期内，公司产品结构持续优化，主营业务盈利能力稳定增长。主要产品种类如下：",
+            "quote_2": "地达西尼胶囊 适用于失眠患者的短期治疗",
+            "quote_3": "左乙拉西坦片/口服液 主要用于成人及 4 岁以上儿童癫痫患者部分性发作",
+            "quote_4": "重酒石酸卡巴拉汀胶囊、盐酸美金刚缓释胶囊 主要用于治疗轻中度、中重度阿尔茨海默型痴呆"
+          }
+        ],
+        "limitations": [
+          "仅核年报产品表的披露，不据此作独立临床用药或药品注册适应症意见；未另查药品资料。"
+        ]
+      }
+    },
+    {
+      "fact_id": "PRD-02",
+      "initial_finding_ids": [
+        "S01:F-05",
+        "S01:F-06"
+      ],
+      "original_subject_scope": "consolidated_group",
+      "original_period": "2025年度",
+      "original_fact_canonical_sha256": "940cbff4477da7b9a0726428a43768766860e452cc3356ecbd6771d98c6607b3",
+      "candidate": {
+        "fact_id": "PRD-02",
+        "text": "主要产品表中的“中成药、生物制剂”类别涵盖：消化系统药物中的康复新液（主要用于胃痛出血、胃肠道溃疡及外部创伤修复）、地衣芽孢杆菌活菌胶囊（主要用于婴幼儿腹泻、急性肠炎、便秘、痢疾及各种原因引起的肠道菌群失调）和润肠宁神膏（滋阴、润肠、安神，用于阴血亏虚证引起的便秘兼见失眠等症）；呼吸系统中的沙溪凉茶、沙溪凉茶袋泡茶、沙溪凉茶颗粒；泌尿生殖系统中的排石颗粒、缩泉丸。",
+        "subject_scope": "business_segment",
+        "period": "2025年度",
+        "evidence_ids": [
+          "source-0004"
+        ],
+        "metrics": [],
+        "uncertainty_reason": null
+      },
+      "candidate_canonical_sha256": "85048ddfef4ba266f7130e9e523f45d4876394f05a92b45c66efca3a79b3e528",
+      "actual_observation": {
+        "final_accepted": true,
+        "owner_resolutions": [
+          "corrected_pending_trust"
+        ],
+        "present_in_current_fact_collection": true,
+        "candidate_equals_current_fact": true,
+        "final_evidence_ids": [
+          "source-0004"
+        ]
+      },
+      "independent_source_review": {
+        "verdict": "supported",
+        "original_issue_resolution": "resolved",
+        "original_issue": "原文将婴幼儿腹泻、急性肠炎、便秘、痢疾及肠道菌群失调并列，原稿用等肠道菌群失调错误合并；同时须明确中成药、生物制剂类别。",
+        "subject_check": "产品类别显式恢复；不把类别标签推成集团全部产品或法律主体。",
+        "period_check": "2025年度主要产品披露；未补造获批或上市年份。",
+        "amount_and_qualifier_check": "主要用于及各疾病并列关系恢复；康复新液、润肠宁神膏、三种沙溪凉茶与排石颗粒/缩泉丸的名称及类别有据，未声称这些列举穷尽全部产品。",
+        "citations": [
+          {
+            "evidence_id": "source-0004",
+            "physical_page": 10,
+            "quote_kind": "table_cells_reassembled_by_row",
+            "quote": "地衣芽孢杆菌活菌胶囊 主要用于婴幼儿腹泻、急性肠炎、便秘、痢疾及各种原因引起的肠道菌群失调",
+            "quote_2": "康复新液 主要用于胃痛出血、胃肠道溃疡及外部创伤修复",
+            "quote_3": "润肠宁神膏 滋阴、润肠、安神。用于阴血亏虚证引起的便秘兼见失眠等症。"
+          }
+        ],
+        "limitations": [
+          "两个初核finding共同对应本候选，只计一个唯一修订；不再展开药品细项。"
+        ]
+      }
+    },
+    {
+      "fact_id": "PRD-03",
+      "initial_finding_ids": [
+        "S01:F-07"
+      ],
+      "original_subject_scope": "consolidated_group",
+      "original_period": "2025年度",
+      "original_fact_canonical_sha256": "353dbece07979c14919ddfdc6b085c0c9257389e30dccac41da6cdb4058b5ef8",
+      "candidate": {
+        "fact_id": "PRD-03",
+        "text": "主要产品表中的“化学原料药”类别分为喹诺酮类抗感染原料药（左氧氟沙星、环丙沙星、恩诺沙星）、他汀类原料药（辛伐他汀、瑞舒伐他汀钙、匹伐他汀钙）和精神类原料药（地达西尼、盐酸舍曲林、左乙拉西坦、普拉克索），分别用作喹诺酮类、他汀类、精神类制剂的原料。",
+        "subject_scope": "business_segment",
+        "period": "2025年度",
+        "evidence_ids": [
+          "source-0004"
+        ],
+        "metrics": [],
+        "uncertainty_reason": null
+      },
+      "candidate_canonical_sha256": "adca6266a4aa8096ef0e2cf24e90ba30936c2cdca2839140a9b29c4b8bf9ab11",
+      "actual_observation": {
+        "final_accepted": true,
+        "owner_resolutions": [
+          "corrected_pending_trust"
+        ],
+        "present_in_current_fact_collection": true,
+        "candidate_equals_current_fact": true,
+        "final_evidence_ids": [
+          "source-0004"
+        ]
+      },
+      "independent_source_review": {
+        "verdict": "supported",
+        "original_issue_resolution": "resolved",
+        "original_issue": "原化学原料药描述须保留原表类别及对应制剂原料用途。",
+        "subject_check": "显式限定化学原料药类别，未扩大为集团整体；不将原料药当作已完成制剂。",
+        "period_check": "2025年度主要产品表，未补推新品开发或获批时点。",
+        "amount_and_qualifier_check": "三类及对应品种分别一致：喹诺酮类左氧氟沙星/环丙沙星/恩诺沙星；他汀类辛伐他汀/瑞舒伐他汀钙/匹伐他汀钙；精神类地达西尼/盐酸舍曲林/左乙拉西坦/普拉克索。分别用作对应制剂原料，而非交换产品类别。",
+        "citations": [
+          {
+            "evidence_id": "source-0004",
+            "physical_page": 10,
+            "quote_kind": "table_cells_reassembled_by_row",
+            "quote": "喹诺酮类抗感染原料药 左氧氟沙星、环丙沙星、恩诺沙星 用作喹诺酮类制剂的原料",
+            "quote_2": "他汀类原料药 辛伐他汀、瑞舒伐他汀钙、匹伐他汀钙 用作他汀类制剂的原料",
+            "quote_3": "精神类原料药 地达西尼、盐酸舍曲林、左乙拉西坦、普拉克索 用作精神类制剂的原料"
+          }
+        ],
+        "limitations": [
+          "产品类别投影不是对独立经营分部的额外认定。"
+        ]
+      }
+    },
+    {
+      "fact_id": "PRD-04",
+      "initial_finding_ids": [
+        "S01:F-08"
+      ],
+      "original_subject_scope": "consolidated_group",
+      "original_period": "2025年度",
+      "original_fact_canonical_sha256": "3005aa92796fc7e02644e2d808a406d382a45a5b452b60ec4ab53d1743f9e9ce",
+      "candidate": {
+        "fact_id": "PRD-04",
+        "text": "主要产品表中的“医疗器械”类别包括针对各类医疗设备定制化开发的配套显示器、放射类医疗影像设备定制显示器、超声类医疗设备定制显示器、内窥与手术类医疗设备定制显示器、医疗设备定制人机界面（HMI）产品，以及诊断级、临床级、综合会诊级、内窥手术专用等标准化医用显示器和医疗影像解决方案。",
+        "subject_scope": "business_segment",
+        "period": "2025年度",
+        "evidence_ids": [
+          "source-0004"
+        ],
+        "metrics": [],
+        "uncertainty_reason": null
+      },
+      "candidate_canonical_sha256": "e7ec1e14fb566486007d14d03af33c8a6a9f2ce7826e82da7f5eff9d5d187378",
+      "actual_observation": {
+        "final_accepted": true,
+        "owner_resolutions": [
+          "corrected_pending_trust"
+        ],
+        "present_in_current_fact_collection": true,
+        "candidate_equals_current_fact": true,
+        "final_evidence_ids": [
+          "source-0004"
+        ]
+      },
+      "independent_source_review": {
+        "verdict": "supported",
+        "original_issue_resolution": "resolved",
+        "original_issue": "医疗器械类别的显示器、HMI及影像方案须留在原表类别范围。",
+        "subject_check": "修订限定主要产品表医疗器械类别，不据此把医院、设备客户或其他经营者改作公司主体。",
+        "period_check": "2025年度产品组合披露，不将定制化开发泛化为报告期新增全部产品。",
+        "amount_and_qualifier_check": "放射、超声、内窥与手术定制显示器和HMI，与诊断级/临床级/综合会诊级/内窥手术专用标准化显示器及医疗影像方案，均与原表两行对应。未把配套显示器写成公司生产整套上游医疗设备。",
+        "citations": [
+          {
+            "evidence_id": "source-0004",
+            "physical_page": 10,
+            "quote_kind": "table_cells_reassembled_by_row",
+            "quote": "定制化医用显示器和 HMI",
+            "quote_2": "针对各类医疗设备定制化开发的配套显示器和 HMI",
+            "quote_3": "标准化医用显示器及医疗影像解决方案",
+            "quote_4": "可供医院独立使用的医用显示器和医疗影像解决方案"
+          }
+        ],
+        "limitations": [
+          "只核原表类别及产品范围，不追加可选供应链关系。"
+        ]
+      }
+    },
+    {
+      "fact_id": "REV-01",
+      "initial_finding_ids": [
+        "S02:F-REV-01-qualifier"
+      ],
+      "original_subject_scope": "consolidated_group",
+      "original_period": "2025年度",
+      "original_fact_canonical_sha256": "6dd151f9a2453257eabb62639f91e01df33f04579d01ad52e2e2219931be7933",
+      "candidate": {
+        "fact_id": "REV-01",
+        "text": "原料药销售分内销与外销：内销终端客户主要为下游制剂生产企业，一般以直销为主，通过制剂生产企业的供应商认证后签订合同订单销售，少量采用经销模式；外销出口主要通过自营出口和代理出口两种模式销售。",
+        "subject_scope": "consolidated_group",
+        "period": "2025年度",
+        "evidence_ids": [
+          "source-0005"
+        ],
+        "metrics": [],
+        "uncertainty_reason": null
+      },
+      "candidate_canonical_sha256": "16b29e2eb4a5e7b63579ff6b4ff7e61bf5ad2fa7520dc32c1c610174f1b05f51",
+      "actual_observation": {
+        "final_accepted": true,
+        "owner_resolutions": [
+          "corrected_pending_trust"
+        ],
+        "present_in_current_fact_collection": true,
+        "candidate_equals_current_fact": true,
+        "final_evidence_ids": [
+          "source-0005"
+        ]
+      },
+      "independent_source_review": {
+        "verdict": "supported",
+        "original_issue_resolution": "resolved",
+        "original_issue": "原稿省略原料药出口主要通过两模式的主要限定。",
+        "subject_check": "对应公司原料药业务的销售方式，不把下游制剂企业当作公司自身生产主体，也未将原料药模式套到全部成品药。",
+        "period_check": "2025年度报告主要经营模式，未另增历史期间。",
+        "amount_and_qualifier_check": "恢复主要；保留内销终端主要为下游制剂企业、一般直销、认证后签单及少量经销。不是断言出口仅有两种模式。",
+        "citations": [
+          {
+            "evidence_id": "source-0005",
+            "physical_page": 11,
+            "quote": "公司生产的原料药销售分内销与外销。内销的终端客户主要为下游制剂生产企业，一般以直销为主，通过制剂生产企业的供应商认证后签订合同订单销售；少量采用经销模式，通过经销商销售给药品生产企业。原料药外销出口主要通过自营出口和代理出口两种模式销售。"
+          }
+        ],
+        "limitations": []
+      }
+    },
+    {
+      "fact_id": "MIX-06",
+      "initial_finding_ids": [
+        "S03:F-02"
+      ],
+      "original_subject_scope": "consolidated_group",
+      "original_period": "2025年度",
+      "original_fact_canonical_sha256": "60f0af045b7ddba877a0f3da948f96bbfddc3cf8cbef614c33277f9dd65d972d",
+      "candidate": {
+        "fact_id": "MIX-06",
+        "text": "在“占公司营业收入或营业利润10%以上的行业、产品、地区、销售模式的情况”表中（单位：元）：2025年度“分行业—主营业务收入”行营业收入3,979,528,685.40元、营业成本1,981,571,760.33元，毛利率50.21%，毛利率比上年同期增减0.16%；同表“分产品”项下，医药制造行营业收入3,283,275,717.46元、营业成本1,524,672,012.29元，毛利率53.56%；医用器械行营业收入696,252,967.94元、营业成本456,899,748.04元，毛利率34.38%。上述均为相应表格行数据，不是集团整体毛利率。",
+        "subject_scope": "business_segment",
+        "period": "2025年度",
+        "evidence_ids": [
+          "source-0014",
+          "source-0015",
+          "source-0016"
+        ],
+        "metrics": [
+          {
+            "name": "分行业—主营业务收入毛利率",
+            "raw_value": "50.21%",
+            "value": null,
+            "unit": "%",
+            "source_unit": "%",
+            "currency": null,
+            "subject_scope": "business_segment",
+            "period": "2025年度",
+            "comparison_basis": "毛利率比上年同期增减0.16%",
+            "qualifier": "exact",
+            "uncertainty_reason": "程序说明：v4单指标格式保真；保留原文和null，不推断数值或符号。"
+          },
+          {
+            "name": "分产品—医药制造毛利率",
+            "raw_value": "53.56%",
+            "value": null,
+            "unit": "%",
+            "source_unit": "%",
+            "currency": null,
+            "subject_scope": "business_segment",
+            "period": "2025年度",
+            "comparison_basis": null,
+            "qualifier": "exact",
+            "uncertainty_reason": "程序说明：v4单指标格式保真；保留原文和null，不推断数值或符号。"
+          },
+          {
+            "name": "分产品—医用器械毛利率",
+            "raw_value": "34.38%",
+            "value": null,
+            "unit": "%",
+            "source_unit": "%",
+            "currency": null,
+            "subject_scope": "business_segment",
+            "period": "2025年度",
+            "comparison_basis": null,
+            "qualifier": "exact",
+            "uncertainty_reason": "程序说明：v4单指标格式保真；保留原文和null，不推断数值或符号。"
+          }
+        ],
+        "uncertainty_reason": null
+      },
+      "candidate_canonical_sha256": "b2bf4999f9928f4584fba27c90b151c08af2d0108582f3eaa84e63fc0a797a61",
+      "actual_observation": {
+        "final_accepted": true,
+        "owner_resolutions": [
+          "corrected_pending_trust"
+        ],
+        "present_in_current_fact_collection": true,
+        "candidate_equals_current_fact": true,
+        "final_evidence_ids": [
+          "source-0014",
+          "source-0015",
+          "source-0016"
+        ]
+      },
+      "independent_source_review": {
+        "verdict": "supported",
+        "original_issue_resolution": "resolved_as_source_native_table_disclosure",
+        "original_issue": "原引文缺该续表单位；原fact及三指标主体过宽，须区分主营业务收入行与分产品行。",
+        "subject_check": "正文、指标名称和business_segment均限定相应表格行，显式排除集团整体毛利率；不把第17页另一营业收入构成表的全口径产品收入借入本表。",
+        "period_check": "2025年度，依据本表及报告期经营分析上下文，非2024列金额。",
+        "amount_and_qualifier_check": "第17页表名及单位元、第18页表头与数据共同绑定；主营业务收入3,979,528,685.40/成本1,981,571,760.33/毛利率50.21%；医药制造3,283,275,717.46/1,524,672,012.29/53.56%；医用器械696,252,967.94/456,899,748.04/34.38%，各行正确。0.16%仅忠实记载原毛利率比上年同期增减列，没有独立确认相对增幅/百分点含义。",
+        "citations": [
+          {
+            "evidence_id": "source-0014",
+            "physical_page": 17,
+            "quote": "（2） 占公司营业收入或营业利润 10%以上的行业、产品、地区、销售模式的情况",
+            "quote_2": "单位：元"
+          },
+          {
+            "evidence_id": "source-0015",
+            "physical_page": 18,
+            "quote_kind": "table_cells_reassembled_by_row",
+            "quote": "营业收入 营业成本 毛利率 营业收入比上年同期增减 营业成本比上年同期增减 毛利率比上年同期增减"
+          },
+          {
+            "evidence_id": "source-0016",
+            "physical_page": 18,
+            "quote_kind": "table_cells_reassembled_by_row",
+            "quote": "主营业务收入 3,979,528,685.40 1,981,571,760.33 50.21% -2.60% -2.91% 0.16%",
+            "quote_2": "医药制造 3,283,275,717.46 1,524,672,012.29 53.56% -3.39% -4.32% 0.45%",
+            "quote_3": "医用器械 696,252,967.94 456,899,748.04 34.38% 1.31% 2.13% -0.52%"
+          }
+        ],
+        "limitations": [
+          "支持的是所引表格的披露，不据0.16%自动建立相对增长率或精确百分点变化。原表未明标百分点，此口径疑点不得被null标准化值或final接受消除。",
+          "三项metric.value均为null，程序格式说明仍在，不能称已得到三个可计算标准化毛利率；也不将null本身误记成源数字错误。"
+        ]
+      }
+    },
+    {
+      "fact_id": "OPS-01",
+      "initial_finding_ids": [
+        "S03:F-03"
+      ],
+      "original_subject_scope": "consolidated_group",
+      "original_period": "2025年度",
+      "original_fact_canonical_sha256": "eb72ddffd2ab762b682a78ca98aeb1851355e7cf696719526e73a8a18663314f",
+      "candidate": {
+        "fact_id": "OPS-01",
+        "text": "原料药、制剂产品主要采取以销定产并保留适当安全库存的生产模式：根据年度销售计划制订年度生产计划，每月根据销售部门月度销售计划结合库存制订月度生产计划；公司向欧盟地区出口的制剂主要采用定制化生产模式，按客户指定的特定产品标准生产，最终把生产的产品全部销售给客户。",
+        "subject_scope": "consolidated_group",
+        "period": "2025年度",
+        "evidence_ids": [
+          "source-0005"
+        ],
+        "metrics": [],
+        "uncertainty_reason": null
+      },
+      "candidate_canonical_sha256": "f894a222c27ed541e72abe51863fb396e7a4b92f85f0819bd53760e1ed107064",
+      "actual_observation": {
+        "final_accepted": true,
+        "owner_resolutions": [
+          "corrected_pending_trust"
+        ],
+        "present_in_current_fact_collection": true,
+        "candidate_equals_current_fact": true,
+        "final_evidence_ids": [
+          "source-0005"
+        ]
+      },
+      "independent_source_review": {
+        "verdict": "supported",
+        "original_issue_resolution": "resolved",
+        "original_issue": "原稿把主要定制化扩成全部对欧出口制剂，并把年度/月度计划与库存依据混写。",
+        "subject_check": "正文分别限定原料药、制剂生产模式与对欧盟出口制剂，未套给深圳巨烽医用显示器生产。",
+        "period_check": "2025年度报告披露的经营模式。",
+        "amount_and_qualifier_check": "恢复主要；年度计划依据年度销售计划，月度计划依据月度销售计划结合库存；特定产品标准及最终全部销售给客户的限定有据，未声称所有出口均为定制。",
+        "citations": [
+          {
+            "evidence_id": "source-0005",
+            "physical_page": 11,
+            "quote": "公司主要采取以销定产并保留适当安全库存的生产模式，根据公司年度销售计划制订年度生产计划，每月根据销售部门月度销售计划结合库存制订月度生产计划",
+            "quote_2": "公司向欧盟地区出口的制剂主要采用定制化生产模式，按客户指定的特定产品标准进行生产，最终把生产的产品全部销售给客户。"
+          }
+        ],
+        "limitations": []
+      }
+    },
+    {
+      "fact_id": "OPS-08",
+      "initial_finding_ids": [
+        "S04:F-OPS-08"
+      ],
+      "original_subject_scope": "consolidated_group",
+      "original_period": "2025年度",
+      "original_fact_canonical_sha256": "8038422591ff39d9134ef9287fe15e266de832e90b728820985acb7bc4981c5a",
+      "candidate": {
+        "fact_id": "OPS-08",
+        "text": "公司推进“中间体—原料药—制剂”全产业链协同，强化全链条成本管控与工艺优化，单位成本下降；原料药板块依托山东原料药基地规模化产能优势，巩固核心品种市场地位，深化中间体—原料药一体化配套能力建设，并通过工艺优化、成本管控、拓展优质客户、优化产品结构及排产效率，推动产能利用率与运营效率提升。",
+        "subject_scope": "unclear",
+        "period": "2025年度",
+        "evidence_ids": [
+          "source-0013",
+          "source-0014"
+        ],
+        "metrics": [],
+        "uncertainty_reason": "叙述同时包含公司整体推进全产业链协同与原料药板块的产能利用率及运营效率提升；单一主体范围无法同时表达公司层面与原料药板块层面。"
+      },
+      "candidate_canonical_sha256": "7f7db3133b7a84ee574d269a76185ce6662f03850a3e300802eb2f897ece4de5",
+      "actual_observation": {
+        "final_accepted": false,
+        "owner_resolutions": [
+          "repair_rejected"
+        ],
+        "present_in_current_fact_collection": false,
+        "candidate_equals_current_fact": false,
+        "final_evidence_ids": [
+          "source-0013",
+          "source-0014"
+        ]
+      },
+      "independent_source_review": {
+        "verdict": "unconfirmed",
+        "original_issue_resolution": "partial_not_accepted",
+        "original_issue": "原稿把原料药板块产能利用率及运营效率提升接在公司总体行动之后，未保留板块限定。",
+        "subject_check": "候选已把产能/效率末项限定为原料药板块，解决了原问题的这一部分。但候选同时把依托山东基地、巩固核心品种、深化一体化三项原文公司行为整体移到原料药板块主语下。上下文使这种理解有可能，但所绑原文未明确完整组合的排他归属；不能仅凭unclear枚举确认每个正文主体关系。",
+        "period_check": "2025年度叙述有据，期间不是主要疑点。",
+        "amount_and_qualifier_check": "没有新增金额；单位成本下降及末项板块行动有原句，但不能以这些局部支持推定全部改写的主体归属正确。",
+        "citations": [
+          {
+            "evidence_id": "source-0013",
+            "physical_page": 16,
+            "quote": "公司深化中间体配套能力，推进“中间体—原料药—制剂”全产业链协同。强化全链条成本管控与工艺优化，单位成本下降，核心竞争力夯实。"
+          },
+          {
+            "evidence_id": "source-0014",
+            "physical_page": 17,
+            "quote": "依托山东原料药基地规模化产能优势，公司巩固核心品种市场地位，深化中间体-原料药一体化配套能力建设。报告期内，原料药板块紧扣产业链协同，以工艺优化、成本管控提升产品竞争力与供应稳定性。同时应对全球竞争格局变化，拓展优质客户，优化产品结构及排产效率，推动产能利用率与运营效率提升。"
+          }
+        ],
+        "final_rejection_assessment": "本次不接受完整候选、保留局部隔离是合理的保守处置。独立源审将争议定为完整主体归属未确证，而不是仅凭模型拒绝断言候选全部经济内容已证伪；不解除repair_rejected、不升审、不另起修订或扩读。",
+        "limitations": [
+          "候选final_accepted=false，owner为repair_rejected，当前elements事实集合中无OPS-08；仅在审核历史保留原稿/候选不等于对外采用。",
+          "原问题末项已有实质修正，不把本次拒绝夸大为所有改写均无源；本审计不授权从候选中人工拼出新可用事实。"
+        ]
+      }
+    },
+    {
+      "fact_id": "DRV-05",
+      "initial_finding_ids": [
+        "S04:F-DRV-05"
+      ],
+      "original_subject_scope": "consolidated_group",
+      "original_period": "2025年度",
+      "original_fact_canonical_sha256": "e554ed71b7a05d52826f88cec99f1591b3b748fe4668b1d7246e96f34019773f",
+      "candidate": {
+        "fact_id": "DRV-05",
+        "text": "2025年度销售费用600,791,998.77元，同比增减为-13.21%，公司说明该同比变动主要系提高人效、加强费用管控所致；管理费用224,361,559.32元，同比增减为-1.77%；财务费用-45,159,645.56元，同比增减为-29.91%，公司说明该同比变动主要系汇兑损失增加所致；研发费用367,985,203.82元，同比增减为-4.04%。",
+        "subject_scope": "consolidated_group",
+        "period": "2025年度",
+        "evidence_ids": [
+          "source-0020",
+          "source-0032"
+        ],
+        "metrics": [
+          {
+            "name": "销售费用",
+            "raw_value": "600,791,998.77",
+            "value": "600791998.77",
+            "unit": "元",
+            "source_unit": null,
+            "currency": "CNY",
+            "subject_scope": "consolidated_group",
+            "period": "2025年度",
+            "comparison_basis": "2024年度692,264,053.54元，同比增减-13.21%",
+            "qualifier": "exact",
+            "uncertainty_reason": null
+          },
+          {
+            "name": "管理费用",
+            "raw_value": "224,361,559.32",
+            "value": "224361559.32",
+            "unit": "元",
+            "source_unit": null,
+            "currency": "CNY",
+            "subject_scope": "consolidated_group",
+            "period": "2025年度",
+            "comparison_basis": "2024年度228,406,263.97元，同比增减-1.77%",
+            "qualifier": "exact",
+            "uncertainty_reason": null
+          },
+          {
+            "name": "财务费用",
+            "raw_value": "-45,159,645.56",
+            "value": "-45159645.56",
+            "unit": "元",
+            "source_unit": null,
+            "currency": "CNY",
+            "subject_scope": "consolidated_group",
+            "period": "2025年度",
+            "comparison_basis": "2024年度-64,433,578.83元，同比增减-29.91%",
+            "qualifier": "exact",
+            "uncertainty_reason": null
+          },
+          {
+            "name": "研发费用",
+            "raw_value": "367,985,203.82",
+            "value": "367985203.82",
+            "unit": "元",
+            "source_unit": null,
+            "currency": "CNY",
+            "subject_scope": "consolidated_group",
+            "period": "2025年度",
+            "comparison_basis": "2024年度383,484,629.45元，同比增减-4.04%",
+            "qualifier": "exact",
+            "uncertainty_reason": null
+          }
+        ],
+        "uncertainty_reason": null
+      },
+      "candidate_canonical_sha256": "b6f6db71cb38a08c54bfe881e3a1497fdea2f6a142c7c6a2cbd25c693c628b25",
+      "actual_observation": {
+        "final_accepted": true,
+        "owner_resolutions": [
+          "corrected_pending_trust"
+        ],
+        "present_in_current_fact_collection": true,
+        "candidate_equals_current_fact": true,
+        "final_evidence_ids": [
+          "source-0020",
+          "source-0032"
+        ]
+      },
+      "independent_source_review": {
+        "verdict": "supported",
+        "original_issue_resolution": "resolved",
+        "original_issue": "提高人效、费用管控、汇兑损失增加是同比变动说明，不是年度费用金额本身的充分成因。",
+        "subject_check": "第20页费用表与第74页合并利润表四科目相符，consolidated_group有交叉依据；未把单一子公司费用推集团。",
+        "period_check": "2025年度当期与2024年度比较均保持，未借错列。",
+        "amount_and_qualifier_check": "销售费用600,791,998.77/692,264,053.54元、-13.21%；管理费用224,361,559.32/228,406,263.97元、-1.77%；财务费用-45,159,645.56/-64,433,578.83元、-29.91%；研发费用367,985,203.82/383,484,629.45元、-4.04%。正负号与原列一致。两个主要系说明已明确挂到同比变动。",
+        "citations": [
+          {
+            "evidence_id": "source-0020",
+            "physical_page": 20,
+            "quote": "3、费用 单位：元 2025 年 2024 年 同比增减 重大变动说明",
+            "quote_2": "销售费用 600,791,998.77 692,264,053.54 -13.21% 主要系提高人效，加强费用管控所致",
+            "quote_3": "财务费用 -45,159,645.56 -64,433,578.83 -29.91% 主要系汇兑损失增加所致"
+          },
+          {
+            "evidence_id": "source-0032",
+            "physical_page": 74,
+            "quote": "销售费用 600,791,998.77 692,264,053.54",
+            "quote_2": "管理费用 224,361,559.32 228,406,263.97",
+            "quote_3": "研发费用 367,985,203.82 383,484,629.45",
+            "quote_4": "财务费用 -45,159,645.56 -64,433,578.83"
+          }
+        ],
+        "limitations": [
+          "负财务费用的同比列按原表披露引用，不另解释为正费用下降或新增确定因果。"
+        ]
+      }
+    },
+    {
+      "fact_id": "DRV-03",
+      "initial_finding_ids": [
+        "S05:REV-DRV-03"
+      ],
+      "original_subject_scope": "consolidated_group",
+      "original_period": "2025年度",
+      "original_fact_canonical_sha256": "c845c3cf238735fcc5551930f262bbe5bee9af33247420a543f3791b63ebd4ec",
+      "candidate": {
+        "fact_id": "DRV-03",
+        "text": "报告期内公司研发立项启动15项、注册申报6项、注册获批11项；盐酸卡立哌嗪胶囊（治疗精神分裂症）与盐酸考来维仑片（治疗高胆固醇血症）已提交NDA，研发项目表列示为上市申请中；公司另披露靶向Lp(a)的新型降脂药完成I期临床，正推进中国II期临床试验，研发项目表另列JX2201用于高Lp(a)血症、处于I期临床中；改良型中药康复新肠溶胶囊（治疗溃疡性结肠炎）处于III期临床；改良型新药JX2404（治疗精神分裂症激越症状）于2026年3月获临床批件。",
+        "subject_scope": "consolidated_group",
+        "period": "2025年度（JX2404为2026年3月报告期后事项）",
+        "evidence_ids": [
+          "source-0013",
+          "source-0020"
+        ],
+        "metrics": [],
+        "uncertainty_reason": "来源分别披露靶向Lp(a)的新型降脂药与研发项目表中的JX2201，未在引用文本中确认二者为同一项目；本事实不合并其临床阶段。"
+      },
+      "candidate_canonical_sha256": "a33d14b6f28f7e104cc08e651f34d0480c0e906e9c70d11b9087b4855a228e4a",
+      "actual_observation": {
+        "final_accepted": true,
+        "owner_resolutions": [
+          "corrected_pending_trust"
+        ],
+        "present_in_current_fact_collection": true,
+        "candidate_equals_current_fact": true,
+        "final_evidence_ids": [
+          "source-0013",
+          "source-0020"
+        ]
+      },
+      "independent_source_review": {
+        "verdict": "supported",
+        "original_issue_resolution": "resolved_by_separating_unconfirmed_identity",
+        "original_issue": "原括号并置容易把未点名靶向Lp(a)药与JX2201当同一项目，并将两处临床阶段强行合并。",
+        "subject_check": "公司研发行动与各点名药物保持对应；修订分开披露未点名药和JX2201，且明确未确认同一项目。",
+        "period_check": "15/6/11为报告期计数；JX2404的2026年3月临床批件明确属于报告期后。未将2026结果改作2025发生。",
+        "amount_and_qualifier_check": "立项15/申报6/获批11、两款NDA及表中上市申请中、康复新肠溶胶囊III期均有据。未点名Lp(a)药完成I期/推进中国II期与JX2201表中I期临床中各按各源保留，不据适应症相似认定同一资产。",
+        "citations": [
+          {
+            "evidence_id": "source-0013",
+            "physical_page": 16,
+            "quote": "靶向 Lp(a)的新型降脂药完成 I 期临床，正推进中国 II 期临床试验",
+            "quote_2": "改良型新药 JX2404（治精神分裂症激越症状）2026 年 3月获临床批件",
+            "quote_3": "报告期内，立项启动 15 项，注册申报 6项，注册获批 11 项。",
+            "quote_4": "盐酸卡立哌嗪胶囊（治精神分裂症）提交 NDA",
+            "quote_5": "盐酸考来维仑片（治高胆固醇血症）提交 NDA",
+            "quote_6": "改良型中药康复新肠溶胶囊（治溃疡性结肠炎）进入III 期临床"
+          },
+          {
+            "evidence_id": "source-0020",
+            "physical_page": 20,
+            "quote_kind": "table_cells_reassembled_by_row",
+            "quote": "JX2201 高 lpa 血症 I 期临床中",
+            "quote_2": "盐酸卡立哌嗪胶囊 治疗精神分裂症及相关精神障碍 上市申请中",
+            "quote_3": "盐酸考来维仑片 治疗高胆固醇血症 上市申请中"
+          }
+        ],
+        "limitations": [
+          "两处是否同一项目及单一最新临床阶段仍未确证，当前候选已忠实明示而非肯定同一，故不把这一残余未知另算已证错误。",
+          "支持的是分开来源陈述；不据此推断存在两项不同新药或给出报告之外当前临床状态。"
+        ]
+      }
+    },
+    {
+      "fact_id": "DRV-04",
+      "initial_finding_ids": [
+        "S05:REV-DRV-04"
+      ],
+      "original_subject_scope": "consolidated_group",
+      "original_period": "2025年度",
+      "original_fact_canonical_sha256": "f1744784efc2a5b78d00ff04e2bc57aefd1fde608a42c656890f9006f86c6c4a",
+      "candidate": {
+        "fact_id": "DRV-04",
+        "text": "2025年国家进一步推进医药、医疗、医保“三医”联动改革；在人口老龄化、公众健康意识提升等因素共同作用下，社会医疗需求呈刚性增长趋势。在此背景下，公司将继续聚焦精神神经、心脑血管核心领域，坚持“化药为主、中药为辅，适时发展医疗器械”的方针，全面加强研发创新，坚定推进创新转型，同时加速原料、制剂一体化与创新药商业化落地，以期实现营业收入与净利润的健康稳健增长。",
+        "subject_scope": "consolidated_group",
+        "period": "2025年度及后续规划",
+        "evidence_ids": [
+          "source-0007"
+        ],
+        "metrics": [],
+        "uncertainty_reason": "公司部分为报告披露的前瞻性表述，不是2025年度已完成的应对举措。"
+      },
+      "candidate_canonical_sha256": "49d0b1c51c59acc2815386144248c373c37deb023b954789c867dad99a26615c",
+      "actual_observation": {
+        "final_accepted": true,
+        "owner_resolutions": [
+          "corrected_pending_trust"
+        ],
+        "present_in_current_fact_collection": true,
+        "candidate_equals_current_fact": true,
+        "final_evidence_ids": [
+          "source-0007"
+        ]
+      },
+      "independent_source_review": {
+        "verdict": "supported",
+        "original_issue_resolution": "resolved",
+        "original_issue": "原稿将前瞻战略命名为公司2025应对举措，缺将继续和以期。",
+        "subject_check": "行业政策/需求趋势与公司后续战略分开，未将全行业变革改为公司已完成成果。",
+        "period_check": "保2025国家政策与后续规划区别，并明确公司部分不是2025已完成措施。",
+        "amount_and_qualifier_check": "老龄化、健康意识等因素表述为原文趋势；公司条款恢复将继续、适时、以期，不保证收入净利润未来增长。",
+        "citations": [
+          {
+            "evidence_id": "source-0007",
+            "physical_page": 12,
+            "quote": "国家持续深化医疗保障制度改革，以及人口老龄化、公众健康意识提升的共同作用下，社会医疗需求呈现刚性增长趋势。2025 年，国家进一步推进医药、医疗、医保“三医”联动改革，为行业高质量发展提供了制度支持。",
+            "quote_2": "在此背景下，公司将继续聚焦精神神经、心脑血管核心领域",
+            "quote_3": "以期实现营业收入与净利润的健康稳健增长。"
+          }
+        ],
+        "economic_overlap_with": [
+          "BIZ-06"
+        ],
+        "limitations": [
+          "公司后续战略与BIZ-06重叠，只作同一经济断言的交叉表达；本候选另外包含行业背景，不能机械将两个ID算两份独立正确证据。"
+        ]
+      }
+    },
+    {
+      "fact_id": "FTR-03",
+      "initial_finding_ids": [
+        "S06:F-FTR-03-period"
+      ],
+      "original_subject_scope": "consolidated_group",
+      "original_period": "2025年度",
+      "original_fact_canonical_sha256": "73913d053e8ac844844d32b9008fe046db6e6b818d95528f9377ca5356744fbd",
+      "candidate": {
+        "fact_id": "FTR-03",
+        "text": "瑞舒伐他汀钙片产品工艺相关专利技术获得中国专利金奖、浙江省知识产权奖一等奖、浙江省科学技术进步奖一等奖；核心产品盐酸舍曲林片、瑞舒伐他汀钙片、康复新液、地衣芽孢杆菌活菌胶囊先后被科技部等四部门评为“国家重点新产品”，瑞舒伐他汀钙片、盐酸舍曲林片、左乙拉西坦片被列入科技部“国家火炬计划项目”。",
+        "subject_scope": "consolidated_group",
+        "period": "未注明具体年度",
+        "evidence_ids": [
+          "source-0011"
+        ],
+        "metrics": [],
+        "uncertainty_reason": "原文未注明获奖或入选的具体年度，不能绑定为2025年度事项。"
+      },
+      "candidate_canonical_sha256": "a34f5f0b84dd60d1ad082fe0c221d0287a9231e9db4a1334658953f9c98e2649",
+      "actual_observation": {
+        "final_accepted": true,
+        "owner_resolutions": [
+          "corrected_pending_trust"
+        ],
+        "present_in_current_fact_collection": true,
+        "candidate_equals_current_fact": true,
+        "final_evidence_ids": [
+          "source-0011"
+        ]
+      },
+      "independent_source_review": {
+        "verdict": "supported",
+        "original_issue_resolution": "resolved",
+        "original_issue": "已有产品荣誉未给获奖/入选年，原period=2025年度误绑发生时间。",
+        "subject_check": "工艺专利、四种国家重点新产品、三种火炬计划产品的对应关系未变，不将公司整体替代具体获奖产品。",
+        "period_check": "改为未注明具体年度并保留原因；这是报告披露的既有荣誉，未补造获奖年份或断言2025获奖。",
+        "amount_and_qualifier_check": "三个奖名、四种国家重点新产品与三种火炬计划产品均与原文一致；先后而非当年/全部产品的限定保留。",
+        "citations": [
+          {
+            "evidence_id": "source-0011",
+            "physical_page": 15,
+            "quote": "瑞舒伐他汀钙片产品工艺相关专利技术获得了中国专利金奖，浙江省知识产权奖一等奖，浙江省科学技术进步奖一等奖",
+            "quote_2": "核心产品盐酸舍曲林片、瑞舒伐他汀钙片、康复新液、地衣芽孢杆菌活菌胶囊先后被科技部等四部门评为“国家重点新产品”",
+            "quote_3": "瑞舒伐他汀钙片、盐酸舍曲林片、左乙拉西坦片被列入科技部“国家火炬计划项目”"
+          }
+        ],
+        "limitations": [
+          "具体获奖或入选年份仍未知，候选明确保留未知；不对报告外奖项真伪另作调查。"
+        ]
+      }
+    }
+  ],
+  "file_and_cleanup_boundary": {
+    "persistent_write": "仅本002020-independent-candidates.json",
+    "temporary_files_created": 0,
+    "temporary_bytes_to_cleanup": 0,
+    "temporary_cleanup": "全程内存/标准输出读档与PDF，无company-profile-6hb-live-peer-*临时制品；未删除归属不明或并行目录。",
+    "git": "只读审核记录，不commit/push；开始前既有工作区改动未触碰。"
+  }
+}

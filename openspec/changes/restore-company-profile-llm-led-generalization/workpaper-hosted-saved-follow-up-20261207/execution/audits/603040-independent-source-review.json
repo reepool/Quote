@@ -1,0 +1,361 @@
+{
+  "schema_version": "company_profile_independent_source_review.v1",
+  "instrument_id": "603040.SH",
+  "company": "杭州新坐标科技股份有限公司",
+  "card": "6.HB",
+  "status": "completed_actual_final_candidates_and_core_independently_reviewed",
+  "updated_at": "2026-12-07T22:57:54+08:00",
+  "reviewer_role": "independent_read_source_sidecar",
+  "permissions_and_method": {
+    "model_calls": 0,
+    "network_calls": 0,
+    "host_or_service_actions": 0,
+    "main_data_writes": 0,
+    "code_or_config_changes": 0,
+    "other_team_messages": 0,
+    "tests_rerun": 0,
+    "only_write": "workpaper-hosted-saved-follow-up-20261207/execution/audits/603040-independent-source-review.json",
+    "method": "GZ索引指定成员内存读取并校验SHA256；源检查点文本定位后，用既有正式PDF的pypdfium2逐相关物理页直接复核。不解档、不复制PDF或DB、不导入业务运行owner。原60核心参考只作独立参考，不送模型。",
+    "model_consensus_is_source_evidence": false,
+    "historical_scores_unchanged": true,
+    "commit_or_push": false
+  },
+  "authority": {
+    "product": "docs/development/company_profile_product_and_industry_semantic_requirements.md",
+    "acceptance": "docs/development/company_profile_acceptance_program.md §§4.2–5.1",
+    "delivery": "docs/development/company_profile_delivery_plan.md",
+    "ab_workflow": "docs/development/ab_role_development_workflow.md v3",
+    "current_card": "openspec/changes/restore-company-profile-llm-led-generalization/company-profile-hosted-saved-follow-up-card.md",
+    "current_report": "workpaper-hosted-saved-follow-up-20261207/result.md",
+    "precedence": "用户明确本侧车零模型/网络/托管且只写本文件；主A掌握本轮两股批准及实际执行。旧待批文字为准备时点，不据此重复索要批准或启动任何调用。"
+  },
+  "source_identity": {
+    "report_id": "asset_915c7778cabdc70a40e44d421d3907a5",
+    "document_version": "80d84f585df7563d2fddb3e62c6460353e4496b8f7022968daa8a864b76a243a",
+    "report_period": "2025-12-31",
+    "published_at": "2026-04-28T16:00:00+00:00",
+    "pdf": "/home/python/Quote/data/filings/announcements/blobs/80/80d84f585df7563d2fddb3e62c6460353e4496b8f7022968daa8a864b76a243a.pdf",
+    "pdf_sha256_verified": true,
+    "archive": "workpaper-v19-prospective20-20261207/execution/original-execution.tar.gz",
+    "archive_sha256": "3c9bcebb674108d3b80ab6dab5502291cdef905a65caf4498d234de30744abae",
+    "archive_sha256_verified": true,
+    "index": "workpaper-v19-prospective20-20261207/execution/original-evidence-index.json",
+    "index_sha256": "6b604c0e902fb3dca907eeaeac7896705e65c3cf93ae175c4cdaf0452e60feaf",
+    "record": {
+      "member": "companies/603040.SH/output/company_profile_common_core.v1/bp-work-27a20e41f2eeec9336e18713.json",
+      "sha256": "24b28a53469874427cdd91a86d6be4b71094eb3aafdaea525da79f5bcf71241f",
+      "sha256_verified": true,
+      "fact_count": 52,
+      "quality_review": null
+    },
+    "source_checkpoint": {
+      "member": "companies/603040.SH/output/company_profile_common_core.v1/checkpoints/bp-work-8ccf526d798b9bfc8a17209b.json",
+      "sha256": "bb53eedff8b06cd3fc6a0d358c597be654bf2b0bfabb474e4750afdc9c1df91e",
+      "sha256_verified": true,
+      "saved_source_pages": 38,
+      "saved_evidence_objects": 50
+    },
+    "extraction_checkpoint": {
+      "member": "companies/603040.SH/output/company_profile_common_core.v1/checkpoints/bp-work-27a20e41f2eeec9336e18713.json",
+      "sha256": "629ea90b0c2750cb22ad6da197e6e8ecedffda40aa344008070e79aae9049b9f",
+      "sha256_verified": true
+    },
+    "independent_reference": "workpaper-v19-prospective20-20261207/references/603040.SH.json",
+    "reference_not_sent_to_models": true,
+    "physical_pdf_pages_directly_read": [5, 8, 11, 12, 13, 14, 15, 16, 17, 19, 20, 29, 39, 40, 73, 74, 86, 155, 156, 170, 172],
+    "page_read_scope": "按当前三问/数字及原23意见读取上述页的相关段表，5/8/17/86等页未逐字审查全部历史或尾项；不称全文审核。"
+  },
+  "source_first_core": [
+    {
+      "condition": "C1",
+      "question": "公司做什么",
+      "source_answer": "精密零部件研发、生产和销售，业务属于金属塑性加工中的冷精密成形；产品当前主要用于汽车、摩托车发动机配气机构，不是整车制造。",
+      "physical_pages": [11],
+      "evidence_ids": ["source-0007", "source-0008"],
+      "quote": "公司主营业务为精密零部件的研发、生产和销售。",
+      "saved_supporting_fact_ids": ["N-PS-01", "N-OI-01"],
+      "saved_core_supported": true,
+      "actual_hb_final_core": "independently_supported_by_N-PS-01_and_N-OI-01"
+    },
+    {
+      "condition": "C2",
+      "question": "主要产品服务及板块",
+      "source_answer": "气门传动组、气门组和其他精密零部件；气门锁夹/弹簧盘、液压挺柱/滚轮摇臂有原文示例，其他包括高压泵挺柱、变速器零部件及产品开发收入。另有冷锻精制线材。丝杠定制研发、迭代、送样与专利申请不等于已披露主要量产收入。",
+      "physical_pages": [11, 13, 14, 15, 16, 17, 156],
+      "evidence_ids": ["source-0007", "source-0011", "source-0013", "source-0014", "source-0018", "source-0020", "source-0042"],
+      "quote": "其他精密零部件（包括高压泵挺柱、变速器零部件、产品开发收入等）",
+      "saved_supporting_fact_ids": ["N-PS-01", "N-PS-02", "N-RM-01", "F-SM-02", "F-RM-02"],
+      "saved_core_supported": true,
+      "limitations": "原N-PS-02类别命名可沿引用保真；专利、丝杠时点及主体另列，不由主要产品名称存在推出所有相关事实正确。",
+      "actual_hb_final_core": "independently_supported_by_N-PS-01_N-PS-02_N-RM-01_and_bound_product_tables_with_existing_metric_limits"
+    },
+    {
+      "condition": "C3",
+      "question": "如何赚钱",
+      "source_answer": "制造销售精密零部件及相关产品开发，并有冷锻精制线材加工收入；公司为一级配套供应商。境内货物销售在验收/领用/装机合格三种情形之后，仍须经客户确认；出口依报关、越过船舷及收款权利，劳务交付确认。不能仅凭项目定点或线材加工名称臆测全部收费/来料加工模式。",
+      "physical_pages": [15, 17, 155, 156],
+      "evidence_ids": ["source-0014", "source-0020", "source-0041", "source-0042"],
+      "quote": "当产品经客户验收合格、被客户实际生产领用或客户装机合格，并经客户确认时",
+      "saved_supporting_fact_ids": ["N-RM-01", "F-RM-01", "F-RM-02"],
+      "saved_core_supported": true,
+      "limitations": "实际N-RM-02已保共同客户确认条件并获自己final采纳；N-RM-03修订因剩余海外收入增长引文问题被final拒绝，不计采纳。成立的N-RM-01和其他有源事实足以解释赚钱方式，无需靠被拒项成立C3。",
+      "actual_hb_final_core": "independently_supported_by_N-RM-01_and_accepted_N-RM-02"
+    }
+  ],
+  "important_numbers_and_subjects": {
+    "period": "2025年度；资产负债表时点另为2025-12-31",
+    "currency_unit": "人民币元，除原文明确另列万元者",
+    "company_revenue": {
+      "value": "804145932.68",
+      "source_raw": "804,145,932.68",
+      "physical_pages": [8, 15, 73, 155, 156],
+      "md_and_a_rounded": "80,414.59万元（第12页）",
+      "main_business_revenue": "796923521.64",
+      "other_business_revenue": "7222411.04",
+      "consolidation_crosscheck": "第73页明确合并利润表2025年1—12月：营业总收入与其中营业收入均为804,145,932.68；第74页归母净利266,854,073.17同第8页，不把母公司单体表与集团混同。",
+      "subject_judgment": "公司营业收入总额与其主营/其他业务分类行分开；有据分类名称不得重解释为各自集团营业收入总额。记录本身的consolidated_group亦不单独构成经济错，须连同指标名/表头判断。",
+      "supported_saved_fact_ids": ["F-RM-01", "F-SM-01"]
+    },
+    "main_business_product_table": {
+      "physical_pages": [16, 17],
+      "table_header": "主营业务分行业、分产品、分地区、分销售模式情况；单位：元 币种：人民币",
+      "rows": [
+        {"name": "气门传动组精密零部件", "revenue": "614616503.92", "gross_margin_percent": "55.70"},
+        {"name": "气门组精密零部件", "revenue": "82361352.79", "gross_margin_percent": "73.87"},
+        {"name": "冷锻精制线材", "revenue": "32974130.51", "gross_margin_percent": "0.70"},
+        {"name": "其他（含产品开发收入）", "revenue": "66971534.42", "gross_margin_percent": "38.36"}
+      ],
+      "scope": "主营收入的产品统计切片，不是四个法律主体，也不意味着已确定会计业务分部。",
+      "bound_evidence_limit": "source-0018在产品子标题才起读，遗漏第16页同一总表金额单位表头；原页有单位，不把绑定片段缺上下文说成报告未披露。"
+    },
+    "note61_product_table": {
+      "physical_page": 156,
+      "company_total": "804145932.68",
+      "other_precision_parts": "74193945.46",
+      "other_three_product_rows_equal_main_table": true,
+      "scope": "营业收入总额按商品类型分解；其他精密零部件74,193,945.46与第16页主营分产品其他66,971,534.42不是同一口径，不混写/互相替换。",
+      "difference": "7,222,411.04，与第155页其他业务收入相同；此为同报告对照，不新增模型事实或改旧指标。"
+    },
+    "main_business_industry_table": {
+      "physical_page": 16,
+      "revenue_rows": {"乘用车": "579107439.87", "商用车": "147438724.32", "摩托车": "25935908.69", "冷锻精制线材": "32974130.51", "其他行业": "11467318.25"},
+      "scope": "主营收入按下游行业统计切片，与产品表描述同一主营收入；不得两表相加。第156页全营业收入分客户类型的商用车147,498,464.55、其他18,629,989.06另有范围，不拿近似金额混同。"
+    },
+    "geography_and_subsidiaries": {
+      "main_domestic_revenue": "386579790.58",
+      "main_overseas_revenue": "410343731.06",
+      "all_domestic_revenue": "392221379.87",
+      "all_overseas_revenue": "411924552.81",
+      "md_and_a_overseas": "41,192.45万元；占公司营业收入51.23%",
+      "europe_subsidiary_revenue_yoy_percent": "46.24",
+      "mexico_subsidiary_revenue_yoy_percent": "53.47",
+      "physical_pages": [12, 16, 17, 156],
+      "scope": "主营/全营业收入的境外金额分开；境外是地区切片而非独立子公司/业务分部。欧洲、墨西哥增速分别归各具名子公司，不是集团增速。原数字和定性正文可保真引用，单一scope无法涵盖时只局部限用。"
+    }
+  },
+  "retained_four_shards": {
+    "receipts_prefix": "companies/603040.SH/checkpoints/executions/6gz-v19-coreonly-aa0af4b0-603040.SH/receipts/",
+    "wire_members_hash_verified": ["001.json", "002.json", "003.json", "004.json", "005.json", "006.json", "007.json"],
+    "review_response_members": ["003.json", "004.json", "005.json", "006.json"],
+    "retained_reviewed_fact_ids_count": 40,
+    "retained_findings_count": 23,
+    "unique_facts_with_findings": 21,
+    "pending_original_007_has_response": false,
+    "caution": "本节保留先读源阶段对原23意见的判断；后续实际macro、13修订/11采纳/2拒绝另列actual_follow_up。没有意见的其余对象不由沉默推为独立通过，意见ID以wire+finding定位，不用受控8候选替代真实名单。",
+    "opinion_checks": [
+      {"wire": "003", "finding": "R-01", "fact_id": "F-BS-01", "pages": [86, 8], "decision": "source_supports_period_caution", "reason": "第86页是现有注册资本/股本136,455,896.00，非明确2025年末；第8页2025年7月股本136,486,896亦不同，不硬赋年末。省略.00本身不是数值经济错，但原始写法须保真。"},
+      {"wire": "003", "finding": "R-02", "fact_id": "N-BS-01", "pages": [5], "decision": "narrative_supported_scope_only", "reason": "法定名称及2025年度释义有据。issuer可描述法定实体身份，不据报告释义声称合并范围；若沿模型scope限用，不能连坐删除公司名或报告期。"},
+      {"wire": "003", "finding": "R-03", "fact_id": "F-PS-01", "pages": [14], "decision": "narrative_and_counts_supported_qualified_scope", "reason": "超过100种锁夹和300种弹簧盘为各产品种类能力，不是全集团全部产品种类；保产品名和超过限定，null不变成未知零。scope标签单独不构成已证经济错，不能去掉产品名参与总量计算。"},
+      {"wire": "003", "finding": "R-04", "fact_id": "F-PS-02", "pages": [13], "decision": "correction_or_isolation_required", "reason": "截至目前已申请丝杠专利23项，其中发明专利10项；不等于2025年度发生量/2025年末存量，也非10项已授权专利。"},
+      {"wire": "003", "finding": "R-05", "fact_id": "N-PS-02", "pages": [11, 15], "decision": "terminology_refinement_not_core_failure", "reason": "第15页该例称气门精密零部件，第11页主营有气门组类别；两类主产品/例子有据，严格绑定当前引文可沿原名，不把微小命名意见变为C2失败。"},
+      {"wire": "003", "finding": "R-06", "fact_id": "N-PS-03", "pages": [14], "decision": "narrow_original_qualifier_required", "reason": "柱塞、壳体专利具体限定液压挺柱关键零件，不能无条件扩到气门传动组所有关键零件；多槽锁夹和多形态摇臂量产原文有据。"},
+      {"wire": "004", "finding": "SR-01", "fact_id": "N-PS-05", "pages": [13], "decision": "preserve_actor_and_timing", "reason": "玖月捌专注研发生产；全流程开发和截至目前申请专利的主语为公司。既有描述应避免承接成全由玖月捌执行，也不将专利进度定到年末。"},
+      {"wire": "004", "finding": "SR-02", "fact_id": "F-RM-01", "pages": [155], "decision": "narrative_numbers_supported_optional_metric_scope_limit", "metric_indices": [1, 2], "reason": "804,145,932.68合计，796,923,521.64主营，7,222,411.04其他，三值均有据；后两项是合并范围内业务分类，不能当各自公司总收入。按完整指标名称判断，不凭group枚举把原金额判错；保现有限用不自动解除。"},
+      {"wire": "004", "finding": "SR-03", "fact_id": "F-RM-02", "pages": [156], "decision": "narrative_numbers_supported_product_scope_limit", "metric_indices": [0, 1, 2, 3], "reason": "四商品类型行金额均有据，尤其其他74,193,945.46是全营业收入表。group可指经营主体，不能因此称单行集团总营业收入；保产品切片与局部计算限制。"},
+      {"wire": "004", "finding": "SR-04", "fact_id": "N-RM-02", "pages": [156], "decision": "common_confirmation_condition_required", "reason": "原文三种境内交付/领用情形后共同接并经客户确认；修订须保持共同条件，不能只附在第三情形。出口/劳务确认有据。"},
+      {"wire": "004", "finding": "SR-05", "fact_id": "N-RM-03", "pages": [12, 14, 15], "decision": "bound_claim_needs_narrowing", "reason": "当前引文第15页为有资格参与新车型开发，不等于已参与；同报告第14页另有参与客户产品开发，不能据此静默洗成现有引文支持。项目定点/量产供货有据，不臆造海外交付的特定变现因果。"},
+      {"wire": "004", "finding": "SR-06", "fact_id": "F-SM-02", "pages": [16], "decision": "bound_context_limit_not_economic_unit_error", "metric_indices": [0, 2, 4, 6], "reason": "第16页总表明确人民币元，产品行金额/毛利率有据；source-0018子片漏表头，故原意见针对绑定范围成立，不能说正式报告缺单位，亦不在侧车改写绑定。"},
+      {"wire": "005", "finding": "R-01", "fact_id": "F-SM-03", "pages": [16], "decision": "bound_context_limit_not_economic_unit_error", "metric_indices": [0, 1, 2, 3, 4], "reason": "行业五行金额与第16页人民币元总表吻合；source-0017从子标题起未携总表单位。定性/原数可保，不能同产品行再加总。"},
+      {"wire": "005", "finding": "R-02", "fact_id": "F-SM-04", "pages": [16, 17], "decision": "regional_slice_and_bound_context_limit", "metric_indices": [0, 1], "reason": "主营境内386,579,790.58/境外410,343,731.06有据，地区不是会计分部；单位在第16页总表，不借第17页后面成本分析表表头。"},
+      {"wire": "005", "finding": "R-03", "fact_id": "F-SM-05", "pages": [12], "decision": "narrative_supported_regional_scope_only", "reason": "海外41,192.45万元及51.23%均有据；地域分子/公司收入分母有区别，不将海外认作具名子公司或集团全口径总收入。"},
+      {"wire": "005", "finding": "R-04", "fact_id": "F-SM-05", "pages": [12, 156], "decision": "retain_metric_local_scope_limit", "metric_indices": [0, 1], "reason": "金额及比重可保真引用，局部可计算scope限制不等于金额已证错误；万元舍入金额不能冒充全精度元。"},
+      {"wire": "005", "finding": "R-05", "fact_id": "F-OI-03", "pages": [39, 40], "decision": "limited_combined_population", "reason": "原文明确期末母公司和主要子公司，529+312=841；非证据确认集团所有雇员。正文原来没有这一限定，不应仅靠范围标unclear再外放为全集团人数。"},
+      {"wire": "005", "finding": "R-06", "fact_id": "F-OI-03", "pages": [39, 40], "decision": "limit_population_metrics", "metric_indices": [0, 1, 2, 3], "reason": "841/544/160/10对应同一有限员工总体，四数字有据；统计总体限定须随引用，非集团全口径可计算指标。"},
+      {"wire": "005", "finding": "R-07", "fact_id": "F-OI-04", "pages": [19], "decision": "metric_qualifier_limit_required", "metric_indices": [3], "reason": "30.51%的分子仅前五名供应商中的关联方采购7,619.58万元，不能声称全部关联方采购占比。其余14,959.86万元/59.90%有据。"},
+      {"wire": "005", "finding": "R-08", "fact_id": "F-OI-05", "pages": [20], "decision": "retain_annual_disclosure_do_not_invent_instant", "reason": "82人和9.75%在研发人员表，没有明确年末时点；研发投入40,930,291.81/5.09%有据，不因人员时点意见连坐。"},
+      {"wire": "006", "finding": "SR-01", "fact_id": "F-CC-02", "pages": [12], "decision": "two_named_subsidiaries_narrative_supported", "reason": "46.24%欧洲、53.47%墨西哥，各指标已具名子公司，不是全集团增速；单事实scope混合局部限用可保，但不据此把两个有据指标判错。"},
+      {"wire": "006", "finding": "SR-02", "fact_id": "F-CC-04", "pages": [19], "decision": "metric_qualifier_limit_required", "metric_indices": [3], "reason": "0万元/0%仅前五名客户中的关联方销售，不能推全公司无关联方销售；34,002.09万元/42.28%有据。"},
+      {"wire": "006", "finding": "SR-03", "fact_id": "N-CC-04", "pages": [12], "decision": "mixed_subject_narrative_supported", "reason": "公司获新项目、海外客户项目需求/产能、两子公司增收在原文分述，原正文保了这些主语；不靠单个scope推为已证错主体，必要时只局部限用。"}
+    ]
+  },
+  "actual_follow_up": {
+    "live_output": "/home/python/Quote/data/QuoteBak/company-profile-6hb-b1-ready-dz5PQm/live/603040.SH/output",
+    "last_observed_at": "2026-12-07T22:57:54+08:00",
+    "observation": "原记录保持原SHA256；实际新bp-work-4e782ef5ac53229764489e9d已保存52对象。final的13项candidate与004修订内容相符，11实际采纳逐项与保存事实完全相等；2拒绝未替换为候选，resolution为repair_rejected。",
+    "actual_record": "company_profile_common_core.v1/bp-work-4e782ef5ac53229764489e9d.json",
+    "actual_record_sha256": "656f0f91518f04ac560d75bf51c93e47fdcffd9fc6fcb043deef52d953511e53",
+    "quality_review_status": "completed_with_open_findings",
+    "receipt_directory": "/home/python/Quote/data/QuoteBak/company-profile-6hb-b1-ready-dz5PQm/live/603040.SH/checkpoints/executions/6hb-saved-603040.SH/receipts",
+    "actual_receipt_sha256": {
+      "001.json": "2145c763dc15ec9c4a489efa8837555e39b4716676e583d7bf0eca7592a693a4",
+      "002.json": "e071ec5e381156d84780958e9d4ad7b83f942ece5c6b265238372574e37ee5f4",
+      "003.json": "fc8ebba2625d575ac2000971cd10a549a74680820852d5ea637136b5bf40e195",
+      "004.json": "bc4a53f7e08a91b30899a51067382f5ee09b8c78a14722169e62f36ea7e63a04",
+      "005.json": "181232ece3dca415db8020e53de62c4c3a6083e63d6503b7224c3049df89512e"
+    },
+    "actual_stage_scope": "001/002为剩余两shard，新增7意见；003 macro findings为空，没有新补读/候选；004仅13明确repair_targets；005仅这些真实候选自己的终核。实际名单以005 request.candidates为准。",
+    "repair_author": {"actual_model": "deepseek-v4-flash", "reasoning_effort": "high", "basis": "004 request.model/reasoning_effort及response.model"},
+    "own_final_author": {"actual_source_label_from_A": "Sol", "actual_model": "gpt-6.2-sol", "reasoning_effort": "xhigh", "basis": "005 request.model/reasoning_effort及response.model；实际来源Sol由主A核对，不以workpaper_review池名写成Grok。"},
+    "actual_candidates": ["F-BS-01", "F-PS-02", "N-PS-02", "N-PS-03", "N-PS-05", "N-RM-02", "N-RM-03", "F-OI-05", "F-OD-01", "N-OD-01", "N-OD-02", "N-OD-05", "N-MC-03"],
+    "accepted_candidate_ids": ["F-BS-01", "N-PS-02", "N-PS-03", "N-PS-05", "N-RM-02", "F-OI-05", "F-OD-01", "N-OD-01", "N-OD-02", "N-OD-05", "N-MC-03"],
+    "rejected_candidate_ids": ["F-PS-02", "N-RM-03"],
+    "accepted_candidates_count": 11,
+    "rejected_candidates_count": 2,
+    "accepted_candidates_independently_read_source_count": 11,
+    "accepted_candidate_explicit_metrics_checked": 8,
+    "all_accepted_candidates_equal_persisted_facts": true,
+    "candidate_hash_encoding": "SHA256 of UTF-8 json.dumps(candidate,ensure_ascii=False,sort_keys=True,separators=(',',':')); independent audit binding, not runtime hash-policy replacement",
+    "candidate_checks": [
+      {
+        "fact_id": "F-BS-01", "final_accepted": true,
+        "candidate_sha256": "a7aceb32f43bd4ebc9ccb078cb0bf1bb5644c47f42959ff9936123fad3cf5269",
+        "physical_pages": [86], "evidence_ids": ["source-0038"],
+        "source_quote": "公司现有注册资本为人民币136,455,896.00元，总股本为136,455,896.00股",
+        "independent_decision": "supported_with_explicit_time_uncertainty",
+        "reason": "两值/小数/元股单位与发行人主语有据；period改为现有且明确日期未知，不再写2025年末。可引用原现有数，不能用于2025年末股本计算。第8/73页年末口径另为136,486,896，不混同。"
+      },
+      {
+        "fact_id": "N-PS-02", "final_accepted": true,
+        "candidate_sha256": "25c35a9a8018413d321b87a0c94e31129799c91f46190b2472d896cf24d291e6",
+        "physical_pages": [15], "evidence_ids": ["source-0014"],
+        "source_quote": "气门精密零部件（主要为气门锁夹和气门弹簧盘）……气门传动组精密零部件（主要为液压挺柱和滚轮摇臂）",
+        "independent_decision": "supported",
+        "reason": "修订沿当前引用的类别原名，两个类别与例子对应有据，不改变主要产品/主营判定。"
+      },
+      {
+        "fact_id": "N-PS-03", "final_accepted": true,
+        "candidate_sha256": "7fb949bd389ff6868d16946a114e29f11c564f7f1dbe8b292bd64af83934cf47",
+        "physical_pages": [14], "evidence_ids": ["source-0013"],
+        "source_quote": "公司针对液压挺柱中每个零件进行制造工艺的优化，其关键零件如柱塞和壳体已拥有多项专利。公司已有多种形态的滚轮摇臂量产，并拥有专利保护",
+        "independent_decision": "supported",
+        "reason": "已将专利对象收窄到液压挺柱关键件，非全部传动组零件；多槽锁夹与多种摇臂量产同段有据。"
+      },
+      {
+        "fact_id": "N-PS-05", "final_accepted": true,
+        "candidate_sha256": "48cece9b840685db3e147873d5678c01d5b551f71e7217528733245267544d08",
+        "physical_pages": [13], "evidence_ids": ["source-0011"],
+        "source_quote": "成立玖月捌控股子公司，专注丝杠产品的研发生产……公司完成了从产品设计、工艺开发到内部试验验证的全流程开发工作。截至目前，公司已申请丝杠产品相关专利",
+        "independent_decision": "supported_with_as_of_qualifier",
+        "reason": "四类丝杠名称与开发阶段对应原文，公司为开发/申请主语；专利进度单列截至目前不假定年末。没有把研发/送样写成已量产收入或已授权专利。"
+      },
+      {
+        "fact_id": "N-RM-02", "final_accepted": true,
+        "candidate_sha256": "8ffb34bd4cfdffbf4b7513793cbb889d22ff148ffede22773050a0b339f04978",
+        "physical_pages": [156], "evidence_ids": ["source-0042"],
+        "source_quote": "当产品经客户验收合格、被客户实际生产领用或客户装机合格，并经客户确认时",
+        "independent_decision": "supported",
+        "reason": "客户确认明确为境内三情形共同条件，出口报关/越船舷/收款权和加工交付条件与履约表逐项相符。"
+      },
+      {
+        "fact_id": "F-OI-05", "final_accepted": true,
+        "candidate_sha256": "b792b3e0a9919d67913cde93f4ec468cbf6790ae98838672efe8751b6a463c2c",
+        "physical_pages": [20], "evidence_ids": ["source-0026"],
+        "source_quote": "研发投入合计40,930,291.81；研发投入总额占营业收入比例（%）5.09；公司研发人员的数量82；研发人员数量占公司总人数的比例（%）9.75",
+        "independent_decision": "supported_with_personnel_time_uncertainty",
+        "reason": "4指标原值/元与%/人单位有据，2025年度披露语境成立；人员统计时点未知随事实及指标明示，不再伪造2025-12-31快照。"
+      },
+      {
+        "fact_id": "F-OD-01", "final_accepted": true,
+        "candidate_sha256": "f50691493d418015ac77fc01b1cdf0c987b581eeb309e3fbf7c9c46be9d41bab",
+        "physical_pages": [12], "evidence_ids": ["source-0010"],
+        "source_quote": "公司气门传动组精密零部件继续保持增长态势，该类产品营业收入达61,461.65万元，同比增长22.88%",
+        "independent_decision": "supported_product_slice",
+        "reason": "2指标原值/万元/%与2025年度有据；事实及指标收窄为产品行。business_segment只按产品统计切片消费，不推断会计分部或独立法律主体。万元值为披露舍入，不替代元精确值。"
+      },
+      {
+        "fact_id": "N-OD-01", "final_accepted": true,
+        "candidate_sha256": "e7b5aebf56c93bd08e6c79daa79cec519b7b4db408619c65ee626e38a86bbcf5",
+        "physical_pages": [12], "evidence_ids": ["source-0010"],
+        "source_quote": "同比分别增长10.4%和9.4%……新能源汽车产销……同比分别增长29%和28.2%，新能源汽车新车销量达到汽车新车总销量的47.9%",
+        "independent_decision": "supported_industry_context",
+        "reason": "正文5个数的产/销顺序、同比与占比分母逐项吻合；明确协会行业统计非公司。修订已删除渗透率上升及未经当前引文支持的因果。"
+      },
+      {
+        "fact_id": "N-OD-02", "final_accepted": true,
+        "candidate_sha256": "ee21801e70a093999a153d6f1f9c49e1ee78c4d70d046e0ccd2ebcdce25eae49",
+        "physical_pages": [12], "evidence_ids": ["source-0010"],
+        "source_quote": "公司气门传动组精密零部件继续保持增长态势，该类产品营业收入达61,461.65万元，同比增长22.88%",
+        "independent_decision": "supported_product_growth_not_company_causality",
+        "reason": "正文金额/同比及产品范围有据，未再强称重要收入驱动；与F-OD-01重复表达，不能重复计业务召回。"
+      },
+      {
+        "fact_id": "N-OD-05", "final_accepted": true,
+        "candidate_sha256": "ffb58def9f0631518199f45ce0ba8753db98de2c13e651529eaac2f104db3096",
+        "physical_pages": [29], "evidence_ids": ["source-0034"],
+        "source_quote": "2026年度，公司将……拓展冷精密成形技术……包括但不限于：汽车热管理精密零部件……汽车电驱动传动系统，电池动力系统壳体，滚珠丝杠，行星滚柱丝杠，各类机器人精密零件",
+        "independent_decision": "supported_forward_plan_only",
+        "reason": "6类应用方向与公司主语有据，明确2026年度计划/将，不当作2025实际产销、规模或收入，不强加未披露实施成果。"
+      },
+      {
+        "fact_id": "N-MC-03", "final_accepted": true,
+        "candidate_sha256": "0dd3cb7940de93cc1c0d70bfb7cd10b61fbd34e905c207dc74c8062004d2b1b6",
+        "physical_pages": [170, 172], "evidence_ids": ["source-0045", "source-0047"],
+        "source_quote": "肖军强以人民币285.60万元认购湖州通义280万元的新增注册资本……本公司持有的湖州通义20%股权转让给肖军强……本公司持有湖州通义62.50%股权，肖军强持有湖州通义37.50%股权",
+        "independent_decision": "supported_transaction_actors",
+        "reason": "增资主体湖州通义、出资/受让方肖军强、股权出让方本公司分清；280/285.60万元、20%和交易后62.50%/37.50%均逐项有据，2025年5月和交易完成由两处原文相互支持。"
+      }
+    ],
+    "rejection_checks": [
+      {
+        "fact_id": "F-PS-02", "final_accepted": false,
+        "candidate_sha256": "30fefee51f11be9defd6f43c2c124d79c65ab15e45f5230284a83568f9b17dd1",
+        "physical_pages": [13], "evidence_ids": ["source-0011"],
+        "persisted_resolution": "repair_rejected",
+        "independent_decision": "source_supports_narrative_and_counts_preserve_rejection_no_promotion",
+        "reason": "修订的截至目前、申请23项其中发明10项、丝杠产品限定均有据；final因两个指标consolidated_group未体现产品范围拒绝。完整指标名有丝杠限定，因此不把scope枚举争议直接记为已证23/10数值经济错；仍保持真实拒绝，不计采纳、不得恢复原2025时点或已授权含义，不在侧车改消费决定。"
+      },
+      {
+        "fact_id": "N-RM-03", "final_accepted": false,
+        "candidate_sha256": "71bfe9fb893615c646d37305dd56ad81731b4c2463f06d4c41c0610708139c95",
+        "physical_pages": [12, 15], "evidence_ids": ["source-0014", "source-0010"],
+        "persisted_resolution": "repair_rejected",
+        "independent_decision": "rejection_supported_bound_overseas_growth_unconfirmed",
+        "reason": "资格、项目定点/逐步量产有据，但当前绑定仅两具名子公司增速和本期海外总额，不独立证明集团海外收入增长。第29页source-0034另明示海外收入持续增长，说明报告可支持该内容，却未成为本候选绑定来源；不得侧车补绑洗成采纳。无需追加付费。"
+      }
+    ],
+    "inherited_local_limits": {
+      "old_four_shards_limit_findings_preserved": 15,
+      "old_limited_unique_fact_ids": 13,
+      "old_limit_original_facts_equal_persisted_facts": true,
+      "old_limit_resolutions": "subject_scope_limited或metrics_limited，精确fact_sha256/metric_indices均保留，未因本轮11修订解除。",
+      "additional_actual_limit_findings": ["S05:WR-N-OD-03（混合海外/两子公司主体）", "S05:WR-F-MC-01（62.50%/37.50%所有权持有人指标）"],
+      "total_local_limit_findings": 17,
+      "owner_use_guidance": "沿现有原owner读取投影保持15原限制及2新限制、2修订拒绝；不借模型一致解除，不改原raw或旧分。母公司及主要子公司员工范围、关联交易仅前五名内口径、地区切片及未知时点随正文可见；局部限用不当作集团全口径精算。"
+    },
+    "final_review_seen": true,
+    "final_conclusion": "11真实获自己final采纳的候选全部逐原文核查，正文/8显式指标及内嵌数字有源支持，原限定须保留；2真实拒绝分列，17局部限制保持。主营三问在限定消费下3/3实质成立。未发现本次11采纳候选中新未隔离的已知底线错，不推全52准确或整组99%。",
+    "core_content_judgment": {"C1": "supported", "C2": "supported", "C3": "supported", "source_conditions_supported": "3/3", "runtime_assessment_core_complete": false, "note": "原runtime assessment字段仍false/no_accepted_evidence，与本次有源workpaper内容的人工语义判定分开；侧车不改true，不冒充正式S2通过。"},
+    "resource_boundary": "主A已报normal/exit0、5新物理/179708账本/0恢复；本侧车只核语义及实际wire作者，不独立审计预算或主A正在做的query/export/fresh，不把主A成本算作侧车调用。",
+    "next_in_scope_action": "本语义审核已结束，交主A合并其读取/资源验证；不扩无关全稿、不追加付费或解除现有限用。"
+  },
+  "coverage_and_limits": {
+    "substantively_reviewed": "基础三问、公司收入及主要产品/行业/地区范围；原四成功分片23意见涉及21事实；实际005的13候选全部核源，其中11采纳逐条核查、2拒绝单列；原15局部限制及新增2限制保持。实审集合有交叠，不加总成全稿已审数量。",
+    "not_assessed": ["原52对象全部逐条准确率", "所有38保存页/200页全文覆盖", "全部供应链/特色/补充字段", "预算/托管监控及query/export/fresh一致性（主A负责）", "主数据发布或全组质量"],
+    "overall_accuracy_percent": null,
+    "overall_99_percent_claim_allowed": false,
+    "core_source_support_is_not_new_s2_pass": true,
+    "new_unisolated_final_baseline_error": "none_found_in_11_actual_accepted_candidates_and_reviewed_core_scope",
+    "interim_not_final": false,
+    "scope_completion": "本侧车独立语义审核完成；不表示全部自动质量或正式验收通过。"
+  },
+  "cleanup": {
+    "temporary_root_allowed_pattern": "/home/python/Quote/data/QuoteBak/company-profile-6hb-live-peer-603040-*",
+    "temporary_artifacts_created": false,
+    "bytes_released": 0,
+    "archive_members_extracted_to_disk": 0,
+    "pdf_or_database_copies": 0,
+    "parallel_live_root_untouched": true,
+    "preexisting_dirty_worktree_untouched": true,
+    "retained": "仅本独立审核JSON；所有源与原始结果保持原位。"
+  }
+}

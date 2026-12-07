@@ -1,0 +1,36 @@
+{
+  "state": "first_live_wire_scope_verified",
+  "company": "002020.SZ",
+  "old_pending_member": "companies/002020.SZ/checkpoints/executions/6gz-v19-coreonly-aa0af4b0-002020.SZ/receipts/011.json",
+  "new_receipt": "/home/python/Quote/data/QuoteBak/company-profile-6hb-b1-ready-dz5PQm/live/002020.SZ/checkpoints/executions/6hb-saved-002020.SZ/receipts/001.json",
+  "payload_identical_to_original_public_final_request": true,
+  "candidate_ids": [
+    "BIZ-01",
+    "BIZ-05",
+    "BIZ-06",
+    "PRD-01",
+    "PRD-02",
+    "PRD-03",
+    "PRD-04",
+    "REV-01",
+    "MIX-06",
+    "OPS-01",
+    "OPS-08",
+    "DRV-05",
+    "DRV-03",
+    "DRV-04",
+    "FTR-03"
+  ],
+  "source_and_report_exact": true,
+  "model": "grok-4.7",
+  "reasoning_effort": "high",
+  "output_tokens": 60000,
+  "host": "scorpio.reepool.com",
+  "physical_timeout_seconds": 899.9999484330183,
+  "raw_receipt_sha256_at_pending_time": "99733c48f4afbd1192a6ef79880517f7d7c307d0532fb171903fe90f93634213",
+  "headers_or_credentials_in_receipt": false,
+  "group_start": {
+    "started_wall": 1796654314.7386887,
+    "seconds": 18000
+  }
+}

@@ -1,0 +1,85 @@
+{
+  "card": "6.HB authorized actual execution closeout",
+  "state": "two_saved_followups_completed_closed_no_new_window",
+  "baseline_head": "e9d491bbc359ec8b262ede3b9e86e00ad9d2e55a",
+  "main_company_count": 119,
+  "main_file_count": 601,
+  "main_all_files_unchanged": true,
+  "main_manifest_sha256": "fc92096dd2c487735e0104e476a570debcaec40145b32d5e7ee41abc7aec2313",
+  "protected_sha256": {
+    "config/13_llm.json": "6d615109faa2ec6a0226e2062100d0dbdfa1b43b68128b2527160d1a3684e7d8",
+    "research/company_profile/core_skeleton.py": "288c1e58ee1f4d94096a19bc5e27df516c49bc7a2caa6b3329414dd1756027bc",
+    "research/company_profile/core_evidence_selection.py": "ec85df0ec7f0c89e13f6dd1bbeecd4b4838f3af587819a8c4014c95fe60f5f1d",
+    "openspec/changes/restore-company-profile-llm-led-generalization/workpaper-v19-prospective20-20261207/quality.json": "9b6f0c0bde3cc6f516ec8a7b61996a20cd42d1491d1ab04c62496719cffc31cc",
+    "openspec/changes/restore-company-profile-llm-led-generalization/workpaper-v19-prospective20-20261207/execution/original-execution.tar.gz": "3c9bcebb674108d3b80ab6dab5502291cdef905a65caf4498d234de30744abae"
+  },
+  "archive": {
+    "files": 336,
+    "sha256": "4eee3cc341f4b4a086a36026d91d67c0460b08dbfd0771d1dc58f650b0cf0acb",
+    "bytes": 2575046,
+    "all_hashes_verified": true
+  },
+  "actual_execution": "1+5supplier requests,25unique adopted repairs source-audited,3rejected candidates retained; no new shared/business code modification in this real-run phase",
+  "old_GZ": "Original fixed20failed,1complete/2interrupted/17undispatched;27physical/1261526tokens incl380298unknown reservations unchanged. No rollback/rescore.",
+  "read_consistency": "Actual common-core query/fresh/per-stock-export exact; actual combined annual research_profile/fresh/annual-export exact; no model work during read verification",
+  "review": "Finite independent delivery review passed with0blockingissues; all25unique actual adopted candidates and both3-questioncores source-supported. Fulloriginal104facts/general99percent not assessed; original model restrictions preserved.",
+  "validation": [
+    "actual6HTTP200stop/no retries",
+    "12successful retained stages no supplier resend",
+    "no protocol reasoning bodies in new wire responses",
+    "actual2normal/exit0host terminal and collectedunits/MainPID0",
+    "original seed and acceptedreview raw/hash/attribution persisted",
+    "OpenSpec strict and direct helper Ruff",
+    "336authority member hashes and exactJSON/Markdownhandoff checked",
+    "601mainfiles/shared13/oldGZ/dirtycores protected"
+  ],
+  "known_verification_errors_preserved": [
+    "Wrong cross-projection comparison caused first A assertion; native contracts each compare exact",
+    "Second attempted export to occupied derived directory correctly refused; existing exports then verified read-only"
+  ],
+  "next": "Card ends. Only plan original17undispatched as one separately bounded research proposal if laterauthorized; no automatic paid calls,new20/100,mainAPIload,sharedconfiguration or production.",
+  "git": "Only owned live execution/results/card updates and isolated fourdocblocks; no preexistingdirtycontent staged; normal commit/push after finite review and cleanup",
+  "cleanup": [
+    {
+      "root": "/home/python/Quote/data/QuoteBak/company-profile-6hb-b1-ready-dz5PQm",
+      "files": 368,
+      "logical_bytes": 24619407,
+      "exact_owned_current_card": true,
+      "no_active_host_unit": true,
+      "authoritative_evidence_verified_before_removal": true,
+      "reconstructable": true,
+      "removed": true
+    },
+    {
+      "root": "/home/python/Quote/data/QuoteBak/company-profile-6hb-b2-live-002020-iPIh1T",
+      "files": 5,
+      "logical_bytes": 1436,
+      "exact_owned_current_card": true,
+      "no_active_host_unit": true,
+      "authoritative_evidence_verified_before_removal": true,
+      "reconstructable": true,
+      "removed": true
+    },
+    {
+      "root": "/home/python/Quote/data/QuoteBak/company-profile-6hb-b2-live-603040-tEWAOJ",
+      "files": 5,
+      "logical_bytes": 1436,
+      "exact_owned_current_card": true,
+      "no_active_host_unit": true,
+      "authoritative_evidence_verified_before_removal": true,
+      "reconstructable": true,
+      "removed": true
+    },
+    {
+      "root": "/home/python/Quote/data/QuoteBak/company-profile-6hb-live-a-z9s9efwl",
+      "files": 5,
+      "logical_bytes": 1430064,
+      "owned_baseline_and_document_backups": true,
+      "isolated_staging_completed": true,
+      "original_files_still_present": true,
+      "removed": true
+    }
+  ],
+  "cleanup_logical_bytes": 26052343,
+  "source_export_whitespace": "git diff --check reported source-derived whitespace in the two exact original Markdown exports. Kept byte-identical authoritative exports; all other owned staged changes pass whitespace check. This is nonblocking source formatting, not a business defect."
+}
