@@ -1,0 +1,47 @@
+{
+  "card": "6.GY",
+  "role": "B",
+  "review_type": "bounded_read_only_pre_send_operator_review",
+  "verdict": "no_blocking_findings_in_reviewed_scope",
+  "blocking_findings": [],
+  "scope": [
+    "engineering/live_operator.py",
+    "approval.json",
+    "engineering/input-manifest.json",
+    "engineering/plans/*.planned.json (six fixed plans)"
+  ],
+  "checks": {
+    "completed_with_open_findings_in_COMPLETE": true,
+    "six_unique_manifest_and_approval_entries_match": true,
+    "six_canonical_plan_hashes_match_manifest": true,
+    "plan_hash_note": "Manifest hashes use sorted compact JSON; runtime separately binds file-byte hashes. No hash mismatch after comparing the proper representation.",
+    "all_per_company_approved_token_and_physical_caps_match": true,
+    "total_conservative_tokens": 18500000,
+    "total_physical_requests": 81,
+    "company_seconds": 12000,
+    "group_seconds": 36600,
+    "max_in_flight": 2,
+    "unique_entry_guards": "Exclusive group started.json and per-stock .entry; prepare also rejects an existing company execution start.",
+    "entry_and_dependencies": "Static wiring calls the previously validated dependencies_for_one(config_dir=frozen_app/config) and execute_one(authorized_plan). Their internals and prior controlled tests were not repeated.",
+    "frozen_import_wiring": "bootstrap precedes helper import; source/helper/plan/approval/manifest hashes are checked; preflight asserts task_entry.__file__ belongs to the frozen app. Actual loaded paths remain A's same-process preflight responsibility.",
+    "all_actions_review_batch": true,
+    "all_resume_modes_review_saved_draft": true,
+    "all_original_work_ids_and_draft_hashes_match_manifest": true,
+    "all_enrichment_plans_null": true,
+    "all_output_and_checkpoint_roots_private": true,
+    "no_operator_main_research_write_path": true
+  },
+  "limitations": [
+    "This review is not a real execution or semantic-quality result.",
+    "A independently owns final source/budget freeze, authorized-network preflight and main 119-company/601-file integrity verification."
+  ],
+  "actions": {
+    "network_requests": 0,
+    "paid_model_requests": 0,
+    "prepare_or_run_started": false,
+    "tests_repeated": false,
+    "business_or_shared_configuration_changed": false,
+    "commit_or_push": false,
+    "only_written_file": "execution/b-send-review.json"
+  }
+}

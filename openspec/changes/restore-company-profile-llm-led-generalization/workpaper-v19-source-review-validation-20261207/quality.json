@@ -1,0 +1,52 @@
+{
+  "card": "6.GY",
+  "evaluation_scope": "Seen-sample source-review effect on the exact six original GX v10 drafts; not unseen extraction, a whole-profile accuracy census or a population99% estimate.",
+  "policy": "company_profile_workpaper_review.v19.focused-source-review",
+  "reference": "../workpaper-review-effect-and-stage-decision-20261206/reference-contract.json",
+  "reference_sha256": "cf060d66aacd9d71918d678137afeeb049a309275d412d379f67ebd5a93b43e0",
+  "original_GX_results_unchanged": {"explicit_errors_handled": 2, "explicit_total": 4, "unconfirmed_expansions_narrowed": 0, "unconfirmed_total": 4, "positive_core_meanings_retained": 24, "positive_total": 24},
+  "current_results": {
+    "complete_chains": 6,
+    "company_total": 6,
+    "explicit_errors_initially_correctly_identified_and_finally_handled": 4,
+    "explicit_total": 4,
+    "unconfirmed_expansions_initially_identified_and_finally_narrowed": 4,
+    "unconfirmed_total": 4,
+    "positive_core_meanings_retained": 24,
+    "positive_total": 24,
+    "actual_repair_candidates": 51,
+    "own_final_accepted_candidates": 45,
+    "own_final_rejected_candidates": 6,
+    "additional_direct_initial_quarantines": 1,
+    "distinct_authored_object_changes": 52,
+    "accepted_changes_independently_source_checked": 45,
+    "all_7_nonadopted_or_direct_removed_objects_independently_examined": true,
+    "new_known_definite_bottom_line_errors_found_in_audited_accepted_changes": 0,
+    "scope_of_zero_error_observation": "45 accepted changes only, with listed uncertainty/use limits; not all245 original objects or unknown economic truth."
+  },
+  "frozen_gate": {"complete_chains": 6, "explicit_errors_min": 3, "unconfirmed_expansions_min": 3, "positive_core_meanings_min": 23, "new_known_bottom_line_errors_max": 0},
+  "finite_effect_gate_passed": true,
+  "audit_files": ["audits/000626.SZ-source-review.json","audits/600926.SH-source-review.json","audits/600926.SH-additional-source-review.json","audits/300308.SZ-source-review.json","audits/603882.SH-source-review.json","audits/300413.SZ-source-review.json","audits/000157.SZ-source-review.json"],
+  "literal_advisories": {
+    "authority": "untrusted_program_diagnostics_not_source_evidence",
+    "unique_hinted_objects": 5,
+    "metric_qualifier_targets": ["300308.SZ:F-OD-02:4"],
+    "disclosure_targets": ["300308.SZ:MC-N1","603882.SH:MC03","300413.SZ:MC-F2","000157.SZ:mc-n2"],
+    "independent_source_review_found_false_positive_among_these_five_hints": false,
+    "cannot_separate_causal_effects": "Same run changes source scope, generic guidance and hints together. This does not prove a model-capability-only or shard-only gain."
+  },
+  "remaining_limits": [
+    "YuanDaRM-N6 source is outlook/strategy: use as report-described operating mode, not independently verified2025 landed transactions or revenue.",
+    "Bankcc-n03 rejected for a mixed-scope enum despite supported actors/prose: taxonomy overrestriction, not a confirmed economic error. Bankoi-f01 fullPDF figures are supported but the object's own continuation-header citation was incomplete; no restore in this card.",
+    "Bankps-n06/bs-n05 rejection and ZhongjiF-RM-03/JinyuSF03 handling lose supported details or numeric usability; no benefit awarded merely for deleting them.",
+    "MangoSC-D1 is conservative rephrasing of reasonable counterparty generalisation, not a proved false client claim. Children animation remains inPS-N2 despite removal fromPS-N5 own-source scope.",
+    "Zhonglian two rejected merged candidates retain real clause/scope problems; valid co-located clauses are also lost. No extra repair or third review.",
+    "Two original reference controls had imperfect own-source scope. Core meaning, source-faithful narrowing and overall profile role were judged; exact old strings and unsupported additions were not required.",
+    "All valid initial/final review responses are Grok high;11 Sol physical attempts returned503. Pool naming and fallback do not establish successful cross-model independent voting.",
+    "Null metrics retain original wording but are not confirmed computable values. Optional supply-chain and other gaps do not reject the whole profile."
+  ],
+  "decision": "Bounded v19 source-review strategy has real effect; close this fixed-six card successfully. Consider a separately frozen prospective20 contract, but no new call/run or population-quality promotion follows automatically.",
+  "main_119_601_publication": false,
+  "old_98_05_percent_recomputed": false,
+  "new20_or100_or_production_authorized": false
+}

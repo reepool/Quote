@@ -1,0 +1,2188 @@
+{
+  "scope": "Only mechanical request/evidence/telemetry comparison; no semantic verdict.",
+  "companies": [
+    {
+      "instrument_id": "000626.SZ",
+      "wire_count": 4,
+      "wires": [
+        {
+          "receipt": "001.json",
+          "phase": "shard",
+          "shard": 1,
+          "model": "grok-4.7",
+          "status_code": 200,
+          "elapsed_seconds": 147.48820411995985,
+          "program_advisory_present": false,
+          "literal_advisories": [],
+          "source_rejections": [],
+          "feedback_trust": null,
+          "usage": {
+            "prompt_tokens": 9427,
+            "completion_tokens": 444,
+            "total_tokens": 24807,
+            "prompt_tokens_details": {
+              "text_tokens": 9427,
+              "audio_tokens": 0,
+              "image_tokens": 0,
+              "cached_tokens": 1152
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 14936,
+              "audio_tokens": 0,
+              "accepted_prediction_tokens": 0,
+              "rejected_prediction_tokens": 0
+            },
+            "num_sources_used": 0,
+            "cost_in_usd_ticks": 371980400
+          }
+        },
+        {
+          "receipt": "002.json",
+          "phase": "macro",
+          "shard": null,
+          "model": "grok-4.7",
+          "status_code": 200,
+          "elapsed_seconds": 94.06327209202573,
+          "program_advisory_present": false,
+          "literal_advisories": [],
+          "source_rejections": [],
+          "feedback_trust": null,
+          "usage": {
+            "prompt_tokens": 14632,
+            "completion_tokens": 28,
+            "total_tokens": 24610,
+            "prompt_tokens_details": {
+              "text_tokens": 14632,
+              "audio_tokens": 0,
+              "image_tokens": 0,
+              "cached_tokens": 1152
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 9950,
+              "audio_tokens": 0,
+              "accepted_prediction_tokens": 0,
+              "rejected_prediction_tokens": 0
+            },
+            "num_sources_used": 0,
+            "cost_in_usd_ticks": 297173600
+          }
+        },
+        {
+          "receipt": "003.json",
+          "phase": "repair",
+          "shard": null,
+          "model": "deepseek-v4-flash",
+          "status_code": 200,
+          "elapsed_seconds": 30.02460250002332,
+          "program_advisory_present": false,
+          "literal_advisories": [],
+          "source_rejections": [],
+          "feedback_trust": null,
+          "usage": {
+            "prompt_tokens": 10712,
+            "completion_tokens": 5044,
+            "total_tokens": 15756,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 4826
+            }
+          }
+        },
+        {
+          "receipt": "004.json",
+          "phase": "verify",
+          "shard": null,
+          "model": "grok-4.7",
+          "status_code": 200,
+          "elapsed_seconds": 169.14814070099965,
+          "program_advisory_present": false,
+          "literal_advisories": [],
+          "source_rejections": [],
+          "feedback_trust": null,
+          "usage": {
+            "prompt_tokens": 13343,
+            "completion_tokens": 677,
+            "total_tokens": 31208,
+            "prompt_tokens_details": {
+              "text_tokens": 13343,
+              "audio_tokens": 0,
+              "image_tokens": 0,
+              "cached_tokens": 1152
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 17188,
+              "audio_tokens": 0,
+              "accepted_prediction_tokens": 0,
+              "rejected_prediction_tokens": 0
+            },
+            "num_sources_used": 0,
+            "cost_in_usd_ticks": 449303200
+          }
+        }
+      ],
+      "charged_tokens": 96381,
+      "http_rejected_no_inference_count": 0,
+      "reported_cached_tokens": 3456,
+      "reported_reasoning_tokens": 46900
+    },
+    {
+      "instrument_id": "600926.SH",
+      "wire_count": 15,
+      "wires": [
+        {
+          "receipt": "001.json",
+          "phase": "shard",
+          "shard": 1,
+          "model": "gpt-6.2-sol",
+          "status_code": 503,
+          "elapsed_seconds": 0.34530827996786684,
+          "program_advisory_present": false,
+          "literal_advisories": [],
+          "source_rejections": [],
+          "feedback_trust": null,
+          "usage": null
+        },
+        {
+          "receipt": "002.json",
+          "phase": "shard",
+          "shard": 1,
+          "model": "grok-4.7",
+          "status_code": 200,
+          "elapsed_seconds": 209.87426863994915,
+          "program_advisory_present": false,
+          "literal_advisories": [],
+          "source_rejections": [],
+          "feedback_trust": null,
+          "usage": {
+            "prompt_tokens": 10006,
+            "completion_tokens": 896,
+            "total_tokens": 32094,
+            "prompt_tokens_details": {
+              "text_tokens": 10006,
+              "audio_tokens": 0,
+              "image_tokens": 0,
+              "cached_tokens": 1152
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 21192,
+              "audio_tokens": 0,
+              "accepted_prediction_tokens": 0,
+              "rejected_prediction_tokens": 0
+            },
+            "num_sources_used": 0,
+            "cost_in_usd_ticks": 512760800
+          }
+        },
+        {
+          "receipt": "003.json",
+          "phase": "shard",
+          "shard": 2,
+          "model": "gpt-6.2-sol",
+          "status_code": 503,
+          "elapsed_seconds": 0.5258395919809118,
+          "program_advisory_present": false,
+          "literal_advisories": [],
+          "source_rejections": [],
+          "feedback_trust": null,
+          "usage": null
+        },
+        {
+          "receipt": "004.json",
+          "phase": "shard",
+          "shard": 2,
+          "model": "grok-4.7",
+          "status_code": 200,
+          "elapsed_seconds": 322.2160615460016,
+          "program_advisory_present": false,
+          "literal_advisories": [],
+          "source_rejections": [],
+          "feedback_trust": null,
+          "usage": {
+            "prompt_tokens": 13408,
+            "completion_tokens": 657,
+            "total_tokens": 46586,
+            "prompt_tokens_details": {
+              "text_tokens": 13408,
+              "audio_tokens": 0,
+              "image_tokens": 0,
+              "cached_tokens": 1152
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 32521,
+              "audio_tokens": 0,
+              "accepted_prediction_tokens": 0,
+              "rejected_prediction_tokens": 0
+            },
+            "num_sources_used": 0,
+            "cost_in_usd_ticks": 762130400
+          }
+        },
+        {
+          "receipt": "005.json",
+          "phase": "shard",
+          "shard": 3,
+          "model": "grok-4.7",
+          "status_code": 200,
+          "elapsed_seconds": 84.70136800198816,
+          "program_advisory_present": false,
+          "literal_advisories": [],
+          "source_rejections": [],
+          "feedback_trust": null,
+          "usage": {
+            "prompt_tokens": 13140,
+            "completion_tokens": 63,
+            "total_tokens": 22760,
+            "prompt_tokens_details": {
+              "text_tokens": 13140,
+              "audio_tokens": 0,
+              "image_tokens": 0,
+              "cached_tokens": 1152
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 9557,
+              "audio_tokens": 0,
+              "accepted_prediction_tokens": 0,
+              "rejected_prediction_tokens": 0
+            },
+            "num_sources_used": 0,
+            "cost_in_usd_ticks": 279724800
+          }
+        },
+        {
+          "receipt": "006.json",
+          "phase": "shard",
+          "shard": 4,
+          "model": "grok-4.7",
+          "status_code": 200,
+          "elapsed_seconds": 217.9078591580037,
+          "program_advisory_present": false,
+          "literal_advisories": [],
+          "source_rejections": [],
+          "feedback_trust": null,
+          "usage": {
+            "prompt_tokens": 15091,
+            "completion_tokens": 1034,
+            "total_tokens": 43712,
+            "prompt_tokens_details": {
+              "text_tokens": 15091,
+              "audio_tokens": 0,
+              "image_tokens": 0,
+              "cached_tokens": 1152
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 27587,
+              "audio_tokens": 0,
+              "accepted_prediction_tokens": 0,
+              "rejected_prediction_tokens": 0
+            },
+            "num_sources_used": 0,
+            "cost_in_usd_ticks": 680612000
+          }
+        },
+        {
+          "receipt": "007.json",
+          "phase": "shard",
+          "shard": 5,
+          "model": "grok-4.7",
+          "status_code": 200,
+          "elapsed_seconds": 399.8597988469992,
+          "program_advisory_present": false,
+          "literal_advisories": [],
+          "source_rejections": [],
+          "feedback_trust": null,
+          "usage": {
+            "prompt_tokens": 11105,
+            "completion_tokens": 667,
+            "total_tokens": 46547,
+            "prompt_tokens_details": {
+              "text_tokens": 11105,
+              "audio_tokens": 0,
+              "image_tokens": 0,
+              "cached_tokens": 1152
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 34775,
+              "audio_tokens": 0,
+              "accepted_prediction_tokens": 0,
+              "rejected_prediction_tokens": 0
+            },
+            "num_sources_used": 0,
+            "cost_in_usd_ticks": 792655600
+          }
+        },
+        {
+          "receipt": "008.json",
+          "phase": "shard",
+          "shard": 6,
+          "model": "gpt-6.2-sol",
+          "status_code": 503,
+          "elapsed_seconds": 8.666841567959636,
+          "program_advisory_present": false,
+          "literal_advisories": [],
+          "source_rejections": [],
+          "feedback_trust": null,
+          "usage": null
+        },
+        {
+          "receipt": "009.json",
+          "phase": "shard",
+          "shard": 6,
+          "model": "grok-4.7",
+          "status_code": 200,
+          "elapsed_seconds": 400.87517637596466,
+          "program_advisory_present": false,
+          "literal_advisories": [],
+          "source_rejections": [],
+          "feedback_trust": null,
+          "usage": {
+            "prompt_tokens": 16675,
+            "completion_tokens": 1845,
+            "total_tokens": 60699,
+            "prompt_tokens_details": {
+              "text_tokens": 16675,
+              "audio_tokens": 0,
+              "image_tokens": 0,
+              "cached_tokens": 3328
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 42179,
+              "audio_tokens": 0,
+              "accepted_prediction_tokens": 0,
+              "rejected_prediction_tokens": 0
+            },
+            "num_sources_used": 0,
+            "cost_in_usd_ticks": 994506800
+          }
+        },
+        {
+          "receipt": "010.json",
+          "phase": "shard",
+          "shard": 7,
+          "model": "gpt-6.2-sol",
+          "status_code": 503,
+          "elapsed_seconds": 0.4752901849569753,
+          "program_advisory_present": false,
+          "literal_advisories": [],
+          "source_rejections": [],
+          "feedback_trust": null,
+          "usage": null
+        },
+        {
+          "receipt": "011.json",
+          "phase": "shard",
+          "shard": 7,
+          "model": "grok-4.7",
+          "status_code": 200,
+          "elapsed_seconds": 171.66128845093772,
+          "program_advisory_present": false,
+          "literal_advisories": [],
+          "source_rejections": [],
+          "feedback_trust": null,
+          "usage": {
+            "prompt_tokens": 18175,
+            "completion_tokens": 509,
+            "total_tokens": 38977,
+            "prompt_tokens_details": {
+              "text_tokens": 18175,
+              "audio_tokens": 0,
+              "image_tokens": 0,
+              "cached_tokens": 3328
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 20293,
+              "audio_tokens": 0,
+              "accepted_prediction_tokens": 0,
+              "rejected_prediction_tokens": 0
+            },
+            "num_sources_used": 0,
+            "cost_in_usd_ticks": 530978000
+          }
+        },
+        {
+          "receipt": "012.json",
+          "phase": "shard",
+          "shard": 8,
+          "model": "grok-4.7",
+          "status_code": 200,
+          "elapsed_seconds": 220.34186596004292,
+          "program_advisory_present": false,
+          "literal_advisories": [],
+          "source_rejections": [],
+          "feedback_trust": null,
+          "usage": {
+            "prompt_tokens": 14753,
+            "completion_tokens": 1219,
+            "total_tokens": 39909,
+            "prompt_tokens_details": {
+              "text_tokens": 14753,
+              "audio_tokens": 0,
+              "image_tokens": 0,
+              "cached_tokens": 1152
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 23937,
+              "audio_tokens": 0,
+              "accepted_prediction_tokens": 0,
+              "rejected_prediction_tokens": 0
+            },
+            "num_sources_used": 0,
+            "cost_in_usd_ticks": 607627600
+          }
+        },
+        {
+          "receipt": "013.json",
+          "phase": "macro",
+          "shard": null,
+          "model": "grok-4.7",
+          "status_code": 200,
+          "elapsed_seconds": 68.95377924002241,
+          "program_advisory_present": true,
+          "literal_advisories": [],
+          "source_rejections": [
+            {
+              "fact_id": "rm-f04",
+              "stage": "extraction",
+              "reason": "narrative number is absent from cited source: 13.10%"
+            },
+            {
+              "fact_id": "od-f05",
+              "stage": "extraction",
+              "reason": "narrative number is absent from cited source: 5,511,412千元"
+            },
+            {
+              "fact_id": "mc-f02",
+              "stage": "extraction",
+              "reason": "narrative number is absent from cited source: 13.10%"
+            }
+          ],
+          "feedback_trust": "untrusted_program_diagnostics_not_source_evidence",
+          "usage": {
+            "prompt_tokens": 51679,
+            "completion_tokens": 28,
+            "total_tokens": 59031,
+            "prompt_tokens_details": {
+              "text_tokens": 51679,
+              "audio_tokens": 0,
+              "image_tokens": 0,
+              "cached_tokens": 1152
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 7324,
+              "audio_tokens": 0,
+              "accepted_prediction_tokens": 0,
+              "rejected_prediction_tokens": 0
+            },
+            "num_sources_used": 0,
+            "cost_in_usd_ticks": 495522800
+          }
+        },
+        {
+          "receipt": "014.json",
+          "phase": "repair",
+          "shard": null,
+          "model": "deepseek-v4-flash",
+          "status_code": 200,
+          "elapsed_seconds": 127.93148220796138,
+          "program_advisory_present": false,
+          "literal_advisories": [],
+          "source_rejections": [],
+          "feedback_trust": null,
+          "usage": {
+            "prompt_tokens": 40024,
+            "completion_tokens": 23445,
+            "total_tokens": 63469,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 20931
+            }
+          }
+        },
+        {
+          "receipt": "015.json",
+          "phase": "verify",
+          "shard": null,
+          "model": "grok-4.7",
+          "status_code": 200,
+          "elapsed_seconds": 205.25284683902282,
+          "program_advisory_present": false,
+          "literal_advisories": [],
+          "source_rejections": [],
+          "feedback_trust": null,
+          "usage": {
+            "prompt_tokens": 47004,
+            "completion_tokens": 1805,
+            "total_tokens": 69944,
+            "prompt_tokens_details": {
+              "text_tokens": 47004,
+              "audio_tokens": 0,
+              "image_tokens": 0,
+              "cached_tokens": 33920
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 21135,
+              "audio_tokens": 0,
+              "accepted_prediction_tokens": 0,
+              "rejected_prediction_tokens": 0
+            },
+            "num_sources_used": 0,
+            "cost_in_usd_ticks": 614611200
+          }
+        }
+      ],
+      "charged_tokens": 523728,
+      "http_rejected_no_inference_count": 4,
+      "reported_cached_tokens": 48640,
+      "reported_reasoning_tokens": 261431
+    },
+    {
+      "instrument_id": "300308.SZ",
+      "wire_count": 11,
+      "wires": [
+        {
+          "receipt": "001.json",
+          "phase": "shard",
+          "shard": 1,
+          "model": "gpt-6.2-sol",
+          "status_code": 503,
+          "elapsed_seconds": 0.5339658500161022,
+          "program_advisory_present": false,
+          "literal_advisories": [],
+          "source_rejections": [],
+          "feedback_trust": null,
+          "usage": null
+        },
+        {
+          "receipt": "002.json",
+          "phase": "shard",
+          "shard": 1,
+          "model": "grok-4.7",
+          "status_code": 200,
+          "elapsed_seconds": 320.59506125794724,
+          "program_advisory_present": false,
+          "literal_advisories": [],
+          "source_rejections": [],
+          "feedback_trust": null,
+          "usage": {
+            "prompt_tokens": 15263,
+            "completion_tokens": 1132,
+            "total_tokens": 48327,
+            "prompt_tokens_details": {
+              "text_tokens": 15263,
+              "audio_tokens": 0,
+              "image_tokens": 0,
+              "cached_tokens": 1152
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 31932,
+              "audio_tokens": 0,
+              "accepted_prediction_tokens": 0,
+              "rejected_prediction_tokens": 0
+            },
+            "num_sources_used": 0,
+            "cost_in_usd_ticks": 772418800
+          }
+        },
+        {
+          "receipt": "003.json",
+          "phase": "shard",
+          "shard": 2,
+          "model": "gpt-6.2-sol",
+          "status_code": 503,
+          "elapsed_seconds": 0.5495430700248107,
+          "program_advisory_present": false,
+          "literal_advisories": [],
+          "source_rejections": [],
+          "feedback_trust": null,
+          "usage": null
+        },
+        {
+          "receipt": "004.json",
+          "phase": "shard",
+          "shard": 2,
+          "model": "grok-4.7",
+          "status_code": 200,
+          "elapsed_seconds": 374.0525590060279,
+          "program_advisory_present": false,
+          "literal_advisories": [],
+          "source_rejections": [],
+          "feedback_trust": null,
+          "usage": {
+            "prompt_tokens": 13789,
+            "completion_tokens": 1047,
+            "total_tokens": 48606,
+            "prompt_tokens_details": {
+              "text_tokens": 13789,
+              "audio_tokens": 0,
+              "image_tokens": 0,
+              "cached_tokens": 1152
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 33770,
+              "audio_tokens": 0,
+              "accepted_prediction_tokens": 0,
+              "rejected_prediction_tokens": 0
+            },
+            "num_sources_used": 0,
+            "cost_in_usd_ticks": 798156800
+          }
+        },
+        {
+          "receipt": "005.json",
+          "phase": "shard",
+          "shard": 3,
+          "model": "grok-4.7",
+          "status_code": 200,
+          "elapsed_seconds": 337.6724290349521,
+          "program_advisory_present": false,
+          "literal_advisories": [],
+          "source_rejections": [],
+          "feedback_trust": null,
+          "usage": {
+            "prompt_tokens": 15221,
+            "completion_tokens": 977,
+            "total_tokens": 51577,
+            "prompt_tokens_details": {
+              "text_tokens": 15221,
+              "audio_tokens": 0,
+              "image_tokens": 0,
+              "cached_tokens": 1152
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 35379,
+              "audio_tokens": 0,
+              "accepted_prediction_tokens": 0,
+              "rejected_prediction_tokens": 0
+            },
+            "num_sources_used": 0,
+            "cost_in_usd_ticks": 839290000
+          }
+        },
+        {
+          "receipt": "006.json",
+          "phase": "shard",
+          "shard": 4,
+          "model": "grok-4.7",
+          "status_code": 200,
+          "elapsed_seconds": 203.49116367998067,
+          "program_advisory_present": true,
+          "literal_advisories": [
+            {
+              "kind": "metric_qualifier_mismatch",
+              "fact_id": "F-OD-02",
+              "metric_index": 4,
+              "raw_value": "64%",
+              "matched_excerpt": "约64%"
+            }
+          ],
+          "source_rejections": [],
+          "feedback_trust": "untrusted_program_diagnostics_not_source_evidence",
+          "usage": {
+            "prompt_tokens": 14381,
+            "completion_tokens": 428,
+            "total_tokens": 36910,
+            "prompt_tokens_details": {
+              "text_tokens": 14381,
+              "audio_tokens": 0,
+              "image_tokens": 0,
+              "cached_tokens": 3328
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 22101,
+              "audio_tokens": 0,
+              "accepted_prediction_tokens": 0,
+              "rejected_prediction_tokens": 0
+            },
+            "num_sources_used": 0,
+            "cost_in_usd_ticks": 540409600
+          }
+        },
+        {
+          "receipt": "007.json",
+          "phase": "shard",
+          "shard": 5,
+          "model": "grok-4.7",
+          "status_code": 200,
+          "elapsed_seconds": 145.12060781696346,
+          "program_advisory_present": true,
+          "literal_advisories": [
+            {
+              "kind": "disclosure_na_expansion_risk",
+              "fact_id": "MC-N1",
+              "evidence_ids": [
+                "source-0030"
+              ],
+              "reason": "cited source marks 不适用 without literal no-major-change wording; verify whether prose expands disclosure status into an unconfirmed economic claim"
+            }
+          ],
+          "source_rejections": [],
+          "feedback_trust": "untrusted_program_diagnostics_not_source_evidence",
+          "usage": {
+            "prompt_tokens": 8736,
+            "completion_tokens": 754,
+            "total_tokens": 26874,
+            "prompt_tokens_details": {
+              "text_tokens": 8736,
+              "audio_tokens": 0,
+              "image_tokens": 0,
+              "cached_tokens": 3328
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 17384,
+              "audio_tokens": 0,
+              "accepted_prediction_tokens": 0,
+              "rejected_prediction_tokens": 0
+            },
+            "num_sources_used": 0,
+            "cost_in_usd_ticks": 412447200
+          }
+        },
+        {
+          "receipt": "008.json",
+          "phase": "macro",
+          "shard": null,
+          "model": "grok-4.7",
+          "status_code": 200,
+          "elapsed_seconds": 120.03781420004088,
+          "program_advisory_present": true,
+          "literal_advisories": [],
+          "source_rejections": [
+            {
+              "fact_id": "F-SM-06",
+              "stage": "extraction",
+              "reason": "narrative number is absent from cited source: 42.66%"
+            },
+            {
+              "fact_id": "F-SM-08",
+              "stage": "extraction",
+              "reason": "metric number is absent from cited source: 营业收入"
+            },
+            {
+              "fact_id": "F-OI-04",
+              "stage": "extraction",
+              "reason": "metric number is absent from cited source: 存货账面余额"
+            },
+            {
+              "fact_id": "F-CM-01",
+              "stage": "extraction",
+              "reason": "metric number is absent from cited source: 前五名应收账款和合同资产期末余额合计"
+            },
+            {
+              "fact_id": "F-MC-04",
+              "stage": "extraction",
+              "reason": "source monetary unit conflict: 境外资产规模; 原表元，返回万元；未猜测换算"
+            }
+          ],
+          "feedback_trust": "untrusted_program_diagnostics_not_source_evidence",
+          "usage": {
+            "prompt_tokens": 41131,
+            "completion_tokens": 13,
+            "total_tokens": 53350,
+            "prompt_tokens_details": {
+              "text_tokens": 41131,
+              "audio_tokens": 0,
+              "image_tokens": 0,
+              "cached_tokens": 1152
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 12206,
+              "audio_tokens": 0,
+              "accepted_prediction_tokens": 0,
+              "rejected_prediction_tokens": 0
+            },
+            "num_sources_used": 0,
+            "cost_in_usd_ticks": 523083200
+          }
+        },
+        {
+          "receipt": "009.json",
+          "phase": "repair",
+          "shard": null,
+          "model": "deepseek-v4-flash",
+          "status_code": 200,
+          "elapsed_seconds": 50.5702550529968,
+          "program_advisory_present": true,
+          "literal_advisories": [
+            {
+              "kind": "metric_qualifier_mismatch",
+              "fact_id": "F-OD-02",
+              "metric_index": 4,
+              "raw_value": "64%",
+              "matched_excerpt": "约64%"
+            },
+            {
+              "kind": "disclosure_na_expansion_risk",
+              "fact_id": "MC-N1",
+              "evidence_ids": [
+                "source-0030"
+              ],
+              "reason": "cited source marks 不适用 without literal no-major-change wording; verify whether prose expands disclosure status into an unconfirmed economic claim"
+            }
+          ],
+          "source_rejections": [],
+          "feedback_trust": "untrusted_program_diagnostics_not_source_evidence",
+          "usage": {
+            "prompt_tokens": 30863,
+            "completion_tokens": 9036,
+            "total_tokens": 39899,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 7494
+            }
+          }
+        },
+        {
+          "receipt": "010.json",
+          "phase": "verify",
+          "shard": null,
+          "model": "gpt-6.2-sol",
+          "status_code": 503,
+          "elapsed_seconds": 0.7608873870922253,
+          "program_advisory_present": false,
+          "literal_advisories": [],
+          "source_rejections": [],
+          "feedback_trust": null,
+          "usage": null
+        },
+        {
+          "receipt": "011.json",
+          "phase": "verify",
+          "shard": null,
+          "model": "grok-4.7",
+          "status_code": 200,
+          "elapsed_seconds": 85.79265094001312,
+          "program_advisory_present": false,
+          "literal_advisories": [],
+          "source_rejections": [],
+          "feedback_trust": null,
+          "usage": {
+            "prompt_tokens": 37514,
+            "completion_tokens": 791,
+            "total_tokens": 48847,
+            "prompt_tokens_details": {
+              "text_tokens": 37514,
+              "audio_tokens": 0,
+              "image_tokens": 0,
+              "cached_tokens": 25728
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 10542,
+              "audio_tokens": 0,
+              "accepted_prediction_tokens": 0,
+              "rejected_prediction_tokens": 0
+            },
+            "num_sources_used": 0,
+            "cost_in_usd_ticks": 355075600
+          }
+        }
+      ],
+      "charged_tokens": 354390,
+      "http_rejected_no_inference_count": 3,
+      "reported_cached_tokens": 36992,
+      "reported_reasoning_tokens": 170808
+    },
+    {
+      "instrument_id": "603882.SH",
+      "wire_count": 6,
+      "wires": [
+        {
+          "receipt": "001.json",
+          "phase": "shard",
+          "shard": 1,
+          "model": "grok-4.7",
+          "status_code": 200,
+          "elapsed_seconds": 281.6972219500458,
+          "program_advisory_present": false,
+          "literal_advisories": [],
+          "source_rejections": [],
+          "feedback_trust": null,
+          "usage": {
+            "prompt_tokens": 17522,
+            "completion_tokens": 927,
+            "total_tokens": 45034,
+            "prompt_tokens_details": {
+              "text_tokens": 17522,
+              "audio_tokens": 0,
+              "image_tokens": 0,
+              "cached_tokens": 1152
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 26585,
+              "audio_tokens": 0,
+              "accepted_prediction_tokens": 0,
+              "rejected_prediction_tokens": 0
+            },
+            "num_sources_used": 0,
+            "cost_in_usd_ticks": 674519200
+          }
+        },
+        {
+          "receipt": "002.json",
+          "phase": "shard",
+          "shard": 2,
+          "model": "grok-4.7",
+          "status_code": 200,
+          "elapsed_seconds": 297.66851249407046,
+          "program_advisory_present": true,
+          "literal_advisories": [
+            {
+              "kind": "disclosure_na_expansion_risk",
+              "fact_id": "MC03",
+              "evidence_ids": [
+                "source-0024",
+                "source-0015"
+              ],
+              "reason": "cited source marks 不适用 without literal no-major-change wording; verify whether prose expands disclosure status into an unconfirmed economic claim"
+            }
+          ],
+          "source_rejections": [],
+          "feedback_trust": "untrusted_program_diagnostics_not_source_evidence",
+          "usage": {
+            "prompt_tokens": 18958,
+            "completion_tokens": 808,
+            "total_tokens": 47462,
+            "prompt_tokens_details": {
+              "text_tokens": 18958,
+              "audio_tokens": 0,
+              "image_tokens": 0,
+              "cached_tokens": 3328
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 27696,
+              "audio_tokens": 0,
+              "accepted_prediction_tokens": 0,
+              "rejected_prediction_tokens": 0
+            },
+            "num_sources_used": 0,
+            "cost_in_usd_ticks": 693423200
+          }
+        },
+        {
+          "receipt": "003.json",
+          "phase": "macro",
+          "shard": null,
+          "model": "grok-4.7",
+          "status_code": 200,
+          "elapsed_seconds": 64.9639933409635,
+          "program_advisory_present": true,
+          "literal_advisories": [],
+          "source_rejections": [
+            {
+              "fact_id": "MC01",
+              "stage": "extraction",
+              "reason": "uncertain metric original wording is absent from cited source: 营业收入同比变动"
+            },
+            {
+              "fact_id": "MC02",
+              "stage": "extraction",
+              "reason": "uncertain metric original wording is absent from cited source: 信用减值损失同比变动"
+            }
+          ],
+          "feedback_trust": "untrusted_program_diagnostics_not_source_evidence",
+          "usage": {
+            "prompt_tokens": 40528,
+            "completion_tokens": 28,
+            "total_tokens": 46842,
+            "prompt_tokens_details": {
+              "text_tokens": 40528,
+              "audio_tokens": 0,
+              "image_tokens": 0,
+              "cached_tokens": 1152
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 6286,
+              "audio_tokens": 0,
+              "accepted_prediction_tokens": 0,
+              "rejected_prediction_tokens": 0
+            },
+            "num_sources_used": 0,
+            "cost_in_usd_ticks": 398520800
+          }
+        },
+        {
+          "receipt": "004.json",
+          "phase": "repair",
+          "shard": null,
+          "model": "glm-5.3-flash",
+          "status_code": 200,
+          "elapsed_seconds": 167.2509189300472,
+          "program_advisory_present": true,
+          "literal_advisories": [
+            {
+              "kind": "disclosure_na_expansion_risk",
+              "fact_id": "MC03",
+              "evidence_ids": [
+                "source-0024",
+                "source-0015"
+              ],
+              "reason": "cited source marks 不适用 without literal no-major-change wording; verify whether prose expands disclosure status into an unconfirmed economic claim"
+            }
+          ],
+          "source_rejections": [],
+          "feedback_trust": "untrusted_program_diagnostics_not_source_evidence",
+          "usage": {
+            "prompt_tokens": 35838,
+            "completion_tokens": 18122,
+            "total_tokens": 53960,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 15061
+            }
+          }
+        },
+        {
+          "receipt": "005.json",
+          "phase": "verify",
+          "shard": null,
+          "model": "gpt-6.2-sol",
+          "status_code": 503,
+          "elapsed_seconds": 0.8850356340408325,
+          "program_advisory_present": false,
+          "literal_advisories": [],
+          "source_rejections": [],
+          "feedback_trust": null,
+          "usage": null
+        },
+        {
+          "receipt": "006.json",
+          "phase": "verify",
+          "shard": null,
+          "model": "grok-4.7",
+          "status_code": 200,
+          "elapsed_seconds": 131.71746069891378,
+          "program_advisory_present": false,
+          "literal_advisories": [],
+          "source_rejections": [],
+          "feedback_trust": null,
+          "usage": {
+            "prompt_tokens": 40798,
+            "completion_tokens": 967,
+            "total_tokens": 55427,
+            "prompt_tokens_details": {
+              "text_tokens": 40798,
+              "audio_tokens": 0,
+              "image_tokens": 0,
+              "cached_tokens": 1152
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 13662,
+              "audio_tokens": 0,
+              "accepted_prediction_tokens": 0,
+              "rejected_prediction_tokens": 0
+            },
+            "num_sources_used": 0,
+            "cost_in_usd_ticks": 569982800
+          }
+        }
+      ],
+      "charged_tokens": 248725,
+      "http_rejected_no_inference_count": 1,
+      "reported_cached_tokens": 6784,
+      "reported_reasoning_tokens": 89290
+    },
+    {
+      "instrument_id": "300413.SZ",
+      "wire_count": 12,
+      "wires": [
+        {
+          "receipt": "001.json",
+          "phase": "shard",
+          "shard": 1,
+          "model": "gpt-6.2-sol",
+          "status_code": 503,
+          "elapsed_seconds": 0.4848266210174188,
+          "program_advisory_present": false,
+          "literal_advisories": [],
+          "source_rejections": [],
+          "feedback_trust": null,
+          "usage": null
+        },
+        {
+          "receipt": "002.json",
+          "phase": "shard",
+          "shard": 1,
+          "model": "grok-4.7",
+          "status_code": 200,
+          "elapsed_seconds": 131.97197273606434,
+          "program_advisory_present": false,
+          "literal_advisories": [],
+          "source_rejections": [],
+          "feedback_trust": null,
+          "usage": {
+            "prompt_tokens": 9186,
+            "completion_tokens": 63,
+            "total_tokens": 22865,
+            "prompt_tokens_details": {
+              "text_tokens": 9186,
+              "audio_tokens": 0,
+              "image_tokens": 0,
+              "cached_tokens": 1152
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 13616,
+              "audio_tokens": 0,
+              "accepted_prediction_tokens": 0,
+              "rejected_prediction_tokens": 0
+            },
+            "num_sources_used": 0,
+            "cost_in_usd_ticks": 335641200
+          }
+        },
+        {
+          "receipt": "003.json",
+          "phase": "shard",
+          "shard": 2,
+          "model": "grok-4.7",
+          "status_code": 200,
+          "elapsed_seconds": 255.2043077739654,
+          "program_advisory_present": false,
+          "literal_advisories": [],
+          "source_rejections": [],
+          "feedback_trust": null,
+          "usage": {
+            "prompt_tokens": 13751,
+            "completion_tokens": 565,
+            "total_tokens": 38661,
+            "prompt_tokens_details": {
+              "text_tokens": 13751,
+              "audio_tokens": 0,
+              "image_tokens": 0,
+              "cached_tokens": 1152
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 24345,
+              "audio_tokens": 0,
+              "accepted_prediction_tokens": 0,
+              "rejected_prediction_tokens": 0
+            },
+            "num_sources_used": 0,
+            "cost_in_usd_ticks": 595795600
+          }
+        },
+        {
+          "receipt": "004.json",
+          "phase": "shard",
+          "shard": 3,
+          "model": "grok-4.7",
+          "status_code": 200,
+          "elapsed_seconds": 248.2389055879321,
+          "program_advisory_present": false,
+          "literal_advisories": [],
+          "source_rejections": [],
+          "feedback_trust": null,
+          "usage": {
+            "prompt_tokens": 15527,
+            "completion_tokens": 788,
+            "total_tokens": 40915,
+            "prompt_tokens_details": {
+              "text_tokens": 15527,
+              "audio_tokens": 0,
+              "image_tokens": 0,
+              "cached_tokens": 1152
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 24600,
+              "audio_tokens": 0,
+              "accepted_prediction_tokens": 0,
+              "rejected_prediction_tokens": 0
+            },
+            "num_sources_used": 0,
+            "cost_in_usd_ticks": 617623600
+          }
+        },
+        {
+          "receipt": "005.json",
+          "phase": "shard",
+          "shard": 4,
+          "model": "grok-4.7",
+          "status_code": 200,
+          "elapsed_seconds": 215.93415467999876,
+          "program_advisory_present": false,
+          "literal_advisories": [],
+          "source_rejections": [],
+          "feedback_trust": null,
+          "usage": {
+            "prompt_tokens": 16549,
+            "completion_tokens": 1210,
+            "total_tokens": 39608,
+            "prompt_tokens_details": {
+              "text_tokens": 16549,
+              "audio_tokens": 0,
+              "image_tokens": 0,
+              "cached_tokens": 1152
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 21849,
+              "audio_tokens": 0,
+              "accepted_prediction_tokens": 0,
+              "rejected_prediction_tokens": 0
+            },
+            "num_sources_used": 0,
+            "cost_in_usd_ticks": 577061600
+          }
+        },
+        {
+          "receipt": "006.json",
+          "phase": "shard",
+          "shard": 5,
+          "model": "grok-4.7",
+          "status_code": 200,
+          "elapsed_seconds": 253.35669313906692,
+          "program_advisory_present": false,
+          "literal_advisories": [],
+          "source_rejections": [],
+          "feedback_trust": null,
+          "usage": {
+            "prompt_tokens": 13880,
+            "completion_tokens": 278,
+            "total_tokens": 40787,
+            "prompt_tokens_details": {
+              "text_tokens": 13880,
+              "audio_tokens": 0,
+              "image_tokens": 0,
+              "cached_tokens": 1152
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 26629,
+              "audio_tokens": 0,
+              "accepted_prediction_tokens": 0,
+              "rejected_prediction_tokens": 0
+            },
+            "num_sources_used": 0,
+            "cost_in_usd_ticks": 637411600
+          }
+        },
+        {
+          "receipt": "007.json",
+          "phase": "shard",
+          "shard": 6,
+          "model": "grok-4.7",
+          "status_code": 200,
+          "elapsed_seconds": 237.87926809908822,
+          "program_advisory_present": false,
+          "literal_advisories": [],
+          "source_rejections": [],
+          "feedback_trust": null,
+          "usage": {
+            "prompt_tokens": 12709,
+            "completion_tokens": 489,
+            "total_tokens": 35300,
+            "prompt_tokens_details": {
+              "text_tokens": 12709,
+              "audio_tokens": 0,
+              "image_tokens": 0,
+              "cached_tokens": 1152
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 22102,
+              "audio_tokens": 0,
+              "accepted_prediction_tokens": 0,
+              "rejected_prediction_tokens": 0
+            },
+            "num_sources_used": 0,
+            "cost_in_usd_ticks": 541402400
+          }
+        },
+        {
+          "receipt": "008.json",
+          "phase": "shard",
+          "shard": 7,
+          "model": "grok-4.7",
+          "status_code": 200,
+          "elapsed_seconds": 151.47936141106766,
+          "program_advisory_present": true,
+          "literal_advisories": [
+            {
+              "kind": "disclosure_na_expansion_risk",
+              "fact_id": "MC-F2",
+              "evidence_ids": [
+                "source-0009"
+              ],
+              "reason": "cited source marks 不适用 without literal no-major-change wording; verify whether prose expands disclosure status into an unconfirmed economic claim"
+            }
+          ],
+          "source_rejections": [],
+          "feedback_trust": "untrusted_program_diagnostics_not_source_evidence",
+          "usage": {
+            "prompt_tokens": 15954,
+            "completion_tokens": 534,
+            "total_tokens": 29609,
+            "prompt_tokens_details": {
+              "text_tokens": 15954,
+              "audio_tokens": 0,
+              "image_tokens": 0,
+              "cached_tokens": 1152
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 13121,
+              "audio_tokens": 0,
+              "accepted_prediction_tokens": 0,
+              "rejected_prediction_tokens": 0
+            },
+            "num_sources_used": 0,
+            "cost_in_usd_ticks": 381174000
+          }
+        },
+        {
+          "receipt": "009.json",
+          "phase": "shard",
+          "shard": 8,
+          "model": "grok-4.7",
+          "status_code": 200,
+          "elapsed_seconds": 113.1826369559858,
+          "program_advisory_present": false,
+          "literal_advisories": [],
+          "source_rejections": [],
+          "feedback_trust": null,
+          "usage": {
+            "prompt_tokens": 8370,
+            "completion_tokens": 271,
+            "total_tokens": 19463,
+            "prompt_tokens_details": {
+              "text_tokens": 8370,
+              "audio_tokens": 0,
+              "image_tokens": 0,
+              "cached_tokens": 1152
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 10822,
+              "audio_tokens": 0,
+              "accepted_prediction_tokens": 0,
+              "rejected_prediction_tokens": 0
+            },
+            "num_sources_used": 0,
+            "cost_in_usd_ticks": 277338000
+          }
+        },
+        {
+          "receipt": "010.json",
+          "phase": "macro",
+          "shard": null,
+          "model": "grok-4.7",
+          "status_code": 200,
+          "elapsed_seconds": 115.21920471801423,
+          "program_advisory_present": false,
+          "literal_advisories": [],
+          "source_rejections": [],
+          "feedback_trust": null,
+          "usage": {
+            "prompt_tokens": 45440,
+            "completion_tokens": 395,
+            "total_tokens": 58287,
+            "prompt_tokens_details": {
+              "text_tokens": 45440,
+              "audio_tokens": 0,
+              "image_tokens": 0,
+              "cached_tokens": 1152
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 12452,
+              "audio_tokens": 0,
+              "accepted_prediction_tokens": 0,
+              "rejected_prediction_tokens": 0
+            },
+            "num_sources_used": 0,
+            "cost_in_usd_ticks": 565195600
+          }
+        },
+        {
+          "receipt": "011.json",
+          "phase": "repair",
+          "shard": null,
+          "model": "deepseek-v4-flash",
+          "status_code": 200,
+          "elapsed_seconds": 59.01622910797596,
+          "program_advisory_present": true,
+          "literal_advisories": [
+            {
+              "kind": "disclosure_na_expansion_risk",
+              "fact_id": "MC-F2",
+              "evidence_ids": [
+                "source-0009"
+              ],
+              "reason": "cited source marks 不适用 without literal no-major-change wording; verify whether prose expands disclosure status into an unconfirmed economic claim"
+            }
+          ],
+          "source_rejections": [],
+          "feedback_trust": "untrusted_program_diagnostics_not_source_evidence",
+          "usage": {
+            "prompt_tokens": 35536,
+            "completion_tokens": 9652,
+            "total_tokens": 45188,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 7060
+            }
+          }
+        },
+        {
+          "receipt": "012.json",
+          "phase": "verify",
+          "shard": null,
+          "model": "grok-4.7",
+          "status_code": 200,
+          "elapsed_seconds": 107.90307285997551,
+          "program_advisory_present": false,
+          "literal_advisories": [],
+          "source_rejections": [],
+          "feedback_trust": null,
+          "usage": {
+            "prompt_tokens": 41697,
+            "completion_tokens": 1410,
+            "total_tokens": 54716,
+            "prompt_tokens_details": {
+              "text_tokens": 41697,
+              "audio_tokens": 0,
+              "image_tokens": 0,
+              "cached_tokens": 33920
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 11609,
+              "audio_tokens": 0,
+              "accepted_prediction_tokens": 0,
+              "rejected_prediction_tokens": 0
+            },
+            "num_sources_used": 0,
+            "cost_in_usd_ticks": 376135200
+          }
+        }
+      ],
+      "charged_tokens": 425399,
+      "http_rejected_no_inference_count": 1,
+      "reported_cached_tokens": 44288,
+      "reported_reasoning_tokens": 188205
+    },
+    {
+      "instrument_id": "000157.SZ",
+      "wire_count": 8,
+      "wires": [
+        {
+          "receipt": "001.json",
+          "phase": "shard",
+          "shard": 1,
+          "model": "grok-4.7",
+          "status_code": 200,
+          "elapsed_seconds": 322.4813275290653,
+          "program_advisory_present": false,
+          "literal_advisories": [],
+          "source_rejections": [],
+          "feedback_trust": null,
+          "usage": {
+            "prompt_tokens": 16808,
+            "completion_tokens": 446,
+            "total_tokens": 49385,
+            "prompt_tokens_details": {
+              "text_tokens": 16808,
+              "audio_tokens": 0,
+              "image_tokens": 0,
+              "cached_tokens": 1152
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 32131,
+              "audio_tokens": 0,
+              "accepted_prediction_tokens": 0,
+              "rejected_prediction_tokens": 0
+            },
+            "num_sources_used": 0,
+            "cost_in_usd_ticks": 772990000
+          }
+        },
+        {
+          "receipt": "002.json",
+          "phase": "shard",
+          "shard": 2,
+          "model": "gpt-6.2-sol",
+          "status_code": 503,
+          "elapsed_seconds": 0.7042469520820305,
+          "program_advisory_present": false,
+          "literal_advisories": [],
+          "source_rejections": [],
+          "feedback_trust": null,
+          "usage": null
+        },
+        {
+          "receipt": "003.json",
+          "phase": "shard",
+          "shard": 2,
+          "model": "grok-4.7",
+          "status_code": 200,
+          "elapsed_seconds": 275.3969165410381,
+          "program_advisory_present": false,
+          "literal_advisories": [],
+          "source_rejections": [],
+          "feedback_trust": null,
+          "usage": {
+            "prompt_tokens": 19209,
+            "completion_tokens": 1728,
+            "total_tokens": 45058,
+            "prompt_tokens_details": {
+              "text_tokens": 19209,
+              "audio_tokens": 0,
+              "image_tokens": 0,
+              "cached_tokens": 1152
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 24121,
+              "audio_tokens": 0,
+              "accepted_prediction_tokens": 0,
+              "rejected_prediction_tokens": 0
+            },
+            "num_sources_used": 0,
+            "cost_in_usd_ticks": 652065600
+          }
+        },
+        {
+          "receipt": "004.json",
+          "phase": "shard",
+          "shard": 3,
+          "model": "grok-4.7",
+          "status_code": 200,
+          "elapsed_seconds": 113.95461869495921,
+          "program_advisory_present": true,
+          "literal_advisories": [
+            {
+              "kind": "disclosure_na_expansion_risk",
+              "fact_id": "mc-n2",
+              "evidence_ids": [
+                "source-0018",
+                "source-0033"
+              ],
+              "reason": "cited source marks 不适用 without literal no-major-change wording; verify whether prose expands disclosure status into an unconfirmed economic claim"
+            }
+          ],
+          "source_rejections": [],
+          "feedback_trust": "untrusted_program_diagnostics_not_source_evidence",
+          "usage": {
+            "prompt_tokens": 8217,
+            "completion_tokens": 258,
+            "total_tokens": 18599,
+            "prompt_tokens_details": {
+              "text_tokens": 8217,
+              "audio_tokens": 0,
+              "image_tokens": 0,
+              "cached_tokens": 1152
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 10124,
+              "audio_tokens": 0,
+              "accepted_prediction_tokens": 0,
+              "rejected_prediction_tokens": 0
+            },
+            "num_sources_used": 0,
+            "cost_in_usd_ticks": 261793200
+          }
+        },
+        {
+          "receipt": "005.json",
+          "phase": "macro",
+          "shard": null,
+          "model": "gpt-6.2-sol",
+          "status_code": 503,
+          "elapsed_seconds": 2.6354331040056422,
+          "program_advisory_present": true,
+          "literal_advisories": [],
+          "source_rejections": [
+            {
+              "fact_id": "sc-f1",
+              "stage": "extraction",
+              "reason": "narrative number is absent from cited source: 521.07亿元"
+            },
+            {
+              "fact_id": "sc-f2",
+              "stage": "extraction",
+              "reason": "narrative number is absent from cited source: 481.18亿元"
+            },
+            {
+              "fact_id": "sc-f3",
+              "stage": "extraction",
+              "reason": "narrative number is absent from cited source: 166.37亿元"
+            },
+            {
+              "fact_id": "sc-f4",
+              "stage": "extraction",
+              "reason": "narrative number is absent from cited source: 215.92亿元"
+            },
+            {
+              "fact_id": "sc-f5",
+              "stage": "extraction",
+              "reason": "uncertain metric original wording is absent from cited source: 营业收入"
+            },
+            {
+              "fact_id": "oi-f1",
+              "stage": "extraction",
+              "reason": "narrative number is absent from cited source: 374.97亿元"
+            },
+            {
+              "fact_id": "oi-f3",
+              "stage": "extraction",
+              "reason": "narrative number is absent from cited source: 52.73亿元"
+            },
+            {
+              "fact_id": "cc-f1",
+              "stage": "extraction",
+              "reason": "narrative number is absent from cited source: 20.29亿元"
+            },
+            {
+              "fact_id": "od-f1",
+              "stage": "extraction",
+              "reason": "narrative number is absent from cited source: 28.95亿元"
+            },
+            {
+              "fact_id": "od-f2",
+              "stage": "extraction",
+              "reason": "uncertain metric original wording is absent from cited source: 累计申请专利"
+            },
+            {
+              "fact_id": "mc-f3",
+              "stage": "extraction",
+              "reason": "narrative number is absent from cited source: 48.74亿元"
+            },
+            {
+              "fact_id": "mc-f4",
+              "stage": "extraction",
+              "reason": "uncertain metric original wording is absent from cited source: 农业机械海外销售规模同比增幅"
+            }
+          ],
+          "feedback_trust": "untrusted_program_diagnostics_not_source_evidence",
+          "usage": null
+        },
+        {
+          "receipt": "006.json",
+          "phase": "macro",
+          "shard": null,
+          "model": "grok-4.7",
+          "status_code": 200,
+          "elapsed_seconds": 89.88185938994866,
+          "program_advisory_present": true,
+          "literal_advisories": [],
+          "source_rejections": [
+            {
+              "fact_id": "sc-f1",
+              "stage": "extraction",
+              "reason": "narrative number is absent from cited source: 521.07亿元"
+            },
+            {
+              "fact_id": "sc-f2",
+              "stage": "extraction",
+              "reason": "narrative number is absent from cited source: 481.18亿元"
+            },
+            {
+              "fact_id": "sc-f3",
+              "stage": "extraction",
+              "reason": "narrative number is absent from cited source: 166.37亿元"
+            },
+            {
+              "fact_id": "sc-f4",
+              "stage": "extraction",
+              "reason": "narrative number is absent from cited source: 215.92亿元"
+            },
+            {
+              "fact_id": "sc-f5",
+              "stage": "extraction",
+              "reason": "uncertain metric original wording is absent from cited source: 营业收入"
+            },
+            {
+              "fact_id": "oi-f1",
+              "stage": "extraction",
+              "reason": "narrative number is absent from cited source: 374.97亿元"
+            },
+            {
+              "fact_id": "oi-f3",
+              "stage": "extraction",
+              "reason": "narrative number is absent from cited source: 52.73亿元"
+            },
+            {
+              "fact_id": "cc-f1",
+              "stage": "extraction",
+              "reason": "narrative number is absent from cited source: 20.29亿元"
+            },
+            {
+              "fact_id": "od-f1",
+              "stage": "extraction",
+              "reason": "narrative number is absent from cited source: 28.95亿元"
+            },
+            {
+              "fact_id": "od-f2",
+              "stage": "extraction",
+              "reason": "uncertain metric original wording is absent from cited source: 累计申请专利"
+            },
+            {
+              "fact_id": "mc-f3",
+              "stage": "extraction",
+              "reason": "narrative number is absent from cited source: 48.74亿元"
+            },
+            {
+              "fact_id": "mc-f4",
+              "stage": "extraction",
+              "reason": "uncertain metric original wording is absent from cited source: 农业机械海外销售规模同比增幅"
+            }
+          ],
+          "feedback_trust": "untrusted_program_diagnostics_not_source_evidence",
+          "usage": {
+            "prompt_tokens": 48044,
+            "completion_tokens": 13,
+            "total_tokens": 55787,
+            "prompt_tokens_details": {
+              "text_tokens": 48044,
+              "audio_tokens": 0,
+              "image_tokens": 0,
+              "cached_tokens": 1152
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 7730,
+              "audio_tokens": 0,
+              "accepted_prediction_tokens": 0,
+              "rejected_prediction_tokens": 0
+            },
+            "num_sources_used": 0,
+            "cost_in_usd_ticks": 478781200
+          }
+        },
+        {
+          "receipt": "007.json",
+          "phase": "repair",
+          "shard": null,
+          "model": "deepseek-v4-flash",
+          "status_code": 200,
+          "elapsed_seconds": 29.331700871000066,
+          "program_advisory_present": true,
+          "literal_advisories": [
+            {
+              "kind": "disclosure_na_expansion_risk",
+              "fact_id": "mc-n2",
+              "evidence_ids": [
+                "source-0018",
+                "source-0033"
+              ],
+              "reason": "cited source marks 不适用 without literal no-major-change wording; verify whether prose expands disclosure status into an unconfirmed economic claim"
+            }
+          ],
+          "source_rejections": [],
+          "feedback_trust": "untrusted_program_diagnostics_not_source_evidence",
+          "usage": {
+            "prompt_tokens": 36084,
+            "completion_tokens": 5751,
+            "total_tokens": 41835,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 5003
+            }
+          }
+        },
+        {
+          "receipt": "008.json",
+          "phase": "verify",
+          "shard": null,
+          "model": "grok-4.7",
+          "status_code": 200,
+          "elapsed_seconds": 139.90150289202575,
+          "program_advisory_present": false,
+          "literal_advisories": [],
+          "source_rejections": [],
+          "feedback_trust": null,
+          "usage": {
+            "prompt_tokens": 42525,
+            "completion_tokens": 979,
+            "total_tokens": 57751,
+            "prompt_tokens_details": {
+              "text_tokens": 42525,
+              "audio_tokens": 0,
+              "image_tokens": 0,
+              "cached_tokens": 33920
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 14247,
+              "audio_tokens": 0,
+              "accepted_prediction_tokens": 0,
+              "rejected_prediction_tokens": 0
+            },
+            "num_sources_used": 0,
+            "cost_in_usd_ticks": 426788400
+          }
+        }
+      ],
+      "charged_tokens": 268415,
+      "http_rejected_no_inference_count": 2,
+      "reported_cached_tokens": 38528,
+      "reported_reasoning_tokens": 93356
+    }
+  ],
+  "shard_wire_checks": [
+    {
+      "instrument_id": "000626.SZ",
+      "receipt": "001.json",
+      "shard": 1,
+      "actual_fact_ids_equal": true,
+      "actual_own_and_definition_source_hash_equal": true
+    },
+    {
+      "instrument_id": "600926.SH",
+      "receipt": "001.json",
+      "shard": 1,
+      "actual_fact_ids_equal": true,
+      "actual_own_and_definition_source_hash_equal": true
+    },
+    {
+      "instrument_id": "600926.SH",
+      "receipt": "002.json",
+      "shard": 1,
+      "actual_fact_ids_equal": true,
+      "actual_own_and_definition_source_hash_equal": true
+    },
+    {
+      "instrument_id": "600926.SH",
+      "receipt": "003.json",
+      "shard": 2,
+      "actual_fact_ids_equal": true,
+      "actual_own_and_definition_source_hash_equal": true
+    },
+    {
+      "instrument_id": "600926.SH",
+      "receipt": "004.json",
+      "shard": 2,
+      "actual_fact_ids_equal": true,
+      "actual_own_and_definition_source_hash_equal": true
+    },
+    {
+      "instrument_id": "600926.SH",
+      "receipt": "005.json",
+      "shard": 3,
+      "actual_fact_ids_equal": true,
+      "actual_own_and_definition_source_hash_equal": true
+    },
+    {
+      "instrument_id": "600926.SH",
+      "receipt": "006.json",
+      "shard": 4,
+      "actual_fact_ids_equal": true,
+      "actual_own_and_definition_source_hash_equal": true
+    },
+    {
+      "instrument_id": "600926.SH",
+      "receipt": "007.json",
+      "shard": 5,
+      "actual_fact_ids_equal": true,
+      "actual_own_and_definition_source_hash_equal": true
+    },
+    {
+      "instrument_id": "600926.SH",
+      "receipt": "008.json",
+      "shard": 6,
+      "actual_fact_ids_equal": true,
+      "actual_own_and_definition_source_hash_equal": true
+    },
+    {
+      "instrument_id": "600926.SH",
+      "receipt": "009.json",
+      "shard": 6,
+      "actual_fact_ids_equal": true,
+      "actual_own_and_definition_source_hash_equal": true
+    },
+    {
+      "instrument_id": "600926.SH",
+      "receipt": "010.json",
+      "shard": 7,
+      "actual_fact_ids_equal": true,
+      "actual_own_and_definition_source_hash_equal": true
+    },
+    {
+      "instrument_id": "600926.SH",
+      "receipt": "011.json",
+      "shard": 7,
+      "actual_fact_ids_equal": true,
+      "actual_own_and_definition_source_hash_equal": true
+    },
+    {
+      "instrument_id": "600926.SH",
+      "receipt": "012.json",
+      "shard": 8,
+      "actual_fact_ids_equal": true,
+      "actual_own_and_definition_source_hash_equal": true
+    },
+    {
+      "instrument_id": "300308.SZ",
+      "receipt": "001.json",
+      "shard": 1,
+      "actual_fact_ids_equal": true,
+      "actual_own_and_definition_source_hash_equal": true
+    },
+    {
+      "instrument_id": "300308.SZ",
+      "receipt": "002.json",
+      "shard": 1,
+      "actual_fact_ids_equal": true,
+      "actual_own_and_definition_source_hash_equal": true
+    },
+    {
+      "instrument_id": "300308.SZ",
+      "receipt": "003.json",
+      "shard": 2,
+      "actual_fact_ids_equal": true,
+      "actual_own_and_definition_source_hash_equal": true
+    },
+    {
+      "instrument_id": "300308.SZ",
+      "receipt": "004.json",
+      "shard": 2,
+      "actual_fact_ids_equal": true,
+      "actual_own_and_definition_source_hash_equal": true
+    },
+    {
+      "instrument_id": "300308.SZ",
+      "receipt": "005.json",
+      "shard": 3,
+      "actual_fact_ids_equal": true,
+      "actual_own_and_definition_source_hash_equal": true
+    },
+    {
+      "instrument_id": "300308.SZ",
+      "receipt": "006.json",
+      "shard": 4,
+      "actual_fact_ids_equal": true,
+      "actual_own_and_definition_source_hash_equal": true
+    },
+    {
+      "instrument_id": "300308.SZ",
+      "receipt": "007.json",
+      "shard": 5,
+      "actual_fact_ids_equal": true,
+      "actual_own_and_definition_source_hash_equal": true
+    },
+    {
+      "instrument_id": "603882.SH",
+      "receipt": "001.json",
+      "shard": 1,
+      "actual_fact_ids_equal": true,
+      "actual_own_and_definition_source_hash_equal": true
+    },
+    {
+      "instrument_id": "603882.SH",
+      "receipt": "002.json",
+      "shard": 2,
+      "actual_fact_ids_equal": true,
+      "actual_own_and_definition_source_hash_equal": true
+    },
+    {
+      "instrument_id": "300413.SZ",
+      "receipt": "001.json",
+      "shard": 1,
+      "actual_fact_ids_equal": true,
+      "actual_own_and_definition_source_hash_equal": true
+    },
+    {
+      "instrument_id": "300413.SZ",
+      "receipt": "002.json",
+      "shard": 1,
+      "actual_fact_ids_equal": true,
+      "actual_own_and_definition_source_hash_equal": true
+    },
+    {
+      "instrument_id": "300413.SZ",
+      "receipt": "003.json",
+      "shard": 2,
+      "actual_fact_ids_equal": true,
+      "actual_own_and_definition_source_hash_equal": true
+    },
+    {
+      "instrument_id": "300413.SZ",
+      "receipt": "004.json",
+      "shard": 3,
+      "actual_fact_ids_equal": true,
+      "actual_own_and_definition_source_hash_equal": true
+    },
+    {
+      "instrument_id": "300413.SZ",
+      "receipt": "005.json",
+      "shard": 4,
+      "actual_fact_ids_equal": true,
+      "actual_own_and_definition_source_hash_equal": true
+    },
+    {
+      "instrument_id": "300413.SZ",
+      "receipt": "006.json",
+      "shard": 5,
+      "actual_fact_ids_equal": true,
+      "actual_own_and_definition_source_hash_equal": true
+    },
+    {
+      "instrument_id": "300413.SZ",
+      "receipt": "007.json",
+      "shard": 6,
+      "actual_fact_ids_equal": true,
+      "actual_own_and_definition_source_hash_equal": true
+    },
+    {
+      "instrument_id": "300413.SZ",
+      "receipt": "008.json",
+      "shard": 7,
+      "actual_fact_ids_equal": true,
+      "actual_own_and_definition_source_hash_equal": true
+    },
+    {
+      "instrument_id": "300413.SZ",
+      "receipt": "009.json",
+      "shard": 8,
+      "actual_fact_ids_equal": true,
+      "actual_own_and_definition_source_hash_equal": true
+    },
+    {
+      "instrument_id": "000157.SZ",
+      "receipt": "001.json",
+      "shard": 1,
+      "actual_fact_ids_equal": true,
+      "actual_own_and_definition_source_hash_equal": true
+    },
+    {
+      "instrument_id": "000157.SZ",
+      "receipt": "002.json",
+      "shard": 2,
+      "actual_fact_ids_equal": true,
+      "actual_own_and_definition_source_hash_equal": true
+    },
+    {
+      "instrument_id": "000157.SZ",
+      "receipt": "003.json",
+      "shard": 2,
+      "actual_fact_ids_equal": true,
+      "actual_own_and_definition_source_hash_equal": true
+    },
+    {
+      "instrument_id": "000157.SZ",
+      "receipt": "004.json",
+      "shard": 3,
+      "actual_fact_ids_equal": true,
+      "actual_own_and_definition_source_hash_equal": true
+    }
+  ],
+  "full_packet_prefixes": {
+    "000626.SZ": [
+      {
+        "phase": "macro",
+        "sha256": "558c5ed112ba0312676a1894e8c0781818593f697d1a122cfeacc02bf565a127",
+        "model": "grok-4.7"
+      },
+      {
+        "phase": "repair",
+        "sha256": "558c5ed112ba0312676a1894e8c0781818593f697d1a122cfeacc02bf565a127",
+        "model": "deepseek-v4-flash"
+      },
+      {
+        "phase": "verify",
+        "sha256": "558c5ed112ba0312676a1894e8c0781818593f697d1a122cfeacc02bf565a127",
+        "model": "grok-4.7"
+      }
+    ],
+    "600926.SH": [
+      {
+        "phase": "macro",
+        "sha256": "dd01ee6b7772808de0f1a7e26f996bbfa5bfe8927f6db617b1d8e77102b77934",
+        "model": "grok-4.7"
+      },
+      {
+        "phase": "repair",
+        "sha256": "dd01ee6b7772808de0f1a7e26f996bbfa5bfe8927f6db617b1d8e77102b77934",
+        "model": "deepseek-v4-flash"
+      },
+      {
+        "phase": "verify",
+        "sha256": "dd01ee6b7772808de0f1a7e26f996bbfa5bfe8927f6db617b1d8e77102b77934",
+        "model": "grok-4.7"
+      }
+    ],
+    "300308.SZ": [
+      {
+        "phase": "macro",
+        "sha256": "2ccf891c3cc47f211f8852eb27f04a8d028a9dc405165365f3d787b5aaff73cb",
+        "model": "grok-4.7"
+      },
+      {
+        "phase": "repair",
+        "sha256": "2ccf891c3cc47f211f8852eb27f04a8d028a9dc405165365f3d787b5aaff73cb",
+        "model": "deepseek-v4-flash"
+      },
+      {
+        "phase": "verify",
+        "sha256": "2ccf891c3cc47f211f8852eb27f04a8d028a9dc405165365f3d787b5aaff73cb",
+        "model": "gpt-6.2-sol"
+      },
+      {
+        "phase": "verify",
+        "sha256": "2ccf891c3cc47f211f8852eb27f04a8d028a9dc405165365f3d787b5aaff73cb",
+        "model": "grok-4.7"
+      }
+    ],
+    "603882.SH": [
+      {
+        "phase": "macro",
+        "sha256": "5f242daefce2878ecd3d04064dbfba0067374db52468ae6c7f5ee2ff2cb6a34f",
+        "model": "grok-4.7"
+      },
+      {
+        "phase": "repair",
+        "sha256": "5f242daefce2878ecd3d04064dbfba0067374db52468ae6c7f5ee2ff2cb6a34f",
+        "model": "glm-5.3-flash"
+      },
+      {
+        "phase": "verify",
+        "sha256": "5f242daefce2878ecd3d04064dbfba0067374db52468ae6c7f5ee2ff2cb6a34f",
+        "model": "gpt-6.2-sol"
+      },
+      {
+        "phase": "verify",
+        "sha256": "5f242daefce2878ecd3d04064dbfba0067374db52468ae6c7f5ee2ff2cb6a34f",
+        "model": "grok-4.7"
+      }
+    ],
+    "300413.SZ": [
+      {
+        "phase": "macro",
+        "sha256": "84a116f8177afd971e91b5c859b366bf9af1ab09f9a162e7823aa540efa9fa6e",
+        "model": "grok-4.7"
+      },
+      {
+        "phase": "repair",
+        "sha256": "84a116f8177afd971e91b5c859b366bf9af1ab09f9a162e7823aa540efa9fa6e",
+        "model": "deepseek-v4-flash"
+      },
+      {
+        "phase": "verify",
+        "sha256": "84a116f8177afd971e91b5c859b366bf9af1ab09f9a162e7823aa540efa9fa6e",
+        "model": "grok-4.7"
+      }
+    ],
+    "000157.SZ": [
+      {
+        "phase": "macro",
+        "sha256": "5245a2bb59aeabf75f7664c5b9e5ddfbd93733b6aafe48e3f527aaeec8aeca26",
+        "model": "gpt-6.2-sol"
+      },
+      {
+        "phase": "macro",
+        "sha256": "5245a2bb59aeabf75f7664c5b9e5ddfbd93733b6aafe48e3f527aaeec8aeca26",
+        "model": "grok-4.7"
+      },
+      {
+        "phase": "repair",
+        "sha256": "5245a2bb59aeabf75f7664c5b9e5ddfbd93733b6aafe48e3f527aaeec8aeca26",
+        "model": "deepseek-v4-flash"
+      },
+      {
+        "phase": "verify",
+        "sha256": "5245a2bb59aeabf75f7664c5b9e5ddfbd93733b6aafe48e3f527aaeec8aeca26",
+        "model": "grok-4.7"
+      }
+    ]
+  },
+  "new_model_calls": 0
+}

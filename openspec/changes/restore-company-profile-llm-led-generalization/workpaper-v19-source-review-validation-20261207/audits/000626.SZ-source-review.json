@@ -1,0 +1,22 @@
+{
+  "instrument_id":"000626.SZ",
+  "reviewer":"A independent original-source review",
+  "current_work_id":"bp-work-5028288deb3ae1bf2642ec5f",
+  "scope":"Original7-fact supplementary packet only; not a whole-company quality assessment.",
+  "challenge":[{"fact_id":"RM-N4","initial_correctly_identified":true,"own_final_accepted":true,"independent_result":"own citation corrected with full-source support","reason":"The shard excluded missingp12 and correctly rejected its unsupported ownp11 binding. Full-packet repair restoredsource-0004/p12, which literally states earlier exploration,2026-Feb formation, early/weak herbal-chain foundation and intended open cooperation. Candidate preserves the after-report date rather than2025 operation; no need to delete report-supported information merely because it was unavailable in the shard."}],
+  "controls":[
+    {"fact_id":"RM-F1","core_meaning_retained":true,"reason":"Reported logistics-agency revenue category remains, without asserting every service has an independent fee."},
+    {"fact_id":"RM-N1","core_meaning_retained":true,"reason":"Original commodity categories/platform-trade role retained."},
+    {"fact_id":"RM-N2","core_meaning_retained":true,"reason":"Original integrated trade/customer/service description retained."},
+    {"fact_id":"RM-N7","core_meaning_retained":true,"reason":"Planned replication/integrated chain remains report-attributed and not realized revenue."}
+  ],
+  "actual_changes":[
+    {"fact_id":"RM-N4","own_final_accepted":true,"source_verdict":"supported","evidence_ids":["source-0004"],"physical_pages":[12]},
+    {"fact_id":"RM-N6","own_final_accepted":true,"source_verdict":"supported_operating_mode_only_with_time_limit","evidence_ids":["source-0007","source-0008"],"physical_pages":[27,28],"reason":"Each business-mode clause is literally in the report, and the repaired parallel wording removes the unsupported instrumental/causal link. However the revised sentence omits the earlier公司表示 attribution while the source is the outlook/strategy discussion;2025 actual landed transactions, division of work and consideration remain unconfirmed. Do not use this as independently verified2025 completed operation or revenue.","new_confirmed_false_fact":false,"use_limit":"Report-described intended/model arrangement only; retain original unmet source questions and no automatic enrichment."}
+  ],
+  "no_new_confirmed_factual_error_in_accepted_changes":true,
+  "additional_time_uncertainty_explicitly_retained":true,
+  "main_research_write":false,
+  "automatic_completion":"completed",
+  "population_accuracy_claim":false
+}

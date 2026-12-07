@@ -1,0 +1,50 @@
+{
+  "schema_version": "company_profile_6gy_actual_read_consistency.v1",
+  "checked_at": "2026-12-07T03:58:25.421280+00:00",
+  "helper_sha256": "f99547666f6ba26f9402edd618c9eee8da3477e06d2b21f5b0238a54c091fe41",
+  "semantic_quality": "not_assessed",
+  "formal_acceptance": "not_assessed",
+  "production_authorization": "not_authorized",
+  "business_entries_executed": 0,
+  "model_requests": 0,
+  "network_requests": 0,
+  "runtime_sha256": "0b3bb94db5d7d8b14891dd6a64e6c1caea4ec4e9dd9106e1cb26bd480573f26b",
+  "companies": [],
+  "verification_executed": true,
+  "final_status_sha256": "6aa6fc762f749c748d6b0ec1d8743a421f8952c695401473452f7dd0266c5729",
+  "frozen_app": "/home/python/Quote/data/QuoteBak/company-profile-6gy-live-quzpu8eg/app",
+  "frozen_app_files_verified": 403,
+  "state": "failed",
+  "error_type": "QuoteSystemError",
+  "error": "[CONFIG_002] Failed to initialize logging: [CONFIG_002] Failed to configure logging from config file: 6.GY read verification denies foreign_file.write",
+  "input_hashes_unchanged": true,
+  "protected_input_files": 432,
+  "protected_input_manifest_sha256": "470ef4bb5c0e83f2332be3dbac62d4078086915ae255113abadfa8938579dac2",
+  "exports": [],
+  "cleanup": {
+    "state": "removed",
+    "root": "/home/python/Quote/data/QuoteBak/company-profile-6gy-read-se354h7a",
+    "ownership_and_identity_verified": true,
+    "other_same_uid_processes_checked": 1,
+    "other_process_references": [],
+    "source_hashes_verified_before_cleanup": true,
+    "files_removed": 0,
+    "bytes_removed": 0,
+    "root_exists_after": false
+  },
+  "denied_side_effect_attempts": [
+    "os.mkdir",
+    "os.mkdir",
+    "foreign_file.write",
+    "os.mkdir",
+    "foreign_file.write"
+  ],
+  "guards": {
+    "installed_before_application_imports": true,
+    "socket": "deny_all",
+    "sqlite_connect": "deny_all",
+    "database_files": "deny_all",
+    "subprocesses": "deny_all",
+    "writes": "receipt_and_new_owned_export_root_only"
+  }
+}

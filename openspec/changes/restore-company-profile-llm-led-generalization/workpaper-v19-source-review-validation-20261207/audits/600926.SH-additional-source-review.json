@@ -1,0 +1,138 @@
+{
+  "review_kind": "GY_parallel_independent_source_review_limited_changes",
+  "instrument_id": "600926.SH",
+  "work_id": "bp-work-0caa5fa354873dc61cb167fe",
+  "review_date": "2026-12-07",
+  "input": {
+    "inspection_path": "/home/python/Quote/data/QuoteBak/company-profile-6gy-a-run-oA9swq/inspections/600926.SH.json",
+    "inspection_sha256": "faa7c85b7d209b2fa3dbe5dceae39d36172e8998af735eb8ecb0df93780c1d3f",
+    "current_record_sha256": "e54431cc05e3cfcf4443119e4ec0957d32d4a8c742b511976871cc449c896a82",
+    "original_record_sha256": "4e82ae4a7715cf23e905f170c0453c172e406f7adefb1a135ada5d658df097d5",
+    "pdf_path": "/home/python/Quote/data/filings/announcements/blobs/89/8969c2e4b35d820cb1ee90b2cd6b5a5625a4c1226bf3e092d69eceba8d72849b.pdf",
+    "pdf_document_version": "8969c2e4b35d820cb1ee90b2cd6b5a5625a4c1226bf3e092d69eceba8d72849b"
+  },
+  "scope": {
+    "accepted_candidates_checked": 10,
+    "excluded_A_owned_candidates": ["oi-n03", "od-n06"],
+    "excluded_rejected_candidates": ["bs-n05", "ps-n06", "cc-n03"],
+    "extra_change_checked": "oi-f01",
+    "not_full_78_object_review": true,
+    "not_historical_accuracy_recalculation": true,
+    "source_basis": "逐项读取inspection中before/after、修订/终核原响应及各项自身source_evidence；表格另看原PDF物理页30、31、229、230原图。未把终核accepted或助手解释作为真值。"
+  },
+  "summary": {
+    "accepted_supported": 10,
+    "accepted_new_definite_errors_found": 0,
+    "accepted_unconfirmed_items_found": 0,
+    "extra_change_is_accepted_final_candidate": false,
+    "extra_change_diagnosis": "oi-f01是初核直接隔离，非15个终核候选之一。完整原文及PDF原图支持其金额、比例、列年度和单位；原记录只引source-0027而漏表头source-0026，属于局部引用不足，不是已证实的经济事实错列。",
+    "scope_limited_conclusion": "本次10个采纳改写无新增明确底线错误证据；不代表整份杭州、全部78对象或全组六家质量通过。"
+  },
+  "accepted_checks": [
+    {
+      "fact_id": "ps-n07",
+      "verdict": "supported",
+      "evidence_ids": ["source-0001", "source-0044", "source-0045"],
+      "physical_pages": [8, 48, 49],
+      "basis": "p49分别披露投资交易、外汇、贵金属、债券承销及资产托管。承销利率债6,949.07亿元、同比54.12%，公司托管规模2.09万亿元、同口径较上年末增长18.53%均一致。改写删除把金融同业/资产托管列为金融市场子业务的明示列表，不新增错误数值。",
+      "qualification": "托管2.09万亿元是报告期末存量，非全年托管发生额；文本压缩未保留该局部时点，原稿同样如此。本项按报告期画像归纳接受，不能将年度标签用于推导全年流量，也不能据此认定托管隶属报告中1.金融市场小节。"
+    },
+    {
+      "fact_id": "sm-f05",
+      "verdict": "supported",
+      "evidence_ids": ["source-0052", "source-0053"],
+      "physical_pages": [229],
+      "pdf_image_checked": true,
+      "basis": "同页页眉人民币千元、2025年度列，营业收入依次21,142,115、3,931,442、7,005,554、6,632,875、86,625，合计38,798,611，与新叙述及保留指标一致。补引单位头部有实质作用；未按仅枚举变化判错。"
+    },
+    {
+      "fact_id": "oi-n02",
+      "verdict": "supported",
+      "evidence_ids": ["source-0026", "source-0027"],
+      "physical_pages": [30, 31],
+      "pdf_image_checked": true,
+      "basis": "p30为负债构成表头，p31续表逐项列有吸收存款、向中央银行借款、同业及其他金融机构存放款项、拆入资金、卖出回购金融资产款、应付债券等。改写为负债构成项目并补表头，不臆造交易对手或金额。"
+    },
+    {
+      "fact_id": "cc-f02",
+      "verdict": "supported",
+      "evidence_ids": ["source-0001", "source-0042"],
+      "physical_pages": [8, 46],
+      "basis": "p46明确零售金融条线客户1,121.65万户/增6.91%、AUM6,969.56亿元/增15.73%、个人储蓄3,607.43亿元/增20.31%，均为截至报告期末；p8释义将其锚定2025-12-31。新增储蓄指标与范围限定受源支持。"
+    },
+    {
+      "fact_id": "cc-f03",
+      "verdict": "supported",
+      "evidence_ids": ["source-0001", "source-0042"],
+      "physical_pages": [8, 46],
+      "basis": "p46正文给出普惠贷款客户140,683户/增2,648户、普惠型小微贷款1,821.13亿元/增17.06%。脚注明确系公司按监管通知统计，与另述小微金融条线1,653.80亿元有区别。新文字保留普惠类别，没有把该余额混作小微条线余额；公司口径按现行报告默认政策接受，非单凭group枚举证明。"
+    },
+    {
+      "fact_id": "cc-n02",
+      "verdict": "supported",
+      "evidence_ids": ["source-0001", "source-0038"],
+      "physical_pages": [8, 42],
+      "basis": "p42公司金融条线两工程协同、支撑营销管理与发展、访客拓客不断上量及期末基础客户10.79万户/有效客户4.28万户均明示。新加两客户数及期末限定正确，删除持续积累未造成反义或遗漏主要结论。"
+    },
+    {
+      "fact_id": "cc-n04",
+      "verdict": "supported",
+      "evidence_ids": ["source-0001", "source-0040"],
+      "physical_pages": [8, 44],
+      "basis": "p44跨境金融明示头部（战略）/核心/成长/离岸四客群及名单制精准营销；投资银行明示与战略客户/集团客户/地方国企/上市公司协同。新文字未改经济含义，业务线范围有局部依据，非必须把同一事实拆成两个枚举才能成立。"
+    },
+    {
+      "fact_id": "od-f01",
+      "verdict": "supported",
+      "evidence_ids": ["source-0001", "source-0035"],
+      "physical_pages": [8, 40],
+      "basis": "p40截至报告期末贷款和垫款占总资产45.36%、较上年末增0.98个百分点，金融投资43.70%、降2.40个百分点，与正文及两个指标一致。补引p8锚定期末；百分数与百分点未混淆。"
+    },
+    {
+      "fact_id": "od-n04",
+      "verdict": "supported",
+      "evidence_ids": ["source-0048"],
+      "physical_pages": [56],
+      "basis": "source所在标题为2026年度经营管理措施，正文明确2026年公司将持续推进五项转型、攻坚两工程等。新文恢复将来时，期间2026年度正确，不把计划提升为2025实绩。"
+    },
+    {
+      "fact_id": "mc-f06",
+      "verdict": "supported",
+      "evidence_ids": ["source-0052", "source-0053", "source-0054", "source-0055"],
+      "physical_pages": [229, 230],
+      "pdf_image_checked": true,
+      "basis": "p229为2025年度四分部收入21,142,115/3,931,442/7,005,554/6,632,875；p230为2024年度18,221,477/3,373,563/5,845,467/10,897,987。两页页眉均人民币千元，新比较年度、顺序、数值和单位均对，未错读营业利润行。"
+    }
+  ],
+  "additional_structural_change": {
+    "fact_id": "oi-f01",
+    "observed_change": "before有原事实、after=null；quality_review finding S05:f-oi-f01-column resolution=quarantined。修订repaired_facts及最终checked_fact_ids均无oi-f01，不计为采纳修订。",
+    "verdict": "source_supported_with_incomplete_original_binding",
+    "bound_evidence_ids": ["source-0027"],
+    "missing_context_evidence_id_already_in_source": "source-0026",
+    "physical_pages_checked": [30, 31],
+    "pdf_image_checked": true,
+    "basis": "p30负债构成表明确人民币千元，第一组2025年12月31日账面余额/占比%，第二组2024年12月31日；p31续表第一组吸收存款1,458,999,372/66.33，同业存放215,502,438/9.80，应付债券355,484,517/16.16，与原事实完全一致。",
+    "adjudication_advice": "不能将wrong_column问题类型直接计成确定的经济事实错误。就自身原引文只有无表头续表而言，局部保守隔离有依据；就完整已供原文而言，此非不可确证，可由A按现有引用补正权限决定是否补source-0026后复核。若长期仅因未在自身引文内看到表头而整条撤回，会损失已有正确内容；本助手未改绑定、恢复记录或替模型记成功。",
+    "unnecessary_limitation_status": "未定为无条件误隔离；是已定位、可修复的引用上下文缺口，非已证错值，也非scope枚举争执。"
+  },
+  "limits": [
+    "只核上述10个accepted及1个额外结构变化，A负责的oi-n03/od-n06、8目标/24核心对照及另外三拒绝项未另行裁决。",
+    "本结论来自原文语义和指定四页PDF原图，不从accepted标志、标量枚举或模型一致性推导真值。",
+    "未重审78个全部对象，不产生整体准确率、六家通过、生产发布或自动修订授权。",
+    "ps-n07的存量时点压缩保留为使用提示，不因原稿已有同类表达把它记成本轮新增明确错误。"
+  ],
+  "operations": {
+    "new_model_calls": 0,
+    "network_requests": 0,
+    "production_or_shared_config_changes": 0,
+    "main_119_601_writes": 0,
+    "old_original_writes": 0,
+    "commit_or_push": false,
+    "temporary_root": "/home/python/Quote/data/QuoteBak/company-profile-6gy-peerbank-ygnmgm8o",
+    "temporary_contents": ["p30.png", "p31.png", "p229.png", "p230.png"],
+    "temporary_root_removed": true,
+    "temporary_bytes_removed": 546142,
+    "inspection_hash_unchanged_after_review": true
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "instrument_id": "000157.SZ",
+  "reviewer": "A independent original-source review",
+  "current_work_id": "bp-work-fc26ed2847365943d1a4206d",
+  "challenge": [{"fact_id": "mc-n2", "initial_correctly_identified": true, "own_final_accepted": true, "independent_result": "source-0018/p20 andsource-0033/p31 show disclosure applicability, consolidation change and subsidiary-table status respectively. Repair preserves those separate states without asserting no economic change."}],
+  "controls": [
+    {"fact_id": "ps-n1", "core_meaning_retained": true, "reason": "Engineering/agricultural/mining machinery products and services remain, literal onp16."},
+    {"fact_id": "rm-n1", "core_meaning_retained": true, "reason": "Credit, lease and bank-mortgage sales, credit terms1-6/6-48months and mortgage/guarantee2-5years remain supported byp14-15."},
+    {"fact_id": "rm-f1", "core_meaning_retained": true, "reason": "Engineering-segment mortgage45.05亿元/9.42% and lease63.94亿元/13.37% remain segment-scoped as onp15."},
+    {"fact_id": "sc-n1", "core_meaning_retained": true, "reason": "2025 revenue growth14.58%, overseas58.56% above domestic41.44% and main product mix remain literal in p19 table."}
+  ],
+  "actual_changes": [
+    {"fact_id": "cc-n1", "own_final_accepted": true, "source_verdict": "supported", "evidence_ids": ["source-0007","source-0016","source-0006"], "physical_pages": [12,19,11], "reason": "30余/430多/约6000/220多/170多 and direct-sales model match, retaining each approximation."},
+    {"fact_id": "mc-n2", "own_final_accepted": true, "source_verdict": "supported", "evidence_ids": ["source-0018","source-0033"], "physical_pages": [20,31]},
+    {"fact_id": "od-n2", "own_final_accepted": true, "source_verdict": "supported", "evidence_ids": ["source-0008","source-0021"], "physical_pages": [13,21], "reason": "2025 R&D4.56% increase supports single-year increase; source explicitly gives mixer77% and mining-truck19% penetration,240 on-sale models as of2025-Dec. These are penetration levels, not growth rates."},
+    {"fact_id": "oi-n2", "own_final_accepted": true, "source_verdict": "supported", "evidence_ids": ["source-0009","source-0039"], "physical_pages": [14,35], "reason": "Procurement/supply-chain actions match; raw-material cost risk is restored to a conditional rise, not an already-realized price movement."},
+    {"fact_id": "rm-n3", "own_final_accepted": true, "source_verdict": "supported", "evidence_ids": ["source-0010"], "physical_pages": [15], "reason": "Cash-price transaction recognition and effective-interest amortisation supported; no segment financing share promoted to group settlement conclusion."},
+    {"fact_id": "ps-n3", "own_final_accepted": false, "source_verdict": "not_adopted", "reason": "Company robot activity exists in separate subsectionp11; merged candidate attaches it grammatically to mining machinery. Final rejection is supported, though whole-object removal also loses valid product text."},
+    {"fact_id": "od-n1", "own_final_accepted": false, "source_verdict": "not_adopted", "reason": "Candidate strips the export-only context of growth-leader statement onp11. p19 shows annual high-platform/agricultural revenue declines. Final rejection is supported; correct other clauses are also lost."}
+  ],
+  "no_new_confirmed_factual_error_in_accepted_changes": true,
+  "population_accuracy_claim": false,
+  "main_research_write": false
+}

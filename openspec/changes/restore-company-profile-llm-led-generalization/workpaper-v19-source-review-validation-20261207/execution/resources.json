@@ -1,0 +1,752 @@
+{
+  "scope": "This one GY fixed-six original-input comparison only; eighteen-million-five-hundred-thousand is a ceiling, not actual supplier tokens.",
+  "companies": [
+    {
+      "instrument_id": "000626.SZ",
+      "state": "completed",
+      "items": [
+        {
+          "instrument_id": "000626.SZ",
+          "request_id": "6gy-source-review-000626.SZ",
+          "state": "completed",
+          "work_id": "bp-work-5028288deb3ae1bf2642ec5f",
+          "review_status": "completed"
+        }
+      ],
+      "physical_requests": 4,
+      "conservative_tokens": 96381,
+      "recoveries": 0,
+      "actual_models": {
+        "grok-4.7": 3,
+        "deepseek-v4-flash": 1
+      },
+      "actual_profiles": {
+        "workpaper_review__scorpio_grok": 3,
+        "semantic_extraction__scorpio_deepseek": 1
+      },
+      "reported_usage_sum": {
+        "input_tokens": 48114,
+        "output_tokens": 6193,
+        "total_tokens": 96381,
+        "cached_tokens": 3456,
+        "reasoning_tokens": 46900
+      },
+      "unknown_reserved_attempts": 0,
+      "http_rejected_no_inference_count": 0,
+      "cached_token_reporting_attempts": 4,
+      "reasoning_token_reporting_attempts": 4,
+      "cost_cny": "unknown",
+      "ledger_sha256": "056bda0038165ca878ed7d0e15ff3c3c0f5c414f53a497ea9e71bdbedf12ffbd",
+      "pool_source_summary": {
+        "scorpio:grok-4.7": {
+          "attempts": 3,
+          "successes": 3,
+          "http_failures": 0,
+          "http_rejected_no_inference": 0,
+          "other_failures": 0,
+          "http_status_codes": []
+        },
+        "scorpio:deepseek-flash": {
+          "attempts": 1,
+          "successes": 1,
+          "http_failures": 0,
+          "http_rejected_no_inference": 0,
+          "other_failures": 0,
+          "http_status_codes": []
+        }
+      },
+      "review_calls": [
+        {
+          "purpose": "review_profile_workpaper",
+          "request_id": "bp-work-5028288deb3ae1bf2642ec5f:workpaper:review:shard-01",
+          "model": "grok-4.7",
+          "source_label": "scorpio:grok-4.7",
+          "reasoning_effort": "high"
+        },
+        {
+          "purpose": "review_profile_workpaper",
+          "request_id": "bp-work-5028288deb3ae1bf2642ec5f:workpaper:review:macro",
+          "model": "grok-4.7",
+          "source_label": "scorpio:grok-4.7",
+          "reasoning_effort": "high"
+        },
+        {
+          "purpose": "repair_profile_workpaper",
+          "request_id": "bp-work-5028288deb3ae1bf2642ec5f:workpaper:repair",
+          "model": "deepseek-v4-flash",
+          "source_label": "scorpio:deepseek-flash",
+          "reasoning_effort": "high"
+        },
+        {
+          "purpose": "verify_profile_workpaper_repair",
+          "request_id": "bp-work-5028288deb3ae1bf2642ec5f:workpaper:repair-verify",
+          "model": "grok-4.7",
+          "source_label": "scorpio:grok-4.7",
+          "reasoning_effort": "high"
+        }
+      ],
+      "old_retained_extraction_calls_charged_again": false
+    },
+    {
+      "instrument_id": "600926.SH",
+      "state": "completed",
+      "items": [
+        {
+          "instrument_id": "600926.SH",
+          "request_id": "6gy-source-review-600926.SH",
+          "state": "completed",
+          "work_id": "bp-work-0caa5fa354873dc61cb167fe",
+          "review_status": "completed_with_open_findings"
+        }
+      ],
+      "physical_requests": 15,
+      "conservative_tokens": 523728,
+      "recoveries": 4,
+      "actual_models": {
+        "gpt-6.2-sol": 4,
+        "grok-4.7": 10,
+        "deepseek-v4-flash": 1
+      },
+      "actual_profiles": {
+        "workpaper_review__scorpio_chatgpt_sol": 4,
+        "workpaper_review__scorpio_grok": 10,
+        "semantic_extraction__scorpio_deepseek": 1
+      },
+      "reported_usage_sum": {
+        "input_tokens": 251060,
+        "output_tokens": 32168,
+        "total_tokens": 523728,
+        "cached_tokens": 48640,
+        "reasoning_tokens": 261431
+      },
+      "unknown_reserved_attempts": 0,
+      "http_rejected_no_inference_count": 4,
+      "cached_token_reporting_attempts": 11,
+      "reasoning_token_reporting_attempts": 11,
+      "cost_cny": "unknown",
+      "ledger_sha256": "a6bdaea265b7ca44fca48762bee1fe8d64623fd35ac9f84cfad4098b8bb3034c",
+      "pool_source_summary": {
+        "scorpio:chatgpt-sol": {
+          "attempts": 4,
+          "successes": 0,
+          "http_failures": 4,
+          "http_rejected_no_inference": 4,
+          "other_failures": 0,
+          "http_status_codes": [
+            503
+          ]
+        },
+        "scorpio:grok-4.7": {
+          "attempts": 10,
+          "successes": 10,
+          "http_failures": 0,
+          "http_rejected_no_inference": 0,
+          "other_failures": 0,
+          "http_status_codes": []
+        },
+        "scorpio:deepseek-flash": {
+          "attempts": 1,
+          "successes": 1,
+          "http_failures": 0,
+          "http_rejected_no_inference": 0,
+          "other_failures": 0,
+          "http_status_codes": []
+        }
+      },
+      "review_calls": [
+        {
+          "purpose": "review_profile_workpaper",
+          "request_id": "bp-work-0caa5fa354873dc61cb167fe:workpaper:review:shard-01",
+          "model": "grok-4.7",
+          "source_label": "scorpio:grok-4.7",
+          "reasoning_effort": "high"
+        },
+        {
+          "purpose": "review_profile_workpaper",
+          "request_id": "bp-work-0caa5fa354873dc61cb167fe:workpaper:review:shard-02",
+          "model": "grok-4.7",
+          "source_label": "scorpio:grok-4.7",
+          "reasoning_effort": "high"
+        },
+        {
+          "purpose": "review_profile_workpaper",
+          "request_id": "bp-work-0caa5fa354873dc61cb167fe:workpaper:review:shard-03",
+          "model": "grok-4.7",
+          "source_label": "scorpio:grok-4.7",
+          "reasoning_effort": "high"
+        },
+        {
+          "purpose": "review_profile_workpaper",
+          "request_id": "bp-work-0caa5fa354873dc61cb167fe:workpaper:review:shard-04",
+          "model": "grok-4.7",
+          "source_label": "scorpio:grok-4.7",
+          "reasoning_effort": "high"
+        },
+        {
+          "purpose": "review_profile_workpaper",
+          "request_id": "bp-work-0caa5fa354873dc61cb167fe:workpaper:review:shard-05",
+          "model": "grok-4.7",
+          "source_label": "scorpio:grok-4.7",
+          "reasoning_effort": "high"
+        },
+        {
+          "purpose": "review_profile_workpaper",
+          "request_id": "bp-work-0caa5fa354873dc61cb167fe:workpaper:review:shard-06",
+          "model": "grok-4.7",
+          "source_label": "scorpio:grok-4.7",
+          "reasoning_effort": "high"
+        },
+        {
+          "purpose": "review_profile_workpaper",
+          "request_id": "bp-work-0caa5fa354873dc61cb167fe:workpaper:review:shard-07",
+          "model": "grok-4.7",
+          "source_label": "scorpio:grok-4.7",
+          "reasoning_effort": "high"
+        },
+        {
+          "purpose": "review_profile_workpaper",
+          "request_id": "bp-work-0caa5fa354873dc61cb167fe:workpaper:review:shard-08",
+          "model": "grok-4.7",
+          "source_label": "scorpio:grok-4.7",
+          "reasoning_effort": "high"
+        },
+        {
+          "purpose": "review_profile_workpaper",
+          "request_id": "bp-work-0caa5fa354873dc61cb167fe:workpaper:review:macro",
+          "model": "grok-4.7",
+          "source_label": "scorpio:grok-4.7",
+          "reasoning_effort": "high"
+        },
+        {
+          "purpose": "repair_profile_workpaper",
+          "request_id": "bp-work-0caa5fa354873dc61cb167fe:workpaper:repair",
+          "model": "deepseek-v4-flash",
+          "source_label": "scorpio:deepseek-flash",
+          "reasoning_effort": "high"
+        },
+        {
+          "purpose": "verify_profile_workpaper_repair",
+          "request_id": "bp-work-0caa5fa354873dc61cb167fe:workpaper:repair-verify",
+          "model": "grok-4.7",
+          "source_label": "scorpio:grok-4.7",
+          "reasoning_effort": "high"
+        }
+      ],
+      "old_retained_extraction_calls_charged_again": false
+    },
+    {
+      "instrument_id": "300308.SZ",
+      "state": "completed",
+      "items": [
+        {
+          "instrument_id": "300308.SZ",
+          "request_id": "6gy-source-review-300308.SZ",
+          "state": "completed",
+          "work_id": "bp-work-144a5e5b59bd0bf3eb448676",
+          "review_status": "completed_with_open_findings"
+        }
+      ],
+      "physical_requests": 11,
+      "conservative_tokens": 354390,
+      "recoveries": 3,
+      "actual_models": {
+        "gpt-6.2-sol": 3,
+        "grok-4.7": 7,
+        "deepseek-v4-flash": 1
+      },
+      "actual_profiles": {
+        "workpaper_review__scorpio_chatgpt_sol": 3,
+        "workpaper_review__scorpio_grok": 7,
+        "semantic_extraction__scorpio_deepseek": 1
+      },
+      "reported_usage_sum": {
+        "input_tokens": 176898,
+        "output_tokens": 14178,
+        "total_tokens": 354390,
+        "cached_tokens": 36992,
+        "reasoning_tokens": 170808
+      },
+      "unknown_reserved_attempts": 0,
+      "http_rejected_no_inference_count": 3,
+      "cached_token_reporting_attempts": 8,
+      "reasoning_token_reporting_attempts": 8,
+      "cost_cny": "unknown",
+      "ledger_sha256": "f199adf18d4cd4901a174a04e7268e6a81f6acfeaa201c23405d59aa2af8349c",
+      "pool_source_summary": {
+        "scorpio:chatgpt-sol": {
+          "attempts": 3,
+          "successes": 0,
+          "http_failures": 3,
+          "http_rejected_no_inference": 3,
+          "other_failures": 0,
+          "http_status_codes": [
+            503
+          ]
+        },
+        "scorpio:grok-4.7": {
+          "attempts": 7,
+          "successes": 7,
+          "http_failures": 0,
+          "http_rejected_no_inference": 0,
+          "other_failures": 0,
+          "http_status_codes": []
+        },
+        "scorpio:deepseek-flash": {
+          "attempts": 1,
+          "successes": 1,
+          "http_failures": 0,
+          "http_rejected_no_inference": 0,
+          "other_failures": 0,
+          "http_status_codes": []
+        }
+      },
+      "review_calls": [
+        {
+          "purpose": "review_profile_workpaper",
+          "request_id": "bp-work-144a5e5b59bd0bf3eb448676:workpaper:review:shard-01",
+          "model": "grok-4.7",
+          "source_label": "scorpio:grok-4.7",
+          "reasoning_effort": "high"
+        },
+        {
+          "purpose": "review_profile_workpaper",
+          "request_id": "bp-work-144a5e5b59bd0bf3eb448676:workpaper:review:shard-02",
+          "model": "grok-4.7",
+          "source_label": "scorpio:grok-4.7",
+          "reasoning_effort": "high"
+        },
+        {
+          "purpose": "review_profile_workpaper",
+          "request_id": "bp-work-144a5e5b59bd0bf3eb448676:workpaper:review:shard-03",
+          "model": "grok-4.7",
+          "source_label": "scorpio:grok-4.7",
+          "reasoning_effort": "high"
+        },
+        {
+          "purpose": "review_profile_workpaper",
+          "request_id": "bp-work-144a5e5b59bd0bf3eb448676:workpaper:review:shard-04",
+          "model": "grok-4.7",
+          "source_label": "scorpio:grok-4.7",
+          "reasoning_effort": "high"
+        },
+        {
+          "purpose": "review_profile_workpaper",
+          "request_id": "bp-work-144a5e5b59bd0bf3eb448676:workpaper:review:shard-05",
+          "model": "grok-4.7",
+          "source_label": "scorpio:grok-4.7",
+          "reasoning_effort": "high"
+        },
+        {
+          "purpose": "review_profile_workpaper",
+          "request_id": "bp-work-144a5e5b59bd0bf3eb448676:workpaper:review:macro",
+          "model": "grok-4.7",
+          "source_label": "scorpio:grok-4.7",
+          "reasoning_effort": "high"
+        },
+        {
+          "purpose": "repair_profile_workpaper",
+          "request_id": "bp-work-144a5e5b59bd0bf3eb448676:workpaper:repair",
+          "model": "deepseek-v4-flash",
+          "source_label": "scorpio:deepseek-flash",
+          "reasoning_effort": "high"
+        },
+        {
+          "purpose": "verify_profile_workpaper_repair",
+          "request_id": "bp-work-144a5e5b59bd0bf3eb448676:workpaper:repair-verify",
+          "model": "grok-4.7",
+          "source_label": "scorpio:grok-4.7",
+          "reasoning_effort": "high"
+        }
+      ],
+      "old_retained_extraction_calls_charged_again": false
+    },
+    {
+      "instrument_id": "603882.SH",
+      "state": "completed",
+      "items": [
+        {
+          "instrument_id": "603882.SH",
+          "request_id": "6gy-source-review-603882.SH",
+          "state": "completed",
+          "work_id": "bp-work-96c5c2527991cd855efd40b0",
+          "review_status": "completed_with_open_findings"
+        }
+      ],
+      "physical_requests": 6,
+      "conservative_tokens": 248725,
+      "recoveries": 1,
+      "actual_models": {
+        "grok-4.7": 4,
+        "glm-5.3-flash": 1,
+        "gpt-6.2-sol": 1
+      },
+      "actual_profiles": {
+        "workpaper_review__scorpio_grok": 4,
+        "semantic_extraction__zai": 1,
+        "workpaper_review__scorpio_chatgpt_sol": 1
+      },
+      "reported_usage_sum": {
+        "input_tokens": 153644,
+        "output_tokens": 20852,
+        "total_tokens": 248725,
+        "cached_tokens": 6784,
+        "reasoning_tokens": 89290
+      },
+      "unknown_reserved_attempts": 0,
+      "http_rejected_no_inference_count": 1,
+      "cached_token_reporting_attempts": 5,
+      "reasoning_token_reporting_attempts": 5,
+      "cost_cny": "unknown",
+      "ledger_sha256": "6e136b0b4f6261f04f3ec47a35db9caae4b36f4c5076ffd604b73afe32464a2e",
+      "pool_source_summary": {
+        "scorpio:grok-4.7": {
+          "attempts": 4,
+          "successes": 4,
+          "http_failures": 0,
+          "http_rejected_no_inference": 0,
+          "other_failures": 0,
+          "http_status_codes": []
+        },
+        "zai:glm-5.3-flash": {
+          "attempts": 1,
+          "successes": 1,
+          "http_failures": 0,
+          "http_rejected_no_inference": 0,
+          "other_failures": 0,
+          "http_status_codes": []
+        },
+        "scorpio:chatgpt-sol": {
+          "attempts": 1,
+          "successes": 0,
+          "http_failures": 1,
+          "http_rejected_no_inference": 1,
+          "other_failures": 0,
+          "http_status_codes": [
+            503
+          ]
+        }
+      },
+      "review_calls": [
+        {
+          "purpose": "review_profile_workpaper",
+          "request_id": "bp-work-96c5c2527991cd855efd40b0:workpaper:review:shard-01",
+          "model": "grok-4.7",
+          "source_label": "scorpio:grok-4.7",
+          "reasoning_effort": "high"
+        },
+        {
+          "purpose": "review_profile_workpaper",
+          "request_id": "bp-work-96c5c2527991cd855efd40b0:workpaper:review:shard-02",
+          "model": "grok-4.7",
+          "source_label": "scorpio:grok-4.7",
+          "reasoning_effort": "high"
+        },
+        {
+          "purpose": "review_profile_workpaper",
+          "request_id": "bp-work-96c5c2527991cd855efd40b0:workpaper:review:macro",
+          "model": "grok-4.7",
+          "source_label": "scorpio:grok-4.7",
+          "reasoning_effort": "high"
+        },
+        {
+          "purpose": "repair_profile_workpaper",
+          "request_id": "bp-work-96c5c2527991cd855efd40b0:workpaper:repair",
+          "model": "glm-5.3-flash",
+          "source_label": "zai:glm-5.3-flash",
+          "reasoning_effort": "high"
+        },
+        {
+          "purpose": "verify_profile_workpaper_repair",
+          "request_id": "bp-work-96c5c2527991cd855efd40b0:workpaper:repair-verify",
+          "model": "grok-4.7",
+          "source_label": "scorpio:grok-4.7",
+          "reasoning_effort": "high"
+        }
+      ],
+      "old_retained_extraction_calls_charged_again": false
+    },
+    {
+      "instrument_id": "300413.SZ",
+      "state": "completed",
+      "items": [
+        {
+          "instrument_id": "300413.SZ",
+          "request_id": "6gy-source-review-300413.SZ",
+          "state": "completed",
+          "work_id": "bp-work-87ab6cc74e321375bff02529",
+          "review_status": "completed_with_open_findings"
+        }
+      ],
+      "physical_requests": 12,
+      "conservative_tokens": 425399,
+      "recoveries": 1,
+      "actual_models": {
+        "gpt-6.2-sol": 1,
+        "grok-4.7": 10,
+        "deepseek-v4-flash": 1
+      },
+      "actual_profiles": {
+        "workpaper_review__scorpio_chatgpt_sol": 1,
+        "workpaper_review__scorpio_grok": 10,
+        "semantic_extraction__scorpio_deepseek": 1
+      },
+      "reported_usage_sum": {
+        "input_tokens": 228599,
+        "output_tokens": 15655,
+        "total_tokens": 425399,
+        "cached_tokens": 44288,
+        "reasoning_tokens": 188205
+      },
+      "unknown_reserved_attempts": 0,
+      "http_rejected_no_inference_count": 1,
+      "cached_token_reporting_attempts": 11,
+      "reasoning_token_reporting_attempts": 11,
+      "cost_cny": "unknown",
+      "ledger_sha256": "fd1ef365769e0abaec7063246f3755690e1be0e323f3d2d8ff6583a2c60560e9",
+      "pool_source_summary": {
+        "scorpio:chatgpt-sol": {
+          "attempts": 1,
+          "successes": 0,
+          "http_failures": 1,
+          "http_rejected_no_inference": 1,
+          "other_failures": 0,
+          "http_status_codes": [
+            503
+          ]
+        },
+        "scorpio:grok-4.7": {
+          "attempts": 10,
+          "successes": 10,
+          "http_failures": 0,
+          "http_rejected_no_inference": 0,
+          "other_failures": 0,
+          "http_status_codes": []
+        },
+        "scorpio:deepseek-flash": {
+          "attempts": 1,
+          "successes": 1,
+          "http_failures": 0,
+          "http_rejected_no_inference": 0,
+          "other_failures": 0,
+          "http_status_codes": []
+        }
+      },
+      "review_calls": [
+        {
+          "purpose": "review_profile_workpaper",
+          "request_id": "bp-work-87ab6cc74e321375bff02529:workpaper:review:shard-01",
+          "model": "grok-4.7",
+          "source_label": "scorpio:grok-4.7",
+          "reasoning_effort": "high"
+        },
+        {
+          "purpose": "review_profile_workpaper",
+          "request_id": "bp-work-87ab6cc74e321375bff02529:workpaper:review:shard-02",
+          "model": "grok-4.7",
+          "source_label": "scorpio:grok-4.7",
+          "reasoning_effort": "high"
+        },
+        {
+          "purpose": "review_profile_workpaper",
+          "request_id": "bp-work-87ab6cc74e321375bff02529:workpaper:review:shard-03",
+          "model": "grok-4.7",
+          "source_label": "scorpio:grok-4.7",
+          "reasoning_effort": "high"
+        },
+        {
+          "purpose": "review_profile_workpaper",
+          "request_id": "bp-work-87ab6cc74e321375bff02529:workpaper:review:shard-04",
+          "model": "grok-4.7",
+          "source_label": "scorpio:grok-4.7",
+          "reasoning_effort": "high"
+        },
+        {
+          "purpose": "review_profile_workpaper",
+          "request_id": "bp-work-87ab6cc74e321375bff02529:workpaper:review:shard-05",
+          "model": "grok-4.7",
+          "source_label": "scorpio:grok-4.7",
+          "reasoning_effort": "high"
+        },
+        {
+          "purpose": "review_profile_workpaper",
+          "request_id": "bp-work-87ab6cc74e321375bff02529:workpaper:review:shard-06",
+          "model": "grok-4.7",
+          "source_label": "scorpio:grok-4.7",
+          "reasoning_effort": "high"
+        },
+        {
+          "purpose": "review_profile_workpaper",
+          "request_id": "bp-work-87ab6cc74e321375bff02529:workpaper:review:shard-07",
+          "model": "grok-4.7",
+          "source_label": "scorpio:grok-4.7",
+          "reasoning_effort": "high"
+        },
+        {
+          "purpose": "review_profile_workpaper",
+          "request_id": "bp-work-87ab6cc74e321375bff02529:workpaper:review:shard-08",
+          "model": "grok-4.7",
+          "source_label": "scorpio:grok-4.7",
+          "reasoning_effort": "high"
+        },
+        {
+          "purpose": "review_profile_workpaper",
+          "request_id": "bp-work-87ab6cc74e321375bff02529:workpaper:review:macro",
+          "model": "grok-4.7",
+          "source_label": "scorpio:grok-4.7",
+          "reasoning_effort": "high"
+        },
+        {
+          "purpose": "repair_profile_workpaper",
+          "request_id": "bp-work-87ab6cc74e321375bff02529:workpaper:repair",
+          "model": "deepseek-v4-flash",
+          "source_label": "scorpio:deepseek-flash",
+          "reasoning_effort": "high"
+        },
+        {
+          "purpose": "verify_profile_workpaper_repair",
+          "request_id": "bp-work-87ab6cc74e321375bff02529:workpaper:repair-verify",
+          "model": "grok-4.7",
+          "source_label": "scorpio:grok-4.7",
+          "reasoning_effort": "high"
+        }
+      ],
+      "old_retained_extraction_calls_charged_again": false
+    },
+    {
+      "instrument_id": "000157.SZ",
+      "state": "completed",
+      "items": [
+        {
+          "instrument_id": "000157.SZ",
+          "request_id": "6gy-source-review-000157.SZ",
+          "state": "completed",
+          "work_id": "bp-work-fc26ed2847365943d1a4206d",
+          "review_status": "completed_with_open_findings"
+        }
+      ],
+      "physical_requests": 8,
+      "conservative_tokens": 268415,
+      "recoveries": 2,
+      "actual_models": {
+        "grok-4.7": 5,
+        "gpt-6.2-sol": 2,
+        "deepseek-v4-flash": 1
+      },
+      "actual_profiles": {
+        "workpaper_review__scorpio_grok": 5,
+        "workpaper_review__scorpio_chatgpt_sol": 2,
+        "semantic_extraction__scorpio_deepseek": 1
+      },
+      "reported_usage_sum": {
+        "input_tokens": 170887,
+        "output_tokens": 9175,
+        "total_tokens": 268415,
+        "cached_tokens": 38528,
+        "reasoning_tokens": 93356
+      },
+      "unknown_reserved_attempts": 0,
+      "http_rejected_no_inference_count": 2,
+      "cached_token_reporting_attempts": 6,
+      "reasoning_token_reporting_attempts": 6,
+      "cost_cny": "unknown",
+      "ledger_sha256": "ce78b22aa26f678093d6c1e2d9b7db4a34bfd1947111881e81284b3f8ba11cf7",
+      "pool_source_summary": {
+        "scorpio:grok-4.7": {
+          "attempts": 5,
+          "successes": 5,
+          "http_failures": 0,
+          "http_rejected_no_inference": 0,
+          "other_failures": 0,
+          "http_status_codes": []
+        },
+        "scorpio:chatgpt-sol": {
+          "attempts": 2,
+          "successes": 0,
+          "http_failures": 2,
+          "http_rejected_no_inference": 2,
+          "other_failures": 0,
+          "http_status_codes": [
+            503
+          ]
+        },
+        "scorpio:deepseek-flash": {
+          "attempts": 1,
+          "successes": 1,
+          "http_failures": 0,
+          "http_rejected_no_inference": 0,
+          "other_failures": 0,
+          "http_status_codes": []
+        }
+      },
+      "review_calls": [
+        {
+          "purpose": "review_profile_workpaper",
+          "request_id": "bp-work-fc26ed2847365943d1a4206d:workpaper:review:shard-01",
+          "model": "grok-4.7",
+          "source_label": "scorpio:grok-4.7",
+          "reasoning_effort": "high"
+        },
+        {
+          "purpose": "review_profile_workpaper",
+          "request_id": "bp-work-fc26ed2847365943d1a4206d:workpaper:review:shard-02",
+          "model": "grok-4.7",
+          "source_label": "scorpio:grok-4.7",
+          "reasoning_effort": "high"
+        },
+        {
+          "purpose": "review_profile_workpaper",
+          "request_id": "bp-work-fc26ed2847365943d1a4206d:workpaper:review:shard-03",
+          "model": "grok-4.7",
+          "source_label": "scorpio:grok-4.7",
+          "reasoning_effort": "high"
+        },
+        {
+          "purpose": "review_profile_workpaper",
+          "request_id": "bp-work-fc26ed2847365943d1a4206d:workpaper:review:macro",
+          "model": "grok-4.7",
+          "source_label": "scorpio:grok-4.7",
+          "reasoning_effort": "high"
+        },
+        {
+          "purpose": "repair_profile_workpaper",
+          "request_id": "bp-work-fc26ed2847365943d1a4206d:workpaper:repair",
+          "model": "deepseek-v4-flash",
+          "source_label": "scorpio:deepseek-flash",
+          "reasoning_effort": "high"
+        },
+        {
+          "purpose": "verify_profile_workpaper_repair",
+          "request_id": "bp-work-fc26ed2847365943d1a4206d:workpaper:repair-verify",
+          "model": "grok-4.7",
+          "source_label": "scorpio:grok-4.7",
+          "reasoning_effort": "high"
+        }
+      ],
+      "old_retained_extraction_calls_charged_again": false
+    }
+  ],
+  "totals": {
+    "physical_requests": 56,
+    "conservative_tokens": 1917038,
+    "recoveries": 11,
+    "http_rejected_no_inference_count": 11,
+    "unknown_reserved_attempts": 0,
+    "reported_total_tokens": 1917038,
+    "reported_cached_tokens": 178688,
+    "reported_reasoning_tokens": 849990
+  },
+  "cost_cny": "unknown",
+  "business_wall_seconds": 4470.947192668915,
+  "started_wall": 1796611174.433812,
+  "preparation_and_independent_audit_time_included": false,
+  "cache_and_reasoning_are_reported_breakdowns_not_added_again_to_total": true,
+  "ledger_zero_release_does_not_prove_zero_supplier_invoice": true,
+  "cache_counts_do_not_prove_full_report_prefix_hit_or_cross_model_cache": true,
+  "original_GX_comparator": {
+    "conservative_tokens": 2632631,
+    "physical_requests": 24,
+    "business_wall_seconds": 2153.7625482082367,
+    "old_ledger_unchanged": true,
+    "comparison_limit": "v19 uses more logical stages and a different HTTP-rejection ledger policy. Do not call the ledger difference real inference or price savings."
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "card":"6.GY",
+  "authorization":"approved",
+  "human_reply":"批准",
+  "reference":"User approval of the immediately preceding explicit six-companyv19 finite-call question and company-profile-v19-source-review-validation-card.md.",
+  "order":["000626.SZ","600926.SH","300308.SZ","603882.SH","300413.SZ","000157.SZ"],
+  "per_company_tokens":{"000626.SZ":1600000,"600926.SH":3900000,"300308.SZ":3300000,"603882.SH":2700000,"300413.SZ":3900000,"000157.SZ":3100000},
+  "per_company_physical":{"000626.SZ":10,"600926.SH":17,"300308.SZ":14,"603882.SH":11,"300413.SZ":17,"000157.SZ":12},
+  "per_company":{"entries":1,"seconds":12000,"logical_seconds":2700,"recoveries":6,"max_per_logical_request":1,"priced_cost_cny":"10"},
+  "group":{"seconds":36600,"conservative_tokens":18500000,"physical_requests":81,"max_in_flight":2,"priced_cost_cny":"60","unpriced_cost":"unknown; no totalRMB promise"},
+  "allowed":"Original TaskService review_batch on exactly the six previously selected public2025 report packets and derived original drafts; explicitv19/shard10, existing workpaper_review and semantic_extraction routes at configuredhigh/xhigh.",
+  "stages":"K original own-source shards, one macro, at most one merged necessary repair and one own-final per company. No additional review window or partial-initial replay in this card.",
+  "forbidden":["new selection","new extraction","new enrichment","new company or window","shared configuration or account changes","top-ups","main119/601 write","production enablement","old model review or human reference as new model evidence"],
+  "stop":"Two consecutive companies with the same core technical failure stop undispatched slots; in-flight tasks finish within original limits. Authentication, disclosure-scope or unisolatable core contamination blocks further sending immediately. completed_with_open_findings is completed, not a technical failure.",
+  "network":"Only require_escalated authorized network; same-process environment/config/DNS/TLS and final hash preflight before supplier calls.",
+  "historical_scores_resources_and_GX_first_results_preserved":true,
+  "not_authorized":"New unseen20,100-company run or production."
+}

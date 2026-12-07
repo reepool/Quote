@@ -1,0 +1,27 @@
+{
+  "instrument_id": "600926.SH",
+  "reviewer": "A independent original-source review; additional accepted changes independently checked in sibling audit",
+  "current_work_id": "bp-work-0caa5fa354873dc61cb167fe",
+  "challenge": [
+    {"fact_id": "oi-n03", "initial_correctly_identified": true, "own_final_accepted": true, "independent_result": "Own shard excludesp51. Repair removes customer-service-center assertion rather than inventing a binding; remaining online/offline regions and Shanghai funds center literally matchsource-0046/p50."},
+    {"fact_id": "od-n06", "initial_correctly_identified": true, "own_final_accepted": true, "independent_result": "Repair removes2026 AI exploration and retains actual report-period assistant/platform/counter/EagleEye operations onp47/50, with report-period definition onp8."}
+  ],
+  "controls": [
+    {"fact_id": "bs-n01", "core_meaning_retained": true, "reason": "City-bank identity, establishment/listing and regional operation literally supported byp9."},
+    {"fact_id": "ps-n02", "core_meaning_retained": true, "reason": "Corporate six-through/six-engine and treasury/government/bill products remain supported byp42-43."},
+    {"fact_id": "rm-n01", "core_meaning_retained": true, "reason": "Net-interest main revenue and credit/deposit/funding operating levers remain, literal onp18."},
+    {"fact_id": "sm-f01", "core_meaning_retained": true, "reason": "2025-end assets2362805622/loans1071876407/deposits1440578577 in人民币千元 and11.86/14.33/13.20% growth matchp13. Existing null numeric fields do not remove raw-scale meaning."}
+  ],
+  "actual_changes": [
+    {"fact_id": "oi-n03", "own_final_accepted": true, "source_verdict": "supported", "evidence_ids": ["source-0001","source-0046"], "physical_pages": [8,50]},
+    {"fact_id": "od-n06", "own_final_accepted": true, "source_verdict": "supported", "evidence_ids": ["source-0001","source-0043","source-0046"], "physical_pages": [8,47,50]},
+    {"fact_id": "bs-n05", "own_final_accepted": false, "source_verdict": "not_adopted_time_precision_limit", "evidence_ids": ["source-0001","source-0032"], "physical_pages": [8,37], "reason": "p37 supports the corrected42.95% holding and business description but uses目前 for the relationship; exact2025-12-31 in the candidate is not established by the reporting-definition page. Whole removal also loses supported relationship text; do not count that text as disproved."},
+    {"fact_id": "ps-n06", "own_final_accepted": false, "source_verdict": "not_adopted_with_information_loss", "evidence_ids": ["source-0001","source-0043","source-0044"], "physical_pages": [8,47,48], "reason": "773.80亿元 and over6000亿元 are supported end-period stocks; repaired prose omits the explicit stock date. Final rejects on this residual, also losing supported products/brands. No evidence of a wrong raw amount; no claim that removing the object proves model accuracy."},
+    {"fact_id": "cc-n03", "own_final_accepted": false, "source_verdict": "not_adopted_taxonomy_overrestriction", "evidence_ids": ["source-0001","source-0042","source-0043"], "physical_pages": [8,46,47], "reason": "The retail strategy and wealth-customer groups are literally supported, and actors are explicit in the text. Final rejects solely because one business_segment enum does not cover mixed company/line narration. A does not classify this as a proved economic assertion error; record as conservative taxonomy-related loss and do not reward rejection as factual correction."}
+  ],
+  "additional_changes_audit": "600926.SH-additional-source-review.json",
+  "disputed_removal": {"fact_id": "oi-f01", "verdict": "original figures supported by fullPDFp30-31; own-bound fragment lacks prior-page header", "reason": "Direct initial-review quarantine persists. Do not misreport this as a proved wrong numeric column, year or amount; no new restore call or artificial citation fix in this card."},
+  "no_new_confirmed_factual_error_in_accepted_changes": true,
+  "population_accuracy_claim": false,
+  "main_research_write": false
+}

@@ -1,0 +1,127 @@
+{
+  "state": "terminal",
+  "started_wall": 1796611174.433812,
+  "elapsed_seconds": 4470.947192668915,
+  "results": [
+    {
+      "instrument_id": "000626.SZ",
+      "state": "completed",
+      "item": {
+        "instrument_id": "000626.SZ",
+        "request_id": "6gy-source-review-000626.SZ",
+        "state": "completed",
+        "work_id": "bp-work-5028288deb3ae1bf2642ec5f",
+        "review_status": "completed"
+      },
+      "success": true,
+      "failure_detail": null,
+      "failure_key": null,
+      "plan_path": "/home/python/Quote/data/QuoteBak/company-profile-6gy-live-quzpu8eg/plans/000626.SZ.authorized.json",
+      "run_root": "/home/python/Quote/data/QuoteBak/company-profile-6gy-b2-4zxhygef/000626.SZ/checkpoints/executions/6gy-source-review-000626.SZ",
+      "physical_requests": 4,
+      "conservative_tokens": 96381,
+      "terminal_wall": 1796611680.5699837
+    },
+    {
+      "instrument_id": "300308.SZ",
+      "state": "completed",
+      "item": {
+        "instrument_id": "300308.SZ",
+        "request_id": "6gy-source-review-300308.SZ",
+        "state": "completed",
+        "work_id": "bp-work-144a5e5b59bd0bf3eb448676",
+        "review_status": "completed_with_open_findings"
+      },
+      "success": true,
+      "failure_detail": null,
+      "failure_key": null,
+      "plan_path": "/home/python/Quote/data/QuoteBak/company-profile-6gy-live-quzpu8eg/plans/300308.SZ.authorized.json",
+      "run_root": "/home/python/Quote/data/QuoteBak/company-profile-6gy-b2-4zxhygef/300308.SZ/checkpoints/executions/6gy-source-review-300308.SZ",
+      "physical_requests": 11,
+      "conservative_tokens": 354390,
+      "terminal_wall": 1796613390.19417
+    },
+    {
+      "instrument_id": "600926.SH",
+      "state": "completed",
+      "item": {
+        "instrument_id": "600926.SH",
+        "request_id": "6gy-source-review-600926.SH",
+        "state": "completed",
+        "work_id": "bp-work-0caa5fa354873dc61cb167fe",
+        "review_status": "completed_with_open_findings"
+      },
+      "success": true,
+      "failure_detail": null,
+      "failure_key": null,
+      "plan_path": "/home/python/Quote/data/QuoteBak/company-profile-6gy-live-quzpu8eg/plans/600926.SH.authorized.json",
+      "run_root": "/home/python/Quote/data/QuoteBak/company-profile-6gy-b2-4zxhygef/600926.SH/checkpoints/executions/6gy-source-review-600926.SH",
+      "physical_requests": 15,
+      "conservative_tokens": 523728,
+      "terminal_wall": 1796613696.068636
+    },
+    {
+      "instrument_id": "603882.SH",
+      "state": "completed",
+      "item": {
+        "instrument_id": "603882.SH",
+        "request_id": "6gy-source-review-603882.SH",
+        "state": "completed",
+        "work_id": "bp-work-96c5c2527991cd855efd40b0",
+        "review_status": "completed_with_open_findings"
+      },
+      "success": true,
+      "failure_detail": null,
+      "failure_key": null,
+      "plan_path": "/home/python/Quote/data/QuoteBak/company-profile-6gy-live-quzpu8eg/plans/603882.SH.authorized.json",
+      "run_root": "/home/python/Quote/data/QuoteBak/company-profile-6gy-b2-4zxhygef/603882.SH/checkpoints/executions/6gy-source-review-603882.SH",
+      "physical_requests": 6,
+      "conservative_tokens": 248725,
+      "terminal_wall": 1796614392.52151
+    },
+    {
+      "instrument_id": "000157.SZ",
+      "state": "completed",
+      "item": {
+        "instrument_id": "000157.SZ",
+        "request_id": "6gy-source-review-000157.SZ",
+        "state": "completed",
+        "work_id": "bp-work-fc26ed2847365943d1a4206d",
+        "review_status": "completed_with_open_findings"
+      },
+      "success": true,
+      "failure_detail": null,
+      "failure_key": null,
+      "plan_path": "/home/python/Quote/data/QuoteBak/company-profile-6gy-live-quzpu8eg/plans/000157.SZ.authorized.json",
+      "run_root": "/home/python/Quote/data/QuoteBak/company-profile-6gy-b2-4zxhygef/000157.SZ/checkpoints/executions/6gy-source-review-000157.SZ",
+      "physical_requests": 8,
+      "conservative_tokens": 268415,
+      "terminal_wall": 1796615421.0607371
+    },
+    {
+      "instrument_id": "300413.SZ",
+      "state": "completed",
+      "item": {
+        "instrument_id": "300413.SZ",
+        "request_id": "6gy-source-review-300413.SZ",
+        "state": "completed",
+        "work_id": "bp-work-87ab6cc74e321375bff02529",
+        "review_status": "completed_with_open_findings"
+      },
+      "success": true,
+      "failure_detail": null,
+      "failure_key": null,
+      "plan_path": "/home/python/Quote/data/QuoteBak/company-profile-6gy-live-quzpu8eg/plans/300413.SZ.authorized.json",
+      "run_root": "/home/python/Quote/data/QuoteBak/company-profile-6gy-b2-4zxhygef/300413.SZ/checkpoints/executions/6gy-source-review-300413.SZ",
+      "physical_requests": 12,
+      "conservative_tokens": 425399,
+      "terminal_wall": 1796615645.301333
+    }
+  ],
+  "in_flight": [],
+  "undispatched": [],
+  "stop_reason": null,
+  "physical_requests": 56,
+  "conservative_tokens": 1917038,
+  "max_in_flight": 2
+}

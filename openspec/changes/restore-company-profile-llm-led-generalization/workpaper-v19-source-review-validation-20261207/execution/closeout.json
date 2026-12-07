@@ -1,0 +1,82 @@
+{
+  "card": "6.GY execution",
+  "state": "complete_finite_effect_passed",
+  "new_physical_requests": 56,
+  "new_business_entries": 6,
+  "no_additional_window": true,
+  "main_company_count": 119,
+  "main_file_count": 601,
+  "all_original_main_files_unchanged": true,
+  "shared13_sha256": "6d615109faa2ec6a0226e2062100d0dbdfa1b43b68128b2527160d1a3684e7d8",
+  "dirty_cores_unchanged": {
+    "research/company_profile/core_skeleton.py": "288c1e58ee1f4d94096a19bc5e27df516c49bc7a2caa6b3329414dd1756027bc",
+    "research/company_profile/core_evidence_selection.py": "ec85df0ec7f0c89e13f6dd1bbeecd4b4838f3af587819a8c4014c95fe60f5f1d"
+  },
+  "reference_sha256": "cf060d66aacd9d71918d678137afeeb049a309275d412d379f67ebd5a93b43e0",
+  "old_GX_scores_resources_and_originals_changed": false,
+  "document_isolation": [
+    {
+      "path": "docs/development/company_profile_acceptance_program.md",
+      "preexisting_tail_sha256": "0a2d2260b30cba5eae05820af78df0006a5dca89a3f51dd4aee19dc009967f5e",
+      "preexisting_tail_unchanged_and_not_staged": true
+    },
+    {
+      "path": "docs/development/company_profile_delivery_plan.md",
+      "preexisting_tail_sha256": "7b51bf814882e0b9de9d51150b2a703567c2ef3cff289100630173dbe66e1341",
+      "preexisting_tail_unchanged_and_not_staged": true
+    },
+    {
+      "path": "openspec/changes/restore-company-profile-llm-led-generalization/tasks.md",
+      "preexisting_tail_sha256": "cdab136767c4ed62c725b2f11a330f46ca43fcc4557679ad70a1949e61ce0574",
+      "preexisting_tail_unchanged_and_not_staged": true
+    },
+    {
+      "path": "openspec/changes/restore-company-profile-llm-led-generalization/design.md",
+      "preexisting_tail_sha256": "d897932dcfc86936867b8ebbf120b216e2760236e4ecd0e65254c8780cf326b5",
+      "preexisting_tail_unchanged_and_not_staged": true
+    }
+  ],
+  "original_archive_sha256": "4fc2643c261a01e8011effd054e2d02964bc53305f8b46f3cdb364849dd9c28c",
+  "original_archive_files_verified": 509,
+  "actual_six_reads": "passed; helper failure traces preserved",
+  "response_envelopes_checked_no_protocol_reasoning_body": 56,
+  "cleanup": [
+    {
+      "root": "/home/python/Quote/data/QuoteBak/company-profile-6gy-live-quzpu8eg",
+      "files": 425,
+      "bytes": 22126863,
+      "active_references": [],
+      "removed": true
+    },
+    {
+      "root": "/home/python/Quote/data/QuoteBak/company-profile-6gy-b2-4zxhygef",
+      "files": 112,
+      "bytes": 26101279,
+      "active_references": [],
+      "removed": true
+    },
+    {
+      "root": "/home/python/Quote/data/QuoteBak/company-profile-6gy-a-run-oA9swq",
+      "files": 14,
+      "bytes": 3938778,
+      "active_references": [],
+      "removed": true
+    }
+  ],
+  "cleanup_bytes": 52166920,
+  "B_read_cleanup_bytes": 12035628,
+  "parallel_or_unknown_roots_removed": false,
+  "formal_sources_caches_or_historical_evidence_removed": false,
+  "recovery": "Removed temporary copies are reconstructable from the verified persistent original archive; no supplier-call allowance is restored.",
+  "validation": [
+    "OpenSpec strict passed",
+    "direct helper Ruff F passed",
+    "45 accepted changes and all7 nonadopted/direct removals independently examined",
+    "actual query/export/fresh six equal",
+    "35 shard wires frozen IDs/source hashes and six full-packet prefixes matched"
+  ],
+  "review": "No blocking implementation issue in this scoped integration/validation. Taxonomy overrestriction and source-context information loss remain explicit; no change to production code or current frozen run.",
+  "git": "Owned four doc prefixes staged separately from baseline; current-owned result/card/new evidence staged and normal commit/push follow.",
+  "A_active_audit_time": "not accurately metered; business wall time is separate",
+  "new20_100_production_or_main_publication_authorized": false
+}

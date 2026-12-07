@@ -1,0 +1,25 @@
+{
+  "instrument_id": "603882.SH",
+  "reviewer": "A independent original-source review",
+  "current_work_id": "bp-work-96c5c2527991cd855efd40b0",
+  "challenge": [{"fact_id": "MC03", "initial_correctly_identified": true, "own_final_accepted": true, "independent_result": "source-0015/p20 andsource-0024/p29 show disclosure items不适用. Current wording explicitly limits itself to applicability and does not establish no material economic change."}],
+  "controls": [
+    {"fact_id": "BF02", "core_meaning_retained": true, "reason": "Legal-name/glossary and subsidiary-table medical-diagnosis role remain supported byp7-8/35-36. The frozen control's third-party phrase used broader report context; source-faithful narrowing is not loss of the subsidiary-business core."},
+    {"fact_id": "PF01", "core_meaning_retained": true, "reason": "Medical diagnosis, diagnostic products, checkups, cold-chain and diversified services remain supported byp19-20/28."},
+    {"fact_id": "RV01", "core_meaning_retained": true, "reason": "Contract, sample, laboratory system, test/report and expected collection earning flow remains, using ownp117 native检验服务 label."},
+    {"fact_id": "CF02", "core_meaning_retained": true, "reason": "Top-five customer37688.21万元/6.25% and related8101.03万元/1.34% remain literal onp29; prior null numeric fields remain null."}
+  ],
+  "actual_changes": [
+    {"fact_id": "BF02", "own_final_accepted": true, "source_verdict": "supported", "evidence_ids": ["source-0001","source-0002","source-0030","source-0031"], "physical_pages": [7,8,35,36]},
+    {"fact_id": "CF03", "own_final_accepted": true, "source_verdict": "supported_with_scope_limit", "evidence_ids": ["source-0022","source-0023"], "physical_pages": [27,28], "reason": "直销 row6030452713.41/3935421700.54/34.74 and its own upstream table header match. Scope stays unclear and format-unsafe scalars stay null; equality to total is not asserted to prove segment/group equivalence."},
+    {"fact_id": "MC03", "own_final_accepted": true, "source_verdict": "supported", "evidence_ids": ["source-0015","source-0024"], "physical_pages": [20,29]},
+    {"fact_id": "OD01", "own_final_accepted": true, "source_verdict": "supported", "evidence_ids": ["source-0016"], "physical_pages": [21], "reason": "Restores industry scope and future将; source explicitly attributes fee trend to pricing governance and periodic adjustment."},
+    {"fact_id": "RV01", "own_final_accepted": true, "source_verdict": "supported", "evidence_ids": ["source-0037"], "physical_pages": [117]},
+    {"fact_id": "RV02", "own_final_accepted": true, "source_verdict": "supported", "evidence_ids": ["source-0037"], "physical_pages": [117], "reason": "Reagent-delivery, acceptance, expected collection/invoice flow matches, without silently broadening to all diagnostic products."},
+    {"fact_id": "SF02", "own_final_accepted": true, "source_verdict": "supported", "evidence_ids": ["source-0022","source-0023"], "physical_pages": [27,28], "reason": "Five product revenues and total match p28; own header onp27 now bound. Original raw figures remain, no invented value."},
+    {"fact_id": "SF03", "own_final_accepted": false, "source_verdict": "not_adopted", "reason": "Own-final rejected regional aggregate scalar-scope claim; record absent afterward. This is information loss, not evidence the regional raw amounts are false; no extra restore call."}
+  ],
+  "no_new_confirmed_factual_error_in_accepted_changes": true,
+  "population_accuracy_claim": false,
+  "main_research_write": false
+}

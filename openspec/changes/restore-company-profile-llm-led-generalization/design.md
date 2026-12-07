@@ -1,13 +1,13 @@
 ## Context
 
-
-
-
 ### 6.GY explicit v19 review of unchanged GX source drafts
+
+Observed GY outcome: six complete review chains,4/4 explicit errors correctly detected and handled,4/4 disclosure-state expansions narrowed and24/24 positive core meanings retained; the pre-frozen finite-effect gate passes. Independently check all45 accepted candidates and examine6 rejected candidates plus one directly quarantined object. Preserve taxonomy overrestriction, own-citation context loss and YuanDa strategy-time uncertainty rather than classifying every removal as error correction. Actual56 physical requests/11 recoveries/1917038 reported and conservative tokens/4470.947 business seconds, unpriced cost unknown. Valid reviews are Grok high and11 Sol attempts return503; actual cache/reasoning telemetry does not prove full-source cache hit or price savings. This seen-sample strategy result does not change old GX/98.05%, publish to main119/601, or authorize a new20/100/production. Full current result and exact raw archive are inworkpaper-v19-source-review-validation-20261207.
 
 The user supplied the merged optimize-company-profile-llm-review-and-routing handoff on2026-12-07. Its own-evidence shards plus one full-packet macro review, full-packet repair/final, restored generic qualifier/disclosure principles and untrusted literal advisories are substantive changes relative to GX, not another unchanged trial. Keep the old v10 extraction drafts and sources exactly frozen; opt the original review_batch plan into v19 with shard_size10, without re-extraction or changing the draft guide to v11. Reuse GX's eight targets and24 core-meaning controls with their declared reference limitations. Restore only original seeds and necessary read-lineage dependencies from the verified GX archive.
 
 Upstream tasks1–4 are existing implementation; do not duplicate that work or declare upstream task5 executed. This card checks integration and data-derived resource capacity before seeking concrete new supplier authorization. Planned K=1/8/5/2/8/3 needs45 capacity for shards/macro/one necessary repair/final,81 with six recovery attempts per company. Generic literal hints remain non-authoritative, cache-prefix equality is not measured cache success, and503 reservation release is not an invoice or a retroactive change to GX's ledger. Main119/601, defaults, historical failures and production authority stay protected. See company-profile-v19-source-review-validation-card.md.
+
 ### 6.GX bounded review-effect validation and stage decision
 
 
