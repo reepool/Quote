@@ -1,0 +1,137 @@
+{
+  "state": "actual_wire_caps_schema_and_budget_checked",
+  "stocks": {
+    "002797.SZ": {
+      "wires": [
+        {
+          "receipt_sha256": "88e027ce2042deccd8908236be035184f902e35421f554193275d73b2a23a8ab",
+          "payload_sha256": "256a5a02f19594d212f5683501d5e50c53d176d0b4e7515cb22e5c365dc8779d",
+          "model": "grok-4.7",
+          "business_requested_output": 60000,
+          "max_output_tokens": 60000,
+          "physical_timeout_seconds": 899.9998751641251,
+          "subject_descriptions": [],
+          "source_text_sha256": "252d5e2ee1f4e6abacb024cf26a911ee0df97e7a2657bc0a9217edc10b1810b8",
+          "only_current_public_draft_or_navigation": true,
+          "forbidden_keys_absent": true,
+          "source_response": "none_CaptureOnly",
+          "policy": "company_profile_semantic_boundary.v2"
+        }
+      ],
+      "ledger_sha256": "e6e9c80c4d6d18f23992f98098ec8cd7da27a9e8082de4dd81d92a5745e9c02d",
+      "physical_requests_intercepted": 1,
+      "unknown_test_reservations": 104460,
+      "not_real_paid_usage": true
+    },
+    "603197.SH": {
+      "wires": [
+        {
+          "receipt_sha256": "20e8f61cd5eea55c39b278fef22a0d776e907b0b4ddb977a02780f138fc32e18",
+          "payload_sha256": "f2a8cc3ab53fdac51d1607fe20f806a883ab9673c301a45b38df31a5cf4178f9",
+          "model": "grok-4.7",
+          "business_requested_output": 60000,
+          "max_output_tokens": 60000,
+          "physical_timeout_seconds": 899.9999406849965,
+          "subject_descriptions": [],
+          "source_text_sha256": "88a4c564b9352cca80a4ecdfaabbaff1aa998633c83489c7ac37044b408aa0e1",
+          "only_current_public_draft_or_navigation": true,
+          "forbidden_keys_absent": true,
+          "source_response": "controlled_noop_fixture",
+          "policy": "company_profile_semantic_boundary.v2"
+        },
+        {
+          "receipt_sha256": "c92118dc719ebd867e6475b64600ac87306195580b853ce25a6828273e2106a5",
+          "payload_sha256": "7690a1950c4963f8ac730f72edf8606ab327bdcd18d6d534c9a522283d251fea",
+          "model": "gpt-6.2-sol",
+          "business_requested_output": 60000,
+          "max_output_tokens": 60000,
+          "physical_timeout_seconds": 899.9998897078913,
+          "subject_descriptions": [],
+          "source_text_sha256": "7bcf118543973125d2dcea4e87b05abd80734d3d513d8fec2605a1765c7271be",
+          "only_current_public_draft_or_navigation": true,
+          "forbidden_keys_absent": true,
+          "source_response": "controlled_noop_fixture",
+          "policy": "company_profile_semantic_boundary.v2"
+        },
+        {
+          "receipt_sha256": "97742867a8c0a5dfa178c5d20d2a6178e14c10266f8c840b4aa2f8e9bca80632",
+          "payload_sha256": "8293135d0d236b7ac0d04de4f2120eeedab1975495573b2cebb6b7dc1ac69f29",
+          "model": "grok-4.7",
+          "business_requested_output": 60000,
+          "max_output_tokens": 60000,
+          "physical_timeout_seconds": 899.9998909870628,
+          "subject_descriptions": [],
+          "source_text_sha256": "3b2dbcc3624752b3b4d724917ab3195d3c2fbb7bb25ff82ee9a80be4c08a5ab7",
+          "only_current_public_draft_or_navigation": true,
+          "forbidden_keys_absent": true,
+          "source_response": "controlled_noop_fixture",
+          "policy": "company_profile_semantic_boundary.v2"
+        },
+        {
+          "receipt_sha256": "a007596f3f3da93d227e63ddfc24a2b7b4f821dddd71191abf3c6c1cc36ce768",
+          "payload_sha256": "ad61854bec979d9e7be003c1315e2f2f992dbf7464b86ab86be5e76bd7735efa",
+          "model": "gpt-6.2-sol",
+          "business_requested_output": 60000,
+          "max_output_tokens": 60000,
+          "physical_timeout_seconds": 899.9998485390097,
+          "subject_descriptions": [],
+          "source_text_sha256": "249ef54e50ce7188d784241fcf6674864fff5615da5bc73827fa313b36b226c3",
+          "only_current_public_draft_or_navigation": true,
+          "forbidden_keys_absent": true,
+          "source_response": "none_CaptureOnly",
+          "policy": "company_profile_semantic_boundary.v2"
+        }
+      ],
+      "ledger_sha256": "1aad2ecbce86bbdf5eac28c6b5b136326d8ce91de628dfaa0eece39cc22b1ec5",
+      "physical_requests_intercepted": 4,
+      "unknown_test_reservations": 127490,
+      "not_real_paid_usage": true
+    },
+    "600919.SH": {
+      "wires": [
+        {
+          "receipt_sha256": "e1e222b0dc28b0e47414cd9271c354cd1ee12ced347c5c5ca771bec20439ace6",
+          "payload_sha256": "238f20398876d72dd72c3142751aab25b8e3a24e39e3b101c281eb3693d8cd99",
+          "model": "deepseek-v4-flash",
+          "business_requested_output": 2500,
+          "max_output_tokens": 32768,
+          "physical_timeout_seconds": 600.0,
+          "subject_descriptions": [],
+          "source_text_sha256": null,
+          "only_current_public_draft_or_navigation": true,
+          "forbidden_keys_absent": true,
+          "source_response": "none_CaptureOnly",
+          "policy": "company_profile_semantic_boundary.v2"
+        }
+      ],
+      "ledger_sha256": "4721ad75c779f0740b255f571be9a9ce786166fa10781b45ad457bcd663bb5a4",
+      "physical_requests_intercepted": 1,
+      "unknown_test_reservations": 121575,
+      "not_real_paid_usage": true
+    },
+    "000090.SZ": {
+      "wires": [
+        {
+          "receipt_sha256": "8adc02fdddd9353dc48f43ce2c15e7e88a3789d5e1ff1a6c82444c9aef7042c9",
+          "payload_sha256": "c3a131f3d011404011d4faaf96daa53152f7b59615e6ccb613a1bad588e4d55f",
+          "model": "deepseek-v4-flash",
+          "business_requested_output": 2500,
+          "max_output_tokens": 32768,
+          "physical_timeout_seconds": 600.0,
+          "subject_descriptions": [],
+          "source_text_sha256": null,
+          "only_current_public_draft_or_navigation": true,
+          "forbidden_keys_absent": true,
+          "source_response": "none_CaptureOnly",
+          "policy": "company_profile_semantic_boundary.v2"
+        }
+      ],
+      "ledger_sha256": "72804b6209f98298823ee662bfa8c5975f66dc45042f84001ae797a4c922d783",
+      "physical_requests_intercepted": 1,
+      "unknown_test_reservations": 127190,
+      "not_real_paid_usage": true
+    }
+  },
+  "supplier_calls": 0,
+  "model_responses": 0
+}

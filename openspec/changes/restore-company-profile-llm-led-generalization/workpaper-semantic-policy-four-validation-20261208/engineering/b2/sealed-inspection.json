@@ -1,0 +1,47 @@
+{
+  "authorized_bindings": 0,
+  "copied_native": {
+    "603197.SH": {
+      "path": "/home/python/Quote/data/QuoteBak/company-profile-6hc-b2-6hi-seal-U9wvXDmh/native/603197.SH.json.gz",
+      "sha256": "21a5b73ac4cdfe4756fff98432ab094514d2e95b4696d8234dc0f08620f38a70"
+    }
+  },
+  "credentials_loaded": false,
+  "dynamic_imported_from_seal": true,
+  "files": 303,
+  "frozen_environment_entry": "/home/python/Quote/data/QuoteBak/company-profile-6hc-b2-6hi-seal-U9wvXDmh/app/scripts/quote_dev_env.sh",
+  "frozen_leaf_entry": "/home/python/Quote/data/QuoteBak/company-profile-6hc-b2-6hi-seal-U9wvXDmh/app/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-hosted-prospective20-20261207/engineering/hosted_run.py",
+  "hb_operator_path": "/home/python/Quote/data/QuoteBak/company-profile-6hc-b2-6hi-seal-U9wvXDmh/app/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-hosted-saved-follow-up-20261207/engineering/hosted_execution.py",
+  "hb_operator_sha256": "ed3d4efa1b905ab96c42398b9b9dceb7c3f9a1074ef48257a5a2cb2c60a01cfb",
+  "helper_path": "/home/python/Quote/data/QuoteBak/company-profile-6hc-b2-6hi-seal-U9wvXDmh/app/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-v19-prospective20-20261207/engineering/live_operator.py",
+  "helper_sha256": "7afd6f62c007a38e10a3f7e41c7c86ddf8d421aa86369767a040ba3ed205203e",
+  "network_attempts": [],
+  "plan_native_checks": {
+    "000090.SZ": {
+      "native_sha256": "14b4fab4aa1e56d945d13ddc3bdf6af9ab6582290b5c3038b0d7f156ddd89b7d",
+      "planned": true,
+      "typed": true
+    },
+    "002797.SZ": {
+      "native_sha256": "49de9fc79b251cf1ebf07b5509908bbb6a3c054b4299a442de782b1387ac85de",
+      "planned": true,
+      "typed": true
+    },
+    "600919.SH": {
+      "native_sha256": "5b69319a3810dc84a0440e1ee81db16519d83551ed1f160597fd7a409822d081",
+      "planned": true,
+      "typed": true
+    },
+    "603197.SH": {
+      "native_sha256": "21a5b73ac4cdfe4756fff98432ab094514d2e95b4696d8234dc0f08620f38a70",
+      "planned": true,
+      "typed": true
+    }
+  },
+  "plans": 4,
+  "root": "/home/python/Quote/data/QuoteBak/company-profile-6hc-b2-6hi-seal-U9wvXDmh",
+  "seal_sha256": "956f0ed72b945c5fe39580ca34ae05c58e2afdcb652b98eed552267dfd956e11",
+  "sealed_paths_verified": true,
+  "state": "planned_sealed_leaf_dependencies_validated_no_authority",
+  "supplier_calls": 0
+}

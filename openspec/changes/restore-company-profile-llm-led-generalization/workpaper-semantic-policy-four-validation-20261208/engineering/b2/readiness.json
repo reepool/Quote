@@ -1,0 +1,126 @@
+{
+  "state": "final_planned_sealed_ready_for_A_runtime_authority_single_start",
+  "scope": "semantic_policy_four_validation",
+  "root": "/home/python/Quote/data/QuoteBak/company-profile-6hc-b2-6hi-seal-U9wvXDmh",
+  "seal_sha256": "956f0ed72b945c5fe39580ca34ae05c58e2afdcb652b98eed552267dfd956e11",
+  "baseline": {
+    "head": "32a55bf38f68635aa9ab717381a4ce86e93fe3d3",
+    "hosted_run_git_blob": "a43aa02dc28f516bd560d50627c2d37ca287f95d",
+    "preexisting_dirty": "preserved; B1 business/prompt/task sources/shared13/main139649 not edited by B2"
+  },
+  "source_files": 303,
+  "code": {
+    "openspec/changes/restore-company-profile-llm-led-generalization/workpaper-hosted-prospective20-20261207/engineering/hosted_run.py": "d695baecbf4cd6c37eda9f1707176fe4169fae03fe466802c32c955f5b168a45",
+    "research/company_profile/workpaper_semantic_policy.py": "71cbe92260ae3a35c800a6c4491e5c4bed031d90c7b6b34d6cd5c2f264f1e19c"
+  },
+  "semantic_policy_module_frozen": true,
+  "plans": {
+    "000090.SZ": {
+      "path": "/home/python/Quote/data/QuoteBak/company-profile-6hc-b2-6hi-seal-U9wvXDmh/planned/000090.SZ.json",
+      "sha256": "0bbc95b8d545f728d83df91d6599cf150ac1fc23564eebaa5e2145c5bdbcfcc3"
+    },
+    "002797.SZ": {
+      "path": "/home/python/Quote/data/QuoteBak/company-profile-6hc-b2-6hi-seal-U9wvXDmh/planned/002797.SZ.json",
+      "sha256": "e9390e3d574244ca545273555ee737264ea1010f4d80777531db61736b45b36d"
+    },
+    "600919.SH": {
+      "path": "/home/python/Quote/data/QuoteBak/company-profile-6hc-b2-6hi-seal-U9wvXDmh/planned/600919.SH.json",
+      "sha256": "bf9385a8f1da0ea614f2330d99382720efd6d1fccb4a31fbd8d9c6da36a6774b"
+    },
+    "603197.SH": {
+      "path": "/home/python/Quote/data/QuoteBak/company-profile-6hc-b2-6hi-seal-U9wvXDmh/planned/603197.SH.json",
+      "sha256": "a7179fcb06ff1f41a826d258815d16bce89926eeb2d648fa7487e60678b62986"
+    }
+  },
+  "group_budget": {
+    "companies": 4,
+    "tokens": 60000000,
+    "physical_requests": 140,
+    "recoveries": 32,
+    "seconds": 36600,
+    "max_in_flight": 2,
+    "successor_paid_entries": 0,
+    "priced_portion_cny": "40",
+    "unpriced_total": "unknown"
+  },
+  "company_budget": {
+    "seconds": 18000,
+    "tokens": 15000000,
+    "physical_requests": 35,
+    "recoveries": 8,
+    "max_per_logical_request": 1,
+    "logical_seconds": 2700,
+    "priced_cost_cny": "10"
+  },
+  "checks": {
+    "four_exact_actions": "002797/603197 fresh current-draft review_batch;600919/000090 enrich; explicitcompany_profile_semantic_boundary.v2; source_gap off",
+    "dispatch": "Same original dispatcher; HI passes research stop, no old20/95 best-case stop. Same-root two/unknown/scope/auth/budget/full-window stops remain. Old20/11 scopes and budgets unchanged.",
+    "enrich": "Requires actual enqueued single new reading, completed own review, original enrichment plan/report binding and readable lineage. Old parent only or empty new IDs cannot succeed.",
+    "source_drift": [],
+    "sealed_code_changed_after_inspect": false,
+    "authority_created_by_B": 0,
+    "start_or_HTTP_DNS_provider_calls_by_B": 0
+  },
+  "direct_proof": {
+    "cases": 7,
+    "result": "7passed15.165seconds",
+    "scope": "Exact4action/policy/budget, missingpolicy, wronghash/scope, in-memory authority contract, duplicate submission, actual HI dispatch research-stop wiring, hostunknown, enrich real saved-child/parent-only/empty summary",
+    "input_path_only_test_loader_relocation": "After proof, the real saved-child loader was pointed at the byte-identical11 runtime copies/recovery metadata to remove transient B1 copy dependency; production source unchanged; no extra suite rerun.",
+    "semantic_fixture_or_four_long_mock_runs": false,
+    "lowest_transport": "B1 verification/actual-wire proofs reused; A independently checked seven captures/three controlled noops; B2 did not repeat paid/long captures",
+    "B1_proof_hashes": {
+      "verification.json": "15d541318add6552c97815dd4b5fde3f00b79147e5fd5ed77ee8dbac3ea3be95",
+      "actual-wire-summary.json": "8f25091b0f36502f19fe7c3d91cc7b7672e38920782ade71a6437f7b9870fb1a",
+      "native-handoff.json": "b6dbbdc519997d745719e6d452d774528e25eef75f28f690523fc210df90f51d"
+    }
+  },
+  "saved_material": {
+    "parent_records": 11,
+    "native_private_copies": 1,
+    "native_stock": "603197.SH",
+    "native_sha256": "21a5b73ac4cdfe4756fff98432ab094514d2e95b4696d8234dc0f08620f38a70",
+    "recovery": "parents-recovery.json binds all11 exact record hashes to existing HG/HE/HC archive members; private Bao native references HC base. No full cache/PDF/DB copies.",
+    "B1_duplicate_inputs_in_verify_bindings": false,
+    "source_bindings": {
+      "/home/python/Quote/data/QuoteBak/company-profile-6hc-b2-6hi-seal-U9wvXDmh/companies/000090.SZ/output/company_profile_common_core.v1/bp-work-0e2c7319ff45093cb0c2c5ac.json": "778c5266f119def29fd2c00d2980d19453a43831a4d72641ea1e4cca577ede59",
+      "/home/python/Quote/data/QuoteBak/company-profile-6hc-b2-6hi-seal-U9wvXDmh/companies/000090.SZ/output/company_profile_common_core.v1/bp-work-a63d0c3a3fa785be95c112dc.json": "cff5523b36864a2037bdf1776ad514bdcf37cc478a4554c4652d1491ab858b6d",
+      "/home/python/Quote/data/QuoteBak/company-profile-6hc-b2-6hi-seal-U9wvXDmh/companies/000090.SZ/output/company_profile_common_core.v1/bp-work-d86c00727f6f7d59667e491c.json": "366d1235fa99883227842363be9bb00b35f6c5a054bcf95e70162e69a8e558e0",
+      "/home/python/Quote/data/QuoteBak/company-profile-6hc-b2-6hi-seal-U9wvXDmh/companies/002797.SZ/output/company_profile_common_core.v1/bp-work-1e23e381636455ed15038d44.json": "8fcb1a05c55216169fbce0e396eb00d4b6fedbe4e7b5828c954fcadc4cf0822c",
+      "/home/python/Quote/data/QuoteBak/company-profile-6hc-b2-6hi-seal-U9wvXDmh/companies/002797.SZ/output/company_profile_common_core.v1/bp-work-4556e7fb5f33c79b313c3e14.json": "b62541d671fbb6ed0d56d98f4e6d1c09b8fa3bf0bb57174d2cb1e5a09e29e3a6",
+      "/home/python/Quote/data/QuoteBak/company-profile-6hc-b2-6hi-seal-U9wvXDmh/companies/002797.SZ/output/company_profile_common_core.v1/bp-work-6baacf2cbefc1af60d2da50c.json": "2180b4b719b089d8ed833e91cdd72e1853fde8855d8c3b667857f961eb74722b",
+      "/home/python/Quote/data/QuoteBak/company-profile-6hc-b2-6hi-seal-U9wvXDmh/companies/600919.SH/output/company_profile_common_core.v1/bp-work-01fcd3676e76b84198005e2e.json": "560334e75a4e2785ef954cedcf195eded69c34ecfd178744c2d0a8108b2854be",
+      "/home/python/Quote/data/QuoteBak/company-profile-6hc-b2-6hi-seal-U9wvXDmh/companies/600919.SH/output/company_profile_common_core.v1/bp-work-1288ff6c6229f158f1c63389.json": "d23628deb3f9ee712938d5eb752ed5525a4653d8ee20d80f816deb8849b154d3",
+      "/home/python/Quote/data/QuoteBak/company-profile-6hc-b2-6hi-seal-U9wvXDmh/companies/600919.SH/output/company_profile_common_core.v1/bp-work-c57a2b51f1a54b5cc11b6267.json": "4a602b9dab11f0a8285b5d07ea31906b260537aa1bf83ded8ddd2b68772982ab",
+      "/home/python/Quote/data/QuoteBak/company-profile-6hc-b2-6hi-seal-U9wvXDmh/companies/603197.SH/output/company_profile_common_core.v1/bp-work-5edba65ac6f4af11f0472dc4.json": "b27fc313efd0e9086b8caa667e646509ac657454873482df38fe9d27b75851f4",
+      "/home/python/Quote/data/QuoteBak/company-profile-6hc-b2-6hi-seal-U9wvXDmh/companies/603197.SH/output/company_profile_common_core.v1/bp-work-fb197e09f2141451ebe8e550.json": "ef489b6a6a9b216d47c6be4b595fa2becec370ca17c2739da116013b2125ee01",
+      "/home/python/Quote/data/QuoteBak/company-profile-6hc-b2-6hi-seal-U9wvXDmh/native/603197.SH.json.gz": "21a5b73ac4cdfe4756fff98432ab094514d2e95b4696d8234dc0f08620f38a70",
+      "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-hosted-prospective20-20261207/source/cohort.json": "df57fd259b5d003a3264de70bd779192ed4b72e9d19ce4eaf6ae6c929f9a9461",
+      "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-semantic-policy-four-validation-20261208/a-reference-freeze.json": "fa5d5a749aa09b266c74ef5e834a9ded786c09198608d8117858a9b075610b42",
+      "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-semantic-policy-four-validation-20261208/engineering/b2/cache-index.json": "bd1b0a2440d5235cbf2a5ee0f9be3a3c9605261d09010b039ce2ce8d8d6bbcdd",
+      "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-semantic-policy-four-validation-20261208/engineering/b2/cohort.json": "887a90c020bb1b612f356f1158fa5a1afcd659fac0f3aa83f01e170e47d00654",
+      "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-semantic-policy-four-validation-20261208/engineering/b2/parents-recovery.json": "74e40eb478372b24d23e25f7611095894382e806c158d3661b76477da40a2c00",
+      "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-semantic-policy-four-validation-20261208/engineering/b2/plans-index.json": "bf6121f37d77889db299bf604f65f4e4e5f385c3fd7bf996979686b295d2d1b0",
+      "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-semantic-policy-four-validation-20261208/engineering/b2/prospective-manifest.json": "f6a0103b4a83b8c59a2329dbe95e7410ea5bbb0392010ae2962605ffb776c93d",
+      "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-v19-prospective20-20261207/engineering/live_operator.py": "7afd6f62c007a38e10a3f7e41c7c86ddf8d421aa86369767a040ba3ed205203e"
+    }
+  },
+  "references": {
+    "files": {
+      "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-semantic-policy-four-validation-20261208/a-reference-freeze.json": "fa5d5a749aa09b266c74ef5e834a9ded786c09198608d8117858a9b075610b42"
+    },
+    "contents_sent_to_model": false,
+    "A_final_freeze_fields": "company_count=4,control_count=12,human_references_excluded_from_model=true,reference_files exactly this map,seal_sha256=this seal"
+  },
+  "human_budget": "User explicit approval reported by A call_5dbc2898... answer批准四份这一次限定实效验证. B does not create actual humanapproval/finalfreeze/authorized plans; A materializes exact runtime authority.",
+  "commands": {
+    "start_only_by_A_after_exact_authority": "/bin/bash /home/python/Quote/data/QuoteBak/company-profile-6hc-b2-6hi-seal-U9wvXDmh/app/scripts/quote_dev_env.sh /home/python/miniconda3/envs/Quote/bin/python -B /home/python/Quote/data/QuoteBak/company-profile-6hc-b2-6hi-seal-U9wvXDmh/app/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-hosted-prospective20-20261207/engineering/hosted_run.py start --root /home/python/Quote/data/QuoteBak/company-profile-6hc-b2-6hi-seal-U9wvXDmh",
+    "status": "/bin/bash /home/python/Quote/data/QuoteBak/company-profile-6hc-b2-6hi-seal-U9wvXDmh/app/scripts/quote_dev_env.sh /home/python/miniconda3/envs/Quote/bin/python -B /home/python/Quote/data/QuoteBak/company-profile-6hc-b2-6hi-seal-U9wvXDmh/app/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-hosted-prospective20-20261207/engineering/hosted_run.py status --root /home/python/Quote/data/QuoteBak/company-profile-6hc-b2-6hi-seal-U9wvXDmh"
+  },
+  "cleanup": {
+    "keep": "/home/python/Quote/data/QuoteBak/company-profile-6hc-b2-6hi-seal-U9wvXDmh sole pending input/seal; do not clear before A cancellation or actual archive",
+    "owned_test_root": "/home/python/Quote/data/QuoteBak/company-profile-6hi-b2-tests-SImsib2L",
+    "measured": "8286\tdata/QuoteBak/company-profile-6hi-b2-tests-SImsib2L",
+    "completed": "owned test root removed8286 apparent bytes after logging shutdown/process exit and no-open-handle check; B1 repeated native already removed by B1. Pending seal/input root preserved."
+  },
+  "limits": "Offline preparation/technical evidence only; no actual HI new semantic quality, new model replies or old-score/main139649/production changes. No commit/push."
+}

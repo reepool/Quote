@@ -1,0 +1,159 @@
+{
+  "stocks": {
+    "002797.SZ": {
+      "reading_work_id": "bp-work-6baacf2cbefc1af60d2da50c",
+      "records": [
+        {
+          "work_id": "bp-work-6baacf2cbefc1af60d2da50c",
+          "sha256": "2180b4b719b089d8ed833e91cdd72e1853fde8855d8c3b667857f961eb74722b",
+          "runtime_relative_path": "companies/002797.SZ/output/company_profile_common_core.v1/bp-work-6baacf2cbefc1af60d2da50c.json",
+          "original": {
+            "archive": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-original-eleven-research-delivery-20261208/execution/original-execution-overlay.tar.gz",
+            "member": "A-safe/002797.SZ/bp-work-6baacf2cbefc1af60d2da50c.json",
+            "sha256": "2180b4b719b089d8ed833e91cdd72e1853fde8855d8c3b667857f961eb74722b",
+            "archive_sha256": "aefeccaca5f3a097a19375ca20f81da12991887b204735c339aa040cf01d1178"
+          }
+        },
+        {
+          "work_id": "bp-work-4556e7fb5f33c79b313c3e14",
+          "sha256": "b62541d671fbb6ed0d56d98f4e6d1c09b8fa3bf0bb57174d2cb1e5a09e29e3a6",
+          "runtime_relative_path": "companies/002797.SZ/output/company_profile_common_core.v1/bp-work-4556e7fb5f33c79b313c3e14.json",
+          "original": {
+            "archive": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-original-eleven-research-delivery-20261208/execution/original-execution-overlay.tar.gz",
+            "member": "runtime/companies/002797.SZ/output/company_profile_common_core.v1/bp-work-4556e7fb5f33c79b313c3e14.json",
+            "sha256": "b62541d671fbb6ed0d56d98f4e6d1c09b8fa3bf0bb57174d2cb1e5a09e29e3a6",
+            "archive_sha256": "aefeccaca5f3a097a19375ca20f81da12991887b204735c339aa040cf01d1178"
+          }
+        },
+        {
+          "work_id": "bp-work-1e23e381636455ed15038d44",
+          "sha256": "8fcb1a05c55216169fbce0e396eb00d4b6fedbe4e7b5828c954fcadc4cf0822c",
+          "runtime_relative_path": "companies/002797.SZ/output/company_profile_common_core.v1/bp-work-1e23e381636455ed15038d44.json",
+          "original": {
+            "archive": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-original-eleven-research-delivery-20261208/execution/original-execution-overlay.tar.gz",
+            "member": "runtime/companies/002797.SZ/output/company_profile_common_core.v1/bp-work-1e23e381636455ed15038d44.json",
+            "sha256": "8fcb1a05c55216169fbce0e396eb00d4b6fedbe4e7b5828c954fcadc4cf0822c",
+            "archive_sha256": "aefeccaca5f3a097a19375ca20f81da12991887b204735c339aa040cf01d1178"
+          }
+        }
+      ]
+    },
+    "603197.SH": {
+      "reading_work_id": "bp-work-fb197e09f2141451ebe8e550",
+      "records": [
+        {
+          "work_id": "bp-work-5edba65ac6f4af11f0472dc4",
+          "sha256": "b27fc313efd0e9086b8caa667e646509ac657454873482df38fe9d27b75851f4",
+          "runtime_relative_path": "companies/603197.SH/output/company_profile_common_core.v1/bp-work-5edba65ac6f4af11f0472dc4.json",
+          "original": {
+            "archive": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-original-eleven-research-delivery-20261208/execution/original-execution-overlay.tar.gz",
+            "member": "runtime/companies/603197.SH/output/company_profile_common_core.v1/bp-work-5edba65ac6f4af11f0472dc4.json",
+            "sha256": "b27fc313efd0e9086b8caa667e646509ac657454873482df38fe9d27b75851f4",
+            "archive_sha256": "aefeccaca5f3a097a19375ca20f81da12991887b204735c339aa040cf01d1178"
+          }
+        },
+        {
+          "work_id": "bp-work-fb197e09f2141451ebe8e550",
+          "sha256": "ef489b6a6a9b216d47c6be4b595fa2becec370ca17c2739da116013b2125ee01",
+          "runtime_relative_path": "companies/603197.SH/output/company_profile_common_core.v1/bp-work-fb197e09f2141451ebe8e550.json",
+          "original": {
+            "archive": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-original-eleven-research-delivery-20261208/execution/original-execution-overlay.tar.gz",
+            "member": "A-safe/603197.SH/bp-work-fb197e09f2141451ebe8e550.json",
+            "sha256": "ef489b6a6a9b216d47c6be4b595fa2becec370ca17c2739da116013b2125ee01",
+            "archive_sha256": "aefeccaca5f3a097a19375ca20f81da12991887b204735c339aa040cf01d1178"
+          }
+        }
+      ]
+    },
+    "600919.SH": {
+      "reading_work_id": "bp-work-c57a2b51f1a54b5cc11b6267",
+      "records": [
+        {
+          "work_id": "bp-work-01fcd3676e76b84198005e2e",
+          "sha256": "560334e75a4e2785ef954cedcf195eded69c34ecfd178744c2d0a8108b2854be",
+          "runtime_relative_path": "companies/600919.SH/output/company_profile_common_core.v1/bp-work-01fcd3676e76b84198005e2e.json",
+          "original": {
+            "archive": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-original-eleven-research-delivery-20261208/execution/original-execution-overlay.tar.gz",
+            "member": "runtime/companies/600919.SH/output/company_profile_common_core.v1/bp-work-01fcd3676e76b84198005e2e.json",
+            "sha256": "560334e75a4e2785ef954cedcf195eded69c34ecfd178744c2d0a8108b2854be",
+            "archive_sha256": "aefeccaca5f3a097a19375ca20f81da12991887b204735c339aa040cf01d1178"
+          }
+        },
+        {
+          "work_id": "bp-work-c57a2b51f1a54b5cc11b6267",
+          "sha256": "4a602b9dab11f0a8285b5d07ea31906b260537aa1bf83ded8ddd2b68772982ab",
+          "runtime_relative_path": "companies/600919.SH/output/company_profile_common_core.v1/bp-work-c57a2b51f1a54b5cc11b6267.json",
+          "original": {
+            "archive": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-original-eleven-research-delivery-20261208/execution/original-execution-overlay.tar.gz",
+            "member": "runtime/companies/600919.SH/output/company_profile_common_core.v1/bp-work-c57a2b51f1a54b5cc11b6267.json",
+            "sha256": "4a602b9dab11f0a8285b5d07ea31906b260537aa1bf83ded8ddd2b68772982ab",
+            "archive_sha256": "aefeccaca5f3a097a19375ca20f81da12991887b204735c339aa040cf01d1178"
+          }
+        },
+        {
+          "work_id": "bp-work-1288ff6c6229f158f1c63389",
+          "sha256": "d23628deb3f9ee712938d5eb752ed5525a4653d8ee20d80f816deb8849b154d3",
+          "runtime_relative_path": "companies/600919.SH/output/company_profile_common_core.v1/bp-work-1288ff6c6229f158f1c63389.json",
+          "original": {
+            "archive": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-conditional-cohort-execution-20261208/execution/original-execution-overlay.tar.gz",
+            "member": "runtime/companies/600919.SH/output/company_profile_common_core.v1/bp-work-1288ff6c6229f158f1c63389.json",
+            "sha256": "d23628deb3f9ee712938d5eb752ed5525a4653d8ee20d80f816deb8849b154d3",
+            "archive_sha256": "645fb58220b8a839dcc54bf75f94ded6a59549ce2a8c85aa43e0449570f3bbbb"
+          }
+        }
+      ]
+    },
+    "000090.SZ": {
+      "reading_work_id": "bp-work-0e2c7319ff45093cb0c2c5ac",
+      "records": [
+        {
+          "work_id": "bp-work-a63d0c3a3fa785be95c112dc",
+          "sha256": "cff5523b36864a2037bdf1776ad514bdcf37cc478a4554c4652d1491ab858b6d",
+          "runtime_relative_path": "companies/000090.SZ/output/company_profile_common_core.v1/bp-work-a63d0c3a3fa785be95c112dc.json",
+          "original": {
+            "archive": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-original-eleven-research-delivery-20261208/execution/original-execution-overlay.tar.gz",
+            "member": "runtime/companies/000090.SZ/output/company_profile_common_core.v1/bp-work-a63d0c3a3fa785be95c112dc.json",
+            "sha256": "cff5523b36864a2037bdf1776ad514bdcf37cc478a4554c4652d1491ab858b6d",
+            "archive_sha256": "aefeccaca5f3a097a19375ca20f81da12991887b204735c339aa040cf01d1178"
+          }
+        },
+        {
+          "work_id": "bp-work-d86c00727f6f7d59667e491c",
+          "sha256": "366d1235fa99883227842363be9bb00b35f6c5a054bcf95e70162e69a8e558e0",
+          "runtime_relative_path": "companies/000090.SZ/output/company_profile_common_core.v1/bp-work-d86c00727f6f7d59667e491c.json",
+          "original": {
+            "archive": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-original-eleven-research-delivery-20261208/execution/original-execution-overlay.tar.gz",
+            "member": "runtime/companies/000090.SZ/output/company_profile_common_core.v1/bp-work-d86c00727f6f7d59667e491c.json",
+            "sha256": "366d1235fa99883227842363be9bb00b35f6c5a054bcf95e70162e69a8e558e0",
+            "archive_sha256": "aefeccaca5f3a097a19375ca20f81da12991887b204735c339aa040cf01d1178"
+          }
+        },
+        {
+          "work_id": "bp-work-0e2c7319ff45093cb0c2c5ac",
+          "sha256": "778c5266f119def29fd2c00d2980d19453a43831a4d72641ea1e4cca577ede59",
+          "runtime_relative_path": "companies/000090.SZ/output/company_profile_common_core.v1/bp-work-0e2c7319ff45093cb0c2c5ac.json",
+          "original": {
+            "archive": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-original-eleven-research-delivery-20261208/execution/original-execution-overlay.tar.gz",
+            "member": "runtime/companies/000090.SZ/output/company_profile_common_core.v1/bp-work-0e2c7319ff45093cb0c2c5ac.json",
+            "sha256": "778c5266f119def29fd2c00d2980d19453a43831a4d72641ea1e4cca577ede59",
+            "archive_sha256": "aefeccaca5f3a097a19375ca20f81da12991887b204735c339aa040cf01d1178"
+          }
+        }
+      ]
+    }
+  },
+  "private_native": {
+    "runtime_relative_path": "native/603197.SH.json.gz",
+    "sha256": "21a5b73ac4cdfe4756fff98432ab094514d2e95b4696d8234dc0f08620f38a70",
+    "archive": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-hosted-prospective20-20261207/execution/original-execution.tar.gz",
+    "archive_sha256": "254f6991956eeec0ee6dc001b1d4712c8f5e30401c44cdff9f37aeb818b27151",
+    "member": "native/603197.SH.json.gz"
+  },
+  "B1_metadata_hashes": {
+    "plans-index.json": "d2f05e41bc01c7dfd94b256c0931dde9ace6bb6833279abe8d8374caa9d1caee",
+    "parents-index.json": "1550bc60894df49d197dad70f07df33a3054743783e51a9874fead834a3a4068",
+    "cache-index.json": "bd1b0a2440d5235cbf2a5ee0f9be3a3c9605261d09010b039ce2ce8d8d6bbcdd",
+    "cohort.json": "887a90c020bb1b612f356f1158fa5a1afcd659fac0f3aa83f01e170e47d00654",
+    "verification.json": "15d541318add6552c97815dd4b5fde3f00b79147e5fd5ed77ee8dbac3ea3be95"
+  }
+}

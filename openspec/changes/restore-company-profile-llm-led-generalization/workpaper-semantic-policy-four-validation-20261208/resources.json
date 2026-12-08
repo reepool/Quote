@@ -1,0 +1,281 @@
+{
+  "card": "6.HI",
+  "root": "/home/python/Quote/data/QuoteBak/company-profile-6hc-b2-6hi-seal-U9wvXDmh",
+  "group_unit": "quote-cp-6hb-c7aabba6c86d698432a7214e.service",
+  "all_hosts_normal": true,
+  "business_window_elapsed_seconds": 1483.4548740386963,
+  "new_physical": 23,
+  "new_logical": 23,
+  "recoveries": 0,
+  "reported_usage_requests": 23,
+  "unknown_usage_requests": 0,
+  "reported_tokens": 613050,
+  "conservative_tokens": 613050,
+  "fees": "unknown",
+  "main_writes": 0,
+  "old_author_stages_not_recharged": true,
+  "profiles": [
+    {
+      "profile": "workpaper_review__scorpio_grok",
+      "model": "grok-4.7",
+      "physical": 9
+    },
+    {
+      "profile": "workpaper_review__scorpio_chatgpt_sol",
+      "model": "gpt-6.2-sol",
+      "physical": 7
+    },
+    {
+      "profile": "semantic_extraction__scorpio_deepseek",
+      "model": "deepseek-v4-flash",
+      "physical": 7
+    }
+  ],
+  "companies": [
+    {
+      "instrument_id": "002797.SZ",
+      "action": "review_batch",
+      "physical": 4,
+      "charged_tokens": 110472,
+      "reported_total": 110472,
+      "status_counts": {
+        "success": 4
+      },
+      "budget_sha256": "7bd8fde846fb5f7b26e0137e0b93de522e6483f3e9ecaab6b5f0ff41ba8610dd"
+    },
+    {
+      "instrument_id": "603197.SH",
+      "action": "review_batch",
+      "physical": 8,
+      "charged_tokens": 230724,
+      "reported_total": 230724,
+      "status_counts": {
+        "success": 8
+      },
+      "budget_sha256": "a72f330ff0377c744ea903fa14e20e84936eab6776913c9497c4ff604df7cc50"
+    },
+    {
+      "instrument_id": "600919.SH",
+      "action": "enrich",
+      "physical": 7,
+      "charged_tokens": 191405,
+      "reported_total": 191405,
+      "status_counts": {
+        "success": 7
+      },
+      "budget_sha256": "b1f59ff651784809979026e8005418c2288eb811ecd6e18429d368bb243e574c"
+    },
+    {
+      "instrument_id": "000090.SZ",
+      "action": "enrich",
+      "physical": 4,
+      "charged_tokens": 80449,
+      "reported_total": 80449,
+      "status_counts": {
+        "success": 4
+      },
+      "budget_sha256": "ec220973e0577eb9381a741a34062fb80f8556418f5b5a785245c59855c379ee"
+    }
+  ],
+  "original_group_result": {
+    "admissions": {},
+    "completed_ledger": {
+      "physical": 23,
+      "tokens": 613050
+    },
+    "fixed_denominator": 4,
+    "in_flight": [],
+    "inflight_reserved": {
+      "physical": 0,
+      "tokens": 0
+    },
+    "max_in_flight": 2,
+    "result_classification": "four_seen_reports_semantic_policy_effect_not_formal_cohort",
+    "results": [
+      {
+        "conservative_tokens": 110472,
+        "failure_detail": null,
+        "failure_key": null,
+        "first_work_ids": [],
+        "host_terminal": {
+          "finished_at": 1796739313.2117727,
+          "result": "normal",
+          "runtime_limit_evidence": {
+            "earlier_effective_stop": false,
+            "latest_runtime_bound_monotonic": 1078930.375871106,
+            "observed_monotonic": 1061522.13040733
+          },
+          "runtime_max_sec": 18090,
+          "session_limit": "Linger=no: user-manager/session shutdown may stop this run",
+          "state": "terminal",
+          "stop_grace_sec": 30,
+          "stop_requested": false,
+          "stop_response": null,
+          "telemetry": {
+            "EXIT_CODE": "exited",
+            "EXIT_STATUS": "0",
+            "SERVICE_RESULT": "success"
+          },
+          "unit": "quote-cp-6hb-a40e466940b0e4702ec7fb8f.service"
+        },
+        "instrument_id": "002797.SZ",
+        "item": {
+          "instrument_id": "002797.SZ",
+          "request_id": "6hi-current-review-002797.SZ",
+          "review_status": "completed",
+          "state": "completed",
+          "work_id": "bp-work-05fc7e6c3ba166017312cc29"
+        },
+        "outcome": "completed",
+        "physical_requests": 4,
+        "plan_path": "/home/python/Quote/data/QuoteBak/company-profile-6hc-b2-6hi-seal-U9wvXDmh/planned/002797.SZ.json",
+        "query_export_fresh_equal": true,
+        "run_root": "/home/python/Quote/data/QuoteBak/company-profile-6hc-b2-6hi-seal-U9wvXDmh/companies/002797.SZ/checkpoints/executions/6hi-002797.SZ",
+        "state": "completed",
+        "success": true,
+        "terminal_wall": 1796739311.1334398
+      },
+      {
+        "conservative_tokens": 230724,
+        "failure_detail": {
+          "follow": null,
+          "stage": "review_or_followup",
+          "status": "incomplete"
+        },
+        "failure_key": "{\"follow\": null, \"stage\": \"review_or_followup\", \"status\": \"incomplete\"}",
+        "first_work_ids": [],
+        "host_terminal": {
+          "finished_at": 1796739484.7361782,
+          "result": "normal",
+          "runtime_limit_evidence": {
+            "earlier_effective_stop": false,
+            "latest_runtime_bound_monotonic": 1078931.536375256,
+            "observed_monotonic": 1061693.654812365
+          },
+          "runtime_max_sec": 18090,
+          "session_limit": "Linger=no: user-manager/session shutdown may stop this run",
+          "state": "terminal",
+          "stop_grace_sec": 30,
+          "stop_requested": false,
+          "stop_response": null,
+          "telemetry": {
+            "EXIT_CODE": "exited",
+            "EXIT_STATUS": "0",
+            "SERVICE_RESULT": "success"
+          },
+          "unit": "quote-cp-6hb-d2f87d2df7f6d748b876aa96.service"
+        },
+        "instrument_id": "603197.SH",
+        "item": {
+          "instrument_id": "603197.SH",
+          "request_id": "6hi-current-review-603197.SH",
+          "review_status": "incomplete",
+          "state": "completed",
+          "work_id": "bp-work-d55ee76481b35666dc9ab9d6"
+        },
+        "outcome": "failed",
+        "physical_requests": 8,
+        "plan_path": "/home/python/Quote/data/QuoteBak/company-profile-6hc-b2-6hi-seal-U9wvXDmh/planned/603197.SH.json",
+        "query_export_fresh_equal": true,
+        "run_root": "/home/python/Quote/data/QuoteBak/company-profile-6hc-b2-6hi-seal-U9wvXDmh/companies/603197.SH/checkpoints/executions/6hi-603197.SH",
+        "state": "completed",
+        "success": false,
+        "terminal_wall": 1796739482.036985
+      },
+      {
+        "conservative_tokens": 80449,
+        "failure_detail": null,
+        "failure_key": null,
+        "first_work_ids": [
+          "bp-work-7dc225191edab104b6a54bf2"
+        ],
+        "host_terminal": {
+          "finished_at": 1796739723.7988417,
+          "result": "normal",
+          "runtime_limit_evidence": {
+            "earlier_effective_stop": false,
+            "latest_runtime_bound_monotonic": 1079784.734869758,
+            "observed_monotonic": 1061932.717476031
+          },
+          "runtime_max_sec": 18090,
+          "session_limit": "Linger=no: user-manager/session shutdown may stop this run",
+          "state": "terminal",
+          "stop_grace_sec": 30,
+          "stop_requested": false,
+          "stop_response": null,
+          "telemetry": {
+            "EXIT_CODE": "exited",
+            "EXIT_STATUS": "0",
+            "SERVICE_RESULT": "success"
+          },
+          "unit": "quote-cp-6hb-a68c1dc3f443455df03c3bb5.service"
+        },
+        "instrument_id": "000090.SZ",
+        "item": {
+          "instrument_id": "000090.SZ",
+          "review_status": "completed",
+          "work_id": "bp-work-7dc225191edab104b6a54bf2"
+        },
+        "outcome": "completed",
+        "physical_requests": 4,
+        "plan_path": "/home/python/Quote/data/QuoteBak/company-profile-6hc-b2-6hi-seal-U9wvXDmh/planned/000090.SZ.json",
+        "query_export_fresh_equal": true,
+        "run_root": "/home/python/Quote/data/QuoteBak/company-profile-6hc-b2-6hi-seal-U9wvXDmh/companies/000090.SZ/checkpoints/executions/6hi-000090.SZ",
+        "state": "completed",
+        "success": true,
+        "terminal_wall": 1796739721.1472464
+      },
+      {
+        "conservative_tokens": 191405,
+        "failure_detail": null,
+        "failure_key": null,
+        "first_work_ids": [
+          "bp-work-c1309492b6949427d379d3bb"
+        ],
+        "host_terminal": {
+          "finished_at": 1796740113.338357,
+          "result": "normal",
+          "runtime_limit_evidence": {
+            "earlier_effective_stop": false,
+            "latest_runtime_bound_monotonic": 1079613.24424614,
+            "observed_monotonic": 1062322.256993998
+          },
+          "runtime_max_sec": 18090,
+          "session_limit": "Linger=no: user-manager/session shutdown may stop this run",
+          "state": "terminal",
+          "stop_grace_sec": 30,
+          "stop_requested": false,
+          "stop_response": null,
+          "telemetry": {
+            "EXIT_CODE": "exited",
+            "EXIT_STATUS": "0",
+            "SERVICE_RESULT": "success"
+          },
+          "unit": "quote-cp-6hb-f81cac40f45f7a83d548ae11.service"
+        },
+        "instrument_id": "600919.SH",
+        "item": {
+          "instrument_id": "600919.SH",
+          "review_status": "completed_with_open_findings",
+          "work_id": "bp-work-c1309492b6949427d379d3bb"
+        },
+        "outcome": "completed",
+        "physical_requests": 7,
+        "plan_path": "/home/python/Quote/data/QuoteBak/company-profile-6hc-b2-6hi-seal-U9wvXDmh/planned/600919.SH.json",
+        "query_export_fresh_equal": true,
+        "run_root": "/home/python/Quote/data/QuoteBak/company-profile-6hc-b2-6hi-seal-U9wvXDmh/companies/600919.SH/checkpoints/executions/6hi-600919.SH",
+        "state": "completed",
+        "success": true,
+        "terminal_wall": 1796740108.368024
+      }
+    ],
+    "scope": "semantic_policy_four_validation",
+    "state": "terminal",
+    "stop_reason": null,
+    "terminal_unknown_reserved": {
+      "physical": 0,
+      "tokens": 0
+    },
+    "undispatched": []
+  }
+}

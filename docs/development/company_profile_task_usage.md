@@ -1,5 +1,7 @@
 # 公司画像首读、复核与按需精读：日常命令
 
+2026-12-08，6.HI四份已见材料的真实实效观察已结束：4旧问题被新模型实际处理、12正确含义保留、江苏/天健各有收入解释增量，但保隆因新增条目编号碰撞仍为incomplete。23物理/613050账、0补窗，新增结果仅隔离交付，**未更新当前主139家API**；旧分不回算。终态后可选`review_owner_binding_policy="unique_existing_fact_id_and_review_local_additions.v2"`仅为之后明确新v2任务解决新增target ID碰撞，旧V1/省略及旧saved-wire保持，不增加模型调用或自动采用补充事实。详[6.HI结果](../../openspec/changes/restore-company-profile-llm-led-generalization/workpaper-semantic-policy-four-validation-20261208/result.md)。
+
 2026-12-08，6.HH已将HG20份安全研究稿的48个读次沿原writer追加到现有研究目录：当前139家公司、649文件。实际LAN20详情、批量和目录全部200，完整JSON等于原安全交付；旧119家投影/601文件未变，保留缺项、局部限用和原模型审核状态，读取不触发模型，也无需重启。研究交付不改变HG98.89%/31项完整核心或正式规模验收结论。见[6.HH结果](../../openspec/changes/restore-company-profile-llm-led-generalization/workpaper-semantic-boundary-api-delivery-20261208/result.md)和[实际API回执](../../openspec/changes/restore-company-profile-llm-led-generalization/workpaper-semantic-boundary-api-delivery-20261208/a-live-api.json)。
 
 Postman可直接读取：`GET http://192.168.188.66:8000/api/v1/research/company/603197.SH/annual-profile`（保隆）或把股票替换为`600919.SH`（江苏）。批量使用`POST /api/v1/research/company/annual-profiles/query`，JSON正文为`{"instrument_ids":["603197.SH","600919.SH","000090.SZ"]}`。主要缺项见`information_gaps`，同时读取`active`、`reasons`、`follow_up_state`及`suggested_acquisitions`；历史被替代的缺项不当作当前未获取，限用事实不得按确定公司指标计算。

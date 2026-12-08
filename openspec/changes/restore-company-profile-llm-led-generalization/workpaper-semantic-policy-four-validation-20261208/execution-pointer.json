@@ -1,0 +1,28 @@
+{
+  "card": "6.HI",
+  "state": "actual_single_start_running",
+  "runtime_root": "/home/python/Quote/data/QuoteBak/company-profile-6hc-b2-6hi-seal-U9wvXDmh",
+  "host_root": "/home/python/Quote/data/QuoteBak/company-profile-6hb-b2-6hc-6hi-seal-U9wvXDmh",
+  "seal_sha256": "956f0ed72b945c5fe39580ca34ae05c58e2afdcb652b98eed552267dfd956e11",
+  "unit": "quote-cp-6hb-c7aabba6c86d698432a7214e.service",
+  "human_approval": "human-scope-approval.json",
+  "A_final_freeze_sha256": "1aca9d860a7857366eeb0b004713aca7fe75759873f6436068cdd6966f7e31e7",
+  "order": [
+    "002797.SZ",
+    "603197.SH",
+    "600919.SH",
+    "000090.SZ"
+  ],
+  "initial_state": {
+    "in_flight": [
+      "002797.SZ",
+      "603197.SH"
+    ],
+    "undispatched": [
+      "600919.SH",
+      "000090.SZ"
+    ],
+    "stop_reason": null
+  },
+  "note": "Original start returned submitted/not-terminal/unknown, then original status running; not a terminal host failure, no duplicate start. Frozen source and all exact bindings verified, pending window/unknown reservations are not actual usage."
+}

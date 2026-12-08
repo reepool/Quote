@@ -40,6 +40,10 @@ REPAIR_SCOPE = 'repair_delivery_first_two_then_rest'
 RESEARCH_SCOPE = 'original_eleven_research_delivery'
 RESEARCH_ORDER = ['600787.SH', '600919.SH', '002797.SZ', '000686.SZ', '000027.SZ',
                   '000090.SZ', '600128.SH', '000301.SZ', '603197.SH', '002028.SZ', '920035.BJ']
+SEMANTIC_SCOPE = 'semantic_policy_four_validation'
+SEMANTIC_ACTIONS = {'002797.SZ':'review_batch', '603197.SH':'review_batch',
+                    '600919.SH':'enrich', '000090.SZ':'enrich'}
+SEMANTIC_POLICY = 'company_profile_semantic_boundary.v2'
 FIRST_TWO = ['603181.SH', '920020.BJ']
 HOSTS = {'scorpio.reepool.com', 'api.deepseek.com', 'open.bigmodel.cn'}
 COMPLETE = {'completed', 'completed_with_open_findings'}
@@ -50,11 +54,33 @@ APP_ROOT = HERE.parents[4]
 
 
 def group_budget(scope):
+    if scope == SEMANTIC_SCOPE:
+        return dict(companies=4, tokens=60000000, physical_requests=140, recoveries=32,
+            seconds=36600, max_in_flight=2, successor_paid_entries=0,
+            priced_portion_cny='40', unpriced_total='unknown')
     research = scope == RESEARCH_SCOPE
     return dict(companies=11 if research else 20, tokens=165000000 if research else 300000000,
         physical_requests=385 if research else 700, recoveries=88 if research else 160,
         seconds=108600 if research else GROUP_SECONDS, max_in_flight=2, successor_paid_entries=0,
         priced_portion_cny='110' if research else '200', unpriced_total='unknown')
+
+
+def semantic_plan(code, plan):
+    """HI envelope only; semantics, saved hashes and stages stay in original owners."""
+    if (code not in SEMANTIC_ACTIONS or plan.get('action') != SEMANTIC_ACTIONS[code]
+        or plan.get('workpaper_semantic_boundary_policy') != SEMANTIC_POLICY
+        or plan.get('source_gap_follow_up', False) is not False or plan.get('saved_selection')
+        or plan.get('budget') != BUDGET):
+        raise ValueError('HI requires exact four actions/policy, source-gap off and original company budget')
+    reviews = plan.get('review_plans') or []
+    enrich = plan.get('enrichment_plan')
+    if plan['action'] == 'review_batch':
+        if (enrich or len(reviews) != 1 or reviews[0].get('instrument_id') != code
+            or reviews[0].get('source_recheck_policy') != 'source_review_current_draft.v1'
+            or reviews[0].get('saved_review_input') is not None):
+            raise ValueError('HI review must freshly review the bound current draft, not retained old opinions')
+    elif reviews or not enrich or enrich.get('report',{}).get('instrument_id') != code:
+        raise ValueError('HI enrichment requires its one original bound enrichment plan')
 
 
 def hb():
@@ -112,25 +138,29 @@ def seal(root, *, native_seed_root=None, manifest_file=None):
         manifest_path = Path(manifest_file).resolve(strict=True) if manifest_file else HERE/'seal-manifest.json'
         manifest = read(manifest_path)
         research = manifest.get('scope') == RESEARCH_SCOPE
-        cohort_path = Path(manifest['cohort_file']) if research else CARD/'source/cohort.json'
-        index_path = Path(manifest['plans_index_file']) if research else HERE/'plans-index.json'
-        cache_path = Path(manifest['cache_index_file']) if research else CARD/'source/cache-index.json'
-        plan_base = index_path.parent if research else CARD
+        semantic = manifest.get('scope') == SEMANTIC_SCOPE
+        scoped = research or semantic
+        order = list(SEMANTIC_ACTIONS) if semantic else RESEARCH_ORDER
+        cohort_path = Path(manifest['cohort_file']) if scoped else CARD/'source/cohort.json'
+        index_path = Path(manifest['plans_index_file']) if scoped else HERE/'plans-index.json'
+        cache_path = Path(manifest['cache_index_file']) if scoped else CARD/'source/cache-index.json'
+        reference_path = Path(manifest['reference_freeze_file']) if semantic else CARD/'reference-freeze.json'
+        plan_base = index_path.parent if scoped else CARD
         if manifest['files'] != identities():
             raise ValueError('preparation identity drift; regenerate before A freeze')
         if manifest_file and (
-            manifest.get('state') != 'proposed' or manifest.get('scope') not in {REPAIR_SCOPE, RESEARCH_SCOPE}
+            manifest.get('state') != 'proposed' or manifest.get('scope') not in {REPAIR_SCOPE, RESEARCH_SCOPE, SEMANTIC_SCOPE}
             or manifest.get('cohort_sha256') != sha(cohort_path)
             or manifest.get('plans_index_sha256') != sha(index_path)
-            or manifest.get('reference_freeze_sha256') != sha(CARD/'reference-freeze.json')):
+            or manifest.get('reference_freeze_sha256') != sha(reference_path)):
             raise ValueError('prospective manifest must pin current cohort/index/references')
         index = read(index_path)
         cohort = read(cohort_path)
         cache = read(cache_path)
-        input_files = index.get('input_files', {}) if research else {}
-        if research:
+        input_files = index.get('input_files', {}) if scoped else {}
+        if scoped:
             original = {c['instrument_id']:c for c in read(CARD/'source/cohort.json')['companies']}
-            if (cohort['order'] != RESEARCH_ORDER or cohort['companies'] != [original[c] for c in RESEARCH_ORDER]
+            if (cohort['order'] != order or cohort['companies'] != [original[c] for c in order]
                 or manifest.get('cache_index_sha256') != sha(cache_path)):
                 raise ValueError('research successor must preserve the exact original eleven sources')
             for path, digest in input_files.items():
@@ -139,12 +169,18 @@ def seal(root, *, native_seed_root=None, manifest_file=None):
             for path, digest in manifest['operator_bindings'].items():
                 if sha(path) != digest:
                     raise ValueError('research operator/reference metadata drift')
+            if semantic:
+                if not manifest.get('reference_files'):
+                    raise ValueError('HI final seal requires A actual independent criteria file/hash bindings')
+                for path, digest in manifest['reference_files'].items():
+                    if sha(path) != digest:
+                        raise ValueError('HI independent criteria binding drift')
         seed=verify(private_root(native_seed_root),authority=False) if native_seed_root else None
         if native_seed_root and (Path(native_seed_root)/'approval.json').exists():
             raise ValueError('cannot recycle an authorized seal')
-        count = 11 if research else 20
+        count = 4 if semantic else (11 if research else 20)
         if (len(index['plans']) != count or sha(cohort_path) != index['cohort_sha256']
-            or (research and [p['instrument_id'] for p in index['plans']] != RESEARCH_ORDER)):
+            or (scoped and [p['instrument_id'] for p in index['plans']] != order)):
             raise ValueError('requires current metadata fixed20')
         if cache['input_cohort_sha256'] != index['cohort_sha256']:
             raise ValueError('native cache index must bind the same cohort')
@@ -170,6 +206,8 @@ def seal(root, *, native_seed_root=None, manifest_file=None):
                     or bool(plan.get('saved_selection')) != (code == '600787.SH')
                     or bool(plan.get('review_plans')) != (code == '600919.SH')):
                     raise ValueError('research actions/saved stages/company budget differ')
+            elif semantic:
+                semantic_plan(code, plan)
             base = root/'companies'/code
             plan.update(output_root=str(base/'output'), checkpoint_root=str(base/'checkpoints'))
             target = root/'planned'/f'{code}.json'
@@ -189,15 +227,18 @@ def seal(root, *, native_seed_root=None, manifest_file=None):
             order=cohort['order'], companies=cohort['companies'], native=native,
             source_bindings={str(cohort_path): index['cohort_sha256'], str(cache_path): sha(cache_path),
                              str(REPO/GZ_REL/'live_operator.py'):sha(REPO/GZ_REL/'live_operator.py'),
-                             str(CARD/'reference-freeze.json'):sha(CARD/'reference-freeze.json')},
+                             str(reference_path):sha(reference_path)},
             host_root=str(BAK/('company-profile-6hb-b2-6hc-'+root.name.removeprefix('company-profile-6hc-b2-'))),
             authorization_status='planned', supplier_calls=0, secrets_copied=False)
-        if research:
-            result.update(scope=RESEARCH_SCOPE)
+        if scoped:
+            result.update(scope=manifest['scope'])
             result['source_bindings'].update({str(index_path):sha(index_path),
                 str(CARD/'source/cohort.json'):sha(CARD/'source/cohort.json'), **input_files})
             for path in manifest['operator_bindings']:
                 result['source_bindings'][path] = manifest['operator_bindings'][path]
+            if semantic:
+                result['reference_files'] = manifest['reference_files']
+                result['source_bindings'].update(manifest['reference_files'])
         if manifest_file:
             result['source_bindings'][str(manifest_path)] = sha(manifest_path)
         write(root/'seal.json', result)
@@ -219,21 +260,30 @@ def verify(root, *, authority=True):
     for row in frozen.get('native',{}).values():
         if row.get('sealed_path') and sha(row['sealed_path'])!=row['artifact_sha256']:
             raise ValueError('sealed native artifact drift')
+    semantic = frozen.get('scope') == SEMANTIC_SCOPE
+    if semantic:
+        if frozen['order'] != list(SEMANTIC_ACTIONS) or set(frozen['plans']) != set(SEMANTIC_ACTIONS):
+            raise ValueError('HI four-stock scope drift')
+        for code,row in frozen['plans'].items():
+            semantic_plan(code, read(row['path']))
     if authority:
         approval = read(root/'approval.json')
         freeze = read(root/'a-final-freeze.json')
-        references=read(next(p for p in frozen['source_bindings'] if p.endswith('/reference-freeze.json')))
         research = frozen.get('scope') == RESEARCH_SCOPE
-        expected_references={str(REPO/r['path']):r['sha256'] for c,r in references['references'].items()
-                             if not research or c in RESEARCH_ORDER}
-        expected = group_budget(RESEARCH_SCOPE if research else None)
+        if semantic:
+            expected_references = frozen['reference_files']
+        else:
+            references=read(next(p for p in frozen['source_bindings'] if p.endswith('/reference-freeze.json')))
+            expected_references={str(REPO/r['path']):r['sha256'] for c,r in references['references'].items()
+                                 if not research or c in RESEARCH_ORDER}
+        expected = group_budget(SEMANTIC_SCOPE if semantic else (RESEARCH_SCOPE if research else None))
         if (approval.get('authorization_status') != 'authorized' or not approval.get('approval_reference')
             or approval.get('seal_sha256') != sha(root/'seal.json') or approval.get('order') != frozen['order']
             or approval.get('budget') != expected
-            or approval.get('scope') not in ({RESEARCH_SCOPE} if research else {'ordinary_first_run_only', REPAIR_SCOPE})
+            or approval.get('scope') not in ({SEMANTIC_SCOPE} if semantic else ({RESEARCH_SCOPE} if research else {'ordinary_first_run_only', REPAIR_SCOPE}))
             or approval.get('a_final_freeze_sha256') != sha(root/'a-final-freeze.json')
             or freeze.get('seal_sha256') != sha(root/'seal.json')
-            or freeze.get('core_conditions') != (33 if research else 60)
+            or freeze.get('control_count' if semantic else 'core_conditions') != (12 if semantic else (33 if research else 60))
             or freeze.get('company_count') != expected['companies']
             or freeze.get('human_references_excluded_from_model') is not True
             or freeze.get('reference_files')!=expected_references):
@@ -394,6 +444,21 @@ def finish_leaf_delivery(root,code,plan,result,helper,runtime):
         write(base/'business-terminal.json',summary)
         return summary  # Not-found is not a successful equality or semantic result.
     profile = reader.research_profile(code)
+    if plan.get('action') == 'enrich':
+        from research.company_profile.reads import _record_processing_identity
+        ids = result.get('enqueue', {}).get('work_ids') or []
+        record = reader._latest_by_instrument(work_id=ids[0], include_enrichments=True).get(code) if len(ids)==1 else None
+        quality = record.workpaper.quality_review if record and record.workpaper else None
+        status = quality.status if quality else None
+        bound = (_record_processing_identity(record).get('workpaper_enrichment') if record else None)
+        success = (result.get('state') == 'completed' and status in COMPLETE
+            and bound == plan.get('enrichment_plan') and bound is not None
+            and record.report.model_dump(mode='json') == bound['report']
+            and ids[0] in {r['work_id'] for r in profile['readings']})
+        detail = None if success else (summary.get('failure_detail') or 'enrichment has no complete new bound reading')
+        summary.update(success=success, item=dict(instrument_id=code, work_id=ids[0] if len(ids)==1 else None,
+            review_status=status), failure_detail=detail,
+            failure_key=json.dumps(detail,sort_keys=True,ensure_ascii=False) if detail else None)
     export = reader.export((code,), export_directory=base/'export')
     annual = next(Path(p) for p in export['files'] if Path(p).name=='annual_profiles.json')
     equality = (query == export['profiles'] and read(annual)['profiles']==[profile]
@@ -563,7 +628,7 @@ def _dispatch(root,frozen):
             rows.append(row)
             del active[code]
         stop = stop or should_stop(rows, len(pending), block=(root/'BLOCK_SENDS').exists(),
-                                    requested=(root/'STOP_DISPATCH').exists(), research=scope == RESEARCH_SCOPE)
+                                    requested=(root/'STOP_DISPATCH').exists(), research=scope in {RESEARCH_SCOPE, SEMANTIC_SCOPE})
         totals = dict(physical=sum(r.get('physical_requests', 0) for r in rows),
                       tokens=sum(r.get('conservative_tokens', 0) for r in rows))
         if totals['physical']>budget['physical_requests'] or totals['tokens']>budget['tokens']:
@@ -615,6 +680,8 @@ def _dispatch(root,frozen):
                           result_classification='same_cohort_repair_delivery_not_hc_first_run_or_unseen_s2')
         elif scope == RESEARCH_SCOPE:
             status.update(scope=scope, result_classification='original_eleven_research_successor_not_old_first_run')
+        elif scope == SEMANTIC_SCOPE:
+            status.update(scope=scope, result_classification='four_seen_reports_semantic_policy_effect_not_formal_cohort')
         write(root/'status.json', status, once=False)
         if not active and not waiting:
             write(root/'group-terminal.json', status)
@@ -661,10 +728,28 @@ def inspect(root):
     for code in frozen['order']:
         plan=CompanyProfileTaskPlan.model_validate_json(Path(frozen['plans'][code]['path']).read_text())
         research = frozen.get('scope') == RESEARCH_SCOPE
-        expected_action = 'review_batch' if research and code == '600919.SH' else 'run'
+        semantic = frozen.get('scope') == SEMANTIC_SCOPE
+        expected_action = SEMANTIC_ACTIONS[code] if semantic else ('review_batch' if research and code == '600919.SH' else 'run')
         if (plan.action!=expected_action or plan.authorization_status!='planned' or plan.approval_reference
             or plan.document_versions!={code:companies[code]['document_version']}):
             raise ValueError('sealed ordinary planned identity differs')
+        if semantic:
+            semantic_plan(code, plan.model_dump(mode='json'))
+            from research.company_profile.reads import CompanyProfileReadService
+            reader = CompanyProfileReadService(plan.output_root)
+            if plan.action == 'review_batch':
+                saved = plan.review_plans[0]
+                actual = reader.plan_review_recovery(code, request_id=saved['request_id'],
+                    reading_work_id=saved['reading_work_id'], source_recheck_policy=saved['source_recheck_policy'])
+                if actual != saved:
+                    raise ValueError('HI current-draft binding differs from original reader')
+            else:
+                parent = reader._latest_by_instrument(work_id=plan.enrichment_plan.base_work_id,
+                    include_enrichments=True).get(code)
+                from research.company_profile.workpaper_review import workpaper_hash
+                if (parent is None or parent.report != plan.enrichment_plan.report
+                    or workpaper_hash(parent.workpaper) != plan.enrichment_plan.base_workpaper_sha256):
+                    raise ValueError('HI enrichment parent report/hash differs')
         if research:
             if bool(plan.saved_selection) != (code == '600787.SH') or bool(plan.review_plans) != (code == '600919.SH'):
                 raise ValueError('sealed research saved-stage roles differ')

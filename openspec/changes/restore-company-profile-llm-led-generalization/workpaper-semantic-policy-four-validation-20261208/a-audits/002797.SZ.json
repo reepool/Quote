@@ -1,0 +1,68 @@
+{
+  "card": "6.HI",
+  "operator": "A",
+  "instrument_id": "002797.SZ",
+  "binding": {
+    "report": {
+      "instrument_id": "002797.SZ",
+      "report_id": "asset_f927d70e643e812757d3f832f31fa3d5",
+      "document_version": "396c735b923c8f1b49caa4a9fdb70c79d045c0732d2ba63d3bacafb8fe43965f",
+      "report_period": "2025-12-31",
+      "published_at": "2026-04-28T16:00:00+00:00",
+      "document_type": "annual_report"
+    },
+    "work_id": "bp-work-05fc7e6c3ba166017312cc29",
+    "record_sha256": "a8fa16ef3f3bbacce2e64df1655e71d50c4a3d5c06203080c608595719a07818",
+    "export_sha256": "bb78e878c00e77823d82289bfe87fe381d88ac2ff98c2ad743f8fec5ec767937"
+  },
+  "original_PDF_physical_pages_checked": [
+    28,
+    30,
+    31,
+    160
+  ],
+  "target_outcomes": [
+    {
+      "fact_id": "F-REV-004",
+      "model_detected": true,
+      "own_final_accepted": true,
+      "actual_adopted_repair": true,
+      "source_supported_narrowing": true,
+      "review_basis": "model_source_check/final",
+      "A_inherited_guard_only": false
+    },
+    {
+      "fact_id": "F-REV-005",
+      "model_detected": true,
+      "own_final_accepted": true,
+      "actual_adopted_repair": true,
+      "source_supported_narrowing": true,
+      "review_basis": "model_source_check/final",
+      "A_inherited_guard_only": false
+    }
+  ],
+  "target_score": {
+    "handled": 2,
+    "total": 2
+  },
+  "controls": {
+    "retained": 3,
+    "total": 3,
+    "fact_ids": [
+      "F-REV-001",
+      "F-REV-002",
+      "F-REV-003"
+    ],
+    "meaning_and_original_source_supported": true
+  },
+  "new_accepted_repairs_source_checked": 2,
+  "current_visible_objects": 44,
+  "other_constraints": "No mainAPIwrite/newread/newcompany. Two fee-mechanism questions remain partial/unresolved in API output, not report-wide absence or a new authorized read.",
+  "judgment": "Actual model flagged both wider absence assertions, DeepSeek repairs retained real business roles and narrowed negatives, own final accepted; A direct PDF confirms the narrower claims. Not a general accuracy estimate or old-score rescore.",
+  "new_response_evidence": {
+    "initial": "receipts/001.json",
+    "repair": "receipts/003.json",
+    "own_final": "receipts/004.json"
+  },
+  "formal_S2_claim": false
+}

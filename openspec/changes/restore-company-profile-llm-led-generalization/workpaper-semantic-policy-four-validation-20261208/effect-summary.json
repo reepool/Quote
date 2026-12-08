@@ -1,0 +1,74 @@
+{
+  "card": "6.HI",
+  "scoring_scope": "four already-seen reports, exact pre-frozen targets/controls and complementary-source objectives, not overall accuracy or formalS2",
+  "targets": {
+    "handled": 4,
+    "total": 4,
+    "first_capital": 2,
+    "baolong": 2,
+    "threshold": 3,
+    "each_class_at_least_one": true,
+    "scored_from_actual_new_model_findings_and_repairs_not_inherited_A_guards": true
+  },
+  "correct_controls": {
+    "retained": 12,
+    "total": 12,
+    "threshold": 11,
+    "meaning_comparison_against_original_source": true
+  },
+  "complementary_readings": {
+    "substantive_gain": 2,
+    "total": 2,
+    "threshold": 1,
+    "jiangsu": "190-194segmentnote supplies previouslymissing noninterest components and reportedbusinessattribution;rawunitunknownanddetailedcausesremainlimited",
+    "tagen": "104-106revenuepolicy/150-152income note supplies progress/control-transfer/rental/service recognition;oldmunicipalpayerdetailsnotclaimedfullyresolved",
+    "new_visible_assertions": 21,
+    "new_raw_metrics": 32,
+    "all_displayed_new_assertions_checked_against_original": true
+  },
+  "real_flow_outcomes": {
+    "completed": 3,
+    "incomplete": 1,
+    "incomplete_stock": "603197.SH",
+    "cause": "new material omission target IDs collided with existing different facts, program-consumption failure; all8physical calls returned; originalfailurepreserved",
+    "all_hosts_normal": true,
+    "stop_reason": null
+  },
+  "accepted_new_repairs": {
+    "count": 7,
+    "all_source_checked": true,
+    "first_capital": 2,
+    "baolong": 1,
+    "jiangsu": 4,
+    "one_rejected_candidate": "JiangsuNF-REV-006omits净qualifier, actualfinalrejected, not adopted"
+  },
+  "cold_fix": {
+    "implemented": true,
+    "policy": "unique_existing_fact_id_and_review_local_additions.v2",
+    "tests": "8distinctdirect/compatibilitycasespassed",
+    "real_new_model_calls": 0,
+    "part_of_original_frozen_run": false,
+    "original_incomplete_not_rescored": true,
+    "no_real_omission_additions_generated_by_the_fix": true
+  },
+  "delivery": {
+    "isolated_profiles": 4,
+    "records": 15,
+    "current_visible_assertions": 187,
+    "query_export_fresh_equal": true,
+    "main139_API_writes": 0
+  },
+  "resources": {
+    "physical": 23,
+    "logical": 23,
+    "recoveries": 0,
+    "reported_and_conservative_tokens": 613050,
+    "unknown_usage_requests": 0,
+    "window_seconds": 1483.4548740386963,
+    "fees": "unknown"
+  },
+  "judgment": "The bounded semantic handling and complementary-source criteria were demonstrated on these4seenmaterials withoutlosing12correctmeanings. Fullautomaticpipelineisnot4/4:Baolongretainsincompleteprogramfailure;newcoldfixisengineeringonly,notretroactivesuccessorformal99/95proof. Do notrerunthese4oraddareviewloopbydefault;futureformalvalidationrequiresanewfixedcontract/approval.",
+  "historical_scores_unchanged": true,
+  "formal_scale_pass": false,
+  "production_enabled": false
+}

@@ -1,0 +1,46 @@
+{
+  "scope": "semantic_policy_four_validation",
+  "root": "/home/python/Quote/data/QuoteBak/company-profile-6hc-b2-6hi-seal-U9wvXDmh",
+  "cohort_sha256": "887a90c020bb1b612f356f1158fa5a1afcd659fac0f3aa83f01e170e47d00654",
+  "plans": [
+    {
+      "instrument_id": "002797.SZ",
+      "path": "plans/002797.SZ.planned.json",
+      "sha256": "a061a4ab98a4ca83b6f59ea7dfef812cdba61d999b798f1bc94d91813a3c5c93",
+      "B1_template_sha256": "5ffd33c500dbe7ebdbff2887df2a374293ba12f6f0ba528b80c4229703debdb8"
+    },
+    {
+      "instrument_id": "603197.SH",
+      "path": "plans/603197.SH.planned.json",
+      "sha256": "4989981e3af7c87e46c3d389e1af9de66e3785bd214bc2569abd32766eedf41e",
+      "B1_template_sha256": "a2d4f34825c4af0dcc150a9f0d23dd86cd54a49de55edf06d5272493247b3487"
+    },
+    {
+      "instrument_id": "600919.SH",
+      "path": "plans/600919.SH.planned.json",
+      "sha256": "f6011822cd5665a1e6bde446eb5078caf3bab470c4a52e94b2c33943227c64d2",
+      "B1_template_sha256": "56d2d2320aedc6e03f5bbf1c58c51027e3d29a5b220f5c3a5738c06e9c698854"
+    },
+    {
+      "instrument_id": "000090.SZ",
+      "path": "plans/000090.SZ.planned.json",
+      "sha256": "04b59f6ee81b5e6874f373943e8f755a4268cc63fdaca5d7f3206d064c5b29b5",
+      "B1_template_sha256": "647c30df162630665325364bb0f53e983014795c7657fbe7f5e90f3dfa97ead8"
+    }
+  ],
+  "input_files": {
+    "/home/python/Quote/data/QuoteBak/company-profile-6hc-b2-6hi-seal-U9wvXDmh/native/603197.SH.json.gz": "21a5b73ac4cdfe4756fff98432ab094514d2e95b4696d8234dc0f08620f38a70",
+    "/home/python/Quote/data/QuoteBak/company-profile-6hc-b2-6hi-seal-U9wvXDmh/companies/002797.SZ/output/company_profile_common_core.v1/bp-work-6baacf2cbefc1af60d2da50c.json": "2180b4b719b089d8ed833e91cdd72e1853fde8855d8c3b667857f961eb74722b",
+    "/home/python/Quote/data/QuoteBak/company-profile-6hc-b2-6hi-seal-U9wvXDmh/companies/002797.SZ/output/company_profile_common_core.v1/bp-work-4556e7fb5f33c79b313c3e14.json": "b62541d671fbb6ed0d56d98f4e6d1c09b8fa3bf0bb57174d2cb1e5a09e29e3a6",
+    "/home/python/Quote/data/QuoteBak/company-profile-6hc-b2-6hi-seal-U9wvXDmh/companies/002797.SZ/output/company_profile_common_core.v1/bp-work-1e23e381636455ed15038d44.json": "8fcb1a05c55216169fbce0e396eb00d4b6fedbe4e7b5828c954fcadc4cf0822c",
+    "/home/python/Quote/data/QuoteBak/company-profile-6hc-b2-6hi-seal-U9wvXDmh/companies/603197.SH/output/company_profile_common_core.v1/bp-work-5edba65ac6f4af11f0472dc4.json": "b27fc313efd0e9086b8caa667e646509ac657454873482df38fe9d27b75851f4",
+    "/home/python/Quote/data/QuoteBak/company-profile-6hc-b2-6hi-seal-U9wvXDmh/companies/603197.SH/output/company_profile_common_core.v1/bp-work-fb197e09f2141451ebe8e550.json": "ef489b6a6a9b216d47c6be4b595fa2becec370ca17c2739da116013b2125ee01",
+    "/home/python/Quote/data/QuoteBak/company-profile-6hc-b2-6hi-seal-U9wvXDmh/companies/600919.SH/output/company_profile_common_core.v1/bp-work-01fcd3676e76b84198005e2e.json": "560334e75a4e2785ef954cedcf195eded69c34ecfd178744c2d0a8108b2854be",
+    "/home/python/Quote/data/QuoteBak/company-profile-6hc-b2-6hi-seal-U9wvXDmh/companies/600919.SH/output/company_profile_common_core.v1/bp-work-c57a2b51f1a54b5cc11b6267.json": "4a602b9dab11f0a8285b5d07ea31906b260537aa1bf83ded8ddd2b68772982ab",
+    "/home/python/Quote/data/QuoteBak/company-profile-6hc-b2-6hi-seal-U9wvXDmh/companies/600919.SH/output/company_profile_common_core.v1/bp-work-1288ff6c6229f158f1c63389.json": "d23628deb3f9ee712938d5eb752ed5525a4653d8ee20d80f816deb8849b154d3",
+    "/home/python/Quote/data/QuoteBak/company-profile-6hc-b2-6hi-seal-U9wvXDmh/companies/000090.SZ/output/company_profile_common_core.v1/bp-work-a63d0c3a3fa785be95c112dc.json": "cff5523b36864a2037bdf1776ad514bdcf37cc478a4554c4652d1491ab858b6d",
+    "/home/python/Quote/data/QuoteBak/company-profile-6hc-b2-6hi-seal-U9wvXDmh/companies/000090.SZ/output/company_profile_common_core.v1/bp-work-d86c00727f6f7d59667e491c.json": "366d1235fa99883227842363be9bb00b35f6c5a054bcf95e70162e69a8e558e0",
+    "/home/python/Quote/data/QuoteBak/company-profile-6hc-b2-6hi-seal-U9wvXDmh/companies/000090.SZ/output/company_profile_common_core.v1/bp-work-0e2c7319ff45093cb0c2c5ac.json": "778c5266f119def29fd2c00d2980d19453a43831a4d72641ea1e4cca577ede59"
+  },
+  "authorized_bindings_created": 0
+}

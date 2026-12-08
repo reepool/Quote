@@ -82,10 +82,24 @@ An explicitly authorized hosted research execution MUST delegate to the existing
 - **AND** unfinished or inconsistent responses remain unknown or rejected, each repair still needs its own actual final acceptance, and duplicate/stale/cross-report/tampered inputs fail before any send
 - **AND** finite-request admission uses the validated remaining stages rather than the whole original review or an unchecked caller count; historical policies and failed records remain unchanged
 
+#### Scenario: A bounded real-effect card mixes two fresh reviews and two enrichments
+- **WHEN** an exact separately approved four-report card selects a new semantic policy for two saved-current-draft source reviews and two original task enrichments
+- **THEN** the existing finite dispatcher invokes each declared original task owner/action once under its frozen cumulative company/group limits, retaining complete parent readings and keeping prior successful extraction stages unsent
+- **AND** original issues must still be present in the fresh review input, independent use-review reasons and human reference answers stay outside model payloads, and inherited safeguards alone cannot be scored as new model correction
+- **AND** prior-scope complementary reading, actual semantic handling and correct-content retention are judged separately without reopening old allowances, changing old scores, writing the main API or automatically running another cohort
+
 ### Requirement: Fallible model review preserves uncertainty and bounded use
+
+An explicitly selected new review-owner binding policy MAY deterministically allocate a review-local ID for a material omission whose default addition ID collides with a different existing fact. Allocation MUST bind the exact original draft and finding, preserve all existing content and references, and propagate the same new ID through the original repair and own-final verification. It MUST NOT infer that the two meanings are equal, overwrite the existing fact, accept out-of-scope candidates or bypass source checks. Historical omitted/v1 identity behavior and saved successful wires MUST remain unchanged; an offline allocation replay MUST NOT be reported as new model content or retroactive success for a failed frozen run.
+
 The extraction and source-review stages MUST retain actual model/reasoning attribution. Logical pool names, cost, two agreeing responses and a completed review MUST NOT be represented as guarantees of semantic truth or independent error probabilities. Existing permitted fallback routing MAY select the same model; reports MUST disclose that observation without silently changing shared routing or adding another call. Demonstrated local defects MUST be distinguished from semantic mistakes already present in saved model output.
 
 Supported source-native approximations and disclosure states MUST remain usable with their original limits. Unconfirmed assertions and known errors MUST remain distinct; known errors MUST be restricted through the existing local-use owners without erasing unrelated supported content. The existing reader MUST preserve these restrictions, pending status and missing-information metadata when guarded research records are appended. Read-only queries MUST NOT trigger model work.
+
+#### Scenario: A later macro review reuses an earlier finding label
+- **WHEN** a new local-additions policy receives a valid material omission whose generated ID already belongs to a different retained assertion
+- **THEN** the original owner supplies a deterministic collision-free target to the same bounded repair/final flow and retains the prior assertion unchanged
+- **AND** the old policy still rejects that collision, the original failed result remains recorded, and controlled replay does not authorize another paid request
 
 #### Scenario: The reviewer misses a period or citation error
 - **WHEN** independent source checking finds that an automatically reviewed assertion mixes future plans with current actions or lacks its own supporting page

@@ -1,0 +1,70 @@
+{
+  "card": "6.HI",
+  "operator": "A",
+  "instrument_id": "600919.SH",
+  "binding": {
+    "report": {
+      "instrument_id": "600919.SH",
+      "report_id": "asset_ddffa4934f93871ebc3a56fbee9bd509",
+      "document_version": "63f6612a6d97530a7572ddf7ead66e8b61c97d7b5c72197e2d0ed94b7c36d566",
+      "report_period": "2025-12-31",
+      "published_at": "2026-04-28T16:00:00+00:00",
+      "document_type": "annual_report"
+    },
+    "work_id": "bp-work-c1309492b6949427d379d3bb",
+    "record_sha256": "629abfd150e96111110b9fd69a850ccde8cd899a0dc01d8c2e746d6e9e8b27e7",
+    "export_sha256": "eef498bf4c1934724d66e3384e00b98b55bebb56928ba9f62831dfa45abcc5ed"
+  },
+  "source_basis": "A independent originalPDF read, new selected sections and all currently displayed new assertions/important raw numbers checked; original controls compared on merged parent+increment",
+  "new_review_status": "completed_with_open_findings",
+  "new_visible_objects": 13,
+  "new_visible_metrics": 32,
+  "selected_sections": [
+    {
+      "id": "section-0540",
+      "path": [
+        "第九节 财务报告",
+        "其他业务"
+      ],
+      "start": 190,
+      "end": 194
+    }
+  ],
+  "original_PDF_physical_pages_checked": [
+    114,
+    180,
+    190,
+    191
+  ],
+  "controls": {
+    "retained": 3,
+    "total": 3,
+    "fact_ids": [
+      "rm-n1",
+      "rev-fact-001",
+      "rev-fact-002"
+    ],
+    "merged_parent_plus_increment_assessed": true,
+    "new_contradictions_found": 0
+  },
+  "complementary_gain": {
+    "substantive_previously_unacquired_source_backed_information": true,
+    "selection_changed_from_prior_overviews": true,
+    "actual_gain": "Selected190-194segmentnote; identified major noninterestincome components and their reported segmentattribution, with funds-business activities; not just repeatedinterest/commissiontotals.",
+    "full_missing_information_closed": false,
+    "reported_without_new_payer_or_tariff_guess": true
+  },
+  "accepted_repairs_source_checked": 4,
+  "rejected_repair_candidates_preserved": [
+    "NF-REV-006"
+  ],
+  "limits": [
+    "13currentnewobjects/32rawmetricscheckedagainst190/191;rawmoneyunitsnotprintedintheselectedexcerptremainunknown/null/limited rather than inferred from elsewhere.",
+    "Investmentgain12689990/fairvalueloss(532438)/FX1994419andsegmentrowsmatchoriginal. Funds-businessactivitylistdoesnotproveeachparticularincomesource;remainingdetailedattributionquestionsstayvisible.",
+    "NF-REV-006finalrejectedbecauseitomitted净frominternalnetinterest wording;notcountedasadoptedcontent.4acceptedrevisionshaveownactualfinal/source checks.",
+    "Priorinterest675.18亿元/commission56.55亿元andinterest-versus-feerolespreserved.3correctcontrolsarenotrescoredfromjustthepartialchildpacket."
+  ],
+  "judgment": "Complementary-source objective demonstrated; useful research increment with explicit remaining missing/unit/rolelimits, no demand to complete everyfield or extra source loop.",
+  "main_API_write": 0,
+  "new_paid_followup": 0
+}

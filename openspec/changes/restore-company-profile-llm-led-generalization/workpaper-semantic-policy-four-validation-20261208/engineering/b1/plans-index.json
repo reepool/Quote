@@ -1,0 +1,120 @@
+{
+  "schema_version": "company_profile_6hi_plans_index.v1",
+  "root": "/home/python/Quote/data/QuoteBak/company-profile-6hi-b1-HVRafkbe/pending",
+  "state": "planned_no_human_authority",
+  "order": [
+    "002797.SZ",
+    "603197.SH",
+    "600919.SH",
+    "000090.SZ"
+  ],
+  "plans": [
+    {
+      "instrument_id": "002797.SZ",
+      "path": "plans/002797.SZ.planned.json",
+      "sha256": "5ffd33c500dbe7ebdbff2887df2a374293ba12f6f0ba528b80c4229703debdb8",
+      "action": "review_batch",
+      "report": {
+        "instrument_id": "002797.SZ",
+        "report_id": "asset_f927d70e643e812757d3f832f31fa3d5",
+        "document_version": "396c735b923c8f1b49caa4a9fdb70c79d045c0732d2ba63d3bacafb8fe43965f",
+        "report_period": "2025-12-31",
+        "published_at": "2026-04-28T16:00:00+00:00",
+        "document_type": "annual_report"
+      },
+      "reading_work_id": "bp-work-6baacf2cbefc1af60d2da50c",
+      "workpaper_sha256": "ce7fbcb570975e0069fbf83ac857b8cbbc9918b96d2ba247aa5da1c027718083",
+      "seed_output_root": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-semantic-policy-four-validation-20261208/engineering/b1/inputs/companies/002797.SZ/output"
+    },
+    {
+      "instrument_id": "603197.SH",
+      "path": "plans/603197.SH.planned.json",
+      "sha256": "a2d4f34825c4af0dcc150a9f0d23dd86cd54a49de55edf06d5272493247b3487",
+      "action": "review_batch",
+      "report": {
+        "instrument_id": "603197.SH",
+        "report_id": "asset_9ef86285611ae1e09e388895adf4e2e8",
+        "document_version": "81292f2b6e20d876f6416a4b3f4070d7895b76b1fd460cf1bd8ba7120bf8dbb6",
+        "report_period": "2025-12-31",
+        "published_at": "2026-04-27T16:00:00+00:00",
+        "document_type": "annual_report"
+      },
+      "reading_work_id": "bp-work-fb197e09f2141451ebe8e550",
+      "workpaper_sha256": "895e68fce7f2fed3a853a600b2f8bba7045b5549324c23465724c139a5c9b338",
+      "seed_output_root": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-semantic-policy-four-validation-20261208/engineering/b1/inputs/companies/603197.SH/output"
+    },
+    {
+      "instrument_id": "600919.SH",
+      "path": "plans/600919.SH.planned.json",
+      "sha256": "56d2d2320aedc6e03f5bbf1c58c51027e3d29a5b220f5c3a5738c06e9c698854",
+      "action": "enrich",
+      "report": {
+        "instrument_id": "600919.SH",
+        "report_id": "asset_ddffa4934f93871ebc3a56fbee9bd509",
+        "document_version": "63f6612a6d97530a7572ddf7ead66e8b61c97d7b5c72197e2d0ed94b7c36d566",
+        "report_period": "2025-12-31",
+        "published_at": "2026-04-28T16:00:00+00:00",
+        "document_type": "annual_report"
+      },
+      "reading_work_id": "bp-work-c57a2b51f1a54b5cc11b6267",
+      "workpaper_sha256": "c23bba0dc627f82c6322eb430c5bc8a621815e98e3ce0d87a1a76c2ebd6df55f",
+      "seed_output_root": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-semantic-policy-four-validation-20261208/engineering/b1/inputs/companies/600919.SH/output"
+    },
+    {
+      "instrument_id": "000090.SZ",
+      "path": "plans/000090.SZ.planned.json",
+      "sha256": "647c30df162630665325364bb0f53e983014795c7657fbe7f5e90f3dfa97ead8",
+      "action": "enrich",
+      "report": {
+        "instrument_id": "000090.SZ",
+        "report_id": "asset_7199be8e3640cea030aa3fd5fb0a7fda",
+        "document_version": "64ecdad2e6395d1f9f94137ad4a13619e823c05150b87fe9d50f55d9040e33d6",
+        "report_period": "2025-12-31",
+        "published_at": "2026-04-20T16:00:00+00:00",
+        "document_type": "annual_report"
+      },
+      "reading_work_id": "bp-work-0e2c7319ff45093cb0c2c5ac",
+      "workpaper_sha256": "433aedc3b7bb8aea669f93a9043b952bb5b56584dd187a37f61698d966faaa68",
+      "seed_output_root": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-semantic-policy-four-validation-20261208/engineering/b1/inputs/companies/000090.SZ/output"
+    }
+  ],
+  "input_files": {
+    "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-semantic-policy-four-validation-20261208/engineering/b1/inputs/companies/002797.SZ/output/company_profile_common_core.v1/bp-work-6baacf2cbefc1af60d2da50c.json": "2180b4b719b089d8ed833e91cdd72e1853fde8855d8c3b667857f961eb74722b",
+    "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-semantic-policy-four-validation-20261208/engineering/b1/inputs/companies/002797.SZ/output/company_profile_common_core.v1/bp-work-4556e7fb5f33c79b313c3e14.json": "b62541d671fbb6ed0d56d98f4e6d1c09b8fa3bf0bb57174d2cb1e5a09e29e3a6",
+    "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-semantic-policy-four-validation-20261208/engineering/b1/inputs/companies/002797.SZ/output/company_profile_common_core.v1/bp-work-1e23e381636455ed15038d44.json": "8fcb1a05c55216169fbce0e396eb00d4b6fedbe4e7b5828c954fcadc4cf0822c",
+    "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-semantic-policy-four-validation-20261208/engineering/b1/inputs/companies/603197.SH/output/company_profile_common_core.v1/bp-work-5edba65ac6f4af11f0472dc4.json": "b27fc313efd0e9086b8caa667e646509ac657454873482df38fe9d27b75851f4",
+    "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-semantic-policy-four-validation-20261208/engineering/b1/inputs/companies/603197.SH/output/company_profile_common_core.v1/bp-work-fb197e09f2141451ebe8e550.json": "ef489b6a6a9b216d47c6be4b595fa2becec370ca17c2739da116013b2125ee01",
+    "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-semantic-policy-four-validation-20261208/engineering/b1/inputs/companies/600919.SH/output/company_profile_common_core.v1/bp-work-01fcd3676e76b84198005e2e.json": "560334e75a4e2785ef954cedcf195eded69c34ecfd178744c2d0a8108b2854be",
+    "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-semantic-policy-four-validation-20261208/engineering/b1/inputs/companies/600919.SH/output/company_profile_common_core.v1/bp-work-c57a2b51f1a54b5cc11b6267.json": "4a602b9dab11f0a8285b5d07ea31906b260537aa1bf83ded8ddd2b68772982ab",
+    "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-semantic-policy-four-validation-20261208/engineering/b1/inputs/companies/600919.SH/output/company_profile_common_core.v1/bp-work-1288ff6c6229f158f1c63389.json": "d23628deb3f9ee712938d5eb752ed5525a4653d8ee20d80f816deb8849b154d3",
+    "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-semantic-policy-four-validation-20261208/engineering/b1/inputs/companies/000090.SZ/output/company_profile_common_core.v1/bp-work-a63d0c3a3fa785be95c112dc.json": "cff5523b36864a2037bdf1776ad514bdcf37cc478a4554c4652d1491ab858b6d",
+    "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-semantic-policy-four-validation-20261208/engineering/b1/inputs/companies/000090.SZ/output/company_profile_common_core.v1/bp-work-d86c00727f6f7d59667e491c.json": "366d1235fa99883227842363be9bb00b35f6c5a054bcf95e70162e69a8e558e0",
+    "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-semantic-policy-four-validation-20261208/engineering/b1/inputs/companies/000090.SZ/output/company_profile_common_core.v1/bp-work-0e2c7319ff45093cb0c2c5ac.json": "778c5266f119def29fd2c00d2980d19453a43831a4d72641ea1e4cca577ede59",
+    "/home/python/Quote/data/QuoteBak/company-profile-6hc-b2-6hi-seal-U9wvXDmh/native/603197.SH.json.gz": "21a5b73ac4cdfe4756fff98432ab094514d2e95b4696d8234dc0f08620f38a70"
+  },
+  "cohort_file": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-semantic-policy-four-validation-20261208/engineering/b1/cohort.json",
+  "cohort_sha256": "887a90c020bb1b612f356f1158fa5a1afcd659fac0f3aa83f01e170e47d00654",
+  "cache_index_file": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-semantic-policy-four-validation-20261208/engineering/b1/cache-index.json",
+  "cache_index_sha256": "bd1b0a2440d5235cbf2a5ee0f9be3a3c9605261d09010b039ce2ce8d8d6bbcdd",
+  "parents_index": {
+    "path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-semantic-policy-four-validation-20261208/engineering/b1/parents-index.json",
+    "sha256": "1550bc60894df49d197dad70f07df33a3054743783e51a9874fead834a3a4068"
+  },
+  "shared_llm_config": {
+    "path": "/home/python/Quote/config/13_llm.json",
+    "sha256": "6d615109faa2ec6a0226e2062100d0dbdfa1b43b68128b2527160d1a3684e7d8"
+  },
+  "budget": {
+    "seconds": 18000,
+    "tokens": 15000000,
+    "physical_requests": 35,
+    "recoveries": 8,
+    "logical_seconds": 2700,
+    "priced_cost_cny": "10",
+    "billing_mode": "development_unpriced",
+    "max_per_logical_request": 1
+  },
+  "source_gap_follow_up": false,
+  "authorized_bindings_created": 0,
+  "b2_instruction": "Copy each exact parent record to runtime_relative_path in fresh root; rebind only task output/checkpoint paths; original policies/review binding/report/hash unchanged. No reference or authority is included."
+}

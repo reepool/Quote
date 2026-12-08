@@ -1,0 +1,310 @@
+{
+  "order": [
+    "002797.SZ",
+    "603197.SH",
+    "600919.SH",
+    "000090.SZ"
+  ],
+  "companies": [
+    {
+      "instrument_id": "002797.SZ",
+      "name": "第一创业",
+      "industry": "J 金融业",
+      "status": "active",
+      "is_active": 1,
+      "delisted_date": null,
+      "exchange": "SZ",
+      "group": "financial",
+      "source_group": "financial",
+      "group_status": "planning_only_A_source_confirmation_pending",
+      "qualification_status": "eligible_under_checked_local_history",
+      "qualification_evidence": "qualification.json#/checks/002797.SZ",
+      "source_pdf": "/home/python/Quote/data/filings/announcements/blobs/39/396c735b923c8f1b49caa4a9fdb70c79d045c0732d2ba63d3bacafb8fe43965f.pdf",
+      "document_version": "396c735b923c8f1b49caa4a9fdb70c79d045c0732d2ba63d3bacafb8fe43965f",
+      "pdf_sha256_verified": true,
+      "source": {
+        "asset_id": "asset_f927d70e643e812757d3f832f31fa3d5",
+        "instrument_id": "002797.SZ",
+        "fiscal_year": 2025,
+        "report_period": "2025-12-31",
+        "announcement_id": "ann_f03bdf7093260d60386525f6d1b89736",
+        "attachment_id": "att_ccbd241a2665c968eea1140680d12dd1",
+        "version_id": "ver_d8d6647ef6856f7bd62a02a0bce43e3e",
+        "content_hash": "396c735b923c8f1b49caa4a9fdb70c79d045c0732d2ba63d3bacafb8fe43965f",
+        "source": "cninfo",
+        "source_announcement_id": "1225243464",
+        "published_at": "2026-04-28T16:00:00+00:00",
+        "variant": "original",
+        "is_full_report": 1,
+        "decision_state": "current",
+        "availability": "local_valid",
+        "visibility_state": "production",
+        "canonical_path": "/home/python/Quote/data/filings/announcements/blobs/39/396c735b923c8f1b49caa4a9fdb70c79d045c0732d2ba63d3bacafb8fe43965f.pdf",
+        "content_length": 2704752,
+        "integrity_status": "valid",
+        "signature_status": "valid_pdf",
+        "first_available_at": "2026-08-13T02:37:54.617652+00:00"
+      },
+      "source_observation": {
+        "version_id": "ver_d8d6647ef6856f7bd62a02a0bce43e3e",
+        "version_available_at": "2026-08-20T00:17:20.407544+08:00",
+        "available_time_source": "first_observed",
+        "available_time_precision": "instant",
+        "retrieval_status": "success",
+        "integrity_status": "valid",
+        "observed_at": "2026-08-20T00:17:20.407544+08:00",
+        "content_hash": "396c735b923c8f1b49caa4a9fdb70c79d045c0732d2ba63d3bacafb8fe43965f"
+      },
+      "industry_metadata": [
+        {
+          "taxonomy_system": "sw",
+          "taxonomy_version": "sw_2021",
+          "industry_name": "证券Ⅲ",
+          "industry_level": 3,
+          "sw_l1_code": "490000",
+          "sw_l1_name": "非银金融",
+          "sw_l2_name": "证券Ⅱ",
+          "data_as_of": "2026-12-07T19:21:49.108267+08:00",
+          "row_hash": "30b7099c23b2537045044e58607ded6ded04acdcd0fe200a4f9359c393c6ce77"
+        }
+      ],
+      "reused_independent_reference": {
+        "path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-v19-prospective20-20261207/references/002797.SZ.json",
+        "sha256": "318b82b7b1fdd668542c3765a21fc63525fbf0724423c54b92706589e212acf2",
+        "source_hash_unchanged": true
+      },
+      "existing_native_cache": [],
+      "origin": "GZ_exact_undispatched17",
+      "financial_subtype": "securities"
+    },
+    {
+      "instrument_id": "603197.SH",
+      "name": "保隆科技",
+      "industry": "制造业",
+      "status": "active",
+      "is_active": 1,
+      "delisted_date": null,
+      "exchange": "SH",
+      "group": "manufacturing",
+      "source_group": "manufacturing",
+      "group_status": "registered_manufacturing_A_source_review_separate",
+      "qualification_status": "eligible_under_checked_local_history",
+      "qualification_evidence": "qualification.json#/checks/603197.SH",
+      "source_pdf": "/home/python/Quote/data/filings/announcements/blobs/81/81292f2b6e20d876f6416a4b3f4070d7895b76b1fd460cf1bd8ba7120bf8dbb6.pdf",
+      "document_version": "81292f2b6e20d876f6416a4b3f4070d7895b76b1fd460cf1bd8ba7120bf8dbb6",
+      "pdf_sha256_verified": true,
+      "source": {
+        "asset_id": "asset_9ef86285611ae1e09e388895adf4e2e8",
+        "instrument_id": "603197.SH",
+        "fiscal_year": 2025,
+        "report_period": "2025-12-31",
+        "announcement_id": "ann_0fdb6c247455f9f43786c4144f7ff86a",
+        "attachment_id": "att_f4068cc1ced9dc4cc76bacd4a80c0e96",
+        "version_id": "ver_414f0a676c341bbbec9b644d99ec5a8a",
+        "content_hash": "81292f2b6e20d876f6416a4b3f4070d7895b76b1fd460cf1bd8ba7120bf8dbb6",
+        "source": "cninfo",
+        "source_announcement_id": "1225208822",
+        "published_at": "2026-04-27T16:00:00+00:00",
+        "variant": "original",
+        "is_full_report": 1,
+        "decision_state": "current",
+        "availability": "local_valid",
+        "visibility_state": "production",
+        "canonical_path": "/home/python/Quote/data/filings/announcements/blobs/81/81292f2b6e20d876f6416a4b3f4070d7895b76b1fd460cf1bd8ba7120bf8dbb6.pdf",
+        "content_length": 2081740,
+        "integrity_status": "valid",
+        "signature_status": "valid_pdf",
+        "first_available_at": "2026-08-14T22:07:49.874089+08:00"
+      },
+      "source_observation": {
+        "version_id": "ver_414f0a676c341bbbec9b644d99ec5a8a",
+        "version_available_at": "2026-08-14T22:07:49.874089+08:00",
+        "available_time_source": "first_observed",
+        "available_time_precision": "instant",
+        "retrieval_status": "success",
+        "integrity_status": "valid",
+        "observed_at": "2026-08-14T22:07:49.874089+08:00",
+        "content_hash": "81292f2b6e20d876f6416a4b3f4070d7895b76b1fd460cf1bd8ba7120bf8dbb6"
+      },
+      "industry_metadata": [
+        {
+          "taxonomy_system": "sw",
+          "taxonomy_version": "sw_2021",
+          "industry_name": "其他汽车零部件",
+          "industry_level": 3,
+          "sw_l1_code": "280000",
+          "sw_l1_name": "汽车",
+          "sw_l2_name": "汽车零部件",
+          "data_as_of": "2026-12-07T19:19:15.817040+08:00",
+          "row_hash": "dac374a4692d84bfbe8a91ddb9eb182ddce2f7ac0d5ff49752d8b61323510ac2"
+        }
+      ],
+      "reused_independent_reference": null,
+      "existing_native_cache": [],
+      "origin": "frozen_manufacturing_reserve"
+    },
+    {
+      "instrument_id": "600919.SH",
+      "name": "江苏银行",
+      "industry": "金融业",
+      "status": "active",
+      "is_active": 1,
+      "delisted_date": null,
+      "exchange": "SH",
+      "group": "financial",
+      "source_group": "financial",
+      "group_status": "planning_only_A_source_confirmation_pending",
+      "qualification_status": "eligible_under_checked_local_history",
+      "qualification_evidence": "qualification.json#/checks/600919.SH",
+      "source_pdf": "/home/python/Quote/data/filings/announcements/blobs/63/63f6612a6d97530a7572ddf7ead66e8b61c97d7b5c72197e2d0ed94b7c36d566.pdf",
+      "document_version": "63f6612a6d97530a7572ddf7ead66e8b61c97d7b5c72197e2d0ed94b7c36d566",
+      "pdf_sha256_verified": true,
+      "source": {
+        "asset_id": "asset_ddffa4934f93871ebc3a56fbee9bd509",
+        "instrument_id": "600919.SH",
+        "fiscal_year": 2025,
+        "report_period": "2025-12-31",
+        "announcement_id": "ann_f7d42d41571704c769d718d3d7bb9c24",
+        "attachment_id": "att_5f97ad3fd0d07aed1f3b25be087d9712",
+        "version_id": "ver_24a29a258830a0cad58a82e9b5fb7cba",
+        "content_hash": "63f6612a6d97530a7572ddf7ead66e8b61c97d7b5c72197e2d0ed94b7c36d566",
+        "source": "cninfo",
+        "source_announcement_id": "1225247387",
+        "published_at": "2026-04-28T16:00:00+00:00",
+        "variant": "original",
+        "is_full_report": 1,
+        "decision_state": "current",
+        "availability": "local_valid",
+        "visibility_state": "production",
+        "canonical_path": "/home/python/Quote/data/filings/announcements/blobs/63/63f6612a6d97530a7572ddf7ead66e8b61c97d7b5c72197e2d0ed94b7c36d566.pdf",
+        "content_length": 3920975,
+        "integrity_status": "valid",
+        "signature_status": "valid_pdf",
+        "first_available_at": "2026-08-14T21:55:32.948563+08:00"
+      },
+      "source_observation": {
+        "version_id": "ver_24a29a258830a0cad58a82e9b5fb7cba",
+        "version_available_at": "2026-08-14T21:55:32.948563+08:00",
+        "available_time_source": "first_observed",
+        "available_time_precision": "instant",
+        "retrieval_status": "success",
+        "integrity_status": "valid",
+        "observed_at": "2026-08-14T21:55:32.948563+08:00",
+        "content_hash": "63f6612a6d97530a7572ddf7ead66e8b61c97d7b5c72197e2d0ed94b7c36d566"
+      },
+      "industry_metadata": [
+        {
+          "taxonomy_system": "sw",
+          "taxonomy_version": "sw_2021",
+          "industry_name": "城商行Ⅲ",
+          "industry_level": 3,
+          "sw_l1_code": "480000",
+          "sw_l1_name": "银行",
+          "sw_l2_name": "城商行Ⅱ",
+          "data_as_of": "2026-12-07T19:18:47.615673+08:00",
+          "row_hash": "3bc142f39419befbe2d64879798bf7861e9bc7daa0cc74b7d31e616481f91352"
+        }
+      ],
+      "reused_independent_reference": {
+        "path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-v19-prospective20-20261207/references/600919.SH.json",
+        "sha256": "cd07fce41dcb182db196b25c634ca76d70452622f16ed13cbea496aeb52d5094",
+        "source_hash_unchanged": true
+      },
+      "existing_native_cache": [],
+      "origin": "GZ_exact_undispatched17",
+      "financial_subtype": "bank"
+    },
+    {
+      "instrument_id": "000090.SZ",
+      "name": "天健集团",
+      "industry": "E 建筑业",
+      "status": "active",
+      "is_active": 1,
+      "delisted_date": null,
+      "exchange": "SZ",
+      "group": "mixed",
+      "source_group": "multiple_businesses",
+      "group_status": "planning_only_A_source_confirmation_pending",
+      "qualification_status": "eligible_under_checked_local_history",
+      "qualification_evidence": "qualification.json#/checks/000090.SZ",
+      "source_pdf": "/home/python/Quote/data/filings/announcements/blobs/64/64ecdad2e6395d1f9f94137ad4a13619e823c05150b87fe9d50f55d9040e33d6.pdf",
+      "document_version": "64ecdad2e6395d1f9f94137ad4a13619e823c05150b87fe9d50f55d9040e33d6",
+      "pdf_sha256_verified": true,
+      "source": {
+        "asset_id": "asset_7199be8e3640cea030aa3fd5fb0a7fda",
+        "instrument_id": "000090.SZ",
+        "fiscal_year": 2025,
+        "report_period": "2025-12-31",
+        "announcement_id": "ann_4faf326fe33859df338e9b72fe6d2c12",
+        "attachment_id": "att_a8a620c2264c64d173c8d3e469ef31d9",
+        "version_id": "ver_a2a36154d152ff204331d334750896ca",
+        "content_hash": "64ecdad2e6395d1f9f94137ad4a13619e823c05150b87fe9d50f55d9040e33d6",
+        "source": "cninfo",
+        "source_announcement_id": "1225126661",
+        "published_at": "2026-04-20T16:00:00+00:00",
+        "variant": "original",
+        "is_full_report": 1,
+        "decision_state": "current",
+        "availability": "local_valid",
+        "visibility_state": "production",
+        "canonical_path": "/home/python/Quote/data/filings/announcements/blobs/64/64ecdad2e6395d1f9f94137ad4a13619e823c05150b87fe9d50f55d9040e33d6.pdf",
+        "content_length": 1506965,
+        "integrity_status": "valid",
+        "signature_status": "valid_pdf",
+        "first_available_at": "2026-08-14T17:31:49.919018+08:00"
+      },
+      "source_observation": {
+        "version_id": "ver_a2a36154d152ff204331d334750896ca",
+        "version_available_at": "2026-08-14T17:31:49.919018+08:00",
+        "available_time_source": "first_observed",
+        "available_time_precision": "instant",
+        "retrieval_status": "success",
+        "integrity_status": "valid",
+        "observed_at": "2026-08-14T17:31:49.919018+08:00",
+        "content_hash": "64ecdad2e6395d1f9f94137ad4a13619e823c05150b87fe9d50f55d9040e33d6"
+      },
+      "industry_metadata": [
+        {
+          "taxonomy_system": "sw",
+          "taxonomy_version": "sw_2021",
+          "industry_name": "住宅开发",
+          "industry_level": 3,
+          "sw_l1_code": "430000",
+          "sw_l1_name": "房地产",
+          "sw_l2_name": "房地产开发",
+          "data_as_of": "2026-12-07T19:20:32.798645+08:00",
+          "row_hash": "13fe37ba72d3b27e25d578fc40e3c399a207d1c881331440f3bb963bbc8ee80c"
+        }
+      ],
+      "reused_independent_reference": {
+        "path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-v19-prospective20-20261207/references/000090.SZ.json",
+        "sha256": "a169f48cb50d297856bdefc9dc24a3b2af7bc1719ac094ebaa19b63819d45d87",
+        "source_hash_unchanged": true
+      },
+      "existing_native_cache": [
+        {
+          "path": "/home/python/Quote/data/filings/announcements/blobs/64/derived/business_profile_pdfium_recovery.v4/64ecdad2e6395d1f9f94137ad4a13619e823c05150b87fe9d50f55d9040e33d6_57e1dd4f16ef40ff.json.gz",
+          "sha256": "14b4fab4aa1e56d945d13ddc3bdf6af9ab6582290b5c3038b0d7f156ddd89b7d",
+          "owner_version": "business_profile_pdfium_recovery.v4"
+        }
+      ],
+      "origin": "GZ_exact_undispatched17"
+    }
+  ],
+  "knowledge_cutoff": "2026-12-08",
+  "source_cohort": {
+    "path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-hosted-prospective20-20261207/source/cohort.json",
+    "sha256": "df57fd259b5d003a3264de70bd779192ed4b72e9d19ce4eaf6ae6c929f9a9461"
+  },
+  "actions": {
+    "002797.SZ": "review_batch",
+    "603197.SH": "review_batch",
+    "600919.SH": "enrich",
+    "000090.SZ": "enrich"
+  },
+  "questions": {
+    "600919.SH": "营业收入中除利息净收入和手续费及佣金净收入以外的主要组成及对应业务活动、原文明示口径是什么？",
+    "000090.SZ": "工程施工、房地产销售、物业出租及其他服务的收入分别由何种交付/履约形成，报告如何说明确认时点或进度？"
+  },
+  "state": "planned_no_human_authority"
+}

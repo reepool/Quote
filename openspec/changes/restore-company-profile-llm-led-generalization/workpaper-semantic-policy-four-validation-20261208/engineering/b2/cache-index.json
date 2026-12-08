@@ -1,0 +1,146 @@
+{
+  "input_cohort_sha256": "887a90c020bb1b612f356f1158fa5a1afcd659fac0f3aa83f01e170e47d00654",
+  "assets": {
+    "002797.SZ": {
+      "instrument_id": "002797.SZ",
+      "content_hash": "396c735b923c8f1b49caa4a9fdb70c79d045c0732d2ba63d3bacafb8fe43965f",
+      "source_pdf": "/home/python/Quote/data/filings/announcements/blobs/39/396c735b923c8f1b49caa4a9fdb70c79d045c0732d2ba63d3bacafb8fe43965f.pdf",
+      "source_asset_id": "asset_f927d70e643e812757d3f832f31fa3d5",
+      "artifact_path": "/home/python/Quote/data/filings/announcements/blobs/39/derived/business_profile_pdfium_recovery.v4/396c735b923c8f1b49caa4a9fdb70c79d045c0732d2ba63d3bacafb8fe43965f_57e1dd4f16ef40ff.json.gz",
+      "artifact_sha256": "49de9fc79b251cf1ebf07b5509908bbb6a3c054b4299a442de782b1387ac85de",
+      "artifact_hash": "4ba134e895c04e030ab6ffbfccbc411bfeb9cf7fe9e80cbec0cfad5eb5e1bf12",
+      "owner_version": "business_profile_pdfium_recovery.v4",
+      "parameter_hash": "57e1dd4f16ef40ff1a7c6c04da6c4e766fa32ce87fc6625064328185a8181de2",
+      "engine_profile": "pdfium_native",
+      "ocr_mode": "none",
+      "status": "parsed",
+      "page_count": 260,
+      "parsed_page_inventory": 260,
+      "native_text_pages": 260,
+      "low_text_pages": [],
+      "ocr_required_pages": [],
+      "parser_diagnostics": [],
+      "generated_this_run": false,
+      "generated_during_card": false,
+      "reused_authority": {
+        "index": {
+          "path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-v19-prospective20-20261207/source/cache-index.json",
+          "sha256": "c0dee48232fbc955263f78af5d483cd40baf8c388694588b708680d94843ce86"
+        },
+        "entry": "002797.SZ"
+      },
+      "native_identity_hash_validated": true
+    },
+    "603197.SH": {
+      "instrument_id": "603197.SH",
+      "content_hash": "81292f2b6e20d876f6416a4b3f4070d7895b76b1fd460cf1bd8ba7120bf8dbb6",
+      "source_pdf": "/home/python/Quote/data/filings/announcements/blobs/81/81292f2b6e20d876f6416a4b3f4070d7895b76b1fd460cf1bd8ba7120bf8dbb6.pdf",
+      "source_asset_id": "asset_9ef86285611ae1e09e388895adf4e2e8",
+      "artifact_path": "/home/python/Quote/data/QuoteBak/company-profile-6hc-b2-6hi-seal-U9wvXDmh/native/603197.SH.json.gz",
+      "artifact_sha256": "21a5b73ac4cdfe4756fff98432ab094514d2e95b4696d8234dc0f08620f38a70",
+      "artifact_hash": "340e36cb6c532545d75fa3c350061f91e50808f24ef39bd19fa76891ac5c390a",
+      "owner_version": "business_profile_pdfium_recovery.v4",
+      "parameter_hash": "57e1dd4f16ef40ff1a7c6c04da6c4e766fa32ce87fc6625064328185a8181de2",
+      "engine_profile": "pdfium_native",
+      "ocr_mode": "none",
+      "status": "parsed",
+      "page_count": 195,
+      "parsed_page_inventory": 195,
+      "native_text_pages": 195,
+      "low_text_pages": [],
+      "ocr_required_pages": [],
+      "parser_diagnostics": [],
+      "generated_this_run": false,
+      "generated_during_card": true,
+      "reused_authority": null,
+      "native_identity_hash_validated": true,
+      "sealed_path": "/home/python/Quote/data/QuoteBak/company-profile-6hc-b2-6hi-seal-U9wvXDmh/native/603197.SH.json.gz"
+    },
+    "600919.SH": {
+      "instrument_id": "600919.SH",
+      "content_hash": "63f6612a6d97530a7572ddf7ead66e8b61c97d7b5c72197e2d0ed94b7c36d566",
+      "source_pdf": "/home/python/Quote/data/filings/announcements/blobs/63/63f6612a6d97530a7572ddf7ead66e8b61c97d7b5c72197e2d0ed94b7c36d566.pdf",
+      "source_asset_id": "asset_ddffa4934f93871ebc3a56fbee9bd509",
+      "artifact_path": "/home/python/Quote/data/filings/announcements/blobs/63/derived/business_profile_pdfium_recovery.v4/63f6612a6d97530a7572ddf7ead66e8b61c97d7b5c72197e2d0ed94b7c36d566_57e1dd4f16ef40ff.json.gz",
+      "artifact_sha256": "5b69319a3810dc84a0440e1ee81db16519d83551ed1f160597fd7a409822d081",
+      "artifact_hash": "85deaac9779e346fef2de03b0b496e26a0801f2057373ca35caf315357e2d8ca",
+      "owner_version": "business_profile_pdfium_recovery.v4",
+      "parameter_hash": "57e1dd4f16ef40ff1a7c6c04da6c4e766fa32ce87fc6625064328185a8181de2",
+      "engine_profile": "pdfium_native",
+      "ocr_mode": "none",
+      "status": "parsed",
+      "page_count": 227,
+      "parsed_page_inventory": 227,
+      "native_text_pages": 227,
+      "low_text_pages": [
+        7,
+        8,
+        15,
+        16,
+        25,
+        57,
+        81,
+        82,
+        89,
+        95,
+        99,
+        105,
+        106
+      ],
+      "ocr_required_pages": [],
+      "parser_diagnostics": [],
+      "generated_this_run": false,
+      "generated_during_card": false,
+      "reused_authority": {
+        "index": {
+          "path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-v19-prospective20-20261207/source/cache-index.json",
+          "sha256": "c0dee48232fbc955263f78af5d483cd40baf8c388694588b708680d94843ce86"
+        },
+        "entry": "600919.SH"
+      },
+      "native_identity_hash_validated": true
+    },
+    "000090.SZ": {
+      "instrument_id": "000090.SZ",
+      "content_hash": "64ecdad2e6395d1f9f94137ad4a13619e823c05150b87fe9d50f55d9040e33d6",
+      "source_pdf": "/home/python/Quote/data/filings/announcements/blobs/64/64ecdad2e6395d1f9f94137ad4a13619e823c05150b87fe9d50f55d9040e33d6.pdf",
+      "source_asset_id": "asset_7199be8e3640cea030aa3fd5fb0a7fda",
+      "artifact_path": "/home/python/Quote/data/filings/announcements/blobs/64/derived/business_profile_pdfium_recovery.v4/64ecdad2e6395d1f9f94137ad4a13619e823c05150b87fe9d50f55d9040e33d6_57e1dd4f16ef40ff.json.gz",
+      "artifact_sha256": "14b4fab4aa1e56d945d13ddc3bdf6af9ab6582290b5c3038b0d7f156ddd89b7d",
+      "artifact_hash": "46cb32c75e2121b5fd747a462bbc9828af79f14ddda81576b52f46626d91865b",
+      "owner_version": "business_profile_pdfium_recovery.v4",
+      "parameter_hash": "57e1dd4f16ef40ff1a7c6c04da6c4e766fa32ce87fc6625064328185a8181de2",
+      "engine_profile": "pdfium_native",
+      "ocr_mode": "none",
+      "status": "parsed",
+      "page_count": 194,
+      "parsed_page_inventory": 194,
+      "native_text_pages": 194,
+      "low_text_pages": [],
+      "ocr_required_pages": [],
+      "parser_diagnostics": [],
+      "generated_this_run": false,
+      "generated_during_card": false,
+      "reused_authority": {
+        "index": {
+          "path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-v19-prospective20-20261207/source/cache-index.json",
+          "sha256": "c0dee48232fbc955263f78af5d483cd40baf8c388694588b708680d94843ce86"
+        },
+        "entry": "000090.SZ"
+      },
+      "native_identity_hash_validated": true
+    }
+  },
+  "original_cache_index": {
+    "path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-hosted-prospective20-20261207/source/cache-index.json",
+    "sha256": "e4d11d49129c4f047a020208605b0f7a0f80b1ae3696e04ebfa9fc92229ada70"
+  },
+  "restored": {
+    "/home/python/Quote/data/QuoteBak/company-profile-6hc-b2-6hi-seal-U9wvXDmh/native/603197.SH.json.gz": {
+      "archive": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-hosted-prospective20-20261207/execution/original-execution.tar.gz",
+      "archive_sha256": "254f6991956eeec0ee6dc001b1d4712c8f5e30401c44cdff9f37aeb818b27151",
+      "member": "native/603197.SH.json.gz",
+      "sha256": "21a5b73ac4cdfe4756fff98432ab094514d2e95b4696d8234dc0f08620f38a70"
+    }
+  }
+}

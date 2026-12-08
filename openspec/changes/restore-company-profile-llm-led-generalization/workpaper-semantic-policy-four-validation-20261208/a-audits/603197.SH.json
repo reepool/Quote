@@ -1,0 +1,97 @@
+{
+  "card": "6.HI",
+  "operator": "A",
+  "instrument_id": "603197.SH",
+  "binding": {
+    "report": {
+      "instrument_id": "603197.SH",
+      "report_id": "asset_9ef86285611ae1e09e388895adf4e2e8",
+      "document_version": "81292f2b6e20d876f6416a4b3f4070d7895b76b1fd460cf1bd8ba7120bf8dbb6",
+      "report_period": "2025-12-31",
+      "published_at": "2026-04-27T16:00:00+00:00",
+      "document_type": "annual_report"
+    },
+    "work_id": "bp-work-d55ee76481b35666dc9ab9d6",
+    "record_sha256": "a84a1d0e6235fd0d30351e323ca96b17c9a10c0096dac9934edbe43ec2db678c",
+    "export_sha256": "50049b6585097b7aa1e9458b1fe74a071c1f2c2c34711d19222586703bfab21b"
+  },
+  "original_PDF_physical_pages_checked": [
+    7,
+    9,
+    10,
+    13,
+    15,
+    19,
+    20
+  ],
+  "previous_A_original_source_review_reused_for_unchanged_controls": "HG/a-audits/603197.SH.json with unchanged PDF SHA",
+  "new_model_target_outcomes": [
+    {
+      "fact_id": "OD-F02",
+      "actual_new_findings": [
+        "S04:OD-F02-subject-limit",
+        "S04:OD-F02-metric-limit"
+      ],
+      "fact_enum_limited_by_model": true,
+      "independent_metric_positions_limited": [
+        0,
+        1,
+        2
+      ],
+      "original_text_and_market_numbers_preserved": true,
+      "A_inherited_guard_only": false
+    },
+    {
+      "fact_id": "OD-F03",
+      "actual_new_findings": [
+        "S04:OD-F03-subject-limit",
+        "S04:OD-F03-metric-limit"
+      ],
+      "fact_enum_limited_by_model": true,
+      "independent_metric_positions_limited": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "original_text_and_market_numbers_preserved": true,
+      "A_inherited_guard_only": false
+    }
+  ],
+  "target_score": {
+    "handled": 2,
+    "total": 2,
+    "kind": "actualnewinitialmodelsourcechecklocal-limits;notclaimfromA-safeoutputalone"
+  },
+  "controls": {
+    "retained": 3,
+    "total": 3,
+    "fact_ids": [
+      "PS-01",
+      "RM-01",
+      "SM-F01"
+    ],
+    "meaning_preserved": true,
+    "RM01_new_repair_own_final_accepted_and_source_checked": true
+  },
+  "new_accepted_repairs_source_checked": 1,
+  "current_visible_objects": 42,
+  "new_flow_status": "incomplete",
+  "full_chain_success": false,
+  "incomplete_cause": {
+    "classification": "program_consumption_new_omission_fact_ID_allocation",
+    "error": "M:macro-01/02 new proposed content assigned review-add:M:macro-01/02, colliding with different old facts from the previous review",
+    "original_response_receipt": "006.json",
+    "new_content": [
+      "直发/仓储主营收入规模",
+      "TPMS兼OEM与AM用途"
+    ],
+    "not_a_model_industry_statistics_failure": true,
+    "original_failure_preserved": true,
+    "no_new_paid_retry": true
+  },
+  "remaining_limits": "Old independent-use limits remain on exact targets, plus actual new model reasons. Other normalization/market-row limits do not become complete computational coverage. Unaccepted macro additions were never generated/accepted and are not counted as new content.",
+  "judgment": "2/2 semantic target handling demonstrated with all9metric positions separately limited and meaningful core controls retained; original whole-review incomplete status is retained and prevents claiming4completeflows or automaticS2 pass."
+}

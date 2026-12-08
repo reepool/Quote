@@ -1,0 +1,1862 @@
+{
+  "schema_version": "company_profile_common_core_runtime.v3",
+  "storage_namespace": "company_profile_common_core.v1",
+  "writer": "company_profile_research_writer.v1",
+  "production_authorization": "not_authorized",
+  "work_id": "bp-work-c57a2b51f1a54b5cc11b6267",
+  "report": {
+    "instrument_id": "600919.SH",
+    "report_id": "asset_ddffa4934f93871ebc3a56fbee9bd509",
+    "document_version": "63f6612a6d97530a7572ddf7ead66e8b61c97d7b5c72197e2d0ed94b7c36d566",
+    "report_period": "2025-12-31",
+    "published_at": "2026-04-28T16:00:00+00:00",
+    "document_type": "annual_report"
+  },
+  "assessment": {
+    "mapping_version": "company_profile_common_core_mapping.v1",
+    "production_authorization": "not_authorized",
+    "report": {
+      "instrument_id": "600919.SH",
+      "report_id": "asset_ddffa4934f93871ebc3a56fbee9bd509",
+      "document_version": "63f6612a6d97530a7572ddf7ead66e8b61c97d7b5c72197e2d0ed94b7c36d566",
+      "report_period": "2025-12-31",
+      "published_at": "2026-04-28T16:00:00+00:00",
+      "document_type": "annual_report"
+    },
+    "principal_business": {
+      "dimension_id": "principal_business",
+      "answered": false,
+      "supporting_record_ids": [],
+      "evidence_ids": [],
+      "excerpt": null,
+      "anchor": null,
+      "missing_reason": "no_accepted_evidence"
+    },
+    "products_services": {
+      "dimension_id": "products_services",
+      "answered": false,
+      "supporting_record_ids": [],
+      "evidence_ids": [],
+      "excerpt": null,
+      "anchor": null,
+      "missing_reason": "no_accepted_evidence"
+    },
+    "revenue_model": {
+      "dimension_id": "revenue_model",
+      "answered": false,
+      "supporting_record_ids": [],
+      "evidence_ids": [],
+      "excerpt": null,
+      "anchor": null,
+      "missing_reason": "no_accepted_evidence"
+    },
+    "core_complete": false
+  },
+  "activated_chapters": [],
+  "evidence_gap_codes": [],
+  "provider_calls": [
+    "select_profile_sections",
+    "extract_profile_workpaper",
+    "review_profile_workpaper",
+    "review_profile_workpaper"
+  ],
+  "provider_blocked": false,
+  "execution": {
+    "schema_version": "company_profile_execution_record.v1",
+    "production_authorization": "not_authorized",
+    "input_identity": {
+      "instrument_id": "600919.SH",
+      "report_id": "asset_ddffa4934f93871ebc3a56fbee9bd509",
+      "document_version": "63f6612a6d97530a7572ddf7ead66e8b61c97d7b5c72197e2d0ed94b7c36d566",
+      "report_period": "2025-12-31",
+      "policy_version": "company_profile_common_core_mapping.v2",
+      "processing_identity": {
+        "enrichment_unread_recovery": "empty_non_target_unread_status.v1",
+        "execution_mode": "provider",
+        "focused_review_shard_size": 10,
+        "logical_request_timeout_seconds": 2700.0,
+        "max_layout_characters": 500000,
+        "max_section_characters": 160000,
+        "max_selected_total_characters": 80000,
+        "preprocessing_version": "toc_sections_native_layout.v9.nested-parenthetical-items",
+        "product_contract": "company_profile_product_contract.2026-11-11.chapter-workpaper.v9",
+        "prompt_version": "company_profile_workpaper.2026-12-01.stage-bound.v24",
+        "quality_review_profile": "workpaper_review",
+        "reading_strategy": "chapter_workpaper_v1",
+        "repair_profile": "semantic_extraction",
+        "review_max_output_tokens": 60000,
+        "section_guide_version": "company_profile_section_guide.2026-12-06.focused-review.v11",
+        "semantic_policy": "company_profile_llm_led.v2",
+        "semantic_reuse": false,
+        "source_binding_policy": "company_workpaper_source_literals.equivalent-spellings.v9",
+        "task_route_snapshots": [
+          {
+            "config_fingerprint": "8b830b2f142dbf6234bdff6188265a1ec080c4fc0527a8ce7711a26eeb15120b",
+            "logical_seconds": 2700.0,
+            "members": [
+              {
+                "host": "scorpio.reepool.com",
+                "model": "deepseek-v4-flash",
+                "name": "semantic_extraction__scorpio_deepseek",
+                "resource": "scorpio:deepseek"
+              },
+              {
+                "host": "open.bigmodel.cn",
+                "model": "glm-5.3-flash",
+                "name": "semantic_extraction__zai",
+                "resource": "zai"
+              },
+              {
+                "host": "api.deepseek.com",
+                "model": "deepseek-flash",
+                "name": "semantic_extraction__deepseek",
+                "resource": "deepseek"
+              }
+            ],
+            "name": "semantic_extraction",
+            "pool": "shared_semantic",
+            "route_fingerprint": "071b70ff9d66daad2bc596512eb5cc12d4903d6b1880540d9533a743652f71d9"
+          },
+          {
+            "config_fingerprint": "8d003c6de499c2efe35f0a440f8ff39a789011088215193f0011e24aa6e8c6e9",
+            "logical_seconds": 2700.0,
+            "members": [
+              {
+                "host": "scorpio.reepool.com",
+                "model": "grok-4.7",
+                "name": "workpaper_review__scorpio_grok",
+                "resource": "scorpio:grok"
+              },
+              {
+                "host": "scorpio.reepool.com",
+                "model": "gpt-6.2-sol",
+                "name": "workpaper_review__scorpio_chatgpt_sol",
+                "resource": "scorpio:chatgpt"
+              },
+              {
+                "host": "scorpio.reepool.com",
+                "model": "deepseek-v4-flash",
+                "name": "workpaper_review__scorpio_deepseek",
+                "resource": "scorpio:deepseek"
+              },
+              {
+                "host": "api.deepseek.com",
+                "model": "deepseek-flash",
+                "name": "workpaper_review__deepseek",
+                "resource": "deepseek"
+              }
+            ],
+            "name": "workpaper_review",
+            "pool": "workpaper_review",
+            "route_fingerprint": "be576e9c85a9e5451cd787ce53d2961c01db33ba928e815b87b35390e6b4a69f"
+          }
+        ],
+        "workpaper_business_role_review_policy": "source_business_roles.v3.independent-narratives",
+        "workpaper_enrichment": {
+          "base_work_id": "bp-work-01fcd3676e76b84198005e2e",
+          "base_workpaper_sha256": "067d0c15df53ff10053e56def26ec583f86798630dac9785dae7fd10e875dbe3",
+          "report": {
+            "document_type": "annual_report",
+            "document_version": "63f6612a6d97530a7572ddf7ead66e8b61c97d7b5c72197e2d0ed94b7c36d566",
+            "instrument_id": "600919.SH",
+            "published_at": "2026-04-28T16:00:00+00:00",
+            "report_id": "asset_ddffa4934f93871ebc3a56fbee9bd509",
+            "report_period": "2025-12-31"
+          },
+          "request_id": "source-gap-6a6b44cbde3e36d8205d111212d0665425a3345eb52ea6038ba1f528f8f0aad7",
+          "schema_version": "company_profile_enrichment.v1",
+          "targets": [
+            {
+              "element": "revenue_model",
+              "question": "请在利润表、营业收入附注或经营情况讨论中定位报告期营业收入除利息净收入和手续费及佣金净收入以外的组成项目，逐项给出项目名称、本期金额、集团或本行口径，以及对应的业务活动（如投资收益、公允价值变动、汇兑、其他业务收入）。选定章节只并列给出营业收入、利息净收入和手续费及佣金净收入，没有说明其余部分。"
+            }
+          ]
+        },
+        "workpaper_format_recovery": "local_shape_before_retry.v3",
+        "workpaper_gateway_json_contract": "json_object_local_shape.v1",
+        "workpaper_high_output_budget": "tiered_5x_10x.v1",
+        "workpaper_long_text_char_threshold": 40000,
+        "workpaper_long_text_max_output_tokens": 120000,
+        "workpaper_max_output_tokens": 60000,
+        "workpaper_metric_format_policy": "source_metric_unparsed_value_null.v4.local-preservation",
+        "workpaper_metric_limit_policy": "source_review_exact_metric_limits.v1",
+        "workpaper_output_format": "compact_minified_core.v1",
+        "workpaper_review_owner_binding_policy": "unique_existing_fact_id.v1",
+        "workpaper_review_policy": "company_profile_workpaper_review.v19.focused-source-review",
+        "workpaper_source_acquisition_policy": "source_acquisition.v1",
+        "workpaper_source_follow_up": false,
+        "workpaper_source_request_context": {
+          "parent_work_id": "bp-work-01fcd3676e76b84198005e2e",
+          "parent_workpaper_sha256": "067d0c15df53ff10053e56def26ec583f86798630dac9785dae7fd10e875dbe3",
+          "report": {
+            "document_type": "annual_report",
+            "document_version": "63f6612a6d97530a7572ddf7ead66e8b61c97d7b5c72197e2d0ed94b7c36d566",
+            "instrument_id": "600919.SH",
+            "published_at": "2026-04-28T16:00:00+00:00",
+            "report_id": "asset_ddffa4934f93871ebc3a56fbee9bd509",
+            "report_period": "2025-12-31"
+          },
+          "requests": [
+            {
+              "element": "revenue_model",
+              "priority": "core",
+              "question": "请在利润表、营业收入附注或经营情况讨论中定位报告期营业收入除利息净收入和手续费及佣金净收入以外的组成项目，逐项给出项目名称、本期金额、集团或本行口径，以及对应的业务活动（如投资收益、公允价值变动、汇兑、其他业务收入）。选定章节只并列给出营业收入、利息净收入和手续费及佣金净收入，没有说明其余部分。",
+              "reason": "不了解其余收入项目，就无法判断利差和手续费之外是否还有对盈利机制重要的交易、投资或其他业务对价。",
+              "request_id": "source-request-232ee3e7f99768ca290e0eb4"
+            }
+          ]
+        },
+        "workpaper_split_extraction_fallback": "two_phase_4plus4.v1",
+        "workpaper_subject_scope_limit_policy": "source_review_exact_subject_limits.v1"
+      }
+    },
+    "scope_digests": {},
+    "model_attempts": [],
+    "token_budget": {
+      "total_token_budget": 15000000,
+      "extract_max_output_tokens": 4000,
+      "verify_max_output_tokens": 2000,
+      "tokens_used": 332854,
+      "tokens_remaining": 14667146
+    },
+    "scope_token_allocations": {},
+    "transport_retries": 0,
+    "semantic_disputes": [],
+    "predecessor_lineage": []
+  },
+  "legacy_writers_invoked": [],
+  "workpaper": {
+    "schema_version": "company_profile_workpaper.v1",
+    "origin": "llm_generated",
+    "report": {
+      "instrument_id": "600919.SH",
+      "report_id": "asset_ddffa4934f93871ebc3a56fbee9bd509",
+      "document_version": "63f6612a6d97530a7572ddf7ead66e8b61c97d7b5c72197e2d0ed94b7c36d566",
+      "report_period": "2025-12-31",
+      "published_at": "2026-04-28T16:00:00+00:00",
+      "document_type": "annual_report"
+    },
+    "reading_scope": {
+      "sections": [
+        {
+          "section_id": "section-0070",
+          "section_path": [
+            "第九节 财务报告",
+            "三、收入与成本分析",
+            "（一）利润表主要项目"
+          ],
+          "start_page": 28,
+          "end_page": 29,
+          "rationale": "选择“（一）利润表主要项目”作为利润表收入分析的局部标题与口径上下文，并选择紧随营业收入汇总表之后的经营情况讨论正文（section-0076，2373字）。该正文最可能展开营业收入中除利息净收入、手续费及佣金净收入外的投资收益、公允价值变动收益、汇兑收益及其他业务收入等项目及本期金额；不选利息净收入和手续费明细，避免重复第一轮已见的收入项目。"
+        },
+        {
+          "section_id": "section-0076",
+          "section_path": [
+            "第九节 财务报告",
+            "经营情况讨论与分析"
+          ],
+          "start_page": 30,
+          "end_page": 32,
+          "rationale": "选择“（一）利润表主要项目”作为利润表收入分析的局部标题与口径上下文，并选择紧随营业收入汇总表之后的经营情况讨论正文（section-0076，2373字）。该正文最可能展开营业收入中除利息净收入、手续费及佣金净收入外的投资收益、公允价值变动收益、汇兑收益及其他业务收入等项目及本期金额；不选利息净收入和手续费明细，避免重复第一轮已见的收入项目。"
+        }
+      ],
+      "unread_or_deferred": [
+        "section-0077（利息净收入明细）",
+        "section-0078（手续费及佣金净收入明细）",
+        "section-0540（其他业务/分部明细）",
+        "财务报表附注中的完整利润表细项与投资类项目明细未逐一展开阅读",
+        "物理页28布局未恢复；仅保留共享原生文本，表格列关系未核定，不猜列、金额或表头对应。",
+        "物理页30布局未恢复；选中章节的布局边界为空或顺序异常；仅保留共享原生文本，表格列关系未核定，不猜列、金额或表头对应。",
+        "物理页32布局未恢复；仅保留共享原生文本，表格列关系未核定，不猜列、金额或表头对应。"
+      ],
+      "selection_rationale": "选择“（一）利润表主要项目”作为利润表收入分析的局部标题与口径上下文，并选择紧随营业收入汇总表之后的经营情况讨论正文（section-0076，2373字）。该正文最可能展开营业收入中除利息净收入、手续费及佣金净收入外的投资收益、公允价值变动收益、汇兑收益及其他业务收入等项目及本期金额；不选利息净收入和手续费明细，避免重复第一轮已见的收入项目。",
+      "stop_reason": "已完成本次定向阅读的章节选择：优先覆盖利润表主要项目正文及营业收入其他组成的可能披露位置；未读范围限于利息净收入、手续费明细、分部/其他业务及完整报表附注细表。",
+      "transcription_version": "shared-pdf-layout-with-native-fallback.structured-notes.v3.table-column-uncertainty.v10"
+    },
+    "elements": {
+      "business_structure": {
+        "status": "unclear",
+        "facts": [],
+        "limitations": [
+          "本任务仅定向阅读利润表主要项目与经营情况讨论，未读取该要素，不能据此判断披露或未披露。",
+          "独立业务叙述缺项：narrative_facts未提供、为空或格式错误；不代表核心完整。"
+        ]
+      },
+      "products_services": {
+        "status": "unclear",
+        "facts": [],
+        "limitations": [
+          "本任务仅定向阅读利润表主要项目与经营情况讨论，未读取该要素，不能据此判断披露或未披露。",
+          "独立业务叙述缺项：narrative_facts未提供、为空或格式错误；不代表核心完整。"
+        ]
+      },
+      "revenue_model": {
+        "status": "observed",
+        "facts": [
+          {
+            "fact_id": "rev-fact-001",
+            "text": "2025年，集团实现利息净收入675.18亿元，同比增长20.66%；其中利息收入1,426.57亿元，同比增长9.15%；利息支出751.39亿元，同比增长0.53%。",
+            "subject_scope": "consolidated_group",
+            "period": "2025年",
+            "evidence_ids": [
+              "source-0003"
+            ],
+            "metrics": [
+              {
+                "name": "利息净收入",
+                "raw_value": "675.18",
+                "value": "675.18",
+                "unit": "亿元",
+                "source_unit": null,
+                "currency": "人民币",
+                "subject_scope": "consolidated_group",
+                "period": "2025年",
+                "comparison_basis": null,
+                "qualifier": "exact",
+                "uncertainty_reason": null
+              },
+              {
+                "name": "利息净收入同比增长",
+                "raw_value": "20.66%",
+                "value": "20.66",
+                "unit": "%",
+                "source_unit": null,
+                "currency": null,
+                "subject_scope": "consolidated_group",
+                "period": "2025年",
+                "comparison_basis": null,
+                "qualifier": "exact",
+                "uncertainty_reason": null
+              },
+              {
+                "name": "利息收入",
+                "raw_value": "1,426.57",
+                "value": "1426.57",
+                "unit": "亿元",
+                "source_unit": null,
+                "currency": "人民币",
+                "subject_scope": "consolidated_group",
+                "period": "2025年",
+                "comparison_basis": null,
+                "qualifier": "exact",
+                "uncertainty_reason": null
+              },
+              {
+                "name": "利息收入同比增长",
+                "raw_value": "9.15%",
+                "value": "9.15",
+                "unit": "%",
+                "source_unit": null,
+                "currency": null,
+                "subject_scope": "consolidated_group",
+                "period": "2025年",
+                "comparison_basis": null,
+                "qualifier": "exact",
+                "uncertainty_reason": null
+              },
+              {
+                "name": "利息支出",
+                "raw_value": "751.39",
+                "value": "751.39",
+                "unit": "亿元",
+                "source_unit": null,
+                "currency": "人民币",
+                "subject_scope": "consolidated_group",
+                "period": "2025年",
+                "comparison_basis": null,
+                "qualifier": "exact",
+                "uncertainty_reason": null
+              },
+              {
+                "name": "利息支出同比增长",
+                "raw_value": "0.53%",
+                "value": "0.53",
+                "unit": "%",
+                "source_unit": null,
+                "currency": null,
+                "subject_scope": "consolidated_group",
+                "period": "2025年",
+                "comparison_basis": null,
+                "qualifier": "exact",
+                "uncertainty_reason": null
+              }
+            ],
+            "uncertainty_reason": null
+          },
+          {
+            "fact_id": "rev-fact-002",
+            "text": "2025年，集团实现手续费及佣金净收入56.55亿元，同比增长28.03%；其中手续费及佣金收入67.31亿元，同比增长7.16%；手续费及佣金支出10.76亿元，同比下降42.29%。",
+            "subject_scope": "consolidated_group",
+            "period": "2025年",
+            "evidence_ids": [
+              "source-0004"
+            ],
+            "metrics": [
+              {
+                "name": "手续费及佣金净收入",
+                "raw_value": "56.55",
+                "value": "56.55",
+                "unit": "亿元",
+                "source_unit": null,
+                "currency": "人民币",
+                "subject_scope": "consolidated_group",
+                "period": "2025年",
+                "comparison_basis": null,
+                "qualifier": "exact",
+                "uncertainty_reason": null
+              },
+              {
+                "name": "手续费及佣金净收入同比增长",
+                "raw_value": "28.03%",
+                "value": "28.03",
+                "unit": "%",
+                "source_unit": null,
+                "currency": null,
+                "subject_scope": "consolidated_group",
+                "period": "2025年",
+                "comparison_basis": null,
+                "qualifier": "exact",
+                "uncertainty_reason": null
+              },
+              {
+                "name": "手续费及佣金收入",
+                "raw_value": "67.31",
+                "value": "67.31",
+                "unit": "亿元",
+                "source_unit": null,
+                "currency": "人民币",
+                "subject_scope": "consolidated_group",
+                "period": "2025年",
+                "comparison_basis": null,
+                "qualifier": "exact",
+                "uncertainty_reason": null
+              },
+              {
+                "name": "手续费及佣金收入同比增长",
+                "raw_value": "7.16%",
+                "value": "7.16",
+                "unit": "%",
+                "source_unit": null,
+                "currency": null,
+                "subject_scope": "consolidated_group",
+                "period": "2025年",
+                "comparison_basis": null,
+                "qualifier": "exact",
+                "uncertainty_reason": null
+              },
+              {
+                "name": "手续费及佣金支出",
+                "raw_value": "10.76",
+                "value": "10.76",
+                "unit": "亿元",
+                "source_unit": null,
+                "currency": "人民币",
+                "subject_scope": "consolidated_group",
+                "period": "2025年",
+                "comparison_basis": null,
+                "qualifier": "exact",
+                "uncertainty_reason": null
+              },
+              {
+                "name": "手续费及佣金支出同比下降",
+                "raw_value": "42.29%",
+                "value": "42.29",
+                "unit": "%",
+                "source_unit": null,
+                "currency": null,
+                "subject_scope": "consolidated_group",
+                "period": "2025年",
+                "comparison_basis": null,
+                "qualifier": "exact",
+                "uncertainty_reason": null
+              }
+            ],
+            "uncertainty_reason": null
+          },
+          {
+            "fact_id": "rev-narr-001",
+            "text": "报告期内，集团利息净收入由利息收入减利息支出形成；本期利息收入1,426.57亿元、利息支出751.39亿元。",
+            "subject_scope": "consolidated_group",
+            "period": "2025年",
+            "evidence_ids": [
+              "source-0003"
+            ],
+            "metrics": [],
+            "uncertainty_reason": null
+          },
+          {
+            "fact_id": "rev-narr-002",
+            "text": "报告期内，集团手续费及佣金净收入由手续费及佣金收入减手续费及佣金支出形成；本期手续费及佣金收入67.31亿元、手续费及佣金支出10.76亿元。",
+            "subject_scope": "consolidated_group",
+            "period": "2025年",
+            "evidence_ids": [
+              "source-0004"
+            ],
+            "metrics": [],
+            "uncertainty_reason": null
+          }
+        ],
+        "limitations": [
+          "原缺项说明因源审意见M:limitation-001暂停采用；仅核所选来源，未读范围仍未知。",
+          "本任务仅选读利润表主要项目与经营情况讨论（source-0001至source-0004），未读取完整利润表附注、其他业务及分部明细、投资类项目明细；不能据此认定全报告未披露其余营业收入组成。",
+          "原缺项说明因源审意见M:limitation-002暂停采用；仅核所选来源，未读范围仍未知。"
+        ]
+      },
+      "scale_and_mix": {
+        "status": "unclear",
+        "facts": [],
+        "limitations": [
+          "本任务仅定向阅读利润表主要项目与经营情况讨论，未读取该要素，不能据此判断披露或未披露。",
+          "独立业务叙述缺项：narrative_facts未提供、为空或格式错误；不代表核心完整。"
+        ]
+      },
+      "operations_and_inputs": {
+        "status": "unclear",
+        "facts": [],
+        "limitations": [
+          "本任务仅定向阅读利润表主要项目与经营情况讨论，未读取该要素，不能据此判断披露或未披露。",
+          "独立业务叙述缺项：narrative_facts未提供、为空或格式错误；不代表核心完整。"
+        ]
+      },
+      "customers_channels_markets": {
+        "status": "unclear",
+        "facts": [],
+        "limitations": [
+          "本任务仅定向阅读利润表主要项目与经营情况讨论，未读取该要素，不能据此判断披露或未披露。",
+          "独立业务叙述缺项：narrative_facts未提供、为空或格式错误；不代表核心完整。"
+        ]
+      },
+      "operating_drivers": {
+        "status": "unclear",
+        "facts": [],
+        "limitations": [
+          "本任务仅定向阅读利润表主要项目与经营情况讨论，未读取该要素，不能据此判断披露或未披露。",
+          "独立业务叙述缺项：narrative_facts未提供、为空或格式错误；不代表核心完整。"
+        ]
+      },
+      "material_changes": {
+        "status": "unclear",
+        "facts": [],
+        "limitations": [
+          "本任务仅定向阅读利润表主要项目与经营情况讨论，未读取该要素，不能据此判断披露或未披露。",
+          "独立业务叙述缺项：narrative_facts未提供、为空或格式错误；不代表核心完整。"
+        ]
+      }
+    },
+    "evidence": [
+      {
+        "evidence_id": "source-0001",
+        "document_version": "63f6612a6d97530a7572ddf7ead66e8b61c97d7b5c72197e2d0ed94b7c36d566",
+        "section_path": [
+          "第九节 财务报告",
+          "三、收入与成本分析",
+          "（一）利润表主要项目"
+        ],
+        "physical_pages": [
+          28
+        ],
+        "source_spans": [
+          {
+            "page": 28,
+            "start": 1321,
+            "end": 1401,
+            "quote": "（一）利润表主要项目\r\n2025 年\r\n营业收入 归属于母公司股东的净利润\r\n879.42\r\n345.01\r\n单位：亿元 币种：人民币\r\n8.82% 8.35%"
+          }
+        ],
+        "table_context": "物理页28布局未恢复；仅保留共享原生文本，表格列关系未核定，不猜列、金额或表头对应。"
+      },
+      {
+        "evidence_id": "source-0002",
+        "document_version": "63f6612a6d97530a7572ddf7ead66e8b61c97d7b5c72197e2d0ed94b7c36d566",
+        "section_path": [
+          "第九节 财务报告",
+          "三、收入与成本分析",
+          "（一）利润表主要项目"
+        ],
+        "physical_pages": [
+          29
+        ],
+        "source_spans": [
+          {
+            "page": 29,
+            "start": 0,
+            "end": 3302,
+            "quote": "                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        单位：千元   币种：人民币\n\n                                                                                                                                                                                                                                                                                                                                                                                                      项目                                                                                                                                                                                                                                                                                                                                                                            2025        年                                                                                                                                                                                                                   2024        年                                                                                                                                                                                       增减变化                                                                                                                     同比增减（%）\n\n                                                                                                                                    "
+          }
+        ],
+        "table_context": "相邻片段按原页顺序保留；续表的表头、单位与数据须共同引用。"
+      },
+      {
+        "evidence_id": "source-0003",
+        "document_version": "63f6612a6d97530a7572ddf7ead66e8b61c97d7b5c72197e2d0ed94b7c36d566",
+        "section_path": [
+          "第九节 财务报告",
+          "经营情况讨论与分析"
+        ],
+        "physical_pages": [
+          30
+        ],
+        "source_spans": [
+          {
+            "page": 30,
+            "start": 0,
+            "end": 1258,
+            "quote": "经营情况讨论与分析\r\n029\r\n融\r\n你\r\n我\r\n·\r\n融\r\n无\r\n限年度报告ANNUAL REPORT 2025\r\n单位：千元 币种：人民币\r\n报告期内，集团实现利息净收入 675.18 亿元，同比增长 20.66%，其中利息收入 1,426.57 亿元，同比增长 9.15% ；利息支\r\n出 751.39 亿元，同比增长 0.53%。利息收入中，发放贷款及垫款利息收入 1,002.57 亿元，同比增长 3.26% ；债务工具投\r\n资利息收入 343.54 亿元，同比增长 28.86%。利息支出中，吸收存款利息支出 414.67 亿元，同比下降 4.22% ；已发行债\r\n务证券利息支出 143.29 亿元，同比增长 18.41% ；同业及其他金融机构存放款项利息支出 85.41 亿元，同比增长 7.12%。\r\n（二）利息净收入\r\n项目\r\n2025 年 2024 年\r\n金额 占比（%） 金额 占比（%）\r\n利息收入\r\n发放贷款及垫款 100,257,388 70.27 97,095,533 74.29\r\n- 企业贷款 58,320,847 40.87 53,809,747 41.18\r\n- 个人贷款 40,496,577 28.39 41,543,186 31.78\r\n- 票据贴现 1,439,964 1.01 1,742,600 1.33\r\n债务工具投资 34,353,700 24.08 26,659,390 20.40\r\n拆出资金 4,231,205 2.97 3,867,716 2.96\r\n存放中央银行款项 2,224,115 1.56 2,144,673 1.64\r\n存放同业及其他金融机构款项 824,816 0.58 497,204 0.38\r\n买入返售金融资产 765,459 0.54 437,819 0.33\r\n利息收入合计 142,656,683 100.00 130,702,335 100.00\r\n利息支出\r\n吸收存款 41,466,995 55.19 43,292,438 57.92\r\n- 公司客户 20,755,801 27.63 23,091,080 30.89\r\n- 个人客户 20,711,194 27.56 20,201,358 27.03\r\n已发行债务证券 14,329,362 19.07 12,101,930 16.19\r\n同业及其他金融机构存放款项 8,541,164 11.37 7,973,210 10.67\r\n向中央银行借款 3,263,567 4.34 4,656,909 6.23\r\n拆入资金 5,116,711 6.81 4,714,531 6.31\r\n卖出回购金融资产款 2,297,481 3.06 1,865,667 2.50\r\n其他 123,566 0.16 140,888 0.18\r\n利息支出合计 75,138,846 100.00 74,745,573 100.00\r\n利息净收入 67,517,837 55,956,762"
+          }
+        ],
+        "table_context": "物理页30布局未恢复；选中章节的布局边界为空或顺序异常；仅保留共享原生文本，表格列关系未核定，不猜列、金额或表头对应。"
+      },
+      {
+        "evidence_id": "source-0004",
+        "document_version": "63f6612a6d97530a7572ddf7ead66e8b61c97d7b5c72197e2d0ed94b7c36d566",
+        "section_path": [
+          "第九节 财务报告",
+          "经营情况讨论与分析"
+        ],
+        "physical_pages": [
+          31
+        ],
+        "source_spans": [
+          {
+            "page": 31,
+            "start": 0,
+            "end": 37627,
+            "quote": "                                                                                  （三）手续费及佣金净收入\n\n\n                                                                                                         报告期内，集团实现手续费及佣金净收入        56.55        亿元，同比增长        28.03%，其中手续费及佣金收入        67.31        亿元，同比增\n                                                                                                         长        7.16%        ；手续费及佣金支出        10.76        亿元，同比下降        42.29%。手续费及佣金收入中，代理手续费收入        33.05        亿元，同\n                                                                                                         比增长        7.09%        ；信用承诺手续费及佣金收入        14.83        亿元，同比增长        18.11%        ；托管及其他受托业务佣金收入        7.73        亿元，\n                                                                                                         同比增长         12.46%。手续费及佣金支出中，结算与清算手续费支出         5.51         亿元，同比下降         53.24%；银行卡手续费支出         0.90\n                                                                                                         亿元，同比下降         67.37%。\n                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         单位：千元  币种：人民币\n\n                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     项目                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       2025        年                                                                                                                                                                                                                                                                                                                                                                       2024        年\n\n                                                                                                                                 代理手续费收入                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 3,305,397                                                                                                                                                                                                                                                                                                                                                   3,086,418\n\n                                                                                                                                 信用承诺手续费及佣金收入                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             1,483,149                                                                                                                                                                                                                                                                                                                                                   1,255,684\n\n                                                                                                                                 托管及其他受托业务佣金收入                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        773,289                                                                                                                                                                                                                                                                                                                                                                               687,589\n\n                                                                                                                                 银行卡手续费收入                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            103,806                                                                                                                                                                                                                                                                                                                                                                               184,284\n\n                                                                                                                                 结算与清算手续费收入                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    323,923                                                                                                                                                                                                                                                                                                                                                                               276,799\n\n                                                                                                                                 顾问和咨询费收入                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      1,807                                                                                                                                                                                                                                                                                                                                                                                                                     1,939\n\n                                                                                                                                 承销业务及其他手续费收入                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            739,945                                                                                                                                                                                                                                                                                                                                                                               789,084\n\n                                                                                                                                 手续费及佣金收入                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              6,731,316                                                                                                                                                                                                                                                                                                                                        6,281,797\n\n                                                                                                                                 结算与清算手续费支出                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  550,766                                                                                                                                                                                                                                                                                                                                                1,177,901\n\n                                                                                                                                 银行卡手续费支出                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               89,830                                                                                                                                                                                                                                                                                                                                                                             275,329\n\n                                                                                                                                 其他                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   435,708                                                                                                                                                                                                                                                                                                                                                                               411,636\n\n                                                                                                                                 手续费及佣金支出                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              1,076,304                                                                                                                                                                                                                                                                                                                                        1,864,866\n\n                                                                                                                                 手续费及佣金净收入                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         5,655,012                                                                                                                                                                                                                                                                                                                                                   4,416,931\n\n\n\n                                                                                  （四）业务及管理费\n\n\n                                                                                                         报告期内，集团业务及管理费支出         234.51         亿元，同比增长         17.35%，成本收入比         26.67%。集团坚持“四化”战略引领，\n                                                                                                         深入推进“智慧化”转型，不断加大金融科技等领域资源投入力度，对经营管理全方位、全流程的赋能作用持续彰显，\n                                                                                                         在经营管理质效快速提升的基础上，成本收入比保持合理水平。\n\n                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         单位：千元  币种：人民币\n\n                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     项目                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           2025        年                                                                                                                                                                                                                                                                                                                                                                       2024        年\n\n                                                                                                                                 员工成本                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 12,327,245                                                                                                                                                                                                                                                                                                                       11,645,128\n\n                                                                                                                                 - 工资及奖金                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              9,273,438                                                                                                                                                                                                                                                                                                                                          8,923,689\n\n                                                                                                                                 - 社会保险费及补充保险                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          1,811,116                                                                                                                                                                                                                                                                                                                                          1,606,422\n\n                                                                                                                                 - 其他                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          1,242,691                                                                                                                                                                                                                                                                                                                                          1,115,017\n\n                                                                                                                                 业务费用                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      9,714,114                                                                                                                                                                                                                                                                                                                                          6,976,567\n\n                                                                                                                                 折旧及摊销                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  1,409,352                                                                                                                                                                                                                                                                                                                                          1,361,758\n\n                                                                                                                                 合计                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       23,450,711                                                                                                                                                                                                                                                                                                            19,983,453\n\n\n030"
+          }
+        ],
+        "table_context": "相邻片段按原页顺序保留；续表的表头、单位与数据须共同引用。"
+      }
+    ],
+    "limitations": [],
+    "supply_chain": null,
+    "generation": {
+      "prompt_version": "company_profile_workpaper.2026-12-01.stage-bound.v24",
+      "preprocessing_version": "toc_sections_native_layout.v9.nested-parenthetical-items",
+      "section_guide_version": "company_profile_section_guide.2026-12-06.focused-review.v11",
+      "selection": {
+        "purpose": "select_profile_sections",
+        "request_id": "bp-work-c57a2b51f1a54b5cc11b6267:workpaper:sections",
+        "request_hash": "23b7e59da94d89ed9021ae1aea9eb72c4ef11e7b973df218147a06aef68c29f2",
+        "response_hash": "966422eba0c904f3725aa260a0527a0678775b9bd3c0468b81829a05f90eef13",
+        "source_label": "scorpio:deepseek-flash",
+        "model": "deepseek-v4-flash",
+        "selected_profile": "semantic_extraction__scorpio_deepseek",
+        "logical_profile": "semantic_extraction",
+        "route_fingerprint": "071b70ff9d66daad2bc596512eb5cc12d4903d6b1880540d9533a743652f71d9",
+        "finish_reason": "stop",
+        "reasoning_effort": "high",
+        "contract_status": "accepted",
+        "usage": {
+          "input_tokens": 17629,
+          "output_tokens": 12355,
+          "total_tokens": 29984
+        },
+        "scope_kind": "report_heading_index",
+        "heading_count": 559,
+        "section_ids": [
+          "section-0001",
+          "section-0002",
+          "section-0003",
+          "section-0004",
+          "section-0005",
+          "section-0006",
+          "section-0007",
+          "section-0008",
+          "section-0009",
+          "section-0010",
+          "section-0011",
+          "section-0012",
+          "section-0013",
+          "section-0014",
+          "section-0015",
+          "section-0016",
+          "section-0017",
+          "section-0018",
+          "section-0019",
+          "section-0020",
+          "section-0021",
+          "section-0022",
+          "section-0023",
+          "section-0024",
+          "section-0025",
+          "section-0026",
+          "section-0027",
+          "section-0028",
+          "section-0029",
+          "section-0030",
+          "section-0031",
+          "section-0032",
+          "section-0033",
+          "section-0034",
+          "section-0035",
+          "section-0036",
+          "section-0037",
+          "section-0038",
+          "section-0039",
+          "section-0040",
+          "section-0041",
+          "section-0042",
+          "section-0043",
+          "section-0044",
+          "section-0045",
+          "section-0046",
+          "section-0047",
+          "section-0048",
+          "section-0049",
+          "section-0050",
+          "section-0051",
+          "section-0052",
+          "section-0053",
+          "section-0054",
+          "section-0055",
+          "section-0056",
+          "section-0057",
+          "section-0058",
+          "section-0059",
+          "section-0060",
+          "section-0061",
+          "section-0062",
+          "section-0063",
+          "section-0064",
+          "section-0065",
+          "section-0066",
+          "section-0067",
+          "section-0068",
+          "section-0069",
+          "section-0070",
+          "section-0071",
+          "section-0072",
+          "section-0073",
+          "section-0074",
+          "section-0075",
+          "section-0076",
+          "section-0077",
+          "section-0078",
+          "section-0079",
+          "section-0080",
+          "section-0081",
+          "section-0082",
+          "section-0083",
+          "section-0084",
+          "section-0085",
+          "section-0086",
+          "section-0087",
+          "section-0088",
+          "section-0089",
+          "section-0090",
+          "section-0091",
+          "section-0092",
+          "section-0093",
+          "section-0094",
+          "section-0095",
+          "section-0096",
+          "section-0097",
+          "section-0098",
+          "section-0099",
+          "section-0100",
+          "section-0101",
+          "section-0102",
+          "section-0103",
+          "section-0104",
+          "section-0105",
+          "section-0106",
+          "section-0107",
+          "section-0108",
+          "section-0109",
+          "section-0110",
+          "section-0111",
+          "section-0112",
+          "section-0113",
+          "section-0114",
+          "section-0115",
+          "section-0116",
+          "section-0117",
+          "section-0118",
+          "section-0119",
+          "section-0120",
+          "section-0121",
+          "section-0122",
+          "section-0123",
+          "section-0124",
+          "section-0125",
+          "section-0126",
+          "section-0127",
+          "section-0128",
+          "section-0129",
+          "section-0130",
+          "section-0131",
+          "section-0132",
+          "section-0133",
+          "section-0134",
+          "section-0135",
+          "section-0136",
+          "section-0137",
+          "section-0138",
+          "section-0139",
+          "section-0140",
+          "section-0141",
+          "section-0142",
+          "section-0143",
+          "section-0144",
+          "section-0145",
+          "section-0146",
+          "section-0147",
+          "section-0148",
+          "section-0149",
+          "section-0150",
+          "section-0151",
+          "section-0152",
+          "section-0153",
+          "section-0154",
+          "section-0155",
+          "section-0156",
+          "section-0157",
+          "section-0158",
+          "section-0159",
+          "section-0160",
+          "section-0161",
+          "section-0162",
+          "section-0163",
+          "section-0164",
+          "section-0165",
+          "section-0166",
+          "section-0167",
+          "section-0168",
+          "section-0169",
+          "section-0170",
+          "section-0171",
+          "section-0172",
+          "section-0173",
+          "section-0174",
+          "section-0175",
+          "section-0176",
+          "section-0177",
+          "section-0178",
+          "section-0179",
+          "section-0180",
+          "section-0181",
+          "section-0182",
+          "section-0183",
+          "section-0184",
+          "section-0185",
+          "section-0186",
+          "section-0187",
+          "section-0188",
+          "section-0189",
+          "section-0190",
+          "section-0191",
+          "section-0192",
+          "section-0193",
+          "section-0194",
+          "section-0195",
+          "section-0196",
+          "section-0197",
+          "section-0198",
+          "section-0199",
+          "section-0200",
+          "section-0201",
+          "section-0202",
+          "section-0203",
+          "section-0204",
+          "section-0205",
+          "section-0206",
+          "section-0207",
+          "section-0208",
+          "section-0209",
+          "section-0210",
+          "section-0211",
+          "section-0212",
+          "section-0213",
+          "section-0214",
+          "section-0215",
+          "section-0216",
+          "section-0217",
+          "section-0218",
+          "section-0219",
+          "section-0220",
+          "section-0221",
+          "section-0222",
+          "section-0223",
+          "section-0224",
+          "section-0225",
+          "section-0226",
+          "section-0227",
+          "section-0228",
+          "section-0229",
+          "section-0230",
+          "section-0231",
+          "section-0232",
+          "section-0233",
+          "section-0234",
+          "section-0235",
+          "section-0236",
+          "section-0237",
+          "section-0238",
+          "section-0239",
+          "section-0240",
+          "section-0241",
+          "section-0242",
+          "section-0243",
+          "section-0244",
+          "section-0245",
+          "section-0246",
+          "section-0247",
+          "section-0248",
+          "section-0249",
+          "section-0250",
+          "section-0251",
+          "section-0252",
+          "section-0253",
+          "section-0254",
+          "section-0255",
+          "section-0256",
+          "section-0257",
+          "section-0258",
+          "section-0259",
+          "section-0260",
+          "section-0261",
+          "section-0262",
+          "section-0263",
+          "section-0264",
+          "section-0265",
+          "section-0266",
+          "section-0267",
+          "section-0268",
+          "section-0269",
+          "section-0270",
+          "section-0271",
+          "section-0272",
+          "section-0273",
+          "section-0274",
+          "section-0275",
+          "section-0276",
+          "section-0277",
+          "section-0278",
+          "section-0279",
+          "section-0280",
+          "section-0281",
+          "section-0282",
+          "section-0283",
+          "section-0284",
+          "section-0285",
+          "section-0286",
+          "section-0287",
+          "section-0288",
+          "section-0289",
+          "section-0290",
+          "section-0291",
+          "section-0292",
+          "section-0293",
+          "section-0294",
+          "section-0295",
+          "section-0296",
+          "section-0297",
+          "section-0298",
+          "section-0299",
+          "section-0300",
+          "section-0301",
+          "section-0302",
+          "section-0303",
+          "section-0304",
+          "section-0305",
+          "section-0306",
+          "section-0307",
+          "section-0308",
+          "section-0309",
+          "section-0310",
+          "section-0311",
+          "section-0312",
+          "section-0313",
+          "section-0314",
+          "section-0315",
+          "section-0316",
+          "section-0317",
+          "section-0318",
+          "section-0319",
+          "section-0320",
+          "section-0321",
+          "section-0322",
+          "section-0323",
+          "section-0324",
+          "section-0325",
+          "section-0326",
+          "section-0327",
+          "section-0328",
+          "section-0329",
+          "section-0330",
+          "section-0331",
+          "section-0332",
+          "section-0333",
+          "section-0334",
+          "section-0335",
+          "section-0336",
+          "section-0337",
+          "section-0338",
+          "section-0339",
+          "section-0340",
+          "section-0341",
+          "section-0342",
+          "section-0343",
+          "section-0344",
+          "section-0345",
+          "section-0346",
+          "section-0347",
+          "section-0348",
+          "section-0349",
+          "section-0350",
+          "section-0351",
+          "section-0352",
+          "section-0353",
+          "section-0354",
+          "section-0355",
+          "section-0356",
+          "section-0357",
+          "section-0358",
+          "section-0359",
+          "section-0360",
+          "section-0361",
+          "section-0362",
+          "section-0363",
+          "section-0364",
+          "section-0365",
+          "section-0366",
+          "section-0367",
+          "section-0368",
+          "section-0369",
+          "section-0370",
+          "section-0371",
+          "section-0372",
+          "section-0373",
+          "section-0374",
+          "section-0375",
+          "section-0376",
+          "section-0377",
+          "section-0378",
+          "section-0379",
+          "section-0380",
+          "section-0381",
+          "section-0382",
+          "section-0383",
+          "section-0384",
+          "section-0385",
+          "section-0386",
+          "section-0387",
+          "section-0388",
+          "section-0389",
+          "section-0390",
+          "section-0391",
+          "section-0392",
+          "section-0393",
+          "section-0394",
+          "section-0395",
+          "section-0396",
+          "section-0397",
+          "section-0398",
+          "section-0399",
+          "section-0400",
+          "section-0401",
+          "section-0402",
+          "section-0403",
+          "section-0404",
+          "section-0405",
+          "section-0406",
+          "section-0407",
+          "section-0408",
+          "section-0409",
+          "section-0410",
+          "section-0411",
+          "section-0412",
+          "section-0413",
+          "section-0414",
+          "section-0415",
+          "section-0416",
+          "section-0417",
+          "section-0418",
+          "section-0419",
+          "section-0420",
+          "section-0421",
+          "section-0422",
+          "section-0423",
+          "section-0424",
+          "section-0425",
+          "section-0426",
+          "section-0427",
+          "section-0428",
+          "section-0429",
+          "section-0430",
+          "section-0431",
+          "section-0432",
+          "section-0433",
+          "section-0434",
+          "section-0435",
+          "section-0436",
+          "section-0437",
+          "section-0438",
+          "section-0439",
+          "section-0440",
+          "section-0441",
+          "section-0442",
+          "section-0443",
+          "section-0444",
+          "section-0445",
+          "section-0446",
+          "section-0447",
+          "section-0448",
+          "section-0449",
+          "section-0450",
+          "section-0451",
+          "section-0452",
+          "section-0453",
+          "section-0454",
+          "section-0455",
+          "section-0456",
+          "section-0457",
+          "section-0458",
+          "section-0459",
+          "section-0460",
+          "section-0461",
+          "section-0462",
+          "section-0463",
+          "section-0464",
+          "section-0465",
+          "section-0466",
+          "section-0467",
+          "section-0468",
+          "section-0469",
+          "section-0470",
+          "section-0471",
+          "section-0472",
+          "section-0473",
+          "section-0474",
+          "section-0475",
+          "section-0476",
+          "section-0477",
+          "section-0478",
+          "section-0479",
+          "section-0480",
+          "section-0481",
+          "section-0482",
+          "section-0483",
+          "section-0484",
+          "section-0485",
+          "section-0486",
+          "section-0487",
+          "section-0488",
+          "section-0489",
+          "section-0490",
+          "section-0491",
+          "section-0492",
+          "section-0493",
+          "section-0494",
+          "section-0495",
+          "section-0496",
+          "section-0497",
+          "section-0498",
+          "section-0499",
+          "section-0500",
+          "section-0501",
+          "section-0502",
+          "section-0503",
+          "section-0504",
+          "section-0505",
+          "section-0506",
+          "section-0507",
+          "section-0508",
+          "section-0509",
+          "section-0510",
+          "section-0511",
+          "section-0512",
+          "section-0513",
+          "section-0514",
+          "section-0515",
+          "section-0516",
+          "section-0517",
+          "section-0518",
+          "section-0519",
+          "section-0520",
+          "section-0521",
+          "section-0522",
+          "section-0523",
+          "section-0524",
+          "section-0525",
+          "section-0526",
+          "section-0527",
+          "section-0528",
+          "section-0529",
+          "section-0530",
+          "section-0531",
+          "section-0532",
+          "section-0533",
+          "section-0534",
+          "section-0535",
+          "section-0536",
+          "section-0537",
+          "section-0538",
+          "section-0539",
+          "section-0540",
+          "section-0541",
+          "section-0542",
+          "section-0543",
+          "section-0544",
+          "section-0545",
+          "section-0546",
+          "section-0547",
+          "section-0548",
+          "section-0549",
+          "section-0550",
+          "section-0551",
+          "section-0552",
+          "section-0553",
+          "section-0554",
+          "section-0555",
+          "section-0556",
+          "section-0557",
+          "section-0558",
+          "section-0559"
+        ],
+        "physical_pages": []
+      },
+      "extraction": {
+        "purpose": "extract_profile_workpaper",
+        "request_id": "bp-work-c57a2b51f1a54b5cc11b6267:workpaper:extract",
+        "request_hash": "be3ec71c954cefd2eaf2bbef730c6fc59c185cab03fc7c2ef25f4838ca74d970",
+        "response_hash": "74093282ed4af11abbe0c87341d9c7cbfdb05e4c3b7a63a0235be5c41d14e601",
+        "source_label": "scorpio:deepseek-flash",
+        "model": "deepseek-v4-flash",
+        "selected_profile": "semantic_extraction__scorpio_deepseek",
+        "logical_profile": "semantic_extraction",
+        "route_fingerprint": "071b70ff9d66daad2bc596512eb5cc12d4903d6b1880540d9533a743652f71d9",
+        "finish_reason": "stop",
+        "reasoning_effort": "high",
+        "contract_status": "accepted",
+        "usage": {
+          "input_tokens": 5711,
+          "output_tokens": 9023,
+          "total_tokens": 14734
+        },
+        "scope_kind": "selected_source_sections",
+        "heading_count": null,
+        "section_ids": [
+          "section-0070",
+          "section-0076"
+        ],
+        "physical_pages": [
+          28,
+          29,
+          30,
+          31
+        ]
+      },
+      "local_metric_format_policy": "source_metric_unparsed_value_null.v4.local-preservation"
+    },
+    "quality_review": {
+      "status": "completed_with_open_findings",
+      "policy_version": "company_profile_workpaper_review.v19.focused-source-review",
+      "original_draft_hash": "f42c116571acb7e9c0ed9aec27365da76e30ece5588a0804e5cc8cb70fee6026",
+      "findings": [
+        {
+          "finding_id": "S01:rev-fact-003-unverified-column",
+          "element": "revenue_model",
+          "severity": "material",
+          "issue_type": "wrong_column",
+          "affected_fact_id": "rev-fact-003",
+          "related_fact_id": null,
+          "evidence_ids": [
+            "source-0001"
+          ],
+          "explanation": "source-0001 states that page 28 layout was not recovered and that column, amount and header relationships are unverified and must not be inferred from character order or adjacency. The fragment only lists the labels 营业收入 and 归属于母公司股东的净利润, then 879.42 and 345.01, then 单位：亿元 币种：人民币 and 8.82%/8.35%, without a recoverable column mapping. rev-fact-003 nonetheless asserts that 2025 operating revenue is exactly 879.42亿元 in RMB at consolidated_group scope. The bound text does not establish which figure belongs to 营业收入, whether the later unit line governs those figures, or group-versus-parent scope; an adjacent label and a locatable amount cannot establish either. Keep the raw fragment and review the original table rather than treating 879.42 as confirmed operating revenue.",
+          "resolution": "quarantined",
+          "original_fact": {
+            "fact_id": "rev-fact-003",
+            "text": "2025年，营业收入为879.42亿元（单位：亿元，币种：人民币）。",
+            "subject_scope": "consolidated_group",
+            "period": "2025年",
+            "evidence_ids": [
+              "source-0001"
+            ],
+            "metrics": [
+              {
+                "name": "营业收入",
+                "raw_value": "879.42",
+                "value": "879.42",
+                "unit": "亿元",
+                "source_unit": null,
+                "currency": "人民币",
+                "subject_scope": "consolidated_group",
+                "period": "2025年",
+                "comparison_basis": null,
+                "qualifier": "exact",
+                "uncertainty_reason": null
+              }
+            ],
+            "uncertainty_reason": "物理页28布局未恢复，表格列关系未核定；按原文相邻标签识别营业收入为879.42亿元，需结合原表头复核。"
+          },
+          "revised_fact": null
+        },
+        {
+          "finding_id": "M:limitation-001",
+          "element": "limitations",
+          "severity": "minor",
+          "issue_type": "contradicts_source",
+          "affected_fact_id": null,
+          "related_fact_id": null,
+          "evidence_ids": [
+            "source-0003",
+            "source-0004"
+          ],
+          "explanation": "原限制：「选定章节仅并列披露营业收入、利息净收入和手续费及佣金净收入，未逐项披露投资收益、公允价值变动收益、汇兑收益、其他业务收入等营业收入其余组成项目的名称和本期金额，无法逐项回答其余收入组成。」“仅并列披露”的表述范围过宽：原文明示了贷款及垫款、债务工具投资等利息收入来源，也列出了代理、信用承诺、托管等手续费及佣金收入来源。这些是两类净收入的内部明细，不是其余营业收入组成项目；其余项目仍无法从所给片段逐项确认。",
+          "resolution": "unresolved",
+          "original_fact": null,
+          "revised_fact": null
+        },
+        {
+          "finding_id": "M:limitation-002",
+          "element": "limitations",
+          "severity": "minor",
+          "issue_type": "other",
+          "affected_fact_id": null,
+          "related_fact_id": null,
+          "evidence_ids": [
+            "source-0001",
+            "source-0002",
+            "source-0003",
+            "source-0004"
+          ],
+          "explanation": "原限制：「物理页28、30、32布局未恢复，表格列关系未核定；相关金额仅按原文相邻标签及上下文保留，需结合原表复核。」所给片段覆盖物理页28至31，明确标注布局未恢复的是页28和页30；页32未提供，无法核验其布局状态。页30正文也直接将部分金额与项目绑定，此类正文披露应与需复核列关系的表格数据区分。",
+          "resolution": "unresolved",
+          "original_fact": null,
+          "revised_fact": null
+        }
+      ],
+      "checked_fact_ids": [
+        "rev-fact-001",
+        "rev-fact-002",
+        "rev-fact-003",
+        "rev-narr-001",
+        "rev-narr-002"
+      ],
+      "calls": [
+        {
+          "purpose": "review_profile_workpaper",
+          "request_id": "bp-work-c57a2b51f1a54b5cc11b6267:workpaper:review:shard-01",
+          "request_hash": "d4df17accb1e9441b1d899e31b20bc2804b32491d3a39143e3caa4d14f55bbeb",
+          "response_hash": "a9c07ed00d927d6eaf6f4272fd11b06b8940943933f47496a265ba588748ba55",
+          "source_label": "scorpio:grok-4.7",
+          "model": "grok-4.7",
+          "selected_profile": "workpaper_review__scorpio_grok",
+          "logical_profile": "workpaper_review",
+          "route_fingerprint": "be576e9c85a9e5451cd787ce53d2961c01db33ba928e815b87b35390e6b4a69f",
+          "finish_reason": "stop",
+          "reasoning_effort": "high",
+          "contract_status": "accepted",
+          "usage": {
+            "input_tokens": 8046,
+            "output_tokens": 296,
+            "total_tokens": 17480
+          },
+          "scope_kind": "selected_source_sections",
+          "heading_count": null,
+          "section_ids": [
+            "section-0070",
+            "section-0076"
+          ],
+          "physical_pages": [
+            28,
+            30,
+            31
+          ]
+        },
+        {
+          "purpose": "review_profile_workpaper",
+          "request_id": "bp-work-c57a2b51f1a54b5cc11b6267:workpaper:review:macro",
+          "request_hash": "26a4abbd4c8617d4a32e391d5c4e73a3976a328992f14e6858e379726e616d80",
+          "response_hash": "bccb78d2d8959df87f182531cb0cb866a67e629d084c7e240fd830ed6ea85b3f",
+          "source_label": "scorpio:chatgpt-sol",
+          "model": "gpt-6.2-sol",
+          "selected_profile": "workpaper_review__scorpio_chatgpt_sol",
+          "logical_profile": "workpaper_review",
+          "route_fingerprint": "be576e9c85a9e5451cd787ce53d2961c01db33ba928e815b87b35390e6b4a69f",
+          "finish_reason": "stop",
+          "reasoning_effort": "xhigh",
+          "contract_status": "accepted",
+          "usage": {
+            "input_tokens": 6343,
+            "output_tokens": 2254,
+            "total_tokens": 8597
+          },
+          "scope_kind": "selected_source_sections",
+          "heading_count": null,
+          "section_ids": [
+            "section-0070",
+            "section-0076"
+          ],
+          "physical_pages": [
+            28,
+            29,
+            30,
+            31
+          ]
+        }
+      ],
+      "retained_request_ids": [],
+      "locally_revalidated_request_ids": [],
+      "error": null,
+      "checked_fact_hashes": {
+        "rev-fact-001": "a837af19d40ee15122293f734e35312466b926cb732a0fe7f011e7d6eb9ec105",
+        "rev-fact-002": "b84724ad0af0eb0e8fc4470243399ee5ba61390258192619827a3b71b6549f61",
+        "rev-fact-003": "a07fd47224f8a5e77b07ba2909f207cc9460219980c058db90e24bcaa934dfd4",
+        "rev-narr-001": "3d044056176aabc3eb12fa8700382eb00263f117109445184a45e651efc443d6",
+        "rev-narr-002": "c41f85764a0bbf07f17158462549c1ab60bc92e7214dd70fedc2c1d8aca8b95a"
+      },
+      "metric_limit_policy": "source_review_exact_metric_limits.v1",
+      "subject_scope_limit_policy": "source_review_exact_subject_limits.v1",
+      "local_metric_format_policy": "source_metric_unparsed_value_null.v4.local-preservation",
+      "source_acquisition_policy": "source_acquisition.v1",
+      "source_requests": [
+        {
+          "request_id": "source-request-b0d0732fceb564167bd69344",
+          "element": "business_structure",
+          "question": "年报如何说明集团在吸收存款、发放贷款、代理和托管业务中实际承担的角色和责任？请区分集团以自身名义开展的业务与受客户委托办理的服务，并保留原文明确的责任边界。",
+          "reason": "现有片段列出了收支类别，但未解释集团是交易一方还是受托服务方，以及在各类业务中具体负责什么。",
+          "priority": "core"
+        },
+        {
+          "request_id": "source-request-d20702084ff0d06b90521f4b",
+          "element": "products_services",
+          "question": "年报列明集团实际向公司客户和个人客户提供哪些主要产品或服务？请说明主要产品的用途，以及信用承诺、代理、托管等服务具体向客户交付什么，不以收入科目名称代替服务内容。",
+          "reason": "企业贷款、个人贷款及各类手续费名称提供了线索，但不足以说明不同客户实际获得的产品与服务。",
+          "priority": "core"
+        },
+        {
+          "request_id": "source-request-aeb30de84babd42c8788a450",
+          "element": "revenue_model",
+          "question": "年报对贷款利息、存款利息支出以及代理、信用承诺和托管手续费的形成机制有何说明？请定位原文明确披露的付费方、计息或计费依据及收费触发条件。",
+          "reason": "现有内容解释了两类净收入的收支构成，但未说明相关对价由谁承担、按什么依据或在何种条件下产生。",
+          "priority": "core"
+        }
+      ],
+      "source_request_outcomes": [
+        {
+          "request_id": "source-request-232ee3e7f99768ca290e0eb4",
+          "status": "unresolved",
+          "supporting_fact_ids": [],
+          "supporting_fact_hashes": {},
+          "judgment_request_id": "bp-work-c57a2b51f1a54b5cc11b6267:workpaper:review:macro",
+          "reason": "所给利润表主要项目片段没有可核定归属的其余营业收入项目数据；经营讨论提供的是利息和手续费及佣金的内部明细。债务工具投资利息收入明确属于利息收入，不能当作利息净收入之外的投资收益。现有事实未回答其余项目的名称、本期金额、集团或本行口径及对应业务活动。",
+          "remaining_question": null
+        }
+      ]
+    },
+    "standardization_notes": []
+  },
+  "workpaper_receipts": [
+    {
+      "request_id": "bp-work-c57a2b51f1a54b5cc11b6267:workpaper:sections",
+      "purpose": "select_profile_sections",
+      "request_hash": "23b7e59da94d89ed9021ae1aea9eb72c4ef11e7b973df218147a06aef68c29f2",
+      "response_hash": "966422eba0c904f3725aa260a0527a0678775b9bd3c0468b81829a05f90eef13",
+      "finish_reason": "stop",
+      "source_label": "scorpio:deepseek-flash",
+      "model": "deepseek-v4-flash",
+      "selected_profile": "semantic_extraction__scorpio_deepseek",
+      "logical_profile": "semantic_extraction",
+      "reasoning_effort": "high",
+      "route_fingerprint": "071b70ff9d66daad2bc596512eb5cc12d4903d6b1880540d9533a743652f71d9",
+      "contract_status": "accepted",
+      "raw_content": "{\"selected_section_ids\":[\"section-0070\",\"section-0076\"],\"rationale\":\"选择“（一）利润表主要项目”作为利润表收入分析的局部标题与口径上下文，并选择紧随营业收入汇总表之后的经营情况讨论正文（section-0076，2373字）。该正文最可能展开营业收入中除利息净收入、手续费及佣金净收入外的投资收益、公允价值变动收益、汇兑收益及其他业务收入等项目及本期金额；不选利息净收入和手续费明细，避免重复第一轮已见的收入项目。\",\"deferred\":[\"section-0077（利息净收入明细）\",\"section-0078（手续费及佣金净收入明细）\",\"section-0540（其他业务/分部明细）\",\"财务报表附注中的完整利润表细项与投资类项目明细未逐一展开阅读\"],\"stop_reason\":\"已完成本次定向阅读的章节选择：优先覆盖利润表主要项目正文及营业收入其他组成的可能披露位置；未读范围限于利息净收入、手续费明细、分部/其他业务及完整报表附注细表。\"}",
+      "response_payload": {
+        "selected_section_ids": [
+          "section-0070",
+          "section-0076"
+        ],
+        "rationale": "选择“（一）利润表主要项目”作为利润表收入分析的局部标题与口径上下文，并选择紧随营业收入汇总表之后的经营情况讨论正文（section-0076，2373字）。该正文最可能展开营业收入中除利息净收入、手续费及佣金净收入外的投资收益、公允价值变动收益、汇兑收益及其他业务收入等项目及本期金额；不选利息净收入和手续费明细，避免重复第一轮已见的收入项目。",
+        "deferred": [
+          "section-0077（利息净收入明细）",
+          "section-0078（手续费及佣金净收入明细）",
+          "section-0540（其他业务/分部明细）",
+          "财务报表附注中的完整利润表细项与投资类项目明细未逐一展开阅读"
+        ],
+        "stop_reason": "已完成本次定向阅读的章节选择：优先覆盖利润表主要项目正文及营业收入其他组成的可能披露位置；未读范围限于利息净收入、手续费明细、分部/其他业务及完整报表附注细表。"
+      },
+      "usage": {
+        "input_tokens": 17629,
+        "output_tokens": 12355,
+        "total_tokens": 29984
+      }
+    },
+    {
+      "request_id": "bp-work-c57a2b51f1a54b5cc11b6267:workpaper:extract",
+      "purpose": "extract_profile_workpaper",
+      "request_hash": "be3ec71c954cefd2eaf2bbef730c6fc59c185cab03fc7c2ef25f4838ca74d970",
+      "response_hash": "74093282ed4af11abbe0c87341d9c7cbfdb05e4c3b7a63a0235be5c41d14e601",
+      "finish_reason": "stop",
+      "source_label": "scorpio:deepseek-flash",
+      "model": "deepseek-v4-flash",
+      "selected_profile": "semantic_extraction__scorpio_deepseek",
+      "logical_profile": "semantic_extraction",
+      "reasoning_effort": "high",
+      "route_fingerprint": "071b70ff9d66daad2bc596512eb5cc12d4903d6b1880540d9533a743652f71d9",
+      "contract_status": "accepted",
+      "raw_content": "{\"elements\":{\"business_structure\":{\"status\":\"unclear\",\"narrative_facts\":[],\"limitations\":[\"本任务仅定向阅读利润表主要项目与经营情况讨论，未读取该要素，不能据此判断披露或未披露。\"]},\"products_services\":{\"status\":\"unclear\",\"narrative_facts\":[],\"limitations\":[\"本任务仅定向阅读利润表主要项目与经营情况讨论，未读取该要素，不能据此判断披露或未披露。\"]},\"revenue_model\":{\"status\":\"observed\",\"narrative_facts\":[{\"fact_id\":\"rev-narr-001\",\"text\":\"报告期内，集团利息净收入由利息收入减利息支出形成；本期利息收入1,426.57亿元、利息支出751.39亿元。\",\"subject_scope\":\"consolidated_group\",\"period\":\"2025年\",\"evidence_ids\":[\"source-0003\"],\"metrics\":[]},{\"fact_id\":\"rev-narr-002\",\"text\":\"报告期内，集团手续费及佣金净收入由手续费及佣金收入减手续费及佣金支出形成；本期手续费及佣金收入67.31亿元、手续费及佣金支出10.76亿元。\",\"subject_scope\":\"consolidated_group\",\"period\":\"2025年\",\"evidence_ids\":[\"source-0004\"],\"metrics\":[]}],\"facts\":[{\"fact_id\":\"rev-fact-001\",\"text\":\"2025年，集团实现利息净收入675.18亿元，同比增长20.66%；其中利息收入1,426.57亿元，同比增长9.15%；利息支出751.39亿元，同比增长0.53%。\",\"subject_scope\":\"consolidated_group\",\"period\":\"2025年\",\"evidence_ids\":[\"source-0003\"],\"metrics\":[{\"name\":\"利息净收入\",\"raw_value\":\"675.18\",\"value\":\"675.18\",\"unit\":\"亿元\",\"currency\":\"人民币\",\"subject_scope\":\"consolidated_group\",\"period\":\"2025年\"},{\"name\":\"利息净收入同比增长\",\"raw_value\":\"20.66%\",\"value\":\"20.66\",\"unit\":\"%\",\"subject_scope\":\"consolidated_group\",\"period\":\"2025年\"},{\"name\":\"利息收入\",\"raw_value\":\"1,426.57\",\"value\":\"1426.57\",\"unit\":\"亿元\",\"currency\":\"人民币\",\"subject_scope\":\"consolidated_group\",\"period\":\"2025年\"},{\"name\":\"利息收入同比增长\",\"raw_value\":\"9.15%\",\"value\":\"9.15\",\"unit\":\"%\",\"subject_scope\":\"consolidated_group\",\"period\":\"2025年\"},{\"name\":\"利息支出\",\"raw_value\":\"751.39\",\"value\":\"751.39\",\"unit\":\"亿元\",\"currency\":\"人民币\",\"subject_scope\":\"consolidated_group\",\"period\":\"2025年\"},{\"name\":\"利息支出同比增长\",\"raw_value\":\"0.53%\",\"value\":\"0.53\",\"unit\":\"%\",\"subject_scope\":\"consolidated_group\",\"period\":\"2025年\"}]},{\"fact_id\":\"rev-fact-002\",\"text\":\"2025年，集团实现手续费及佣金净收入56.55亿元，同比增长28.03%；其中手续费及佣金收入67.31亿元，同比增长7.16%；手续费及佣金支出10.76亿元，同比下降42.29%。\",\"subject_scope\":\"consolidated_group\",\"period\":\"2025年\",\"evidence_ids\":[\"source-0004\"],\"metrics\":[{\"name\":\"手续费及佣金净收入\",\"raw_value\":\"56.55\",\"value\":\"56.55\",\"unit\":\"亿元\",\"currency\":\"人民币\",\"subject_scope\":\"consolidated_group\",\"period\":\"2025年\"},{\"name\":\"手续费及佣金净收入同比增长\",\"raw_value\":\"28.03%\",\"value\":\"28.03\",\"unit\":\"%\",\"subject_scope\":\"consolidated_group\",\"period\":\"2025年\"},{\"name\":\"手续费及佣金收入\",\"raw_value\":\"67.31\",\"value\":\"67.31\",\"unit\":\"亿元\",\"currency\":\"人民币\",\"subject_scope\":\"consolidated_group\",\"period\":\"2025年\"},{\"name\":\"手续费及佣金收入同比增长\",\"raw_value\":\"7.16%\",\"value\":\"7.16\",\"unit\":\"%\",\"subject_scope\":\"consolidated_group\",\"period\":\"2025年\"},{\"name\":\"手续费及佣金支出\",\"raw_value\":\"10.76\",\"value\":\"10.76\",\"unit\":\"亿元\",\"currency\":\"人民币\",\"subject_scope\":\"consolidated_group\",\"period\":\"2025年\"},{\"name\":\"手续费及佣金支出同比下降\",\"raw_value\":\"42.29%\",\"value\":\"42.29\",\"unit\":\"%\",\"subject_scope\":\"consolidated_group\",\"period\":\"2025年\"}]},{\"fact_id\":\"rev-fact-003\",\"text\":\"2025年，营业收入为879.42亿元（单位：亿元，币种：人民币）。\",\"subject_scope\":\"consolidated_group\",\"period\":\"2025年\",\"evidence_ids\":[\"source-0001\"],\"metrics\":[{\"name\":\"营业收入\",\"raw_value\":\"879.42\",\"value\":\"879.42\",\"unit\":\"亿元\",\"currency\":\"人民币\",\"subject_scope\":\"consolidated_group\",\"period\":\"2025年\"}],\"uncertainty_reason\":\"物理页28布局未恢复，表格列关系未核定；按原文相邻标签识别营业收入为879.42亿元，需结合原表头复核。\"}],\"limitations\":[\"选定章节仅并列披露营业收入、利息净收入和手续费及佣金净收入，未逐项披露投资收益、公允价值变动收益、汇兑收益、其他业务收入等营业收入其余组成项目的名称和本期金额，无法逐项回答其余收入组成。\",\"本任务仅选读利润表主要项目与经营情况讨论（source-0001至source-0004），未读取完整利润表附注、其他业务及分部明细、投资类项目明细；不能据此认定全报告未披露其余营业收入组成。\",\"物理页28、30、32布局未恢复，表格列关系未核定；相关金额仅按原文相邻标签及上下文保留，需结合原表复核。\"]},\"scale_and_mix\":{\"status\":\"unclear\",\"narrative_facts\":[],\"limitations\":[\"本任务仅定向阅读利润表主要项目与经营情况讨论，未读取该要素，不能据此判断披露或未披露。\"]},\"operations_and_inputs\":{\"status\":\"unclear\",\"narrative_facts\":[],\"limitations\":[\"本任务仅定向阅读利润表主要项目与经营情况讨论，未读取该要素，不能据此判断披露或未披露。\"]},\"customers_channels_markets\":{\"status\":\"unclear\",\"narrative_facts\":[],\"limitations\":[\"本任务仅定向阅读利润表主要项目与经营情况讨论，未读取该要素，不能据此判断披露或未披露。\"]},\"operating_drivers\":{\"status\":\"unclear\",\"narrative_facts\":[],\"limitations\":[\"本任务仅定向阅读利润表主要项目与经营情况讨论，未读取该要素，不能据此判断披露或未披露。\"]},\"material_changes\":{\"status\":\"unclear\",\"narrative_facts\":[],\"limitations\":[\"本任务仅定向阅读利润表主要项目与经营情况讨论，未读取该要素，不能据此判断披露或未披露。\"]}}}",
+      "response_payload": {
+        "elements": {
+          "business_structure": {
+            "status": "unclear",
+            "narrative_facts": [],
+            "limitations": [
+              "本任务仅定向阅读利润表主要项目与经营情况讨论，未读取该要素，不能据此判断披露或未披露。"
+            ]
+          },
+          "products_services": {
+            "status": "unclear",
+            "narrative_facts": [],
+            "limitations": [
+              "本任务仅定向阅读利润表主要项目与经营情况讨论，未读取该要素，不能据此判断披露或未披露。"
+            ]
+          },
+          "revenue_model": {
+            "status": "observed",
+            "narrative_facts": [
+              {
+                "fact_id": "rev-narr-001",
+                "text": "报告期内，集团利息净收入由利息收入减利息支出形成；本期利息收入1,426.57亿元、利息支出751.39亿元。",
+                "subject_scope": "consolidated_group",
+                "period": "2025年",
+                "evidence_ids": [
+                  "source-0003"
+                ],
+                "metrics": []
+              },
+              {
+                "fact_id": "rev-narr-002",
+                "text": "报告期内，集团手续费及佣金净收入由手续费及佣金收入减手续费及佣金支出形成；本期手续费及佣金收入67.31亿元、手续费及佣金支出10.76亿元。",
+                "subject_scope": "consolidated_group",
+                "period": "2025年",
+                "evidence_ids": [
+                  "source-0004"
+                ],
+                "metrics": []
+              }
+            ],
+            "facts": [
+              {
+                "fact_id": "rev-fact-001",
+                "text": "2025年，集团实现利息净收入675.18亿元，同比增长20.66%；其中利息收入1,426.57亿元，同比增长9.15%；利息支出751.39亿元，同比增长0.53%。",
+                "subject_scope": "consolidated_group",
+                "period": "2025年",
+                "evidence_ids": [
+                  "source-0003"
+                ],
+                "metrics": [
+                  {
+                    "name": "利息净收入",
+                    "raw_value": "675.18",
+                    "value": "675.18",
+                    "unit": "亿元",
+                    "currency": "人民币",
+                    "subject_scope": "consolidated_group",
+                    "period": "2025年"
+                  },
+                  {
+                    "name": "利息净收入同比增长",
+                    "raw_value": "20.66%",
+                    "value": "20.66",
+                    "unit": "%",
+                    "subject_scope": "consolidated_group",
+                    "period": "2025年"
+                  },
+                  {
+                    "name": "利息收入",
+                    "raw_value": "1,426.57",
+                    "value": "1426.57",
+                    "unit": "亿元",
+                    "currency": "人民币",
+                    "subject_scope": "consolidated_group",
+                    "period": "2025年"
+                  },
+                  {
+                    "name": "利息收入同比增长",
+                    "raw_value": "9.15%",
+                    "value": "9.15",
+                    "unit": "%",
+                    "subject_scope": "consolidated_group",
+                    "period": "2025年"
+                  },
+                  {
+                    "name": "利息支出",
+                    "raw_value": "751.39",
+                    "value": "751.39",
+                    "unit": "亿元",
+                    "currency": "人民币",
+                    "subject_scope": "consolidated_group",
+                    "period": "2025年"
+                  },
+                  {
+                    "name": "利息支出同比增长",
+                    "raw_value": "0.53%",
+                    "value": "0.53",
+                    "unit": "%",
+                    "subject_scope": "consolidated_group",
+                    "period": "2025年"
+                  }
+                ]
+              },
+              {
+                "fact_id": "rev-fact-002",
+                "text": "2025年，集团实现手续费及佣金净收入56.55亿元，同比增长28.03%；其中手续费及佣金收入67.31亿元，同比增长7.16%；手续费及佣金支出10.76亿元，同比下降42.29%。",
+                "subject_scope": "consolidated_group",
+                "period": "2025年",
+                "evidence_ids": [
+                  "source-0004"
+                ],
+                "metrics": [
+                  {
+                    "name": "手续费及佣金净收入",
+                    "raw_value": "56.55",
+                    "value": "56.55",
+                    "unit": "亿元",
+                    "currency": "人民币",
+                    "subject_scope": "consolidated_group",
+                    "period": "2025年"
+                  },
+                  {
+                    "name": "手续费及佣金净收入同比增长",
+                    "raw_value": "28.03%",
+                    "value": "28.03",
+                    "unit": "%",
+                    "subject_scope": "consolidated_group",
+                    "period": "2025年"
+                  },
+                  {
+                    "name": "手续费及佣金收入",
+                    "raw_value": "67.31",
+                    "value": "67.31",
+                    "unit": "亿元",
+                    "currency": "人民币",
+                    "subject_scope": "consolidated_group",
+                    "period": "2025年"
+                  },
+                  {
+                    "name": "手续费及佣金收入同比增长",
+                    "raw_value": "7.16%",
+                    "value": "7.16",
+                    "unit": "%",
+                    "subject_scope": "consolidated_group",
+                    "period": "2025年"
+                  },
+                  {
+                    "name": "手续费及佣金支出",
+                    "raw_value": "10.76",
+                    "value": "10.76",
+                    "unit": "亿元",
+                    "currency": "人民币",
+                    "subject_scope": "consolidated_group",
+                    "period": "2025年"
+                  },
+                  {
+                    "name": "手续费及佣金支出同比下降",
+                    "raw_value": "42.29%",
+                    "value": "42.29",
+                    "unit": "%",
+                    "subject_scope": "consolidated_group",
+                    "period": "2025年"
+                  }
+                ]
+              },
+              {
+                "fact_id": "rev-fact-003",
+                "text": "2025年，营业收入为879.42亿元（单位：亿元，币种：人民币）。",
+                "subject_scope": "consolidated_group",
+                "period": "2025年",
+                "evidence_ids": [
+                  "source-0001"
+                ],
+                "metrics": [
+                  {
+                    "name": "营业收入",
+                    "raw_value": "879.42",
+                    "value": "879.42",
+                    "unit": "亿元",
+                    "currency": "人民币",
+                    "subject_scope": "consolidated_group",
+                    "period": "2025年"
+                  }
+                ],
+                "uncertainty_reason": "物理页28布局未恢复，表格列关系未核定；按原文相邻标签识别营业收入为879.42亿元，需结合原表头复核。"
+              }
+            ],
+            "limitations": [
+              "选定章节仅并列披露营业收入、利息净收入和手续费及佣金净收入，未逐项披露投资收益、公允价值变动收益、汇兑收益、其他业务收入等营业收入其余组成项目的名称和本期金额，无法逐项回答其余收入组成。",
+              "本任务仅选读利润表主要项目与经营情况讨论（source-0001至source-0004），未读取完整利润表附注、其他业务及分部明细、投资类项目明细；不能据此认定全报告未披露其余营业收入组成。",
+              "物理页28、30、32布局未恢复，表格列关系未核定；相关金额仅按原文相邻标签及上下文保留，需结合原表复核。"
+            ]
+          },
+          "scale_and_mix": {
+            "status": "unclear",
+            "narrative_facts": [],
+            "limitations": [
+              "本任务仅定向阅读利润表主要项目与经营情况讨论，未读取该要素，不能据此判断披露或未披露。"
+            ]
+          },
+          "operations_and_inputs": {
+            "status": "unclear",
+            "narrative_facts": [],
+            "limitations": [
+              "本任务仅定向阅读利润表主要项目与经营情况讨论，未读取该要素，不能据此判断披露或未披露。"
+            ]
+          },
+          "customers_channels_markets": {
+            "status": "unclear",
+            "narrative_facts": [],
+            "limitations": [
+              "本任务仅定向阅读利润表主要项目与经营情况讨论，未读取该要素，不能据此判断披露或未披露。"
+            ]
+          },
+          "operating_drivers": {
+            "status": "unclear",
+            "narrative_facts": [],
+            "limitations": [
+              "本任务仅定向阅读利润表主要项目与经营情况讨论，未读取该要素，不能据此判断披露或未披露。"
+            ]
+          },
+          "material_changes": {
+            "status": "unclear",
+            "narrative_facts": [],
+            "limitations": [
+              "本任务仅定向阅读利润表主要项目与经营情况讨论，未读取该要素，不能据此判断披露或未披露。"
+            ]
+          }
+        }
+      },
+      "usage": {
+        "input_tokens": 5711,
+        "output_tokens": 9023,
+        "total_tokens": 14734
+      }
+    },
+    {
+      "request_id": "bp-work-c57a2b51f1a54b5cc11b6267:workpaper:review:shard-01",
+      "purpose": "review_profile_workpaper",
+      "request_hash": "d4df17accb1e9441b1d899e31b20bc2804b32491d3a39143e3caa4d14f55bbeb",
+      "response_hash": "a9c07ed00d927d6eaf6f4272fd11b06b8940943933f47496a265ba588748ba55",
+      "finish_reason": "stop",
+      "source_label": "scorpio:grok-4.7",
+      "model": "grok-4.7",
+      "selected_profile": "workpaper_review__scorpio_grok",
+      "logical_profile": "workpaper_review",
+      "reasoning_effort": "high",
+      "route_fingerprint": "be576e9c85a9e5451cd787ce53d2961c01db33ba928e815b87b35390e6b4a69f",
+      "contract_status": "accepted",
+      "raw_content": "{\"findings\":[{\"finding_id\":\"rev-fact-003-unverified-column\",\"element\":\"revenue_model\",\"severity\":\"material\",\"issue_type\":\"wrong_column\",\"action\":\"human_review\",\"affected_fact_id\":\"rev-fact-003\",\"evidence_ids\":[\"source-0001\"],\"explanation\":\"source-0001 states that page 28 layout was not recovered and that column, amount and header relationships are unverified and must not be inferred from character order or adjacency. The fragment only lists the labels 营业收入 and 归属于母公司股东的净利润, then 879.42 and 345.01, then 单位：亿元 币种：人民币 and 8.82%/8.35%, without a recoverable column mapping. rev-fact-003 nonetheless asserts that 2025 operating revenue is exactly 879.42亿元 in RMB at consolidated_group scope. The bound text does not establish which figure belongs to 营业收入, whether the later unit line governs those figures, or group-versus-parent scope; an adjacent label and a locatable amount cannot establish either. Keep the raw fragment and review the original table rather than treating 879.42 as confirmed operating revenue.\"}],\"reviewed_fact_ids\":[\"rev-fact-001\",\"rev-fact-002\",\"rev-fact-003\",\"rev-narr-001\",\"rev-narr-002\"]}",
+      "response_payload": {
+        "findings": [
+          {
+            "finding_id": "rev-fact-003-unverified-column",
+            "element": "revenue_model",
+            "severity": "material",
+            "issue_type": "wrong_column",
+            "action": "human_review",
+            "affected_fact_id": "rev-fact-003",
+            "evidence_ids": [
+              "source-0001"
+            ],
+            "explanation": "source-0001 states that page 28 layout was not recovered and that column, amount and header relationships are unverified and must not be inferred from character order or adjacency. The fragment only lists the labels 营业收入 and 归属于母公司股东的净利润, then 879.42 and 345.01, then 单位：亿元 币种：人民币 and 8.82%/8.35%, without a recoverable column mapping. rev-fact-003 nonetheless asserts that 2025 operating revenue is exactly 879.42亿元 in RMB at consolidated_group scope. The bound text does not establish which figure belongs to 营业收入, whether the later unit line governs those figures, or group-versus-parent scope; an adjacent label and a locatable amount cannot establish either. Keep the raw fragment and review the original table rather than treating 879.42 as confirmed operating revenue."
+          }
+        ],
+        "reviewed_fact_ids": [
+          "rev-fact-001",
+          "rev-fact-002",
+          "rev-fact-003",
+          "rev-narr-001",
+          "rev-narr-002"
+        ]
+      },
+      "usage": {
+        "input_tokens": 8046,
+        "output_tokens": 296,
+        "total_tokens": 17480
+      }
+    },
+    {
+      "request_id": "bp-work-c57a2b51f1a54b5cc11b6267:workpaper:review:macro",
+      "purpose": "review_profile_workpaper",
+      "request_hash": "26a4abbd4c8617d4a32e391d5c4e73a3976a328992f14e6858e379726e616d80",
+      "response_hash": "bccb78d2d8959df87f182531cb0cb866a67e629d084c7e240fd830ed6ea85b3f",
+      "finish_reason": "stop",
+      "source_label": "scorpio:chatgpt-sol",
+      "model": "gpt-6.2-sol",
+      "selected_profile": "workpaper_review__scorpio_chatgpt_sol",
+      "logical_profile": "workpaper_review",
+      "reasoning_effort": "xhigh",
+      "route_fingerprint": "be576e9c85a9e5451cd787ce53d2961c01db33ba928e815b87b35390e6b4a69f",
+      "contract_status": "accepted",
+      "raw_content": "{\n  \"reviewed_fact_ids\": [],\n  \"findings\": [\n    {\n      \"finding_id\": \"limitation-001\",\n      \"element\": \"limitations\",\n      \"affected_fact_id\": null,\n      \"severity\": \"minor\",\n      \"issue_type\": \"contradicts_source\",\n      \"action\": \"human_review\",\n      \"evidence_ids\": [\"source-0003\", \"source-0004\"],\n      \"explanation\": \"原限制：「选定章节仅并列披露营业收入、利息净收入和手续费及佣金净收入，未逐项披露投资收益、公允价值变动收益、汇兑收益、其他业务收入等营业收入其余组成项目的名称和本期金额，无法逐项回答其余收入组成。」“仅并列披露”的表述范围过宽：原文明示了贷款及垫款、债务工具投资等利息收入来源，也列出了代理、信用承诺、托管等手续费及佣金收入来源。这些是两类净收入的内部明细，不是其余营业收入组成项目；其余项目仍无法从所给片段逐项确认。\"\n    },\n    {\n      \"finding_id\": \"limitation-002\",\n      \"element\": \"limitations\",\n      \"affected_fact_id\": null,\n      \"severity\": \"minor\",\n      \"issue_type\": \"other\",\n      \"action\": \"human_review\",\n      \"evidence_ids\": [\"source-0001\", \"source-0002\", \"source-0003\", \"source-0004\"],\n      \"explanation\": \"原限制：「物理页28、30、32布局未恢复，表格列关系未核定；相关金额仅按原文相邻标签及上下文保留，需结合原表复核。」所给片段覆盖物理页28至31，明确标注布局未恢复的是页28和页30；页32未提供，无法核验其布局状态。页30正文也直接将部分金额与项目绑定，此类正文披露应与需复核列关系的表格数据区分。\"\n    }\n  ],\n  \"source_requests\": [\n    {\n      \"element\": \"business_structure\",\n      \"question\": \"年报如何说明集团在吸收存款、发放贷款、代理和托管业务中实际承担的角色和责任？请区分集团以自身名义开展的业务与受客户委托办理的服务，并保留原文明确的责任边界。\",\n      \"reason\": \"现有片段列出了收支类别，但未解释集团是交易一方还是受托服务方，以及在各类业务中具体负责什么。\",\n      \"priority\": \"core\"\n    },\n    {\n      \"element\": \"products_services\",\n      \"question\": \"年报列明集团实际向公司客户和个人客户提供哪些主要产品或服务？请说明主要产品的用途，以及信用承诺、代理、托管等服务具体向客户交付什么，不以收入科目名称代替服务内容。\",\n      \"reason\": \"企业贷款、个人贷款及各类手续费名称提供了线索，但不足以说明不同客户实际获得的产品与服务。\",\n      \"priority\": \"core\"\n    },\n    {\n      \"element\": \"revenue_model\",\n      \"question\": \"年报对贷款利息、存款利息支出以及代理、信用承诺和托管手续费的形成机制有何说明？请定位原文明确披露的付费方、计息或计费依据及收费触发条件。\",\n      \"reason\": \"现有内容解释了两类净收入的收支构成，但未说明相关对价由谁承担、按什么依据或在何种条件下产生。\",\n      \"priority\": \"core\"\n    }\n  ],\n  \"source_request_outcomes\": [\n    {\n      \"request_id\": \"source-request-232ee3e7f99768ca290e0eb4\",\n      \"status\": \"unresolved\",\n      \"supporting_fact_ids\": [],\n      \"reason\": \"所给利润表主要项目片段没有可核定归属的其余营业收入项目数据；经营讨论提供的是利息和手续费及佣金的内部明细。债务工具投资利息收入明确属于利息收入，不能当作利息净收入之外的投资收益。现有事实未回答其余项目的名称、本期金额、集团或本行口径及对应业务活动。\"\n    }\n  ]\n}",
+      "response_payload": {
+        "reviewed_fact_ids": [],
+        "findings": [
+          {
+            "finding_id": "limitation-001",
+            "element": "limitations",
+            "affected_fact_id": null,
+            "severity": "minor",
+            "issue_type": "contradicts_source",
+            "action": "human_review",
+            "evidence_ids": [
+              "source-0003",
+              "source-0004"
+            ],
+            "explanation": "原限制：「选定章节仅并列披露营业收入、利息净收入和手续费及佣金净收入，未逐项披露投资收益、公允价值变动收益、汇兑收益、其他业务收入等营业收入其余组成项目的名称和本期金额，无法逐项回答其余收入组成。」“仅并列披露”的表述范围过宽：原文明示了贷款及垫款、债务工具投资等利息收入来源，也列出了代理、信用承诺、托管等手续费及佣金收入来源。这些是两类净收入的内部明细，不是其余营业收入组成项目；其余项目仍无法从所给片段逐项确认。"
+          },
+          {
+            "finding_id": "limitation-002",
+            "element": "limitations",
+            "affected_fact_id": null,
+            "severity": "minor",
+            "issue_type": "other",
+            "action": "human_review",
+            "evidence_ids": [
+              "source-0001",
+              "source-0002",
+              "source-0003",
+              "source-0004"
+            ],
+            "explanation": "原限制：「物理页28、30、32布局未恢复，表格列关系未核定；相关金额仅按原文相邻标签及上下文保留，需结合原表复核。」所给片段覆盖物理页28至31，明确标注布局未恢复的是页28和页30；页32未提供，无法核验其布局状态。页30正文也直接将部分金额与项目绑定，此类正文披露应与需复核列关系的表格数据区分。"
+          }
+        ],
+        "source_requests": [
+          {
+            "element": "business_structure",
+            "question": "年报如何说明集团在吸收存款、发放贷款、代理和托管业务中实际承担的角色和责任？请区分集团以自身名义开展的业务与受客户委托办理的服务，并保留原文明确的责任边界。",
+            "reason": "现有片段列出了收支类别，但未解释集团是交易一方还是受托服务方，以及在各类业务中具体负责什么。",
+            "priority": "core"
+          },
+          {
+            "element": "products_services",
+            "question": "年报列明集团实际向公司客户和个人客户提供哪些主要产品或服务？请说明主要产品的用途，以及信用承诺、代理、托管等服务具体向客户交付什么，不以收入科目名称代替服务内容。",
+            "reason": "企业贷款、个人贷款及各类手续费名称提供了线索，但不足以说明不同客户实际获得的产品与服务。",
+            "priority": "core"
+          },
+          {
+            "element": "revenue_model",
+            "question": "年报对贷款利息、存款利息支出以及代理、信用承诺和托管手续费的形成机制有何说明？请定位原文明确披露的付费方、计息或计费依据及收费触发条件。",
+            "reason": "现有内容解释了两类净收入的收支构成，但未说明相关对价由谁承担、按什么依据或在何种条件下产生。",
+            "priority": "core"
+          }
+        ],
+        "source_request_outcomes": [
+          {
+            "request_id": "source-request-232ee3e7f99768ca290e0eb4",
+            "status": "unresolved",
+            "supporting_fact_ids": [],
+            "reason": "所给利润表主要项目片段没有可核定归属的其余营业收入项目数据；经营讨论提供的是利息和手续费及佣金的内部明细。债务工具投资利息收入明确属于利息收入，不能当作利息净收入之外的投资收益。现有事实未回答其余项目的名称、本期金额、集团或本行口径及对应业务活动。"
+          }
+        ]
+      },
+      "usage": {
+        "input_tokens": 6343,
+        "output_tokens": 2254,
+        "total_tokens": 8597
+      }
+    }
+  ]
+}

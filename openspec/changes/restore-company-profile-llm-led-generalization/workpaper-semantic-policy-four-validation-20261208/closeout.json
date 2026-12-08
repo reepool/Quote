@@ -1,0 +1,57 @@
+{
+  "card": "6.HI",
+  "archive_sha256": "753f3c0a41d9674526840b44d801fbb8c409012a42ce376dd9b700572b0350ae",
+  "new_original_files": 99,
+  "inherited_verified": 316,
+  "receipts": 23,
+  "main649_unchanged": true,
+  "protected_shared_and_dirty_cores_unchanged": true,
+  "duplicate_old_parent_inputs_verified": 11,
+  "cleanup_exact_roots": {
+    "/home/python/Quote/data/QuoteBak/company-profile-6hc-b2-6hi-seal-U9wvXDmh": 35055816,
+    "/home/python/Quote/data/QuoteBak/company-profile-6hb-b2-6hc-6hi-seal-U9wvXDmh": 7992,
+    "/home/python/Quote/data/QuoteBak/company-profile-6hi-a-PtDs92sg": 3305,
+    "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-semantic-policy-four-validation-20261208/engineering/b1/inputs": 4234139,
+    "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-semantic-policy-four-validation-20261208/delivery/logs": 282
+  },
+  "bytes_to_remove": 39301534,
+  "cleanup_performed": true,
+  "removed_file_bytes": 39301534,
+  "cleaned_B1_test_bytes": 12658019,
+  "cleaned_B1_duplicate_native_bytes": 158271,
+  "cleaned_B2_test_bytes": 8286,
+  "cleaned_cold_fix_test_bytes": 1729,
+  "group_and_child_host_terminal_normal": true,
+  "group_inactive_mainPID0": true,
+  "readable_open_task_handles": 0,
+  "same_user_processes_denied": 6,
+  "cleanup_check_limit": "Sixsame-userprocesseswereunreadable;notclaimedhandle-free.Allknownoriginalgroup/childservicesareterminalnormalandAhelpersfinished. Removedtask-ownedreconstructiblecopiesonly.",
+  "recoverability": "99neworiginalfilesand316verifiedparentarchive-memberhashrefs preserveexactexecuted303version,23receipts,approval/budgets/source/hostendstates;4profiles/15readingrecords remain in isolateddelivery. OfficialPDF/native/caches,parentarchivesandmain139649untouched.",
+  "validation": {
+    "independent_targets": "4/4handled,3/4pipelinecompleted",
+    "correct_meanings": "12/12retained",
+    "complementary_sources": "2/2useful;21newvisibleassertions/32rawmetrics",
+    "accepted_repairs_source_checked": 7,
+    "one_final_reject_kept": true,
+    "query_export_fresh_annual_equal": true,
+    "strict": "passed",
+    "ruff_F": "passed",
+    "no_hotpatch": true,
+    "no_paid_followup": true
+  },
+  "review": {
+    "remaining_blockers_to_this_bounded_closeout": 0,
+    "actual_execution_defect": "OmissionadditiontargetIDsreusefindinglabelsacrosscurrentdraftreviews;originalBaolongincompletepreserved",
+    "cold_fix": "newexplicitV2inexistingownerpolicy,8distinctdirect/compatibilitycases;V1/default/oldsavedwiresunchanged, no new semantic result",
+    "A_closeout_helper_failures": "Initial parentarchive path was relative; existing-export recheck then mixed rawquery andhumanresearch projection. Corrected local helper path/projection mapping only; 0supplier/main/original-result writes; actualfirstexport equality had completed beforearchive retry."
+  },
+  "git": "OnlyHI/newcoldfix/currentcarddeltas areisolatedfornormalcommit/push;otherpre-existingdirtycontentretained; finalhashreportedinthehandoff.",
+  "generated_export_diff_check": {
+    "exit": 2,
+    "classification": "nonblocking preserved source-quotation whitespace, CSV CRLF and final blank line",
+    "affected": ["delivery/export/annual_profiles.md", "delivery/export/profiles.csv"],
+    "raw_output_bytes_preserved": true,
+    "other_code_and_docs_diff_check": "passed"
+  },
+  "scale_acceptance_pass": false
+}

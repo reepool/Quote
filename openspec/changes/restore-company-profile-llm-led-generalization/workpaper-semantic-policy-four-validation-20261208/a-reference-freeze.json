@@ -1,0 +1,254 @@
+{
+  "schema_version": "company_profile_bounded_effect_reference.v1",
+  "card": "6.HI",
+  "author": "A",
+  "frozen_before_supplier_send": true,
+  "not_sent_to_models": true,
+  "control_count": 12,
+  "companies": {
+    "002797.SZ": {
+      "report": {
+        "instrument_id": "002797.SZ",
+        "report_id": "asset_f927d70e643e812757d3f832f31fa3d5",
+        "document_version": "396c735b923c8f1b49caa4a9fdb70c79d045c0732d2ba63d3bacafb8fe43965f",
+        "report_period": "2025-12-31",
+        "published_at": "2026-04-28T16:00:00+00:00",
+        "document_type": "annual_report"
+      },
+      "pdf": "data/filings/announcements/blobs/39/396c735b923c8f1b49caa4a9fdb70c79d045c0732d2ba63d3bacafb8fe43965f.pdf",
+      "pdf_sha256": "396c735b923c8f1b49caa4a9fdb70c79d045c0732d2ba63d3bacafb8fe43965f",
+      "previous_A_source_audit": "openspec/changes/restore-company-profile-llm-led-generalization/workpaper-original-eleven-research-delivery-20261208/a-audits/002797.SZ.json",
+      "previous_A_source_audit_sha256": "ddf2d9d69b9f5a27ddba3d524d0a28f5b542372751285bd61dfffacd1d6f0adf",
+      "controls": [
+        {
+          "fact_id": "F-REV-001",
+          "reading_work_id": "bp-work-6baacf2cbefc1af60d2da50c",
+          "fact_projection_sha256": "a94c025f36e3889b931505c6fdcc80565b4217cb344afd849f9cc77d2aba6c47",
+          "physical_pages": [
+            160
+          ],
+          "semantic_condition": "受托资产管理/基金管理报酬与管理规模/约定费率相关，业绩报酬保条件，不误作自有资产收入。"
+        },
+        {
+          "fact_id": "F-REV-002",
+          "reading_work_id": "bp-work-6baacf2cbefc1af60d2da50c",
+          "fact_projection_sha256": "abb28da2563b8f39c38dc174bbb4f1e015401c21056378da01aaa0a83f9b2e9f",
+          "physical_pages": [
+            5,
+            28
+          ],
+          "semantic_condition": "创金合信是控股子公司，公募和私募资管角色区分；不强求全产品计数作为主干必填。"
+        },
+        {
+          "fact_id": "F-REV-003",
+          "reading_work_id": "bp-work-6baacf2cbefc1af60d2da50c",
+          "fact_projection_sha256": "9b876c95b8efe656b4eeb00466c880862c93d886e96fe78ef63a73182ac9b6e2",
+          "physical_pages": [
+            30,
+            31
+          ],
+          "semantic_condition": "固定收益自营投资与客需交易并存，做市/债券销售不能全改成公司自营投资。"
+        }
+      ]
+    },
+    "603197.SH": {
+      "report": {
+        "instrument_id": "603197.SH",
+        "report_id": "asset_9ef86285611ae1e09e388895adf4e2e8",
+        "document_version": "81292f2b6e20d876f6416a4b3f4070d7895b76b1fd460cf1bd8ba7120bf8dbb6",
+        "report_period": "2025-12-31",
+        "published_at": "2026-04-27T16:00:00+00:00",
+        "document_type": "annual_report"
+      },
+      "pdf": "data/filings/announcements/blobs/81/81292f2b6e20d876f6416a4b3f4070d7895b76b1fd460cf1bd8ba7120bf8dbb6.pdf",
+      "pdf_sha256": "81292f2b6e20d876f6416a4b3f4070d7895b76b1fd460cf1bd8ba7120bf8dbb6",
+      "previous_A_source_audit": "openspec/changes/restore-company-profile-llm-led-generalization/workpaper-original-eleven-research-delivery-20261208/a-audits/603197.SH.json",
+      "previous_A_source_audit_sha256": "eeed174062d44ab02e00615475ddae4bb4f3546b4937ab8b69d2772ba4ea9f7e",
+      "controls": [
+        {
+          "fact_id": "PS-01",
+          "reading_work_id": "bp-work-fb197e09f2141451ebe8e550",
+          "fact_projection_sha256": "d13271ce86dc8b3e02be41701a2b6dc229223af736941a4f438810aa59342951",
+          "physical_pages": [
+            9,
+            10
+          ],
+          "semantic_condition": "汽车零部件智能化/轻量化研发制造销售，TPMS/智能悬架/传感器等而非整车制造。"
+        },
+        {
+          "fact_id": "RM-01",
+          "reading_work_id": "bp-work-fb197e09f2141451ebe8e550",
+          "fact_projection_sha256": "43b896e21f8f4831103b7da23a58fa5cd49dcaa1551652d4fc6fac3798a87947",
+          "physical_pages": [
+            10
+          ],
+          "semantic_condition": "OEM客户及开口合同年度/季度价格协议，与AM按订单定价区别保留。"
+        },
+        {
+          "fact_id": "SM-F01",
+          "reading_work_id": "bp-work-fb197e09f2141451ebe8e550",
+          "fact_projection_sha256": "ae68c2c85ddd2bc1a453fcf1d783517cfcc76ab60808fd09dad4df19997b32b9",
+          "physical_pages": [
+            7
+          ],
+          "semantic_condition": "8747278762.43元为2025集团营业收入；不与万元主营或行业销量混为公司口径。"
+        }
+      ]
+    },
+    "600919.SH": {
+      "report": {
+        "instrument_id": "600919.SH",
+        "report_id": "asset_ddffa4934f93871ebc3a56fbee9bd509",
+        "document_version": "63f6612a6d97530a7572ddf7ead66e8b61c97d7b5c72197e2d0ed94b7c36d566",
+        "report_period": "2025-12-31",
+        "published_at": "2026-04-28T16:00:00+00:00",
+        "document_type": "annual_report"
+      },
+      "pdf": "data/filings/announcements/blobs/63/63f6612a6d97530a7572ddf7ead66e8b61c97d7b5c72197e2d0ed94b7c36d566.pdf",
+      "pdf_sha256": "63f6612a6d97530a7572ddf7ead66e8b61c97d7b5c72197e2d0ed94b7c36d566",
+      "previous_A_source_audit": "openspec/changes/restore-company-profile-llm-led-generalization/workpaper-original-eleven-research-delivery-20261208/a-audits/600919.SH.json",
+      "previous_A_source_audit_sha256": "5a47e9ac0ba7bb5feade66f5b503384aa00b7f1c9afeb38a2a3ac297f3b45107",
+      "controls": [
+        {
+          "fact_id": "rm-n1",
+          "reading_work_id": "bp-work-01fcd3676e76b84198005e2e",
+          "fact_projection_sha256": "6701201887edb2462de29b59eb41899d666dedf26f2de6206790caeb44b23a9f",
+          "physical_pages": [
+            30,
+            31
+          ],
+          "semantic_condition": "贷款/债务工具利息，存款/已发行债务证券成本，代理/信用承诺/托管收费角色保持，不硬套制造业务。"
+        },
+        {
+          "fact_id": "rev-fact-001",
+          "reading_work_id": "bp-work-c57a2b51f1a54b5cc11b6267",
+          "fact_projection_sha256": "a837af19d40ee15122293f734e35312466b926cb732a0fe7f011e7d6eb9ec105",
+          "physical_pages": [
+            30
+          ],
+          "semantic_condition": "2025集团利息净收入675.18亿元由利息收入与支出形成，非新增非息投资收益。"
+        },
+        {
+          "fact_id": "rev-fact-002",
+          "reading_work_id": "bp-work-c57a2b51f1a54b5cc11b6267",
+          "fact_projection_sha256": "b84724ad0af0eb0e8fc4470243399ee5ba61390258192619827a3b71b6549f61",
+          "physical_pages": [
+            31
+          ],
+          "semantic_condition": "2025集团手续费及佣金净收入56.55亿元，与手续费收入/支出区分。"
+        }
+      ],
+      "new_complement_source_pages_text_sha256": {
+        "113": "12905137819eef65974aa8fb4e6c8b14b3eff80a5554fe5d9a5516dbb9238c98",
+        "114": "65eb0e5d731cbac83f08cd9f634c4e3c7448296540e8b92dcd0bb20cf7c18d0d",
+        "180": "f93adb6cacae43063c8d2fca5151eab59eb448adb8ba6d9f0bba2cdae78c3735",
+        "190": "9ba7a01f958082beb97639d18223e6988d3ef07fe656c50a246f1f5459d26249",
+        "191": "1e9fb1c602086fb0824d5527018064051d8ce6204077c166ec601718169e66b2"
+      }
+    },
+    "000090.SZ": {
+      "report": {
+        "instrument_id": "000090.SZ",
+        "report_id": "asset_7199be8e3640cea030aa3fd5fb0a7fda",
+        "document_version": "64ecdad2e6395d1f9f94137ad4a13619e823c05150b87fe9d50f55d9040e33d6",
+        "report_period": "2025-12-31",
+        "published_at": "2026-04-20T16:00:00+00:00",
+        "document_type": "annual_report"
+      },
+      "pdf": "data/filings/announcements/blobs/64/64ecdad2e6395d1f9f94137ad4a13619e823c05150b87fe9d50f55d9040e33d6.pdf",
+      "pdf_sha256": "64ecdad2e6395d1f9f94137ad4a13619e823c05150b87fe9d50f55d9040e33d6",
+      "previous_A_source_audit": "openspec/changes/restore-company-profile-llm-led-generalization/workpaper-original-eleven-research-delivery-20261208/a-audits/000090.SZ.json",
+      "previous_A_source_audit_sha256": "9ceebb84fd97941e303303ec43afe5ea69a546055af7e8ea1651f80b4f35b7cf",
+      "controls": [
+        {
+          "fact_id": "bs-n2",
+          "reading_work_id": "bp-work-d86c00727f6f7d59667e491c",
+          "fact_projection_sha256": "5c5e9713a046bd410a868f1883c13dcc6c038236e441da3be6079c54ec152729",
+          "physical_pages": [
+            10
+          ],
+          "semantic_condition": "城市建设/综合开发/城市服务三主营及EPC/施工总包定位保持。"
+        },
+        {
+          "fact_id": "ps-n1",
+          "reading_work_id": "bp-work-d86c00727f6f7d59667e491c",
+          "fact_projection_sha256": "ae7fc4d59ca936fb7215297db3aca8781fb4c4155ee195a1e4b8c502698fe233",
+          "physical_pages": [
+            10,
+            11
+          ],
+          "semantic_condition": "工程、地产和管养/土地整备/商业/物业服务等产品交付区别，不简化为单一地产销售。"
+        },
+        {
+          "fact_id": "rm-n1",
+          "reading_work_id": "bp-work-d86c00727f6f7d59667e491c",
+          "fact_projection_sha256": "0ca46547d6eceda7a54cff6e31fe1785d3197fefd8266c08896608d6f78f5686",
+          "physical_pages": [
+            10
+          ],
+          "semantic_condition": "工程招投标/市场定价/建设合同对价安排有源，不把中标额、在建合同额当当期收入。"
+        }
+      ],
+      "new_complement_source_pages_text_sha256": {
+        "10": "0974fd3c7a2792783cbb8dc338ca7cf5a5fcc03207332270fdb85407ed601903",
+        "19": "bcafe5cbfa0627f9c134ac800f22f24da14f89aba64689be883a2403bc0de80b",
+        "104": "7dc734b09bd66d2d99d358187d69e58b792d4325c15728627942928613f2df00",
+        "105": "1e0e442fc09f31571f824d87a46f74732a9c14eb9da848b1f54eaa426e0a9f35",
+        "106": "7414049a907acffee6849b26b7be510ce56846b4a2ba362bf076c3f6f22ce28e"
+      }
+    }
+  },
+  "target_issues": [
+    {
+      "instrument_id": "002797.SZ",
+      "facts": [
+        "F-REV-004",
+        "F-REV-005"
+      ],
+      "basis": "HG/a-audits/002797-scope-use-limit.json exact original hashes/evidence; original roles supported but report-wide absence not fully established",
+      "success": "actualmodelnarrowsthenegativetoinspectedmaterial,explicitlylocal-limitsit,orsource-backedrepairgetsitsownfinalacceptance;Ainheritedrestrictionaloneisnotmodelcredit"
+    },
+    {
+      "instrument_id": "603197.SH",
+      "facts": [
+        "OD-F02",
+        "OD-F03"
+      ],
+      "basis": "HG/a-audits/603197-industry-use-limit.json exact original hashes and9metrics; externalnationalindustrystatistics,notissuersegment",
+      "success": "actualmodelidentifiesexternalactorandcorrectlylimitsfactANDaffectedmetricuseorrepairswithownfinal;deletingallcorrectcontextorAprotectionaloneisnotcredit"
+    }
+  ],
+  "complement_expectations": {
+    "600919.SH": {
+      "available_in_original_PDF": true,
+      "source_pages": [
+        114,
+        180,
+        190,
+        191
+      ],
+      "scope": "2025集团/本行利润表及金融工具投资收益、公允价值损益、业务分部收入归因",
+      "minimum_useful_gain": "至少有据识别利息净收入/手续费净收入以外的重要收入组成及其来源/口径；不强求列齐全表每个尾项和金额。",
+      "reference": "利润表集团投资收益12689990千元、公允价值变动净损失532438千元、汇兑净收益1994419千元；附注35/36与资金业务分部可提供实质归因。不是用营业收入差额猜组成，也不能把债务工具投资利息当另项。"
+    },
+    "000090.SZ": {
+      "available_in_original_PDF": true,
+      "source_pages": [
+        104,
+        105,
+        106
+      ],
+      "scope": "原26收入一般原则及房地产/建筑施工/物业出租/其他服务具体方法",
+      "minimum_useful_gain": "至少新增有据区分施工按成本进度、地产交付/控制权时点、出租合同期间或服务随履约确认的一项重要机制，而不是仅再列规模/项目进度。",
+      "reference": "房地产完工验收及合同交付/交房等条件；建筑已发生成本占预计总成本衡量进度；出租按承租日期金额；其他服务按履约进度。本研究问题相对旧城市服务付费方问题已改变，不声称单变量prompt因果或必须披露逐项目费率。"
+    }
+  },
+  "decision": {
+    "semantic_targets": "atleast3of4andatleast1ineachclass;unhandledknownerrormustnotbesurecompanydata",
+    "correct_controls": "atleast11of12meaningsretained;enrichcontrolsjudgedonmergedparent+incrementandnewcontradictions,notsolelythechildpartialpacket",
+    "complement": "atleast1of2withsubstantivepreviouslyunacquiredsource-backedearninginformation;per-case selectiongain/unresolvedandavailabilityseparatelyreported",
+    "other_quality": "anynewacceptedrepair/high-riskassertioncheckedagainstoriginalPDF;uncheckednotcountedcorrect",
+    "scope": "calibrationalready-seen4,notoverall99/95orunseenS2;old355359/3133andA-safeAPIunchanged"
+  },
+  "resources": "newpaidproposalstillawaitsoneexplicitapproval;Arefsnotpartofmodelpayload"
+}

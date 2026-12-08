@@ -1,0 +1,45 @@
+{
+  "card": "6.HI",
+  "authorization_status": "authorized_by_explicit_human_reply",
+  "question_item_id": "[\"request_user_input_async\",\"call_5dbc2898c671493c844128f551545517\",0]",
+  "answer": "批准四份这一次限定实效验证",
+  "order": [
+    "002797.SZ",
+    "603197.SH",
+    "600919.SH",
+    "000090.SZ"
+  ],
+  "actions": {
+    "002797.SZ": "fresh_current_draft_review_batch",
+    "603197.SH": "fresh_current_draft_review_batch",
+    "600919.SH": "enrich",
+    "000090.SZ": "enrich"
+  },
+  "resource_limits": {
+    "per_company_seconds": 18000,
+    "per_company_conservative_tokens": 15000000,
+    "per_company_physical": 35,
+    "per_company_recoveries": 8,
+    "max_recovery_per_logical": 1,
+    "logical_seconds": 2700,
+    "max_in_flight": 2,
+    "group_seconds": 36600,
+    "group_conservative_tokens": 60000000,
+    "group_physical": 140,
+    "group_recoveries": 32,
+    "priced_portion_per_company_cny": 10,
+    "priced_portion_group_cny": 40,
+    "total_CNY": "unknown_when_unpriced"
+  },
+  "external_scope": "existing Scorpio/officialDeepSeek/zhipu logical pool routes; selected public2025chapters/directories and derived public drafts only; no human references/old human reasons",
+  "forbidden": [
+    "extra_window",
+    "fifth_company",
+    "top_up",
+    "shared_configuration_change",
+    "main139_API_write",
+    "production_enablement",
+    "hotpatch"
+  ],
+  "continuation": "Run the exact four once after offline readiness and final code/input freeze; preserve oldusage/failures/scores and current main139/649, isolate missing/errors, stop under card conditions, retain original evidence then clean task-owned garbage."
+}

@@ -1,0 +1,38 @@
+{
+  "state": "isolated_research_only",
+  "stocks": [
+    "002797.SZ",
+    "603197.SH",
+    "600919.SH",
+    "000090.SZ"
+  ],
+  "source_files": {
+    "/home/python/Quote/data/QuoteBak/company-profile-6hc-b2-6hi-seal-U9wvXDmh/companies/002797.SZ/output/company_profile_common_core.v1/bp-work-05fc7e6c3ba166017312cc29.json": "a8fa16ef3f3bbacce2e64df1655e71d50c4a3d5c06203080c608595719a07818",
+    "/home/python/Quote/data/QuoteBak/company-profile-6hc-b2-6hi-seal-U9wvXDmh/companies/002797.SZ/output/company_profile_common_core.v1/bp-work-1e23e381636455ed15038d44.json": "8fcb1a05c55216169fbce0e396eb00d4b6fedbe4e7b5828c954fcadc4cf0822c",
+    "/home/python/Quote/data/QuoteBak/company-profile-6hc-b2-6hi-seal-U9wvXDmh/companies/002797.SZ/output/company_profile_common_core.v1/bp-work-4556e7fb5f33c79b313c3e14.json": "b62541d671fbb6ed0d56d98f4e6d1c09b8fa3bf0bb57174d2cb1e5a09e29e3a6",
+    "/home/python/Quote/data/QuoteBak/company-profile-6hc-b2-6hi-seal-U9wvXDmh/companies/002797.SZ/output/company_profile_common_core.v1/bp-work-6baacf2cbefc1af60d2da50c.json": "2180b4b719b089d8ed833e91cdd72e1853fde8855d8c3b667857f961eb74722b",
+    "/home/python/Quote/data/QuoteBak/company-profile-6hc-b2-6hi-seal-U9wvXDmh/companies/603197.SH/output/company_profile_common_core.v1/bp-work-5edba65ac6f4af11f0472dc4.json": "b27fc313efd0e9086b8caa667e646509ac657454873482df38fe9d27b75851f4",
+    "/home/python/Quote/data/QuoteBak/company-profile-6hc-b2-6hi-seal-U9wvXDmh/companies/603197.SH/output/company_profile_common_core.v1/bp-work-fb197e09f2141451ebe8e550.json": "ef489b6a6a9b216d47c6be4b595fa2becec370ca17c2739da116013b2125ee01",
+    "/home/python/Quote/data/QuoteBak/company-profile-6hc-b2-6hi-seal-U9wvXDmh/companies/603197.SH/output/company_profile_common_core.v1/bp-work-d55ee76481b35666dc9ab9d6.json": "a84a1d0e6235fd0d30351e323ca96b17c9a10c0096dac9934edbe43ec2db678c",
+    "/home/python/Quote/data/QuoteBak/company-profile-6hc-b2-6hi-seal-U9wvXDmh/companies/600919.SH/output/company_profile_common_core.v1/bp-work-1288ff6c6229f158f1c63389.json": "d23628deb3f9ee712938d5eb752ed5525a4653d8ee20d80f816deb8849b154d3",
+    "/home/python/Quote/data/QuoteBak/company-profile-6hc-b2-6hi-seal-U9wvXDmh/companies/600919.SH/output/company_profile_common_core.v1/bp-work-c1309492b6949427d379d3bb.json": "629abfd150e96111110b9fd69a850ccde8cd899a0dc01d8c2e746d6e9e8b27e7",
+    "/home/python/Quote/data/QuoteBak/company-profile-6hc-b2-6hi-seal-U9wvXDmh/companies/600919.SH/output/company_profile_common_core.v1/bp-work-01fcd3676e76b84198005e2e.json": "560334e75a4e2785ef954cedcf195eded69c34ecfd178744c2d0a8108b2854be",
+    "/home/python/Quote/data/QuoteBak/company-profile-6hc-b2-6hi-seal-U9wvXDmh/companies/600919.SH/output/company_profile_common_core.v1/bp-work-c57a2b51f1a54b5cc11b6267.json": "4a602b9dab11f0a8285b5d07ea31906b260537aa1bf83ded8ddd2b68772982ab",
+    "/home/python/Quote/data/QuoteBak/company-profile-6hc-b2-6hi-seal-U9wvXDmh/companies/000090.SZ/output/company_profile_common_core.v1/bp-work-0e2c7319ff45093cb0c2c5ac.json": "778c5266f119def29fd2c00d2980d19453a43831a4d72641ea1e4cca577ede59",
+    "/home/python/Quote/data/QuoteBak/company-profile-6hc-b2-6hi-seal-U9wvXDmh/companies/000090.SZ/output/company_profile_common_core.v1/bp-work-a63d0c3a3fa785be95c112dc.json": "cff5523b36864a2037bdf1776ad514bdcf37cc478a4554c4652d1491ab858b6d",
+    "/home/python/Quote/data/QuoteBak/company-profile-6hc-b2-6hi-seal-U9wvXDmh/companies/000090.SZ/output/company_profile_common_core.v1/bp-work-7dc225191edab104b6a54bf2.json": "5ee002b7cf53b58f7f836e2d4340a99c092a24b8f6e93db300d133d8a5894d17",
+    "/home/python/Quote/data/QuoteBak/company-profile-6hc-b2-6hi-seal-U9wvXDmh/companies/000090.SZ/output/company_profile_common_core.v1/bp-work-d86c00727f6f7d59667e491c.json": "366d1235fa99883227842363be9bb00b35f6c5a054bcf95e70162e69a8e558e0"
+  },
+  "records": 15,
+  "query_export_fresh_annual_equal": true,
+  "main_writes": 0,
+  "model_calls": 0,
+  "all_four_flows_complete": false,
+  "original_terminal_outcomes": {
+    "002797.SZ": true,
+    "603197.SH": false,
+    "000090.SZ": true,
+    "600919.SH": true
+  },
+  "original_scores_unchanged": true
+}

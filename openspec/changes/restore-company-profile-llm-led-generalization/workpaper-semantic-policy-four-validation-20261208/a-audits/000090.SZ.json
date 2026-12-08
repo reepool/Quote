@@ -1,0 +1,80 @@
+{
+  "card": "6.HI",
+  "operator": "A",
+  "instrument_id": "000090.SZ",
+  "binding": {
+    "report": {
+      "instrument_id": "000090.SZ",
+      "report_id": "asset_7199be8e3640cea030aa3fd5fb0a7fda",
+      "document_version": "64ecdad2e6395d1f9f94137ad4a13619e823c05150b87fe9d50f55d9040e33d6",
+      "report_period": "2025-12-31",
+      "published_at": "2026-04-20T16:00:00+00:00",
+      "document_type": "annual_report"
+    },
+    "work_id": "bp-work-7dc225191edab104b6a54bf2",
+    "record_sha256": "5ee002b7cf53b58f7f836e2d4340a99c092a24b8f6e93db300d133d8a5894d17",
+    "export_sha256": "f505647e086f0723bfc59ccd90ba9a20fb1ee77574f85992396c47070e83955d"
+  },
+  "source_basis": "A independent originalPDF read, new selected sections and all currently displayed new assertions/important raw numbers checked; original controls compared on merged parent+increment",
+  "new_review_status": "completed",
+  "new_visible_objects": 8,
+  "new_visible_metrics": 0,
+  "selected_sections": [
+    {
+      "id": "section-0430",
+      "path": [
+        "第八节 财务报告",
+        "三、重要会计政策及会计估计",
+        "26、收入"
+      ],
+      "start": 104,
+      "end": 106
+    },
+    {
+      "id": "section-0648",
+      "path": [
+        "第八节 财务报告",
+        "二、将重分类进损益",
+        "46、营业收入和营业成本"
+      ],
+      "start": 150,
+      "end": 152
+    }
+  ],
+  "original_PDF_physical_pages_checked": [
+    104,
+    105,
+    106,
+    150,
+    151,
+    152
+  ],
+  "controls": {
+    "retained": 3,
+    "total": 3,
+    "fact_ids": [
+      "bs-n2",
+      "ps-n1",
+      "rm-n1"
+    ],
+    "merged_parent_plus_increment_assessed": true,
+    "new_contradictions_found": 0
+  },
+  "complementary_gain": {
+    "substantive_previously_unacquired_source_backed_information": true,
+    "selection_changed_from_prior_overviews": true,
+    "actual_gain": "Selected104-106income policy and150-152income/costnote; added progress-basedconstruction,propertyhandover/controltransfer,contract-basedrentalandservice-recognition mechanisms; not merely projectamounts.",
+    "full_missing_information_closed": false,
+    "reported_without_new_payer_or_tariff_guess": true
+  },
+  "accepted_repairs_source_checked": 0,
+  "rejected_repair_candidates_preserved": [],
+  "limits": [
+    "All8newqualitativeassertionschecked,includingfutureunperformedobligations2085780862.92元/expected2026amount1850730981.36元on151;notcountedas2025realizedincome.",
+    "Originalthreecorebusiness/product/contractrolesremain;8newfactsdo notestablisheverymunicipalpayer/tariff.",
+    "Thequestionchangedprospectivelyfromoldmunicipalpayertargetstoprimaryincomeperformance/recognition;notasingle-variablepromptcomparisonorold3133rescore."
+  ],
+  "judgment": "Complementary-source objective demonstrated; useful research increment with explicit remaining missing/unit/rolelimits, no demand to complete everyfield or extra source loop.",
+  "main_API_write": 0,
+  "new_paid_followup": 0
+}

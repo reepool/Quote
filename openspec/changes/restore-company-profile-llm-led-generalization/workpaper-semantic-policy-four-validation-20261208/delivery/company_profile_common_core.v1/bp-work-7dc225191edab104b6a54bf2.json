@@ -1,0 +1,1901 @@
+{
+  "schema_version": "company_profile_common_core_runtime.v3",
+  "storage_namespace": "company_profile_common_core.v1",
+  "writer": "company_profile_research_writer.v1",
+  "production_authorization": "not_authorized",
+  "work_id": "bp-work-7dc225191edab104b6a54bf2",
+  "report": {
+    "instrument_id": "000090.SZ",
+    "report_id": "asset_7199be8e3640cea030aa3fd5fb0a7fda",
+    "document_version": "64ecdad2e6395d1f9f94137ad4a13619e823c05150b87fe9d50f55d9040e33d6",
+    "report_period": "2025-12-31",
+    "published_at": "2026-04-20T16:00:00+00:00",
+    "document_type": "annual_report"
+  },
+  "assessment": {
+    "mapping_version": "company_profile_common_core_mapping.v1",
+    "production_authorization": "not_authorized",
+    "report": {
+      "instrument_id": "000090.SZ",
+      "report_id": "asset_7199be8e3640cea030aa3fd5fb0a7fda",
+      "document_version": "64ecdad2e6395d1f9f94137ad4a13619e823c05150b87fe9d50f55d9040e33d6",
+      "report_period": "2025-12-31",
+      "published_at": "2026-04-20T16:00:00+00:00",
+      "document_type": "annual_report"
+    },
+    "principal_business": {
+      "dimension_id": "principal_business",
+      "answered": false,
+      "supporting_record_ids": [],
+      "evidence_ids": [],
+      "excerpt": null,
+      "anchor": null,
+      "missing_reason": "no_accepted_evidence"
+    },
+    "products_services": {
+      "dimension_id": "products_services",
+      "answered": false,
+      "supporting_record_ids": [],
+      "evidence_ids": [],
+      "excerpt": null,
+      "anchor": null,
+      "missing_reason": "no_accepted_evidence"
+    },
+    "revenue_model": {
+      "dimension_id": "revenue_model",
+      "answered": false,
+      "supporting_record_ids": [],
+      "evidence_ids": [],
+      "excerpt": null,
+      "anchor": null,
+      "missing_reason": "no_accepted_evidence"
+    },
+    "core_complete": false
+  },
+  "activated_chapters": [],
+  "evidence_gap_codes": [],
+  "provider_calls": [
+    "select_profile_sections",
+    "extract_profile_workpaper",
+    "review_profile_workpaper",
+    "review_profile_workpaper"
+  ],
+  "provider_blocked": false,
+  "execution": {
+    "schema_version": "company_profile_execution_record.v1",
+    "production_authorization": "not_authorized",
+    "input_identity": {
+      "instrument_id": "000090.SZ",
+      "report_id": "asset_7199be8e3640cea030aa3fd5fb0a7fda",
+      "document_version": "64ecdad2e6395d1f9f94137ad4a13619e823c05150b87fe9d50f55d9040e33d6",
+      "report_period": "2025-12-31",
+      "policy_version": "company_profile_common_core_mapping.v2",
+      "processing_identity": {
+        "enrichment_unread_recovery": "empty_non_target_unread_status.v1",
+        "execution_mode": "provider",
+        "focused_review_shard_size": 10,
+        "logical_request_timeout_seconds": 2700.0,
+        "max_layout_characters": 500000,
+        "max_section_characters": 160000,
+        "max_selected_total_characters": 80000,
+        "preprocessing_version": "toc_sections_native_layout.v9.nested-parenthetical-items",
+        "product_contract": "company_profile_product_contract.2026-11-11.chapter-workpaper.v9",
+        "prompt_version": "company_profile_workpaper.2026-12-01.stage-bound.v24",
+        "quality_review_profile": "workpaper_review",
+        "reading_strategy": "chapter_workpaper_v1",
+        "repair_profile": "semantic_extraction",
+        "review_max_output_tokens": 60000,
+        "section_guide_version": "company_profile_section_guide.2026-12-06.focused-review.v11",
+        "semantic_policy": "company_profile_llm_led.v2",
+        "semantic_reuse": false,
+        "source_binding_policy": "company_workpaper_source_literals.equivalent-spellings.v9",
+        "task_route_snapshots": [
+          {
+            "config_fingerprint": "8b830b2f142dbf6234bdff6188265a1ec080c4fc0527a8ce7711a26eeb15120b",
+            "logical_seconds": 2700.0,
+            "members": [
+              {
+                "host": "scorpio.reepool.com",
+                "model": "deepseek-v4-flash",
+                "name": "semantic_extraction__scorpio_deepseek",
+                "resource": "scorpio:deepseek"
+              },
+              {
+                "host": "open.bigmodel.cn",
+                "model": "glm-5.3-flash",
+                "name": "semantic_extraction__zai",
+                "resource": "zai"
+              },
+              {
+                "host": "api.deepseek.com",
+                "model": "deepseek-flash",
+                "name": "semantic_extraction__deepseek",
+                "resource": "deepseek"
+              }
+            ],
+            "name": "semantic_extraction",
+            "pool": "shared_semantic",
+            "route_fingerprint": "071b70ff9d66daad2bc596512eb5cc12d4903d6b1880540d9533a743652f71d9"
+          },
+          {
+            "config_fingerprint": "8d003c6de499c2efe35f0a440f8ff39a789011088215193f0011e24aa6e8c6e9",
+            "logical_seconds": 2700.0,
+            "members": [
+              {
+                "host": "scorpio.reepool.com",
+                "model": "grok-4.7",
+                "name": "workpaper_review__scorpio_grok",
+                "resource": "scorpio:grok"
+              },
+              {
+                "host": "scorpio.reepool.com",
+                "model": "gpt-6.2-sol",
+                "name": "workpaper_review__scorpio_chatgpt_sol",
+                "resource": "scorpio:chatgpt"
+              },
+              {
+                "host": "scorpio.reepool.com",
+                "model": "deepseek-v4-flash",
+                "name": "workpaper_review__scorpio_deepseek",
+                "resource": "scorpio:deepseek"
+              },
+              {
+                "host": "api.deepseek.com",
+                "model": "deepseek-flash",
+                "name": "workpaper_review__deepseek",
+                "resource": "deepseek"
+              }
+            ],
+            "name": "workpaper_review",
+            "pool": "workpaper_review",
+            "route_fingerprint": "be576e9c85a9e5451cd787ce53d2961c01db33ba928e815b87b35390e6b4a69f"
+          }
+        ],
+        "workpaper_business_role_review_policy": "source_business_roles.v3.independent-narratives",
+        "workpaper_enrichment": {
+          "base_work_id": "bp-work-0e2c7319ff45093cb0c2c5ac",
+          "base_workpaper_sha256": "433aedc3b7bb8aea669f93a9043b952bb5b56584dd187a37f61698d966faaa68",
+          "report": {
+            "document_type": "annual_report",
+            "document_version": "64ecdad2e6395d1f9f94137ad4a13619e823c05150b87fe9d50f55d9040e33d6",
+            "instrument_id": "000090.SZ",
+            "published_at": "2026-04-20T16:00:00+00:00",
+            "report_id": "asset_7199be8e3640cea030aa3fd5fb0a7fda",
+            "report_period": "2025-12-31"
+          },
+          "request_id": "6hi-enrich-000090.SZ",
+          "schema_version": "company_profile_enrichment.v1",
+          "targets": [
+            {
+              "element": "revenue_model",
+              "question": "工程施工、房地产销售、物业出租及其他服务的收入分别由何种交付/履约形成，报告如何说明确认时点或进度？"
+            }
+          ]
+        },
+        "workpaper_format_recovery": "local_shape_before_retry.v3",
+        "workpaper_gateway_json_contract": "json_object_local_shape.v1",
+        "workpaper_high_output_budget": "tiered_5x_10x.v1",
+        "workpaper_long_text_char_threshold": 40000,
+        "workpaper_long_text_max_output_tokens": 120000,
+        "workpaper_max_output_tokens": 60000,
+        "workpaper_metric_format_policy": "source_metric_unparsed_value_null.v4.local-preservation",
+        "workpaper_metric_limit_policy": "source_review_exact_metric_limits.v1",
+        "workpaper_output_format": "compact_minified_core.v1",
+        "workpaper_prior_reading_scopes": [
+          {
+            "reading_scope": {
+              "sections": [
+                {
+                  "end_page": 6,
+                  "rationale": "选取 section-0007 释义以明确报告内主体及统计口径；section-0008 提供公司简介与主要财务指标，便于判断期间规模；section-0019 为管理层讨论与分析的完整主块，集中覆盖主要业务、产品/服务、收入构成、客户、子公司及经营变化，能承担核心经营解释；section-0738 补充分部报告，说明工程施工、房地产开发、物业租赁、棚改等分部的收入、成本、资产与负债角色。四节合计约 35,344 字符，符合紧凑选择范围，且不存在父子章节重叠。",
+                  "section_id": "section-0007",
+                  "section_path": [
+                    "第三节 管理层讨论与分析中“公司未来发展的展望”的有关内容",
+                    "释义"
+                  ],
+                  "start_page": 5
+                },
+                {
+                  "end_page": 10,
+                  "rationale": "选取 section-0007 释义以明确报告内主体及统计口径；section-0008 提供公司简介与主要财务指标，便于判断期间规模；section-0019 为管理层讨论与分析的完整主块，集中覆盖主要业务、产品/服务、收入构成、客户、子公司及经营变化，能承担核心经营解释；section-0738 补充分部报告，说明工程施工、房地产开发、物业租赁、棚改等分部的收入、成本、资产与负债角色。四节合计约 35,344 字符，符合紧凑选择范围，且不存在父子章节重叠。",
+                  "section_id": "section-0008",
+                  "section_path": [
+                    "第二节 公司简介和主要财务指标"
+                  ],
+                  "start_page": 6
+                },
+                {
+                  "end_page": 31,
+                  "rationale": "选取 section-0007 释义以明确报告内主体及统计口径；section-0008 提供公司简介与主要财务指标，便于判断期间规模；section-0019 为管理层讨论与分析的完整主块，集中覆盖主要业务、产品/服务、收入构成、客户、子公司及经营变化，能承担核心经营解释；section-0738 补充分部报告，说明工程施工、房地产开发、物业租赁、棚改等分部的收入、成本、资产与负债角色。四节合计约 35,344 字符，符合紧凑选择范围，且不存在父子章节重叠。",
+                  "section_id": "section-0019",
+                  "section_path": [
+                    "第三节 管理层讨论与分析"
+                  ],
+                  "start_page": 10
+                },
+                {
+                  "end_page": 185,
+                  "rationale": "选取 section-0007 释义以明确报告内主体及统计口径；section-0008 提供公司简介与主要财务指标，便于判断期间规模；section-0019 为管理层讨论与分析的完整主块，集中覆盖主要业务、产品/服务、收入构成、客户、子公司及经营变化，能承担核心经营解释；section-0738 补充分部报告，说明工程施工、房地产开发、物业租赁、棚改等分部的收入、成本、资产与负债角色。四节合计约 35,344 字符，符合紧凑选择范围，且不存在父子章节重叠。",
+                  "section_id": "section-0738",
+                  "section_path": [
+                    "第八节 财务报告",
+                    "十四、其他重要事项",
+                    "1、分部报告"
+                  ],
+                  "start_page": 182
+                }
+              ],
+              "selection_rationale": "选取 section-0007 释义以明确报告内主体及统计口径；section-0008 提供公司简介与主要财务指标，便于判断期间规模；section-0019 为管理层讨论与分析的完整主块，集中覆盖主要业务、产品/服务、收入构成、客户、子公司及经营变化，能承担核心经营解释；section-0738 补充分部报告，说明工程施工、房地产开发、物业租赁、棚改等分部的收入、成本、资产与负债角色。四节合计约 35,344 字符，符合紧凑选择范围，且不存在父子章节重叠。",
+              "stop_reason": "已选取覆盖主要业务、收入构成、分部角色、公司规模及客户信息的最小完整章节组合，合计约 35,344 字符，达到目标区间下限且未超过总字符上限；其余章节与核心经营解释重复或属于治理、债券、股东及财务报表附注明细，暂不展开。",
+              "transcription_version": "shared-pdf-layout-with-native-fallback.structured-notes.v3.table-column-uncertainty.v10",
+              "unread_or_deferred": [
+                "section-0020、section-0021、section-0025、section-0026、section-0031、section-0059、section-0074、section-0116、section-0119：其内容已包含在 section-0019 中，重复选择会造成父子重叠。",
+                "section-0648、section-0651：属财务报告收入成本附注，与 section-0019 的收入构成及 section-0738 的分部信息部分重复，暂不展开。",
+                "section-0129：公司治理、环境和社会章节，非本次主要业务与收入角色解释所必需。",
+                "section-0183：重要事项章节，涉及承诺、关联交易、担保等，非首次经营概览的优先范围。",
+                "section-0234、section-0265：股份股东及债券章节，暂不选读。",
+                "section-0287：财务报告主体及会计附注明细篇幅很大，本次仅取分部报告，未通读全部财务报表与附注。",
+                "物理页14布局未恢复；仅保留共享原生文本，表格列关系未核定，不猜列、金额或表头对应。",
+                "物理页15布局未恢复；仅保留共享原生文本，表格列关系未核定，不猜列、金额或表头对应。"
+              ]
+            },
+            "work_id": "bp-work-d86c00727f6f7d59667e491c",
+            "workpaper_sha256": "c72984b0c085eaf1de3e197916dab26e39ea7f5681215da46abab9d1930d9469"
+          },
+          {
+            "reading_scope": {
+              "sections": [
+                {
+                  "end_page": 6,
+                  "rationale": "本次为定向补充阅读，只回答三类业务的委托方、付费方与计价结算机制问题。选section-0021主要业务概述（含1.城市建设、2.综合开发、3.城市服务三个子目），以约1600字符的紧凑篇幅给出各业务定位、交付内容与角色；选section-0026城市建设业务发展（含总体情况、工程创优、科技创新、质量控制子节），其中总体情况预计覆盖城中村改造前期服务、学校代建等项目的委托与交付安排；选section-0059城市服务业务（含总体情况与开展情况子节），预计载明道路桥梁隧道管养与应急抢险、物业管理、城市空间服务的合同签订、委托方、付费方与结算方式；选section-0062土地一级开发情况，补充与城中村改造前期服务相关的委托与对价机制；选section-0083重大销售合同履行情况表（含其后营业成本构成、合并范围等子节），其“业务模式—项目数量金额—验收—收入确认—结算—回款”结构是合同计价与结算依据的最直接证据；选section-0007释义，解释公司、特区建工集团等主体名称与统计口径，避免按字面误判委托付费主体。合计约0.93万字符，所选各节间无祖先/子节重叠。",
+                  "section_id": "section-0007",
+                  "section_path": [
+                    "第三节 管理层讨论与分析中“公司未来发展的展望”的有关内容",
+                    "释义"
+                  ],
+                  "start_page": 5
+                },
+                {
+                  "end_page": 11,
+                  "rationale": "本次为定向补充阅读，只回答三类业务的委托方、付费方与计价结算机制问题。选section-0021主要业务概述（含1.城市建设、2.综合开发、3.城市服务三个子目），以约1600字符的紧凑篇幅给出各业务定位、交付内容与角色；选section-0026城市建设业务发展（含总体情况、工程创优、科技创新、质量控制子节），其中总体情况预计覆盖城中村改造前期服务、学校代建等项目的委托与交付安排；选section-0059城市服务业务（含总体情况与开展情况子节），预计载明道路桥梁隧道管养与应急抢险、物业管理、城市空间服务的合同签订、委托方、付费方与结算方式；选section-0062土地一级开发情况，补充与城中村改造前期服务相关的委托与对价机制；选section-0083重大销售合同履行情况表（含其后营业成本构成、合并范围等子节），其“业务模式—项目数量金额—验收—收入确认—结算—回款”结构是合同计价与结算依据的最直接证据；选section-0007释义，解释公司、特区建工集团等主体名称与统计口径，避免按字面误判委托付费主体。合计约0.93万字符，所选各节间无祖先/子节重叠。",
+                  "section_id": "section-0021",
+                  "section_path": [
+                    "第三节 管理层讨论与分析",
+                    "一、报告期内公司从事的主要业务",
+                    "（一）主要业务概述"
+                  ],
+                  "start_page": 10
+                },
+                {
+                  "end_page": 13,
+                  "rationale": "本次为定向补充阅读，只回答三类业务的委托方、付费方与计价结算机制问题。选section-0021主要业务概述（含1.城市建设、2.综合开发、3.城市服务三个子目），以约1600字符的紧凑篇幅给出各业务定位、交付内容与角色；选section-0026城市建设业务发展（含总体情况、工程创优、科技创新、质量控制子节），其中总体情况预计覆盖城中村改造前期服务、学校代建等项目的委托与交付安排；选section-0059城市服务业务（含总体情况与开展情况子节），预计载明道路桥梁隧道管养与应急抢险、物业管理、城市空间服务的合同签订、委托方、付费方与结算方式；选section-0062土地一级开发情况，补充与城中村改造前期服务相关的委托与对价机制；选section-0083重大销售合同履行情况表（含其后营业成本构成、合并范围等子节），其“业务模式—项目数量金额—验收—收入确认—结算—回款”结构是合同计价与结算依据的最直接证据；选section-0007释义，解释公司、特区建工集团等主体名称与统计口径，避免按字面误判委托付费主体。合计约0.93万字符，所选各节间无祖先/子节重叠。",
+                  "section_id": "section-0026",
+                  "section_path": [
+                    "第三节 管理层讨论与分析",
+                    "一、报告期内公司从事的主要业务",
+                    "（三）报告期内各业务发展情况",
+                    "1.城市建设业务"
+                  ],
+                  "start_page": 11
+                },
+                {
+                  "end_page": 16,
+                  "rationale": "本次为定向补充阅读，只回答三类业务的委托方、付费方与计价结算机制问题。选section-0021主要业务概述（含1.城市建设、2.综合开发、3.城市服务三个子目），以约1600字符的紧凑篇幅给出各业务定位、交付内容与角色；选section-0026城市建设业务发展（含总体情况、工程创优、科技创新、质量控制子节），其中总体情况预计覆盖城中村改造前期服务、学校代建等项目的委托与交付安排；选section-0059城市服务业务（含总体情况与开展情况子节），预计载明道路桥梁隧道管养与应急抢险、物业管理、城市空间服务的合同签订、委托方、付费方与结算方式；选section-0062土地一级开发情况，补充与城中村改造前期服务相关的委托与对价机制；选section-0083重大销售合同履行情况表（含其后营业成本构成、合并范围等子节），其“业务模式—项目数量金额—验收—收入确认—结算—回款”结构是合同计价与结算依据的最直接证据；选section-0007释义，解释公司、特区建工集团等主体名称与统计口径，避免按字面误判委托付费主体。合计约0.93万字符，所选各节间无祖先/子节重叠。",
+                  "section_id": "section-0059",
+                  "section_path": [
+                    "第三节 管理层讨论与分析",
+                    "一、报告期内公司从事的主要业务",
+                    "（三）报告期内各业务发展情况",
+                    "3.城市服务业务"
+                  ],
+                  "start_page": 15
+                },
+                {
+                  "end_page": 17,
+                  "rationale": "本次为定向补充阅读，只回答三类业务的委托方、付费方与计价结算机制问题。选section-0021主要业务概述（含1.城市建设、2.综合开发、3.城市服务三个子目），以约1600字符的紧凑篇幅给出各业务定位、交付内容与角色；选section-0026城市建设业务发展（含总体情况、工程创优、科技创新、质量控制子节），其中总体情况预计覆盖城中村改造前期服务、学校代建等项目的委托与交付安排；选section-0059城市服务业务（含总体情况与开展情况子节），预计载明道路桥梁隧道管养与应急抢险、物业管理、城市空间服务的合同签订、委托方、付费方与结算方式；选section-0062土地一级开发情况，补充与城中村改造前期服务相关的委托与对价机制；选section-0083重大销售合同履行情况表（含其后营业成本构成、合并范围等子节），其“业务模式—项目数量金额—验收—收入确认—结算—回款”结构是合同计价与结算依据的最直接证据；选section-0007释义，解释公司、特区建工集团等主体名称与统计口径，避免按字面误判委托付费主体。合计约0.93万字符，所选各节间无祖先/子节重叠。",
+                  "section_id": "section-0062",
+                  "section_path": [
+                    "第三节 管理层讨论与分析",
+                    "土地一级开发情况"
+                  ],
+                  "start_page": 16
+                },
+                {
+                  "end_page": 21,
+                  "rationale": "本次为定向补充阅读，只回答三类业务的委托方、付费方与计价结算机制问题。选section-0021主要业务概述（含1.城市建设、2.综合开发、3.城市服务三个子目），以约1600字符的紧凑篇幅给出各业务定位、交付内容与角色；选section-0026城市建设业务发展（含总体情况、工程创优、科技创新、质量控制子节），其中总体情况预计覆盖城中村改造前期服务、学校代建等项目的委托与交付安排；选section-0059城市服务业务（含总体情况与开展情况子节），预计载明道路桥梁隧道管养与应急抢险、物业管理、城市空间服务的合同签订、委托方、付费方与结算方式；选section-0062土地一级开发情况，补充与城中村改造前期服务相关的委托与对价机制；选section-0083重大销售合同履行情况表（含其后营业成本构成、合并范围等子节），其“业务模式—项目数量金额—验收—收入确认—结算—回款”结构是合同计价与结算依据的最直接证据；选section-0007释义，解释公司、特区建工集团等主体名称与统计口径，避免按字面误判委托付费主体。合计约0.93万字符，所选各节间无祖先/子节重叠。",
+                  "section_id": "section-0083",
+                  "section_path": [
+                    "第三节 管理层讨论与分析",
+                    "业务模式 项目数量 项目金额 验收情况 收入确认情况 结算情况 回款情况"
+                  ],
+                  "start_page": 20
+                }
+              ],
+              "selection_rationale": "本次为定向补充阅读，只回答三类业务的委托方、付费方与计价结算机制问题。选section-0021主要业务概述（含1.城市建设、2.综合开发、3.城市服务三个子目），以约1600字符的紧凑篇幅给出各业务定位、交付内容与角色；选section-0026城市建设业务发展（含总体情况、工程创优、科技创新、质量控制子节），其中总体情况预计覆盖城中村改造前期服务、学校代建等项目的委托与交付安排；选section-0059城市服务业务（含总体情况与开展情况子节），预计载明道路桥梁隧道管养与应急抢险、物业管理、城市空间服务的合同签订、委托方、付费方与结算方式；选section-0062土地一级开发情况，补充与城中村改造前期服务相关的委托与对价机制；选section-0083重大销售合同履行情况表（含其后营业成本构成、合并范围等子节），其“业务模式—项目数量金额—验收—收入确认—结算—回款”结构是合同计价与结算依据的最直接证据；选section-0007释义，解释公司、特区建工集团等主体名称与统计口径，避免按字面误判委托付费主体。合计约0.93万字符，所选各节间无祖先/子节重叠。",
+              "stop_reason": "定向问题所需的业务概述、城市建设与城市服务业务发展、土地一级开发、重大合同结算表及释义已选齐，其余章节与本次目标无关，停止扩读",
+              "transcription_version": "shared-pdf-layout-with-native-fallback.structured-notes.v3.table-column-uncertainty.v10",
+              "unread_or_deferred": [
+                "section-0020：为0021与0025的共同父节，整体选读会与已选子节重叠且体量偏大，已改选其有效子节",
+                "section-0025：父节下混有大量“100.00%”表格行碎片，为控制噪音改选其子节0026、0059",
+                "section-0031及0036-0058：综合开发（房地产）业务的土地储备与项目销售明细，不在本次三类收入机制问题范围内",
+                "section-0077/0078：营业收入构成与占比明细，属全公司首次通读范畴，非本次定向目标",
+                "section-0088/0089：主要销售客户与供应商概况，属可选客户/供应链信息，业务正文通常已载明付费方，暂不扩读",
+                "section-0063-0073：行业环境与核心竞争力分析，不构成收入机制证据",
+                "section-0287及财务报表附注（如0430收入政策、0648收入成本注释）：会计确认时点与核算细节不能替代赚钱机制，本次不读",
+                "物理页15布局未恢复；仅保留共享原生文本，表格列关系未核定，不猜列、金额或表头对应。"
+              ]
+            },
+            "work_id": "bp-work-0e2c7319ff45093cb0c2c5ac",
+            "workpaper_sha256": "433aedc3b7bb8aea669f93a9043b952bb5b56584dd187a37f61698d966faaa68"
+          }
+        ],
+        "workpaper_review_owner_binding_policy": "unique_existing_fact_id.v1",
+        "workpaper_review_policy": "company_profile_workpaper_review.v19.focused-source-review",
+        "workpaper_semantic_boundary_policy": "company_profile_semantic_boundary.v2",
+        "workpaper_source_acquisition_policy": "source_acquisition.v1",
+        "workpaper_source_follow_up": false,
+        "workpaper_split_extraction_fallback": "two_phase_4plus4.v1",
+        "workpaper_subject_scope_limit_policy": "source_review_exact_subject_limits.v1"
+      }
+    },
+    "scope_digests": {},
+    "model_attempts": [],
+    "token_budget": {
+      "total_token_budget": 15000000,
+      "extract_max_output_tokens": 4000,
+      "verify_max_output_tokens": 2000,
+      "tokens_used": 80449,
+      "tokens_remaining": 14919551
+    },
+    "scope_token_allocations": {},
+    "transport_retries": 0,
+    "semantic_disputes": [],
+    "predecessor_lineage": []
+  },
+  "legacy_writers_invoked": [],
+  "workpaper": {
+    "schema_version": "company_profile_workpaper.v1",
+    "origin": "llm_generated",
+    "report": {
+      "instrument_id": "000090.SZ",
+      "report_id": "asset_7199be8e3640cea030aa3fd5fb0a7fda",
+      "document_version": "64ecdad2e6395d1f9f94137ad4a13619e823c05150b87fe9d50f55d9040e33d6",
+      "report_period": "2025-12-31",
+      "published_at": "2026-04-20T16:00:00+00:00",
+      "document_type": "annual_report"
+    },
+    "reading_scope": {
+      "sections": [
+        {
+          "section_id": "section-0430",
+          "section_path": [
+            "第八节 财务报告",
+            "三、重要会计政策及会计估计",
+            "26、收入"
+          ],
+          "start_page": 104,
+          "end_page": 106,
+          "rationale": "本次定向补充只回答收入形成与确认时点/进度。section-0430“26、收入”完整覆盖一般原则及房地产开发销售、建筑施工、出租物业、其他服务或劳务的具体收入确认方法，直接说明各类业务交付/履约与收入确认时点或进度；section-0648“46、营业收入和营业成本”完整包含按行业、地区、商品转让时间划分的收入成本、履约义务、剩余履约义务及合同负债期初确认收入等信息，可补足收入构成与履约安排。两节均为报告局部收入政策/收入项目附注，不是重复整份公司概览，且无父子重叠。"
+        },
+        {
+          "section_id": "section-0648",
+          "section_path": [
+            "第八节 财务报告",
+            "二、将重分类进损益",
+            "46、营业收入和营业成本"
+          ],
+          "start_page": 150,
+          "end_page": 152,
+          "rationale": "本次定向补充只回答收入形成与确认时点/进度。section-0430“26、收入”完整覆盖一般原则及房地产开发销售、建筑施工、出租物业、其他服务或劳务的具体收入确认方法，直接说明各类业务交付/履约与收入确认时点或进度；section-0648“46、营业收入和营业成本”完整包含按行业、地区、商品转让时间划分的收入成本、履约义务、剩余履约义务及合同负债期初确认收入等信息，可补足收入构成与履约安排。两节均为报告局部收入政策/收入项目附注，不是重复整份公司概览，且无父子重叠。"
+        }
+      ],
+      "unread_or_deferred": [
+        "section-0077、section-0078：收入构成及10%以上行业/产品/地区/销售模式，与section-0648的行业、地区、时点分解部分重叠，未重复选取。",
+        "section-0021、section-0026、section-0059、section-0062、section-0083：已在prior_reading_scopes中作为导航，本次不重复作为证据选取。",
+        "section-0738：分部报告已在prior_reading_scopes中，本次不重复选取。",
+        "section-0129、section-0183、section-0234、section-0265：治理、重要事项、股东及债券章节与本次收入确认问题无直接关系，未选读。",
+        "section-0287其余财务报表及附注明细：本次仅取收入政策与收入成本附注，未通读全部财务报表附注。"
+      ],
+      "selection_rationale": "本次定向补充只回答收入形成与确认时点/进度。section-0430“26、收入”完整覆盖一般原则及房地产开发销售、建筑施工、出租物业、其他服务或劳务的具体收入确认方法，直接说明各类业务交付/履约与收入确认时点或进度；section-0648“46、营业收入和营业成本”完整包含按行业、地区、商品转让时间划分的收入成本、履约义务、剩余履约义务及合同负债期初确认收入等信息，可补足收入构成与履约安排。两节均为报告局部收入政策/收入项目附注，不是重复整份公司概览，且无父子重叠。",
+      "stop_reason": "已选取直接回答工程施工、房地产销售、物业出租及其他服务收入形成、交付/履约与确认时点/进度的收入政策节和收入成本附注节，合计约3911字符，范围紧凑；其余治理、融资、股东及重复性业务概览不再扩读。",
+      "transcription_version": "shared-pdf-pypdf-layout.structured-notes.v1.table-column-uncertainty.v10"
+    },
+    "elements": {
+      "business_structure": {
+        "status": "unclear",
+        "facts": [],
+        "limitations": [
+          "本次定向补充仅回答收入形成与确认时点/进度，未读取该要素，未形成观察；不表示报告未披露。",
+          "独立业务叙述缺项：narrative_facts未提供、为空或格式错误；不代表核心完整。"
+        ]
+      },
+      "products_services": {
+        "status": "unclear",
+        "facts": [],
+        "limitations": [
+          "本次定向补充仅回答收入形成与确认时点/进度，未读取该要素，未形成观察；不表示报告未披露。",
+          "独立业务叙述缺项：narrative_facts未提供、为空或格式错误；不代表核心完整。"
+        ]
+      },
+      "revenue_model": {
+        "status": "observed",
+        "facts": [
+          {
+            "fact_id": "rev-001",
+            "text": "公司履行合同履约义务、客户取得相关商品或服务控制权时确认收入；合同含多项履约义务的，在合同开始日按各单项履约义务所承诺商品或服务单独售价的相对比例分摊交易价格，并按分摊至各单项履约义务的交易价格计量收入。",
+            "subject_scope": "consolidated_group",
+            "period": "2025年度",
+            "evidence_ids": [
+              "source-0001"
+            ],
+            "metrics": [],
+            "uncertainty_reason": null
+          },
+          {
+            "fact_id": "rev-002",
+            "text": "满足以下条件之一时属于某一时段内履行履约义务：客户在公司履约同时即取得并消耗公司履约带来的经济利益；客户能够控制公司履约过程中在建的商品；公司履约过程中产出的商品具有不可替代用途且公司在整个合同期间内有权就累计至今已完成履约部分收取款项；否则属于某一时点履行。对于某一时段内履行的履约义务，公司在该段时间内按履约进度确认收入；履约进度不能合理确定且已发生成本预计能够得到补偿的，按已发生成本金额确认收入，直到履约进度能够合理确定为止。",
+            "subject_scope": "consolidated_group",
+            "period": "2025年度",
+            "evidence_ids": [
+              "source-0001",
+              "source-0002"
+            ],
+            "metrics": [],
+            "uncertainty_reason": null
+          },
+          {
+            "fact_id": "rev-003",
+            "text": "公司房地产销售属于在某一时点履行的履约义务；收入确认需满足开发产品已经完工、验收合格并达到销售合同约定的交付条件，公司已签订销售合同并履行合同规定的义务、办理交房手续（或根据购房合同约定视同客户接收），且已收取货款或取得收款权利、相关经济利益很可能流入。",
+            "subject_scope": "consolidated_group",
+            "period": "2025年度",
+            "evidence_ids": [
+              "source-0002"
+            ],
+            "metrics": [],
+            "uncertainty_reason": null
+          },
+          {
+            "fact_id": "rev-004",
+            "text": "公司提供建筑施工服务属于在某一时段内履行的履约义务，根据已发生成本占预计总成本的比例确定提供服务的履约进度，并按履约进度确认收入；履约进度不能合理确定且已发生成本预计能够得到补偿的，按已发生成本金额确认收入，直到履约进度能够合理确定为止。",
+            "subject_scope": "consolidated_group",
+            "period": "2025年度",
+            "evidence_ids": [
+              "source-0002"
+            ],
+            "metrics": [],
+            "uncertainty_reason": null
+          },
+          {
+            "fact_id": "rev-005",
+            "text": "物业出租按租赁合同、协议约定的承租日期与金额，在相关经济利益很可能流入时确认出租物业收入的实现。",
+            "subject_scope": "consolidated_group",
+            "period": "2025年度",
+            "evidence_ids": [
+              "source-0002"
+            ],
+            "metrics": [],
+            "uncertainty_reason": null
+          },
+          {
+            "fact_id": "rev-006",
+            "text": "其他服务或劳务因客户在公司履约的同时即取得并消耗公司履约所带来的经济利益，公司将其作为在某一时段内履行的履约义务，于提供服务的会计期间按照履约进度确认收入。",
+            "subject_scope": "consolidated_group",
+            "period": "2025年度",
+            "evidence_ids": [
+              "source-0002",
+              "source-0003"
+            ],
+            "metrics": [],
+            "uncertainty_reason": null
+          },
+          {
+            "fact_id": "rev-007",
+            "text": "公司向客户销售房地产的销售合同在房地产预售时订立，公司在房地产完工并验收合格、达到销售合同约定的交付条件，并在客户取得相关商品控制权时点确认销售收入实现；公司向客户提供建造合同及其他服务，该服务为一段时间履行的履约义务，公司在提供服务的过程中确认收入。",
+            "subject_scope": "consolidated_group",
+            "period": "2025年度",
+            "evidence_ids": [
+              "source-0005"
+            ],
+            "metrics": [],
+            "uncertainty_reason": null
+          },
+          {
+            "fact_id": "rev-008",
+            "text": "截至2025年12月31日，公司分摊至尚未履行（或部分未履行）履约义务的交易价格主要为尚未达到房地产销售合同约定交付条件的销售合同交易价格以及建造合同的预期未来收入；公司预计在未来1-3年内，在房产完工并验收合格、达到交付条件、客户取得相关商品或服务控制权时点确认房地产销售收入。本报告期末已签订合同但尚未履行或尚未履行完毕的履约义务所对应收入金额为2,085,780,862.92元，其中1,850,730,981.36元预计将于2026年度确认收入。",
+            "subject_scope": "consolidated_group",
+            "period": "2025-12-31",
+            "evidence_ids": [
+              "source-0005"
+            ],
+            "metrics": [],
+            "uncertainty_reason": null
+          }
+        ],
+        "limitations": [
+          "本次定向补充仅阅读收入政策及营业收入成本附注，未读取完整业务概览、合同条款和分部报告；委托方、付费方、结算细节及物业出租具体租赁条款、其他服务各细项未在本任务中展开。收入确认政策按公司会计政策所述，未逐合同验证。"
+        ]
+      },
+      "scale_and_mix": {
+        "status": "unclear",
+        "facts": [],
+        "limitations": [
+          "本次定向补充仅回答收入形成与确认时点/进度，未读取该要素，未形成观察；不表示报告未披露。",
+          "独立业务叙述缺项：narrative_facts未提供、为空或格式错误；不代表核心完整。"
+        ]
+      },
+      "operations_and_inputs": {
+        "status": "unclear",
+        "facts": [],
+        "limitations": [
+          "本次定向补充仅回答收入形成与确认时点/进度，未读取该要素，未形成观察；不表示报告未披露。",
+          "独立业务叙述缺项：narrative_facts未提供、为空或格式错误；不代表核心完整。"
+        ]
+      },
+      "customers_channels_markets": {
+        "status": "unclear",
+        "facts": [],
+        "limitations": [
+          "本次定向补充仅回答收入形成与确认时点/进度，未读取该要素，未形成观察；不表示报告未披露。",
+          "独立业务叙述缺项：narrative_facts未提供、为空或格式错误；不代表核心完整。"
+        ]
+      },
+      "operating_drivers": {
+        "status": "unclear",
+        "facts": [],
+        "limitations": [
+          "本次定向补充仅回答收入形成与确认时点/进度，未读取该要素，未形成观察；不表示报告未披露。",
+          "独立业务叙述缺项：narrative_facts未提供、为空或格式错误；不代表核心完整。"
+        ]
+      },
+      "material_changes": {
+        "status": "unclear",
+        "facts": [],
+        "limitations": [
+          "本次定向补充仅回答收入形成与确认时点/进度，未读取该要素，未形成观察；不表示报告未披露。",
+          "独立业务叙述缺项：narrative_facts未提供、为空或格式错误；不代表核心完整。"
+        ]
+      }
+    },
+    "evidence": [
+      {
+        "evidence_id": "source-0001",
+        "document_version": "64ecdad2e6395d1f9f94137ad4a13619e823c05150b87fe9d50f55d9040e33d6",
+        "section_path": [
+          "第八节 财务报告",
+          "三、重要会计政策及会计估计",
+          "26、收入"
+        ],
+        "physical_pages": [
+          104
+        ],
+        "source_spans": [
+          {
+            "page": 104,
+            "start": 653,
+            "end": 1045,
+            "quote": "26、收入\n\n（1）一般原则\n\n   本公司在履行了合同中的履约义务，即在客户取得相关商品或服务的控制权时\n   确认收入。\n\n   合同中包含两项或多项履约义务的，本公司在合同开始日，按照各单项履约义\n   务所承诺商品或服务的单独售价的相对比例，将交易价格分摊至各单项履约义\n   务，按照分摊至各单项履约义务的交易价格计量收入。\n\n   满足下列条件之一时，属于在某一时段内履行履约义务；否则，属于在某一时\n   点履行履约义务：\n\n   ①客户在本公司履约的同时即取得并消耗本公司履约所带来的经济利益。\n\n   ②客户能够控制本公司履约过程中在建的商品。\n\n   ③本公司履约过程中所产出的商品具有不可替代用途，且本公司在整个合同期\n   间内有权就累计至今已完成的履约部分收取款项。\n\n\n\n\n\n                                     104"
+          }
+        ],
+        "table_context": "相邻片段按原页顺序保留；续表的表头、单位与数据须共同引用。"
+      },
+      {
+        "evidence_id": "source-0002",
+        "document_version": "64ecdad2e6395d1f9f94137ad4a13619e823c05150b87fe9d50f55d9040e33d6",
+        "section_path": [
+          "第八节 财务报告",
+          "三、重要会计政策及会计估计",
+          "26、收入"
+        ],
+        "physical_pages": [
+          105
+        ],
+        "source_spans": [
+          {
+            "page": 105,
+            "start": 0,
+            "end": 959,
+            "quote": "   深圳市天健(集团)股份有限公司\n   财务报表附注\n   2025年度（除特别注明外，金额单位为人民币元）\n\n   对于在某一时段内履行的履约义务，本公司在该段时间内按照履约进度确认收\n   入。履约进度不能合理确定时，本公司已经发生的成本预计能够得到补偿的，\n   按照已经发生的成本金额确认收入，直到履约进度能够合理确定为止。\n\n   对于在某一时点履行的履约义务，本公司在客户取得相关商品或服务控制权时\n   点确认收入。在判断客户是否已取得商品或服务控制权时，本公司会考虑下列\n   迹象：\n\n   ①本公司就该商品或服务享有现时收款权利，即客户就该商品负有现时付款义\n   务。\n\n   ②本公司已将该商品的法定所有权转移给客户，即客户已拥有该商品的法定所\n   有权。\n\n   ③本公司已将该商品的实物转移给客户，即客户已实物占有该商品。\n\n   ④本公司已将该商品所有权上的主要风险和报酬转移给客户，即客户已取得该\n   商品所有权上的主要风险和报酬。\n\n   ⑤客户已接受该商品或服务。\n\n   ⑥其他表明客户已取得商品控制权的迹象。\n\n（2）具体方法\n\n   （1）房地产开发销售业务\n\n   公司房地产销售属于在某一时点履行的履约义务。收入确认需满足以下条件：\n   开发产品已经完工、验收合格并达到销售合同约定的交付条件；公司签订了销\n   售合同并履行了合同规定的义务，办理了交房手续（或者根据购房合同约定视\n   同客户接收），已收取货款或取得了收款权力且相关的经济利益很可能流入。\n\n   （2）建筑施工业务\n\n   公司提供建筑施工服务属于在某一时段内履行的履约义务，根据已发生成本占\n   预计总成本的比例确定提供服务的履约进度，并按履约进度确认收入。履约进\n   度不能合理确定时，公司已经发生的成本预计能够得到补偿的，按照已经发生\n   的成本金额确认收入，直到履约进度能够合理确定为止。\n\n   （3）出租物业收入确认方法\n\n   物业出租按租赁合同、协议约定的承租日期与金额，在相关的经济利益很可能\n   流入时确认出租物业收入的实现。\n\n   （4）其他服务或劳务收入确认方法\n\n\n\n\n\n\n                                     105"
+          }
+        ],
+        "table_context": "相邻片段按原页顺序保留；续表的表头、单位与数据须共同引用。"
+      },
+      {
+        "evidence_id": "source-0003",
+        "document_version": "64ecdad2e6395d1f9f94137ad4a13619e823c05150b87fe9d50f55d9040e33d6",
+        "section_path": [
+          "第八节 财务报告",
+          "三、重要会计政策及会计估计",
+          "26、收入"
+        ],
+        "physical_pages": [
+          106
+        ],
+        "source_spans": [
+          {
+            "page": 106,
+            "start": 0,
+            "end": 143,
+            "quote": "   深圳市天健(集团)股份有限公司\n   财务报表附注\n   2025年度（除特别注明外，金额单位为人民币元）\n\n   由于客户在公司履约的同时即取得并消耗公司履约所带来的经济利益，公司将\n   其作为在某一时段内履行的履约义务，于提供服务的会计期间按照履约进度确\n   认收入。\n\n"
+          }
+        ],
+        "table_context": "相邻片段按原页顺序保留；续表的表头、单位与数据须共同引用。"
+      },
+      {
+        "evidence_id": "source-0004",
+        "document_version": "64ecdad2e6395d1f9f94137ad4a13619e823c05150b87fe9d50f55d9040e33d6",
+        "section_path": [
+          "第八节 财务报告",
+          "二、将重分类进损益",
+          "46、营业收入和营业成本"
+        ],
+        "physical_pages": [
+          150
+        ],
+        "source_spans": [
+          {
+            "page": 150,
+            "start": 1506,
+            "end": 4016,
+            "quote": "46、营业收入和营业成本\n\n      （1）营业收入和营业成本\n\n      项      目                                             本期发生额                                                 上期发生额\n                                                            收入                        成本                         收入                         成本\n      主营业务                                22,498,381,499.82          19,625,742,582.46          21,323,004,062.46         17,953,830,337.60\n      其他业务                                       2,675,169.61                 799,400.70             34,350,196.20                1,039,174.13\n      合      计                            22,501,056,669.43          19,626,541,983.16          21,357,354,258.66         17,954,869,511.73\n\n\n\n      主要行业类型                                              本期发生额                                                 上期发生额\n                                                          收入                         成本                         收入                          成本\n      工程施工                                10,665,986,838.46           9,824,917,950.74          11,524,942,494.76          10,952,849,388.62\n      房地产开发                               11,888,259,100.97           9,903,515,189.46          10,309,676,475.26            7,503,210,307.75\n      棚改项目管理服务收入                               49,619,018.62             120,332,660.04              37,310,283.70              43,073,278.23\n      其他                                   1,913,844,236.10           1,678,090,715.01            1,884,558,088.32           1,654,804,058.71\n      减：内部抵销数                              2,016,652,524.72           1,900,314,532.09            2,399,133,083.38           2,199,067,521.58\n      合     计                             22,501,056,669.43          19,626,541,983.16          21,357,354,258.66          17,954,869,511.73\n\n      （2）营业收入、营业成本按行业划分\n\n      （3）营业收入、营业成本按地区划分\n\n      主要经营地区                                              本期发生额                                                  上期发生额\n                                                          收入                          成本                         收入                         成本\n      广东省                                 21,313,294,090.17          18,632,657,991.44          20,893,176,641.66           17,640,953,600.69\n      湖南省                                     201,674,748.36             165,642,982.35             454,310,200.61             336,117,732.37\n\n\n\n                                                                          150"
+          }
+        ],
+        "table_context": "相邻片段按原页顺序保留；续表的表头、单位与数据须共同引用。"
+      },
+      {
+        "evidence_id": "source-0005",
+        "document_version": "64ecdad2e6395d1f9f94137ad4a13619e823c05150b87fe9d50f55d9040e33d6",
+        "section_path": [
+          "第八节 财务报告",
+          "二、将重分类进损益",
+          "46、营业收入和营业成本"
+        ],
+        "physical_pages": [
+          151
+        ],
+        "source_spans": [
+          {
+            "page": 151,
+            "start": 0,
+            "end": 2562,
+            "quote": "深圳市天健(集团)股份有限公司\n财务报表附注\n2025  年度（除特别注明外，金额单位为人民币元）\n\n\n主要经营地区                                   本期发生额                                       上期发生额\n                                         收入                    成本                    收入                    成本\n上海市                             10,673,668.61         12,149,064.09         27,442,556.57         13,130,371.89\n广西自治区                          274,013,062.78        201,797,127.88        342,979,637.32       278,893,990.79\n江苏省                          1,569,333,935.26      1,503,917,225.32        955,204,648.67       911,074,270.87\n其他                           1,148,719,688.97      1,010,692,124.17      1,083,373,657.21       973,767,066.70\n减：内部抵销数                      2,016,652,524.72      1,900,314,532.09      2,399,133,083.38      2,199,067,521.58\n小   计                       22,501,056,669.43     19,626,541,983.16     21,357,354,258.66    17,954,869,511.73\n\n（4）营业收入、营业成本按商品转让时间划分\n\n        项    目                           本期发生额                                       上期发生额\n                                          收入                   成本                   收入                    成本\n收入确认时间：                                       -\n其中：在某一时点确认                   11,785,605,061.4     9,795,111,237.78      10,309,676,475.2      7,503,210,307.75\n                                             6                                          6\n在某一时段确认                      10,715,451,607.9     9,831,430,745.38      11,047,677,783.4     10,451,659,203.98\n                                             7                                          0\n合    计                       22,501,056,669.4     19,626,541,983.1      21,357,354,258.6     17,954,869,511.73\n                                             3                     6                    6\n（5）营业收入、营业成本的分解信息\n\n详见附注十四、其他重要事项                             1、分部信息。\n\n（6）履约义务\n\n公司向客户销售房地产，销售合同在房地产预售时订立，公司在房地产完工并\n验收合格，达到销售合同约定的交付条件，并在客户取得相关商品控制权时点\n确认销售收入的实现。公司向客户提供建造合同及其他服务，该服务为一段时\n间履行的履约义务，公司在提供服务的过程中确认收入。\n\n（7）分摊至剩余履约义务的交易价格相关的信息\n\n截至     2025   年   12  月   31  日，公司分摊至尚未履行(或部分未履行)履约义务的交易\n价格主要为尚未达到房地产销售合同约定的交付条件的销售合同交易价格以及\n建造合同的预期未来收入。公司预计在未来                                          1-3  年内，在房产完工并验收合格，\n达到销售合同约定的交付条件，在客户取得相关商品或服务控制权时点，确认\n销售收入的实现。本报告期末已签订合同、但尚未履行或尚未履行完毕的履约\n义务所对应的收入金额为                         2,085,780,862.92       元，其中:         1,850,730,981.36       元预计将\n于   2026   年度确认收入。\n\n（8）在本期确认的包括在合同负债期初账面价值中的收入为                                                          6,853,965,193.01\n元。\n\n\n\n\n\n\n                                                     151"
+          }
+        ],
+        "table_context": "相邻片段按原页顺序保留；续表的表头、单位与数据须共同引用。"
+      },
+      {
+        "evidence_id": "source-0006",
+        "document_version": "64ecdad2e6395d1f9f94137ad4a13619e823c05150b87fe9d50f55d9040e33d6",
+        "section_path": [
+          "第八节 财务报告",
+          "二、将重分类进损益",
+          "46、营业收入和营业成本"
+        ],
+        "physical_pages": [
+          152
+        ],
+        "source_spans": [
+          {
+            "page": 152,
+            "start": 0,
+            "end": 1032,
+            "quote": "      深圳市天健(集团)股份有限公司\n      财务报表附注\n      2025    年度（除特别注明外，金额单位为人民币元）\n\n      （9）其他说明\n\n      2025    年度房地产销售收入前五名的项目情况\n\n      项目名称                                                               本期发生额                     占营业收入的比例（%）\n      天健和瑞府                                                        3,508,379,105.48                                            15.59\n      天健和郡府                                                        2,410,273,622.79                                            10.71\n      天健和悦府                                                        1,641,756,625.88                                              7.30\n      苏州天健泓悦府                                                        971,661,567.95                                              4.32\n      成都麓湖天境                                                         729,453,402.43                                              3.24\n      合计                                                           9,261,524,324.53                                            41.16\n\n"
+          }
+        ],
+        "table_context": "相邻片段按原页顺序保留；续表的表头、单位与数据须共同引用。"
+      }
+    ],
+    "limitations": [],
+    "supply_chain": null,
+    "generation": {
+      "prompt_version": "company_profile_workpaper.2026-12-01.stage-bound.v24",
+      "preprocessing_version": "toc_sections_native_layout.v9.nested-parenthetical-items",
+      "section_guide_version": "company_profile_section_guide.2026-12-06.focused-review.v11",
+      "selection": {
+        "purpose": "select_profile_sections",
+        "request_id": "bp-work-7dc225191edab104b6a54bf2:workpaper:sections",
+        "request_hash": "cd3f7e52f6680202d72e302d217c0850cba1944a6a90829ab7a3a17fc0af724a",
+        "response_hash": "d200735851d572d341b850863f48b2105255b0eb1658a8c65a5ca24ade38dc1a",
+        "source_label": "scorpio:deepseek-flash",
+        "model": "deepseek-v4-flash",
+        "selected_profile": "semantic_extraction__scorpio_deepseek",
+        "logical_profile": "semantic_extraction",
+        "route_fingerprint": "071b70ff9d66daad2bc596512eb5cc12d4903d6b1880540d9533a743652f71d9",
+        "finish_reason": "stop",
+        "reasoning_effort": "high",
+        "contract_status": "accepted",
+        "usage": {
+          "input_tokens": 25796,
+          "output_tokens": 4002,
+          "total_tokens": 29798
+        },
+        "scope_kind": "report_heading_index",
+        "heading_count": 761,
+        "section_ids": [
+          "section-0001",
+          "section-0002",
+          "section-0003",
+          "section-0004",
+          "section-0005",
+          "section-0006",
+          "section-0007",
+          "section-0008",
+          "section-0009",
+          "section-0010",
+          "section-0011",
+          "section-0012",
+          "section-0013",
+          "section-0014",
+          "section-0015",
+          "section-0016",
+          "section-0017",
+          "section-0018",
+          "section-0019",
+          "section-0020",
+          "section-0021",
+          "section-0022",
+          "section-0023",
+          "section-0024",
+          "section-0025",
+          "section-0026",
+          "section-0027",
+          "section-0028",
+          "section-0029",
+          "section-0030",
+          "section-0031",
+          "section-0032",
+          "section-0033",
+          "section-0034",
+          "section-0035",
+          "section-0036",
+          "section-0037",
+          "section-0038",
+          "section-0039",
+          "section-0040",
+          "section-0041",
+          "section-0042",
+          "section-0043",
+          "section-0044",
+          "section-0045",
+          "section-0046",
+          "section-0047",
+          "section-0048",
+          "section-0049",
+          "section-0050",
+          "section-0051",
+          "section-0052",
+          "section-0053",
+          "section-0054",
+          "section-0055",
+          "section-0056",
+          "section-0057",
+          "section-0058",
+          "section-0059",
+          "section-0060",
+          "section-0061",
+          "section-0062",
+          "section-0063",
+          "section-0064",
+          "section-0065",
+          "section-0066",
+          "section-0067",
+          "section-0068",
+          "section-0069",
+          "section-0070",
+          "section-0071",
+          "section-0072",
+          "section-0073",
+          "section-0074",
+          "section-0075",
+          "section-0076",
+          "section-0077",
+          "section-0078",
+          "section-0079",
+          "section-0080",
+          "section-0081",
+          "section-0082",
+          "section-0083",
+          "section-0084",
+          "section-0085",
+          "section-0086",
+          "section-0087",
+          "section-0088",
+          "section-0089",
+          "section-0090",
+          "section-0091",
+          "section-0092",
+          "section-0093",
+          "section-0094",
+          "section-0095",
+          "section-0096",
+          "section-0097",
+          "section-0098",
+          "section-0099",
+          "section-0100",
+          "section-0101",
+          "section-0102",
+          "section-0103",
+          "section-0104",
+          "section-0105",
+          "section-0106",
+          "section-0107",
+          "section-0108",
+          "section-0109",
+          "section-0110",
+          "section-0111",
+          "section-0112",
+          "section-0113",
+          "section-0114",
+          "section-0115",
+          "section-0116",
+          "section-0117",
+          "section-0118",
+          "section-0119",
+          "section-0120",
+          "section-0121",
+          "section-0122",
+          "section-0123",
+          "section-0124",
+          "section-0125",
+          "section-0126",
+          "section-0127",
+          "section-0128",
+          "section-0129",
+          "section-0130",
+          "section-0131",
+          "section-0132",
+          "section-0133",
+          "section-0134",
+          "section-0135",
+          "section-0136",
+          "section-0137",
+          "section-0138",
+          "section-0139",
+          "section-0140",
+          "section-0141",
+          "section-0142",
+          "section-0143",
+          "section-0144",
+          "section-0145",
+          "section-0146",
+          "section-0147",
+          "section-0148",
+          "section-0149",
+          "section-0150",
+          "section-0151",
+          "section-0152",
+          "section-0153",
+          "section-0154",
+          "section-0155",
+          "section-0156",
+          "section-0157",
+          "section-0158",
+          "section-0159",
+          "section-0160",
+          "section-0161",
+          "section-0162",
+          "section-0163",
+          "section-0164",
+          "section-0165",
+          "section-0166",
+          "section-0167",
+          "section-0168",
+          "section-0169",
+          "section-0170",
+          "section-0171",
+          "section-0172",
+          "section-0173",
+          "section-0174",
+          "section-0175",
+          "section-0176",
+          "section-0177",
+          "section-0178",
+          "section-0179",
+          "section-0180",
+          "section-0181",
+          "section-0182",
+          "section-0183",
+          "section-0184",
+          "section-0185",
+          "section-0186",
+          "section-0187",
+          "section-0188",
+          "section-0189",
+          "section-0190",
+          "section-0191",
+          "section-0192",
+          "section-0193",
+          "section-0194",
+          "section-0195",
+          "section-0196",
+          "section-0197",
+          "section-0198",
+          "section-0199",
+          "section-0200",
+          "section-0201",
+          "section-0202",
+          "section-0203",
+          "section-0204",
+          "section-0205",
+          "section-0206",
+          "section-0207",
+          "section-0208",
+          "section-0209",
+          "section-0210",
+          "section-0211",
+          "section-0212",
+          "section-0213",
+          "section-0214",
+          "section-0215",
+          "section-0216",
+          "section-0217",
+          "section-0218",
+          "section-0219",
+          "section-0220",
+          "section-0221",
+          "section-0222",
+          "section-0223",
+          "section-0224",
+          "section-0225",
+          "section-0226",
+          "section-0227",
+          "section-0228",
+          "section-0229",
+          "section-0230",
+          "section-0231",
+          "section-0232",
+          "section-0233",
+          "section-0234",
+          "section-0235",
+          "section-0236",
+          "section-0237",
+          "section-0238",
+          "section-0239",
+          "section-0240",
+          "section-0241",
+          "section-0242",
+          "section-0243",
+          "section-0244",
+          "section-0245",
+          "section-0246",
+          "section-0247",
+          "section-0248",
+          "section-0249",
+          "section-0250",
+          "section-0251",
+          "section-0252",
+          "section-0253",
+          "section-0254",
+          "section-0255",
+          "section-0256",
+          "section-0257",
+          "section-0258",
+          "section-0259",
+          "section-0260",
+          "section-0261",
+          "section-0262",
+          "section-0263",
+          "section-0264",
+          "section-0265",
+          "section-0266",
+          "section-0267",
+          "section-0268",
+          "section-0269",
+          "section-0270",
+          "section-0271",
+          "section-0272",
+          "section-0273",
+          "section-0274",
+          "section-0275",
+          "section-0276",
+          "section-0277",
+          "section-0278",
+          "section-0279",
+          "section-0280",
+          "section-0281",
+          "section-0282",
+          "section-0283",
+          "section-0284",
+          "section-0285",
+          "section-0286",
+          "section-0287",
+          "section-0288",
+          "section-0289",
+          "section-0290",
+          "section-0291",
+          "section-0292",
+          "section-0293",
+          "section-0294",
+          "section-0295",
+          "section-0296",
+          "section-0297",
+          "section-0298",
+          "section-0299",
+          "section-0300",
+          "section-0301",
+          "section-0302",
+          "section-0303",
+          "section-0304",
+          "section-0305",
+          "section-0306",
+          "section-0307",
+          "section-0308",
+          "section-0309",
+          "section-0310",
+          "section-0311",
+          "section-0312",
+          "section-0313",
+          "section-0314",
+          "section-0315",
+          "section-0316",
+          "section-0317",
+          "section-0318",
+          "section-0319",
+          "section-0320",
+          "section-0321",
+          "section-0322",
+          "section-0323",
+          "section-0324",
+          "section-0325",
+          "section-0326",
+          "section-0327",
+          "section-0328",
+          "section-0329",
+          "section-0330",
+          "section-0331",
+          "section-0332",
+          "section-0333",
+          "section-0334",
+          "section-0335",
+          "section-0336",
+          "section-0337",
+          "section-0338",
+          "section-0339",
+          "section-0340",
+          "section-0341",
+          "section-0342",
+          "section-0343",
+          "section-0344",
+          "section-0345",
+          "section-0346",
+          "section-0347",
+          "section-0348",
+          "section-0349",
+          "section-0350",
+          "section-0351",
+          "section-0352",
+          "section-0353",
+          "section-0354",
+          "section-0355",
+          "section-0356",
+          "section-0357",
+          "section-0358",
+          "section-0359",
+          "section-0360",
+          "section-0361",
+          "section-0362",
+          "section-0363",
+          "section-0364",
+          "section-0365",
+          "section-0366",
+          "section-0367",
+          "section-0368",
+          "section-0369",
+          "section-0370",
+          "section-0371",
+          "section-0372",
+          "section-0373",
+          "section-0374",
+          "section-0375",
+          "section-0376",
+          "section-0377",
+          "section-0378",
+          "section-0379",
+          "section-0380",
+          "section-0381",
+          "section-0382",
+          "section-0383",
+          "section-0384",
+          "section-0385",
+          "section-0386",
+          "section-0387",
+          "section-0388",
+          "section-0389",
+          "section-0390",
+          "section-0391",
+          "section-0392",
+          "section-0393",
+          "section-0394",
+          "section-0395",
+          "section-0396",
+          "section-0397",
+          "section-0398",
+          "section-0399",
+          "section-0400",
+          "section-0401",
+          "section-0402",
+          "section-0403",
+          "section-0404",
+          "section-0405",
+          "section-0406",
+          "section-0407",
+          "section-0408",
+          "section-0409",
+          "section-0410",
+          "section-0411",
+          "section-0412",
+          "section-0413",
+          "section-0414",
+          "section-0415",
+          "section-0416",
+          "section-0417",
+          "section-0418",
+          "section-0419",
+          "section-0420",
+          "section-0421",
+          "section-0422",
+          "section-0423",
+          "section-0424",
+          "section-0425",
+          "section-0426",
+          "section-0427",
+          "section-0428",
+          "section-0429",
+          "section-0430",
+          "section-0431",
+          "section-0432",
+          "section-0433",
+          "section-0434",
+          "section-0435",
+          "section-0436",
+          "section-0437",
+          "section-0438",
+          "section-0439",
+          "section-0440",
+          "section-0441",
+          "section-0442",
+          "section-0443",
+          "section-0444",
+          "section-0445",
+          "section-0446",
+          "section-0447",
+          "section-0448",
+          "section-0449",
+          "section-0450",
+          "section-0451",
+          "section-0452",
+          "section-0453",
+          "section-0454",
+          "section-0455",
+          "section-0456",
+          "section-0457",
+          "section-0458",
+          "section-0459",
+          "section-0460",
+          "section-0461",
+          "section-0462",
+          "section-0463",
+          "section-0464",
+          "section-0465",
+          "section-0466",
+          "section-0467",
+          "section-0468",
+          "section-0469",
+          "section-0470",
+          "section-0471",
+          "section-0472",
+          "section-0473",
+          "section-0474",
+          "section-0475",
+          "section-0476",
+          "section-0477",
+          "section-0478",
+          "section-0479",
+          "section-0480",
+          "section-0481",
+          "section-0482",
+          "section-0483",
+          "section-0484",
+          "section-0485",
+          "section-0486",
+          "section-0487",
+          "section-0488",
+          "section-0489",
+          "section-0490",
+          "section-0491",
+          "section-0492",
+          "section-0493",
+          "section-0494",
+          "section-0495",
+          "section-0496",
+          "section-0497",
+          "section-0498",
+          "section-0499",
+          "section-0500",
+          "section-0501",
+          "section-0502",
+          "section-0503",
+          "section-0504",
+          "section-0505",
+          "section-0506",
+          "section-0507",
+          "section-0508",
+          "section-0509",
+          "section-0510",
+          "section-0511",
+          "section-0512",
+          "section-0513",
+          "section-0514",
+          "section-0515",
+          "section-0516",
+          "section-0517",
+          "section-0518",
+          "section-0519",
+          "section-0520",
+          "section-0521",
+          "section-0522",
+          "section-0523",
+          "section-0524",
+          "section-0525",
+          "section-0526",
+          "section-0527",
+          "section-0528",
+          "section-0529",
+          "section-0530",
+          "section-0531",
+          "section-0532",
+          "section-0533",
+          "section-0534",
+          "section-0535",
+          "section-0536",
+          "section-0537",
+          "section-0538",
+          "section-0539",
+          "section-0540",
+          "section-0541",
+          "section-0542",
+          "section-0543",
+          "section-0544",
+          "section-0545",
+          "section-0546",
+          "section-0547",
+          "section-0548",
+          "section-0549",
+          "section-0550",
+          "section-0551",
+          "section-0552",
+          "section-0553",
+          "section-0554",
+          "section-0555",
+          "section-0556",
+          "section-0557",
+          "section-0558",
+          "section-0559",
+          "section-0560",
+          "section-0561",
+          "section-0562",
+          "section-0563",
+          "section-0564",
+          "section-0565",
+          "section-0566",
+          "section-0567",
+          "section-0568",
+          "section-0569",
+          "section-0570",
+          "section-0571",
+          "section-0572",
+          "section-0573",
+          "section-0574",
+          "section-0575",
+          "section-0576",
+          "section-0577",
+          "section-0578",
+          "section-0579",
+          "section-0580",
+          "section-0581",
+          "section-0582",
+          "section-0583",
+          "section-0584",
+          "section-0585",
+          "section-0586",
+          "section-0587",
+          "section-0588",
+          "section-0589",
+          "section-0590",
+          "section-0591",
+          "section-0592",
+          "section-0593",
+          "section-0594",
+          "section-0595",
+          "section-0596",
+          "section-0597",
+          "section-0598",
+          "section-0599",
+          "section-0600",
+          "section-0601",
+          "section-0602",
+          "section-0603",
+          "section-0604",
+          "section-0605",
+          "section-0606",
+          "section-0607",
+          "section-0608",
+          "section-0609",
+          "section-0610",
+          "section-0611",
+          "section-0612",
+          "section-0613",
+          "section-0614",
+          "section-0615",
+          "section-0616",
+          "section-0617",
+          "section-0618",
+          "section-0619",
+          "section-0620",
+          "section-0621",
+          "section-0622",
+          "section-0623",
+          "section-0624",
+          "section-0625",
+          "section-0626",
+          "section-0627",
+          "section-0628",
+          "section-0629",
+          "section-0630",
+          "section-0631",
+          "section-0632",
+          "section-0633",
+          "section-0634",
+          "section-0635",
+          "section-0636",
+          "section-0637",
+          "section-0638",
+          "section-0639",
+          "section-0640",
+          "section-0641",
+          "section-0642",
+          "section-0643",
+          "section-0644",
+          "section-0645",
+          "section-0646",
+          "section-0647",
+          "section-0648",
+          "section-0649",
+          "section-0650",
+          "section-0651",
+          "section-0652",
+          "section-0653",
+          "section-0654",
+          "section-0655",
+          "section-0656",
+          "section-0657",
+          "section-0658",
+          "section-0659",
+          "section-0660",
+          "section-0661",
+          "section-0662",
+          "section-0663",
+          "section-0664",
+          "section-0665",
+          "section-0666",
+          "section-0667",
+          "section-0668",
+          "section-0669",
+          "section-0670",
+          "section-0671",
+          "section-0672",
+          "section-0673",
+          "section-0674",
+          "section-0675",
+          "section-0676",
+          "section-0677",
+          "section-0678",
+          "section-0679",
+          "section-0680",
+          "section-0681",
+          "section-0682",
+          "section-0683",
+          "section-0684",
+          "section-0685",
+          "section-0686",
+          "section-0687",
+          "section-0688",
+          "section-0689",
+          "section-0690",
+          "section-0691",
+          "section-0692",
+          "section-0693",
+          "section-0694",
+          "section-0695",
+          "section-0696",
+          "section-0697",
+          "section-0698",
+          "section-0699",
+          "section-0700",
+          "section-0701",
+          "section-0702",
+          "section-0703",
+          "section-0704",
+          "section-0705",
+          "section-0706",
+          "section-0707",
+          "section-0708",
+          "section-0709",
+          "section-0710",
+          "section-0711",
+          "section-0712",
+          "section-0713",
+          "section-0714",
+          "section-0715",
+          "section-0716",
+          "section-0717",
+          "section-0718",
+          "section-0719",
+          "section-0720",
+          "section-0721",
+          "section-0722",
+          "section-0723",
+          "section-0724",
+          "section-0725",
+          "section-0726",
+          "section-0727",
+          "section-0728",
+          "section-0729",
+          "section-0730",
+          "section-0731",
+          "section-0732",
+          "section-0733",
+          "section-0734",
+          "section-0735",
+          "section-0736",
+          "section-0737",
+          "section-0738",
+          "section-0739",
+          "section-0740",
+          "section-0741",
+          "section-0742",
+          "section-0743",
+          "section-0744",
+          "section-0745",
+          "section-0746",
+          "section-0747",
+          "section-0748",
+          "section-0749",
+          "section-0750",
+          "section-0751",
+          "section-0752",
+          "section-0753",
+          "section-0754",
+          "section-0755",
+          "section-0756",
+          "section-0757",
+          "section-0758",
+          "section-0759",
+          "section-0760",
+          "section-0761"
+        ],
+        "physical_pages": []
+      },
+      "extraction": {
+        "purpose": "extract_profile_workpaper",
+        "request_id": "bp-work-7dc225191edab104b6a54bf2:workpaper:extract",
+        "request_hash": "c964586b5d8d6f3147f74974a7c66d57334b512b0dcd922fc2c6d4834a6e13c4",
+        "response_hash": "ec08b1107b1ce6771d935cb68f6ed88ce9d5263c74b3a5f94751afd413ed2f4b",
+        "source_label": "scorpio:deepseek-flash",
+        "model": "deepseek-v4-flash",
+        "selected_profile": "semantic_extraction__scorpio_deepseek",
+        "logical_profile": "semantic_extraction",
+        "route_fingerprint": "071b70ff9d66daad2bc596512eb5cc12d4903d6b1880540d9533a743652f71d9",
+        "finish_reason": "stop",
+        "reasoning_effort": "high",
+        "contract_status": "accepted",
+        "usage": {
+          "input_tokens": 11061,
+          "output_tokens": 6437,
+          "total_tokens": 17498
+        },
+        "scope_kind": "selected_source_sections",
+        "heading_count": null,
+        "section_ids": [
+          "section-0430",
+          "section-0648"
+        ],
+        "physical_pages": [
+          104,
+          105,
+          106,
+          150,
+          151,
+          152
+        ]
+      },
+      "local_metric_format_policy": "source_metric_unparsed_value_null.v4.local-preservation"
+    },
+    "quality_review": {
+      "status": "completed",
+      "policy_version": "company_profile_workpaper_review.v19.focused-source-review",
+      "original_draft_hash": "42b215bdcd9616b29ae8ccfc5f984093201144488b46b9f118d7bd45ba266624",
+      "findings": [],
+      "checked_fact_ids": [
+        "rev-001",
+        "rev-002",
+        "rev-003",
+        "rev-004",
+        "rev-005",
+        "rev-006",
+        "rev-007",
+        "rev-008"
+      ],
+      "calls": [
+        {
+          "purpose": "review_profile_workpaper",
+          "request_id": "bp-work-7dc225191edab104b6a54bf2:workpaper:review:shard-01",
+          "request_hash": "73134e8b61afc779615b5d57a03435019c31f7d4afa4a2b2259fedfd294d2af2",
+          "response_hash": "9bbdabf77d77b5c78a45b3fb9381e7a889246acee4a01b3e2b62423b5a18c0fe",
+          "source_label": "scorpio:grok-4.7",
+          "model": "grok-4.7",
+          "selected_profile": "workpaper_review__scorpio_grok",
+          "logical_profile": "workpaper_review",
+          "route_fingerprint": "be576e9c85a9e5451cd787ce53d2961c01db33ba928e815b87b35390e6b4a69f",
+          "finish_reason": "stop",
+          "reasoning_effort": "high",
+          "contract_status": "accepted",
+          "usage": {
+            "input_tokens": 12351,
+            "output_tokens": 45,
+            "total_tokens": 19057
+          },
+          "scope_kind": "selected_source_sections",
+          "heading_count": null,
+          "section_ids": [
+            "section-0430",
+            "section-0648"
+          ],
+          "physical_pages": [
+            104,
+            105,
+            106,
+            151
+          ]
+        },
+        {
+          "purpose": "review_profile_workpaper",
+          "request_id": "bp-work-7dc225191edab104b6a54bf2:workpaper:review:macro",
+          "request_hash": "f77540b9e825400466ebd6b3edafca1d64ee2c1a6d83732fa8fede3a261e9804",
+          "response_hash": "8c8dba297b0d685800b9ab1a02ad07c6daf8a407e7deeffad98fbcf565e83ce5",
+          "source_label": "scorpio:chatgpt-sol",
+          "model": "gpt-6.2-sol",
+          "selected_profile": "workpaper_review__scorpio_chatgpt_sol",
+          "logical_profile": "workpaper_review",
+          "route_fingerprint": "be576e9c85a9e5451cd787ce53d2961c01db33ba928e815b87b35390e6b4a69f",
+          "finish_reason": "stop",
+          "reasoning_effort": "xhigh",
+          "contract_status": "accepted",
+          "usage": {
+            "input_tokens": 12532,
+            "output_tokens": 1564,
+            "total_tokens": 14096
+          },
+          "scope_kind": "selected_source_sections",
+          "heading_count": null,
+          "section_ids": [
+            "section-0430",
+            "section-0648"
+          ],
+          "physical_pages": [
+            104,
+            105,
+            106,
+            150,
+            151,
+            152
+          ]
+        }
+      ],
+      "retained_request_ids": [],
+      "locally_revalidated_request_ids": [],
+      "error": null,
+      "checked_fact_hashes": {
+        "rev-001": "fd1b0dccc96265c5d97a4e7f9fce97dddd512a135fa6e9fcb4c584b602a88c1a",
+        "rev-002": "63719a1e4756e6881441ba5cbe14f3f24c6b5cc3940a28ebded4e3c2c36b5349",
+        "rev-003": "15b2a0f51bb4daead9d47bd37c691a843363a8fc0f73e3081a9cadda3fcc714e",
+        "rev-004": "2c1321e7f38204244cc95b71ca7fa1a61675e22f84cd760bc33b25f1da032d68",
+        "rev-005": "58dda33ae69865093d0b99d25f858799cef399179fba866079f84f0c43cb4fbf",
+        "rev-006": "62ad8138ae3c23c8d4697c13e45deebfdb1814963f671d7c38e4e79d117d75a1",
+        "rev-007": "d13682826f87bd2fff82e3a2467f7ceb7ad108906db1087d74be54b4f627326a",
+        "rev-008": "720c095c2605990b8448ba0e715ca1bcae65b7ae2b5b0817cb7e0b6f5d621453"
+      },
+      "metric_limit_policy": "source_review_exact_metric_limits.v1",
+      "subject_scope_limit_policy": "source_review_exact_subject_limits.v1",
+      "local_metric_format_policy": "source_metric_unparsed_value_null.v4.local-preservation",
+      "source_acquisition_policy": "source_acquisition.v1",
+      "source_requests": [
+        {
+          "request_id": "source-request-a079bb58994f4c78b8558290",
+          "element": "revenue_model",
+          "question": "年报能将收入政策中的“其他服务或劳务”对应到哪些具体业务？对能够对应的主要业务，公司承担什么合同责任、交付什么服务，对价及收入确认所用的履约进度分别依据什么确定？",
+          "reason": "所选收入政策仅说明客户在公司履约的同时取得并消耗经济利益，以及公司按履约进度确认收入。收入表虽单列“棚改项目管理服务收入”，但所选片段未明确该项目与上述政策的对应关系，也未说明具体交付或收费依据。",
+          "priority": "core"
+        },
+        {
+          "request_id": "source-request-5d3dafffdfd648d408225691",
+          "element": "revenue_model",
+          "question": "就公司实际履行的工程施工合同，年报是否说明客户应付的工程价款依据什么确定、按什么条件办理结算？",
+          "reason": "所选附注说明了建筑施工服务按已发生成本占预计总成本的比例计量履约进度，但这一会计计量方法不能说明合同工程价款如何形成或结算。",
+          "priority": "supplementary"
+        }
+      ]
+    },
+    "standardization_notes": []
+  },
+  "workpaper_receipts": [
+    {
+      "request_id": "bp-work-7dc225191edab104b6a54bf2:workpaper:sections",
+      "purpose": "select_profile_sections",
+      "request_hash": "cd3f7e52f6680202d72e302d217c0850cba1944a6a90829ab7a3a17fc0af724a",
+      "response_hash": "d200735851d572d341b850863f48b2105255b0eb1658a8c65a5ca24ade38dc1a",
+      "finish_reason": "stop",
+      "source_label": "scorpio:deepseek-flash",
+      "model": "deepseek-v4-flash",
+      "selected_profile": "semantic_extraction__scorpio_deepseek",
+      "logical_profile": "semantic_extraction",
+      "reasoning_effort": "high",
+      "route_fingerprint": "071b70ff9d66daad2bc596512eb5cc12d4903d6b1880540d9533a743652f71d9",
+      "contract_status": "accepted",
+      "raw_content": "{\"selected_section_ids\":[\"section-0430\",\"section-0648\"],\"rationale\":\"本次定向补充只回答收入形成与确认时点/进度。section-0430“26、收入”完整覆盖一般原则及房地产开发销售、建筑施工、出租物业、其他服务或劳务的具体收入确认方法，直接说明各类业务交付/履约与收入确认时点或进度；section-0648“46、营业收入和营业成本”完整包含按行业、地区、商品转让时间划分的收入成本、履约义务、剩余履约义务及合同负债期初确认收入等信息，可补足收入构成与履约安排。两节均为报告局部收入政策/收入项目附注，不是重复整份公司概览，且无父子重叠。\",\"stop_reason\":\"已选取直接回答工程施工、房地产销售、物业出租及其他服务收入形成、交付/履约与确认时点/进度的收入政策节和收入成本附注节，合计约3911字符，范围紧凑；其余治理、融资、股东及重复性业务概览不再扩读。\",\"deferred\":[\"section-0077、section-0078：收入构成及10%以上行业/产品/地区/销售模式，与section-0648的行业、地区、时点分解部分重叠，未重复选取。\",\"section-0021、section-0026、section-0059、section-0062、section-0083：已在prior_reading_scopes中作为导航，本次不重复作为证据选取。\",\"section-0738：分部报告已在prior_reading_scopes中，本次不重复选取。\",\"section-0129、section-0183、section-0234、section-0265：治理、重要事项、股东及债券章节与本次收入确认问题无直接关系，未选读。\",\"section-0287其余财务报表及附注明细：本次仅取收入政策与收入成本附注，未通读全部财务报表附注。\"]}",
+      "response_payload": {
+        "selected_section_ids": [
+          "section-0430",
+          "section-0648"
+        ],
+        "rationale": "本次定向补充只回答收入形成与确认时点/进度。section-0430“26、收入”完整覆盖一般原则及房地产开发销售、建筑施工、出租物业、其他服务或劳务的具体收入确认方法，直接说明各类业务交付/履约与收入确认时点或进度；section-0648“46、营业收入和营业成本”完整包含按行业、地区、商品转让时间划分的收入成本、履约义务、剩余履约义务及合同负债期初确认收入等信息，可补足收入构成与履约安排。两节均为报告局部收入政策/收入项目附注，不是重复整份公司概览，且无父子重叠。",
+        "stop_reason": "已选取直接回答工程施工、房地产销售、物业出租及其他服务收入形成、交付/履约与确认时点/进度的收入政策节和收入成本附注节，合计约3911字符，范围紧凑；其余治理、融资、股东及重复性业务概览不再扩读。",
+        "deferred": [
+          "section-0077、section-0078：收入构成及10%以上行业/产品/地区/销售模式，与section-0648的行业、地区、时点分解部分重叠，未重复选取。",
+          "section-0021、section-0026、section-0059、section-0062、section-0083：已在prior_reading_scopes中作为导航，本次不重复作为证据选取。",
+          "section-0738：分部报告已在prior_reading_scopes中，本次不重复选取。",
+          "section-0129、section-0183、section-0234、section-0265：治理、重要事项、股东及债券章节与本次收入确认问题无直接关系，未选读。",
+          "section-0287其余财务报表及附注明细：本次仅取收入政策与收入成本附注，未通读全部财务报表附注。"
+        ]
+      },
+      "usage": {
+        "input_tokens": 25796,
+        "output_tokens": 4002,
+        "total_tokens": 29798
+      }
+    },
+    {
+      "request_id": "bp-work-7dc225191edab104b6a54bf2:workpaper:extract",
+      "purpose": "extract_profile_workpaper",
+      "request_hash": "c964586b5d8d6f3147f74974a7c66d57334b512b0dcd922fc2c6d4834a6e13c4",
+      "response_hash": "ec08b1107b1ce6771d935cb68f6ed88ce9d5263c74b3a5f94751afd413ed2f4b",
+      "finish_reason": "stop",
+      "source_label": "scorpio:deepseek-flash",
+      "model": "deepseek-v4-flash",
+      "selected_profile": "semantic_extraction__scorpio_deepseek",
+      "logical_profile": "semantic_extraction",
+      "reasoning_effort": "high",
+      "route_fingerprint": "071b70ff9d66daad2bc596512eb5cc12d4903d6b1880540d9533a743652f71d9",
+      "contract_status": "accepted",
+      "raw_content": "{\"elements\":{\"business_structure\":{\"status\":\"unclear\",\"narrative_facts\":[],\"limitations\":[\"本次定向补充仅回答收入形成与确认时点/进度，未读取该要素，未形成观察；不表示报告未披露。\"]},\"products_services\":{\"status\":\"unclear\",\"narrative_facts\":[],\"limitations\":[\"本次定向补充仅回答收入形成与确认时点/进度，未读取该要素，未形成观察；不表示报告未披露。\"]},\"revenue_model\":{\"status\":\"observed\",\"narrative_facts\":[{\"fact_id\":\"rev-001\",\"text\":\"公司履行合同履约义务、客户取得相关商品或服务控制权时确认收入；合同含多项履约义务的，在合同开始日按各单项履约义务所承诺商品或服务单独售价的相对比例分摊交易价格，并按分摊至各单项履约义务的交易价格计量收入。\",\"subject_scope\":\"consolidated_group\",\"period\":\"2025年度\",\"evidence_ids\":[\"source-0001\"],\"metrics\":[]},{\"fact_id\":\"rev-002\",\"text\":\"满足以下条件之一时属于某一时段内履行履约义务：客户在公司履约同时即取得并消耗公司履约带来的经济利益；客户能够控制公司履约过程中在建的商品；公司履约过程中产出的商品具有不可替代用途且公司在整个合同期间内有权就累计至今已完成履约部分收取款项；否则属于某一时点履行。对于某一时段内履行的履约义务，公司在该段时间内按履约进度确认收入；履约进度不能合理确定且已发生成本预计能够得到补偿的，按已发生成本金额确认收入，直到履约进度能够合理确定为止。\",\"subject_scope\":\"consolidated_group\",\"period\":\"2025年度\",\"evidence_ids\":[\"source-0001\",\"source-0002\"],\"metrics\":[]},{\"fact_id\":\"rev-003\",\"text\":\"公司房地产销售属于在某一时点履行的履约义务；收入确认需满足开发产品已经完工、验收合格并达到销售合同约定的交付条件，公司已签订销售合同并履行合同规定的义务、办理交房手续（或根据购房合同约定视同客户接收），且已收取货款或取得收款权利、相关经济利益很可能流入。\",\"subject_scope\":\"consolidated_group\",\"period\":\"2025年度\",\"evidence_ids\":[\"source-0002\"],\"metrics\":[]},{\"fact_id\":\"rev-004\",\"text\":\"公司提供建筑施工服务属于在某一时段内履行的履约义务，根据已发生成本占预计总成本的比例确定提供服务的履约进度，并按履约进度确认收入；履约进度不能合理确定且已发生成本预计能够得到补偿的，按已发生成本金额确认收入，直到履约进度能够合理确定为止。\",\"subject_scope\":\"consolidated_group\",\"period\":\"2025年度\",\"evidence_ids\":[\"source-0002\"],\"metrics\":[]},{\"fact_id\":\"rev-005\",\"text\":\"物业出租按租赁合同、协议约定的承租日期与金额，在相关经济利益很可能流入时确认出租物业收入的实现。\",\"subject_scope\":\"consolidated_group\",\"period\":\"2025年度\",\"evidence_ids\":[\"source-0002\"],\"metrics\":[]},{\"fact_id\":\"rev-006\",\"text\":\"其他服务或劳务因客户在公司履约的同时即取得并消耗公司履约所带来的经济利益，公司将其作为在某一时段内履行的履约义务，于提供服务的会计期间按照履约进度确认收入。\",\"subject_scope\":\"consolidated_group\",\"period\":\"2025年度\",\"evidence_ids\":[\"source-0002\",\"source-0003\"],\"metrics\":[]},{\"fact_id\":\"rev-007\",\"text\":\"公司向客户销售房地产的销售合同在房地产预售时订立，公司在房地产完工并验收合格、达到销售合同约定的交付条件，并在客户取得相关商品控制权时点确认销售收入实现；公司向客户提供建造合同及其他服务，该服务为一段时间履行的履约义务，公司在提供服务的过程中确认收入。\",\"subject_scope\":\"consolidated_group\",\"period\":\"2025年度\",\"evidence_ids\":[\"source-0005\"],\"metrics\":[]},{\"fact_id\":\"rev-008\",\"text\":\"截至2025年12月31日，公司分摊至尚未履行（或部分未履行）履约义务的交易价格主要为尚未达到房地产销售合同约定交付条件的销售合同交易价格以及建造合同的预期未来收入；公司预计在未来1-3年内，在房产完工并验收合格、达到交付条件、客户取得相关商品或服务控制权时点确认房地产销售收入。本报告期末已签订合同但尚未履行或尚未履行完毕的履约义务所对应收入金额为2,085,780,862.92元，其中1,850,730,981.36元预计将于2026年度确认收入。\",\"subject_scope\":\"consolidated_group\",\"period\":\"2025-12-31\",\"evidence_ids\":[\"source-0005\"],\"metrics\":[]}],\"limitations\":[\"本次定向补充仅阅读收入政策及营业收入成本附注，未读取完整业务概览、合同条款和分部报告；委托方、付费方、结算细节及物业出租具体租赁条款、其他服务各细项未在本任务中展开。收入确认政策按公司会计政策所述，未逐合同验证。\"]},\"scale_and_mix\":{\"status\":\"unclear\",\"narrative_facts\":[],\"limitations\":[\"本次定向补充仅回答收入形成与确认时点/进度，未读取该要素，未形成观察；不表示报告未披露。\"]},\"operations_and_inputs\":{\"status\":\"unclear\",\"narrative_facts\":[],\"limitations\":[\"本次定向补充仅回答收入形成与确认时点/进度，未读取该要素，未形成观察；不表示报告未披露。\"]},\"customers_channels_markets\":{\"status\":\"unclear\",\"narrative_facts\":[],\"limitations\":[\"本次定向补充仅回答收入形成与确认时点/进度，未读取该要素，未形成观察；不表示报告未披露。\"]},\"operating_drivers\":{\"status\":\"unclear\",\"narrative_facts\":[],\"limitations\":[\"本次定向补充仅回答收入形成与确认时点/进度，未读取该要素，未形成观察；不表示报告未披露。\"]},\"material_changes\":{\"status\":\"unclear\",\"narrative_facts\":[],\"limitations\":[\"本次定向补充仅回答收入形成与确认时点/进度，未读取该要素，未形成观察；不表示报告未披露。\"]}}}",
+      "response_payload": {
+        "elements": {
+          "business_structure": {
+            "status": "unclear",
+            "narrative_facts": [],
+            "limitations": [
+              "本次定向补充仅回答收入形成与确认时点/进度，未读取该要素，未形成观察；不表示报告未披露。"
+            ]
+          },
+          "products_services": {
+            "status": "unclear",
+            "narrative_facts": [],
+            "limitations": [
+              "本次定向补充仅回答收入形成与确认时点/进度，未读取该要素，未形成观察；不表示报告未披露。"
+            ]
+          },
+          "revenue_model": {
+            "status": "observed",
+            "narrative_facts": [
+              {
+                "fact_id": "rev-001",
+                "text": "公司履行合同履约义务、客户取得相关商品或服务控制权时确认收入；合同含多项履约义务的，在合同开始日按各单项履约义务所承诺商品或服务单独售价的相对比例分摊交易价格，并按分摊至各单项履约义务的交易价格计量收入。",
+                "subject_scope": "consolidated_group",
+                "period": "2025年度",
+                "evidence_ids": [
+                  "source-0001"
+                ],
+                "metrics": []
+              },
+              {
+                "fact_id": "rev-002",
+                "text": "满足以下条件之一时属于某一时段内履行履约义务：客户在公司履约同时即取得并消耗公司履约带来的经济利益；客户能够控制公司履约过程中在建的商品；公司履约过程中产出的商品具有不可替代用途且公司在整个合同期间内有权就累计至今已完成履约部分收取款项；否则属于某一时点履行。对于某一时段内履行的履约义务，公司在该段时间内按履约进度确认收入；履约进度不能合理确定且已发生成本预计能够得到补偿的，按已发生成本金额确认收入，直到履约进度能够合理确定为止。",
+                "subject_scope": "consolidated_group",
+                "period": "2025年度",
+                "evidence_ids": [
+                  "source-0001",
+                  "source-0002"
+                ],
+                "metrics": []
+              },
+              {
+                "fact_id": "rev-003",
+                "text": "公司房地产销售属于在某一时点履行的履约义务；收入确认需满足开发产品已经完工、验收合格并达到销售合同约定的交付条件，公司已签订销售合同并履行合同规定的义务、办理交房手续（或根据购房合同约定视同客户接收），且已收取货款或取得收款权利、相关经济利益很可能流入。",
+                "subject_scope": "consolidated_group",
+                "period": "2025年度",
+                "evidence_ids": [
+                  "source-0002"
+                ],
+                "metrics": []
+              },
+              {
+                "fact_id": "rev-004",
+                "text": "公司提供建筑施工服务属于在某一时段内履行的履约义务，根据已发生成本占预计总成本的比例确定提供服务的履约进度，并按履约进度确认收入；履约进度不能合理确定且已发生成本预计能够得到补偿的，按已发生成本金额确认收入，直到履约进度能够合理确定为止。",
+                "subject_scope": "consolidated_group",
+                "period": "2025年度",
+                "evidence_ids": [
+                  "source-0002"
+                ],
+                "metrics": []
+              },
+              {
+                "fact_id": "rev-005",
+                "text": "物业出租按租赁合同、协议约定的承租日期与金额，在相关经济利益很可能流入时确认出租物业收入的实现。",
+                "subject_scope": "consolidated_group",
+                "period": "2025年度",
+                "evidence_ids": [
+                  "source-0002"
+                ],
+                "metrics": []
+              },
+              {
+                "fact_id": "rev-006",
+                "text": "其他服务或劳务因客户在公司履约的同时即取得并消耗公司履约所带来的经济利益，公司将其作为在某一时段内履行的履约义务，于提供服务的会计期间按照履约进度确认收入。",
+                "subject_scope": "consolidated_group",
+                "period": "2025年度",
+                "evidence_ids": [
+                  "source-0002",
+                  "source-0003"
+                ],
+                "metrics": []
+              },
+              {
+                "fact_id": "rev-007",
+                "text": "公司向客户销售房地产的销售合同在房地产预售时订立，公司在房地产完工并验收合格、达到销售合同约定的交付条件，并在客户取得相关商品控制权时点确认销售收入实现；公司向客户提供建造合同及其他服务，该服务为一段时间履行的履约义务，公司在提供服务的过程中确认收入。",
+                "subject_scope": "consolidated_group",
+                "period": "2025年度",
+                "evidence_ids": [
+                  "source-0005"
+                ],
+                "metrics": []
+              },
+              {
+                "fact_id": "rev-008",
+                "text": "截至2025年12月31日，公司分摊至尚未履行（或部分未履行）履约义务的交易价格主要为尚未达到房地产销售合同约定交付条件的销售合同交易价格以及建造合同的预期未来收入；公司预计在未来1-3年内，在房产完工并验收合格、达到交付条件、客户取得相关商品或服务控制权时点确认房地产销售收入。本报告期末已签订合同但尚未履行或尚未履行完毕的履约义务所对应收入金额为2,085,780,862.92元，其中1,850,730,981.36元预计将于2026年度确认收入。",
+                "subject_scope": "consolidated_group",
+                "period": "2025-12-31",
+                "evidence_ids": [
+                  "source-0005"
+                ],
+                "metrics": []
+              }
+            ],
+            "limitations": [
+              "本次定向补充仅阅读收入政策及营业收入成本附注，未读取完整业务概览、合同条款和分部报告；委托方、付费方、结算细节及物业出租具体租赁条款、其他服务各细项未在本任务中展开。收入确认政策按公司会计政策所述，未逐合同验证。"
+            ]
+          },
+          "scale_and_mix": {
+            "status": "unclear",
+            "narrative_facts": [],
+            "limitations": [
+              "本次定向补充仅回答收入形成与确认时点/进度，未读取该要素，未形成观察；不表示报告未披露。"
+            ]
+          },
+          "operations_and_inputs": {
+            "status": "unclear",
+            "narrative_facts": [],
+            "limitations": [
+              "本次定向补充仅回答收入形成与确认时点/进度，未读取该要素，未形成观察；不表示报告未披露。"
+            ]
+          },
+          "customers_channels_markets": {
+            "status": "unclear",
+            "narrative_facts": [],
+            "limitations": [
+              "本次定向补充仅回答收入形成与确认时点/进度，未读取该要素，未形成观察；不表示报告未披露。"
+            ]
+          },
+          "operating_drivers": {
+            "status": "unclear",
+            "narrative_facts": [],
+            "limitations": [
+              "本次定向补充仅回答收入形成与确认时点/进度，未读取该要素，未形成观察；不表示报告未披露。"
+            ]
+          },
+          "material_changes": {
+            "status": "unclear",
+            "narrative_facts": [],
+            "limitations": [
+              "本次定向补充仅回答收入形成与确认时点/进度，未读取该要素，未形成观察；不表示报告未披露。"
+            ]
+          }
+        }
+      },
+      "usage": {
+        "input_tokens": 11061,
+        "output_tokens": 6437,
+        "total_tokens": 17498
+      }
+    },
+    {
+      "request_id": "bp-work-7dc225191edab104b6a54bf2:workpaper:review:shard-01",
+      "purpose": "review_profile_workpaper",
+      "request_hash": "73134e8b61afc779615b5d57a03435019c31f7d4afa4a2b2259fedfd294d2af2",
+      "response_hash": "9bbdabf77d77b5c78a45b3fb9381e7a889246acee4a01b3e2b62423b5a18c0fe",
+      "finish_reason": "stop",
+      "source_label": "scorpio:grok-4.7",
+      "model": "grok-4.7",
+      "selected_profile": "workpaper_review__scorpio_grok",
+      "logical_profile": "workpaper_review",
+      "reasoning_effort": "high",
+      "route_fingerprint": "be576e9c85a9e5451cd787ce53d2961c01db33ba928e815b87b35390e6b4a69f",
+      "contract_status": "accepted",
+      "raw_content": "{\"findings\":[],\"reviewed_fact_ids\":[\"rev-001\",\"rev-002\",\"rev-003\",\"rev-004\",\"rev-005\",\"rev-006\",\"rev-007\",\"rev-008\"]}",
+      "response_payload": {
+        "findings": [],
+        "reviewed_fact_ids": [
+          "rev-001",
+          "rev-002",
+          "rev-003",
+          "rev-004",
+          "rev-005",
+          "rev-006",
+          "rev-007",
+          "rev-008"
+        ]
+      },
+      "usage": {
+        "input_tokens": 12351,
+        "output_tokens": 45,
+        "total_tokens": 19057
+      }
+    },
+    {
+      "request_id": "bp-work-7dc225191edab104b6a54bf2:workpaper:review:macro",
+      "purpose": "review_profile_workpaper",
+      "request_hash": "f77540b9e825400466ebd6b3edafca1d64ee2c1a6d83732fa8fede3a261e9804",
+      "response_hash": "8c8dba297b0d685800b9ab1a02ad07c6daf8a407e7deeffad98fbcf565e83ce5",
+      "finish_reason": "stop",
+      "source_label": "scorpio:chatgpt-sol",
+      "model": "gpt-6.2-sol",
+      "selected_profile": "workpaper_review__scorpio_chatgpt_sol",
+      "logical_profile": "workpaper_review",
+      "reasoning_effort": "xhigh",
+      "route_fingerprint": "be576e9c85a9e5451cd787ce53d2961c01db33ba928e815b87b35390e6b4a69f",
+      "contract_status": "accepted",
+      "raw_content": "{\n  \"reviewed_fact_ids\": [],\n  \"findings\": [],\n  \"source_requests\": [\n    {\n      \"element\": \"revenue_model\",\n      \"question\": \"年报能将收入政策中的“其他服务或劳务”对应到哪些具体业务？对能够对应的主要业务，公司承担什么合同责任、交付什么服务，对价及收入确认所用的履约进度分别依据什么确定？\",\n      \"reason\": \"所选收入政策仅说明客户在公司履约的同时取得并消耗经济利益，以及公司按履约进度确认收入。收入表虽单列“棚改项目管理服务收入”，但所选片段未明确该项目与上述政策的对应关系，也未说明具体交付或收费依据。\",\n      \"priority\": \"core\"\n    },\n    {\n      \"element\": \"revenue_model\",\n      \"question\": \"就公司实际履行的工程施工合同，年报是否说明客户应付的工程价款依据什么确定、按什么条件办理结算？\",\n      \"reason\": \"所选附注说明了建筑施工服务按已发生成本占预计总成本的比例计量履约进度，但这一会计计量方法不能说明合同工程价款如何形成或结算。\",\n      \"priority\": \"supplementary\"\n    }\n  ]\n}",
+      "response_payload": {
+        "reviewed_fact_ids": [],
+        "findings": [],
+        "source_requests": [
+          {
+            "element": "revenue_model",
+            "question": "年报能将收入政策中的“其他服务或劳务”对应到哪些具体业务？对能够对应的主要业务，公司承担什么合同责任、交付什么服务，对价及收入确认所用的履约进度分别依据什么确定？",
+            "reason": "所选收入政策仅说明客户在公司履约的同时取得并消耗经济利益，以及公司按履约进度确认收入。收入表虽单列“棚改项目管理服务收入”，但所选片段未明确该项目与上述政策的对应关系，也未说明具体交付或收费依据。",
+            "priority": "core"
+          },
+          {
+            "element": "revenue_model",
+            "question": "就公司实际履行的工程施工合同，年报是否说明客户应付的工程价款依据什么确定、按什么条件办理结算？",
+            "reason": "所选附注说明了建筑施工服务按已发生成本占预计总成本的比例计量履约进度，但这一会计计量方法不能说明合同工程价款如何形成或结算。",
+            "priority": "supplementary"
+          }
+        ]
+      },
+      "usage": {
+        "input_tokens": 12532,
+        "output_tokens": 1564,
+        "total_tokens": 14096
+      }
+    }
+  ]
+}

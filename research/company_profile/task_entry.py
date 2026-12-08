@@ -195,7 +195,9 @@ class CompanyProfileTaskPlan(_PlanModel):
     source_gap_follow_up: bool = False
     high_output_compact_mode: bool = False
     # Optional consumption identity; omission preserves historical plan hashes.
-    review_owner_binding_policy: Literal["unique_existing_fact_id.v1"] | None = None
+    review_owner_binding_policy: Literal[
+        "unique_existing_fact_id.v1", "unique_existing_fact_id_and_review_local_additions.v2",
+    ] | None = None
     workpaper_review_policy: Literal["company_profile_workpaper_review.v19.focused-source-review"] | None = None
     workpaper_semantic_boundary_policy: Literal["company_profile_semantic_boundary.v2"] | None = None
     focused_review_shard_size: int | None = Field(default=None, ge=1, le=30)

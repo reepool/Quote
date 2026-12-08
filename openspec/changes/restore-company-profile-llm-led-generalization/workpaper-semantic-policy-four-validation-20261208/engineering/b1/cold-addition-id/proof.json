@@ -1,0 +1,40 @@
+{
+  "v2": {
+    "allocated": {
+      "M:macro-01": "review-add:M:macro-01:local-f9ac81fd44f89991",
+      "M:macro-02": "review-add:M:macro-02:local-e59af4b95b5f77d4"
+    },
+    "old_fact_count": 42,
+    "new_controlled_fact_count": 44,
+    "old_facts_unchanged": true,
+    "actual_macro_response_sha256": "d8433bb3fccde32d599e4a2d267b9b9d4b3be055afd6a4921ba09defe2ba2eca",
+    "existing_id_hashes": {
+      "review-add:M:macro-01": "11360736b1d920230b53b40ee27cc2d0c881915cb41f2bbedd981ad57cf8bf8a",
+      "review-add:M:macro-02": "b68389b117d311019c06394d15e01276cfed46dbdf0645986631d2e54210b076"
+    },
+    "controlled_own_final": true,
+    "supplier_calls": 0,
+    "new_model_responses": 0,
+    "deterministic": true
+  },
+  "legacy:None": {
+    "collision_rejections": 2,
+    "status": "incomplete",
+    "old_facts_unchanged": true
+  },
+  "legacy:unique_existing_fact_id.v1": {
+    "collision_rejections": 2,
+    "status": "incomplete",
+    "old_facts_unchanged": true
+  },
+  "rejected:source": {
+    "controlled_additions_accepted": 0,
+    "old_facts_unchanged": true,
+    "own_final_calls": 0
+  },
+  "rejected:out_of_scope": {
+    "controlled_additions_accepted": 0,
+    "old_facts_unchanged": true,
+    "own_final_calls": 0
+  }
+}

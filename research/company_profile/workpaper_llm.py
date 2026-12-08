@@ -209,7 +209,7 @@ def workpaper_processing_identity(
     focused_review: bool = False,
     semantic_boundary_policy: str | None = None,
 ) -> dict[str, Any]:
-    from .workpaper_review import REVIEW_OWNER_BINDING_FLAG, REVIEW_OWNER_BINDING_POLICY
+    from .workpaper_review import REVIEW_OWNER_BINDING_FLAG, REVIEW_OWNER_BINDING_POLICIES
 
     if focused_review and (
         not review or not subject_scope_limits
@@ -217,7 +217,7 @@ def workpaper_processing_identity(
     ):
         raise ValueError("focused_review requires stage-bound source review with subject scope limits")
     if review_owner_binding_policy is not None and (
-        review_owner_binding_policy != REVIEW_OWNER_BINDING_POLICY or not review
+        review_owner_binding_policy not in REVIEW_OWNER_BINDING_POLICIES or not review
         or not subject_scope_limits or business_role_review_policy != BUSINESS_ROLE_INDEPENDENT_CORE_POLICY
     ):
         raise ValueError("review_owner_binding_policy requires stage-bound source review")

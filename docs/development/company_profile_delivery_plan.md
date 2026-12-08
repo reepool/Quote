@@ -1,5 +1,7 @@
 # 公司画像交付路径与开发任务卡
 
+2026-12-08 [6.HI实效执行/独审及冷修收口](../../openspec/changes/restore-company-profile-llm-led-generalization/workpaper-semantic-policy-four-validation-20261208/result.md)：第一创业两全文否定真实收窄并终核，保隆两行业scope/9指标真实限用；12正确对照全保留。江苏分部原文/天健收入政策补出21条有源解释，余缺/单位限制保留。3链完整/保隆编号消费1失败不改，终态后新V2只离线修新增ID命名并8直接兼容通过，无追加调用或主139649写。4稿/15读次/187当前内容隔离交，23物理613050账/unknown、99原件＋316继承核hash后清约39.3MB；本卡不再追尾窗。下一正式20/100需明确新方案与授权，既有研究API继续可用，不回算旧分或自动生产。
+
 2026-12-08 [6.HH合并卡已交付](../../openspec/changes/restore-company-profile-llm-led-generalization/workpaper-semantic-boundary-api-delivery-20261208/result.md)：A冻口径/独审，B1原owner显式semantic_boundary.v2及互补补读/15定向验证，B2原writer-reader预演和幂等/10边界；A已精确追加48至主研究139家649文件，并核实际LAN20详情/批量/目录全等，原119投影/601字节保护。0新LLM/重启/配置或自动生产，普通缺项及原限制随API可读；旧HG98.89%/31/33不改，离线接线不称模型理解已提升。下一仅针对具体研究需求或有可检验改进的有界语义验证，不重跑整组/自动新20或100；必要证据一套后清本人副本。
 
 2026-12-08 当前[6.HG原十一份补交收口](../../openspec/changes/restore-company-profile-llm-led-generalization/workpaper-original-eleven-research-delivery-20261208/result.md)：11/11实际全链完成、无未派/停因，旧HE安全9不重抽；沿原Writer/ReadService合20份854当前对象/48读次，JSON/人读/API加载准备及query/export/fresh一致。11份独核428/450对象、359唯一束355支持（98.89%，2未确证/2主体标签），原核心31/33仅研究诊断；江苏/天健缺项保留不拒稿，第一创业/保隆局部UseReview保护，原自动成绩不追改。126新物理/4恢复/4605482账/8848.141秒、费用unknown；十二host正常终态，345新原件＋301hash父档引用一套归档。后续以实际研究使用与具体问题补读为主，任何主API发布/新正式20/100须另行冻结和明确批准；不借本卡余额、不因补交当旧HE/S2通过，主119601/shared13/并行改动保持。

@@ -1,0 +1,177 @@
+{
+  "stocks": {
+    "002797.SZ": {
+      "seed_output_root": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-semantic-policy-four-validation-20261208/engineering/b1/inputs/companies/002797.SZ/output",
+      "records": [
+        {
+          "path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-semantic-policy-four-validation-20261208/engineering/b1/inputs/companies/002797.SZ/output/company_profile_common_core.v1/bp-work-6baacf2cbefc1af60d2da50c.json",
+          "sha256": "2180b4b719b089d8ed833e91cdd72e1853fde8855d8c3b667857f961eb74722b",
+          "work_id": "bp-work-6baacf2cbefc1af60d2da50c",
+          "source_path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-original-eleven-research-delivery-20261208/delivery/company_profile_common_core.v1/bp-work-6baacf2cbefc1af60d2da50c.json",
+          "source_sha256": "2180b4b719b089d8ed833e91cdd72e1853fde8855d8c3b667857f961eb74722b",
+          "runtime_relative_path": "companies/002797.SZ/output/company_profile_common_core.v1/bp-work-6baacf2cbefc1af60d2da50c.json"
+        },
+        {
+          "path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-semantic-policy-four-validation-20261208/engineering/b1/inputs/companies/002797.SZ/output/company_profile_common_core.v1/bp-work-4556e7fb5f33c79b313c3e14.json",
+          "sha256": "b62541d671fbb6ed0d56d98f4e6d1c09b8fa3bf0bb57174d2cb1e5a09e29e3a6",
+          "work_id": "bp-work-4556e7fb5f33c79b313c3e14",
+          "source_path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-original-eleven-research-delivery-20261208/delivery/company_profile_common_core.v1/bp-work-4556e7fb5f33c79b313c3e14.json",
+          "source_sha256": "b62541d671fbb6ed0d56d98f4e6d1c09b8fa3bf0bb57174d2cb1e5a09e29e3a6",
+          "runtime_relative_path": "companies/002797.SZ/output/company_profile_common_core.v1/bp-work-4556e7fb5f33c79b313c3e14.json"
+        },
+        {
+          "path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-semantic-policy-four-validation-20261208/engineering/b1/inputs/companies/002797.SZ/output/company_profile_common_core.v1/bp-work-1e23e381636455ed15038d44.json",
+          "sha256": "8fcb1a05c55216169fbce0e396eb00d4b6fedbe4e7b5828c954fcadc4cf0822c",
+          "work_id": "bp-work-1e23e381636455ed15038d44",
+          "source_path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-original-eleven-research-delivery-20261208/delivery/company_profile_common_core.v1/bp-work-1e23e381636455ed15038d44.json",
+          "source_sha256": "8fcb1a05c55216169fbce0e396eb00d4b6fedbe4e7b5828c954fcadc4cf0822c",
+          "runtime_relative_path": "companies/002797.SZ/output/company_profile_common_core.v1/bp-work-1e23e381636455ed15038d44.json"
+        }
+      ],
+      "report": {
+        "instrument_id": "002797.SZ",
+        "report_id": "asset_f927d70e643e812757d3f832f31fa3d5",
+        "document_version": "396c735b923c8f1b49caa4a9fdb70c79d045c0732d2ba63d3bacafb8fe43965f",
+        "report_period": "2025-12-31",
+        "published_at": "2026-04-28T16:00:00+00:00",
+        "document_type": "annual_report"
+      },
+      "reading_work_id": "bp-work-6baacf2cbefc1af60d2da50c",
+      "workpaper_sha256": "ce7fbcb570975e0069fbf83ac857b8cbbc9918b96d2ba247aa5da1c027718083",
+      "current_profile_sha256": "9997e97981e017510915223bcfc5cd989bb6d84058250d97bb39fe1c58656264",
+      "current_fact_count": 44
+    },
+    "603197.SH": {
+      "seed_output_root": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-semantic-policy-four-validation-20261208/engineering/b1/inputs/companies/603197.SH/output",
+      "records": [
+        {
+          "path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-semantic-policy-four-validation-20261208/engineering/b1/inputs/companies/603197.SH/output/company_profile_common_core.v1/bp-work-5edba65ac6f4af11f0472dc4.json",
+          "sha256": "b27fc313efd0e9086b8caa667e646509ac657454873482df38fe9d27b75851f4",
+          "work_id": "bp-work-5edba65ac6f4af11f0472dc4",
+          "source_path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-original-eleven-research-delivery-20261208/delivery/company_profile_common_core.v1/bp-work-5edba65ac6f4af11f0472dc4.json",
+          "source_sha256": "b27fc313efd0e9086b8caa667e646509ac657454873482df38fe9d27b75851f4",
+          "runtime_relative_path": "companies/603197.SH/output/company_profile_common_core.v1/bp-work-5edba65ac6f4af11f0472dc4.json"
+        },
+        {
+          "path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-semantic-policy-four-validation-20261208/engineering/b1/inputs/companies/603197.SH/output/company_profile_common_core.v1/bp-work-fb197e09f2141451ebe8e550.json",
+          "sha256": "ef489b6a6a9b216d47c6be4b595fa2becec370ca17c2739da116013b2125ee01",
+          "work_id": "bp-work-fb197e09f2141451ebe8e550",
+          "source_path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-original-eleven-research-delivery-20261208/delivery/company_profile_common_core.v1/bp-work-fb197e09f2141451ebe8e550.json",
+          "source_sha256": "ef489b6a6a9b216d47c6be4b595fa2becec370ca17c2739da116013b2125ee01",
+          "runtime_relative_path": "companies/603197.SH/output/company_profile_common_core.v1/bp-work-fb197e09f2141451ebe8e550.json"
+        }
+      ],
+      "report": {
+        "instrument_id": "603197.SH",
+        "report_id": "asset_9ef86285611ae1e09e388895adf4e2e8",
+        "document_version": "81292f2b6e20d876f6416a4b3f4070d7895b76b1fd460cf1bd8ba7120bf8dbb6",
+        "report_period": "2025-12-31",
+        "published_at": "2026-04-27T16:00:00+00:00",
+        "document_type": "annual_report"
+      },
+      "reading_work_id": "bp-work-fb197e09f2141451ebe8e550",
+      "workpaper_sha256": "895e68fce7f2fed3a853a600b2f8bba7045b5549324c23465724c139a5c9b338",
+      "current_profile_sha256": "36d260175f0d27f5482867100c1fb1f0679fd21e427e86a3c2bde22f3a00322e",
+      "current_fact_count": 42
+    },
+    "600919.SH": {
+      "seed_output_root": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-semantic-policy-four-validation-20261208/engineering/b1/inputs/companies/600919.SH/output",
+      "records": [
+        {
+          "path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-semantic-policy-four-validation-20261208/engineering/b1/inputs/companies/600919.SH/output/company_profile_common_core.v1/bp-work-01fcd3676e76b84198005e2e.json",
+          "sha256": "560334e75a4e2785ef954cedcf195eded69c34ecfd178744c2d0a8108b2854be",
+          "work_id": "bp-work-01fcd3676e76b84198005e2e",
+          "source_path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-original-eleven-research-delivery-20261208/delivery/company_profile_common_core.v1/bp-work-01fcd3676e76b84198005e2e.json",
+          "source_sha256": "560334e75a4e2785ef954cedcf195eded69c34ecfd178744c2d0a8108b2854be",
+          "runtime_relative_path": "companies/600919.SH/output/company_profile_common_core.v1/bp-work-01fcd3676e76b84198005e2e.json"
+        },
+        {
+          "path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-semantic-policy-four-validation-20261208/engineering/b1/inputs/companies/600919.SH/output/company_profile_common_core.v1/bp-work-c57a2b51f1a54b5cc11b6267.json",
+          "sha256": "4a602b9dab11f0a8285b5d07ea31906b260537aa1bf83ded8ddd2b68772982ab",
+          "work_id": "bp-work-c57a2b51f1a54b5cc11b6267",
+          "source_path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-original-eleven-research-delivery-20261208/delivery/company_profile_common_core.v1/bp-work-c57a2b51f1a54b5cc11b6267.json",
+          "source_sha256": "4a602b9dab11f0a8285b5d07ea31906b260537aa1bf83ded8ddd2b68772982ab",
+          "runtime_relative_path": "companies/600919.SH/output/company_profile_common_core.v1/bp-work-c57a2b51f1a54b5cc11b6267.json"
+        },
+        {
+          "path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-semantic-policy-four-validation-20261208/engineering/b1/inputs/companies/600919.SH/output/company_profile_common_core.v1/bp-work-1288ff6c6229f158f1c63389.json",
+          "sha256": "d23628deb3f9ee712938d5eb752ed5525a4653d8ee20d80f816deb8849b154d3",
+          "work_id": "bp-work-1288ff6c6229f158f1c63389",
+          "source_path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-original-eleven-research-delivery-20261208/delivery/company_profile_common_core.v1/bp-work-1288ff6c6229f158f1c63389.json",
+          "source_sha256": "d23628deb3f9ee712938d5eb752ed5525a4653d8ee20d80f816deb8849b154d3",
+          "runtime_relative_path": "companies/600919.SH/output/company_profile_common_core.v1/bp-work-1288ff6c6229f158f1c63389.json"
+        }
+      ],
+      "report": {
+        "instrument_id": "600919.SH",
+        "report_id": "asset_ddffa4934f93871ebc3a56fbee9bd509",
+        "document_version": "63f6612a6d97530a7572ddf7ead66e8b61c97d7b5c72197e2d0ed94b7c36d566",
+        "report_period": "2025-12-31",
+        "published_at": "2026-04-28T16:00:00+00:00",
+        "document_type": "annual_report"
+      },
+      "reading_work_id": "bp-work-c57a2b51f1a54b5cc11b6267",
+      "workpaper_sha256": "c23bba0dc627f82c6322eb430c5bc8a621815e98e3ce0d87a1a76c2ebd6df55f",
+      "current_profile_sha256": "7f97b9e5bac10c63ddb981c7a638882c46795be41890d603109d1b057062429b",
+      "current_fact_count": 35
+    },
+    "000090.SZ": {
+      "seed_output_root": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-semantic-policy-four-validation-20261208/engineering/b1/inputs/companies/000090.SZ/output",
+      "records": [
+        {
+          "path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-semantic-policy-four-validation-20261208/engineering/b1/inputs/companies/000090.SZ/output/company_profile_common_core.v1/bp-work-a63d0c3a3fa785be95c112dc.json",
+          "sha256": "cff5523b36864a2037bdf1776ad514bdcf37cc478a4554c4652d1491ab858b6d",
+          "work_id": "bp-work-a63d0c3a3fa785be95c112dc",
+          "source_path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-original-eleven-research-delivery-20261208/delivery/company_profile_common_core.v1/bp-work-a63d0c3a3fa785be95c112dc.json",
+          "source_sha256": "cff5523b36864a2037bdf1776ad514bdcf37cc478a4554c4652d1491ab858b6d",
+          "runtime_relative_path": "companies/000090.SZ/output/company_profile_common_core.v1/bp-work-a63d0c3a3fa785be95c112dc.json"
+        },
+        {
+          "path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-semantic-policy-four-validation-20261208/engineering/b1/inputs/companies/000090.SZ/output/company_profile_common_core.v1/bp-work-d86c00727f6f7d59667e491c.json",
+          "sha256": "366d1235fa99883227842363be9bb00b35f6c5a054bcf95e70162e69a8e558e0",
+          "work_id": "bp-work-d86c00727f6f7d59667e491c",
+          "source_path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-original-eleven-research-delivery-20261208/delivery/company_profile_common_core.v1/bp-work-d86c00727f6f7d59667e491c.json",
+          "source_sha256": "366d1235fa99883227842363be9bb00b35f6c5a054bcf95e70162e69a8e558e0",
+          "runtime_relative_path": "companies/000090.SZ/output/company_profile_common_core.v1/bp-work-d86c00727f6f7d59667e491c.json"
+        },
+        {
+          "path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-semantic-policy-four-validation-20261208/engineering/b1/inputs/companies/000090.SZ/output/company_profile_common_core.v1/bp-work-0e2c7319ff45093cb0c2c5ac.json",
+          "sha256": "778c5266f119def29fd2c00d2980d19453a43831a4d72641ea1e4cca577ede59",
+          "work_id": "bp-work-0e2c7319ff45093cb0c2c5ac",
+          "source_path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-original-eleven-research-delivery-20261208/delivery/company_profile_common_core.v1/bp-work-0e2c7319ff45093cb0c2c5ac.json",
+          "source_sha256": "778c5266f119def29fd2c00d2980d19453a43831a4d72641ea1e4cca577ede59",
+          "runtime_relative_path": "companies/000090.SZ/output/company_profile_common_core.v1/bp-work-0e2c7319ff45093cb0c2c5ac.json"
+        }
+      ],
+      "report": {
+        "instrument_id": "000090.SZ",
+        "report_id": "asset_7199be8e3640cea030aa3fd5fb0a7fda",
+        "document_version": "64ecdad2e6395d1f9f94137ad4a13619e823c05150b87fe9d50f55d9040e33d6",
+        "report_period": "2025-12-31",
+        "published_at": "2026-04-20T16:00:00+00:00",
+        "document_type": "annual_report"
+      },
+      "reading_work_id": "bp-work-0e2c7319ff45093cb0c2c5ac",
+      "workpaper_sha256": "433aedc3b7bb8aea669f93a9043b952bb5b56584dd187a37f61698d966faaa68",
+      "current_profile_sha256": "1bd639d40dd2e76977bd8ae10373ada17be5b91a7f3657920804bd5a921ffb5d",
+      "current_fact_count": 45
+    }
+  },
+  "original_hg_delivery": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-original-eleven-research-delivery-20261208/delivery",
+  "input_files": {
+    "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-semantic-policy-four-validation-20261208/engineering/b1/inputs/companies/002797.SZ/output/company_profile_common_core.v1/bp-work-6baacf2cbefc1af60d2da50c.json": "2180b4b719b089d8ed833e91cdd72e1853fde8855d8c3b667857f961eb74722b",
+    "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-semantic-policy-four-validation-20261208/engineering/b1/inputs/companies/002797.SZ/output/company_profile_common_core.v1/bp-work-4556e7fb5f33c79b313c3e14.json": "b62541d671fbb6ed0d56d98f4e6d1c09b8fa3bf0bb57174d2cb1e5a09e29e3a6",
+    "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-semantic-policy-four-validation-20261208/engineering/b1/inputs/companies/002797.SZ/output/company_profile_common_core.v1/bp-work-1e23e381636455ed15038d44.json": "8fcb1a05c55216169fbce0e396eb00d4b6fedbe4e7b5828c954fcadc4cf0822c",
+    "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-semantic-policy-four-validation-20261208/engineering/b1/inputs/companies/603197.SH/output/company_profile_common_core.v1/bp-work-5edba65ac6f4af11f0472dc4.json": "b27fc313efd0e9086b8caa667e646509ac657454873482df38fe9d27b75851f4",
+    "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-semantic-policy-four-validation-20261208/engineering/b1/inputs/companies/603197.SH/output/company_profile_common_core.v1/bp-work-fb197e09f2141451ebe8e550.json": "ef489b6a6a9b216d47c6be4b595fa2becec370ca17c2739da116013b2125ee01",
+    "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-semantic-policy-four-validation-20261208/engineering/b1/inputs/companies/600919.SH/output/company_profile_common_core.v1/bp-work-01fcd3676e76b84198005e2e.json": "560334e75a4e2785ef954cedcf195eded69c34ecfd178744c2d0a8108b2854be",
+    "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-semantic-policy-four-validation-20261208/engineering/b1/inputs/companies/600919.SH/output/company_profile_common_core.v1/bp-work-c57a2b51f1a54b5cc11b6267.json": "4a602b9dab11f0a8285b5d07ea31906b260537aa1bf83ded8ddd2b68772982ab",
+    "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-semantic-policy-four-validation-20261208/engineering/b1/inputs/companies/600919.SH/output/company_profile_common_core.v1/bp-work-1288ff6c6229f158f1c63389.json": "d23628deb3f9ee712938d5eb752ed5525a4653d8ee20d80f816deb8849b154d3",
+    "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-semantic-policy-four-validation-20261208/engineering/b1/inputs/companies/000090.SZ/output/company_profile_common_core.v1/bp-work-a63d0c3a3fa785be95c112dc.json": "cff5523b36864a2037bdf1776ad514bdcf37cc478a4554c4652d1491ab858b6d",
+    "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-semantic-policy-four-validation-20261208/engineering/b1/inputs/companies/000090.SZ/output/company_profile_common_core.v1/bp-work-d86c00727f6f7d59667e491c.json": "366d1235fa99883227842363be9bb00b35f6c5a054bcf95e70162e69a8e558e0",
+    "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-semantic-policy-four-validation-20261208/engineering/b1/inputs/companies/000090.SZ/output/company_profile_common_core.v1/bp-work-0e2c7319ff45093cb0c2c5ac.json": "778c5266f119def29fd2c00d2980d19453a43831a4d72641ea1e4cca577ede59",
+    "/home/python/Quote/data/QuoteBak/company-profile-6hc-b2-6hi-seal-U9wvXDmh/native/603197.SH.json.gz": "21a5b73ac4cdfe4756fff98432ab094514d2e95b4696d8234dc0f08620f38a70"
+  },
+  "preserve_independent_limits": true,
+  "old_review_answers_not_model_input": true
+}

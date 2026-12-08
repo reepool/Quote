@@ -1,0 +1,25 @@
+{
+  "state": "native_handoff_complete_B1_inputs_ready",
+  "native_path": "/home/python/Quote/data/QuoteBak/company-profile-6hc-b2-6hi-seal-U9wvXDmh/native/603197.SH.json.gz",
+  "native_sha256": "21a5b73ac4cdfe4756fff98432ab094514d2e95b4696d8234dc0f08620f38a70",
+  "removed_duplicate_bytes": 158271,
+  "four_planned_and_eleven_parent_records_unchanged": true,
+  "all_input_refs_valid": true,
+  "metadata_sha256": {
+    "cache-index.json": "bd1b0a2440d5235cbf2a5ee0f9be3a3c9605261d09010b039ce2ce8d8d6bbcdd",
+    "plans-index.json": "d2f05e41bc01c7dfd94b256c0931dde9ace6bb6833279abe8d8374caa9d1caee",
+    "parents-index.json": "1550bc60894df49d197dad70f07df33a3054743783e51a9874fead834a3a4068"
+  },
+  "human_authority_created_by_B1": false,
+  "host_starts_by_B1": 0,
+  "supplier_calls": 0,
+  "main_writes": 0,
+  "approval_file_exists": false,
+  "group_start_file_exists": false,
+  "previous_metadata_sha256": {
+    "cache-index.json": "5c6ddbca710cbd07e6aec735e6d0ea4b76708649007c96d823352b780f925f50",
+    "parents-index.json": "2825a2901350cf7afce9a6ee47db8e2649484634dfc4b1eeddc37c40af5e3854",
+    "plans-index.json": "a40a8953c23a421e028bdac527d6246457ab39f9c2153e4c220e3753ecdc0466"
+  },
+  "parent_archive_verified": true
+}

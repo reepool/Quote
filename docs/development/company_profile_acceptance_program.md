@@ -1,5 +1,7 @@
 # 公司画像分阶段验收计划
 
+2026-12-08 [6.HI四份限定真实验证结束](../../openspec/changes/restore-company-profile-llm-led-generalization/workpaper-semantic-policy-four-validation-20261208/result.md)：4旧问题均被新模型实际处理、12/12正确含义保留，两补读21条/32raw指标取得实质收入解释，符合本卡有限实效判据；非新99/95或未见S2。原链3完整、保隆1因新增omission ID撞旧不同事实而incomplete，原失败/8calls保留；终态后仅显式owner-binding V2冷修及8直接兼容case，0新模型/补窗。23物理/0恢复/613050已报及保守账/1483.455业务秒、费用unknown，4稿15读次187当前内容隔离交；主139649/旧分不动。99新原件＋316父档引用一套可恢复，约39.3MB本人制品已清，不自动再跑四股/20/100、主API或生产。
+
 2026-12-08 [6.HH共性语义修正与实际研究API交付完成](../../openspec/changes/restore-company-profile-llm-led-generalization/workpaper-semantic-boundary-api-delivery-20261208/result.md)：新显式semantic_boundary.v2将公司/外部行业、所选/全文边界及互补补读接原全部阶段，实际schema同步、旧默认载荷/哈希保持；15定向case分别通过，0新模型，未宣称语义成绩提高。HG20安全稿48读次/854当前内容经原writer追加，主139家649文件、原119投影/601字节不变；实际LAN20详情/批量全200且完整等于安全稿、目录139，无重启/共享配置/自动生产。缺项/局部UseReview及HG355/359、31/33旧分保持，不以发布当正式验收通过；无需再跑本组，后继真实语义验证须新有限合同。
 
 2026-12-08 [6.HG十一份限定研究补交完成](../../openspec/changes/restore-company-profile-llm-led-generalization/workpaper-original-eleven-research-delivery-20261208/result.md)：中储真实选章/江苏原稿接续及原9新run全部完整，十二host正常终止，0未派/停因；旧HE安全9复用，20份854当前对象、48读次已隔离交JSON/人读/API加载准备，原query/export/fresh/annual一致，主119601不写。A实审本11的428/450当前对象，去重359束355完整支持、2未确证/2行业统计主体标签错误＝98.89%；原完整参考31/33，江苏/天健C3部分仍有基本赚钱描述，缺项可交、不追尾窗。第一创业两条全报告否定限用、保隆两行业统计及9指标限用，原自动原分保持；不以A保护改判自动99%或旧S2。新126物理/4恢复、4363328已报＋242154未知预留＝4605482账、8848.141业务秒、费用unknown，旧3物理/135405单列排除。345新增原件＋301父档继承一套hash可恢复，供应链/普通补充可缺；原95/99/18/19、HE99.70%失败、shared13不改，不自动新20/100/主API或生产。

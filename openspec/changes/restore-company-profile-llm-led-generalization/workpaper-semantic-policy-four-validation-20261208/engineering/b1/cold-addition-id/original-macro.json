@@ -1,0 +1,11 @@
+{
+  "original_receipt": "runtime/companies/603197.SH/checkpoints/executions/6hi-603197.SH/receipts/006.json",
+  "receipt_sha256": "39c718702630388d2290f1ca497496c378acbab282d77f5322c0ad98fe9de716",
+  "raw_content": "{\n  \"reviewed_fact_ids\": [],\n  \"findings\": [\n    {\n      \"finding_id\": \"macro-01\",\n      \"element\": \"scale_and_mix\",\n      \"severity\": \"material\",\n      \"issue_type\": \"material_omission\",\n      \"action\": \"possible_omission\",\n      \"affected_fact_id\": null,\n      \"evidence_ids\": [\"source-0017\", \"source-0018\"],\n      \"explanation\": \"草稿已解释仓储式销售如何运作，但未呈现其在主营业务收入中的规模。报告按销售模式列示，2025年直发主营业务收入547,600.67万元，仓储主营业务收入305,659.83万元。宜保留表中“直发”和“仓储”的原有分类。\"\n    },\n    {\n      \"finding_id\": \"macro-02\",\n      \"element\": \"revenue_model\",\n      \"severity\": \"material\",\n      \"issue_type\": \"material_omission\",\n      \"action\": \"possible_omission\",\n      \"affected_fact_id\": null,\n      \"evidence_ids\": [\"source-0012\", \"source-0014\", \"source-0023\"],\n      \"explanation\": \"草稿分别列出最大主营产品类别TPMS及配件和工具，以及公司整体的OEM和AM收入，但未说明TPMS发射器同时销往整车配套市场和售后服务市场。前者对应新车装配，后者包括在用车辆的发射器更换需求；报告指出北美及欧盟等主要售后市场已进入更换高峰期。\"\n    }\n  ]\n}",
+  "response_sha256": "d8433bb3fccde32d599e4a2d267b9b9d4b3be055afd6a4921ba09defe2ba2eca",
+  "old_target_ids": [
+    "review-add:M:macro-01",
+    "review-add:M:macro-02"
+  ],
+  "source_classification": "real_saved_response_not_new_model_output"
+}

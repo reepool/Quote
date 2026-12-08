@@ -1,0 +1,2558 @@
+{
+  "archive": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-semantic-policy-four-validation-20261208/execution/original-execution-overlay.tar.gz",
+  "sha256": "753f3c0a41d9674526840b44d801fbb8c409012a42ce376dd9b700572b0350ae",
+  "files": [
+    {
+      "path": "app/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-hosted-prospective20-20261207/engineering/hosted_run.py",
+      "sha256": "d695baecbf4cd6c37eda9f1707176fe4169fae03fe466802c32c955f5b168a45",
+      "bytes": 45410
+    },
+    {
+      "path": "app/research/company_profile/http_tasks.py",
+      "sha256": "a17e1ec069c64fc63898b5f8ddc93bbffd301f9c0eb1e5d1e60814e97fdd4e96",
+      "bytes": 41231
+    },
+    {
+      "path": "app/research/company_profile/operations.py",
+      "sha256": "f3e625e764a6f5d3bb8ec1bf26bce7af9637fbb0ca9a59a42b96925dc4ea198d",
+      "bytes": 121411
+    },
+    {
+      "path": "app/research/company_profile/stage5_provider.py",
+      "sha256": "42fe28c5d98b0c888668b49476ee0fe72840eff44915779a97a681f8b08f5ae9",
+      "bytes": 214934
+    },
+    {
+      "path": "app/research/company_profile/task_entry.py",
+      "sha256": "d70697b1ae2ae154685bd0e779b98ff2267ea913afbaebb1b8543a73e4f94af0",
+      "bytes": 43495
+    },
+    {
+      "path": "app/research/company_profile/workpaper_llm.py",
+      "sha256": "a035562555ecb6bcb874fdbc75319fc154748719e1982350a8d2a2f9b95fb984",
+      "bytes": 85795
+    },
+    {
+      "path": "app/research/company_profile/workpaper_review.py",
+      "sha256": "2798654ecade5d201981852d653778e2712d11820a230570700f1835ce6ea040",
+      "bytes": 175061
+    },
+    {
+      "path": "app/research/company_profile/workpaper_semantic_policy.py",
+      "sha256": "71cbe92260ae3a35c800a6c4491e5c4bed031d90c7b6b34d6cd5c2f264f1e19c",
+      "bytes": 4573
+    },
+    {
+      "path": "host/000090.SZ/command.json",
+      "sha256": "0dc6ce6fae7feb5f524fde83200c7cdaafae8bff8dc27dd09216f57bb2dd18a3",
+      "bytes": 509
+    },
+    {
+      "path": "host/000090.SZ/run.json",
+      "sha256": "2376f93a7c9e59bbaa27474d540b4bfc93fdeaea3af79883b60f7a7a953587db",
+      "bytes": 429
+    },
+    {
+      "path": "host/000090.SZ/started.json",
+      "sha256": "3494e1a3c025c7eabbe1e0eb9f7dd9bac0660bbc63d280ba646807c78ef3a8f6",
+      "bytes": 74
+    },
+    {
+      "path": "host/000090.SZ/terminal.json",
+      "sha256": "329742c413e5455b7ae76e7bca777c6f0bd7cef42a3424413a5a461d31e50931",
+      "bytes": 551
+    },
+    {
+      "path": "host/002797.SZ/command.json",
+      "sha256": "915240f26e67f8d1e7fcbf3d025d2994b25ea0a45386c8070838b47251099dd3",
+      "bytes": 509
+    },
+    {
+      "path": "host/002797.SZ/run.json",
+      "sha256": "01cdc8249768de0265ae083c4f7fffe08fb5035884586696f346f3aa88e330e9",
+      "bytes": 430
+    },
+    {
+      "path": "host/002797.SZ/started.json",
+      "sha256": "edc2fa9a39a91ddb015f51a9f51e4ce06a694ff30c78a99ceab2d4ff549bab1e",
+      "bytes": 75
+    },
+    {
+      "path": "host/002797.SZ/terminal.json",
+      "sha256": "b064d6bb32e02a4a784e45ecf7338e8c2047602a70b004701a607f34a3591dfd",
+      "bytes": 550
+    },
+    {
+      "path": "host/600919.SH/command.json",
+      "sha256": "93b75c54e3407902bbc0837b981d054c8b9b805c4df8f5e22f9a128e5e1564b4",
+      "bytes": 509
+    },
+    {
+      "path": "host/600919.SH/run.json",
+      "sha256": "e761e1f1c9e7e2f2691a675c6200ec97f380ca207dcad394d12f9f9533169392",
+      "bytes": 429
+    },
+    {
+      "path": "host/600919.SH/started.json",
+      "sha256": "294904036d89d7e2d8040756cd18b138a607d70962dadbe8298a67c6a90e0ba0",
+      "bytes": 74
+    },
+    {
+      "path": "host/600919.SH/terminal.json",
+      "sha256": "b8d5c00e3f03ec2654bb88f7753ddf3b67a6b677b84d1d1863a74eebb7c6fef2",
+      "bytes": 549
+    },
+    {
+      "path": "host/603197.SH/command.json",
+      "sha256": "7214bd432f0cf27c8464030782f93ae73482ca099a7382059a769c62b71d5c89",
+      "bytes": 509
+    },
+    {
+      "path": "host/603197.SH/run.json",
+      "sha256": "719eba0118890c6fe04cab8a8ff1fa26d94ec03f8c590a572463853c6abc7085",
+      "bytes": 430
+    },
+    {
+      "path": "host/603197.SH/started.json",
+      "sha256": "8faa1aa9e755e6e1969536e161fdada3500df2a2f02cd0699f483eae1b5653d7",
+      "bytes": 74
+    },
+    {
+      "path": "host/603197.SH/terminal.json",
+      "sha256": "f04385165c0f359062f032b44017cefeff8c46f73f4475cd8e6515a8f2d26d72",
+      "bytes": 551
+    },
+    {
+      "path": "host/group/command.json",
+      "sha256": "f62439a6a87ce1bfd946fc06ae4fae32865a6b46468cca28bd07b2f1134c5c6e",
+      "bytes": 489
+    },
+    {
+      "path": "host/group/run.json",
+      "sha256": "01c3828a7d52316342e8a90ebdfb0b9ba16fece224d63d2a50e7e06b7fb29f00",
+      "bytes": 425
+    },
+    {
+      "path": "host/group/started.json",
+      "sha256": "c633157e621a6e6648c6445f3f8c910b9d8938b20819d6cd71befeb740c4c70e",
+      "bytes": 75
+    },
+    {
+      "path": "host/group/terminal.json",
+      "sha256": "1ce59ac57ac6f44ad04b52fceb7ffae7b88cffeefc892bc4d735ca317f76c02e",
+      "bytes": 551
+    },
+    {
+      "path": "operator/closeout.py",
+      "sha256": "00c3d2afde6af702e28a4d397662c78bf2a0f575036789ca53e9cd2f7fbd06e7",
+      "bytes": 7540
+    },
+    {
+      "path": "runtime/a-final-freeze.json",
+      "sha256": "1aca9d860a7857366eeb0b004713aca7fe75759873f6436068cdd6966f7e31e7",
+      "bytes": 1309
+    },
+    {
+      "path": "runtime/admissions/000090.SZ.json",
+      "sha256": "70211c36b12db3cbd1b8e712a02dc7f0feb1edbd923bd1574a241c7b7f1293e0",
+      "bytes": 498
+    },
+    {
+      "path": "runtime/admissions/002797.SZ.json",
+      "sha256": "610e3ec90391f813c8a903738db5b90e9a3c615f549790b1541b7f8e8ce6aeb4",
+      "bytes": 498
+    },
+    {
+      "path": "runtime/admissions/600919.SH.json",
+      "sha256": "9a084384e8d866b1a233819f5852a166fae5aa0eff743ad5472a662372f066df",
+      "bytes": 496
+    },
+    {
+      "path": "runtime/admissions/603197.SH.json",
+      "sha256": "870e3250605af0f0f26774cd86c8b722c5d3ee1b51fddb8b06fd910eb658ba0f",
+      "bytes": 498
+    },
+    {
+      "path": "runtime/approval.json",
+      "sha256": "48386e8ec5b97f5cd8d4283a15c3b008bae8a82665e5f3f865725fc49b699cbf",
+      "bytes": 1137
+    },
+    {
+      "path": "runtime/companies/000090.SZ/business-terminal.json",
+      "sha256": "ade5da341a479224bab1145bdc15896e52d57b551e4bc0acb0ede62ffe5414f4",
+      "bytes": 672
+    },
+    {
+      "path": "runtime/companies/000090.SZ/checkpoints/executions/6hi-000090.SZ/budget.json",
+      "sha256": "ec220973e0577eb9381a741a34062fb80f8556418f5b5a785245c59855c379ee",
+      "bytes": 6344
+    },
+    {
+      "path": "runtime/companies/000090.SZ/checkpoints/executions/6hi-000090.SZ/receipts/001.json",
+      "sha256": "f2f2cfa23f38a8cc453e6d59980b2f8ba50135bcdbd7d8be1018ce2991a9ee97",
+      "bytes": 97333
+    },
+    {
+      "path": "runtime/companies/000090.SZ/checkpoints/executions/6hi-000090.SZ/receipts/002.json",
+      "sha256": "b4963cdb2d97c06249484541b9eeb968f17c0cce77641bf8e791b7a77622c66a",
+      "bytes": 58440
+    },
+    {
+      "path": "runtime/companies/000090.SZ/checkpoints/executions/6hi-000090.SZ/receipts/003.json",
+      "sha256": "dc047d8576d8a6c83f5b320d1fdd0ddd9c57337f7b476f69fc22aec5c9890bdf",
+      "bytes": 48502
+    },
+    {
+      "path": "runtime/companies/000090.SZ/checkpoints/executions/6hi-000090.SZ/receipts/004.json",
+      "sha256": "a539789461abfdb62f21cc8f95c733cee1179c8dc6626599ebda5cc383caac83",
+      "bytes": 54888
+    },
+    {
+      "path": "runtime/companies/000090.SZ/checkpoints/executions/6hi-000090.SZ/result.json",
+      "sha256": "d30b2b113fd79e2b9e6bad48735d88e2eb46e4cdcdaa0a0b4c9de020ead2a01c",
+      "bytes": 32517
+    },
+    {
+      "path": "runtime/companies/000090.SZ/checkpoints/executions/6hi-000090.SZ/started.json",
+      "sha256": "e2f069d347711ddada5b8d99dfa5e2b123f0257e4137ce760ba7f8fcd3d2edcf",
+      "bytes": 83
+    },
+    {
+      "path": "runtime/companies/000090.SZ/entry.json",
+      "sha256": "344d7e80fba412c1cfa457a187f2baee94f67c3529ec752b3ee1961e08aee785",
+      "bytes": 26
+    },
+    {
+      "path": "runtime/companies/000090.SZ/first-run.json",
+      "sha256": "d4b8164c4b8c97930d29e050096d6b57792fe4067fd10d5d327c3efba86b3202",
+      "bytes": 3579
+    },
+    {
+      "path": "runtime/companies/000090.SZ/output/company_profile_common_core.v1/bp-work-7dc225191edab104b6a54bf2.json",
+      "sha256": "5ee002b7cf53b58f7f836e2d4340a99c092a24b8f6e93db300d133d8a5894d17",
+      "bytes": 109561
+    },
+    {
+      "path": "runtime/companies/000090.SZ/owner-result.json",
+      "sha256": "900f322faa654d650b9118ac2674e9768244f89db25df92948fe804079953a17",
+      "bytes": 24062
+    },
+    {
+      "path": "runtime/companies/002797.SZ/business-terminal.json",
+      "sha256": "3638c4ef246905ae6d81aa7bfba9077261c38ad9c901af0562478f83e4547519",
+      "bytes": 707
+    },
+    {
+      "path": "runtime/companies/002797.SZ/checkpoints/executions/6hi-002797.SZ/budget.json",
+      "sha256": "7bd8fde846fb5f7b26e0137e0b93de522e6483f3e9ecaab6b5f0ff41ba8610dd",
+      "bytes": 6325
+    },
+    {
+      "path": "runtime/companies/002797.SZ/checkpoints/executions/6hi-002797.SZ/receipts/001.json",
+      "sha256": "66313c8312f16df8364ead759f753f69b407378eff80c571723bae18c4ba4d02",
+      "bytes": 47812
+    },
+    {
+      "path": "runtime/companies/002797.SZ/checkpoints/executions/6hi-002797.SZ/receipts/002.json",
+      "sha256": "c694f541efafa08ed6fdff1fa2b777d034e0e80397f28a3d146299b0b9b995c2",
+      "bytes": 97938
+    },
+    {
+      "path": "runtime/companies/002797.SZ/checkpoints/executions/6hi-002797.SZ/receipts/003.json",
+      "sha256": "f82d0ae691781eccf7ae7e6d012eeccd408a7f3450bbe738bda397d8d13cfa76",
+      "bytes": 91777
+    },
+    {
+      "path": "runtime/companies/002797.SZ/checkpoints/executions/6hi-002797.SZ/receipts/004.json",
+      "sha256": "41071aaf31bf55ecde11785ee6d675ce7e5105497bd05b59cdc76ac49b2923dd",
+      "bytes": 99599
+    },
+    {
+      "path": "runtime/companies/002797.SZ/checkpoints/executions/6hi-002797.SZ/result.json",
+      "sha256": "f727dfe0391e51d761f367ebc67ed413a9c7d55fdc45352db531f354988ca286",
+      "bytes": 1328
+    },
+    {
+      "path": "runtime/companies/002797.SZ/checkpoints/executions/6hi-002797.SZ/started.json",
+      "sha256": "8ff59e98d5dcce406bd40704e3d65d9bd4f8e79a934cd0c4f738f13eca8f5763",
+      "bytes": 83
+    },
+    {
+      "path": "runtime/companies/002797.SZ/entry.json",
+      "sha256": "90b975cc3d546d41f7cbeda45dae9635c1d6183b42ac7e467a58715417f719ee",
+      "bytes": 26
+    },
+    {
+      "path": "runtime/companies/002797.SZ/first-run.json",
+      "sha256": "0d692b68e14df268803be9ab3dbd2ac5e4cbad07239c8df089dfb750edf6c719",
+      "bytes": 4462
+    },
+    {
+      "path": "runtime/companies/002797.SZ/output/company_profile_common_core.v1/bp-work-05fc7e6c3ba166017312cc29.json",
+      "sha256": "a8fa16ef3f3bbacce2e64df1655e71d50c4a3d5c06203080c608595719a07818",
+      "bytes": 231296
+    },
+    {
+      "path": "runtime/companies/002797.SZ/owner-result.json",
+      "sha256": "869aa4ab7dc64837bdb63d42e51512468742a50c106420245fe55b63d6740dbb",
+      "bytes": 1201
+    },
+    {
+      "path": "runtime/companies/600919.SH/business-terminal.json",
+      "sha256": "8331258462b32ffae0bd3179488e184facd7af6a895dd4889fc54b347c545f7e",
+      "bytes": 691
+    },
+    {
+      "path": "runtime/companies/600919.SH/checkpoints/executions/6hi-600919.SH/budget.json",
+      "sha256": "b1f59ff651784809979026e8005418c2288eb811ecd6e18429d368bb243e574c",
+      "bytes": 10317
+    },
+    {
+      "path": "runtime/companies/600919.SH/checkpoints/executions/6hi-600919.SH/receipts/001.json",
+      "sha256": "5953db876f85e61f023dffebf5134c665faabc3b192ef61606c9113ed3c8ca1e",
+      "bytes": 91588
+    },
+    {
+      "path": "runtime/companies/600919.SH/checkpoints/executions/6hi-600919.SH/receipts/002.json",
+      "sha256": "b012ee806771a5427399b4038ae3f0f2606c32a0c11c0b2f0be1407a9021a2ba",
+      "bytes": 183485
+    },
+    {
+      "path": "runtime/companies/600919.SH/checkpoints/executions/6hi-600919.SH/receipts/003.json",
+      "sha256": "f962b2992ae963ac9bf9d28b10ec4eeb487faf7a134d4cd8d1791182d47cff20",
+      "bytes": 100654
+    },
+    {
+      "path": "runtime/companies/600919.SH/checkpoints/executions/6hi-600919.SH/receipts/004.json",
+      "sha256": "55cc261e0ede5ba7982813411e4a1b04c8d280b54fd42b57751907fb2aa129fb",
+      "bytes": 87576
+    },
+    {
+      "path": "runtime/companies/600919.SH/checkpoints/executions/6hi-600919.SH/receipts/005.json",
+      "sha256": "bf26e9a5a202304fdcb541ebbc00f7ad2e5b4547ef7965462aab995e4392e46f",
+      "bytes": 180224
+    },
+    {
+      "path": "runtime/companies/600919.SH/checkpoints/executions/6hi-600919.SH/receipts/006.json",
+      "sha256": "e4f0178e91ed665acbdce49f28f632d5f3dfb57315ded67dd9a1383f81a8ef7a",
+      "bytes": 173722
+    },
+    {
+      "path": "runtime/companies/600919.SH/checkpoints/executions/6hi-600919.SH/receipts/007.json",
+      "sha256": "b2e28a1079c4d1848cdb646f7864cb89fdcc7bef249f5a84ae2db9b41bbd8b1f",
+      "bytes": 173302
+    },
+    {
+      "path": "runtime/companies/600919.SH/checkpoints/executions/6hi-600919.SH/result.json",
+      "sha256": "2d40c8f73b5a02baf4df2b3ce4d0b915d3e7c282d55e1e9792400d618adbf903",
+      "bytes": 32519
+    },
+    {
+      "path": "runtime/companies/600919.SH/checkpoints/executions/6hi-600919.SH/started.json",
+      "sha256": "63107a43a9708f050a2a2fe3984e126acd0a0f5564e27130a3fc9140ef070e32",
+      "bytes": 83
+    },
+    {
+      "path": "runtime/companies/600919.SH/entry.json",
+      "sha256": "0c9564f51e95d23cdea87ee762607e963cbf9dc93317723e66169de4f5fcbf58",
+      "bytes": 27
+    },
+    {
+      "path": "runtime/companies/600919.SH/first-run.json",
+      "sha256": "e4e79fc0fbab0ac648f9aa2c53e1dc507a478ac46436d4e20202ef1db91a106e",
+      "bytes": 3569
+    },
+    {
+      "path": "runtime/companies/600919.SH/output/company_profile_common_core.v1/bp-work-c1309492b6949427d379d3bb.json",
+      "sha256": "629abfd150e96111110b9fd69a850ccde8cd899a0dc01d8c2e746d6e9e8b27e7",
+      "bytes": 314812
+    },
+    {
+      "path": "runtime/companies/600919.SH/owner-result.json",
+      "sha256": "d9275aa06854f0f18a8ac291bfac59d8ae0c6490ae3380c38283de521b810321",
+      "bytes": 24064
+    },
+    {
+      "path": "runtime/companies/603197.SH/business-terminal.json",
+      "sha256": "aedcb8421182044dac946b727067c8a16480e313acebf63ff7abe7ca9038d127",
+      "bytes": 854
+    },
+    {
+      "path": "runtime/companies/603197.SH/checkpoints/executions/6hi-603197.SH/budget.json",
+      "sha256": "a72f330ff0377c744ea903fa14e20e84936eab6776913c9497c4ff604df7cc50",
+      "bytes": 11552
+    },
+    {
+      "path": "runtime/companies/603197.SH/checkpoints/executions/6hi-603197.SH/receipts/001.json",
+      "sha256": "2c70b38259af9639b115af518fe654ce75253bf2d611e2687fdc9def70eebe2f",
+      "bytes": 52104
+    },
+    {
+      "path": "runtime/companies/603197.SH/checkpoints/executions/6hi-603197.SH/receipts/002.json",
+      "sha256": "5232e3f3a02895a15876cdc2ed14199c91390def80b7791763d080b37bf986a1",
+      "bytes": 50030
+    },
+    {
+      "path": "runtime/companies/603197.SH/checkpoints/executions/6hi-603197.SH/receipts/003.json",
+      "sha256": "f04512d1f20e7f0c01a5d5ddbae4f2c2b4c64683cb54e82779bbbc3b7fc668c6",
+      "bytes": 62774
+    },
+    {
+      "path": "runtime/companies/603197.SH/checkpoints/executions/6hi-603197.SH/receipts/004.json",
+      "sha256": "aaaf34e1cfbc50e78221e3ebf4d0ca8d1a11a213513345557dd4493b785e4416",
+      "bytes": 73873
+    },
+    {
+      "path": "runtime/companies/603197.SH/checkpoints/executions/6hi-603197.SH/receipts/005.json",
+      "sha256": "8352c8d9f2e26e7167d8f3fb624c5ff75a9f31ea2985d6073c60fa7a3448029c",
+      "bytes": 33004
+    },
+    {
+      "path": "runtime/companies/603197.SH/checkpoints/executions/6hi-603197.SH/receipts/006.json",
+      "sha256": "39c718702630388d2290f1ca497496c378acbab282d77f5322c0ad98fe9de716",
+      "bytes": 166803
+    },
+    {
+      "path": "runtime/companies/603197.SH/checkpoints/executions/6hi-603197.SH/receipts/007.json",
+      "sha256": "551c17e2aaf5bd2f0cf7e04fba0106724a4a14b63e58dd1fb74ee247d0b496bb",
+      "bytes": 148178
+    },
+    {
+      "path": "runtime/companies/603197.SH/checkpoints/executions/6hi-603197.SH/receipts/008.json",
+      "sha256": "ab00911cef9d0e773b02c4496e75f9c220ed5ed172c4f088ef789c42c4c12e75",
+      "bytes": 148058
+    },
+    {
+      "path": "runtime/companies/603197.SH/checkpoints/executions/6hi-603197.SH/result.json",
+      "sha256": "bc25097e2a8d0831b7c3848d84c93f30f96357b7530293a39ba78b08a720c25f",
+      "bytes": 1329
+    },
+    {
+      "path": "runtime/companies/603197.SH/checkpoints/executions/6hi-603197.SH/started.json",
+      "sha256": "bf25d22b840c07fa782436956688a98e6819e8643d16d05758807855fd405fee",
+      "bytes": 83
+    },
+    {
+      "path": "runtime/companies/603197.SH/entry.json",
+      "sha256": "d64ce0eff63ff38aa24227dd4a42d986d29c315411be0b03c02204b85ab4366b",
+      "bytes": 26
+    },
+    {
+      "path": "runtime/companies/603197.SH/first-run.json",
+      "sha256": "682e4a76281bf4dd2f510a92bfc1702af09e53112a788a8ff4ce40e1585726d9",
+      "bytes": 4462
+    },
+    {
+      "path": "runtime/companies/603197.SH/output/company_profile_common_core.v1/bp-work-d55ee76481b35666dc9ab9d6.json",
+      "sha256": "a84a1d0e6235fd0d30351e323ca96b17c9a10c0096dac9934edbe43ec2db678c",
+      "bytes": 554186
+    },
+    {
+      "path": "runtime/companies/603197.SH/owner-result.json",
+      "sha256": "7325bfe1dc80aa576224c92bc0a57d6adef1e6a2aae7dc2db0d9c1eb0e6b1e93",
+      "bytes": 1202
+    },
+    {
+      "path": "runtime/group-start.json",
+      "sha256": "75ce34815ce27f903c49015e2043300cf2cb7645b25f5b9c2cd3ba2aaea3e048",
+      "bytes": 104
+    },
+    {
+      "path": "runtime/group-terminal.json",
+      "sha256": "f413154206ee75544fcb52f40fc958376f7a41b2b5ece2c612e5e7cad28abeaf",
+      "bytes": 5746
+    },
+    {
+      "path": "runtime/inspection.json",
+      "sha256": "8befdcf9e2608c6c7fce641c5539fc304243a42fce8b06dbeb6f7158f1bc71a9",
+      "bytes": 2210
+    },
+    {
+      "path": "runtime/planned/000090.SZ.json",
+      "sha256": "0bbc95b8d545f728d83df91d6599cf150ac1fc23564eebaa5e2145c5bdbcfcc3",
+      "bytes": 3458
+    },
+    {
+      "path": "runtime/planned/002797.SZ.json",
+      "sha256": "e9390e3d574244ca545273555ee737264ea1010f4d80777531db61736b45b36d",
+      "bytes": 4341
+    },
+    {
+      "path": "runtime/planned/600919.SH.json",
+      "sha256": "bf9385a8f1da0ea614f2330d99382720efd6d1fccb4a31fbd8d9c6da36a6774b",
+      "bytes": 3448
+    },
+    {
+      "path": "runtime/planned/603197.SH.json",
+      "sha256": "a7179fcb06ff1f41a826d258815d16bce89926eeb2d648fa7487e60678b62986",
+      "bytes": 4341
+    },
+    {
+      "path": "runtime/seal.json",
+      "sha256": "956f0ed72b945c5fe39580ca34ae05c58e2afdcb652b98eed552267dfd956e11",
+      "bytes": 56599
+    },
+    {
+      "path": "runtime/status.json",
+      "sha256": "c4dd2d7a895fed886eb6ec61095abd0fe35046ec253efd9d2f5e88ed92f6f054",
+      "bytes": 5745
+    }
+  ],
+  "inherited_originals": {
+    "app/config/13_llm.json": {
+      "archive": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-hosted-prospective20-20261207/execution/original-execution.tar.gz",
+      "member": "app/config/13_llm.json",
+      "sha256": "6d615109faa2ec6a0226e2062100d0dbdfa1b43b68128b2527160d1a3684e7d8"
+    },
+    "app/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-hosted-prospective20-20261207/engineering/prepare.py": {
+      "archive": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-hosted-prospective20-20261207/execution/original-execution.tar.gz",
+      "member": "app/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-hosted-prospective20-20261207/engineering/prepare.py",
+      "sha256": "964810f295e46a391cbe20021757967fdc242192143075d9ddc20e761bc04dc7"
+    },
+    "app/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-hosted-saved-follow-up-20261207/engineering/hosted_execution.py": {
+      "archive": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-hosted-prospective20-20261207/execution/original-execution.tar.gz",
+      "member": "app/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-hosted-saved-follow-up-20261207/engineering/hosted_execution.py",
+      "sha256": "ed3d4efa1b905ab96c42398b9b9dceb7c3f9a1074ef48257a5a2cb2c60a01cfb"
+    },
+    "app/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-v19-prospective20-20261207/engineering/live_operator.py": {
+      "archive": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-hosted-prospective20-20261207/execution/original-execution.tar.gz",
+      "member": "app/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-v19-prospective20-20261207/engineering/live_operator.py",
+      "sha256": "7afd6f62c007a38e10a3f7e41c7c86ddf8d421aa86369767a040ba3ed205203e"
+    },
+    "app/research/__init__.py": {
+      "archive": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-hosted-prospective20-20261207/execution/original-execution.tar.gz",
+      "member": "app/research/__init__.py",
+      "sha256": "05ab983c6611cc806c95b9508b330a1c7a553540489e16b343b45758b817e105"
+    },
+    "app/research/analyst_forecast_sync.py": {
+      "archive": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-hosted-prospective20-20261207/execution/original-execution.tar.gz",
+      "member": "app/research/analyst_forecast_sync.py",
+      "sha256": "d1855f2959bd457db3392602b986299729fea962abb2ef4248ca36c33eb73c14"
+    },
+    "app/research/announcement_assets/__init__.py": {
+      "archive": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-hosted-prospective20-20261207/execution/original-execution.tar.gz",
+      "member": "app/research/announcement_assets/__init__.py",
+      "sha256": "be88e174c08067c561a7af1e460f223d1e88ea5b4a8e92b763a2c4de53731c06"
+    },
+    "app/research/announcement_assets/access.py": {
+      "archive": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-hosted-prospective20-20261207/execution/original-execution.tar.gz",
+      "member": "app/research/announcement_assets/access.py",
+      "sha256": "ecbf1ef25bebfc8debd15dc47557a42e174873da8cc7c4fb2b7b56d1b250d68a"
+    },
+    "app/research/announcement_assets/backfill.py": {
+      "archive": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-hosted-prospective20-20261207/execution/original-execution.tar.gz",
+      "member": "app/research/announcement_assets/backfill.py",
+      "sha256": "4b4638bacd69cad41af05edb82761c41a7bcb47ba70d3dc98177801b0ef040f5"
+    },
+    "app/research/announcement_assets/classifier.py": {
+      "archive": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-hosted-prospective20-20261207/execution/original-execution.tar.gz",
+      "member": "app/research/announcement_assets/classifier.py",
+      "sha256": "c6d2cfe6cbc6722ebb04eb8620253522daa4522442df1d6e8f2902e92d1bed11"
+    },
+    "app/research/announcement_assets/commands.py": {
+      "archive": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-hosted-prospective20-20261207/execution/original-execution.tar.gz",
+      "member": "app/research/announcement_assets/commands.py",
+      "sha256": "8dfbd4be45c2a37fff708b9da774ea7ea45a52c7d484a95249457b420623df5b"
+    },
+    "app/research/announcement_assets/config.py": {
+      "archive": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-hosted-prospective20-20261207/execution/original-execution.tar.gz",
+      "member": "app/research/announcement_assets/config.py",
+      "sha256": "8371bde83d71f960c331db7c603650648a6f349a3a3733c257ae3476c2e38dde"
+    },
+    "app/research/announcement_assets/daily.py": {
+      "archive": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-hosted-prospective20-20261207/execution/original-execution.tar.gz",
+      "member": "app/research/announcement_assets/daily.py",
+      "sha256": "48d47472d99a8a225994c4556190bab46e98ca7f5f3e0e7cc11cdf9666c0cf4a"
+    },
+    "app/research/announcement_assets/models.py": {
+      "archive": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-hosted-prospective20-20261207/execution/original-execution.tar.gz",
+      "member": "app/research/announcement_assets/models.py",
+      "sha256": "dc73af12d4ac86451a937f752bd70e217edd8d5bcfff7b43c83ed832a494db19"
+    },
+    "app/research/announcement_assets/operation_control.py": {
+      "archive": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-hosted-prospective20-20261207/execution/original-execution.tar.gz",
+      "member": "app/research/announcement_assets/operation_control.py",
+      "sha256": "419b3d1d073f53af9304bac2ea5fb619b883d4b1b8b910ca246d4775d5ce38f2"
+    },
+    "app/research/announcement_assets/path_segments.py": {
+      "archive": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-hosted-prospective20-20261207/execution/original-execution.tar.gz",
+      "member": "app/research/announcement_assets/path_segments.py",
+      "sha256": "d1d83f680ea57d23543f4b860a3371f90631505776cc1bef9aa94e8585e7ccce"
+    },
+    "app/research/announcement_assets/repository.py": {
+      "archive": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-hosted-prospective20-20261207/execution/original-execution.tar.gz",
+      "member": "app/research/announcement_assets/repository.py",
+      "sha256": "f42700674bd44333aa44d8644acc34ed1011ce85a12435d04d83d5ebbddeb0ef"
+    },
+    "app/research/announcement_assets/retry.py": {
+      "archive": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-hosted-prospective20-20261207/execution/original-execution.tar.gz",
+      "member": "app/research/announcement_assets/retry.py",
+      "sha256": "8acba8deb25126913e0181407edfb304e8f4975661ec388f2ca63010362d29e6"
+    },
+    "app/research/announcement_assets/scheduler_jobs.py": {
+      "archive": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-hosted-prospective20-20261207/execution/original-execution.tar.gz",
+      "member": "app/research/announcement_assets/scheduler_jobs.py",
+      "sha256": "f8539d4ee9d8b9c7c4fdfea0b7db7ba43629a582d292039e77b1ef104ce2c69b"
+    },
+    "app/research/announcement_assets/schema.py": {
+      "archive": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-hosted-prospective20-20261207/execution/original-execution.tar.gz",
+      "member": "app/research/announcement_assets/schema.py",
+      "sha256": "b427b4bd51010005b1ec32fb4c3193097c1c95ca3df4f8b17b45402496081ced"
+    },
+    "app/research/announcement_assets/service.py": {
+      "archive": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-hosted-prospective20-20261207/execution/original-execution.tar.gz",
+      "member": "app/research/announcement_assets/service.py",
+      "sha256": "3eb8a1e1020b06fe687620f5bc59a05bd30d975b515daa0d15a6d80215cc0388"
+    },
+    "app/research/announcement_assets/storage.py": {
+      "archive": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-hosted-prospective20-20261207/execution/original-execution.tar.gz",
+      "member": "app/research/announcement_assets/storage.py",
+      "sha256": "05b970f63b1bb2a302ae36f7ffb8b5e049171212bb8798756c31d63b966034db"
+    },
+    "app/research/announcement_assets/universe.py": {
+      "archive": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-hosted-prospective20-20261207/execution/original-execution.tar.gz",
+      "member": "app/research/announcement_assets/universe.py",
+      "sha256": "4fd2e3e790562795170f662c881d53da102a8627584c975c32ece7f84420ddba"
+    },
+    "app/research/announcements/__init__.py": {
+      "archive": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-hosted-prospective20-20261207/execution/original-execution.tar.gz",
+      "member": "app/research/announcements/__init__.py",
+      "sha256": "429f5b815796983e8790f3771469995f3ec831e345366b06d3cab8ef290270e3"
+    },
+    "app/research/announcements/base.py": {
+      "archive": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-hosted-prospective20-20261207/execution/original-execution.tar.gz",
+      "member": "app/research/announcements/base.py",
+      "sha256": "d368e536f8e952579d1cfa836a821b4f0b1a98d9c982f48428881e1f67e84c32"
+    },
+    "app/research/announcements/categories.py": {
+      "archive": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-hosted-prospective20-20261207/execution/original-execution.tar.gz",
+      "member": "app/research/announcements/categories.py",
+      "sha256": "a7bd545660ecc610ba74864ecfd52a6eb6d39cffa3a858b2fdf473534c563ab4"
+    },
+    "app/research/announcements/config.py": {
+      "archive": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-hosted-prospective20-20261207/execution/original-execution.tar.gz",
+      "member": "app/research/announcements/config.py",
+      "sha256": "7b86e915ad08c2b15a0c4b8a2fc435377af29f7cad79a90081327c3f661a7022"
+    },
+    "app/research/announcements/models.py": {
+      "archive": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-hosted-prospective20-20261207/execution/original-execution.tar.gz",
+      "member": "app/research/announcements/models.py",
+      "sha256": "6a48027be733f951e48d7b57e3d955ab8642491bbdc2ae47ec86ac281b921349"
+    },
+    "app/research/announcements/retrieval.py": {
+      "archive": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-hosted-prospective20-20261207/execution/original-execution.tar.gz",
+      "member": "app/research/announcements/retrieval.py",
+      "sha256": "1f334c5a8f46ba6e7a34fecc6b1f1d75ff122424a68e0f67d512023d610cb551"
+    },
+    "app/research/announcements/service.py": {
+      "archive": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-hosted-prospective20-20261207/execution/original-execution.tar.gz",
+      "member": "app/research/announcements/service.py",
+      "sha256": "037d0ddcd2dfe03644cafa7ebc68f5b76264fcf6c5757f2004f603369a2ec912"
+    },
+    "app/research/backtest_data/__init__.py": {
+      "archive": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-hosted-prospective20-20261207/execution/original-execution.tar.gz",
+      "member": "app/research/backtest_data/__init__.py",
+      "sha256": "041950f9c3cb78be070c725aae08f58620f09a837fcb0e258f8f0ec10bc6b80f"
+    },
+    "app/research/backtest_data/catalog.py": {
+      "archive": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-hosted-prospective20-20261207/execution/original-execution.tar.gz",
+      "member": "app/research/backtest_data/catalog.py",
+      "sha256": "6ccbe6246c6827bab3319783eb2e48c1f3c933f7b8873e143718fa567b172b21"
+    },
+    "app/research/backtest_data/corporate_action_history_backfill.py": {
+      "archive": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-hosted-prospective20-20261207/execution/original-execution.tar.gz",
+      "member": "app/research/backtest_data/corporate_action_history_backfill.py",
+      "sha256": "7c2a0028bef6941a2f055440177e61d617994050f59b60a7f7d14d1584fb5404"
+    },
+    "app/research/backtest_data/corporate_action_projection.py": {
+      "archive": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-hosted-prospective20-20261207/execution/original-execution.tar.gz",
+      "member": "app/research/backtest_data/corporate_action_projection.py",
+      "sha256": "ae1149b8fa3e69d3a568049d43976f11d9866eb32b28401d95fa0a688eb095e5"
+    },
+    "app/research/backtest_data/financial_store.py": {
+      "archive": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-hosted-prospective20-20261207/execution/original-execution.tar.gz",
+      "member": "app/research/backtest_data/financial_store.py",
+      "sha256": "8d3768ab64627dee7e42281c435e6a9a21ea1f95d56ab9722986e395dd0de6d7"
+    },
+    "app/research/backtest_data/index_constituent_history_backfill.py": {
+      "archive": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-hosted-prospective20-20261207/execution/original-execution.tar.gz",
+      "member": "app/research/backtest_data/index_constituent_history_backfill.py",
+      "sha256": "6dc0ae6e34feed57336178e1dcd1f7300a246d1741a2d86bec6deaf6d94c735a"
+    },
+    "app/research/backtest_data/maintenance.py": {
+      "archive": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-hosted-prospective20-20261207/execution/original-execution.tar.gz",
+      "member": "app/research/backtest_data/maintenance.py",
+      "sha256": "24f7611424a90cf02be1d46312190000f3d2bce1e3e558c335ab3e23dd7b1d17"
+    },
+    "app/research/backtest_data/probes.py": {
+      "archive": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-hosted-prospective20-20261207/execution/original-execution.tar.gz",
+      "member": "app/research/backtest_data/probes.py",
+      "sha256": "308455fe4c2c53e5464d96768f07aa54982582937967b6c87e33bc8dfbc01cbc"
+    },
+    "app/research/backtest_data/quote_store.py": {
+      "archive": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-hosted-prospective20-20261207/execution/original-execution.tar.gz",
+      "member": "app/research/backtest_data/quote_store.py",
+      "sha256": "77c2fecab92a15adc4f09573014006acfa6aa71b2cd4ddd4ff39fb4f6e4135a2"
+    },
+    "app/research/backtest_data/rollout.py": {
+      "archive": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-hosted-prospective20-20261207/execution/original-execution.tar.gz",
+      "member": "app/research/backtest_data/rollout.py",
+      "sha256": "fd00975607302a975a48b552d556e24cee5ffc83f02201f418e8b7f228aab3cb"
+    },
+    "app/research/beta_service.py": {
+      "archive": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-hosted-prospective20-20261207/execution/original-execution.tar.gz",
+      "member": "app/research/beta_service.py",
+      "sha256": "fcea9fd06d37175064b13c13868f9d7fe648d84da3c2744969331b413517f280"
+    },
+    "app/research/broker_risk_control.py": {
+      "archive": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-hosted-prospective20-20261207/execution/original-execution.tar.gz",
+      "member": "app/research/broker_risk_control.py",
+      "sha256": "5d79a555c0c16124647df7de7d3c4651afd1a0b155a99b4f4d25732e071f6838"
+    },
+    "app/research/business_profile_activity_production.py": {
+      "archive": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-hosted-prospective20-20261207/execution/original-execution.tar.gz",
+      "member": "app/research/business_profile_activity_production.py",
+      "sha256": "386467095f196d88caa0a3c75d6d3a30bbe12389ecc89ac7295b3ab4cdbdb37d"
+    },
+    "app/research/business_profile_async_production.py": {
+      "archive": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-hosted-prospective20-20261207/execution/original-execution.tar.gz",
+      "member": "app/research/business_profile_async_production.py",
+      "sha256": "439ff3be654b4886b8b84c343ae87187787c4e616a5a951b3e400a2f3f2deed4"
+    },
+    "app/research/business_profile_backfill_control.py": {
+      "archive": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-hosted-prospective20-20261207/execution/original-execution.tar.gz",
+      "member": "app/research/business_profile_backfill_control.py",
+      "sha256": "67b31906f53e515806c5adf535894f5fe3753863608032650bac5d33f32c3c5d"
+    },
+    "app/research/business_profile_benchmark.py": {
+      "archive": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-hosted-prospective20-20261207/execution/original-execution.tar.gz",
+      "member": "app/research/business_profile_benchmark.py",
+      "sha256": "e364396cc7f9ccd348cc169373f986fa50ad7f405229c8bc7e5df88baab12337"
+    },
+    "app/research/business_profile_bulk_benchmark.py": {
+      "archive": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-hosted-prospective20-20261207/execution/original-execution.tar.gz",
+      "member": "app/research/business_profile_bulk_benchmark.py",
+      "sha256": "7fb30b29d6db7b3ad5e771657c97a55898b27cfc539b0604e2a31c71f1742a73"
+    },
+    "app/research/business_profile_catalog_governance.py": {
+      "archive": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-hosted-prospective20-20261207/execution/original-execution.tar.gz",
+      "member": "app/research/business_profile_catalog_governance.py",
+      "sha256": "8a180087e1b2c13f32bd15f0fadac1e7a6356652f1240f61f77c688554ed9c95"
+    },
+    "app/research/business_profile_checkpoint_lifecycle.py": {
+      "archive": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-hosted-prospective20-20261207/execution/original-execution.tar.gz",
+      "member": "app/research/business_profile_checkpoint_lifecycle.py",
+      "sha256": "22f733e2191fd3324c81c391c2b0d59db80d096b3a57bc9f4ddde71f4ec7fa70"
+    },
+    "app/research/business_profile_contract_recovery.py": {
+      "archive": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-hosted-prospective20-20261207/execution/original-execution.tar.gz",
+      "member": "app/research/business_profile_contract_recovery.py",
+      "sha256": "12a42ec3b7dee3104dec7ddd0a94e7b9416d4812f5a35042ac75b14d883f75f6"
+    },
+    "app/research/business_profile_corpus.py": {
+      "archive": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-hosted-prospective20-20261207/execution/original-execution.tar.gz",
+      "member": "app/research/business_profile_corpus.py",
+      "sha256": "d824fad2080aa8c88bf32b206b310386b0d534b3bd3a051d01a8aec1b0ce2acc"
+    },
+    "app/research/business_profile_deterministic_extraction.py": {
+      "archive": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-hosted-prospective20-20261207/execution/original-execution.tar.gz",
+      "member": "app/research/business_profile_deterministic_extraction.py",
+      "sha256": "c730dbab1a1b0f3899320065adbd816d28c8bed4b7dc848c368cea752d8b1635"
+    },
+    "app/research/business_profile_disclosure_planner.py": {
+      "archive": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-hosted-prospective20-20261207/execution/original-execution.tar.gz",
+      "member": "app/research/business_profile_disclosure_planner.py",
+      "sha256": "2e34abc32ee1011033bfa5662ef17c50ed4c5e535d686a83546a2beffa59ab66"
+    },
+    "app/research/business_profile_disclosure_templates.py": {
+      "archive": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-hosted-prospective20-20261207/execution/original-execution.tar.gz",
+      "member": "app/research/business_profile_disclosure_templates.py",
+      "sha256": "905a48328a50707825df6314018a6896eb19b99fad087510e9d4eb692ee01061"
+    },
+    "app/research/business_profile_discovery.py": {
+      "archive": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-hosted-prospective20-20261207/execution/original-execution.tar.gz",
+      "member": "app/research/business_profile_discovery.py",
+      "sha256": "9afdc6bde810d98611fb67ed16b53ac68f81c04caa10fe72909e6c169c9ae6ae"
+    },
+    "app/research/business_profile_documents.py": {
+      "archive": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-hosted-prospective20-20261207/execution/original-execution.tar.gz",
+      "member": "app/research/business_profile_documents.py",
+      "sha256": "d16a33b81473f109e6e5159513c08272dc3ab0479bdf0f7239da90ae751e0924"
+    },
+    "app/research/business_profile_exchange_discovery.py": {
+      "archive": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-hosted-prospective20-20261207/execution/original-execution.tar.gz",
+      "member": "app/research/business_profile_exchange_discovery.py",
+      "sha256": "8852fe57ca9468b16abb23b8f641ec3e1b7fd335d63fb64184b59c08910f41ee"
+    },
+    "app/research/business_profile_exposure_components.py": {
+      "archive": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-hosted-prospective20-20261207/execution/original-execution.tar.gz",
+      "member": "app/research/business_profile_exposure_components.py",
+      "sha256": "3afc00079dc4eaad63be8f64f6ff8e92e5e34045ac53214f70f6d62d58dd104b"
+    },
+    "app/research/business_profile_exposure_production.py": {
+      "archive": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-hosted-prospective20-20261207/execution/original-execution.tar.gz",
+      "member": "app/research/business_profile_exposure_production.py",
+      "sha256": "e86e9171d9def62fcb5eaecca28b9513c848304d3280f0cae5f088e11eb849a2"
+    },
+    "app/research/business_profile_fact_catalog.py": {
+      "archive": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-hosted-prospective20-20261207/execution/original-execution.tar.gz",
+      "member": "app/research/business_profile_fact_catalog.py",
+      "sha256": "6b45f2184995cc0136f2d05c2e505b6dea06da0651673295563e2accd688c632"
+    },
+    "app/research/business_profile_governance.py": {
+      "archive": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-hosted-prospective20-20261207/execution/original-execution.tar.gz",
+      "member": "app/research/business_profile_governance.py",
+      "sha256": "cea33c12b184a9c47bb23cd192b4690a56c7ad3ce37df418ad47cc229b2e3aec"
+    },
+    "app/research/business_profile_llm.py": {
+      "archive": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-hosted-prospective20-20261207/execution/original-execution.tar.gz",
+      "member": "app/research/business_profile_llm.py",
+      "sha256": "583c4779f5706ef770270bdbe0d68e77b9c69ad6b7090cc5309a83d22dc0e713"
+    },
+    "app/research/business_profile_numeric_reconciliation.py": {
+      "archive": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-hosted-prospective20-20261207/execution/original-execution.tar.gz",
+      "member": "app/research/business_profile_numeric_reconciliation.py",
+      "sha256": "af7ac23f014f59e8de9cdb20c66b51fa7b48bc8caf45d0ff6760fe62fa83a576"
+    },
+    "app/research/business_profile_occurrence.py": {
+      "archive": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-hosted-prospective20-20261207/execution/original-execution.tar.gz",
+      "member": "app/research/business_profile_occurrence.py",
+      "sha256": "2f9805e87ef2be38bdd2729012a7606783040277fc8fce519e1104fd71d7131b"
+    },
+    "app/research/business_profile_pdf_artifacts.py": {
+      "archive": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-hosted-prospective20-20261207/execution/original-execution.tar.gz",
+      "member": "app/research/business_profile_pdf_artifacts.py",
+      "sha256": "fc3861ab57b15af21434fafd0ed889a5a01cef180f91727bb7a29ab2b0450970"
+    },
+    "app/research/business_profile_pdf_benchmark.py": {
+      "archive": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-hosted-prospective20-20261207/execution/original-execution.tar.gz",
+      "member": "app/research/business_profile_pdf_benchmark.py",
+      "sha256": "1fe49b66e3c4f96937a3a1f34e3baba6759cb1ff98bf530c36d7d3c6abf765aa"
+    },
+    "app/research/business_profile_precision_review.py": {
+      "archive": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-hosted-prospective20-20261207/execution/original-execution.tar.gz",
+      "member": "app/research/business_profile_precision_review.py",
+      "sha256": "50a5ab2a7bc3eb3970ad38fae2af58ddf3af3b940ad74c74172f1d2d4cc4e01d"
+    },
+    "app/research/business_profile_product_catalog.py": {
+      "archive": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-hosted-prospective20-20261207/execution/original-execution.tar.gz",
+      "member": "app/research/business_profile_product_catalog.py",
+      "sha256": "8de47115ba2ae8786f524ba5d1a51d503af41b15b4712af1c98d2b47bd08683c"
+    },
+    "app/research/business_profile_production_operations.py": {
+      "archive": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-hosted-prospective20-20261207/execution/original-execution.tar.gz",
+      "member": "app/research/business_profile_production_operations.py",
+      "sha256": "e4827d7a11a42338bf0f2be0e7bcc16945c85669001ae2ae85b07a66ccf6aea6"
+    },
+    "app/research/business_profile_production_rollout.py": {
+      "archive": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-hosted-prospective20-20261207/execution/original-execution.tar.gz",
+      "member": "app/research/business_profile_production_rollout.py",
+      "sha256": "e6dbf55dcdd000ce3f1d7783b2990e1e4b4038b45810b5074c918b50d0ed00f9"
+    },
+    "app/research/business_profile_promotion.py": {
+      "archive": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-hosted-prospective20-20261207/execution/original-execution.tar.gz",
+      "member": "app/research/business_profile_promotion.py",
+      "sha256": "e10e82c8fc31ad8f2d9f3658f9f69530854eaa913209924ea64d7825f3be03b2"
+    },
+    "app/research/business_profile_report_outline.py": {
+      "archive": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-hosted-prospective20-20261207/execution/original-execution.tar.gz",
+      "member": "app/research/business_profile_report_outline.py",
+      "sha256": "d2610d23edd9e80e79de90c4ff58d5704c1f39c19bac2f7b9c3647ae0587c516"
+    },
+    "app/research/business_profile_review.py": {
+      "archive": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-hosted-prospective20-20261207/execution/original-execution.tar.gz",
+      "member": "app/research/business_profile_review.py",
+      "sha256": "94d3f224f9ffa526c2c925512a38b016845334ce97702d7f8f4736f87f499f4e"
+    },
+    "app/research/business_profile_rollout.py": {
+      "archive": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-hosted-prospective20-20261207/execution/original-execution.tar.gz",
+      "member": "app/research/business_profile_rollout.py",
+      "sha256": "11d3206baf81fb3f11157617edb2b93e14f37a98988d95c0303e1d9c56969e4f"
+    },
+    "app/research/business_profile_section_selection.py": {
+      "archive": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-hosted-prospective20-20261207/execution/original-execution.tar.gz",
+      "member": "app/research/business_profile_section_selection.py",
+      "sha256": "0336569acc91d7c692461b58e53801e1dcb5f33713c2b21451d297cff92cac95"
+    },
+    "app/research/business_profile_semantic_artifacts.py": {
+      "archive": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-hosted-prospective20-20261207/execution/original-execution.tar.gz",
+      "member": "app/research/business_profile_semantic_artifacts.py",
+      "sha256": "413d669dba5d32c0c03844837498006f0196004f2fc0d13e18122b21d95e0956"
+    },
+    "app/research/business_profile_semantic_contracts.py": {
+      "archive": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-hosted-prospective20-20261207/execution/original-execution.tar.gz",
+      "member": "app/research/business_profile_semantic_contracts.py",
+      "sha256": "003bae613206ad1b4702a2e3917b44d506d54916fe21f2833fb2d094a21099e8"
+    },
+    "app/research/business_profile_semantic_extraction.py": {
+      "archive": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-hosted-prospective20-20261207/execution/original-execution.tar.gz",
+      "member": "app/research/business_profile_semantic_extraction.py",
+      "sha256": "a70706de06ff03f8c8b7ea1bf2d605f81764493ea912262cb77c6d9793c1073c"
+    },
+    "app/research/business_profile_semantic_pipeline.py": {
+      "archive": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-hosted-prospective20-20261207/execution/original-execution.tar.gz",
+      "member": "app/research/business_profile_semantic_pipeline.py",
+      "sha256": "def6c267891a76704c0a70d654c5ca9b4a70d69ecd7bc561f1414e32001dc0b6"
+    },
+    "app/research/business_profile_semantic_repair.py": {
+      "archive": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-hosted-prospective20-20261207/execution/original-execution.tar.gz",
+      "member": "app/research/business_profile_semantic_repair.py",
+      "sha256": "d36b94cf1cf1791ba88ef1f1ee8c47dcb925f40d1a3e1281b394eb6169c435c4"
+    },
+    "app/research/business_profile_semantic_runtime.py": {
+      "archive": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-hosted-prospective20-20261207/execution/original-execution.tar.gz",
+      "member": "app/research/business_profile_semantic_runtime.py",
+      "sha256": "8a60366bd6f007dc9fa62a45c36013f6e65bb3e0fc2a8fca13c648bc28214dae"
+    },
+    "app/research/business_profile_semantic_schemas.py": {
+      "archive": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-hosted-prospective20-20261207/execution/original-execution.tar.gz",
+      "member": "app/research/business_profile_semantic_schemas.py",
+      "sha256": "4d3ae6c1b3775b5e07e1a8e9da01500d5f4c9c4f204cc46f980d2887758bf0e0"
+    },
+    "app/research/business_profile_source_assets.py": {
+      "archive": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-hosted-prospective20-20261207/execution/original-execution.tar.gz",
+      "member": "app/research/business_profile_source_assets.py",
+      "sha256": "2ec8834ef32cdebc3b6152f4cbfb7869207a65333a35ac00b45b0ab7531317cf"
+    },
+    "app/research/business_profile_structured_ingestion.py": {
+      "archive": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-hosted-prospective20-20261207/execution/original-execution.tar.gz",
+      "member": "app/research/business_profile_structured_ingestion.py",
+      "sha256": "88e422b3f763c89a04563850d72f9b46bf22fcaa928f3787a120db5aafb4b619"
+    },
+    "app/research/business_profile_structured_sync.py": {
+      "archive": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-hosted-prospective20-20261207/execution/original-execution.tar.gz",
+      "member": "app/research/business_profile_structured_sync.py",
+      "sha256": "9995f45326238b640ae225b1a21ae872ddd075f14e73e6c5c5793eee5c0740e2"
+    },
+    "app/research/business_profile_temporal.py": {
+      "archive": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-hosted-prospective20-20261207/execution/original-execution.tar.gz",
+      "member": "app/research/business_profile_temporal.py",
+      "sha256": "f6a3f4f71b544055970f73e346032cd7dafef3d129c929f05ae6965984aae0b8"
+    },
+    "app/research/business_profile_unit_conversions.py": {
+      "archive": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-hosted-prospective20-20261207/execution/original-execution.tar.gz",
+      "member": "app/research/business_profile_unit_conversions.py",
+      "sha256": "9dce75957240cf98ac3ad62093696436f8a4440a0a9abb168c587839db4abdf6"
+    },
+    "app/research/business_profile_unit_registry.py": {
+      "archive": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-hosted-prospective20-20261207/execution/original-execution.tar.gz",
+      "member": "app/research/business_profile_unit_registry.py",
+      "sha256": "93b55c59cc341f93563f593be9a61a2edca1695bcde9017a80830a3b1d0ec159"
+    },
+    "app/research/change_watermarks.py": {
+      "archive": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-hosted-prospective20-20261207/execution/original-execution.tar.gz",
+      "member": "app/research/change_watermarks.py",
+      "sha256": "e73c0608feaab243c619e8ee5e74b7170b71c4ccab1ecdb642d61c0ec5794263"
+    },
+    "app/research/company_profile/__init__.py": {
+      "archive": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-hosted-prospective20-20261207/execution/original-execution.tar.gz",
+      "member": "app/research/company_profile/__init__.py",
+      "sha256": "41e5f0c5c3562e789053ce756fe342d1cb8b2c34f4049920eb246855bdbf1364"
+    },
+    "app/research/company_profile/acceptance_policy.py": {
+      "archive": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-hosted-prospective20-20261207/execution/original-execution.tar.gz",
+      "member": "app/research/company_profile/acceptance_policy.py",
+      "sha256": "d7b96d51401b7c4baac7c56db36d99ae3e5ffb8742c6cac4edc07a7d99776d5c"
+    },
+    "app/research/company_profile/annual_render.py": {
+      "archive": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-hosted-prospective20-20261207/execution/original-execution.tar.gz",
+      "member": "app/research/company_profile/annual_render.py",
+      "sha256": "6694da01c0681a5b26587a119f5f9de30275c798064b9127302af8fcbd4b4896"
+    },
+    "app/research/company_profile/bounded_entry.py": {
+      "archive": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-hosted-prospective20-20261207/execution/original-execution.tar.gz",
+      "member": "app/research/company_profile/bounded_entry.py",
+      "sha256": "e60f3a93202995624cf95ffa196c5896ec592d89f219f9e841ddb1ce22cdb126"
+    },
+    "app/research/company_profile/candidate_registry.py": {
+      "archive": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-hosted-prospective20-20261207/execution/original-execution.tar.gz",
+      "member": "app/research/company_profile/candidate_registry.py",
+      "sha256": "c782e7fb85379e07b464a1d90fdbf1b0ab527df287376a9091d2d7b00e0473c4"
+    },
+    "app/research/company_profile/commodity_exposure.py": {
+      "archive": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-hosted-prospective20-20261207/execution/original-execution.tar.gz",
+      "member": "app/research/company_profile/commodity_exposure.py",
+      "sha256": "15d4cbf467013c23bb65db1fe0d8b9a69f68f323abefe2b0ccd1786c3652b063"
+    },
+    "app/research/company_profile/contracts.py": {
+      "archive": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-hosted-prospective20-20261207/execution/original-execution.tar.gz",
+      "member": "app/research/company_profile/contracts.py",
+      "sha256": "bd6d1d8d01e7698affc3801f231a66dd72be849e6c7d59fbf49a4ca5768e789f"
+    },
+    "app/research/company_profile/core_assessment_projection.py": {
+      "archive": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-hosted-prospective20-20261207/execution/original-execution.tar.gz",
+      "member": "app/research/company_profile/core_assessment_projection.py",
+      "sha256": "562a2c95c59b05aaa842d32b1eace6e39b89beaab2a2be00f73b2296eb008737"
+    },
+    "app/research/company_profile/core_evidence_selection.py": {
+      "archive": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-hosted-prospective20-20261207/execution/original-execution.tar.gz",
+      "member": "app/research/company_profile/core_evidence_selection.py",
+      "sha256": "ec85df0ec7f0c89e13f6dd1bbeecd4b4838f3af587819a8c4014c95fe60f5f1d"
+    },
+    "app/research/company_profile/core_skeleton.py": {
+      "archive": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-hosted-prospective20-20261207/execution/original-execution.tar.gz",
+      "member": "app/research/company_profile/core_skeleton.py",
+      "sha256": "288c1e58ee1f4d94096a19bc5e27df516c49bc7a2caa6b3329414dd1756027bc"
+    },
+    "app/research/company_profile/counterparty_research.py": {
+      "archive": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-hosted-prospective20-20261207/execution/original-execution.tar.gz",
+      "member": "app/research/company_profile/counterparty_research.py",
+      "sha256": "83a3779d2e6c044acfe3f4e560b59b4a8d631bdcc03af8e8a4b686962b17fd83"
+    },
+    "app/research/company_profile/direct_reading.py": {
+      "archive": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-hosted-prospective20-20261207/execution/original-execution.tar.gz",
+      "member": "app/research/company_profile/direct_reading.py",
+      "sha256": "abe8f222bb15eda8521fe7a8447aeb7d54cc0aa6848579764727a030aa0cc167"
+    },
+    "app/research/company_profile/execution.py": {
+      "archive": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-hosted-prospective20-20261207/execution/original-execution.tar.gz",
+      "member": "app/research/company_profile/execution.py",
+      "sha256": "8649d1c31e081e168994a7fe433fa0b1d41616ea2039b78449b99e96065e2267"
+    },
+    "app/research/company_profile/first_expansion.py": {
+      "archive": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-hosted-prospective20-20261207/execution/original-execution.tar.gz",
+      "member": "app/research/company_profile/first_expansion.py",
+      "sha256": "a37fef38017082f82e71036d470462f08a92ed05324a4685b21572fef91bf661"
+    },
+    "app/research/company_profile/legacy_retirement.py": {
+      "archive": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-hosted-prospective20-20261207/execution/original-execution.tar.gz",
+      "member": "app/research/company_profile/legacy_retirement.py",
+      "sha256": "3e01e1a88369f866790e65a7c4b04a3e9e5e4480fc099eef55303a5e34386b0c"
+    },
+    "app/research/company_profile/live_plan.py": {
+      "archive": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-hosted-prospective20-20261207/execution/original-execution.tar.gz",
+      "member": "app/research/company_profile/live_plan.py",
+      "sha256": "12b442cd3334e65d4de050daa70043e02b2cb9271b0b90708be36fdd8e0dd856"
+    },
+    "app/research/company_profile/live_run.py": {
+      "archive": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-hosted-prospective20-20261207/execution/original-execution.tar.gz",
+      "member": "app/research/company_profile/live_run.py",
+      "sha256": "ee7208f40879a12f2e87270743475a91aaf178a7bc2ec979cb36e059b4fb1933"
+    },
+    "app/research/company_profile/m4_next_batch.py": {
+      "archive": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-hosted-prospective20-20261207/execution/original-execution.tar.gz",
+      "member": "app/research/company_profile/m4_next_batch.py",
+      "sha256": "a23249872610f38d1294a9945478cacf609455bfd453790044268c3bd9dc565a"
+    },
+    "app/research/company_profile/material_input_research.py": {
+      "archive": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-hosted-prospective20-20261207/execution/original-execution.tar.gz",
+      "member": "app/research/company_profile/material_input_research.py",
+      "sha256": "1e903edfe38d1b0d569299436e59a150ca909570de5ac14c496630831d4d37ab"
+    },
+    "app/research/company_profile/models.py": {
+      "archive": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-hosted-prospective20-20261207/execution/original-execution.tar.gz",
+      "member": "app/research/company_profile/models.py",
+      "sha256": "e85e4bd785ad698b814b84ecb69cba750f118a37140775d596fe01c3e12e2a2b"
+    },
+    "app/research/company_profile/operating_quantity_research.py": {
+      "archive": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-hosted-prospective20-20261207/execution/original-execution.tar.gz",
+      "member": "app/research/company_profile/operating_quantity_research.py",
+      "sha256": "d2dfadb2a88a5c2267daea7fda53b2147c47af2c1fe43a8eaa96c147452a029d"
+    },
+    "app/research/company_profile/operator_closure.py": {
+      "archive": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-hosted-prospective20-20261207/execution/original-execution.tar.gz",
+      "member": "app/research/company_profile/operator_closure.py",
+      "sha256": "529dd42b014449c0ac20c0e5be3180c8c21b4f9df3cb509d5334fe65bb0232dd"
+    },
+    "app/research/company_profile/projection.py": {
+      "archive": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-hosted-prospective20-20261207/execution/original-execution.tar.gz",
+      "member": "app/research/company_profile/projection.py",
+      "sha256": "504f8446256d157219e1d21ce35474b323f3c625a799d5f0a22809d3e656536c"
+    },
+    "app/research/company_profile/publication.py": {
+      "archive": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-hosted-prospective20-20261207/execution/original-execution.tar.gz",
+      "member": "app/research/company_profile/publication.py",
+      "sha256": "d2c43d7a6199f0fbab64915beec8768a65c11df7d67d6615b25bff76300c6f36"
+    },
+    "app/research/company_profile/reading_budget.py": {
+      "archive": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-hosted-prospective20-20261207/execution/original-execution.tar.gz",
+      "member": "app/research/company_profile/reading_budget.py",
+      "sha256": "367746f306919b51c46f8a00131995766da8d5ff20d06b7e02df0b80c09f44a3"
+    },
+    "app/research/company_profile/reads.py": {
+      "archive": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-hosted-prospective20-20261207/execution/original-execution.tar.gz",
+      "member": "app/research/company_profile/reads.py",
+      "sha256": "8fd731f2924d768f0caef045c0759ce56fd2d89419c64e17827f7aafa7c816ab"
+    },
+    "app/research/company_profile/report_interpretation.py": {
+      "archive": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-hosted-prospective20-20261207/execution/original-execution.tar.gz",
+      "member": "app/research/company_profile/report_interpretation.py",
+      "sha256": "775f138cb8e964aa554cbc6a1efb1d406beadd535c6f8a1a2b26f03e6e40a937"
+    },
+    "app/research/company_profile/report_wire.py": {
+      "archive": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-hosted-prospective20-20261207/execution/original-execution.tar.gz",
+      "member": "app/research/company_profile/report_wire.py",
+      "sha256": "aa1a48b0bc71e2633393a3b49731b4c9d914908ab32f7a98e1334ec9d88a74af"
+    },
+    "app/research/company_profile/resource_probe.py": {
+      "archive": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-hosted-prospective20-20261207/execution/original-execution.tar.gz",
+      "member": "app/research/company_profile/resource_probe.py",
+      "sha256": "760686a09cde4d618f2626a03113e2742306e885284c61fda11fb7c16c561216"
+    },
+    "app/research/company_profile/runtime.py": {
+      "archive": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-original-eleven-research-delivery-20261208/execution/original-execution-overlay.tar.gz",
+      "member": "app/research/company_profile/runtime.py",
+      "sha256": "fc293e44489aa50efc7b44cc0f4e2f2fad37c877e808a272720aa59277bcd48a"
+    },
+    "app/research/company_profile/saved_draft_input.py": {
+      "archive": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-original-eleven-research-delivery-20261208/execution/original-execution-overlay.tar.gz",
+      "member": "app/research/company_profile/saved_draft_input.py",
+      "sha256": "57207d252872d6ca6c49da4032a928d20a4d4c19e0a4b2f0f190d98a7a95d4f6"
+    },
+    "app/research/company_profile/segment_financial_research.py": {
+      "archive": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-hosted-prospective20-20261207/execution/original-execution.tar.gz",
+      "member": "app/research/company_profile/segment_financial_research.py",
+      "sha256": "1c0e27469a670e68fb289b4ad3dd86e643189c3874186f724c34f763e04a8d1f"
+    },
+    "app/research/company_profile/shadow_batch.py": {
+      "archive": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-hosted-prospective20-20261207/execution/original-execution.tar.gz",
+      "member": "app/research/company_profile/shadow_batch.py",
+      "sha256": "155e54e72c43a841683833e0ec46135ebde8e2572a195284b87b6a23340e4792"
+    },
+    "app/research/company_profile/shadow_batch_audit.py": {
+      "archive": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-hosted-prospective20-20261207/execution/original-execution.tar.gz",
+      "member": "app/research/company_profile/shadow_batch_audit.py",
+      "sha256": "04f12d98d3819bfc02c683b3620e83c753be66c6377610ae8076c5153157a2ad"
+    },
+    "app/research/company_profile/shadow_batch_service.py": {
+      "archive": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-hosted-prospective20-20261207/execution/original-execution.tar.gz",
+      "member": "app/research/company_profile/shadow_batch_service.py",
+      "sha256": "bc3be4bd327b49f4abbec98d83cbbd6108993f9ac1253ecf2b42620c0a5dec74"
+    },
+    "app/research/company_profile/shadow_evidence.py": {
+      "archive": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-hosted-prospective20-20261207/execution/original-execution.tar.gz",
+      "member": "app/research/company_profile/shadow_evidence.py",
+      "sha256": "dc580e45feb9eb55b63e0bea608fe63c4f50bef0e8553eb0ba879da88602970b"
+    },
+    "app/research/company_profile/source_review.py": {
+      "archive": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-hosted-prospective20-20261207/execution/original-execution.tar.gz",
+      "member": "app/research/company_profile/source_review.py",
+      "sha256": "4da6bcb7b1aa1be459cb1b232df59a65acef535afc8b8593d8852f26ebe02bf9"
+    },
+    "app/research/company_profile/stage4_restricted_read.py": {
+      "archive": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-hosted-prospective20-20261207/execution/original-execution.tar.gz",
+      "member": "app/research/company_profile/stage4_restricted_read.py",
+      "sha256": "f29e14ad0754dd42a0bd950171fb077ebaf7f7175aef12bd55771a82619ccbaf"
+    },
+    "app/research/company_profile/stage5.py": {
+      "archive": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-hosted-prospective20-20261207/execution/original-execution.tar.gz",
+      "member": "app/research/company_profile/stage5.py",
+      "sha256": "47de653324c80e1eb1d615e179c2818eafdf568abd328698e92459122244da0c"
+    },
+    "app/research/company_profile/stage5_adjudication.py": {
+      "archive": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-hosted-prospective20-20261207/execution/original-execution.tar.gz",
+      "member": "app/research/company_profile/stage5_adjudication.py",
+      "sha256": "0897c27651a83f86da877d3940c7b21af5ddcc06e92b0ca32ffad94752037773"
+    },
+    "app/research/company_profile/stage5_benchmark.py": {
+      "archive": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-hosted-prospective20-20261207/execution/original-execution.tar.gz",
+      "member": "app/research/company_profile/stage5_benchmark.py",
+      "sha256": "c7cc313671af27e7c66687faf8ff8e774a993c47dd7fd97b2dbf83833d27290c"
+    },
+    "app/research/company_profile/stage5_bundle.py": {
+      "archive": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-hosted-prospective20-20261207/execution/original-execution.tar.gz",
+      "member": "app/research/company_profile/stage5_bundle.py",
+      "sha256": "008b8c7d4de24ce03a75b95fbf97c47b24663d5950f53600761206e6397921c8"
+    },
+    "app/research/company_profile/stage5_service.py": {
+      "archive": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-hosted-prospective20-20261207/execution/original-execution.tar.gz",
+      "member": "app/research/company_profile/stage5_service.py",
+      "sha256": "e53776bfe200ab3341f88d22207a41508020b6867ef03c3312ec9ec250957b11"
+    },
+    "app/research/company_profile/workflow.py": {
+      "archive": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-hosted-prospective20-20261207/execution/original-execution.tar.gz",
+      "member": "app/research/company_profile/workflow.py",
+      "sha256": "ea0a0318d2affc207ff43d588d3ed1b03a422b9cfcac0017053499e10046678f"
+    },
+    "app/research/company_profile/workpaper.py": {
+      "archive": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-hosted-prospective20-20261207/execution/original-execution.tar.gz",
+      "member": "app/research/company_profile/workpaper.py",
+      "sha256": "a8dc98a3d0e5ba4294993867965ad941dd5f0af3af59de5424e64556c06c746d"
+    },
+    "app/research/company_profile/workpaper_delivery.py": {
+      "archive": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-hosted-prospective20-20261207/execution/original-execution.tar.gz",
+      "member": "app/research/company_profile/workpaper_delivery.py",
+      "sha256": "57d12889743caf7a9646a3dbfff1d4399796dd32c75f34b4cb3f7a9c478149c3"
+    },
+    "app/research/company_profile/workpaper_enrichment.py": {
+      "archive": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-hosted-prospective20-20261207/execution/original-execution.tar.gz",
+      "member": "app/research/company_profile/workpaper_enrichment.py",
+      "sha256": "a0e168c0adb65dd428502809c4d09338e52a4c215d4c6db0b2c30dcb34b6b331"
+    },
+    "app/research/company_profile/workpaper_metric_format.py": {
+      "archive": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-hosted-prospective20-20261207/execution/original-execution.tar.gz",
+      "member": "app/research/company_profile/workpaper_metric_format.py",
+      "sha256": "eb2415e1491a4af0c54e21ac91e78535d11ba712078bcb3d8cd140f3d4f3cf5f"
+    },
+    "app/research/company_profile/workpaper_sections.py": {
+      "archive": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-original-eleven-research-delivery-20261208/execution/original-execution-overlay.tar.gz",
+      "member": "app/research/company_profile/workpaper_sections.py",
+      "sha256": "a05f8b2bf883013c40f156440020226eb6e799677e3607e55548e52041e6fd2b"
+    },
+    "app/research/company_profile/workpaper_source_requests.py": {
+      "archive": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-hosted-prospective20-20261207/execution/original-execution.tar.gz",
+      "member": "app/research/company_profile/workpaper_source_requests.py",
+      "sha256": "a75b1974a98d8ebabf32c331c631b1df8eb68cdd60b80c07e49f867a1789b47b"
+    },
+    "app/research/company_profile_sync.py": {
+      "archive": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-hosted-prospective20-20261207/execution/original-execution.tar.gz",
+      "member": "app/research/company_profile_sync.py",
+      "sha256": "3fe3edb8de74bafa3b95a056b6f6d009495d3bb39e86075e50f1f807dfcabef4"
+    },
+    "app/research/dcf_input_governance.py": {
+      "archive": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-hosted-prospective20-20261207/execution/original-execution.tar.gz",
+      "member": "app/research/dcf_input_governance.py",
+      "sha256": "9035d305c358183a692f4908af5da5191979f584abe322d6cc08034b9f654d7f"
+    },
+    "app/research/dcf_workbook.py": {
+      "archive": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-hosted-prospective20-20261207/execution/original-execution.tar.gz",
+      "member": "app/research/dcf_workbook.py",
+      "sha256": "a8a57378a8f428d723459db79cc579aaac19dcda3f50997446003c147de234f4"
+    },
+    "app/research/document_processing/__init__.py": {
+      "archive": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-hosted-prospective20-20261207/execution/original-execution.tar.gz",
+      "member": "app/research/document_processing/__init__.py",
+      "sha256": "3fa3474c59ca0792be06a316bafc90535ceaf67d7d1c63798d9e0542b4390db4"
+    },
+    "app/research/document_processing/pdf/__init__.py": {
+      "archive": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-hosted-prospective20-20261207/execution/original-execution.tar.gz",
+      "member": "app/research/document_processing/pdf/__init__.py",
+      "sha256": "06c1f20da44c768329e432439f9c7575aef36a26b66edaf151b7fef02ac3e801"
+    },
+    "app/research/document_processing/pdf/adapters.py": {
+      "archive": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-hosted-prospective20-20261207/execution/original-execution.tar.gz",
+      "member": "app/research/document_processing/pdf/adapters.py",
+      "sha256": "514a68dfd5f2d62471c2e16454cb78e4e8061c91fc49c98541dcda108cff53b5"
+    },
+    "app/research/document_processing/pdf/core.py": {
+      "archive": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-hosted-prospective20-20261207/execution/original-execution.tar.gz",
+      "member": "app/research/document_processing/pdf/core.py",
+      "sha256": "d3463da3eb5b28de625530b40db3096a25fc9860dc0a913f1c2a3da352d8f64a"
+    },
+    "app/research/document_processing/pdf/evaluation.py": {
+      "archive": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-hosted-prospective20-20261207/execution/original-execution.tar.gz",
+      "member": "app/research/document_processing/pdf/evaluation.py",
+      "sha256": "5cfa20bdcbd8c4bc12ba6337fe94f8593415884c881459fd8cb5c3502cb772ed"
+    },
+    "app/research/document_processing/pdf/native_worker.py": {
+      "archive": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-hosted-prospective20-20261207/execution/original-execution.tar.gz",
+      "member": "app/research/document_processing/pdf/native_worker.py",
+      "sha256": "c21c27ae22bd2077391cd0d5e2fa4551103cbe87a1d1a437142b37299b84cb6a"
+    },
+    "app/research/document_processing/pdf/ocr_worker.py": {
+      "archive": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-hosted-prospective20-20261207/execution/original-execution.tar.gz",
+      "member": "app/research/document_processing/pdf/ocr_worker.py",
+      "sha256": "4603565dc199d3db8215c9576ffbc2b82aa62443207319372b29c602db0c9701"
+    },
+    "app/research/document_processing/pdf/profiles.py": {
+      "archive": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-hosted-prospective20-20261207/execution/original-execution.tar.gz",
+      "member": "app/research/document_processing/pdf/profiles.py",
+      "sha256": "ca801702db24ebd733f90b68a198704603b1f215420afbb5d405bf764eb35015"
+    },
+    "app/research/empty_support.py": {
+      "archive": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-hosted-prospective20-20261207/execution/original-execution.tar.gz",
+      "member": "app/research/empty_support.py",
+      "sha256": "dc219c7ef3d7510f3b5b3bcd8c89a4a5d558a20c003ae08b971b05002261ef13"
+    },
+    "app/research/financial_available_date_backfill.py": {
+      "archive": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-hosted-prospective20-20261207/execution/original-execution.tar.gz",
+      "member": "app/research/financial_available_date_backfill.py",
+      "sha256": "f11d95b24f38fc3ab6d4fef9b97186903f7e59a7b7f50d2752e73f1c303a77f2"
+    },
+    "app/research/financial_disclosure_date_survey.py": {
+      "archive": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-hosted-prospective20-20261207/execution/original-execution.tar.gz",
+      "member": "app/research/financial_disclosure_date_survey.py",
+      "sha256": "295fcc07a5cdb009e077c4da564744d2d16592c751312207559636c3d3b87d33"
+    },
+    "app/research/financial_disclosure_events.py": {
+      "archive": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-hosted-prospective20-20261207/execution/original-execution.tar.gz",
+      "member": "app/research/financial_disclosure_events.py",
+      "sha256": "0c5e4c89ae753c3a3c4460ccf83851cb4fb293f122e6682bd469ae93cd2bdc5e"
+    },
+    "app/research/financial_disclosure_incremental_sync.py": {
+      "archive": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-hosted-prospective20-20261207/execution/original-execution.tar.gz",
+      "member": "app/research/financial_disclosure_incremental_sync.py",
+      "sha256": "1ef5e9f7fc149e50914a38f64f6b0c7c68248dfaa3bab28610e089a384610e74"
+    },
+    "app/research/financial_fact_aliases.py": {
+      "archive": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-hosted-prospective20-20261207/execution/original-execution.tar.gz",
+      "member": "app/research/financial_fact_aliases.py",
+      "sha256": "d500f3958348679499106b7cb991e0d8e69dc83f145671b2d7a5c23b5576fa3c"
+    },
+    "app/research/financial_fallback.py": {
+      "archive": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-hosted-prospective20-20261207/execution/original-execution.tar.gz",
+      "member": "app/research/financial_fallback.py",
+      "sha256": "7bc95fb0785e5005c4975310f76f6c08e333a7055ee5edfc79b4171ee25a9e86"
+    },
+    "app/research/financial_fetch_progress.py": {
+      "archive": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-hosted-prospective20-20261207/execution/original-execution.tar.gz",
+      "member": "app/research/financial_fetch_progress.py",
+      "sha256": "2d783dbda31fea68b061a85ae5526ccf4e86ad0190e1e9445eed3171c0d80f4b"
+    },
+    "app/research/financial_industry_fact_packs.py": {
+      "archive": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-hosted-prospective20-20261207/execution/original-execution.tar.gz",
+      "member": "app/research/financial_industry_fact_packs.py",
+      "sha256": "0035d1557d1f82812bbcb2422eb549f6cf8f4fae4a2f38dd75041edcffb7cc1f"
+    },
+    "app/research/financial_pit_panel.py": {
+      "archive": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-hosted-prospective20-20261207/execution/original-execution.tar.gz",
+      "member": "app/research/financial_pit_panel.py",
+      "sha256": "391397e7eadf56b090431e64140d544e2c8d91cfd66b154b726257fbe2de162b"
+    },
+    "app/research/financial_read_projection.py": {
+      "archive": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-hosted-prospective20-20261207/execution/original-execution.tar.gz",
+      "member": "app/research/financial_read_projection.py",
+      "sha256": "14a7bef882e6791ab63b733d6ca52d6fed7c2a6cf97d9d43122eb1349c783dd9"
+    },
+    "app/research/financial_remote_extension.py": {
+      "archive": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-hosted-prospective20-20261207/execution/original-execution.tar.gz",
+      "member": "app/research/financial_remote_extension.py",
+      "sha256": "fbb08a6aa7476761609df0e788ec2fab3272c23a4b3e6d1fcce35a8b5cfe42d4"
+    },
+    "app/research/financial_source_fact_reconciliation.py": {
+      "archive": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-hosted-prospective20-20261207/execution/original-execution.tar.gz",
+      "member": "app/research/financial_source_fact_reconciliation.py",
+      "sha256": "339d064f15297a088faf937f70ee793c9568bb1365bfd6db7d0733489b9dc61f"
+    },
+    "app/research/financial_source_field_mapping.py": {
+      "archive": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-hosted-prospective20-20261207/execution/original-execution.tar.gz",
+      "member": "app/research/financial_source_field_mapping.py",
+      "sha256": "b6f0f9cbe18f38af9f38df241d6d9a65eb93dad123881c594eb59227624f2014"
+    },
+    "app/research/financial_statement_maintenance_repair.py": {
+      "archive": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-hosted-prospective20-20261207/execution/original-execution.tar.gz",
+      "member": "app/research/financial_statement_maintenance_repair.py",
+      "sha256": "ce6d7166cfe7961ef31af78a84c446590c3e72aa41341885f02d29962f7df29c"
+    },
+    "app/research/financial_statement_profile.py": {
+      "archive": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-hosted-prospective20-20261207/execution/original-execution.tar.gz",
+      "member": "app/research/financial_statement_profile.py",
+      "sha256": "cf7585d93435825b496da2c12916a8ce4f569f5a5a48415d0b84a5c1f75977a2"
+    },
+    "app/research/financial_statements_sync.py": {
+      "archive": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-hosted-prospective20-20261207/execution/original-execution.tar.gz",
+      "member": "app/research/financial_statements_sync.py",
+      "sha256": "cd9efb0697921034a381df1900ba50dd898e3fc1eeed5f64ed453ff9329c318f"
+    },
+    "app/research/financial_summary_sync.py": {
+      "archive": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-hosted-prospective20-20261207/execution/original-execution.tar.gz",
+      "member": "app/research/financial_summary_sync.py",
+      "sha256": "b0a2675a9e4e1af5bc0c91e259ed3e89494f3dbd2640960965e67fb911189733"
+    },
+    "app/research/financial_xbrl_parser.py": {
+      "archive": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-hosted-prospective20-20261207/execution/original-execution.tar.gz",
+      "member": "app/research/financial_xbrl_parser.py",
+      "sha256": "4f44a88ed7854660e059df085e3fa4d9911ae60bab6c5395a0ad071004ab68ce"
+    },
+    "app/research/futures_market_data.py": {
+      "archive": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-hosted-prospective20-20261207/execution/original-execution.tar.gz",
+      "member": "app/research/futures_market_data.py",
+      "sha256": "0c36f2c59ebcec6ba103e190ce4df01d9770eacfe94e331105bf9fb6a8c8d2ec"
+    },
+    "app/research/fx_market_data.py": {
+      "archive": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-hosted-prospective20-20261207/execution/original-execution.tar.gz",
+      "member": "app/research/fx_market_data.py",
+      "sha256": "b2dc048623218a32c15d8a1cd9887975031f7b6a91a91fdd2d3cc2503d0b260e"
+    },
+    "app/research/industry_index_analysis_sync.py": {
+      "archive": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-hosted-prospective20-20261207/execution/original-execution.tar.gz",
+      "member": "app/research/industry_index_analysis_sync.py",
+      "sha256": "8c4dd94ce62241b12ac5c658452c8c49e742912228d91c36390943a0cc44baf6"
+    },
+    "app/research/industry_standard_operations.py": {
+      "archive": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-hosted-prospective20-20261207/execution/original-execution.tar.gz",
+      "member": "app/research/industry_standard_operations.py",
+      "sha256": "7eca3f3340545c723cf0c923cf976b5ae5fde6ed5247fdeeece8c92ba2c1f56a"
+    },
+    "app/research/industry_standard_sync.py": {
+      "archive": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-hosted-prospective20-20261207/execution/original-execution.tar.gz",
+      "member": "app/research/industry_standard_sync.py",
+      "sha256": "c9ee8d571d5123c0c9df93d259c0d225bb96362d86ff2ba656f20713d5668c53"
+    },
+    "app/research/industry_sync.py": {
+      "archive": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-hosted-prospective20-20261207/execution/original-execution.tar.gz",
+      "member": "app/research/industry_sync.py",
+      "sha256": "6e50c2c53614b2738f70911169330a3e93c23506e7497ecc59208e3cda8aa108"
+    },
+    "app/research/listed_broker_dealer_scope.py": {
+      "archive": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-hosted-prospective20-20261207/execution/original-execution.tar.gz",
+      "member": "app/research/listed_broker_dealer_scope.py",
+      "sha256": "7b04a83cb18913be1a0e880fa729c64e00d6d32a422a2d9bab8c16b4d3d8f520"
+    },
+    "app/research/migrations/__init__.py": {
+      "archive": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-hosted-prospective20-20261207/execution/original-execution.tar.gz",
+      "member": "app/research/migrations/__init__.py",
+      "sha256": "fbae52d3cd33d3a63f171f256fa7a44f3f765653eb8ced2a7a029f04831cd089"
+    },
+    "app/research/migrations/announcement_legacy_cleanup.py": {
+      "archive": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-hosted-prospective20-20261207/execution/original-execution.tar.gz",
+      "member": "app/research/migrations/announcement_legacy_cleanup.py",
+      "sha256": "d6dcd9aa43ad18e9099d851a12179ee075bc00956edc29022dcf4d718973900d"
+    },
+    "app/research/official_financial_source_profiles.py": {
+      "archive": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-hosted-prospective20-20261207/execution/original-execution.tar.gz",
+      "member": "app/research/official_financial_source_profiles.py",
+      "sha256": "c76bac424095b59d5ca226750310266f3bee6c8fa35415039c6d2a83390a0e25"
+    },
+    "app/research/official_shenwan_mapping.py": {
+      "archive": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-hosted-prospective20-20261207/execution/original-execution.tar.gz",
+      "member": "app/research/official_shenwan_mapping.py",
+      "sha256": "78a06b89c659be85999cab10a94794b5f7e655df7cf4ff0004799d6c474be60c"
+    },
+    "app/research/professional_dcf.py": {
+      "archive": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-hosted-prospective20-20261207/execution/original-execution.tar.gz",
+      "member": "app/research/professional_dcf.py",
+      "sha256": "60478f462d67cd902e66f09d2cd9985da967ed9863b8501ba6fcd3cc3ca5e325"
+    },
+    "app/research/providers/__init__.py": {
+      "archive": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-hosted-prospective20-20261207/execution/original-execution.tar.gz",
+      "member": "app/research/providers/__init__.py",
+      "sha256": "484761bc65f28bc5c18232562cd89235d754a4c54d04d272c96c9533989b2966"
+    },
+    "app/research/providers/akshare_analyst_forecasts.py": {
+      "archive": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-hosted-prospective20-20261207/execution/original-execution.tar.gz",
+      "member": "app/research/providers/akshare_analyst_forecasts.py",
+      "sha256": "8f43317fe487a49757de93dc607fde8990fb54c91b420a121743aa8e55bd75a6"
+    },
+    "app/research/providers/akshare_business_profile.py": {
+      "archive": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-hosted-prospective20-20261207/execution/original-execution.tar.gz",
+      "member": "app/research/providers/akshare_business_profile.py",
+      "sha256": "1b586ff4a55146bd8f8e7d6ff9e11b5a4e5278f3e3f95a50597dca3c9900cb86"
+    },
+    "app/research/providers/akshare_financial_statements.py": {
+      "archive": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-hosted-prospective20-20261207/execution/original-execution.tar.gz",
+      "member": "app/research/providers/akshare_financial_statements.py",
+      "sha256": "cde5765c62edb4551b576f17bd39c40ce5dc078b14f9a3096c2ccfc7d91ccd40"
+    },
+    "app/research/providers/akshare_futures.py": {
+      "archive": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-hosted-prospective20-20261207/execution/original-execution.tar.gz",
+      "member": "app/research/providers/akshare_futures.py",
+      "sha256": "c6b1f2f2d847d41fe873eb1341984565664182298f520624b95dc7f9d1e9500b"
+    },
+    "app/research/providers/akshare_official_shenwan_history.py": {
+      "archive": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-hosted-prospective20-20261207/execution/original-execution.tar.gz",
+      "member": "app/research/providers/akshare_official_shenwan_history.py",
+      "sha256": "b0e9748d8d2631519bc725fc99183e4e4b8cab1861206b4fe720eb20cf75ee83"
+    },
+    "app/research/providers/akshare_research_reports.py": {
+      "archive": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-hosted-prospective20-20261207/execution/original-execution.tar.gz",
+      "member": "app/research/providers/akshare_research_reports.py",
+      "sha256": "541bb5d1efb889b57929f83d75c45ded5758e50c2920c7e249d7189972106212"
+    },
+    "app/research/providers/akshare_sentiment_events.py": {
+      "archive": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-hosted-prospective20-20261207/execution/original-execution.tar.gz",
+      "member": "app/research/providers/akshare_sentiment_events.py",
+      "sha256": "7c83d7eddf5b22e6e48ec9c139be0a8230ccdf3ca143b83890c9ef1e52c967e1"
+    },
+    "app/research/providers/akshare_shareholders.py": {
+      "archive": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-hosted-prospective20-20261207/execution/original-execution.tar.gz",
+      "member": "app/research/providers/akshare_shareholders.py",
+      "sha256": "f3ff1ea84419611d6e12375d738801f8cc3824c4c3573479482bb0754839b804"
+    },
+    "app/research/providers/akshare_shenwan_industry.py": {
+      "archive": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-hosted-prospective20-20261207/execution/original-execution.tar.gz",
+      "member": "app/research/providers/akshare_shenwan_industry.py",
+      "sha256": "a2398ddaeaa80adca858d5b37f87271c6965381376937e28827f7436f35308c8"
+    },
+    "app/research/providers/akshare_support.py": {
+      "archive": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-hosted-prospective20-20261207/execution/original-execution.tar.gz",
+      "member": "app/research/providers/akshare_support.py",
+      "sha256": "0b473ca6a87726b2869b9df9ca1befd513717d6c5aa9a988d452335d9ba56e3d"
+    },
+    "app/research/providers/akshare_swsresearch_index_analysis.py": {
+      "archive": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-hosted-prospective20-20261207/execution/original-execution.tar.gz",
+      "member": "app/research/providers/akshare_swsresearch_index_analysis.py",
+      "sha256": "32f54eeab249bb67e4d0e256998d88239572c7ac142b3c4cf28b89667e716a40"
+    },
+    "app/research/providers/akshare_valuation_inputs.py": {
+      "archive": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-hosted-prospective20-20261207/execution/original-execution.tar.gz",
+      "member": "app/research/providers/akshare_valuation_inputs.py",
+      "sha256": "d3a338a739395be93a73fe8da7c494b2b1e824ef1bf5d1db0462bfa6a5fb65ed"
+    },
+    "app/research/providers/baostock_company_profile.py": {
+      "archive": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-hosted-prospective20-20261207/execution/original-execution.tar.gz",
+      "member": "app/research/providers/baostock_company_profile.py",
+      "sha256": "88aa8035a8a553396bc7e5c6b97c61565a5fe4eca3388f004641fe1a9019788c"
+    },
+    "app/research/providers/baostock_financial_summary.py": {
+      "archive": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-hosted-prospective20-20261207/execution/original-execution.tar.gz",
+      "member": "app/research/providers/baostock_financial_summary.py",
+      "sha256": "addeecaffb9a71df24e5e5d82db3126f2017d64078404c4028c2bf949e6b81d0"
+    },
+    "app/research/providers/baostock_industry.py": {
+      "archive": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-hosted-prospective20-20261207/execution/original-execution.tar.gz",
+      "member": "app/research/providers/baostock_industry.py",
+      "sha256": "0a3dba1876874fce720ac42bb9587bf3f0bf0dbaf0745fcb637747b06c701d4b"
+    },
+    "app/research/providers/base.py": {
+      "archive": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-hosted-prospective20-20261207/execution/original-execution.tar.gz",
+      "member": "app/research/providers/base.py",
+      "sha256": "1dbf331edd88ad7197ea76566973fd2ff8013ed9b402464764a2dc5adb0f1d1e"
+    },
+    "app/research/providers/cninfo_announcements.py": {
+      "archive": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-hosted-prospective20-20261207/execution/original-execution.tar.gz",
+      "member": "app/research/providers/cninfo_announcements.py",
+      "sha256": "eee49129579775851e3b067aa1903d55666591c3b6cdb917c05639c3447cd911"
+    },
+    "app/research/providers/cninfo_headed_chrome.py": {
+      "archive": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-hosted-prospective20-20261207/execution/original-execution.tar.gz",
+      "member": "app/research/providers/cninfo_headed_chrome.py",
+      "sha256": "54befa13bf2e935e7b20c42493141b56591b9b46005e7bff270863b1c39c43be"
+    },
+    "app/research/providers/cninfo_http.py": {
+      "archive": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-hosted-prospective20-20261207/execution/original-execution.tar.gz",
+      "member": "app/research/providers/cninfo_http.py",
+      "sha256": "92de9d040c0ba4676610e9283549f7cc00c6305eacb80b7cf5faf59287f09250"
+    },
+    "app/research/providers/cninfo_shareholders.py": {
+      "archive": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-hosted-prospective20-20261207/execution/original-execution.tar.gz",
+      "member": "app/research/providers/cninfo_shareholders.py",
+      "sha256": "35a0226906e36f4765e0a2df0c2a10f68d7c92c640fd16dd8842ab04c8e1b296"
+    },
+    "app/research/providers/dce_browser_proxy.py": {
+      "archive": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-hosted-prospective20-20261207/execution/original-execution.tar.gz",
+      "member": "app/research/providers/dce_browser_proxy.py",
+      "sha256": "f8a1eef739ab681b6269871bbef07f1b10ca89f119d1ce99b0e6c17e049fea98"
+    },
+    "app/research/providers/eastmoney_industry_supplement.py": {
+      "archive": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-hosted-prospective20-20261207/execution/original-execution.tar.gz",
+      "member": "app/research/providers/eastmoney_industry_supplement.py",
+      "sha256": "c1a80059ab777e3c8475397af5d41643a3d3c29495f371a2c0260381bc51f892"
+    },
+    "app/research/providers/efinance_shareholders.py": {
+      "archive": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-hosted-prospective20-20261207/execution/original-execution.tar.gz",
+      "member": "app/research/providers/efinance_shareholders.py",
+      "sha256": "b4b8855cf6c00a2075e96283b327585dc030cca349491f7188366ec86c3a9d67"
+    },
+    "app/research/providers/hkexnews_announcements.py": {
+      "archive": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-hosted-prospective20-20261207/execution/original-execution.tar.gz",
+      "member": "app/research/providers/hkexnews_announcements.py",
+      "sha256": "90634d8ebad8bbd16e4230df01c7cf3331988a354ac0a9ff2635066f2aa03dec"
+    },
+    "app/research/providers/manual_industry_supplement.py": {
+      "archive": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-hosted-prospective20-20261207/execution/original-execution.tar.gz",
+      "member": "app/research/providers/manual_industry_supplement.py",
+      "sha256": "0e365e1ecc7c1f0628f8e82cf643488cbb8698d6eb64917220dc28b5f18782a8"
+    },
+    "app/research/providers/nodriver_session.py": {
+      "archive": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-hosted-prospective20-20261207/execution/original-execution.tar.gz",
+      "member": "app/research/providers/nodriver_session.py",
+      "sha256": "c37001f441277a6ead58f403bbf4060f34256c03a7f6ad12567d118637b6191a"
+    },
+    "app/research/providers/official_exchange_announcements.py": {
+      "archive": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-hosted-prospective20-20261207/execution/original-execution.tar.gz",
+      "member": "app/research/providers/official_exchange_announcements.py",
+      "sha256": "9ffa76b18c3a184b7421770e247cb31303ae180f141a67687911c4eebefee7ab"
+    },
+    "app/research/providers/official_financial_filings.py": {
+      "archive": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-hosted-prospective20-20261207/execution/original-execution.tar.gz",
+      "member": "app/research/providers/official_financial_filings.py",
+      "sha256": "53e0662c2ca7ab9a1e44dc9f34a2b22108087712b583c7df770424996cd6cedc"
+    },
+    "app/research/providers/official_futures.py": {
+      "archive": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-hosted-prospective20-20261207/execution/original-execution.tar.gz",
+      "member": "app/research/providers/official_futures.py",
+      "sha256": "b65e8f6bffa35a9aead5bab8f06d72e7a459690ac6febb9685b28e6dd4be24d9"
+    },
+    "app/research/providers/official_futures_calendar.py": {
+      "archive": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-hosted-prospective20-20261207/execution/original-execution.tar.gz",
+      "member": "app/research/providers/official_futures_calendar.py",
+      "sha256": "eb9e6d8cd121e2cde568969d3bb6bbee5c482813d44928adb56face645f38912"
+    },
+    "app/research/providers/pytdx_company_profile.py": {
+      "archive": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-hosted-prospective20-20261207/execution/original-execution.tar.gz",
+      "member": "app/research/providers/pytdx_company_profile.py",
+      "sha256": "edb316738e0f1b911085762901e908940ce7dbb37bb606c7dd5c24f72e1451b6"
+    },
+    "app/research/providers/pytdx_financial_summary.py": {
+      "archive": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-hosted-prospective20-20261207/execution/original-execution.tar.gz",
+      "member": "app/research/providers/pytdx_financial_summary.py",
+      "sha256": "31a4b50a8e85b3b63166c58f276b01b0815093be71f1f1319c31bb98ba9a4699"
+    },
+    "app/research/providers/pytdx_industry.py": {
+      "archive": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-hosted-prospective20-20261207/execution/original-execution.tar.gz",
+      "member": "app/research/providers/pytdx_industry.py",
+      "sha256": "e0acf925c7b47a5059fa0ddadbd35db65e9167521cc72b13c7d34efcd15c0f6f"
+    },
+    "app/research/providers/pytdx_support.py": {
+      "archive": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-hosted-prospective20-20261207/execution/original-execution.tar.gz",
+      "member": "app/research/providers/pytdx_support.py",
+      "sha256": "a996116b4412591d7a72bacf7a1f831b46c25bfa5ba8a5200d141fbe0217eba8"
+    },
+    "app/research/providers/registry.py": {
+      "archive": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-hosted-prospective20-20261207/execution/original-execution.tar.gz",
+      "member": "app/research/providers/registry.py",
+      "sha256": "8817bc1eeb47f42520680a6358e7e39e9f0b11c6bfadaea9d07494e9853b1ce4"
+    },
+    "app/research/providers/sina_industry_supplement.py": {
+      "archive": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-hosted-prospective20-20261207/execution/original-execution.tar.gz",
+      "member": "app/research/providers/sina_industry_supplement.py",
+      "sha256": "b8080f08d60370817cd23f6b140d3f44eb737ac1d4d0a3034831bc369577ac4b"
+    },
+    "app/research/providers/swsresearch_index_analysis.py": {
+      "archive": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-hosted-prospective20-20261207/execution/original-execution.tar.gz",
+      "member": "app/research/providers/swsresearch_index_analysis.py",
+      "sha256": "2f08a8eb061c057e3f2fc319fc7e84c353e4626b2d39ba2fb2287ed5e186e392"
+    },
+    "app/research/providers/swsresearch_shenwan_classification.py": {
+      "archive": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-hosted-prospective20-20261207/execution/original-execution.tar.gz",
+      "member": "app/research/providers/swsresearch_shenwan_classification.py",
+      "sha256": "bd0b9156fb517c11fe0a1ccfae875ddc0691c923b49fdd1d2c91128029e66db2"
+    },
+    "app/research/providers/tls_support.py": {
+      "archive": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-hosted-prospective20-20261207/execution/original-execution.tar.gz",
+      "member": "app/research/providers/tls_support.py",
+      "sha256": "47ccf61fdad98d3520aacd6abd98db9e6d729d6970329f6e45dc34a772c8d61d"
+    },
+    "app/research/query_service.py": {
+      "archive": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-hosted-prospective20-20261207/execution/original-execution.tar.gz",
+      "member": "app/research/query_service.py",
+      "sha256": "fae6998801534df6b07721c01b0413feb9dfd1cbbf027b16d2c6c436f02fd7d8"
+    },
+    "app/research/quote_read_semantics.py": {
+      "archive": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-hosted-prospective20-20261207/execution/original-execution.tar.gz",
+      "member": "app/research/quote_read_semantics.py",
+      "sha256": "9c8a4e28c15ee206738492b395487988f25febfc296e91b53e23d10f323eb45d"
+    },
+    "app/research/research_report_sync.py": {
+      "archive": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-hosted-prospective20-20261207/execution/original-execution.tar.gz",
+      "member": "app/research/research_report_sync.py",
+      "sha256": "71412faf82645176f6c655323ef8958593679105fd633ca90323906366cf7ccd"
+    },
+    "app/research/risk_free_rate_sync.py": {
+      "archive": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-hosted-prospective20-20261207/execution/original-execution.tar.gz",
+      "member": "app/research/risk_free_rate_sync.py",
+      "sha256": "97a851a25be4b6b6a3da16239ed0fd7b9442761e652eab5680fc3404ec8dc6fd"
+    },
+    "app/research/risk_service.py": {
+      "archive": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-hosted-prospective20-20261207/execution/original-execution.tar.gz",
+      "member": "app/research/risk_service.py",
+      "sha256": "569d3fd324947f1fdab20f08b5448058cdeb22d54dfc8306e3f6d6be36d84b12"
+    },
+    "app/research/risk_snapshot_sync.py": {
+      "archive": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-hosted-prospective20-20261207/execution/original-execution.tar.gz",
+      "member": "app/research/risk_snapshot_sync.py",
+      "sha256": "86a9139c4b266c29777c53c2e9df3a4aa008a534bda0635d626958becf462314"
+    },
+    "app/research/sentiment_event_sync.py": {
+      "archive": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-hosted-prospective20-20261207/execution/original-execution.tar.gz",
+      "member": "app/research/sentiment_event_sync.py",
+      "sha256": "d2b86cb8cdf766059f73cbe2d8b5782842222c2f7d4da9163a81cbf6b201232a"
+    },
+    "app/research/shareholder_announcement_filters.py": {
+      "archive": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-hosted-prospective20-20261207/execution/original-execution.tar.gz",
+      "member": "app/research/shareholder_announcement_filters.py",
+      "sha256": "b45408dd9b008723404ba52e92848fe1d8ca31314a27a5708aa4da2b2d645660"
+    },
+    "app/research/shareholder_control_sync.py": {
+      "archive": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-hosted-prospective20-20261207/execution/original-execution.tar.gz",
+      "member": "app/research/shareholder_control_sync.py",
+      "sha256": "f35f6bda0de1f9b12959164cb3800d5cefaac5ffd87ed36c57aae3ff9a1a8f62"
+    },
+    "app/research/shareholder_incremental_sync.py": {
+      "archive": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-hosted-prospective20-20261207/execution/original-execution.tar.gz",
+      "member": "app/research/shareholder_incremental_sync.py",
+      "sha256": "71b84b1d26e211af3cca7d40438780a56de85662493f71119c94e2e3f6c6cc0b"
+    },
+    "app/research/shareholder_snapshot_policy.py": {
+      "archive": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-hosted-prospective20-20261207/execution/original-execution.tar.gz",
+      "member": "app/research/shareholder_snapshot_policy.py",
+      "sha256": "432f281b1fc134c6f20cac0eebb4e57a61e467e39e547e91988a17387752322a"
+    },
+    "app/research/shareholder_sync.py": {
+      "archive": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-hosted-prospective20-20261207/execution/original-execution.tar.gz",
+      "member": "app/research/shareholder_sync.py",
+      "sha256": "046ec0ca0e32972570d6b587d72dd2347d6081a347cad36be9547d7e34260df7"
+    },
+    "app/research/source_policy.py": {
+      "archive": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-hosted-prospective20-20261207/execution/original-execution.tar.gz",
+      "member": "app/research/source_policy.py",
+      "sha256": "8a1ae11c1ae071d6b1e40b0035aa321bacba1a6210370dd247aa71fab4c3173b"
+    },
+    "app/research/special_commodity_market_data.py": {
+      "archive": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-conditional-cohort-execution-20261208/execution/original-execution-overlay.tar.gz",
+      "member": "app/research/special_commodity_market_data.py",
+      "sha256": "12bd637b3643766e5c83759390b4f60355f5fe703717479bcc8842cf2de66436"
+    },
+    "app/research/storage.py": {
+      "archive": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-hosted-prospective20-20261207/execution/original-execution.tar.gz",
+      "member": "app/research/storage.py",
+      "sha256": "119ecf44beae0a1762273d22f83b9744aa7c714e4141a5ba95c48cac2e8bb19c"
+    },
+    "app/research/technical_service.py": {
+      "archive": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-hosted-prospective20-20261207/execution/original-execution.tar.gz",
+      "member": "app/research/technical_service.py",
+      "sha256": "85d87e4f575f3dbfee32812ffe319ee4ce75742ef61420f73dd83d7b2c39b2f4"
+    },
+    "app/research/technical_snapshot_sync.py": {
+      "archive": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-hosted-prospective20-20261207/execution/original-execution.tar.gz",
+      "member": "app/research/technical_snapshot_sync.py",
+      "sha256": "1d482b44f65eb11f89439b245ac504d42c791257cbfb177cb90a1f62f1fe659f"
+    },
+    "app/research/temporal_data_availability.py": {
+      "archive": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-hosted-prospective20-20261207/execution/original-execution.tar.gz",
+      "member": "app/research/temporal_data_availability.py",
+      "sha256": "6302ca837f7c950b8135e610e27984a150ac99af881cd3c90fa830c2eca5b8c2"
+    },
+    "app/research/valuation_history_sync.py": {
+      "archive": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-hosted-prospective20-20261207/execution/original-execution.tar.gz",
+      "member": "app/research/valuation_history_sync.py",
+      "sha256": "412b1ad6ac7b1fec21106962ba692ed78fd2f4c611f74c053c07b34b600e5a05"
+    },
+    "app/research/valuation_input_sync.py": {
+      "archive": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-hosted-prospective20-20261207/execution/original-execution.tar.gz",
+      "member": "app/research/valuation_input_sync.py",
+      "sha256": "28db2985f8354ac109a7c4894c9dd8cd368f06c365191c61ebd0521a9a68d632"
+    },
+    "app/research/valuation_service.py": {
+      "archive": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-hosted-prospective20-20261207/execution/original-execution.tar.gz",
+      "member": "app/research/valuation_service.py",
+      "sha256": "67ca3dd2943389544dac19164dd067ffd744250bafacc5b919837a2aa08ce57f"
+    },
+    "app/scripts/quote_dev_env.sh": {
+      "archive": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-hosted-prospective20-20261207/execution/original-execution.tar.gz",
+      "member": "app/scripts/quote_dev_env.sh",
+      "sha256": "8cb640d18c69bd5137864e4c860cc4915e26920c73dff9ec4debd49874bdcf81"
+    },
+    "app/utils/__init__.py": {
+      "archive": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-hosted-prospective20-20261207/execution/original-execution.tar.gz",
+      "member": "app/utils/__init__.py",
+      "sha256": "cda078765ae045263cd1256c5e67a737d6f6d0cb17036be51a2f63826d75256f"
+    },
+    "app/utils/a_share_historical_backfill.py": {
+      "archive": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-hosted-prospective20-20261207/execution/original-execution.tar.gz",
+      "member": "app/utils/a_share_historical_backfill.py",
+      "sha256": "86340c918e9363021afbf4ab6f526086f237af678af7b2d8c476073f35c10fc9"
+    },
+    "app/utils/adaptive_throttle.py": {
+      "archive": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-hosted-prospective20-20261207/execution/original-execution.tar.gz",
+      "member": "app/utils/adaptive_throttle.py",
+      "sha256": "a6b023cc944229539be1ac448ef50028679249ae4ab9dc272c67a93a6ee7463f"
+    },
+    "app/utils/adjustment.py": {
+      "archive": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-hosted-prospective20-20261207/execution/original-execution.tar.gz",
+      "member": "app/utils/adjustment.py",
+      "sha256": "ed2ec42ffda189f6b5671333779c34fc3a4408d9d9d1db87cb24df85b901a7fa"
+    },
+    "app/utils/akshare_upgrade.py": {
+      "archive": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-hosted-prospective20-20261207/execution/original-execution.tar.gz",
+      "member": "app/utils/akshare_upgrade.py",
+      "sha256": "85dee93ac7889d6ca7ff2a7ba157b7082ed5a79635936d11990ccc4a7856c27d"
+    },
+    "app/utils/cache.py": {
+      "archive": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-hosted-prospective20-20261207/execution/original-execution.tar.gz",
+      "member": "app/utils/cache.py",
+      "sha256": "c1b0335af226eb66c63b949de61f21bff453a3c305d1f5005e092b40f9a45033"
+    },
+    "app/utils/code_utils.py": {
+      "archive": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-hosted-prospective20-20261207/execution/original-execution.tar.gz",
+      "member": "app/utils/code_utils.py",
+      "sha256": "2c13811629d2833075266cefd4184e4a7ef4d9b22c2d1def49c4960cb5ba5887"
+    },
+    "app/utils/config_manager.py": {
+      "archive": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-hosted-prospective20-20261207/execution/original-execution.tar.gz",
+      "member": "app/utils/config_manager.py",
+      "sha256": "f7ada3359b42481b5d437fded771b4dfd799dfc8e05e795baf6e10409d6ce2c3"
+    },
+    "app/utils/date_utils.py": {
+      "archive": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-hosted-prospective20-20261207/execution/original-execution.tar.gz",
+      "member": "app/utils/date_utils.py",
+      "sha256": "6a7c88c95992225dac5a5c0c811b1e571c95782a9520c78743ed97f43fe82912"
+    },
+    "app/utils/dependency_upgrade.py": {
+      "archive": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-hosted-prospective20-20261207/execution/original-execution.tar.gz",
+      "member": "app/utils/dependency_upgrade.py",
+      "sha256": "141648cf84e54801ec3198177ba83802669f76f0a260f34fc0336d8048e91c21"
+    },
+    "app/utils/exceptions.py": {
+      "archive": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-hosted-prospective20-20261207/execution/original-execution.tar.gz",
+      "member": "app/utils/exceptions.py",
+      "sha256": "6721a1d9811acafa33e6ce7132c73145d464c4cd10d2606daa047df53240c7af"
+    },
+    "app/utils/exchange_utils.py": {
+      "archive": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-hosted-prospective20-20261207/execution/original-execution.tar.gz",
+      "member": "app/utils/exchange_utils.py",
+      "sha256": "478b64d037936e94149bd4db40b3f32f77a91f9d64294fa089e5235bde708424"
+    },
+    "app/utils/factor_audit_manager.py": {
+      "archive": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-hosted-prospective20-20261207/execution/original-execution.tar.gz",
+      "member": "app/utils/factor_audit_manager.py",
+      "sha256": "6a3fc048421ec61844309dae24fca8e9dd57a0ae6a1bf5e0f28a323d2cea3c45"
+    },
+    "app/utils/http_transport.py": {
+      "archive": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-hosted-prospective20-20261207/execution/original-execution.tar.gz",
+      "member": "app/utils/http_transport.py",
+      "sha256": "4ebf6b8c5e0f3b075e8e9efdad1ccca87232ab4adc5494d8128787b33502ca2a"
+    },
+    "app/utils/llm/__init__.py": {
+      "archive": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-hosted-prospective20-20261207/execution/original-execution.tar.gz",
+      "member": "app/utils/llm/__init__.py",
+      "sha256": "25a037dbccd41a9c9f2982061e658f7381d8bf79fdcdbc8abd6d5e1e1fe2ae70"
+    },
+    "app/utils/llm/budget.py": {
+      "archive": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-hosted-prospective20-20261207/execution/original-execution.tar.gz",
+      "member": "app/utils/llm/budget.py",
+      "sha256": "b662c9ef359d569b673b37b5340fa089e4c4264df15f2195744a61ad004e74a3"
+    },
+    "app/utils/llm/client.py": {
+      "archive": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-hosted-prospective20-20261207/execution/original-execution.tar.gz",
+      "member": "app/utils/llm/client.py",
+      "sha256": "45deaff3a10d9b5f96cb83445a19efae62ab6497f0d9c3bdb74a543d85e99a8c"
+    },
+    "app/utils/llm/config.py": {
+      "archive": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-hosted-prospective20-20261207/execution/original-execution.tar.gz",
+      "member": "app/utils/llm/config.py",
+      "sha256": "5327f3d23be58c40eae147bae41ca31761e49ae48a34844dacdab9411944289a"
+    },
+    "app/utils/llm/errors.py": {
+      "archive": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-hosted-prospective20-20261207/execution/original-execution.tar.gz",
+      "member": "app/utils/llm/errors.py",
+      "sha256": "3625a8325fa761194086e47b161672bb12d1f45b20ab1331b234caa37e7415a6"
+    },
+    "app/utils/llm/models.py": {
+      "archive": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-hosted-prospective20-20261207/execution/original-execution.tar.gz",
+      "member": "app/utils/llm/models.py",
+      "sha256": "d8b3d783fa0b399c9a797a739ffc8c1b056df578627f08891af756d8f8a4c260"
+    },
+    "app/utils/llm/orchestration/__init__.py": {
+      "archive": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-hosted-prospective20-20261207/execution/original-execution.tar.gz",
+      "member": "app/utils/llm/orchestration/__init__.py",
+      "sha256": "efdae5edbdb3aefe2d66b98bb884612ef4e158b3674ab4a1f4a7ad7be6ba35fe"
+    },
+    "app/utils/llm/orchestration/coordinator.py": {
+      "archive": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-hosted-prospective20-20261207/execution/original-execution.tar.gz",
+      "member": "app/utils/llm/orchestration/coordinator.py",
+      "sha256": "af9b785d76ae268900e9a2e682eb16be53a82a71b08175a46c835045b2e364f5"
+    },
+    "app/utils/llm/orchestration/models.py": {
+      "archive": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-hosted-prospective20-20261207/execution/original-execution.tar.gz",
+      "member": "app/utils/llm/orchestration/models.py",
+      "sha256": "ac6c70f73eb743a4db820be852b7623450805a7aeeefc9a2b88847df3989f41d"
+    },
+    "app/utils/llm/orchestration/pipeline.py": {
+      "archive": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-hosted-prospective20-20261207/execution/original-execution.tar.gz",
+      "member": "app/utils/llm/orchestration/pipeline.py",
+      "sha256": "bab3553385a2c69ddf7c5bee071a0f73021f6795d6251513fce7e44dbfb954f5"
+    },
+    "app/utils/llm/orchestration/pool.py": {
+      "archive": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-hosted-prospective20-20261207/execution/original-execution.tar.gz",
+      "member": "app/utils/llm/orchestration/pool.py",
+      "sha256": "6b88f4368df21dd47bf97e4a430dd940eec3cf83662f5ea5649a55325498cd07"
+    },
+    "app/utils/llm/rate_limit.py": {
+      "archive": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-hosted-prospective20-20261207/execution/original-execution.tar.gz",
+      "member": "app/utils/llm/rate_limit.py",
+      "sha256": "edaecaee1df375dfab8e5f3289a364de318fa00c32c233e74788863f730d6cd3"
+    },
+    "app/utils/llm/schema.py": {
+      "archive": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-hosted-prospective20-20261207/execution/original-execution.tar.gz",
+      "member": "app/utils/llm/schema.py",
+      "sha256": "ec679ed8fec132b3e5e0f8598cca71b772628c73f341658f8c32f690268d6b35"
+    },
+    "app/utils/llm/testing.py": {
+      "archive": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-hosted-prospective20-20261207/execution/original-execution.tar.gz",
+      "member": "app/utils/llm/testing.py",
+      "sha256": "cca9b7c3ec6c09d20690f4b70b4cfbecc974992f09a8d1f82a9a28ae4e82971a"
+    },
+    "app/utils/llm/transport.py": {
+      "archive": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-hosted-prospective20-20261207/execution/original-execution.tar.gz",
+      "member": "app/utils/llm/transport.py",
+      "sha256": "b1186c3dc0f8081dc6f7a8b321b4ebe75017870937196f3a8ba8f87d076458f9"
+    },
+    "app/utils/logging_manager.py": {
+      "archive": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-hosted-prospective20-20261207/execution/original-execution.tar.gz",
+      "member": "app/utils/logging_manager.py",
+      "sha256": "8e25e007ac4dc4874ac35efab525523c68fce056d28593d1547a87d3d749d012"
+    },
+    "app/utils/market_dependency_versions.py": {
+      "archive": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-hosted-prospective20-20261207/execution/original-execution.tar.gz",
+      "member": "app/utils/market_dependency_versions.py",
+      "sha256": "7b53bc3a8c30de6d6a7cd0a805c01ade0642687fa2ac48d53606e19c01dec2eb"
+    },
+    "app/utils/path_utils.py": {
+      "archive": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-hosted-prospective20-20261207/execution/original-execution.tar.gz",
+      "member": "app/utils/path_utils.py",
+      "sha256": "bfbb667224bb271ea84771eb9d0da1fb0e0b578eb12566e4b454d4912efc4110"
+    },
+    "app/utils/performance_utils.py": {
+      "archive": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-hosted-prospective20-20261207/execution/original-execution.tar.gz",
+      "member": "app/utils/performance_utils.py",
+      "sha256": "1f0ae4cb26c41ce5ead8d65274ba3362692d2edda4336b38115b50f3a5bb6a0d"
+    },
+    "app/utils/process_hygiene.py": {
+      "archive": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-hosted-prospective20-20261207/execution/original-execution.tar.gz",
+      "member": "app/utils/process_hygiene.py",
+      "sha256": "3bf84919bed5df4586a9330afd6852d1309025ea51c6264bf41a03e196da9025"
+    },
+    "app/utils/process_manager.py": {
+      "archive": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-hosted-prospective20-20261207/execution/original-execution.tar.gz",
+      "member": "app/utils/process_manager.py",
+      "sha256": "c619cc58b58b714f7539f2f3441d3dd8f6869af3db428b939dd72d650bc0fc32"
+    },
+    "app/utils/proxy_patch_runtime.py": {
+      "archive": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-hosted-prospective20-20261207/execution/original-execution.tar.gz",
+      "member": "app/utils/proxy_patch_runtime.py",
+      "sha256": "fe008aa1c59e192f0bf0764642f54afbd084a30eacf2f3948614684dd3fe4c60"
+    },
+    "app/utils/report/__init__.py": {
+      "archive": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-hosted-prospective20-20261207/execution/original-execution.tar.gz",
+      "member": "app/utils/report/__init__.py",
+      "sha256": "a5b7d9485796848def567f5dd81f0230998b8483ff3803e211a57eabe25b906a"
+    },
+    "app/utils/report/adapters.py": {
+      "archive": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-hosted-prospective20-20261207/execution/original-execution.tar.gz",
+      "member": "app/utils/report/adapters.py",
+      "sha256": "86da975ece8f5d8110a946f86b0955edde74406200fe95f92c9e6c82af39b22d"
+    },
+    "app/utils/report/engine.py": {
+      "archive": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-hosted-prospective20-20261207/execution/original-execution.tar.gz",
+      "member": "app/utils/report/engine.py",
+      "sha256": "e673bafc612711891ba37be632352b34da815d6cb853b4d6bd4d62bd4a3e6b76"
+    },
+    "app/utils/report/formatters.py": {
+      "archive": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-hosted-prospective20-20261207/execution/original-execution.tar.gz",
+      "member": "app/utils/report/formatters.py",
+      "sha256": "acb6b8f06a3bab8cafd293c9c8916b2b0b425bebd372f4b051599fdc0da6443e"
+    },
+    "app/utils/report/templates.py": {
+      "archive": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-hosted-prospective20-20261207/execution/original-execution.tar.gz",
+      "member": "app/utils/report/templates.py",
+      "sha256": "4fe7fa236163a9f6f5e461a17a4197e42723e18561b13ce1508263b720140518"
+    },
+    "app/utils/security_utils.py": {
+      "archive": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-hosted-prospective20-20261207/execution/original-execution.tar.gz",
+      "member": "app/utils/security_utils.py",
+      "sha256": "94ae8ea78c8eeb1062af0764b109d720f0758cf47ec61c16b6f9b926b24c185d"
+    },
+    "app/utils/singleton.py": {
+      "archive": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-hosted-prospective20-20261207/execution/original-execution.tar.gz",
+      "member": "app/utils/singleton.py",
+      "sha256": "82f1c9321d679c62de628899d6f938185c7584d116c790b6a1f326719860d400"
+    },
+    "app/utils/task_manager/__init__.py": {
+      "archive": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-hosted-prospective20-20261207/execution/original-execution.tar.gz",
+      "member": "app/utils/task_manager/__init__.py",
+      "sha256": "bb3f7ff3cc8bf48548385160aaea531627262ff9a7649295f4dc0dd7f9e8c4f6"
+    },
+    "app/utils/task_manager/formatters.py": {
+      "archive": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-hosted-prospective20-20261207/execution/original-execution.tar.gz",
+      "member": "app/utils/task_manager/formatters.py",
+      "sha256": "204951a947c4cf67ca862de0165aaf63aea7adf6bbc7356e948c98c0187ab44f"
+    },
+    "app/utils/task_manager/handlers.py": {
+      "archive": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-hosted-prospective20-20261207/execution/original-execution.tar.gz",
+      "member": "app/utils/task_manager/handlers.py",
+      "sha256": "58ab6c29d94fc93b0e295609cdbfe04dbd8ef91fb8c75abc18a74332efc25ab7"
+    },
+    "app/utils/task_manager/keyboards.py": {
+      "archive": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-hosted-prospective20-20261207/execution/original-execution.tar.gz",
+      "member": "app/utils/task_manager/keyboards.py",
+      "sha256": "3864b01bd9ba9558c7990703027d3fec031e4be75d3710adabcccdea79138240"
+    },
+    "app/utils/task_manager/models.py": {
+      "archive": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-hosted-prospective20-20261207/execution/original-execution.tar.gz",
+      "member": "app/utils/task_manager/models.py",
+      "sha256": "8e5b855080923d44024dc451ea9c29315c28e8820f12b89296db4c0f2e91181c"
+    },
+    "app/utils/task_manager/task_manager.py": {
+      "archive": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-hosted-prospective20-20261207/execution/original-execution.tar.gz",
+      "member": "app/utils/task_manager/task_manager.py",
+      "sha256": "078be8c81f0307188fb0aae65f90cbbe14e291127c9fa68ef5ab0d3634105fed"
+    },
+    "app/utils/tgbot.py": {
+      "archive": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-hosted-prospective20-20261207/execution/original-execution.tar.gz",
+      "member": "app/utils/tgbot.py",
+      "sha256": "307e2587b4504709a1c9d945ff84cad6f3276c4ed72899e00bf148e45d47f23d"
+    },
+    "app/utils/validation.py": {
+      "archive": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-hosted-prospective20-20261207/execution/original-execution.tar.gz",
+      "member": "app/utils/validation.py",
+      "sha256": "ad1adb35b6af70a493060847f59cbf0d95b99b8bb2f9569454875c36c7781a70"
+    },
+    "app/utils/worker_context.py": {
+      "archive": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-hosted-prospective20-20261207/execution/original-execution.tar.gz",
+      "member": "app/utils/worker_context.py",
+      "sha256": "f76c9ad45ce30b832920cf7ba1da197f899c85cc2f0ba182077b81e43c6a459a"
+    },
+    "runtime/native/603197.SH.json.gz": {
+      "archive": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-hosted-prospective20-20261207/execution/original-execution.tar.gz",
+      "member": "native/603197.SH.json.gz",
+      "sha256": "21a5b73ac4cdfe4756fff98432ab094514d2e95b4696d8234dc0f08620f38a70"
+    },
+    "runtime/companies/002797.SZ/preflight.json": {
+      "archive": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-original-eleven-research-delivery-20261208/execution/original-execution-overlay.tar.gz",
+      "member": "runtime/companies/920035.BJ/preflight.json",
+      "sha256": "748fdff46b9cf79cc28a5871898200dfecbf51931135ccd3c2e847966ee09e15"
+    },
+    "runtime/companies/002797.SZ/output/company_profile_common_core.v1/bp-work-1e23e381636455ed15038d44.json": {
+      "archive": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-original-eleven-research-delivery-20261208/execution/original-execution-overlay.tar.gz",
+      "member": "runtime/companies/002797.SZ/output/company_profile_common_core.v1/bp-work-1e23e381636455ed15038d44.json",
+      "sha256": "8fcb1a05c55216169fbce0e396eb00d4b6fedbe4e7b5828c954fcadc4cf0822c"
+    },
+    "runtime/companies/002797.SZ/output/company_profile_common_core.v1/bp-work-4556e7fb5f33c79b313c3e14.json": {
+      "archive": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-original-eleven-research-delivery-20261208/execution/original-execution-overlay.tar.gz",
+      "member": "runtime/companies/002797.SZ/output/company_profile_common_core.v1/bp-work-4556e7fb5f33c79b313c3e14.json",
+      "sha256": "b62541d671fbb6ed0d56d98f4e6d1c09b8fa3bf0bb57174d2cb1e5a09e29e3a6"
+    },
+    "runtime/companies/002797.SZ/output/company_profile_common_core.v1/bp-work-6baacf2cbefc1af60d2da50c.json": {
+      "archive": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-original-eleven-research-delivery-20261208/execution/original-execution-overlay.tar.gz",
+      "member": "A-safe/002797.SZ/bp-work-6baacf2cbefc1af60d2da50c.json",
+      "sha256": "2180b4b719b089d8ed833e91cdd72e1853fde8855d8c3b667857f961eb74722b"
+    },
+    "runtime/companies/603197.SH/preflight.json": {
+      "archive": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-original-eleven-research-delivery-20261208/execution/original-execution-overlay.tar.gz",
+      "member": "runtime/companies/920035.BJ/preflight.json",
+      "sha256": "748fdff46b9cf79cc28a5871898200dfecbf51931135ccd3c2e847966ee09e15"
+    },
+    "runtime/companies/603197.SH/output/company_profile_common_core.v1/bp-work-5edba65ac6f4af11f0472dc4.json": {
+      "archive": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-original-eleven-research-delivery-20261208/execution/original-execution-overlay.tar.gz",
+      "member": "runtime/companies/603197.SH/output/company_profile_common_core.v1/bp-work-5edba65ac6f4af11f0472dc4.json",
+      "sha256": "b27fc313efd0e9086b8caa667e646509ac657454873482df38fe9d27b75851f4"
+    },
+    "runtime/companies/603197.SH/output/company_profile_common_core.v1/bp-work-fb197e09f2141451ebe8e550.json": {
+      "archive": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-original-eleven-research-delivery-20261208/execution/original-execution-overlay.tar.gz",
+      "member": "A-safe/603197.SH/bp-work-fb197e09f2141451ebe8e550.json",
+      "sha256": "ef489b6a6a9b216d47c6be4b595fa2becec370ca17c2739da116013b2125ee01"
+    },
+    "runtime/companies/600919.SH/preflight.json": {
+      "archive": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-original-eleven-research-delivery-20261208/execution/original-execution-overlay.tar.gz",
+      "member": "runtime/companies/920035.BJ/preflight.json",
+      "sha256": "748fdff46b9cf79cc28a5871898200dfecbf51931135ccd3c2e847966ee09e15"
+    },
+    "runtime/companies/600919.SH/output/company_profile_common_core.v1/bp-work-1288ff6c6229f158f1c63389.json": {
+      "archive": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-conditional-cohort-execution-20261208/execution/original-execution-overlay.tar.gz",
+      "member": "runtime/companies/600919.SH/output/company_profile_common_core.v1/bp-work-1288ff6c6229f158f1c63389.json",
+      "sha256": "d23628deb3f9ee712938d5eb752ed5525a4653d8ee20d80f816deb8849b154d3"
+    },
+    "runtime/companies/600919.SH/output/company_profile_common_core.v1/bp-work-01fcd3676e76b84198005e2e.json": {
+      "archive": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-original-eleven-research-delivery-20261208/execution/original-execution-overlay.tar.gz",
+      "member": "runtime/companies/600919.SH/output/company_profile_common_core.v1/bp-work-01fcd3676e76b84198005e2e.json",
+      "sha256": "560334e75a4e2785ef954cedcf195eded69c34ecfd178744c2d0a8108b2854be"
+    },
+    "runtime/companies/600919.SH/output/company_profile_common_core.v1/bp-work-c57a2b51f1a54b5cc11b6267.json": {
+      "archive": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-original-eleven-research-delivery-20261208/execution/original-execution-overlay.tar.gz",
+      "member": "runtime/companies/600919.SH/output/company_profile_common_core.v1/bp-work-c57a2b51f1a54b5cc11b6267.json",
+      "sha256": "4a602b9dab11f0a8285b5d07ea31906b260537aa1bf83ded8ddd2b68772982ab"
+    },
+    "runtime/companies/000090.SZ/preflight.json": {
+      "archive": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-original-eleven-research-delivery-20261208/execution/original-execution-overlay.tar.gz",
+      "member": "runtime/companies/920035.BJ/preflight.json",
+      "sha256": "748fdff46b9cf79cc28a5871898200dfecbf51931135ccd3c2e847966ee09e15"
+    },
+    "runtime/companies/000090.SZ/output/company_profile_common_core.v1/bp-work-0e2c7319ff45093cb0c2c5ac.json": {
+      "archive": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-original-eleven-research-delivery-20261208/execution/original-execution-overlay.tar.gz",
+      "member": "runtime/companies/000090.SZ/output/company_profile_common_core.v1/bp-work-0e2c7319ff45093cb0c2c5ac.json",
+      "sha256": "778c5266f119def29fd2c00d2980d19453a43831a4d72641ea1e4cca577ede59"
+    },
+    "runtime/companies/000090.SZ/output/company_profile_common_core.v1/bp-work-a63d0c3a3fa785be95c112dc.json": {
+      "archive": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-original-eleven-research-delivery-20261208/execution/original-execution-overlay.tar.gz",
+      "member": "runtime/companies/000090.SZ/output/company_profile_common_core.v1/bp-work-a63d0c3a3fa785be95c112dc.json",
+      "sha256": "cff5523b36864a2037bdf1776ad514bdcf37cc478a4554c4652d1491ab858b6d"
+    },
+    "runtime/companies/000090.SZ/output/company_profile_common_core.v1/bp-work-d86c00727f6f7d59667e491c.json": {
+      "archive": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-original-eleven-research-delivery-20261208/execution/original-execution-overlay.tar.gz",
+      "member": "runtime/companies/000090.SZ/output/company_profile_common_core.v1/bp-work-d86c00727f6f7d59667e491c.json",
+      "sha256": "366d1235fa99883227842363be9bb00b35f6c5a054bcf95e70162e69a8e558e0"
+    },
+    "host/group/submission.json": {
+      "archive": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-original-eleven-research-delivery-20261208/execution/original-execution-overlay.tar.gz",
+      "member": "host/group/submission.json",
+      "sha256": "a4e3356a0384502ca5a1b1ba56f101e312971ea364169228ef33e6d36d084562"
+    },
+    "host/002797.SZ/submission.json": {
+      "archive": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-original-eleven-research-delivery-20261208/execution/original-execution-overlay.tar.gz",
+      "member": "host/group/submission.json",
+      "sha256": "a4e3356a0384502ca5a1b1ba56f101e312971ea364169228ef33e6d36d084562"
+    },
+    "host/603197.SH/submission.json": {
+      "archive": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-original-eleven-research-delivery-20261208/execution/original-execution-overlay.tar.gz",
+      "member": "host/group/submission.json",
+      "sha256": "a4e3356a0384502ca5a1b1ba56f101e312971ea364169228ef33e6d36d084562"
+    },
+    "host/600919.SH/submission.json": {
+      "archive": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-original-eleven-research-delivery-20261208/execution/original-execution-overlay.tar.gz",
+      "member": "host/group/submission.json",
+      "sha256": "a4e3356a0384502ca5a1b1ba56f101e312971ea364169228ef33e6d36d084562"
+    },
+    "host/000090.SZ/submission.json": {
+      "archive": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-original-eleven-research-delivery-20261208/execution/original-execution-overlay.tar.gz",
+      "member": "host/group/submission.json",
+      "sha256": "a4e3356a0384502ca5a1b1ba56f101e312971ea364169228ef33e6d36d084562"
+    }
+  },
+  "source_parents": [
+    {
+      "archive": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-hosted-prospective20-20261207/execution/original-execution.tar.gz",
+      "sha256": "254f6991956eeec0ee6dc001b1d4712c8f5e30401c44cdff9f37aeb818b27151"
+    },
+    {
+      "archive": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-conditional-cohort-execution-20261208/execution/original-execution-overlay.tar.gz",
+      "sha256": "645fb58220b8a839dcc54bf75f94ded6a59549ce2a8c85aa43e0449570f3bbbb"
+    },
+    {
+      "archive": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-original-eleven-research-delivery-20261208/execution/original-execution-overlay.tar.gz",
+      "sha256": "aefeccaca5f3a097a19375ca20f81da12991887b204735c339aa040cf01d1178"
+    }
+  ],
+  "native_pins": {
+    "000090.SZ": {
+      "artifact_hash": "46cb32c75e2121b5fd747a462bbc9828af79f14ddda81576b52f46626d91865b",
+      "artifact_path": "/home/python/Quote/data/filings/announcements/blobs/64/derived/business_profile_pdfium_recovery.v4/64ecdad2e6395d1f9f94137ad4a13619e823c05150b87fe9d50f55d9040e33d6_57e1dd4f16ef40ff.json.gz",
+      "artifact_sha256": "14b4fab4aa1e56d945d13ddc3bdf6af9ab6582290b5c3038b0d7f156ddd89b7d",
+      "content_hash": "64ecdad2e6395d1f9f94137ad4a13619e823c05150b87fe9d50f55d9040e33d6",
+      "engine_profile": "pdfium_native",
+      "generated_during_card": false,
+      "generated_this_run": false,
+      "instrument_id": "000090.SZ",
+      "low_text_pages": [],
+      "native_identity_hash_validated": true,
+      "native_text_pages": 194,
+      "ocr_mode": "none",
+      "ocr_required_pages": [],
+      "owner_version": "business_profile_pdfium_recovery.v4",
+      "page_count": 194,
+      "parameter_hash": "57e1dd4f16ef40ff1a7c6c04da6c4e766fa32ce87fc6625064328185a8181de2",
+      "parsed_page_inventory": 194,
+      "parser_diagnostics": [],
+      "reused_authority": {
+        "entry": "000090.SZ",
+        "index": {
+          "path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-v19-prospective20-20261207/source/cache-index.json",
+          "sha256": "c0dee48232fbc955263f78af5d483cd40baf8c388694588b708680d94843ce86"
+        }
+      },
+      "source_asset_id": "asset_7199be8e3640cea030aa3fd5fb0a7fda",
+      "source_pdf": "/home/python/Quote/data/filings/announcements/blobs/64/64ecdad2e6395d1f9f94137ad4a13619e823c05150b87fe9d50f55d9040e33d6.pdf",
+      "status": "parsed"
+    },
+    "002797.SZ": {
+      "artifact_hash": "4ba134e895c04e030ab6ffbfccbc411bfeb9cf7fe9e80cbec0cfad5eb5e1bf12",
+      "artifact_path": "/home/python/Quote/data/filings/announcements/blobs/39/derived/business_profile_pdfium_recovery.v4/396c735b923c8f1b49caa4a9fdb70c79d045c0732d2ba63d3bacafb8fe43965f_57e1dd4f16ef40ff.json.gz",
+      "artifact_sha256": "49de9fc79b251cf1ebf07b5509908bbb6a3c054b4299a442de782b1387ac85de",
+      "content_hash": "396c735b923c8f1b49caa4a9fdb70c79d045c0732d2ba63d3bacafb8fe43965f",
+      "engine_profile": "pdfium_native",
+      "generated_during_card": false,
+      "generated_this_run": false,
+      "instrument_id": "002797.SZ",
+      "low_text_pages": [],
+      "native_identity_hash_validated": true,
+      "native_text_pages": 260,
+      "ocr_mode": "none",
+      "ocr_required_pages": [],
+      "owner_version": "business_profile_pdfium_recovery.v4",
+      "page_count": 260,
+      "parameter_hash": "57e1dd4f16ef40ff1a7c6c04da6c4e766fa32ce87fc6625064328185a8181de2",
+      "parsed_page_inventory": 260,
+      "parser_diagnostics": [],
+      "reused_authority": {
+        "entry": "002797.SZ",
+        "index": {
+          "path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-v19-prospective20-20261207/source/cache-index.json",
+          "sha256": "c0dee48232fbc955263f78af5d483cd40baf8c388694588b708680d94843ce86"
+        }
+      },
+      "source_asset_id": "asset_f927d70e643e812757d3f832f31fa3d5",
+      "source_pdf": "/home/python/Quote/data/filings/announcements/blobs/39/396c735b923c8f1b49caa4a9fdb70c79d045c0732d2ba63d3bacafb8fe43965f.pdf",
+      "status": "parsed"
+    },
+    "600919.SH": {
+      "artifact_hash": "85deaac9779e346fef2de03b0b496e26a0801f2057373ca35caf315357e2d8ca",
+      "artifact_path": "/home/python/Quote/data/filings/announcements/blobs/63/derived/business_profile_pdfium_recovery.v4/63f6612a6d97530a7572ddf7ead66e8b61c97d7b5c72197e2d0ed94b7c36d566_57e1dd4f16ef40ff.json.gz",
+      "artifact_sha256": "5b69319a3810dc84a0440e1ee81db16519d83551ed1f160597fd7a409822d081",
+      "content_hash": "63f6612a6d97530a7572ddf7ead66e8b61c97d7b5c72197e2d0ed94b7c36d566",
+      "engine_profile": "pdfium_native",
+      "generated_during_card": false,
+      "generated_this_run": false,
+      "instrument_id": "600919.SH",
+      "low_text_pages": [
+        7,
+        8,
+        15,
+        16,
+        25,
+        57,
+        81,
+        82,
+        89,
+        95,
+        99,
+        105,
+        106
+      ],
+      "native_identity_hash_validated": true,
+      "native_text_pages": 227,
+      "ocr_mode": "none",
+      "ocr_required_pages": [],
+      "owner_version": "business_profile_pdfium_recovery.v4",
+      "page_count": 227,
+      "parameter_hash": "57e1dd4f16ef40ff1a7c6c04da6c4e766fa32ce87fc6625064328185a8181de2",
+      "parsed_page_inventory": 227,
+      "parser_diagnostics": [],
+      "reused_authority": {
+        "entry": "600919.SH",
+        "index": {
+          "path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-v19-prospective20-20261207/source/cache-index.json",
+          "sha256": "c0dee48232fbc955263f78af5d483cd40baf8c388694588b708680d94843ce86"
+        }
+      },
+      "source_asset_id": "asset_ddffa4934f93871ebc3a56fbee9bd509",
+      "source_pdf": "/home/python/Quote/data/filings/announcements/blobs/63/63f6612a6d97530a7572ddf7ead66e8b61c97d7b5c72197e2d0ed94b7c36d566.pdf",
+      "status": "parsed"
+    },
+    "603197.SH": {
+      "artifact_hash": "340e36cb6c532545d75fa3c350061f91e50808f24ef39bd19fa76891ac5c390a",
+      "artifact_path": "/home/python/Quote/data/QuoteBak/company-profile-6hc-b2-6hi-seal-U9wvXDmh/native/603197.SH.json.gz",
+      "artifact_sha256": "21a5b73ac4cdfe4756fff98432ab094514d2e95b4696d8234dc0f08620f38a70",
+      "content_hash": "81292f2b6e20d876f6416a4b3f4070d7895b76b1fd460cf1bd8ba7120bf8dbb6",
+      "engine_profile": "pdfium_native",
+      "generated_during_card": true,
+      "generated_this_run": false,
+      "instrument_id": "603197.SH",
+      "low_text_pages": [],
+      "native_identity_hash_validated": true,
+      "native_text_pages": 195,
+      "ocr_mode": "none",
+      "ocr_required_pages": [],
+      "owner_version": "business_profile_pdfium_recovery.v4",
+      "page_count": 195,
+      "parameter_hash": "57e1dd4f16ef40ff1a7c6c04da6c4e766fa32ce87fc6625064328185a8181de2",
+      "parsed_page_inventory": 195,
+      "parser_diagnostics": [],
+      "reused_authority": null,
+      "sealed_path": "/home/python/Quote/data/QuoteBak/company-profile-6hc-b2-6hi-seal-U9wvXDmh/native/603197.SH.json.gz",
+      "source_asset_id": "asset_9ef86285611ae1e09e388895adf4e2e8",
+      "source_pdf": "/home/python/Quote/data/filings/announcements/blobs/81/81292f2b6e20d876f6416a4b3f4070d7895b76b1fd460cf1bd8ba7120bf8dbb6.pdf",
+      "status": "parsed"
+    }
+  },
+  "source_bindings": {
+    "/home/python/Quote/data/QuoteBak/company-profile-6hc-b2-6hi-seal-U9wvXDmh/companies/000090.SZ/output/company_profile_common_core.v1/bp-work-0e2c7319ff45093cb0c2c5ac.json": "778c5266f119def29fd2c00d2980d19453a43831a4d72641ea1e4cca577ede59",
+    "/home/python/Quote/data/QuoteBak/company-profile-6hc-b2-6hi-seal-U9wvXDmh/companies/000090.SZ/output/company_profile_common_core.v1/bp-work-a63d0c3a3fa785be95c112dc.json": "cff5523b36864a2037bdf1776ad514bdcf37cc478a4554c4652d1491ab858b6d",
+    "/home/python/Quote/data/QuoteBak/company-profile-6hc-b2-6hi-seal-U9wvXDmh/companies/000090.SZ/output/company_profile_common_core.v1/bp-work-d86c00727f6f7d59667e491c.json": "366d1235fa99883227842363be9bb00b35f6c5a054bcf95e70162e69a8e558e0",
+    "/home/python/Quote/data/QuoteBak/company-profile-6hc-b2-6hi-seal-U9wvXDmh/companies/002797.SZ/output/company_profile_common_core.v1/bp-work-1e23e381636455ed15038d44.json": "8fcb1a05c55216169fbce0e396eb00d4b6fedbe4e7b5828c954fcadc4cf0822c",
+    "/home/python/Quote/data/QuoteBak/company-profile-6hc-b2-6hi-seal-U9wvXDmh/companies/002797.SZ/output/company_profile_common_core.v1/bp-work-4556e7fb5f33c79b313c3e14.json": "b62541d671fbb6ed0d56d98f4e6d1c09b8fa3bf0bb57174d2cb1e5a09e29e3a6",
+    "/home/python/Quote/data/QuoteBak/company-profile-6hc-b2-6hi-seal-U9wvXDmh/companies/002797.SZ/output/company_profile_common_core.v1/bp-work-6baacf2cbefc1af60d2da50c.json": "2180b4b719b089d8ed833e91cdd72e1853fde8855d8c3b667857f961eb74722b",
+    "/home/python/Quote/data/QuoteBak/company-profile-6hc-b2-6hi-seal-U9wvXDmh/companies/600919.SH/output/company_profile_common_core.v1/bp-work-01fcd3676e76b84198005e2e.json": "560334e75a4e2785ef954cedcf195eded69c34ecfd178744c2d0a8108b2854be",
+    "/home/python/Quote/data/QuoteBak/company-profile-6hc-b2-6hi-seal-U9wvXDmh/companies/600919.SH/output/company_profile_common_core.v1/bp-work-1288ff6c6229f158f1c63389.json": "d23628deb3f9ee712938d5eb752ed5525a4653d8ee20d80f816deb8849b154d3",
+    "/home/python/Quote/data/QuoteBak/company-profile-6hc-b2-6hi-seal-U9wvXDmh/companies/600919.SH/output/company_profile_common_core.v1/bp-work-c57a2b51f1a54b5cc11b6267.json": "4a602b9dab11f0a8285b5d07ea31906b260537aa1bf83ded8ddd2b68772982ab",
+    "/home/python/Quote/data/QuoteBak/company-profile-6hc-b2-6hi-seal-U9wvXDmh/companies/603197.SH/output/company_profile_common_core.v1/bp-work-5edba65ac6f4af11f0472dc4.json": "b27fc313efd0e9086b8caa667e646509ac657454873482df38fe9d27b75851f4",
+    "/home/python/Quote/data/QuoteBak/company-profile-6hc-b2-6hi-seal-U9wvXDmh/companies/603197.SH/output/company_profile_common_core.v1/bp-work-fb197e09f2141451ebe8e550.json": "ef489b6a6a9b216d47c6be4b595fa2becec370ca17c2739da116013b2125ee01",
+    "/home/python/Quote/data/QuoteBak/company-profile-6hc-b2-6hi-seal-U9wvXDmh/native/603197.SH.json.gz": "21a5b73ac4cdfe4756fff98432ab094514d2e95b4696d8234dc0f08620f38a70",
+    "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-hosted-prospective20-20261207/source/cohort.json": "df57fd259b5d003a3264de70bd779192ed4b72e9d19ce4eaf6ae6c929f9a9461",
+    "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-semantic-policy-four-validation-20261208/a-reference-freeze.json": "fa5d5a749aa09b266c74ef5e834a9ded786c09198608d8117858a9b075610b42",
+    "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-semantic-policy-four-validation-20261208/engineering/b2/cache-index.json": "bd1b0a2440d5235cbf2a5ee0f9be3a3c9605261d09010b039ce2ce8d8d6bbcdd",
+    "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-semantic-policy-four-validation-20261208/engineering/b2/cohort.json": "887a90c020bb1b612f356f1158fa5a1afcd659fac0f3aa83f01e170e47d00654",
+    "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-semantic-policy-four-validation-20261208/engineering/b2/parents-recovery.json": "74e40eb478372b24d23e25f7611095894382e806c158d3661b76477da40a2c00",
+    "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-semantic-policy-four-validation-20261208/engineering/b2/plans-index.json": "bf6121f37d77889db299bf604f65f4e4e5f385c3fd7bf996979686b295d2d1b0",
+    "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-semantic-policy-four-validation-20261208/engineering/b2/prospective-manifest.json": "f6a0103b4a83b8c59a2329dbe95e7410ea5bbb0392010ae2962605ffb776c93d",
+    "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-v19-prospective20-20261207/engineering/live_operator.py": "7afd6f62c007a38e10a3f7e41c7c86ddf8d421aa86369767a040ba3ed205203e"
+  },
+  "original_frozen_files": {
+    "config/13_llm.json": "6d615109faa2ec6a0226e2062100d0dbdfa1b43b68128b2527160d1a3684e7d8",
+    "openspec/changes/restore-company-profile-llm-led-generalization/workpaper-hosted-prospective20-20261207/engineering/hosted_run.py": "d695baecbf4cd6c37eda9f1707176fe4169fae03fe466802c32c955f5b168a45",
+    "openspec/changes/restore-company-profile-llm-led-generalization/workpaper-hosted-prospective20-20261207/engineering/prepare.py": "964810f295e46a391cbe20021757967fdc242192143075d9ddc20e761bc04dc7",
+    "openspec/changes/restore-company-profile-llm-led-generalization/workpaper-hosted-saved-follow-up-20261207/engineering/hosted_execution.py": "ed3d4efa1b905ab96c42398b9b9dceb7c3f9a1074ef48257a5a2cb2c60a01cfb",
+    "openspec/changes/restore-company-profile-llm-led-generalization/workpaper-v19-prospective20-20261207/engineering/live_operator.py": "7afd6f62c007a38e10a3f7e41c7c86ddf8d421aa86369767a040ba3ed205203e",
+    "research/__init__.py": "05ab983c6611cc806c95b9508b330a1c7a553540489e16b343b45758b817e105",
+    "research/analyst_forecast_sync.py": "d1855f2959bd457db3392602b986299729fea962abb2ef4248ca36c33eb73c14",
+    "research/announcement_assets/__init__.py": "be88e174c08067c561a7af1e460f223d1e88ea5b4a8e92b763a2c4de53731c06",
+    "research/announcement_assets/access.py": "ecbf1ef25bebfc8debd15dc47557a42e174873da8cc7c4fb2b7b56d1b250d68a",
+    "research/announcement_assets/backfill.py": "4b4638bacd69cad41af05edb82761c41a7bcb47ba70d3dc98177801b0ef040f5",
+    "research/announcement_assets/classifier.py": "c6d2cfe6cbc6722ebb04eb8620253522daa4522442df1d6e8f2902e92d1bed11",
+    "research/announcement_assets/commands.py": "8dfbd4be45c2a37fff708b9da774ea7ea45a52c7d484a95249457b420623df5b",
+    "research/announcement_assets/config.py": "8371bde83d71f960c331db7c603650648a6f349a3a3733c257ae3476c2e38dde",
+    "research/announcement_assets/daily.py": "48d47472d99a8a225994c4556190bab46e98ca7f5f3e0e7cc11cdf9666c0cf4a",
+    "research/announcement_assets/models.py": "dc73af12d4ac86451a937f752bd70e217edd8d5bcfff7b43c83ed832a494db19",
+    "research/announcement_assets/operation_control.py": "419b3d1d073f53af9304bac2ea5fb619b883d4b1b8b910ca246d4775d5ce38f2",
+    "research/announcement_assets/path_segments.py": "d1d83f680ea57d23543f4b860a3371f90631505776cc1bef9aa94e8585e7ccce",
+    "research/announcement_assets/repository.py": "f42700674bd44333aa44d8644acc34ed1011ce85a12435d04d83d5ebbddeb0ef",
+    "research/announcement_assets/retry.py": "8acba8deb25126913e0181407edfb304e8f4975661ec388f2ca63010362d29e6",
+    "research/announcement_assets/scheduler_jobs.py": "f8539d4ee9d8b9c7c4fdfea0b7db7ba43629a582d292039e77b1ef104ce2c69b",
+    "research/announcement_assets/schema.py": "b427b4bd51010005b1ec32fb4c3193097c1c95ca3df4f8b17b45402496081ced",
+    "research/announcement_assets/service.py": "3eb8a1e1020b06fe687620f5bc59a05bd30d975b515daa0d15a6d80215cc0388",
+    "research/announcement_assets/storage.py": "05b970f63b1bb2a302ae36f7ffb8b5e049171212bb8798756c31d63b966034db",
+    "research/announcement_assets/universe.py": "4fd2e3e790562795170f662c881d53da102a8627584c975c32ece7f84420ddba",
+    "research/announcements/__init__.py": "429f5b815796983e8790f3771469995f3ec831e345366b06d3cab8ef290270e3",
+    "research/announcements/base.py": "d368e536f8e952579d1cfa836a821b4f0b1a98d9c982f48428881e1f67e84c32",
+    "research/announcements/categories.py": "a7bd545660ecc610ba74864ecfd52a6eb6d39cffa3a858b2fdf473534c563ab4",
+    "research/announcements/config.py": "7b86e915ad08c2b15a0c4b8a2fc435377af29f7cad79a90081327c3f661a7022",
+    "research/announcements/models.py": "6a48027be733f951e48d7b57e3d955ab8642491bbdc2ae47ec86ac281b921349",
+    "research/announcements/retrieval.py": "1f334c5a8f46ba6e7a34fecc6b1f1d75ff122424a68e0f67d512023d610cb551",
+    "research/announcements/service.py": "037d0ddcd2dfe03644cafa7ebc68f5b76264fcf6c5757f2004f603369a2ec912",
+    "research/backtest_data/__init__.py": "041950f9c3cb78be070c725aae08f58620f09a837fcb0e258f8f0ec10bc6b80f",
+    "research/backtest_data/catalog.py": "6ccbe6246c6827bab3319783eb2e48c1f3c933f7b8873e143718fa567b172b21",
+    "research/backtest_data/corporate_action_history_backfill.py": "7c2a0028bef6941a2f055440177e61d617994050f59b60a7f7d14d1584fb5404",
+    "research/backtest_data/corporate_action_projection.py": "ae1149b8fa3e69d3a568049d43976f11d9866eb32b28401d95fa0a688eb095e5",
+    "research/backtest_data/financial_store.py": "8d3768ab64627dee7e42281c435e6a9a21ea1f95d56ab9722986e395dd0de6d7",
+    "research/backtest_data/index_constituent_history_backfill.py": "6dc0ae6e34feed57336178e1dcd1f7300a246d1741a2d86bec6deaf6d94c735a",
+    "research/backtest_data/maintenance.py": "24f7611424a90cf02be1d46312190000f3d2bce1e3e558c335ab3e23dd7b1d17",
+    "research/backtest_data/probes.py": "308455fe4c2c53e5464d96768f07aa54982582937967b6c87e33bc8dfbc01cbc",
+    "research/backtest_data/quote_store.py": "77c2fecab92a15adc4f09573014006acfa6aa71b2cd4ddd4ff39fb4f6e4135a2",
+    "research/backtest_data/rollout.py": "fd00975607302a975a48b552d556e24cee5ffc83f02201f418e8b7f228aab3cb",
+    "research/beta_service.py": "fcea9fd06d37175064b13c13868f9d7fe648d84da3c2744969331b413517f280",
+    "research/broker_risk_control.py": "5d79a555c0c16124647df7de7d3c4651afd1a0b155a99b4f4d25732e071f6838",
+    "research/business_profile_activity_production.py": "386467095f196d88caa0a3c75d6d3a30bbe12389ecc89ac7295b3ab4cdbdb37d",
+    "research/business_profile_async_production.py": "439ff3be654b4886b8b84c343ae87187787c4e616a5a951b3e400a2f3f2deed4",
+    "research/business_profile_backfill_control.py": "67b31906f53e515806c5adf535894f5fe3753863608032650bac5d33f32c3c5d",
+    "research/business_profile_benchmark.py": "e364396cc7f9ccd348cc169373f986fa50ad7f405229c8bc7e5df88baab12337",
+    "research/business_profile_bulk_benchmark.py": "7fb30b29d6db7b3ad5e771657c97a55898b27cfc539b0604e2a31c71f1742a73",
+    "research/business_profile_catalog_governance.py": "8a180087e1b2c13f32bd15f0fadac1e7a6356652f1240f61f77c688554ed9c95",
+    "research/business_profile_checkpoint_lifecycle.py": "22f733e2191fd3324c81c391c2b0d59db80d096b3a57bc9f4ddde71f4ec7fa70",
+    "research/business_profile_contract_recovery.py": "12a42ec3b7dee3104dec7ddd0a94e7b9416d4812f5a35042ac75b14d883f75f6",
+    "research/business_profile_corpus.py": "d824fad2080aa8c88bf32b206b310386b0d534b3bd3a051d01a8aec1b0ce2acc",
+    "research/business_profile_deterministic_extraction.py": "c730dbab1a1b0f3899320065adbd816d28c8bed4b7dc848c368cea752d8b1635",
+    "research/business_profile_disclosure_planner.py": "2e34abc32ee1011033bfa5662ef17c50ed4c5e535d686a83546a2beffa59ab66",
+    "research/business_profile_disclosure_templates.py": "905a48328a50707825df6314018a6896eb19b99fad087510e9d4eb692ee01061",
+    "research/business_profile_discovery.py": "9afdc6bde810d98611fb67ed16b53ac68f81c04caa10fe72909e6c169c9ae6ae",
+    "research/business_profile_documents.py": "d16a33b81473f109e6e5159513c08272dc3ab0479bdf0f7239da90ae751e0924",
+    "research/business_profile_exchange_discovery.py": "8852fe57ca9468b16abb23b8f641ec3e1b7fd335d63fb64184b59c08910f41ee",
+    "research/business_profile_exposure_components.py": "3afc00079dc4eaad63be8f64f6ff8e92e5e34045ac53214f70f6d62d58dd104b",
+    "research/business_profile_exposure_production.py": "e86e9171d9def62fcb5eaecca28b9513c848304d3280f0cae5f088e11eb849a2",
+    "research/business_profile_fact_catalog.py": "6b45f2184995cc0136f2d05c2e505b6dea06da0651673295563e2accd688c632",
+    "research/business_profile_governance.py": "cea33c12b184a9c47bb23cd192b4690a56c7ad3ce37df418ad47cc229b2e3aec",
+    "research/business_profile_llm.py": "583c4779f5706ef770270bdbe0d68e77b9c69ad6b7090cc5309a83d22dc0e713",
+    "research/business_profile_numeric_reconciliation.py": "af7ac23f014f59e8de9cdb20c66b51fa7b48bc8caf45d0ff6760fe62fa83a576",
+    "research/business_profile_occurrence.py": "2f9805e87ef2be38bdd2729012a7606783040277fc8fce519e1104fd71d7131b",
+    "research/business_profile_pdf_artifacts.py": "fc3861ab57b15af21434fafd0ed889a5a01cef180f91727bb7a29ab2b0450970",
+    "research/business_profile_pdf_benchmark.py": "1fe49b66e3c4f96937a3a1f34e3baba6759cb1ff98bf530c36d7d3c6abf765aa",
+    "research/business_profile_precision_review.py": "50a5ab2a7bc3eb3970ad38fae2af58ddf3af3b940ad74c74172f1d2d4cc4e01d",
+    "research/business_profile_product_catalog.py": "8de47115ba2ae8786f524ba5d1a51d503af41b15b4712af1c98d2b47bd08683c",
+    "research/business_profile_production_operations.py": "e4827d7a11a42338bf0f2be0e7bcc16945c85669001ae2ae85b07a66ccf6aea6",
+    "research/business_profile_production_rollout.py": "e6dbf55dcdd000ce3f1d7783b2990e1e4b4038b45810b5074c918b50d0ed00f9",
+    "research/business_profile_promotion.py": "e10e82c8fc31ad8f2d9f3658f9f69530854eaa913209924ea64d7825f3be03b2",
+    "research/business_profile_report_outline.py": "d2610d23edd9e80e79de90c4ff58d5704c1f39c19bac2f7b9c3647ae0587c516",
+    "research/business_profile_review.py": "94d3f224f9ffa526c2c925512a38b016845334ce97702d7f8f4736f87f499f4e",
+    "research/business_profile_rollout.py": "11d3206baf81fb3f11157617edb2b93e14f37a98988d95c0303e1d9c56969e4f",
+    "research/business_profile_section_selection.py": "0336569acc91d7c692461b58e53801e1dcb5f33713c2b21451d297cff92cac95",
+    "research/business_profile_semantic_artifacts.py": "413d669dba5d32c0c03844837498006f0196004f2fc0d13e18122b21d95e0956",
+    "research/business_profile_semantic_contracts.py": "003bae613206ad1b4702a2e3917b44d506d54916fe21f2833fb2d094a21099e8",
+    "research/business_profile_semantic_extraction.py": "a70706de06ff03f8c8b7ea1bf2d605f81764493ea912262cb77c6d9793c1073c",
+    "research/business_profile_semantic_pipeline.py": "def6c267891a76704c0a70d654c5ca9b4a70d69ecd7bc561f1414e32001dc0b6",
+    "research/business_profile_semantic_repair.py": "d36b94cf1cf1791ba88ef1f1ee8c47dcb925f40d1a3e1281b394eb6169c435c4",
+    "research/business_profile_semantic_runtime.py": "8a60366bd6f007dc9fa62a45c36013f6e65bb3e0fc2a8fca13c648bc28214dae",
+    "research/business_profile_semantic_schemas.py": "4d3ae6c1b3775b5e07e1a8e9da01500d5f4c9c4f204cc46f980d2887758bf0e0",
+    "research/business_profile_source_assets.py": "2ec8834ef32cdebc3b6152f4cbfb7869207a65333a35ac00b45b0ab7531317cf",
+    "research/business_profile_structured_ingestion.py": "88e422b3f763c89a04563850d72f9b46bf22fcaa928f3787a120db5aafb4b619",
+    "research/business_profile_structured_sync.py": "9995f45326238b640ae225b1a21ae872ddd075f14e73e6c5c5793eee5c0740e2",
+    "research/business_profile_temporal.py": "f6a3f4f71b544055970f73e346032cd7dafef3d129c929f05ae6965984aae0b8",
+    "research/business_profile_unit_conversions.py": "9dce75957240cf98ac3ad62093696436f8a4440a0a9abb168c587839db4abdf6",
+    "research/business_profile_unit_registry.py": "93b55c59cc341f93563f593be9a61a2edca1695bcde9017a80830a3b1d0ec159",
+    "research/change_watermarks.py": "e73c0608feaab243c619e8ee5e74b7170b71c4ccab1ecdb642d61c0ec5794263",
+    "research/company_profile/__init__.py": "41e5f0c5c3562e789053ce756fe342d1cb8b2c34f4049920eb246855bdbf1364",
+    "research/company_profile/acceptance_policy.py": "d7b96d51401b7c4baac7c56db36d99ae3e5ffb8742c6cac4edc07a7d99776d5c",
+    "research/company_profile/annual_render.py": "6694da01c0681a5b26587a119f5f9de30275c798064b9127302af8fcbd4b4896",
+    "research/company_profile/bounded_entry.py": "e60f3a93202995624cf95ffa196c5896ec592d89f219f9e841ddb1ce22cdb126",
+    "research/company_profile/candidate_registry.py": "c782e7fb85379e07b464a1d90fdbf1b0ab527df287376a9091d2d7b00e0473c4",
+    "research/company_profile/commodity_exposure.py": "15d4cbf467013c23bb65db1fe0d8b9a69f68f323abefe2b0ccd1786c3652b063",
+    "research/company_profile/contracts.py": "bd6d1d8d01e7698affc3801f231a66dd72be849e6c7d59fbf49a4ca5768e789f",
+    "research/company_profile/core_assessment_projection.py": "562a2c95c59b05aaa842d32b1eace6e39b89beaab2a2be00f73b2296eb008737",
+    "research/company_profile/core_evidence_selection.py": "ec85df0ec7f0c89e13f6dd1bbeecd4b4838f3af587819a8c4014c95fe60f5f1d",
+    "research/company_profile/core_skeleton.py": "288c1e58ee1f4d94096a19bc5e27df516c49bc7a2caa6b3329414dd1756027bc",
+    "research/company_profile/counterparty_research.py": "83a3779d2e6c044acfe3f4e560b59b4a8d631bdcc03af8e8a4b686962b17fd83",
+    "research/company_profile/direct_reading.py": "abe8f222bb15eda8521fe7a8447aeb7d54cc0aa6848579764727a030aa0cc167",
+    "research/company_profile/execution.py": "8649d1c31e081e168994a7fe433fa0b1d41616ea2039b78449b99e96065e2267",
+    "research/company_profile/first_expansion.py": "a37fef38017082f82e71036d470462f08a92ed05324a4685b21572fef91bf661",
+    "research/company_profile/http_tasks.py": "a17e1ec069c64fc63898b5f8ddc93bbffd301f9c0eb1e5d1e60814e97fdd4e96",
+    "research/company_profile/legacy_retirement.py": "3e01e1a88369f866790e65a7c4b04a3e9e5e4480fc099eef55303a5e34386b0c",
+    "research/company_profile/live_plan.py": "12b442cd3334e65d4de050daa70043e02b2cb9271b0b90708be36fdd8e0dd856",
+    "research/company_profile/live_run.py": "ee7208f40879a12f2e87270743475a91aaf178a7bc2ec979cb36e059b4fb1933",
+    "research/company_profile/m4_next_batch.py": "a23249872610f38d1294a9945478cacf609455bfd453790044268c3bd9dc565a",
+    "research/company_profile/material_input_research.py": "1e903edfe38d1b0d569299436e59a150ca909570de5ac14c496630831d4d37ab",
+    "research/company_profile/models.py": "e85e4bd785ad698b814b84ecb69cba750f118a37140775d596fe01c3e12e2a2b",
+    "research/company_profile/operating_quantity_research.py": "d2dfadb2a88a5c2267daea7fda53b2147c47af2c1fe43a8eaa96c147452a029d",
+    "research/company_profile/operations.py": "f3e625e764a6f5d3bb8ec1bf26bce7af9637fbb0ca9a59a42b96925dc4ea198d",
+    "research/company_profile/operator_closure.py": "529dd42b014449c0ac20c0e5be3180c8c21b4f9df3cb509d5334fe65bb0232dd",
+    "research/company_profile/projection.py": "504f8446256d157219e1d21ce35474b323f3c625a799d5f0a22809d3e656536c",
+    "research/company_profile/publication.py": "d2c43d7a6199f0fbab64915beec8768a65c11df7d67d6615b25bff76300c6f36",
+    "research/company_profile/reading_budget.py": "367746f306919b51c46f8a00131995766da8d5ff20d06b7e02df0b80c09f44a3",
+    "research/company_profile/reads.py": "8fd731f2924d768f0caef045c0759ce56fd2d89419c64e17827f7aafa7c816ab",
+    "research/company_profile/report_interpretation.py": "775f138cb8e964aa554cbc6a1efb1d406beadd535c6f8a1a2b26f03e6e40a937",
+    "research/company_profile/report_wire.py": "aa1a48b0bc71e2633393a3b49731b4c9d914908ab32f7a98e1334ec9d88a74af",
+    "research/company_profile/resource_probe.py": "760686a09cde4d618f2626a03113e2742306e885284c61fda11fb7c16c561216",
+    "research/company_profile/runtime.py": "fc293e44489aa50efc7b44cc0f4e2f2fad37c877e808a272720aa59277bcd48a",
+    "research/company_profile/saved_draft_input.py": "57207d252872d6ca6c49da4032a928d20a4d4c19e0a4b2f0f190d98a7a95d4f6",
+    "research/company_profile/segment_financial_research.py": "1c0e27469a670e68fb289b4ad3dd86e643189c3874186f724c34f763e04a8d1f",
+    "research/company_profile/shadow_batch.py": "155e54e72c43a841683833e0ec46135ebde8e2572a195284b87b6a23340e4792",
+    "research/company_profile/shadow_batch_audit.py": "04f12d98d3819bfc02c683b3620e83c753be66c6377610ae8076c5153157a2ad",
+    "research/company_profile/shadow_batch_service.py": "bc3be4bd327b49f4abbec98d83cbbd6108993f9ac1253ecf2b42620c0a5dec74",
+    "research/company_profile/shadow_evidence.py": "dc580e45feb9eb55b63e0bea608fe63c4f50bef0e8553eb0ba879da88602970b",
+    "research/company_profile/source_review.py": "4da6bcb7b1aa1be459cb1b232df59a65acef535afc8b8593d8852f26ebe02bf9",
+    "research/company_profile/stage4_restricted_read.py": "f29e14ad0754dd42a0bd950171fb077ebaf7f7175aef12bd55771a82619ccbaf",
+    "research/company_profile/stage5.py": "47de653324c80e1eb1d615e179c2818eafdf568abd328698e92459122244da0c",
+    "research/company_profile/stage5_adjudication.py": "0897c27651a83f86da877d3940c7b21af5ddcc06e92b0ca32ffad94752037773",
+    "research/company_profile/stage5_benchmark.py": "c7cc313671af27e7c66687faf8ff8e774a993c47dd7fd97b2dbf83833d27290c",
+    "research/company_profile/stage5_bundle.py": "008b8c7d4de24ce03a75b95fbf97c47b24663d5950f53600761206e6397921c8",
+    "research/company_profile/stage5_provider.py": "42fe28c5d98b0c888668b49476ee0fe72840eff44915779a97a681f8b08f5ae9",
+    "research/company_profile/stage5_service.py": "e53776bfe200ab3341f88d22207a41508020b6867ef03c3312ec9ec250957b11",
+    "research/company_profile/task_entry.py": "d70697b1ae2ae154685bd0e779b98ff2267ea913afbaebb1b8543a73e4f94af0",
+    "research/company_profile/workflow.py": "ea0a0318d2affc207ff43d588d3ed1b03a422b9cfcac0017053499e10046678f",
+    "research/company_profile/workpaper.py": "a8dc98a3d0e5ba4294993867965ad941dd5f0af3af59de5424e64556c06c746d",
+    "research/company_profile/workpaper_delivery.py": "57d12889743caf7a9646a3dbfff1d4399796dd32c75f34b4cb3f7a9c478149c3",
+    "research/company_profile/workpaper_enrichment.py": "a0e168c0adb65dd428502809c4d09338e52a4c215d4c6db0b2c30dcb34b6b331",
+    "research/company_profile/workpaper_llm.py": "a035562555ecb6bcb874fdbc75319fc154748719e1982350a8d2a2f9b95fb984",
+    "research/company_profile/workpaper_metric_format.py": "eb2415e1491a4af0c54e21ac91e78535d11ba712078bcb3d8cd140f3d4f3cf5f",
+    "research/company_profile/workpaper_review.py": "2798654ecade5d201981852d653778e2712d11820a230570700f1835ce6ea040",
+    "research/company_profile/workpaper_sections.py": "a05f8b2bf883013c40f156440020226eb6e799677e3607e55548e52041e6fd2b",
+    "research/company_profile/workpaper_semantic_policy.py": "71cbe92260ae3a35c800a6c4491e5c4bed031d90c7b6b34d6cd5c2f264f1e19c",
+    "research/company_profile/workpaper_source_requests.py": "a75b1974a98d8ebabf32c331c631b1df8eb68cdd60b80c07e49f867a1789b47b",
+    "research/company_profile_sync.py": "3fe3edb8de74bafa3b95a056b6f6d009495d3bb39e86075e50f1f807dfcabef4",
+    "research/dcf_input_governance.py": "9035d305c358183a692f4908af5da5191979f584abe322d6cc08034b9f654d7f",
+    "research/dcf_workbook.py": "a8a57378a8f428d723459db79cc579aaac19dcda3f50997446003c147de234f4",
+    "research/document_processing/__init__.py": "3fa3474c59ca0792be06a316bafc90535ceaf67d7d1c63798d9e0542b4390db4",
+    "research/document_processing/pdf/__init__.py": "06c1f20da44c768329e432439f9c7575aef36a26b66edaf151b7fef02ac3e801",
+    "research/document_processing/pdf/adapters.py": "514a68dfd5f2d62471c2e16454cb78e4e8061c91fc49c98541dcda108cff53b5",
+    "research/document_processing/pdf/core.py": "d3463da3eb5b28de625530b40db3096a25fc9860dc0a913f1c2a3da352d8f64a",
+    "research/document_processing/pdf/evaluation.py": "5cfa20bdcbd8c4bc12ba6337fe94f8593415884c881459fd8cb5c3502cb772ed",
+    "research/document_processing/pdf/native_worker.py": "c21c27ae22bd2077391cd0d5e2fa4551103cbe87a1d1a437142b37299b84cb6a",
+    "research/document_processing/pdf/ocr_worker.py": "4603565dc199d3db8215c9576ffbc2b82aa62443207319372b29c602db0c9701",
+    "research/document_processing/pdf/profiles.py": "ca801702db24ebd733f90b68a198704603b1f215420afbb5d405bf764eb35015",
+    "research/empty_support.py": "dc219c7ef3d7510f3b5b3bcd8c89a4a5d558a20c003ae08b971b05002261ef13",
+    "research/financial_available_date_backfill.py": "f11d95b24f38fc3ab6d4fef9b97186903f7e59a7b7f50d2752e73f1c303a77f2",
+    "research/financial_disclosure_date_survey.py": "295fcc07a5cdb009e077c4da564744d2d16592c751312207559636c3d3b87d33",
+    "research/financial_disclosure_events.py": "0c5e4c89ae753c3a3c4460ccf83851cb4fb293f122e6682bd469ae93cd2bdc5e",
+    "research/financial_disclosure_incremental_sync.py": "1ef5e9f7fc149e50914a38f64f6b0c7c68248dfaa3bab28610e089a384610e74",
+    "research/financial_fact_aliases.py": "d500f3958348679499106b7cb991e0d8e69dc83f145671b2d7a5c23b5576fa3c",
+    "research/financial_fallback.py": "7bc95fb0785e5005c4975310f76f6c08e333a7055ee5edfc79b4171ee25a9e86",
+    "research/financial_fetch_progress.py": "2d783dbda31fea68b061a85ae5526ccf4e86ad0190e1e9445eed3171c0d80f4b",
+    "research/financial_industry_fact_packs.py": "0035d1557d1f82812bbcb2422eb549f6cf8f4fae4a2f38dd75041edcffb7cc1f",
+    "research/financial_pit_panel.py": "391397e7eadf56b090431e64140d544e2c8d91cfd66b154b726257fbe2de162b",
+    "research/financial_read_projection.py": "14a7bef882e6791ab63b733d6ca52d6fed7c2a6cf97d9d43122eb1349c783dd9",
+    "research/financial_remote_extension.py": "fbb08a6aa7476761609df0e788ec2fab3272c23a4b3e6d1fcce35a8b5cfe42d4",
+    "research/financial_source_fact_reconciliation.py": "339d064f15297a088faf937f70ee793c9568bb1365bfd6db7d0733489b9dc61f",
+    "research/financial_source_field_mapping.py": "b6f0f9cbe18f38af9f38df241d6d9a65eb93dad123881c594eb59227624f2014",
+    "research/financial_statement_maintenance_repair.py": "ce6d7166cfe7961ef31af78a84c446590c3e72aa41341885f02d29962f7df29c",
+    "research/financial_statement_profile.py": "cf7585d93435825b496da2c12916a8ce4f569f5a5a48415d0b84a5c1f75977a2",
+    "research/financial_statements_sync.py": "cd9efb0697921034a381df1900ba50dd898e3fc1eeed5f64ed453ff9329c318f",
+    "research/financial_summary_sync.py": "b0a2675a9e4e1af5bc0c91e259ed3e89494f3dbd2640960965e67fb911189733",
+    "research/financial_xbrl_parser.py": "4f44a88ed7854660e059df085e3fa4d9911ae60bab6c5395a0ad071004ab68ce",
+    "research/futures_market_data.py": "0c36f2c59ebcec6ba103e190ce4df01d9770eacfe94e331105bf9fb6a8c8d2ec",
+    "research/fx_market_data.py": "b2dc048623218a32c15d8a1cd9887975031f7b6a91a91fdd2d3cc2503d0b260e",
+    "research/industry_index_analysis_sync.py": "8c4dd94ce62241b12ac5c658452c8c49e742912228d91c36390943a0cc44baf6",
+    "research/industry_standard_operations.py": "7eca3f3340545c723cf0c923cf976b5ae5fde6ed5247fdeeece8c92ba2c1f56a",
+    "research/industry_standard_sync.py": "c9ee8d571d5123c0c9df93d259c0d225bb96362d86ff2ba656f20713d5668c53",
+    "research/industry_sync.py": "6e50c2c53614b2738f70911169330a3e93c23506e7497ecc59208e3cda8aa108",
+    "research/listed_broker_dealer_scope.py": "7b04a83cb18913be1a0e880fa729c64e00d6d32a422a2d9bab8c16b4d3d8f520",
+    "research/migrations/__init__.py": "fbae52d3cd33d3a63f171f256fa7a44f3f765653eb8ced2a7a029f04831cd089",
+    "research/migrations/announcement_legacy_cleanup.py": "d6dcd9aa43ad18e9099d851a12179ee075bc00956edc29022dcf4d718973900d",
+    "research/official_financial_source_profiles.py": "c76bac424095b59d5ca226750310266f3bee6c8fa35415039c6d2a83390a0e25",
+    "research/official_shenwan_mapping.py": "78a06b89c659be85999cab10a94794b5f7e655df7cf4ff0004799d6c474be60c",
+    "research/professional_dcf.py": "60478f462d67cd902e66f09d2cd9985da967ed9863b8501ba6fcd3cc3ca5e325",
+    "research/providers/__init__.py": "484761bc65f28bc5c18232562cd89235d754a4c54d04d272c96c9533989b2966",
+    "research/providers/akshare_analyst_forecasts.py": "8f43317fe487a49757de93dc607fde8990fb54c91b420a121743aa8e55bd75a6",
+    "research/providers/akshare_business_profile.py": "1b586ff4a55146bd8f8e7d6ff9e11b5a4e5278f3e3f95a50597dca3c9900cb86",
+    "research/providers/akshare_financial_statements.py": "cde5765c62edb4551b576f17bd39c40ce5dc078b14f9a3096c2ccfc7d91ccd40",
+    "research/providers/akshare_futures.py": "c6b1f2f2d847d41fe873eb1341984565664182298f520624b95dc7f9d1e9500b",
+    "research/providers/akshare_official_shenwan_history.py": "b0e9748d8d2631519bc725fc99183e4e4b8cab1861206b4fe720eb20cf75ee83",
+    "research/providers/akshare_research_reports.py": "541bb5d1efb889b57929f83d75c45ded5758e50c2920c7e249d7189972106212",
+    "research/providers/akshare_sentiment_events.py": "7c83d7eddf5b22e6e48ec9c139be0a8230ccdf3ca143b83890c9ef1e52c967e1",
+    "research/providers/akshare_shareholders.py": "f3ff1ea84419611d6e12375d738801f8cc3824c4c3573479482bb0754839b804",
+    "research/providers/akshare_shenwan_industry.py": "a2398ddaeaa80adca858d5b37f87271c6965381376937e28827f7436f35308c8",
+    "research/providers/akshare_support.py": "0b473ca6a87726b2869b9df9ca1befd513717d6c5aa9a988d452335d9ba56e3d",
+    "research/providers/akshare_swsresearch_index_analysis.py": "32f54eeab249bb67e4d0e256998d88239572c7ac142b3c4cf28b89667e716a40",
+    "research/providers/akshare_valuation_inputs.py": "d3a338a739395be93a73fe8da7c494b2b1e824ef1bf5d1db0462bfa6a5fb65ed",
+    "research/providers/baostock_company_profile.py": "88aa8035a8a553396bc7e5c6b97c61565a5fe4eca3388f004641fe1a9019788c",
+    "research/providers/baostock_financial_summary.py": "addeecaffb9a71df24e5e5d82db3126f2017d64078404c4028c2bf949e6b81d0",
+    "research/providers/baostock_industry.py": "0a3dba1876874fce720ac42bb9587bf3f0bf0dbaf0745fcb637747b06c701d4b",
+    "research/providers/base.py": "1dbf331edd88ad7197ea76566973fd2ff8013ed9b402464764a2dc5adb0f1d1e",
+    "research/providers/cninfo_announcements.py": "eee49129579775851e3b067aa1903d55666591c3b6cdb917c05639c3447cd911",
+    "research/providers/cninfo_headed_chrome.py": "54befa13bf2e935e7b20c42493141b56591b9b46005e7bff270863b1c39c43be",
+    "research/providers/cninfo_http.py": "92de9d040c0ba4676610e9283549f7cc00c6305eacb80b7cf5faf59287f09250",
+    "research/providers/cninfo_shareholders.py": "35a0226906e36f4765e0a2df0c2a10f68d7c92c640fd16dd8842ab04c8e1b296",
+    "research/providers/dce_browser_proxy.py": "f8a1eef739ab681b6269871bbef07f1b10ca89f119d1ce99b0e6c17e049fea98",
+    "research/providers/eastmoney_industry_supplement.py": "c1a80059ab777e3c8475397af5d41643a3d3c29495f371a2c0260381bc51f892",
+    "research/providers/efinance_shareholders.py": "b4b8855cf6c00a2075e96283b327585dc030cca349491f7188366ec86c3a9d67",
+    "research/providers/hkexnews_announcements.py": "90634d8ebad8bbd16e4230df01c7cf3331988a354ac0a9ff2635066f2aa03dec",
+    "research/providers/manual_industry_supplement.py": "0e365e1ecc7c1f0628f8e82cf643488cbb8698d6eb64917220dc28b5f18782a8",
+    "research/providers/nodriver_session.py": "c37001f441277a6ead58f403bbf4060f34256c03a7f6ad12567d118637b6191a",
+    "research/providers/official_exchange_announcements.py": "9ffa76b18c3a184b7421770e247cb31303ae180f141a67687911c4eebefee7ab",
+    "research/providers/official_financial_filings.py": "53e0662c2ca7ab9a1e44dc9f34a2b22108087712b583c7df770424996cd6cedc",
+    "research/providers/official_futures.py": "b65e8f6bffa35a9aead5bab8f06d72e7a459690ac6febb9685b28e6dd4be24d9",
+    "research/providers/official_futures_calendar.py": "eb9e6d8cd121e2cde568969d3bb6bbee5c482813d44928adb56face645f38912",
+    "research/providers/pytdx_company_profile.py": "edb316738e0f1b911085762901e908940ce7dbb37bb606c7dd5c24f72e1451b6",
+    "research/providers/pytdx_financial_summary.py": "31a4b50a8e85b3b63166c58f276b01b0815093be71f1f1319c31bb98ba9a4699",
+    "research/providers/pytdx_industry.py": "e0acf925c7b47a5059fa0ddadbd35db65e9167521cc72b13c7d34efcd15c0f6f",
+    "research/providers/pytdx_support.py": "a996116b4412591d7a72bacf7a1f831b46c25bfa5ba8a5200d141fbe0217eba8",
+    "research/providers/registry.py": "8817bc1eeb47f42520680a6358e7e39e9f0b11c6bfadaea9d07494e9853b1ce4",
+    "research/providers/sina_industry_supplement.py": "b8080f08d60370817cd23f6b140d3f44eb737ac1d4d0a3034831bc369577ac4b",
+    "research/providers/swsresearch_index_analysis.py": "2f08a8eb061c057e3f2fc319fc7e84c353e4626b2d39ba2fb2287ed5e186e392",
+    "research/providers/swsresearch_shenwan_classification.py": "bd0b9156fb517c11fe0a1ccfae875ddc0691c923b49fdd1d2c91128029e66db2",
+    "research/providers/tls_support.py": "47ccf61fdad98d3520aacd6abd98db9e6d729d6970329f6e45dc34a772c8d61d",
+    "research/query_service.py": "fae6998801534df6b07721c01b0413feb9dfd1cbbf027b16d2c6c436f02fd7d8",
+    "research/quote_read_semantics.py": "9c8a4e28c15ee206738492b395487988f25febfc296e91b53e23d10f323eb45d",
+    "research/research_report_sync.py": "71412faf82645176f6c655323ef8958593679105fd633ca90323906366cf7ccd",
+    "research/risk_free_rate_sync.py": "97a851a25be4b6b6a3da16239ed0fd7b9442761e652eab5680fc3404ec8dc6fd",
+    "research/risk_service.py": "569d3fd324947f1fdab20f08b5448058cdeb22d54dfc8306e3f6d6be36d84b12",
+    "research/risk_snapshot_sync.py": "86a9139c4b266c29777c53c2e9df3a4aa008a534bda0635d626958becf462314",
+    "research/sentiment_event_sync.py": "d2b86cb8cdf766059f73cbe2d8b5782842222c2f7d4da9163a81cbf6b201232a",
+    "research/shareholder_announcement_filters.py": "b45408dd9b008723404ba52e92848fe1d8ca31314a27a5708aa4da2b2d645660",
+    "research/shareholder_control_sync.py": "f35f6bda0de1f9b12959164cb3800d5cefaac5ffd87ed36c57aae3ff9a1a8f62",
+    "research/shareholder_incremental_sync.py": "71b84b1d26e211af3cca7d40438780a56de85662493f71119c94e2e3f6c6cc0b",
+    "research/shareholder_snapshot_policy.py": "432f281b1fc134c6f20cac0eebb4e57a61e467e39e547e91988a17387752322a",
+    "research/shareholder_sync.py": "046ec0ca0e32972570d6b587d72dd2347d6081a347cad36be9547d7e34260df7",
+    "research/source_policy.py": "8a1ae11c1ae071d6b1e40b0035aa321bacba1a6210370dd247aa71fab4c3173b",
+    "research/special_commodity_market_data.py": "12bd637b3643766e5c83759390b4f60355f5fe703717479bcc8842cf2de66436",
+    "research/storage.py": "119ecf44beae0a1762273d22f83b9744aa7c714e4141a5ba95c48cac2e8bb19c",
+    "research/technical_service.py": "85d87e4f575f3dbfee32812ffe319ee4ce75742ef61420f73dd83d7b2c39b2f4",
+    "research/technical_snapshot_sync.py": "1d482b44f65eb11f89439b245ac504d42c791257cbfb177cb90a1f62f1fe659f",
+    "research/temporal_data_availability.py": "6302ca837f7c950b8135e610e27984a150ac99af881cd3c90fa830c2eca5b8c2",
+    "research/valuation_history_sync.py": "412b1ad6ac7b1fec21106962ba692ed78fd2f4c611f74c053c07b34b600e5a05",
+    "research/valuation_input_sync.py": "28db2985f8354ac109a7c4894c9dd8cd368f06c365191c61ebd0521a9a68d632",
+    "research/valuation_service.py": "67ca3dd2943389544dac19164dd067ffd744250bafacc5b919837a2aa08ce57f",
+    "scripts/quote_dev_env.sh": "8cb640d18c69bd5137864e4c860cc4915e26920c73dff9ec4debd49874bdcf81",
+    "utils/__init__.py": "cda078765ae045263cd1256c5e67a737d6f6d0cb17036be51a2f63826d75256f",
+    "utils/a_share_historical_backfill.py": "86340c918e9363021afbf4ab6f526086f237af678af7b2d8c476073f35c10fc9",
+    "utils/adaptive_throttle.py": "a6b023cc944229539be1ac448ef50028679249ae4ab9dc272c67a93a6ee7463f",
+    "utils/adjustment.py": "ed2ec42ffda189f6b5671333779c34fc3a4408d9d9d1db87cb24df85b901a7fa",
+    "utils/akshare_upgrade.py": "85dee93ac7889d6ca7ff2a7ba157b7082ed5a79635936d11990ccc4a7856c27d",
+    "utils/cache.py": "c1b0335af226eb66c63b949de61f21bff453a3c305d1f5005e092b40f9a45033",
+    "utils/code_utils.py": "2c13811629d2833075266cefd4184e4a7ef4d9b22c2d1def49c4960cb5ba5887",
+    "utils/config_manager.py": "f7ada3359b42481b5d437fded771b4dfd799dfc8e05e795baf6e10409d6ce2c3",
+    "utils/date_utils.py": "6a7c88c95992225dac5a5c0c811b1e571c95782a9520c78743ed97f43fe82912",
+    "utils/dependency_upgrade.py": "141648cf84e54801ec3198177ba83802669f76f0a260f34fc0336d8048e91c21",
+    "utils/exceptions.py": "6721a1d9811acafa33e6ce7132c73145d464c4cd10d2606daa047df53240c7af",
+    "utils/exchange_utils.py": "478b64d037936e94149bd4db40b3f32f77a91f9d64294fa089e5235bde708424",
+    "utils/factor_audit_manager.py": "6a3fc048421ec61844309dae24fca8e9dd57a0ae6a1bf5e0f28a323d2cea3c45",
+    "utils/http_transport.py": "4ebf6b8c5e0f3b075e8e9efdad1ccca87232ab4adc5494d8128787b33502ca2a",
+    "utils/llm/__init__.py": "25a037dbccd41a9c9f2982061e658f7381d8bf79fdcdbc8abd6d5e1e1fe2ae70",
+    "utils/llm/budget.py": "b662c9ef359d569b673b37b5340fa089e4c4264df15f2195744a61ad004e74a3",
+    "utils/llm/client.py": "45deaff3a10d9b5f96cb83445a19efae62ab6497f0d9c3bdb74a543d85e99a8c",
+    "utils/llm/config.py": "5327f3d23be58c40eae147bae41ca31761e49ae48a34844dacdab9411944289a",
+    "utils/llm/errors.py": "3625a8325fa761194086e47b161672bb12d1f45b20ab1331b234caa37e7415a6",
+    "utils/llm/models.py": "d8b3d783fa0b399c9a797a739ffc8c1b056df578627f08891af756d8f8a4c260",
+    "utils/llm/orchestration/__init__.py": "efdae5edbdb3aefe2d66b98bb884612ef4e158b3674ab4a1f4a7ad7be6ba35fe",
+    "utils/llm/orchestration/coordinator.py": "af9b785d76ae268900e9a2e682eb16be53a82a71b08175a46c835045b2e364f5",
+    "utils/llm/orchestration/models.py": "ac6c70f73eb743a4db820be852b7623450805a7aeeefc9a2b88847df3989f41d",
+    "utils/llm/orchestration/pipeline.py": "bab3553385a2c69ddf7c5bee071a0f73021f6795d6251513fce7e44dbfb954f5",
+    "utils/llm/orchestration/pool.py": "6b88f4368df21dd47bf97e4a430dd940eec3cf83662f5ea5649a55325498cd07",
+    "utils/llm/rate_limit.py": "edaecaee1df375dfab8e5f3289a364de318fa00c32c233e74788863f730d6cd3",
+    "utils/llm/schema.py": "ec679ed8fec132b3e5e0f8598cca71b772628c73f341658f8c32f690268d6b35",
+    "utils/llm/testing.py": "cca9b7c3ec6c09d20690f4b70b4cfbecc974992f09a8d1f82a9a28ae4e82971a",
+    "utils/llm/transport.py": "b1186c3dc0f8081dc6f7a8b321b4ebe75017870937196f3a8ba8f87d076458f9",
+    "utils/logging_manager.py": "8e25e007ac4dc4874ac35efab525523c68fce056d28593d1547a87d3d749d012",
+    "utils/market_dependency_versions.py": "7b53bc3a8c30de6d6a7cd0a805c01ade0642687fa2ac48d53606e19c01dec2eb",
+    "utils/path_utils.py": "bfbb667224bb271ea84771eb9d0da1fb0e0b578eb12566e4b454d4912efc4110",
+    "utils/performance_utils.py": "1f0ae4cb26c41ce5ead8d65274ba3362692d2edda4336b38115b50f3a5bb6a0d",
+    "utils/process_hygiene.py": "3bf84919bed5df4586a9330afd6852d1309025ea51c6264bf41a03e196da9025",
+    "utils/process_manager.py": "c619cc58b58b714f7539f2f3441d3dd8f6869af3db428b939dd72d650bc0fc32",
+    "utils/proxy_patch_runtime.py": "fe008aa1c59e192f0bf0764642f54afbd084a30eacf2f3948614684dd3fe4c60",
+    "utils/report/__init__.py": "a5b7d9485796848def567f5dd81f0230998b8483ff3803e211a57eabe25b906a",
+    "utils/report/adapters.py": "86da975ece8f5d8110a946f86b0955edde74406200fe95f92c9e6c82af39b22d",
+    "utils/report/engine.py": "e673bafc612711891ba37be632352b34da815d6cb853b4d6bd4d62bd4a3e6b76",
+    "utils/report/formatters.py": "acb6b8f06a3bab8cafd293c9c8916b2b0b425bebd372f4b051599fdc0da6443e",
+    "utils/report/templates.py": "4fe7fa236163a9f6f5e461a17a4197e42723e18561b13ce1508263b720140518",
+    "utils/security_utils.py": "94ae8ea78c8eeb1062af0764b109d720f0758cf47ec61c16b6f9b926b24c185d",
+    "utils/singleton.py": "82f1c9321d679c62de628899d6f938185c7584d116c790b6a1f326719860d400",
+    "utils/task_manager/__init__.py": "bb3f7ff3cc8bf48548385160aaea531627262ff9a7649295f4dc0dd7f9e8c4f6",
+    "utils/task_manager/formatters.py": "204951a947c4cf67ca862de0165aaf63aea7adf6bbc7356e948c98c0187ab44f",
+    "utils/task_manager/handlers.py": "58ab6c29d94fc93b0e295609cdbfe04dbd8ef91fb8c75abc18a74332efc25ab7",
+    "utils/task_manager/keyboards.py": "3864b01bd9ba9558c7990703027d3fec031e4be75d3710adabcccdea79138240",
+    "utils/task_manager/models.py": "8e5b855080923d44024dc451ea9c29315c28e8820f12b89296db4c0f2e91181c",
+    "utils/task_manager/task_manager.py": "078be8c81f0307188fb0aae65f90cbbe14e291127c9fa68ef5ab0d3634105fed",
+    "utils/tgbot.py": "307e2587b4504709a1c9d945ff84cad6f3276c4ed72899e00bf148e45d47f23d",
+    "utils/validation.py": "ad1adb35b6af70a493060847f59cbf0d95b99b8bb2f9569454875c36c7781a70",
+    "utils/worker_context.py": "f76c9ad45ce30b832920cf7ba1da197f899c85cc2f0ba182077b81e43c6a459a"
+  },
+  "receipt_count": 23,
+  "omissions": "No fullDB/PDF/log/native/app duplicates; originals/unknowns unchanged. Cold working-tree repair is not this executed frozen version.",
+  "cleanup_performed": false
+}

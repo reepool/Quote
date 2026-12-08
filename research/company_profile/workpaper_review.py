@@ -67,6 +67,8 @@ RECOVERED_REPAIR_POLICY = "source_review_recovered_repair_batch.v1"
 BATCH_STOP_POLICY = "consecutive_same_execution_failure.v1"
 REVIEW_OWNER_BINDING_FLAG = "workpaper_review_owner_binding_policy"
 REVIEW_OWNER_BINDING_POLICY = "unique_existing_fact_id.v1"
+REVIEW_LOCAL_ADDITIONS_POLICY = "unique_existing_fact_id_and_review_local_additions.v2"
+REVIEW_OWNER_BINDING_POLICIES = frozenset({REVIEW_OWNER_BINDING_POLICY, REVIEW_LOCAL_ADDITIONS_POLICY})
 SAVED_REVIEW_RESUME_POLICY = "source_review_saved_response_resume.v1"
 SAVED_WIRE_FOLLOWUP_POLICY = "source_review_saved_wire_followup.v1"
 
@@ -1388,7 +1390,9 @@ def prepare_review_recovery(record, *, source_recheck_policy=None, current_draft
         if not restored:
             raise ValueError("no source-ready rejected repair candidates")
         prior_facts = _fact_map(paper)
-        targets = {f.affected_fact_id or f"review-add:{f.finding_id}" for f in paper.quality_review.findings
+        targets = {f.revised_fact.fact_id
+                   if saved_identity.get(REVIEW_OWNER_BINDING_FLAG) == REVIEW_LOCAL_ADDITIONS_POLICY
+                   else f.affected_fact_id or f"review-add:{f.finding_id}" for f in paper.quality_review.findings
                    if not f.finding_id.startswith("inherited:") and f.revised_fact is not None}
         if candidates.keys() != targets:
             raise ValueError("recovered repair must retain the complete original batch")
@@ -1786,6 +1790,8 @@ def review_workpaper(
     boundary_policy = resolve_semantic_boundary_policy(identity.get(SEMANTIC_BOUNDARY_FLAG))
 
     wire_resume = resume if (resume or {}).get("mode") == SAVED_WIRE_FOLLOWUP_POLICY else None
+    if wire_resume is not None and identity.get(REVIEW_OWNER_BINDING_FLAG) == REVIEW_LOCAL_ADDITIONS_POLICY:
+        raise ValueError("saved-wire continuation requires the original v1 owner binding policy")
     wire_receipts = tuple((wire_resume or {}).get("receipts") or ())
     wire_index = 0
     if wire_resume is not None:
@@ -1844,7 +1850,7 @@ def review_workpaper(
     focused_review = review_policy == WORKPAPER_FOCUSED_REVIEW_POLICY
     owner_binding = identity.get(REVIEW_OWNER_BINDING_FLAG)
     if owner_binding is not None and (
-        owner_binding != REVIEW_OWNER_BINDING_POLICY
+        owner_binding not in REVIEW_OWNER_BINDING_POLICIES
         or not stage_bound or review_policy not in STAGE_BOUND_REVIEW_POLICIES
     ):
         raise ValueError("review owner binding requires the explicit stage-bound review policy")
@@ -2278,6 +2284,13 @@ def review_workpaper(
             )
         finding_counts = Counter(item.finding_id for item in initial.findings)
         targets = {}
+        addition_targets = {}
+        reserved_additions = {f"review-add:{item.finding_id}" for item in initial.findings}
+
+        def target_id(finding):
+            return finding.affected_fact_id or addition_targets.get(
+                finding.finding_id, f"review-add:{finding.finding_id}")
+
         supplement_origins = {}
         validated_findings = []
         bound_findings = []
@@ -2297,7 +2310,7 @@ def review_workpaper(
             # The opt-in consumption policy treats every element spelling as a
             # hint for an existing unique ID. Legacy consumption only normalizes
             # registered hints. Neither path changes hashes, evidence or actions.
-            if finding.affected_fact_id in facts and (owner_binding == REVIEW_OWNER_BINDING_POLICY or (
+            if finding.affected_fact_id in facts and (owner_binding in REVIEW_OWNER_BINDING_POLICIES or (
                 compact_core and not (evidence_review and finding.element == "limitations")
                 and finding.element in {*ELEMENT_LABELS, *SUPPLY_CHAIN_LABELS, FEATURE_ELEMENT, "limitations"}
             )):
@@ -2385,11 +2398,26 @@ def review_workpaper(
                     finding = finding.model_copy(update={"element": actual_element})
                 if finding.action == "possible_omission":
                     related_fact_id = old.fact_id
-                    supplement_origins[f"review-add:{finding.finding_id}"] = old
                     target_notes.append(f"复核目标标准化：{finding.finding_id}关联已有事实{old.fact_id}的补充遗漏单列；不撤回或替换原事实，重要补充仍须原文再核。")
                     finding = finding.model_copy(update={"affected_fact_id": None})
                     old = None
-            target = finding.affected_fact_id or f"review-add:{finding.finding_id}"
+            target = target_id(finding)
+            if (owner_binding == REVIEW_LOCAL_ADDITIONS_POLICY and old is None
+                and finding.action == "possible_omission" and finding.severity == "material"
+                and target in facts):
+                # A finding ID is local to this review, not an identity for a
+                # previous review's addition. Bind the namespace to the exact
+                # seed so ordinary resume derives the same target as fresh.
+                namespace = hashlib.sha256((original_hash + "\0" + finding.finding_id).encode()).hexdigest()[:16]
+                candidate = f"{target}:local-{namespace}"
+                ordinal = 1
+                while candidate in facts or candidate in targets or candidate in reserved_additions:
+                    ordinal += 1
+                    candidate = f"{target}:local-{namespace}:{ordinal}"
+                addition_targets[finding.finding_id] = target = candidate
+                target_notes.append(f"复核新增编号分配：{finding.finding_id}使用当前底稿绑定的新编号{target}；既有同名事实保留，不作语义合并。")
+            if related_fact_id is not None:
+                supplement_origins[target] = facts[related_fact_id][1]
             if finding.action == "limit_metrics":
                 limited_positions.setdefault(target, set()).update(finding.metric_limit.metric_indices)
             repairable = finding.action == "correct" and old is not None or (
@@ -2449,7 +2477,7 @@ def review_workpaper(
                 if old is None:
                     continue
                 findings[index] = old
-                target = old.affected_fact_id or f"review-add:{old.finding_id}"
+                target = target_id(old)
                 targets.pop(target, None)
                 if old.resolution == "corrected_pending_trust" and old.original_fact is not None:
                     replacements[target] = old.revised_fact.model_dump(mode="json")
@@ -2496,7 +2524,7 @@ def review_workpaper(
                 else:
                     candidates[fact.fact_id] = fact
             for index, finding in enumerate(findings):
-                target = finding.affected_fact_id or f"review-add:{finding.finding_id}"
+                target = target_id(finding)
                 if target in rejected:
                     findings[index] = finding.model_copy(update={
                         "revised_fact": rejected[target], "resolution": "repair_rejected",
@@ -2506,7 +2534,7 @@ def review_workpaper(
             if candidates:
                 # Keep proposed edits auditable even when the final call times out.
                 for index, finding in enumerate(findings):
-                    target = finding.affected_fact_id or f"review-add:{finding.finding_id}"
+                    target = target_id(finding)
                     if target in candidates:
                         findings[index] = finding.model_copy(update={
                             "revised_fact": candidates[target], "resolution": "verification_failed",
@@ -2515,7 +2543,7 @@ def review_workpaper(
                 verification = request(
                     verify_id, "verify_profile_workpaper_repair", verify_response_type,
                     VERIFY_INSTRUCTIONS, {"initial_findings": [item.model_dump(mode="json") for item in initial.findings
-                                                              if (item.affected_fact_id or f"review-add:{item.finding_id}") in candidates],
+                                                              if target_id(item) in candidates],
                                           "candidates": [item.model_dump(mode="json") for item in candidates.values()],
                                           **({"source_outcome_facts": [fact.model_dump(mode="json")
                                               for fid, (_, fact) in facts.items() if fid in checked and fid not in whole_targets]}
@@ -2551,7 +2579,7 @@ def review_workpaper(
                         if set(check.evidence_ids) - sources.keys():
                             raise ValueError("repair verification cites unknown evidence")
                 for index, finding in enumerate(findings):
-                    target = finding.affected_fact_id or f"review-add:{finding.finding_id}"
+                    target = target_id(finding)
                     if target not in candidates:
                         continue
                     candidate = candidates[target]
