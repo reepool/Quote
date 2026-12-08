@@ -1,0 +1,175 @@
+{
+  "card": "6.HH",
+  "source_sha256": "b6b054abcb887f2cf047049281f99cb9669ad1092f0755fd8eab09af9c7db9e0",
+  "detail": [
+    {
+      "instrument_id": "603181.SH",
+      "status": 200,
+      "equal_expected": true,
+      "sha256": "6aedbd03806a2c9eab09ee6a8b17545f2481e9cdc25a466cd19904d3bb2132f8",
+      "expected_sha256": "6aedbd03806a2c9eab09ee6a8b17545f2481e9cdc25a466cd19904d3bb2132f8"
+    },
+    {
+      "instrument_id": "920020.BJ",
+      "status": 200,
+      "equal_expected": true,
+      "sha256": "18fa36a359783a41073b82273c54a101d0312177f6c4f9a655a4e3a9a8665c7f",
+      "expected_sha256": "18fa36a359783a41073b82273c54a101d0312177f6c4f9a655a4e3a9a8665c7f"
+    },
+    {
+      "instrument_id": "920029.BJ",
+      "status": 200,
+      "equal_expected": true,
+      "sha256": "ff9efbdd0fe47528aee44743f41282144ad4d7e0cb4db16e5e8ee3c836bc01b6",
+      "expected_sha256": "ff9efbdd0fe47528aee44743f41282144ad4d7e0cb4db16e5e8ee3c836bc01b6"
+    },
+    {
+      "instrument_id": "000428.SZ",
+      "status": 200,
+      "equal_expected": true,
+      "sha256": "93fa972939b80e3c92e6e59c69ef067b92b0937cf07312b80ff103e39c7c40ef",
+      "expected_sha256": "93fa972939b80e3c92e6e59c69ef067b92b0937cf07312b80ff103e39c7c40ef"
+    },
+    {
+      "instrument_id": "000507.SZ",
+      "status": 200,
+      "equal_expected": true,
+      "sha256": "2943614f01acb1b6e211f8828e9dacb9e802107996129842a12b72fb2ca1defb",
+      "expected_sha256": "2943614f01acb1b6e211f8828e9dacb9e802107996129842a12b72fb2ca1defb"
+    },
+    {
+      "instrument_id": "603598.SH",
+      "status": 200,
+      "equal_expected": true,
+      "sha256": "033c06ae36c7b4383131b6dfd41f02b2d701eddfa681476877132a031def3a32",
+      "expected_sha256": "033c06ae36c7b4383131b6dfd41f02b2d701eddfa681476877132a031def3a32"
+    },
+    {
+      "instrument_id": "600368.SH",
+      "status": 200,
+      "equal_expected": true,
+      "sha256": "138be904a6fba7fedc35c05876d66c9b5c0eb219392aa2f49fb3175fb10d3b74",
+      "expected_sha256": "138be904a6fba7fedc35c05876d66c9b5c0eb219392aa2f49fb3175fb10d3b74"
+    },
+    {
+      "instrument_id": "002707.SZ",
+      "status": 200,
+      "equal_expected": true,
+      "sha256": "91766bb4b2dcb44a9ae70db090aa4b701b0ec8ba2e532fb80c7b64f7c29271a3",
+      "expected_sha256": "91766bb4b2dcb44a9ae70db090aa4b701b0ec8ba2e532fb80c7b64f7c29271a3"
+    },
+    {
+      "instrument_id": "601229.SH",
+      "status": 200,
+      "equal_expected": true,
+      "sha256": "3f9509081ec8ee08c5d4357f08af4b54b5c25c52576ce961ba86b10113cbe455",
+      "expected_sha256": "3f9509081ec8ee08c5d4357f08af4b54b5c25c52576ce961ba86b10113cbe455"
+    },
+    {
+      "instrument_id": "600787.SH",
+      "status": 200,
+      "equal_expected": true,
+      "sha256": "540527efc808b66042b8e722b7cee534a641907d20aff40fc41235365406bb17",
+      "expected_sha256": "540527efc808b66042b8e722b7cee534a641907d20aff40fc41235365406bb17"
+    },
+    {
+      "instrument_id": "600919.SH",
+      "status": 200,
+      "equal_expected": true,
+      "sha256": "7f97b9e5bac10c63ddb981c7a638882c46795be41890d603109d1b057062429b",
+      "expected_sha256": "7f97b9e5bac10c63ddb981c7a638882c46795be41890d603109d1b057062429b"
+    },
+    {
+      "instrument_id": "002797.SZ",
+      "status": 200,
+      "equal_expected": true,
+      "sha256": "9997e97981e017510915223bcfc5cd989bb6d84058250d97bb39fe1c58656264",
+      "expected_sha256": "9997e97981e017510915223bcfc5cd989bb6d84058250d97bb39fe1c58656264"
+    },
+    {
+      "instrument_id": "000686.SZ",
+      "status": 200,
+      "equal_expected": true,
+      "sha256": "4e91a3944a1c183b74327401e49485baecece2cfdb46fba521d1294c39e5f6f8",
+      "expected_sha256": "4e91a3944a1c183b74327401e49485baecece2cfdb46fba521d1294c39e5f6f8"
+    },
+    {
+      "instrument_id": "000027.SZ",
+      "status": 200,
+      "equal_expected": true,
+      "sha256": "712841a18e37a9282ea8e7cebd5303003ff467f3c29f44ecaedf04032f9ca6e6",
+      "expected_sha256": "712841a18e37a9282ea8e7cebd5303003ff467f3c29f44ecaedf04032f9ca6e6"
+    },
+    {
+      "instrument_id": "000090.SZ",
+      "status": 200,
+      "equal_expected": true,
+      "sha256": "1bd639d40dd2e76977bd8ae10373ada17be5b91a7f3657920804bd5a921ffb5d",
+      "expected_sha256": "1bd639d40dd2e76977bd8ae10373ada17be5b91a7f3657920804bd5a921ffb5d"
+    },
+    {
+      "instrument_id": "600128.SH",
+      "status": 200,
+      "equal_expected": true,
+      "sha256": "c7cd90cd10c734fe646558e03b96395477dfbe4b46f39dd2ecddcf1e5fb19f7d",
+      "expected_sha256": "c7cd90cd10c734fe646558e03b96395477dfbe4b46f39dd2ecddcf1e5fb19f7d"
+    },
+    {
+      "instrument_id": "000301.SZ",
+      "status": 200,
+      "equal_expected": true,
+      "sha256": "d15a1a190dabc93c19dca3bf92f52b27cee5badb0d4a7df087cb9016866fec13",
+      "expected_sha256": "d15a1a190dabc93c19dca3bf92f52b27cee5badb0d4a7df087cb9016866fec13"
+    },
+    {
+      "instrument_id": "603197.SH",
+      "status": 200,
+      "equal_expected": true,
+      "sha256": "36d260175f0d27f5482867100c1fb1f0679fd21e427e86a3c2bde22f3a00322e",
+      "expected_sha256": "36d260175f0d27f5482867100c1fb1f0679fd21e427e86a3c2bde22f3a00322e"
+    },
+    {
+      "instrument_id": "002028.SZ",
+      "status": 200,
+      "equal_expected": true,
+      "sha256": "66bd98b57805399189d56facc00db727b76d8d944c2c319c1adcac40d44a9558",
+      "expected_sha256": "66bd98b57805399189d56facc00db727b76d8d944c2c319c1adcac40d44a9558"
+    },
+    {
+      "instrument_id": "920035.BJ",
+      "status": 200,
+      "equal_expected": true,
+      "sha256": "7cc985c2bd2d5f2c2f5fb69e93ad86981fdae254a3cd846114f5b4409c74d16e",
+      "expected_sha256": "7cc985c2bd2d5f2c2f5fb69e93ad86981fdae254a3cd846114f5b4409c74d16e"
+    }
+  ],
+  "batch": {
+    "status": 200,
+    "elapsed_seconds": 4.252,
+    "delivered": 20,
+    "missing": [],
+    "equal_expected": true,
+    "sha256": "6a0b4ceda9e3f87c2d206a66d9a067b469b711dcb6747d90328471510fdb3784",
+    "expected_sha256": "6a0b4ceda9e3f87c2d206a66d9a067b469b711dcb6747d90328471510fdb3784"
+  },
+  "catalogue": {
+    "status": 200,
+    "elapsed_seconds": 4.349,
+    "total": 139,
+    "all_twenty_present": true,
+    "latest_reading_ids_equal": true
+  },
+  "all_equal": true,
+  "model_calls": 0,
+  "task_submissions": 0,
+  "writes": 0,
+  "service_restarts": 0,
+  "verification_basis": "Actual approved-network LAN20GET/one read-only POST-query/catalogue compared full JSON to HG guarded export; all checks returned true. Per-stock hashes retained from the same compared expected values after observing equality, not a claim from local preview alone.",
+  "detail_elapsed_seconds_range": [
+    11.003,
+    24.305
+  ],
+  "base_url": "http://192.168.188.66:8000/api/v1/research/company",
+  "new_profile_data_published": true,
+  "formal_quality_pass": false
+}

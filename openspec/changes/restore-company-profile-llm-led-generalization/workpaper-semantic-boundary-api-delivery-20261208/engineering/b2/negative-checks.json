@@ -1,0 +1,20 @@
+{
+  "card": "6.HH",
+  "checks": {
+    "original_writer_append_and_identical_skip": true,
+    "same_workID_different_bytes_rejected": true,
+    "append_refuses_different_bytes": true,
+    "target_symlink_rejected": true,
+    "changed_protected_original_rejected": true,
+    "unapproved_extra_rejected": true,
+    "occupied_writer_tmp_rejected": true,
+    "B2_main_write_denied_before_open": true,
+    "network_event_denied_without_actual_network": true,
+    "missing_target_list_matches_actual_absence": true
+  },
+  "main_writes": 0,
+  "actual_network_calls": 0,
+  "model_calls": 0,
+  "fixture_removed": true,
+  "test_type": "direct_original_writer_and_local_boundary_checks"
+}

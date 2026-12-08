@@ -4229,6 +4229,12 @@ class CommonGatewaySemanticProvider:
             from .workpaper import workpaper_repair_wire_schema
 
             wire_schema = workpaper_repair_wire_schema(business_role_policy=role_policy, prompt_version=prompt_version)
+        from .workpaper_semantic_policy import (
+            SEMANTIC_BOUNDARY_FLAG, resolve_semantic_boundary_policy, semantic_boundary_wire_schema,
+        )
+
+        if resolve_semantic_boundary_policy(payload.get(SEMANTIC_BOUNDARY_FLAG)) is not None:
+            wire_schema = semantic_boundary_wire_schema(wire_schema)
         return self._execute(
             call_type="verify" if purpose in {"review_profile_workpaper", "verify_profile_workpaper_repair"} else "extract",
             semantic_request_id=request_id,

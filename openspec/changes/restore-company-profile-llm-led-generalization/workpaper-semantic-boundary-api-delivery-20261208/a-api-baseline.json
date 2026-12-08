@@ -1,0 +1,19 @@
+{
+  "card": "6.HH",
+  "observed_on": "2026-12-08",
+  "baseline": {
+    "health": 200,
+    "details": {
+      "603197.SH": 404,
+      "600919.SH": 404
+    },
+    "model_calls": 0,
+    "writes": 0,
+    "source": "read-only actual LAN requests from approved network environment"
+  },
+  "initial_catalogue_probe": {
+    "timeout_seconds": 25,
+    "state": "timed_out_before_response",
+    "interpretation": "Not evidence of model or data failure; subsequent health and per-stock reads succeeded and returned actual404. Catalogue will be checked with sufficient wait after publication."
+  }
+}

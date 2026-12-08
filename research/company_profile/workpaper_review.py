@@ -1777,6 +1777,13 @@ def review_workpaper(
         EARNING_FIRST_SECTION_GUIDE_VERSION, EARNING_FIRST_INSTRUCTIONS,
         EARNING_CONSIDERATION_SECTION_GUIDE_VERSION, EARNING_CONSIDERATION_INSTRUCTIONS,
         EVIDENCE_REVIEW_SECTION_GUIDES)
+    from .workpaper_semantic_policy import (
+        SEMANTIC_BOUNDARY_FLAG, SEMANTIC_BOUNDARY_INSTRUCTIONS,
+        PRIOR_READING_SCOPES_FLAG, COMPLEMENTARY_READING_INSTRUCTIONS,
+        resolve_semantic_boundary_policy,
+    )
+
+    boundary_policy = resolve_semantic_boundary_policy(identity.get(SEMANTIC_BOUNDARY_FLAG))
 
     wire_resume = resume if (resume or {}).get("mode") == SAVED_WIRE_FOLLOWUP_POLICY else None
     wire_receipts = tuple((wire_resume or {}).get("receipts") or ())
@@ -2077,6 +2084,8 @@ def review_workpaper(
             instructions += "\n" + METRIC_FORMAT_INSTRUCTIONS
         if enrichment:
             content = {**content, "targeted_reading": {"targets": enrichment["targets"]}}
+            if boundary_policy:
+                content["targeted_reading"]["prior_reading_scopes"] = identity.get(PRIOR_READING_SCOPES_FLAG, [])
             instructions += ("\nThis is a supplemental reading, not a new whole-company profile. "
                 "Assess omissions only against targeted_reading questions. Deliberately unread "
                 "non-target elements are not omissions to repair. Check every asserted fact for "
@@ -2116,6 +2125,11 @@ def review_workpaper(
             elif source_follow_up:
                 instructions += ("\nThis is a follow-up: new source suggestions may remain readable; "
                     "they do not trigger a second acquisition or another model call.")
+        if boundary_policy:
+            instructions += "\n" + SEMANTIC_BOUNDARY_INSTRUCTIONS
+            content = {**content, SEMANTIC_BOUNDARY_FLAG: boundary_policy}
+            if enrichment:
+                instructions += "\n" + COMPLEMENTARY_READING_INSTRUCTIONS
         active_packet = packet_override if packet_override is not None else packet
         request_payload = {"report": paper.report.model_dump(mode="json"),
                            "source_text": active_packet.model_text(), **content}

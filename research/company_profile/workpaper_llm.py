@@ -30,6 +30,11 @@ from .workpaper_sections import (
     SectionPacket, SectionSelection, build_section_packet,
     canonicalize_section_selection, extract_selected_layout, index_sections, selected_pages,
 )
+from .workpaper_semantic_policy import (
+    SEMANTIC_BOUNDARY_FLAG, SEMANTIC_BOUNDARY_INSTRUCTIONS,
+    PRIOR_READING_SCOPES_FLAG, COMPLEMENTARY_READING_INSTRUCTIONS,
+    resolve_semantic_boundary_policy,
+)
 
 WORKPAPER_PROMPT_VERSION = "company_profile_workpaper.2026-11-28.subject-relationships.v22"
 SECTION_GUIDE_VERSION = "company_profile_section_guide.2026-11-15.company-features.v4"
@@ -202,6 +207,7 @@ def workpaper_processing_identity(
     compact_high_output: bool = False,
     review_owner_binding_policy: str | None = None,
     focused_review: bool = False,
+    semantic_boundary_policy: str | None = None,
 ) -> dict[str, Any]:
     from .workpaper_review import REVIEW_OWNER_BINDING_FLAG, REVIEW_OWNER_BINDING_POLICY
 
@@ -245,6 +251,8 @@ def workpaper_processing_identity(
         "workpaper_max_output_tokens": 12_000,
         "logical_request_timeout_seconds": 620,
     }
+    if resolve_semantic_boundary_policy(semantic_boundary_policy) is not None:
+        identity[SEMANTIC_BOUNDARY_FLAG] = semantic_boundary_policy
     if business_role_review_policy is not None:
         identity[BUSINESS_ROLE_REVIEW_FLAG] = business_role_review_policy
     if gateway_json_object:
@@ -720,6 +728,7 @@ def run_workpaper(
 ) -> WorkpaperRun:
     """One selection and one company extraction, never eight per-element loops."""
     role_policy = processing_identity.get(BUSINESS_ROLE_REVIEW_FLAG)
+    boundary_policy = resolve_semantic_boundary_policy(processing_identity.get(SEMANTIC_BOUNDARY_FLAG))
     if role_policy not in (None, BUSINESS_ROLE_REVIEW_POLICY, BUSINESS_ROLE_QUALITATIVE_CORE_POLICY, BUSINESS_ROLE_INDEPENDENT_CORE_POLICY):
         raise ValueError("unknown workpaper business role review policy")
     metric_format_policy = processing_identity.get(METRIC_FORMAT_FLAG)
@@ -797,6 +806,8 @@ def run_workpaper(
     recovery_content = {}
     enrichment = processing_identity.get("workpaper_enrichment")
     reading_targets = {"targeted_reading": {"targets": enrichment["targets"]}} if enrichment else {}
+    if boundary_policy and enrichment:
+        reading_targets["targeted_reading"]["prior_reading_scopes"] = processing_identity.get(PRIOR_READING_SCOPES_FLAG, [])
     if extraction_resume is not None:
         bound_hash = hashlib.sha256(json.dumps(extraction_resume, ensure_ascii=False, sort_keys=True).encode()).hexdigest()
         if (processing_identity.get("workpaper_extraction_resume_hash") != bound_hash
@@ -865,6 +876,7 @@ def run_workpaper(
             "section_guide_version": guide_version if new_guide else SECTION_GUIDE_VERSION,
             "reading_questions": CORE_SOURCE_PAIRING_SECTION_GUIDE if core_source_pairing else EVIDENCE_REVIEW_SECTION_GUIDE if evidence_review else EARNING_CONSIDERATION_SECTION_GUIDE if earning_consideration else EARNING_FIRST_SECTION_GUIDE if earning_first else STAGE_SECTION_GUIDE if new_guide else SECTION_GUIDE,
             **reading_targets,
+            **({SEMANTIC_BOUNDARY_FLAG: boundary_policy} if boundary_policy else {}),
         }
         selection_instructions = (
             (CORE_SOURCE_PAIRING_SELECTION_INSTRUCTIONS if core_source_pairing else EVIDENCE_SELECTION_INSTRUCTIONS if evidence_review else STAGE_SELECTION_INSTRUCTIONS if new_guide else SELECTION_INSTRUCTIONS)
@@ -872,6 +884,8 @@ def run_workpaper(
             + ("\n" + EARNING_CONSIDERATION_INSTRUCTIONS if earning_consideration else "")
             + ("\n" + AGGREGATE_SECTION_BUDGET_INSTRUCTIONS if agg_cap is not None and not enrichment else "")
             + ("\nFor this supplemental reading, select complete report-local subsections answering targeted_reading only; do not repeat a whole-company first read." if enrichment else "")
+            + ("\n" + SEMANTIC_BOUNDARY_INSTRUCTIONS if boundary_policy else "")
+            + ("\n" + COMPLEMENTARY_READING_INSTRUCTIONS if boundary_policy and enrichment else "")
         )
         selected = complete(
             request_id=selection_id, purpose="select_profile_sections",
@@ -996,6 +1010,7 @@ def run_workpaper(
             **reading_targets,
             **({BUSINESS_ROLE_REVIEW_FLAG: role_policy} if role_policy == BUSINESS_ROLE_INDEPENDENT_CORE_POLICY else {}),
             **({"workpaper_prompt_version": prompt_version} if stage_bound else {}),
+            **({SEMANTIC_BOUNDARY_FLAG: boundary_policy} if boundary_policy else {}),
         }
         base_extraction_instructions = (
             (EVIDENCE_EXTRACTION_INSTRUCTIONS if evidence_review else COMPACT_EXTRACTION_INSTRUCTIONS
@@ -1011,6 +1026,8 @@ def run_workpaper(
             + ("\n" + FOCUSED_MINIFIED_QUALIFIER_NOTE if focused_guide and output_format_policy == COMPACT_MINIFIED_OUTPUT_FORMAT else "")
             + ("\n" + SPLIT_EXTRACTION_PROTOCOL_INSTRUCTIONS if split_fallback_policy == SPLIT_FALLBACK_POLICY and not enrichment else "")
             + ("\nThis is a supplemental reading: answer only targeted_reading questions from these original sections. Do not regenerate unrelated profile content. Keep required element keys; non-target elements have no facts and an explicit not-read-for-this-task limitation. Retain any remaining uncertainty; an answer does not establish exhaustive coverage." if enrichment else "")
+            + ("\n" + SEMANTIC_BOUNDARY_INSTRUCTIONS if boundary_policy else "")
+            + ("\n" + COMPLEMENTARY_READING_INSTRUCTIONS if boundary_policy and enrichment else "")
         )
 
         def _reconsume_accepted_extraction(req_id: str, raw_extracted: Any) -> Any:

@@ -1,0 +1,73 @@
+{
+  "card": "6.HH",
+  "scope": "explicit semantic boundary development and existing guarded20 research API publication",
+  "baseline_head": "85d5b012562c1801decbd1a00b4225101bda32b0",
+  "main_before": {
+    "companies": 119,
+    "files": 601,
+    "aggregate_sha256": "1b91b8f5406a6a2544f26767c3ff5bc7967e42e1b1a2947284652df9404508f9"
+  },
+  "main_after": {
+    "companies": 139,
+    "files": 649,
+    "aggregate_sha256": "a4e6e1225bb7788df0a80bebfdc5e5896e732b7ffa30a7c7c125fe4c3a8ab990",
+    "only48approved_records_added": true,
+    "old601_bytes_unchanged": true,
+    "old119_projections_unchanged": true
+  },
+  "protection_checks": {
+    "config/13_llm.json": true,
+    "research/company_profile/core_skeleton.py": true,
+    "research/company_profile/core_evidence_selection.py": true,
+    "docs/development/company_profile_acceptance_program.md": true,
+    "docs/development/company_profile_delivery_plan.md": true,
+    "openspec/changes/restore-company-profile-llm-led-generalization/design.md": true,
+    "openspec/changes/restore-company-profile-llm-led-generalization/tasks.md": true,
+    "openspec/changes/restore-company-profile-llm-led-generalization/specs/company-profile-llm-led-delivery/spec.md": true
+  },
+  "validation": {
+    "B1_targeted": "15distinctcasespassedindividually, per current effective tests and reuse described in engineering/b1/result.md;notafinalfull15rerunclaim",
+    "legacy_payloads": "startingHEADdefault/v6five-stageactualpayloadsequal;omitted/nullplanhashunchanged",
+    "B2": "original-writer20/48/854preview,0secondappend/48skips,10directchecks",
+    "live_API": "20details200/fullJSONequal,batch20/no_missing/equal,catalogue139",
+    "openspec_strict": "passed",
+    "ruff_F": "passed",
+    "git_diff_check": "passed",
+    "new_supplier_HTTP": 0,
+    "new_model_responses": 0,
+    "new_paid_usage": 0,
+    "service_restarts": 0,
+    "shared_configuration_changes": 0,
+    "semantic_improvement_measured": false
+  },
+  "review": {
+    "blocking_findings_remaining": 0,
+    "fixed_in_current_window": [
+      "new-schema description clarified at actual provider wire alongside instructions",
+      "B2previewincludesroot-sidecarsandnestedcheckpoints"
+    ],
+    "legacy_fixed_hash_test_difference": "Existing GL hash expectations differ at startingHEADtoo;actualoldpayloadequalproofretained,notrewritten",
+    "no_new_company_rules_or_scope_enums": true,
+    "no_added_review_rounds": true
+  },
+  "cleanup": {
+    "B1_removed_file_bytes": 21220995,
+    "B2_removed_incremental_preview_bytes_approx": 38400000,
+    "A_removed_file_bytes": 9099,
+    "A_root": "/home/python/Quote/data/QuoteBak/company-profile-6hh-a-53jAOfuc",
+    "known_A_operations_completed": true,
+    "readable_same_user_open_handles": 0,
+    "same_user_processes_unreadable": 6,
+    "limit": "6unreadableprocessesarenotassertedhandle-free;allknownAhelpercommandsfinishedandrootcontainsonlyrebuildablehelpers/baselinewithnecessaryevidencepersisted.",
+    "status": "A_root_removed_and_verified_absent; B1_root_also_absent; B2_temporary_overlay_removed_in_its_preview"
+  },
+  "old_HG_scores_preserved": {
+    "supported_unique": 355,
+    "checked_unique": 359,
+    "full_core_satisfied": 31,
+    "full_core_total": 33
+  },
+  "formal_scale_acceptance_pass": false,
+  "automatic_production_enabled": false,
+  "git": "Only HH deltas and48approvednewresearchrecords;normalcommit/pushreportedinthehandoff;pre-existingdirtycontentretained."
+}

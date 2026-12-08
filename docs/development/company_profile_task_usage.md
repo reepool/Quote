@@ -1,5 +1,11 @@
 # 公司画像首读、复核与按需精读：日常命令
 
+2026-12-08，6.HH已将HG20份安全研究稿的48个读次沿原writer追加到现有研究目录：当前139家公司、649文件。实际LAN20详情、批量和目录全部200，完整JSON等于原安全交付；旧119家投影/601文件未变，保留缺项、局部限用和原模型审核状态，读取不触发模型，也无需重启。研究交付不改变HG98.89%/31项完整核心或正式规模验收结论。见[6.HH结果](../../openspec/changes/restore-company-profile-llm-led-generalization/workpaper-semantic-boundary-api-delivery-20261208/result.md)和[实际API回执](../../openspec/changes/restore-company-profile-llm-led-generalization/workpaper-semantic-boundary-api-delivery-20261208/a-live-api.json)。
+
+Postman可直接读取：`GET http://192.168.188.66:8000/api/v1/research/company/603197.SH/annual-profile`（保隆）或把股票替换为`600919.SH`（江苏）。批量使用`POST /api/v1/research/company/annual-profiles/query`，JSON正文为`{"instrument_ids":["603197.SH","600919.SH","000090.SZ"]}`。主要缺项见`information_gaps`，同时读取`active`、`reasons`、`follow_up_state`及`suggested_acquisitions`；历史被替代的缺项不当作当前未获取，限用事实不得按确定公司指标计算。
+
+后续获批的v2执行计划可显式设置`"workpaper_semantic_boundary_policy":"company_profile_semantic_boundary.v2"`：新任务统一公司/外部行业、已读范围/全文否定的语义说明，补读将原已读范围和具体问题送回原选章owner寻找互补证据。省略或null保持旧计划哈希与提示；原双池、预算和调用授权仍各自约束，不自动增加阅读或审核。保存成功审核阶段不允许悄悄升级原合同，新版独立复核需明确新任务。当前只完成离线接线/兼容验证，未证明模型真实漏检率降低；本轮未更换运行中的HTTP任务模板或重载执行服务。
+
 2026-12-06，6.GW的20份安全研究稿已接入并完成重启后核验：当前119家公司、601文件，20详情/批量均200且完整等于交付，芒果超媒`300413.SZ`原3条补读已恢复。四项未确证披露状态明确局部限用，原17份完整模型审核链/3份待核、旧核修和其他限制保持；原555文件未改，未重抽或重复写入。读取不触发模型；这次交付通过不等于自动规模化质量验收通过。见[本轮结果](../../openspec/changes/restore-company-profile-llm-led-generalization/workpaper-research-api-and-model-limits-20261206/result.md)及[重启后实际回执](../../openspec/changes/restore-company-profile-llm-led-generalization/workpaper-research-api-and-model-limits-20261206/a-live-api-after-restart.json)。
 
 后续新模型流程可显式选择`business_role_review_policy="source_business_roles.v2.qualitative-core"`，默认及旧v1不自动切换。它让模型优先保有源业务主干，数字不能可靠支持时可交不含该数字断言的定性说明/空metrics；仅新版本初核/修订收到程序源拒绝的技术反馈（不是原文证据）。不改变当前79画像、数值校验、读取API、来源或调用次数；本轮31项工程验证不证明模型真实提升，新的实际执行仍需有限授权，不能重开已结束计划。

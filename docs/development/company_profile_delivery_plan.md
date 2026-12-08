@@ -1,5 +1,7 @@
 # 公司画像交付路径与开发任务卡
 
+2026-12-08 [6.HH合并卡已交付](../../openspec/changes/restore-company-profile-llm-led-generalization/workpaper-semantic-boundary-api-delivery-20261208/result.md)：A冻口径/独审，B1原owner显式semantic_boundary.v2及互补补读/15定向验证，B2原writer-reader预演和幂等/10边界；A已精确追加48至主研究139家649文件，并核实际LAN20详情/批量/目录全等，原119投影/601字节保护。0新LLM/重启/配置或自动生产，普通缺项及原限制随API可读；旧HG98.89%/31/33不改，离线接线不称模型理解已提升。下一仅针对具体研究需求或有可检验改进的有界语义验证，不重跑整组/自动新20或100；必要证据一套后清本人副本。
+
 2026-12-08 当前[6.HG原十一份补交收口](../../openspec/changes/restore-company-profile-llm-led-generalization/workpaper-original-eleven-research-delivery-20261208/result.md)：11/11实际全链完成、无未派/停因，旧HE安全9不重抽；沿原Writer/ReadService合20份854当前对象/48读次，JSON/人读/API加载准备及query/export/fresh一致。11份独核428/450对象、359唯一束355支持（98.89%，2未确证/2主体标签），原核心31/33仅研究诊断；江苏/天健缺项保留不拒稿，第一创业/保隆局部UseReview保护，原自动成绩不追改。126新物理/4恢复/4605482账/8848.141秒、费用unknown；十二host正常终态，345新原件＋301hash父档引用一套归档。后续以实际研究使用与具体问题补读为主，任何主API发布/新正式20/100须另行冻结和明确批准；不借本卡余额、不因补交当旧HE/S2通过，主119601/shared13/并行改动保持。
 
 2026-12-08 [6.HE已正常终止，执行/独审完成而固定20未达标](../../openspec/changes/restore-company-profile-llm-led-generalization/workpaper-conditional-cohort-execution-20261208/result.md)：9完整＋江苏待核1稿、中储无稿1、原9未派，必要核心最好90%低95%按原停止，不借余量续派。实际当前405对象404有源、去重333/334＝99.70%，1处置子公司扩义在研究副本局部保护，原自动错保持；两程序消费断点合并为[6.HF零模型修复](../../openspec/changes/restore-company-profile-llm-led-generalization/company-profile-saved-input-consumption-fix-card.md)，A核源/结论、B1/B2原owner并行，不扩公司规则。113物理/4072481账/unknown费用，原件一套后清本人运行根，交JSON/人读/API缺项及加载准备但不写主119601/启生产。下一若运行，应另批一次原保存失败阶段＋未派9研究交付的合并限定方案，不重抽已完整9、不换新20或追补充，不追认HE/HC/S2及不自动100。

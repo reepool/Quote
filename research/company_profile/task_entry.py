@@ -197,6 +197,7 @@ class CompanyProfileTaskPlan(_PlanModel):
     # Optional consumption identity; omission preserves historical plan hashes.
     review_owner_binding_policy: Literal["unique_existing_fact_id.v1"] | None = None
     workpaper_review_policy: Literal["company_profile_workpaper_review.v19.focused-source-review"] | None = None
+    workpaper_semantic_boundary_policy: Literal["company_profile_semantic_boundary.v2"] | None = None
     focused_review_shard_size: int | None = Field(default=None, ge=1, le=30)
 
     @model_serializer(mode="wrap")
@@ -214,6 +215,8 @@ class CompanyProfileTaskPlan(_PlanModel):
             payload.pop("review_owner_binding_policy", None)
         if self.workpaper_review_policy is None:
             payload.pop("workpaper_review_policy", None)
+        if self.workpaper_semantic_boundary_policy is None:
+            payload.pop("workpaper_semantic_boundary_policy", None)
         if self.focused_review_shard_size is None:
             payload.pop("focused_review_shard_size", None)
         if self.saved_selection is None:
@@ -232,6 +235,8 @@ class CompanyProfileTaskPlan(_PlanModel):
         if self.authorization_status == "authorized" and not self.approval_reference.strip():
             raise ValueError("authorized task plan requires its approval reference")
         routed = self.schema_version == "company_profile_task_plan.v2"
+        if self.workpaper_semantic_boundary_policy is not None and not routed:
+            raise ValueError("workpaper_semantic_boundary_policy requires an explicit v2 task plan")
         if self.saved_selection is not None and (
             not routed or len(self.instrument_ids) != 1 or self.action not in {"run", "first_read"}
         ):
@@ -342,6 +347,48 @@ def task_section_guide_version(plan: CompanyProfileTaskPlan, output_root: Path) 
             raise ValueError("task section_guide_version differs from saved review policy")
         return saved_version
     return selected or EARNING_FIRST_SECTION_GUIDE_VERSION
+
+
+def task_semantic_boundary_policy(plan: CompanyProfileTaskPlan, output_root: Path) -> str | None:
+    """Resolve saved-review policy before creating the gateway or starting a run."""
+    from .workpaper_semantic_policy import SEMANTIC_BOUNDARY_FLAG, resolve_semantic_boundary_policy
+
+    selected = plan.workpaper_semantic_boundary_policy
+    if plan.action == "enrich":
+        from .reads import CompanyProfileReadService, _record_processing_identity
+        from .workpaper_review import workpaper_hash
+
+        parent = plan.enrichment_plan
+        record = CompanyProfileReadService(output_root)._latest_by_instrument(
+            work_id=parent.base_work_id, include_enrichments=True).get(parent.report.instrument_id)
+        original = _record_processing_identity(record).get(SEMANTIC_BOUNDARY_FLAG) if record is not None else None
+        if selected is None and original is None:
+            return None
+        if record is None or record.report != parent.report or workpaper_hash(record.workpaper) != parent.base_workpaper_sha256:
+            raise ValueError("enrichment semantic policy requires its unchanged parent reading/report/hash")
+        return resolve_semantic_boundary_policy(selected, original)
+    if plan.action != "review_batch":
+        return selected
+    from .reads import CompanyProfileReadService, _record_processing_identity
+    from .workpaper_review import CURRENT_DRAFT_REVIEW_POLICY, workpaper_hash
+
+    reader = CompanyProfileReadService(output_root)
+    policies = set()
+    for saved in plan.review_plans:
+        record = reader._latest_by_instrument(work_id=saved.get("reading_work_id"),
+            include_enrichments=True).get(saved["instrument_id"])
+        original = _record_processing_identity(record).get(SEMANTIC_BOUNDARY_FLAG) if record is not None else None
+        if selected is None and original is None:
+            policies.add(None)  # Historical plans keep their existing validation path.
+            continue
+        if (record is None or record.report.model_dump(mode="json") != saved["report"]
+            or workpaper_hash(record.workpaper) != saved.get("workpaper_sha256")):
+            raise ValueError("saved review semantic policy requires its unchanged reading/report/hash")
+        retained = record.workpaper.quality_review is not None and saved.get("source_recheck_policy") != CURRENT_DRAFT_REVIEW_POLICY
+        policies.add(resolve_semantic_boundary_policy(selected, original, retained=retained))
+    if len(policies) > 1:
+        raise ValueError("review_batch requires one saved semantic boundary policy")
+    return policies.pop() if policies else selected
 
 
 class _SavedDraft(_PlanModel):
@@ -527,6 +574,7 @@ async def execute_configured_task(
             return json.loads(result_path.read_text())
         raise ValueError("task plan already started; inspect saved state instead of reopening its budget")
     guide_version = None if local else task_section_guide_version(plan, output_root)
+    semantic_boundary_policy = None if local else task_semantic_boundary_policy(plan, output_root)
     if not local and plan.action == "review_batch" and plan.workpaper_review_policy is not None:
         from .reads import CompanyProfileReadService
         from .workpaper import WORKPAPER_FOCUSED_REVIEW_POLICY, workpaper_elements
@@ -671,6 +719,7 @@ async def execute_configured_task(
             subject_scope_limits=plan.subject_scope_limits,
             compact_high_output=plan.high_output_compact_mode,
             review_owner_binding_policy=plan.review_owner_binding_policy,
+            semantic_boundary_policy=semantic_boundary_policy,
             focused_review=focused_review, **role_options)
         if focused_review and plan.focused_review_shard_size is not None:
             identity["focused_review_shard_size"] = plan.focused_review_shard_size
@@ -724,6 +773,10 @@ async def execute_configured_task(
                 from .workpaper_review import REVIEW_OWNER_BINDING_FLAG
 
                 result["execution_plan"]["processing_policy"][REVIEW_OWNER_BINDING_FLAG] = plan.review_owner_binding_policy
+            if semantic_boundary_policy is not None:
+                from .workpaper_semantic_policy import SEMANTIC_BOUNDARY_FLAG
+
+                result["execution_plan"]["processing_policy"][SEMANTIC_BOUNDARY_FLAG] = semantic_boundary_policy
         _save_result(result_path, result)
         return result
     except Exception as exc:

@@ -1,0 +1,3530 @@
+{
+  "schema_version": "company_profile_common_core_runtime.v3",
+  "storage_namespace": "company_profile_common_core.v1",
+  "writer": "company_profile_research_writer.v1",
+  "production_authorization": "not_authorized",
+  "work_id": "bp-work-70729882f02371b72036a3f9",
+  "report": {
+    "instrument_id": "000027.SZ",
+    "report_id": "asset_3fb104f28030426e04d2b2a2b10db9c0",
+    "document_version": "f44dd074f730046eb6775e90b183ebc5b625de3aa6a34ef6f78f35fbef7780ba",
+    "report_period": "2025-12-31",
+    "published_at": "2026-04-16T16:00:00+00:00",
+    "document_type": "annual_report"
+  },
+  "assessment": {
+    "mapping_version": "company_profile_common_core_mapping.v1",
+    "production_authorization": "not_authorized",
+    "report": {
+      "instrument_id": "000027.SZ",
+      "report_id": "asset_3fb104f28030426e04d2b2a2b10db9c0",
+      "document_version": "f44dd074f730046eb6775e90b183ebc5b625de3aa6a34ef6f78f35fbef7780ba",
+      "report_period": "2025-12-31",
+      "published_at": "2026-04-16T16:00:00+00:00",
+      "document_type": "annual_report"
+    },
+    "principal_business": {
+      "dimension_id": "principal_business",
+      "answered": false,
+      "supporting_record_ids": [],
+      "evidence_ids": [],
+      "excerpt": null,
+      "anchor": null,
+      "missing_reason": "no_accepted_evidence"
+    },
+    "products_services": {
+      "dimension_id": "products_services",
+      "answered": false,
+      "supporting_record_ids": [],
+      "evidence_ids": [],
+      "excerpt": null,
+      "anchor": null,
+      "missing_reason": "no_accepted_evidence"
+    },
+    "revenue_model": {
+      "dimension_id": "revenue_model",
+      "answered": false,
+      "supporting_record_ids": [],
+      "evidence_ids": [],
+      "excerpt": null,
+      "anchor": null,
+      "missing_reason": "no_accepted_evidence"
+    },
+    "core_complete": false
+  },
+  "activated_chapters": [],
+  "evidence_gap_codes": [],
+  "provider_calls": [
+    "select_profile_sections",
+    "extract_profile_workpaper",
+    "review_profile_workpaper",
+    "review_profile_workpaper",
+    "review_profile_workpaper",
+    "repair_profile_workpaper",
+    "verify_profile_workpaper_repair"
+  ],
+  "provider_blocked": false,
+  "execution": {
+    "schema_version": "company_profile_execution_record.v1",
+    "production_authorization": "not_authorized",
+    "input_identity": {
+      "instrument_id": "000027.SZ",
+      "report_id": "asset_3fb104f28030426e04d2b2a2b10db9c0",
+      "document_version": "f44dd074f730046eb6775e90b183ebc5b625de3aa6a34ef6f78f35fbef7780ba",
+      "report_period": "2025-12-31",
+      "policy_version": "company_profile_common_core_mapping.v2",
+      "processing_identity": {
+        "enrichment_unread_recovery": "empty_non_target_unread_status.v1",
+        "execution_mode": "provider",
+        "focused_review_shard_size": 10,
+        "logical_request_timeout_seconds": 2700.0,
+        "max_layout_characters": 500000,
+        "max_section_characters": 160000,
+        "max_selected_total_characters": 80000,
+        "preprocessing_version": "toc_sections_native_layout.v9.nested-parenthetical-items",
+        "product_contract": "company_profile_product_contract.2026-11-11.chapter-workpaper.v9",
+        "prompt_version": "company_profile_workpaper.2026-12-01.stage-bound.v24",
+        "quality_review_profile": "workpaper_review",
+        "reading_strategy": "chapter_workpaper_v1",
+        "repair_profile": "semantic_extraction",
+        "review_max_output_tokens": 60000,
+        "section_guide_version": "company_profile_section_guide.2026-12-06.focused-review.v11",
+        "semantic_policy": "company_profile_llm_led.v2",
+        "semantic_reuse": false,
+        "source_binding_policy": "company_workpaper_source_literals.equivalent-spellings.v9",
+        "task_route_snapshots": [
+          {
+            "config_fingerprint": "8b830b2f142dbf6234bdff6188265a1ec080c4fc0527a8ce7711a26eeb15120b",
+            "logical_seconds": 2700.0,
+            "members": [
+              {
+                "host": "scorpio.reepool.com",
+                "model": "deepseek-v4-flash",
+                "name": "semantic_extraction__scorpio_deepseek",
+                "resource": "scorpio:deepseek"
+              },
+              {
+                "host": "open.bigmodel.cn",
+                "model": "glm-5.3-flash",
+                "name": "semantic_extraction__zai",
+                "resource": "zai"
+              },
+              {
+                "host": "api.deepseek.com",
+                "model": "deepseek-flash",
+                "name": "semantic_extraction__deepseek",
+                "resource": "deepseek"
+              }
+            ],
+            "name": "semantic_extraction",
+            "pool": "shared_semantic",
+            "route_fingerprint": "071b70ff9d66daad2bc596512eb5cc12d4903d6b1880540d9533a743652f71d9"
+          },
+          {
+            "config_fingerprint": "8d003c6de499c2efe35f0a440f8ff39a789011088215193f0011e24aa6e8c6e9",
+            "logical_seconds": 2700.0,
+            "members": [
+              {
+                "host": "scorpio.reepool.com",
+                "model": "grok-4.7",
+                "name": "workpaper_review__scorpio_grok",
+                "resource": "scorpio:grok"
+              },
+              {
+                "host": "scorpio.reepool.com",
+                "model": "gpt-6.2-sol",
+                "name": "workpaper_review__scorpio_chatgpt_sol",
+                "resource": "scorpio:chatgpt"
+              },
+              {
+                "host": "scorpio.reepool.com",
+                "model": "deepseek-v4-flash",
+                "name": "workpaper_review__scorpio_deepseek",
+                "resource": "scorpio:deepseek"
+              },
+              {
+                "host": "api.deepseek.com",
+                "model": "deepseek-flash",
+                "name": "workpaper_review__deepseek",
+                "resource": "deepseek"
+              }
+            ],
+            "name": "workpaper_review",
+            "pool": "workpaper_review",
+            "route_fingerprint": "be576e9c85a9e5451cd787ce53d2961c01db33ba928e815b87b35390e6b4a69f"
+          }
+        ],
+        "workpaper_business_role_review_policy": "source_business_roles.v3.independent-narratives",
+        "workpaper_enrichment": {
+          "base_work_id": "bp-work-ad8015ea15e329791ef998b5",
+          "base_workpaper_sha256": "17c2264b10d505e814930d9a00196a6d71092c81d1752e76c0cad9e3d201d996",
+          "report": {
+            "document_type": "annual_report",
+            "document_version": "f44dd074f730046eb6775e90b183ebc5b625de3aa6a34ef6f78f35fbef7780ba",
+            "instrument_id": "000027.SZ",
+            "published_at": "2026-04-16T16:00:00+00:00",
+            "report_id": "asset_3fb104f28030426e04d2b2a2b10db9c0",
+            "report_period": "2025-12-31"
+          },
+          "request_id": "source-gap-673ffbc1a6e86894d51ff00f9efe7d57e8f1908cc56891d1541446fd03056b4f",
+          "schema_version": "company_profile_enrichment.v1",
+          "targets": [
+            {
+              "element": "revenue_model",
+              "question": "深圳能源2025年度已运营的垃圾焚烧发电、环卫服务和PPP项目中，报告对典型项目分别披露了哪些合同交付、付款方和结算依据？如同一项目同时涉及建设、运营、垃圾处理或上网售电，报告如何区分这些对价？"
+            },
+            {
+              "element": "products_services",
+              "question": "深圳能源2025年度数智服务板块有哪些已向集团外客户实际交付的产品或服务？如有披露，集团在相关数智或综合能源项目中承担什么职责、交付什么成果、按什么方式取得对价？"
+            }
+          ]
+        },
+        "workpaper_explicit_run": true,
+        "workpaper_format_recovery": "local_shape_before_retry.v3",
+        "workpaper_gateway_json_contract": "json_object_local_shape.v1",
+        "workpaper_high_output_budget": "tiered_5x_10x.v1",
+        "workpaper_long_text_char_threshold": 40000,
+        "workpaper_long_text_max_output_tokens": 120000,
+        "workpaper_max_output_tokens": 60000,
+        "workpaper_metric_format_policy": "source_metric_unparsed_value_null.v4.local-preservation",
+        "workpaper_metric_limit_policy": "source_review_exact_metric_limits.v1",
+        "workpaper_output_format": "compact_minified_core.v1",
+        "workpaper_review_owner_binding_policy": "unique_existing_fact_id.v1",
+        "workpaper_review_policy": "company_profile_workpaper_review.v19.focused-source-review",
+        "workpaper_source_acquisition_policy": "source_acquisition.v1",
+        "workpaper_source_follow_up": false,
+        "workpaper_source_request_context": {
+          "parent_work_id": "bp-work-ad8015ea15e329791ef998b5",
+          "parent_workpaper_sha256": "17c2264b10d505e814930d9a00196a6d71092c81d1752e76c0cad9e3d201d996",
+          "report": {
+            "document_type": "annual_report",
+            "document_version": "f44dd074f730046eb6775e90b183ebc5b625de3aa6a34ef6f78f35fbef7780ba",
+            "instrument_id": "000027.SZ",
+            "published_at": "2026-04-16T16:00:00+00:00",
+            "report_id": "asset_3fb104f28030426e04d2b2a2b10db9c0",
+            "report_period": "2025-12-31"
+          },
+          "requests": [
+            {
+              "element": "revenue_model",
+              "priority": "core",
+              "question": "深圳能源2025年度已运营的垃圾焚烧发电、环卫服务和PPP项目中，报告对典型项目分别披露了哪些合同交付、付款方和结算依据？如同一项目同时涉及建设、运营、垃圾处理或上网售电，报告如何区分这些对价？",
+              "reason": "现有材料能区分项目活动和合同收入类别，但不能说明典型项目由谁为哪项交付付费、依据什么结算。",
+              "request_id": "source-request-dc2e55f20c952cd6d8f3ffe8"
+            },
+            {
+              "element": "products_services",
+              "priority": "core",
+              "question": "深圳能源2025年度数智服务板块有哪些已向集团外客户实际交付的产品或服务？如有披露，集团在相关数智或综合能源项目中承担什么职责、交付什么成果、按什么方式取得对价？",
+              "reason": "现有材料主要说明内部应用和项目进展，尚不能分辨哪些能力已形成对外经营业务。",
+              "request_id": "source-request-01945d6eb3c8f8285d6da931"
+            }
+          ]
+        },
+        "workpaper_split_extraction_fallback": "two_phase_4plus4.v1",
+        "workpaper_subject_scope_limit_policy": "source_review_exact_subject_limits.v1"
+      }
+    },
+    "scope_digests": {},
+    "model_attempts": [],
+    "token_budget": {
+      "total_token_budget": 15000000,
+      "extract_max_output_tokens": 4000,
+      "verify_max_output_tokens": 2000,
+      "tokens_used": 502850,
+      "tokens_remaining": 14497150
+    },
+    "scope_token_allocations": {},
+    "transport_retries": 0,
+    "semantic_disputes": [],
+    "predecessor_lineage": []
+  },
+  "legacy_writers_invoked": [],
+  "workpaper": {
+    "schema_version": "company_profile_workpaper.v1",
+    "origin": "llm_generated",
+    "report": {
+      "instrument_id": "000027.SZ",
+      "report_id": "asset_3fb104f28030426e04d2b2a2b10db9c0",
+      "document_version": "f44dd074f730046eb6775e90b183ebc5b625de3aa6a34ef6f78f35fbef7780ba",
+      "report_period": "2025-12-31",
+      "published_at": "2026-04-16T16:00:00+00:00",
+      "document_type": "annual_report"
+    },
+    "reading_scope": {
+      "sections": [
+        {
+          "section_id": "section-0022",
+          "section_path": [
+            "第三节 管理层讨论与分析",
+            "一、报告期内公司从事的主要业务"
+          ],
+          "start_page": 10,
+          "end_page": 10,
+          "rationale": "围绕两项定向问题选读。①垃圾焚烧发电、环卫与PPP项目的交付、付款方与结算依据，以及同一项目建设、运营、垃圾处理与上网售电对价的区分：以附注『三、23 收入』(0646)为核源，含电力销售、垃圾处理、环卫等分项的收入确认与结算口径；辅以附注『(2) 特许经营权』(0639)解释BOT/PPP下建设期与运营期对价的划分方式。MD&A『2.生态环保』(0026)交代垃圾焚烧业务的交付内容、规模与角色；『2.电量电价情况』(0031)与『公司主要销售客户情况』(0058)补充上网售电的量价结算和付款方集中度证据。②数智服务对外交付的产品/服务：『一、报告期内公司从事的主要业务』(0022)界定业务框架与主体口径，『4.数智服务』(0028)描述该板块定位与服务内容；再以『（1）营业收入构成』(0048)、『（2）占10%以上业务…销售模式』(0049)和附注『49 营业收入、营业成本』(0806，含合同产生的收入及时点分类)核验数智服务是否形成可辨识的对外收入并确认各业务收入结构与结算模式。各节互为补充且体量紧凑，未选任何 oversized 父节以避免与目标无关内容。"
+        },
+        {
+          "section_id": "section-0026",
+          "section_path": [
+            "第三节 管理层讨论与分析",
+            "965.93 万千瓦及实施“走出去”战略在非洲加纳投资建设的 56 万千瓦，占比 39.93%",
+            "2.生态环保"
+          ],
+          "start_page": 10,
+          "end_page": 10,
+          "rationale": "围绕两项定向问题选读。①垃圾焚烧发电、环卫与PPP项目的交付、付款方与结算依据，以及同一项目建设、运营、垃圾处理与上网售电对价的区分：以附注『三、23 收入』(0646)为核源，含电力销售、垃圾处理、环卫等分项的收入确认与结算口径；辅以附注『(2) 特许经营权』(0639)解释BOT/PPP下建设期与运营期对价的划分方式。MD&A『2.生态环保』(0026)交代垃圾焚烧业务的交付内容、规模与角色；『2.电量电价情况』(0031)与『公司主要销售客户情况』(0058)补充上网售电的量价结算和付款方集中度证据。②数智服务对外交付的产品/服务：『一、报告期内公司从事的主要业务』(0022)界定业务框架与主体口径，『4.数智服务』(0028)描述该板块定位与服务内容；再以『（1）营业收入构成』(0048)、『（2）占10%以上业务…销售模式』(0049)和附注『49 营业收入、营业成本』(0806，含合同产生的收入及时点分类)核验数智服务是否形成可辨识的对外收入并确认各业务收入结构与结算模式。各节互为补充且体量紧凑，未选任何 oversized 父节以避免与目标无关内容。"
+        },
+        {
+          "section_id": "section-0028",
+          "section_path": [
+            "第三节 管理层讨论与分析",
+            "965.93 万千瓦及实施“走出去”战略在非洲加纳投资建设的 56 万千瓦，占比 39.93%",
+            "4.数智服务"
+          ],
+          "start_page": 11,
+          "end_page": 11,
+          "rationale": "围绕两项定向问题选读。①垃圾焚烧发电、环卫与PPP项目的交付、付款方与结算依据，以及同一项目建设、运营、垃圾处理与上网售电对价的区分：以附注『三、23 收入』(0646)为核源，含电力销售、垃圾处理、环卫等分项的收入确认与结算口径；辅以附注『(2) 特许经营权』(0639)解释BOT/PPP下建设期与运营期对价的划分方式。MD&A『2.生态环保』(0026)交代垃圾焚烧业务的交付内容、规模与角色；『2.电量电价情况』(0031)与『公司主要销售客户情况』(0058)补充上网售电的量价结算和付款方集中度证据。②数智服务对外交付的产品/服务：『一、报告期内公司从事的主要业务』(0022)界定业务框架与主体口径，『4.数智服务』(0028)描述该板块定位与服务内容；再以『（1）营业收入构成』(0048)、『（2）占10%以上业务…销售模式』(0049)和附注『49 营业收入、营业成本』(0806，含合同产生的收入及时点分类)核验数智服务是否形成可辨识的对外收入并确认各业务收入结构与结算模式。各节互为补充且体量紧凑，未选任何 oversized 父节以避免与目标无关内容。"
+        },
+        {
+          "section_id": "section-0031",
+          "section_path": [
+            "第三节 管理层讨论与分析",
+            "965.93 万千瓦及实施“走出去”战略在非洲加纳投资建设的 56 万千瓦，占比 39.93%",
+            "（二）公司经营情况",
+            "2.电量电价情况"
+          ],
+          "start_page": 11,
+          "end_page": 12,
+          "rationale": "围绕两项定向问题选读。①垃圾焚烧发电、环卫与PPP项目的交付、付款方与结算依据，以及同一项目建设、运营、垃圾处理与上网售电对价的区分：以附注『三、23 收入』(0646)为核源，含电力销售、垃圾处理、环卫等分项的收入确认与结算口径；辅以附注『(2) 特许经营权』(0639)解释BOT/PPP下建设期与运营期对价的划分方式。MD&A『2.生态环保』(0026)交代垃圾焚烧业务的交付内容、规模与角色；『2.电量电价情况』(0031)与『公司主要销售客户情况』(0058)补充上网售电的量价结算和付款方集中度证据。②数智服务对外交付的产品/服务：『一、报告期内公司从事的主要业务』(0022)界定业务框架与主体口径，『4.数智服务』(0028)描述该板块定位与服务内容；再以『（1）营业收入构成』(0048)、『（2）占10%以上业务…销售模式』(0049)和附注『49 营业收入、营业成本』(0806，含合同产生的收入及时点分类)核验数智服务是否形成可辨识的对外收入并确认各业务收入结构与结算模式。各节互为补充且体量紧凑，未选任何 oversized 父节以避免与目标无关内容。"
+        },
+        {
+          "section_id": "section-0048",
+          "section_path": [
+            "第三节 管理层讨论与分析",
+            "四、主营业务分析",
+            "2、收入与成本",
+            "（1） 营业收入构成"
+          ],
+          "start_page": 15,
+          "end_page": 15,
+          "rationale": "围绕两项定向问题选读。①垃圾焚烧发电、环卫与PPP项目的交付、付款方与结算依据，以及同一项目建设、运营、垃圾处理与上网售电对价的区分：以附注『三、23 收入』(0646)为核源，含电力销售、垃圾处理、环卫等分项的收入确认与结算口径；辅以附注『(2) 特许经营权』(0639)解释BOT/PPP下建设期与运营期对价的划分方式。MD&A『2.生态环保』(0026)交代垃圾焚烧业务的交付内容、规模与角色；『2.电量电价情况』(0031)与『公司主要销售客户情况』(0058)补充上网售电的量价结算和付款方集中度证据。②数智服务对外交付的产品/服务：『一、报告期内公司从事的主要业务』(0022)界定业务框架与主体口径，『4.数智服务』(0028)描述该板块定位与服务内容；再以『（1）营业收入构成』(0048)、『（2）占10%以上业务…销售模式』(0049)和附注『49 营业收入、营业成本』(0806，含合同产生的收入及时点分类)核验数智服务是否形成可辨识的对外收入并确认各业务收入结构与结算模式。各节互为补充且体量紧凑，未选任何 oversized 父节以避免与目标无关内容。"
+        },
+        {
+          "section_id": "section-0049",
+          "section_path": [
+            "第三节 管理层讨论与分析",
+            "四、主营业务分析",
+            "2、收入与成本",
+            "（2） 占公司营业收入或营业利润 10%以上的行业、产品、地区、销售模式的情况"
+          ],
+          "start_page": 15,
+          "end_page": 16,
+          "rationale": "围绕两项定向问题选读。①垃圾焚烧发电、环卫与PPP项目的交付、付款方与结算依据，以及同一项目建设、运营、垃圾处理与上网售电对价的区分：以附注『三、23 收入』(0646)为核源，含电力销售、垃圾处理、环卫等分项的收入确认与结算口径；辅以附注『(2) 特许经营权』(0639)解释BOT/PPP下建设期与运营期对价的划分方式。MD&A『2.生态环保』(0026)交代垃圾焚烧业务的交付内容、规模与角色；『2.电量电价情况』(0031)与『公司主要销售客户情况』(0058)补充上网售电的量价结算和付款方集中度证据。②数智服务对外交付的产品/服务：『一、报告期内公司从事的主要业务』(0022)界定业务框架与主体口径，『4.数智服务』(0028)描述该板块定位与服务内容；再以『（1）营业收入构成』(0048)、『（2）占10%以上业务…销售模式』(0049)和附注『49 营业收入、营业成本』(0806，含合同产生的收入及时点分类)核验数智服务是否形成可辨识的对外收入并确认各业务收入结构与结算模式。各节互为补充且体量紧凑，未选任何 oversized 父节以避免与目标无关内容。"
+        },
+        {
+          "section_id": "section-0058",
+          "section_path": [
+            "第三节 管理层讨论与分析",
+            "公司主要销售客户情况"
+          ],
+          "start_page": 18,
+          "end_page": 18,
+          "rationale": "围绕两项定向问题选读。①垃圾焚烧发电、环卫与PPP项目的交付、付款方与结算依据，以及同一项目建设、运营、垃圾处理与上网售电对价的区分：以附注『三、23 收入』(0646)为核源，含电力销售、垃圾处理、环卫等分项的收入确认与结算口径；辅以附注『(2) 特许经营权』(0639)解释BOT/PPP下建设期与运营期对价的划分方式。MD&A『2.生态环保』(0026)交代垃圾焚烧业务的交付内容、规模与角色；『2.电量电价情况』(0031)与『公司主要销售客户情况』(0058)补充上网售电的量价结算和付款方集中度证据。②数智服务对外交付的产品/服务：『一、报告期内公司从事的主要业务』(0022)界定业务框架与主体口径，『4.数智服务』(0028)描述该板块定位与服务内容；再以『（1）营业收入构成』(0048)、『（2）占10%以上业务…销售模式』(0049)和附注『49 营业收入、营业成本』(0806，含合同产生的收入及时点分类)核验数智服务是否形成可辨识的对外收入并确认各业务收入结构与结算模式。各节互为补充且体量紧凑，未选任何 oversized 父节以避免与目标无关内容。"
+        },
+        {
+          "section_id": "section-0639",
+          "section_path": [
+            "第八节 财务报告",
+            "三、12) 以外的股权投资、应收款项、应付款项、借款、应付债券及股本等",
+            "17、 无形资产",
+            "(2) 特许经营权"
+          ],
+          "start_page": 177,
+          "end_page": 177,
+          "rationale": "围绕两项定向问题选读。①垃圾焚烧发电、环卫与PPP项目的交付、付款方与结算依据，以及同一项目建设、运营、垃圾处理与上网售电对价的区分：以附注『三、23 收入』(0646)为核源，含电力销售、垃圾处理、环卫等分项的收入确认与结算口径；辅以附注『(2) 特许经营权』(0639)解释BOT/PPP下建设期与运营期对价的划分方式。MD&A『2.生态环保』(0026)交代垃圾焚烧业务的交付内容、规模与角色；『2.电量电价情况』(0031)与『公司主要销售客户情况』(0058)补充上网售电的量价结算和付款方集中度证据。②数智服务对外交付的产品/服务：『一、报告期内公司从事的主要业务』(0022)界定业务框架与主体口径，『4.数智服务』(0028)描述该板块定位与服务内容；再以『（1）营业收入构成』(0048)、『（2）占10%以上业务…销售模式』(0049)和附注『49 营业收入、营业成本』(0806，含合同产生的收入及时点分类)核验数智服务是否形成可辨识的对外收入并确认各业务收入结构与结算模式。各节互为补充且体量紧凑，未选任何 oversized 父节以避免与目标无关内容。"
+        },
+        {
+          "section_id": "section-0646",
+          "section_path": [
+            "第八节 财务报告",
+            "三、12) 以外的股权投资、应收款项、应付款项、借款、应付债券及股本等",
+            "23、 收入"
+          ],
+          "start_page": 181,
+          "end_page": 185,
+          "rationale": "围绕两项定向问题选读。①垃圾焚烧发电、环卫与PPP项目的交付、付款方与结算依据，以及同一项目建设、运营、垃圾处理与上网售电对价的区分：以附注『三、23 收入』(0646)为核源，含电力销售、垃圾处理、环卫等分项的收入确认与结算口径；辅以附注『(2) 特许经营权』(0639)解释BOT/PPP下建设期与运营期对价的划分方式。MD&A『2.生态环保』(0026)交代垃圾焚烧业务的交付内容、规模与角色；『2.电量电价情况』(0031)与『公司主要销售客户情况』(0058)补充上网售电的量价结算和付款方集中度证据。②数智服务对外交付的产品/服务：『一、报告期内公司从事的主要业务』(0022)界定业务框架与主体口径，『4.数智服务』(0028)描述该板块定位与服务内容；再以『（1）营业收入构成』(0048)、『（2）占10%以上业务…销售模式』(0049)和附注『49 营业收入、营业成本』(0806，含合同产生的收入及时点分类)核验数智服务是否形成可辨识的对外收入并确认各业务收入结构与结算模式。各节互为补充且体量紧凑，未选任何 oversized 父节以避免与目标无关内容。"
+        },
+        {
+          "section_id": "section-0806",
+          "section_path": [
+            "第八节 财务报告",
+            "续期情况 转股条件 转换情况",
+            "49、 营业收入、营业成本"
+          ],
+          "start_page": 248,
+          "end_page": 249,
+          "rationale": "围绕两项定向问题选读。①垃圾焚烧发电、环卫与PPP项目的交付、付款方与结算依据，以及同一项目建设、运营、垃圾处理与上网售电对价的区分：以附注『三、23 收入』(0646)为核源，含电力销售、垃圾处理、环卫等分项的收入确认与结算口径；辅以附注『(2) 特许经营权』(0639)解释BOT/PPP下建设期与运营期对价的划分方式。MD&A『2.生态环保』(0026)交代垃圾焚烧业务的交付内容、规模与角色；『2.电量电价情况』(0031)与『公司主要销售客户情况』(0058)补充上网售电的量价结算和付款方集中度证据。②数智服务对外交付的产品/服务：『一、报告期内公司从事的主要业务』(0022)界定业务框架与主体口径，『4.数智服务』(0028)描述该板块定位与服务内容；再以『（1）营业收入构成』(0048)、『（2）占10%以上业务…销售模式』(0049)和附注『49 营业收入、营业成本』(0806，含合同产生的收入及时点分类)核验数智服务是否形成可辨识的对外收入并确认各业务收入结构与结算模式。各节互为补充且体量紧凑，未选任何 oversized 父节以避免与目标无关内容。"
+        }
+      ],
+      "unread_or_deferred": [
+        "section-0025：低碳电力装机及境外项目延续（4951字），与垃圾焚烧/PPP及数智服务目标无直接关系",
+        "section-0027：天然气业务（337字），不在本次定向范围",
+        "section-0033：电力市场化交易（448字），电量电价节已覆盖电价与结算基础，属可选补充",
+        "section-0047、0054：收入与成本总述及营业成本构成，成本侧信息本次未提问",
+        "section-0125~0131：发展战略、经营计划与风险展望，属计划性内容，不回答已交付产品/服务问题",
+        "section-0442~0448：关键审计事项（未读），可能涉及收入确认事项，但附注收入与特许经营权政策已直答目标问题",
+        "section-0897~0900：分部报告及分部主要客户，分部利润/资产非本次目标，MD&A客户节已覆盖付款方集中度",
+        "section-0061/0063：研发投入情况，与两项定向问题无关"
+      ],
+      "selection_rationale": "围绕两项定向问题选读。①垃圾焚烧发电、环卫与PPP项目的交付、付款方与结算依据，以及同一项目建设、运营、垃圾处理与上网售电对价的区分：以附注『三、23 收入』(0646)为核源，含电力销售、垃圾处理、环卫等分项的收入确认与结算口径；辅以附注『(2) 特许经营权』(0639)解释BOT/PPP下建设期与运营期对价的划分方式。MD&A『2.生态环保』(0026)交代垃圾焚烧业务的交付内容、规模与角色；『2.电量电价情况』(0031)与『公司主要销售客户情况』(0058)补充上网售电的量价结算和付款方集中度证据。②数智服务对外交付的产品/服务：『一、报告期内公司从事的主要业务』(0022)界定业务框架与主体口径，『4.数智服务』(0028)描述该板块定位与服务内容；再以『（1）营业收入构成』(0048)、『（2）占10%以上业务…销售模式』(0049)和附注『49 营业收入、营业成本』(0806，含合同产生的收入及时点分类)核验数智服务是否形成可辨识的对外收入并确认各业务收入结构与结算模式。各节互为补充且体量紧凑，未选任何 oversized 父节以避免与目标无关内容。",
+      "stop_reason": "所选各节已完整覆盖两项定向问题所需的业务说明、收入确认与结算口径、特许经营对价划分及收入构成证据，剩余候选内容与目标无直接关系或属计划性、成本侧信息，故停止并如实递延。",
+      "transcription_version": "shared-pdf-pypdf-layout.structured-notes.v1.table-column-uncertainty.v10"
+    },
+    "elements": {
+      "business_structure": {
+        "status": "unclear",
+        "facts": [],
+        "limitations": [
+          "本次补充定向阅读未读取该要素，不能据此判断报告是否披露，也不代表该项不存在。",
+          "独立业务叙述缺项：narrative_facts未提供、为空或格式错误；不代表核心完整。"
+        ]
+      },
+      "products_services": {
+        "status": "observed",
+        "facts": [
+          {
+            "fact_id": "PS-01",
+            "text": "2025年，公司完成数智服务板块整合。",
+            "subject_scope": "consolidated_group",
+            "period": "2025年度",
+            "evidence_ids": [
+              "source-0003"
+            ],
+            "metrics": [],
+            "uncertainty_reason": null
+          },
+          {
+            "fact_id": "PS-02",
+            "text": "深能源（深圳）创新技术有限公司入驻深圳河套科创中心园区，着力培育打造‘产业技术化’载体，抢占数智服务市场高地。",
+            "subject_scope": "named_subsidiary",
+            "period": "2025年度",
+            "evidence_ids": [
+              "source-0003"
+            ],
+            "metrics": [],
+            "uncertainty_reason": null
+          },
+          {
+            "fact_id": "PS-03",
+            "text": "数智化转型方面，公司高标准编制‘十五五’数智化转型方案，明确发展路径与行动计划；一体化财务平台覆盖面扩大至217家企业，司库系统在深圳市国资国企中率先全面上线，推动财务管理从‘后端核算’向‘前端决策支撑’转型。",
+            "subject_scope": "consolidated_group",
+            "period": "2025年度",
+            "evidence_ids": [
+              "source-0003"
+            ],
+            "metrics": [
+              {
+                "name": "一体化财务平台覆盖企业数",
+                "raw_value": "217",
+                "value": null,
+                "unit": "家",
+                "source_unit": null,
+                "currency": null,
+                "subject_scope": "consolidated_group",
+                "period": "2025年度",
+                "comparison_basis": null,
+                "qualifier": "exact",
+                "uncertainty_reason": "程序说明：v4单指标格式保真；保留原文和null，不推断数值或符号。"
+              }
+            ],
+            "uncertainty_reason": null
+          },
+          {
+            "fact_id": "PS-04",
+            "text": "数智化建设方面，公司深入推进‘人工智能+能源’，在高邮风电、酒泉光伏等5个场站成功应用新能源功率预测大模型，提升新能源发电经济效益。",
+            "subject_scope": "consolidated_group",
+            "period": "2025年度",
+            "evidence_ids": [
+              "source-0003"
+            ],
+            "metrics": [
+              {
+                "name": "应用新能源功率预测大模型的场站数",
+                "raw_value": "5",
+                "value": null,
+                "unit": "个",
+                "source_unit": null,
+                "currency": null,
+                "subject_scope": "consolidated_group",
+                "period": "2025年度",
+                "comparison_basis": null,
+                "qualifier": "exact",
+                "uncertainty_reason": "程序说明：v4单指标格式保真；保留原文和null，不推断数值或符号。"
+              }
+            ],
+            "uncertainty_reason": null
+          },
+          {
+            "fact_id": "PS-05",
+            "text": "综合能源方面，光明国际汽车城智慧能源项目入选国家（深圳）气候投融资项目双库，深圳会展中心‘光储充放检’一体化项目投产，为深圳建设超充之城贡献深能力量。",
+            "subject_scope": "business_segment",
+            "period": "2025年度",
+            "evidence_ids": [
+              "source-0003"
+            ],
+            "metrics": [],
+            "uncertainty_reason": null
+          },
+          {
+            "fact_id": "PS-06",
+            "text": "营业收入构成表分行业列示电力、环保、燃气、其他，分产品列示电力-燃煤、电力-燃机、电力-水电、电力-风电、电力-光伏、生态环保、天然气、其他；表内未出现数智服务单独行。",
+            "subject_scope": "consolidated_group",
+            "period": "2025年度",
+            "evidence_ids": [
+              "source-0006"
+            ],
+            "metrics": [],
+            "uncertainty_reason": null
+          },
+          {
+            "fact_id": "PS-07",
+            "text": "合同产生的收入分类列示电力销售、燃气销售、垃圾处理、PPP项目资产建造服务、环卫、热力销售、管道燃气安装、污水处理工程、运输及其他；该表片段未列数智服务单独行；合同分类中的「其他」金额栏为1,725,015,988.11，但该表片段未列金额单位。",
+            "subject_scope": "consolidated_group",
+            "period": "2025年度",
+            "evidence_ids": [
+              "source-0017"
+            ],
+            "metrics": [
+              {
+                "name": "合同产生的收入—其他（合同分类）",
+                "raw_value": "1,725,015,988.11",
+                "value": null,
+                "unit": null,
+                "source_unit": null,
+                "currency": null,
+                "subject_scope": "consolidated_group",
+                "period": "2025年度",
+                "comparison_basis": null,
+                "qualifier": "exact",
+                "uncertainty_reason": "该表片段未列金额单位，不能确认金额单位为元；该行仅为合同产生的收入分类中的「其他」，不等同于营业收入构成表中的「其他」或集团收入合计。；程序说明：v4单指标格式保真；保留原文和null，不推断数值或符号。"
+              }
+            ],
+            "uncertainty_reason": "该表片段未列金额单位，不能确认「其他」金额的货币单位；「其他」仅为合同产生的收入分类行，不等同于营业收入构成表的「其他」或集团收入合计。"
+          },
+          {
+            "fact_id": "PS-N1",
+            "text": "该节披露数智服务板块整合、一体化财务平台覆盖217家企业、司库系统在深圳市国资国企中率先全面上线，以及新能源功率预测大模型在5个场站应用；综合能源方面，光明国际汽车城智慧能源项目入选国家（深圳）气候投融资项目双库，深圳会展中心“光储充放检”一体化项目投产。从该节看，未明确数智服务向集团外客户实际交付的产品或服务清单、合同职责、交付成果及对价方式。",
+            "subject_scope": "consolidated_group",
+            "period": "2025年度",
+            "evidence_ids": [
+              "source-0003"
+            ],
+            "metrics": [],
+            "uncertainty_reason": null
+          }
+        ],
+        "limitations": [
+          "选定章节未明确披露数智服务向集团外客户实际交付的产品/服务清单、合同职责、交付成果及收费/结算方式；不能将内部财务平台、AI场站应用或综合能源项目直接认定为外部数智服务收入。",
+          "营业收入构成表及合同收入分类表未单列数智服务，其他收入包含内容未展开，无法确认数智服务对外收入规模。",
+          "本次补充阅读未读取分部报告、研发投入、战略计划等章节，不能排除其他章节有更详细披露。",
+          "事实PS-03.metrics.0：程序说明：v4单指标格式保真；保留原文和null，不推断数值或符号。",
+          "事实PS-04.metrics.0：程序说明：v4单指标格式保真；保留原文和null，不推断数值或符号。",
+          "事实PS-07.metrics.0：程序说明：v4单指标格式保真；保留原文和null，不推断数值或符号。"
+        ]
+      },
+      "revenue_model": {
+        "status": "observed",
+        "facts": [
+          {
+            "fact_id": "RM-01",
+            "text": "本集团以BOT方式与中国地方政府（合同授予方）签订垃圾焚烧发电项目特许经营协议：建造垃圾焚烧发电厂后，一般在25至30年的特许经营期内运营，期满后无偿移交给各地方政府；运营期间可收取垃圾处理费用及上网电费。",
+            "subject_scope": "consolidated_group",
+            "period": "2025年度",
+            "evidence_ids": [
+              "source-0010"
+            ],
+            "metrics": [],
+            "uncertainty_reason": null
+          },
+          {
+            "fact_id": "RM-02",
+            "text": "对作为主要责任人为政府提供的PPP项目，若在运营期间有权收取可确定金额现金（或其他金融资产），在拥有收取该对价的权利（仅取决于时间流逝）之前，将相关PPP项目资产的对价金额或确认的建造收入金额确认为合同资产；在拥有该权利（仅取决于时间流逝）时，将相关对价/建造收入金额确认为应收款项并按金融工具会计政策处理；项目资产达到预定可使用状态时，将对价/建造收入金额超过有权收取可确定金额现金（或其他金融资产）的差额确认为无形资产。若有权向获取公共产品和服务的对象收取费用但收费金额不确定，该权利不构成无条件收取现金的权利，在项目资产达到预定可使用状态时将对价/建造收入金额确认为无形资产，并按无形资产会计政策处理。",
+            "subject_scope": "consolidated_group",
+            "period": "2025年度",
+            "evidence_ids": [
+              "source-0010"
+            ],
+            "metrics": [],
+            "uncertainty_reason": null
+          },
+          {
+            "fact_id": "RM-03",
+            "text": "提供服务合同通常包含垃圾处理、环卫等履约义务；垃圾处理收入按实际垃圾处理量及合同约定单价确认；环卫收入依据与当地环卫部门签订的长期协议按月确认；BOT/PPP项目建造服务按投入法，以累积实际成本占预计总建造成本的比例确定履约进度和建造服务单独售价，属于某一时段内履行的履约义务。",
+            "subject_scope": "consolidated_group",
+            "period": "2025年度",
+            "evidence_ids": [
+              "source-0014"
+            ],
+            "metrics": [],
+            "uncertainty_reason": null
+          },
+          {
+            "fact_id": "RM-04",
+            "text": "电力销售收入在电力输送至售电合同规定的电网、客户取得电力控制权时确认。",
+            "subject_scope": "consolidated_group",
+            "period": "2025年度",
+            "evidence_ids": [
+              "source-0013"
+            ],
+            "metrics": [],
+            "uncertainty_reason": null
+          },
+          {
+            "fact_id": "RM-05",
+            "text": "前五名客户合计销售金额31,017,078,901.89元，占年度销售总额71.40%；前五名客户中关联方销售额占年度销售总额0.00%；前五名客户包括中国南方电网有限责任公司19,358,631,276.40元、国家电网有限公司8,048,464,422.31元、Electricity Company of Ghana 2,572,468,027.67元、深圳市宝安区城市管理和综合执法局748,812,121.07元、深圳市南山区环境卫生管理总站288,703,054.44元。",
+            "subject_scope": "consolidated_group",
+            "period": "2025年度",
+            "evidence_ids": [
+              "source-0009"
+            ],
+            "metrics": [
+              {
+                "name": "前五名客户合计销售金额",
+                "raw_value": "31,017,078,901.89",
+                "value": null,
+                "unit": "元",
+                "source_unit": null,
+                "currency": null,
+                "subject_scope": "consolidated_group",
+                "period": "2025年度",
+                "comparison_basis": null,
+                "qualifier": "exact",
+                "uncertainty_reason": "程序说明：v4单指标格式保真；保留原文和null，不推断数值或符号。"
+              },
+              {
+                "name": "前五名客户合计销售金额占年度销售总额比例",
+                "raw_value": "71.40%",
+                "value": null,
+                "unit": null,
+                "source_unit": null,
+                "currency": null,
+                "subject_scope": "consolidated_group",
+                "period": "2025年度",
+                "comparison_basis": null,
+                "qualifier": "exact",
+                "uncertainty_reason": "程序说明：v4单指标格式保真；保留原文和null，不推断数值或符号。"
+              },
+              {
+                "name": "前五名客户销售额中关联方销售额占年度销售总额比例",
+                "raw_value": "0.00%",
+                "value": null,
+                "unit": null,
+                "source_unit": null,
+                "currency": null,
+                "subject_scope": "consolidated_group",
+                "period": "2025年度",
+                "comparison_basis": null,
+                "qualifier": "exact",
+                "uncertainty_reason": "程序说明：v4单指标格式保真；保留原文和null，不推断数值或符号。"
+              },
+              {
+                "name": "中国南方电网有限责任公司销售额",
+                "raw_value": "19,358,631,276.40",
+                "value": null,
+                "unit": "元",
+                "source_unit": null,
+                "currency": null,
+                "subject_scope": "consolidated_group",
+                "period": "2025年度",
+                "comparison_basis": null,
+                "qualifier": "exact",
+                "uncertainty_reason": "程序说明：v4单指标格式保真；保留原文和null，不推断数值或符号。"
+              },
+              {
+                "name": "国家电网有限公司销售额",
+                "raw_value": "8,048,464,422.31",
+                "value": null,
+                "unit": "元",
+                "source_unit": null,
+                "currency": null,
+                "subject_scope": "consolidated_group",
+                "period": "2025年度",
+                "comparison_basis": null,
+                "qualifier": "exact",
+                "uncertainty_reason": "程序说明：v4单指标格式保真；保留原文和null，不推断数值或符号。"
+              },
+              {
+                "name": "Electricity Company of Ghana销售额",
+                "raw_value": "2,572,468,027.67",
+                "value": null,
+                "unit": "元",
+                "source_unit": null,
+                "currency": null,
+                "subject_scope": "consolidated_group",
+                "period": "2025年度",
+                "comparison_basis": null,
+                "qualifier": "exact",
+                "uncertainty_reason": "程序说明：v4单指标格式保真；保留原文和null，不推断数值或符号。"
+              },
+              {
+                "name": "深圳市宝安区城市管理和综合执法局销售额",
+                "raw_value": "748,812,121.07",
+                "value": null,
+                "unit": "元",
+                "source_unit": null,
+                "currency": null,
+                "subject_scope": "consolidated_group",
+                "period": "2025年度",
+                "comparison_basis": null,
+                "qualifier": "exact",
+                "uncertainty_reason": "程序说明：v4单指标格式保真；保留原文和null，不推断数值或符号。"
+              },
+              {
+                "name": "深圳市南山区环境卫生管理总站销售额",
+                "raw_value": "288,703,054.44",
+                "value": null,
+                "unit": "元",
+                "source_unit": null,
+                "currency": null,
+                "subject_scope": "consolidated_group",
+                "period": "2025年度",
+                "comparison_basis": null,
+                "qualifier": "exact",
+                "uncertainty_reason": "程序说明：v4单指标格式保真；保留原文和null，不推断数值或符号。"
+              }
+            ],
+            "uncertainty_reason": null
+          },
+          {
+            "fact_id": "RM-06",
+            "text": "按合同产生的收入分类，2025年电力销售收入29,636,740,879.13元、垃圾处理收入2,288,655,102.30元、PPP项目资产建造服务收入1,980,877,938.88元、环卫收入1,522,175,826.31元，合同收入合计43,429,622,180.48元。",
+            "subject_scope": "consolidated_group",
+            "period": "2025年度",
+            "evidence_ids": [
+              "source-0017"
+            ],
+            "metrics": [
+              {
+                "name": "电力销售收入",
+                "raw_value": "29,636,740,879.13",
+                "value": null,
+                "unit": "元",
+                "source_unit": null,
+                "currency": null,
+                "subject_scope": "consolidated_group",
+                "period": "2025年度",
+                "comparison_basis": null,
+                "qualifier": "exact",
+                "uncertainty_reason": "程序说明：v4单指标格式保真；保留原文和null，不推断数值或符号。"
+              },
+              {
+                "name": "垃圾处理收入",
+                "raw_value": "2,288,655,102.30",
+                "value": null,
+                "unit": "元",
+                "source_unit": null,
+                "currency": null,
+                "subject_scope": "consolidated_group",
+                "period": "2025年度",
+                "comparison_basis": null,
+                "qualifier": "exact",
+                "uncertainty_reason": "程序说明：v4单指标格式保真；保留原文和null，不推断数值或符号。"
+              },
+              {
+                "name": "PPP项目资产建造服务收入",
+                "raw_value": "1,980,877,938.88",
+                "value": null,
+                "unit": "元",
+                "source_unit": null,
+                "currency": null,
+                "subject_scope": "consolidated_group",
+                "period": "2025年度",
+                "comparison_basis": null,
+                "qualifier": "exact",
+                "uncertainty_reason": "程序说明：v4单指标格式保真；保留原文和null，不推断数值或符号。"
+              },
+              {
+                "name": "环卫收入",
+                "raw_value": "1,522,175,826.31",
+                "value": null,
+                "unit": "元",
+                "source_unit": null,
+                "currency": null,
+                "subject_scope": "consolidated_group",
+                "period": "2025年度",
+                "comparison_basis": null,
+                "qualifier": "exact",
+                "uncertainty_reason": "程序说明：v4单指标格式保真；保留原文和null，不推断数值或符号。"
+              },
+              {
+                "name": "合同收入合计",
+                "raw_value": "43,429,622,180.48",
+                "value": null,
+                "unit": "元",
+                "source_unit": null,
+                "currency": null,
+                "subject_scope": "consolidated_group",
+                "period": "2025年度",
+                "comparison_basis": null,
+                "qualifier": "exact",
+                "uncertainty_reason": "程序说明：v4单指标格式保真；保留原文和null，不推断数值或符号。"
+              }
+            ],
+            "uncertainty_reason": null
+          },
+          {
+            "fact_id": "RM-N1",
+            "text": "报告在会计政策层面区分同一垃圾焚烧/PPP项目的建造与运营对价：建造期按建造服务或PPP项目资产对价处理，运营期按特许经营协议收取垃圾处理费和上网电费；垃圾处理、环卫、电力销售分别按处理量×合同单价、与当地环卫部门长期协议按月、电力送入合同规定电网并转移控制权确认收入。",
+            "subject_scope": "consolidated_group",
+            "period": "2025年度",
+            "evidence_ids": [
+              "source-0010",
+              "source-0013",
+              "source-0014"
+            ],
+            "metrics": [],
+            "uncertainty_reason": null
+          },
+          {
+            "fact_id": "review-add:M:F-01",
+            "text": "同一合同包含两项或多项履约义务的，本集团在合同开始日按照各单项履约义务所承诺商品或服务的单独售价的相对比例，将交易价格分摊至各单项履约义务，并按分摊至各单项履约义务的交易价格计量收入；单独售价无法直接观察的，本集团综合考虑能够合理取得的全部相关信息，并最大限度采用可观察输入值估计单独售价。",
+            "subject_scope": "consolidated_group",
+            "period": "2025年度",
+            "evidence_ids": [
+              "source-0011"
+            ],
+            "metrics": [],
+            "uncertainty_reason": "该规则为一般会计政策，不能据此认定某个已运营项目的建造、垃圾处理和上网售电均属于同一合同。"
+          }
+        ],
+        "limitations": [
+          "本次定向阅读只覆盖选定章节；特许经营权与收入政策为集团会计政策，未提供单个项目的合同金额、付款信用期、保底垃圾量等条款。",
+          "收入分类中的垃圾处理、PPP建造服务、环卫为合同收入口径，未按具体项目拆分；客户表未逐项对应到垃圾焚烧/环卫/PPP合同，不能据此确认每个项目的付款方一一对应。",
+          "未读取关键审计事项、分部报告及全部项目合同，不能评估收入确认的完整性或各项目对价安排的全部细节。",
+          "事实RM-05.metrics.0：程序说明：v4单指标格式保真；保留原文和null，不推断数值或符号。",
+          "事实RM-05.metrics.1：程序说明：v4单指标格式保真；保留原文和null，不推断数值或符号。",
+          "事实RM-05.metrics.2：程序说明：v4单指标格式保真；保留原文和null，不推断数值或符号。",
+          "事实RM-05.metrics.3：程序说明：v4单指标格式保真；保留原文和null，不推断数值或符号。",
+          "事实RM-05.metrics.4：程序说明：v4单指标格式保真；保留原文和null，不推断数值或符号。",
+          "事实RM-05.metrics.5：程序说明：v4单指标格式保真；保留原文和null，不推断数值或符号。",
+          "事实RM-05.metrics.6：程序说明：v4单指标格式保真；保留原文和null，不推断数值或符号。",
+          "事实RM-05.metrics.7：程序说明：v4单指标格式保真；保留原文和null，不推断数值或符号。",
+          "事实RM-06.metrics.0：程序说明：v4单指标格式保真；保留原文和null，不推断数值或符号。",
+          "事实RM-06.metrics.1：程序说明：v4单指标格式保真；保留原文和null，不推断数值或符号。",
+          "事实RM-06.metrics.2：程序说明：v4单指标格式保真；保留原文和null，不推断数值或符号。",
+          "事实RM-06.metrics.3：程序说明：v4单指标格式保真；保留原文和null，不推断数值或符号。",
+          "事实RM-06.metrics.4：程序说明：v4单指标格式保真；保留原文和null，不推断数值或符号。"
+        ]
+      },
+      "scale_and_mix": {
+        "status": "unclear",
+        "facts": [],
+        "limitations": [
+          "本次补充定向阅读未读取该要素，不能据此判断报告是否披露，也不代表该项不存在。",
+          "独立业务叙述缺项：narrative_facts未提供、为空或格式错误；不代表核心完整。"
+        ]
+      },
+      "operations_and_inputs": {
+        "status": "unclear",
+        "facts": [],
+        "limitations": [
+          "本次补充定向阅读未读取该要素，不能据此判断报告是否披露，也不代表该项不存在。",
+          "独立业务叙述缺项：narrative_facts未提供、为空或格式错误；不代表核心完整。"
+        ]
+      },
+      "customers_channels_markets": {
+        "status": "unclear",
+        "facts": [],
+        "limitations": [
+          "本次补充定向阅读未单独读取该要素；客户/付款方证据仅在revenue_model中按定向问题引用，不能据此判断客户与渠道要素的完整披露。",
+          "独立业务叙述缺项：narrative_facts未提供、为空或格式错误；不代表核心完整。"
+        ]
+      },
+      "operating_drivers": {
+        "status": "unclear",
+        "facts": [],
+        "limitations": [
+          "本次补充定向阅读未读取该要素，不能据此判断报告是否披露，也不代表该项不存在。",
+          "独立业务叙述缺项：narrative_facts未提供、为空或格式错误；不代表核心完整。"
+        ]
+      },
+      "material_changes": {
+        "status": "unclear",
+        "facts": [],
+        "limitations": [
+          "本次补充定向阅读未读取该要素，不能据此判断报告是否披露，也不代表该项不存在。",
+          "独立业务叙述缺项：narrative_facts未提供、为空或格式错误；不代表核心完整。"
+        ]
+      }
+    },
+    "evidence": [
+      {
+        "evidence_id": "source-0001",
+        "document_version": "f44dd074f730046eb6775e90b183ebc5b625de3aa6a34ef6f78f35fbef7780ba",
+        "section_path": [
+          "第三节 管理层讨论与分析",
+          "一、报告期内公司从事的主要业务"
+        ],
+        "physical_pages": [
+          10
+        ],
+        "source_spans": [
+          {
+            "page": 10,
+            "start": 159,
+            "end": 1144,
+            "quote": "一、报告期内公司从事的主要业务\n\n\n公司需遵守《深圳证券交易所上市公司自律监管指引第                            3 号——行业信息披露》中电力供应业的披露要求\n\n  （一）公司主要业务概述\n\n\n    报告期内，公司所从事的主要业务是各种常规能源和新能源的开发、生产、购销，以及城市固体废物处理、废水处\n理和城市燃气供应等。\n    2025 年是“十四五”收官、“十五五”布局的关键之年，也是公司的“能力建设年”。公司牢牢把握“能力建设”\n核心主线，以“打造国际一流的能源与环境综合服务商”为发展目标，深入构建低碳电力、生态环保、天然气、数智服\n务“四核业务”梯次化发展格局。全年在各界股东的大力支持下，公司董事会带领全体员工迎难而上，圆满完成了年度\n生产经营任务：实现营业收入               434.30亿元；归母净利润           21.03 亿元，其中低碳电力业务实现归母净利润                     18.21 亿元（包\n括煤电业务      6.91 亿元、气电业务         7.93 亿元、水电业务-3.16         亿元、风电业务         4.76 亿元、光伏发电业务           1.77 亿元），\n生态环保业务实现归母净利润               9.16 亿元，天然气业务实现归母净利润                  2.04 亿元。\n    1.低碳电力\n    2025 年，公司新投产装机容量共               186.5 万千瓦，其中：气电           116.79  万千瓦；风电       16.09  万千瓦；光伏发电          51.12\n万千瓦；垃圾发电         2.50 万千瓦。\n    截至报告期末，公司可控机组发电装机容量为                         2,559.40 万千瓦，其中煤电           601.90  万千瓦，包括在珠三角地区的\n452 万千瓦以及在新疆、河北、内蒙古地区的                     149.90 万千瓦，占比        23.52%；气电     1,021.93 万千瓦，包括在广东省内的\n"
+          }
+        ],
+        "table_context": "相邻片段按原页顺序保留；续表的表头、单位与数据须共同引用。"
+      },
+      {
+        "evidence_id": "source-0002",
+        "document_version": "f44dd074f730046eb6775e90b183ebc5b625de3aa6a34ef6f78f35fbef7780ba",
+        "section_path": [
+          "第三节 管理层讨论与分析",
+          "965.93 万千瓦及实施“走出去”战略在非洲加纳投资建设的 56 万千瓦，占比 39.93%",
+          "2.生态环保"
+        ],
+        "physical_pages": [
+          10
+        ],
+        "source_spans": [
+          {
+            "page": 10,
+            "start": 1505,
+            "end": 2560,
+            "quote": "2.生态环保\n    2025 年，公司成功中标西宁市污泥干化焚烧项目；深耕环卫一体化业务，成功中标深圳市龙岗区坪地街道城市管家\n服务项目、兰溪市城区及开发区环卫市场化服务项目、汕尾市海丰中心区（附城镇、城东镇）环卫一体化服务项目等                                                            18\n个环卫类项目；坚持轻重资产结合，成功中标化州市垃圾焚烧飞灰填埋场运营服务项目、东莞市污泥集中处理处置项目-\n智慧化系统采购及安装项目等轻资产项目。此外，为优化战略布局，推动高质量发展，所属环保公司于                                                    2025 年  3 月成功\n引入  5 家国内头部投资机构作为战略投资者，募集资金人民币                            50 亿元，为公司发展环保业务注入重要的战略资源和资金\n支持。\n    截至报告期末，公司在广东、广西、湖北、福建、浙江、河北、山东、辽宁、青海等省区建成投产固废处理厂                                                        45 座\n（含厨余项目），业务拓展至环卫、餐厨、工业废水、污泥处理、建筑垃圾、资源回收等领域，投运的综合固废日处理\n能力达到     53,115 吨（其中餐厨、生物质、污泥、建筑垃圾等日处理能力达到                              7,765 吨），较      2024 年底增加     2,600 吨/日，\n增幅为    5.15%，其中在深圳区域综合固废日处理能力                     16,300 吨，助力深圳在全国超大型城市中率先实现生活垃圾零填埋。\n2025年，公司累计完成垃圾处理量                1,514.74 万吨，同比增长         8.33%；截至报告期末，公司有多个固废处理项目在建或已\n核准，对应日处理能力为             10,475 吨。公司具备固废处理研发、设计、设备制造、投资、建设、运营全过程产业链能力，\n主编、参编城市固废处理国家、行业、地方、团体标准                            83 部，项目单体规模全球领先，排放指标优于欧盟标准，打造了\n行业最优的“深圳标准”。\n    "
+          }
+        ],
+        "table_context": "相邻片段按原页顺序保留；续表的表头、单位与数据须共同引用。"
+      },
+      {
+        "evidence_id": "source-0003",
+        "document_version": "f44dd074f730046eb6775e90b183ebc5b625de3aa6a34ef6f78f35fbef7780ba",
+        "section_path": [
+          "第三节 管理层讨论与分析",
+          "965.93 万千瓦及实施“走出去”战略在非洲加纳投资建设的 56 万千瓦，占比 39.93%",
+          "4.数智服务"
+        ],
+        "physical_pages": [
+          11
+        ],
+        "source_spans": [
+          {
+            "page": 11,
+            "start": 576,
+            "end": 1048,
+            "quote": "4.数智服务\n       2025   年，公司完成数智服务板块整合，深能源（深圳）创新技术有限公司入驻深圳河套科创中心园区，着力培育打\n  造“产业技术化”载体，抢占数智服务市场高地。数智化转型方面，高标准编制“十五五”数智化转型方案，明确发展\n  路径与行动计划。公司一体化财务平台覆盖面持续扩大至                                             217  家企业，司库系统在深圳市国资国企中率先全面上线，推\n  动财务管理从“后端核算”向“前端决策支撑”转型。数智化建设方面，深化管理数字化、产业数字化水平，深入推进\n  “人工智能+能源”工作，在高邮风电、酒泉光伏等                                       5 个场站成功应用新能源功率预测大模型，提升了新能源发电经济效\n  益。综合能源方面，光明国际汽车城智慧能源项目成功入选国家（深圳）气候投融资项目双库，深圳会展中心“光储充\n  放检”一体化项目成功投产，为深圳建设超充之城贡献深能力量。\n\n     "
+          }
+        ],
+        "table_context": "相邻片段按原页顺序保留；续表的表头、单位与数据须共同引用。"
+      },
+      {
+        "evidence_id": "source-0004",
+        "document_version": "f44dd074f730046eb6775e90b183ebc5b625de3aa6a34ef6f78f35fbef7780ba",
+        "section_path": [
+          "第三节 管理层讨论与分析",
+          "965.93 万千瓦及实施“走出去”战略在非洲加纳投资建设的 56 万千瓦，占比 39.93%",
+          "（二）公司经营情况",
+          "2.电量电价情况"
+        ],
+        "physical_pages": [
+          11
+        ],
+        "source_spans": [
+          {
+            "page": 11,
+            "start": 5056,
+            "end": 5804,
+            "quote": "2.电量电价情况\n                                                                                                                                               售电价\n指标名称                   发电量（亿千瓦时）                                上网电量（亿千瓦时）                                外购电量（亿千瓦时）                         （元/千瓦\n                                                                                                                                               时，含\n                                                                                                                                                 税）\n\n\n                                                                                                                                                  11"
+          }
+        ],
+        "table_context": "相邻片段按原页顺序保留；续表的表头、单位与数据须共同引用。"
+      },
+      {
+        "evidence_id": "source-0005",
+        "document_version": "f44dd074f730046eb6775e90b183ebc5b625de3aa6a34ef6f78f35fbef7780ba",
+        "section_path": [
+          "第三节 管理层讨论与分析",
+          "965.93 万千瓦及实施“走出去”战略在非洲加纳投资建设的 56 万千瓦，占比 39.93%",
+          "（二）公司经营情况",
+          "2.电量电价情况"
+        ],
+        "physical_pages": [
+          12
+        ],
+        "source_spans": [
+          {
+            "page": 12,
+            "start": 0,
+            "end": 5126,
+            "quote": "                                                                                                                                   深圳能源集团股份有限公司                                    2025    年年度报告全文\n\n\n   经营地区                    本报告期                上年同期                   同比              本报告期                 上年同期                    同比              本报告期                上年同期                   同比             本报告期\n  /发电类型\n\n       境内                         380.77             334.80            13.73%                360.69               316.47             13.97%               1.5842              1.4086          12.47%                    0.58\n（广东省内）\n\n     其中：                          192.74             177.16               8.79%               182.05              167.09               8.95%              0.2778              0.5273          -47.32%                   0.45\n       煤电\n\n       气电                         146.26             119.03             22.88%                143.35              116.74             22.79%               1.1914              0.7303           63.15%                   0.75\n       光伏                             2.36               1.60           47.16%                   2.09                 1.56           34.53%               0.0373              0.1209          -69.14%                   0.45\n   垃圾发电                             39.41              37.01              6.50%                33.20                31.09              6.80%              0.0777              0.0301         158.03%                    0.55\n\n       境内                         250.90             228.42              9.84%               237.91               217.17               9.55%              0.7750              1.3487         -42.53%                    0.41\n（广东省外）\n\n     其中：                            65.71              65.96            -0.38%                 61.13                61.61             -0.78%              0.0296              0.0186           58.98%                   0.38\n       煤电\n\n       水电                           32.46              31.79              2.11%                31.98                31.25              2.33%              0.0358              0.0735          -51.30%                   0.25\n       风电                           93.79              84.42            11.10%                 91.14                82.10            11.01%               0.1547              0.1647            -6.12%                  0.43\n       光伏                           31.30              20.73            51.00%                 29.83                20.34            46.64%               0.4129              0.3767             9.61%                  0.52\n   垃圾发电                             27.64              25.52              8.32%                23.83                21.86              9.02%              0.1420              0.7151          -80.14%                   0.52\n       境外                           33.87              27.46           23.33%                  33.01                26.79            23.22%               0.0549              0.0514            6.76%                   0.81\n\n     其中：                            32.56              26.14            24.56%                 31.72                25.49            24.44%               0.0504              0.0462             9.15%                  0.82\n       气电\n\n       风电                             1.31               1.32           -0.95%                   1.29                 1.30            -0.77%              0.0045              0.0053          -14.22%                   0.63\n       合计                         665.54             590.67            12.67%                631.62               560.43             12.70%               2.4141              2.8087         -14.05%                    0.53\n\n     其中：                          258.45             243.12               6.31%               243.18              228.70               6.33%              0.3074              0.5460          -43.69%                   0.43\n       煤电\n\n       气电                         178.82             145.17             23.18%                175.07              142.23             23.09%               1.2418              0.7764           59.94%                   0.76\n       水电                           32.46              31.79              2.11%                31.98                31.25              2.33%              0.0358              0.0735          -51.30%                   0.25\n       风电                           95.10              85.74            10.91%                 92.43                83.40            10.82%               0.1592              0.1700            -6.37%                  0.43\n       光伏                           33.66              22.33            50.73%                 31.92                21.90            45.78%               0.4503              0.4976            -9.52%                  0.52\n   垃圾发电                             67.05              62.52              7.24%                57.03                52.95              7.72%              0.2197              0.7452          -70.52%                   0.54\n      "
+          }
+        ],
+        "table_context": "相邻片段按原页顺序保留；续表的表头、单位与数据须共同引用。"
+      },
+      {
+        "evidence_id": "source-0006",
+        "document_version": "f44dd074f730046eb6775e90b183ebc5b625de3aa6a34ef6f78f35fbef7780ba",
+        "section_path": [
+          "第三节 管理层讨论与分析",
+          "四、主营业务分析",
+          "2、收入与成本",
+          "（1） 营业收入构成"
+        ],
+        "physical_pages": [
+          15
+        ],
+        "source_spans": [
+          {
+            "page": 15,
+            "start": 795,
+            "end": 3896,
+            "quote": "（1） 营业收入构成\n\n\n                                                                                                                                                单位：元\n                                                 2025   年                                                2024   年                             同比增减\n                                      金额                  占营业收入比重                             金额                   占营业收入比重\n 营业收入合计                      43,429,622,180.48                            100%       41,213,608,804.88                            100%                5.38%\n 分行业\n 电力                          27,152,764,890.30                         62.52%        25,657,108,256.88                         62.25%                 5.83%\n 环保                           8,781,395,676.22                         20.22%         8,490,097,695.03                         20.60%                 3.43%\n 燃气                           5,380,041,348.73                         12.39%         5,376,020,612.87                         13.04%                 0.07%\n 其他                           2,115,420,265.23                          4.87%         1,690,382,240.10                           4.10%              25.14%\n 分产品\n 电力-燃煤                        9,324,367,361.29                         21.47%        10,123,933,396.70                         24.56%               -7.90%\n 电力-燃机                       12,108,806,611.05                         27.88%         9,748,215,434.20                         23.65%               24.22%\n 电力-水电                           761,936,398.32                         1.75%            840,101,597.41                          2.04%              -9.30%\n 电力-风电                        3,471,629,270.41                          7.99%         3,533,258,011.04                           8.57%              -1.74%\n 电力-光伏                        1,486,025,249.23                          3.42%         1,411,599,817.53                           3.43%                5.27%\n 生态环保                         8,781,395,676.22                         20.22%         8,490,097,695.03                         20.60%                 3.43%\n 天然气                          5,380,041,348.73                         12.39%         5,376,020,612.87                         13.04%                 0.07%\n 其他                           2,115,420,265.23                          4.87%         1,690,382,240.10                           4.10%              25.14%\n 分地区\n 境内-广东省内                     28,323,999,617.37                         65.22%        27,038,235,451.62                         65.61%                 4.76%\n 境内-广东省外                     12,381,095,703.29                         28.51%        11,858,514,500.83                         28.77%                 4.41%\n 境外                           2,724,526,859.82                          6.27%         2,316,858,852.43                           5.62%              17.60%\n 分销售模式\n 直接销售                        43,429,622,180.48                       100.00%         41,213,608,804.88                        100.00%                 5.38%\n\n\n"
+          }
+        ],
+        "table_context": "相邻片段按原页顺序保留；续表的表头、单位与数据须共同引用。"
+      },
+      {
+        "evidence_id": "source-0007",
+        "document_version": "f44dd074f730046eb6775e90b183ebc5b625de3aa6a34ef6f78f35fbef7780ba",
+        "section_path": [
+          "第三节 管理层讨论与分析",
+          "四、主营业务分析",
+          "2、收入与成本",
+          "（2） 占公司营业收入或营业利润 10%以上的行业、产品、地区、销售模式的情况"
+        ],
+        "physical_pages": [
+          15
+        ],
+        "source_spans": [
+          {
+            "page": 15,
+            "start": 3896,
+            "end": 4136,
+            "quote": "（2） 占公司营业收入或营业利润                             10%以上的行业、产品、地区、销售模式的情况\n\n\n适用 □不适用\n\n\n\n                                                                                                                                                            15"
+          }
+        ],
+        "table_context": "相邻片段按原页顺序保留；续表的表头、单位与数据须共同引用。"
+      },
+      {
+        "evidence_id": "source-0008",
+        "document_version": "f44dd074f730046eb6775e90b183ebc5b625de3aa6a34ef6f78f35fbef7780ba",
+        "section_path": [
+          "第三节 管理层讨论与分析",
+          "四、主营业务分析",
+          "2、收入与成本",
+          "（2） 占公司营业收入或营业利润 10%以上的行业、产品、地区、销售模式的情况"
+        ],
+        "physical_pages": [
+          16
+        ],
+        "source_spans": [
+          {
+            "page": 16,
+            "start": 0,
+            "end": 2897,
+            "quote": "                                                                                              深圳能源集团股份有限公司                         2025   年年度报告全文\n\n\n公司需遵守《深圳证券交易所上市公司自律监管指引第                                               3  号——行业信息披露》中电力供应业的披露要求\n\n                                                                                                                                               单位：元\n\n                                                                                                             营业收入             营业成本            毛利率比上\n                                    营业收入                           营业成本                      毛利率             比上年同             比上年同            年同期增减\n                                                                                                               期增减             期增减             （个百分\n                                                                                                                                                  点）\n 分产品\n 电力-燃煤                          9,324,367,361.29               8,654,186,544.25                   7.19%          -7.90%          -7.69%              -0.21\n 电力-燃机                         12,108,806,611.05             10,493,296,896.38                  13.34%           24.22%          17.54%                4.92\n 电力-水电                             761,936,398.32                 434,598,626.28                42.96%           -9.30%        -10.80%                 0.95\n 电力-风电                          3,471,629,270.41               1,591,097,899.82                 54.17%           -1.74%           6.35%              -3.49\n 电力-光伏                          1,486,025,249.23                  928,316,824.02                37.53%            5.27%          13.66%              -4.61\n 生态环保                           8,781,395,676.22               6,427,783,206.81                 26.80%            3.43%           6.59%              -2.17\n 天然气                            5,380,041,348.73               4,876,492,115.70                   9.36%           0.07%          -0.52%                0.54\n 其他                             2,115,420,265.23               1,046,452,260.27                 50.53%           25.14%          -2.73%              14.18\n 分地区\n 境内-广东省内                       28,323,999,617.37             24,140,946,826.82                  14.77%            4.76%           0.06%                4.00\n 境内-广东省外                       12,381,095,703.29               8,420,426,985.39                 31.99%            4.41%          14.65%              -6.08\n 境外                             2,724,526,859.82               1,890,850,561.32                 30.60%           17.60%          15.30%                1.38\n 分销售模式\n 直接销售                          43,429,622,180.48             34,452,224,373.53                  20.67%            5.38%           4.05%                1.01\n相关财务指标发生较大变化的原因\n□适用 不适用\n\n\n"
+          }
+        ],
+        "table_context": "相邻片段按原页顺序保留；续表的表头、单位与数据须共同引用。"
+      },
+      {
+        "evidence_id": "source-0009",
+        "document_version": "f44dd074f730046eb6775e90b183ebc5b625de3aa6a34ef6f78f35fbef7780ba",
+        "section_path": [
+          "第三节 管理层讨论与分析",
+          "公司主要销售客户情况"
+        ],
+        "physical_pages": [
+          18
+        ],
+        "source_spans": [
+          {
+            "page": 18,
+            "start": 160,
+            "end": 1650,
+            "quote": "公司主要销售客户情况\n\n 前五名客户合计销售金额（元）                                                                                                             31,017,078,901.89\n 前五名客户合计销售金额占年度销售总额比例                                                                                                                      71.40%\n 前五名客户销售额中关联方销售额占年度销售总额比例                                                                                                                   0.00%\n\n公司前      5 大客户资料\n\n       序号                                客户名称                                        销售额（元）                           占年度销售总额比例\n         1           中国南方电网有限责任公司                                                     19,358,631,276.40                                    44.57%\n         2           国家电网有限公司                                                           8,048,464,422.31                                   18.53%\n         3           Electricity Company of Ghana                                       2,572,468,027.67                                    5.92%\n         4           深圳市宝安区城市管理和综合执法局                                                     748,812,121.07                                    1.72%\n         5           深圳市南山区环境卫生管理总站                                                       288,703,054.44                                    0.66%\n       合计                                    --                                       31,017,078,901.89                                    71.40%\n\n主要客户其他情况说明\n□适用 不适用\n"
+          }
+        ],
+        "table_context": "相邻片段按原页顺序保留；续表的表头、单位与数据须共同引用。"
+      },
+      {
+        "evidence_id": "source-0010",
+        "document_version": "f44dd074f730046eb6775e90b183ebc5b625de3aa6a34ef6f78f35fbef7780ba",
+        "section_path": [
+          "第八节 财务报告",
+          "三、12) 以外的股权投资、应收款项、应付款项、借款、应付债券及股本等",
+          "17、 无形资产",
+          "(2) 特许经营权"
+        ],
+        "physical_pages": [
+          177
+        ],
+        "source_spans": [
+          {
+            "page": 177,
+            "start": 309,
+            "end": 1472,
+            "quote": "(2)     特许经营权\n\n\n        本集团采用建设         - 运营 - 移交     (“BOT”) 方式，与中国地方政府 (合同授予方) 签订垃圾焚烧\n        发电项目相关的特许经营协议。根据特许经营协议，本集团兴建垃圾焚烧发电厂                                           (建造期间)，\n        之后一般在       25 至  30 年的特许经营期内运营             (运营期间)      。在特许经营权期满后，本集团需要\n        将有关的垃圾焚烧发电厂无偿移交至各地方政府 (移交) 。根据特许经营协议，在运营期间，本\n        集团可以收取垃圾处理费用及上网电费。\n\n        本集团在项目运营期间分别以下情况进行相应的会计处理：\n\n        (a)   本集团在对于作为主要责任人为政府提供社会资本合作                              (“PPP”)    项目运营期间，有权\n              收取可确定金额的现金             (或其他金融资产) 条件的，本集团在拥有收取该对价的权利                               (该\n              权利仅取决于时间流逝的因素)                之前，将相关        PPP   项目资产的对价金额或确认的建造收\n              入金额确认为合同资产；本集团在拥有收取该对价的权利 (该权利仅取决于时间流逝的因\n              素)  时，将相关       PPP  项目资产的对价金额或确认的建造收入金额确认为应收款项，并根\n              据金融工具会计政策的规定进行会计处理。本集团在                            PPP  项目资产达到预定可使用状态\n              时，将相关项目资产的对价金额或确认的建造收入金额，超过有权收取可确定金额的现\n              金 (或其他金融资产) 的差额，确认为无形资产。\n\n        (b)   本集团有权向获取公共产品和服务的对象收取费用，但收费金额不确定的，该权利不构\n              成一项无条件收取现金的权利，本集团在                      PPP  项目资产达到预定可使用状态时，将相关\n              PPP  项目资产的对价金额或确认的建造收入金额确认为无形资产，并按照上文无形资产\n              会计政策规定进行会计处理。\n\n\n"
+          }
+        ],
+        "table_context": "相邻片段按原页顺序保留；续表的表头、单位与数据须共同引用。"
+      },
+      {
+        "evidence_id": "source-0011",
+        "document_version": "f44dd074f730046eb6775e90b183ebc5b625de3aa6a34ef6f78f35fbef7780ba",
+        "section_path": [
+          "第八节 财务报告",
+          "三、12) 以外的股权投资、应收款项、应付款项、借款、应付债券及股本等",
+          "23、 收入"
+        ],
+        "physical_pages": [
+          181
+        ],
+        "source_spans": [
+          {
+            "page": 181,
+            "start": 657,
+            "end": 1492,
+            "quote": "23、     收入\n\n        收入是本集团在日常活动中形成的、会导致股东权益增加且与股东投入资本无关的经济利益的\n        总流入。\n\n        本集团在履行了合同中的履约义务，即在客户取得相关商品或服务的控制权时，确认收入。\n\n        合同中包含两项或多项履约义务的，本集团在合同开始日，按照各单项履约义务所承诺商品或\n        服务的单独售价的相对比例，将交易价格分摊至各单项履约义务，按照分摊至各单项履约义务\n        的交易价格计量收入。单独售价，是指本集团向客户单独销售商品或提供服务的价格。单独售\n        价无法直接观察的，本集团综合考虑能够合理取得的全部相关信息，并最大限度地采用可观察\n        的输入值估计单独售价。\n\n        交易价格是本集团因向客户转让商品或服务而预期有权收取的对价金额，不包括代第三方收取\n        的款项。本集团确认的交易价格不超过在相关不确定性消除时累计已确认收入极可能不会发生\n        重大转回的金额。有权收取的对价是非现金形式时，本集团按照非现金对价的公允价值确定交\n        易价格。非现金对价的公允价值不能合理估计的，本集团参照承诺向客户转让商品或提供服务\n        的单独售价间接确定交易价格。合同中存在重大融资成分的，本集团按照假定客户在取得商品\n        或服务控制权时即以现金支付的应付金额确定交易价格。该交易价格与合同对价之间的差额，\n        在合同期间内采用实际利率法摊销。合同开始日，本集团预计客户取得商品或服务控制权与客\n        户支付价款间隔不超过一年的，不考虑合同中存在的重大融资成分。\n\n\n\n\n\n                                                                                          181\n"
+          }
+        ],
+        "table_context": "相邻片段按原页顺序保留；续表的表头、单位与数据须共同引用。"
+      },
+      {
+        "evidence_id": "source-0012",
+        "document_version": "f44dd074f730046eb6775e90b183ebc5b625de3aa6a34ef6f78f35fbef7780ba",
+        "section_path": [
+          "第八节 财务报告",
+          "三、12) 以外的股权投资、应收款项、应付款项、借款、应付债券及股本等",
+          "23、 收入"
+        ],
+        "physical_pages": [
+          182
+        ],
+        "source_spans": [
+          {
+            "page": 182,
+            "start": 0,
+            "end": 1017,
+            "quote": "                                                                    深圳能源集团股份有限公司\n                                                           截至  2025年12月 31日止年度财务报表\n\n\n\n满足下列条件之一时，本集团属于在某一时段内履行履约义务，否则，属于在某一时点履行履\n约义务：\n\n- 客户在本集团履约的同时即取得并消耗本集团履约所带来的经济利益；\n- 客户能够控制本集团履约过程中在建的商品；\n- 本集团履约过程中所产出的商品具有不可替代用途，且本集团在整个合同期间内有权就累\n  计至今已完成的履约部分收取款项。\n\n对于在某一时段内履行的履约义务，本集团在该段时间内按照履约进度确认收入。履约进度不\n能合理确定时，本集团已经发生的成本预计能够得到补偿的，按照已经发生的成本金额确认收\n入，直到履约进度能够合理确定为止。\n\n对于在某一时点履行的履约义务，本集团在客户取得相关商品或服务控制权时点确认收入。在\n判断客户是否已取得商品或服务控制权时，本集团会考虑下列迹象：\n\n- 本集团就该商品或服务享有现时收款权利；\n- 本集团已将该商品的实物转移给客户；\n- 本集团已将该商品的法定所有权或所有权上的主要风险和报酬转移给客户；\n- 客户已接受该商品或服务等。\n\n本集团在合同开始 (或接近合同开始) 日向客户收取的无需退回的初始费计入交易价格。本集团\n评估该初始费是否与向客户转让已承诺的商品或服务相关。该初始费与向客户转让已承诺的商\n品或服务相关，并且该商品或服务构成单项履约义务的，本集团在转让该商品或服务时，按照\n分摊至该商品或服务的交易价格确认收入；该初始费与向客户转让已承诺的商品或服务相关，\n但该商品或服务不构成单项履约义务的，本集团在包含该商品或服务的单项履约义务履行时，\n按照分摊至该单项履约义务的交易价格确认收入；该初始费与向客户转让已承诺的商品或服务\n不相关的，该初始费作为未来将转让商品或服务的预收款，在未来转让该商品或服务时确认为\n收入。\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n                                                                                    182\n"
+          }
+        ],
+        "table_context": "相邻片段按原页顺序保留；续表的表头、单位与数据须共同引用。"
+      },
+      {
+        "evidence_id": "source-0013",
+        "document_version": "f44dd074f730046eb6775e90b183ebc5b625de3aa6a34ef6f78f35fbef7780ba",
+        "section_path": [
+          "第八节 财务报告",
+          "三、12) 以外的股权投资、应收款项、应付款项、借款、应付债券及股本等",
+          "23、 收入"
+        ],
+        "physical_pages": [
+          183
+        ],
+        "source_spans": [
+          {
+            "page": 183,
+            "start": 0,
+            "end": 1196,
+            "quote": "                                                                     深圳能源集团股份有限公司\n                                                            截至  2025年12月 31日止年度财务报表\n\n\n\n对于经合同各方批准的对原合同范围或价格作出的变更，本集团区分下列情形对合同变更分别\n进行会计处理：\n\n- 合同变更增加了可明确区分的商品及合同价款，且新增合同价款反映了新增商品单独售价\n  的，将该合同变更部分作为一份单独的合同进行会计处理；\n- 合同变更不属于上述情形，且在合同变更日已转让的商品或已提供的服务与未转让的商品\n  或未提供的服务之间可明确区分的，视为原合同终止，同时，将原合同未履约部分与合同\n  变更部分合并为新合同进行会计处理；\n- 合同变更不属于上述情形，即在合同变更日已转让的商品或已提供的服务与未转让的商品\n  或未提供的服务之间不可明确区分的，将该合同变更部分作为原合同的组成部分进行会计\n  处理，由此产生的对已确认收入的影响，在合同变更日调整当期收入。\n\n本集团已向客户转让商品或服务而有权收取对价的权利                            (且该权利取决于时间流逝之外的其他\n因素) 作为合同资产列示，合同资产以预期信用损失为基础计提减值 (参见附注三、10(6)) 。本\n集团拥有的、无条件 (仅取决于时间流逝) 向客户收取对价的权利作为应收款项列示。本集团已\n收或应收客户对价而应向客户转让商品或服务的义务作为合同负债列示。\n\n与本集团取得收入的主要活动相关的具体会计政策描述如下：\n\n销售商品合同\n\n本集团与客户之间的销售商品合同通常仅包含转让电力、燃气、热力等商品的履约义务。本集\n团通常在综合考虑了下列因素的基础上，以商品控制权转移给购买方时确认收入：取得商品的\n现时收款权利、商品所有权上的主要风险和报酬的转移、商品的法定所有权的转移、商品实物\n资产的转移、客户接受该商品。\n\n(1)  电力销售收入\n\n     本集团在电力输送至售电合同规定的电网，即客户取得电力的控制权时，确认销售收入\n     的实现。\n\n(2)  燃气销售收入\n\n     对于燃气销售，在同时满足下列条件时，根据每月定期抄表数量来确认收入：(a)                                       依照用\n     气合同，本集团享有现时收款权利；(b) 用户已使用或已接收天然气。\n\n\n\n\n\n\n\n\n\n\n\n                                                                                     183\n"
+          }
+        ],
+        "table_context": "相邻片段按原页顺序保留；续表的表头、单位与数据须共同引用。"
+      },
+      {
+        "evidence_id": "source-0014",
+        "document_version": "f44dd074f730046eb6775e90b183ebc5b625de3aa6a34ef6f78f35fbef7780ba",
+        "section_path": [
+          "第八节 财务报告",
+          "三、12) 以外的股权投资、应收款项、应付款项、借款、应付债券及股本等",
+          "23、 收入"
+        ],
+        "physical_pages": [
+          184
+        ],
+        "source_spans": [
+          {
+            "page": 184,
+            "start": 0,
+            "end": 1089,
+            "quote": "                                                                    深圳能源集团股份有限公司\n                                                           截至 2025年 12月 31日止年度财务报表\n\n\n\n(3)  热力销售收入\n\n     对于热力销售，本集团在热力供应至购热客户，购热客户取得热力控制权之时确认收\n     入。\n\n提供服务合同\n\n本集团与客户之间的提供服务合同通常包含垃圾处理、环卫及船舶运输等履约义务。\n\n(1)  垃圾处理收入\n\n     本集团在提供垃圾处理服务的过程中按实际垃圾处理量及合同约定单价确认收入。本集\n     团按实际垃圾处理量及协议约定的单价确认垃圾处理收入。\n\n(2)  环卫收入\n\n     本集团与当地环卫部门签订长期协议，提供环卫服务，每月根据协议确认相应的环卫收\n     入。\n\n(3)  运输收入\n\n     船舶运输业务主要是国内沿海普通货船运输和国际船舶普通货物运输，本集团提供的船\n     舶运输服务按照时段法确认收入，根据已运输的天数占预计运输总天数的比例确定履约\n     义务进度并相应确认收入。\n\n建造服务收入\n\n本集团与客户之间的建造合同通常包含管道燃气安装和污水处理工程履约义务，由于客户能够\n控制本集团履约过程中的在建资产，本集团将其作为在某一时段内履行的履约义务，按照履约\n进度确认收入，履约进度不能合理确定的除外。本集团按照按投入法，根据发生的成本确定提\n供服务的履约进度。对于履约进度不能合理确定时，本集团已经发生的成本预计能够得到补偿\n的，按照已经发生的成本金额确认收入，直到履约进度能够合理确定为止。\n\n对于   BOT  形式参与公共基础设施建设业务，本集团根据《企业会计准则解释第                                  14  号》的规\n定，PPP   项目提供建造服务的，按照建造过程中已发生的建造服务成本，采用投入法按照累积\n实际发生的成本占预计总建造成本的比例确定履约进度和建造服务单独售价。PPP                                       项目资产建\n造服务属于在某一时间段内履行的履约义务。\n\n\n\n\n\n\n\n\n                                                                                   184\n"
+          }
+        ],
+        "table_context": "相邻片段按原页顺序保留；续表的表头、单位与数据须共同引用。"
+      },
+      {
+        "evidence_id": "source-0015",
+        "document_version": "f44dd074f730046eb6775e90b183ebc5b625de3aa6a34ef6f78f35fbef7780ba",
+        "section_path": [
+          "第八节 财务报告",
+          "三、12) 以外的股权投资、应收款项、应付款项、借款、应付债券及股本等",
+          "23、 收入"
+        ],
+        "physical_pages": [
+          185
+        ],
+        "source_spans": [
+          {
+            "page": 185,
+            "start": 0,
+            "end": 187,
+            "quote": "                                                                              深圳能源集团股份有限公司\n                                                                     截至  2025年12月 31日止年度财务报表\n\n\n\n"
+          }
+        ],
+        "table_context": "相邻片段按原页顺序保留；续表的表头、单位与数据须共同引用。"
+      },
+      {
+        "evidence_id": "source-0016",
+        "document_version": "f44dd074f730046eb6775e90b183ebc5b625de3aa6a34ef6f78f35fbef7780ba",
+        "section_path": [
+          "第八节 财务报告",
+          "续期情况 转股条件 转换情况",
+          "49、 营业收入、营业成本"
+        ],
+        "physical_pages": [
+          248
+        ],
+        "source_spans": [
+          {
+            "page": 248,
+            "start": 2022,
+            "end": 2983,
+            "quote": "49、          营业收入、营业成本\n\n\n(1)          营业收入、营业成本\n\n\n                项目                                              2025   年                                                   2024   年\n                                                              收入                            成本                            收入                           成本\n                主营业务                        42,957,519,107.48             34,106,458,773.20             40,612,545,546.70            32,784,557,032.48\n                其他业务                            472,103,073.00                345,765,600.33                601,063,258.18               326,528,308.09\n                合计                          43,429,622,180.48             34,452,224,373.53             41,213,608,804.88             33,111,085,340.57\n\n\n\n\n\n\n\n\n\n\n\n\n\n                                                                                                                                                         248\n"
+          }
+        ],
+        "table_context": "相邻片段按原页顺序保留；续表的表头、单位与数据须共同引用。"
+      },
+      {
+        "evidence_id": "source-0017",
+        "document_version": "f44dd074f730046eb6775e90b183ebc5b625de3aa6a34ef6f78f35fbef7780ba",
+        "section_path": [
+          "第八节 财务报告",
+          "续期情况 转股条件 转换情况",
+          "49、 营业收入、营业成本"
+        ],
+        "physical_pages": [
+          249
+        ],
+        "source_spans": [
+          {
+            "page": 249,
+            "start": 0,
+            "end": 2180,
+            "quote": "                                                                                                                                     深圳能源集团股份有限公司\n                                                                                                                      截至    2025  年  12  月  31 日止年度财务报表\n\n\n\n(2)           合同产生的收入的情况\n\n\n                合同分类                                                                                                   2025     年                       2024     年\n                电力销售收入                                                                               29,636,740,879.13                27,309,951,590.24\n                燃气销售收入                                                                                 5,080,504,109.32                 4,882,728,016.63\n                垃圾处理收入                                                                                 2,288,655,102.30                 2,337,163,636.92\n                PPP     项目资产建造服务收入                                                                     1,980,877,938.88                 2,045,574,868.74\n                环卫收入                                                                                   1,522,175,826.31                 1,678,860,500.57\n                热力销售收入                                                                                    668,064,744.70                   677,935,026.34\n                管道燃气安装收入                                                                                  239,152,847.22                   363,640,909.50\n                污水处理工程收入                                                                                  166,829,115.63                   128,383,020.04\n                运输收入                                                                                      121,605,628.88                   132,601,718.37\n                其他                                                                                     1,725,015,988.11                 1,656,769,517.53\n                合计                                                                                   43,429,622,180.48                41,213,608,804.88\n\n\n\n\n"
+          }
+        ],
+        "table_context": "相邻片段按原页顺序保留；续表的表头、单位与数据须共同引用。"
+      }
+    ],
+    "limitations": [
+      "本回复仅基于选定章节回答两项定向问题，不对未读取章节或未提问要素作完整性判断。",
+      "金额单位除特别注明外为人民币元，比例按原文保留。"
+    ],
+    "supply_chain": null,
+    "generation": {
+      "prompt_version": "company_profile_workpaper.2026-12-01.stage-bound.v24",
+      "preprocessing_version": "toc_sections_native_layout.v9.nested-parenthetical-items",
+      "section_guide_version": "company_profile_section_guide.2026-12-06.focused-review.v11",
+      "selection": {
+        "purpose": "select_profile_sections",
+        "request_id": "bp-work-70729882f02371b72036a3f9:workpaper:sections",
+        "request_hash": "b5c5823931541e11380e7078b12adca61d3d975e9f85680ef92bf49334716b5a",
+        "response_hash": "0e695455549fd7f9784e41540fc57bd24c902abfb51f5752532dff8c36d8fd15",
+        "source_label": "zai:glm-5.3-flash",
+        "model": "glm-5.3-flash",
+        "selected_profile": "semantic_extraction__zai",
+        "logical_profile": "semantic_extraction",
+        "route_fingerprint": "071b70ff9d66daad2bc596512eb5cc12d4903d6b1880540d9533a743652f71d9",
+        "finish_reason": "stop",
+        "reasoning_effort": "high",
+        "contract_status": "accepted",
+        "usage": {
+          "input_tokens": 29129,
+          "output_tokens": 10639,
+          "total_tokens": 39768
+        },
+        "scope_kind": "report_heading_index",
+        "heading_count": 933,
+        "section_ids": [
+          "section-0001",
+          "section-0002",
+          "section-0003",
+          "section-0004",
+          "section-0005",
+          "section-0006",
+          "section-0007",
+          "section-0008",
+          "section-0009",
+          "section-0010",
+          "section-0011",
+          "section-0012",
+          "section-0013",
+          "section-0014",
+          "section-0015",
+          "section-0016",
+          "section-0017",
+          "section-0018",
+          "section-0019",
+          "section-0020",
+          "section-0021",
+          "section-0022",
+          "section-0023",
+          "section-0024",
+          "section-0025",
+          "section-0026",
+          "section-0027",
+          "section-0028",
+          "section-0029",
+          "section-0030",
+          "section-0031",
+          "section-0032",
+          "section-0033",
+          "section-0034",
+          "section-0035",
+          "section-0036",
+          "section-0037",
+          "section-0038",
+          "section-0039",
+          "section-0040",
+          "section-0041",
+          "section-0042",
+          "section-0043",
+          "section-0044",
+          "section-0045",
+          "section-0046",
+          "section-0047",
+          "section-0048",
+          "section-0049",
+          "section-0050",
+          "section-0051",
+          "section-0052",
+          "section-0053",
+          "section-0054",
+          "section-0055",
+          "section-0056",
+          "section-0057",
+          "section-0058",
+          "section-0059",
+          "section-0060",
+          "section-0061",
+          "section-0062",
+          "section-0063",
+          "section-0064",
+          "section-0065",
+          "section-0066",
+          "section-0067",
+          "section-0068",
+          "section-0069",
+          "section-0070",
+          "section-0071",
+          "section-0072",
+          "section-0073",
+          "section-0074",
+          "section-0075",
+          "section-0076",
+          "section-0077",
+          "section-0078",
+          "section-0079",
+          "section-0080",
+          "section-0081",
+          "section-0082",
+          "section-0083",
+          "section-0084",
+          "section-0085",
+          "section-0086",
+          "section-0087",
+          "section-0088",
+          "section-0089",
+          "section-0090",
+          "section-0091",
+          "section-0092",
+          "section-0093",
+          "section-0094",
+          "section-0095",
+          "section-0096",
+          "section-0097",
+          "section-0098",
+          "section-0099",
+          "section-0100",
+          "section-0101",
+          "section-0102",
+          "section-0103",
+          "section-0104",
+          "section-0105",
+          "section-0106",
+          "section-0107",
+          "section-0108",
+          "section-0109",
+          "section-0110",
+          "section-0111",
+          "section-0112",
+          "section-0113",
+          "section-0114",
+          "section-0115",
+          "section-0116",
+          "section-0117",
+          "section-0118",
+          "section-0119",
+          "section-0120",
+          "section-0121",
+          "section-0122",
+          "section-0123",
+          "section-0124",
+          "section-0125",
+          "section-0126",
+          "section-0127",
+          "section-0128",
+          "section-0129",
+          "section-0130",
+          "section-0131",
+          "section-0132",
+          "section-0133",
+          "section-0134",
+          "section-0135",
+          "section-0136",
+          "section-0137",
+          "section-0138",
+          "section-0139",
+          "section-0140",
+          "section-0141",
+          "section-0142",
+          "section-0143",
+          "section-0144",
+          "section-0145",
+          "section-0146",
+          "section-0147",
+          "section-0148",
+          "section-0149",
+          "section-0150",
+          "section-0151",
+          "section-0152",
+          "section-0153",
+          "section-0154",
+          "section-0155",
+          "section-0156",
+          "section-0157",
+          "section-0158",
+          "section-0159",
+          "section-0160",
+          "section-0161",
+          "section-0162",
+          "section-0163",
+          "section-0164",
+          "section-0165",
+          "section-0166",
+          "section-0167",
+          "section-0168",
+          "section-0169",
+          "section-0170",
+          "section-0171",
+          "section-0172",
+          "section-0173",
+          "section-0174",
+          "section-0175",
+          "section-0176",
+          "section-0177",
+          "section-0178",
+          "section-0179",
+          "section-0180",
+          "section-0181",
+          "section-0182",
+          "section-0183",
+          "section-0184",
+          "section-0185",
+          "section-0186",
+          "section-0187",
+          "section-0188",
+          "section-0189",
+          "section-0190",
+          "section-0191",
+          "section-0192",
+          "section-0193",
+          "section-0194",
+          "section-0195",
+          "section-0196",
+          "section-0197",
+          "section-0198",
+          "section-0199",
+          "section-0200",
+          "section-0201",
+          "section-0202",
+          "section-0203",
+          "section-0204",
+          "section-0205",
+          "section-0206",
+          "section-0207",
+          "section-0208",
+          "section-0209",
+          "section-0210",
+          "section-0211",
+          "section-0212",
+          "section-0213",
+          "section-0214",
+          "section-0215",
+          "section-0216",
+          "section-0217",
+          "section-0218",
+          "section-0219",
+          "section-0220",
+          "section-0221",
+          "section-0222",
+          "section-0223",
+          "section-0224",
+          "section-0225",
+          "section-0226",
+          "section-0227",
+          "section-0228",
+          "section-0229",
+          "section-0230",
+          "section-0231",
+          "section-0232",
+          "section-0233",
+          "section-0234",
+          "section-0235",
+          "section-0236",
+          "section-0237",
+          "section-0238",
+          "section-0239",
+          "section-0240",
+          "section-0241",
+          "section-0242",
+          "section-0243",
+          "section-0244",
+          "section-0245",
+          "section-0246",
+          "section-0247",
+          "section-0248",
+          "section-0249",
+          "section-0250",
+          "section-0251",
+          "section-0252",
+          "section-0253",
+          "section-0254",
+          "section-0255",
+          "section-0256",
+          "section-0257",
+          "section-0258",
+          "section-0259",
+          "section-0260",
+          "section-0261",
+          "section-0262",
+          "section-0263",
+          "section-0264",
+          "section-0265",
+          "section-0266",
+          "section-0267",
+          "section-0268",
+          "section-0269",
+          "section-0270",
+          "section-0271",
+          "section-0272",
+          "section-0273",
+          "section-0274",
+          "section-0275",
+          "section-0276",
+          "section-0277",
+          "section-0278",
+          "section-0279",
+          "section-0280",
+          "section-0281",
+          "section-0282",
+          "section-0283",
+          "section-0284",
+          "section-0285",
+          "section-0286",
+          "section-0287",
+          "section-0288",
+          "section-0289",
+          "section-0290",
+          "section-0291",
+          "section-0292",
+          "section-0293",
+          "section-0294",
+          "section-0295",
+          "section-0296",
+          "section-0297",
+          "section-0298",
+          "section-0299",
+          "section-0300",
+          "section-0301",
+          "section-0302",
+          "section-0303",
+          "section-0304",
+          "section-0305",
+          "section-0306",
+          "section-0307",
+          "section-0308",
+          "section-0309",
+          "section-0310",
+          "section-0311",
+          "section-0312",
+          "section-0313",
+          "section-0314",
+          "section-0315",
+          "section-0316",
+          "section-0317",
+          "section-0318",
+          "section-0319",
+          "section-0320",
+          "section-0321",
+          "section-0322",
+          "section-0323",
+          "section-0324",
+          "section-0325",
+          "section-0326",
+          "section-0327",
+          "section-0328",
+          "section-0329",
+          "section-0330",
+          "section-0331",
+          "section-0332",
+          "section-0333",
+          "section-0334",
+          "section-0335",
+          "section-0336",
+          "section-0337",
+          "section-0338",
+          "section-0339",
+          "section-0340",
+          "section-0341",
+          "section-0342",
+          "section-0343",
+          "section-0344",
+          "section-0345",
+          "section-0346",
+          "section-0347",
+          "section-0348",
+          "section-0349",
+          "section-0350",
+          "section-0351",
+          "section-0352",
+          "section-0353",
+          "section-0354",
+          "section-0355",
+          "section-0356",
+          "section-0357",
+          "section-0358",
+          "section-0359",
+          "section-0360",
+          "section-0361",
+          "section-0362",
+          "section-0363",
+          "section-0364",
+          "section-0365",
+          "section-0366",
+          "section-0367",
+          "section-0368",
+          "section-0369",
+          "section-0370",
+          "section-0371",
+          "section-0372",
+          "section-0373",
+          "section-0374",
+          "section-0375",
+          "section-0376",
+          "section-0377",
+          "section-0378",
+          "section-0379",
+          "section-0380",
+          "section-0381",
+          "section-0382",
+          "section-0383",
+          "section-0384",
+          "section-0385",
+          "section-0386",
+          "section-0387",
+          "section-0388",
+          "section-0389",
+          "section-0390",
+          "section-0391",
+          "section-0392",
+          "section-0393",
+          "section-0394",
+          "section-0395",
+          "section-0396",
+          "section-0397",
+          "section-0398",
+          "section-0399",
+          "section-0400",
+          "section-0401",
+          "section-0402",
+          "section-0403",
+          "section-0404",
+          "section-0405",
+          "section-0406",
+          "section-0407",
+          "section-0408",
+          "section-0409",
+          "section-0410",
+          "section-0411",
+          "section-0412",
+          "section-0413",
+          "section-0414",
+          "section-0415",
+          "section-0416",
+          "section-0417",
+          "section-0418",
+          "section-0419",
+          "section-0420",
+          "section-0421",
+          "section-0422",
+          "section-0423",
+          "section-0424",
+          "section-0425",
+          "section-0426",
+          "section-0427",
+          "section-0428",
+          "section-0429",
+          "section-0430",
+          "section-0431",
+          "section-0432",
+          "section-0433",
+          "section-0434",
+          "section-0435",
+          "section-0436",
+          "section-0437",
+          "section-0438",
+          "section-0439",
+          "section-0440",
+          "section-0441",
+          "section-0442",
+          "section-0443",
+          "section-0444",
+          "section-0445",
+          "section-0446",
+          "section-0447",
+          "section-0448",
+          "section-0449",
+          "section-0450",
+          "section-0451",
+          "section-0452",
+          "section-0453",
+          "section-0454",
+          "section-0455",
+          "section-0456",
+          "section-0457",
+          "section-0458",
+          "section-0459",
+          "section-0460",
+          "section-0461",
+          "section-0462",
+          "section-0463",
+          "section-0464",
+          "section-0465",
+          "section-0466",
+          "section-0467",
+          "section-0468",
+          "section-0469",
+          "section-0470",
+          "section-0471",
+          "section-0472",
+          "section-0473",
+          "section-0474",
+          "section-0475",
+          "section-0476",
+          "section-0477",
+          "section-0478",
+          "section-0479",
+          "section-0480",
+          "section-0481",
+          "section-0482",
+          "section-0483",
+          "section-0484",
+          "section-0485",
+          "section-0486",
+          "section-0487",
+          "section-0488",
+          "section-0489",
+          "section-0490",
+          "section-0491",
+          "section-0492",
+          "section-0493",
+          "section-0494",
+          "section-0495",
+          "section-0496",
+          "section-0497",
+          "section-0498",
+          "section-0499",
+          "section-0500",
+          "section-0501",
+          "section-0502",
+          "section-0503",
+          "section-0504",
+          "section-0505",
+          "section-0506",
+          "section-0507",
+          "section-0508",
+          "section-0509",
+          "section-0510",
+          "section-0511",
+          "section-0512",
+          "section-0513",
+          "section-0514",
+          "section-0515",
+          "section-0516",
+          "section-0517",
+          "section-0518",
+          "section-0519",
+          "section-0520",
+          "section-0521",
+          "section-0522",
+          "section-0523",
+          "section-0524",
+          "section-0525",
+          "section-0526",
+          "section-0527",
+          "section-0528",
+          "section-0529",
+          "section-0530",
+          "section-0531",
+          "section-0532",
+          "section-0533",
+          "section-0534",
+          "section-0535",
+          "section-0536",
+          "section-0537",
+          "section-0538",
+          "section-0539",
+          "section-0540",
+          "section-0541",
+          "section-0542",
+          "section-0543",
+          "section-0544",
+          "section-0545",
+          "section-0546",
+          "section-0547",
+          "section-0548",
+          "section-0549",
+          "section-0550",
+          "section-0551",
+          "section-0552",
+          "section-0553",
+          "section-0554",
+          "section-0555",
+          "section-0556",
+          "section-0557",
+          "section-0558",
+          "section-0559",
+          "section-0560",
+          "section-0561",
+          "section-0562",
+          "section-0563",
+          "section-0564",
+          "section-0565",
+          "section-0566",
+          "section-0567",
+          "section-0568",
+          "section-0569",
+          "section-0570",
+          "section-0571",
+          "section-0572",
+          "section-0573",
+          "section-0574",
+          "section-0575",
+          "section-0576",
+          "section-0577",
+          "section-0578",
+          "section-0579",
+          "section-0580",
+          "section-0581",
+          "section-0582",
+          "section-0583",
+          "section-0584",
+          "section-0585",
+          "section-0586",
+          "section-0587",
+          "section-0588",
+          "section-0589",
+          "section-0590",
+          "section-0591",
+          "section-0592",
+          "section-0593",
+          "section-0594",
+          "section-0595",
+          "section-0596",
+          "section-0597",
+          "section-0598",
+          "section-0599",
+          "section-0600",
+          "section-0601",
+          "section-0602",
+          "section-0603",
+          "section-0604",
+          "section-0605",
+          "section-0606",
+          "section-0607",
+          "section-0608",
+          "section-0609",
+          "section-0610",
+          "section-0611",
+          "section-0612",
+          "section-0613",
+          "section-0614",
+          "section-0615",
+          "section-0616",
+          "section-0617",
+          "section-0618",
+          "section-0619",
+          "section-0620",
+          "section-0621",
+          "section-0622",
+          "section-0623",
+          "section-0624",
+          "section-0625",
+          "section-0626",
+          "section-0627",
+          "section-0628",
+          "section-0629",
+          "section-0630",
+          "section-0631",
+          "section-0632",
+          "section-0633",
+          "section-0634",
+          "section-0635",
+          "section-0636",
+          "section-0637",
+          "section-0638",
+          "section-0639",
+          "section-0640",
+          "section-0641",
+          "section-0642",
+          "section-0643",
+          "section-0644",
+          "section-0645",
+          "section-0646",
+          "section-0647",
+          "section-0648",
+          "section-0649",
+          "section-0650",
+          "section-0651",
+          "section-0652",
+          "section-0653",
+          "section-0654",
+          "section-0655",
+          "section-0656",
+          "section-0657",
+          "section-0658",
+          "section-0659",
+          "section-0660",
+          "section-0661",
+          "section-0662",
+          "section-0663",
+          "section-0664",
+          "section-0665",
+          "section-0666",
+          "section-0667",
+          "section-0668",
+          "section-0669",
+          "section-0670",
+          "section-0671",
+          "section-0672",
+          "section-0673",
+          "section-0674",
+          "section-0675",
+          "section-0676",
+          "section-0677",
+          "section-0678",
+          "section-0679",
+          "section-0680",
+          "section-0681",
+          "section-0682",
+          "section-0683",
+          "section-0684",
+          "section-0685",
+          "section-0686",
+          "section-0687",
+          "section-0688",
+          "section-0689",
+          "section-0690",
+          "section-0691",
+          "section-0692",
+          "section-0693",
+          "section-0694",
+          "section-0695",
+          "section-0696",
+          "section-0697",
+          "section-0698",
+          "section-0699",
+          "section-0700",
+          "section-0701",
+          "section-0702",
+          "section-0703",
+          "section-0704",
+          "section-0705",
+          "section-0706",
+          "section-0707",
+          "section-0708",
+          "section-0709",
+          "section-0710",
+          "section-0711",
+          "section-0712",
+          "section-0713",
+          "section-0714",
+          "section-0715",
+          "section-0716",
+          "section-0717",
+          "section-0718",
+          "section-0719",
+          "section-0720",
+          "section-0721",
+          "section-0722",
+          "section-0723",
+          "section-0724",
+          "section-0725",
+          "section-0726",
+          "section-0727",
+          "section-0728",
+          "section-0729",
+          "section-0730",
+          "section-0731",
+          "section-0732",
+          "section-0733",
+          "section-0734",
+          "section-0735",
+          "section-0736",
+          "section-0737",
+          "section-0738",
+          "section-0739",
+          "section-0740",
+          "section-0741",
+          "section-0742",
+          "section-0743",
+          "section-0744",
+          "section-0745",
+          "section-0746",
+          "section-0747",
+          "section-0748",
+          "section-0749",
+          "section-0750",
+          "section-0751",
+          "section-0752",
+          "section-0753",
+          "section-0754",
+          "section-0755",
+          "section-0756",
+          "section-0757",
+          "section-0758",
+          "section-0759",
+          "section-0760",
+          "section-0761",
+          "section-0762",
+          "section-0763",
+          "section-0764",
+          "section-0765",
+          "section-0766",
+          "section-0767",
+          "section-0768",
+          "section-0769",
+          "section-0770",
+          "section-0771",
+          "section-0772",
+          "section-0773",
+          "section-0774",
+          "section-0775",
+          "section-0776",
+          "section-0777",
+          "section-0778",
+          "section-0779",
+          "section-0780",
+          "section-0781",
+          "section-0782",
+          "section-0783",
+          "section-0784",
+          "section-0785",
+          "section-0786",
+          "section-0787",
+          "section-0788",
+          "section-0789",
+          "section-0790",
+          "section-0791",
+          "section-0792",
+          "section-0793",
+          "section-0794",
+          "section-0795",
+          "section-0796",
+          "section-0797",
+          "section-0798",
+          "section-0799",
+          "section-0800",
+          "section-0801",
+          "section-0802",
+          "section-0803",
+          "section-0804",
+          "section-0805",
+          "section-0806",
+          "section-0807",
+          "section-0808",
+          "section-0809",
+          "section-0810",
+          "section-0811",
+          "section-0812",
+          "section-0813",
+          "section-0814",
+          "section-0815",
+          "section-0816",
+          "section-0817",
+          "section-0818",
+          "section-0819",
+          "section-0820",
+          "section-0821",
+          "section-0822",
+          "section-0823",
+          "section-0824",
+          "section-0825",
+          "section-0826",
+          "section-0827",
+          "section-0828",
+          "section-0829",
+          "section-0830",
+          "section-0831",
+          "section-0832",
+          "section-0833",
+          "section-0834",
+          "section-0835",
+          "section-0836",
+          "section-0837",
+          "section-0838",
+          "section-0839",
+          "section-0840",
+          "section-0841",
+          "section-0842",
+          "section-0843",
+          "section-0844",
+          "section-0845",
+          "section-0846",
+          "section-0847",
+          "section-0848",
+          "section-0849",
+          "section-0850",
+          "section-0851",
+          "section-0852",
+          "section-0853",
+          "section-0854",
+          "section-0855",
+          "section-0856",
+          "section-0857",
+          "section-0858",
+          "section-0859",
+          "section-0860",
+          "section-0861",
+          "section-0862",
+          "section-0863",
+          "section-0864",
+          "section-0865",
+          "section-0866",
+          "section-0867",
+          "section-0868",
+          "section-0869",
+          "section-0870",
+          "section-0871",
+          "section-0872",
+          "section-0873",
+          "section-0874",
+          "section-0875",
+          "section-0876",
+          "section-0877",
+          "section-0878",
+          "section-0879",
+          "section-0880",
+          "section-0881",
+          "section-0882",
+          "section-0883",
+          "section-0884",
+          "section-0885",
+          "section-0886",
+          "section-0887",
+          "section-0888",
+          "section-0889",
+          "section-0890",
+          "section-0891",
+          "section-0892",
+          "section-0893",
+          "section-0894",
+          "section-0895",
+          "section-0896",
+          "section-0897",
+          "section-0898",
+          "section-0899",
+          "section-0900",
+          "section-0901",
+          "section-0902",
+          "section-0903",
+          "section-0904",
+          "section-0905",
+          "section-0906",
+          "section-0907",
+          "section-0908",
+          "section-0909",
+          "section-0910",
+          "section-0911",
+          "section-0912",
+          "section-0913",
+          "section-0914",
+          "section-0915",
+          "section-0916",
+          "section-0917",
+          "section-0918",
+          "section-0919",
+          "section-0920",
+          "section-0921",
+          "section-0922",
+          "section-0923",
+          "section-0924",
+          "section-0925",
+          "section-0926",
+          "section-0927",
+          "section-0928",
+          "section-0929",
+          "section-0930",
+          "section-0931",
+          "section-0932",
+          "section-0933"
+        ],
+        "physical_pages": []
+      },
+      "extraction": {
+        "purpose": "extract_profile_workpaper",
+        "request_id": "bp-work-70729882f02371b72036a3f9:workpaper:extract",
+        "request_hash": "39e11416f4e0c7cb8f86da6b3326fe5d1a20ef7c175ef1b8b0568014b8e7f7b8",
+        "response_hash": "49f4a03d6dcafd87b30b7ec0005ea7e4382569adaaa7752eb58d7f67ec2a1b22",
+        "source_label": "scorpio:deepseek-flash",
+        "model": "deepseek-v4-flash",
+        "selected_profile": "semantic_extraction__scorpio_deepseek",
+        "logical_profile": "semantic_extraction",
+        "route_fingerprint": "071b70ff9d66daad2bc596512eb5cc12d4903d6b1880540d9533a743652f71d9",
+        "finish_reason": "stop",
+        "reasoning_effort": "high",
+        "contract_status": "accepted",
+        "usage": {
+          "input_tokens": 15592,
+          "output_tokens": 16589,
+          "total_tokens": 32181
+        },
+        "scope_kind": "selected_source_sections",
+        "heading_count": null,
+        "section_ids": [
+          "section-0022",
+          "section-0026",
+          "section-0028",
+          "section-0031",
+          "section-0048",
+          "section-0049",
+          "section-0058",
+          "section-0639",
+          "section-0646",
+          "section-0806"
+        ],
+        "physical_pages": [
+          10,
+          11,
+          12,
+          15,
+          16,
+          18,
+          177,
+          181,
+          182,
+          183,
+          184,
+          185,
+          248,
+          249
+        ]
+      },
+      "local_metric_format_policy": "source_metric_unparsed_value_null.v4.local-preservation"
+    },
+    "quality_review": {
+      "status": "completed_with_open_findings",
+      "policy_version": "company_profile_workpaper_review.v19.focused-source-review",
+      "original_draft_hash": "0e8a2c90a6a98cb3c80321ed88dcd47d7a2f68e9d39f75b7a3e161d75545bf63",
+      "findings": [
+        {
+          "finding_id": "S01:F-01",
+          "element": "products_services",
+          "severity": "material",
+          "issue_type": "wrong_subject",
+          "affected_fact_id": "PS-02",
+          "related_fact_id": null,
+          "evidence_ids": [
+            "source-0003"
+          ],
+          "explanation": "原文支持深能源（深圳）创新技术有限公司于2025年入驻园区及相关培育目标，但未说明该具名主体与报告主体的股权或控制关系。不能仅凭名称和其出现于数智服务板块整合的叙述中，确认其为集团子公司。",
+          "resolution": "subject_scope_limited",
+          "original_fact": {
+            "fact_id": "PS-02",
+            "text": "深能源（深圳）创新技术有限公司入驻深圳河套科创中心园区，着力培育打造‘产业技术化’载体，抢占数智服务市场高地。",
+            "subject_scope": "named_subsidiary",
+            "period": "2025年度",
+            "evidence_ids": [
+              "source-0003"
+            ],
+            "metrics": [],
+            "uncertainty_reason": null
+          },
+          "revised_fact": null,
+          "subject_scope_limit": {
+            "fact_sha256": "8ae0fffe07094757cefe1795a8d13f096a2f418a1d7e479292cfb5c68642ccaa",
+            "narrative_supported": true,
+            "period_supported": true,
+            "evidence_supported": true
+          },
+          "subject_scope_evidence_policy": "source_review_known_context_evidence.v1"
+        },
+        {
+          "finding_id": "S01:F-02",
+          "element": "products_services",
+          "severity": "material",
+          "issue_type": "wrong_unit_or_denominator",
+          "affected_fact_id": "PS-07",
+          "related_fact_id": null,
+          "evidence_ids": [
+            "source-0017"
+          ],
+          "explanation": "所引表格支持合同收入分类、未单列数智服务以及2025年「其他」行的原始数值1,725,015,988.11，但该片段未列金额单位，不能确认叙述和指标中的「元」。应补引适用于该表的单位说明，或收窄金额表述。指标还须保留「合同产生的收入—其他」这一分类口径，不能把该行当作集团收入合计或与营业收入构成表的「其他」等同。",
+          "resolution": "corrected_pending_trust",
+          "original_fact": {
+            "fact_id": "PS-07",
+            "text": "合同产生的收入分类列示电力销售、燃气销售、垃圾处理、PPP项目资产建造服务、环卫、热力销售、管道燃气安装、污水处理工程、运输及其他；表内未出现数智服务单独行，其他收入为1,725,015,988.11元。",
+            "subject_scope": "consolidated_group",
+            "period": "2025年度",
+            "evidence_ids": [
+              "source-0017"
+            ],
+            "metrics": [
+              {
+                "name": "其他收入",
+                "raw_value": "1,725,015,988.11",
+                "value": null,
+                "unit": "元",
+                "source_unit": null,
+                "currency": null,
+                "subject_scope": "consolidated_group",
+                "period": "2025年度",
+                "comparison_basis": null,
+                "qualifier": "exact",
+                "uncertainty_reason": "程序说明：v4单指标格式保真；保留原文和null，不推断数值或符号。"
+              }
+            ],
+            "uncertainty_reason": null
+          },
+          "revised_fact": {
+            "fact_id": "PS-07",
+            "text": "合同产生的收入分类列示电力销售、燃气销售、垃圾处理、PPP项目资产建造服务、环卫、热力销售、管道燃气安装、污水处理工程、运输及其他；该表片段未列数智服务单独行；合同分类中的「其他」金额栏为1,725,015,988.11，但该表片段未列金额单位。",
+            "subject_scope": "consolidated_group",
+            "period": "2025年度",
+            "evidence_ids": [
+              "source-0017"
+            ],
+            "metrics": [
+              {
+                "name": "合同产生的收入—其他（合同分类）",
+                "raw_value": "1,725,015,988.11",
+                "value": null,
+                "unit": null,
+                "source_unit": null,
+                "currency": null,
+                "subject_scope": "consolidated_group",
+                "period": "2025年度",
+                "comparison_basis": null,
+                "qualifier": "exact",
+                "uncertainty_reason": "该表片段未列金额单位，不能确认金额单位为元；该行仅为合同产生的收入分类中的「其他」，不等同于营业收入构成表中的「其他」或集团收入合计。；程序说明：v4单指标格式保真；保留原文和null，不推断数值或符号。"
+              }
+            ],
+            "uncertainty_reason": "该表片段未列金额单位，不能确认「其他」金额的货币单位；「其他」仅为合同产生的收入分类行，不等同于营业收入构成表的「其他」或集团收入合计。"
+          }
+        },
+        {
+          "finding_id": "S01:F-03",
+          "element": "products_services",
+          "severity": "material",
+          "issue_type": "unsupported_claim",
+          "affected_fact_id": "PS-N1",
+          "related_fact_id": null,
+          "evidence_ids": [
+            "source-0003"
+          ],
+          "explanation": "原句将两个项目并列在「投产」之前，但原文仅披露光明国际汽车城智慧能源项目入选国家（深圳）气候投融资项目双库，明确投产的是深圳会展中心「光储充放检」一体化项目。应分开写明两个项目的进展，并保留仅就该节未明确外部客户交付及对价作出的限定。",
+          "resolution": "corrected_pending_trust",
+          "original_fact": {
+            "fact_id": "PS-N1",
+            "text": "该节披露数智服务板块整合、一体化财务平台覆盖217家企业、司库系统上线、AI+能源在5个场站应用，以及光明国际汽车城智慧能源项目和深圳会展中心‘光储充放检’一体化项目投产；从该节看，主要描述板块建设、内部数字化和综合能源项目，未明确其向集团外客户交付的产品服务清单、合同职责、交付成果及对价方式。",
+            "subject_scope": "consolidated_group",
+            "period": "2025年度",
+            "evidence_ids": [
+              "source-0003"
+            ],
+            "metrics": [],
+            "uncertainty_reason": null
+          },
+          "revised_fact": {
+            "fact_id": "PS-N1",
+            "text": "该节披露数智服务板块整合、一体化财务平台覆盖217家企业、司库系统在深圳市国资国企中率先全面上线，以及新能源功率预测大模型在5个场站应用；综合能源方面，光明国际汽车城智慧能源项目入选国家（深圳）气候投融资项目双库，深圳会展中心“光储充放检”一体化项目投产。从该节看，未明确数智服务向集团外客户实际交付的产品或服务清单、合同职责、交付成果及对价方式。",
+            "subject_scope": "consolidated_group",
+            "period": "2025年度",
+            "evidence_ids": [
+              "source-0003"
+            ],
+            "metrics": [],
+            "uncertainty_reason": null
+          }
+        },
+        {
+          "finding_id": "S01:F-04",
+          "element": "revenue_model",
+          "severity": "minor",
+          "issue_type": "contradicts_source",
+          "affected_fact_id": "RM-02",
+          "related_fact_id": null,
+          "evidence_ids": [
+            "source-0010"
+          ],
+          "explanation": "叙述在引入条件时保留了「或其他金融资产」，但在说明无形资产差额的确认基础时缩成了「可确定现金权利」。原文在计算该差额时也明确包括有权收取的可确定金额的其他金融资产，应在差额条款中保留这一限定。",
+          "resolution": "corrected_pending_trust",
+          "original_fact": {
+            "fact_id": "RM-02",
+            "text": "对作为主要责任人为政府提供的PPP项目，若在运营期间有权收取可确定金额现金（或其他金融资产），在仅取决于时间流逝的收款权利之前，将PPP项目资产对价金额或确认的建造收入金额确认为合同资产；取得无条件收款权利时转为应收款项；项目资产达到预定可使用状态时，对价/建造收入超过可确定现金权利的部分确认为无形资产。若有权向公共产品服务对象收费但金额不确定，则在项目资产达到预定可使用状态时将对价/建造收入确认为无形资产。",
+            "subject_scope": "consolidated_group",
+            "period": "2025年度",
+            "evidence_ids": [
+              "source-0010"
+            ],
+            "metrics": [],
+            "uncertainty_reason": null
+          },
+          "revised_fact": {
+            "fact_id": "RM-02",
+            "text": "对作为主要责任人为政府提供的PPP项目，若在运营期间有权收取可确定金额现金（或其他金融资产），在拥有收取该对价的权利（仅取决于时间流逝）之前，将相关PPP项目资产的对价金额或确认的建造收入金额确认为合同资产；在拥有该权利（仅取决于时间流逝）时，将相关对价/建造收入金额确认为应收款项并按金融工具会计政策处理；项目资产达到预定可使用状态时，将对价/建造收入金额超过有权收取可确定金额现金（或其他金融资产）的差额确认为无形资产。若有权向获取公共产品和服务的对象收取费用但收费金额不确定，该权利不构成无条件收取现金的权利，在项目资产达到预定可使用状态时将对价/建造收入金额确认为无形资产，并按无形资产会计政策处理。",
+            "subject_scope": "consolidated_group",
+            "period": "2025年度",
+            "evidence_ids": [
+              "source-0010"
+            ],
+            "metrics": [],
+            "uncertainty_reason": null
+          }
+        },
+        {
+          "finding_id": "M:F-01",
+          "element": "revenue_model",
+          "severity": "material",
+          "issue_type": "material_omission",
+          "affected_fact_id": null,
+          "related_fact_id": null,
+          "evidence_ids": [
+            "source-0011"
+          ],
+          "explanation": "现稿区分了建造期与运营期的收入，但遗漏了与多项对价如何区分直接相关的集团会计政策：同一合同包含两项或多项履约义务时，集团在合同开始日按各项承诺商品或服务的单独售价的相对比例分摊交易价格，并以分摊后的交易价格计量各项收入。这是有条件适用的一般规则，不能据此认定某个已运营项目的建造、垃圾处理和上网售电均属于同一合同。",
+          "resolution": "corrected_pending_trust",
+          "original_fact": null,
+          "revised_fact": {
+            "fact_id": "review-add:M:F-01",
+            "text": "同一合同包含两项或多项履约义务的，本集团在合同开始日按照各单项履约义务所承诺商品或服务的单独售价的相对比例，将交易价格分摊至各单项履约义务，并按分摊至各单项履约义务的交易价格计量收入；单独售价无法直接观察的，本集团综合考虑能够合理取得的全部相关信息，并最大限度采用可观察输入值估计单独售价。",
+            "subject_scope": "consolidated_group",
+            "period": "2025年度",
+            "evidence_ids": [
+              "source-0011"
+            ],
+            "metrics": [],
+            "uncertainty_reason": "该规则为一般会计政策，不能据此认定某个已运营项目的建造、垃圾处理和上网售电均属于同一合同。"
+          }
+        }
+      ],
+      "checked_fact_ids": [
+        "PS-01",
+        "PS-02",
+        "PS-03",
+        "PS-04",
+        "PS-05",
+        "PS-06",
+        "PS-07",
+        "PS-N1",
+        "RM-01",
+        "RM-02",
+        "RM-03",
+        "RM-04",
+        "RM-05",
+        "RM-06",
+        "RM-N1"
+      ],
+      "calls": [
+        {
+          "purpose": "review_profile_workpaper",
+          "request_id": "bp-work-70729882f02371b72036a3f9:workpaper:review:shard-01",
+          "request_hash": "81f26caa9b854ded8263c15f670aa11b5219d3553caa4e73d4b3965602ba3e65",
+          "response_hash": "8c63a91e084c59d20cf408a0fa2952f0ff25989b23dd29af274a2c92326d6bda",
+          "source_label": "scorpio:chatgpt-sol",
+          "model": "gpt-6.2-sol",
+          "selected_profile": "workpaper_review__scorpio_chatgpt_sol",
+          "logical_profile": "workpaper_review",
+          "route_fingerprint": "be576e9c85a9e5451cd787ce53d2961c01db33ba928e815b87b35390e6b4a69f",
+          "finish_reason": "stop",
+          "reasoning_effort": "xhigh",
+          "contract_status": "accepted",
+          "usage": {
+            "input_tokens": 8845,
+            "output_tokens": 4039,
+            "total_tokens": 12884
+          },
+          "scope_kind": "selected_source_sections",
+          "heading_count": null,
+          "section_ids": [
+            "section-0028",
+            "section-0031",
+            "section-0048",
+            "section-0049",
+            "section-0639",
+            "section-0806"
+          ],
+          "physical_pages": [
+            11,
+            15,
+            177,
+            249
+          ]
+        },
+        {
+          "purpose": "review_profile_workpaper",
+          "request_id": "bp-work-70729882f02371b72036a3f9:workpaper:review:shard-02",
+          "request_hash": "6d388f2fb645e34b1106b4d60495c88fc838a552d5afe6fcd97af2a3a61ecfa6",
+          "response_hash": "0ef2f442d035b756a68b72141887565d33be3e7c3afe3e818615bc1a4c44ec61",
+          "source_label": "scorpio:grok-4.7",
+          "model": "grok-4.7",
+          "selected_profile": "workpaper_review__scorpio_grok",
+          "logical_profile": "workpaper_review",
+          "route_fingerprint": "be576e9c85a9e5451cd787ce53d2961c01db33ba928e815b87b35390e6b4a69f",
+          "finish_reason": "stop",
+          "reasoning_effort": "high",
+          "contract_status": "accepted",
+          "usage": {
+            "input_tokens": 9139,
+            "output_tokens": 34,
+            "total_tokens": 23804
+          },
+          "scope_kind": "selected_source_sections",
+          "heading_count": null,
+          "section_ids": [
+            "section-0058",
+            "section-0639",
+            "section-0646",
+            "section-0806"
+          ],
+          "physical_pages": [
+            18,
+            177,
+            183,
+            184,
+            249
+          ]
+        },
+        {
+          "purpose": "review_profile_workpaper",
+          "request_id": "bp-work-70729882f02371b72036a3f9:workpaper:review:macro",
+          "request_hash": "7216b09503492189edd5485adfe194335d4bab77588466a7cebec79e6f973ce6",
+          "response_hash": "80e171483de5a5c49c1096a7a4cd869b6f85c518bbb8a6743e6cc9ccc9d9fdde",
+          "source_label": "scorpio:chatgpt-sol",
+          "model": "gpt-6.2-sol",
+          "selected_profile": "workpaper_review__scorpio_chatgpt_sol",
+          "logical_profile": "workpaper_review",
+          "route_fingerprint": "be576e9c85a9e5451cd787ce53d2961c01db33ba928e815b87b35390e6b4a69f",
+          "finish_reason": "stop",
+          "reasoning_effort": "xhigh",
+          "contract_status": "accepted",
+          "usage": {
+            "input_tokens": 15912,
+            "output_tokens": 3282,
+            "total_tokens": 19194
+          },
+          "scope_kind": "selected_source_sections",
+          "heading_count": null,
+          "section_ids": [
+            "section-0022",
+            "section-0026",
+            "section-0028",
+            "section-0031",
+            "section-0048",
+            "section-0049",
+            "section-0058",
+            "section-0639",
+            "section-0646",
+            "section-0806"
+          ],
+          "physical_pages": [
+            10,
+            11,
+            12,
+            15,
+            16,
+            18,
+            177,
+            181,
+            182,
+            183,
+            184,
+            185,
+            248,
+            249
+          ]
+        },
+        {
+          "purpose": "repair_profile_workpaper",
+          "request_id": "bp-work-70729882f02371b72036a3f9:workpaper:repair",
+          "request_hash": "542cf9b1198d1081e5e35a58a16e2b5b11be20924114e911717d3be3c5f4a032",
+          "response_hash": "717d7338550906077816060c07675665545b56a2b96d05bdcef0f47e06610501",
+          "source_label": "scorpio:deepseek-flash",
+          "model": "deepseek-v4-flash",
+          "selected_profile": "semantic_extraction__scorpio_deepseek",
+          "logical_profile": "semantic_extraction",
+          "route_fingerprint": "071b70ff9d66daad2bc596512eb5cc12d4903d6b1880540d9533a743652f71d9",
+          "finish_reason": "stop",
+          "reasoning_effort": "high",
+          "contract_status": "accepted",
+          "usage": {
+            "input_tokens": 11508,
+            "output_tokens": 5367,
+            "total_tokens": 16875
+          },
+          "scope_kind": "selected_source_sections",
+          "heading_count": null,
+          "section_ids": [
+            "section-0022",
+            "section-0026",
+            "section-0028",
+            "section-0031",
+            "section-0048",
+            "section-0049",
+            "section-0058",
+            "section-0639",
+            "section-0646",
+            "section-0806"
+          ],
+          "physical_pages": [
+            10,
+            11,
+            12,
+            15,
+            16,
+            18,
+            177,
+            181,
+            182,
+            183,
+            184,
+            185,
+            248,
+            249
+          ]
+        },
+        {
+          "purpose": "verify_profile_workpaper_repair",
+          "request_id": "bp-work-70729882f02371b72036a3f9:workpaper:repair-verify",
+          "request_hash": "5bb7ed401ec3c8b16afba718fb576f4142e138d8b6f1d571a8df0cd47a64cbd9",
+          "response_hash": "4347bf5d427a84fb7cd22b1400ee4ace7817fbba8dcba8228a4020decabaf932",
+          "source_label": "scorpio:grok-4.7",
+          "model": "grok-4.7",
+          "selected_profile": "workpaper_review__scorpio_grok",
+          "logical_profile": "workpaper_review",
+          "route_fingerprint": "be576e9c85a9e5451cd787ce53d2961c01db33ba928e815b87b35390e6b4a69f",
+          "finish_reason": "stop",
+          "reasoning_effort": "high",
+          "contract_status": "accepted",
+          "usage": {
+            "input_tokens": 17914,
+            "output_tokens": 1134,
+            "total_tokens": 29625
+          },
+          "scope_kind": "selected_source_sections",
+          "heading_count": null,
+          "section_ids": [
+            "section-0022",
+            "section-0026",
+            "section-0028",
+            "section-0031",
+            "section-0048",
+            "section-0049",
+            "section-0058",
+            "section-0639",
+            "section-0646",
+            "section-0806"
+          ],
+          "physical_pages": [
+            10,
+            11,
+            12,
+            15,
+            16,
+            18,
+            177,
+            181,
+            182,
+            183,
+            184,
+            185,
+            248,
+            249
+          ]
+        }
+      ],
+      "retained_request_ids": [],
+      "locally_revalidated_request_ids": [],
+      "error": null,
+      "checked_fact_hashes": {
+        "PS-01": "1a12533c0e34e9bb31c6d8701458680c115083e278a1c590806cf6a757ba5c07",
+        "PS-02": "8ae0fffe07094757cefe1795a8d13f096a2f418a1d7e479292cfb5c68642ccaa",
+        "PS-03": "27e1bb2508d4cf680a8346ac8df5bcdd631d3ca6bc4f85a1ae5a3a33e280c3b7",
+        "PS-04": "ee902c7e38f850232f9bf92e57bdfa092718eaf7226af45eae48af22d9ea93a6",
+        "PS-05": "1ac9ed35d4c933a5ade092b3bbb475600815c0f00179a4cb20a3d39325c0dda5",
+        "PS-06": "cdfb93c65d4a71f10d04b24a21ace807be577653ca08bed5d6acbfa1dd596750",
+        "PS-07": "f20a0640b2aab601cb91808fb520832ef445b9ca0fee928069aaf6a8f971a0a0",
+        "PS-N1": "ee45b7eea6ec9752ca9c07a4ea63c23882e3b2946aacdbe9cca800701b4cbd5e",
+        "RM-01": "3355682ab8155d2d5f290565377e1f866a6c7d879609022e51019f0ea7ddd4b7",
+        "RM-02": "e7fdcf2ad40532b30289dc6c6b7bb203e4f2cb74a2dde9e50cff8a29ef61659d",
+        "RM-03": "5124dd66954f7c397ac512efeb05165e5029a636c8149a6ce56b684bf25f6640",
+        "RM-04": "b83bbc635a0826f3646a6821d2b4d66f858bb477ddda01104f96ba423f59526b",
+        "RM-05": "a06f848137ac9c48e83cd50b6bd3fdedf846adfe6697bf6847b370f0b72b76ad",
+        "RM-06": "3ca3734f49e2f890ff96ace1d0aeea2d0fdc3834319bad1ff59bde881d060afb",
+        "RM-N1": "cd8514986f5ecfdda2ae3e8c895384ecf1c74b57391a42cb63b54e436d2db86c"
+      },
+      "metric_limit_policy": "source_review_exact_metric_limits.v1",
+      "subject_scope_limit_policy": "source_review_exact_subject_limits.v1",
+      "local_metric_format_policy": "source_metric_unparsed_value_null.v4.local-preservation",
+      "source_acquisition_policy": "source_acquisition.v1",
+      "source_request_outcomes": [
+        {
+          "request_id": "source-request-dc2e55f20c952cd6d8f3ffe8",
+          "status": "partial",
+          "supporting_fact_ids": [
+            "RM-01",
+            "RM-02",
+            "RM-03",
+            "RM-04",
+            "RM-05",
+            "RM-N1",
+            "review-add:M:F-01"
+          ],
+          "supporting_fact_hashes": {
+            "RM-01": "3355682ab8155d2d5f290565377e1f866a6c7d879609022e51019f0ea7ddd4b7",
+            "RM-02": "fe3ebd485cd754e4e9f228fe6469dedffc6bad587cd99d4fb9eb1309c6cec65e",
+            "RM-03": "5124dd66954f7c397ac512efeb05165e5029a636c8149a6ce56b684bf25f6640",
+            "RM-04": "b83bbc635a0826f3646a6821d2b4d66f858bb477ddda01104f96ba423f59526b",
+            "RM-05": "a06f848137ac9c48e83cd50b6bd3fdedf846adfe6697bf6847b370f0b72b76ad",
+            "RM-N1": "cd8514986f5ecfdda2ae3e8c895384ecf1c74b57391a42cb63b54e436d2db86c",
+            "review-add:M:F-01": "7d75ef6b681052c695d47baa5ecf2d34d67331b8b013825a071f66ba17585ba4"
+          },
+          "judgment_request_id": "bp-work-70729882f02371b72036a3f9:workpaper:repair-verify",
+          "reason": "已核对材料在政策层面说明地方政府为特许经营授予方，运营期可收取垃圾处理费和上网电费；垃圾处理按实际处理量及合同单价、环卫按与当地环卫部门的长期协议按月、售电在电力送入合同规定电网时确认。PPP对价按可确定现金或其他金融资产与不确定收费区分，多项履约义务的分摊规则也不能推定建造、垃圾处理和上网售电属于同一合同。前五名客户包含电网公司及地方环卫机构，但均未对应到典型已运营项目的具体交付和结算依据。",
+          "remaining_question": "报告是否对已运营的典型垃圾焚烧发电、环卫或PPP项目分别披露具体合同交付、对应付款方和结算依据，并说明同一项目的建设、运营、垃圾处理与上网售电对价是否分属不同合同或如何区分？"
+        },
+        {
+          "request_id": "source-request-01945d6eb3c8f8285d6da931",
+          "status": "partial",
+          "supporting_fact_ids": [
+            "PS-01",
+            "PS-02",
+            "PS-03",
+            "PS-04",
+            "PS-05",
+            "PS-06",
+            "PS-07",
+            "PS-N1"
+          ],
+          "supporting_fact_hashes": {
+            "PS-01": "1a12533c0e34e9bb31c6d8701458680c115083e278a1c590806cf6a757ba5c07",
+            "PS-02": "8ae0fffe07094757cefe1795a8d13f096a2f418a1d7e479292cfb5c68642ccaa",
+            "PS-03": "27e1bb2508d4cf680a8346ac8df5bcdd631d3ca6bc4f85a1ae5a3a33e280c3b7",
+            "PS-04": "ee902c7e38f850232f9bf92e57bdfa092718eaf7226af45eae48af22d9ea93a6",
+            "PS-05": "1ac9ed35d4c933a5ade092b3bbb475600815c0f00179a4cb20a3d39325c0dda5",
+            "PS-06": "cdfb93c65d4a71f10d04b24a21ace807be577653ca08bed5d6acbfa1dd596750",
+            "PS-07": "c8232b9a980770006b568f04a1634f95a7c18518074e54c7f62f9c5f4d141a5e",
+            "PS-N1": "0cdf410c5b83006012f2600e50210c77f0a1a5be0894869baaef89ff42a899d4"
+          },
+          "judgment_request_id": "bp-work-70729882f02371b72036a3f9:workpaper:repair-verify",
+          "reason": "已读数智服务小节披露板块整合、内部财务平台和司库系统、5个场站的功率预测应用，以及光明国际汽车城项目入选气候投融资双库、深圳会展中心光储充放检项目投产，但未说明向集团外客户实际交付的产品或服务、集团职责、交付成果和对价方式。营业收入构成及合同收入分类均无数智服务单独行。这只说明已读部分未回答该问题，不能认定报告其余未读部分没有披露。",
+          "remaining_question": "除已读数智服务小节、营业收入构成和合同收入分类外，报告其他章节是否披露数智服务或综合能源项目已向集团外客户交付的产品或服务、集团职责、交付成果及对价方式？"
+        }
+      ],
+      "source_request_notes": [
+        "source_request_outcomes[0]隔离：supporting fact is absent, withheld, stale or lacks its own source check/final"
+      ]
+    },
+    "standardization_notes": [
+      "PS-03/一体化财务平台覆盖企业数：程序说明：v4单指标格式保真；保留原文和null，不推断数值或符号。",
+      "PS-04/应用新能源功率预测大模型的场站数：程序说明：v4单指标格式保真；保留原文和null，不推断数值或符号。",
+      "PS-07/其他收入：程序说明：v4单指标格式保真；保留原文和null，不推断数值或符号。",
+      "RM-05/前五名客户合计销售金额：程序说明：v4单指标格式保真；保留原文和null，不推断数值或符号。",
+      "RM-05/前五名客户合计销售金额占年度销售总额比例：程序说明：v4单指标格式保真；保留原文和null，不推断数值或符号。",
+      "RM-05/前五名客户销售额中关联方销售额占年度销售总额比例：程序说明：v4单指标格式保真；保留原文和null，不推断数值或符号。",
+      "RM-05/中国南方电网有限责任公司销售额：程序说明：v4单指标格式保真；保留原文和null，不推断数值或符号。",
+      "RM-05/国家电网有限公司销售额：程序说明：v4单指标格式保真；保留原文和null，不推断数值或符号。",
+      "RM-05/Electricity Company of Ghana销售额：程序说明：v4单指标格式保真；保留原文和null，不推断数值或符号。",
+      "RM-05/深圳市宝安区城市管理和综合执法局销售额：程序说明：v4单指标格式保真；保留原文和null，不推断数值或符号。",
+      "RM-05/深圳市南山区环境卫生管理总站销售额：程序说明：v4单指标格式保真；保留原文和null，不推断数值或符号。",
+      "RM-06/电力销售收入：程序说明：v4单指标格式保真；保留原文和null，不推断数值或符号。",
+      "RM-06/垃圾处理收入：程序说明：v4单指标格式保真；保留原文和null，不推断数值或符号。",
+      "RM-06/PPP项目资产建造服务收入：程序说明：v4单指标格式保真；保留原文和null，不推断数值或符号。",
+      "RM-06/环卫收入：程序说明：v4单指标格式保真；保留原文和null，不推断数值或符号。",
+      "RM-06/合同收入合计：程序说明：v4单指标格式保真；保留原文和null，不推断数值或符号。",
+      "事实PS-07.metrics.0：程序说明：v4单指标格式保真；保留原文和null，不推断数值或符号。"
+    ]
+  },
+  "workpaper_receipts": [
+    {
+      "request_id": "bp-work-70729882f02371b72036a3f9:workpaper:sections",
+      "purpose": "select_profile_sections",
+      "request_hash": "b5c5823931541e11380e7078b12adca61d3d975e9f85680ef92bf49334716b5a",
+      "response_hash": "0e695455549fd7f9784e41540fc57bd24c902abfb51f5752532dff8c36d8fd15",
+      "finish_reason": "stop",
+      "source_label": "zai:glm-5.3-flash",
+      "model": "glm-5.3-flash",
+      "selected_profile": "semantic_extraction__zai",
+      "logical_profile": "semantic_extraction",
+      "reasoning_effort": "high",
+      "route_fingerprint": "071b70ff9d66daad2bc596512eb5cc12d4903d6b1880540d9533a743652f71d9",
+      "contract_status": "accepted",
+      "raw_content": "{\"selected_section_ids\":[\"section-0022\",\"section-0026\",\"section-0028\",\"section-0031\",\"section-0048\",\"section-0049\",\"section-0058\",\"section-0639\",\"section-0646\",\"section-0806\"],\"rationale\":\"围绕两项定向问题选读。①垃圾焚烧发电、环卫与PPP项目的交付、付款方与结算依据，以及同一项目建设、运营、垃圾处理与上网售电对价的区分：以附注『三、23 收入』(0646)为核源，含电力销售、垃圾处理、环卫等分项的收入确认与结算口径；辅以附注『(2) 特许经营权』(0639)解释BOT/PPP下建设期与运营期对价的划分方式。MD&A『2.生态环保』(0026)交代垃圾焚烧业务的交付内容、规模与角色；『2.电量电价情况』(0031)与『公司主要销售客户情况』(0058)补充上网售电的量价结算和付款方集中度证据。②数智服务对外交付的产品/服务：『一、报告期内公司从事的主要业务』(0022)界定业务框架与主体口径，『4.数智服务』(0028)描述该板块定位与服务内容；再以『（1）营业收入构成』(0048)、『（2）占10%以上业务…销售模式』(0049)和附注『49 营业收入、营业成本』(0806，含合同产生的收入及时点分类)核验数智服务是否形成可辨识的对外收入并确认各业务收入结构与结算模式。各节互为补充且体量紧凑，未选任何 oversized 父节以避免与目标无关内容。\",\"deferred\":[\"section-0025：低碳电力装机及境外项目延续（4951字），与垃圾焚烧/PPP及数智服务目标无直接关系\",\"section-0027：天然气业务（337字），不在本次定向范围\",\"section-0033：电力市场化交易（448字），电量电价节已覆盖电价与结算基础，属可选补充\",\"section-0047、0054：收入与成本总述及营业成本构成，成本侧信息本次未提问\",\"section-0125~0131：发展战略、经营计划与风险展望，属计划性内容，不回答已交付产品/服务问题\",\"section-0442~0448：关键审计事项（未读），可能涉及收入确认事项，但附注收入与特许经营权政策已直答目标问题\",\"section-0897~0900：分部报告及分部主要客户，分部利润/资产非本次目标，MD&A客户节已覆盖付款方集中度\",\"section-0061/0063：研发投入情况，与两项定向问题无关\"],\"stop_reason\":\"所选各节已完整覆盖两项定向问题所需的业务说明、收入确认与结算口径、特许经营对价划分及收入构成证据，剩余候选内容与目标无直接关系或属计划性、成本侧信息，故停止并如实递延。\"}",
+      "response_payload": {
+        "selected_section_ids": [
+          "section-0022",
+          "section-0026",
+          "section-0028",
+          "section-0031",
+          "section-0048",
+          "section-0049",
+          "section-0058",
+          "section-0639",
+          "section-0646",
+          "section-0806"
+        ],
+        "rationale": "围绕两项定向问题选读。①垃圾焚烧发电、环卫与PPP项目的交付、付款方与结算依据，以及同一项目建设、运营、垃圾处理与上网售电对价的区分：以附注『三、23 收入』(0646)为核源，含电力销售、垃圾处理、环卫等分项的收入确认与结算口径；辅以附注『(2) 特许经营权』(0639)解释BOT/PPP下建设期与运营期对价的划分方式。MD&A『2.生态环保』(0026)交代垃圾焚烧业务的交付内容、规模与角色；『2.电量电价情况』(0031)与『公司主要销售客户情况』(0058)补充上网售电的量价结算和付款方集中度证据。②数智服务对外交付的产品/服务：『一、报告期内公司从事的主要业务』(0022)界定业务框架与主体口径，『4.数智服务』(0028)描述该板块定位与服务内容；再以『（1）营业收入构成』(0048)、『（2）占10%以上业务…销售模式』(0049)和附注『49 营业收入、营业成本』(0806，含合同产生的收入及时点分类)核验数智服务是否形成可辨识的对外收入并确认各业务收入结构与结算模式。各节互为补充且体量紧凑，未选任何 oversized 父节以避免与目标无关内容。",
+        "deferred": [
+          "section-0025：低碳电力装机及境外项目延续（4951字），与垃圾焚烧/PPP及数智服务目标无直接关系",
+          "section-0027：天然气业务（337字），不在本次定向范围",
+          "section-0033：电力市场化交易（448字），电量电价节已覆盖电价与结算基础，属可选补充",
+          "section-0047、0054：收入与成本总述及营业成本构成，成本侧信息本次未提问",
+          "section-0125~0131：发展战略、经营计划与风险展望，属计划性内容，不回答已交付产品/服务问题",
+          "section-0442~0448：关键审计事项（未读），可能涉及收入确认事项，但附注收入与特许经营权政策已直答目标问题",
+          "section-0897~0900：分部报告及分部主要客户，分部利润/资产非本次目标，MD&A客户节已覆盖付款方集中度",
+          "section-0061/0063：研发投入情况，与两项定向问题无关"
+        ],
+        "stop_reason": "所选各节已完整覆盖两项定向问题所需的业务说明、收入确认与结算口径、特许经营对价划分及收入构成证据，剩余候选内容与目标无直接关系或属计划性、成本侧信息，故停止并如实递延。"
+      },
+      "usage": {
+        "input_tokens": 29129,
+        "output_tokens": 10639,
+        "total_tokens": 39768
+      }
+    },
+    {
+      "request_id": "bp-work-70729882f02371b72036a3f9:workpaper:extract",
+      "purpose": "extract_profile_workpaper",
+      "request_hash": "39e11416f4e0c7cb8f86da6b3326fe5d1a20ef7c175ef1b8b0568014b8e7f7b8",
+      "response_hash": "49f4a03d6dcafd87b30b7ec0005ea7e4382569adaaa7752eb58d7f67ec2a1b22",
+      "finish_reason": "stop",
+      "source_label": "scorpio:deepseek-flash",
+      "model": "deepseek-v4-flash",
+      "selected_profile": "semantic_extraction__scorpio_deepseek",
+      "logical_profile": "semantic_extraction",
+      "reasoning_effort": "high",
+      "route_fingerprint": "071b70ff9d66daad2bc596512eb5cc12d4903d6b1880540d9533a743652f71d9",
+      "contract_status": "accepted",
+      "raw_content": "{\"limitations\":[\"本回复仅基于选定章节回答两项定向问题，不对未读取章节或未提问要素作完整性判断。\",\"金额单位除特别注明外为人民币元，比例按原文保留。\"],\"elements\":{\"business_structure\":{\"status\":\"unclear\",\"narrative_facts\":[],\"limitations\":[\"本次补充定向阅读未读取该要素，不能据此判断报告是否披露，也不代表该项不存在。\"]},\"products_services\":{\"status\":\"observed\",\"facts\":[{\"fact_id\":\"PS-01\",\"text\":\"2025年，公司完成数智服务板块整合。\",\"subject_scope\":\"consolidated_group\",\"period\":\"2025年度\",\"evidence_ids\":[\"source-0003\"]},{\"fact_id\":\"PS-02\",\"text\":\"深能源（深圳）创新技术有限公司入驻深圳河套科创中心园区，着力培育打造‘产业技术化’载体，抢占数智服务市场高地。\",\"subject_scope\":\"named_subsidiary\",\"period\":\"2025年度\",\"evidence_ids\":[\"source-0003\"]},{\"fact_id\":\"PS-03\",\"text\":\"数智化转型方面，公司高标准编制‘十五五’数智化转型方案，明确发展路径与行动计划；一体化财务平台覆盖面扩大至217家企业，司库系统在深圳市国资国企中率先全面上线，推动财务管理从‘后端核算’向‘前端决策支撑’转型。\",\"subject_scope\":\"consolidated_group\",\"period\":\"2025年度\",\"evidence_ids\":[\"source-0003\"],\"metrics\":[{\"name\":\"一体化财务平台覆盖企业数\",\"raw_value\":\"217\",\"subject_scope\":\"consolidated_group\",\"period\":\"2025年度\",\"unit\":\"家\"}]},{\"fact_id\":\"PS-04\",\"text\":\"数智化建设方面，公司深入推进‘人工智能+能源’，在高邮风电、酒泉光伏等5个场站成功应用新能源功率预测大模型，提升新能源发电经济效益。\",\"subject_scope\":\"consolidated_group\",\"period\":\"2025年度\",\"evidence_ids\":[\"source-0003\"],\"metrics\":[{\"name\":\"应用新能源功率预测大模型的场站数\",\"raw_value\":\"5\",\"subject_scope\":\"consolidated_group\",\"period\":\"2025年度\",\"unit\":\"个\"}]},{\"fact_id\":\"PS-05\",\"text\":\"综合能源方面，光明国际汽车城智慧能源项目入选国家（深圳）气候投融资项目双库，深圳会展中心‘光储充放检’一体化项目投产，为深圳建设超充之城贡献深能力量。\",\"subject_scope\":\"business_segment\",\"period\":\"2025年度\",\"evidence_ids\":[\"source-0003\"]},{\"fact_id\":\"PS-06\",\"text\":\"营业收入构成表分行业列示电力、环保、燃气、其他，分产品列示电力-燃煤、电力-燃机、电力-水电、电力-风电、电力-光伏、生态环保、天然气、其他；表内未出现数智服务单独行。\",\"subject_scope\":\"consolidated_group\",\"period\":\"2025年度\",\"evidence_ids\":[\"source-0006\"]},{\"fact_id\":\"PS-07\",\"text\":\"合同产生的收入分类列示电力销售、燃气销售、垃圾处理、PPP项目资产建造服务、环卫、热力销售、管道燃气安装、污水处理工程、运输及其他；表内未出现数智服务单独行，其他收入为1,725,015,988.11元。\",\"subject_scope\":\"consolidated_group\",\"period\":\"2025年度\",\"evidence_ids\":[\"source-0017\"],\"metrics\":[{\"name\":\"其他收入\",\"raw_value\":\"1,725,015,988.11\",\"subject_scope\":\"consolidated_group\",\"period\":\"2025年度\",\"unit\":\"元\"}]}],\"narrative_facts\":[{\"fact_id\":\"PS-N1\",\"text\":\"该节披露数智服务板块整合、一体化财务平台覆盖217家企业、司库系统上线、AI+能源在5个场站应用，以及光明国际汽车城智慧能源项目和深圳会展中心‘光储充放检’一体化项目投产；从该节看，主要描述板块建设、内部数字化和综合能源项目，未明确其向集团外客户交付的产品服务清单、合同职责、交付成果及对价方式。\",\"subject_scope\":\"consolidated_group\",\"period\":\"2025年度\",\"evidence_ids\":[\"source-0003\"],\"metrics\":[]}],\"limitations\":[\"选定章节未明确披露数智服务向集团外客户实际交付的产品/服务清单、合同职责、交付成果及收费/结算方式；不能将内部财务平台、AI场站应用或综合能源项目直接认定为外部数智服务收入。\",\"营业收入构成表及合同收入分类表未单列数智服务，其他收入包含内容未展开，无法确认数智服务对外收入规模。\",\"本次补充阅读未读取分部报告、研发投入、战略计划等章节，不能排除其他章节有更详细披露。\"]},\"revenue_model\":{\"status\":\"observed\",\"facts\":[{\"fact_id\":\"RM-01\",\"text\":\"本集团以BOT方式与中国地方政府（合同授予方）签订垃圾焚烧发电项目特许经营协议：建造垃圾焚烧发电厂后，一般在25至30年的特许经营期内运营，期满后无偿移交给各地方政府；运营期间可收取垃圾处理费用及上网电费。\",\"subject_scope\":\"consolidated_group\",\"period\":\"2025年度\",\"evidence_ids\":[\"source-0010\"]},{\"fact_id\":\"RM-02\",\"text\":\"对作为主要责任人为政府提供的PPP项目，若在运营期间有权收取可确定金额现金（或其他金融资产），在仅取决于时间流逝的收款权利之前，将PPP项目资产对价金额或确认的建造收入金额确认为合同资产；取得无条件收款权利时转为应收款项；项目资产达到预定可使用状态时，对价/建造收入超过可确定现金权利的部分确认为无形资产。若有权向公共产品服务对象收费但金额不确定，则在项目资产达到预定可使用状态时将对价/建造收入确认为无形资产。\",\"subject_scope\":\"consolidated_group\",\"period\":\"2025年度\",\"evidence_ids\":[\"source-0010\"]},{\"fact_id\":\"RM-03\",\"text\":\"提供服务合同通常包含垃圾处理、环卫等履约义务；垃圾处理收入按实际垃圾处理量及合同约定单价确认；环卫收入依据与当地环卫部门签订的长期协议按月确认；BOT/PPP项目建造服务按投入法，以累积实际成本占预计总建造成本的比例确定履约进度和建造服务单独售价，属于某一时段内履行的履约义务。\",\"subject_scope\":\"consolidated_group\",\"period\":\"2025年度\",\"evidence_ids\":[\"source-0014\"]},{\"fact_id\":\"RM-04\",\"text\":\"电力销售收入在电力输送至售电合同规定的电网、客户取得电力控制权时确认。\",\"subject_scope\":\"consolidated_group\",\"period\":\"2025年度\",\"evidence_ids\":[\"source-0013\"]},{\"fact_id\":\"RM-05\",\"text\":\"前五名客户合计销售金额31,017,078,901.89元，占年度销售总额71.40%；前五名客户中关联方销售额占年度销售总额0.00%；前五名客户包括中国南方电网有限责任公司19,358,631,276.40元、国家电网有限公司8,048,464,422.31元、Electricity Company of Ghana 2,572,468,027.67元、深圳市宝安区城市管理和综合执法局748,812,121.07元、深圳市南山区环境卫生管理总站288,703,054.44元。\",\"subject_scope\":\"consolidated_group\",\"period\":\"2025年度\",\"evidence_ids\":[\"source-0009\"],\"metrics\":[{\"name\":\"前五名客户合计销售金额\",\"raw_value\":\"31,017,078,901.89\",\"subject_scope\":\"consolidated_group\",\"period\":\"2025年度\",\"unit\":\"元\"},{\"name\":\"前五名客户合计销售金额占年度销售总额比例\",\"raw_value\":\"71.40%\",\"subject_scope\":\"consolidated_group\",\"period\":\"2025年度\"},{\"name\":\"前五名客户销售额中关联方销售额占年度销售总额比例\",\"raw_value\":\"0.00%\",\"subject_scope\":\"consolidated_group\",\"period\":\"2025年度\"},{\"name\":\"中国南方电网有限责任公司销售额\",\"raw_value\":\"19,358,631,276.40\",\"subject_scope\":\"consolidated_group\",\"period\":\"2025年度\",\"unit\":\"元\"},{\"name\":\"国家电网有限公司销售额\",\"raw_value\":\"8,048,464,422.31\",\"subject_scope\":\"consolidated_group\",\"period\":\"2025年度\",\"unit\":\"元\"},{\"name\":\"Electricity Company of Ghana销售额\",\"raw_value\":\"2,572,468,027.67\",\"subject_scope\":\"consolidated_group\",\"period\":\"2025年度\",\"unit\":\"元\"},{\"name\":\"深圳市宝安区城市管理和综合执法局销售额\",\"raw_value\":\"748,812,121.07\",\"subject_scope\":\"consolidated_group\",\"period\":\"2025年度\",\"unit\":\"元\"},{\"name\":\"深圳市南山区环境卫生管理总站销售额\",\"raw_value\":\"288,703,054.44\",\"subject_scope\":\"consolidated_group\",\"period\":\"2025年度\",\"unit\":\"元\"}]},{\"fact_id\":\"RM-06\",\"text\":\"按合同产生的收入分类，2025年电力销售收入29,636,740,879.13元、垃圾处理收入2,288,655,102.30元、PPP项目资产建造服务收入1,980,877,938.88元、环卫收入1,522,175,826.31元，合同收入合计43,429,622,180.48元。\",\"subject_scope\":\"consolidated_group\",\"period\":\"2025年度\",\"evidence_ids\":[\"source-0017\"],\"metrics\":[{\"name\":\"电力销售收入\",\"raw_value\":\"29,636,740,879.13\",\"subject_scope\":\"consolidated_group\",\"period\":\"2025年度\",\"unit\":\"元\"},{\"name\":\"垃圾处理收入\",\"raw_value\":\"2,288,655,102.30\",\"subject_scope\":\"consolidated_group\",\"period\":\"2025年度\",\"unit\":\"元\"},{\"name\":\"PPP项目资产建造服务收入\",\"raw_value\":\"1,980,877,938.88\",\"subject_scope\":\"consolidated_group\",\"period\":\"2025年度\",\"unit\":\"元\"},{\"name\":\"环卫收入\",\"raw_value\":\"1,522,175,826.31\",\"subject_scope\":\"consolidated_group\",\"period\":\"2025年度\",\"unit\":\"元\"},{\"name\":\"合同收入合计\",\"raw_value\":\"43,429,622,180.48\",\"subject_scope\":\"consolidated_group\",\"period\":\"2025年度\",\"unit\":\"元\"}]}],\"narrative_facts\":[{\"fact_id\":\"RM-N1\",\"text\":\"报告在会计政策层面区分同一垃圾焚烧/PPP项目的建造与运营对价：建造期按建造服务或PPP项目资产对价处理，运营期按特许经营协议收取垃圾处理费和上网电费；垃圾处理、环卫、电力销售分别按处理量×合同单价、与当地环卫部门长期协议按月、电力送入合同规定电网并转移控制权确认收入。\",\"subject_scope\":\"consolidated_group\",\"period\":\"2025年度\",\"evidence_ids\":[\"source-0010\",\"source-0013\",\"source-0014\"],\"metrics\":[]}],\"limitations\":[\"本次定向阅读只覆盖选定章节；特许经营权与收入政策为集团会计政策，未提供单个项目的合同金额、付款信用期、保底垃圾量等条款。\",\"收入分类中的垃圾处理、PPP建造服务、环卫为合同收入口径，未按具体项目拆分；客户表未逐项对应到垃圾焚烧/环卫/PPP合同，不能据此确认每个项目的付款方一一对应。\",\"未读取关键审计事项、分部报告及全部项目合同，不能评估收入确认的完整性或各项目对价安排的全部细节。\"]},\"scale_and_mix\":{\"status\":\"unclear\",\"narrative_facts\":[],\"limitations\":[\"本次补充定向阅读未读取该要素，不能据此判断报告是否披露，也不代表该项不存在。\"]},\"operations_and_inputs\":{\"status\":\"unclear\",\"narrative_facts\":[],\"limitations\":[\"本次补充定向阅读未读取该要素，不能据此判断报告是否披露，也不代表该项不存在。\"]},\"customers_channels_markets\":{\"status\":\"unclear\",\"narrative_facts\":[],\"limitations\":[\"本次补充定向阅读未单独读取该要素；客户/付款方证据仅在revenue_model中按定向问题引用，不能据此判断客户与渠道要素的完整披露。\"]},\"operating_drivers\":{\"status\":\"unclear\",\"narrative_facts\":[],\"limitations\":[\"本次补充定向阅读未读取该要素，不能据此判断报告是否披露，也不代表该项不存在。\"]},\"material_changes\":{\"status\":\"unclear\",\"narrative_facts\":[],\"limitations\":[\"本次补充定向阅读未读取该要素，不能据此判断报告是否披露，也不代表该项不存在。\"]}}}",
+      "response_payload": {
+        "limitations": [
+          "本回复仅基于选定章节回答两项定向问题，不对未读取章节或未提问要素作完整性判断。",
+          "金额单位除特别注明外为人民币元，比例按原文保留。"
+        ],
+        "elements": {
+          "business_structure": {
+            "status": "unclear",
+            "narrative_facts": [],
+            "limitations": [
+              "本次补充定向阅读未读取该要素，不能据此判断报告是否披露，也不代表该项不存在。"
+            ]
+          },
+          "products_services": {
+            "status": "observed",
+            "facts": [
+              {
+                "fact_id": "PS-01",
+                "text": "2025年，公司完成数智服务板块整合。",
+                "subject_scope": "consolidated_group",
+                "period": "2025年度",
+                "evidence_ids": [
+                  "source-0003"
+                ]
+              },
+              {
+                "fact_id": "PS-02",
+                "text": "深能源（深圳）创新技术有限公司入驻深圳河套科创中心园区，着力培育打造‘产业技术化’载体，抢占数智服务市场高地。",
+                "subject_scope": "named_subsidiary",
+                "period": "2025年度",
+                "evidence_ids": [
+                  "source-0003"
+                ]
+              },
+              {
+                "fact_id": "PS-03",
+                "text": "数智化转型方面，公司高标准编制‘十五五’数智化转型方案，明确发展路径与行动计划；一体化财务平台覆盖面扩大至217家企业，司库系统在深圳市国资国企中率先全面上线，推动财务管理从‘后端核算’向‘前端决策支撑’转型。",
+                "subject_scope": "consolidated_group",
+                "period": "2025年度",
+                "evidence_ids": [
+                  "source-0003"
+                ],
+                "metrics": [
+                  {
+                    "name": "一体化财务平台覆盖企业数",
+                    "raw_value": "217",
+                    "subject_scope": "consolidated_group",
+                    "period": "2025年度",
+                    "unit": "家"
+                  }
+                ]
+              },
+              {
+                "fact_id": "PS-04",
+                "text": "数智化建设方面，公司深入推进‘人工智能+能源’，在高邮风电、酒泉光伏等5个场站成功应用新能源功率预测大模型，提升新能源发电经济效益。",
+                "subject_scope": "consolidated_group",
+                "period": "2025年度",
+                "evidence_ids": [
+                  "source-0003"
+                ],
+                "metrics": [
+                  {
+                    "name": "应用新能源功率预测大模型的场站数",
+                    "raw_value": "5",
+                    "subject_scope": "consolidated_group",
+                    "period": "2025年度",
+                    "unit": "个"
+                  }
+                ]
+              },
+              {
+                "fact_id": "PS-05",
+                "text": "综合能源方面，光明国际汽车城智慧能源项目入选国家（深圳）气候投融资项目双库，深圳会展中心‘光储充放检’一体化项目投产，为深圳建设超充之城贡献深能力量。",
+                "subject_scope": "business_segment",
+                "period": "2025年度",
+                "evidence_ids": [
+                  "source-0003"
+                ]
+              },
+              {
+                "fact_id": "PS-06",
+                "text": "营业收入构成表分行业列示电力、环保、燃气、其他，分产品列示电力-燃煤、电力-燃机、电力-水电、电力-风电、电力-光伏、生态环保、天然气、其他；表内未出现数智服务单独行。",
+                "subject_scope": "consolidated_group",
+                "period": "2025年度",
+                "evidence_ids": [
+                  "source-0006"
+                ]
+              },
+              {
+                "fact_id": "PS-07",
+                "text": "合同产生的收入分类列示电力销售、燃气销售、垃圾处理、PPP项目资产建造服务、环卫、热力销售、管道燃气安装、污水处理工程、运输及其他；表内未出现数智服务单独行，其他收入为1,725,015,988.11元。",
+                "subject_scope": "consolidated_group",
+                "period": "2025年度",
+                "evidence_ids": [
+                  "source-0017"
+                ],
+                "metrics": [
+                  {
+                    "name": "其他收入",
+                    "raw_value": "1,725,015,988.11",
+                    "subject_scope": "consolidated_group",
+                    "period": "2025年度",
+                    "unit": "元"
+                  }
+                ]
+              }
+            ],
+            "narrative_facts": [
+              {
+                "fact_id": "PS-N1",
+                "text": "该节披露数智服务板块整合、一体化财务平台覆盖217家企业、司库系统上线、AI+能源在5个场站应用，以及光明国际汽车城智慧能源项目和深圳会展中心‘光储充放检’一体化项目投产；从该节看，主要描述板块建设、内部数字化和综合能源项目，未明确其向集团外客户交付的产品服务清单、合同职责、交付成果及对价方式。",
+                "subject_scope": "consolidated_group",
+                "period": "2025年度",
+                "evidence_ids": [
+                  "source-0003"
+                ],
+                "metrics": []
+              }
+            ],
+            "limitations": [
+              "选定章节未明确披露数智服务向集团外客户实际交付的产品/服务清单、合同职责、交付成果及收费/结算方式；不能将内部财务平台、AI场站应用或综合能源项目直接认定为外部数智服务收入。",
+              "营业收入构成表及合同收入分类表未单列数智服务，其他收入包含内容未展开，无法确认数智服务对外收入规模。",
+              "本次补充阅读未读取分部报告、研发投入、战略计划等章节，不能排除其他章节有更详细披露。"
+            ]
+          },
+          "revenue_model": {
+            "status": "observed",
+            "facts": [
+              {
+                "fact_id": "RM-01",
+                "text": "本集团以BOT方式与中国地方政府（合同授予方）签订垃圾焚烧发电项目特许经营协议：建造垃圾焚烧发电厂后，一般在25至30年的特许经营期内运营，期满后无偿移交给各地方政府；运营期间可收取垃圾处理费用及上网电费。",
+                "subject_scope": "consolidated_group",
+                "period": "2025年度",
+                "evidence_ids": [
+                  "source-0010"
+                ]
+              },
+              {
+                "fact_id": "RM-02",
+                "text": "对作为主要责任人为政府提供的PPP项目，若在运营期间有权收取可确定金额现金（或其他金融资产），在仅取决于时间流逝的收款权利之前，将PPP项目资产对价金额或确认的建造收入金额确认为合同资产；取得无条件收款权利时转为应收款项；项目资产达到预定可使用状态时，对价/建造收入超过可确定现金权利的部分确认为无形资产。若有权向公共产品服务对象收费但金额不确定，则在项目资产达到预定可使用状态时将对价/建造收入确认为无形资产。",
+                "subject_scope": "consolidated_group",
+                "period": "2025年度",
+                "evidence_ids": [
+                  "source-0010"
+                ]
+              },
+              {
+                "fact_id": "RM-03",
+                "text": "提供服务合同通常包含垃圾处理、环卫等履约义务；垃圾处理收入按实际垃圾处理量及合同约定单价确认；环卫收入依据与当地环卫部门签订的长期协议按月确认；BOT/PPP项目建造服务按投入法，以累积实际成本占预计总建造成本的比例确定履约进度和建造服务单独售价，属于某一时段内履行的履约义务。",
+                "subject_scope": "consolidated_group",
+                "period": "2025年度",
+                "evidence_ids": [
+                  "source-0014"
+                ]
+              },
+              {
+                "fact_id": "RM-04",
+                "text": "电力销售收入在电力输送至售电合同规定的电网、客户取得电力控制权时确认。",
+                "subject_scope": "consolidated_group",
+                "period": "2025年度",
+                "evidence_ids": [
+                  "source-0013"
+                ]
+              },
+              {
+                "fact_id": "RM-05",
+                "text": "前五名客户合计销售金额31,017,078,901.89元，占年度销售总额71.40%；前五名客户中关联方销售额占年度销售总额0.00%；前五名客户包括中国南方电网有限责任公司19,358,631,276.40元、国家电网有限公司8,048,464,422.31元、Electricity Company of Ghana 2,572,468,027.67元、深圳市宝安区城市管理和综合执法局748,812,121.07元、深圳市南山区环境卫生管理总站288,703,054.44元。",
+                "subject_scope": "consolidated_group",
+                "period": "2025年度",
+                "evidence_ids": [
+                  "source-0009"
+                ],
+                "metrics": [
+                  {
+                    "name": "前五名客户合计销售金额",
+                    "raw_value": "31,017,078,901.89",
+                    "subject_scope": "consolidated_group",
+                    "period": "2025年度",
+                    "unit": "元"
+                  },
+                  {
+                    "name": "前五名客户合计销售金额占年度销售总额比例",
+                    "raw_value": "71.40%",
+                    "subject_scope": "consolidated_group",
+                    "period": "2025年度"
+                  },
+                  {
+                    "name": "前五名客户销售额中关联方销售额占年度销售总额比例",
+                    "raw_value": "0.00%",
+                    "subject_scope": "consolidated_group",
+                    "period": "2025年度"
+                  },
+                  {
+                    "name": "中国南方电网有限责任公司销售额",
+                    "raw_value": "19,358,631,276.40",
+                    "subject_scope": "consolidated_group",
+                    "period": "2025年度",
+                    "unit": "元"
+                  },
+                  {
+                    "name": "国家电网有限公司销售额",
+                    "raw_value": "8,048,464,422.31",
+                    "subject_scope": "consolidated_group",
+                    "period": "2025年度",
+                    "unit": "元"
+                  },
+                  {
+                    "name": "Electricity Company of Ghana销售额",
+                    "raw_value": "2,572,468,027.67",
+                    "subject_scope": "consolidated_group",
+                    "period": "2025年度",
+                    "unit": "元"
+                  },
+                  {
+                    "name": "深圳市宝安区城市管理和综合执法局销售额",
+                    "raw_value": "748,812,121.07",
+                    "subject_scope": "consolidated_group",
+                    "period": "2025年度",
+                    "unit": "元"
+                  },
+                  {
+                    "name": "深圳市南山区环境卫生管理总站销售额",
+                    "raw_value": "288,703,054.44",
+                    "subject_scope": "consolidated_group",
+                    "period": "2025年度",
+                    "unit": "元"
+                  }
+                ]
+              },
+              {
+                "fact_id": "RM-06",
+                "text": "按合同产生的收入分类，2025年电力销售收入29,636,740,879.13元、垃圾处理收入2,288,655,102.30元、PPP项目资产建造服务收入1,980,877,938.88元、环卫收入1,522,175,826.31元，合同收入合计43,429,622,180.48元。",
+                "subject_scope": "consolidated_group",
+                "period": "2025年度",
+                "evidence_ids": [
+                  "source-0017"
+                ],
+                "metrics": [
+                  {
+                    "name": "电力销售收入",
+                    "raw_value": "29,636,740,879.13",
+                    "subject_scope": "consolidated_group",
+                    "period": "2025年度",
+                    "unit": "元"
+                  },
+                  {
+                    "name": "垃圾处理收入",
+                    "raw_value": "2,288,655,102.30",
+                    "subject_scope": "consolidated_group",
+                    "period": "2025年度",
+                    "unit": "元"
+                  },
+                  {
+                    "name": "PPP项目资产建造服务收入",
+                    "raw_value": "1,980,877,938.88",
+                    "subject_scope": "consolidated_group",
+                    "period": "2025年度",
+                    "unit": "元"
+                  },
+                  {
+                    "name": "环卫收入",
+                    "raw_value": "1,522,175,826.31",
+                    "subject_scope": "consolidated_group",
+                    "period": "2025年度",
+                    "unit": "元"
+                  },
+                  {
+                    "name": "合同收入合计",
+                    "raw_value": "43,429,622,180.48",
+                    "subject_scope": "consolidated_group",
+                    "period": "2025年度",
+                    "unit": "元"
+                  }
+                ]
+              }
+            ],
+            "narrative_facts": [
+              {
+                "fact_id": "RM-N1",
+                "text": "报告在会计政策层面区分同一垃圾焚烧/PPP项目的建造与运营对价：建造期按建造服务或PPP项目资产对价处理，运营期按特许经营协议收取垃圾处理费和上网电费；垃圾处理、环卫、电力销售分别按处理量×合同单价、与当地环卫部门长期协议按月、电力送入合同规定电网并转移控制权确认收入。",
+                "subject_scope": "consolidated_group",
+                "period": "2025年度",
+                "evidence_ids": [
+                  "source-0010",
+                  "source-0013",
+                  "source-0014"
+                ],
+                "metrics": []
+              }
+            ],
+            "limitations": [
+              "本次定向阅读只覆盖选定章节；特许经营权与收入政策为集团会计政策，未提供单个项目的合同金额、付款信用期、保底垃圾量等条款。",
+              "收入分类中的垃圾处理、PPP建造服务、环卫为合同收入口径，未按具体项目拆分；客户表未逐项对应到垃圾焚烧/环卫/PPP合同，不能据此确认每个项目的付款方一一对应。",
+              "未读取关键审计事项、分部报告及全部项目合同，不能评估收入确认的完整性或各项目对价安排的全部细节。"
+            ]
+          },
+          "scale_and_mix": {
+            "status": "unclear",
+            "narrative_facts": [],
+            "limitations": [
+              "本次补充定向阅读未读取该要素，不能据此判断报告是否披露，也不代表该项不存在。"
+            ]
+          },
+          "operations_and_inputs": {
+            "status": "unclear",
+            "narrative_facts": [],
+            "limitations": [
+              "本次补充定向阅读未读取该要素，不能据此判断报告是否披露，也不代表该项不存在。"
+            ]
+          },
+          "customers_channels_markets": {
+            "status": "unclear",
+            "narrative_facts": [],
+            "limitations": [
+              "本次补充定向阅读未单独读取该要素；客户/付款方证据仅在revenue_model中按定向问题引用，不能据此判断客户与渠道要素的完整披露。"
+            ]
+          },
+          "operating_drivers": {
+            "status": "unclear",
+            "narrative_facts": [],
+            "limitations": [
+              "本次补充定向阅读未读取该要素，不能据此判断报告是否披露，也不代表该项不存在。"
+            ]
+          },
+          "material_changes": {
+            "status": "unclear",
+            "narrative_facts": [],
+            "limitations": [
+              "本次补充定向阅读未读取该要素，不能据此判断报告是否披露，也不代表该项不存在。"
+            ]
+          }
+        }
+      },
+      "usage": {
+        "input_tokens": 15592,
+        "output_tokens": 16589,
+        "total_tokens": 32181
+      }
+    },
+    {
+      "request_id": "bp-work-70729882f02371b72036a3f9:workpaper:review:shard-01",
+      "purpose": "review_profile_workpaper",
+      "request_hash": "81f26caa9b854ded8263c15f670aa11b5219d3553caa4e73d4b3965602ba3e65",
+      "response_hash": "8c63a91e084c59d20cf408a0fa2952f0ff25989b23dd29af274a2c92326d6bda",
+      "finish_reason": "stop",
+      "source_label": "scorpio:chatgpt-sol",
+      "model": "gpt-6.2-sol",
+      "selected_profile": "workpaper_review__scorpio_chatgpt_sol",
+      "logical_profile": "workpaper_review",
+      "reasoning_effort": "xhigh",
+      "route_fingerprint": "be576e9c85a9e5451cd787ce53d2961c01db33ba928e815b87b35390e6b4a69f",
+      "contract_status": "accepted",
+      "raw_content": "{\n  \"reviewed_fact_ids\": [\"PS-01\", \"PS-02\", \"PS-03\", \"PS-04\", \"PS-05\", \"PS-06\", \"PS-07\", \"PS-N1\", \"RM-01\", \"RM-02\"],\n  \"findings\": [\n    {\n      \"finding_id\": \"F-01\",\n      \"element\": \"products_services\",\n      \"affected_fact_id\": \"PS-02\",\n      \"severity\": \"material\",\n      \"issue_type\": \"wrong_subject\",\n      \"action\": \"limit_subject_scope\",\n      \"evidence_ids\": [\"source-0003\"],\n      \"explanation\": \"原文支持深能源（深圳）创新技术有限公司于2025年入驻园区及相关培育目标，但未说明该具名主体与报告主体的股权或控制关系。不能仅凭名称和其出现于数智服务板块整合的叙述中，确认其为集团子公司。\",\n      \"subject_scope_limit\": {\n        \"fact_sha256\": \"8ae0fffe07094757cefe1795a8d13f096a2f418a1d7e479292cfb5c68642ccaa\",\n        \"narrative_supported\": true,\n        \"period_supported\": true,\n        \"evidence_supported\": true\n      }\n    },\n    {\n      \"finding_id\": \"F-02\",\n      \"element\": \"products_services\",\n      \"affected_fact_id\": \"PS-07\",\n      \"severity\": \"material\",\n      \"issue_type\": \"wrong_unit_or_denominator\",\n      \"action\": \"correct\",\n      \"evidence_ids\": [\"source-0017\"],\n      \"explanation\": \"所引表格支持合同收入分类、未单列数智服务以及2025年「其他」行的原始数值1,725,015,988.11，但该片段未列金额单位，不能确认叙述和指标中的「元」。应补引适用于该表的单位说明，或收窄金额表述。指标还须保留「合同产生的收入—其他」这一分类口径，不能把该行当作集团收入合计或与营业收入构成表的「其他」等同。\"\n    },\n    {\n      \"finding_id\": \"F-03\",\n      \"element\": \"products_services\",\n      \"affected_fact_id\": \"PS-N1\",\n      \"severity\": \"material\",\n      \"issue_type\": \"unsupported_claim\",\n      \"action\": \"correct\",\n      \"evidence_ids\": [\"source-0003\"],\n      \"explanation\": \"原句将两个项目并列在「投产」之前，但原文仅披露光明国际汽车城智慧能源项目入选国家（深圳）气候投融资项目双库，明确投产的是深圳会展中心「光储充放检」一体化项目。应分开写明两个项目的进展，并保留仅就该节未明确外部客户交付及对价作出的限定。\"\n    },\n    {\n      \"finding_id\": \"F-04\",\n      \"element\": \"revenue_model\",\n      \"affected_fact_id\": \"RM-02\",\n      \"severity\": \"minor\",\n      \"issue_type\": \"contradicts_source\",\n      \"action\": \"correct\",\n      \"evidence_ids\": [\"source-0010\"],\n      \"explanation\": \"叙述在引入条件时保留了「或其他金融资产」，但在说明无形资产差额的确认基础时缩成了「可确定现金权利」。原文在计算该差额时也明确包括有权收取的可确定金额的其他金融资产，应在差额条款中保留这一限定。\"\n    }\n  ]\n}",
+      "response_payload": {
+        "reviewed_fact_ids": [
+          "PS-01",
+          "PS-02",
+          "PS-03",
+          "PS-04",
+          "PS-05",
+          "PS-06",
+          "PS-07",
+          "PS-N1",
+          "RM-01",
+          "RM-02"
+        ],
+        "findings": [
+          {
+            "finding_id": "F-01",
+            "element": "products_services",
+            "affected_fact_id": "PS-02",
+            "severity": "material",
+            "issue_type": "wrong_subject",
+            "action": "limit_subject_scope",
+            "evidence_ids": [
+              "source-0003"
+            ],
+            "explanation": "原文支持深能源（深圳）创新技术有限公司于2025年入驻园区及相关培育目标，但未说明该具名主体与报告主体的股权或控制关系。不能仅凭名称和其出现于数智服务板块整合的叙述中，确认其为集团子公司。",
+            "subject_scope_limit": {
+              "fact_sha256": "8ae0fffe07094757cefe1795a8d13f096a2f418a1d7e479292cfb5c68642ccaa",
+              "narrative_supported": true,
+              "period_supported": true,
+              "evidence_supported": true
+            }
+          },
+          {
+            "finding_id": "F-02",
+            "element": "products_services",
+            "affected_fact_id": "PS-07",
+            "severity": "material",
+            "issue_type": "wrong_unit_or_denominator",
+            "action": "correct",
+            "evidence_ids": [
+              "source-0017"
+            ],
+            "explanation": "所引表格支持合同收入分类、未单列数智服务以及2025年「其他」行的原始数值1,725,015,988.11，但该片段未列金额单位，不能确认叙述和指标中的「元」。应补引适用于该表的单位说明，或收窄金额表述。指标还须保留「合同产生的收入—其他」这一分类口径，不能把该行当作集团收入合计或与营业收入构成表的「其他」等同。"
+          },
+          {
+            "finding_id": "F-03",
+            "element": "products_services",
+            "affected_fact_id": "PS-N1",
+            "severity": "material",
+            "issue_type": "unsupported_claim",
+            "action": "correct",
+            "evidence_ids": [
+              "source-0003"
+            ],
+            "explanation": "原句将两个项目并列在「投产」之前，但原文仅披露光明国际汽车城智慧能源项目入选国家（深圳）气候投融资项目双库，明确投产的是深圳会展中心「光储充放检」一体化项目。应分开写明两个项目的进展，并保留仅就该节未明确外部客户交付及对价作出的限定。"
+          },
+          {
+            "finding_id": "F-04",
+            "element": "revenue_model",
+            "affected_fact_id": "RM-02",
+            "severity": "minor",
+            "issue_type": "contradicts_source",
+            "action": "correct",
+            "evidence_ids": [
+              "source-0010"
+            ],
+            "explanation": "叙述在引入条件时保留了「或其他金融资产」，但在说明无形资产差额的确认基础时缩成了「可确定现金权利」。原文在计算该差额时也明确包括有权收取的可确定金额的其他金融资产，应在差额条款中保留这一限定。"
+          }
+        ]
+      },
+      "usage": {
+        "input_tokens": 8845,
+        "output_tokens": 4039,
+        "total_tokens": 12884
+      }
+    },
+    {
+      "request_id": "bp-work-70729882f02371b72036a3f9:workpaper:review:shard-02",
+      "purpose": "review_profile_workpaper",
+      "request_hash": "6d388f2fb645e34b1106b4d60495c88fc838a552d5afe6fcd97af2a3a61ecfa6",
+      "response_hash": "0ef2f442d035b756a68b72141887565d33be3e7c3afe3e818615bc1a4c44ec61",
+      "finish_reason": "stop",
+      "source_label": "scorpio:grok-4.7",
+      "model": "grok-4.7",
+      "selected_profile": "workpaper_review__scorpio_grok",
+      "logical_profile": "workpaper_review",
+      "reasoning_effort": "high",
+      "route_fingerprint": "be576e9c85a9e5451cd787ce53d2961c01db33ba928e815b87b35390e6b4a69f",
+      "contract_status": "accepted",
+      "raw_content": "{\"findings\":[],\"reviewed_fact_ids\":[\"RM-03\",\"RM-04\",\"RM-05\",\"RM-06\",\"RM-N1\"]}",
+      "response_payload": {
+        "findings": [],
+        "reviewed_fact_ids": [
+          "RM-03",
+          "RM-04",
+          "RM-05",
+          "RM-06",
+          "RM-N1"
+        ]
+      },
+      "usage": {
+        "input_tokens": 9139,
+        "output_tokens": 34,
+        "total_tokens": 23804
+      }
+    },
+    {
+      "request_id": "bp-work-70729882f02371b72036a3f9:workpaper:review:macro",
+      "purpose": "review_profile_workpaper",
+      "request_hash": "7216b09503492189edd5485adfe194335d4bab77588466a7cebec79e6f973ce6",
+      "response_hash": "80e171483de5a5c49c1096a7a4cd869b6f85c518bbb8a6743e6cc9ccc9d9fdde",
+      "finish_reason": "stop",
+      "source_label": "scorpio:chatgpt-sol",
+      "model": "gpt-6.2-sol",
+      "selected_profile": "workpaper_review__scorpio_chatgpt_sol",
+      "logical_profile": "workpaper_review",
+      "reasoning_effort": "xhigh",
+      "route_fingerprint": "be576e9c85a9e5451cd787ce53d2961c01db33ba928e815b87b35390e6b4a69f",
+      "contract_status": "accepted",
+      "raw_content": "{\n  \"reviewed_fact_ids\": [],\n  \"findings\": [\n    {\n      \"finding_id\": \"F-01\",\n      \"element\": \"revenue_model\",\n      \"severity\": \"material\",\n      \"issue_type\": \"material_omission\",\n      \"action\": \"possible_omission\",\n      \"affected_fact_id\": null,\n      \"evidence_ids\": [\"source-0011\"],\n      \"explanation\": \"现稿区分了建造期与运营期的收入，但遗漏了与多项对价如何区分直接相关的集团会计政策：同一合同包含两项或多项履约义务时，集团在合同开始日按各项承诺商品或服务的单独售价的相对比例分摊交易价格，并以分摊后的交易价格计量各项收入。这是有条件适用的一般规则，不能据此认定某个已运营项目的建造、垃圾处理和上网售电均属于同一合同。\"\n    }\n  ],\n  \"source_requests\": [],\n  \"source_request_outcomes\": [\n    {\n      \"request_id\": \"source-request-dc2e55f20c952cd6d8f3ffe8\",\n      \"status\": \"partial\",\n      \"supporting_fact_ids\": [\"RM-01\", \"RM-02\", \"RM-03\", \"RM-04\"],\n      \"reason\": \"现稿有据说明了集团在垃圾焚烧发电BOT项目中的建造、运营和移交职责，运营期可收取的垃圾处理费及上网电费，以及PPP建造对价的会计处理。现稿也说明了垃圾处理按实际处理量和合同单价确认收入、环卫按与当地环卫部门签订的长期协议按月确认收入，以及电力送入合同约定电网并转移控制权时确认收入。这些是一般合同安排和收入确认规则，尚不能把已运营项目的具体交付、实际付款方和结算条款逐项对应起来。\",\n      \"remaining_question\": \"对2025年度已运营的典型项目，能否逐项确认合同约定的交付、各项费用的实际付款方及计量和结算依据？\"\n    },\n    {\n      \"request_id\": \"source-request-01945d6eb3c8f8285d6da931\",\n      \"status\": \"unresolved\",\n      \"supporting_fact_ids\": [],\n      \"reason\": \"现稿有据说明了板块整合、内部平台和场站应用，以及深圳会展中心“光储充放检”一体化项目投产，但这些进展未明确集团外客户是谁、集团承担何种合同职责、实际向客户交付了什么，或按何种方式取得对价。收入表未单列数智服务，也不能据此认定没有对外收入。\"\n    }\n  ]\n}",
+      "response_payload": {
+        "reviewed_fact_ids": [],
+        "findings": [
+          {
+            "finding_id": "F-01",
+            "element": "revenue_model",
+            "severity": "material",
+            "issue_type": "material_omission",
+            "action": "possible_omission",
+            "affected_fact_id": null,
+            "evidence_ids": [
+              "source-0011"
+            ],
+            "explanation": "现稿区分了建造期与运营期的收入，但遗漏了与多项对价如何区分直接相关的集团会计政策：同一合同包含两项或多项履约义务时，集团在合同开始日按各项承诺商品或服务的单独售价的相对比例分摊交易价格，并以分摊后的交易价格计量各项收入。这是有条件适用的一般规则，不能据此认定某个已运营项目的建造、垃圾处理和上网售电均属于同一合同。"
+          }
+        ],
+        "source_requests": [],
+        "source_request_outcomes": [
+          {
+            "request_id": "source-request-dc2e55f20c952cd6d8f3ffe8",
+            "status": "partial",
+            "supporting_fact_ids": [
+              "RM-01",
+              "RM-02",
+              "RM-03",
+              "RM-04"
+            ],
+            "reason": "现稿有据说明了集团在垃圾焚烧发电BOT项目中的建造、运营和移交职责，运营期可收取的垃圾处理费及上网电费，以及PPP建造对价的会计处理。现稿也说明了垃圾处理按实际处理量和合同单价确认收入、环卫按与当地环卫部门签订的长期协议按月确认收入，以及电力送入合同约定电网并转移控制权时确认收入。这些是一般合同安排和收入确认规则，尚不能把已运营项目的具体交付、实际付款方和结算条款逐项对应起来。",
+            "remaining_question": "对2025年度已运营的典型项目，能否逐项确认合同约定的交付、各项费用的实际付款方及计量和结算依据？"
+          },
+          {
+            "request_id": "source-request-01945d6eb3c8f8285d6da931",
+            "status": "unresolved",
+            "supporting_fact_ids": [],
+            "reason": "现稿有据说明了板块整合、内部平台和场站应用，以及深圳会展中心“光储充放检”一体化项目投产，但这些进展未明确集团外客户是谁、集团承担何种合同职责、实际向客户交付了什么，或按何种方式取得对价。收入表未单列数智服务，也不能据此认定没有对外收入。"
+          }
+        ]
+      },
+      "usage": {
+        "input_tokens": 15912,
+        "output_tokens": 3282,
+        "total_tokens": 19194
+      }
+    },
+    {
+      "request_id": "bp-work-70729882f02371b72036a3f9:workpaper:repair",
+      "purpose": "repair_profile_workpaper",
+      "request_hash": "542cf9b1198d1081e5e35a58a16e2b5b11be20924114e911717d3be3c5f4a032",
+      "response_hash": "717d7338550906077816060c07675665545b56a2b96d05bdcef0f47e06610501",
+      "finish_reason": "stop",
+      "source_label": "scorpio:deepseek-flash",
+      "model": "deepseek-v4-flash",
+      "selected_profile": "semantic_extraction__scorpio_deepseek",
+      "logical_profile": "semantic_extraction",
+      "reasoning_effort": "high",
+      "route_fingerprint": "071b70ff9d66daad2bc596512eb5cc12d4903d6b1880540d9533a743652f71d9",
+      "contract_status": "accepted",
+      "raw_content": "{\"repaired_facts\":[{\"fact_id\":\"PS-07\",\"text\":\"合同产生的收入分类列示电力销售、燃气销售、垃圾处理、PPP项目资产建造服务、环卫、热力销售、管道燃气安装、污水处理工程、运输及其他；该表片段未列数智服务单独行；合同分类中的「其他」金额栏为1,725,015,988.11，但该表片段未列金额单位。\",\"subject_scope\":\"consolidated_group\",\"period\":\"2025年度\",\"evidence_ids\":[\"source-0017\"],\"metrics\":[{\"name\":\"合同产生的收入—其他（合同分类）\",\"raw_value\":\"1,725,015,988.11\",\"value\":null,\"unit\":null,\"source_unit\":null,\"currency\":null,\"subject_scope\":\"consolidated_group\",\"period\":\"2025年度\",\"comparison_basis\":null,\"qualifier\":\"exact\",\"uncertainty_reason\":\"该表片段未列金额单位，不能确认金额单位为元；该行仅为合同产生的收入分类中的「其他」，不等同于营业收入构成表中的「其他」或集团收入合计。\"}],\"uncertainty_reason\":\"该表片段未列金额单位，不能确认「其他」金额的货币单位；「其他」仅为合同产生的收入分类行，不等同于营业收入构成表的「其他」或集团收入合计。\"},{\"fact_id\":\"PS-N1\",\"text\":\"该节披露数智服务板块整合、一体化财务平台覆盖217家企业、司库系统在深圳市国资国企中率先全面上线，以及新能源功率预测大模型在5个场站应用；综合能源方面，光明国际汽车城智慧能源项目入选国家（深圳）气候投融资项目双库，深圳会展中心“光储充放检”一体化项目投产。从该节看，未明确数智服务向集团外客户实际交付的产品或服务清单、合同职责、交付成果及对价方式。\",\"subject_scope\":\"consolidated_group\",\"period\":\"2025年度\",\"evidence_ids\":[\"source-0003\"],\"metrics\":[],\"uncertainty_reason\":null},{\"fact_id\":\"RM-02\",\"text\":\"对作为主要责任人为政府提供的PPP项目，若在运营期间有权收取可确定金额现金（或其他金融资产），在拥有收取该对价的权利（仅取决于时间流逝）之前，将相关PPP项目资产的对价金额或确认的建造收入金额确认为合同资产；在拥有该权利（仅取决于时间流逝）时，将相关对价/建造收入金额确认为应收款项并按金融工具会计政策处理；项目资产达到预定可使用状态时，将对价/建造收入金额超过有权收取可确定金额现金（或其他金融资产）的差额确认为无形资产。若有权向获取公共产品和服务的对象收取费用但收费金额不确定，该权利不构成无条件收取现金的权利，在项目资产达到预定可使用状态时将对价/建造收入金额确认为无形资产，并按无形资产会计政策处理。\",\"subject_scope\":\"consolidated_group\",\"period\":\"2025年度\",\"evidence_ids\":[\"source-0010\"],\"metrics\":[],\"uncertainty_reason\":null},{\"fact_id\":\"review-add:M:F-01\",\"text\":\"同一合同包含两项或多项履约义务的，本集团在合同开始日按照各单项履约义务所承诺商品或服务的单独售价的相对比例，将交易价格分摊至各单项履约义务，并按分摊至各单项履约义务的交易价格计量收入；单独售价无法直接观察的，本集团综合考虑能够合理取得的全部相关信息，并最大限度采用可观察输入值估计单独售价。\",\"subject_scope\":\"consolidated_group\",\"period\":\"2025年度\",\"evidence_ids\":[\"source-0011\"],\"metrics\":[],\"uncertainty_reason\":\"该规则为一般会计政策，不能据此认定某个已运营项目的建造、垃圾处理和上网售电均属于同一合同。\"}]}",
+      "response_payload": {
+        "repaired_facts": [
+          {
+            "fact_id": "PS-07",
+            "text": "合同产生的收入分类列示电力销售、燃气销售、垃圾处理、PPP项目资产建造服务、环卫、热力销售、管道燃气安装、污水处理工程、运输及其他；该表片段未列数智服务单独行；合同分类中的「其他」金额栏为1,725,015,988.11，但该表片段未列金额单位。",
+            "subject_scope": "consolidated_group",
+            "period": "2025年度",
+            "evidence_ids": [
+              "source-0017"
+            ],
+            "metrics": [
+              {
+                "name": "合同产生的收入—其他（合同分类）",
+                "raw_value": "1,725,015,988.11",
+                "value": null,
+                "unit": null,
+                "source_unit": null,
+                "currency": null,
+                "subject_scope": "consolidated_group",
+                "period": "2025年度",
+                "comparison_basis": null,
+                "qualifier": "exact",
+                "uncertainty_reason": "该表片段未列金额单位，不能确认金额单位为元；该行仅为合同产生的收入分类中的「其他」，不等同于营业收入构成表中的「其他」或集团收入合计。"
+              }
+            ],
+            "uncertainty_reason": "该表片段未列金额单位，不能确认「其他」金额的货币单位；「其他」仅为合同产生的收入分类行，不等同于营业收入构成表的「其他」或集团收入合计。"
+          },
+          {
+            "fact_id": "PS-N1",
+            "text": "该节披露数智服务板块整合、一体化财务平台覆盖217家企业、司库系统在深圳市国资国企中率先全面上线，以及新能源功率预测大模型在5个场站应用；综合能源方面，光明国际汽车城智慧能源项目入选国家（深圳）气候投融资项目双库，深圳会展中心“光储充放检”一体化项目投产。从该节看，未明确数智服务向集团外客户实际交付的产品或服务清单、合同职责、交付成果及对价方式。",
+            "subject_scope": "consolidated_group",
+            "period": "2025年度",
+            "evidence_ids": [
+              "source-0003"
+            ],
+            "metrics": [],
+            "uncertainty_reason": null
+          },
+          {
+            "fact_id": "RM-02",
+            "text": "对作为主要责任人为政府提供的PPP项目，若在运营期间有权收取可确定金额现金（或其他金融资产），在拥有收取该对价的权利（仅取决于时间流逝）之前，将相关PPP项目资产的对价金额或确认的建造收入金额确认为合同资产；在拥有该权利（仅取决于时间流逝）时，将相关对价/建造收入金额确认为应收款项并按金融工具会计政策处理；项目资产达到预定可使用状态时，将对价/建造收入金额超过有权收取可确定金额现金（或其他金融资产）的差额确认为无形资产。若有权向获取公共产品和服务的对象收取费用但收费金额不确定，该权利不构成无条件收取现金的权利，在项目资产达到预定可使用状态时将对价/建造收入金额确认为无形资产，并按无形资产会计政策处理。",
+            "subject_scope": "consolidated_group",
+            "period": "2025年度",
+            "evidence_ids": [
+              "source-0010"
+            ],
+            "metrics": [],
+            "uncertainty_reason": null
+          },
+          {
+            "fact_id": "review-add:M:F-01",
+            "text": "同一合同包含两项或多项履约义务的，本集团在合同开始日按照各单项履约义务所承诺商品或服务的单独售价的相对比例，将交易价格分摊至各单项履约义务，并按分摊至各单项履约义务的交易价格计量收入；单独售价无法直接观察的，本集团综合考虑能够合理取得的全部相关信息，并最大限度采用可观察输入值估计单独售价。",
+            "subject_scope": "consolidated_group",
+            "period": "2025年度",
+            "evidence_ids": [
+              "source-0011"
+            ],
+            "metrics": [],
+            "uncertainty_reason": "该规则为一般会计政策，不能据此认定某个已运营项目的建造、垃圾处理和上网售电均属于同一合同。"
+          }
+        ]
+      },
+      "usage": {
+        "input_tokens": 11508,
+        "output_tokens": 5367,
+        "total_tokens": 16875
+      }
+    },
+    {
+      "request_id": "bp-work-70729882f02371b72036a3f9:workpaper:repair-verify",
+      "purpose": "verify_profile_workpaper_repair",
+      "request_hash": "5bb7ed401ec3c8b16afba718fb576f4142e138d8b6f1d571a8df0cd47a64cbd9",
+      "response_hash": "4347bf5d427a84fb7cd22b1400ee4ace7817fbba8dcba8228a4020decabaf932",
+      "finish_reason": "stop",
+      "source_label": "scorpio:grok-4.7",
+      "model": "grok-4.7",
+      "selected_profile": "workpaper_review__scorpio_grok",
+      "logical_profile": "workpaper_review",
+      "reasoning_effort": "high",
+      "route_fingerprint": "be576e9c85a9e5451cd787ce53d2961c01db33ba928e815b87b35390e6b4a69f",
+      "contract_status": "accepted",
+      "raw_content": "{\"checked_fact_ids\":[\"PS-07\",\"PS-N1\",\"RM-02\",\"review-add:M:F-01\"],\"checks\":[{\"fact_id\":\"PS-07\",\"accepted\":true,\"evidence_ids\":[\"source-0017\"],\"explanation\":\"source-0017的合同产生的收入分类确有电力销售、燃气销售、垃圾处理、PPP项目资产建造服务、环卫、热力销售、管道燃气安装、污水处理工程、运输及其他各行，且无单独数智服务行；2025年「其他」栏原文为1,725,015,988.11，该片段未列金额单位。候选不再断言单位为元，指标名称保留合同分类口径，并明确该行不等于营业收入构成表的「其他」或集团收入合计，已解决原单位及口径问题。\"},{\"fact_id\":\"PS-N1\",\"accepted\":true,\"evidence_ids\":[\"source-0003\"],\"explanation\":\"source-0003支持数智服务板块整合、一体化财务平台覆盖217家企业、司库系统在深圳市国资国企中率先全面上线，以及新能源功率预测大模型应用于5个场站。两个项目进展已分开：光明国际汽车城智慧能源项目入选国家（深圳）气候投融资项目双库，深圳会展中心“光储充放检”一体化项目投产。以该节为限说明未明确集团外客户交付清单、合同职责、交付成果及对价方式，与原文一致且未扩大为全报告未披露。\"},{\"fact_id\":\"RM-02\",\"accepted\":true,\"evidence_ids\":[\"source-0010\"],\"explanation\":\"source-0010支持主要责任人PPP项目在有权收取可确定金额现金或其他金融资产时，分别于权利仅取决于时间流逝之前和之时确认合同资产、应收款项，并在达到预定可使用状态时将超过可确定金额现金或其他金融资产的差额确认为无形资产。收费金额不确定时不构成无条件收款权、达到预定可使用状态时确认为无形资产的处理亦有原文支持。差额条款已保留「或其他金融资产」，纠正了原缩略。\"},{\"fact_id\":\"review-add:M:F-01\",\"accepted\":true,\"evidence_ids\":[\"source-0011\"],\"explanation\":\"source-0011明确同一合同含两项或多项履约义务时，本集团于合同开始日按各项单独售价相对比例分摊交易价格，并按分摊后的交易价格计量收入；单独售价不能直接观察时，综合相关信息并最大限度采用可观察输入值估计。候选完整复述该一般规则，且明确不能据此认定某一已运营项目的建造、垃圾处理与上网售电属于同一合同，补上了原遗漏且未作过度推断。\"}],\"source_request_outcomes\":[{\"request_id\":\"source-request-dc2e55f20c952cd6d8f3ffe8\",\"status\":\"partial\",\"supporting_fact_ids\":[\"RM-01\",\"RM-02\",\"RM-03\",\"RM-04\",\"RM-05\",\"RM-N1\",\"review-add:M:F-01\"],\"reason\":\"已核对材料在政策层面说明地方政府为特许经营授予方，运营期可收取垃圾处理费和上网电费；垃圾处理按实际处理量及合同单价、环卫按与当地环卫部门的长期协议按月、售电在电力送入合同规定电网时确认。PPP对价按可确定现金或其他金融资产与不确定收费区分，多项履约义务的分摊规则也不能推定建造、垃圾处理和上网售电属于同一合同。前五名客户包含电网公司及地方环卫机构，但均未对应到典型已运营项目的具体交付和结算依据。\",\"remaining_question\":\"报告是否对已运营的典型垃圾焚烧发电、环卫或PPP项目分别披露具体合同交付、对应付款方和结算依据，并说明同一项目的建设、运营、垃圾处理与上网售电对价是否分属不同合同或如何区分？\"},{\"request_id\":\"source-request-01945d6eb3c8f8285d6da931\",\"status\":\"partial\",\"supporting_fact_ids\":[\"PS-01\",\"PS-02\",\"PS-03\",\"PS-04\",\"PS-05\",\"PS-06\",\"PS-07\",\"PS-N1\"],\"reason\":\"已读数智服务小节披露板块整合、内部财务平台和司库系统、5个场站的功率预测应用，以及光明国际汽车城项目入选气候投融资双库、深圳会展中心光储充放检项目投产，但未说明向集团外客户实际交付的产品或服务、集团职责、交付成果和对价方式。营业收入构成及合同收入分类均无数智服务单独行。这只说明已读部分未回答该问题，不能认定报告其余未读部分没有披露。\",\"remaining_question\":\"除已读数智服务小节、营业收入构成和合同收入分类外，报告其他章节是否披露数智服务或综合能源项目已向集团外客户交付的产品或服务、集团职责、交付成果及对价方式？\"}],\"source_requests\":null}",
+      "response_payload": {
+        "checked_fact_ids": [
+          "PS-07",
+          "PS-N1",
+          "RM-02",
+          "review-add:M:F-01"
+        ],
+        "checks": [
+          {
+            "fact_id": "PS-07",
+            "accepted": true,
+            "evidence_ids": [
+              "source-0017"
+            ],
+            "explanation": "source-0017的合同产生的收入分类确有电力销售、燃气销售、垃圾处理、PPP项目资产建造服务、环卫、热力销售、管道燃气安装、污水处理工程、运输及其他各行，且无单独数智服务行；2025年「其他」栏原文为1,725,015,988.11，该片段未列金额单位。候选不再断言单位为元，指标名称保留合同分类口径，并明确该行不等于营业收入构成表的「其他」或集团收入合计，已解决原单位及口径问题。"
+          },
+          {
+            "fact_id": "PS-N1",
+            "accepted": true,
+            "evidence_ids": [
+              "source-0003"
+            ],
+            "explanation": "source-0003支持数智服务板块整合、一体化财务平台覆盖217家企业、司库系统在深圳市国资国企中率先全面上线，以及新能源功率预测大模型应用于5个场站。两个项目进展已分开：光明国际汽车城智慧能源项目入选国家（深圳）气候投融资项目双库，深圳会展中心“光储充放检”一体化项目投产。以该节为限说明未明确集团外客户交付清单、合同职责、交付成果及对价方式，与原文一致且未扩大为全报告未披露。"
+          },
+          {
+            "fact_id": "RM-02",
+            "accepted": true,
+            "evidence_ids": [
+              "source-0010"
+            ],
+            "explanation": "source-0010支持主要责任人PPP项目在有权收取可确定金额现金或其他金融资产时，分别于权利仅取决于时间流逝之前和之时确认合同资产、应收款项，并在达到预定可使用状态时将超过可确定金额现金或其他金融资产的差额确认为无形资产。收费金额不确定时不构成无条件收款权、达到预定可使用状态时确认为无形资产的处理亦有原文支持。差额条款已保留「或其他金融资产」，纠正了原缩略。"
+          },
+          {
+            "fact_id": "review-add:M:F-01",
+            "accepted": true,
+            "evidence_ids": [
+              "source-0011"
+            ],
+            "explanation": "source-0011明确同一合同含两项或多项履约义务时，本集团于合同开始日按各项单独售价相对比例分摊交易价格，并按分摊后的交易价格计量收入；单独售价不能直接观察时，综合相关信息并最大限度采用可观察输入值估计。候选完整复述该一般规则，且明确不能据此认定某一已运营项目的建造、垃圾处理与上网售电属于同一合同，补上了原遗漏且未作过度推断。"
+          }
+        ],
+        "source_request_outcomes": [
+          {
+            "request_id": "source-request-dc2e55f20c952cd6d8f3ffe8",
+            "status": "partial",
+            "supporting_fact_ids": [
+              "RM-01",
+              "RM-02",
+              "RM-03",
+              "RM-04",
+              "RM-05",
+              "RM-N1",
+              "review-add:M:F-01"
+            ],
+            "reason": "已核对材料在政策层面说明地方政府为特许经营授予方，运营期可收取垃圾处理费和上网电费；垃圾处理按实际处理量及合同单价、环卫按与当地环卫部门的长期协议按月、售电在电力送入合同规定电网时确认。PPP对价按可确定现金或其他金融资产与不确定收费区分，多项履约义务的分摊规则也不能推定建造、垃圾处理和上网售电属于同一合同。前五名客户包含电网公司及地方环卫机构，但均未对应到典型已运营项目的具体交付和结算依据。",
+            "remaining_question": "报告是否对已运营的典型垃圾焚烧发电、环卫或PPP项目分别披露具体合同交付、对应付款方和结算依据，并说明同一项目的建设、运营、垃圾处理与上网售电对价是否分属不同合同或如何区分？"
+          },
+          {
+            "request_id": "source-request-01945d6eb3c8f8285d6da931",
+            "status": "partial",
+            "supporting_fact_ids": [
+              "PS-01",
+              "PS-02",
+              "PS-03",
+              "PS-04",
+              "PS-05",
+              "PS-06",
+              "PS-07",
+              "PS-N1"
+            ],
+            "reason": "已读数智服务小节披露板块整合、内部财务平台和司库系统、5个场站的功率预测应用，以及光明国际汽车城项目入选气候投融资双库、深圳会展中心光储充放检项目投产，但未说明向集团外客户实际交付的产品或服务、集团职责、交付成果和对价方式。营业收入构成及合同收入分类均无数智服务单独行。这只说明已读部分未回答该问题，不能认定报告其余未读部分没有披露。",
+            "remaining_question": "除已读数智服务小节、营业收入构成和合同收入分类外，报告其他章节是否披露数智服务或综合能源项目已向集团外客户交付的产品或服务、集团职责、交付成果及对价方式？"
+          }
+        ],
+        "source_requests": null
+      },
+      "usage": {
+        "input_tokens": 17914,
+        "output_tokens": 1134,
+        "total_tokens": 29625
+      }
+    }
+  ]
+}

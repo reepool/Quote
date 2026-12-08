@@ -790,6 +790,13 @@ class CompanyProfileTaskService:
         self._ensure_publication_allows_writes()
         seed, resume, receipts = self.reads._prepare_review_recovery(base, source_recheck_policy=source_recheck_policy,
             saved_review_input=plan.get("saved_review_input"))
+        from .workpaper_semantic_policy import (
+            SEMANTIC_BOUNDARY_FLAG, PRIOR_READING_SCOPES_FLAG, resolve_semantic_boundary_policy,
+        )
+
+        boundary_policy = resolve_semantic_boundary_policy(
+            self.processing_identity.get(SEMANTIC_BOUNDARY_FLAG), saved_identity.get(SEMANTIC_BOUNDARY_FLAG),
+            retained=resume is not None or saved_response)
         old_identity, old_hash = self.processing_identity, self.processing_identity_hash
         old_source, old_runtime_source = self.page_source, self.runtime.page_source
         identity = {key: value for key, value in old_identity.items() if key not in {
@@ -798,6 +805,10 @@ class CompanyProfileTaskService:
         digest = lambda value: hashlib.sha256(json.dumps(value, ensure_ascii=False, sort_keys=True).encode()).hexdigest()
         identity.update(workpaper_review_recovery=link.model_dump(mode="json"),
             review_existing_draft_hash=workpaper_hash(seed), review_seed_receipts_hash=digest(receipts))
+        if boundary_policy is not None:
+            identity[SEMANTIC_BOUNDARY_FLAG] = boundary_policy
+            if PRIOR_READING_SCOPES_FLAG in saved_identity:
+                identity[PRIOR_READING_SCOPES_FLAG] = saved_identity[PRIOR_READING_SCOPES_FLAG]
         # A continuation replays the recorded input contract, not whichever
         # metric acceptance policy a later operator happens to default to.
         from .workpaper_metric_format import METRIC_FORMAT_FLAG
@@ -1228,6 +1239,17 @@ class CompanyProfileTaskService:
             for key in (SOURCE_ACQUISITION_FLAG, SOURCE_REQUEST_CONTEXT_FLAG, SOURCE_FOLLOW_UP_FLAG):
                 self.processing_identity.pop(key, None)
             parent_identity = _record_processing_identity(base)
+            from .workpaper_semantic_policy import (
+                SEMANTIC_BOUNDARY_FLAG, PRIOR_READING_SCOPES_FLAG, resolve_semantic_boundary_policy,
+            )
+
+            boundary_policy = resolve_semantic_boundary_policy(
+                previous.get(SEMANTIC_BOUNDARY_FLAG), parent_identity.get(SEMANTIC_BOUNDARY_FLAG))
+            if boundary_policy is not None:
+                self.processing_identity[SEMANTIC_BOUNDARY_FLAG] = boundary_policy
+                self.processing_identity[PRIOR_READING_SCOPES_FLAG] = [
+                    {key: reading[key] for key in ("work_id", "workpaper_sha256", "reading_scope")}
+                    for reading in current["readings"] if not reading.get("superseded_by_review_work_id")]
             parent_policy = parent_identity.get(SOURCE_ACQUISITION_FLAG)
             if parent_policy == SOURCE_ACQUISITION_POLICY:
                 self.processing_identity[SOURCE_ACQUISITION_FLAG] = parent_policy

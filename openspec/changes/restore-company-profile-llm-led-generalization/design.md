@@ -1,5 +1,11 @@
 ## Context
 
+### 6.HH semantic boundaries and research API delivery
+
+The user approved the combined next step after HG delivered all11successor chains and the merged safe20. Remaining355/359source confirmation and31/33full-core scores are not carried forward as a new acceptance run. The actionable contract ambiguity is that an industry's company revenue row and an external national-industry statistic can both be read as `industry row`; selected-material missing information was also broadened into report-wide absence. Existing subject/use-limit owners can express uncertainty, so the smallest change is an explicit new semantic policy across original task stages, without new scope enums, company regex rules or another review layer. Targeted rereading receives prior scope and questions to seek complementary evidence, not forced financial chapters or all fee details. Legacy omitted/null identities stay unchanged.
+
+HG safe20/48records/854current content is a research publication input, not model answers or a new quality result. B prepares the original-writer/reader preview and exact absent-work/hash mapping against main119/601. A then performs the approved append and actualLANdetail/batch/catalogue check, preserving old files, localUseReview constraints and full parent/enrichment lineage. No new supplier use,20rerun,100expansion,shared13/systemconfiguration or automatic production enablement belongs to this card. Any demonstrated need for process reload is handled separately from content publication; localpreview does not prove liveAPI equality. Necessary evidence is retained once, temporary preview/runtime copies are removed at handoff, and only new HH deltas are committed over the existing dirty baseline.
+
 ### 6.HG original-eleven bounded research completion
 
 HE/HF are closed:9complete automatic chains, one real pending draft, one pre-extraction local-consumption failure,9undispatched;405current protocol objects and333/334deduplicated supported economic bundles do not override the fixed20 failure. HF only repaired unique zero-padding ID consumption and effective-selection-bound source reconstruction, with no new supplier use. The user now explicitly approved one new finite eleven-company research card, conditioned on direct verification and code/input freeze, not an old-budget restart or unseenS2 pass.

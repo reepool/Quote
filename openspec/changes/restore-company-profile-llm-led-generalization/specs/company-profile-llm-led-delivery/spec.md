@@ -2,6 +2,26 @@ Current policy: product v9 (2026-11-11), acceptance section 7.109 and company-pr
 
 ## ADDED Requirements
 
+### Requirement: Explicit semantic boundaries preserve source scope and complementary reading
+A newly selected processing identity MUST distinguish the reporting company's business/product/industry classification from external industry-wide statistics in selection, extraction, source review, repair and final verification. Existing subject labels MUST be retained; where they cannot faithfully express an external source object, the model MUST preserve the sourced narrative with explicit uncertainty and appropriate per-metric use limits instead of forcing a company-business scope. Programs MUST NOT infer this semantic distinction from company names, keywords or regular expressions, rewrite historical facts or add a new compulsory information framework.
+
+Missing information in selected or inspected material MUST NOT become a report-wide nondisclosure assertion without source support for that wider claim. An authorized targeted rereading MUST use its actual prior reading scope and question to seek complementary evidence, rather than assuming a repeated operating overview or amount table answers an earning-mechanism question. A prior section MAY be selected again when its context is useful; no fixed chapter, payer, tariff, supply-chain detail or complete field list becomes mandatory. Omitted and historical processing identities MUST preserve serialized plans, hashes, request semantics and saved-output interpretation. Offline payload/replay checks MUST NOT be presented as model-quality improvements.
+
+#### Scenario: Company classifications and national industry data share an annual report
+- **WHEN** new-policy extraction or review reads both the company's revenue-by-industry rows and statistics about the national industry
+- **THEN** company classifications retain their supported scope while external statistics remain sourced context with uncertainty or local metric limits when existing labels cannot express their object
+- **AND** neither the source totals nor existing old-policy facts are rewritten or promoted to company operating values
+
+#### Scenario: An earning question remains unanswered after the first reading
+- **WHEN** the original source-review owner requests an authorized bounded supplement and the existing scope contains operating descriptions but not the requested explanation
+- **THEN** the original selector receives the question and prior reading context and may choose complementary policies, notes or other relevant original sections
+- **AND** a still-unanswered question stays visible as not acquired; no report-wide absence, extra loop or mandatory detailed fee formula is inferred
+
+#### Scenario: Approved safe research records are delivered to the running API
+- **WHEN** the user explicitly authorizes publication of the existing twenty guarded research portraits
+- **THEN** the original writer appends only their verified absent work records after an isolated original-reader preview, preserving prior bytes, complete reading links, use restrictions and information gaps
+- **AND** actual detail, batch and catalogue reads are checked independently of preparation, without model calls, score changes, automatic production enablement or a claim that local preview alone proves live delivery
+
 ### Requirement: A saved accepted selection can resume before any extraction exists
 An explicitly selected new task-plan identity MAY continue a real accepted report-local chapter selection when local consumption failed before extraction. The original company-profile task, source, extraction, review and writer owners MUST remain authoritative. The saved descriptor MUST bind the actual report/PDF/native source, original request/response bytes and author/ledger attribution; it MUST NOT synthesize an extraction failure, malformed JSON, model answer or prior source review. Only unfinished stages may send new supplier requests under the successor's separately authorized cumulative budget. Historical default plan shapes/fingerprints and local-only modes MUST remain unchanged when this optional identity is absent.
 
