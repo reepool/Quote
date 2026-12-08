@@ -1,0 +1,71 @@
+{
+  "cohort_sha256": "9c99fde1548ef00456a5fede75aa35948f93d194d4c7bd167d184d3b22c87f83",
+  "plans": [
+    {
+      "instrument_id": "600787.SH",
+      "path": "plans/600787.SH.planned.json",
+      "sha256": "1699f6716cbc455a83310324b784a23bb8fbab2ad2861df9ed6820edcc7ad277"
+    },
+    {
+      "instrument_id": "600919.SH",
+      "path": "plans/600919.SH.planned.json",
+      "sha256": "b8b16ad0561531ab24bb257a7d5b60f6dd4e4796228fa4ceaaa90d81d899fa28"
+    },
+    {
+      "instrument_id": "002797.SZ",
+      "path": "plans/002797.SZ.planned.json",
+      "sha256": "6a2b9c3a2922a5be38f5282759425d79f8c9bc727223191026357f04d4545b86"
+    },
+    {
+      "instrument_id": "000686.SZ",
+      "path": "plans/000686.SZ.planned.json",
+      "sha256": "915d5522eb09497423cb56f7dd93d0fad8e8286dfb46ef216691fffa72acfe66"
+    },
+    {
+      "instrument_id": "000027.SZ",
+      "path": "plans/000027.SZ.planned.json",
+      "sha256": "f6e441cfaf1b5571b1d332a7e8041ae1294399405c7d892a5029676a00adf6cc"
+    },
+    {
+      "instrument_id": "000090.SZ",
+      "path": "plans/000090.SZ.planned.json",
+      "sha256": "606dfe2373f1386e3e58c5a6a0d4ead760e633a843d421e0d6c838dbea5383d8"
+    },
+    {
+      "instrument_id": "600128.SH",
+      "path": "plans/600128.SH.planned.json",
+      "sha256": "31319271e6d42f508a4ddc31192ec1a17f163185dfa9744a9f2b30188e175819"
+    },
+    {
+      "instrument_id": "000301.SZ",
+      "path": "plans/000301.SZ.planned.json",
+      "sha256": "e24a4a0e5866bd763d63bff7471ccc8fff16a152f5170ae3df77d3b78e51796c"
+    },
+    {
+      "instrument_id": "603197.SH",
+      "path": "plans/603197.SH.planned.json",
+      "sha256": "16d5e9b44a8dbdc3ec781a6936821ccc1cd846f7c63e486bd627463c750f4200"
+    },
+    {
+      "instrument_id": "002028.SZ",
+      "path": "plans/002028.SZ.planned.json",
+      "sha256": "8d0aa26c3cd0b7853d239361d0849c0adc880a308bbb477c71ea71e4f6390b9e"
+    },
+    {
+      "instrument_id": "920035.BJ",
+      "path": "plans/920035.BJ.planned.json",
+      "sha256": "9c45ade031d547518f4b73ad4272b32260bcc1f6dc1b34b44494d84a2f1dc764"
+    }
+  ],
+  "input_files": {
+    "/home/python/Quote/data/QuoteBak/company-profile-6hc-b2-6hg-seal-jAQucVom/inputs/600787.SH/original-HE-author-plan.evidence.json": "b07ed485e19f564229ef817d429362146bc433e59eb314c6293003bcf23af213",
+    "/home/python/Quote/data/QuoteBak/company-profile-6hc-b2-6hg-seal-jAQucVom/inputs/600787.SH/selection-receipt.json": "bf79fff071f3f7121906ce2b291c786d85690ce712a239bdd9f44886461ceca7",
+    "/home/python/Quote/data/QuoteBak/company-profile-6hc-b2-6hg-seal-jAQucVom/inputs/600787.SH/original-ledger.json": "fb9e783e43848c201580d470e502601783b55a3f7af121b8bef0b32bf59f4fb1",
+    "/home/python/Quote/data/QuoteBak/company-profile-6hc-b2-6hg-seal-jAQucVom/inputs/600787.SH/original-input-context.json": "d2c75c0629c78ac04de8f9fa15e1e606bf2db4a2e2057d1f2bba6ca7923a63e4",
+    "/home/python/Quote/data/QuoteBak/company-profile-6hc-b2-6hg-seal-jAQucVom/inputs/600787.SH/source-descriptor.json": "a71987d0f37b2232edd936ffc4f5816f8847b792a56b6678243523f27a25b9c2",
+    "/home/python/Quote/data/QuoteBak/company-profile-6hc-b2-6hg-seal-jAQucVom/companies/600919.SH/output/company_profile_common_core.v1/bp-work-1288ff6c6229f158f1c63389.json": "d23628deb3f9ee712938d5eb752ed5525a4653d8ee20d80f816deb8849b154d3"
+  },
+  "root": "/home/python/Quote/data/QuoteBak/company-profile-6hc-b2-6hg-seal-jAQucVom",
+  "scope": "original_eleven_research_delivery",
+  "authorized_bindings_created": 0
+}

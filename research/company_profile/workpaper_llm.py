@@ -727,7 +727,7 @@ def run_workpaper(
         raise ValueError(f"unknown workpaper metric format policy: {metric_format_policy!r}")
     real = processing_identity.get("execution_mode") == "provider"
     mode = extraction_resume.get("mode") if extraction_resume is not None else None
-    if mode not in (None, "local_format_only", "local_enrichment_schema_only", "local_complete_response", "local_accepted_binding_response"):
+    if mode not in (None, "selection_only", "local_format_only", "local_enrichment_schema_only", "local_complete_response", "local_accepted_binding_response"):
         raise ValueError("unknown extraction continuation mode")
     local_only = mode in {"local_format_only", "local_enrichment_schema_only", "local_complete_response", "local_accepted_binding_response"}
     accepted_binding = mode == "local_accepted_binding_response"
@@ -815,28 +815,33 @@ def run_workpaper(
             raise ValueError("retained section response must match its accepted receipt")
         if real and (not retained_selection.get("model") or not retained_selection.get("source_label")):
             raise ValueError("retained navigation model attribution is missing")
-        failure = extraction_resume.get("failed_response") or {}
-        raw_failure = failure.get("content")
-        if (failure.get("finish_reason") != "stop" or not isinstance(raw_failure, str)
-            or not raw_failure or hashlib.sha256(raw_failure.encode()).hexdigest() != failure.get("content_sha256")):
-            raise ValueError("retained malformed response must match its original content hash")
-        try:
-            json.loads(raw_failure)
-        except json.JSONDecodeError as exc:
-            recovery_content = {"format_recovery": {
-                "validation_error": f"{exc.msg} at line {exc.lineno} column {exc.colno} (char {exc.pos})",
-                "prior_response": raw_failure,
-                "instructions": "Return a complete schema-conforming JSON object grounded only in the supplied source; correct the format, do not invent or infer missing business facts.",
-            }}
-        else:
-            if local_only and mode in {"local_complete_response", "local_accepted_binding_response"}:
-                normalize_retained_complete_workpaper(raw_failure, business_role_policy=role_policy,
-                    metric_format_policy=metric_format_policy, prompt_version=prompt_version,
-                    original_contract_status="accepted" if accepted_binding else "rejected")
-            elif local_only and extraction_resume.get("mode") == "local_enrichment_schema_only" and enrichment:
-                normalize_retained_enrichment_unread(raw_failure, [t["element"] for t in enrichment["targets"]])
+        if mode == "selection_only":
+            if (extraction_resume.get("report") != report.model_dump(mode="json")
+                or any(key in extraction_resume for key in ("failed_response", "failed_call", "expected_source_packet_sha256"))):
+                raise ValueError("selection-only continuation cannot contain an extraction response")
+        if mode != "selection_only":
+            failure = extraction_resume.get("failed_response") or {}
+            raw_failure = failure.get("content")
+            if (failure.get("finish_reason") != "stop" or not isinstance(raw_failure, str)
+                or not raw_failure or hashlib.sha256(raw_failure.encode()).hexdigest() != failure.get("content_sha256")):
+                raise ValueError("retained malformed response must match its original content hash")
+            try:
+                json.loads(raw_failure)
+            except json.JSONDecodeError as exc:
+                recovery_content = {"format_recovery": {
+                    "validation_error": f"{exc.msg} at line {exc.lineno} column {exc.colno} (char {exc.pos})",
+                    "prior_response": raw_failure,
+                    "instructions": "Return a complete schema-conforming JSON object grounded only in the supplied source; correct the format, do not invent or infer missing business facts.",
+                }}
             else:
-                raise ValueError("extraction continuation requires an actually malformed original JSON response")
+                if local_only and mode in {"local_complete_response", "local_accepted_binding_response"}:
+                    normalize_retained_complete_workpaper(raw_failure, business_role_policy=role_policy,
+                        metric_format_policy=metric_format_policy, prompt_version=prompt_version,
+                        original_contract_status="accepted" if accepted_binding else "rejected")
+                elif local_only and extraction_resume.get("mode") == "local_enrichment_schema_only" and enrichment:
+                    normalize_retained_enrichment_unread(raw_failure, [t["element"] for t in enrichment["targets"]])
+                else:
+                    raise ValueError("extraction continuation requires an actually malformed original JSON response")
         selected = extraction_resume["selection_response"]
         selection_id = retained_selection["request_id"]
     elif processing_identity.get("workpaper_extraction_resume_hash"):
@@ -882,13 +887,15 @@ def run_workpaper(
     if any(by_id[sid].characters > limit for sid in selection.selected_section_ids):
         raise ValueError("section too broad; choose smaller complete subsections")
     if (
-        extraction_resume is None
+        (extraction_resume is None or mode == "selection_only")
         and not enrichment
         and agg_cap is not None
         and len(selection.selected_section_ids) >= 2
     ):
         total_selected_chars = sum(by_id[sid].characters for sid in selection.selected_section_ids)
         if total_selected_chars > agg_cap:
+            if mode == "selection_only":
+                raise ValueError(f"saved selected sections ({total_selected_chars} chars) exceed aggregate budget ({agg_cap} chars); no re-selection authorized")
             reselect_id = f"{selection_id}:compact"
             all_selection_ids.append(reselect_id)
             reselect_payload = {

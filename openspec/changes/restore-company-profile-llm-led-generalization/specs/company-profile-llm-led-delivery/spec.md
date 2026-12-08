@@ -2,6 +2,31 @@ Current policy: product v9 (2026-11-11), acceptance section 7.109 and company-pr
 
 ## ADDED Requirements
 
+### Requirement: A saved accepted selection can resume before any extraction exists
+An explicitly selected new task-plan identity MAY continue a real accepted report-local chapter selection when local consumption failed before extraction. The original company-profile task, source, extraction, review and writer owners MUST remain authoritative. The saved descriptor MUST bind the actual report/PDF/native source, original request/response bytes and author/ledger attribution; it MUST NOT synthesize an extraction failure, malformed JSON, model answer or prior source review. Only unfinished stages may send new supplier requests under the successor's separately authorized cumulative budget. Historical default plan shapes/fingerprints and local-only modes MUST remain unchanged when this optional identity is absent.
+
+#### Scenario: Zero-padding aliases prevented the first extraction
+- **WHEN** the original complete navigation response and ledger are valid but report-local chapter ID consumption failed before extraction
+- **THEN** a new explicitly authorized successor may reuse that exact response through the existing unique report-local ID consumer and execute extraction followed by the existing bounded source review
+- **AND** navigation is not resent, raw model attribution and historical usage are preserved without charging them as new calls, and no nonexistent failed extraction is invented
+- **AND** unknown/colliding IDs, changed report/native/request/response or unverifiable original author/ledger are refused before any successor supplier send
+
+#### Scenario: An ordinary first read has no saved-selection identity
+- **WHEN** a caller omits the optional saved-selection continuation input
+- **THEN** the original first-read selection/extraction path and historical serialization remain unchanged
+- **AND** read-only query/export does not infer a continuation or acquire model authority
+
+#### Scenario: The same resumed run needs a source-review-directed supplemental reading
+- **WHEN** resumed extraction has been persisted and its ordinary source review proposes an allowed core acquisition question
+- **THEN** the consumed first-selection resume/hash/marker MUST NOT enter subsequent review or enrichment inputs; the original single bounded enrichment owner selects chapters for that new question
+- **AND** the saved initial navigation is not resent, historical attribution remains on its first reading, and the complete run shares the same new company ledger/deadline without disabling source follow-up to hide an execution error
+
+#### Scenario: A separately approved research successor finishes an ended cohort's remaining reports
+- **WHEN** a new finite scope explicitly authorizes saved-stage recovery and the original undispatched companies for research delivery
+- **THEN** its original dispatcher may use the prospectively approved research stop policy rather than a historical cohort's already-failed formal best-case threshold
+- **AND** the old first-run failure/denominator and95%/99% formal quality targets remain unchanged, while each new completion, pending draft, error, limitation and resource use is reported separately
+- **AND** same-root consecutive failures, unknown host state, authentication/scope or unisolatable contamination, finite budgets and no-duplicate/no-extra-window constraints remain enforced; no new sample, main publication,100-company run or production use is implied
+
 ### Requirement: Finite research hosting preserves business ownership and interruption evidence
 An explicitly authorized hosted research execution MUST delegate to the existing company-profile task owner with its exact plan, output/checkpoint scope and cumulative business budget. A supported finite process host MAY retain that worker independently of its submitting terminal, but MUST expose an effective lifetime and stop grace, preserve terminal status/cause, refuse duplicate execution of the same hosted identity and disable automatic restart. It MUST NOT bypass tool or sandbox restrictions, alter production services, create a second business loop, reset a started task budget or infer a successful supplier response from process state. Host/session limitations MUST remain explicit.
 

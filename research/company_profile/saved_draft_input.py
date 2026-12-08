@@ -76,8 +76,150 @@ class SavedDraftInput:
             or item.get("report_period") != self.report.report_period
             or (item.get("metadata") or {}).get("published_at") != self.report.published_at):
             raise ValueError("queued report differs from the saved workpaper source")
-        return {"report": self.report, "pages": self.pages, "source_pdf_path": self.source_pdf_path,
-                "workpaper_extraction_resume": self.resume}
+        source = {"report": self.report, "pages": self.pages, "source_pdf_path": self.source_pdf_path}
+        if self.resume.get("mode") == "selection_only":
+            from .execution import processing_identity_from_item
+
+            current = processing_identity_from_item(item)
+            if (current.get("workpaper_selection_only") is not True
+                or current.get("workpaper_extraction_resume_hash") != self.identity["workpaper_extraction_resume_hash"]):
+                return source  # Review/enrichment sources do not replay initial navigation.
+        return {**source, "workpaper_extraction_resume": self.resume}
+
+
+def load_saved_selection_input(plan: Any, root: Path) -> SavedDraftInput:
+    """Bind a completed real navigation stage, with no invented failed draft.
+
+    The small source context is the archived original input-identity projection,
+    not a reconstructed checkpoint. Old requests/usage remain retained metadata;
+    the ordinary task owner creates a separate budget for new extraction/review.
+    """
+    from types import SimpleNamespace
+
+    from research.business_profile_pdf_artifacts import BusinessProfilePdfArtifactStore
+    from .workpaper_llm import NESTED_NUMBERING_PREPROCESSING_VERSION
+    from .workpaper_sections import canonicalize_section_selection, index_sections
+
+    saved = plan.saved_selection
+    descriptor = _read(saved.source_descriptor, root)
+    if (set(descriptor) != {"schema_version", "report", "source_pdf_path", "native_cache", "frozen_plan", "source_context"}
+        or descriptor["schema_version"] != "company_profile_saved_selection_source.v1"):
+        raise ValueError("explicit selection-only source descriptor required")
+
+    def reference(name):
+        value = descriptor[name]
+        if not isinstance(value, dict) or set(value) != {"path", "sha256"}:
+            raise ValueError("selection-only descriptor requires exact file/hash references")
+        return SimpleNamespace(**value)
+
+    report = ReportIdentity.model_validate(descriptor["report"])
+    frozen, context = _read(reference("frozen_plan"), root), _read(reference("source_context"), root)
+    if (plan.instrument_ids != (report.instrument_id,)
+        or plan.document_versions != {report.instrument_id: report.document_version}
+        or frozen.get("instrument_ids") != list(plan.instrument_ids)
+        or frozen.get("document_versions") != plan.document_versions
+        or frozen.get("knowledge_cutoff") != plan.knowledge_cutoff.isoformat()
+        or frozen.get("authorization_status") != "authorized"
+        or frozen.get("action") not in {"run", "first_read"}
+        or ReportIdentity.model_validate(context["report"]) != report
+        or not context.get("work_id") or context.get("reading_scope") is not None):
+        raise ValueError("saved selection plan/context/report scope differs")
+    observed = context["input_identity"]
+    if any(observed.get(key) != getattr(report, key) for key in
+           ("instrument_id", "report_id", "document_version", "report_period")):
+        raise ValueError("saved selection original input identity differs")
+    original = dict(observed["processing_identity"])
+    if (original.get("execution_mode") != "provider"
+        or original.get("reading_strategy") != "chapter_workpaper_v1"
+        or original.get("preprocessing_version") != NESTED_NUMBERING_PREPROCESSING_VERSION
+        or original.get("section_guide_version") != frozen.get("section_guide_version")
+        or original.get("section_guide_version") != plan.section_guide_version
+        or original.get("task_route_snapshots") != [frozen["extract"], frozen["review"]]):
+        raise ValueError("saved selection original processing policy differs")
+    source_path = root / descriptor["source_pdf_path"]
+    if _sha(source_path.read_bytes()) != report.document_version:
+        raise ValueError("source PDF hash differs from saved selection")
+    cache_ref = reference("native_cache")
+    cache_path = root / cache_ref.path
+    cache_bytes = cache_path.read_bytes()
+    if _sha(cache_bytes) != cache_ref.sha256:
+        raise ValueError("saved selection native cache hash differs")
+    # Reuse the original immutable artifact validation, including internal hash.
+    BusinessProfilePdfArtifactStore().read_artifact(cache_path, expected_content_hash=report.document_version)
+    cache = json.loads(gzip.decompress(cache_bytes) if cache_bytes.startswith(b"\x1f\x8b") else cache_bytes)
+    pages = tuple(cache["pages"])
+    wire, ledger = _read(saved.selection_receipt, root), _read(saved.ledger, root)
+    request, raw, attempt = _wire(wire, ledger, saved.selection_sequence)
+    from .stage5_provider import report_logical_id
+
+    logical_id = report_logical_id(dict(purpose="select_profile_sections", logical_entry_id=context["work_id"],
+        logical_targets=[_sha(json.dumps(request, ensure_ascii=False, sort_keys=True).encode())]))
+    if (request.get("report") != report.model_dump(mode="json")
+        or request.get("section_guide_version") != original["section_guide_version"]
+        or attempt.get("status") != "success" or attempt.get("error_code")
+        or attempt.get("finish_reason") != "stop"
+        or attempt["logical_request_id"] != logical_id
+        or any(row.get("logical_request_id") != logical_id for row in ledger.get("attempts", ()))
+        or not any(member["name"] == attempt["profile"] and member["model"] == attempt["model"]
+                   and member["host"] == wire.get("host") for member in frozen["extract"]["members"])):
+        raise ValueError("saved accepted selection/author differs or extraction already attempted")
+    for field, supplier_field in (("input_tokens", "prompt_tokens"), ("output_tokens", "completion_tokens")):
+        expected = (attempt.get("usage") or {}).get(field)
+        usage = wire["response"].get("usage") or {}
+        if expected is not None and usage.get(field, usage.get(supplier_field)) != expected:
+            raise ValueError("saved selection supplier usage differs")
+    index = index_sections(pages, exclude_footer_labels=True, nested_parenthetical_items=True,
+                           include_report_definitions=True)
+    parents = {section.section_path: section.section_id for section in index}
+    supplied = [[s.section_id, parents.get(s.section_path[:-1]), s.section_path[-1], s.characters] for s in index]
+    if (request.get("section_columns") != ["section_id", "parent_id", "title", "characters"]
+        or request.get("sections") != supplied):
+        raise ValueError("saved selection request index differs from bound native source")
+    selected = json.loads(raw)
+    canonicalize_section_selection(index, SectionSelection.model_validate(selected))
+    # The provider receipt uses the final physical request hash, not the
+    # routed correlation hash. Recover only under the unchanged frozen config.
+    from utils.llm.client import stable_hash
+    from utils.llm.models import LlmConfig
+    from utils.llm.schema import compact_schema_instruction, normalize_schema
+    from .task_entry import logical_route_snapshot
+
+    schema = SectionSelection.model_json_schema()
+    messages = wire["request"]["messages"]
+    if (len(messages) != 3 or messages[0] != {
+            "role": "system", "content": compact_schema_instruction(normalize_schema(schema))}
+        or [item.get("role") for item in messages[1:]] != ["system", "user"]):
+        raise ValueError("saved selection original provider message/schema shape is unknown")
+    route = frozen["extract"]
+    config = LlmConfig.from_mapping(json.loads((root / "config/13_llm.json").read_text())["llm"])
+    if (logical_route_snapshot(config, route["name"]) != route
+        and logical_route_snapshot(config, route["name"], member_timeout_envelope=True) != route):
+        raise ValueError("original selection provider config is unavailable; cannot recover its request hash")
+    profile = config.profiles[attempt["profile"]]
+    payload = wire["request"]
+    output_field = profile.max_output_tokens_field
+    if output_field not in payload or payload.get("response_format") != {"type": "json_object"}:
+        raise ValueError("original selection physical request shape is unknown")
+    request_identity = dict(profile=profile.name, provider=profile.provider, model=attempt["model"],
+        messages=messages[1:], schema=normalize_schema(schema), schema_name="select_profile_sections",
+        schema_version="company_profile_workpaper_wire.v1", mode="json_object",
+        temperature=payload.get("temperature"), reasoning_effort=payload.get("reasoning_effort"),
+        max_output_tokens=payload[output_field], max_output_tokens_field=output_field)
+    if profile.stream:
+        request_identity.update(stream=True, stream_include_usage=profile.stream_include_usage)
+    request_hash = stable_hash(request_identity)
+    semantic_id = f"{context['work_id']}:workpaper:sections" + (":compact" if "prior_selected_section_ids" in request else "")
+    selection = dict(purpose="select_profile_sections", request_id=semantic_id,
+        contract_status="accepted", finish_reason="stop", raw_content=raw,
+        request_hash=request_hash, response_hash=_sha(raw.encode()), response_payload=selected,
+        logical_profile=route["name"], route_fingerprint=route["route_fingerprint"],
+        reasoning_effort=wire["request"].get("reasoning_effort"),
+        model=attempt["model"], reported_model=wire["response"].get("model"),
+        source_label=attempt["source_label"], selected_profile=attempt["profile"], usage=attempt.get("usage") or {})
+    resume = dict(mode="selection_only", report=report.model_dump(mode="json"), document_version=report.document_version,
+                  selection_receipt=selection, selection_response=selected, original_processing_identity=original)
+    identity = {"workpaper_extraction_resume_hash": _sha(json.dumps(resume, ensure_ascii=False, sort_keys=True).encode())}
+    return SavedDraftInput(report, pages, str(source_path), identity, resume)
 
 
 def load_saved_draft_input(plan: Any, root: Path) -> SavedDraftInput:

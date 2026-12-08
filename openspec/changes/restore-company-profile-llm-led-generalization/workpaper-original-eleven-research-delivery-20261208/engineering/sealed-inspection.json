@@ -1,0 +1,90 @@
+{
+  "authorized_bindings": 0,
+  "copied_native": {
+    "002028.SZ": {
+      "path": "/home/python/Quote/data/QuoteBak/company-profile-6hc-b2-6hg-seal-jAQucVom/native/002028.SZ.json.gz",
+      "sha256": "befcef8d77166ea7bfa7cbcc4a77d41cf1f441da880518e9e00d7b07cd6c220f"
+    },
+    "603197.SH": {
+      "path": "/home/python/Quote/data/QuoteBak/company-profile-6hc-b2-6hg-seal-jAQucVom/native/603197.SH.json.gz",
+      "sha256": "21a5b73ac4cdfe4756fff98432ab094514d2e95b4696d8234dc0f08620f38a70"
+    },
+    "920035.BJ": {
+      "path": "/home/python/Quote/data/QuoteBak/company-profile-6hc-b2-6hg-seal-jAQucVom/native/920035.BJ.json.gz",
+      "sha256": "730ac47f4704104405ced54d15daa8519464bf434527f740ed8f1026103faadc"
+    }
+  },
+  "credentials_loaded": false,
+  "dynamic_imported_from_seal": true,
+  "files": 302,
+  "frozen_environment_entry": "/home/python/Quote/data/QuoteBak/company-profile-6hc-b2-6hg-seal-jAQucVom/app/scripts/quote_dev_env.sh",
+  "frozen_leaf_entry": "/home/python/Quote/data/QuoteBak/company-profile-6hc-b2-6hg-seal-jAQucVom/app/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-hosted-prospective20-20261207/engineering/hosted_run.py",
+  "hb_operator_path": "/home/python/Quote/data/QuoteBak/company-profile-6hc-b2-6hg-seal-jAQucVom/app/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-hosted-saved-follow-up-20261207/engineering/hosted_execution.py",
+  "hb_operator_sha256": "ed3d4efa1b905ab96c42398b9b9dceb7c3f9a1074ef48257a5a2cb2c60a01cfb",
+  "helper_path": "/home/python/Quote/data/QuoteBak/company-profile-6hc-b2-6hg-seal-jAQucVom/app/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-v19-prospective20-20261207/engineering/live_operator.py",
+  "helper_sha256": "7afd6f62c007a38e10a3f7e41c7c86ddf8d421aa86369767a040ba3ed205203e",
+  "network_attempts": [],
+  "plan_native_checks": {
+    "000027.SZ": {
+      "native_sha256": "ce86f87dfd0aed6e006d950253cd2c9a332134dfccc74a5fb9969b5484fbb95e",
+      "planned": true,
+      "typed": true
+    },
+    "000090.SZ": {
+      "native_sha256": "14b4fab4aa1e56d945d13ddc3bdf6af9ab6582290b5c3038b0d7f156ddd89b7d",
+      "planned": true,
+      "typed": true
+    },
+    "000301.SZ": {
+      "native_sha256": "6c2dc850eebaba60a2ac2b16da43b44ec16395d2284f95091a5562994e1ca3cc",
+      "planned": true,
+      "typed": true
+    },
+    "000686.SZ": {
+      "native_sha256": "93e76ca6a1cab0b9212629bb634339363a49c7084c008cf58c7ac9c0a4fb763e",
+      "planned": true,
+      "typed": true
+    },
+    "002028.SZ": {
+      "native_sha256": "befcef8d77166ea7bfa7cbcc4a77d41cf1f441da880518e9e00d7b07cd6c220f",
+      "planned": true,
+      "typed": true
+    },
+    "002797.SZ": {
+      "native_sha256": "49de9fc79b251cf1ebf07b5509908bbb6a3c054b4299a442de782b1387ac85de",
+      "planned": true,
+      "typed": true
+    },
+    "600128.SH": {
+      "native_sha256": "8f4d4d4cb270138ba5e22f778c22bf8171cbc4d4387765a39f414e681011aed6",
+      "planned": true,
+      "typed": true
+    },
+    "600787.SH": {
+      "native_sha256": "8c2d7cd667dfc1e67e0f0434c502d753739ff23892e997275ded5365ea1c551a",
+      "planned": true,
+      "typed": true
+    },
+    "600919.SH": {
+      "native_sha256": "5b69319a3810dc84a0440e1ee81db16519d83551ed1f160597fd7a409822d081",
+      "planned": true,
+      "typed": true
+    },
+    "603197.SH": {
+      "native_sha256": "21a5b73ac4cdfe4756fff98432ab094514d2e95b4696d8234dc0f08620f38a70",
+      "planned": true,
+      "typed": true
+    },
+    "920035.BJ": {
+      "native_sha256": "730ac47f4704104405ced54d15daa8519464bf434527f740ed8f1026103faadc",
+      "planned": true,
+      "typed": true
+    }
+  },
+  "plans": 11,
+  "root": "/home/python/Quote/data/QuoteBak/company-profile-6hc-b2-6hg-seal-jAQucVom",
+  "seal_sha256": "0745ccecfa7369f733c7ec81f89b53250b1e81fdb98d009f7e1afe8cbf7e070c",
+  "sealed_paths_verified": true,
+  "state": "planned_sealed_leaf_dependencies_validated_no_authority",
+  "supplier_calls": 0
+}

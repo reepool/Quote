@@ -1,0 +1,132 @@
+{
+  "state": "ready_final_planned_sealed_no_authority_no_start",
+  "remaining_blocker": null,
+  "scope": "original_eleven_research_delivery",
+  "baseline": {
+    "head": "da8df20ca106921fc44fc0582d2463993cf8dd07",
+    "hosted_run_git_blob": "5b13b78516406b289f4e58b7a07ced6b41b73bd0",
+    "existing_dirty_and_B1_sources": "preserved; only hosted_run.py plus own HG engineering files edited; no commit/push"
+  },
+  "sole_pending_root": "/home/python/Quote/data/QuoteBak/company-profile-6hc-b2-6hg-seal-jAQucVom",
+  "seal_sha256": "0745ccecfa7369f733c7ec81f89b53250b1e81fdb98d009f7e1afe8cbf7e070c",
+  "source_files": 302,
+  "planned_companies": 11,
+  "order": [
+    "600787.SH",
+    "600919.SH",
+    "002797.SZ",
+    "000686.SZ",
+    "000027.SZ",
+    "000090.SZ",
+    "600128.SH",
+    "000301.SZ",
+    "603197.SH",
+    "002028.SZ",
+    "920035.BJ"
+  ],
+  "roles": {
+    "600787.SH": "run with explicit saved_selection, never reselect",
+    "600919.SH": "review_batch of exact pending record, never re-extract",
+    "remaining9": "ordinary new run, no saved semantic input"
+  },
+  "hosted_run_sha256": "f65c41a5eb990c126ad1bb2f6fca7a635438c5fe04b20370ac27815c49106177",
+  "B1_frozen_sources": {
+    "research/company_profile/operations.py": "882c9ee06affa504307cc2551dbf5fa1b92312f37e81e8aa686a0523ffd76511",
+    "research/company_profile/saved_draft_input.py": "57207d252872d6ca6c49da4032a928d20a4d4c19e0a4b2f0f190d98a7a95d4f6",
+    "research/company_profile/task_entry.py": "830ebeec1cc30e39cdbf7555e2d882bf9f53faa23bd742e510f67717f1f05a45",
+    "research/company_profile/workpaper_llm.py": "d2cbd61d89d585425cf22bf67b0a94891480d1b424c97f99ebff2a5e934c37c6"
+  },
+  "B1_verification": {
+    "path": "engineering/b1/verification.json",
+    "sha256": "13075b4f5b791f0cc461c6940b9002d04d0f4aa438fe50892b796220160059ec",
+    "reuse": "11 direct owner cases including saved source/request hash/cap/HF preflight/nonempty original TaskService/readback; not rerun by B2"
+  },
+  "group_budget": {
+    "companies": 11,
+    "tokens": 165000000,
+    "physical_requests": 385,
+    "recoveries": 88,
+    "seconds": 108600,
+    "max_in_flight": 2,
+    "successor_paid_entries": 0,
+    "priced_portion_cny": "110",
+    "unpriced_total": "unknown"
+  },
+  "company_budget": {
+    "seconds": 18000,
+    "tokens": 15000000,
+    "physical_requests": 35,
+    "recoveries": 8,
+    "max_per_logical_request": 1,
+    "logical_seconds": 2700,
+    "priced_cost_cny": "10",
+    "billing_mode": "development_unpriced"
+  },
+  "stops": "HG only omits formal best-case95 stop; consecutive identical technical failure keys, unknown host, scope/auth/contamination, stop marker and finite budget/full company window still stop pending and drain inflight. Original ordinary/REPAIR logic and old20 failures unchanged.",
+  "verification": {
+    "dispatch_boundaries": "7 cases passed in first focused run; no 20-company semantic fixture rerun",
+    "actual_saved_capture": "3/3 passed136.678seconds on exact stored source through original configured_task/guard/receipt/budget to injected lowest delegate. No HTTP, response or model draft synthesized.",
+    "first_purposes": {
+      "600787.SH": "extract_profile_workpaper / deepseek-v4-flash high",
+      "600919.SH": "review_profile_workpaper / grok-4.7 high",
+      "002797.SZ": "select_profile_sections / deepseek-v4-flash high"
+    },
+    "controlled_budget": "one reserved physical per isolated development fixture; not real paid usage or actual HG entries",
+    "JS_readback": "original pending seed persisted by original writer, query/export/fresh equal after capture; not source-reviewed success",
+    "fixture_isolation": "CONTROLLED_CAPTURE_ONLY_DEVELOPMENT_NOT_HUMAN; socket/DNS/process/host denied, all fixture authority/budgets removed with owned scratch",
+    "earlier_harness_failures": "Initial guard wrongly denied asyncio AF_UNIX self-pipe; then purpose observer appended after a deliberately nonreturning delegate. Both test-only issues fixed; no business/source guard bypass or actual network.",
+    "sealed_inspect": "Final lifecycle-aligned root itself passed302/11, saved-selection/pending-review bindings, routes, native pins and original sealed helper/host/env; credentials false, network_attempts empty",
+    "source_drift": "none; all4 B1 lifecycle source hashes match sealed302 and current tree",
+    "static": "Ruff F and scoped diff check"
+  },
+  "material": {
+    "native_restored": [
+      "603197.SH",
+      "002028.SZ",
+      "920035.BJ"
+    ],
+    "native_copies_in_sole_root": 3,
+    "JS_pending_records": 1,
+    "JS_raw_record_sha256": "d23628deb3f9ee712938d5eb752ed5525a4653d8ee20d80f816deb8849b154d3",
+    "native_policy": "restore only exact3 archive members; all other native caches/public PDFs read in place; no DB/PDF/full historic-root copies",
+    "historical_authorized_plan": "old HE first-run JSON is retained read-only evidence under inputs/600787, not a new runnable HG plan or authority; all11 actual HG plans remain planned"
+  },
+  "commands": {
+    "start_after_A_materializes_exact_authority": "/bin/bash /home/python/Quote/data/QuoteBak/company-profile-6hc-b2-6hg-seal-jAQucVom/app/scripts/quote_dev_env.sh /home/python/miniconda3/envs/Quote/bin/python -B /home/python/Quote/data/QuoteBak/company-profile-6hc-b2-6hg-seal-jAQucVom/app/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-hosted-prospective20-20261207/engineering/hosted_run.py start --root /home/python/Quote/data/QuoteBak/company-profile-6hc-b2-6hg-seal-jAQucVom",
+    "read_only_status": "/bin/bash /home/python/Quote/data/QuoteBak/company-profile-6hc-b2-6hg-seal-jAQucVom/app/scripts/quote_dev_env.sh /home/python/miniconda3/envs/Quote/bin/python -B /home/python/Quote/data/QuoteBak/company-profile-6hc-b2-6hg-seal-jAQucVom/app/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-hosted-prospective20-20261207/engineering/hosted_run.py status --root /home/python/Quote/data/QuoteBak/company-profile-6hc-b2-6hg-seal-jAQucVom",
+    "read_only_inspection": "/bin/bash /home/python/Quote/data/QuoteBak/company-profile-6hc-b2-6hg-seal-jAQucVom/app/scripts/quote_dev_env.sh /home/python/miniconda3/envs/Quote/bin/python -B /home/python/Quote/data/QuoteBak/company-profile-6hc-b2-6hg-seal-jAQucVom/app/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-hosted-prospective20-20261207/engineering/hosted_run.py inspect --root /home/python/Quote/data/QuoteBak/company-profile-6hc-b2-6hg-seal-jAQucVom"
+  },
+  "A_materialization": {
+    "human_scope_already_approved": true,
+    "no_second_user_approval_required": true,
+    "actual_authority_files_created_by_B": 0,
+    "required": "A a-final-freeze.json and approval.json must bind this seal/order/scope, exact group_budget and33core/11company original reference files (original HC reference-freeze subset), human_references_excluded_from_model=true.",
+    "pinned_operator_inputs": "HG/reference-reuse.json and human-scope-approval.json are sealed source_bindings: keep them immutable; record runtime authority/status in the new root files, not by changing those pinned documents."
+  },
+  "limits": "No actual HG task entry/start/LLM/DNS/HTTP performed by B; no claim about new semantic quality/95/99, old HE pass, unseen S2, main119601/API publication or production.",
+  "cleanup": {
+    "keep": "/home/python/Quote/data/QuoteBak/company-profile-6hc-b2-6hg-seal-jAQucVom is the sole pending execution root; DO NOT remove before A runs/cancels it",
+    "removed": "prior never-authorized planned root3MYloqjR (12945864 apparent bytes) and owned b2-tests-jKHlZiYP (8474 apparent bytes); all historical/shared/B1/A QA assets untouched",
+    "retained_status": "jAQucVom is the sole final pending execution root; no authority/start/ledger at B handoff. Keep for A exact authority and single approved-network start."
+  },
+  "B1_lifecycle_verification": {
+    "path": "engineering/b1/verification-lifecycle.json",
+    "sha256": "bcbe58c420766b1a5fbe70d8dd86275334e56eb6b441dcdb66680bef755680ad",
+    "new_case": "test_approved_run_source_gap_enrich_has_fresh_navigation_and_no_consumed_resume",
+    "result": "1 passed83.67seconds; original11 not rerun; A reviewed source and accepted",
+    "frozen_sources_match_current_and_verified": true
+  },
+  "final_alignment": {
+    "method": "one controlled in-place refreeze of never-authorized/unstarted candidate",
+    "previous_provisional_seal_sha256": "db4099d6c9f6c352ea8d9f91e4f27fc10ca17e9aeefb1f2ae9d3452bc6d89471",
+    "open_handles_before_refreeze": [],
+    "removed_generated_metadata_files": 14,
+    "preserved": "saved inputs, exact pending record and three native packets; no execution markers/ledger/authority reset",
+    "freeze_count_after_lifecycle_pass": 1,
+    "inspect": "passed302/11 from sealed entry; no test suite rerun",
+    "current_source_drift": [],
+    "sole_candidate_roots": [
+      "/home/python/Quote/data/QuoteBak/company-profile-6hc-b2-6hg-seal-jAQucVom"
+    ]
+  }
+}

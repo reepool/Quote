@@ -160,6 +160,18 @@ class _ZeroRecoveryPolicy(LogicalRecoveryPolicy):
             raise ValueError("zero-recovery policy requires a positive company limit and zero per request")
 
 
+class _SavedFile(_PlanModel):
+    path: Path
+    sha256: str = Field(pattern=r"^[0-9a-f]{64}$")
+
+
+class _SavedSelection(_PlanModel):
+    source_descriptor: _SavedFile
+    selection_receipt: _SavedFile
+    ledger: _SavedFile
+    selection_sequence: int = Field(ge=1)
+
+
 class CompanyProfileTaskPlan(_PlanModel):
     """Parameters of one explicitly authorized research invocation, not a grant."""
     schema_version: Literal["company_profile_task_plan.v1", "company_profile_task_plan.v2"]
@@ -177,6 +189,7 @@ class CompanyProfileTaskPlan(_PlanModel):
     budget: _Budget | _RouteBudget
     review_plans: tuple[dict[str, Any], ...] = ()
     enrichment_plan: WorkpaperEnrichmentPlan | None = None
+    saved_selection: _SavedSelection | None = None
     subject_scope_limits: bool = False
     section_guide_version: str | None = None
     source_gap_follow_up: bool = False
@@ -203,6 +216,8 @@ class CompanyProfileTaskPlan(_PlanModel):
             payload.pop("workpaper_review_policy", None)
         if self.focused_review_shard_size is None:
             payload.pop("focused_review_shard_size", None)
+        if self.saved_selection is None:
+            payload.pop("saved_selection", None)
         return payload
 
     @model_validator(mode="after")
@@ -217,6 +232,10 @@ class CompanyProfileTaskPlan(_PlanModel):
         if self.authorization_status == "authorized" and not self.approval_reference.strip():
             raise ValueError("authorized task plan requires its approval reference")
         routed = self.schema_version == "company_profile_task_plan.v2"
+        if self.saved_selection is not None and (
+            not routed or len(self.instrument_ids) != 1 or self.action not in {"run", "first_read"}
+        ):
+            raise ValueError("saved_selection requires an explicit single-stock v2 run/first_read")
         if self.review_owner_binding_policy is not None and not routed:
             raise ValueError("review_owner_binding_policy requires an explicit v2 task plan")
         if self.workpaper_review_policy is not None:
@@ -323,11 +342,6 @@ def task_section_guide_version(plan: CompanyProfileTaskPlan, output_root: Path) 
             raise ValueError("task section_guide_version differs from saved review policy")
         return saved_version
     return selected or EARNING_FIRST_SECTION_GUIDE_VERSION
-
-
-class _SavedFile(_PlanModel):
-    path: Path
-    sha256: str = Field(pattern=r"^[0-9a-f]{64}$")
 
 
 class _SavedDraft(_PlanModel):
@@ -481,6 +495,11 @@ async def execute_configured_task(
         from .saved_draft_input import load_saved_draft_input
 
         saved = load_saved_draft_input(plan, root)
+    elif plan.saved_selection is not None:
+        from .saved_draft_input import load_saved_selection_input
+
+        saved = load_saved_selection_input(plan, root)
+        arguments["page_source"] = saved.source
     parameters = plan.model_dump(mode="json")
     shared_remaining = None
     if shared_started_wall is not None:
@@ -686,6 +705,9 @@ async def execute_configured_task(
             identity[SOURCE_ACQUISITION_FLAG] = SOURCE_ACQUISITION_POLICY
             if normalized in {"run", "review_batch"}:
                 identity[SOURCE_FOLLOW_UP_FLAG] = True
+        if plan.saved_selection is not None:
+            identity["workpaper_extraction_resume_hash"] = saved.identity["workpaper_extraction_resume_hash"]
+            identity["workpaper_selection_only"] = True
         result = await execute_published_task(action=normalized, provider=provider,
             processing_identity=identity, execution_budget=budget, token_budget=plan.budget.tokens,
             max_items=len(plan.instrument_ids), max_elapsed_seconds=budget.remaining_time(),

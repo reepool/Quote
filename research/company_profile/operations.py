@@ -794,7 +794,7 @@ class CompanyProfileTaskService:
         old_source, old_runtime_source = self.page_source, self.runtime.page_source
         identity = {key: value for key, value in old_identity.items() if key not in {
             "review_resume_hash", "workpaper_extraction_resume_hash", "workpaper_enrichment",
-            "workpaper_review_execution"}}
+            "workpaper_review_execution", "workpaper_selection_only"}}
         digest = lambda value: hashlib.sha256(json.dumps(value, ensure_ascii=False, sort_keys=True).encode()).hexdigest()
         identity.update(workpaper_review_recovery=link.model_dump(mode="json"),
             review_existing_draft_hash=workpaper_hash(seed), review_seed_receipts_hash=digest(receipts))
@@ -874,6 +874,7 @@ class CompanyProfileTaskService:
                 if not isinstance(old_source, OfficialAnnualReportPageSource):
                     raise ValueError("review recovery source differs from its bound report")
                 loaded = old_source.bind_saved_report_alias(loaded, item, base)
+            loaded = {key: value for key, value in loaded.items() if key != "workpaper_extraction_resume"}
             return {**loaded, "review_seed": seed.model_dump(mode="json"), "review_resume": resume,
                     "review_seed_receipts": receipts}
 
@@ -1172,7 +1173,9 @@ class CompanyProfileTaskService:
             if (self.processing_identity.get("workpaper_review_execution") not in {None, "deferred"}
                 or any(key in self.processing_identity for key in (
                     "workpaper_enrichment", "workpaper_review_recovery", "review_existing_draft_hash",
-                    "review_resume_hash", "workpaper_extraction_resume_hash"))):
+                    "review_resume_hash"))
+                or (self.processing_identity.get("workpaper_extraction_resume_hash")
+                    and self.processing_identity.get("workpaper_selection_only") is not True)):
                 raise ValueError("first_read requires a fresh reading identity, not a continuation")
             if self.plan_directory is not None:
                 require_explicit_m4_plan(self.plan_directory)
@@ -1216,7 +1219,9 @@ class CompanyProfileTaskService:
             previous_hash = self.processing_identity_hash
             from .workpaper_llm import ENRICHMENT_UNREAD_RECOVERY
 
-            self.processing_identity = {**previous, "workpaper_enrichment": plan.model_dump(mode="json"),
+            self.processing_identity = {**{key: value for key, value in previous.items() if key not in {
+                "workpaper_extraction_resume_hash", "workpaper_selection_only"}},
+                "workpaper_enrichment": plan.model_dump(mode="json"),
                 "enrichment_unread_recovery": ENRICHMENT_UNREAD_RECOVERY}
             from .reads import _record_processing_identity
 

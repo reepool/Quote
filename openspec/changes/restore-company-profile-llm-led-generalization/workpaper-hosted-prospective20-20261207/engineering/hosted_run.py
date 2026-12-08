@@ -37,6 +37,9 @@ from prepare import (
 GROUP_SECONDS = 180600
 MAX_IN_FLIGHT = 2
 REPAIR_SCOPE = 'repair_delivery_first_two_then_rest'
+RESEARCH_SCOPE = 'original_eleven_research_delivery'
+RESEARCH_ORDER = ['600787.SH', '600919.SH', '002797.SZ', '000686.SZ', '000027.SZ',
+                  '000090.SZ', '600128.SH', '000301.SZ', '603197.SH', '002028.SZ', '920035.BJ']
 FIRST_TWO = ['603181.SH', '920020.BJ']
 HOSTS = {'scorpio.reepool.com', 'api.deepseek.com', 'open.bigmodel.cn'}
 COMPLETE = {'completed', 'completed_with_open_findings'}
@@ -44,6 +47,14 @@ ENGINEERING_REL = Path('openspec/changes/restore-company-profile-llm-led-general
 GZ_REL = Path('openspec/changes/restore-company-profile-llm-led-generalization/workpaper-v19-prospective20-20261207/engineering')
 HB_REL = Path('openspec/changes/restore-company-profile-llm-led-generalization/workpaper-hosted-saved-follow-up-20261207/engineering')
 APP_ROOT = HERE.parents[4]
+
+
+def group_budget(scope):
+    research = scope == RESEARCH_SCOPE
+    return dict(companies=11 if research else 20, tokens=165000000 if research else 300000000,
+        physical_requests=385 if research else 700, recoveries=88 if research else 160,
+        seconds=108600 if research else GROUP_SECONDS, max_in_flight=2, successor_paid_entries=0,
+        priced_portion_cny='110' if research else '200', unpriced_total='unknown')
 
 
 def hb():
@@ -100,22 +111,40 @@ def seal(root, *, native_seed_root=None, manifest_file=None):
         fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
         manifest_path = Path(manifest_file).resolve(strict=True) if manifest_file else HERE/'seal-manifest.json'
         manifest = read(manifest_path)
+        research = manifest.get('scope') == RESEARCH_SCOPE
+        cohort_path = Path(manifest['cohort_file']) if research else CARD/'source/cohort.json'
+        index_path = Path(manifest['plans_index_file']) if research else HERE/'plans-index.json'
+        cache_path = Path(manifest['cache_index_file']) if research else CARD/'source/cache-index.json'
+        plan_base = index_path.parent if research else CARD
         if manifest['files'] != identities():
             raise ValueError('preparation identity drift; regenerate before A freeze')
         if manifest_file and (
-            manifest.get('state') != 'proposed' or manifest.get('scope') != REPAIR_SCOPE
-            or manifest.get('cohort_sha256') != sha(CARD/'source/cohort.json')
-            or manifest.get('plans_index_sha256') != sha(HERE/'plans-index.json')
+            manifest.get('state') != 'proposed' or manifest.get('scope') not in {REPAIR_SCOPE, RESEARCH_SCOPE}
+            or manifest.get('cohort_sha256') != sha(cohort_path)
+            or manifest.get('plans_index_sha256') != sha(index_path)
             or manifest.get('reference_freeze_sha256') != sha(CARD/'reference-freeze.json')):
             raise ValueError('prospective manifest must pin current cohort/index/references')
-        index = read(HERE/'plans-index.json')
-        cohort = read(CARD/'source/cohort.json')
-        cache_path = CARD/'source/cache-index.json'
+        index = read(index_path)
+        cohort = read(cohort_path)
         cache = read(cache_path)
+        input_files = index.get('input_files', {}) if research else {}
+        if research:
+            original = {c['instrument_id']:c for c in read(CARD/'source/cohort.json')['companies']}
+            if (cohort['order'] != RESEARCH_ORDER or cohort['companies'] != [original[c] for c in RESEARCH_ORDER]
+                or manifest.get('cache_index_sha256') != sha(cache_path)):
+                raise ValueError('research successor must preserve the exact original eleven sources')
+            for path, digest in input_files.items():
+                if sha(path) != digest or not Path(path).resolve().is_relative_to(root):
+                    raise ValueError('research saved input must be exact and inside the fresh root')
+            for path, digest in manifest['operator_bindings'].items():
+                if sha(path) != digest:
+                    raise ValueError('research operator/reference metadata drift')
         seed=verify(private_root(native_seed_root),authority=False) if native_seed_root else None
         if native_seed_root and (Path(native_seed_root)/'approval.json').exists():
             raise ValueError('cannot recycle an authorized seal')
-        if len(index['plans']) != 20 or sha(CARD/'source/cohort.json') != index['cohort_sha256']:
+        count = 11 if research else 20
+        if (len(index['plans']) != count or sha(cohort_path) != index['cohort_sha256']
+            or (research and [p['instrument_id'] for p in index['plans']] != RESEARCH_ORDER)):
             raise ValueError('requires current metadata fixed20')
         if cache['input_cohort_sha256'] != index['cohort_sha256']:
             raise ValueError('native cache index must bind the same cohort')
@@ -131,10 +160,16 @@ def seal(root, *, native_seed_root=None, manifest_file=None):
         companies = {c['instrument_id']: c for c in cohort['companies']}
         for row in index['plans']:
             code = row['instrument_id']
-            template = CARD/row['path']
+            template = plan_base/row['path']
             plan = read(template)
             if sha(template) != row['sha256'] or plan['authorization_status'] != 'planned' or plan['approval_reference']:
                 raise ValueError('only exact unapproved planned templates may be sealed')
+            if research:
+                expected_action = 'review_batch' if code == '600919.SH' else 'run'
+                if (plan['action'] != expected_action or plan['budget'] != BUDGET
+                    or bool(plan.get('saved_selection')) != (code == '600787.SH')
+                    or bool(plan.get('review_plans')) != (code == '600919.SH')):
+                    raise ValueError('research actions/saved stages/company budget differ')
             base = root/'companies'/code
             plan.update(output_root=str(base/'output'), checkpoint_root=str(base/'checkpoints'))
             target = root/'planned'/f'{code}.json'
@@ -152,15 +187,21 @@ def seal(root, *, native_seed_root=None, manifest_file=None):
             native[code]=seal_native(original,code,root,sealed_source=native_source)
         result = dict(root=str(root), app=str(app), files=manifest['files'], plans=plans,
             order=cohort['order'], companies=cohort['companies'], native=native,
-            source_bindings={str(CARD/'source/cohort.json'): index['cohort_sha256'], str(cache_path): sha(cache_path),
+            source_bindings={str(cohort_path): index['cohort_sha256'], str(cache_path): sha(cache_path),
                              str(REPO/GZ_REL/'live_operator.py'):sha(REPO/GZ_REL/'live_operator.py'),
                              str(CARD/'reference-freeze.json'):sha(CARD/'reference-freeze.json')},
             host_root=str(BAK/('company-profile-6hb-b2-6hc-'+root.name.removeprefix('company-profile-6hc-b2-'))),
             authorization_status='planned', supplier_calls=0, secrets_copied=False)
+        if research:
+            result.update(scope=RESEARCH_SCOPE)
+            result['source_bindings'].update({str(index_path):sha(index_path),
+                str(CARD/'source/cohort.json'):sha(CARD/'source/cohort.json'), **input_files})
+            for path in manifest['operator_bindings']:
+                result['source_bindings'][path] = manifest['operator_bindings'][path]
         if manifest_file:
             result['source_bindings'][str(manifest_path)] = sha(manifest_path)
         write(root/'seal.json', result)
-        return dict(state='sealed_planned_only', seal_sha256=sha(root/'seal.json'), plans=20)
+        return dict(state='sealed_planned_only', seal_sha256=sha(root/'seal.json'), plans=count)
 
 
 def verify(root, *, authority=True):
@@ -182,20 +223,23 @@ def verify(root, *, authority=True):
         approval = read(root/'approval.json')
         freeze = read(root/'a-final-freeze.json')
         references=read(next(p for p in frozen['source_bindings'] if p.endswith('/reference-freeze.json')))
-        expected_references={str(REPO/r['path']):r['sha256'] for r in references['references'].values()}
-        expected = dict(companies=20, tokens=300000000, physical_requests=700, recoveries=160,
-                        seconds=GROUP_SECONDS, max_in_flight=2, successor_paid_entries=0,
-                        priced_portion_cny='200', unpriced_total='unknown')
+        research = frozen.get('scope') == RESEARCH_SCOPE
+        expected_references={str(REPO/r['path']):r['sha256'] for c,r in references['references'].items()
+                             if not research or c in RESEARCH_ORDER}
+        expected = group_budget(RESEARCH_SCOPE if research else None)
         if (approval.get('authorization_status') != 'authorized' or not approval.get('approval_reference')
             or approval.get('seal_sha256') != sha(root/'seal.json') or approval.get('order') != frozen['order']
             or approval.get('budget') != expected
-            or approval.get('scope') not in {'ordinary_first_run_only', REPAIR_SCOPE}
+            or approval.get('scope') not in ({RESEARCH_SCOPE} if research else {'ordinary_first_run_only', REPAIR_SCOPE})
             or approval.get('a_final_freeze_sha256') != sha(root/'a-final-freeze.json')
             or freeze.get('seal_sha256') != sha(root/'seal.json')
-            or freeze.get('core_conditions') != 60 or freeze.get('company_count') != 20
+            or freeze.get('core_conditions') != (33 if research else 60)
+            or freeze.get('company_count') != expected['companies']
             or freeze.get('human_references_excluded_from_model') is not True
             or freeze.get('reference_files')!=expected_references):
             raise ValueError('exact final A freeze and new scope-specific approval required')
+        if research and frozen['order'] != RESEARCH_ORDER:
+            raise ValueError('research cohort identity differs')
         if approval['scope'] == REPAIR_SCOPE and (
             frozen['order'][:2] != FIRST_TWO or len(set(frozen['order'])) != 20):
             raise ValueError('repair delivery requires the original fixed20 and first two')
@@ -330,7 +374,7 @@ def leaf(root, code):
     task_entry._TaskReceiptTransport.send = send_guard(root, company, hosts, task_entry._TaskReceiptTransport.send)
     runtime = {**frozen, 'root':str(root)}
     deps = helper.dependencies(runtime, company, initialize=True)
-    result = asyncio.run(task_entry.execute_configured_task(action='run', execution_plan_file=path,
+    result = asyncio.run(task_entry.execute_configured_task(action=plan['action'], execution_plan_file=path,
                                                            llm_config=config, **deps))
     write(base/'owner-result.json', result)
     return finish_leaf_delivery(root,code,plan,result,helper,runtime)
@@ -343,7 +387,8 @@ def finish_leaf_delivery(root,code,plan,result,helper,runtime):
     base=root/'companies'/code
     reader = CompanyProfileReadService(Path(plan['output_root']))
     query = reader.query(instrument_ids=(code,))['profiles']
-    summary = helper.terminal_summary(runtime, code, result)
+    summary_result = {**result, 'review_batch':result} if plan.get('action') == 'review_batch' else result
+    summary = helper.terminal_summary(runtime, code, summary_result)
     if not query:
         summary.update(success=False,delivery_state='not_found',query_export_fresh_equal=None)
         write(base/'business-terminal.json',summary)
@@ -361,7 +406,7 @@ def finish_leaf_delivery(root,code,plan,result,helper,runtime):
     return summary
 
 
-def should_stop(rows, pending_count, *, block=False, requested=False):
+def should_stop(rows, pending_count, *, block=False, requested=False, research=False):
     """Fixed20 remains the denominator; open findings alone are not failures."""
     if block:
         return 'authentication_scope_or_contamination'
@@ -373,7 +418,7 @@ def should_stop(rows, pending_count, *, block=False, requested=False):
         key = rows[-1].get('failure_key')
         if key and key == rows[-2].get('failure_key'):
             return 'two_consecutive_same_technical_root_failures'
-    if len(failures) >= 2:
+    if len(failures) >= 2 and not research:
         return 'necessary_core_best_case_below_95_percent'
     return None
 
@@ -478,9 +523,12 @@ def phase2_gate(root, frozen, rows):
 
 
 def _dispatch(root,frozen):
+    scope = frozen.get('dispatch_scope', frozen.get('scope'))
+    budget = group_budget(scope)
+    seconds = budget['seconds']
     start = time.monotonic()
-    write(root/'group-start.json', dict(started_wall=time.time(), deadline_monotonic=start+GROUP_SECONDS,
-                                       business_seconds=GROUP_SECONDS))
+    write(root/'group-start.json', dict(started_wall=time.time(), deadline_monotonic=start+seconds,
+                                       business_seconds=seconds))
     host = hb()
     host_root = Path(frozen['host_root'])
     pending, active, rows, stop = list(frozen['order']), {}, [], None
@@ -515,13 +563,13 @@ def _dispatch(root,frozen):
             rows.append(row)
             del active[code]
         stop = stop or should_stop(rows, len(pending), block=(root/'BLOCK_SENDS').exists(),
-                                    requested=(root/'STOP_DISPATCH').exists())
+                                    requested=(root/'STOP_DISPATCH').exists(), research=scope == RESEARCH_SCOPE)
         totals = dict(physical=sum(r.get('physical_requests', 0) for r in rows),
                       tokens=sum(r.get('conservative_tokens', 0) for r in rows))
-        if totals['physical']>700 or totals['tokens']>300000000:
+        if totals['physical']>budget['physical_requests'] or totals['tokens']>budget['tokens']:
             blocked(root, 'unexpected_group_ledger_overrun')
             stop = 'unexpected_group_ledger_overrun'
-        if time.monotonic()+18000+180 > start+GROUP_SECONDS:
+        if time.monotonic()+18000+180 > start+seconds:
             stop = stop or 'no_remaining_full_company_window'
         if conditional and any(r['instrument_id'] in FIRST_TWO and not r['success'] for r in rows):
             stop = stop or 'first_phase_chain_failed'
@@ -556,7 +604,7 @@ def _dispatch(root,frozen):
         waiting = conditional and len(rows) == 2 and not active and stop is None and not phase_ready
         status = dict(state='awaiting_a_phase2_release' if waiting else ('running' if active else 'terminal'),
                       results=rows, undispatched=pending,
-                      in_flight=list(active), stop_reason=stop, fixed_denominator=20,
+                      in_flight=list(active), stop_reason=stop, fixed_denominator=budget['companies'],
                       max_in_flight=2, completed_ledger=totals,
                       inflight_reserved=dict(tokens=len(active)*15000000, physical=len(active)*35),
                       terminal_unknown_reserved=dict(tokens=sum(r.get('uncertain_reserved_tokens',0) for r in rows),
@@ -565,6 +613,8 @@ def _dispatch(root,frozen):
         if conditional:
             status.update(scope=REPAIR_SCOPE, phase2_release_sha256=release_sha,
                           result_classification='same_cohort_repair_delivery_not_hc_first_run_or_unseen_s2')
+        elif scope == RESEARCH_SCOPE:
+            status.update(scope=scope, result_classification='original_eleven_research_successor_not_old_first_run')
         write(root/'status.json', status, once=False)
         if not active and not waiting:
             write(root/'group-terminal.json', status)
@@ -576,7 +626,8 @@ def start(root):
     frozen = verify(root)
     path = Path(frozen['host_root'])
     path.mkdir(mode=0o700, exist_ok=False)  # irreversible group duplicate exclusion
-    return hb().start(path/'group', command(frozen, 'dispatch', root), business_window_sec=GROUP_SECONDS,
+    return hb().start(path/'group', command(frozen, 'dispatch', root),
+                      business_window_sec=group_budget(frozen.get('dispatch_scope'))['seconds'],
                       shutdown_margin_sec=120, stop_grace_sec=30)
 
 
@@ -609,9 +660,24 @@ def inspect(root):
     companies={c['instrument_id']:c for c in frozen['companies']}
     for code in frozen['order']:
         plan=CompanyProfileTaskPlan.model_validate_json(Path(frozen['plans'][code]['path']).read_text())
-        if (plan.action!='run' or plan.authorization_status!='planned' or plan.approval_reference
+        research = frozen.get('scope') == RESEARCH_SCOPE
+        expected_action = 'review_batch' if research and code == '600919.SH' else 'run'
+        if (plan.action!=expected_action or plan.authorization_status!='planned' or plan.approval_reference
             or plan.document_versions!={code:companies[code]['document_version']}):
             raise ValueError('sealed ordinary planned identity differs')
+        if research:
+            if bool(plan.saved_selection) != (code == '600787.SH') or bool(plan.review_plans) != (code == '600919.SH'):
+                raise ValueError('sealed research saved-stage roles differ')
+            if code == '600787.SH':
+                from research.company_profile.saved_draft_input import load_saved_selection_input
+                load_saved_selection_input(plan, REPO)  # Pure saved-source validation, no client/authority.
+            if code == '600919.SH':
+                from research.company_profile.reads import CompanyProfileReadService
+                reader = CompanyProfileReadService(plan.output_root)
+                saved = plan.review_plans[0]
+                if reader.plan_review_recovery(code, request_id=saved['request_id'],
+                    reading_work_id=saved['reading_work_id']) != saved:
+                    raise ValueError('saved pending review plan differs from original reader')
         for route in (plan.extract,plan.review):
             _validate_route_snapshot(config,route)
         cache=frozen['native'][code]

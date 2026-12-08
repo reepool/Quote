@@ -1,0 +1,34 @@
+{
+  "scope": "6.HG A final-review blocker: approved run/source-gap lifecycle, offline only",
+  "state": "ready_for_freeze_no_known_remaining_blocker",
+  "previous_proof": "verification.json and controlled-proof.json remain unchanged; their eleven cases were accepted by A and were NOT rerun",
+  "fix": {
+    "saved_draft_input.py": "Stateless source binding: attach selection_only resume only when the current queued item's marker and bound resume hash both match. Review/enrichment items receive the same official report/native/PDF source without the initial extraction resume. All older local-only source modes retain their prior behavior.",
+    "operations.py": "When constructing enrichment identity, remove the already-consumed workpaper_extraction_resume_hash and workpaper_selection_only. Existing review identity/source cleanup is retained. No mutable once-only callback flag or new business loop."
+  },
+  "tests": {
+    "file": "tests/unit/test_research/test_company_profile_6hg_saved_selection.py",
+    "new_case": "test_approved_run_source_gap_enrich_has_fresh_navigation_and_no_consumed_resume",
+    "new_case_result": "1 passed, 11 deselected, 6 existing warnings; 83.67 seconds",
+    "directly_affected_case": "test_actual_task_service_reaches_lowest_extraction_once_without_navigation: passed in the preceding two-case command; source implementation unchanged since that pass",
+    "commands": [
+      "source scripts/quote_dev_env.sh && /home/python/miniconda3/envs/Quote/bin/python -B -m pytest -q tests/unit/test_research/test_company_profile_6hg_saved_selection.py -k 'approved_run_source_gap or lowest_extraction' --basetemp=/home/python/Quote/data/QuoteBak/company-profile-6hg-a-wYPDcM3W/b1-source-gap-tests/pytest --tb=short",
+      "source scripts/quote_dev_env.sh && /home/python/miniconda3/envs/Quote/bin/python -B -m pytest -q tests/unit/test_research/test_company_profile_6hg_saved_selection.py -k approved_run_source_gap --basetemp=/home/python/Quote/data/QuoteBak/company-profile-6hg-a-wYPDcM3W/b1-source-gap-tests/recheck --tb=short"
+    ],
+    "first_new_case_failure": "The fixed owner reached a fresh supplemental selection and extraction. The scripted child shard response incorrectly used the parent fact ID because shard requests omit macro source_request_context. Only the test response was corrected to read the actual supplied draft ID; final case passed. No supplier calls in either attempt.",
+    "checks": "One actual execute_configured_task(action=run, source_gap_follow_up=True), original registration/budget/provider/TaskService and HF source preflight; initial zero navigation resend, one fresh targeted supplemental navigation, nonempty extraction/review, no consumed resume/hash/marker in child checkpoint, query/export/fresh/annual equal; seven scripted sends, fresh test ledger 140 tokens, original 47403 not charged again",
+    "ruff": "E9,F passed on changed saved_draft_input.py and new test; operations.py pre-existing unrelated unused-import warnings left untouched",
+    "diff_check": "passed"
+  },
+  "source_sha256": {
+    "research/company_profile/saved_draft_input.py": "57207d252872d6ca6c49da4032a928d20a4d4c19e0a4b2f0f190d98a7a95d4f6",
+    "research/company_profile/operations.py": "882c9ee06affa504307cc2551dbf5fa1b92312f37e81e8aa686a0523ffd76511",
+    "tests/unit/test_research/test_company_profile_6hg_saved_selection.py": "43b0b2994b83cfed90c308db12ddc0d45602e7ca3bb3a070ef1505a7d8831326",
+    "research/company_profile/task_entry.py": "830ebeec1cc30e39cdbf7555e2d882bf9f53faa23bd742e510f67717f1f05a45",
+    "research/company_profile/workpaper_llm.py": "d2cbd61d89d585425cf22bf67b0a94891480d1b424c97f99ebff2a5e934c37c6"
+  },
+  "proof": "lifecycle-proof.json",
+  "B2_contract": "Unchanged from verification.json: optional saved_selection and company_profile_saved_selection_source.v1; no new plan/descriptor fields",
+  "limits": "Zero actual network/DNS/LLM/start, no semantic/quality claim, no main/config/HE-original/B2 changes, no commit/push",
+  "cleanup": "Only owned HG A-root/b1-source-gap-tests (10984422 logical bytes) is removed after test processes exited and no open handles were reported; rebuildable from this focused test and immutable HE archives. Durable compact evidence remains here."
+}

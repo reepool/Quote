@@ -1,0 +1,41 @@
+{
+  "card": "6.HG",
+  "state": "explicit_human_scope_approval_subject_to_offline_verification_and_freeze",
+  "date": "2026-12-08",
+  "question_call_id": "call_a3ad152e9b28471898ed608adcae99b1",
+  "answer": "批准这十一份一次限定研究补交",
+  "instrument_ids": [
+    "600787.SH",
+    "600919.SH",
+    "002797.SZ",
+    "000686.SZ",
+    "000027.SZ",
+    "000090.SZ",
+    "600128.SH",
+    "000301.SZ",
+    "603197.SH",
+    "002028.SZ",
+    "920035.BJ"
+  ],
+  "per_company": {
+    "seconds": 18000,
+    "conservative_tokens": 15000000,
+    "physical_requests": 35,
+    "recoveries": 8,
+    "max_per_logical_recovery": 1,
+    "logical_seconds": 2700,
+    "known_priced_cost_cap_cny": 10
+  },
+  "group": {
+    "business_seconds": 108600,
+    "conservative_tokens": 165000000,
+    "physical_requests": 385,
+    "recoveries": 88,
+    "max_concurrent": 2,
+    "known_priced_cost_cap_cny": 110
+  },
+  "unpriced_total_cny": "unknown_not_a_total_RMB_cap",
+  "scope": "600787 selection retained, no reselect;600919 draft retained,no re-extract; original nine HE-undispatched ordinary newrun each once. Only existing public2025 reports/current dual pools. No completed-nine rerun/newcompany/window/recharge/sharedconfig/main_API_or_production.",
+  "stops": "Prospective research continuation not blocked solely by old HE formal best-case95 impossibility; same core root two consecutive failures/host unknown/scope/auth/unisolatable core contamination or finite budget still stop dispatch. OldHE unchanged.",
+  "runtime_authority_materialized": false
+}

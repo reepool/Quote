@@ -1,0 +1,35 @@
+{
+  "lowest_boundary": {
+    "supplier_calls": 0,
+    "original_selection_reused": true,
+    "new_navigation_requests": 0,
+    "controlled_delegate_calls": 1,
+    "selected_section_ids": [
+      "section-0012",
+      "section-0022",
+      "section-0052",
+      "section-1062",
+      "section-1270"
+    ],
+    "inherited_usage": 47403,
+    "original_ledger_sha256": "6f3615f2d01014a2c52ee15f77142e01a4c7f6619ea27e941ff983a75ce8cb73",
+    "test_reservation": 222400,
+    "profiles_written": 0
+  },
+  "approved_run_source_gap": {
+    "supplier_calls": 0,
+    "semantics_claim": false,
+    "configured_tasks": 1,
+    "action": "run",
+    "source_gap_follow_up": true,
+    "initial_navigation_resends": 0,
+    "enrichment_navigation_requests": 1,
+    "enrichment_has_no_saved_resume_or_identity_markers": true,
+    "nonempty_supplemental_facts": true,
+    "controlled_sends": 7,
+    "review_status": "completed",
+    "query_export_fresh_equal": true,
+    "annual_equal": true,
+    "inherited_usage_not_recharged": true
+  }
+}

@@ -1,0 +1,36 @@
+{
+  "scope": "6.HG B1 saved accepted selection only; offline engineering, not semantic/model success",
+  "state": "ready_for_A_and_B2_freeze",
+  "tests": {
+    "command": "source scripts/quote_dev_env.sh && /home/python/miniconda3/envs/Quote/bin/python -B -m pytest -q tests/unit/test_research/test_company_profile_6hg_saved_selection.py --basetemp=/home/python/Quote/data/QuoteBak/company-profile-6hg-a-wYPDcM3W/b1-selection-tests/final --tb=short",
+    "passed": 11,
+    "warnings": 6,
+    "seconds": 128.82,
+    "old_6_and_11_suites_rerun": false,
+    "ruff": "E9,F passed on saved_draft_input.py/task_entry.py/workpaper_llm.py/new tests; operations.py has two pre-existing unused imports outside changed hunks, left unchanged",
+    "diff_check": "passed",
+    "earlier_offline_failures": "Retained ledger logical ID was initially mistaken for semantic request ID; original gateway comparison then distinguished physical request hash from routed correlation hash. Both fixed using original provider/gateway definitions. Controlled review fixture initially contained an unsupported extra field; fixed only the fixture. Generation usage assertion now compares its existing three-field schema while separately proving full raw usage is retained. No supplier calls in any attempt."
+  },
+  "source_sha256": {
+    "research/company_profile/saved_draft_input.py": "5aab32b9c61780d21d233dc9134bc70e85973699ad9339e465c4bffe66d716b8",
+    "research/company_profile/task_entry.py": "830ebeec1cc30e39cdbf7555e2d882bf9f53faa23bd742e510f67717f1f05a45",
+    "research/company_profile/workpaper_llm.py": "d2cbd61d89d585425cf22bf67b0a94891480d1b424c97f99ebff2a5e934c37c6",
+    "research/company_profile/operations.py": "b9b90d23e97b61557732e0510db0410b3f2630f85fbae2e55c542426906f0798",
+    "tests/unit/test_research/test_company_profile_6hg_saved_selection.py": "3b5d4487669c8716adbffecba35422d2362b2f05cb8ab947964ec70e56ee3609"
+  },
+  "B2_contract": {
+    "plan": "Optional saved_selection on single-stock v2 run/first_read; omitted or null stays omitted from old serialized shape/fingerprint",
+    "saved_selection": ["source_descriptor:{path,sha256}", "selection_receipt:{path,sha256}", "ledger:{path,sha256}", "selection_sequence:int"],
+    "descriptor_schema": "company_profile_saved_selection_source.v1",
+    "descriptor_fields": ["schema_version", "report", "source_pdf_path", "native_cache:{path,sha256}", "frozen_plan:{path,sha256}", "source_context:{path,sha256}"],
+    "source_context": "Exact original HE checkpoint_scope_projections row for 600787.SH from original-evidence-index.json; contains work_id/report/input_identity, no full native pages and no invented checkpoint",
+    "mode": "selection_only; no failed_response/failed_call/model answer",
+    "request_hash": "Exact original physical gateway request hash; current sealed config must match original frozen route, otherwise fail rather than guess",
+    "cap": "Existing canonical-ID native multi-section aggregate cap still applies; over cap refuses without re-selection or a new packet-size gate",
+    "adjacent_owner_notice": "operations.py exception notified to A before edit: allow verified selection-only first_read; remove consumed extraction resume when building the existing review seed"
+  },
+  "evidence": "controlled-proof.json: real HE receipt/ledger/report/native through original TaskService to lowest extraction delegate; controlled nonempty first_read -> review_batch/HF source preflight -> Writer/query/export/fresh, with 3 scripted sends and 0 navigation resends",
+  "limits": "All sends scripted/nonforwarding; no real network/DNS/LLM/start, no main119601/shared13/quote changes, no HE originals changed, no new semantic or quality score",
+  "cleanup": "Removed only owned A-root/b1-selection-tests after final pytest exited and no open handles were reported: 24736227 logical bytes. No runtime/B2/A baseline/public assets touched. Scratch inputs/DBs are reconstructible from tests and immutable HE archives; the two compact proof JSONs are the durable evidence.",
+  "git": "No commit or push; all pre-existing and parallel changes preserved"
+}

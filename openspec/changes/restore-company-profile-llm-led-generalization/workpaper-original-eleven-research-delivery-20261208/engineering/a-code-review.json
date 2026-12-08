@@ -1,0 +1,50 @@
+{
+  "state": "accepted_for_frozen_execution",
+  "card": "6.HG",
+  "A_review": "original TaskService/source/extraction/review/writer path and existing finite dispatch owner; no remaining known in-scope implementation blocker",
+  "accepted_evidence": {
+    "B1_original": "engineering/b1/verification.json:11direct cases, not rerun",
+    "A_additional_blocker": "same-run saved-selection state entering source-gap enrichment",
+    "resolution": "Stateless queued-identity source filter + consumed resume/hash/marker removal from enrichment identity; same one configured run/core question/one fresh targeted selection/nonempty review/query-export-fresh-annual verified by one new case/direct boundary. No disabling follow-up or mutable callback.",
+    "lifecycle_proof": "engineering/b1/verification-lifecycle.json",
+    "B2": "7dispatch boundaries/3actual stored-source lowest captures/302sealed files/11typed plans; unchanged proofs reused after final hash alignment",
+    "static": "Ruff E9/F821/F822/F823 and scoped diff check passed; operations.py two preexisting unused-import findings not modified. OpenSpec strict passed.",
+    "real_semantic_score": "not_yet_evaluated_no_controlled_output_counted"
+  },
+  "invariants": {
+    "current_B1_source_matches_passed_proof": {
+      "research/company_profile/saved_draft_input.py": true,
+      "research/company_profile/operations.py": true,
+      "tests/unit/test_research/test_company_profile_6hg_saved_selection.py": true,
+      "research/company_profile/task_entry.py": true,
+      "research/company_profile/workpaper_llm.py": true
+    },
+    "protected_unchanged": {
+      "config/13_llm.json": true,
+      "research/company_profile/core_skeleton.py": true,
+      "research/company_profile/core_evidence_selection.py": true,
+      "openspec/changes/restore-company-profile-llm-led-generalization/workpaper-conditional-cohort-execution-20261208/execution/original-execution-overlay.tar.gz": true,
+      "openspec/changes/restore-company-profile-llm-led-generalization/workpaper-hosted-prospective20-20261207/execution/original-execution.tar.gz": true
+    },
+    "main_files": 601,
+    "main_sha256": "1b91b8f5406a6a2544f26767c3ff5bc7967e42e1b1a2947284652df9404508f9",
+    "dirty_document_tails_unchanged": {
+      "docs/development/company_profile_acceptance_program.md": true,
+      "docs/development/company_profile_delivery_plan.md": true,
+      "openspec/changes/restore-company-profile-llm-led-generalization/tasks.md": true,
+      "openspec/changes/restore-company-profile-llm-led-generalization/design.md": true
+    }
+  },
+  "frozen_execution": {
+    "seal_sha256": "0745ccecfa7369f733c7ec81f89b53250b1e81fdb98d009f7e1afe8cbf7e070c",
+    "A_freeze_sha256": "ed6b4b2fc6007140153d68eb5df93f900ba5042be26b649a334db1449d10074b",
+    "approval_sha256": "e0a6e6718bdd9a4b13fbe69418b0ab79b4f08d3ee71a33317e0a352e2583ac66",
+    "start_call_count": 1,
+    "first_live_state": "running with600787/600919;9not_yet_dispatched; no stop",
+    "source_change_during_run_allowed": false
+  },
+  "quality_and_scope": "New eleven research successor only; old HE/HC failures,95/99 thresholds and18/19 formal targets not rewritten, existing completed9not rerun or relabelled same-version20. No main API/production/shared config writes.",
+  "A_new_blocking_findings": 1,
+  "A_blockers_resolved": 1,
+  "A_active_review_time": "unknown_not_metered; business wall/tokens are not A/B development costs"
+}

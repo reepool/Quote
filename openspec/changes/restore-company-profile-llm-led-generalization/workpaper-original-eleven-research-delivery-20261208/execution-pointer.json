@@ -1,0 +1,19 @@
+{
+  "card": "6.HG",
+  "scope": "original_eleven_research_delivery",
+  "classification": "original_eleven_research_successor_not_HE_first_run_or_unseen_S2",
+  "human_approval": "Explicit 批准这十一份一次限定研究补交 to call_a3ad152e9b28471898ed608adcae99b1,2026-12-08; offline verification/freeze completed",
+  "runtime_root": "/home/python/Quote/data/QuoteBak/company-profile-6hc-b2-6hg-seal-jAQucVom",
+  "host_root": "/home/python/Quote/data/QuoteBak/company-profile-6hb-b2-6hc-6hg-seal-jAQucVom",
+  "a_root": "/home/python/Quote/data/QuoteBak/company-profile-6hg-a-wYPDcM3W",
+  "seal_sha256": "0745ccecfa7369f733c7ec81f89b53250b1e81fdb98d009f7e1afe8cbf7e070c",
+  "A_final_freeze_sha256": "ed6b4b2fc6007140153d68eb5df93f900ba5042be26b649a334db1449d10074b",
+  "approval_sha256": "e0a6e6718bdd9a4b13fbe69418b0ab79b4f08d3ee71a33317e0a352e2583ac66",
+  "group_unit": "quote-cp-6hb-fe8f808d47bfec7ebee263fe.service",
+  "start_call_count": 1,
+  "initial_start_submission": {"returncode": 0,"state": "submitted"},
+  "initial_observation": "Original status running,600787/600919 in_flight,remaining9undispatched,no stop. Initial host start not-terminal/unknown before worker_started is not a terminal failure and does not authorize a repeated start.",
+  "resources_source": "Unique new checkpoint/executions/<6hg-stock>/budget.json and receipts; status completed ledger excludes inflight. Retained HE3physical/135405known tokens remain old data, never recounted as new.",
+  "research_stop_diff": "Only this newly approved research scope ignores old HE formal best-case95 impossibility; other finite budget/same-root consecutive failure/hostunknown/auth/scope/contamination stops remain.",
+  "main_API_or_production_authorized": false
+}
