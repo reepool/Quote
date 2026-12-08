@@ -92,6 +92,37 @@ class SectionSelection(_Model):
     stop_reason: str = Field(min_length=1)
 
 
+def canonicalize_section_selection(
+    sections: Sequence[IndexedSection], selection: SectionSelection
+) -> SectionSelection:
+    """Resolve only unique report-local zero-padding aliases, never title guesses.
+
+    Exact IDs win even if another indexed ID has the same numeric suffix.
+    The returned effective selection is separate from the raw model receipt.
+    """
+    exact = {section.section_id for section in sections}
+    aliases: dict[str, set[str]] = {}
+    for section_id in exact:
+        match = re.fullmatch(r"section-([0-9]+)", section_id)
+        if match:
+            aliases.setdefault(match[1].lstrip("0") or "0", set()).add(section_id)
+    effective = []
+    for section_id in selection.selected_section_ids:
+        if section_id in exact:
+            canonical = section_id
+        else:
+            match = re.fullmatch(r"section-([0-9]+)", section_id)
+            candidates = aliases.get(match[1].lstrip("0") or "0", set()) if match else set()
+            if not candidates:
+                raise ValueError(f"selection cites unknown section IDs: {[section_id]}")
+            if len(candidates) != 1:
+                raise ValueError(f"selection cites ambiguous zero-padding section ID: {section_id}")
+            canonical = next(iter(candidates))
+        if canonical not in effective:
+            effective.append(canonical)
+    return selection.model_copy(update={"selected_section_ids": tuple(effective)})
+
+
 class SectionPacket(_Model):
     report: ReportIdentity
     reading_scope: WorkpaperReadingScope

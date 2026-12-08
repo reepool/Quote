@@ -1,0 +1,117 @@
+{
+  "state": "saved_selection_consumed_to_extraction_input_only",
+  "old_HE_failure_preserved": true,
+  "original_sha256": {
+    "/home/python/Quote/data/QuoteBak/company-profile-6hc-b2-6he-run-V8RZfAPr/companies/600787.SH/output/company_profile_common_core.v1/checkpoints/bp-work-32bc9b1822283fc90777c48f.json": "7421f06b4719fe8b8302ca02e75af4055c3448faa7803325c003ef56b1a3c58e",
+    "/home/python/Quote/data/QuoteBak/company-profile-6hc-b2-6he-run-V8RZfAPr/companies/600787.SH/checkpoints/executions/6hc-ordinary-600787.SH/receipts/001.json": "bf79fff071f3f7121906ce2b291c786d85690ce712a239bdd9f44886461ceca7",
+    "/home/python/Quote/data/filings/announcements/blobs/eb/derived/business_profile_pdfium_recovery.v4/ebdc360f42b2f1484a99b9982681e263c2f0a9a3190e1f160e575b289ebfc1d3_57e1dd4f16ef40ff.json.gz": "8c2d7cd667dfc1e67e0f0434c502d753739ff23892e997275ded5365ea1c551a",
+    "/home/python/Quote/data/filings/announcements/blobs/eb/ebdc360f42b2f1484a99b9982681e263c2f0a9a3190e1f160e575b289ebfc1d3.pdf": "ebdc360f42b2f1484a99b9982681e263c2f0a9a3190e1f160e575b289ebfc1d3",
+    "/home/python/Quote/data/QuoteBak/company-profile-6hc-b2-6he-run-V8RZfAPr/companies/600787.SH/business-terminal.json": "2c04ccd1f56c78cccac809b0cc770fb5a9f762bc7139f01c765229a5bc1fef73",
+    "/home/python/Quote/data/QuoteBak/company-profile-6hc-b2-6he-run-V8RZfAPr/app/research/company_profile/workpaper_sections.py": "52f270b37e8ab5d1443c55573e3adef756b927455e34e1fe98fdace7287d846b",
+    "/home/python/Quote/data/QuoteBak/company-profile-6hc-b2-6he-run-V8RZfAPr/app/research/company_profile/workpaper_llm.py": "9eb696787ac084439a76c5d86808fea8b2cc2bd5d1453aff02294196314f0169"
+  },
+  "source_sha256": {
+    "/home/python/Quote/research/company_profile/workpaper_sections.py": "a05f8b2bf883013c40f156440020226eb6e799677e3607e55548e52041e6fd2b",
+    "/home/python/Quote/research/company_profile/workpaper_llm.py": "691afbd166922e821a1de9671da195aa41fb3811ec427636c4f74957c94599bc"
+  },
+  "actual_supplied_heading_count": 1325,
+  "index_equals_actual_supplied": true,
+  "raw_selected_ids": [
+    "section-0012",
+    "section-0022",
+    "section-0052",
+    "section-01062",
+    "section-01270"
+  ],
+  "effective_selected_ids": [
+    "section-0012",
+    "section-0022",
+    "section-0052",
+    "section-1062",
+    "section-1270"
+  ],
+  "alias_targets": {
+    "section-01062": {
+      "section_id": "section-1062",
+      "title": "61、 营业收入和营业成本"
+    },
+    "section-01270": {
+      "section_id": "section-1270",
+      "title": "6、 分部信息"
+    }
+  },
+  "raw_strict_selector_rejection": "selection cites unknown section IDs: ['section-01062', 'section-01270']",
+  "actual_source_scope": {
+    "sections": [
+      {
+        "section_id": "section-0012",
+        "section_path": [
+          "第一节 释义"
+        ],
+        "start_page": 5,
+        "end_page": 5,
+        "rationale": "选取五节形成紧凑组合：0052为管理层讨论与分析完整节，覆盖公司业务、经营模式、主要经营情况、分行业/产品/地区收入、客户与供应商、主要子公司及展望，作为运营总览；0012释义用于解释本报告的主体与统计口径；0022提供近三年规模与主要财务指标；01062提供营业收入和营业成本分解；01270提供报告分部定义及分部财务信息。合计约3.62万字符，处于目标区间，避免逐表扩读并减少父子节重复。"
+      },
+      {
+        "section_id": "section-0022",
+        "section_path": [
+          "第二节 公司简介和主要财务指标",
+          "七、 近三年主要会计数据和财务指标"
+        ],
+        "start_page": 7,
+        "end_page": 8,
+        "rationale": "选取五节形成紧凑组合：0052为管理层讨论与分析完整节，覆盖公司业务、经营模式、主要经营情况、分行业/产品/地区收入、客户与供应商、主要子公司及展望，作为运营总览；0012释义用于解释本报告的主体与统计口径；0022提供近三年规模与主要财务指标；01062提供营业收入和营业成本分解；01270提供报告分部定义及分部财务信息。合计约3.62万字符，处于目标区间，避免逐表扩读并减少父子节重复。"
+      },
+      {
+        "section_id": "section-0052",
+        "section_path": [
+          "第三节 管理层讨论与分析"
+        ],
+        "start_page": 13,
+        "end_page": 46,
+        "rationale": "选取五节形成紧凑组合：0052为管理层讨论与分析完整节，覆盖公司业务、经营模式、主要经营情况、分行业/产品/地区收入、客户与供应商、主要子公司及展望，作为运营总览；0012释义用于解释本报告的主体与统计口径；0022提供近三年规模与主要财务指标；01062提供营业收入和营业成本分解；01270提供报告分部定义及分部财务信息。合计约3.62万字符，处于目标区间，避免逐表扩读并减少父子节重复。"
+      },
+      {
+        "section_id": "section-1062",
+        "section_path": [
+          "第八节 财务报告",
+          "二、将重分类进损益的其",
+          "61、 营业收入和营业成本"
+        ],
+        "start_page": 244,
+        "end_page": 246,
+        "rationale": "选取五节形成紧凑组合：0052为管理层讨论与分析完整节，覆盖公司业务、经营模式、主要经营情况、分行业/产品/地区收入、客户与供应商、主要子公司及展望，作为运营总览；0012释义用于解释本报告的主体与统计口径；0022提供近三年规模与主要财务指标；01062提供营业收入和营业成本分解；01270提供报告分部定义及分部财务信息。合计约3.62万字符，处于目标区间，避免逐表扩读并减少父子节重复。"
+      },
+      {
+        "section_id": "section-1270",
+        "section_path": [
+          "第八节 财务报告",
+          "十八、 其他重要事项",
+          "6、 分部信息"
+        ],
+        "start_page": 308,
+        "end_page": 311,
+        "rationale": "选取五节形成紧凑组合：0052为管理层讨论与分析完整节，覆盖公司业务、经营模式、主要经营情况、分行业/产品/地区收入、客户与供应商、主要子公司及展望，作为运营总览；0012释义用于解释本报告的主体与统计口径；0022提供近三年规模与主要财务指标；01062提供营业收入和营业成本分解；01270提供报告分部定义及分部财务信息。合计约3.62万字符，处于目标区间，避免逐表扩读并减少父子节重复。"
+      }
+    ],
+    "unread_or_deferred": [
+      "未选完整财务报表主体、会计政策、税务、金融工具风险、关联交易明细、公司治理、股东与债券、诉讼担保及大部分附注明细；这些对解释主营业务和收入结构并非必需，留待后续按需读取。"
+    ],
+    "selection_rationale": "选取五节形成紧凑组合：0052为管理层讨论与分析完整节，覆盖公司业务、经营模式、主要经营情况、分行业/产品/地区收入、客户与供应商、主要子公司及展望，作为运营总览；0012释义用于解释本报告的主体与统计口径；0022提供近三年规模与主要财务指标；01062提供营业收入和营业成本分解；01270提供报告分部定义及分部财务信息。合计约3.62万字符，处于目标区间，避免逐表扩读并减少父子节重复。",
+    "stop_reason": "已覆盖主要业务、产品/服务、赚钱角色、收入构成、客户与规模；在预算内无需进一步扩读。",
+    "transcription_version": "shared-pdf-pypdf-layout.structured-notes.v1.table-column-uncertainty.v10"
+  },
+  "extraction_input_source_text_sha256": "06eb35a3aa4c985900939be6215a4ea42959a474c767397d4733a375a6169368",
+  "source_text_characters": 86564,
+  "old_resources": {
+    "physical": 1,
+    "tokens": 47403
+  },
+  "new_supplier_calls": 0,
+  "DNS_or_HTTP": 0,
+  "extraction_responses": 0,
+  "profiles_written": 0,
+  "saved_selection_replays": 1,
+  "extraction_input_stop": 1,
+  "limitation": "Proves ID/lookup/layout/packet consumption only. No extraction/review/model semantics or HE quality success claimed."
+}

@@ -1,0 +1,3016 @@
+{
+  "scope": "HE only; HC failures/unknown reservations excluded, not reset",
+  "snapshot_state": "terminal",
+  "runtime_root": "/home/python/Quote/data/QuoteBak/company-profile-6hc-b2-6he-run-V8RZfAPr",
+  "fixed_denominator": 20,
+  "group_state": "terminal",
+  "in_flight": [],
+  "undispatched": [
+    "002797.SZ",
+    "000686.SZ",
+    "000027.SZ",
+    "000090.SZ",
+    "600128.SH",
+    "000301.SZ",
+    "603197.SH",
+    "002028.SZ",
+    "920035.BJ"
+  ],
+  "stop_reason": "necessary_core_best_case_below_95_percent",
+  "group_host_result": "normal",
+  "observed_wall": 1796689217.7431848,
+  "business_wall_seconds": 8704.850257396698,
+  "phase2_release_sha256": "726892dbeebd81cad0c8b3aca81887e54779bed7dafbaa31ed30dd031e1549d9",
+  "totals": {
+    "physical": 113,
+    "logical": 112,
+    "recoveries": 1,
+    "cross_member_recoveries": 0,
+    "charged_tokens": 4072481,
+    "reported_tokens": 4072481,
+    "usage_known_attempts": 113,
+    "usage_unknown_attempts": 0,
+    "unknown_reserved_tokens": 0,
+    "rejected_no_inference": 0,
+    "statuses": {
+      "success": 113
+    },
+    "failed_gateway_attempts": 0,
+    "finish_reasons": {
+      "stop": 112,
+      "length": 1
+    },
+    "http_statuses": {
+      "200": 113
+    },
+    "rate_limited_429": 0,
+    "rate_limited_fraction": 0,
+    "known_cost_cny_sum": "0",
+    "total_cost_cny": "unknown"
+  },
+  "initial_read_subset": {
+    "physical": 21,
+    "logical": 20,
+    "recoveries": 1,
+    "cross_member_recoveries": 0,
+    "charged_tokens": 1048000,
+    "reported_tokens": 1048000,
+    "usage_known_attempts": 21,
+    "usage_unknown_attempts": 0,
+    "unknown_reserved_tokens": 0,
+    "rejected_no_inference": 0,
+    "statuses": {
+      "success": 21
+    },
+    "failed_gateway_attempts": 0,
+    "finish_reasons": {
+      "stop": 20,
+      "length": 1
+    },
+    "http_statuses": {
+      "200": 21
+    },
+    "rate_limited_429": 0,
+    "rate_limited_fraction": 0,
+    "known_cost_cny_sum": "0",
+    "total_cost_cny": "unknown"
+  },
+  "initial_split_unavailable_stocks": [],
+  "parent_completed_ledger": {
+    "physical": 113,
+    "tokens": 4072481
+  },
+  "parent_reconciles_completed_ledgers": true,
+  "original_terminal_unknown_reserved": {
+    "physical": 0,
+    "tokens": 0
+  },
+  "original_inflight_reserved": {
+    "physical": 0,
+    "tokens": 0
+  },
+  "actual_members": {
+    "semantic_extraction__scorpio_deepseek|deepseek-v4-flash|high": {
+      "physical": 38,
+      "logical": 37,
+      "recoveries": 1,
+      "cross_member_recoveries": 0,
+      "charged_tokens": 1623751,
+      "reported_tokens": 1623751,
+      "usage_known_attempts": 38,
+      "usage_unknown_attempts": 0,
+      "unknown_reserved_tokens": 0,
+      "rejected_no_inference": 0,
+      "statuses": {
+        "success": 38
+      },
+      "failed_gateway_attempts": 0,
+      "finish_reasons": {
+        "stop": 37,
+        "length": 1
+      },
+      "http_statuses": {
+        "200": 38
+      },
+      "rate_limited_429": 0,
+      "rate_limited_fraction": 0,
+      "known_cost_cny_sum": "0",
+      "total_cost_cny": "unknown",
+      "purpose_physical_counts": {
+        "select_profile_sections": 10,
+        "extract_profile_workpaper": 15,
+        "repair_profile_workpaper": 12,
+        "unclassified_no_accepted_response_binding": 1
+      }
+    },
+    "workpaper_review__scorpio_grok|grok-4.7|high": {
+      "physical": 38,
+      "logical": 38,
+      "recoveries": 0,
+      "cross_member_recoveries": 0,
+      "charged_tokens": 1512448,
+      "reported_tokens": 1512448,
+      "usage_known_attempts": 38,
+      "usage_unknown_attempts": 0,
+      "unknown_reserved_tokens": 0,
+      "rejected_no_inference": 0,
+      "statuses": {
+        "success": 38
+      },
+      "failed_gateway_attempts": 0,
+      "finish_reasons": {
+        "stop": 38
+      },
+      "http_statuses": {
+        "200": 38
+      },
+      "rate_limited_429": 0,
+      "rate_limited_fraction": 0,
+      "known_cost_cny_sum": "0",
+      "total_cost_cny": "unknown",
+      "purpose_physical_counts": {
+        "review_profile_workpaper": 31,
+        "verify_profile_workpaper_repair": 7
+      }
+    },
+    "workpaper_review__scorpio_chatgpt_sol|gpt-6.2-sol|xhigh": {
+      "physical": 33,
+      "logical": 33,
+      "recoveries": 0,
+      "cross_member_recoveries": 0,
+      "charged_tokens": 769448,
+      "reported_tokens": 769448,
+      "usage_known_attempts": 33,
+      "usage_unknown_attempts": 0,
+      "unknown_reserved_tokens": 0,
+      "rejected_no_inference": 0,
+      "statuses": {
+        "success": 33
+      },
+      "failed_gateway_attempts": 0,
+      "finish_reasons": {
+        "stop": 33
+      },
+      "http_statuses": {
+        "200": 33
+      },
+      "rate_limited_429": 0,
+      "rate_limited_fraction": 0,
+      "known_cost_cny_sum": "0",
+      "total_cost_cny": "unknown",
+      "purpose_physical_counts": {
+        "review_profile_workpaper": 28,
+        "verify_profile_workpaper_repair": 5
+      }
+    },
+    "semantic_extraction__zai|glm-5.3-flash|high": {
+      "physical": 4,
+      "logical": 4,
+      "recoveries": 0,
+      "cross_member_recoveries": 0,
+      "charged_tokens": 166834,
+      "reported_tokens": 166834,
+      "usage_known_attempts": 4,
+      "usage_unknown_attempts": 0,
+      "unknown_reserved_tokens": 0,
+      "rejected_no_inference": 0,
+      "statuses": {
+        "success": 4
+      },
+      "failed_gateway_attempts": 0,
+      "finish_reasons": {
+        "stop": 4
+      },
+      "http_statuses": {
+        "200": 4
+      },
+      "rate_limited_429": 0,
+      "rate_limited_fraction": 0,
+      "known_cost_cny_sum": "0",
+      "total_cost_cny": "unknown",
+      "purpose_physical_counts": {
+        "select_profile_sections": 4
+      }
+    }
+  },
+  "companies": {
+    "603181.SH": {
+      "entry": true,
+      "ledger_path": "/home/python/Quote/data/QuoteBak/company-profile-6hc-b2-6he-run-V8RZfAPr/companies/603181.SH/checkpoints/executions/6hc-ordinary-603181.SH/budget.json",
+      "ledger_present": true,
+      "owner_state": "completed",
+      "host_result": "normal",
+      "business_terminal": {
+        "state": "completed",
+        "success": true,
+        "query_export_fresh_equal": true,
+        "failure_key": null
+      },
+      "complete_automatic_attempt": {
+        "physical": 10,
+        "logical": 10,
+        "recoveries": 0,
+        "cross_member_recoveries": 0,
+        "charged_tokens": 400196,
+        "reported_tokens": 400196,
+        "usage_known_attempts": 10,
+        "usage_unknown_attempts": 0,
+        "unknown_reserved_tokens": 0,
+        "rejected_no_inference": 0,
+        "statuses": {
+          "success": 10
+        },
+        "failed_gateway_attempts": 0,
+        "finish_reasons": {
+          "stop": 10
+        },
+        "http_statuses": {
+          "200": 10
+        },
+        "rate_limited_429": 0,
+        "rate_limited_fraction": 0,
+        "known_cost_cny_sum": "0",
+        "total_cost_cny": "unknown"
+      },
+      "initial_read_subset": {
+        "physical": 2,
+        "logical": 2,
+        "recoveries": 0,
+        "cross_member_recoveries": 0,
+        "charged_tokens": 107824,
+        "reported_tokens": 107824,
+        "usage_known_attempts": 2,
+        "usage_unknown_attempts": 0,
+        "unknown_reserved_tokens": 0,
+        "rejected_no_inference": 0,
+        "statuses": {
+          "success": 2
+        },
+        "failed_gateway_attempts": 0,
+        "finish_reasons": {
+          "stop": 2
+        },
+        "http_statuses": {
+          "200": 2
+        },
+        "rate_limited_429": 0,
+        "rate_limited_fraction": 0,
+        "known_cost_cny_sum": "0",
+        "total_cost_cny": "unknown"
+      },
+      "initial_split_available": true,
+      "by_purpose": {
+        "select_profile_sections": {
+          "physical": 1,
+          "logical": 1,
+          "recoveries": 0,
+          "cross_member_recoveries": 0,
+          "charged_tokens": 45070,
+          "reported_tokens": 45070,
+          "usage_known_attempts": 1,
+          "usage_unknown_attempts": 0,
+          "unknown_reserved_tokens": 0,
+          "rejected_no_inference": 0,
+          "statuses": {
+            "success": 1
+          },
+          "failed_gateway_attempts": 0,
+          "finish_reasons": {
+            "stop": 1
+          },
+          "http_statuses": {
+            "200": 1
+          },
+          "rate_limited_429": 0,
+          "rate_limited_fraction": 0,
+          "known_cost_cny_sum": "0",
+          "total_cost_cny": "unknown"
+        },
+        "extract_profile_workpaper": {
+          "physical": 1,
+          "logical": 1,
+          "recoveries": 0,
+          "cross_member_recoveries": 0,
+          "charged_tokens": 62754,
+          "reported_tokens": 62754,
+          "usage_known_attempts": 1,
+          "usage_unknown_attempts": 0,
+          "unknown_reserved_tokens": 0,
+          "rejected_no_inference": 0,
+          "statuses": {
+            "success": 1
+          },
+          "failed_gateway_attempts": 0,
+          "finish_reasons": {
+            "stop": 1
+          },
+          "http_statuses": {
+            "200": 1
+          },
+          "rate_limited_429": 0,
+          "rate_limited_fraction": 0,
+          "known_cost_cny_sum": "0",
+          "total_cost_cny": "unknown"
+        },
+        "review_profile_workpaper": {
+          "physical": 6,
+          "logical": 6,
+          "recoveries": 0,
+          "cross_member_recoveries": 0,
+          "charged_tokens": 189498,
+          "reported_tokens": 189498,
+          "usage_known_attempts": 6,
+          "usage_unknown_attempts": 0,
+          "unknown_reserved_tokens": 0,
+          "rejected_no_inference": 0,
+          "statuses": {
+            "success": 6
+          },
+          "failed_gateway_attempts": 0,
+          "finish_reasons": {
+            "stop": 6
+          },
+          "http_statuses": {
+            "200": 6
+          },
+          "rate_limited_429": 0,
+          "rate_limited_fraction": 0,
+          "known_cost_cny_sum": "0",
+          "total_cost_cny": "unknown"
+        },
+        "repair_profile_workpaper": {
+          "physical": 1,
+          "logical": 1,
+          "recoveries": 0,
+          "cross_member_recoveries": 0,
+          "charged_tokens": 47911,
+          "reported_tokens": 47911,
+          "usage_known_attempts": 1,
+          "usage_unknown_attempts": 0,
+          "unknown_reserved_tokens": 0,
+          "rejected_no_inference": 0,
+          "statuses": {
+            "success": 1
+          },
+          "failed_gateway_attempts": 0,
+          "finish_reasons": {
+            "stop": 1
+          },
+          "http_statuses": {
+            "200": 1
+          },
+          "rate_limited_429": 0,
+          "rate_limited_fraction": 0,
+          "known_cost_cny_sum": "0",
+          "total_cost_cny": "unknown"
+        },
+        "verify_profile_workpaper_repair": {
+          "physical": 1,
+          "logical": 1,
+          "recoveries": 0,
+          "cross_member_recoveries": 0,
+          "charged_tokens": 54963,
+          "reported_tokens": 54963,
+          "usage_known_attempts": 1,
+          "usage_unknown_attempts": 0,
+          "unknown_reserved_tokens": 0,
+          "rejected_no_inference": 0,
+          "statuses": {
+            "success": 1
+          },
+          "failed_gateway_attempts": 0,
+          "finish_reasons": {
+            "stop": 1
+          },
+          "http_statuses": {
+            "200": 1
+          },
+          "rate_limited_429": 0,
+          "rate_limited_fraction": 0,
+          "known_cost_cny_sum": "0",
+          "total_cost_cny": "unknown"
+        }
+      },
+      "ledger_reconciles": true,
+      "budget_stopped_reason": null,
+      "request_receipt_entries": 10,
+      "export_present": true,
+      "export_current_work_id": "bp-work-b619ffbfab6798dd7d32b6d8",
+      "export_fact_states": {
+        "superseded": 46,
+        "limited": 11,
+        "reviewed": 36
+      },
+      "source_gap_follow_up": {
+        "reason": "no_core_source_requests",
+        "state": "not_needed"
+      }
+    },
+    "920020.BJ": {
+      "entry": true,
+      "ledger_path": "/home/python/Quote/data/QuoteBak/company-profile-6hc-b2-6he-run-V8RZfAPr/companies/920020.BJ/checkpoints/executions/6hc-ordinary-920020.BJ/budget.json",
+      "ledger_present": true,
+      "owner_state": "completed",
+      "host_result": "normal",
+      "business_terminal": {
+        "state": "completed",
+        "success": true,
+        "query_export_fresh_equal": true,
+        "failure_key": null
+      },
+      "complete_automatic_attempt": {
+        "physical": 10,
+        "logical": 9,
+        "recoveries": 1,
+        "cross_member_recoveries": 0,
+        "charged_tokens": 386320,
+        "reported_tokens": 386320,
+        "usage_known_attempts": 10,
+        "usage_unknown_attempts": 0,
+        "unknown_reserved_tokens": 0,
+        "rejected_no_inference": 0,
+        "statuses": {
+          "success": 10
+        },
+        "failed_gateway_attempts": 0,
+        "finish_reasons": {
+          "stop": 9,
+          "length": 1
+        },
+        "http_statuses": {
+          "200": 10
+        },
+        "rate_limited_429": 0,
+        "rate_limited_fraction": 0,
+        "known_cost_cny_sum": "0",
+        "total_cost_cny": "unknown"
+      },
+      "initial_read_subset": {
+        "physical": 3,
+        "logical": 2,
+        "recoveries": 1,
+        "cross_member_recoveries": 0,
+        "charged_tokens": 172697,
+        "reported_tokens": 172697,
+        "usage_known_attempts": 3,
+        "usage_unknown_attempts": 0,
+        "unknown_reserved_tokens": 0,
+        "rejected_no_inference": 0,
+        "statuses": {
+          "success": 3
+        },
+        "failed_gateway_attempts": 0,
+        "finish_reasons": {
+          "stop": 2,
+          "length": 1
+        },
+        "http_statuses": {
+          "200": 3
+        },
+        "rate_limited_429": 0,
+        "rate_limited_fraction": 0,
+        "known_cost_cny_sum": "0",
+        "total_cost_cny": "unknown"
+      },
+      "initial_split_available": true,
+      "by_purpose": {
+        "select_profile_sections": {
+          "physical": 1,
+          "logical": 1,
+          "recoveries": 0,
+          "cross_member_recoveries": 0,
+          "charged_tokens": 32422,
+          "reported_tokens": 32422,
+          "usage_known_attempts": 1,
+          "usage_unknown_attempts": 0,
+          "unknown_reserved_tokens": 0,
+          "rejected_no_inference": 0,
+          "statuses": {
+            "success": 1
+          },
+          "failed_gateway_attempts": 0,
+          "finish_reasons": {
+            "stop": 1
+          },
+          "http_statuses": {
+            "200": 1
+          },
+          "rate_limited_429": 0,
+          "rate_limited_fraction": 0,
+          "known_cost_cny_sum": "0",
+          "total_cost_cny": "unknown"
+        },
+        "extract_profile_workpaper": {
+          "physical": 2,
+          "logical": 1,
+          "recoveries": 1,
+          "cross_member_recoveries": 0,
+          "charged_tokens": 140275,
+          "reported_tokens": 140275,
+          "usage_known_attempts": 2,
+          "usage_unknown_attempts": 0,
+          "unknown_reserved_tokens": 0,
+          "rejected_no_inference": 0,
+          "statuses": {
+            "success": 2
+          },
+          "failed_gateway_attempts": 0,
+          "finish_reasons": {
+            "length": 1,
+            "stop": 1
+          },
+          "http_statuses": {
+            "200": 2
+          },
+          "rate_limited_429": 0,
+          "rate_limited_fraction": 0,
+          "known_cost_cny_sum": "0",
+          "total_cost_cny": "unknown"
+        },
+        "review_profile_workpaper": {
+          "physical": 5,
+          "logical": 5,
+          "recoveries": 0,
+          "cross_member_recoveries": 0,
+          "charged_tokens": 139211,
+          "reported_tokens": 139211,
+          "usage_known_attempts": 5,
+          "usage_unknown_attempts": 0,
+          "unknown_reserved_tokens": 0,
+          "rejected_no_inference": 0,
+          "statuses": {
+            "success": 5
+          },
+          "failed_gateway_attempts": 0,
+          "finish_reasons": {
+            "stop": 5
+          },
+          "http_statuses": {
+            "200": 5
+          },
+          "rate_limited_429": 0,
+          "rate_limited_fraction": 0,
+          "known_cost_cny_sum": "0",
+          "total_cost_cny": "unknown"
+        },
+        "repair_profile_workpaper": {
+          "physical": 1,
+          "logical": 1,
+          "recoveries": 0,
+          "cross_member_recoveries": 0,
+          "charged_tokens": 38062,
+          "reported_tokens": 38062,
+          "usage_known_attempts": 1,
+          "usage_unknown_attempts": 0,
+          "unknown_reserved_tokens": 0,
+          "rejected_no_inference": 0,
+          "statuses": {
+            "success": 1
+          },
+          "failed_gateway_attempts": 0,
+          "finish_reasons": {
+            "stop": 1
+          },
+          "http_statuses": {
+            "200": 1
+          },
+          "rate_limited_429": 0,
+          "rate_limited_fraction": 0,
+          "known_cost_cny_sum": "0",
+          "total_cost_cny": "unknown"
+        },
+        "verify_profile_workpaper_repair": {
+          "physical": 1,
+          "logical": 1,
+          "recoveries": 0,
+          "cross_member_recoveries": 0,
+          "charged_tokens": 36350,
+          "reported_tokens": 36350,
+          "usage_known_attempts": 1,
+          "usage_unknown_attempts": 0,
+          "unknown_reserved_tokens": 0,
+          "rejected_no_inference": 0,
+          "statuses": {
+            "success": 1
+          },
+          "failed_gateway_attempts": 0,
+          "finish_reasons": {
+            "stop": 1
+          },
+          "http_statuses": {
+            "200": 1
+          },
+          "rate_limited_429": 0,
+          "rate_limited_fraction": 0,
+          "known_cost_cny_sum": "0",
+          "total_cost_cny": "unknown"
+        }
+      },
+      "ledger_reconciles": true,
+      "budget_stopped_reason": null,
+      "request_receipt_entries": 10,
+      "export_present": true,
+      "export_current_work_id": "bp-work-49d8e42dba36f6458f7d8cb1",
+      "export_fact_states": {
+        "superseded": 37,
+        "limited": 12,
+        "reviewed": 25
+      },
+      "source_gap_follow_up": {
+        "reason": "no_core_source_requests",
+        "state": "not_needed"
+      }
+    },
+    "920029.BJ": {
+      "entry": true,
+      "ledger_path": "/home/python/Quote/data/QuoteBak/company-profile-6hc-b2-6he-run-V8RZfAPr/companies/920029.BJ/checkpoints/executions/6hc-ordinary-920029.BJ/budget.json",
+      "ledger_present": true,
+      "owner_state": "completed",
+      "host_result": "normal",
+      "business_terminal": {
+        "state": "completed",
+        "success": true,
+        "query_export_fresh_equal": true,
+        "failure_key": null
+      },
+      "complete_automatic_attempt": {
+        "physical": 14,
+        "logical": 14,
+        "recoveries": 0,
+        "cross_member_recoveries": 0,
+        "charged_tokens": 448023,
+        "reported_tokens": 448023,
+        "usage_known_attempts": 14,
+        "usage_unknown_attempts": 0,
+        "unknown_reserved_tokens": 0,
+        "rejected_no_inference": 0,
+        "statuses": {
+          "success": 14
+        },
+        "failed_gateway_attempts": 0,
+        "finish_reasons": {
+          "stop": 14
+        },
+        "http_statuses": {
+          "200": 14
+        },
+        "rate_limited_429": 0,
+        "rate_limited_fraction": 0,
+        "known_cost_cny_sum": "0",
+        "total_cost_cny": "unknown"
+      },
+      "initial_read_subset": {
+        "physical": 2,
+        "logical": 2,
+        "recoveries": 0,
+        "cross_member_recoveries": 0,
+        "charged_tokens": 94930,
+        "reported_tokens": 94930,
+        "usage_known_attempts": 2,
+        "usage_unknown_attempts": 0,
+        "unknown_reserved_tokens": 0,
+        "rejected_no_inference": 0,
+        "statuses": {
+          "success": 2
+        },
+        "failed_gateway_attempts": 0,
+        "finish_reasons": {
+          "stop": 2
+        },
+        "http_statuses": {
+          "200": 2
+        },
+        "rate_limited_429": 0,
+        "rate_limited_fraction": 0,
+        "known_cost_cny_sum": "0",
+        "total_cost_cny": "unknown"
+      },
+      "initial_split_available": true,
+      "by_purpose": {
+        "select_profile_sections": {
+          "physical": 2,
+          "logical": 2,
+          "recoveries": 0,
+          "cross_member_recoveries": 0,
+          "charged_tokens": 81253,
+          "reported_tokens": 81253,
+          "usage_known_attempts": 2,
+          "usage_unknown_attempts": 0,
+          "unknown_reserved_tokens": 0,
+          "rejected_no_inference": 0,
+          "statuses": {
+            "success": 2
+          },
+          "failed_gateway_attempts": 0,
+          "finish_reasons": {
+            "stop": 2
+          },
+          "http_statuses": {
+            "200": 2
+          },
+          "rate_limited_429": 0,
+          "rate_limited_fraction": 0,
+          "known_cost_cny_sum": "0",
+          "total_cost_cny": "unknown"
+        },
+        "extract_profile_workpaper": {
+          "physical": 2,
+          "logical": 2,
+          "recoveries": 0,
+          "cross_member_recoveries": 0,
+          "charged_tokens": 72127,
+          "reported_tokens": 72127,
+          "usage_known_attempts": 2,
+          "usage_unknown_attempts": 0,
+          "unknown_reserved_tokens": 0,
+          "rejected_no_inference": 0,
+          "statuses": {
+            "success": 2
+          },
+          "failed_gateway_attempts": 0,
+          "finish_reasons": {
+            "stop": 2
+          },
+          "http_statuses": {
+            "200": 2
+          },
+          "rate_limited_429": 0,
+          "rate_limited_fraction": 0,
+          "known_cost_cny_sum": "0",
+          "total_cost_cny": "unknown"
+        },
+        "review_profile_workpaper": {
+          "physical": 6,
+          "logical": 6,
+          "recoveries": 0,
+          "cross_member_recoveries": 0,
+          "charged_tokens": 180592,
+          "reported_tokens": 180592,
+          "usage_known_attempts": 6,
+          "usage_unknown_attempts": 0,
+          "unknown_reserved_tokens": 0,
+          "rejected_no_inference": 0,
+          "statuses": {
+            "success": 6
+          },
+          "failed_gateway_attempts": 0,
+          "finish_reasons": {
+            "stop": 6
+          },
+          "http_statuses": {
+            "200": 6
+          },
+          "rate_limited_429": 0,
+          "rate_limited_fraction": 0,
+          "known_cost_cny_sum": "0",
+          "total_cost_cny": "unknown"
+        },
+        "repair_profile_workpaper": {
+          "physical": 2,
+          "logical": 2,
+          "recoveries": 0,
+          "cross_member_recoveries": 0,
+          "charged_tokens": 47998,
+          "reported_tokens": 47998,
+          "usage_known_attempts": 2,
+          "usage_unknown_attempts": 0,
+          "unknown_reserved_tokens": 0,
+          "rejected_no_inference": 0,
+          "statuses": {
+            "success": 2
+          },
+          "failed_gateway_attempts": 0,
+          "finish_reasons": {
+            "stop": 2
+          },
+          "http_statuses": {
+            "200": 2
+          },
+          "rate_limited_429": 0,
+          "rate_limited_fraction": 0,
+          "known_cost_cny_sum": "0",
+          "total_cost_cny": "unknown"
+        },
+        "verify_profile_workpaper_repair": {
+          "physical": 2,
+          "logical": 2,
+          "recoveries": 0,
+          "cross_member_recoveries": 0,
+          "charged_tokens": 66053,
+          "reported_tokens": 66053,
+          "usage_known_attempts": 2,
+          "usage_unknown_attempts": 0,
+          "unknown_reserved_tokens": 0,
+          "rejected_no_inference": 0,
+          "statuses": {
+            "success": 2
+          },
+          "failed_gateway_attempts": 0,
+          "finish_reasons": {
+            "stop": 2
+          },
+          "http_statuses": {
+            "200": 2
+          },
+          "rate_limited_429": 0,
+          "rate_limited_fraction": 0,
+          "known_cost_cny_sum": "0",
+          "total_cost_cny": "unknown"
+        }
+      },
+      "ledger_reconciles": true,
+      "budget_stopped_reason": null,
+      "request_receipt_entries": 14,
+      "export_present": true,
+      "export_current_work_id": "bp-work-73fb2cd49adb77721c1fa00c",
+      "export_fact_states": {
+        "superseded": 27,
+        "limited": 13,
+        "reviewed": 19
+      },
+      "source_gap_follow_up": {
+        "enrichment_plan": {
+          "base_work_id": "bp-work-46f3ebf85ff4e15562f7925a",
+          "base_workpaper_sha256": "c9bbdc18e48c84e18a06f694f9dfdcbee5acc163fbd36f5999a267096dc72230",
+          "report": {
+            "document_type": "annual_report",
+            "document_version": "b69d9c9e265668fa73187ba29f581f247cd687328fc2ae65835762ece7e54e0c",
+            "instrument_id": "920029.BJ",
+            "published_at": "2026-04-27T16:00:00+00:00",
+            "report_id": "asset_3ee312367c402115bae7f8c4f4c1f6d5",
+            "report_period": "2025-12-31"
+          },
+          "request_id": "source-gap-bb94f6a32e755312d66a0ab3abeef5375425794bdd0fd6b5e04bc34108a96ccb",
+          "schema_version": "company_profile_enrichment.v1",
+          "targets": [
+            {
+              "element": "revenue_model",
+              "question": "2025年收入分解表中的「服务收入」对应哪些实际交付的服务？公司承担哪些工作，客户按什么约定支付对价？"
+            }
+          ]
+        },
+        "review_status": "completed_with_open_findings",
+        "state": "completed",
+        "work_id": "bp-work-73fb2cd49adb77721c1fa00c"
+      }
+    },
+    "000428.SZ": {
+      "entry": true,
+      "ledger_path": "/home/python/Quote/data/QuoteBak/company-profile-6hc-b2-6he-run-V8RZfAPr/companies/000428.SZ/checkpoints/executions/6hc-ordinary-000428.SZ/budget.json",
+      "ledger_present": true,
+      "owner_state": "completed",
+      "host_result": "normal",
+      "business_terminal": {
+        "state": "completed",
+        "success": true,
+        "query_export_fresh_equal": true,
+        "failure_key": null
+      },
+      "complete_automatic_attempt": {
+        "physical": 17,
+        "logical": 17,
+        "recoveries": 0,
+        "cross_member_recoveries": 0,
+        "charged_tokens": 517940,
+        "reported_tokens": 517940,
+        "usage_known_attempts": 17,
+        "usage_unknown_attempts": 0,
+        "unknown_reserved_tokens": 0,
+        "rejected_no_inference": 0,
+        "statuses": {
+          "success": 17
+        },
+        "failed_gateway_attempts": 0,
+        "finish_reasons": {
+          "stop": 17
+        },
+        "http_statuses": {
+          "200": 17
+        },
+        "rate_limited_429": 0,
+        "rate_limited_fraction": 0,
+        "known_cost_cny_sum": "0",
+        "total_cost_cny": "unknown"
+      },
+      "initial_read_subset": {
+        "physical": 2,
+        "logical": 2,
+        "recoveries": 0,
+        "cross_member_recoveries": 0,
+        "charged_tokens": 85205,
+        "reported_tokens": 85205,
+        "usage_known_attempts": 2,
+        "usage_unknown_attempts": 0,
+        "unknown_reserved_tokens": 0,
+        "rejected_no_inference": 0,
+        "statuses": {
+          "success": 2
+        },
+        "failed_gateway_attempts": 0,
+        "finish_reasons": {
+          "stop": 2
+        },
+        "http_statuses": {
+          "200": 2
+        },
+        "rate_limited_429": 0,
+        "rate_limited_fraction": 0,
+        "known_cost_cny_sum": "0",
+        "total_cost_cny": "unknown"
+      },
+      "initial_split_available": true,
+      "by_purpose": {
+        "select_profile_sections": {
+          "physical": 2,
+          "logical": 2,
+          "recoveries": 0,
+          "cross_member_recoveries": 0,
+          "charged_tokens": 60138,
+          "reported_tokens": 60138,
+          "usage_known_attempts": 2,
+          "usage_unknown_attempts": 0,
+          "unknown_reserved_tokens": 0,
+          "rejected_no_inference": 0,
+          "statuses": {
+            "success": 2
+          },
+          "failed_gateway_attempts": 0,
+          "finish_reasons": {
+            "stop": 2
+          },
+          "http_statuses": {
+            "200": 2
+          },
+          "rate_limited_429": 0,
+          "rate_limited_fraction": 0,
+          "known_cost_cny_sum": "0",
+          "total_cost_cny": "unknown"
+        },
+        "extract_profile_workpaper": {
+          "physical": 2,
+          "logical": 2,
+          "recoveries": 0,
+          "cross_member_recoveries": 0,
+          "charged_tokens": 87786,
+          "reported_tokens": 87786,
+          "usage_known_attempts": 2,
+          "usage_unknown_attempts": 0,
+          "unknown_reserved_tokens": 0,
+          "rejected_no_inference": 0,
+          "statuses": {
+            "success": 2
+          },
+          "failed_gateway_attempts": 0,
+          "finish_reasons": {
+            "stop": 2
+          },
+          "http_statuses": {
+            "200": 2
+          },
+          "rate_limited_429": 0,
+          "rate_limited_fraction": 0,
+          "known_cost_cny_sum": "0",
+          "total_cost_cny": "unknown"
+        },
+        "review_profile_workpaper": {
+          "physical": 9,
+          "logical": 9,
+          "recoveries": 0,
+          "cross_member_recoveries": 0,
+          "charged_tokens": 241599,
+          "reported_tokens": 241599,
+          "usage_known_attempts": 9,
+          "usage_unknown_attempts": 0,
+          "unknown_reserved_tokens": 0,
+          "rejected_no_inference": 0,
+          "statuses": {
+            "success": 9
+          },
+          "failed_gateway_attempts": 0,
+          "finish_reasons": {
+            "stop": 9
+          },
+          "http_statuses": {
+            "200": 9
+          },
+          "rate_limited_429": 0,
+          "rate_limited_fraction": 0,
+          "known_cost_cny_sum": "0",
+          "total_cost_cny": "unknown"
+        },
+        "repair_profile_workpaper": {
+          "physical": 2,
+          "logical": 2,
+          "recoveries": 0,
+          "cross_member_recoveries": 0,
+          "charged_tokens": 51581,
+          "reported_tokens": 51581,
+          "usage_known_attempts": 2,
+          "usage_unknown_attempts": 0,
+          "unknown_reserved_tokens": 0,
+          "rejected_no_inference": 0,
+          "statuses": {
+            "success": 2
+          },
+          "failed_gateway_attempts": 0,
+          "finish_reasons": {
+            "stop": 2
+          },
+          "http_statuses": {
+            "200": 2
+          },
+          "rate_limited_429": 0,
+          "rate_limited_fraction": 0,
+          "known_cost_cny_sum": "0",
+          "total_cost_cny": "unknown"
+        },
+        "verify_profile_workpaper_repair": {
+          "physical": 2,
+          "logical": 2,
+          "recoveries": 0,
+          "cross_member_recoveries": 0,
+          "charged_tokens": 76836,
+          "reported_tokens": 76836,
+          "usage_known_attempts": 2,
+          "usage_unknown_attempts": 0,
+          "unknown_reserved_tokens": 0,
+          "rejected_no_inference": 0,
+          "statuses": {
+            "success": 2
+          },
+          "failed_gateway_attempts": 0,
+          "finish_reasons": {
+            "stop": 2
+          },
+          "http_statuses": {
+            "200": 2
+          },
+          "rate_limited_429": 0,
+          "rate_limited_fraction": 0,
+          "known_cost_cny_sum": "0",
+          "total_cost_cny": "unknown"
+        }
+      },
+      "ledger_reconciles": true,
+      "budget_stopped_reason": null,
+      "request_receipt_entries": 17,
+      "export_present": true,
+      "export_current_work_id": "bp-work-85e52dd3925a1f8ff47598b8",
+      "export_fact_states": {
+        "superseded": 42,
+        "reviewed": 52,
+        "limited": 10
+      },
+      "source_gap_follow_up": {
+        "enrichment_plan": {
+          "base_work_id": "bp-work-132bcbeb65ac1f818b772a75",
+          "base_workpaper_sha256": "6ce06d145bb1ff27ee7cf9b7f74068e3e74bf9c0d23297d105763bcfc4c8b68a",
+          "report": {
+            "document_type": "annual_report",
+            "document_version": "2dee94336e8a911b9d45029b7844a84dad7b2c4a36835e276aabbdf554df39ed",
+            "instrument_id": "000428.SZ",
+            "published_at": "2026-04-27T16:00:00+00:00",
+            "report_id": "asset_4f0632445a837fad975b0e1012640154",
+            "report_period": "2025-12-31"
+          },
+          "request_id": "source-gap-37a8fde10d8fd88833edded967243413101aa9c65abc3bffde9e24756620c155",
+          "schema_version": "company_profile_enrichment.v1",
+          "targets": [
+            {
+              "element": "business_structure",
+              "question": "在2025年已运营的托管酒店中，华天酒店集团与项目业主各承担哪些日常经营职责、各取得哪些收入？集团的托管报酬主要按什么基础确定？"
+            },
+            {
+              "element": "revenue_model",
+              "question": "华天酒店集团2025年实际提供的洗涤、物业和团餐等主要生活服务，分别由谁支付对价，主要按什么基础收费？"
+            },
+            {
+              "element": "scale_and_mix",
+              "question": "华天酒店集团2025年营业收入按产品列报的“其他”主要包含哪些实际交付的商品或服务，相关收入来自什么交易？"
+            }
+          ]
+        },
+        "review_status": "completed_with_open_findings",
+        "state": "completed",
+        "work_id": "bp-work-85e52dd3925a1f8ff47598b8"
+      }
+    },
+    "000507.SZ": {
+      "entry": true,
+      "ledger_path": "/home/python/Quote/data/QuoteBak/company-profile-6hc-b2-6he-run-V8RZfAPr/companies/000507.SZ/checkpoints/executions/6hc-ordinary-000507.SZ/budget.json",
+      "ledger_present": true,
+      "owner_state": "completed",
+      "host_result": "normal",
+      "business_terminal": {
+        "state": "completed",
+        "success": true,
+        "query_export_fresh_equal": true,
+        "failure_key": null
+      },
+      "complete_automatic_attempt": {
+        "physical": 14,
+        "logical": 14,
+        "recoveries": 0,
+        "cross_member_recoveries": 0,
+        "charged_tokens": 496602,
+        "reported_tokens": 496602,
+        "usage_known_attempts": 14,
+        "usage_unknown_attempts": 0,
+        "unknown_reserved_tokens": 0,
+        "rejected_no_inference": 0,
+        "statuses": {
+          "success": 14
+        },
+        "failed_gateway_attempts": 0,
+        "finish_reasons": {
+          "stop": 14
+        },
+        "http_statuses": {
+          "200": 14
+        },
+        "rate_limited_429": 0,
+        "rate_limited_fraction": 0,
+        "known_cost_cny_sum": "0",
+        "total_cost_cny": "unknown"
+      },
+      "initial_read_subset": {
+        "physical": 2,
+        "logical": 2,
+        "recoveries": 0,
+        "cross_member_recoveries": 0,
+        "charged_tokens": 106793,
+        "reported_tokens": 106793,
+        "usage_known_attempts": 2,
+        "usage_unknown_attempts": 0,
+        "unknown_reserved_tokens": 0,
+        "rejected_no_inference": 0,
+        "statuses": {
+          "success": 2
+        },
+        "failed_gateway_attempts": 0,
+        "finish_reasons": {
+          "stop": 2
+        },
+        "http_statuses": {
+          "200": 2
+        },
+        "rate_limited_429": 0,
+        "rate_limited_fraction": 0,
+        "known_cost_cny_sum": "0",
+        "total_cost_cny": "unknown"
+      },
+      "initial_split_available": true,
+      "by_purpose": {
+        "select_profile_sections": {
+          "physical": 2,
+          "logical": 2,
+          "recoveries": 0,
+          "cross_member_recoveries": 0,
+          "charged_tokens": 89551,
+          "reported_tokens": 89551,
+          "usage_known_attempts": 2,
+          "usage_unknown_attempts": 0,
+          "unknown_reserved_tokens": 0,
+          "rejected_no_inference": 0,
+          "statuses": {
+            "success": 2
+          },
+          "failed_gateway_attempts": 0,
+          "finish_reasons": {
+            "stop": 2
+          },
+          "http_statuses": {
+            "200": 2
+          },
+          "rate_limited_429": 0,
+          "rate_limited_fraction": 0,
+          "known_cost_cny_sum": "0",
+          "total_cost_cny": "unknown"
+        },
+        "extract_profile_workpaper": {
+          "physical": 2,
+          "logical": 2,
+          "recoveries": 0,
+          "cross_member_recoveries": 0,
+          "charged_tokens": 91504,
+          "reported_tokens": 91504,
+          "usage_known_attempts": 2,
+          "usage_unknown_attempts": 0,
+          "unknown_reserved_tokens": 0,
+          "rejected_no_inference": 0,
+          "statuses": {
+            "success": 2
+          },
+          "failed_gateway_attempts": 0,
+          "finish_reasons": {
+            "stop": 2
+          },
+          "http_statuses": {
+            "200": 2
+          },
+          "rate_limited_429": 0,
+          "rate_limited_fraction": 0,
+          "known_cost_cny_sum": "0",
+          "total_cost_cny": "unknown"
+        },
+        "review_profile_workpaper": {
+          "physical": 8,
+          "logical": 8,
+          "recoveries": 0,
+          "cross_member_recoveries": 0,
+          "charged_tokens": 201491,
+          "reported_tokens": 201491,
+          "usage_known_attempts": 8,
+          "usage_unknown_attempts": 0,
+          "unknown_reserved_tokens": 0,
+          "rejected_no_inference": 0,
+          "statuses": {
+            "success": 8
+          },
+          "failed_gateway_attempts": 0,
+          "finish_reasons": {
+            "stop": 8
+          },
+          "http_statuses": {
+            "200": 8
+          },
+          "rate_limited_429": 0,
+          "rate_limited_fraction": 0,
+          "known_cost_cny_sum": "0",
+          "total_cost_cny": "unknown"
+        },
+        "repair_profile_workpaper": {
+          "physical": 1,
+          "logical": 1,
+          "recoveries": 0,
+          "cross_member_recoveries": 0,
+          "charged_tokens": 53353,
+          "reported_tokens": 53353,
+          "usage_known_attempts": 1,
+          "usage_unknown_attempts": 0,
+          "unknown_reserved_tokens": 0,
+          "rejected_no_inference": 0,
+          "statuses": {
+            "success": 1
+          },
+          "failed_gateway_attempts": 0,
+          "finish_reasons": {
+            "stop": 1
+          },
+          "http_statuses": {
+            "200": 1
+          },
+          "rate_limited_429": 0,
+          "rate_limited_fraction": 0,
+          "known_cost_cny_sum": "0",
+          "total_cost_cny": "unknown"
+        },
+        "verify_profile_workpaper_repair": {
+          "physical": 1,
+          "logical": 1,
+          "recoveries": 0,
+          "cross_member_recoveries": 0,
+          "charged_tokens": 60703,
+          "reported_tokens": 60703,
+          "usage_known_attempts": 1,
+          "usage_unknown_attempts": 0,
+          "unknown_reserved_tokens": 0,
+          "rejected_no_inference": 0,
+          "statuses": {
+            "success": 1
+          },
+          "failed_gateway_attempts": 0,
+          "finish_reasons": {
+            "stop": 1
+          },
+          "http_statuses": {
+            "200": 1
+          },
+          "rate_limited_429": 0,
+          "rate_limited_fraction": 0,
+          "known_cost_cny_sum": "0",
+          "total_cost_cny": "unknown"
+        }
+      },
+      "ledger_reconciles": true,
+      "budget_stopped_reason": null,
+      "request_receipt_entries": 14,
+      "export_present": true,
+      "export_current_work_id": "bp-work-174a38a7f17c271fadcead88",
+      "export_fact_states": {
+        "superseded": 46,
+        "reviewed": 33,
+        "limited": 24
+      },
+      "source_gap_follow_up": {
+        "enrichment_plan": {
+          "base_work_id": "bp-work-57176924a08b6895f74d75a6",
+          "base_workpaper_sha256": "ed691e02b007d41ae633ed83068b55384ce49e961939b0a9eb53d00140c3159c",
+          "report": {
+            "document_type": "annual_report",
+            "document_version": "32ded672c198a15b905224c2b19329d7e17e34e7b9b524f4f03444bce448c91b",
+            "instrument_id": "000507.SZ",
+            "published_at": "2026-04-28T16:00:00+00:00",
+            "report_id": "asset_0f3910d349d0473bef3497341c838167",
+            "report_period": "2025-12-31"
+          },
+          "request_id": "source-gap-7ee96c1a241aeb02cd4cba73cbfde1d618ec852621b16cfa409783256beb5cf3",
+          "schema_version": "company_profile_enrichment.v1",
+          "targets": [
+            {
+              "element": "revenue_model",
+              "question": "年报如何说明内河驳运和沿海货运合同中的运输服务以什么为结算依据，以及综合物流服务中运输、仓储或代理等服务是否分别计费？"
+            },
+            {
+              "element": "revenue_model",
+              "question": "年报如何说明公司运营的风电场和光伏电站向谁售电、以什么电量和价格依据结算，以及不同售电安排的收入确认有何区别？"
+            },
+            {
+              "element": "revenue_model",
+              "question": "年报如何分别说明管道燃气销售和天然气管道施工的收费依据、对应的交付内容及收入确认条件？"
+            }
+          ]
+        },
+        "review_status": "completed",
+        "state": "completed",
+        "work_id": "bp-work-174a38a7f17c271fadcead88"
+      }
+    },
+    "600787.SH": {
+      "entry": true,
+      "ledger_path": "/home/python/Quote/data/QuoteBak/company-profile-6hc-b2-6he-run-V8RZfAPr/companies/600787.SH/checkpoints/executions/6hc-ordinary-600787.SH/budget.json",
+      "ledger_present": true,
+      "owner_state": "incomplete",
+      "host_result": "normal",
+      "business_terminal": {
+        "state": "incomplete",
+        "success": false,
+        "query_export_fresh_equal": null,
+        "failure_key": "\"ValueError: selection cites unknown section IDs: ['section-01062', 'section-01270']\""
+      },
+      "complete_automatic_attempt": {
+        "physical": 1,
+        "logical": 1,
+        "recoveries": 0,
+        "cross_member_recoveries": 0,
+        "charged_tokens": 47403,
+        "reported_tokens": 47403,
+        "usage_known_attempts": 1,
+        "usage_unknown_attempts": 0,
+        "unknown_reserved_tokens": 0,
+        "rejected_no_inference": 0,
+        "statuses": {
+          "success": 1
+        },
+        "failed_gateway_attempts": 0,
+        "finish_reasons": {
+          "stop": 1
+        },
+        "http_statuses": {
+          "200": 1
+        },
+        "rate_limited_429": 0,
+        "rate_limited_fraction": 0,
+        "known_cost_cny_sum": "0",
+        "total_cost_cny": "unknown"
+      },
+      "initial_read_subset": {
+        "physical": 0,
+        "logical": 0,
+        "recoveries": 0,
+        "cross_member_recoveries": 0,
+        "charged_tokens": 0,
+        "reported_tokens": 0,
+        "usage_known_attempts": 0,
+        "usage_unknown_attempts": 0,
+        "unknown_reserved_tokens": 0,
+        "rejected_no_inference": 0,
+        "statuses": {},
+        "failed_gateway_attempts": 0,
+        "finish_reasons": {},
+        "http_statuses": {},
+        "rate_limited_429": 0,
+        "rate_limited_fraction": null,
+        "known_cost_cny_sum": "0",
+        "total_cost_cny": "0"
+      },
+      "initial_split_available": true,
+      "by_purpose": {
+        "unclassified_no_accepted_response_binding": {
+          "physical": 1,
+          "logical": 1,
+          "recoveries": 0,
+          "cross_member_recoveries": 0,
+          "charged_tokens": 47403,
+          "reported_tokens": 47403,
+          "usage_known_attempts": 1,
+          "usage_unknown_attempts": 0,
+          "unknown_reserved_tokens": 0,
+          "rejected_no_inference": 0,
+          "statuses": {
+            "success": 1
+          },
+          "failed_gateway_attempts": 0,
+          "finish_reasons": {
+            "stop": 1
+          },
+          "http_statuses": {
+            "200": 1
+          },
+          "rate_limited_429": 0,
+          "rate_limited_fraction": 0,
+          "known_cost_cny_sum": "0",
+          "total_cost_cny": "unknown"
+        }
+      },
+      "ledger_reconciles": true,
+      "budget_stopped_reason": null,
+      "request_receipt_entries": 1,
+      "export_present": false,
+      "export_current_work_id": null,
+      "export_fact_states": {},
+      "source_gap_follow_up": null
+    },
+    "603598.SH": {
+      "entry": true,
+      "ledger_path": "/home/python/Quote/data/QuoteBak/company-profile-6hc-b2-6he-run-V8RZfAPr/companies/603598.SH/checkpoints/executions/6hc-ordinary-603598.SH/budget.json",
+      "ledger_present": true,
+      "owner_state": "completed",
+      "host_result": "normal",
+      "business_terminal": {
+        "state": "completed",
+        "success": true,
+        "query_export_fresh_equal": true,
+        "failure_key": null
+      },
+      "complete_automatic_attempt": {
+        "physical": 15,
+        "logical": 15,
+        "recoveries": 0,
+        "cross_member_recoveries": 0,
+        "charged_tokens": 470946,
+        "reported_tokens": 470946,
+        "usage_known_attempts": 15,
+        "usage_unknown_attempts": 0,
+        "unknown_reserved_tokens": 0,
+        "rejected_no_inference": 0,
+        "statuses": {
+          "success": 15
+        },
+        "failed_gateway_attempts": 0,
+        "finish_reasons": {
+          "stop": 15
+        },
+        "http_statuses": {
+          "200": 15
+        },
+        "rate_limited_429": 0,
+        "rate_limited_fraction": 0,
+        "known_cost_cny_sum": "0",
+        "total_cost_cny": "unknown"
+      },
+      "initial_read_subset": {
+        "physical": 2,
+        "logical": 2,
+        "recoveries": 0,
+        "cross_member_recoveries": 0,
+        "charged_tokens": 97117,
+        "reported_tokens": 97117,
+        "usage_known_attempts": 2,
+        "usage_unknown_attempts": 0,
+        "unknown_reserved_tokens": 0,
+        "rejected_no_inference": 0,
+        "statuses": {
+          "success": 2
+        },
+        "failed_gateway_attempts": 0,
+        "finish_reasons": {
+          "stop": 2
+        },
+        "http_statuses": {
+          "200": 2
+        },
+        "rate_limited_429": 0,
+        "rate_limited_fraction": 0,
+        "known_cost_cny_sum": "0",
+        "total_cost_cny": "unknown"
+      },
+      "initial_split_available": true,
+      "by_purpose": {
+        "select_profile_sections": {
+          "physical": 2,
+          "logical": 2,
+          "recoveries": 0,
+          "cross_member_recoveries": 0,
+          "charged_tokens": 78921,
+          "reported_tokens": 78921,
+          "usage_known_attempts": 2,
+          "usage_unknown_attempts": 0,
+          "unknown_reserved_tokens": 0,
+          "rejected_no_inference": 0,
+          "statuses": {
+            "success": 2
+          },
+          "failed_gateway_attempts": 0,
+          "finish_reasons": {
+            "stop": 2
+          },
+          "http_statuses": {
+            "200": 2
+          },
+          "rate_limited_429": 0,
+          "rate_limited_fraction": 0,
+          "known_cost_cny_sum": "0",
+          "total_cost_cny": "unknown"
+        },
+        "extract_profile_workpaper": {
+          "physical": 2,
+          "logical": 2,
+          "recoveries": 0,
+          "cross_member_recoveries": 0,
+          "charged_tokens": 79794,
+          "reported_tokens": 79794,
+          "usage_known_attempts": 2,
+          "usage_unknown_attempts": 0,
+          "unknown_reserved_tokens": 0,
+          "rejected_no_inference": 0,
+          "statuses": {
+            "success": 2
+          },
+          "failed_gateway_attempts": 0,
+          "finish_reasons": {
+            "stop": 2
+          },
+          "http_statuses": {
+            "200": 2
+          },
+          "rate_limited_429": 0,
+          "rate_limited_fraction": 0,
+          "known_cost_cny_sum": "0",
+          "total_cost_cny": "unknown"
+        },
+        "review_profile_workpaper": {
+          "physical": 7,
+          "logical": 7,
+          "recoveries": 0,
+          "cross_member_recoveries": 0,
+          "charged_tokens": 212950,
+          "reported_tokens": 212950,
+          "usage_known_attempts": 7,
+          "usage_unknown_attempts": 0,
+          "unknown_reserved_tokens": 0,
+          "rejected_no_inference": 0,
+          "statuses": {
+            "success": 7
+          },
+          "failed_gateway_attempts": 0,
+          "finish_reasons": {
+            "stop": 7
+          },
+          "http_statuses": {
+            "200": 7
+          },
+          "rate_limited_429": 0,
+          "rate_limited_fraction": 0,
+          "known_cost_cny_sum": "0",
+          "total_cost_cny": "unknown"
+        },
+        "repair_profile_workpaper": {
+          "physical": 2,
+          "logical": 2,
+          "recoveries": 0,
+          "cross_member_recoveries": 0,
+          "charged_tokens": 43830,
+          "reported_tokens": 43830,
+          "usage_known_attempts": 2,
+          "usage_unknown_attempts": 0,
+          "unknown_reserved_tokens": 0,
+          "rejected_no_inference": 0,
+          "statuses": {
+            "success": 2
+          },
+          "failed_gateway_attempts": 0,
+          "finish_reasons": {
+            "stop": 2
+          },
+          "http_statuses": {
+            "200": 2
+          },
+          "rate_limited_429": 0,
+          "rate_limited_fraction": 0,
+          "known_cost_cny_sum": "0",
+          "total_cost_cny": "unknown"
+        },
+        "verify_profile_workpaper_repair": {
+          "physical": 2,
+          "logical": 2,
+          "recoveries": 0,
+          "cross_member_recoveries": 0,
+          "charged_tokens": 55451,
+          "reported_tokens": 55451,
+          "usage_known_attempts": 2,
+          "usage_unknown_attempts": 0,
+          "unknown_reserved_tokens": 0,
+          "rejected_no_inference": 0,
+          "statuses": {
+            "success": 2
+          },
+          "failed_gateway_attempts": 0,
+          "finish_reasons": {
+            "stop": 2
+          },
+          "http_statuses": {
+            "200": 2
+          },
+          "rate_limited_429": 0,
+          "rate_limited_fraction": 0,
+          "known_cost_cny_sum": "0",
+          "total_cost_cny": "unknown"
+        }
+      },
+      "ledger_reconciles": true,
+      "budget_stopped_reason": null,
+      "request_receipt_entries": 15,
+      "export_present": true,
+      "export_current_work_id": "bp-work-3c0727328380d4a37f4a7532",
+      "export_fact_states": {
+        "superseded": 39,
+        "reviewed": 39,
+        "limited": 2
+      },
+      "source_gap_follow_up": {
+        "enrichment_plan": {
+          "base_work_id": "bp-work-917ef11d5155d0326462ce4f",
+          "base_workpaper_sha256": "71608d46f68b76d656486855494ca20b9e60ac2e2e6c9e4109baa4508c9ca41d",
+          "report": {
+            "document_type": "annual_report",
+            "document_version": "a70f1d11c06407f2ea0cb816e0889a4e1de3db6beec412b9353ffea302b22afa",
+            "instrument_id": "603598.SH",
+            "published_at": "2026-04-27T16:00:00+00:00",
+            "report_id": "asset_d4ecca137bd614ed7a0d5c08e3c0af47",
+            "report_period": "2025-12-31"
+          },
+          "request_id": "source-gap-4e7934250992463293c043b6a865030c01e871348baebe9043fd9de13a7729e7",
+          "schema_version": "company_profile_enrichment.v1",
+          "targets": [
+            {
+              "element": "revenue_model",
+              "question": "数字营销媒介代理合同中，客户按哪些项目和计价依据向公司结算？如结算涉及媒体投放款，公司如何判断哪些款项属于自身有权取得并确认为收入的对价？"
+            }
+          ]
+        },
+        "review_status": "completed_with_open_findings",
+        "state": "completed",
+        "work_id": "bp-work-3c0727328380d4a37f4a7532"
+      }
+    },
+    "600368.SH": {
+      "entry": true,
+      "ledger_path": "/home/python/Quote/data/QuoteBak/company-profile-6hc-b2-6he-run-V8RZfAPr/companies/600368.SH/checkpoints/executions/6hc-ordinary-600368.SH/budget.json",
+      "ledger_present": true,
+      "owner_state": "completed",
+      "host_result": "normal",
+      "business_terminal": {
+        "state": "completed",
+        "success": true,
+        "query_export_fresh_equal": true,
+        "failure_key": null
+      },
+      "complete_automatic_attempt": {
+        "physical": 10,
+        "logical": 10,
+        "recoveries": 0,
+        "cross_member_recoveries": 0,
+        "charged_tokens": 413708,
+        "reported_tokens": 413708,
+        "usage_known_attempts": 10,
+        "usage_unknown_attempts": 0,
+        "unknown_reserved_tokens": 0,
+        "rejected_no_inference": 0,
+        "statuses": {
+          "success": 10
+        },
+        "failed_gateway_attempts": 0,
+        "finish_reasons": {
+          "stop": 10
+        },
+        "http_statuses": {
+          "200": 10
+        },
+        "rate_limited_429": 0,
+        "rate_limited_fraction": 0,
+        "known_cost_cny_sum": "0",
+        "total_cost_cny": "unknown"
+      },
+      "initial_read_subset": {
+        "physical": 2,
+        "logical": 2,
+        "recoveries": 0,
+        "cross_member_recoveries": 0,
+        "charged_tokens": 104873,
+        "reported_tokens": 104873,
+        "usage_known_attempts": 2,
+        "usage_unknown_attempts": 0,
+        "unknown_reserved_tokens": 0,
+        "rejected_no_inference": 0,
+        "statuses": {
+          "success": 2
+        },
+        "failed_gateway_attempts": 0,
+        "finish_reasons": {
+          "stop": 2
+        },
+        "http_statuses": {
+          "200": 2
+        },
+        "rate_limited_429": 0,
+        "rate_limited_fraction": 0,
+        "known_cost_cny_sum": "0",
+        "total_cost_cny": "unknown"
+      },
+      "initial_split_available": true,
+      "by_purpose": {
+        "select_profile_sections": {
+          "physical": 1,
+          "logical": 1,
+          "recoveries": 0,
+          "cross_member_recoveries": 0,
+          "charged_tokens": 45491,
+          "reported_tokens": 45491,
+          "usage_known_attempts": 1,
+          "usage_unknown_attempts": 0,
+          "unknown_reserved_tokens": 0,
+          "rejected_no_inference": 0,
+          "statuses": {
+            "success": 1
+          },
+          "failed_gateway_attempts": 0,
+          "finish_reasons": {
+            "stop": 1
+          },
+          "http_statuses": {
+            "200": 1
+          },
+          "rate_limited_429": 0,
+          "rate_limited_fraction": 0,
+          "known_cost_cny_sum": "0",
+          "total_cost_cny": "unknown"
+        },
+        "extract_profile_workpaper": {
+          "physical": 1,
+          "logical": 1,
+          "recoveries": 0,
+          "cross_member_recoveries": 0,
+          "charged_tokens": 59382,
+          "reported_tokens": 59382,
+          "usage_known_attempts": 1,
+          "usage_unknown_attempts": 0,
+          "unknown_reserved_tokens": 0,
+          "rejected_no_inference": 0,
+          "statuses": {
+            "success": 1
+          },
+          "failed_gateway_attempts": 0,
+          "finish_reasons": {
+            "stop": 1
+          },
+          "http_statuses": {
+            "200": 1
+          },
+          "rate_limited_429": 0,
+          "rate_limited_fraction": 0,
+          "known_cost_cny_sum": "0",
+          "total_cost_cny": "unknown"
+        },
+        "review_profile_workpaper": {
+          "physical": 6,
+          "logical": 6,
+          "recoveries": 0,
+          "cross_member_recoveries": 0,
+          "charged_tokens": 205248,
+          "reported_tokens": 205248,
+          "usage_known_attempts": 6,
+          "usage_unknown_attempts": 0,
+          "unknown_reserved_tokens": 0,
+          "rejected_no_inference": 0,
+          "statuses": {
+            "success": 6
+          },
+          "failed_gateway_attempts": 0,
+          "finish_reasons": {
+            "stop": 6
+          },
+          "http_statuses": {
+            "200": 6
+          },
+          "rate_limited_429": 0,
+          "rate_limited_fraction": 0,
+          "known_cost_cny_sum": "0",
+          "total_cost_cny": "unknown"
+        },
+        "repair_profile_workpaper": {
+          "physical": 1,
+          "logical": 1,
+          "recoveries": 0,
+          "cross_member_recoveries": 0,
+          "charged_tokens": 49764,
+          "reported_tokens": 49764,
+          "usage_known_attempts": 1,
+          "usage_unknown_attempts": 0,
+          "unknown_reserved_tokens": 0,
+          "rejected_no_inference": 0,
+          "statuses": {
+            "success": 1
+          },
+          "failed_gateway_attempts": 0,
+          "finish_reasons": {
+            "stop": 1
+          },
+          "http_statuses": {
+            "200": 1
+          },
+          "rate_limited_429": 0,
+          "rate_limited_fraction": 0,
+          "known_cost_cny_sum": "0",
+          "total_cost_cny": "unknown"
+        },
+        "verify_profile_workpaper_repair": {
+          "physical": 1,
+          "logical": 1,
+          "recoveries": 0,
+          "cross_member_recoveries": 0,
+          "charged_tokens": 53823,
+          "reported_tokens": 53823,
+          "usage_known_attempts": 1,
+          "usage_unknown_attempts": 0,
+          "unknown_reserved_tokens": 0,
+          "rejected_no_inference": 0,
+          "statuses": {
+            "success": 1
+          },
+          "failed_gateway_attempts": 0,
+          "finish_reasons": {
+            "stop": 1
+          },
+          "http_statuses": {
+            "200": 1
+          },
+          "rate_limited_429": 0,
+          "rate_limited_fraction": 0,
+          "known_cost_cny_sum": "0",
+          "total_cost_cny": "unknown"
+        }
+      },
+      "ledger_reconciles": true,
+      "budget_stopped_reason": null,
+      "request_receipt_entries": 10,
+      "export_present": true,
+      "export_current_work_id": "bp-work-ff9fea77b310adde591cf96f",
+      "export_fact_states": {
+        "superseded": 41,
+        "limited": 19,
+        "reviewed": 25
+      },
+      "source_gap_follow_up": {
+        "reason": "no_core_source_requests",
+        "state": "not_needed"
+      }
+    },
+    "002707.SZ": {
+      "entry": true,
+      "ledger_path": "/home/python/Quote/data/QuoteBak/company-profile-6hc-b2-6he-run-V8RZfAPr/companies/002707.SZ/checkpoints/executions/6hc-ordinary-002707.SZ/budget.json",
+      "ledger_present": true,
+      "owner_state": "completed",
+      "host_result": "normal",
+      "business_terminal": {
+        "state": "completed",
+        "success": true,
+        "query_export_fresh_equal": true,
+        "failure_key": null
+      },
+      "complete_automatic_attempt": {
+        "physical": 9,
+        "logical": 9,
+        "recoveries": 0,
+        "cross_member_recoveries": 0,
+        "charged_tokens": 326287,
+        "reported_tokens": 326287,
+        "usage_known_attempts": 9,
+        "usage_unknown_attempts": 0,
+        "unknown_reserved_tokens": 0,
+        "rejected_no_inference": 0,
+        "statuses": {
+          "success": 9
+        },
+        "failed_gateway_attempts": 0,
+        "finish_reasons": {
+          "stop": 9
+        },
+        "http_statuses": {
+          "200": 9
+        },
+        "rate_limited_429": 0,
+        "rate_limited_fraction": 0,
+        "known_cost_cny_sum": "0",
+        "total_cost_cny": "unknown"
+      },
+      "initial_read_subset": {
+        "physical": 2,
+        "logical": 2,
+        "recoveries": 0,
+        "cross_member_recoveries": 0,
+        "charged_tokens": 92028,
+        "reported_tokens": 92028,
+        "usage_known_attempts": 2,
+        "usage_unknown_attempts": 0,
+        "unknown_reserved_tokens": 0,
+        "rejected_no_inference": 0,
+        "statuses": {
+          "success": 2
+        },
+        "failed_gateway_attempts": 0,
+        "finish_reasons": {
+          "stop": 2
+        },
+        "http_statuses": {
+          "200": 2
+        },
+        "rate_limited_429": 0,
+        "rate_limited_fraction": 0,
+        "known_cost_cny_sum": "0",
+        "total_cost_cny": "unknown"
+      },
+      "initial_split_available": true,
+      "by_purpose": {
+        "select_profile_sections": {
+          "physical": 1,
+          "logical": 1,
+          "recoveries": 0,
+          "cross_member_recoveries": 0,
+          "charged_tokens": 30571,
+          "reported_tokens": 30571,
+          "usage_known_attempts": 1,
+          "usage_unknown_attempts": 0,
+          "unknown_reserved_tokens": 0,
+          "rejected_no_inference": 0,
+          "statuses": {
+            "success": 1
+          },
+          "failed_gateway_attempts": 0,
+          "finish_reasons": {
+            "stop": 1
+          },
+          "http_statuses": {
+            "200": 1
+          },
+          "rate_limited_429": 0,
+          "rate_limited_fraction": 0,
+          "known_cost_cny_sum": "0",
+          "total_cost_cny": "unknown"
+        },
+        "extract_profile_workpaper": {
+          "physical": 1,
+          "logical": 1,
+          "recoveries": 0,
+          "cross_member_recoveries": 0,
+          "charged_tokens": 61457,
+          "reported_tokens": 61457,
+          "usage_known_attempts": 1,
+          "usage_unknown_attempts": 0,
+          "unknown_reserved_tokens": 0,
+          "rejected_no_inference": 0,
+          "statuses": {
+            "success": 1
+          },
+          "failed_gateway_attempts": 0,
+          "finish_reasons": {
+            "stop": 1
+          },
+          "http_statuses": {
+            "200": 1
+          },
+          "rate_limited_429": 0,
+          "rate_limited_fraction": 0,
+          "known_cost_cny_sum": "0",
+          "total_cost_cny": "unknown"
+        },
+        "review_profile_workpaper": {
+          "physical": 5,
+          "logical": 5,
+          "recoveries": 0,
+          "cross_member_recoveries": 0,
+          "charged_tokens": 157153,
+          "reported_tokens": 157153,
+          "usage_known_attempts": 5,
+          "usage_unknown_attempts": 0,
+          "unknown_reserved_tokens": 0,
+          "rejected_no_inference": 0,
+          "statuses": {
+            "success": 5
+          },
+          "failed_gateway_attempts": 0,
+          "finish_reasons": {
+            "stop": 5
+          },
+          "http_statuses": {
+            "200": 5
+          },
+          "rate_limited_429": 0,
+          "rate_limited_fraction": 0,
+          "known_cost_cny_sum": "0",
+          "total_cost_cny": "unknown"
+        },
+        "repair_profile_workpaper": {
+          "physical": 1,
+          "logical": 1,
+          "recoveries": 0,
+          "cross_member_recoveries": 0,
+          "charged_tokens": 39771,
+          "reported_tokens": 39771,
+          "usage_known_attempts": 1,
+          "usage_unknown_attempts": 0,
+          "unknown_reserved_tokens": 0,
+          "rejected_no_inference": 0,
+          "statuses": {
+            "success": 1
+          },
+          "failed_gateway_attempts": 0,
+          "finish_reasons": {
+            "stop": 1
+          },
+          "http_statuses": {
+            "200": 1
+          },
+          "rate_limited_429": 0,
+          "rate_limited_fraction": 0,
+          "known_cost_cny_sum": "0",
+          "total_cost_cny": "unknown"
+        },
+        "verify_profile_workpaper_repair": {
+          "physical": 1,
+          "logical": 1,
+          "recoveries": 0,
+          "cross_member_recoveries": 0,
+          "charged_tokens": 37335,
+          "reported_tokens": 37335,
+          "usage_known_attempts": 1,
+          "usage_unknown_attempts": 0,
+          "unknown_reserved_tokens": 0,
+          "rejected_no_inference": 0,
+          "statuses": {
+            "success": 1
+          },
+          "failed_gateway_attempts": 0,
+          "finish_reasons": {
+            "stop": 1
+          },
+          "http_statuses": {
+            "200": 1
+          },
+          "rate_limited_429": 0,
+          "rate_limited_fraction": 0,
+          "known_cost_cny_sum": "0",
+          "total_cost_cny": "unknown"
+        }
+      },
+      "ledger_reconciles": true,
+      "budget_stopped_reason": null,
+      "request_receipt_entries": 9,
+      "export_present": true,
+      "export_current_work_id": "bp-work-1f6a7d43ab78708998e6d69c",
+      "export_fact_states": {
+        "superseded": 40,
+        "reviewed": 37,
+        "limited": 2
+      },
+      "source_gap_follow_up": {
+        "reason": "no_core_source_requests",
+        "state": "not_needed"
+      }
+    },
+    "600919.SH": {
+      "entry": true,
+      "ledger_path": "/home/python/Quote/data/QuoteBak/company-profile-6hc-b2-6he-run-V8RZfAPr/companies/600919.SH/checkpoints/executions/6hc-ordinary-600919.SH/budget.json",
+      "ledger_present": true,
+      "owner_state": "incomplete",
+      "host_result": "normal",
+      "business_terminal": {
+        "state": "incomplete",
+        "success": false,
+        "query_export_fresh_equal": true,
+        "failure_key": "\"ValueError: source span does not match supplied page: source-0024\""
+      },
+      "complete_automatic_attempt": {
+        "physical": 2,
+        "logical": 2,
+        "recoveries": 0,
+        "cross_member_recoveries": 0,
+        "charged_tokens": 88002,
+        "reported_tokens": 88002,
+        "usage_known_attempts": 2,
+        "usage_unknown_attempts": 0,
+        "unknown_reserved_tokens": 0,
+        "rejected_no_inference": 0,
+        "statuses": {
+          "success": 2
+        },
+        "failed_gateway_attempts": 0,
+        "finish_reasons": {
+          "stop": 2
+        },
+        "http_statuses": {
+          "200": 2
+        },
+        "rate_limited_429": 0,
+        "rate_limited_fraction": 0,
+        "known_cost_cny_sum": "0",
+        "total_cost_cny": "unknown"
+      },
+      "initial_read_subset": {
+        "physical": 2,
+        "logical": 2,
+        "recoveries": 0,
+        "cross_member_recoveries": 0,
+        "charged_tokens": 88002,
+        "reported_tokens": 88002,
+        "usage_known_attempts": 2,
+        "usage_unknown_attempts": 0,
+        "unknown_reserved_tokens": 0,
+        "rejected_no_inference": 0,
+        "statuses": {
+          "success": 2
+        },
+        "failed_gateway_attempts": 0,
+        "finish_reasons": {
+          "stop": 2
+        },
+        "http_statuses": {
+          "200": 2
+        },
+        "rate_limited_429": 0,
+        "rate_limited_fraction": 0,
+        "known_cost_cny_sum": "0",
+        "total_cost_cny": "unknown"
+      },
+      "initial_split_available": true,
+      "by_purpose": {
+        "select_profile_sections": {
+          "physical": 1,
+          "logical": 1,
+          "recoveries": 0,
+          "cross_member_recoveries": 0,
+          "charged_tokens": 28845,
+          "reported_tokens": 28845,
+          "usage_known_attempts": 1,
+          "usage_unknown_attempts": 0,
+          "unknown_reserved_tokens": 0,
+          "rejected_no_inference": 0,
+          "statuses": {
+            "success": 1
+          },
+          "failed_gateway_attempts": 0,
+          "finish_reasons": {
+            "stop": 1
+          },
+          "http_statuses": {
+            "200": 1
+          },
+          "rate_limited_429": 0,
+          "rate_limited_fraction": 0,
+          "known_cost_cny_sum": "0",
+          "total_cost_cny": "unknown"
+        },
+        "extract_profile_workpaper": {
+          "physical": 1,
+          "logical": 1,
+          "recoveries": 0,
+          "cross_member_recoveries": 0,
+          "charged_tokens": 59157,
+          "reported_tokens": 59157,
+          "usage_known_attempts": 1,
+          "usage_unknown_attempts": 0,
+          "unknown_reserved_tokens": 0,
+          "rejected_no_inference": 0,
+          "statuses": {
+            "success": 1
+          },
+          "failed_gateway_attempts": 0,
+          "finish_reasons": {
+            "stop": 1
+          },
+          "http_statuses": {
+            "200": 1
+          },
+          "rate_limited_429": 0,
+          "rate_limited_fraction": 0,
+          "known_cost_cny_sum": "0",
+          "total_cost_cny": "unknown"
+        }
+      },
+      "ledger_reconciles": true,
+      "budget_stopped_reason": null,
+      "request_receipt_entries": 2,
+      "export_present": true,
+      "export_current_work_id": "bp-work-1288ff6c6229f158f1c63389",
+      "export_fact_states": {
+        "limited": 10,
+        "pending": 22
+      },
+      "source_gap_follow_up": {
+        "reason": "reviewed_record_not_saved",
+        "state": "incomplete"
+      }
+    },
+    "601229.SH": {
+      "entry": true,
+      "ledger_path": "/home/python/Quote/data/QuoteBak/company-profile-6hc-b2-6he-run-V8RZfAPr/companies/601229.SH/checkpoints/executions/6hc-ordinary-601229.SH/budget.json",
+      "ledger_present": true,
+      "owner_state": "completed",
+      "host_result": "normal",
+      "business_terminal": {
+        "state": "completed",
+        "success": true,
+        "query_export_fresh_equal": true,
+        "failure_key": null
+      },
+      "complete_automatic_attempt": {
+        "physical": 11,
+        "logical": 11,
+        "recoveries": 0,
+        "cross_member_recoveries": 0,
+        "charged_tokens": 477054,
+        "reported_tokens": 477054,
+        "usage_known_attempts": 11,
+        "usage_unknown_attempts": 0,
+        "unknown_reserved_tokens": 0,
+        "rejected_no_inference": 0,
+        "statuses": {
+          "success": 11
+        },
+        "failed_gateway_attempts": 0,
+        "finish_reasons": {
+          "stop": 11
+        },
+        "http_statuses": {
+          "200": 11
+        },
+        "rate_limited_429": 0,
+        "rate_limited_fraction": 0,
+        "known_cost_cny_sum": "0",
+        "total_cost_cny": "unknown"
+      },
+      "initial_read_subset": {
+        "physical": 2,
+        "logical": 2,
+        "recoveries": 0,
+        "cross_member_recoveries": 0,
+        "charged_tokens": 98531,
+        "reported_tokens": 98531,
+        "usage_known_attempts": 2,
+        "usage_unknown_attempts": 0,
+        "unknown_reserved_tokens": 0,
+        "rejected_no_inference": 0,
+        "statuses": {
+          "success": 2
+        },
+        "failed_gateway_attempts": 0,
+        "finish_reasons": {
+          "stop": 2
+        },
+        "http_statuses": {
+          "200": 2
+        },
+        "rate_limited_429": 0,
+        "rate_limited_fraction": 0,
+        "known_cost_cny_sum": "0",
+        "total_cost_cny": "unknown"
+      },
+      "initial_split_available": true,
+      "by_purpose": {
+        "select_profile_sections": {
+          "physical": 1,
+          "logical": 1,
+          "recoveries": 0,
+          "cross_member_recoveries": 0,
+          "charged_tokens": 25419,
+          "reported_tokens": 25419,
+          "usage_known_attempts": 1,
+          "usage_unknown_attempts": 0,
+          "unknown_reserved_tokens": 0,
+          "rejected_no_inference": 0,
+          "statuses": {
+            "success": 1
+          },
+          "failed_gateway_attempts": 0,
+          "finish_reasons": {
+            "stop": 1
+          },
+          "http_statuses": {
+            "200": 1
+          },
+          "rate_limited_429": 0,
+          "rate_limited_fraction": 0,
+          "known_cost_cny_sum": "0",
+          "total_cost_cny": "unknown"
+        },
+        "extract_profile_workpaper": {
+          "physical": 1,
+          "logical": 1,
+          "recoveries": 0,
+          "cross_member_recoveries": 0,
+          "charged_tokens": 73112,
+          "reported_tokens": 73112,
+          "usage_known_attempts": 1,
+          "usage_unknown_attempts": 0,
+          "unknown_reserved_tokens": 0,
+          "rejected_no_inference": 0,
+          "statuses": {
+            "success": 1
+          },
+          "failed_gateway_attempts": 0,
+          "finish_reasons": {
+            "stop": 1
+          },
+          "http_statuses": {
+            "200": 1
+          },
+          "rate_limited_429": 0,
+          "rate_limited_fraction": 0,
+          "known_cost_cny_sum": "0",
+          "total_cost_cny": "unknown"
+        },
+        "review_profile_workpaper": {
+          "physical": 7,
+          "logical": 7,
+          "recoveries": 0,
+          "cross_member_recoveries": 0,
+          "charged_tokens": 257931,
+          "reported_tokens": 257931,
+          "usage_known_attempts": 7,
+          "usage_unknown_attempts": 0,
+          "unknown_reserved_tokens": 0,
+          "rejected_no_inference": 0,
+          "statuses": {
+            "success": 7
+          },
+          "failed_gateway_attempts": 0,
+          "finish_reasons": {
+            "stop": 7
+          },
+          "http_statuses": {
+            "200": 7
+          },
+          "rate_limited_429": 0,
+          "rate_limited_fraction": 0,
+          "known_cost_cny_sum": "0",
+          "total_cost_cny": "unknown"
+        },
+        "repair_profile_workpaper": {
+          "physical": 1,
+          "logical": 1,
+          "recoveries": 0,
+          "cross_member_recoveries": 0,
+          "charged_tokens": 65883,
+          "reported_tokens": 65883,
+          "usage_known_attempts": 1,
+          "usage_unknown_attempts": 0,
+          "unknown_reserved_tokens": 0,
+          "rejected_no_inference": 0,
+          "statuses": {
+            "success": 1
+          },
+          "failed_gateway_attempts": 0,
+          "finish_reasons": {
+            "stop": 1
+          },
+          "http_statuses": {
+            "200": 1
+          },
+          "rate_limited_429": 0,
+          "rate_limited_fraction": 0,
+          "known_cost_cny_sum": "0",
+          "total_cost_cny": "unknown"
+        },
+        "verify_profile_workpaper_repair": {
+          "physical": 1,
+          "logical": 1,
+          "recoveries": 0,
+          "cross_member_recoveries": 0,
+          "charged_tokens": 54709,
+          "reported_tokens": 54709,
+          "usage_known_attempts": 1,
+          "usage_unknown_attempts": 0,
+          "unknown_reserved_tokens": 0,
+          "rejected_no_inference": 0,
+          "statuses": {
+            "success": 1
+          },
+          "failed_gateway_attempts": 0,
+          "finish_reasons": {
+            "stop": 1
+          },
+          "http_statuses": {
+            "200": 1
+          },
+          "rate_limited_429": 0,
+          "rate_limited_fraction": 0,
+          "known_cost_cny_sum": "0",
+          "total_cost_cny": "unknown"
+        }
+      },
+      "ledger_reconciles": true,
+      "budget_stopped_reason": null,
+      "request_receipt_entries": 11,
+      "export_present": true,
+      "export_current_work_id": "bp-work-d83c2ebd5951c3f6c63a4c2c",
+      "export_fact_states": {
+        "superseded": 53,
+        "reviewed": 14,
+        "limited": 32
+      },
+      "source_gap_follow_up": {
+        "reason": "no_core_source_requests",
+        "state": "not_needed"
+      }
+    },
+    "002797.SZ": {
+      "entry": false,
+      "ledger_path": "/home/python/Quote/data/QuoteBak/company-profile-6hc-b2-6he-run-V8RZfAPr/companies/002797.SZ/checkpoints/executions/6hc-ordinary-002797.SZ/budget.json",
+      "ledger_present": false,
+      "owner_state": null,
+      "host_result": null,
+      "business_terminal": {
+        "state": null,
+        "success": null,
+        "query_export_fresh_equal": null,
+        "failure_key": null
+      },
+      "complete_automatic_attempt": {
+        "physical": 0,
+        "logical": 0,
+        "recoveries": 0,
+        "cross_member_recoveries": 0,
+        "charged_tokens": 0,
+        "reported_tokens": 0,
+        "usage_known_attempts": 0,
+        "usage_unknown_attempts": 0,
+        "unknown_reserved_tokens": 0,
+        "rejected_no_inference": 0,
+        "statuses": {},
+        "failed_gateway_attempts": 0,
+        "finish_reasons": {},
+        "http_statuses": {},
+        "rate_limited_429": 0,
+        "rate_limited_fraction": null,
+        "known_cost_cny_sum": "0",
+        "total_cost_cny": "0"
+      },
+      "initial_read_subset": {
+        "physical": 0,
+        "logical": 0,
+        "recoveries": 0,
+        "cross_member_recoveries": 0,
+        "charged_tokens": 0,
+        "reported_tokens": 0,
+        "usage_known_attempts": 0,
+        "usage_unknown_attempts": 0,
+        "unknown_reserved_tokens": 0,
+        "rejected_no_inference": 0,
+        "statuses": {},
+        "failed_gateway_attempts": 0,
+        "finish_reasons": {},
+        "http_statuses": {},
+        "rate_limited_429": 0,
+        "rate_limited_fraction": null,
+        "known_cost_cny_sum": "0",
+        "total_cost_cny": "0"
+      },
+      "initial_split_available": false,
+      "by_purpose": {},
+      "ledger_reconciles": null,
+      "budget_stopped_reason": null,
+      "request_receipt_entries": 0,
+      "export_present": false,
+      "export_current_work_id": null,
+      "export_fact_states": {},
+      "source_gap_follow_up": null
+    },
+    "000686.SZ": {
+      "entry": false,
+      "ledger_path": "/home/python/Quote/data/QuoteBak/company-profile-6hc-b2-6he-run-V8RZfAPr/companies/000686.SZ/checkpoints/executions/6hc-ordinary-000686.SZ/budget.json",
+      "ledger_present": false,
+      "owner_state": null,
+      "host_result": null,
+      "business_terminal": {
+        "state": null,
+        "success": null,
+        "query_export_fresh_equal": null,
+        "failure_key": null
+      },
+      "complete_automatic_attempt": {
+        "physical": 0,
+        "logical": 0,
+        "recoveries": 0,
+        "cross_member_recoveries": 0,
+        "charged_tokens": 0,
+        "reported_tokens": 0,
+        "usage_known_attempts": 0,
+        "usage_unknown_attempts": 0,
+        "unknown_reserved_tokens": 0,
+        "rejected_no_inference": 0,
+        "statuses": {},
+        "failed_gateway_attempts": 0,
+        "finish_reasons": {},
+        "http_statuses": {},
+        "rate_limited_429": 0,
+        "rate_limited_fraction": null,
+        "known_cost_cny_sum": "0",
+        "total_cost_cny": "0"
+      },
+      "initial_read_subset": {
+        "physical": 0,
+        "logical": 0,
+        "recoveries": 0,
+        "cross_member_recoveries": 0,
+        "charged_tokens": 0,
+        "reported_tokens": 0,
+        "usage_known_attempts": 0,
+        "usage_unknown_attempts": 0,
+        "unknown_reserved_tokens": 0,
+        "rejected_no_inference": 0,
+        "statuses": {},
+        "failed_gateway_attempts": 0,
+        "finish_reasons": {},
+        "http_statuses": {},
+        "rate_limited_429": 0,
+        "rate_limited_fraction": null,
+        "known_cost_cny_sum": "0",
+        "total_cost_cny": "0"
+      },
+      "initial_split_available": false,
+      "by_purpose": {},
+      "ledger_reconciles": null,
+      "budget_stopped_reason": null,
+      "request_receipt_entries": 0,
+      "export_present": false,
+      "export_current_work_id": null,
+      "export_fact_states": {},
+      "source_gap_follow_up": null
+    },
+    "000027.SZ": {
+      "entry": false,
+      "ledger_path": "/home/python/Quote/data/QuoteBak/company-profile-6hc-b2-6he-run-V8RZfAPr/companies/000027.SZ/checkpoints/executions/6hc-ordinary-000027.SZ/budget.json",
+      "ledger_present": false,
+      "owner_state": null,
+      "host_result": null,
+      "business_terminal": {
+        "state": null,
+        "success": null,
+        "query_export_fresh_equal": null,
+        "failure_key": null
+      },
+      "complete_automatic_attempt": {
+        "physical": 0,
+        "logical": 0,
+        "recoveries": 0,
+        "cross_member_recoveries": 0,
+        "charged_tokens": 0,
+        "reported_tokens": 0,
+        "usage_known_attempts": 0,
+        "usage_unknown_attempts": 0,
+        "unknown_reserved_tokens": 0,
+        "rejected_no_inference": 0,
+        "statuses": {},
+        "failed_gateway_attempts": 0,
+        "finish_reasons": {},
+        "http_statuses": {},
+        "rate_limited_429": 0,
+        "rate_limited_fraction": null,
+        "known_cost_cny_sum": "0",
+        "total_cost_cny": "0"
+      },
+      "initial_read_subset": {
+        "physical": 0,
+        "logical": 0,
+        "recoveries": 0,
+        "cross_member_recoveries": 0,
+        "charged_tokens": 0,
+        "reported_tokens": 0,
+        "usage_known_attempts": 0,
+        "usage_unknown_attempts": 0,
+        "unknown_reserved_tokens": 0,
+        "rejected_no_inference": 0,
+        "statuses": {},
+        "failed_gateway_attempts": 0,
+        "finish_reasons": {},
+        "http_statuses": {},
+        "rate_limited_429": 0,
+        "rate_limited_fraction": null,
+        "known_cost_cny_sum": "0",
+        "total_cost_cny": "0"
+      },
+      "initial_split_available": false,
+      "by_purpose": {},
+      "ledger_reconciles": null,
+      "budget_stopped_reason": null,
+      "request_receipt_entries": 0,
+      "export_present": false,
+      "export_current_work_id": null,
+      "export_fact_states": {},
+      "source_gap_follow_up": null
+    },
+    "000090.SZ": {
+      "entry": false,
+      "ledger_path": "/home/python/Quote/data/QuoteBak/company-profile-6hc-b2-6he-run-V8RZfAPr/companies/000090.SZ/checkpoints/executions/6hc-ordinary-000090.SZ/budget.json",
+      "ledger_present": false,
+      "owner_state": null,
+      "host_result": null,
+      "business_terminal": {
+        "state": null,
+        "success": null,
+        "query_export_fresh_equal": null,
+        "failure_key": null
+      },
+      "complete_automatic_attempt": {
+        "physical": 0,
+        "logical": 0,
+        "recoveries": 0,
+        "cross_member_recoveries": 0,
+        "charged_tokens": 0,
+        "reported_tokens": 0,
+        "usage_known_attempts": 0,
+        "usage_unknown_attempts": 0,
+        "unknown_reserved_tokens": 0,
+        "rejected_no_inference": 0,
+        "statuses": {},
+        "failed_gateway_attempts": 0,
+        "finish_reasons": {},
+        "http_statuses": {},
+        "rate_limited_429": 0,
+        "rate_limited_fraction": null,
+        "known_cost_cny_sum": "0",
+        "total_cost_cny": "0"
+      },
+      "initial_read_subset": {
+        "physical": 0,
+        "logical": 0,
+        "recoveries": 0,
+        "cross_member_recoveries": 0,
+        "charged_tokens": 0,
+        "reported_tokens": 0,
+        "usage_known_attempts": 0,
+        "usage_unknown_attempts": 0,
+        "unknown_reserved_tokens": 0,
+        "rejected_no_inference": 0,
+        "statuses": {},
+        "failed_gateway_attempts": 0,
+        "finish_reasons": {},
+        "http_statuses": {},
+        "rate_limited_429": 0,
+        "rate_limited_fraction": null,
+        "known_cost_cny_sum": "0",
+        "total_cost_cny": "0"
+      },
+      "initial_split_available": false,
+      "by_purpose": {},
+      "ledger_reconciles": null,
+      "budget_stopped_reason": null,
+      "request_receipt_entries": 0,
+      "export_present": false,
+      "export_current_work_id": null,
+      "export_fact_states": {},
+      "source_gap_follow_up": null
+    },
+    "600128.SH": {
+      "entry": false,
+      "ledger_path": "/home/python/Quote/data/QuoteBak/company-profile-6hc-b2-6he-run-V8RZfAPr/companies/600128.SH/checkpoints/executions/6hc-ordinary-600128.SH/budget.json",
+      "ledger_present": false,
+      "owner_state": null,
+      "host_result": null,
+      "business_terminal": {
+        "state": null,
+        "success": null,
+        "query_export_fresh_equal": null,
+        "failure_key": null
+      },
+      "complete_automatic_attempt": {
+        "physical": 0,
+        "logical": 0,
+        "recoveries": 0,
+        "cross_member_recoveries": 0,
+        "charged_tokens": 0,
+        "reported_tokens": 0,
+        "usage_known_attempts": 0,
+        "usage_unknown_attempts": 0,
+        "unknown_reserved_tokens": 0,
+        "rejected_no_inference": 0,
+        "statuses": {},
+        "failed_gateway_attempts": 0,
+        "finish_reasons": {},
+        "http_statuses": {},
+        "rate_limited_429": 0,
+        "rate_limited_fraction": null,
+        "known_cost_cny_sum": "0",
+        "total_cost_cny": "0"
+      },
+      "initial_read_subset": {
+        "physical": 0,
+        "logical": 0,
+        "recoveries": 0,
+        "cross_member_recoveries": 0,
+        "charged_tokens": 0,
+        "reported_tokens": 0,
+        "usage_known_attempts": 0,
+        "usage_unknown_attempts": 0,
+        "unknown_reserved_tokens": 0,
+        "rejected_no_inference": 0,
+        "statuses": {},
+        "failed_gateway_attempts": 0,
+        "finish_reasons": {},
+        "http_statuses": {},
+        "rate_limited_429": 0,
+        "rate_limited_fraction": null,
+        "known_cost_cny_sum": "0",
+        "total_cost_cny": "0"
+      },
+      "initial_split_available": false,
+      "by_purpose": {},
+      "ledger_reconciles": null,
+      "budget_stopped_reason": null,
+      "request_receipt_entries": 0,
+      "export_present": false,
+      "export_current_work_id": null,
+      "export_fact_states": {},
+      "source_gap_follow_up": null
+    },
+    "000301.SZ": {
+      "entry": false,
+      "ledger_path": "/home/python/Quote/data/QuoteBak/company-profile-6hc-b2-6he-run-V8RZfAPr/companies/000301.SZ/checkpoints/executions/6hc-ordinary-000301.SZ/budget.json",
+      "ledger_present": false,
+      "owner_state": null,
+      "host_result": null,
+      "business_terminal": {
+        "state": null,
+        "success": null,
+        "query_export_fresh_equal": null,
+        "failure_key": null
+      },
+      "complete_automatic_attempt": {
+        "physical": 0,
+        "logical": 0,
+        "recoveries": 0,
+        "cross_member_recoveries": 0,
+        "charged_tokens": 0,
+        "reported_tokens": 0,
+        "usage_known_attempts": 0,
+        "usage_unknown_attempts": 0,
+        "unknown_reserved_tokens": 0,
+        "rejected_no_inference": 0,
+        "statuses": {},
+        "failed_gateway_attempts": 0,
+        "finish_reasons": {},
+        "http_statuses": {},
+        "rate_limited_429": 0,
+        "rate_limited_fraction": null,
+        "known_cost_cny_sum": "0",
+        "total_cost_cny": "0"
+      },
+      "initial_read_subset": {
+        "physical": 0,
+        "logical": 0,
+        "recoveries": 0,
+        "cross_member_recoveries": 0,
+        "charged_tokens": 0,
+        "reported_tokens": 0,
+        "usage_known_attempts": 0,
+        "usage_unknown_attempts": 0,
+        "unknown_reserved_tokens": 0,
+        "rejected_no_inference": 0,
+        "statuses": {},
+        "failed_gateway_attempts": 0,
+        "finish_reasons": {},
+        "http_statuses": {},
+        "rate_limited_429": 0,
+        "rate_limited_fraction": null,
+        "known_cost_cny_sum": "0",
+        "total_cost_cny": "0"
+      },
+      "initial_split_available": false,
+      "by_purpose": {},
+      "ledger_reconciles": null,
+      "budget_stopped_reason": null,
+      "request_receipt_entries": 0,
+      "export_present": false,
+      "export_current_work_id": null,
+      "export_fact_states": {},
+      "source_gap_follow_up": null
+    },
+    "603197.SH": {
+      "entry": false,
+      "ledger_path": "/home/python/Quote/data/QuoteBak/company-profile-6hc-b2-6he-run-V8RZfAPr/companies/603197.SH/checkpoints/executions/6hc-ordinary-603197.SH/budget.json",
+      "ledger_present": false,
+      "owner_state": null,
+      "host_result": null,
+      "business_terminal": {
+        "state": null,
+        "success": null,
+        "query_export_fresh_equal": null,
+        "failure_key": null
+      },
+      "complete_automatic_attempt": {
+        "physical": 0,
+        "logical": 0,
+        "recoveries": 0,
+        "cross_member_recoveries": 0,
+        "charged_tokens": 0,
+        "reported_tokens": 0,
+        "usage_known_attempts": 0,
+        "usage_unknown_attempts": 0,
+        "unknown_reserved_tokens": 0,
+        "rejected_no_inference": 0,
+        "statuses": {},
+        "failed_gateway_attempts": 0,
+        "finish_reasons": {},
+        "http_statuses": {},
+        "rate_limited_429": 0,
+        "rate_limited_fraction": null,
+        "known_cost_cny_sum": "0",
+        "total_cost_cny": "0"
+      },
+      "initial_read_subset": {
+        "physical": 0,
+        "logical": 0,
+        "recoveries": 0,
+        "cross_member_recoveries": 0,
+        "charged_tokens": 0,
+        "reported_tokens": 0,
+        "usage_known_attempts": 0,
+        "usage_unknown_attempts": 0,
+        "unknown_reserved_tokens": 0,
+        "rejected_no_inference": 0,
+        "statuses": {},
+        "failed_gateway_attempts": 0,
+        "finish_reasons": {},
+        "http_statuses": {},
+        "rate_limited_429": 0,
+        "rate_limited_fraction": null,
+        "known_cost_cny_sum": "0",
+        "total_cost_cny": "0"
+      },
+      "initial_split_available": false,
+      "by_purpose": {},
+      "ledger_reconciles": null,
+      "budget_stopped_reason": null,
+      "request_receipt_entries": 0,
+      "export_present": false,
+      "export_current_work_id": null,
+      "export_fact_states": {},
+      "source_gap_follow_up": null
+    },
+    "002028.SZ": {
+      "entry": false,
+      "ledger_path": "/home/python/Quote/data/QuoteBak/company-profile-6hc-b2-6he-run-V8RZfAPr/companies/002028.SZ/checkpoints/executions/6hc-ordinary-002028.SZ/budget.json",
+      "ledger_present": false,
+      "owner_state": null,
+      "host_result": null,
+      "business_terminal": {
+        "state": null,
+        "success": null,
+        "query_export_fresh_equal": null,
+        "failure_key": null
+      },
+      "complete_automatic_attempt": {
+        "physical": 0,
+        "logical": 0,
+        "recoveries": 0,
+        "cross_member_recoveries": 0,
+        "charged_tokens": 0,
+        "reported_tokens": 0,
+        "usage_known_attempts": 0,
+        "usage_unknown_attempts": 0,
+        "unknown_reserved_tokens": 0,
+        "rejected_no_inference": 0,
+        "statuses": {},
+        "failed_gateway_attempts": 0,
+        "finish_reasons": {},
+        "http_statuses": {},
+        "rate_limited_429": 0,
+        "rate_limited_fraction": null,
+        "known_cost_cny_sum": "0",
+        "total_cost_cny": "0"
+      },
+      "initial_read_subset": {
+        "physical": 0,
+        "logical": 0,
+        "recoveries": 0,
+        "cross_member_recoveries": 0,
+        "charged_tokens": 0,
+        "reported_tokens": 0,
+        "usage_known_attempts": 0,
+        "usage_unknown_attempts": 0,
+        "unknown_reserved_tokens": 0,
+        "rejected_no_inference": 0,
+        "statuses": {},
+        "failed_gateway_attempts": 0,
+        "finish_reasons": {},
+        "http_statuses": {},
+        "rate_limited_429": 0,
+        "rate_limited_fraction": null,
+        "known_cost_cny_sum": "0",
+        "total_cost_cny": "0"
+      },
+      "initial_split_available": false,
+      "by_purpose": {},
+      "ledger_reconciles": null,
+      "budget_stopped_reason": null,
+      "request_receipt_entries": 0,
+      "export_present": false,
+      "export_current_work_id": null,
+      "export_fact_states": {},
+      "source_gap_follow_up": null
+    },
+    "920035.BJ": {
+      "entry": false,
+      "ledger_path": "/home/python/Quote/data/QuoteBak/company-profile-6hc-b2-6he-run-V8RZfAPr/companies/920035.BJ/checkpoints/executions/6hc-ordinary-920035.BJ/budget.json",
+      "ledger_present": false,
+      "owner_state": null,
+      "host_result": null,
+      "business_terminal": {
+        "state": null,
+        "success": null,
+        "query_export_fresh_equal": null,
+        "failure_key": null
+      },
+      "complete_automatic_attempt": {
+        "physical": 0,
+        "logical": 0,
+        "recoveries": 0,
+        "cross_member_recoveries": 0,
+        "charged_tokens": 0,
+        "reported_tokens": 0,
+        "usage_known_attempts": 0,
+        "usage_unknown_attempts": 0,
+        "unknown_reserved_tokens": 0,
+        "rejected_no_inference": 0,
+        "statuses": {},
+        "failed_gateway_attempts": 0,
+        "finish_reasons": {},
+        "http_statuses": {},
+        "rate_limited_429": 0,
+        "rate_limited_fraction": null,
+        "known_cost_cny_sum": "0",
+        "total_cost_cny": "0"
+      },
+      "initial_read_subset": {
+        "physical": 0,
+        "logical": 0,
+        "recoveries": 0,
+        "cross_member_recoveries": 0,
+        "charged_tokens": 0,
+        "reported_tokens": 0,
+        "usage_known_attempts": 0,
+        "usage_unknown_attempts": 0,
+        "unknown_reserved_tokens": 0,
+        "rejected_no_inference": 0,
+        "statuses": {},
+        "failed_gateway_attempts": 0,
+        "finish_reasons": {},
+        "http_statuses": {},
+        "rate_limited_429": 0,
+        "rate_limited_fraction": null,
+        "known_cost_cny_sum": "0",
+        "total_cost_cny": "0"
+      },
+      "initial_split_available": false,
+      "by_purpose": {},
+      "ledger_reconciles": null,
+      "budget_stopped_reason": null,
+      "request_receipt_entries": 0,
+      "export_present": false,
+      "export_current_work_id": null,
+      "export_fact_states": {},
+      "source_gap_follow_up": null
+    }
+  },
+  "limits": "Initial-read subset is already included in automatic totals. Parent/reservations are separate, never added again. Gateway success is not semantic acceptance; unbound purposes remain unclassified. No source judgment, invoice estimate, source/601 scan, supplier client or read/export mutation."
+}

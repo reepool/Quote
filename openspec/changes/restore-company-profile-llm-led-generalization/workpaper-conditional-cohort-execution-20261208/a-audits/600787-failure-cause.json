@@ -1,0 +1,24 @@
+{
+  "instrument_id": "600787.SH",
+  "state": "original_entry_failed_no_profile_no_retry",
+  "actual_profile": "semantic_extraction__scorpio_deepseek",
+  "model": "deepseek-v4-flash",
+  "reasoning_effort": "high",
+  "http_status": 200,
+  "finish_reason": "stop",
+  "physical_requests": 1,
+  "recoveries": 0,
+  "reported_and_charged_tokens": 47403,
+  "cost": "unknown",
+  "heading_count_in_actual_request": 1325,
+  "returned_unknown_aliases": [
+    {"returned": "section-01062", "actual_unique_input_id": "section-1062", "title": "61、营业收入和营业成本"},
+    {"returned": "section-01270", "actual_unique_input_id": "section-1270", "title": "6、分部信息"}
+  ],
+  "numeric_alias_collisions_in_actual_input": 0,
+  "cause": "Model added an extra zero to two supplied chapter IDs; SectionSelection accepts strings, then selected_pages uses exact report-ID membership and safely rejects them. Not missing chapters, HTTP failure, output truncation or gateway transport corruption.",
+  "owner": "Company-profile selection-result consumption: workpaper_llm.run_workpaper and workpaper_sections.selected_pages, frozen at fe8c16c0; no evidence for a common gateway fix.",
+  "potential_follow_up": "A generic, versioned report-local unique zero-padding alias recovery could be verified offline on saved responses; truly unknown or colliding IDs must still fail. This does not prove semantic chapter sufficiency.",
+  "current_action": "No frozen-code modification, no resubmission, no extra model call or window; keep this company in the fixed20 denominator and continue other independent authorised entries until original stop condition.",
+  "semantic_quality": "not_assessed_no_portrait"
+}

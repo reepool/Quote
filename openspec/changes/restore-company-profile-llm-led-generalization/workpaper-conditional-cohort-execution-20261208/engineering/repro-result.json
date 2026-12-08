@@ -1,0 +1,61 @@
+{
+  "scope": "HE600919.SH source consistency diagnosis only; no implementation or retry",
+  "state": "exact_original_failure_reproduced_pure_offline",
+  "runtime_root": "/home/python/Quote/data/QuoteBak/company-profile-6hc-b2-6he-run-V8RZfAPr",
+  "initial_work_id": "bp-work-1288ff6c6229f158f1c63389",
+  "failed_review_work_id": "bp-work-a3b08d68cb910398f43cca95",
+  "source_document_version": "63f6612a6d97530a7572ddf7ead66e8b61c97d7b5c72197e2d0ed94b7c36d566",
+  "native_artifact": "data/filings/announcements/blobs/63/derived/business_profile_pdfium_recovery.v4/63f6612a6d97530a7572ddf7ead66e8b61c97d7b5c72197e2d0ed94b7c36d566_57e1dd4f16ef40ff.json.gz",
+  "original_raw_receipts": "companies/600919.SH/checkpoints/executions/6hc-ordinary-600919.SH/receipts/001.json and002.json under runtime",
+  "source24": {
+    "page": 43, "start": 0, "end": 1467, "quote_characters": 1467,
+    "program_generated_contiguous_span": true,
+    "quote_exact_in_actual_extraction_request": true,
+    "all_original_spans_exact_match_original_saved_pages": true,
+    "canonical_native_exact_match_failed_review_intake_pages": true,
+    "dependent_fact_or_metric_objects": 0,
+    "direct_core_fact_dependencies": 0,
+    "core_quality_judgment": "not assessed by B; A owns independent source judgment"
+  },
+  "observed_reproduction": {
+    "review_requested_pages": 30,
+    "original_requested_pages": 32,
+    "original_selection_bounds": 24,
+    "review_reading_scope_bounds": 16,
+    "removed_bounds": ["section-0077", "section-0089", "section-0110", "section-0112", "section-0120", "section-0121", "section-0122", "section-0124"],
+    "only_reproduced_bad_span": "source-0024,physical43",
+    "original_page43_method": "shared-native-text-fallback.v1",
+    "original_page43_characters": 1467,
+    "original_page43_rebuilt_exactly_equals_saved_quote": true,
+    "review_page43_method": "shared-pdf-pypdf-layout.structured-notes.v1",
+    "review_page43_characters": 22006,
+    "review_page43_quality": "usable",
+    "review_page43_fallback_limitation": null,
+    "quote_exact_or_whitespace_normalized_in_review_page43": false,
+    "trigger": {
+      "section_id": "section-0112",
+      "title": "7.贷款减值准备变动情况",
+      "retained_in_review_scope": false,
+      "native_start": 40, "native_end": 1201,
+      "layout_start": 6361, "layout_end": 63,
+      "meaning": "end<=start forces page-wide native fallback in original selection; absent bound stops forcing fallback during review rebuild"
+    }
+  },
+  "owners": {
+    "original_layout_arguments": "sealed app/research/company_profile/workpaper_llm.py run_workpaper:927,929 uses original selection.selected_section_ids",
+    "review_layout_arguments": "sealed app/research/company_profile/workpaper_review.py seed_material:1647,1652 uses retained paper.reading_scope.sections",
+    "fallback_condition": "sealed app/research/company_profile/workpaper_sections.py extract_selected_layout:394,402",
+    "exact_validation": "sealed app/research/company_profile/workpaper.py CompanyProfileWorkpaper.validate_pages:1630"
+  },
+  "reproduce_command": "source scripts/quote_dev_env.sh && /home/python/miniconda3/envs/Quote/bin/python -B /home/python/Quote/data/QuoteBak/company-profile-6he-a-TzcumM7n/b-repro-js-source.py",
+  "proof_status": "Earlier guarded in-memory executions reproduced both branches; minimal equivalent script now retained for A. No whole-suite test or paid resume.",
+  "safety": {
+    "network_and_subprocess_audit_denied": true,
+    "sealed_code_and_assets_read_in_place": true,
+    "providers_or_run_invocations": 0,
+    "source_or_runtime_mutations": 0,
+    "database_or_pdf_copies": 0,
+    "old_independent_scratch_root": "company-profile-6he-b-js-span-065LxMK0 removed empty after diagnosis"
+  },
+  "conclusion": "Program-owned reconstruction loses original fallback context after selection bounds are filtered; not a model-authored wrong quote. HE original failure/fixed20 stay unchanged. Forward owner fix and focused saved-data proof need A's explicit scope; no source edits authorized or made here."
+}

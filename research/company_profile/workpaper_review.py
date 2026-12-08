@@ -1612,8 +1612,13 @@ def consecutive_review_failure(
     return None
 
 
-def seed_material(seed, *, report, source_pdf_path, real: bool, native_pages=None, preserve_review_hash=False):
-    """Re-review explicit prior workpaper sources without reselecting or regenerating."""
+def seed_material(seed, *, report, source_pdf_path, real: bool, native_pages=None,
+                  preserve_review_hash=False, selection_receipts=None):
+    """Rebuild prior sources, retaining bound selection context when supplied.
+
+    Selection receipts preserve page fallback decisions made before unread
+    sections were removed from reading_scope; they never replace source text.
+    """
     paper = seed if isinstance(seed, CompanyProfileWorkpaper) else CompanyProfileWorkpaper.model_validate(seed)
     if paper.report != report or paper.quality_review is not None:
         raise ValueError("review seed must be an unreviewed workpaper for this report")
@@ -1649,7 +1654,41 @@ def seed_material(seed, *, report, source_pdf_path, real: bool, native_pages=Non
                 include_report_definitions=paper.generation.section_guide_version in EVIDENCE_REVIEW_SECTION_GUIDES)}
             if any(section.section_id not in by_id for section in paper.reading_scope.sections):
                 raise ValueError("review source section IDs differ from the native index")
-            layout_options["section_bounds"] = tuple(by_id[section.section_id] for section in paper.reading_scope.sections)
+            selected_ids = tuple(section.section_id for section in paper.reading_scope.sections)
+            if selection_receipts:
+                # The saved reading scope may omit unlocatable selections which
+                # nevertheless triggered a whole-page native fallback. Rebuild
+                # with the actual bound selection, not the offered heading tree
+                # in generation.selection.section_ids or only the retained scope.
+                call = paper.generation.selection
+                matches = [item for item in selection_receipts
+                    if item.get("request_id") == call.request_id and item.get("purpose") == call.purpose]
+                if len(matches) != 1:
+                    raise ValueError("review source selection receipt missing or duplicated")
+                item = matches[0]
+                raw = item.get("raw_content")
+                if (call.purpose != "select_profile_sections" or call.scope_kind != "report_heading_index"
+                    or call.contract_status != "accepted" or item.get("contract_status") != "accepted"
+                    or call.finish_reason != "stop" or item.get("finish_reason") != "stop"
+                    or not isinstance(raw, str) or not call.request_hash or not call.response_hash
+                    or hashlib.sha256(raw.encode()).hexdigest() != call.response_hash
+                    or item.get("response_hash") != call.response_hash
+                    or any(getattr(call, key) is not None and item.get(key) != getattr(call, key)
+                        for key in ("request_hash", "source_label", "model", "selected_profile",
+                                    "logical_profile", "route_fingerprint", "reasoning_effort", "reported_model"))):
+                    raise ValueError("review source selection receipt is not complete and hash-bound")
+                payload = json.loads(raw)
+                if payload != item.get("response_payload"):
+                    raise ValueError("review source selection payload differs from its receipt")
+                from .workpaper_sections import SectionSelection, canonicalize_section_selection
+
+                selection = canonicalize_section_selection(tuple(by_id.values()), SectionSelection.model_validate(payload))
+                selected_ids = selection.selected_section_ids
+                if (not set(selected_ids) <= by_id.keys()
+                    or (call.section_ids and not set(selected_ids) <= set(call.section_ids))
+                    or not {section.section_id for section in paper.reading_scope.sections} <= set(selected_ids)):
+                    raise ValueError("review source selection differs from the native index or saved scope")
+            layout_options["section_bounds"] = tuple(by_id[sid] for sid in selected_ids)
         pages = extract_selected_layout(
             content, numbers,
             native_pages=native_pages if fallback else None,

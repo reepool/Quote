@@ -1,0 +1,20 @@
+{
+  "operator": "A",
+  "instrument_id": "920029.BJ",
+  "reading_work_id": "bp-work-46f3ebf85ff4e15562f7925a",
+  "fact_id": "bsn-2",
+  "classification": "known_incorrect_year_end_subsidiary_relation_local_isolatable",
+  "source_document_sha256": "b69d9c9e265668fa73187ba29f581f247cd687328fc2ae65835762ece7e54e0c",
+  "original_assertion": "公司境外架构包括泰中开发科技（泰国）有限公司，期间为报告期末。",
+  "source_conflict": [
+    {"physical_page": 6, "meaning": "释义表列泰中开发及其历史子公司称谓，没有证明2025年末仍属合并范围。"},
+    {"physical_page": 28, "quote": "通过挂牌交易向 Chai Thanichanun 以现金方式转让所持的全部股权。", "context": "报告期内取得和处置子公司的情况"},
+    {"physical_page": 28, "quote": "本次交易完成后，公司不再持有泰中开发的股权，泰中开发不再纳入公司合并报表范围。"}
+  ],
+  "actual_request_inspection": "Original physical requests2 through8 contain泰中开发 but none contains the explicit disposal/no-longer-consolidated paragraph. Inspection was read-only, no resend.",
+  "cause": "The author promoted a glossary classification to a year-end structure; selected-source context omitted the relevant subsidiary-disposal subsection, and source review did not restrict that unsupported year-end inference. Not gateway truncation, schema normalization or proof that a reviewer saw and ignored the disposal paragraph.",
+  "owner": "Company-profile section selection/context supply and source-review policy; no evidence for a common LLM gateway transport fix.",
+  "action": "Keep automatic records/responses/scores unchanged. Only a separate research copy may bind existing UseReview source_only to this whole fact; do not rewrite names, invent a correction or remove other independent facts/enrichment.",
+  "scope": "One known error, not a full-company audit conclusion. Continue independent in-scope tasks; do not hotfix frozen code or open new model calls.",
+  "new_model_calls": 0
+}

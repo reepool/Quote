@@ -1,5 +1,7 @@
 # 公司画像交付路径与开发任务卡
 
+2026-12-08 [6.HE已正常终止，执行/独审完成而固定20未达标](../../openspec/changes/restore-company-profile-llm-led-generalization/workpaper-conditional-cohort-execution-20261208/result.md)：9完整＋江苏待核1稿、中储无稿1、原9未派，必要核心最好90%低95%按原停止，不借余量续派。实际当前405对象404有源、去重333/334＝99.70%，1处置子公司扩义在研究副本局部保护，原自动错保持；两程序消费断点合并为[6.HF零模型修复](../../openspec/changes/restore-company-profile-llm-led-generalization/company-profile-saved-input-consumption-fix-card.md)，A核源/结论、B1/B2原owner并行，不扩公司规则。113物理/4072481账/unknown费用，原件一套后清本人运行根，交JSON/人读/API缺项及加载准备但不写主119601/启生产。下一若运行，应另批一次原保存失败阶段＋未派9研究交付的合并限定方案，不重抽已完整9、不换新20或追补充，不追认HE/HC/S2及不自动100。
+
 2026-12-08 [6.HD真实登记入口确认与条件交付准备](../../openspec/changes/restore-company-profile-llm-led-generalization/workpaper-real-leaf-confirmation-20261208/result.md)：A冻范围、B1最低捕获/B2原薄派发并行，皇马/泰凯英真实asset登记/封存leaf/原owner及guard回执预算已到最低delegate；0模型HTTP/响应/画像。测试checkpoint/线程观察误判独核纠正，原结果一套保留，不为日志再跑。下一只提同名单修复后研究交付：先原两股完整链及A实际原文/当前稿/读取预算核验，再同次授权内放余18；组时钟不重置，失败或漂移停未派，在途原限收尾。不是新未见S2、HC重判或借旧余额；95/99/18/19与金融无保险限制保持，不自动100/主库/生产。有限Review/strict/601保护及本人测试根清理同卡；具体新资源批准前不可发送。
 
 2026-12-08 [6.HC原ID误绑定首发失败收口](../../openspec/changes/restore-company-profile-llm-led-generalization/workpaper-hosted-prospective20-20261207/execution-result.md)：2已用入口/18未派/0稿，原thin leaf预期report_id回退公告号与实际登记资产ID不一致，全部在发送前guard处拒绝，HTTP模型0；277901原未知预留保留、失败不退回。A已零网络复现并承认原fixture/人工匹配guard测试没覆盖真实登记链；仅工作区前瞻用source.asset_id精确身份和无稿原失败终态保真3直接case/12边界通过，原frozen302不动/不续run。368原件一套归档、原20查询notfound/主119601/shared13/旧分保护及本人清理/Git同卡；后续须针对ID真实入口有界验证再决定运行，不自动续18、凑新20/扩100或主API/生产，非模型问题不交LLM组乱改。

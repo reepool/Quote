@@ -1,0 +1,379 @@
+{
+  "operator": "A",
+  "basis": "independent_original_source_review",
+  "instrument_id": "000507.SZ",
+  "automatic_binding": {
+    "report": {
+      "instrument_id": "000507.SZ",
+      "report_id": "asset_0f3910d349d0473bef3497341c838167",
+      "document_version": "32ded672c198a15b905224c2b19329d7e17e34e7b9b524f4f03444bce448c91b",
+      "report_period": "2025-12-31",
+      "published_at": "2026-04-28T16:00:00+00:00",
+      "document_type": "annual_report"
+    },
+    "export_sha256": "c087de3e3706be91d9cf833d585ed4cc3a1a46ddabfcd813db049f88bec5aa3c",
+    "readings": [
+      {
+        "work_id": "bp-work-8a4f2f8f5a645b5168c4fb6d",
+        "workpaper_sha256": "01a6f2f121781019462ff1b220770455ae9dc883d6c0116913a38513248975e1"
+      },
+      {
+        "work_id": "bp-work-57176924a08b6895f74d75a6",
+        "workpaper_sha256": "ed691e02b007d41ae633ed83068b55384ce49e961939b0a9eb53d00140c3159c"
+      },
+      {
+        "work_id": "bp-work-174a38a7f17c271fadcead88",
+        "workpaper_sha256": "5f386d2b59b6e5c275ecc52eee667822aa275ccfc4e6bc7ae7ef118953328e31"
+      }
+    ],
+    "active_fact_ids": [
+      {
+        "reading_work_id": "bp-work-57176924a08b6895f74d75a6",
+        "fact_id": "BS-01"
+      },
+      {
+        "reading_work_id": "bp-work-57176924a08b6895f74d75a6",
+        "fact_id": "BS-02"
+      },
+      {
+        "reading_work_id": "bp-work-57176924a08b6895f74d75a6",
+        "fact_id": "BS-03"
+      },
+      {
+        "reading_work_id": "bp-work-57176924a08b6895f74d75a6",
+        "fact_id": "review-add:M:macro-01"
+      },
+      {
+        "reading_work_id": "bp-work-57176924a08b6895f74d75a6",
+        "fact_id": "PS-01"
+      },
+      {
+        "reading_work_id": "bp-work-57176924a08b6895f74d75a6",
+        "fact_id": "PS-02"
+      },
+      {
+        "reading_work_id": "bp-work-57176924a08b6895f74d75a6",
+        "fact_id": "PS-03"
+      },
+      {
+        "reading_work_id": "bp-work-57176924a08b6895f74d75a6",
+        "fact_id": "PS-04"
+      },
+      {
+        "reading_work_id": "bp-work-57176924a08b6895f74d75a6",
+        "fact_id": "PS-05"
+      },
+      {
+        "reading_work_id": "bp-work-57176924a08b6895f74d75a6",
+        "fact_id": "PS-06"
+      },
+      {
+        "reading_work_id": "bp-work-57176924a08b6895f74d75a6",
+        "fact_id": "RM-01"
+      },
+      {
+        "reading_work_id": "bp-work-57176924a08b6895f74d75a6",
+        "fact_id": "RM-02"
+      },
+      {
+        "reading_work_id": "bp-work-57176924a08b6895f74d75a6",
+        "fact_id": "RM-03"
+      },
+      {
+        "reading_work_id": "bp-work-57176924a08b6895f74d75a6",
+        "fact_id": "RM-04"
+      },
+      {
+        "reading_work_id": "bp-work-57176924a08b6895f74d75a6",
+        "fact_id": "review-add:M:macro-02"
+      },
+      {
+        "reading_work_id": "bp-work-57176924a08b6895f74d75a6",
+        "fact_id": "review-add:M:macro-04"
+      },
+      {
+        "reading_work_id": "bp-work-57176924a08b6895f74d75a6",
+        "fact_id": "SM-01"
+      },
+      {
+        "reading_work_id": "bp-work-57176924a08b6895f74d75a6",
+        "fact_id": "SM-02"
+      },
+      {
+        "reading_work_id": "bp-work-57176924a08b6895f74d75a6",
+        "fact_id": "SM-03"
+      },
+      {
+        "reading_work_id": "bp-work-57176924a08b6895f74d75a6",
+        "fact_id": "SM-04"
+      },
+      {
+        "reading_work_id": "bp-work-57176924a08b6895f74d75a6",
+        "fact_id": "SM-05"
+      },
+      {
+        "reading_work_id": "bp-work-57176924a08b6895f74d75a6",
+        "fact_id": "SM-06"
+      },
+      {
+        "reading_work_id": "bp-work-57176924a08b6895f74d75a6",
+        "fact_id": "SM-07"
+      },
+      {
+        "reading_work_id": "bp-work-57176924a08b6895f74d75a6",
+        "fact_id": "review-add:M:macro-03"
+      },
+      {
+        "reading_work_id": "bp-work-57176924a08b6895f74d75a6",
+        "fact_id": "OI-01"
+      },
+      {
+        "reading_work_id": "bp-work-57176924a08b6895f74d75a6",
+        "fact_id": "OI-02"
+      },
+      {
+        "reading_work_id": "bp-work-57176924a08b6895f74d75a6",
+        "fact_id": "OI-03"
+      },
+      {
+        "reading_work_id": "bp-work-57176924a08b6895f74d75a6",
+        "fact_id": "OI-04"
+      },
+      {
+        "reading_work_id": "bp-work-57176924a08b6895f74d75a6",
+        "fact_id": "OI-05"
+      },
+      {
+        "reading_work_id": "bp-work-57176924a08b6895f74d75a6",
+        "fact_id": "OI-06"
+      },
+      {
+        "reading_work_id": "bp-work-57176924a08b6895f74d75a6",
+        "fact_id": "CC-02"
+      },
+      {
+        "reading_work_id": "bp-work-57176924a08b6895f74d75a6",
+        "fact_id": "CC-03"
+      },
+      {
+        "reading_work_id": "bp-work-57176924a08b6895f74d75a6",
+        "fact_id": "CC-01"
+      },
+      {
+        "reading_work_id": "bp-work-57176924a08b6895f74d75a6",
+        "fact_id": "CC-04"
+      },
+      {
+        "reading_work_id": "bp-work-57176924a08b6895f74d75a6",
+        "fact_id": "OD-01"
+      },
+      {
+        "reading_work_id": "bp-work-57176924a08b6895f74d75a6",
+        "fact_id": "OD-02"
+      },
+      {
+        "reading_work_id": "bp-work-57176924a08b6895f74d75a6",
+        "fact_id": "OD-03"
+      },
+      {
+        "reading_work_id": "bp-work-57176924a08b6895f74d75a6",
+        "fact_id": "OD-04"
+      },
+      {
+        "reading_work_id": "bp-work-57176924a08b6895f74d75a6",
+        "fact_id": "OD-05"
+      },
+      {
+        "reading_work_id": "bp-work-57176924a08b6895f74d75a6",
+        "fact_id": "OD-06"
+      },
+      {
+        "reading_work_id": "bp-work-57176924a08b6895f74d75a6",
+        "fact_id": "OD-07"
+      },
+      {
+        "reading_work_id": "bp-work-57176924a08b6895f74d75a6",
+        "fact_id": "OD-08"
+      },
+      {
+        "reading_work_id": "bp-work-57176924a08b6895f74d75a6",
+        "fact_id": "OD-09"
+      },
+      {
+        "reading_work_id": "bp-work-57176924a08b6895f74d75a6",
+        "fact_id": "OD-10"
+      },
+      {
+        "reading_work_id": "bp-work-57176924a08b6895f74d75a6",
+        "fact_id": "OD-11"
+      },
+      {
+        "reading_work_id": "bp-work-57176924a08b6895f74d75a6",
+        "fact_id": "MC-03"
+      },
+      {
+        "reading_work_id": "bp-work-57176924a08b6895f74d75a6",
+        "fact_id": "MC-04"
+      },
+      {
+        "reading_work_id": "bp-work-57176924a08b6895f74d75a6",
+        "fact_id": "MC-01"
+      },
+      {
+        "reading_work_id": "bp-work-57176924a08b6895f74d75a6",
+        "fact_id": "MC-02"
+      },
+      {
+        "reading_work_id": "bp-work-57176924a08b6895f74d75a6",
+        "fact_id": "MC-05"
+      },
+      {
+        "reading_work_id": "bp-work-174a38a7f17c271fadcead88",
+        "fact_id": "rev-001"
+      },
+      {
+        "reading_work_id": "bp-work-174a38a7f17c271fadcead88",
+        "fact_id": "rev-002"
+      },
+      {
+        "reading_work_id": "bp-work-174a38a7f17c271fadcead88",
+        "fact_id": "rev-003"
+      },
+      {
+        "reading_work_id": "bp-work-174a38a7f17c271fadcead88",
+        "fact_id": "rev-004"
+      },
+      {
+        "reading_work_id": "bp-work-174a38a7f17c271fadcead88",
+        "fact_id": "rev-005"
+      },
+      {
+        "reading_work_id": "bp-work-174a38a7f17c271fadcead88",
+        "fact_id": "rev-006"
+      },
+      {
+        "reading_work_id": "bp-work-174a38a7f17c271fadcead88",
+        "fact_id": "rev-007"
+      }
+    ]
+  },
+  "physical_pdf_pages_read": [
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
+    30,
+    37,
+    41,
+    57,
+    58,
+    163,
+    164,
+    222,
+    244,
+    245
+  ],
+  "core": {
+    "C1": {
+      "supported": true,
+      "fact_ids": [
+        "BS-01",
+        "BS-02",
+        "BS-03",
+        "PS-04"
+      ],
+      "pages": [
+        20,
+        21,
+        24
+      ]
+    },
+    "C2": {
+      "supported": true,
+      "fact_ids": [
+        "PS-02",
+        "PS-04",
+        "PS-05",
+        "SM-03"
+      ],
+      "pages": [
+        20,
+        24,
+        164
+      ]
+    },
+    "C3": {
+      "supported": true,
+      "fact_ids": [
+        "RM-01",
+        "RM-02",
+        "RM-03",
+        "review-add:M:macro-02",
+        "rev-006",
+        "rev-007"
+      ],
+      "pages": [
+        20,
+        163,
+        164
+      ]
+    }
+  },
+  "automatic_quality": {
+    "current_protocol_facts_checked": 57,
+    "supported_current_protocol_facts": 57,
+    "known_incorrect_current_facts": 0,
+    "unconfirmed_current_facts": 0,
+    "duplicate_groups": [
+      [
+        "PS-05",
+        "RM-04",
+        "rev-005"
+      ],
+      [
+        "RM-01",
+        "rev-002"
+      ],
+      [
+        "RM-02",
+        "rev-003"
+      ],
+      [
+        "RM-03",
+        "rev-004"
+      ],
+      [
+        "PS-04",
+        "review-add:M:macro-02"
+      ],
+      [
+        "BS-01",
+        "PS-01"
+      ],
+      [
+        "MC-01",
+        "MC-02"
+      ]
+    ],
+    "non_economic_disclosures_excluded": ["MC-05"],
+    "scoring_correction": "MC-05 is a faithfully reported disclosure-checkbox state, not an economic assertion or proof of no business changes; excluded from the economic denominator while remaining among57 source-checked protocol facts. Original model data unchanged.",
+    "unique_economic_bundles_checked": 48,
+    "supported_unique_economic_bundles": 48,
+    "initial_draft_accuracy": "not_fully_assessed",
+    "historical_scores_used": false
+  },
+  "limits": [
+    "24 limited facts retained. Input/raw figures faithfully quoted but unparsed null metrics are not fully computable standardized values.",
+    "The source explicitly includes controlled glass processing within the group alongside port/logistics and power/gas; do not treat all新能源 revenue as electricity fees. Subsidiary16.68亿元 revenue is not consolidated glass-segment revenue and must not be subtracted mechanically.",
+    "Transport fee rates/splitting, specific electricity prices and other unrevealed contract details remain gaps. Automatic enrichment supplied actual source policies for grid-power sales, gas deliveries and pipeline construction, rather than invented fee terms.",
+    "Employee4528 is mother plus major subsidiaries, not guaranteed all consolidated subsidiaries; gas operating entity/ownership enum remains limited as model review requires.",
+    "Investment income165801551.11 is different from associate cash dividends17268000, and those are not operating revenue. Both actual amounts/year/table context checked.",
+    "OI-06 is the report's own disclosed cost-description sentence on physical26, not an independently reconstructed cost model; do not use it to infer undisclosed material-cost proportions.",
+    "MC-05 is a disclosure-checkbox status only, not evidence of no economic change. Coca-Cola deconsolidation, zero steel/cola volumes and no new coal trade are explicitly stated; zero is not inferred from blanks.",
+    "No new supplier calls, no main publish, no claim of full-report reconciliation or all-market correctness."
+  ]
+}

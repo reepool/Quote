@@ -1,0 +1,194 @@
+{
+  "card": "6.HE",
+  "state": "evaluated_not_passed",
+  "classification": "same_cohort_repair_research_delivery_not_unseen_S2",
+  "fixed_company_denominator": 20,
+  "necessary_core_denominator": 60,
+  "execution": {
+    "started": 11,
+    "automatic_complete": 9,
+    "source_review_pending_draft": 1,
+    "no_portrait_failure": 1,
+    "undispatched": 9,
+    "automatic_complete_stocks": [
+      "603181.SH",
+      "920020.BJ",
+      "920029.BJ",
+      "000428.SZ",
+      "000507.SZ",
+      "603598.SH",
+      "600368.SH",
+      "002707.SZ",
+      "601229.SH"
+    ],
+    "pending_stocks": [
+      "600919.SH"
+    ],
+    "no_portrait_stocks": [
+      "600787.SH"
+    ],
+    "undispatched_stocks": [
+      "002797.SZ",
+      "000686.SZ",
+      "000027.SZ",
+      "000090.SZ",
+      "600128.SH",
+      "000301.SZ",
+      "603197.SH",
+      "002028.SZ",
+      "920035.BJ"
+    ],
+    "all_workers_terminal": true,
+    "no_automatic_resume": true
+  },
+  "core": {
+    "automatic_complete_supported": 27,
+    "complete_chain_coverage_percent": 45,
+    "threshold_count": 57,
+    "gap_to_threshold_count": 30,
+    "incomplete_or_undispatched_not_credited": 33,
+    "stopping_best_case_count": 54,
+    "stopping_best_case_percent": 90,
+    "interpretation": "Fixed20 operational end-to-end core coverage, not semantic accuracy of nine unstarted or two incomplete companies. Each of9 complete chains has all3 independently source-supported core answers; even completing every still-undispatched company could not reach57/60 after2 chain failures.",
+    "source_recall_claim": "not_a_new_unseen_S2_pass"
+  },
+  "automatic_source_confirmation": {
+    "scope": "All405 current non-superseded protocol facts in the9 complete chains, including asserted raw numbers and retained local limitations. Superseded first drafts and pending Jiangsu draft not rescored. Original PDF review, not model self-rating.",
+    "current_protocol_checked": 405,
+    "current_protocol_supported": 404,
+    "known_incorrect": 1,
+    "unconfirmed_in_audited_scope": 0,
+    "protocol_observed_support_percent": 99.75308641975309,
+    "deduplicated_economic_bundles_checked": 334,
+    "supported_economic_bundles": 333,
+    "economic_observed_support_percent": 99.7005988023952,
+    "historical_errors_or_scores_in_denominator": false,
+    "duplicate_grouping": "Manual per-company groups are recorded in A audits; checkbox/table organisation disclosures are excluded from economic denominator, not silently counted as business truth.",
+    "accuracy_observation_meets_99_percent": true,
+    "limits": "An observed source-confirmation rate on9 completed companies, not statistical assurance of all-company accuracy, full-report extraction recall, correct computability of all null/raw metrics, or automatic pass of the fixed20."
+  },
+  "research_protection": {
+    "stock": "920029.BJ",
+    "fact_id": "bsn-2",
+    "automatic_error": "Historic glossary relation was promoted to a year-end overseas subsidiary structure, although original physical28 explicitly discloses full disposal. That disposal paragraph was not in actual supplied model material.",
+    "owners": [
+      "company_profile_source_selection_context",
+      "author_and_source_reviewer_semantics"
+    ],
+    "not_gateway_truncation": true,
+    "method": "Existing typed UseReview source_only in a separate research copy; other facts and actual3-reading lineage unchanged; original automatic error retained in score.",
+    "new_supplier_calls": 0,
+    "extra_active_remediation_upper_bound_seconds": 786,
+    "known_error_in_protected_visible_delivery": 0,
+    "human_protected_layer_not_rescored_as_automatic": true
+  },
+  "technical_failures": [
+    {
+      "stock": "600787.SH",
+      "stage": "selection_consumption",
+      "owner": "company_profile.workpaper_sections/workpaper_llm",
+      "cause": "Unique numeric heading aliases section-01062 and section-01270 did not match canonical section-1062 and section-1270; all chapters exist in1325-heading original index, no collision.",
+      "physical": 1,
+      "reported_tokens": 47403,
+      "http_status": 200,
+      "finish_reason": "stop",
+      "no_portrait": true
+    },
+    {
+      "stock": "600919.SH",
+      "stage": "source_review_material_reconstruction",
+      "owner": "company_profile.workpaper_review/runtime",
+      "cause": "Original24 selected bounds triggered physical43 native fallback; final16-section reading_scope omitted the triggering bound. Review rebuilt22006-char layout instead of original1467-char native source and rejected correct source-0024 before high-tier call.",
+      "physical": 2,
+      "reported_tokens": 88002,
+      "high_tier_review_calls": 0,
+      "original_saved_quote_valid": true,
+      "pending_draft_retained": true
+    }
+  ],
+  "verdict": {
+    "fixed20_pass": false,
+    "first_complete_upper_bound": 9,
+    "first_required": 18,
+    "final_required": 19,
+    "necessary_core_95_percent_pass": false,
+    "known_error_zero_release": "protected research copy only; raw automatic error remains recorded",
+    "all_market_or_unseen_quality_pass": false,
+    "production_authorized": false,
+    "main_API_publication_authorized": false,
+    "expand100_authorized": false,
+    "fees_pass": "not_assessed_unknown_total",
+    "historical_failures_rewritten": false,
+    "follow_up": "Forward offline HF fixes only. Real saved-stage recovery and original9 unstarted research deliveries need a separately bounded authorization; do not reuse HE balances or change its terminal outcome.",
+    "first_automatic_without_known_error": 8,
+    "research_complete_after_local_protection": 9
+  },
+  "strata": [
+  {
+    "group": "manufacturing",
+    "fixed_companies": 6,
+    "complete_chains": 3,
+    "pending_drafts": 0,
+    "no_portrait_failures": 0,
+    "undispatched": 3,
+    "formal_core_supported": 9,
+    "formal_core_denominator": 18,
+    "core_coverage_percent": 50,
+    "protocol_checked": 116,
+    "protocol_supported": 115,
+    "economic_bundles_checked": 99,
+    "economic_bundles_supported": 98,
+    "observed_support_percent": 98.98989898989899
+  },
+  {
+    "group": "services",
+    "fixed_companies": 6,
+    "complete_chains": 5,
+    "pending_drafts": 0,
+    "no_portrait_failures": 1,
+    "undispatched": 0,
+    "formal_core_supported": 15,
+    "formal_core_denominator": 18,
+    "core_coverage_percent": 83.33333333333334,
+    "protocol_checked": 243,
+    "protocol_supported": 243,
+    "economic_bundles_checked": 193,
+    "economic_bundles_supported": 193,
+    "observed_support_percent": 100
+  },
+  {
+    "group": "financial",
+    "fixed_companies": 4,
+    "complete_chains": 1,
+    "pending_drafts": 1,
+    "no_portrait_failures": 0,
+    "undispatched": 2,
+    "formal_core_supported": 3,
+    "formal_core_denominator": 12,
+    "core_coverage_percent": 25,
+    "protocol_checked": 46,
+    "protocol_supported": 46,
+    "economic_bundles_checked": 42,
+    "economic_bundles_supported": 42,
+    "observed_support_percent": 100,
+    "limitation": "Shanghai bank only, not a claim about Jiangsu pending draft, securities, or unseen insurance."
+  },
+  {
+    "group": "mixed",
+    "fixed_companies": 4,
+    "complete_chains": 0,
+    "pending_drafts": 0,
+    "no_portrait_failures": 0,
+    "undispatched": 4,
+    "formal_core_supported": 0,
+    "formal_core_denominator": 12,
+    "core_coverage_percent": 0,
+    "protocol_checked": 0,
+    "protocol_supported": 0,
+    "economic_bundles_checked": 0,
+    "economic_bundles_supported": 0,
+    "observed_support_percent": null,
+    "limitation": "No actual processing or semantic result; no accuracy invented."
+  }
+]
+}

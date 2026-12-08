@@ -1,0 +1,314 @@
+{
+  "operator": "A",
+  "basis": "independent_original_source_review",
+  "instrument_id": "603598.SH",
+  "automatic_binding": {
+    "report": {
+      "instrument_id": "603598.SH",
+      "report_id": "asset_d4ecca137bd614ed7a0d5c08e3c0af47",
+      "document_version": "a70f1d11c06407f2ea0cb816e0889a4e1de3db6beec412b9353ffea302b22afa",
+      "report_period": "2025-12-31",
+      "published_at": "2026-04-27T16:00:00+00:00",
+      "document_type": "annual_report"
+    },
+    "export_sha256": "d6dfe26f449bba902d9c8f3b4362160b2c41895ca0abff7ca680e0af23cb705c",
+    "readings": [
+      {
+        "work_id": "bp-work-6ac419ac087f5afaa436060f",
+        "workpaper_sha256": "faa3eac4a1cbed2bbb44459cd495ce6ae2596d0b63129a36ad43251f4e521029"
+      },
+      {
+        "work_id": "bp-work-917ef11d5155d0326462ce4f",
+        "workpaper_sha256": "71608d46f68b76d656486855494ca20b9e60ac2e2e6c9e4109baa4508c9ca41d"
+      },
+      {
+        "work_id": "bp-work-3c0727328380d4a37f4a7532",
+        "workpaper_sha256": "f8e53baa39d213cd88788055dcd5be6e3a16a47d113a2f20669188927f3b169e"
+      }
+    ],
+    "active_fact_ids": [
+      {
+        "reading_work_id": "bp-work-917ef11d5155d0326462ce4f",
+        "fact_id": "bs-001"
+      },
+      {
+        "reading_work_id": "bp-work-917ef11d5155d0326462ce4f",
+        "fact_id": "bs-002"
+      },
+      {
+        "reading_work_id": "bp-work-917ef11d5155d0326462ce4f",
+        "fact_id": "bs-003"
+      },
+      {
+        "reading_work_id": "bp-work-917ef11d5155d0326462ce4f",
+        "fact_id": "bs-004"
+      },
+      {
+        "reading_work_id": "bp-work-917ef11d5155d0326462ce4f",
+        "fact_id": "ps-001"
+      },
+      {
+        "reading_work_id": "bp-work-917ef11d5155d0326462ce4f",
+        "fact_id": "ps-002"
+      },
+      {
+        "reading_work_id": "bp-work-917ef11d5155d0326462ce4f",
+        "fact_id": "ps-003"
+      },
+      {
+        "reading_work_id": "bp-work-917ef11d5155d0326462ce4f",
+        "fact_id": "ps-004"
+      },
+      {
+        "reading_work_id": "bp-work-917ef11d5155d0326462ce4f",
+        "fact_id": "ps-005"
+      },
+      {
+        "reading_work_id": "bp-work-917ef11d5155d0326462ce4f",
+        "fact_id": "ps-006"
+      },
+      {
+        "reading_work_id": "bp-work-917ef11d5155d0326462ce4f",
+        "fact_id": "rm-001"
+      },
+      {
+        "reading_work_id": "bp-work-917ef11d5155d0326462ce4f",
+        "fact_id": "rm-002"
+      },
+      {
+        "reading_work_id": "bp-work-917ef11d5155d0326462ce4f",
+        "fact_id": "rm-003"
+      },
+      {
+        "reading_work_id": "bp-work-917ef11d5155d0326462ce4f",
+        "fact_id": "rm-004"
+      },
+      {
+        "reading_work_id": "bp-work-917ef11d5155d0326462ce4f",
+        "fact_id": "rm-005"
+      },
+      {
+        "reading_work_id": "bp-work-917ef11d5155d0326462ce4f",
+        "fact_id": "rm-006"
+      },
+      {
+        "reading_work_id": "bp-work-917ef11d5155d0326462ce4f",
+        "fact_id": "sm-001"
+      },
+      {
+        "reading_work_id": "bp-work-917ef11d5155d0326462ce4f",
+        "fact_id": "sm-002"
+      },
+      {
+        "reading_work_id": "bp-work-917ef11d5155d0326462ce4f",
+        "fact_id": "sm-003"
+      },
+      {
+        "reading_work_id": "bp-work-917ef11d5155d0326462ce4f",
+        "fact_id": "sm-004"
+      },
+      {
+        "reading_work_id": "bp-work-917ef11d5155d0326462ce4f",
+        "fact_id": "oi-001"
+      },
+      {
+        "reading_work_id": "bp-work-917ef11d5155d0326462ce4f",
+        "fact_id": "oi-002"
+      },
+      {
+        "reading_work_id": "bp-work-917ef11d5155d0326462ce4f",
+        "fact_id": "oi-003"
+      },
+      {
+        "reading_work_id": "bp-work-917ef11d5155d0326462ce4f",
+        "fact_id": "cc-006"
+      },
+      {
+        "reading_work_id": "bp-work-917ef11d5155d0326462ce4f",
+        "fact_id": "cc-001"
+      },
+      {
+        "reading_work_id": "bp-work-917ef11d5155d0326462ce4f",
+        "fact_id": "cc-002"
+      },
+      {
+        "reading_work_id": "bp-work-917ef11d5155d0326462ce4f",
+        "fact_id": "cc-003"
+      },
+      {
+        "reading_work_id": "bp-work-917ef11d5155d0326462ce4f",
+        "fact_id": "od-006"
+      },
+      {
+        "reading_work_id": "bp-work-917ef11d5155d0326462ce4f",
+        "fact_id": "od-001"
+      },
+      {
+        "reading_work_id": "bp-work-917ef11d5155d0326462ce4f",
+        "fact_id": "od-002"
+      },
+      {
+        "reading_work_id": "bp-work-917ef11d5155d0326462ce4f",
+        "fact_id": "od-003"
+      },
+      {
+        "reading_work_id": "bp-work-917ef11d5155d0326462ce4f",
+        "fact_id": "od-004"
+      },
+      {
+        "reading_work_id": "bp-work-917ef11d5155d0326462ce4f",
+        "fact_id": "mc-001"
+      },
+      {
+        "reading_work_id": "bp-work-917ef11d5155d0326462ce4f",
+        "fact_id": "mc-002"
+      },
+      {
+        "reading_work_id": "bp-work-917ef11d5155d0326462ce4f",
+        "fact_id": "mc-003"
+      },
+      {
+        "reading_work_id": "bp-work-917ef11d5155d0326462ce4f",
+        "fact_id": "mc-004"
+      },
+      {
+        "reading_work_id": "bp-work-3c0727328380d4a37f4a7532",
+        "fact_id": "revenue_model-f1"
+      },
+      {
+        "reading_work_id": "bp-work-3c0727328380d4a37f4a7532",
+        "fact_id": "revenue_model-n1"
+      },
+      {
+        "reading_work_id": "bp-work-3c0727328380d4a37f4a7532",
+        "fact_id": "revenue_model-n2"
+      },
+      {
+        "reading_work_id": "bp-work-3c0727328380d4a37f4a7532",
+        "fact_id": "revenue_model-n3"
+      },
+      {
+        "reading_work_id": "bp-work-3c0727328380d4a37f4a7532",
+        "fact_id": "revenue_model-n4"
+      }
+    ]
+  },
+  "physical_pdf_pages_read": [
+    8,
+    12,
+    13,
+    18,
+    19,
+    20,
+    21,
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    31,
+    35,
+    72,
+    108,
+    155,
+    156
+  ],
+  "core": {
+    "C1": {
+      "supported": true,
+      "fact_ids": [
+        "bs-001",
+        "bs-002",
+        "bs-003"
+      ],
+      "pages": [
+        12,
+        13,
+        23
+      ]
+    },
+    "C2": {
+      "supported": true,
+      "fact_ids": [
+        "ps-001",
+        "ps-002",
+        "ps-003",
+        "ps-004",
+        "rm-006",
+        "sm-002"
+      ],
+      "pages": [
+        12,
+        13,
+        25,
+        108
+      ]
+    },
+    "C3": {
+      "supported": true,
+      "fact_ids": [
+        "rm-002",
+        "rm-003",
+        "rm-004",
+        "rm-005",
+        "revenue_model-n2",
+        "revenue_model-n3"
+      ],
+      "pages": [
+        108,
+        155,
+        156
+      ]
+    }
+  },
+  "automatic_quality": {
+    "current_protocol_facts_checked": 41,
+    "supported_current_protocol_facts": 41,
+    "known_incorrect_current_facts": 0,
+    "unconfirmed_current_facts": 0,
+    "duplicate_groups": [
+      [
+        "rm-001",
+        "revenue_model-n1"
+      ],
+      [
+        "rm-003",
+        "revenue_model-n2",
+        "revenue_model-n3"
+      ],
+      [
+        "cc-003",
+        "mc-004"
+      ],
+      [
+        "cc-002",
+        "od-002",
+        "od-004"
+      ],
+      [
+        "sm-002",
+        "sm-003",
+        "revenue_model-f1"
+      ],
+      [
+        "bs-001",
+        "bs-002",
+        "cc-001"
+      ]
+    ],
+    "unique_economic_bundles_checked": 31,
+    "supported_unique_economic_bundles": 31,
+    "initial_draft_accuracy": "not_fully_assessed",
+    "historical_scores_used": false
+  },
+  "limits": [
+    "2 limited current facts/21 information gaps remain. Regional metrics and partial-business AI adoption are not broad group-wide statistics.",
+    "The four operating-service descriptions and three financial income classes coexist; no forced one-to-one mapping. Digital marketing is overwhelmingly the principal income source, not customer e-commerce GMV or media platforms' total revenue.",
+    "Media procurement and service costs, counterparty group totals and their denominators retain source context. 今日头条集团 is the original grouped label, not a guessed single legal entity.",
+    "No unsupported claim that all media-agency revenue is net commission. Recognised income/cost is tied to disclosed schedules or actual consumption, while shop operation/data consultation have contractual service fees.",
+    "The2026 AI research platform is not promoted to2025 realised revenue; current text retains2025/at-disclosure timing for other tools. Overseas expansion is explicitly2025 in original19/20/35; registrations on31 checked.",
+    "Audit-procedure documents are just an optional report disclosure, not evidence of this portrait's correctness or access to its actual customer contracts. Enrichment largely repeats source policies; exact unrevealed contractual terms remain gaps.",
+    "No new supplier calls or manual rewritten facts, no main publication, no full-cohort/unseen/general-world accuracy claim."
+  ]
+}

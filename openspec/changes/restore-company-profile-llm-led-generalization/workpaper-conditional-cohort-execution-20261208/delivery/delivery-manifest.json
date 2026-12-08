@@ -1,0 +1,100 @@
+{
+  "state": "isolated_research_delivery_only",
+  "complete": 9,
+  "pending": [
+    "600919.SH"
+  ],
+  "no_profile": [
+    "600787.SH"
+  ],
+  "undispatched": [
+    "002797.SZ",
+    "000686.SZ",
+    "000027.SZ",
+    "000090.SZ",
+    "600128.SH",
+    "000301.SZ",
+    "603197.SH",
+    "002028.SZ",
+    "920035.BJ"
+  ],
+  "original_receipts": 113,
+  "delivery_codes": [
+    "603181.SH",
+    "920020.BJ",
+    "920029.BJ",
+    "000428.SZ",
+    "000507.SZ",
+    "603598.SH",
+    "600368.SH",
+    "002707.SZ",
+    "600919.SH",
+    "601229.SH"
+  ],
+  "record_counts": {
+    "603181.SH": 2,
+    "920020.BJ": 2,
+    "920029.BJ": 3,
+    "000428.SZ": 3,
+    "000507.SZ": 3,
+    "603598.SH": 3,
+    "600368.SH": 2,
+    "002707.SZ": 2,
+    "600919.SH": 1,
+    "601229.SH": 2
+  },
+  "protected_920029_source": "/home/python/Quote/data/QuoteBak/company-profile-6he-a-TzcumM7n/safe-920029",
+  "executed_app": "/home/python/Quote/data/QuoteBak/company-profile-6hc-b2-6he-run-V8RZfAPr/app",
+  "source_overlay_files": [
+    "app/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-hosted-prospective20-20261207/engineering/hosted_run.py",
+    "app/research/special_commodity_market_data.py"
+  ],
+  "base_archive": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-hosted-prospective20-20261207/execution/original-execution.tar.gz",
+  "base_archive_sha256": "254f6991956eeec0ee6dc001b1d4712c8f5e30401c44cdff9f37aeb818b27151",
+  "delivery": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-conditional-cohort-execution-20261208/delivery",
+  "archive": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-conditional-cohort-execution-20261208/execution/original-execution-overlay.tar.gz",
+  "main_writes": 0,
+  "supplier_calls": 0,
+  "cleanup_available": false,
+  "source_files": {
+    "/home/python/Quote/data/QuoteBak/company-profile-6hc-b2-6he-run-V8RZfAPr/companies/603181.SH/output/company_profile_common_core.v1/bp-work-b619ffbfab6798dd7d32b6d8.json": "a151fc67cdc4de8463af8786d440769d1f2be74430293b22c7afc5865b05bfbe",
+    "/home/python/Quote/data/QuoteBak/company-profile-6hc-b2-6he-run-V8RZfAPr/companies/603181.SH/output/company_profile_common_core.v1/bp-work-f8d765e771631e3af32c20e6.json": "d924d4f81840eca0fa9c1e64e2c0d595219b53ff5a2626bda62811aa72e216d0",
+    "/home/python/Quote/data/QuoteBak/company-profile-6hc-b2-6he-run-V8RZfAPr/companies/920020.BJ/output/company_profile_common_core.v1/bp-work-49d8e42dba36f6458f7d8cb1.json": "d1a55cd19f8353a556e8e079829a4c5a7aefdba512d08fd375d6d4ec2fb957c2",
+    "/home/python/Quote/data/QuoteBak/company-profile-6hc-b2-6he-run-V8RZfAPr/companies/920020.BJ/output/company_profile_common_core.v1/bp-work-f5018b70f3e86f1e18cdfa67.json": "34eabecb6554c7000a90b0917dcd9e24129e2b035158bc62660c2cb08a05e15b",
+    "/home/python/Quote/data/QuoteBak/company-profile-6he-a-TzcumM7n/safe-920029/company_profile_common_core.v1/bp-work-285035645498983b64df5585.json": "be28156516eccff958e3bdc9c6aafb71d2ddcd353b40a80b10ad1d898932e3ef",
+    "/home/python/Quote/data/QuoteBak/company-profile-6he-a-TzcumM7n/safe-920029/company_profile_common_core.v1/bp-work-46f3ebf85ff4e15562f7925a.json": "5e983f6804f7a4019a44765830e982b59b552af86578c7eb8593556f88447938",
+    "/home/python/Quote/data/QuoteBak/company-profile-6he-a-TzcumM7n/safe-920029/company_profile_common_core.v1/bp-work-73fb2cd49adb77721c1fa00c.json": "548c0b9c311d6ed5d92f084a7c368a0f58a77e90fe22b45e466e689da028cf21",
+    "/home/python/Quote/data/QuoteBak/company-profile-6hc-b2-6he-run-V8RZfAPr/companies/000428.SZ/output/company_profile_common_core.v1/bp-work-132bcbeb65ac1f818b772a75.json": "dc0ebaa4185172c5037d19469cb7de8f098febb4c8d7ed2d8a2447c0b729a3ee",
+    "/home/python/Quote/data/QuoteBak/company-profile-6hc-b2-6he-run-V8RZfAPr/companies/000428.SZ/output/company_profile_common_core.v1/bp-work-1b3797803727069f47e2661d.json": "d49de21ff562ba73724660ad51e3869a47413eff400864005a2119ec7bba4af3",
+    "/home/python/Quote/data/QuoteBak/company-profile-6hc-b2-6he-run-V8RZfAPr/companies/000428.SZ/output/company_profile_common_core.v1/bp-work-85e52dd3925a1f8ff47598b8.json": "81833acdc892c4f26a1c6226da5bf8621614b621d9193f42a64945bcd75b78ea",
+    "/home/python/Quote/data/QuoteBak/company-profile-6hc-b2-6he-run-V8RZfAPr/companies/000507.SZ/output/company_profile_common_core.v1/bp-work-174a38a7f17c271fadcead88.json": "23bead210ff5c6a4fc9343f8fe39e7e4eccedcfd89dd48d5e495d62e39cfe04f",
+    "/home/python/Quote/data/QuoteBak/company-profile-6hc-b2-6he-run-V8RZfAPr/companies/000507.SZ/output/company_profile_common_core.v1/bp-work-57176924a08b6895f74d75a6.json": "cde4db546fd449af35bc55da0c97b374d3b2a35ee8e34c56e53514f3c6a652cf",
+    "/home/python/Quote/data/QuoteBak/company-profile-6hc-b2-6he-run-V8RZfAPr/companies/000507.SZ/output/company_profile_common_core.v1/bp-work-8a4f2f8f5a645b5168c4fb6d.json": "d99064051e15c5d9478660ba096d5cacf1bccd507aaf6fcbc146a00651d5c0c4",
+    "/home/python/Quote/data/QuoteBak/company-profile-6hc-b2-6he-run-V8RZfAPr/companies/603598.SH/output/company_profile_common_core.v1/bp-work-3c0727328380d4a37f4a7532.json": "3eab73b951fbea0c7f5801d221e943b37ea6af9790ca8caf92dc9811b6f29e16",
+    "/home/python/Quote/data/QuoteBak/company-profile-6hc-b2-6he-run-V8RZfAPr/companies/603598.SH/output/company_profile_common_core.v1/bp-work-6ac419ac087f5afaa436060f.json": "1bf8682806c3dd61744cfe3f993035df477737dc41195ae4fd54250d86d1d4bf",
+    "/home/python/Quote/data/QuoteBak/company-profile-6hc-b2-6he-run-V8RZfAPr/companies/603598.SH/output/company_profile_common_core.v1/bp-work-917ef11d5155d0326462ce4f.json": "2209829e9d17b0c375434f51080b14f4d40aeeb64cd671634e225b864851b602",
+    "/home/python/Quote/data/QuoteBak/company-profile-6hc-b2-6he-run-V8RZfAPr/companies/600368.SH/output/company_profile_common_core.v1/bp-work-39c0106f57e409f58837c778.json": "6900aa0f4e3e3c7d116429ed78905788438f894db9c97468deaf7b6de4689ecc",
+    "/home/python/Quote/data/QuoteBak/company-profile-6hc-b2-6he-run-V8RZfAPr/companies/600368.SH/output/company_profile_common_core.v1/bp-work-ff9fea77b310adde591cf96f.json": "01e7c3f4820ffc16ae08e39118eaf98411ff5f95a5b940e60a7ae7327e7e50fd",
+    "/home/python/Quote/data/QuoteBak/company-profile-6hc-b2-6he-run-V8RZfAPr/companies/002707.SZ/output/company_profile_common_core.v1/bp-work-1f6a7d43ab78708998e6d69c.json": "68560169224b6ec0a4905f1a04eacdfc0cf6a58a7f557667db454dfcd8bd98df",
+    "/home/python/Quote/data/QuoteBak/company-profile-6hc-b2-6he-run-V8RZfAPr/companies/002707.SZ/output/company_profile_common_core.v1/bp-work-6a88a5ffd7e9303226372deb.json": "6c389c1a2fc8e13a9939f2ebe4bbcbf129df7db817d680dbe6acf1bc7fe07864",
+    "/home/python/Quote/data/QuoteBak/company-profile-6hc-b2-6he-run-V8RZfAPr/companies/600919.SH/output/company_profile_common_core.v1/bp-work-1288ff6c6229f158f1c63389.json": "d23628deb3f9ee712938d5eb752ed5525a4653d8ee20d80f816deb8849b154d3",
+    "/home/python/Quote/data/QuoteBak/company-profile-6hc-b2-6he-run-V8RZfAPr/companies/601229.SH/output/company_profile_common_core.v1/bp-work-18c5530aa1495d8f48faaa57.json": "91659706302c4cef70480e1f85baf3ba8be411cb5b021cea6ba9a4e86df004bb",
+    "/home/python/Quote/data/QuoteBak/company-profile-6hc-b2-6he-run-V8RZfAPr/companies/601229.SH/output/company_profile_common_core.v1/bp-work-d83c2ebd5951c3f6c63a4c2c.json": "441134a2ef32a87e9ce535d1a2b0b43b56ed090b6805cc40d73a2ea52364e91e"
+  },
+  "query_export_fresh_equal": true,
+  "source_annual_equal": true,
+  "statuses": {
+    "603181.SH": "complete_original_run",
+    "920020.BJ": "complete_original_run",
+    "920029.BJ": "complete_original_run",
+    "000428.SZ": "complete_original_run",
+    "000507.SZ": "complete_original_run",
+    "603598.SH": "complete_original_run",
+    "600368.SH": "complete_original_run",
+    "002707.SZ": "complete_original_run",
+    "600919.SH": "pending_first_draft",
+    "601229.SH": "complete_original_run"
+  },
+  "quality_pass_claim": false,
+  "old_HE_scores_unchanged": true
+}

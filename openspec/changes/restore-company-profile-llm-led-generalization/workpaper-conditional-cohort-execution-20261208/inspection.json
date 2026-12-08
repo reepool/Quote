@@ -1,0 +1,135 @@
+{
+  "state": "planned_sealed_leaf_dependencies_validated_no_authority",
+  "seal_sha256": "7dcb0e9e80a6f1a33a004ce18efcd65d06f1592130fdc616bd901e344615bc6a",
+  "root": "/home/python/Quote/data/QuoteBak/company-profile-6hc-b2-6he-run-V8RZfAPr",
+  "files": 302,
+  "plans": 20,
+  "helper_path": "/home/python/Quote/data/QuoteBak/company-profile-6hc-b2-6he-run-V8RZfAPr/app/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-v19-prospective20-20261207/engineering/live_operator.py",
+  "helper_sha256": "7afd6f62c007a38e10a3f7e41c7c86ddf8d421aa86369767a040ba3ed205203e",
+  "dynamic_imported_from_seal": true,
+  "hb_operator_path": "/home/python/Quote/data/QuoteBak/company-profile-6hc-b2-6he-run-V8RZfAPr/app/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-hosted-saved-follow-up-20261207/engineering/hosted_execution.py",
+  "hb_operator_sha256": "ed3d4efa1b905ab96c42398b9b9dceb7c3f9a1074ef48257a5a2cb2c60a01cfb",
+  "frozen_environment_entry": "/home/python/Quote/data/QuoteBak/company-profile-6hc-b2-6he-run-V8RZfAPr/app/scripts/quote_dev_env.sh",
+  "frozen_leaf_entry": "/home/python/Quote/data/QuoteBak/company-profile-6hc-b2-6he-run-V8RZfAPr/app/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-hosted-prospective20-20261207/engineering/hosted_run.py",
+  "sealed_paths_verified": true,
+  "plan_native_checks": {
+    "603181.SH": {
+      "typed": true,
+      "planned": true,
+      "native_sha256": "3a4cb6e71e23cc9c79dd078cf4819871b44bcb6cf0e1eb056be4562142331bd3"
+    },
+    "920020.BJ": {
+      "typed": true,
+      "planned": true,
+      "native_sha256": "502989ad3ef60141332bf4949dee4b08842e630a5a3d2aac4d32ef60e8361ce8"
+    },
+    "920029.BJ": {
+      "typed": true,
+      "planned": true,
+      "native_sha256": "4a3bec679f93ba8cb7c810963dd6db674cab1201261d76deafbb9e8d509c4287"
+    },
+    "000428.SZ": {
+      "typed": true,
+      "planned": true,
+      "native_sha256": "135fea91cfa15bff4f5c099305176e1e454bf7690d124e0fc99f65c43f8c9eb0"
+    },
+    "000507.SZ": {
+      "typed": true,
+      "planned": true,
+      "native_sha256": "5f83bd11cf8e9564587c2bcbf868f69588ff0332d43a6aa674b8bb2e4a1dacb2"
+    },
+    "600787.SH": {
+      "typed": true,
+      "planned": true,
+      "native_sha256": "8c2d7cd667dfc1e67e0f0434c502d753739ff23892e997275ded5365ea1c551a"
+    },
+    "603598.SH": {
+      "typed": true,
+      "planned": true,
+      "native_sha256": "be5b9cbab57882d6e835ee851d5399793e735b258e106d16b1ebef2d516e2959"
+    },
+    "600368.SH": {
+      "typed": true,
+      "planned": true,
+      "native_sha256": "83d289c65fc06753b7c344d9b588a9a2c50a012cdb3e36e429adecec90f6c279"
+    },
+    "002707.SZ": {
+      "typed": true,
+      "planned": true,
+      "native_sha256": "58141323c22b68e2342a8de178e1a90c4445f7b43d13a1e5b2cab7f61b641ac4"
+    },
+    "600919.SH": {
+      "typed": true,
+      "planned": true,
+      "native_sha256": "5b69319a3810dc84a0440e1ee81db16519d83551ed1f160597fd7a409822d081"
+    },
+    "601229.SH": {
+      "typed": true,
+      "planned": true,
+      "native_sha256": "6dd675a7cb81ec6511effc3946e9ff90514143359ed335d64d83ab92bdb30e18"
+    },
+    "002797.SZ": {
+      "typed": true,
+      "planned": true,
+      "native_sha256": "49de9fc79b251cf1ebf07b5509908bbb6a3c054b4299a442de782b1387ac85de"
+    },
+    "000686.SZ": {
+      "typed": true,
+      "planned": true,
+      "native_sha256": "93e76ca6a1cab0b9212629bb634339363a49c7084c008cf58c7ac9c0a4fb763e"
+    },
+    "000027.SZ": {
+      "typed": true,
+      "planned": true,
+      "native_sha256": "ce86f87dfd0aed6e006d950253cd2c9a332134dfccc74a5fb9969b5484fbb95e"
+    },
+    "000090.SZ": {
+      "typed": true,
+      "planned": true,
+      "native_sha256": "14b4fab4aa1e56d945d13ddc3bdf6af9ab6582290b5c3038b0d7f156ddd89b7d"
+    },
+    "600128.SH": {
+      "typed": true,
+      "planned": true,
+      "native_sha256": "8f4d4d4cb270138ba5e22f778c22bf8171cbc4d4387765a39f414e681011aed6"
+    },
+    "000301.SZ": {
+      "typed": true,
+      "planned": true,
+      "native_sha256": "6c2dc850eebaba60a2ac2b16da43b44ec16395d2284f95091a5562994e1ca3cc"
+    },
+    "603197.SH": {
+      "typed": true,
+      "planned": true,
+      "native_sha256": "21a5b73ac4cdfe4756fff98432ab094514d2e95b4696d8234dc0f08620f38a70"
+    },
+    "002028.SZ": {
+      "typed": true,
+      "planned": true,
+      "native_sha256": "befcef8d77166ea7bfa7cbcc4a77d41cf1f441da880518e9e00d7b07cd6c220f"
+    },
+    "920035.BJ": {
+      "typed": true,
+      "planned": true,
+      "native_sha256": "730ac47f4704104405ced54d15daa8519464bf434527f740ed8f1026103faadc"
+    }
+  },
+  "credentials_loaded": false,
+  "network_attempts": [],
+  "copied_native": {
+    "002028.SZ": {
+      "path": "/home/python/Quote/data/QuoteBak/company-profile-6hc-b2-6he-run-V8RZfAPr/native/002028.SZ.json.gz",
+      "sha256": "befcef8d77166ea7bfa7cbcc4a77d41cf1f441da880518e9e00d7b07cd6c220f"
+    },
+    "603197.SH": {
+      "path": "/home/python/Quote/data/QuoteBak/company-profile-6hc-b2-6he-run-V8RZfAPr/native/603197.SH.json.gz",
+      "sha256": "21a5b73ac4cdfe4756fff98432ab094514d2e95b4696d8234dc0f08620f38a70"
+    },
+    "920035.BJ": {
+      "path": "/home/python/Quote/data/QuoteBak/company-profile-6hc-b2-6he-run-V8RZfAPr/native/920035.BJ.json.gz",
+      "sha256": "730ac47f4704104405ced54d15daa8519464bf434527f740ed8f1026103faadc"
+    }
+  },
+  "authorized_bindings": 0,
+  "supplier_calls": 0
+}

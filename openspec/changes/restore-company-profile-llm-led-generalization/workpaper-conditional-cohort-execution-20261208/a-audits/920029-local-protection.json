@@ -1,0 +1,15 @@
+{
+  "stock": "920029.BJ",
+  "state": "local_research_protected",
+  "before_visible": 32,
+  "after_visible": 31,
+  "original_automatic_records_unchanged": true,
+  "other_facts_and_actual_reading_lineage_unchanged": true,
+  "original_reading_work_ids": ["bp-work-285035645498983b64df5585", "bp-work-46f3ebf85ff4e15562f7925a", "bp-work-73fb2cd49adb77721c1fa00c"],
+  "protected_fact_sha256": "d4b95d33112537089099cefbbe86ae6d87b20a4421bc1db4bf584d858352e239",
+  "safe_root": "/home/python/Quote/data/QuoteBak/company-profile-6he-a-TzcumM7n/safe-920029",
+  "query_export_fresh_equal": true,
+  "new_model_calls": 0,
+  "main_writes": 0,
+  "note": "Task-local proof first wrongly assumed4 readings; original actual3 was verified and exact before/after reading-ID equality plus unchanged latest enrichment now enforced. No original data or checks of visible content were relaxed. Only bsn-2 is excluded through existing UseReview in a separate copy."
+}

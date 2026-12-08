@@ -689,6 +689,7 @@ class CompanyProfileStageRuntime:
                         source_pdf_path=state.source_pdf_path,
                         real=state.processing_identity.get("execution_mode") == "provider",
                         native_pages=state.pages,
+                        selection_receipts=state.workpaper_receipts,
                         preserve_review_hash=state.review_resume is not None or bool(state.processing_identity.get("workpaper_review_recovery")),
                     )
                     state.pages = checked_pages or state.pages

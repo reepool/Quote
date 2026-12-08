@@ -28,7 +28,7 @@ from .workpaper import (
 )
 from .workpaper_sections import (
     SectionPacket, SectionSelection, build_section_packet,
-    extract_selected_layout, index_sections, selected_pages,
+    canonicalize_section_selection, extract_selected_layout, index_sections, selected_pages,
 )
 
 WORKPAPER_PROMPT_VERSION = "company_profile_workpaper.2026-11-28.subject-relationships.v22"
@@ -876,7 +876,7 @@ def run_workpaper(
             response_model=SectionSelection,
             max_output_tokens=2500, timeout_seconds=timeout,
         )
-    selection = SectionSelection.model_validate(selected)
+    selection = canonicalize_section_selection(index, SectionSelection.model_validate(selected))
     chosen_pages = selected_pages(index, selection)
     by_id = {section.section_id: section for section in index}
     if any(by_id[sid].characters > limit for sid in selection.selected_section_ids):
@@ -910,7 +910,7 @@ def run_workpaper(
                 response_model=SectionSelection,
                 max_output_tokens=2500, timeout_seconds=timeout,
             )
-            selection = SectionSelection.model_validate(selected)
+            selection = canonicalize_section_selection(index, SectionSelection.model_validate(selected))
             chosen_pages = selected_pages(index, selection)
             if any(by_id[sid].characters > limit for sid in selection.selected_section_ids):
                 raise ValueError("section too broad; choose smaller complete subsections")

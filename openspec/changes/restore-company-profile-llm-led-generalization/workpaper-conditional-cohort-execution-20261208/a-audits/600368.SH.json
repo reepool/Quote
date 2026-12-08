@@ -1,0 +1,322 @@
+{
+  "operator": "A",
+  "basis": "independent_original_source_review",
+  "instrument_id": "600368.SH",
+  "automatic_binding": {
+    "report": {
+      "instrument_id": "600368.SH",
+      "report_id": "asset_97fbea9d9be04496bab41328ba3130af",
+      "document_version": "a308bb784f622b0b52f71eb6c7c73a8ddec474d6a5140f4e0c018d23d4abf8e9",
+      "report_period": "2025-12-31",
+      "published_at": "2026-04-17T16:00:00+00:00",
+      "document_type": "annual_report"
+    },
+    "export_sha256": "d7ab8088e19ed9431d85f06d5aedd6cf2e5dc5de110bf1921af8385960e01cae",
+    "readings": [
+      {
+        "work_id": "bp-work-39c0106f57e409f58837c778",
+        "workpaper_sha256": "2d63bd1171b9d90ed36ce182d7d9bdc5aafe466edf83d3386dfe071df4810614"
+      },
+      {
+        "work_id": "bp-work-ff9fea77b310adde591cf96f",
+        "workpaper_sha256": "3a08e2c9693a278b1d063ee2659c2075287c5eb4d6f2adf334b1f8abc309fbdb"
+      }
+    ],
+    "active_fact_ids": [
+      {
+        "reading_work_id": "bp-work-ff9fea77b310adde591cf96f",
+        "fact_id": "bs-f1"
+      },
+      {
+        "reading_work_id": "bp-work-ff9fea77b310adde591cf96f",
+        "fact_id": "bs-n1"
+      },
+      {
+        "reading_work_id": "bp-work-ff9fea77b310adde591cf96f",
+        "fact_id": "bs-n2"
+      },
+      {
+        "reading_work_id": "bp-work-ff9fea77b310adde591cf96f",
+        "fact_id": "bs-n3"
+      },
+      {
+        "reading_work_id": "bp-work-ff9fea77b310adde591cf96f",
+        "fact_id": "ps-f1"
+      },
+      {
+        "reading_work_id": "bp-work-ff9fea77b310adde591cf96f",
+        "fact_id": "ps-n1"
+      },
+      {
+        "reading_work_id": "bp-work-ff9fea77b310adde591cf96f",
+        "fact_id": "ps-n2"
+      },
+      {
+        "reading_work_id": "bp-work-ff9fea77b310adde591cf96f",
+        "fact_id": "ps-n3"
+      },
+      {
+        "reading_work_id": "bp-work-ff9fea77b310adde591cf96f",
+        "fact_id": "ps-n4"
+      },
+      {
+        "reading_work_id": "bp-work-ff9fea77b310adde591cf96f",
+        "fact_id": "rm-n1"
+      },
+      {
+        "reading_work_id": "bp-work-ff9fea77b310adde591cf96f",
+        "fact_id": "rm-n2"
+      },
+      {
+        "reading_work_id": "bp-work-ff9fea77b310adde591cf96f",
+        "fact_id": "rm-n3"
+      },
+      {
+        "reading_work_id": "bp-work-ff9fea77b310adde591cf96f",
+        "fact_id": "rm-n4"
+      },
+      {
+        "reading_work_id": "bp-work-ff9fea77b310adde591cf96f",
+        "fact_id": "review-add:M:macro-002"
+      },
+      {
+        "reading_work_id": "bp-work-ff9fea77b310adde591cf96f",
+        "fact_id": "review-add:M:macro-003"
+      },
+      {
+        "reading_work_id": "bp-work-ff9fea77b310adde591cf96f",
+        "fact_id": "ss-f1"
+      },
+      {
+        "reading_work_id": "bp-work-ff9fea77b310adde591cf96f",
+        "fact_id": "ss-f2"
+      },
+      {
+        "reading_work_id": "bp-work-ff9fea77b310adde591cf96f",
+        "fact_id": "ss-f4"
+      },
+      {
+        "reading_work_id": "bp-work-ff9fea77b310adde591cf96f",
+        "fact_id": "ss-f5"
+      },
+      {
+        "reading_work_id": "bp-work-ff9fea77b310adde591cf96f",
+        "fact_id": "ss-n1"
+      },
+      {
+        "reading_work_id": "bp-work-ff9fea77b310adde591cf96f",
+        "fact_id": "review-add:M:macro-001"
+      },
+      {
+        "reading_work_id": "bp-work-ff9fea77b310adde591cf96f",
+        "fact_id": "op-f1"
+      },
+      {
+        "reading_work_id": "bp-work-ff9fea77b310adde591cf96f",
+        "fact_id": "op-f2"
+      },
+      {
+        "reading_work_id": "bp-work-ff9fea77b310adde591cf96f",
+        "fact_id": "op-n3"
+      },
+      {
+        "reading_work_id": "bp-work-ff9fea77b310adde591cf96f",
+        "fact_id": "op-n4"
+      },
+      {
+        "reading_work_id": "bp-work-ff9fea77b310adde591cf96f",
+        "fact_id": "op-n5"
+      },
+      {
+        "reading_work_id": "bp-work-ff9fea77b310adde591cf96f",
+        "fact_id": "op-n6"
+      },
+      {
+        "reading_work_id": "bp-work-ff9fea77b310adde591cf96f",
+        "fact_id": "cc-f1"
+      },
+      {
+        "reading_work_id": "bp-work-ff9fea77b310adde591cf96f",
+        "fact_id": "cc-n1"
+      },
+      {
+        "reading_work_id": "bp-work-ff9fea77b310adde591cf96f",
+        "fact_id": "cc-n2"
+      },
+      {
+        "reading_work_id": "bp-work-ff9fea77b310adde591cf96f",
+        "fact_id": "od-f1"
+      },
+      {
+        "reading_work_id": "bp-work-ff9fea77b310adde591cf96f",
+        "fact_id": "od-f2"
+      },
+      {
+        "reading_work_id": "bp-work-ff9fea77b310adde591cf96f",
+        "fact_id": "od-f3"
+      },
+      {
+        "reading_work_id": "bp-work-ff9fea77b310adde591cf96f",
+        "fact_id": "od-n1"
+      },
+      {
+        "reading_work_id": "bp-work-ff9fea77b310adde591cf96f",
+        "fact_id": "od-n2"
+      },
+      {
+        "reading_work_id": "bp-work-ff9fea77b310adde591cf96f",
+        "fact_id": "od-n3"
+      },
+      {
+        "reading_work_id": "bp-work-ff9fea77b310adde591cf96f",
+        "fact_id": "od-n4"
+      },
+      {
+        "reading_work_id": "bp-work-ff9fea77b310adde591cf96f",
+        "fact_id": "od-n5"
+      },
+      {
+        "reading_work_id": "bp-work-ff9fea77b310adde591cf96f",
+        "fact_id": "mc-f1"
+      },
+      {
+        "reading_work_id": "bp-work-ff9fea77b310adde591cf96f",
+        "fact_id": "mc-f2"
+      },
+      {
+        "reading_work_id": "bp-work-ff9fea77b310adde591cf96f",
+        "fact_id": "mc-f4"
+      },
+      {
+        "reading_work_id": "bp-work-ff9fea77b310adde591cf96f",
+        "fact_id": "mc-f5"
+      },
+      {
+        "reading_work_id": "bp-work-ff9fea77b310adde591cf96f",
+        "fact_id": "mc-f6"
+      },
+      {
+        "reading_work_id": "bp-work-ff9fea77b310adde591cf96f",
+        "fact_id": "mc-n1"
+      }
+    ]
+  },
+  "physical_pdf_pages_read": [
+    5,
+    6,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    21,
+    22,
+    24,
+    25,
+    113,
+    114,
+    167,
+    180,
+    181,
+    182,
+    203
+  ],
+  "core": {
+    "C1": {
+      "supported": true,
+      "fact_ids": [
+        "bs-n1",
+        "bs-n3",
+        "ps-n1",
+        "ps-n2",
+        "ps-n3"
+      ],
+      "pages": [
+        8,
+        9,
+        14
+      ]
+    },
+    "C2": {
+      "supported": true,
+      "fact_ids": [
+        "ps-n1",
+        "ps-n2",
+        "ps-n3",
+        "ps-f1"
+      ],
+      "pages": [
+        8,
+        9,
+        13,
+        16
+      ]
+    },
+    "C3": {
+      "supported": true,
+      "fact_ids": [
+        "rm-n1",
+        "rm-n2",
+        "rm-n3",
+        "rm-n4",
+        "review-add:M:macro-002"
+      ],
+      "pages": [
+        8,
+        9,
+        14,
+        113,
+        114
+      ]
+    }
+  },
+  "automatic_quality": {
+    "current_protocol_facts_checked": 44,
+    "supported_current_protocol_facts": 44,
+    "known_incorrect_current_facts": 0,
+    "unconfirmed_current_facts": 0,
+    "duplicate_groups": [
+      [
+        "ps-n3",
+        "rm-n3"
+      ],
+      [
+        "ps-n2",
+        "cc-n2"
+      ],
+      [
+        "ss-f5",
+        "mc-f2",
+        "rm-n1"
+      ],
+      [
+        "od-f3",
+        "od-n2"
+      ],
+      [
+        "rm-n2",
+        "mc-f1"
+      ]
+    ],
+    "unique_economic_bundles_checked": 38,
+    "supported_unique_economic_bundles": 38,
+    "initial_draft_accuracy": "not_fully_assessed",
+    "historical_scores_used": false
+  },
+  "limits": [
+    "19 limited current facts/23 information gaps retained; most null metrics preserve source values but cannot be treated as fully standardized calculable data.",
+    "Roads held as minority stakes or managed for others are not wholly owned/self-operated toll assets. Four financial report segments do not imply that exited micro-loan business continues after the disclosed2025 licence cancellation.",
+    "Toll-revenue source9 lists2024 before2025; actual2025 figures84531.00/21794.06/106325.06万元 and comparisons checked against proper columns.",
+    "MD narrative其他业务0.86亿元 is a broad residual description, not the statutory-note other-business72026479.32元. Main1273385296.02 and total1345411775.34 remain distinct.",
+    "Only parts of trade moved from gross to net. Do not infer all trade is agency fees or treat the nominal revenue decline as all physical-business contraction.",
+    "Current construction estimate约204.3亿元 and cumulative32.7亿元 are project parameters, not current revenue.2394000000 paid-in capital vs1804000000 registered capital and pending registration distinction checked.",
+    "Source15's customer88.55% is a disclosed commercial-business slice, not group-revenue concentration; supplier4.25% is another disclosure. Customer metrics remain restricted; do not force denominators by arithmetic.",
+    "Associate dividend99387106.46 is not associate revenue730555519.73 or own toll income. Source investment/control dates and loan-licence changes on180 checked, not derived from glossary.",
+    "Source-supported operating and risk narratives retain context; no new source facts manually added and no supplier calls/main publication."
+  ]
+}

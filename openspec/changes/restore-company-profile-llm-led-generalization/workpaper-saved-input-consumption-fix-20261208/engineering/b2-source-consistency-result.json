@@ -1,0 +1,99 @@
+{
+  "card": "6.HF3",
+  "state": "forward_worktree_source_preflight_fix_ready_for_A_review",
+  "change": "restore-company-profile-llm-led-generalization",
+  "baseline": {
+    "head": "1464ebc0225fb7467f6a28f45ba57ef2bae2d5d0",
+    "head_meaning": "B live working-tree HEAD at HF start, not HE sealed execution start; intervening corporate-action commits changed neither profile owner",
+    "HE_frozen_proposal_start": "fe8c16c00cda903af460939ca3b84655416480f9",
+    "HE_frozen_owner_blobs_match_B_baseline": true,
+    "workpaper_review_git_blob": "33b19ac8fd6ffff6991b45f756395b37e89a524a",
+    "runtime_git_blob": "95581779d861f8e1ace9ab6eecd6ad3776b2acd8",
+    "touched_source_files_were_clean": true,
+    "existing_dirty_and_parallel_B1_files": "preserved; no staging/commit/push"
+  },
+  "files": {
+    "research/company_profile/workpaper_review.py": {
+      "sha256": "b202095726e0727f37ee6e944b7b09bc6869d364241e09b078a47fe0174d7bdb",
+      "change": "seed_material optional selection_receipts; reconstruct actual bound selection, not offered heading tree or filtered scope"
+    },
+    "research/company_profile/runtime.py": {
+      "sha256": "fc293e44489aa50efc7b44cc0f4e2f2fad37c877e808a272720aa59277bcd48a",
+      "change": "one existing seed_material caller passes saved workpaper_receipts"
+    },
+    "engineering/test_js_source_consistency.py": {
+      "sha256": "ea602336bdf7d2f52b7ecc11dbe67b6a788acacf9ba2bd48890f7a380338ab70",
+      "change": "actual saved JS positive/negatives and disk hydration; evidence-only loader uses persistent minimal context and canonical native hash, not transient HE checkpoint/app; no semantic fixture"
+    }
+  },
+  "binding": {
+    "source": "actual accepted selection receipt matched to generation.selection.request_id/purpose",
+    "checks": [
+      "PDF bytes SHA256 equals report.document_version; seed/report identity and existing real-source constraints remain",
+      "unique original selection receipt, accepted/stop, raw content SHA256 equals generation and receipt response_hash",
+      "request_hash and actual source_label/model/profile/logical_profile/route/effort/reported_model agree with original generation metadata",
+      "raw JSON equals saved response_payload; use selected_section_ids from it, NOT generation.selection.section_ids",
+      "reuse B1 canonicalize_section_selection for unique report-local padding aliases; no duplicate normalizer",
+      "selected IDs within native/offered index and cover saved reading_scope; unknown/narrowed scope refuses",
+      "layout still rebuilt by original PDF/native function, requested pages remain original evidence pages",
+      "every original source span and retained fact literal/units validated unchanged; quote is never used to fabricate a page"
+    ],
+    "legacy": "None and empty[] both keep former reconstruction and full exact validate_pages; nonempty supplied material must be hash-bound, never fallback from a tampered active receipt",
+    "effective_compact_selection": "run_workpaper sets selection_id=reselect_id after successful compact selection and generation binds _model_call(request_id=selection_id); seed_material matches that generation request_id/purpose, not first selection receipt",
+    "shared_dependency": "B1-owned workpaper_sections.canonicalize_section_selection, read/reused only; B2 did not edit workpaper_sections.py or workpaper_llm.py"
+  },
+  "actual_saved_positive": {
+    "runtime": "/home/python/Quote/data/QuoteBak/company-profile-6hc-b2-6he-run-V8RZfAPr",
+    "original_work_id": "bp-work-1288ff6c6229f158f1c63389",
+    "review_checkpoint_work_id": "bp-work-a3b08d68cb910398f43cca95",
+    "document_version": "63f6612a6d97530a7572ddf7ead66e8b61c97d7b5c72197e2d0ed94b7c36d566",
+    "offered_heading_ids_in_generation": 559,
+    "actual_selected_bounds_from_receipt": 24,
+    "retained_scope_bounds": 16,
+    "strictly_checked_pages": 30,
+    "source0024_page": 43,
+    "source0024_characters": 1467,
+    "source0024_method": "shared-native-text-fallback.v1",
+    "all_spans_exact": true,
+    "paper_hash_evidence_and_generation_unchanged": true,
+    "original_runtime_disk_hydration_to_review_boundary": true,
+    "review_provider_called": false,
+    "original_JS_and_frozen_HE_files_unchanged": true,
+    "earlier_reproduction": "HE engineering/repro-result.json; no duplicated PDF/native/response bodies in this evidence",
+    "persistent_context": "engineering/js-source-context.json",
+    "persistent_context_sha256": "bcdb8bbf9b41b8f7f184af25884b44800bda8eeaad301afaceac324af44fa25f",
+    "persistent_context_bytes": 73598,
+    "persistent_inputs": "One exact gzip-encoded review_seed plus minimal checkpoint/execution metadata and original effective selection receipt; full native pages are absent and loaded read-only from the official cache by artifact SHA256. No PDF/DB/full checkpoint copy.",
+    "original_HE_runtime_needed_for_JS_replay": false
+  },
+  "verification": {
+    "command": "source scripts/quote_dev_env.sh && HF_B2_TMP=$(mktemp -d /home/python/Quote/data/QuoteBak/company-profile-6hf-b2-js-XXXXXXXX) env -u HF_HE_RUNTIME /home/python/miniconda3/envs/Quote/bin/python -B openspec/changes/restore-company-profile-llm-led-generalization/workpaper-saved-input-consumption-fix-20261208/engineering/test_js_source_consistency.py SourceConsistency.test_actual_bound_selection_restores_original_pages SourceConsistency.test_saved_checkpoint_hydrates_through_original_runtime_to_review_boundary SourceConsistency.test_quote_tampering_still_fails_literal_binding",
+    "owner_code_result": "11/11 passed38.050seconds using live saved inputs before evidence-loader adjustment; unchanged production source hashes b2020957/fc293e44; not rerun",
+    "final_result": "Persistent-context focused subset3/3 passed11.173seconds; zero failures/errors; no11-case rerun",
+    "earlier_direct_pass": "9/9 passed21.327seconds before A-requested empty-collection compatibility fix; overlaps final11 and is not additive",
+    "negatives": ["raw bytes", "parsed payload", "request_hash", "response_hash", "model", "reasoning_effort", "finish_reason", "contract_status", "missing receipt", "duplicate receipt", "unknown selection", "narrowed selection", "native page text", "quote text", "report", "PDF hash"],
+    "legacy_positive": "actual603181 original seed succeeds with both None and empty[]; workpaper hash/evidence and every literal span unchanged",
+    "legacy_rejection": "actual JS with None or empty[] still reproduces exact source-0024 rejection; no skipped unreferenced span or relaxed matcher",
+    "compact_receipt_routing": "bounded metadata-lineage test uses original JS selection data with earlier and active:compact records; effective24 wins, then tampered active raw rejects rather than using earlier accepted record; not a new model compression run",
+    "persistent_replay": "Default loader restores exact seed bytes using standard gzip/base64, verifies context/seed/workpaper/native-cache hashes and report binding; original HE/runtime and all other QuoteBak reads explicitly audit-denied. Canonical pages are read in memory, not serialized into the input checkpoint.",
+    "optional_legacy_case": "Extra603181 None/empty compatibility was proven in original11; default minimal-JS replay does not require or copy that company's context. That case skips unless HF_HE_RUNTIME is explicitly provided.",
+    "alias_case": "structural padding-only variant of actual saved selection, explicitly not a new model output/quality observation",
+    "static": "Ruff --select F on both source files and focused test passed; scoped git diff --check passed",
+    "network_process_audit": "all socket/provider process starts forbidden; writes allowed only in owned scratch",
+    "wide_suites": "not run; no synthetic complete semantic company run"
+  },
+  "unproven": [
+    "No actual source-review/repair/final provider call or paid continuation was performed",
+    "No automatic semantic quality/95/99 or HE original failure score is improved by this engineering proof",
+    "No main119601/API publication, production enablement, new company or extra budget"
+  ],
+  "cleanup": {
+    "owned_scratch": "/home/python/Quote/data/QuoteBak/company-profile-6hf-b2-js-i8P1UoK0",
+    "measured_apparent_bytes_including_directories": 1512132,
+    "contents": "one isolated runtime checkpoint of selected rebuilt source pages and three test logs; no database/PDF/full-native copies",
+    "action": "remove after persistent proof; original runtime/assets/B1 or other dirty untouched",
+    "retained_for_A": "Archive only HF test_js_source_consistency.py, this result and js-source-context.json; official PDF/native cache stay in place with hash pointers. Earlier tasktemp b-repro-js-source.py/b-collect-resources.py are superseded and can be cleaned after A's archive/QA handoff. No full HE checkpoint/app is required for the focused JS replay."
+  },
+  "review": "finite B2 self-review found no remaining blocking issue; A independently owns code/source review and shared tasks/status updates",
+  "git": "not staged, committed or pushed, per user instruction"
+}

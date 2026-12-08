@@ -1,0 +1,299 @@
+{
+  "operator": "A",
+  "basis": "independent_original_source_review",
+  "instrument_id": "002707.SZ",
+  "automatic_binding": {
+    "report": {
+      "instrument_id": "002707.SZ",
+      "report_id": "asset_c84e124143fcd9d79e3292530b60bb4e",
+      "document_version": "035838b57e4502c6e9294c6ed9bb89c2de50dd37aa0cc03662156a84d6ab4348",
+      "report_period": "2025-12-31",
+      "published_at": "2026-04-26T16:00:00+00:00",
+      "document_type": "annual_report"
+    },
+    "export_sha256": "164a83f5211cabe244a0659aa5e5b5e67d1765fe0b3fba454d0697e30c49d5d0",
+    "readings": [
+      {
+        "work_id": "bp-work-6a88a5ffd7e9303226372deb",
+        "workpaper_sha256": "833239abba6ee63ed353b1891e0694d535c866b4bce6fa7ac3b63ff31d3594ea"
+      },
+      {
+        "work_id": "bp-work-1f6a7d43ab78708998e6d69c",
+        "workpaper_sha256": "ad7c28750265237e5841815979c14f81562b321b39f2965ccd56564029722e22"
+      }
+    ],
+    "active_fact_ids": [
+      {
+        "reading_work_id": "bp-work-1f6a7d43ab78708998e6d69c",
+        "fact_id": "B-01"
+      },
+      {
+        "reading_work_id": "bp-work-1f6a7d43ab78708998e6d69c",
+        "fact_id": "B-02"
+      },
+      {
+        "reading_work_id": "bp-work-1f6a7d43ab78708998e6d69c",
+        "fact_id": "B-03"
+      },
+      {
+        "reading_work_id": "bp-work-1f6a7d43ab78708998e6d69c",
+        "fact_id": "B-04"
+      },
+      {
+        "reading_work_id": "bp-work-1f6a7d43ab78708998e6d69c",
+        "fact_id": "B-05"
+      },
+      {
+        "reading_work_id": "bp-work-1f6a7d43ab78708998e6d69c",
+        "fact_id": "P-02"
+      },
+      {
+        "reading_work_id": "bp-work-1f6a7d43ab78708998e6d69c",
+        "fact_id": "P-03"
+      },
+      {
+        "reading_work_id": "bp-work-1f6a7d43ab78708998e6d69c",
+        "fact_id": "P-04"
+      },
+      {
+        "reading_work_id": "bp-work-1f6a7d43ab78708998e6d69c",
+        "fact_id": "P-05"
+      },
+      {
+        "reading_work_id": "bp-work-1f6a7d43ab78708998e6d69c",
+        "fact_id": "P-06"
+      },
+      {
+        "reading_work_id": "bp-work-1f6a7d43ab78708998e6d69c",
+        "fact_id": "P-07"
+      },
+      {
+        "reading_work_id": "bp-work-1f6a7d43ab78708998e6d69c",
+        "fact_id": "R-01"
+      },
+      {
+        "reading_work_id": "bp-work-1f6a7d43ab78708998e6d69c",
+        "fact_id": "R-02"
+      },
+      {
+        "reading_work_id": "bp-work-1f6a7d43ab78708998e6d69c",
+        "fact_id": "R-03"
+      },
+      {
+        "reading_work_id": "bp-work-1f6a7d43ab78708998e6d69c",
+        "fact_id": "R-04"
+      },
+      {
+        "reading_work_id": "bp-work-1f6a7d43ab78708998e6d69c",
+        "fact_id": "R-05"
+      },
+      {
+        "reading_work_id": "bp-work-1f6a7d43ab78708998e6d69c",
+        "fact_id": "S-01"
+      },
+      {
+        "reading_work_id": "bp-work-1f6a7d43ab78708998e6d69c",
+        "fact_id": "S-02"
+      },
+      {
+        "reading_work_id": "bp-work-1f6a7d43ab78708998e6d69c",
+        "fact_id": "S-05"
+      },
+      {
+        "reading_work_id": "bp-work-1f6a7d43ab78708998e6d69c",
+        "fact_id": "S-00"
+      },
+      {
+        "reading_work_id": "bp-work-1f6a7d43ab78708998e6d69c",
+        "fact_id": "O-02"
+      },
+      {
+        "reading_work_id": "bp-work-1f6a7d43ab78708998e6d69c",
+        "fact_id": "O-03"
+      },
+      {
+        "reading_work_id": "bp-work-1f6a7d43ab78708998e6d69c",
+        "fact_id": "O-01"
+      },
+      {
+        "reading_work_id": "bp-work-1f6a7d43ab78708998e6d69c",
+        "fact_id": "O-04"
+      },
+      {
+        "reading_work_id": "bp-work-1f6a7d43ab78708998e6d69c",
+        "fact_id": "C-04"
+      },
+      {
+        "reading_work_id": "bp-work-1f6a7d43ab78708998e6d69c",
+        "fact_id": "C-01"
+      },
+      {
+        "reading_work_id": "bp-work-1f6a7d43ab78708998e6d69c",
+        "fact_id": "C-02"
+      },
+      {
+        "reading_work_id": "bp-work-1f6a7d43ab78708998e6d69c",
+        "fact_id": "C-05"
+      },
+      {
+        "reading_work_id": "bp-work-1f6a7d43ab78708998e6d69c",
+        "fact_id": "C-06"
+      },
+      {
+        "reading_work_id": "bp-work-1f6a7d43ab78708998e6d69c",
+        "fact_id": "D-03"
+      },
+      {
+        "reading_work_id": "bp-work-1f6a7d43ab78708998e6d69c",
+        "fact_id": "D-01"
+      },
+      {
+        "reading_work_id": "bp-work-1f6a7d43ab78708998e6d69c",
+        "fact_id": "D-02"
+      },
+      {
+        "reading_work_id": "bp-work-1f6a7d43ab78708998e6d69c",
+        "fact_id": "D-04"
+      },
+      {
+        "reading_work_id": "bp-work-1f6a7d43ab78708998e6d69c",
+        "fact_id": "D-05"
+      },
+      {
+        "reading_work_id": "bp-work-1f6a7d43ab78708998e6d69c",
+        "fact_id": "M-01"
+      },
+      {
+        "reading_work_id": "bp-work-1f6a7d43ab78708998e6d69c",
+        "fact_id": "M-02"
+      },
+      {
+        "reading_work_id": "bp-work-1f6a7d43ab78708998e6d69c",
+        "fact_id": "M-03"
+      },
+      {
+        "reading_work_id": "bp-work-1f6a7d43ab78708998e6d69c",
+        "fact_id": "M-04"
+      },
+      {
+        "reading_work_id": "bp-work-1f6a7d43ab78708998e6d69c",
+        "fact_id": "M-05"
+      }
+    ]
+  },
+  "physical_pdf_pages_read": [
+    5,
+    7,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    24,
+    27,
+    28,
+    29,
+    94,
+    119,
+    122,
+    183
+  ],
+  "core": {
+    "C1": {
+      "supported": true,
+      "fact_ids": [
+        "B-01",
+        "B-02",
+        "B-05"
+      ],
+      "pages": [
+        10,
+        94
+      ]
+    },
+    "C2": {
+      "supported": true,
+      "fact_ids": [
+        "P-02",
+        "P-03",
+        "P-04",
+        "P-05",
+        "P-06"
+      ],
+      "pages": [
+        5,
+        12,
+        14,
+        15,
+        16
+      ]
+    },
+    "C3": {
+      "supported": true,
+      "fact_ids": [
+        "R-01",
+        "R-02",
+        "R-03",
+        "R-04",
+        "C-01"
+      ],
+      "pages": [
+        5,
+        16,
+        122
+      ]
+    }
+  },
+  "automatic_quality": {
+    "current_protocol_facts_checked": 39,
+    "supported_current_protocol_facts": 39,
+    "known_incorrect_current_facts": 0,
+    "unconfirmed_current_facts": 0,
+    "duplicate_groups": [
+      [
+        "B-01",
+        "B-02",
+        "B-05"
+      ],
+      [
+        "P-06",
+        "R-03"
+      ],
+      [
+        "P-07",
+        "C-06"
+      ],
+      [
+        "R-01",
+        "R-02",
+        "C-01",
+        "O-01"
+      ]
+    ],
+    "non_economic_disclosures_excluded": [
+      "S-00",
+      "M-05"
+    ],
+    "unique_economic_bundles_checked": 30,
+    "supported_unique_economic_bundles": 30,
+    "initial_draft_accuracy": "not_fully_assessed",
+    "historical_scores_used": false
+  },
+  "limits": [
+    "Three principal businesses have substantive product/customer/earning descriptions. The image is not rejected because exact product-revenue metrics or some other desirable numbers were not retained; those remain explicit acquisition/consumption gaps.",
+    "S-00 describes table organisation andM-05 is a disclosure checkbox. Both source checks pass but neither inflates economic-assertion accuracy or proves no economic change.",
+    "Self-developed travel products' gross recognition differs from agency commissions; franchising sales-mode689801630.14元 is not claimed to be franchise fees.",
+    "Integrated marketing is MICE/enterprise/government activity planning and service, not merely internet ad placement; own travel procurement and retail/distributor roles checked.",
+    "Net investment cash flow is actually positive24719714.96 vs1926381.16 in source19/20, so the growth statement is supported; company's stated cause retained, not independently inferred from generic investment intuition.",
+    "No claim that the3000-store network is all group-owned branches or that a2025–2026 season count isFY2025 only. No current numerical assertion of that season was exposed.",
+    "2 limited facts and21 API information gaps retained; unknown sales-mode statistical boundaries not treated as false whole-company facts. All39 current protocol facts checked directly against22 original PDF pages.",
+    "No source rewriting, new model call, main publication or whole-market/full-report correctness claim."
+  ]
+}

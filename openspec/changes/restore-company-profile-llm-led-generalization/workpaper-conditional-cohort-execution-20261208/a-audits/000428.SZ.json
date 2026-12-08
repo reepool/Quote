@@ -1,0 +1,425 @@
+{
+  "operator": "A",
+  "basis": "independent_original_source_review",
+  "instrument_id": "000428.SZ",
+  "automatic_binding": {
+    "report": {
+      "instrument_id": "000428.SZ",
+      "report_id": "asset_4f0632445a837fad975b0e1012640154",
+      "document_version": "2dee94336e8a911b9d45029b7844a84dad7b2c4a36835e276aabbdf554df39ed",
+      "report_period": "2025-12-31",
+      "published_at": "2026-04-27T16:00:00+00:00",
+      "document_type": "annual_report"
+    },
+    "export_sha256": "6d92f3ca6a7c2fc18e0f212b47877ea66050877ccf7bf5b83c56497808c02c04",
+    "readings": [
+      {
+        "work_id": "bp-work-1b3797803727069f47e2661d",
+        "workpaper_sha256": "1d3aec769403de61f937870fbde14700903470e81c78e0e593fa903dd1d9fec0"
+      },
+      {
+        "work_id": "bp-work-132bcbeb65ac1f818b772a75",
+        "workpaper_sha256": "6ce06d145bb1ff27ee7cf9b7f74068e3e74bf9c0d23297d105763bcfc4c8b68a"
+      },
+      {
+        "work_id": "bp-work-85e52dd3925a1f8ff47598b8",
+        "workpaper_sha256": "e63f6d6eccdf7e9bb6ceaef40124184708bd62f4deb5c77d8d834658206e3ecf"
+      }
+    ],
+    "active_fact_ids": [
+      {
+        "reading_work_id": "bp-work-132bcbeb65ac1f818b772a75",
+        "fact_id": "bsf-001"
+      },
+      {
+        "reading_work_id": "bp-work-132bcbeb65ac1f818b772a75",
+        "fact_id": "bsn-001"
+      },
+      {
+        "reading_work_id": "bp-work-132bcbeb65ac1f818b772a75",
+        "fact_id": "bsn-002"
+      },
+      {
+        "reading_work_id": "bp-work-132bcbeb65ac1f818b772a75",
+        "fact_id": "bsn-003"
+      },
+      {
+        "reading_work_id": "bp-work-132bcbeb65ac1f818b772a75",
+        "fact_id": "bsn-004"
+      },
+      {
+        "reading_work_id": "bp-work-132bcbeb65ac1f818b772a75",
+        "fact_id": "bsn-005"
+      },
+      {
+        "reading_work_id": "bp-work-132bcbeb65ac1f818b772a75",
+        "fact_id": "review-add:M:macro-001"
+      },
+      {
+        "reading_work_id": "bp-work-132bcbeb65ac1f818b772a75",
+        "fact_id": "psn-001"
+      },
+      {
+        "reading_work_id": "bp-work-132bcbeb65ac1f818b772a75",
+        "fact_id": "psn-002"
+      },
+      {
+        "reading_work_id": "bp-work-132bcbeb65ac1f818b772a75",
+        "fact_id": "psn-003"
+      },
+      {
+        "reading_work_id": "bp-work-132bcbeb65ac1f818b772a75",
+        "fact_id": "psn-004"
+      },
+      {
+        "reading_work_id": "bp-work-132bcbeb65ac1f818b772a75",
+        "fact_id": "review-add:M:macro-003"
+      },
+      {
+        "reading_work_id": "bp-work-132bcbeb65ac1f818b772a75",
+        "fact_id": "rmn-001"
+      },
+      {
+        "reading_work_id": "bp-work-132bcbeb65ac1f818b772a75",
+        "fact_id": "rmn-002"
+      },
+      {
+        "reading_work_id": "bp-work-132bcbeb65ac1f818b772a75",
+        "fact_id": "rmn-003"
+      },
+      {
+        "reading_work_id": "bp-work-132bcbeb65ac1f818b772a75",
+        "fact_id": "rmn-004"
+      },
+      {
+        "reading_work_id": "bp-work-132bcbeb65ac1f818b772a75",
+        "fact_id": "rmn-005"
+      },
+      {
+        "reading_work_id": "bp-work-132bcbeb65ac1f818b772a75",
+        "fact_id": "review-add:M:macro-002"
+      },
+      {
+        "reading_work_id": "bp-work-132bcbeb65ac1f818b772a75",
+        "fact_id": "smf-001"
+      },
+      {
+        "reading_work_id": "bp-work-132bcbeb65ac1f818b772a75",
+        "fact_id": "smf-002"
+      },
+      {
+        "reading_work_id": "bp-work-132bcbeb65ac1f818b772a75",
+        "fact_id": "smf-003"
+      },
+      {
+        "reading_work_id": "bp-work-132bcbeb65ac1f818b772a75",
+        "fact_id": "smf-004"
+      },
+      {
+        "reading_work_id": "bp-work-132bcbeb65ac1f818b772a75",
+        "fact_id": "smf-005"
+      },
+      {
+        "reading_work_id": "bp-work-132bcbeb65ac1f818b772a75",
+        "fact_id": "smf-006"
+      },
+      {
+        "reading_work_id": "bp-work-132bcbeb65ac1f818b772a75",
+        "fact_id": "oif-001"
+      },
+      {
+        "reading_work_id": "bp-work-132bcbeb65ac1f818b772a75",
+        "fact_id": "oif-002"
+      },
+      {
+        "reading_work_id": "bp-work-132bcbeb65ac1f818b772a75",
+        "fact_id": "oif-003"
+      },
+      {
+        "reading_work_id": "bp-work-132bcbeb65ac1f818b772a75",
+        "fact_id": "oin-001"
+      },
+      {
+        "reading_work_id": "bp-work-132bcbeb65ac1f818b772a75",
+        "fact_id": "oin-002"
+      },
+      {
+        "reading_work_id": "bp-work-132bcbeb65ac1f818b772a75",
+        "fact_id": "oin-003"
+      },
+      {
+        "reading_work_id": "bp-work-132bcbeb65ac1f818b772a75",
+        "fact_id": "cmf-001"
+      },
+      {
+        "reading_work_id": "bp-work-132bcbeb65ac1f818b772a75",
+        "fact_id": "cmf-002"
+      },
+      {
+        "reading_work_id": "bp-work-132bcbeb65ac1f818b772a75",
+        "fact_id": "cmf-003"
+      },
+      {
+        "reading_work_id": "bp-work-132bcbeb65ac1f818b772a75",
+        "fact_id": "cmn-001"
+      },
+      {
+        "reading_work_id": "bp-work-132bcbeb65ac1f818b772a75",
+        "fact_id": "cmn-002"
+      },
+      {
+        "reading_work_id": "bp-work-132bcbeb65ac1f818b772a75",
+        "fact_id": "odn-001"
+      },
+      {
+        "reading_work_id": "bp-work-132bcbeb65ac1f818b772a75",
+        "fact_id": "odn-002"
+      },
+      {
+        "reading_work_id": "bp-work-132bcbeb65ac1f818b772a75",
+        "fact_id": "odn-003"
+      },
+      {
+        "reading_work_id": "bp-work-132bcbeb65ac1f818b772a75",
+        "fact_id": "odn-004"
+      },
+      {
+        "reading_work_id": "bp-work-132bcbeb65ac1f818b772a75",
+        "fact_id": "odn-005"
+      },
+      {
+        "reading_work_id": "bp-work-132bcbeb65ac1f818b772a75",
+        "fact_id": "odn-006"
+      },
+      {
+        "reading_work_id": "bp-work-132bcbeb65ac1f818b772a75",
+        "fact_id": "odn-007"
+      },
+      {
+        "reading_work_id": "bp-work-132bcbeb65ac1f818b772a75",
+        "fact_id": "mcn-001"
+      },
+      {
+        "reading_work_id": "bp-work-132bcbeb65ac1f818b772a75",
+        "fact_id": "mcn-002"
+      },
+      {
+        "reading_work_id": "bp-work-132bcbeb65ac1f818b772a75",
+        "fact_id": "mcn-003"
+      },
+      {
+        "reading_work_id": "bp-work-85e52dd3925a1f8ff47598b8",
+        "fact_id": "bs-f01"
+      },
+      {
+        "reading_work_id": "bp-work-85e52dd3925a1f8ff47598b8",
+        "fact_id": "bs-f02"
+      },
+      {
+        "reading_work_id": "bp-work-85e52dd3925a1f8ff47598b8",
+        "fact_id": "bs-f03"
+      },
+      {
+        "reading_work_id": "bp-work-85e52dd3925a1f8ff47598b8",
+        "fact_id": "bs-n01"
+      },
+      {
+        "reading_work_id": "bp-work-85e52dd3925a1f8ff47598b8",
+        "fact_id": "bs-n02"
+      },
+      {
+        "reading_work_id": "bp-work-85e52dd3925a1f8ff47598b8",
+        "fact_id": "bs-n03"
+      },
+      {
+        "reading_work_id": "bp-work-85e52dd3925a1f8ff47598b8",
+        "fact_id": "review-add:M:finding-001"
+      },
+      {
+        "reading_work_id": "bp-work-85e52dd3925a1f8ff47598b8",
+        "fact_id": "rm-f01"
+      },
+      {
+        "reading_work_id": "bp-work-85e52dd3925a1f8ff47598b8",
+        "fact_id": "rm-n01"
+      },
+      {
+        "reading_work_id": "bp-work-85e52dd3925a1f8ff47598b8",
+        "fact_id": "rm-n02"
+      },
+      {
+        "reading_work_id": "bp-work-85e52dd3925a1f8ff47598b8",
+        "fact_id": "rm-n04"
+      },
+      {
+        "reading_work_id": "bp-work-85e52dd3925a1f8ff47598b8",
+        "fact_id": "sm-f01"
+      },
+      {
+        "reading_work_id": "bp-work-85e52dd3925a1f8ff47598b8",
+        "fact_id": "sm-f02"
+      },
+      {
+        "reading_work_id": "bp-work-85e52dd3925a1f8ff47598b8",
+        "fact_id": "sm-f03"
+      },
+      {
+        "reading_work_id": "bp-work-85e52dd3925a1f8ff47598b8",
+        "fact_id": "sm-f04"
+      },
+      {
+        "reading_work_id": "bp-work-85e52dd3925a1f8ff47598b8",
+        "fact_id": "sm-n01"
+      },
+      {
+        "reading_work_id": "bp-work-85e52dd3925a1f8ff47598b8",
+        "fact_id": "sm-n02"
+      }
+    ]
+  },
+  "physical_pdf_pages_read": [
+    7,
+    8,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    20,
+    21,
+    54,
+    90,
+    91,
+    106,
+    107,
+    145,
+    158,
+    159,
+    160
+  ],
+  "core": {
+    "C1": {
+      "supported": true,
+      "fact_ids": [
+        "bsn-002",
+        "bsn-003",
+        "bs-n01",
+        "review-add:M:macro-003"
+      ],
+      "pages": [
+        10,
+        11,
+        12,
+        91,
+        145
+      ]
+    },
+    "C2": {
+      "supported": true,
+      "fact_ids": [
+        "psn-001",
+        "psn-002",
+        "psn-003",
+        "smf-004",
+        "rm-n01"
+      ],
+      "pages": [
+        10,
+        11,
+        12
+      ]
+    },
+    "C3": {
+      "supported": true,
+      "fact_ids": [
+        "review-add:M:macro-001",
+        "review-add:M:macro-002",
+        "rmn-002",
+        "rmn-003",
+        "rmn-004",
+        "rmn-005",
+        "bs-n03",
+        "rm-n04"
+      ],
+      "pages": [
+        10,
+        12,
+        21,
+        54,
+        107,
+        158
+      ]
+    }
+  },
+  "automatic_quality": {
+    "current_protocol_facts_checked": 62,
+    "supported_current_protocol_facts": 62,
+    "known_incorrect_current_facts": 0,
+    "unconfirmed_current_facts": 0,
+    "duplicate_groups": [
+      [
+        "bsn-003",
+        "bs-n01"
+      ],
+      [
+        "psn-001",
+        "sm-n01"
+      ],
+      [
+        "psn-002",
+        "bs-n02"
+      ],
+      [
+        "psn-003",
+        "rm-n01",
+        "rm-n02",
+        "cmn-002",
+        "oin-001"
+      ],
+      [
+        "oif-001",
+        "bs-f01"
+      ],
+      [
+        "oif-002",
+        "odn-004",
+        "bs-f03"
+      ],
+      [
+        "rmn-004",
+        "bs-n03"
+      ],
+      [
+        "rmn-002",
+        "rm-n04"
+      ],
+      [
+        "smf-003",
+        "sm-f02",
+        "rm-f01"
+      ],
+      [
+        "smf-004",
+        "sm-f03"
+      ],
+      [
+        "rmn-005",
+        "sm-n02"
+      ]
+    ],
+    "unique_economic_bundles_checked": 46,
+    "supported_unique_economic_bundles": 46,
+    "initial_draft_accuracy": "not_fully_assessed",
+    "historical_scores_used": false
+  },
+  "limits": [
+    "Base reviewed reading plus automatically source-checked enrichment are evaluated together; superseded first-read excluded. Supplement contains substantial duplication and is not counted as62 independent information gains.",
+    "Managed hotel36=29opened+7pending; total55 includes19direct+36managed. Management is not asset ownership. Asset-operation industry revenue and rental product revenue are different slices; sale-leaseback rent is an expense arrangement, not the company's rental income.",
+    "Fees follow the disclosed policy; specific hotel owner/operator responsibilities and exact management-fee basis remain undisclosed. Do not infer contractual terms.",
+    "Income, customer/supplier concentration and cost proportions preserve their original table denominators; no segment table is forced because statutory note says no reportable segments.",
+    "sm-f01 explicitly has2025 and2024 metrics; periods independently checked. Margin-change narrative is a difference in margins, while raw percentage-symbol movement is retained as disclosed; not a general relative growth rate.",
+    "2026 plans and unspecified-year property exit remain distinct from2025 realised operation. Minority shareholder bankruptcy is a disclosed conditional control-impact statement, not a claim that all later control changes are impossible.",
+    "10 limited current facts and32 information gaps retained, not treated as whole-profile rejection. No new models or main publication."
+  ]
+}

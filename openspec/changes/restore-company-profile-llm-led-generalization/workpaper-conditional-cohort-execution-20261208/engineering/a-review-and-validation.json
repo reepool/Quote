@@ -1,0 +1,92 @@
+{
+  "state": "A_finite_review_complete_no_remaining_scope_blocker",
+  "review_scope": "Four production files, six generic unit tests, actual saved-input proofs and original owner isolated delivery. No broad architecture or speculative rule work.",
+  "fixes": [
+    {
+      "issue": "report-local unique zero-padding selection aliases were rejected before extraction",
+      "classification": "A_real_business_blocker",
+      "result": "fixed in original selection consumption; initial/reselection/resume and unchanged raw receipts verified"
+    },
+    {
+      "issue": "review material reconstructed from filtered scope differed from original extraction material",
+      "classification": "A_real_business_blocker",
+      "result": "fixed by bound effective selection receipt through existing runtime seed owner; literal checks retained"
+    },
+    {
+      "issue": "runtime always supplies empty receipt collection for some valid legacy seeds",
+      "classification": "A_direct_compatibility_risk_found_in_review",
+      "result": "None and [] keep former exact reconstruction; nonempty material must be hash-bound; actual legacy positive and actual mismatch rejection verified"
+    },
+    {
+      "issue": "one historic subsidiary relationship promoted to year-end status",
+      "classification": "A_semantic_delivery_error",
+      "result": "protected locally via existing UseReview; raw error remains scored, no programmatic semantic rule or new model call"
+    }
+  ],
+  "verification": {
+    "generic_unit_command": "source scripts/quote_dev_env.sh; /home/python/miniconda3/envs/Quote/bin/python -B -m pytest -q tests/unit/test_research/test_company_profile_6hf_section_id_consumption.py",
+    "generic_unit_result": "6 passed",
+    "actual_saved_source_proof": "../../workpaper-saved-input-consumption-fix-20261208/engineering/b2-source-consistency-result.json",
+    "actual_saved_source_result": "11/11 before runtime cleanup; persistent replay separately recorded there; no provider call",
+    "compatibility_command": "source scripts/quote_dev_env.sh; /home/python/miniconda3/envs/Quote/bin/python -B -m pytest -q tests/unit/test_research/test_company_profile_workpaper_source_recovery.py tests/unit/test_research/test_company_profile_workpaper_continuation.py tests/unit/test_research/test_company_profile_6gv_fallback_review.py",
+    "compatibility_result": "66 passed,1 failed",
+    "compatibility_failure": {
+      "test": "test_local_layout_recovery_survives_runtime_writer_and_review_seed",
+      "line": 310,
+      "actual": "shared-pdf-layout-with-native-fallback.structured-notes.v3",
+      "expected": "shared-pdf-layout-with-native-fallback.v2",
+      "classification": "C_preexisting_default_version_assertion",
+      "baseline_evidence": "A invoked the exact unchanged test function with actual frozen HE application module, MonkeyPatch and isolated TemporaryDirectory; same line310 assertion reproduced. Initial pytest wrapper could not load conftest under sealed bootstrap, so it was not counted as a baseline test result.",
+      "action": "Not modified; not a regression introduced by HF or silently marked green."
+    },
+    "static": "Ruff --select F on four source files + new unit test passes; new unit test full Ruff passes; scoped source/test/card diff --check passes. Broad source style check was not green and is not claimed green.",
+    "full_staged_diff_check": "Exit2 only in generated export/annual_profiles.md (2649 original-layout trailing-space lines) and export/profiles.csv (11 valid CSV CRLF lines). Classified B nonblocking preserved-source formatting; exact owner output/hash is not rewritten for whitespace. No new source/test/card whitespace error.",
+    "openspec": "openspec validate restore-company-profile-llm-led-generalization --strict passed",
+    "delivery": "10 isolated profiles match original source annual views; original query/export/fresh equality. Jiangsu still deferred/no quality_review; protected920029 has31 visible and exact original3-reading lineage.",
+    "audit_arithmetic": [
+      405,
+      404,
+      334,
+      333,
+      1
+    ],
+    "archive": {
+      "verified_original_files": 333,
+      "raw_receipts": 113,
+      "sha256": "645fb58220b8a839dcc54bf75f94ded6a59549ce2a8c85aa43e0449570f3bbbb",
+      "base_archive_sha256": "254f6991956eeec0ee6dc001b1d4712c8f5e30401c44cdff9f37aeb818b27151"
+    }
+  },
+  "invariants": {
+    "main_files": 601,
+    "main_aggregate_sha256": "1b91b8f5406a6a2544f26767c3ff5bc7967e42e1b1a2947284652df9404508f9",
+    "hash_method": "sha256(json.dumps({repo-relative file path:sha256(bytes) for every main file},sort_keys=True).encode())",
+    "shared13_two_dirty_core_files_and_three_historical_archives_unchanged": true,
+    "preexisting_dirty_document_bodies_unchanged": true,
+    "main_writes": 0,
+    "new_HF_provider_calls": 0,
+    "original_HE_source_or_scores_mutated": false,
+    "concurrent_commits": "a0baaf8b,3db08028,1464ebc0 advanced the shared master after HE frozenfe8; unrelated corporate-action files only, profile owner base blobs unchanged. Do not amend/revert or absorb their uncommitted changes."
+  },
+  "efficiency": {
+    "A_active_review_time": "unknown_not_metered",
+    "B_times": "see focused proof, not the business wall clock",
+    "no_new_model_wait": true,
+    "no_duplicate_formal_replay": true
+  },
+  "cleanup": {
+    "state": "completed_after_archive_and_no_open_handles_check",
+    "deleted_owned_temporary_roots": [
+      "data/QuoteBak/company-profile-6hc-b2-6he-run-V8RZfAPr",
+      "data/QuoteBak/company-profile-6hb-b2-6hc-6he-run-V8RZfAPr",
+      "data/QuoteBak/company-profile-6hc-b2-6he-seed-H9J4UTPg",
+      "data/QuoteBak/company-profile-6he-a-TzcumM7n",
+      "data/QuoteBak/pytest-of-python/pytest-88",
+      "openspec/changes/restore-company-profile-llm-led-generalization/workpaper-conditional-cohort-execution-20261208/delivery/logs"
+    ],
+    "released_apparent_file_bytes": 91249446,
+    "recoverability": "Originals in verified HC base + HE overlay, isolated delivery and HF minimal context; DB/log/app/temp copies rebuildable. PDF/native official cache and unrelated roots preserved.",
+    "HF_minimal_context_replay": "3 focused cases passed with all reads of original HE/other QuoteBak roots audit-denied; no need to retain full original JS checkpoint or native pages."
+  },
+  "git": "Only owned code/new evidence/cards and prefix-only doc deltas may be committed; unrelated preexisting changes remain."
+}

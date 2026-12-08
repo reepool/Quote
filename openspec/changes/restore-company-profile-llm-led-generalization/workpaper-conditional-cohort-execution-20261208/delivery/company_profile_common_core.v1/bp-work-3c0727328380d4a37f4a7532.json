@@ -1,0 +1,2723 @@
+{
+  "schema_version": "company_profile_common_core_runtime.v3",
+  "storage_namespace": "company_profile_common_core.v1",
+  "writer": "company_profile_research_writer.v1",
+  "production_authorization": "not_authorized",
+  "work_id": "bp-work-3c0727328380d4a37f4a7532",
+  "report": {
+    "instrument_id": "603598.SH",
+    "report_id": "asset_d4ecca137bd614ed7a0d5c08e3c0af47",
+    "document_version": "a70f1d11c06407f2ea0cb816e0889a4e1de3db6beec412b9353ffea302b22afa",
+    "report_period": "2025-12-31",
+    "published_at": "2026-04-27T16:00:00+00:00",
+    "document_type": "annual_report"
+  },
+  "assessment": {
+    "mapping_version": "company_profile_common_core_mapping.v1",
+    "production_authorization": "not_authorized",
+    "report": {
+      "instrument_id": "603598.SH",
+      "report_id": "asset_d4ecca137bd614ed7a0d5c08e3c0af47",
+      "document_version": "a70f1d11c06407f2ea0cb816e0889a4e1de3db6beec412b9353ffea302b22afa",
+      "report_period": "2025-12-31",
+      "published_at": "2026-04-27T16:00:00+00:00",
+      "document_type": "annual_report"
+    },
+    "principal_business": {
+      "dimension_id": "principal_business",
+      "answered": false,
+      "supporting_record_ids": [],
+      "evidence_ids": [],
+      "excerpt": null,
+      "anchor": null,
+      "missing_reason": "no_accepted_evidence"
+    },
+    "products_services": {
+      "dimension_id": "products_services",
+      "answered": false,
+      "supporting_record_ids": [],
+      "evidence_ids": [],
+      "excerpt": null,
+      "anchor": null,
+      "missing_reason": "no_accepted_evidence"
+    },
+    "revenue_model": {
+      "dimension_id": "revenue_model",
+      "answered": false,
+      "supporting_record_ids": [],
+      "evidence_ids": [],
+      "excerpt": null,
+      "anchor": null,
+      "missing_reason": "no_accepted_evidence"
+    },
+    "core_complete": false
+  },
+  "activated_chapters": [],
+  "evidence_gap_codes": [],
+  "provider_calls": [
+    "select_profile_sections",
+    "extract_profile_workpaper",
+    "review_profile_workpaper",
+    "review_profile_workpaper",
+    "repair_profile_workpaper",
+    "verify_profile_workpaper_repair"
+  ],
+  "provider_blocked": false,
+  "execution": {
+    "schema_version": "company_profile_execution_record.v1",
+    "production_authorization": "not_authorized",
+    "input_identity": {
+      "instrument_id": "603598.SH",
+      "report_id": "asset_d4ecca137bd614ed7a0d5c08e3c0af47",
+      "document_version": "a70f1d11c06407f2ea0cb816e0889a4e1de3db6beec412b9353ffea302b22afa",
+      "report_period": "2025-12-31",
+      "policy_version": "company_profile_common_core_mapping.v2",
+      "processing_identity": {
+        "enrichment_unread_recovery": "empty_non_target_unread_status.v1",
+        "execution_mode": "provider",
+        "focused_review_shard_size": 10,
+        "logical_request_timeout_seconds": 2700.0,
+        "max_layout_characters": 500000,
+        "max_section_characters": 160000,
+        "max_selected_total_characters": 80000,
+        "preprocessing_version": "toc_sections_native_layout.v9.nested-parenthetical-items",
+        "product_contract": "company_profile_product_contract.2026-11-11.chapter-workpaper.v9",
+        "prompt_version": "company_profile_workpaper.2026-12-01.stage-bound.v24",
+        "quality_review_profile": "workpaper_review",
+        "reading_strategy": "chapter_workpaper_v1",
+        "repair_profile": "semantic_extraction",
+        "review_max_output_tokens": 60000,
+        "section_guide_version": "company_profile_section_guide.2026-12-06.focused-review.v11",
+        "semantic_policy": "company_profile_llm_led.v2",
+        "semantic_reuse": false,
+        "source_binding_policy": "company_workpaper_source_literals.equivalent-spellings.v9",
+        "task_route_snapshots": [
+          {
+            "config_fingerprint": "8b830b2f142dbf6234bdff6188265a1ec080c4fc0527a8ce7711a26eeb15120b",
+            "logical_seconds": 2700.0,
+            "members": [
+              {
+                "host": "scorpio.reepool.com",
+                "model": "deepseek-v4-flash",
+                "name": "semantic_extraction__scorpio_deepseek",
+                "resource": "scorpio:deepseek"
+              },
+              {
+                "host": "open.bigmodel.cn",
+                "model": "glm-5.3-flash",
+                "name": "semantic_extraction__zai",
+                "resource": "zai"
+              },
+              {
+                "host": "api.deepseek.com",
+                "model": "deepseek-flash",
+                "name": "semantic_extraction__deepseek",
+                "resource": "deepseek"
+              }
+            ],
+            "name": "semantic_extraction",
+            "pool": "shared_semantic",
+            "route_fingerprint": "071b70ff9d66daad2bc596512eb5cc12d4903d6b1880540d9533a743652f71d9"
+          },
+          {
+            "config_fingerprint": "8d003c6de499c2efe35f0a440f8ff39a789011088215193f0011e24aa6e8c6e9",
+            "logical_seconds": 2700.0,
+            "members": [
+              {
+                "host": "scorpio.reepool.com",
+                "model": "grok-4.7",
+                "name": "workpaper_review__scorpio_grok",
+                "resource": "scorpio:grok"
+              },
+              {
+                "host": "scorpio.reepool.com",
+                "model": "gpt-6.2-sol",
+                "name": "workpaper_review__scorpio_chatgpt_sol",
+                "resource": "scorpio:chatgpt"
+              },
+              {
+                "host": "scorpio.reepool.com",
+                "model": "deepseek-v4-flash",
+                "name": "workpaper_review__scorpio_deepseek",
+                "resource": "scorpio:deepseek"
+              },
+              {
+                "host": "api.deepseek.com",
+                "model": "deepseek-flash",
+                "name": "workpaper_review__deepseek",
+                "resource": "deepseek"
+              }
+            ],
+            "name": "workpaper_review",
+            "pool": "workpaper_review",
+            "route_fingerprint": "be576e9c85a9e5451cd787ce53d2961c01db33ba928e815b87b35390e6b4a69f"
+          }
+        ],
+        "workpaper_business_role_review_policy": "source_business_roles.v3.independent-narratives",
+        "workpaper_enrichment": {
+          "base_work_id": "bp-work-917ef11d5155d0326462ce4f",
+          "base_workpaper_sha256": "71608d46f68b76d656486855494ca20b9e60ac2e2e6c9e4109baa4508c9ca41d",
+          "report": {
+            "document_type": "annual_report",
+            "document_version": "a70f1d11c06407f2ea0cb816e0889a4e1de3db6beec412b9353ffea302b22afa",
+            "instrument_id": "603598.SH",
+            "published_at": "2026-04-27T16:00:00+00:00",
+            "report_id": "asset_d4ecca137bd614ed7a0d5c08e3c0af47",
+            "report_period": "2025-12-31"
+          },
+          "request_id": "source-gap-4e7934250992463293c043b6a865030c01e871348baebe9043fd9de13a7729e7",
+          "schema_version": "company_profile_enrichment.v1",
+          "targets": [
+            {
+              "element": "revenue_model",
+              "question": "数字营销媒介代理合同中，客户按哪些项目和计价依据向公司结算？如结算涉及媒体投放款，公司如何判断哪些款项属于自身有权取得并确认为收入的对价？"
+            }
+          ]
+        },
+        "workpaper_explicit_run": true,
+        "workpaper_format_recovery": "local_shape_before_retry.v3",
+        "workpaper_gateway_json_contract": "json_object_local_shape.v1",
+        "workpaper_high_output_budget": "tiered_5x_10x.v1",
+        "workpaper_long_text_char_threshold": 40000,
+        "workpaper_long_text_max_output_tokens": 120000,
+        "workpaper_max_output_tokens": 60000,
+        "workpaper_metric_format_policy": "source_metric_unparsed_value_null.v4.local-preservation",
+        "workpaper_metric_limit_policy": "source_review_exact_metric_limits.v1",
+        "workpaper_output_format": "compact_minified_core.v1",
+        "workpaper_review_owner_binding_policy": "unique_existing_fact_id.v1",
+        "workpaper_review_policy": "company_profile_workpaper_review.v19.focused-source-review",
+        "workpaper_source_acquisition_policy": "source_acquisition.v1",
+        "workpaper_source_follow_up": false,
+        "workpaper_source_request_context": {
+          "parent_work_id": "bp-work-917ef11d5155d0326462ce4f",
+          "parent_workpaper_sha256": "71608d46f68b76d656486855494ca20b9e60ac2e2e6c9e4109baa4508c9ca41d",
+          "report": {
+            "document_type": "annual_report",
+            "document_version": "a70f1d11c06407f2ea0cb816e0889a4e1de3db6beec412b9353ffea302b22afa",
+            "instrument_id": "603598.SH",
+            "published_at": "2026-04-27T16:00:00+00:00",
+            "report_id": "asset_d4ecca137bd614ed7a0d5c08e3c0af47",
+            "report_period": "2025-12-31"
+          },
+          "requests": [
+            {
+              "element": "revenue_model",
+              "priority": "core",
+              "question": "数字营销媒介代理合同中，客户按哪些项目和计价依据向公司结算？如结算涉及媒体投放款，公司如何判断哪些款项属于自身有权取得并确认为收入的对价？",
+              "reason": "现有材料说明了公司选媒体、媒体执行投放的分工，也说明了收入确认时点，但排期单或实际消耗金额并不足以解释公司在主要数字营销业务中如何取得报酬。",
+              "request_id": "source-request-4b354c4a0212d88d8f8791f4"
+            }
+          ]
+        },
+        "workpaper_split_extraction_fallback": "two_phase_4plus4.v1",
+        "workpaper_subject_scope_limit_policy": "source_review_exact_subject_limits.v1"
+      }
+    },
+    "scope_digests": {},
+    "model_attempts": [],
+    "token_budget": {
+      "total_token_budget": 15000000,
+      "extract_max_output_tokens": 4000,
+      "verify_max_output_tokens": 2000,
+      "tokens_used": 470946,
+      "tokens_remaining": 14529054
+    },
+    "scope_token_allocations": {},
+    "transport_retries": 0,
+    "semantic_disputes": [],
+    "predecessor_lineage": []
+  },
+  "legacy_writers_invoked": [],
+  "workpaper": {
+    "schema_version": "company_profile_workpaper.v1",
+    "origin": "llm_generated",
+    "report": {
+      "instrument_id": "603598.SH",
+      "report_id": "asset_d4ecca137bd614ed7a0d5c08e3c0af47",
+      "document_version": "a70f1d11c06407f2ea0cb816e0889a4e1de3db6beec412b9353ffea302b22afa",
+      "report_period": "2025-12-31",
+      "published_at": "2026-04-27T16:00:00+00:00",
+      "document_type": "annual_report"
+    },
+    "reading_scope": {
+      "sections": [
+        {
+          "section_id": "section-0012",
+          "section_path": [
+            "第一节 释义"
+          ],
+          "start_page": 5,
+          "end_page": 7,
+          "rationale": "定向问题聚焦数字营销媒介代理合同的结算项目与计价依据，以及涉及媒体投放款时公司对自身有权取得并确认为收入对价的判断（总额/净额、主要责任人判断）。据此组合：①section-0035业务情况整块（含品牌营销、社交营销、电商营销与运营服务、数据咨询服务四个子节），说明各业务交付什么、如何收费，是结算计价依据的业务来源；②section-0613「34、收入」完整块（含按业务类型披露的收入确认和计量会计政策、履约时段/时点判断条件、同类业务不同经营模式下的确认差异），直接回答公司对投放款是否拥有控制权、按总额或净额确认的判断标准；③section-0944「61、营业收入和营业成本」完整块（含收入成本构成、按业务类型的分解信息、履约义务与剩余履约义务说明），以报告口径印证各业务收入权重及对应确认方式；④section-0363与section-0365关键审计事项「收入确认」，其明确引用财务报表附注七、38和七、61并描述函证客户收入、截止性测试等程序，佐证媒介代理收入确认属重大判断领域；⑤section-0012释义节，为业务术语与统计口径提供紧凑定义。各节互为补充、均为完整成块的报告本地内容。"
+        },
+        {
+          "section_id": "section-0035",
+          "section_path": [
+            "第三节 管理层讨论与分析",
+            "一、报告期内公司从事的业务情况"
+          ],
+          "start_page": 12,
+          "end_page": 13,
+          "rationale": "定向问题聚焦数字营销媒介代理合同的结算项目与计价依据，以及涉及媒体投放款时公司对自身有权取得并确认为收入对价的判断（总额/净额、主要责任人判断）。据此组合：①section-0035业务情况整块（含品牌营销、社交营销、电商营销与运营服务、数据咨询服务四个子节），说明各业务交付什么、如何收费，是结算计价依据的业务来源；②section-0613「34、收入」完整块（含按业务类型披露的收入确认和计量会计政策、履约时段/时点判断条件、同类业务不同经营模式下的确认差异），直接回答公司对投放款是否拥有控制权、按总额或净额确认的判断标准；③section-0944「61、营业收入和营业成本」完整块（含收入成本构成、按业务类型的分解信息、履约义务与剩余履约义务说明），以报告口径印证各业务收入权重及对应确认方式；④section-0363与section-0365关键审计事项「收入确认」，其明确引用财务报表附注七、38和七、61并描述函证客户收入、截止性测试等程序，佐证媒介代理收入确认属重大判断领域；⑤section-0012释义节，为业务术语与统计口径提供紧凑定义。各节互为补充、均为完整成块的报告本地内容。"
+        },
+        {
+          "section_id": "section-0363",
+          "section_path": [
+            "第八节 财务报告",
+            "三、 关键审计事项"
+          ],
+          "start_page": 72,
+          "end_page": 72,
+          "rationale": "定向问题聚焦数字营销媒介代理合同的结算项目与计价依据，以及涉及媒体投放款时公司对自身有权取得并确认为收入对价的判断（总额/净额、主要责任人判断）。据此组合：①section-0035业务情况整块（含品牌营销、社交营销、电商营销与运营服务、数据咨询服务四个子节），说明各业务交付什么、如何收费，是结算计价依据的业务来源；②section-0613「34、收入」完整块（含按业务类型披露的收入确认和计量会计政策、履约时段/时点判断条件、同类业务不同经营模式下的确认差异），直接回答公司对投放款是否拥有控制权、按总额或净额确认的判断标准；③section-0944「61、营业收入和营业成本」完整块（含收入成本构成、按业务类型的分解信息、履约义务与剩余履约义务说明），以报告口径印证各业务收入权重及对应确认方式；④section-0363与section-0365关键审计事项「收入确认」，其明确引用财务报表附注七、38和七、61并描述函证客户收入、截止性测试等程序，佐证媒介代理收入确认属重大判断领域；⑤section-0012释义节，为业务术语与统计口径提供紧凑定义。各节互为补充、均为完整成块的报告本地内容。"
+        },
+        {
+          "section_id": "section-0365",
+          "section_path": [
+            "第八节 财务报告",
+            "七、38 和财务报表附注七、61"
+          ],
+          "start_page": 72,
+          "end_page": 73,
+          "rationale": "定向问题聚焦数字营销媒介代理合同的结算项目与计价依据，以及涉及媒体投放款时公司对自身有权取得并确认为收入对价的判断（总额/净额、主要责任人判断）。据此组合：①section-0035业务情况整块（含品牌营销、社交营销、电商营销与运营服务、数据咨询服务四个子节），说明各业务交付什么、如何收费，是结算计价依据的业务来源；②section-0613「34、收入」完整块（含按业务类型披露的收入确认和计量会计政策、履约时段/时点判断条件、同类业务不同经营模式下的确认差异），直接回答公司对投放款是否拥有控制权、按总额或净额确认的判断标准；③section-0944「61、营业收入和营业成本」完整块（含收入成本构成、按业务类型的分解信息、履约义务与剩余履约义务说明），以报告口径印证各业务收入权重及对应确认方式；④section-0363与section-0365关键审计事项「收入确认」，其明确引用财务报表附注七、38和七、61并描述函证客户收入、截止性测试等程序，佐证媒介代理收入确认属重大判断领域；⑤section-0012释义节，为业务术语与统计口径提供紧凑定义。各节互为补充、均为完整成块的报告本地内容。"
+        },
+        {
+          "section_id": "section-0613",
+          "section_path": [
+            "第八节 财务报告",
+            "五、重要会计政策及会计估计",
+            "34、 收入"
+          ],
+          "start_page": 108,
+          "end_page": 109,
+          "rationale": "定向问题聚焦数字营销媒介代理合同的结算项目与计价依据，以及涉及媒体投放款时公司对自身有权取得并确认为收入对价的判断（总额/净额、主要责任人判断）。据此组合：①section-0035业务情况整块（含品牌营销、社交营销、电商营销与运营服务、数据咨询服务四个子节），说明各业务交付什么、如何收费，是结算计价依据的业务来源；②section-0613「34、收入」完整块（含按业务类型披露的收入确认和计量会计政策、履约时段/时点判断条件、同类业务不同经营模式下的确认差异），直接回答公司对投放款是否拥有控制权、按总额或净额确认的判断标准；③section-0944「61、营业收入和营业成本」完整块（含收入成本构成、按业务类型的分解信息、履约义务与剩余履约义务说明），以报告口径印证各业务收入权重及对应确认方式；④section-0363与section-0365关键审计事项「收入确认」，其明确引用财务报表附注七、38和七、61并描述函证客户收入、截止性测试等程序，佐证媒介代理收入确认属重大判断领域；⑤section-0012释义节，为业务术语与统计口径提供紧凑定义。各节互为补充、均为完整成块的报告本地内容。"
+        },
+        {
+          "section_id": "section-0944",
+          "section_path": [
+            "第八节 财务报告",
+            "二、将重分类进损益",
+            "61、 营业收入和营业成本"
+          ],
+          "start_page": 155,
+          "end_page": 157,
+          "rationale": "定向问题聚焦数字营销媒介代理合同的结算项目与计价依据，以及涉及媒体投放款时公司对自身有权取得并确认为收入对价的判断（总额/净额、主要责任人判断）。据此组合：①section-0035业务情况整块（含品牌营销、社交营销、电商营销与运营服务、数据咨询服务四个子节），说明各业务交付什么、如何收费，是结算计价依据的业务来源；②section-0613「34、收入」完整块（含按业务类型披露的收入确认和计量会计政策、履约时段/时点判断条件、同类业务不同经营模式下的确认差异），直接回答公司对投放款是否拥有控制权、按总额或净额确认的判断标准；③section-0944「61、营业收入和营业成本」完整块（含收入成本构成、按业务类型的分解信息、履约义务与剩余履约义务说明），以报告口径印证各业务收入权重及对应确认方式；④section-0363与section-0365关键审计事项「收入确认」，其明确引用财务报表附注七、38和七、61并描述函证客户收入、截止性测试等程序，佐证媒介代理收入确认属重大判断领域；⑤section-0012释义节，为业务术语与统计口径提供紧凑定义。各节互为补充、均为完整成块的报告本地内容。"
+        }
+      ],
+      "unread_or_deferred": [
+        "section-0040~0045 行业政策环境与竞争格局：与合同结算和收入确认判断无直接关系",
+        "section-0046~0053 报告期经营情况讨论与创新业务布局：属期间经营回顾，非结算与确认依据的直接来源",
+        "section-0054~0059 核心竞争力泛述：泛化内容，定向问题不需要",
+        "section-0065~0068、section-0071~0073 主营业务收入成本分解表、section-0077 客户及供应商集中度：定向问题未涉及；如后续需收入权重明细或供应链位置可补读",
+        "section-0380起 财务报表主表及附注其余项目（金融工具、政府补助、租赁、商誉等会计政策与注释）：与媒介代理结算判断无关",
+        "section-1084 关联方及关联交易、section-1106 股份支付、section-1185 补充资料等：非定向阅读范围，本次未读"
+      ],
+      "selection_rationale": "定向问题聚焦数字营销媒介代理合同的结算项目与计价依据，以及涉及媒体投放款时公司对自身有权取得并确认为收入对价的判断（总额/净额、主要责任人判断）。据此组合：①section-0035业务情况整块（含品牌营销、社交营销、电商营销与运营服务、数据咨询服务四个子节），说明各业务交付什么、如何收费，是结算计价依据的业务来源；②section-0613「34、收入」完整块（含按业务类型披露的收入确认和计量会计政策、履约时段/时点判断条件、同类业务不同经营模式下的确认差异），直接回答公司对投放款是否拥有控制权、按总额或净额确认的判断标准；③section-0944「61、营业收入和营业成本」完整块（含收入成本构成、按业务类型的分解信息、履约义务与剩余履约义务说明），以报告口径印证各业务收入权重及对应确认方式；④section-0363与section-0365关键审计事项「收入确认」，其明确引用财务报表附注七、38和七、61并描述函证客户收入、截止性测试等程序，佐证媒介代理收入确认属重大判断领域；⑤section-0012释义节，为业务术语与统计口径提供紧凑定义。各节互为补充、均为完整成块的报告本地内容。",
+      "stop_reason": "定向选读已覆盖结算计价依据、收入确认政策、收入分解信息与审计关键事项，问题可答，选读完成。",
+      "transcription_version": "shared-pdf-pypdf-layout.structured-notes.v1.table-column-uncertainty.v10"
+    },
+    "elements": {
+      "business_structure": {
+        "status": "unclear",
+        "facts": [],
+        "limitations": [
+          "原缺项说明因源审意见M:limitations-1暂停采用；仅核所选来源，未读范围仍未知。",
+          "独立业务叙述缺项：narrative_facts未提供、为空或格式错误；不代表核心完整。"
+        ]
+      },
+      "products_services": {
+        "status": "unclear",
+        "facts": [],
+        "limitations": [
+          "原缺项说明因源审意见M:limitations-1暂停采用；仅核所选来源，未读范围仍未知。",
+          "独立业务叙述缺项：narrative_facts未提供、为空或格式错误；不代表核心完整。"
+        ]
+      },
+      "revenue_model": {
+        "status": "observed",
+        "facts": [
+          {
+            "fact_id": "revenue_model-f1",
+            "text": "报告按商品类型披露，数字营销业务本期营业收入和营业成本分别为8,234,165,336.11元和7,971,506,328.73元。",
+            "subject_scope": "business_segment",
+            "period": "2025年度",
+            "evidence_ids": [
+              "source-0012"
+            ],
+            "metrics": [
+              {
+                "name": "数字营销营业收入",
+                "raw_value": "8,234,165,336.11",
+                "value": "8234165336.11",
+                "unit": "元",
+                "source_unit": null,
+                "currency": "人民币",
+                "subject_scope": "business_segment",
+                "period": "2025年度",
+                "comparison_basis": null,
+                "qualifier": "exact",
+                "uncertainty_reason": null
+              },
+              {
+                "name": "数字营销营业成本",
+                "raw_value": "7,971,506,328.73",
+                "value": "7971506328.73",
+                "unit": "元",
+                "source_unit": null,
+                "currency": "人民币",
+                "subject_scope": "business_segment",
+                "period": "2025年度",
+                "comparison_basis": null,
+                "qualifier": "exact",
+                "uncertainty_reason": null
+              }
+            ],
+            "uncertainty_reason": null
+          },
+          {
+            "fact_id": "revenue_model-n1",
+            "text": "报告披露，本集团在履行合同履约义务、即客户取得相关商品或服务控制权时确认收入；交易价格是本集团因向客户转让商品或服务而预期有权收取的对价金额，不包括代第三方收取的款项。",
+            "subject_scope": "consolidated_group",
+            "period": "2025年度",
+            "evidence_ids": [
+              "source-0009"
+            ],
+            "metrics": [],
+            "uncertainty_reason": null
+          },
+          {
+            "fact_id": "revenue_model-n2",
+            "text": "对数字营销业务，公司承接互联网媒介代理后按客户要求选择媒体并签订投放合同，由媒体按投放计划执行广告发布；公司根据客户、媒体确认的排期单或实际消耗金额，在广告播放当月确认对应收入及成本。",
+            "subject_scope": "consolidated_group",
+            "period": "2025年度",
+            "evidence_ids": [
+              "source-0009"
+            ],
+            "metrics": [],
+            "uncertainty_reason": null
+          },
+          {
+            "fact_id": "revenue_model-n3",
+            "text": "数字营销业务中，纯投放类项目按排期单、订单分期确认收入；非纯投放类项目在项目结束后一次性确认收入。",
+            "subject_scope": "consolidated_group",
+            "period": "2025年度",
+            "evidence_ids": [
+              "source-0009"
+            ],
+            "metrics": [],
+            "uncertainty_reason": null
+          },
+          {
+            "fact_id": "revenue_model-n4",
+            "text": "关键审计事项披露，审计程序选取样本检查与收入确认相关的支持性文件，包括合同、排期单、媒体平台数据、客户结算单等，以评价收入确认是否符合会计准则。",
+            "subject_scope": "consolidated_group",
+            "period": "2025年度",
+            "evidence_ids": [
+              "source-0007"
+            ],
+            "metrics": [],
+            "uncertainty_reason": null
+          }
+        ],
+        "limitations": [
+          "本次读取的收入确认章节未明确披露数字营销媒介代理中媒体投放款按总额或净额确认的具体结论及主要责任人判断细节；仅能依据交易价格定义和按客户/媒体确认排期单或实际消耗金额确认收入及成本的会计政策回答。",
+          "报告在‘同类业务采用不同经营模式涉及不同收入确认方式及计量方法’处勾选不适用；该勾选仅反映该披露项状态，不构成对总额/净额判断或经营模式不存在差异的结论。",
+          "本次仅摘录数字营销分部金额，未展开其他业务分部金额。"
+        ]
+      },
+      "scale_and_mix": {
+        "status": "unclear",
+        "facts": [],
+        "limitations": [
+          "原缺项说明因源审意见M:limitations-1暂停采用；仅核所选来源，未读范围仍未知。",
+          "独立业务叙述缺项：narrative_facts未提供、为空或格式错误；不代表核心完整。"
+        ]
+      },
+      "operations_and_inputs": {
+        "status": "unclear",
+        "facts": [],
+        "limitations": [
+          "原缺项说明因源审意见M:limitations-1暂停采用；仅核所选来源，未读范围仍未知。",
+          "独立业务叙述缺项：narrative_facts未提供、为空或格式错误；不代表核心完整。"
+        ]
+      },
+      "customers_channels_markets": {
+        "status": "unclear",
+        "facts": [],
+        "limitations": [
+          "原缺项说明因源审意见M:limitations-1暂停采用；仅核所选来源，未读范围仍未知。",
+          "独立业务叙述缺项：narrative_facts未提供、为空或格式错误；不代表核心完整。"
+        ]
+      },
+      "operating_drivers": {
+        "status": "unclear",
+        "facts": [],
+        "limitations": [
+          "原缺项说明因源审意见M:limitations-1暂停采用；仅核所选来源，未读范围仍未知。",
+          "独立业务叙述缺项：narrative_facts未提供、为空或格式错误；不代表核心完整。"
+        ]
+      },
+      "material_changes": {
+        "status": "unclear",
+        "facts": [],
+        "limitations": [
+          "原缺项说明因源审意见M:limitations-1暂停采用；仅核所选来源，未读范围仍未知。",
+          "独立业务叙述缺项：narrative_facts未提供、为空或格式错误；不代表核心完整。"
+        ]
+      }
+    },
+    "evidence": [
+      {
+        "evidence_id": "source-0001",
+        "document_version": "a70f1d11c06407f2ea0cb816e0889a4e1de3db6beec412b9353ffea302b22afa",
+        "section_path": [
+          "第一节 释义"
+        ],
+        "physical_pages": [
+          5
+        ],
+        "source_spans": [
+          {
+            "page": 5,
+            "start": 96,
+            "end": 2377,
+            "quote": "第一节           释义\n\n一、    释义\n在本报告书中，除非文义另有所指，下列词语具有如下含义：\n 常用词语释义\n\n 报告期                指     2025 年 1 月  1日至   2025 年  12 月  31日\n 引力传媒、公司            指     引力传媒股份有限公司\n 广告客户、广告主           指     广告投放者，商品、服务和观念等产品广告的发布者\n\n 珠海视通               指     珠海视通超然文化传媒有限公司\n 上海致趣               指     上海致效趣联科技有限公司\n 数字营销               指     使用数字传播渠道来推广产品和服务的实践活动，从而以一种及时、\n                          相关、定制化和节省成本的方式与消费者进行沟通。\n                          以图片、文字、动画等介质传达有关企业的相关内容来给客户信息，\n 内容营销               指     促进销售，就是通过合理的内容创建、发布及传播，向用户传递有价\n                          值的信息，从而实现网络营销的目的。\n 整合营销               指     一种对各种营销工具和手段的系统化结合，根据环境进行即时性的动\n                          态修正，以使交换双方在交互中实现价值增值的营销理念与方法。\n 社交营销               指     以信任为基础的传播机制以及用户的高主动参与性，更能影响网民的\n                          消费决策，并且为品牌提供了大量被传播和被放大的机会。\n KOL                指     Key Opinion Leader的简称，关键意见领袖，互联网社交中特指在某\n                          方面有一定影响力的个人。\n KOC                指     Key OpinionConsumer  的简称，关键意见消费者，互联网社交中特指\n                          在某方面具有小范围影响力的个人。\n                          用于小红书媒体平台的组合营销策略。该策略主要通过搭配、组合\n KFS                指     KOL（关键意见领袖）、Feeds（信息流广告）、Search（搜索广告）\n                          等不同形式广告，以实现更好的营销效果。\n 全域营销               指     由阿里巴巴在       2016 年提出的，数据驱动、以消费者为中心的数智化\n                          营销方法论。\n CTR                指     点击通过率（Click-Through-Rate）的缩写，是衡量互联网广告效果的\n                          一种指标。\n GTM                指     GMV  to Media 的简称，销售金额目标拆解到渠道。\n IP                 指     IntellectualProperty的缩写，知识产权        IP 是经过市场检验的、可以承\n                          载人类情感的符号。\n AIGC               指     人工智能自动生成内容（AI              GenerateContent）的缩写。\n 智能体（Agent）         指     是一种具有自主性、反应性和学习能力的计算机程序或实体，可以与\n                          人或其他     Agent 进行交互，完成各种任务。\n                          Retrieval-AugmentedGeneration。是一种使用来自私有或专有数据源\n RAG                指     的信息来辅助文本生成的技术。它将检索模型和生成模型结合在一\n                          起，从而提高了生成内容的相关性和质量。\n                          公司推出的      AIGC  创作平台。该平台深度融合多种前沿大模型技术，\n 九合创意               指     打造覆盖创意构思、脚本生成、视频剪辑等全方位的                            AI 创作矩阵，\n                          赋能营销内容创作者多场景的创作支持，显著提升创作效率与质量。\n 豆包                 指     由字节跳动推出的一款            AI 大模型产品。\n 即梦                 指     由字节跳动推出的一款            AIGC  产品，主要功能包括图片生成、视频生\n\n                                           5 /200"
+          }
+        ],
+        "table_context": "相邻片段按原页顺序保留；续表的表头、单位与数据须共同引用。"
+      },
+      {
+        "evidence_id": "source-0002",
+        "document_version": "a70f1d11c06407f2ea0cb816e0889a4e1de3db6beec412b9353ffea302b22afa",
+        "section_path": [
+          "第一节 释义"
+        ],
+        "physical_pages": [
+          6
+        ],
+        "source_spans": [
+          {
+            "page": 6,
+            "start": 0,
+            "end": 800,
+            "quote": "                               引力传媒股份有限公司2025           年年度报告\n\n\n                           成等。\n\n通义千问                 指     由阿里云推出的一款             AI 大模型产品。\n\nAI 小万                指     由阿里妈妈推出的一款              AI 工具。\nDeepSeek-R1          指     由深度求索推出的一款              AI 大模型产品。\n文心一言                 指     由百度推出的一款           AI  大模型产品。\n\nChatGPT              指     由美国    OpenAI   推出的一款       AI 大模型产品。\nSeedream             指     由字节跳动       Seed 团队研发的        AIGC  视频生成模型。\nVidu                 指     由北京生数科技研发的              AIGC   视频生成模型。\n\nToken                指     AI 大模型处理信息的最小单元。\nA2A                  指     智能体到智能体（Agent            toAgent）的协议或交互模式，本质是实现智\n                           能体间通信与协同的协议。\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n                                              6/200"
+          }
+        ],
+        "table_context": "相邻片段按原页顺序保留；续表的表头、单位与数据须共同引用。"
+      },
+      {
+        "evidence_id": "source-0003",
+        "document_version": "a70f1d11c06407f2ea0cb816e0889a4e1de3db6beec412b9353ffea302b22afa",
+        "section_path": [
+          "第一节 释义"
+        ],
+        "physical_pages": [
+          7
+        ],
+        "source_spans": [
+          {
+            "page": 7,
+            "start": 0,
+            "end": 90,
+            "quote": "                                引力传媒股份有限公司2025            年年度报告\n\n                         "
+          }
+        ],
+        "table_context": "相邻片段按原页顺序保留；续表的表头、单位与数据须共同引用。"
+      },
+      {
+        "evidence_id": "source-0004",
+        "document_version": "a70f1d11c06407f2ea0cb816e0889a4e1de3db6beec412b9353ffea302b22afa",
+        "section_path": [
+          "第三节 管理层讨论与分析",
+          "一、报告期内公司从事的业务情况"
+        ],
+        "physical_pages": [
+          12
+        ],
+        "source_spans": [
+          {
+            "page": 12,
+            "start": 104,
+            "end": 1994,
+            "quote": "一、报告期内公司从事的业务情况\n    引力传媒是一家以科技创新与内容创意双轮驱动的卓越全域数字营销公司。公司秉持“依托\n内容、聚合数据、赋能消费”的经营理念，致力于成为字节跳动、阿里巴巴、腾讯、小红书等互\n联网媒体平台与品牌客户之间的商业连接枢纽。公司依托数据驱动的消费者深度洞察，结合媒体\n平台的标准化广告投放能力，为品牌客户打造品效销数协同的全域全链路生态营销解决方案，以\n助力客户实现确定性可持续生意增长，并同时积极发挥生态枢纽作用，与媒体平台共建多元繁\n荣、共生共赢的品牌商户生态体系。\n    公司自   2005 年成立以来，深耕营销行业二十载，经历了从传统电视媒体时代到移动互联网\n时代再到    AI 时代的多次行业变革，积累了丰富的行业经验、深厚的客户资源和卓越的创意能\n力。\n    公司业务包括：品牌营销、社交营销、电商营销与运营服务、数据咨询服务。目前，品牌营\n销、社交营销、电商营销与运营服务主要依托以下媒体平台开展业务：字节跳动、阿里巴巴、小\n红书、腾讯、微博、哔哩哔哩、芒果                 TV、优酷、爱奇艺等。公司与上述主流平台均保持了长期\n稳定的战略合作关系，是字节跳动巨量星图平台头部代理商、阿里妈妈全域六星合作伙伴，在多\n个平台屡获年度卓越服务商等权威认证。\n\n1、品牌营销\n    品牌营销是指公司围绕客户的企业、产品、品牌的形象及定位，创作优质创意内容并触达消\n费者，以持续深化消费者对品牌与产品的认知及印象。公司基于客户的品牌底蕴、产品核心品质\n与差异化竞争优势，定制化打造高品质创意内容；同时整合多个媒体渠道进行全域传播，深层次\n构建用户对品牌及产品的价值认同感，提升客户品牌的影响力，实现品牌价值与商业效益的闭环\n转化。\n    创意内容是品牌营销业务的核心根基。公司积极布局品牌营销内容创新升级，在传统品牌营\n销业务基础上，拓展代言人官宣、新品发布种草、品牌事件营销、电商直播合作、短视频素材授\n权等多元化明星内容营销服务模式，目前已成功落地数十个明星营销项目。同时，公司持续将\nAI技术深度融入品牌营销全业务流程，通过自主研发的九合创意                             2.0一站式    AIGC 创作平台赋能\n内容创意团队，实现优质创意快速转化为定制化、可投放广告物料，最大化释放公司原创创意价\n值与创意产能。九合创意平台以文生图+图生视频双引擎为核心架构，依托                                  Seedream文生图、\nVidu图生视频等模型协同联动，显著提升内容素材制作效率，实现创作效率倍数级增长。\n\n2、社交营销\n    社交营销业务是指公司依托强大的                KOL 合作生态、核心媒体资源及深厚的电视网络                     IP积\n淀，围绕抖音、小红书、微博等互联网社交平台，通过内容种草、口碑塑造、话题营销、达人代\n言、短视频运营、直播电商联动等多元业态，全方位赋能品牌客户，帮助其实现更高效率的传播\n转化与生意长效增长。\n    近年来，品牌客户持续转向高              ROI 精细化投放策略，社交营销投放预算正逐步由少量头部\nKOL，向覆盖面更广、用户垂直属性更强的海量                     KOC  群体倾斜。顺应行业由           KOL  向 KOC  投放\n转型的发展趋势，公司将           AI 技术与海量      KOC  资源库深度融合，自主研发“核力星推”智能社交营\n销投放平台。该平台可依据品牌客户产品价值传递、目标受众触达等核心需求，提供定制化\nKOC 筛选、推荐及全流程管理服务，助力客户从海量资源中快速搭建精准适配的达人矩阵，高\n效规模化开展      KOC  社交营销投放。\n\n3、电商营销与运营服务\n    电商营销与运营服务，是指公司整合电商营销、电商数据服务能力，面向客户生意增长打造\n的系统化综合解决方案。公司依托电商营销与运营能力，为客户提供好物种草、销售转化全链路\n增长赋能；同时借助数据、技术及数字化工具，构建数据体系、开展用户洞察、人群精细化运\n营、媒体精准投放与效果迭代优化，输出全方位数字化营销解决方案，助力客户高效制定经营决\n策、营销预算决策及用户运营决策，最终稳步实现生意增长目标。\n\n                                        12/200"
+          }
+        ],
+        "table_context": "相邻片段按原页顺序保留；续表的表头、单位与数据须共同引用。"
+      },
+      {
+        "evidence_id": "source-0005",
+        "document_version": "a70f1d11c06407f2ea0cb816e0889a4e1de3db6beec412b9353ffea302b22afa",
+        "section_path": [
+          "第三节 管理层讨论与分析",
+          "一、报告期内公司从事的业务情况"
+        ],
+        "physical_pages": [
+          13
+        ],
+        "source_spans": [
+          {
+            "page": 13,
+            "start": 0,
+            "end": 604,
+            "quote": "                             引力传媒股份有限公司2025        年年度报告\n\n\n    公司持续将      AI 技术深度融入电商营销全业务链条，深化用户洞察能力，迭代升级品牌客户\n服务能力。公司于         2026 年推出“AI    用研平台”，以高质量数据模型为底座、以                     AI 算法为核心引\n擎、以营销实战落地为导向，帮助品牌在数天内完成以往需数周才能实现的用户认知分析，且结\n果更全面、更具落地指导价值，推动用户洞察由传统小样本统计推断，转向对真实用户生态的系\n统性建模。\n\n4、数据咨询服务\n    伴随广告主对品牌与效果合一、媒介传播与产品销售一体化的需求，公司正从传统的媒介代\n理服务，向数智化、科学化围绕人群资产及消费者行为路径的全域营销转变。公司结合字节跳\n动、阿里、快手、小红书等多个新媒体平台为客户提供数据营销方法，如全域                                       GTM  拆解、触点\n效率优化、多平台人群定位及内容沟通点诊断等，并通过科学的手段为客户解决多元复杂的媒体\n营销难题。在基于自身发展历程演变和数据服务能力建设提升的同时，也为公司广告营销类业务\n与能力创新发展提供理论支撑与实践参考。\n\n报告期内公司新增重要非主营业务的说明\n□适用   √不适用\n\n"
+          }
+        ],
+        "table_context": "相邻片段按原页顺序保留；续表的表头、单位与数据须共同引用。"
+      },
+      {
+        "evidence_id": "source-0006",
+        "document_version": "a70f1d11c06407f2ea0cb816e0889a4e1de3db6beec412b9353ffea302b22afa",
+        "section_path": [
+          "第八节 财务报告",
+          "三、 关键审计事项"
+        ],
+        "physical_pages": [
+          72
+        ],
+        "source_spans": [
+          {
+            "page": 72,
+            "start": 851,
+            "end": 1180,
+            "quote": "三、   关键审计事项\n    关键审计事项是我们根据职业判断，认为对本期财务报表审计最为重要的事项。这些事\n项的应对以对财务报表整体进行审计并形成审计意见为背景，我们不对这些事项单独发表意\n见。\n     1.收入确认\n     关键审计事项                             审计中的应对\n                                        我们针对收入确认相关的关键审计事项执行的\n                                    主要审计程序如下：\n     相关信息披露见财务报表附注                      (1)查阅销售合同及与管理层进行访谈，分析收\n "
+          }
+        ],
+        "table_context": "相邻片段按原页顺序保留；续表的表头、单位与数据须共同引用。"
+      },
+      {
+        "evidence_id": "source-0007",
+        "document_version": "a70f1d11c06407f2ea0cb816e0889a4e1de3db6beec412b9353ffea302b22afa",
+        "section_path": [
+          "第八节 财务报告",
+          "七、38 和财务报表附注七、61"
+        ],
+        "physical_pages": [
+          72
+        ],
+        "source_spans": [
+          {
+            "page": 72,
+            "start": 1180,
+            "end": 1809,
+            "quote": "七、38  和财务报表附注七、61。引                入确认时点是否符合企业会计准则的要求；\n 力传媒公司主要从事传播策略与媒                        (2)评价、测试管理层与收入确认相关的关键内\n 介代理及专项广告服务，由于营业                    部控制的设计和运行的有效性；(3)选取样本检查与\n 收入是引力传媒公司的关键业绩指                    收入确认相关的支持性文件，包括合同、排期单、\n 标之一，从而存在管理层为了达到                    媒体平台数据、客户结算单等，评价收入确认是否\n 特定目标或期望而操纵收入确认的                    符合会计准则的要求；\n 固有风险，因此，我们将营业收入                        (4)结合收入类型对收入和成本执行分析程序，\n 确认识别为关键审计事项。                       分析毛利率变动情况，复核收入的合理性；\n                                        (5)结合应收账款审计，函证主要客户收入金\n                                    额、业务执行情况以及合同条款等，执行期后回款\n                                       72/200"
+          }
+        ],
+        "table_context": "相邻片段按原页顺序保留；续表的表头、单位与数据须共同引用。"
+      },
+      {
+        "evidence_id": "source-0008",
+        "document_version": "a70f1d11c06407f2ea0cb816e0889a4e1de3db6beec412b9353ffea302b22afa",
+        "section_path": [
+          "第八节 财务报告",
+          "七、38 和财务报表附注七、61"
+        ],
+        "physical_pages": [
+          73
+        ],
+        "source_spans": [
+          {
+            "page": 73,
+            "start": 0,
+            "end": 216,
+            "quote": "                          引力传媒股份有限公司2025      年年度报告\n\n\n                                   测试等；\n                                       (6)对资产负债表日前后记录的收入实施截止性\n                                   测试，检查收入是否被计入恰当的会计期间。\n    "
+          }
+        ],
+        "table_context": "相邻片段按原页顺序保留；续表的表头、单位与数据须共同引用。"
+      },
+      {
+        "evidence_id": "source-0009",
+        "document_version": "a70f1d11c06407f2ea0cb816e0889a4e1de3db6beec412b9353ffea302b22afa",
+        "section_path": [
+          "第八节 财务报告",
+          "五、重要会计政策及会计估计",
+          "34、 收入"
+        ],
+        "physical_pages": [
+          108
+        ],
+        "source_spans": [
+          {
+            "page": 108,
+            "start": 57,
+            "end": 1789,
+            "quote": "34、  收入\n\n(1). 按照业务类型披露收入确认和计量所采用的会计政策\n√适用    □不适用\n    本集团在履行了合同中的履约义务，即在客户取得相关商品或服务的控制权时，确认收入。\n    合同中包含两项或多项履约义务的，本集团在合同开始时，按照各单项履约义务所承诺商品\n或服务的单独售价的相对比例，将交易价格分摊至各单项履约义务，按照分摊至各单项履约义务\n的交易价格计量收入。\n    交易价格是本集团因向客户转让商品或服务而预期有权收取的对价金额，不包括代第三方收\n取的款项。本集团确认的交易价格不超过在相关不确定性消除时累计已确认收入极可能不会发生\n重大转回的金额。预期将退还给客户的款项作为负债不计入交易价格。合同中存在重大融资成分\n的，本集团按照假定客户在取得商品或服务控制权时即以现金支付的应付金额确定交易价格。该\n交易价格与合同对价之间的差额，在合同期间内采用实际利率法摊销。合同开始日，本集团预计\n客户取得商品或服务控制权与客户支付价款间隔不超过一年的，不考虑合同中存在的重大融资成\n分。\n    满足下列条件之一时，本集团属于在某一时段内履行履约义务；否则，属于在某一时点履行\n履约义务：\n    (1)客户在本集团履约的同时即取得并消耗本集团履约所带来的经济利益。\n    (2)客户能够控制本集团履约过程中在建的商品。\n    (3)在本集团履约过程中所产出的商品具有不可替代用途，且本集团在整个合同期间内有权就\n累计至今已完成的履约部分收取款项。\n    对于在某一时段内履行的履约义务，本集团在该段时间内按照履约进度确认收入。履约进度\n不能合理确定时，本集团已经发生的成本预计能够得到补偿的，按照已经发生的成本金额确认收\n入，直到履约进度能够合理确定为止。\n    对于在某一时点履行的履约义务，本集团在客户取得相关商品或服务控制权时点确认收入。\n在判断客户是否已取得商品或服务控制权时，本集团考虑下列迹象：\n    (1)本集团就该商品或服务享有现时收款权利。\n    (2)本集团已将该商品的法定所有权转移给客户。\n    (3)本集团已将该商品的实物转移给客户。\n    (4)本集团已将该商品所有权上的主要风险和报酬转移给客户。\n    (5)客户已接受该商品或服务等。\n    本集团已向客户转让商品或服务而有权收取对价的权利作为合同资产列示，合同资产以预期\n信用损失为基础计提减值。本集团拥有的无条件向客户收取对价的权利作为应收款项列示。本集\n团已收货应收客户对价而应向客户转让商品或服务的义务作为合同负债列示。\n    本集团业务分品牌营销、数字营销、专项广告服务三类。\n    品牌营销(传统媒体)：公司与客户就传统媒介代理业务达成一致后，公司按照客户的投放需\n求，选择合适的媒体，与客户签署相关媒介代理协议及具体的排期单或客户订单,根据客户确认的\n排期单或客户订单，公司与媒体签署并确认投放计划和排期，媒体按照投放计划和排期执行广告\n发布后，公司根据与客户确认的排期单，在广告发布当月确认对应的收入。\n    数字营销：公司承接互联网媒介代理业务后，按照客户要求选择媒体并与其签订投放合同，\n由媒体按照投放计划执行广告发布。公司根据客户、媒体确认的排期单或实际消耗金额，在广告\n播放当月确认对应的收入及成本。纯投放类项目按照排期单、订单分期确认收入；非纯投放类项\n目结束后一次性确认收入。\n    专项广告服务：①店铺运营：店铺运营业务是公司依据客户需求提供直播间代运营服务，并\n按照合同约定收取服务费。公司每月根据实际成交销售额，按照双方确认后的结算单确认收入。\n②数据策略与咨询：数据策略与咨询业务是公司凭借专业的传播策略技术和服务水平，获得了广\n告主的认可为其提供策略咨询服务，并按照合同约定单独收取服务费。公司与客户达成的数据策\n略与咨询服务，通常按月或按投放量的一定比例收取策略服务费,公司按照服务合同约定向客户提\n供数据与策略咨询服务,并按月度收费标准或按当月该客户投放量的约定比例确认相应的服务收\n入。\n\n                                       108/200"
+          }
+        ],
+        "table_context": "相邻片段按原页顺序保留；续表的表头、单位与数据须共同引用。"
+      },
+      {
+        "evidence_id": "source-0010",
+        "document_version": "a70f1d11c06407f2ea0cb816e0889a4e1de3db6beec412b9353ffea302b22afa",
+        "section_path": [
+          "第八节 财务报告",
+          "五、重要会计政策及会计估计",
+          "34、 收入"
+        ],
+        "physical_pages": [
+          109
+        ],
+        "source_spans": [
+          {
+            "page": 109,
+            "start": 0,
+            "end": 105,
+            "quote": "                           引力传媒股份有限公司2025        年年度报告\n\n\n\n(2). 同类业务采用不同经营模式涉及不同收入确认方式及计量方法\n\n□适用    √不适用\n\n"
+          }
+        ],
+        "table_context": "相邻片段按原页顺序保留；续表的表头、单位与数据须共同引用。"
+      },
+      {
+        "evidence_id": "source-0011",
+        "document_version": "a70f1d11c06407f2ea0cb816e0889a4e1de3db6beec412b9353ffea302b22afa",
+        "section_path": [
+          "第八节 财务报告",
+          "二、将重分类进损益",
+          "61、 营业收入和营业成本"
+        ],
+        "physical_pages": [
+          155
+        ],
+        "source_spans": [
+          {
+            "page": 155,
+            "start": 1806,
+            "end": 2507,
+            "quote": "61、   营业收入和营业成本\n\n(1).营业收入和营业成本情况\n\n√适用      □不适用\n                                                                                   单位：元        币种：人民币\n     项目                           本期发生额                                          上期发生额\n                          收入                     成本                      收入                      成本\n主营业务                8,282,762,612.62        8,011,804,078.98        6,288,598,384.01        6,055,314,255.46\n其他业务                          7,270.64                                       4,374.60\n     合计             8,282,769,883.26        8,011,804,078.98        6,288,602,758.61        6,055,314,255.46\n\n                                                   155 /200"
+          }
+        ],
+        "table_context": "相邻片段按原页顺序保留；续表的表头、单位与数据须共同引用。"
+      },
+      {
+        "evidence_id": "source-0012",
+        "document_version": "a70f1d11c06407f2ea0cb816e0889a4e1de3db6beec412b9353ffea302b22afa",
+        "section_path": [
+          "第八节 财务报告",
+          "二、将重分类进损益",
+          "61、 营业收入和营业成本"
+        ],
+        "physical_pages": [
+          156
+        ],
+        "source_spans": [
+          {
+            "page": 156,
+            "start": 0,
+            "end": 1348,
+            "quote": "                                            引力传媒股份有限公司2025                年年度报告\n\n\n    (2).营业收入、营业成本的分解信息\n\n    √适用        □不适用\n                                                                                              单位：元           币种：人民币\n            合同分类                                       业务分部                                               合计\n                                           营业收入                    营业成本                    营业收入                    营业成本\n商品类型\n\n     品牌营销(传统媒体)                            43,870,146.30           37,637,530.99           43,870,146.30          37,637,530.99\n     数字营销                               8,234,165,336.11       7,971,506,328.73        8,234,165,336.11        7,971,506,328.73\n     专项广告服务                                  4,727,130.21           2,660,219.26            4,727,130.21            2,660,219.26\n\n按经营地区分类\n        无\n市场或客户类型\n\n        无\n合同类型\n        无\n\n按商品转让的时间分类\n        无\n\n按合同期限分类\n        无\n按销售渠道分类\n\n        无\n               合计                       8,282,762,612.62       8,011,804,078.98        8,282,762,612.62        8,011,804,078.98\n\n    其他说明：\n    □适用        √不适用\n\n    (3).履约义务的说明\n    □适用        √不适用\n\n    (4).分摊至剩余履约义务的说明\n    □适用        √不适用\n\n    (5).重大合同变更或重大交易价格调整\n    □适用        √不适用\n\n    其他说明：\n    无。\n\n\n\n                                                            156  /200"
+          }
+        ],
+        "table_context": "相邻片段按原页顺序保留；续表的表头、单位与数据须共同引用。"
+      },
+      {
+        "evidence_id": "source-0013",
+        "document_version": "a70f1d11c06407f2ea0cb816e0889a4e1de3db6beec412b9353ffea302b22afa",
+        "section_path": [
+          "第八节 财务报告",
+          "二、将重分类进损益",
+          "61、 营业收入和营业成本"
+        ],
+        "physical_pages": [
+          157
+        ],
+        "source_spans": [
+          {
+            "page": 157,
+            "start": 0,
+            "end": 86,
+            "quote": "                                           引力传媒股份有限公司2025                     年年度报告\n\n\n"
+          }
+        ],
+        "table_context": "相邻片段按原页顺序保留；续表的表头、单位与数据须共同引用。"
+      }
+    ],
+    "limitations": [
+      "本次为定向阅读，仅覆盖收入确认与业务描述相关章节，不构成对公司整体业务或全部收入安排的完整核查。"
+    ],
+    "supply_chain": null,
+    "generation": {
+      "prompt_version": "company_profile_workpaper.2026-12-01.stage-bound.v24",
+      "preprocessing_version": "toc_sections_native_layout.v9.nested-parenthetical-items",
+      "section_guide_version": "company_profile_section_guide.2026-12-06.focused-review.v11",
+      "selection": {
+        "purpose": "select_profile_sections",
+        "request_id": "bp-work-3c0727328380d4a37f4a7532:workpaper:sections",
+        "request_hash": "2d060842399c854fefb26068482a7542cc01539816b1eddb1fe43846071b28d4",
+        "response_hash": "e3908f7be4f84579d745421ec4898528cc098c6162df0d2b6b49841287628d7f",
+        "source_label": "zai:glm-5.3-flash",
+        "model": "glm-5.3-flash",
+        "selected_profile": "semantic_extraction__zai",
+        "logical_profile": "semantic_extraction",
+        "route_fingerprint": "071b70ff9d66daad2bc596512eb5cc12d4903d6b1880540d9533a743652f71d9",
+        "finish_reason": "stop",
+        "reasoning_effort": "high",
+        "contract_status": "accepted",
+        "usage": {
+          "input_tokens": 33985,
+          "output_tokens": 8371,
+          "total_tokens": 42356
+        },
+        "scope_kind": "report_heading_index",
+        "heading_count": 1189,
+        "section_ids": [
+          "section-0001",
+          "section-0002",
+          "section-0003",
+          "section-0004",
+          "section-0005",
+          "section-0006",
+          "section-0007",
+          "section-0008",
+          "section-0009",
+          "section-0010",
+          "section-0011",
+          "section-0012",
+          "section-0013",
+          "section-0014",
+          "section-0015",
+          "section-0016",
+          "section-0017",
+          "section-0018",
+          "section-0019",
+          "section-0020",
+          "section-0021",
+          "section-0022",
+          "section-0023",
+          "section-0024",
+          "section-0025",
+          "section-0026",
+          "section-0027",
+          "section-0028",
+          "section-0029",
+          "section-0030",
+          "section-0031",
+          "section-0032",
+          "section-0033",
+          "section-0034",
+          "section-0035",
+          "section-0036",
+          "section-0037",
+          "section-0038",
+          "section-0039",
+          "section-0040",
+          "section-0041",
+          "section-0042",
+          "section-0043",
+          "section-0044",
+          "section-0045",
+          "section-0046",
+          "section-0047",
+          "section-0048",
+          "section-0049",
+          "section-0050",
+          "section-0051",
+          "section-0052",
+          "section-0053",
+          "section-0054",
+          "section-0055",
+          "section-0056",
+          "section-0057",
+          "section-0058",
+          "section-0059",
+          "section-0060",
+          "section-0061",
+          "section-0062",
+          "section-0063",
+          "section-0064",
+          "section-0065",
+          "section-0066",
+          "section-0067",
+          "section-0068",
+          "section-0069",
+          "section-0070",
+          "section-0071",
+          "section-0072",
+          "section-0073",
+          "section-0074",
+          "section-0075",
+          "section-0076",
+          "section-0077",
+          "section-0078",
+          "section-0079",
+          "section-0080",
+          "section-0081",
+          "section-0082",
+          "section-0083",
+          "section-0084",
+          "section-0085",
+          "section-0086",
+          "section-0087",
+          "section-0088",
+          "section-0089",
+          "section-0090",
+          "section-0091",
+          "section-0092",
+          "section-0093",
+          "section-0094",
+          "section-0095",
+          "section-0096",
+          "section-0097",
+          "section-0098",
+          "section-0099",
+          "section-0100",
+          "section-0101",
+          "section-0102",
+          "section-0103",
+          "section-0104",
+          "section-0105",
+          "section-0106",
+          "section-0107",
+          "section-0108",
+          "section-0109",
+          "section-0110",
+          "section-0111",
+          "section-0112",
+          "section-0113",
+          "section-0114",
+          "section-0115",
+          "section-0116",
+          "section-0117",
+          "section-0118",
+          "section-0119",
+          "section-0120",
+          "section-0121",
+          "section-0122",
+          "section-0123",
+          "section-0124",
+          "section-0125",
+          "section-0126",
+          "section-0127",
+          "section-0128",
+          "section-0129",
+          "section-0130",
+          "section-0131",
+          "section-0132",
+          "section-0133",
+          "section-0134",
+          "section-0135",
+          "section-0136",
+          "section-0137",
+          "section-0138",
+          "section-0139",
+          "section-0140",
+          "section-0141",
+          "section-0142",
+          "section-0143",
+          "section-0144",
+          "section-0145",
+          "section-0146",
+          "section-0147",
+          "section-0148",
+          "section-0149",
+          "section-0150",
+          "section-0151",
+          "section-0152",
+          "section-0153",
+          "section-0154",
+          "section-0155",
+          "section-0156",
+          "section-0157",
+          "section-0158",
+          "section-0159",
+          "section-0160",
+          "section-0161",
+          "section-0162",
+          "section-0163",
+          "section-0164",
+          "section-0165",
+          "section-0166",
+          "section-0167",
+          "section-0168",
+          "section-0169",
+          "section-0170",
+          "section-0171",
+          "section-0172",
+          "section-0173",
+          "section-0174",
+          "section-0175",
+          "section-0176",
+          "section-0177",
+          "section-0178",
+          "section-0179",
+          "section-0180",
+          "section-0181",
+          "section-0182",
+          "section-0183",
+          "section-0184",
+          "section-0185",
+          "section-0186",
+          "section-0187",
+          "section-0188",
+          "section-0189",
+          "section-0190",
+          "section-0191",
+          "section-0192",
+          "section-0193",
+          "section-0194",
+          "section-0195",
+          "section-0196",
+          "section-0197",
+          "section-0198",
+          "section-0199",
+          "section-0200",
+          "section-0201",
+          "section-0202",
+          "section-0203",
+          "section-0204",
+          "section-0205",
+          "section-0206",
+          "section-0207",
+          "section-0208",
+          "section-0209",
+          "section-0210",
+          "section-0211",
+          "section-0212",
+          "section-0213",
+          "section-0214",
+          "section-0215",
+          "section-0216",
+          "section-0217",
+          "section-0218",
+          "section-0219",
+          "section-0220",
+          "section-0221",
+          "section-0222",
+          "section-0223",
+          "section-0224",
+          "section-0225",
+          "section-0226",
+          "section-0227",
+          "section-0228",
+          "section-0229",
+          "section-0230",
+          "section-0231",
+          "section-0232",
+          "section-0233",
+          "section-0234",
+          "section-0235",
+          "section-0236",
+          "section-0237",
+          "section-0238",
+          "section-0239",
+          "section-0240",
+          "section-0241",
+          "section-0242",
+          "section-0243",
+          "section-0244",
+          "section-0245",
+          "section-0246",
+          "section-0247",
+          "section-0248",
+          "section-0249",
+          "section-0250",
+          "section-0251",
+          "section-0252",
+          "section-0253",
+          "section-0254",
+          "section-0255",
+          "section-0256",
+          "section-0257",
+          "section-0258",
+          "section-0259",
+          "section-0260",
+          "section-0261",
+          "section-0262",
+          "section-0263",
+          "section-0264",
+          "section-0265",
+          "section-0266",
+          "section-0267",
+          "section-0268",
+          "section-0269",
+          "section-0270",
+          "section-0271",
+          "section-0272",
+          "section-0273",
+          "section-0274",
+          "section-0275",
+          "section-0276",
+          "section-0277",
+          "section-0278",
+          "section-0279",
+          "section-0280",
+          "section-0281",
+          "section-0282",
+          "section-0283",
+          "section-0284",
+          "section-0285",
+          "section-0286",
+          "section-0287",
+          "section-0288",
+          "section-0289",
+          "section-0290",
+          "section-0291",
+          "section-0292",
+          "section-0293",
+          "section-0294",
+          "section-0295",
+          "section-0296",
+          "section-0297",
+          "section-0298",
+          "section-0299",
+          "section-0300",
+          "section-0301",
+          "section-0302",
+          "section-0303",
+          "section-0304",
+          "section-0305",
+          "section-0306",
+          "section-0307",
+          "section-0308",
+          "section-0309",
+          "section-0310",
+          "section-0311",
+          "section-0312",
+          "section-0313",
+          "section-0314",
+          "section-0315",
+          "section-0316",
+          "section-0317",
+          "section-0318",
+          "section-0319",
+          "section-0320",
+          "section-0321",
+          "section-0322",
+          "section-0323",
+          "section-0324",
+          "section-0325",
+          "section-0326",
+          "section-0327",
+          "section-0328",
+          "section-0329",
+          "section-0330",
+          "section-0331",
+          "section-0332",
+          "section-0333",
+          "section-0334",
+          "section-0335",
+          "section-0336",
+          "section-0337",
+          "section-0338",
+          "section-0339",
+          "section-0340",
+          "section-0341",
+          "section-0342",
+          "section-0343",
+          "section-0344",
+          "section-0345",
+          "section-0346",
+          "section-0347",
+          "section-0348",
+          "section-0349",
+          "section-0350",
+          "section-0351",
+          "section-0352",
+          "section-0353",
+          "section-0354",
+          "section-0355",
+          "section-0356",
+          "section-0357",
+          "section-0358",
+          "section-0359",
+          "section-0360",
+          "section-0361",
+          "section-0362",
+          "section-0363",
+          "section-0364",
+          "section-0365",
+          "section-0366",
+          "section-0367",
+          "section-0368",
+          "section-0369",
+          "section-0370",
+          "section-0371",
+          "section-0372",
+          "section-0373",
+          "section-0374",
+          "section-0375",
+          "section-0376",
+          "section-0377",
+          "section-0378",
+          "section-0379",
+          "section-0380",
+          "section-0381",
+          "section-0382",
+          "section-0383",
+          "section-0384",
+          "section-0385",
+          "section-0386",
+          "section-0387",
+          "section-0388",
+          "section-0389",
+          "section-0390",
+          "section-0391",
+          "section-0392",
+          "section-0393",
+          "section-0394",
+          "section-0395",
+          "section-0396",
+          "section-0397",
+          "section-0398",
+          "section-0399",
+          "section-0400",
+          "section-0401",
+          "section-0402",
+          "section-0403",
+          "section-0404",
+          "section-0405",
+          "section-0406",
+          "section-0407",
+          "section-0408",
+          "section-0409",
+          "section-0410",
+          "section-0411",
+          "section-0412",
+          "section-0413",
+          "section-0414",
+          "section-0415",
+          "section-0416",
+          "section-0417",
+          "section-0418",
+          "section-0419",
+          "section-0420",
+          "section-0421",
+          "section-0422",
+          "section-0423",
+          "section-0424",
+          "section-0425",
+          "section-0426",
+          "section-0427",
+          "section-0428",
+          "section-0429",
+          "section-0430",
+          "section-0431",
+          "section-0432",
+          "section-0433",
+          "section-0434",
+          "section-0435",
+          "section-0436",
+          "section-0437",
+          "section-0438",
+          "section-0439",
+          "section-0440",
+          "section-0441",
+          "section-0442",
+          "section-0443",
+          "section-0444",
+          "section-0445",
+          "section-0446",
+          "section-0447",
+          "section-0448",
+          "section-0449",
+          "section-0450",
+          "section-0451",
+          "section-0452",
+          "section-0453",
+          "section-0454",
+          "section-0455",
+          "section-0456",
+          "section-0457",
+          "section-0458",
+          "section-0459",
+          "section-0460",
+          "section-0461",
+          "section-0462",
+          "section-0463",
+          "section-0464",
+          "section-0465",
+          "section-0466",
+          "section-0467",
+          "section-0468",
+          "section-0469",
+          "section-0470",
+          "section-0471",
+          "section-0472",
+          "section-0473",
+          "section-0474",
+          "section-0475",
+          "section-0476",
+          "section-0477",
+          "section-0478",
+          "section-0479",
+          "section-0480",
+          "section-0481",
+          "section-0482",
+          "section-0483",
+          "section-0484",
+          "section-0485",
+          "section-0486",
+          "section-0487",
+          "section-0488",
+          "section-0489",
+          "section-0490",
+          "section-0491",
+          "section-0492",
+          "section-0493",
+          "section-0494",
+          "section-0495",
+          "section-0496",
+          "section-0497",
+          "section-0498",
+          "section-0499",
+          "section-0500",
+          "section-0501",
+          "section-0502",
+          "section-0503",
+          "section-0504",
+          "section-0505",
+          "section-0506",
+          "section-0507",
+          "section-0508",
+          "section-0509",
+          "section-0510",
+          "section-0511",
+          "section-0512",
+          "section-0513",
+          "section-0514",
+          "section-0515",
+          "section-0516",
+          "section-0517",
+          "section-0518",
+          "section-0519",
+          "section-0520",
+          "section-0521",
+          "section-0522",
+          "section-0523",
+          "section-0524",
+          "section-0525",
+          "section-0526",
+          "section-0527",
+          "section-0528",
+          "section-0529",
+          "section-0530",
+          "section-0531",
+          "section-0532",
+          "section-0533",
+          "section-0534",
+          "section-0535",
+          "section-0536",
+          "section-0537",
+          "section-0538",
+          "section-0539",
+          "section-0540",
+          "section-0541",
+          "section-0542",
+          "section-0543",
+          "section-0544",
+          "section-0545",
+          "section-0546",
+          "section-0547",
+          "section-0548",
+          "section-0549",
+          "section-0550",
+          "section-0551",
+          "section-0552",
+          "section-0553",
+          "section-0554",
+          "section-0555",
+          "section-0556",
+          "section-0557",
+          "section-0558",
+          "section-0559",
+          "section-0560",
+          "section-0561",
+          "section-0562",
+          "section-0563",
+          "section-0564",
+          "section-0565",
+          "section-0566",
+          "section-0567",
+          "section-0568",
+          "section-0569",
+          "section-0570",
+          "section-0571",
+          "section-0572",
+          "section-0573",
+          "section-0574",
+          "section-0575",
+          "section-0576",
+          "section-0577",
+          "section-0578",
+          "section-0579",
+          "section-0580",
+          "section-0581",
+          "section-0582",
+          "section-0583",
+          "section-0584",
+          "section-0585",
+          "section-0586",
+          "section-0587",
+          "section-0588",
+          "section-0589",
+          "section-0590",
+          "section-0591",
+          "section-0592",
+          "section-0593",
+          "section-0594",
+          "section-0595",
+          "section-0596",
+          "section-0597",
+          "section-0598",
+          "section-0599",
+          "section-0600",
+          "section-0601",
+          "section-0602",
+          "section-0603",
+          "section-0604",
+          "section-0605",
+          "section-0606",
+          "section-0607",
+          "section-0608",
+          "section-0609",
+          "section-0610",
+          "section-0611",
+          "section-0612",
+          "section-0613",
+          "section-0614",
+          "section-0615",
+          "section-0616",
+          "section-0617",
+          "section-0618",
+          "section-0619",
+          "section-0620",
+          "section-0621",
+          "section-0622",
+          "section-0623",
+          "section-0624",
+          "section-0625",
+          "section-0626",
+          "section-0627",
+          "section-0628",
+          "section-0629",
+          "section-0630",
+          "section-0631",
+          "section-0632",
+          "section-0633",
+          "section-0634",
+          "section-0635",
+          "section-0636",
+          "section-0637",
+          "section-0638",
+          "section-0639",
+          "section-0640",
+          "section-0641",
+          "section-0642",
+          "section-0643",
+          "section-0644",
+          "section-0645",
+          "section-0646",
+          "section-0647",
+          "section-0648",
+          "section-0649",
+          "section-0650",
+          "section-0651",
+          "section-0652",
+          "section-0653",
+          "section-0654",
+          "section-0655",
+          "section-0656",
+          "section-0657",
+          "section-0658",
+          "section-0659",
+          "section-0660",
+          "section-0661",
+          "section-0662",
+          "section-0663",
+          "section-0664",
+          "section-0665",
+          "section-0666",
+          "section-0667",
+          "section-0668",
+          "section-0669",
+          "section-0670",
+          "section-0671",
+          "section-0672",
+          "section-0673",
+          "section-0674",
+          "section-0675",
+          "section-0676",
+          "section-0677",
+          "section-0678",
+          "section-0679",
+          "section-0680",
+          "section-0681",
+          "section-0682",
+          "section-0683",
+          "section-0684",
+          "section-0685",
+          "section-0686",
+          "section-0687",
+          "section-0688",
+          "section-0689",
+          "section-0690",
+          "section-0691",
+          "section-0692",
+          "section-0693",
+          "section-0694",
+          "section-0695",
+          "section-0696",
+          "section-0697",
+          "section-0698",
+          "section-0699",
+          "section-0700",
+          "section-0701",
+          "section-0702",
+          "section-0703",
+          "section-0704",
+          "section-0705",
+          "section-0706",
+          "section-0707",
+          "section-0708",
+          "section-0709",
+          "section-0710",
+          "section-0711",
+          "section-0712",
+          "section-0713",
+          "section-0714",
+          "section-0715",
+          "section-0716",
+          "section-0717",
+          "section-0718",
+          "section-0719",
+          "section-0720",
+          "section-0721",
+          "section-0722",
+          "section-0723",
+          "section-0724",
+          "section-0725",
+          "section-0726",
+          "section-0727",
+          "section-0728",
+          "section-0729",
+          "section-0730",
+          "section-0731",
+          "section-0732",
+          "section-0733",
+          "section-0734",
+          "section-0735",
+          "section-0736",
+          "section-0737",
+          "section-0738",
+          "section-0739",
+          "section-0740",
+          "section-0741",
+          "section-0742",
+          "section-0743",
+          "section-0744",
+          "section-0745",
+          "section-0746",
+          "section-0747",
+          "section-0748",
+          "section-0749",
+          "section-0750",
+          "section-0751",
+          "section-0752",
+          "section-0753",
+          "section-0754",
+          "section-0755",
+          "section-0756",
+          "section-0757",
+          "section-0758",
+          "section-0759",
+          "section-0760",
+          "section-0761",
+          "section-0762",
+          "section-0763",
+          "section-0764",
+          "section-0765",
+          "section-0766",
+          "section-0767",
+          "section-0768",
+          "section-0769",
+          "section-0770",
+          "section-0771",
+          "section-0772",
+          "section-0773",
+          "section-0774",
+          "section-0775",
+          "section-0776",
+          "section-0777",
+          "section-0778",
+          "section-0779",
+          "section-0780",
+          "section-0781",
+          "section-0782",
+          "section-0783",
+          "section-0784",
+          "section-0785",
+          "section-0786",
+          "section-0787",
+          "section-0788",
+          "section-0789",
+          "section-0790",
+          "section-0791",
+          "section-0792",
+          "section-0793",
+          "section-0794",
+          "section-0795",
+          "section-0796",
+          "section-0797",
+          "section-0798",
+          "section-0799",
+          "section-0800",
+          "section-0801",
+          "section-0802",
+          "section-0803",
+          "section-0804",
+          "section-0805",
+          "section-0806",
+          "section-0807",
+          "section-0808",
+          "section-0809",
+          "section-0810",
+          "section-0811",
+          "section-0812",
+          "section-0813",
+          "section-0814",
+          "section-0815",
+          "section-0816",
+          "section-0817",
+          "section-0818",
+          "section-0819",
+          "section-0820",
+          "section-0821",
+          "section-0822",
+          "section-0823",
+          "section-0824",
+          "section-0825",
+          "section-0826",
+          "section-0827",
+          "section-0828",
+          "section-0829",
+          "section-0830",
+          "section-0831",
+          "section-0832",
+          "section-0833",
+          "section-0834",
+          "section-0835",
+          "section-0836",
+          "section-0837",
+          "section-0838",
+          "section-0839",
+          "section-0840",
+          "section-0841",
+          "section-0842",
+          "section-0843",
+          "section-0844",
+          "section-0845",
+          "section-0846",
+          "section-0847",
+          "section-0848",
+          "section-0849",
+          "section-0850",
+          "section-0851",
+          "section-0852",
+          "section-0853",
+          "section-0854",
+          "section-0855",
+          "section-0856",
+          "section-0857",
+          "section-0858",
+          "section-0859",
+          "section-0860",
+          "section-0861",
+          "section-0862",
+          "section-0863",
+          "section-0864",
+          "section-0865",
+          "section-0866",
+          "section-0867",
+          "section-0868",
+          "section-0869",
+          "section-0870",
+          "section-0871",
+          "section-0872",
+          "section-0873",
+          "section-0874",
+          "section-0875",
+          "section-0876",
+          "section-0877",
+          "section-0878",
+          "section-0879",
+          "section-0880",
+          "section-0881",
+          "section-0882",
+          "section-0883",
+          "section-0884",
+          "section-0885",
+          "section-0886",
+          "section-0887",
+          "section-0888",
+          "section-0889",
+          "section-0890",
+          "section-0891",
+          "section-0892",
+          "section-0893",
+          "section-0894",
+          "section-0895",
+          "section-0896",
+          "section-0897",
+          "section-0898",
+          "section-0899",
+          "section-0900",
+          "section-0901",
+          "section-0902",
+          "section-0903",
+          "section-0904",
+          "section-0905",
+          "section-0906",
+          "section-0907",
+          "section-0908",
+          "section-0909",
+          "section-0910",
+          "section-0911",
+          "section-0912",
+          "section-0913",
+          "section-0914",
+          "section-0915",
+          "section-0916",
+          "section-0917",
+          "section-0918",
+          "section-0919",
+          "section-0920",
+          "section-0921",
+          "section-0922",
+          "section-0923",
+          "section-0924",
+          "section-0925",
+          "section-0926",
+          "section-0927",
+          "section-0928",
+          "section-0929",
+          "section-0930",
+          "section-0931",
+          "section-0932",
+          "section-0933",
+          "section-0934",
+          "section-0935",
+          "section-0936",
+          "section-0937",
+          "section-0938",
+          "section-0939",
+          "section-0940",
+          "section-0941",
+          "section-0942",
+          "section-0943",
+          "section-0944",
+          "section-0945",
+          "section-0946",
+          "section-0947",
+          "section-0948",
+          "section-0949",
+          "section-0950",
+          "section-0951",
+          "section-0952",
+          "section-0953",
+          "section-0954",
+          "section-0955",
+          "section-0956",
+          "section-0957",
+          "section-0958",
+          "section-0959",
+          "section-0960",
+          "section-0961",
+          "section-0962",
+          "section-0963",
+          "section-0964",
+          "section-0965",
+          "section-0966",
+          "section-0967",
+          "section-0968",
+          "section-0969",
+          "section-0970",
+          "section-0971",
+          "section-0972",
+          "section-0973",
+          "section-0974",
+          "section-0975",
+          "section-0976",
+          "section-0977",
+          "section-0978",
+          "section-0979",
+          "section-0980",
+          "section-0981",
+          "section-0982",
+          "section-0983",
+          "section-0984",
+          "section-0985",
+          "section-0986",
+          "section-0987",
+          "section-0988",
+          "section-0989",
+          "section-0990",
+          "section-0991",
+          "section-0992",
+          "section-0993",
+          "section-0994",
+          "section-0995",
+          "section-0996",
+          "section-0997",
+          "section-0998",
+          "section-0999",
+          "section-1000",
+          "section-1001",
+          "section-1002",
+          "section-1003",
+          "section-1004",
+          "section-1005",
+          "section-1006",
+          "section-1007",
+          "section-1008",
+          "section-1009",
+          "section-1010",
+          "section-1011",
+          "section-1012",
+          "section-1013",
+          "section-1014",
+          "section-1015",
+          "section-1016",
+          "section-1017",
+          "section-1018",
+          "section-1019",
+          "section-1020",
+          "section-1021",
+          "section-1022",
+          "section-1023",
+          "section-1024",
+          "section-1025",
+          "section-1026",
+          "section-1027",
+          "section-1028",
+          "section-1029",
+          "section-1030",
+          "section-1031",
+          "section-1032",
+          "section-1033",
+          "section-1034",
+          "section-1035",
+          "section-1036",
+          "section-1037",
+          "section-1038",
+          "section-1039",
+          "section-1040",
+          "section-1041",
+          "section-1042",
+          "section-1043",
+          "section-1044",
+          "section-1045",
+          "section-1046",
+          "section-1047",
+          "section-1048",
+          "section-1049",
+          "section-1050",
+          "section-1051",
+          "section-1052",
+          "section-1053",
+          "section-1054",
+          "section-1055",
+          "section-1056",
+          "section-1057",
+          "section-1058",
+          "section-1059",
+          "section-1060",
+          "section-1061",
+          "section-1062",
+          "section-1063",
+          "section-1064",
+          "section-1065",
+          "section-1066",
+          "section-1067",
+          "section-1068",
+          "section-1069",
+          "section-1070",
+          "section-1071",
+          "section-1072",
+          "section-1073",
+          "section-1074",
+          "section-1075",
+          "section-1076",
+          "section-1077",
+          "section-1078",
+          "section-1079",
+          "section-1080",
+          "section-1081",
+          "section-1082",
+          "section-1083",
+          "section-1084",
+          "section-1085",
+          "section-1086",
+          "section-1087",
+          "section-1088",
+          "section-1089",
+          "section-1090",
+          "section-1091",
+          "section-1092",
+          "section-1093",
+          "section-1094",
+          "section-1095",
+          "section-1096",
+          "section-1097",
+          "section-1098",
+          "section-1099",
+          "section-1100",
+          "section-1101",
+          "section-1102",
+          "section-1103",
+          "section-1104",
+          "section-1105",
+          "section-1106",
+          "section-1107",
+          "section-1108",
+          "section-1109",
+          "section-1110",
+          "section-1111",
+          "section-1112",
+          "section-1113",
+          "section-1114",
+          "section-1115",
+          "section-1116",
+          "section-1117",
+          "section-1118",
+          "section-1119",
+          "section-1120",
+          "section-1121",
+          "section-1122",
+          "section-1123",
+          "section-1124",
+          "section-1125",
+          "section-1126",
+          "section-1127",
+          "section-1128",
+          "section-1129",
+          "section-1130",
+          "section-1131",
+          "section-1132",
+          "section-1133",
+          "section-1134",
+          "section-1135",
+          "section-1136",
+          "section-1137",
+          "section-1138",
+          "section-1139",
+          "section-1140",
+          "section-1141",
+          "section-1142",
+          "section-1143",
+          "section-1144",
+          "section-1145",
+          "section-1146",
+          "section-1147",
+          "section-1148",
+          "section-1149",
+          "section-1150",
+          "section-1151",
+          "section-1152",
+          "section-1153",
+          "section-1154",
+          "section-1155",
+          "section-1156",
+          "section-1157",
+          "section-1158",
+          "section-1159",
+          "section-1160",
+          "section-1161",
+          "section-1162",
+          "section-1163",
+          "section-1164",
+          "section-1165",
+          "section-1166",
+          "section-1167",
+          "section-1168",
+          "section-1169",
+          "section-1170",
+          "section-1171",
+          "section-1172",
+          "section-1173",
+          "section-1174",
+          "section-1175",
+          "section-1176",
+          "section-1177",
+          "section-1178",
+          "section-1179",
+          "section-1180",
+          "section-1181",
+          "section-1182",
+          "section-1183",
+          "section-1184",
+          "section-1185",
+          "section-1186",
+          "section-1187",
+          "section-1188",
+          "section-1189"
+        ],
+        "physical_pages": []
+      },
+      "extraction": {
+        "purpose": "extract_profile_workpaper",
+        "request_id": "bp-work-3c0727328380d4a37f4a7532:workpaper:extract",
+        "request_hash": "104de205bf6b3bb45ab9a7a9e4d97991722c903a07251ce2bec5b8e8bec92616",
+        "response_hash": "c14b975f76e8bc8d0e458187618b8f96cdab483cb6577b9052ea4d8dc81926f4",
+        "source_label": "scorpio:deepseek-flash",
+        "model": "deepseek-v4-flash",
+        "selected_profile": "semantic_extraction__scorpio_deepseek",
+        "logical_profile": "semantic_extraction",
+        "route_fingerprint": "071b70ff9d66daad2bc596512eb5cc12d4903d6b1880540d9533a743652f71d9",
+        "finish_reason": "stop",
+        "reasoning_effort": "high",
+        "contract_status": "accepted",
+        "usage": {
+          "input_tokens": 10512,
+          "output_tokens": 8730,
+          "total_tokens": 19242
+        },
+        "scope_kind": "selected_source_sections",
+        "heading_count": null,
+        "section_ids": [
+          "section-0012",
+          "section-0035",
+          "section-0363",
+          "section-0365",
+          "section-0613",
+          "section-0944"
+        ],
+        "physical_pages": [
+          5,
+          6,
+          7,
+          12,
+          13,
+          72,
+          73,
+          108,
+          109,
+          155,
+          156,
+          157
+        ]
+      },
+      "local_metric_format_policy": "source_metric_unparsed_value_null.v4.local-preservation"
+    },
+    "quality_review": {
+      "status": "completed_with_open_findings",
+      "policy_version": "company_profile_workpaper_review.v19.focused-source-review",
+      "original_draft_hash": "4aa526ce53b46361d99c5bc8010d64fbc12a96d6f38fecd074a9871055e9f694",
+      "findings": [
+        {
+          "finding_id": "S01:revenue_model-f1-wrong-subject",
+          "element": "revenue_model",
+          "severity": "material",
+          "issue_type": "wrong_subject",
+          "affected_fact_id": "revenue_model-f1",
+          "related_fact_id": null,
+          "evidence_ids": [
+            "source-0012"
+          ],
+          "explanation": "source-0012按商品类型列示“数字营销”营业收入8,234,165,336.11元、营业成本7,971,506,328.73元（单位：元，币种：人民币）；业务分部列与合计列金额相同。叙述中的商品类型、金额、2025年年度报告期间和引用有原文支持，但事实及原metrics第0项、第1项均把该商品类型行标为consolidated_group。商品/行业行不得从公司整体事实或含合计列的表继承consolidated_group，两列金额相同也不能证明该行等同合并集团。应将事实及两条指标的subject_scope改为指定商品类型行business_segment，保留原数值、单位、币种和exact限定，不得改写金额或把列相等关系当成集团口径。",
+          "resolution": "corrected_pending_trust",
+          "original_fact": {
+            "fact_id": "revenue_model-f1",
+            "text": "报告按商品类型披露，数字营销业务本期营业收入和营业成本分别为8,234,165,336.11元和7,971,506,328.73元。",
+            "subject_scope": "consolidated_group",
+            "period": "2025年度",
+            "evidence_ids": [
+              "source-0012"
+            ],
+            "metrics": [
+              {
+                "name": "数字营销营业收入",
+                "raw_value": "8,234,165,336.11",
+                "value": "8234165336.11",
+                "unit": "元",
+                "source_unit": null,
+                "currency": "人民币",
+                "subject_scope": "consolidated_group",
+                "period": "2025年度",
+                "comparison_basis": null,
+                "qualifier": "exact",
+                "uncertainty_reason": null
+              },
+              {
+                "name": "数字营销营业成本",
+                "raw_value": "7,971,506,328.73",
+                "value": "7971506328.73",
+                "unit": "元",
+                "source_unit": null,
+                "currency": "人民币",
+                "subject_scope": "consolidated_group",
+                "period": "2025年度",
+                "comparison_basis": null,
+                "qualifier": "exact",
+                "uncertainty_reason": null
+              }
+            ],
+            "uncertainty_reason": null
+          },
+          "revised_fact": {
+            "fact_id": "revenue_model-f1",
+            "text": "报告按商品类型披露，数字营销业务本期营业收入和营业成本分别为8,234,165,336.11元和7,971,506,328.73元。",
+            "subject_scope": "business_segment",
+            "period": "2025年度",
+            "evidence_ids": [
+              "source-0012"
+            ],
+            "metrics": [
+              {
+                "name": "数字营销营业收入",
+                "raw_value": "8,234,165,336.11",
+                "value": "8234165336.11",
+                "unit": "元",
+                "source_unit": null,
+                "currency": "人民币",
+                "subject_scope": "business_segment",
+                "period": "2025年度",
+                "comparison_basis": null,
+                "qualifier": "exact",
+                "uncertainty_reason": null
+              },
+              {
+                "name": "数字营销营业成本",
+                "raw_value": "7,971,506,328.73",
+                "value": "7971506328.73",
+                "unit": "元",
+                "source_unit": null,
+                "currency": "人民币",
+                "subject_scope": "business_segment",
+                "period": "2025年度",
+                "comparison_basis": null,
+                "qualifier": "exact",
+                "uncertainty_reason": null
+              }
+            ],
+            "uncertainty_reason": null
+          }
+        },
+        {
+          "finding_id": "M:limitations-1",
+          "element": "limitations",
+          "severity": "minor",
+          "issue_type": "contradicts_source",
+          "affected_fact_id": null,
+          "related_fact_id": null,
+          "evidence_ids": [
+            "source-0004",
+            "source-0005"
+          ],
+          "explanation": "原限制全文：「本次仅定向阅读收入确认相关章节，未针对该要素读取或提取，不能据此判断。」该限制在多个非目标要素中重复出现。当前材料包除收入确认相关章节外，还包含管理层对公司业务及所交付服务的描述。可保留非目标要素未作定向提取或核查的限制，但应将本次提取范围与所供材料范围区分开。",
+          "resolution": "unresolved",
+          "original_fact": null,
+          "revised_fact": null
+        }
+      ],
+      "checked_fact_ids": [
+        "revenue_model-f1",
+        "revenue_model-n1",
+        "revenue_model-n2",
+        "revenue_model-n3",
+        "revenue_model-n4"
+      ],
+      "calls": [
+        {
+          "purpose": "review_profile_workpaper",
+          "request_id": "bp-work-3c0727328380d4a37f4a7532:workpaper:review:shard-01",
+          "request_hash": "7e8129d0ca2495099ac262a7b32dc426f5d47a7926fc7fd5ba378a4ba106ffef",
+          "response_hash": "2261bbb6dd9908d1523e2aa69d4e11dde0f9f0b264ff5bd5601f38e6cfb4efb7",
+          "source_label": "scorpio:grok-4.7",
+          "model": "grok-4.7",
+          "selected_profile": "workpaper_review__scorpio_grok",
+          "logical_profile": "workpaper_review",
+          "route_fingerprint": "be576e9c85a9e5451cd787ce53d2961c01db33ba928e815b87b35390e6b4a69f",
+          "finish_reason": "stop",
+          "reasoning_effort": "high",
+          "contract_status": "accepted",
+          "usage": {
+            "input_tokens": 8444,
+            "output_tokens": 296,
+            "total_tokens": 34317
+          },
+          "scope_kind": "selected_source_sections",
+          "heading_count": null,
+          "section_ids": [
+            "section-0012",
+            "section-0363",
+            "section-0365",
+            "section-0613",
+            "section-0944"
+          ],
+          "physical_pages": [
+            5,
+            6,
+            7,
+            72,
+            108,
+            156
+          ]
+        },
+        {
+          "purpose": "review_profile_workpaper",
+          "request_id": "bp-work-3c0727328380d4a37f4a7532:workpaper:review:macro",
+          "request_hash": "4506e4f5f35067b27ca5b14fc2c5729a9391294a9b2fd330e224fc86f439baa9",
+          "response_hash": "cfe9811ebfe7bd6c662a529c07fd2badcdc14615cad6453f3a4befe3a6eac73d",
+          "source_label": "scorpio:chatgpt-sol",
+          "model": "gpt-6.2-sol",
+          "selected_profile": "workpaper_review__scorpio_chatgpt_sol",
+          "logical_profile": "workpaper_review",
+          "route_fingerprint": "be576e9c85a9e5451cd787ce53d2961c01db33ba928e815b87b35390e6b4a69f",
+          "finish_reason": "stop",
+          "reasoning_effort": "xhigh",
+          "contract_status": "accepted",
+          "usage": {
+            "input_tokens": 9946,
+            "output_tokens": 1672,
+            "total_tokens": 11618
+          },
+          "scope_kind": "selected_source_sections",
+          "heading_count": null,
+          "section_ids": [
+            "section-0012",
+            "section-0035",
+            "section-0363",
+            "section-0365",
+            "section-0613",
+            "section-0944"
+          ],
+          "physical_pages": [
+            5,
+            6,
+            7,
+            12,
+            13,
+            72,
+            73,
+            108,
+            109,
+            155,
+            156,
+            157
+          ]
+        },
+        {
+          "purpose": "repair_profile_workpaper",
+          "request_id": "bp-work-3c0727328380d4a37f4a7532:workpaper:repair",
+          "request_hash": "0dd59db34a0b02abd28cdc29c11823e9a501b231111783b97de20f0f0151841c",
+          "response_hash": "d12eadd88cf5ffe0979bdfa143ec2f70237b11faf6e4eab13f68d7d6371fe27c",
+          "source_label": "scorpio:deepseek-flash",
+          "model": "deepseek-v4-flash",
+          "selected_profile": "semantic_extraction__scorpio_deepseek",
+          "logical_profile": "semantic_extraction",
+          "route_fingerprint": "071b70ff9d66daad2bc596512eb5cc12d4903d6b1880540d9533a743652f71d9",
+          "finish_reason": "stop",
+          "reasoning_effort": "high",
+          "contract_status": "accepted",
+          "usage": {
+            "input_tokens": 7628,
+            "output_tokens": 420,
+            "total_tokens": 8048
+          },
+          "scope_kind": "selected_source_sections",
+          "heading_count": null,
+          "section_ids": [
+            "section-0012",
+            "section-0035",
+            "section-0363",
+            "section-0365",
+            "section-0613",
+            "section-0944"
+          ],
+          "physical_pages": [
+            5,
+            6,
+            7,
+            12,
+            13,
+            72,
+            73,
+            108,
+            109,
+            155,
+            156,
+            157
+          ]
+        },
+        {
+          "purpose": "verify_profile_workpaper_repair",
+          "request_id": "bp-work-3c0727328380d4a37f4a7532:workpaper:repair-verify",
+          "request_hash": "4b4d87cebe61bf18659fcf713ca1adf6d66c4a586478e020aff60d2f72dc4a03",
+          "response_hash": "f16817c854733a495c59b90d5cf0290279717e2d2e6e23f7f8c6c1a40dfa8785",
+          "source_label": "scorpio:grok-4.7",
+          "model": "grok-4.7",
+          "selected_profile": "workpaper_review__scorpio_grok",
+          "logical_profile": "workpaper_review",
+          "route_fingerprint": "be576e9c85a9e5451cd787ce53d2961c01db33ba928e815b87b35390e6b4a69f",
+          "finish_reason": "stop",
+          "reasoning_effort": "high",
+          "contract_status": "accepted",
+          "usage": {
+            "input_tokens": 10445,
+            "output_tokens": 407,
+            "total_tokens": 17939
+          },
+          "scope_kind": "selected_source_sections",
+          "heading_count": null,
+          "section_ids": [
+            "section-0012",
+            "section-0035",
+            "section-0363",
+            "section-0365",
+            "section-0613",
+            "section-0944"
+          ],
+          "physical_pages": [
+            5,
+            6,
+            7,
+            12,
+            13,
+            72,
+            73,
+            108,
+            109,
+            155,
+            156,
+            157
+          ]
+        }
+      ],
+      "retained_request_ids": [],
+      "locally_revalidated_request_ids": [],
+      "error": null,
+      "checked_fact_hashes": {
+        "revenue_model-f1": "06eb6e85728b334483ec84626426c025664bdbade4694edd3bc9512cada56321",
+        "revenue_model-n1": "bef553c6d818d2f2e561f14de489d5d628d4e996296fd9766f867828dea53b1d",
+        "revenue_model-n2": "de4fbe3ac342b84b55a9f12c9ee532a9e42dd8f2929168d86ec6c53beab0ebf3",
+        "revenue_model-n3": "947890793f40c57243e51b9020370100a9b7c2584625e146a69b50d9534882f6",
+        "revenue_model-n4": "1e25ca8025399419aca613c5a56fb7247a0d5105a8fc8b52c522336b90d4d486"
+      },
+      "metric_limit_policy": "source_review_exact_metric_limits.v1",
+      "subject_scope_limit_policy": "source_review_exact_subject_limits.v1",
+      "local_metric_format_policy": "source_metric_unparsed_value_null.v4.local-preservation",
+      "source_acquisition_policy": "source_acquisition.v1",
+      "source_request_outcomes": [
+        {
+          "request_id": "source-request-4b354c4a0212d88d8f8791f4",
+          "status": "partial",
+          "supporting_fact_ids": [
+            "revenue_model-n1",
+            "revenue_model-n2",
+            "revenue_model-n3"
+          ],
+          "supporting_fact_hashes": {
+            "revenue_model-n1": "bef553c6d818d2f2e561f14de489d5d628d4e996296fd9766f867828dea53b1d",
+            "revenue_model-n2": "de4fbe3ac342b84b55a9f12c9ee532a9e42dd8f2929168d86ec6c53beab0ebf3",
+            "revenue_model-n3": "947890793f40c57243e51b9020370100a9b7c2584625e146a69b50d9534882f6"
+          },
+          "judgment_request_id": "bp-work-3c0727328380d4a37f4a7532:workpaper:repair-verify",
+          "reason": "已核对政策说明本集团按预期有权收取的对价确定交易价格并排除代第三方收取款项；数字营销按客户与媒体确认的排期单或实际消耗金额，在广告播放当月确认收入及成本，并区分纯投放分期确认与非纯投放项目结束后一次性确认。这只覆盖确认时点和部分计量依据，未说明合同结算项目、计价依据，也未说明媒体投放款如何区分为自身对价。",
+          "remaining_question": "数字营销媒介代理合同中，客户具体按哪些结算项目及何种计价依据向公司结算？若包含媒体投放款，公司依据什么标准判断哪些金额属于自身有权取得并计入交易价格的对价，哪些属于代第三方收取的款项？"
+        }
+      ]
+    },
+    "standardization_notes": []
+  },
+  "workpaper_receipts": [
+    {
+      "request_id": "bp-work-3c0727328380d4a37f4a7532:workpaper:sections",
+      "purpose": "select_profile_sections",
+      "request_hash": "2d060842399c854fefb26068482a7542cc01539816b1eddb1fe43846071b28d4",
+      "response_hash": "e3908f7be4f84579d745421ec4898528cc098c6162df0d2b6b49841287628d7f",
+      "finish_reason": "stop",
+      "source_label": "zai:glm-5.3-flash",
+      "model": "glm-5.3-flash",
+      "selected_profile": "semantic_extraction__zai",
+      "logical_profile": "semantic_extraction",
+      "reasoning_effort": "high",
+      "route_fingerprint": "071b70ff9d66daad2bc596512eb5cc12d4903d6b1880540d9533a743652f71d9",
+      "contract_status": "accepted",
+      "raw_content": "{\"selected_section_ids\":[\"section-0012\",\"section-0035\",\"section-0363\",\"section-0365\",\"section-0613\",\"section-0944\"],\"rationale\":\"定向问题聚焦数字营销媒介代理合同的结算项目与计价依据，以及涉及媒体投放款时公司对自身有权取得并确认为收入对价的判断（总额/净额、主要责任人判断）。据此组合：①section-0035业务情况整块（含品牌营销、社交营销、电商营销与运营服务、数据咨询服务四个子节），说明各业务交付什么、如何收费，是结算计价依据的业务来源；②section-0613「34、收入」完整块（含按业务类型披露的收入确认和计量会计政策、履约时段/时点判断条件、同类业务不同经营模式下的确认差异），直接回答公司对投放款是否拥有控制权、按总额或净额确认的判断标准；③section-0944「61、营业收入和营业成本」完整块（含收入成本构成、按业务类型的分解信息、履约义务与剩余履约义务说明），以报告口径印证各业务收入权重及对应确认方式；④section-0363与section-0365关键审计事项「收入确认」，其明确引用财务报表附注七、38和七、61并描述函证客户收入、截止性测试等程序，佐证媒介代理收入确认属重大判断领域；⑤section-0012释义节，为业务术语与统计口径提供紧凑定义。各节互为补充、均为完整成块的报告本地内容。\",\"deferred\":[\"section-0040~0045 行业政策环境与竞争格局：与合同结算和收入确认判断无直接关系\",\"section-0046~0053 报告期经营情况讨论与创新业务布局：属期间经营回顾，非结算与确认依据的直接来源\",\"section-0054~0059 核心竞争力泛述：泛化内容，定向问题不需要\",\"section-0065~0068、section-0071~0073 主营业务收入成本分解表、section-0077 客户及供应商集中度：定向问题未涉及；如后续需收入权重明细或供应链位置可补读\",\"section-0380起 财务报表主表及附注其余项目（金融工具、政府补助、租赁、商誉等会计政策与注释）：与媒介代理结算判断无关\",\"section-1084 关联方及关联交易、section-1106 股份支付、section-1185 补充资料等：非定向阅读范围，本次未读\"],\"stop_reason\":\"定向选读已覆盖结算计价依据、收入确认政策、收入分解信息与审计关键事项，问题可答，选读完成。\"}",
+      "response_payload": {
+        "selected_section_ids": [
+          "section-0012",
+          "section-0035",
+          "section-0363",
+          "section-0365",
+          "section-0613",
+          "section-0944"
+        ],
+        "rationale": "定向问题聚焦数字营销媒介代理合同的结算项目与计价依据，以及涉及媒体投放款时公司对自身有权取得并确认为收入对价的判断（总额/净额、主要责任人判断）。据此组合：①section-0035业务情况整块（含品牌营销、社交营销、电商营销与运营服务、数据咨询服务四个子节），说明各业务交付什么、如何收费，是结算计价依据的业务来源；②section-0613「34、收入」完整块（含按业务类型披露的收入确认和计量会计政策、履约时段/时点判断条件、同类业务不同经营模式下的确认差异），直接回答公司对投放款是否拥有控制权、按总额或净额确认的判断标准；③section-0944「61、营业收入和营业成本」完整块（含收入成本构成、按业务类型的分解信息、履约义务与剩余履约义务说明），以报告口径印证各业务收入权重及对应确认方式；④section-0363与section-0365关键审计事项「收入确认」，其明确引用财务报表附注七、38和七、61并描述函证客户收入、截止性测试等程序，佐证媒介代理收入确认属重大判断领域；⑤section-0012释义节，为业务术语与统计口径提供紧凑定义。各节互为补充、均为完整成块的报告本地内容。",
+        "deferred": [
+          "section-0040~0045 行业政策环境与竞争格局：与合同结算和收入确认判断无直接关系",
+          "section-0046~0053 报告期经营情况讨论与创新业务布局：属期间经营回顾，非结算与确认依据的直接来源",
+          "section-0054~0059 核心竞争力泛述：泛化内容，定向问题不需要",
+          "section-0065~0068、section-0071~0073 主营业务收入成本分解表、section-0077 客户及供应商集中度：定向问题未涉及；如后续需收入权重明细或供应链位置可补读",
+          "section-0380起 财务报表主表及附注其余项目（金融工具、政府补助、租赁、商誉等会计政策与注释）：与媒介代理结算判断无关",
+          "section-1084 关联方及关联交易、section-1106 股份支付、section-1185 补充资料等：非定向阅读范围，本次未读"
+        ],
+        "stop_reason": "定向选读已覆盖结算计价依据、收入确认政策、收入分解信息与审计关键事项，问题可答，选读完成。"
+      },
+      "usage": {
+        "input_tokens": 33985,
+        "output_tokens": 8371,
+        "total_tokens": 42356
+      }
+    },
+    {
+      "request_id": "bp-work-3c0727328380d4a37f4a7532:workpaper:extract",
+      "purpose": "extract_profile_workpaper",
+      "request_hash": "104de205bf6b3bb45ab9a7a9e4d97991722c903a07251ce2bec5b8e8bec92616",
+      "response_hash": "c14b975f76e8bc8d0e458187618b8f96cdab483cb6577b9052ea4d8dc81926f4",
+      "finish_reason": "stop",
+      "source_label": "scorpio:deepseek-flash",
+      "model": "deepseek-v4-flash",
+      "selected_profile": "semantic_extraction__scorpio_deepseek",
+      "logical_profile": "semantic_extraction",
+      "reasoning_effort": "high",
+      "route_fingerprint": "071b70ff9d66daad2bc596512eb5cc12d4903d6b1880540d9533a743652f71d9",
+      "contract_status": "accepted",
+      "raw_content": "{\"limitations\":[\"本次为定向阅读，仅覆盖收入确认与业务描述相关章节，不构成对公司整体业务或全部收入安排的完整核查。\"],\"elements\":{\"business_structure\":{\"status\":\"unclear\",\"narrative_facts\":[],\"limitations\":[\"本次仅定向阅读收入确认相关章节，未针对该要素读取或提取，不能据此判断。\"]},\"products_services\":{\"status\":\"unclear\",\"narrative_facts\":[],\"limitations\":[\"本次仅定向阅读收入确认相关章节，未针对该要素读取或提取，不能据此判断。\"]},\"revenue_model\":{\"status\":\"observed\",\"narrative_facts\":[{\"fact_id\":\"revenue_model-n1\",\"text\":\"报告披露，本集团在履行合同履约义务、即客户取得相关商品或服务控制权时确认收入；交易价格是本集团因向客户转让商品或服务而预期有权收取的对价金额，不包括代第三方收取的款项。\",\"subject_scope\":\"consolidated_group\",\"period\":\"2025年度\",\"evidence_ids\":[\"source-0009\"],\"metrics\":[]},{\"fact_id\":\"revenue_model-n2\",\"text\":\"对数字营销业务，公司承接互联网媒介代理后按客户要求选择媒体并签订投放合同，由媒体按投放计划执行广告发布；公司根据客户、媒体确认的排期单或实际消耗金额，在广告播放当月确认对应收入及成本。\",\"subject_scope\":\"consolidated_group\",\"period\":\"2025年度\",\"evidence_ids\":[\"source-0009\"],\"metrics\":[]},{\"fact_id\":\"revenue_model-n3\",\"text\":\"数字营销业务中，纯投放类项目按排期单、订单分期确认收入；非纯投放类项目在项目结束后一次性确认收入。\",\"subject_scope\":\"consolidated_group\",\"period\":\"2025年度\",\"evidence_ids\":[\"source-0009\"],\"metrics\":[]},{\"fact_id\":\"revenue_model-n4\",\"text\":\"关键审计事项披露，审计程序选取样本检查与收入确认相关的支持性文件，包括合同、排期单、媒体平台数据、客户结算单等，以评价收入确认是否符合会计准则。\",\"subject_scope\":\"consolidated_group\",\"period\":\"2025年度\",\"evidence_ids\":[\"source-0007\"],\"metrics\":[]}],\"limitations\":[\"本次读取的收入确认章节未明确披露数字营销媒介代理中媒体投放款按总额或净额确认的具体结论及主要责任人判断细节；仅能依据交易价格定义和按客户/媒体确认排期单或实际消耗金额确认收入及成本的会计政策回答。\",\"报告在‘同类业务采用不同经营模式涉及不同收入确认方式及计量方法’处勾选不适用；该勾选仅反映该披露项状态，不构成对总额/净额判断或经营模式不存在差异的结论。\",\"本次仅摘录数字营销分部金额，未展开其他业务分部金额。\"],\"facts\":[{\"fact_id\":\"revenue_model-f1\",\"text\":\"报告按商品类型披露，数字营销业务本期营业收入和营业成本分别为8,234,165,336.11元和7,971,506,328.73元。\",\"subject_scope\":\"consolidated_group\",\"period\":\"2025年度\",\"evidence_ids\":[\"source-0012\"],\"metrics\":[{\"name\":\"数字营销营业收入\",\"raw_value\":\"8,234,165,336.11\",\"subject_scope\":\"consolidated_group\",\"period\":\"2025年度\",\"currency\":\"人民币\",\"unit\":\"元\",\"value\":\"8234165336.11\"},{\"name\":\"数字营销营业成本\",\"raw_value\":\"7,971,506,328.73\",\"subject_scope\":\"consolidated_group\",\"period\":\"2025年度\",\"currency\":\"人民币\",\"unit\":\"元\",\"value\":\"7971506328.73\"}]}]},\"scale_and_mix\":{\"status\":\"unclear\",\"narrative_facts\":[],\"limitations\":[\"本次仅定向阅读收入确认相关章节，未针对该要素读取或提取，不能据此判断。\"]},\"operations_and_inputs\":{\"status\":\"unclear\",\"narrative_facts\":[],\"limitations\":[\"本次仅定向阅读收入确认相关章节，未针对该要素读取或提取，不能据此判断。\"]},\"customers_channels_markets\":{\"status\":\"unclear\",\"narrative_facts\":[],\"limitations\":[\"本次仅定向阅读收入确认相关章节，未针对该要素读取或提取，不能据此判断。\"]},\"operating_drivers\":{\"status\":\"unclear\",\"narrative_facts\":[],\"limitations\":[\"本次仅定向阅读收入确认相关章节，未针对该要素读取或提取，不能据此判断。\"]},\"material_changes\":{\"status\":\"unclear\",\"narrative_facts\":[],\"limitations\":[\"本次仅定向阅读收入确认相关章节，未针对该要素读取或提取，不能据此判断。\"]}}}",
+      "response_payload": {
+        "limitations": [
+          "本次为定向阅读，仅覆盖收入确认与业务描述相关章节，不构成对公司整体业务或全部收入安排的完整核查。"
+        ],
+        "elements": {
+          "business_structure": {
+            "status": "unclear",
+            "narrative_facts": [],
+            "limitations": [
+              "本次仅定向阅读收入确认相关章节，未针对该要素读取或提取，不能据此判断。"
+            ]
+          },
+          "products_services": {
+            "status": "unclear",
+            "narrative_facts": [],
+            "limitations": [
+              "本次仅定向阅读收入确认相关章节，未针对该要素读取或提取，不能据此判断。"
+            ]
+          },
+          "revenue_model": {
+            "status": "observed",
+            "narrative_facts": [
+              {
+                "fact_id": "revenue_model-n1",
+                "text": "报告披露，本集团在履行合同履约义务、即客户取得相关商品或服务控制权时确认收入；交易价格是本集团因向客户转让商品或服务而预期有权收取的对价金额，不包括代第三方收取的款项。",
+                "subject_scope": "consolidated_group",
+                "period": "2025年度",
+                "evidence_ids": [
+                  "source-0009"
+                ],
+                "metrics": []
+              },
+              {
+                "fact_id": "revenue_model-n2",
+                "text": "对数字营销业务，公司承接互联网媒介代理后按客户要求选择媒体并签订投放合同，由媒体按投放计划执行广告发布；公司根据客户、媒体确认的排期单或实际消耗金额，在广告播放当月确认对应收入及成本。",
+                "subject_scope": "consolidated_group",
+                "period": "2025年度",
+                "evidence_ids": [
+                  "source-0009"
+                ],
+                "metrics": []
+              },
+              {
+                "fact_id": "revenue_model-n3",
+                "text": "数字营销业务中，纯投放类项目按排期单、订单分期确认收入；非纯投放类项目在项目结束后一次性确认收入。",
+                "subject_scope": "consolidated_group",
+                "period": "2025年度",
+                "evidence_ids": [
+                  "source-0009"
+                ],
+                "metrics": []
+              },
+              {
+                "fact_id": "revenue_model-n4",
+                "text": "关键审计事项披露，审计程序选取样本检查与收入确认相关的支持性文件，包括合同、排期单、媒体平台数据、客户结算单等，以评价收入确认是否符合会计准则。",
+                "subject_scope": "consolidated_group",
+                "period": "2025年度",
+                "evidence_ids": [
+                  "source-0007"
+                ],
+                "metrics": []
+              }
+            ],
+            "limitations": [
+              "本次读取的收入确认章节未明确披露数字营销媒介代理中媒体投放款按总额或净额确认的具体结论及主要责任人判断细节；仅能依据交易价格定义和按客户/媒体确认排期单或实际消耗金额确认收入及成本的会计政策回答。",
+              "报告在‘同类业务采用不同经营模式涉及不同收入确认方式及计量方法’处勾选不适用；该勾选仅反映该披露项状态，不构成对总额/净额判断或经营模式不存在差异的结论。",
+              "本次仅摘录数字营销分部金额，未展开其他业务分部金额。"
+            ],
+            "facts": [
+              {
+                "fact_id": "revenue_model-f1",
+                "text": "报告按商品类型披露，数字营销业务本期营业收入和营业成本分别为8,234,165,336.11元和7,971,506,328.73元。",
+                "subject_scope": "consolidated_group",
+                "period": "2025年度",
+                "evidence_ids": [
+                  "source-0012"
+                ],
+                "metrics": [
+                  {
+                    "name": "数字营销营业收入",
+                    "raw_value": "8,234,165,336.11",
+                    "subject_scope": "consolidated_group",
+                    "period": "2025年度",
+                    "currency": "人民币",
+                    "unit": "元",
+                    "value": "8234165336.11"
+                  },
+                  {
+                    "name": "数字营销营业成本",
+                    "raw_value": "7,971,506,328.73",
+                    "subject_scope": "consolidated_group",
+                    "period": "2025年度",
+                    "currency": "人民币",
+                    "unit": "元",
+                    "value": "7971506328.73"
+                  }
+                ]
+              }
+            ]
+          },
+          "scale_and_mix": {
+            "status": "unclear",
+            "narrative_facts": [],
+            "limitations": [
+              "本次仅定向阅读收入确认相关章节，未针对该要素读取或提取，不能据此判断。"
+            ]
+          },
+          "operations_and_inputs": {
+            "status": "unclear",
+            "narrative_facts": [],
+            "limitations": [
+              "本次仅定向阅读收入确认相关章节，未针对该要素读取或提取，不能据此判断。"
+            ]
+          },
+          "customers_channels_markets": {
+            "status": "unclear",
+            "narrative_facts": [],
+            "limitations": [
+              "本次仅定向阅读收入确认相关章节，未针对该要素读取或提取，不能据此判断。"
+            ]
+          },
+          "operating_drivers": {
+            "status": "unclear",
+            "narrative_facts": [],
+            "limitations": [
+              "本次仅定向阅读收入确认相关章节，未针对该要素读取或提取，不能据此判断。"
+            ]
+          },
+          "material_changes": {
+            "status": "unclear",
+            "narrative_facts": [],
+            "limitations": [
+              "本次仅定向阅读收入确认相关章节，未针对该要素读取或提取，不能据此判断。"
+            ]
+          }
+        }
+      },
+      "usage": {
+        "input_tokens": 10512,
+        "output_tokens": 8730,
+        "total_tokens": 19242
+      }
+    },
+    {
+      "request_id": "bp-work-3c0727328380d4a37f4a7532:workpaper:review:shard-01",
+      "purpose": "review_profile_workpaper",
+      "request_hash": "7e8129d0ca2495099ac262a7b32dc426f5d47a7926fc7fd5ba378a4ba106ffef",
+      "response_hash": "2261bbb6dd9908d1523e2aa69d4e11dde0f9f0b264ff5bd5601f38e6cfb4efb7",
+      "finish_reason": "stop",
+      "source_label": "scorpio:grok-4.7",
+      "model": "grok-4.7",
+      "selected_profile": "workpaper_review__scorpio_grok",
+      "logical_profile": "workpaper_review",
+      "reasoning_effort": "high",
+      "route_fingerprint": "be576e9c85a9e5451cd787ce53d2961c01db33ba928e815b87b35390e6b4a69f",
+      "contract_status": "accepted",
+      "raw_content": "{\"findings\":[{\"finding_id\":\"revenue_model-f1-wrong-subject\",\"element\":\"revenue_model\",\"severity\":\"material\",\"issue_type\":\"wrong_subject\",\"action\":\"correct\",\"affected_fact_id\":\"revenue_model-f1\",\"evidence_ids\":[\"source-0012\"],\"explanation\":\"source-0012按商品类型列示“数字营销”营业收入8,234,165,336.11元、营业成本7,971,506,328.73元（单位：元，币种：人民币）；业务分部列与合计列金额相同。叙述中的商品类型、金额、2025年年度报告期间和引用有原文支持，但事实及原metrics第0项、第1项均把该商品类型行标为consolidated_group。商品/行业行不得从公司整体事实或含合计列的表继承consolidated_group，两列金额相同也不能证明该行等同合并集团。应将事实及两条指标的subject_scope改为指定商品类型行business_segment，保留原数值、单位、币种和exact限定，不得改写金额或把列相等关系当成集团口径。\"}],\"reviewed_fact_ids\":[\"revenue_model-f1\",\"revenue_model-n1\",\"revenue_model-n2\",\"revenue_model-n3\",\"revenue_model-n4\"]}",
+      "response_payload": {
+        "findings": [
+          {
+            "finding_id": "revenue_model-f1-wrong-subject",
+            "element": "revenue_model",
+            "severity": "material",
+            "issue_type": "wrong_subject",
+            "action": "correct",
+            "affected_fact_id": "revenue_model-f1",
+            "evidence_ids": [
+              "source-0012"
+            ],
+            "explanation": "source-0012按商品类型列示“数字营销”营业收入8,234,165,336.11元、营业成本7,971,506,328.73元（单位：元，币种：人民币）；业务分部列与合计列金额相同。叙述中的商品类型、金额、2025年年度报告期间和引用有原文支持，但事实及原metrics第0项、第1项均把该商品类型行标为consolidated_group。商品/行业行不得从公司整体事实或含合计列的表继承consolidated_group，两列金额相同也不能证明该行等同合并集团。应将事实及两条指标的subject_scope改为指定商品类型行business_segment，保留原数值、单位、币种和exact限定，不得改写金额或把列相等关系当成集团口径。"
+          }
+        ],
+        "reviewed_fact_ids": [
+          "revenue_model-f1",
+          "revenue_model-n1",
+          "revenue_model-n2",
+          "revenue_model-n3",
+          "revenue_model-n4"
+        ]
+      },
+      "usage": {
+        "input_tokens": 8444,
+        "output_tokens": 296,
+        "total_tokens": 34317
+      }
+    },
+    {
+      "request_id": "bp-work-3c0727328380d4a37f4a7532:workpaper:review:macro",
+      "purpose": "review_profile_workpaper",
+      "request_hash": "4506e4f5f35067b27ca5b14fc2c5729a9391294a9b2fd330e224fc86f439baa9",
+      "response_hash": "cfe9811ebfe7bd6c662a529c07fd2badcdc14615cad6453f3a4befe3a6eac73d",
+      "finish_reason": "stop",
+      "source_label": "scorpio:chatgpt-sol",
+      "model": "gpt-6.2-sol",
+      "selected_profile": "workpaper_review__scorpio_chatgpt_sol",
+      "logical_profile": "workpaper_review",
+      "reasoning_effort": "xhigh",
+      "route_fingerprint": "be576e9c85a9e5451cd787ce53d2961c01db33ba928e815b87b35390e6b4a69f",
+      "contract_status": "accepted",
+      "raw_content": "{\n  \"reviewed_fact_ids\": [],\n  \"findings\": [\n    {\n      \"finding_id\": \"limitations-1\",\n      \"element\": \"limitations\",\n      \"affected_fact_id\": null,\n      \"severity\": \"minor\",\n      \"issue_type\": \"contradicts_source\",\n      \"action\": \"human_review\",\n      \"evidence_ids\": [\"source-0004\", \"source-0005\"],\n      \"explanation\": \"原限制全文：「本次仅定向阅读收入确认相关章节，未针对该要素读取或提取，不能据此判断。」该限制在多个非目标要素中重复出现。当前材料包除收入确认相关章节外，还包含管理层对公司业务及所交付服务的描述。可保留非目标要素未作定向提取或核查的限制，但应将本次提取范围与所供材料范围区分开。\"\n    }\n  ],\n  \"source_requests\": [],\n  \"source_request_outcomes\": [\n    {\n      \"request_id\": \"source-request-4b354c4a0212d88d8f8791f4\",\n      \"status\": \"partial\",\n      \"supporting_fact_ids\": [\"revenue_model-n1\", \"revenue_model-n2\"],\n      \"reason\": \"已核实数字营销媒介代理的分工，以及公司依据客户、媒体确认的排期单或实际消耗金额确认收入及成本的会计政策。报告也明确了交易价格不含代第三方收取的款项。但排期单或消耗金额是披露的会计确认依据，不能据此确定客户实际结算的收费项目，也不能判断具体媒体投放款按总额还是净额确认。\",\n      \"remaining_question\": \"数字营销媒介代理合同中，客户实际按哪些收费项目和计价条款结算？如结算包含媒体投放款，公司依据哪些合同条款及其对投放服务的控制和履约责任，区分自身有权取得的对价与代第三方收取的款项，并确定按总额还是净额确认收入？\"\n    }\n  ]\n}",
+      "response_payload": {
+        "reviewed_fact_ids": [],
+        "findings": [
+          {
+            "finding_id": "limitations-1",
+            "element": "limitations",
+            "affected_fact_id": null,
+            "severity": "minor",
+            "issue_type": "contradicts_source",
+            "action": "human_review",
+            "evidence_ids": [
+              "source-0004",
+              "source-0005"
+            ],
+            "explanation": "原限制全文：「本次仅定向阅读收入确认相关章节，未针对该要素读取或提取，不能据此判断。」该限制在多个非目标要素中重复出现。当前材料包除收入确认相关章节外，还包含管理层对公司业务及所交付服务的描述。可保留非目标要素未作定向提取或核查的限制，但应将本次提取范围与所供材料范围区分开。"
+          }
+        ],
+        "source_requests": [],
+        "source_request_outcomes": [
+          {
+            "request_id": "source-request-4b354c4a0212d88d8f8791f4",
+            "status": "partial",
+            "supporting_fact_ids": [
+              "revenue_model-n1",
+              "revenue_model-n2"
+            ],
+            "reason": "已核实数字营销媒介代理的分工，以及公司依据客户、媒体确认的排期单或实际消耗金额确认收入及成本的会计政策。报告也明确了交易价格不含代第三方收取的款项。但排期单或消耗金额是披露的会计确认依据，不能据此确定客户实际结算的收费项目，也不能判断具体媒体投放款按总额还是净额确认。",
+            "remaining_question": "数字营销媒介代理合同中，客户实际按哪些收费项目和计价条款结算？如结算包含媒体投放款，公司依据哪些合同条款及其对投放服务的控制和履约责任，区分自身有权取得的对价与代第三方收取的款项，并确定按总额还是净额确认收入？"
+          }
+        ]
+      },
+      "usage": {
+        "input_tokens": 9946,
+        "output_tokens": 1672,
+        "total_tokens": 11618
+      }
+    },
+    {
+      "request_id": "bp-work-3c0727328380d4a37f4a7532:workpaper:repair",
+      "purpose": "repair_profile_workpaper",
+      "request_hash": "0dd59db34a0b02abd28cdc29c11823e9a501b231111783b97de20f0f0151841c",
+      "response_hash": "d12eadd88cf5ffe0979bdfa143ec2f70237b11faf6e4eab13f68d7d6371fe27c",
+      "finish_reason": "stop",
+      "source_label": "scorpio:deepseek-flash",
+      "model": "deepseek-v4-flash",
+      "selected_profile": "semantic_extraction__scorpio_deepseek",
+      "logical_profile": "semantic_extraction",
+      "reasoning_effort": "high",
+      "route_fingerprint": "071b70ff9d66daad2bc596512eb5cc12d4903d6b1880540d9533a743652f71d9",
+      "contract_status": "accepted",
+      "raw_content": "{\"repaired_facts\":[{\"fact_id\":\"revenue_model-f1\",\"text\":\"报告按商品类型披露，数字营销业务本期营业收入和营业成本分别为8,234,165,336.11元和7,971,506,328.73元。\",\"subject_scope\":\"business_segment\",\"period\":\"2025年度\",\"evidence_ids\":[\"source-0012\"],\"metrics\":[{\"name\":\"数字营销营业收入\",\"raw_value\":\"8,234,165,336.11\",\"value\":\"8234165336.11\",\"unit\":\"元\",\"source_unit\":null,\"currency\":\"人民币\",\"subject_scope\":\"business_segment\",\"period\":\"2025年度\",\"comparison_basis\":null,\"qualifier\":\"exact\",\"uncertainty_reason\":null},{\"name\":\"数字营销营业成本\",\"raw_value\":\"7,971,506,328.73\",\"value\":\"7971506328.73\",\"unit\":\"元\",\"source_unit\":null,\"currency\":\"人民币\",\"subject_scope\":\"business_segment\",\"period\":\"2025年度\",\"comparison_basis\":null,\"qualifier\":\"exact\",\"uncertainty_reason\":null}],\"uncertainty_reason\":null}]}",
+      "response_payload": {
+        "repaired_facts": [
+          {
+            "fact_id": "revenue_model-f1",
+            "text": "报告按商品类型披露，数字营销业务本期营业收入和营业成本分别为8,234,165,336.11元和7,971,506,328.73元。",
+            "subject_scope": "business_segment",
+            "period": "2025年度",
+            "evidence_ids": [
+              "source-0012"
+            ],
+            "metrics": [
+              {
+                "name": "数字营销营业收入",
+                "raw_value": "8,234,165,336.11",
+                "value": "8234165336.11",
+                "unit": "元",
+                "source_unit": null,
+                "currency": "人民币",
+                "subject_scope": "business_segment",
+                "period": "2025年度",
+                "comparison_basis": null,
+                "qualifier": "exact",
+                "uncertainty_reason": null
+              },
+              {
+                "name": "数字营销营业成本",
+                "raw_value": "7,971,506,328.73",
+                "value": "7971506328.73",
+                "unit": "元",
+                "source_unit": null,
+                "currency": "人民币",
+                "subject_scope": "business_segment",
+                "period": "2025年度",
+                "comparison_basis": null,
+                "qualifier": "exact",
+                "uncertainty_reason": null
+              }
+            ],
+            "uncertainty_reason": null
+          }
+        ]
+      },
+      "usage": {
+        "input_tokens": 7628,
+        "output_tokens": 420,
+        "total_tokens": 8048
+      }
+    },
+    {
+      "request_id": "bp-work-3c0727328380d4a37f4a7532:workpaper:repair-verify",
+      "purpose": "verify_profile_workpaper_repair",
+      "request_hash": "4b4d87cebe61bf18659fcf713ca1adf6d66c4a586478e020aff60d2f72dc4a03",
+      "response_hash": "f16817c854733a495c59b90d5cf0290279717e2d2e6e23f7f8c6c1a40dfa8785",
+      "finish_reason": "stop",
+      "source_label": "scorpio:grok-4.7",
+      "model": "grok-4.7",
+      "selected_profile": "workpaper_review__scorpio_grok",
+      "logical_profile": "workpaper_review",
+      "reasoning_effort": "high",
+      "route_fingerprint": "be576e9c85a9e5451cd787ce53d2961c01db33ba928e815b87b35390e6b4a69f",
+      "contract_status": "accepted",
+      "raw_content": "{\"checked_fact_ids\":[\"revenue_model-f1\"],\"checks\":[{\"fact_id\":\"revenue_model-f1\",\"accepted\":true,\"evidence_ids\":[\"source-0012\"],\"explanation\":\"source-0012在商品类型下单列数字营销，营业收入8,234,165,336.11元、营业成本7,971,506,328.73元，表头单位为元、币种为人民币；该页属于2025年年度报告营业收入和营业成本分解，且仅列示本期分解金额。候选将事实及两项指标主体改为business_segment，保留商品类型行、原值、单位、币种和exact，未把业务分部与合计列金额相同改写成合并集团口径，从而纠正原错标。\"}],\"source_request_outcomes\":[{\"request_id\":\"source-request-4b354c4a0212d88d8f8791f4\",\"status\":\"partial\",\"supporting_fact_ids\":[\"revenue_model-n1\",\"revenue_model-n2\",\"revenue_model-n3\"],\"reason\":\"已核对政策说明本集团按预期有权收取的对价确定交易价格并排除代第三方收取款项；数字营销按客户与媒体确认的排期单或实际消耗金额，在广告播放当月确认收入及成本，并区分纯投放分期确认与非纯投放项目结束后一次性确认。这只覆盖确认时点和部分计量依据，未说明合同结算项目、计价依据，也未说明媒体投放款如何区分为自身对价。\",\"remaining_question\":\"数字营销媒介代理合同中，客户具体按哪些结算项目及何种计价依据向公司结算？若包含媒体投放款，公司依据什么标准判断哪些金额属于自身有权取得并计入交易价格的对价，哪些属于代第三方收取的款项？\"}],\"source_requests\":null}",
+      "response_payload": {
+        "checked_fact_ids": [
+          "revenue_model-f1"
+        ],
+        "checks": [
+          {
+            "fact_id": "revenue_model-f1",
+            "accepted": true,
+            "evidence_ids": [
+              "source-0012"
+            ],
+            "explanation": "source-0012在商品类型下单列数字营销，营业收入8,234,165,336.11元、营业成本7,971,506,328.73元，表头单位为元、币种为人民币；该页属于2025年年度报告营业收入和营业成本分解，且仅列示本期分解金额。候选将事实及两项指标主体改为business_segment，保留商品类型行、原值、单位、币种和exact，未把业务分部与合计列金额相同改写成合并集团口径，从而纠正原错标。"
+          }
+        ],
+        "source_request_outcomes": [
+          {
+            "request_id": "source-request-4b354c4a0212d88d8f8791f4",
+            "status": "partial",
+            "supporting_fact_ids": [
+              "revenue_model-n1",
+              "revenue_model-n2",
+              "revenue_model-n3"
+            ],
+            "reason": "已核对政策说明本集团按预期有权收取的对价确定交易价格并排除代第三方收取款项；数字营销按客户与媒体确认的排期单或实际消耗金额，在广告播放当月确认收入及成本，并区分纯投放分期确认与非纯投放项目结束后一次性确认。这只覆盖确认时点和部分计量依据，未说明合同结算项目、计价依据，也未说明媒体投放款如何区分为自身对价。",
+            "remaining_question": "数字营销媒介代理合同中，客户具体按哪些结算项目及何种计价依据向公司结算？若包含媒体投放款，公司依据什么标准判断哪些金额属于自身有权取得并计入交易价格的对价，哪些属于代第三方收取的款项？"
+          }
+        ],
+        "source_requests": null
+      },
+      "usage": {
+        "input_tokens": 10445,
+        "output_tokens": 407,
+        "total_tokens": 17939
+      }
+    }
+  ]
+}

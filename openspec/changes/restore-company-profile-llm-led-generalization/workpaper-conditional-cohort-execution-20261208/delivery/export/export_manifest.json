@@ -1,0 +1,92 @@
+{
+  "schema_version": "company_profile_common_core_export.v1",
+  "production_authorization": "not_authorized",
+  "scale_quality_claim_allowed": false,
+  "storage_namespace": "company_profile_common_core.v1",
+  "writer": "company_profile_research_writer.v1",
+  "profile_state": "found",
+  "delivered": 10,
+  "restricted_delivered": 0,
+  "profiles": [
+    {
+      "instrument_id": "603181.SH",
+      "report_period": "2025-12-31",
+      "file": "603181.SH_2025-12-31.json"
+    },
+    {
+      "instrument_id": "920020.BJ",
+      "report_period": "2025-12-31",
+      "file": "920020.BJ_2025-12-31.json"
+    },
+    {
+      "instrument_id": "920029.BJ",
+      "report_period": "2025-12-31",
+      "file": "920029.BJ_2025-12-31.json"
+    },
+    {
+      "instrument_id": "000428.SZ",
+      "report_period": "2025-12-31",
+      "file": "000428.SZ_2025-12-31.json"
+    },
+    {
+      "instrument_id": "000507.SZ",
+      "report_period": "2025-12-31",
+      "file": "000507.SZ_2025-12-31.json"
+    },
+    {
+      "instrument_id": "603598.SH",
+      "report_period": "2025-12-31",
+      "file": "603598.SH_2025-12-31.json"
+    },
+    {
+      "instrument_id": "600368.SH",
+      "report_period": "2025-12-31",
+      "file": "600368.SH_2025-12-31.json"
+    },
+    {
+      "instrument_id": "002707.SZ",
+      "report_period": "2025-12-31",
+      "file": "002707.SZ_2025-12-31.json"
+    },
+    {
+      "instrument_id": "600919.SH",
+      "report_period": "2025-12-31",
+      "file": "600919.SH_2025-12-31.json"
+    },
+    {
+      "instrument_id": "601229.SH",
+      "report_period": "2025-12-31",
+      "file": "601229.SH_2025-12-31.json"
+    }
+  ],
+  "restricted_views": [],
+  "files": [
+    "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-conditional-cohort-execution-20261208/delivery/export/603181.SH_2025-12-31.json",
+    "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-conditional-cohort-execution-20261208/delivery/export/603181.SH_2025-12-31.md",
+    "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-conditional-cohort-execution-20261208/delivery/export/920020.BJ_2025-12-31.json",
+    "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-conditional-cohort-execution-20261208/delivery/export/920020.BJ_2025-12-31.md",
+    "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-conditional-cohort-execution-20261208/delivery/export/920029.BJ_2025-12-31.json",
+    "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-conditional-cohort-execution-20261208/delivery/export/920029.BJ_2025-12-31.md",
+    "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-conditional-cohort-execution-20261208/delivery/export/000428.SZ_2025-12-31.json",
+    "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-conditional-cohort-execution-20261208/delivery/export/000428.SZ_2025-12-31.md",
+    "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-conditional-cohort-execution-20261208/delivery/export/000507.SZ_2025-12-31.json",
+    "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-conditional-cohort-execution-20261208/delivery/export/000507.SZ_2025-12-31.md",
+    "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-conditional-cohort-execution-20261208/delivery/export/603598.SH_2025-12-31.json",
+    "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-conditional-cohort-execution-20261208/delivery/export/603598.SH_2025-12-31.md",
+    "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-conditional-cohort-execution-20261208/delivery/export/600368.SH_2025-12-31.json",
+    "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-conditional-cohort-execution-20261208/delivery/export/600368.SH_2025-12-31.md",
+    "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-conditional-cohort-execution-20261208/delivery/export/002707.SZ_2025-12-31.json",
+    "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-conditional-cohort-execution-20261208/delivery/export/002707.SZ_2025-12-31.md",
+    "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-conditional-cohort-execution-20261208/delivery/export/600919.SH_2025-12-31.json",
+    "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-conditional-cohort-execution-20261208/delivery/export/600919.SH_2025-12-31.md",
+    "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-conditional-cohort-execution-20261208/delivery/export/601229.SH_2025-12-31.json",
+    "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-conditional-cohort-execution-20261208/delivery/export/601229.SH_2025-12-31.md",
+    "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-conditional-cohort-execution-20261208/delivery/export/research_profiles.json",
+    "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-conditional-cohort-execution-20261208/delivery/export/annual_profiles.json",
+    "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-conditional-cohort-execution-20261208/delivery/export/annual_profiles.md",
+    "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-conditional-cohort-execution-20261208/delivery/export/profiles.csv",
+    "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-conditional-cohort-execution-20261208/delivery/export/profiles.md",
+    "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-conditional-cohort-execution-20261208/delivery/export/export_manifest.json"
+  ],
+  "legacy_export_used": false
+}
