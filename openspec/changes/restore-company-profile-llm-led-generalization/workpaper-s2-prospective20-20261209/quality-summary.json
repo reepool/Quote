@@ -1,0 +1,385 @@
+{
+  "schema_version": "company_profile_6hj_quality_summary.v1",
+  "card": "6.HJ",
+  "stage": "S2",
+  "verdict": "PASS_S2",
+  "audited_by": "A",
+  "audited_at": "2026-12-09T04:02:59+08:00",
+  "production_authorization": "not_authorized",
+  "same_version_seal_sha256": null,
+  "remediation_rounds_executed": 0,
+  "fixed_denominator_companies": 20,
+  "gates": {
+    "first_pass_usable_companies": {
+      "actual": 19,
+      "denominator": 20,
+      "pct": 95.0,
+      "threshold": ">=18/20 first-pass (>=19/20 post-remediation)",
+      "passed": true
+    },
+    "core_macro_recall": {
+      "actual": 59,
+      "denominator": 60,
+      "pct": 98.33,
+      "threshold": ">=95% (>=57/60)",
+      "passed": true
+    },
+    "audited_object_accuracy_primary": {
+      "supported": 903,
+      "audited": 904,
+      "errors": 1,
+      "pct": 99.89,
+      "threshold": ">=99%",
+      "passed": true
+    },
+    "audited_object_accuracy_strictest_conservative": {
+      "supported": 899,
+      "audited": 904,
+      "errors_plus_conservative_notes": 5,
+      "pct": 99.45,
+      "threshold": ">=99%",
+      "passed": true
+    },
+    "baseline_errors_released": {
+      "actual": 0,
+      "threshold": "0",
+      "passed": true
+    },
+    "engineering_zero_failures_and_equal_exports": {
+      "completed": 20,
+      "failed": 0,
+      "recoveries": 0,
+      "query_export_fresh_equal": 20,
+      "passed": true
+    }
+  },
+  "audit_population_breakdown": {
+    "visible_facts_total": 904,
+    "core_facts_audited": 502,
+    "core_facts_supported": 501,
+    "core_accuracy_pct": 99.8,
+    "supplement_facts_population": 402,
+    "supplement_seeded_target_total": 358,
+    "supplement_facts_audited": 402,
+    "supplement_facts_supported": 402,
+    "supplement_accuracy_pct": 100.0,
+    "metrics_total": 979,
+    "metrics_computable_non_null": 735,
+    "metrics_raw_preserved_null": 244,
+    "metrics_computable_pct": 75.08,
+    "metrics_accuracy_pct": 99.59
+  },
+  "by_stratum": {
+    "manufacturing": {
+      "companies": 6,
+      "usable": 5,
+      "core_cond_hits": 17,
+      "core_cond_total": 18,
+      "facts": 231,
+      "errors": 1,
+      "baseline_errors": 0
+    },
+    "services": {
+      "companies": 6,
+      "usable": 6,
+      "core_cond_hits": 18,
+      "core_cond_total": 18,
+      "facts": 315,
+      "errors": 0,
+      "baseline_errors": 0
+    },
+    "financial": {
+      "companies": 4,
+      "usable": 4,
+      "core_cond_hits": 12,
+      "core_cond_total": 12,
+      "facts": 179,
+      "errors": 0,
+      "baseline_errors": 0
+    },
+    "multiple_businesses": {
+      "companies": 4,
+      "usable": 4,
+      "core_cond_hits": 12,
+      "core_cond_total": 12,
+      "facts": 179,
+      "errors": 0,
+      "baseline_errors": 0
+    }
+  },
+  "pre_s3_engineering_findings": [
+    {
+      "id": "S2-F1",
+      "title": "raw_value unit-suffix concatenation triggers over-isolation when value is null",
+      "affected_companies": [
+        "000425.SZ"
+      ],
+      "impact": "22/22 numeric facts isolated in 000425.SZ (visible_metrics=0), causing the sole C2 miss and non-usable company in S2.",
+      "action_before_s3": "Fix standardization literal-match & prompt so table-cell numbers + header units do not fail literal check and valid numeric values populate `value`."
+    },
+    {
+      "id": "S2-F2",
+      "title": "Computable numeric metric coverage gap (24.9% value=NULL raw-preserved)",
+      "affected_companies": [
+        "920069.BJ",
+        "000400.SZ",
+        "002939.SZ",
+        "002243.SZ",
+        "000417.SZ",
+        "600269.SH",
+        "600635.SH",
+        "600229.SH"
+      ],
+      "impact": "244/979 visible metrics preserved accurate raw_value with value=NULL (no factual error, but reduces structured numeric queryability); plus 1 regional metric scope bug on 000400.SZ sm-4.",
+      "action_before_s3": "Improve decimal string emission in extraction prompt/standardization and enforce subject_scope=unclear on regional slice metrics."
+    },
+    {
+      "id": "S2-F3",
+      "title": "Concurrency & throughput scaling headroom before S3 (100 companies)",
+      "impact": "Local PDF parsing is 4.25s/company (<1% of wall time); 99%+ of time is remote LLM inference (avg 118.7s/call, 33.2% reasoning tokens). At concurrency=4, throughput is 7.1 companies/hr (2.82h for 20).",
+      "action_before_s3": "Tune company concurrency (target 8-12 within ~20/provider pool ceiling) and decouple bounded local PDF parse workers (2-4 processes) + review token/reasoning overhead before launching S3 100-company batch."
+    }
+  ],
+  "companies": [
+    {
+      "instrument_id": "000425.SZ",
+      "name": "徐工机械",
+      "group": "manufacturing",
+      "first_pass_usable": false,
+      "core_hits": "2/3",
+      "facts_audited": 20,
+      "errors": 0,
+      "baseline_errors": 0,
+      "metrics_total": 0,
+      "metrics_null": 0
+    },
+    {
+      "instrument_id": "600171.SH",
+      "name": "上海贝岭",
+      "group": "manufacturing",
+      "first_pass_usable": true,
+      "core_hits": "3/3",
+      "facts_audited": 37,
+      "errors": 0,
+      "baseline_errors": 0,
+      "metrics_total": 43,
+      "metrics_null": 0
+    },
+    {
+      "instrument_id": "000400.SZ",
+      "name": "许继电气",
+      "group": "manufacturing",
+      "first_pass_usable": true,
+      "core_hits": "3/3",
+      "facts_audited": 49,
+      "errors": 1,
+      "baseline_errors": 0,
+      "metrics_total": 27,
+      "metrics_null": 27
+    },
+    {
+      "instrument_id": "600141.SH",
+      "name": "兴发集团",
+      "group": "manufacturing",
+      "first_pass_usable": true,
+      "core_hits": "3/3",
+      "facts_audited": 57,
+      "errors": 0,
+      "baseline_errors": 0,
+      "metrics_total": 90,
+      "metrics_null": 2
+    },
+    {
+      "instrument_id": "000550.SZ",
+      "name": "江铃汽车",
+      "group": "manufacturing",
+      "first_pass_usable": true,
+      "core_hits": "3/3",
+      "facts_audited": 40,
+      "errors": 0,
+      "baseline_errors": 0,
+      "metrics_total": 26,
+      "metrics_null": 0
+    },
+    {
+      "instrument_id": "920069.BJ",
+      "name": "普昂医疗",
+      "group": "manufacturing",
+      "first_pass_usable": true,
+      "core_hits": "3/3",
+      "facts_audited": 28,
+      "errors": 0,
+      "baseline_errors": 0,
+      "metrics_total": 41,
+      "metrics_null": 41
+    },
+    {
+      "instrument_id": "600269.SH",
+      "name": "赣粤高速",
+      "group": "services",
+      "first_pass_usable": true,
+      "core_hits": "3/3",
+      "facts_audited": 40,
+      "errors": 0,
+      "baseline_errors": 0,
+      "metrics_total": 29,
+      "metrics_null": 18
+    },
+    {
+      "instrument_id": "000417.SZ",
+      "name": "合百集团",
+      "group": "services",
+      "first_pass_usable": true,
+      "core_hits": "3/3",
+      "facts_audited": 45,
+      "errors": 0,
+      "baseline_errors": 0,
+      "metrics_total": 34,
+      "metrics_null": 29
+    },
+    {
+      "instrument_id": "600271.SH",
+      "name": "航天信息",
+      "group": "services",
+      "first_pass_usable": true,
+      "core_hits": "3/3",
+      "facts_audited": 53,
+      "errors": 0,
+      "baseline_errors": 0,
+      "metrics_total": 78,
+      "metrics_null": 0
+    },
+    {
+      "instrument_id": "000544.SZ",
+      "name": "中原环保",
+      "group": "services",
+      "first_pass_usable": true,
+      "core_hits": "3/3",
+      "facts_audited": 68,
+      "errors": 0,
+      "baseline_errors": 0,
+      "metrics_total": 37,
+      "metrics_null": 0
+    },
+    {
+      "instrument_id": "600229.SH",
+      "name": "城市传媒",
+      "group": "services",
+      "first_pass_usable": true,
+      "core_hits": "3/3",
+      "facts_audited": 78,
+      "errors": 0,
+      "baseline_errors": 0,
+      "metrics_total": 66,
+      "metrics_null": 8
+    },
+    {
+      "instrument_id": "920122.BJ",
+      "name": "中纺标",
+      "group": "services",
+      "first_pass_usable": true,
+      "core_hits": "3/3",
+      "facts_audited": 31,
+      "errors": 0,
+      "baseline_errors": 0,
+      "metrics_total": 34,
+      "metrics_null": 0
+    },
+    {
+      "instrument_id": "601128.SH",
+      "name": "常熟银行",
+      "group": "financial",
+      "first_pass_usable": true,
+      "core_hits": "3/3",
+      "facts_audited": 47,
+      "errors": 0,
+      "baseline_errors": 0,
+      "metrics_total": 63,
+      "metrics_null": 3
+    },
+    {
+      "instrument_id": "002948.SZ",
+      "name": "青岛银行",
+      "group": "financial",
+      "first_pass_usable": true,
+      "core_hits": "3/3",
+      "facts_audited": 32,
+      "errors": 0,
+      "baseline_errors": 0,
+      "metrics_total": 68,
+      "metrics_null": 2
+    },
+    {
+      "instrument_id": "601066.SH",
+      "name": "中信建投",
+      "group": "financial",
+      "first_pass_usable": true,
+      "core_hits": "3/3",
+      "facts_audited": 70,
+      "errors": 0,
+      "baseline_errors": 0,
+      "metrics_total": 53,
+      "metrics_null": 1
+    },
+    {
+      "instrument_id": "002939.SZ",
+      "name": "长城证券",
+      "group": "financial",
+      "first_pass_usable": true,
+      "core_hits": "3/3",
+      "facts_audited": 30,
+      "errors": 0,
+      "baseline_errors": 0,
+      "metrics_total": 53,
+      "metrics_null": 53
+    },
+    {
+      "instrument_id": "600635.SH",
+      "name": "大众公用",
+      "group": "multiple_businesses",
+      "first_pass_usable": true,
+      "core_hits": "3/3",
+      "facts_audited": 49,
+      "errors": 0,
+      "baseline_errors": 0,
+      "metrics_total": 74,
+      "metrics_null": 16
+    },
+    {
+      "instrument_id": "002314.SZ",
+      "name": "南山控股",
+      "group": "multiple_businesses",
+      "first_pass_usable": true,
+      "core_hits": "3/3",
+      "facts_audited": 53,
+      "errors": 0,
+      "baseline_errors": 0,
+      "metrics_total": 77,
+      "metrics_null": 1
+    },
+    {
+      "instrument_id": "002243.SZ",
+      "name": "力合科创",
+      "group": "multiple_businesses",
+      "first_pass_usable": true,
+      "core_hits": "3/3",
+      "facts_audited": 33,
+      "errors": 0,
+      "baseline_errors": 0,
+      "metrics_total": 43,
+      "metrics_null": 43
+    },
+    {
+      "instrument_id": "603071.SH",
+      "name": "物产环能",
+      "group": "multiple_businesses",
+      "first_pass_usable": true,
+      "core_hits": "3/3",
+      "facts_audited": 44,
+      "errors": 0,
+      "baseline_errors": 0,
+      "metrics_total": 43,
+      "metrics_null": 0
+    }
+  ]
+}

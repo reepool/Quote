@@ -1,0 +1,69 @@
+{
+  "schema_version": "company_profile_6hj_a_audit.v1",
+  "card": "6.HJ",
+  "audited_by": "A",
+  "audited_at": "2026-12-09T04:02:59+08:00",
+  "instrument_id": "002314.SZ",
+  "name": "南山控股",
+  "group": "multiple_businesses",
+  "exchange": "SZ",
+  "first_pass_complete_auto": true,
+  "remediation_applied": false,
+  "first_pass_usable": true,
+  "core_conditions": {
+    "C1": true,
+    "C2": true,
+    "C3": true,
+    "hits": 3,
+    "total": 3
+  },
+  "visible_facts": {
+    "total": 53,
+    "core": 30,
+    "supplement": 23,
+    "reviewed": 38,
+    "limited": 15
+  },
+  "audit_coverage": {
+    "core_audited": 30,
+    "supplement_population": 23,
+    "supplement_seeded_target": 20,
+    "supplement_audited": 23,
+    "supplement_seeded_ids": [
+      "oi-f4",
+      "oi-f2",
+      "oi-f6",
+      "cc-f3",
+      "od-f8",
+      "od-n1",
+      "od-f5",
+      "oi-f9",
+      "oi-f7",
+      "od-f4",
+      "cc-f4",
+      "cc-f2",
+      "oi-f5",
+      "oi-f8",
+      "oi-f3",
+      "od-f7",
+      "cc-n1",
+      "cc-f1",
+      "oi-n1",
+      "od-f3"
+    ],
+    "total_audited": 53
+  },
+  "metrics": {
+    "total": 77,
+    "computable_non_null": 76,
+    "raw_preserved_null": 1
+  },
+  "errors": [],
+  "error_count": 0,
+  "baseline_error_count": 0,
+  "conservative_scope_notes": [
+    "cc-f4 (0-metric limited regional overview with fact.subject_scope=consolidated_group)"
+  ],
+  "accuracy_pct": 100.0,
+  "audit_note": "53/53 visible facts supported (0 errors). Clearly distinguished strategic core (Baowan logistics 14.19%) vs top revenue share (real estate 64.72%) + manufacturing (16.68%) + industrial parks (3.44%); REITs disposal investment income separated from operating revenue; auto-enrich covered storage/property recognition."
+}

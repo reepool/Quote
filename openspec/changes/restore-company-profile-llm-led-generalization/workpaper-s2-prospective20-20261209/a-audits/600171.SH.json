@@ -1,0 +1,61 @@
+{
+  "schema_version": "company_profile_6hj_a_audit.v1",
+  "card": "6.HJ",
+  "audited_by": "A",
+  "audited_at": "2026-12-09T04:02:59+08:00",
+  "instrument_id": "600171.SH",
+  "name": "上海贝岭",
+  "group": "manufacturing",
+  "exchange": "SH",
+  "first_pass_complete_auto": true,
+  "remediation_applied": false,
+  "first_pass_usable": true,
+  "core_conditions": {
+    "C1": true,
+    "C2": true,
+    "C3": true,
+    "hits": 3,
+    "total": 3
+  },
+  "visible_facts": {
+    "total": 37,
+    "core": 23,
+    "supplement": 14,
+    "reviewed": 32,
+    "limited": 5
+  },
+  "audit_coverage": {
+    "core_audited": 23,
+    "supplement_population": 14,
+    "supplement_seeded_target": 14,
+    "supplement_audited": 14,
+    "supplement_seeded_ids": [
+      "MC-04",
+      "OI-F02",
+      "CM-01",
+      "MC-05",
+      "OD-F02",
+      "MC-03",
+      "OD-F01",
+      "OD-F03",
+      "CM-F01",
+      "MC-01",
+      "OD-N01",
+      "OI-01",
+      "MC-02",
+      "OI-F01"
+    ],
+    "total_audited": 37
+  },
+  "metrics": {
+    "total": 43,
+    "computable_non_null": 43,
+    "raw_preserved_null": 0
+  },
+  "errors": [],
+  "error_count": 0,
+  "baseline_error_count": 0,
+  "conservative_scope_notes": [],
+  "accuracy_pct": 100.0,
+  "audit_note": "37/37 visible facts supported (0 errors). Cleanly distinguished self-designed IC chips (2.060B RMB) vs semiconductor material trading (1.081B RMB, HK Haihua); auto-enrich completed cleanly; regional/sales-mode slices properly limited."
+}

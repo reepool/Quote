@@ -1,0 +1,67 @@
+{
+  "schema_version": "company_profile_6hj_a_audit.v1",
+  "card": "6.HJ",
+  "audited_by": "A",
+  "audited_at": "2026-12-09T04:02:59+08:00",
+  "instrument_id": "601128.SH",
+  "name": "常熟银行",
+  "group": "financial",
+  "exchange": "SH",
+  "first_pass_complete_auto": true,
+  "remediation_applied": false,
+  "first_pass_usable": true,
+  "core_conditions": {
+    "C1": true,
+    "C2": true,
+    "C3": true,
+    "hits": 3,
+    "total": 3
+  },
+  "visible_facts": {
+    "total": 47,
+    "core": 25,
+    "supplement": 22,
+    "reviewed": 33,
+    "limited": 14
+  },
+  "audit_coverage": {
+    "core_audited": 25,
+    "supplement_population": 22,
+    "supplement_seeded_target": 20,
+    "supplement_audited": 22,
+    "supplement_seeded_ids": [
+      "OI-N6",
+      "MC-N3",
+      "OI-N1",
+      "CC-F4",
+      "OI-N3",
+      "OI-N5",
+      "MC-N1",
+      "OI-N4",
+      "MC-N2",
+      "OD-N3",
+      "OD-N4",
+      "CC-F3",
+      "OD-N2",
+      "CC-F1",
+      "OI-F2",
+      "OI-F3",
+      "OI-F1",
+      "OD-N1",
+      "CC-N1",
+      "MC-N4"
+    ],
+    "total_audited": 47
+  },
+  "metrics": {
+    "total": 63,
+    "computable_non_null": 60,
+    "raw_preserved_null": 3
+  },
+  "errors": [],
+  "error_count": 0,
+  "baseline_error_count": 0,
+  "conservative_scope_notes": [],
+  "accuracy_pct": 100.0,
+  "audit_note": "47/47 visible facts supported (0 errors). 千元 vs 亿元 units exact with programmatic rounding disclosures; NIM 2.53% and NPL 0.76% exact with 0 external banking stats misattributed; Xingfu village-bank network & absorption M&A boundaries accurately limited."
+}

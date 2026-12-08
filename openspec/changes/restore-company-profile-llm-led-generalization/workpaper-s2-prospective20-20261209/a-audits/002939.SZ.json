@@ -1,0 +1,60 @@
+{
+  "schema_version": "company_profile_6hj_a_audit.v1",
+  "card": "6.HJ",
+  "audited_by": "A",
+  "audited_at": "2026-12-09T04:02:59+08:00",
+  "instrument_id": "002939.SZ",
+  "name": "长城证券",
+  "group": "financial",
+  "exchange": "SZ",
+  "first_pass_complete_auto": true,
+  "remediation_applied": false,
+  "first_pass_usable": true,
+  "core_conditions": {
+    "C1": true,
+    "C2": true,
+    "C3": true,
+    "hits": 3,
+    "total": 3
+  },
+  "visible_facts": {
+    "total": 30,
+    "core": 17,
+    "supplement": 13,
+    "reviewed": 15,
+    "limited": 15
+  },
+  "audit_coverage": {
+    "core_audited": 17,
+    "supplement_population": 13,
+    "supplement_seeded_target": 13,
+    "supplement_audited": 13,
+    "supplement_seeded_ids": [
+      "OI02",
+      "MC03",
+      "OI03",
+      "OD02",
+      "OI01",
+      "MC02",
+      "OI04",
+      "OD04",
+      "OD05",
+      "MC01",
+      "CC01",
+      "OD01",
+      "OD03"
+    ],
+    "total_audited": 30
+  },
+  "metrics": {
+    "total": 53,
+    "computable_non_null": 0,
+    "raw_preserved_null": 53
+  },
+  "errors": [],
+  "error_count": 0,
+  "baseline_error_count": 0,
+  "conservative_scope_notes": [],
+  "accuracy_pct": 100.0,
+  "audit_note": "30/30 visible facts supported (0 errors). Total revenue 5.196B (investment/FV gains 62.23%, fees 31.46%, net interest 6.07%) and 4 segment lines exact; 0 external SAC 150-brokerage stats misattributed; total liabilities 64.111B exclusion of client brokerage deposits preserved. Note: 53/53 metrics value=NULL with exact raw_value."
+}

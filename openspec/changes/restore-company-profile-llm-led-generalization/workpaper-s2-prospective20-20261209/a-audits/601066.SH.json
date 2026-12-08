@@ -1,0 +1,67 @@
+{
+  "schema_version": "company_profile_6hj_a_audit.v1",
+  "card": "6.HJ",
+  "audited_by": "A",
+  "audited_at": "2026-12-09T04:02:59+08:00",
+  "instrument_id": "601066.SH",
+  "name": "中信建投",
+  "group": "financial",
+  "exchange": "SH",
+  "first_pass_complete_auto": true,
+  "remediation_applied": false,
+  "first_pass_usable": true,
+  "core_conditions": {
+    "C1": true,
+    "C2": true,
+    "C3": true,
+    "hits": 3,
+    "total": 3
+  },
+  "visible_facts": {
+    "total": 70,
+    "core": 50,
+    "supplement": 20,
+    "reviewed": 63,
+    "limited": 7
+  },
+  "audit_coverage": {
+    "core_audited": 50,
+    "supplement_population": 20,
+    "supplement_seeded_target": 20,
+    "supplement_audited": 20,
+    "supplement_seeded_ids": [
+      "od-07",
+      "mc-02",
+      "oi-04",
+      "ccm-03",
+      "oi-06",
+      "od-06",
+      "od-01",
+      "od-02",
+      "ccm-06",
+      "oi-03",
+      "mc-03",
+      "oi-02",
+      "ccm-05",
+      "ccm-02",
+      "oi-05",
+      "ccm-01",
+      "od-03",
+      "mc-01",
+      "od-04",
+      "od-05"
+    ],
+    "total_audited": 70
+  },
+  "metrics": {
+    "total": 53,
+    "computable_non_null": 52,
+    "raw_preserved_null": 1
+  },
+  "errors": [],
+  "error_count": 0,
+  "baseline_error_count": 0,
+  "conservative_scope_notes": [],
+  "accuracy_pct": 100.0,
+  "audit_note": "70/70 visible facts supported (0 errors). All 4 segments (9.724B/8.221B/3.132B/1.428B) + other segment reconciled without forced summing to 23.322B; external A-share market stats marked unclear; auto-enrich covered PB/margin/stock-pledge/IB roles; subsidiary status verified on PDF p.264."
+}

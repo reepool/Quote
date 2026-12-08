@@ -1,0 +1,67 @@
+{
+  "schema_version": "company_profile_6hj_a_audit.v1",
+  "card": "6.HJ",
+  "audited_by": "A",
+  "audited_at": "2026-12-09T04:02:59+08:00",
+  "instrument_id": "000544.SZ",
+  "name": "中原环保",
+  "group": "services",
+  "exchange": "SZ",
+  "first_pass_complete_auto": true,
+  "remediation_applied": false,
+  "first_pass_usable": true,
+  "core_conditions": {
+    "C1": true,
+    "C2": true,
+    "C3": true,
+    "hits": 3,
+    "total": 3
+  },
+  "visible_facts": {
+    "total": 68,
+    "core": 40,
+    "supplement": 28,
+    "reviewed": 62,
+    "limited": 6
+  },
+  "audit_coverage": {
+    "core_audited": 40,
+    "supplement_population": 28,
+    "supplement_seeded_target": 20,
+    "supplement_audited": 28,
+    "supplement_seeded_ids": [
+      "cc-f4",
+      "od-f3",
+      "oi-f1",
+      "oi-f3",
+      "mc-n1",
+      "cc-n1",
+      "oi-n3",
+      "mc-n4",
+      "od-f5",
+      "oi-n1",
+      "od-n3",
+      "od-n1",
+      "oi-f2",
+      "mc-n2",
+      "cc-f3",
+      "mc-f2",
+      "od-n2",
+      "mc-f1",
+      "mc-f4",
+      "mc-n3"
+    ],
+    "total_audited": 68
+  },
+  "metrics": {
+    "total": 37,
+    "computable_non_null": 37,
+    "raw_preserved_null": 0
+  },
+  "errors": [],
+  "error_count": 0,
+  "baseline_error_count": 0,
+  "conservative_scope_notes": [],
+  "accuracy_pct": 100.0,
+  "audit_note": "68/68 visible facts supported (0 errors). Zhengzhou Jinghua subsidiary profit commitment (65,426.15万元) cleanly scoped as named_subsidiary vs consolidated profit (1.075B); auto-enrich nailed PPP CAS-14 revenue recognition and honestly noted reclaimed-water non-breakout."
+}

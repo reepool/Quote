@@ -1,0 +1,64 @@
+{
+  "schema_version": "company_profile_6hj_a_audit.v1",
+  "card": "6.HJ",
+  "audited_by": "A",
+  "audited_at": "2026-12-09T04:02:59+08:00",
+  "instrument_id": "002948.SZ",
+  "name": "青岛银行",
+  "group": "financial",
+  "exchange": "SZ",
+  "first_pass_complete_auto": true,
+  "remediation_applied": false,
+  "first_pass_usable": true,
+  "core_conditions": {
+    "C1": true,
+    "C2": true,
+    "C3": true,
+    "hits": 3,
+    "total": 3
+  },
+  "visible_facts": {
+    "total": 32,
+    "core": 15,
+    "supplement": 17,
+    "reviewed": 25,
+    "limited": 7
+  },
+  "audit_coverage": {
+    "core_audited": 15,
+    "supplement_population": 17,
+    "supplement_seeded_target": 17,
+    "supplement_audited": 17,
+    "supplement_seeded_ids": [
+      "F033",
+      "F023",
+      "F013",
+      "F017",
+      "F029",
+      "F030",
+      "F022",
+      "F021",
+      "F024",
+      "F026",
+      "F031",
+      "F028",
+      "F020",
+      "F015",
+      "F018",
+      "F019",
+      "F014"
+    ],
+    "total_audited": 32
+  },
+  "metrics": {
+    "total": 68,
+    "computable_non_null": 66,
+    "raw_preserved_null": 2
+  },
+  "errors": [],
+  "error_count": 0,
+  "baseline_error_count": 0,
+  "conservative_scope_notes": [],
+  "accuracy_pct": 100.0,
+  "audit_note": "32/32 visible facts supported (0 errors). One-body-two-wings (bank + 60% Qingyin Leasing + 100% Qingyin Wealth) and revenue/interest/fee breakdown exact; F028 verified verbatim against PDF p.24; 0 external banking stats misattributed."
+}

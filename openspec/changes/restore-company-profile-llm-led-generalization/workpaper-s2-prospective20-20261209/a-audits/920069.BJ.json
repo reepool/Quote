@@ -1,0 +1,64 @@
+{
+  "schema_version": "company_profile_6hj_a_audit.v1",
+  "card": "6.HJ",
+  "audited_by": "A",
+  "audited_at": "2026-12-09T04:02:59+08:00",
+  "instrument_id": "920069.BJ",
+  "name": "普昂医疗",
+  "group": "manufacturing",
+  "exchange": "BJ",
+  "first_pass_complete_auto": true,
+  "remediation_applied": false,
+  "first_pass_usable": true,
+  "core_conditions": {
+    "C1": true,
+    "C2": true,
+    "C3": true,
+    "hits": 3,
+    "total": 3
+  },
+  "visible_facts": {
+    "total": 28,
+    "core": 11,
+    "supplement": 17,
+    "reviewed": 20,
+    "limited": 8
+  },
+  "audit_coverage": {
+    "core_audited": 11,
+    "supplement_population": 17,
+    "supplement_seeded_target": 17,
+    "supplement_audited": 17,
+    "supplement_seeded_ids": [
+      "CM-002",
+      "OD-004",
+      "OD-001",
+      "OI-001",
+      "MC-003",
+      "review-add:M:macro-001",
+      "MC-006",
+      "MC-001",
+      "MC-004",
+      "MC-005",
+      "OI-003",
+      "OD-002",
+      "OI-004",
+      "MC-002",
+      "OD-003",
+      "OI-002",
+      "CM-001"
+    ],
+    "total_audited": 28
+  },
+  "metrics": {
+    "total": 41,
+    "computable_non_null": 0,
+    "raw_preserved_null": 41
+  },
+  "errors": [],
+  "error_count": 0,
+  "baseline_error_count": 0,
+  "conservative_scope_notes": [],
+  "accuracy_pct": 100.0,
+  "audit_note": "28/28 visible facts supported (0 errors). ODM export-heavy business model and diabetes-care consumable mix exact. Note: 41/41 metrics have value=NULL with exact raw_value preserved."
+}

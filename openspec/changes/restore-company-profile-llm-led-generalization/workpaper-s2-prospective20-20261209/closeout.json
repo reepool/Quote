@@ -1,0 +1,54 @@
+{
+  "schema_version": "company_profile_6hj_closeout.v1",
+  "card": "6.HJ",
+  "closed_at": "2026-12-09T04:05:09+08:00",
+  "verdict": "PASS_S2",
+  "production_authorization": "not_authorized",
+  "authoritative_archive_verified": {
+    "path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-s2-prospective20-20261209/execution/original-execution-evidence.tar.gz",
+    "bytes": 8687584,
+    "sha256": "03aa4ae1a1091a60f755f27d2c5008b1001a3078a6d801f9684ebc8a50b9762b",
+    "entry_count": 371
+  },
+  "cleanup": {
+    "directories_removed": [
+      {
+        "path": "/home/python/Quote/data/QuoteBak/company-profile-6hj-seal-fwvanx1m",
+        "freed_bytes": 164331482,
+        "file_count": 1136,
+        "removed": true
+      },
+      {
+        "path": "/home/python/Quote/data/QuoteBak/company-profile-6hb-b2-6hj-seal-fwvanx1m",
+        "freed_bytes": 34839,
+        "file_count": 110,
+        "removed": true
+      },
+      {
+        "path": "/home/python/Quote/data/QuoteBak/company-profile-6hj-a-audit",
+        "freed_bytes": 507616,
+        "file_count": 20,
+        "removed": true
+      },
+      {
+        "path": "/home/python/Quote/data/QuoteBak/company-profile-6hj-native",
+        "freed_bytes": 4057928,
+        "file_count": 22,
+        "removed": true
+      }
+    ],
+    "total_freed_bytes": 168931865,
+    "total_freed_mb": 161.11,
+    "remaining_6hj_in_quotebak": [],
+    "other_quotebak_entries_untouched": true
+  },
+  "protected_baselines": {
+    "main_research_dir": "/home/python/Quote/data/research/company_profile_research_v1_20261123",
+    "main_research_file_count": 649,
+    "main_research_file_count_expected": 649,
+    "main_research_intact": true,
+    "llm_config_path": "/home/python/Quote/config/13_llm.json",
+    "llm_config_sha256": "6d615109faa2ec6a0226e2062100d0dbdfa1b43b68128b2527160d1a3684e7d8",
+    "llm_config_intact": true
+  }
+}

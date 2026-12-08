@@ -1,0 +1,64 @@
+{
+  "schema_version": "company_profile_6hj_a_audit.v1",
+  "card": "6.HJ",
+  "audited_by": "A",
+  "audited_at": "2026-12-09T04:02:59+08:00",
+  "instrument_id": "920122.BJ",
+  "name": "中纺标",
+  "group": "services",
+  "exchange": "BJ",
+  "first_pass_complete_auto": true,
+  "remediation_applied": false,
+  "first_pass_usable": true,
+  "core_conditions": {
+    "C1": true,
+    "C2": true,
+    "C3": true,
+    "hits": 3,
+    "total": 3
+  },
+  "visible_facts": {
+    "total": 31,
+    "core": 14,
+    "supplement": 17,
+    "reviewed": 26,
+    "limited": 5
+  },
+  "audit_coverage": {
+    "core_audited": 14,
+    "supplement_population": 17,
+    "supplement_seeded_target": 17,
+    "supplement_audited": 17,
+    "supplement_seeded_ids": [
+      "oi-n4",
+      "oi-n3",
+      "od-n3",
+      "oi-f1",
+      "mc-n3",
+      "oi-f4",
+      "od-n1",
+      "oi-n1",
+      "od-f1",
+      "cc-n1",
+      "oi-f2",
+      "cc-f1",
+      "mc-n1",
+      "oi-f3",
+      "od-n4",
+      "mc-n2",
+      "oi-n2"
+    ],
+    "total_audited": 31
+  },
+  "metrics": {
+    "total": 34,
+    "computable_non_null": 34,
+    "raw_preserved_null": 0
+  },
+  "errors": [],
+  "error_count": 0,
+  "baseline_error_count": 0,
+  "conservative_scope_notes": [],
+  "accuracy_pct": 100.0,
+  "audit_note": "31/31 visible facts supported (0 errors). Testing (159.48M), other tech services (25.98M), consumables (8.60M), volume +12.01% vs price-adjusted revenue exact; domestic/overseas slice limited to unclear."
+}

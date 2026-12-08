@@ -1,0 +1,69 @@
+{
+  "schema_version": "company_profile_6hj_a_audit.v1",
+  "card": "6.HJ",
+  "audited_by": "A",
+  "audited_at": "2026-12-09T04:02:59+08:00",
+  "instrument_id": "000417.SZ",
+  "name": "合百集团",
+  "group": "services",
+  "exchange": "SZ",
+  "first_pass_complete_auto": true,
+  "remediation_applied": false,
+  "first_pass_usable": true,
+  "core_conditions": {
+    "C1": true,
+    "C2": true,
+    "C3": true,
+    "hits": 3,
+    "total": 3
+  },
+  "visible_facts": {
+    "total": 45,
+    "core": 23,
+    "supplement": 22,
+    "reviewed": 33,
+    "limited": 12
+  },
+  "audit_coverage": {
+    "core_audited": 23,
+    "supplement_population": 22,
+    "supplement_seeded_target": 20,
+    "supplement_audited": 22,
+    "supplement_seeded_ids": [
+      "cc-n3",
+      "cc-n4",
+      "oi-n3",
+      "cc-n2",
+      "od-f1",
+      "od-n3",
+      "cc-n5",
+      "cc-f3",
+      "oi-n1",
+      "oi-n2",
+      "mc-n1",
+      "cc-f2",
+      "od-n5",
+      "od-f4",
+      "mc-n2",
+      "cc-n1",
+      "od-f3",
+      "od-n1",
+      "od-n4",
+      "od-n2"
+    ],
+    "total_audited": 45
+  },
+  "metrics": {
+    "total": 34,
+    "computable_non_null": 5,
+    "raw_preserved_null": 29
+  },
+  "errors": [],
+  "error_count": 0,
+  "baseline_error_count": 0,
+  "conservative_scope_notes": [
+    "sm-f4 (0-metric limited regional overview with fact.subject_scope=consolidated_group)"
+  ],
+  "accuracy_pct": 100.0,
+  "audit_note": "45/45 visible facts supported (0 errors). Retail (6.087B) + agro-wholesale market (0.529B) + real estate (0.080B) exact; auto-enrich clarified self-run vs concession (联销) gross/net revenue recognition; external 50T retail macro stat accurately marked unclear."
+}

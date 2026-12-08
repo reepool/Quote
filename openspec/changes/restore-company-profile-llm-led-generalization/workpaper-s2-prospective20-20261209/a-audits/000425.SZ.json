@@ -1,0 +1,58 @@
+{
+  "schema_version": "company_profile_6hj_a_audit.v1",
+  "card": "6.HJ",
+  "audited_by": "A",
+  "audited_at": "2026-12-09T04:02:59+08:00",
+  "instrument_id": "000425.SZ",
+  "name": "徐工机械",
+  "group": "manufacturing",
+  "exchange": "SZ",
+  "first_pass_complete_auto": true,
+  "remediation_applied": false,
+  "first_pass_usable": false,
+  "core_conditions": {
+    "C1": true,
+    "C2": false,
+    "C3": true,
+    "hits": 2,
+    "total": 3
+  },
+  "visible_facts": {
+    "total": 20,
+    "core": 9,
+    "supplement": 11,
+    "reviewed": 19,
+    "limited": 1
+  },
+  "audit_coverage": {
+    "core_audited": 9,
+    "supplement_population": 11,
+    "supplement_seeded_target": 11,
+    "supplement_audited": 11,
+    "supplement_seeded_ids": [
+      "mc-01",
+      "dr-04",
+      "op-05c",
+      "dr-05",
+      "dr-03",
+      "dr-06",
+      "dr-01a",
+      "op-01",
+      "mc-02",
+      "dr-01b",
+      "cc-01"
+    ],
+    "total_audited": 20
+  },
+  "metrics": {
+    "total": 0,
+    "computable_non_null": 0,
+    "raw_preserved_null": 0
+  },
+  "errors": [],
+  "error_count": 0,
+  "baseline_error_count": 0,
+  "conservative_scope_notes": [],
+  "accuracy_pct": 100.0,
+  "audit_note": "C1 (engineering machinery full-line provider) and C3 (direct/dealer sales, mortgage/finance-lease monetization, global footprint) pass cleanly with 20/20 visible facts supported and 0 factual errors. However, C2 is strictly ruled MISS and company NOT first-pass usable because 22 numeric facts (revenue 100.82B RMB and all segment revenue/shares) were quarantined during standardization due to deepseek-v4-flash concatenating unit '元' onto raw_value with value=null, leaving 0 visible metrics and only 1 qualitative sentence in scale_and_mix."
+}

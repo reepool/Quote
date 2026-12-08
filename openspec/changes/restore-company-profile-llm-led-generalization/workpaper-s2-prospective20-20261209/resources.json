@@ -1,0 +1,660 @@
+{
+  "schema_version": "company_profile_6hj_resources.v1",
+  "card": "6.HJ",
+  "generated_at": "2026-12-09T04:02:59+08:00",
+  "execution_mode": "sealed_hosted_s2_prospective20",
+  "seal_sha256": null,
+  "max_in_flight": 4,
+  "peak_in_flight": 4,
+  "companies_fixed_denominator": 20,
+  "completed_count": 20,
+  "failed_count": 0,
+  "recoveries_total": 0,
+  "all_query_export_fresh_equal": true,
+  "elapsed_group_seconds": 10167.09,
+  "elapsed_group_hours": 2.824,
+  "throughput_companies_per_hour": 7.08,
+  "budget_authorized": {
+    "companies": 20,
+    "max_in_flight": 4,
+    "physical_requests": 700,
+    "recoveries": 160,
+    "seconds": 108000,
+    "successor_paid_entries": 0,
+    "tokens": 300000000
+  },
+  "budget_utilization": {
+    "physical_requests_used": 247,
+    "physical_requests_pct": 35.29,
+    "conservative_tokens_used": 9174291,
+    "conservative_tokens_pct": 3.06,
+    "recoveries_pct": 0.0,
+    "seconds_pct": 9.41
+  },
+  "cost_usd": "unknown",
+  "cost_note": "Multi-provider and multi-branch LLM pool pricing differs across endpoints; per user authorization (2026-12-09), cost remains recorded as unknown.",
+  "provider_usage_summary": {
+    "receipt_total": 247,
+    "http_status_counts": {
+      "200": 246,
+      "502": 1
+    },
+    "hosts": {
+      "scorpio.reepool.com": 236,
+      "open.bigmodel.cn": 11
+    },
+    "host_model_counts": {
+      "scorpio.reepool.com:deepseek-v4-flash": 77,
+      "scorpio.reepool.com:grok-4.7": 83,
+      "scorpio.reepool.com:gpt-6.2-sol": 76,
+      "open.bigmodel.cn:glm-5.3-flash": 11
+    },
+    "missing_usage_receipts": 1,
+    "reported_prompt_tokens": 5686014,
+    "reported_completion_tokens": 1868150,
+    "reported_total_tokens": 9059154,
+    "reported_cached_tokens": 243840,
+    "reported_reasoning_tokens": 3010752,
+    "reasoning_share_of_total_pct": 33.23,
+    "avg_tokens_per_company_conservative": 458714.5,
+    "avg_requests_per_company": 12.35,
+    "request_latency_seconds": {
+      "avg": 118.7,
+      "p50": 102.92,
+      "p95": 274.13,
+      "max": 391.83
+    },
+    "source_gap_follow_up_triggered_companies": 11
+  },
+  "local_pdf_parsing_baseline": {
+    "company_count": 20,
+    "total_pages": 4277,
+    "mean_pages": 213.8,
+    "min_pages": 156,
+    "max_pages": 310,
+    "total_parse_seconds": 85.101,
+    "mean_seconds": 4.255,
+    "median_seconds": 3.523,
+    "min_seconds": 2.751,
+    "max_seconds": 9.68,
+    "pages_per_second": 50.26,
+    "companies_with_ocr_required_pages": 0,
+    "total_ocr_required_pages": 0,
+    "companies_with_low_text_pages": 6,
+    "companies_with_diagnostics": 0
+  },
+  "per_company": [
+    {
+      "instrument_id": "000425.SZ",
+      "name": "徐工机械",
+      "group": "manufacturing",
+      "success": true,
+      "query_export_fresh_equal": true,
+      "source_gap_follow_up_state": "not_needed",
+      "physical_requests": 7,
+      "receipt_count": 7,
+      "recoveries": 0,
+      "conservative_tokens": 269237,
+      "reported_prompt_tokens": 186015,
+      "reported_completion_tokens": 57508,
+      "reported_total_tokens": 269237,
+      "reported_cached_tokens": 2560,
+      "reported_reasoning_tokens": 71590,
+      "sum_request_latency_seconds": 569.87,
+      "http_status_counts": {
+        "200": 7
+      },
+      "models_used": {
+        "scorpio.reepool.com:deepseek-v4-flash": 3,
+        "scorpio.reepool.com:grok-4.7": 2,
+        "scorpio.reepool.com:gpt-6.2-sol": 2
+      },
+      "local_pdf_parse_seconds": null,
+      "pdf_pages": 261
+    },
+    {
+      "instrument_id": "600171.SH",
+      "name": "上海贝岭",
+      "group": "manufacturing",
+      "success": true,
+      "query_export_fresh_equal": true,
+      "source_gap_follow_up_state": "completed",
+      "physical_requests": 14,
+      "receipt_count": 14,
+      "recoveries": 0,
+      "conservative_tokens": 478273,
+      "reported_prompt_tokens": 300130,
+      "reported_completion_tokens": 106467,
+      "reported_total_tokens": 478273,
+      "reported_cached_tokens": 6912,
+      "reported_reasoning_tokens": 160942,
+      "sum_request_latency_seconds": 1432.34,
+      "http_status_counts": {
+        "200": 14
+      },
+      "models_used": {
+        "scorpio.reepool.com:deepseek-v4-flash": 5,
+        "scorpio.reepool.com:grok-4.7": 4,
+        "scorpio.reepool.com:gpt-6.2-sol": 4,
+        "open.bigmodel.cn:glm-5.3-flash": 1
+      },
+      "local_pdf_parse_seconds": null,
+      "pdf_pages": 193
+    },
+    {
+      "instrument_id": "000400.SZ",
+      "name": "许继电气",
+      "group": "manufacturing",
+      "success": true,
+      "query_export_fresh_equal": true,
+      "source_gap_follow_up_state": "not_needed",
+      "physical_requests": 11,
+      "receipt_count": 11,
+      "recoveries": 0,
+      "conservative_tokens": 351085,
+      "reported_prompt_tokens": 248577,
+      "reported_completion_tokens": 55349,
+      "reported_total_tokens": 351085,
+      "reported_cached_tokens": 50816,
+      "reported_reasoning_tokens": 90753,
+      "sum_request_latency_seconds": 937.41,
+      "http_status_counts": {
+        "200": 11
+      },
+      "models_used": {
+        "scorpio.reepool.com:deepseek-v4-flash": 3,
+        "scorpio.reepool.com:grok-4.7": 4,
+        "scorpio.reepool.com:gpt-6.2-sol": 4
+      },
+      "local_pdf_parse_seconds": null,
+      "pdf_pages": 200
+    },
+    {
+      "instrument_id": "600141.SH",
+      "name": "兴发集团",
+      "group": "manufacturing",
+      "success": true,
+      "query_export_fresh_equal": true,
+      "source_gap_follow_up_state": "completed",
+      "physical_requests": 15,
+      "receipt_count": 15,
+      "recoveries": 0,
+      "conservative_tokens": 634702,
+      "reported_prompt_tokens": 355114,
+      "reported_completion_tokens": 178872,
+      "reported_total_tokens": 634702,
+      "reported_cached_tokens": 15872,
+      "reported_reasoning_tokens": 257333,
+      "sum_request_latency_seconds": 2046.88,
+      "http_status_counts": {
+        "200": 15
+      },
+      "models_used": {
+        "scorpio.reepool.com:deepseek-v4-flash": 5,
+        "scorpio.reepool.com:grok-4.7": 5,
+        "scorpio.reepool.com:gpt-6.2-sol": 4,
+        "open.bigmodel.cn:glm-5.3-flash": 1
+      },
+      "local_pdf_parse_seconds": null,
+      "pdf_pages": 217
+    },
+    {
+      "instrument_id": "000550.SZ",
+      "name": "江铃汽车",
+      "group": "manufacturing",
+      "success": true,
+      "query_export_fresh_equal": true,
+      "source_gap_follow_up_state": "not_needed",
+      "physical_requests": 9,
+      "receipt_count": 9,
+      "recoveries": 0,
+      "conservative_tokens": 338411,
+      "reported_prompt_tokens": 210895,
+      "reported_completion_tokens": 62707,
+      "reported_total_tokens": 338411,
+      "reported_cached_tokens": 5760,
+      "reported_reasoning_tokens": 113316,
+      "sum_request_latency_seconds": 1216.98,
+      "http_status_counts": {
+        "200": 9
+      },
+      "models_used": {
+        "scorpio.reepool.com:deepseek-v4-flash": 3,
+        "scorpio.reepool.com:grok-4.7": 3,
+        "scorpio.reepool.com:gpt-6.2-sol": 3
+      },
+      "local_pdf_parse_seconds": null,
+      "pdf_pages": 169
+    },
+    {
+      "instrument_id": "920069.BJ",
+      "name": "普昂医疗",
+      "group": "manufacturing",
+      "success": true,
+      "query_export_fresh_equal": true,
+      "source_gap_follow_up_state": "not_needed",
+      "physical_requests": 8,
+      "receipt_count": 8,
+      "recoveries": 0,
+      "conservative_tokens": 280114,
+      "reported_prompt_tokens": 199301,
+      "reported_completion_tokens": 43703,
+      "reported_total_tokens": 280114,
+      "reported_cached_tokens": 5504,
+      "reported_reasoning_tokens": 73157,
+      "sum_request_latency_seconds": 625.36,
+      "http_status_counts": {
+        "200": 8
+      },
+      "models_used": {
+        "scorpio.reepool.com:deepseek-v4-flash": 3,
+        "scorpio.reepool.com:grok-4.7": 3,
+        "scorpio.reepool.com:gpt-6.2-sol": 2
+      },
+      "local_pdf_parse_seconds": null,
+      "pdf_pages": 167
+    },
+    {
+      "instrument_id": "600269.SH",
+      "name": "赣粤高速",
+      "group": "services",
+      "success": true,
+      "query_export_fresh_equal": true,
+      "source_gap_follow_up_state": "completed",
+      "physical_requests": 13,
+      "receipt_count": 13,
+      "recoveries": 0,
+      "conservative_tokens": 463929,
+      "reported_prompt_tokens": 299107,
+      "reported_completion_tokens": 83230,
+      "reported_total_tokens": 463929,
+      "reported_cached_tokens": 11136,
+      "reported_reasoning_tokens": 149556,
+      "sum_request_latency_seconds": 1575.28,
+      "http_status_counts": {
+        "200": 13
+      },
+      "models_used": {
+        "scorpio.reepool.com:deepseek-v4-flash": 4,
+        "scorpio.reepool.com:grok-4.7": 4,
+        "scorpio.reepool.com:gpt-6.2-sol": 4,
+        "open.bigmodel.cn:glm-5.3-flash": 1
+      },
+      "local_pdf_parse_seconds": null,
+      "pdf_pages": 179
+    },
+    {
+      "instrument_id": "000417.SZ",
+      "name": "合百集团",
+      "group": "services",
+      "success": true,
+      "query_export_fresh_equal": true,
+      "source_gap_follow_up_state": "completed",
+      "physical_requests": 13,
+      "receipt_count": 13,
+      "recoveries": 0,
+      "conservative_tokens": 455334,
+      "reported_prompt_tokens": 290577,
+      "reported_completion_tokens": 93751,
+      "reported_total_tokens": 455334,
+      "reported_cached_tokens": 14592,
+      "reported_reasoning_tokens": 145545,
+      "sum_request_latency_seconds": 1502.07,
+      "http_status_counts": {
+        "200": 13
+      },
+      "models_used": {
+        "scorpio.reepool.com:deepseek-v4-flash": 4,
+        "scorpio.reepool.com:grok-4.7": 4,
+        "scorpio.reepool.com:gpt-6.2-sol": 4,
+        "open.bigmodel.cn:glm-5.3-flash": 1
+      },
+      "local_pdf_parse_seconds": null,
+      "pdf_pages": 215
+    },
+    {
+      "instrument_id": "600271.SH",
+      "name": "航天信息",
+      "group": "services",
+      "success": true,
+      "query_export_fresh_equal": true,
+      "source_gap_follow_up_state": "completed",
+      "physical_requests": 14,
+      "receipt_count": 14,
+      "recoveries": 0,
+      "conservative_tokens": 539221,
+      "reported_prompt_tokens": 323380,
+      "reported_completion_tokens": 126907,
+      "reported_total_tokens": 539221,
+      "reported_cached_tokens": 9856,
+      "reported_reasoning_tokens": 191016,
+      "sum_request_latency_seconds": 1765.42,
+      "http_status_counts": {
+        "200": 14
+      },
+      "models_used": {
+        "scorpio.reepool.com:deepseek-v4-flash": 4,
+        "scorpio.reepool.com:grok-4.7": 5,
+        "scorpio.reepool.com:gpt-6.2-sol": 4,
+        "open.bigmodel.cn:glm-5.3-flash": 1
+      },
+      "local_pdf_parse_seconds": null,
+      "pdf_pages": 227
+    },
+    {
+      "instrument_id": "000544.SZ",
+      "name": "中原环保",
+      "group": "services",
+      "success": true,
+      "query_export_fresh_equal": true,
+      "source_gap_follow_up_state": "completed",
+      "physical_requests": 19,
+      "receipt_count": 19,
+      "recoveries": 0,
+      "conservative_tokens": 675169,
+      "reported_prompt_tokens": 316003,
+      "reported_completion_tokens": 98628,
+      "reported_total_tokens": 560032,
+      "reported_cached_tokens": 19200,
+      "reported_reasoning_tokens": 222290,
+      "sum_request_latency_seconds": 2262.91,
+      "http_status_counts": {
+        "200": 18,
+        "502": 1
+      },
+      "models_used": {
+        "scorpio.reepool.com:deepseek-v4-flash": 5,
+        "scorpio.reepool.com:grok-4.7": 7,
+        "scorpio.reepool.com:gpt-6.2-sol": 6,
+        "open.bigmodel.cn:glm-5.3-flash": 1
+      },
+      "local_pdf_parse_seconds": null,
+      "pdf_pages": 212
+    },
+    {
+      "instrument_id": "600229.SH",
+      "name": "城市传媒",
+      "group": "services",
+      "success": true,
+      "query_export_fresh_equal": true,
+      "source_gap_follow_up_state": "completed",
+      "physical_requests": 16,
+      "receipt_count": 16,
+      "recoveries": 0,
+      "conservative_tokens": 560262,
+      "reported_prompt_tokens": 327995,
+      "reported_completion_tokens": 132871,
+      "reported_total_tokens": 560262,
+      "reported_cached_tokens": 11008,
+      "reported_reasoning_tokens": 205541,
+      "sum_request_latency_seconds": 2085.2,
+      "http_status_counts": {
+        "200": 16
+      },
+      "models_used": {
+        "scorpio.reepool.com:deepseek-v4-flash": 4,
+        "scorpio.reepool.com:grok-4.7": 6,
+        "scorpio.reepool.com:gpt-6.2-sol": 5,
+        "open.bigmodel.cn:glm-5.3-flash": 1
+      },
+      "local_pdf_parse_seconds": null,
+      "pdf_pages": 214
+    },
+    {
+      "instrument_id": "920122.BJ",
+      "name": "中纺标",
+      "group": "services",
+      "success": true,
+      "query_export_fresh_equal": true,
+      "source_gap_follow_up_state": "not_needed",
+      "physical_requests": 9,
+      "receipt_count": 9,
+      "recoveries": 0,
+      "conservative_tokens": 302883,
+      "reported_prompt_tokens": 203505,
+      "reported_completion_tokens": 55517,
+      "reported_total_tokens": 302883,
+      "reported_cached_tokens": 11136,
+      "reported_reasoning_tokens": 88901,
+      "sum_request_latency_seconds": 885.71,
+      "http_status_counts": {
+        "200": 9
+      },
+      "models_used": {
+        "scorpio.reepool.com:deepseek-v4-flash": 3,
+        "scorpio.reepool.com:grok-4.7": 3,
+        "scorpio.reepool.com:gpt-6.2-sol": 3
+      },
+      "local_pdf_parse_seconds": null,
+      "pdf_pages": 156
+    },
+    {
+      "instrument_id": "601128.SH",
+      "name": "常熟银行",
+      "group": "financial",
+      "success": true,
+      "query_export_fresh_equal": true,
+      "source_gap_follow_up_state": "not_needed",
+      "physical_requests": 11,
+      "receipt_count": 11,
+      "recoveries": 0,
+      "conservative_tokens": 467817,
+      "reported_prompt_tokens": 264219,
+      "reported_completion_tokens": 109904,
+      "reported_total_tokens": 467817,
+      "reported_cached_tokens": 6656,
+      "reported_reasoning_tokens": 177849,
+      "sum_request_latency_seconds": 1793.27,
+      "http_status_counts": {
+        "200": 11
+      },
+      "models_used": {
+        "scorpio.reepool.com:deepseek-v4-flash": 3,
+        "scorpio.reepool.com:grok-4.7": 4,
+        "scorpio.reepool.com:gpt-6.2-sol": 4
+      },
+      "local_pdf_parse_seconds": null,
+      "pdf_pages": 168
+    },
+    {
+      "instrument_id": "002948.SZ",
+      "name": "青岛银行",
+      "group": "financial",
+      "success": true,
+      "query_export_fresh_equal": true,
+      "source_gap_follow_up_state": "not_needed",
+      "physical_requests": 9,
+      "receipt_count": 9,
+      "recoveries": 0,
+      "conservative_tokens": 390394,
+      "reported_prompt_tokens": 275534,
+      "reported_completion_tokens": 58386,
+      "reported_total_tokens": 390394,
+      "reported_cached_tokens": 9472,
+      "reported_reasoning_tokens": 99989,
+      "sum_request_latency_seconds": 1035.14,
+      "http_status_counts": {
+        "200": 9
+      },
+      "models_used": {
+        "scorpio.reepool.com:deepseek-v4-flash": 3,
+        "scorpio.reepool.com:grok-4.7": 3,
+        "scorpio.reepool.com:gpt-6.2-sol": 3
+      },
+      "local_pdf_parse_seconds": null,
+      "pdf_pages": 310
+    },
+    {
+      "instrument_id": "601066.SH",
+      "name": "中信建投",
+      "group": "financial",
+      "success": true,
+      "query_export_fresh_equal": true,
+      "source_gap_follow_up_state": "completed",
+      "physical_requests": 17,
+      "receipt_count": 17,
+      "recoveries": 0,
+      "conservative_tokens": 711919,
+      "reported_prompt_tokens": 445804,
+      "reported_completion_tokens": 142642,
+      "reported_total_tokens": 711919,
+      "reported_cached_tokens": 13440,
+      "reported_reasoning_tokens": 238440,
+      "sum_request_latency_seconds": 2445.94,
+      "http_status_counts": {
+        "200": 17
+      },
+      "models_used": {
+        "scorpio.reepool.com:deepseek-v4-flash": 5,
+        "scorpio.reepool.com:grok-4.7": 6,
+        "scorpio.reepool.com:gpt-6.2-sol": 5,
+        "open.bigmodel.cn:glm-5.3-flash": 1
+      },
+      "local_pdf_parse_seconds": null,
+      "pdf_pages": 308
+    },
+    {
+      "instrument_id": "002939.SZ",
+      "name": "长城证券",
+      "group": "financial",
+      "success": true,
+      "query_export_fresh_equal": true,
+      "source_gap_follow_up_state": "not_needed",
+      "physical_requests": 9,
+      "receipt_count": 9,
+      "recoveries": 0,
+      "conservative_tokens": 350497,
+      "reported_prompt_tokens": 231301,
+      "reported_completion_tokens": 51180,
+      "reported_total_tokens": 350497,
+      "reported_cached_tokens": 10368,
+      "reported_reasoning_tokens": 104167,
+      "sum_request_latency_seconds": 1038.27,
+      "http_status_counts": {
+        "200": 9
+      },
+      "models_used": {
+        "scorpio.reepool.com:deepseek-v4-flash": 3,
+        "scorpio.reepool.com:grok-4.7": 3,
+        "scorpio.reepool.com:gpt-6.2-sol": 3
+      },
+      "local_pdf_parse_seconds": null,
+      "pdf_pages": 233
+    },
+    {
+      "instrument_id": "600635.SH",
+      "name": "大众公用",
+      "group": "multiple_businesses",
+      "success": true,
+      "query_export_fresh_equal": true,
+      "source_gap_follow_up_state": "completed",
+      "physical_requests": 13,
+      "receipt_count": 13,
+      "recoveries": 0,
+      "conservative_tokens": 520324,
+      "reported_prompt_tokens": 316503,
+      "reported_completion_tokens": 113290,
+      "reported_total_tokens": 520324,
+      "reported_cached_tokens": 13568,
+      "reported_reasoning_tokens": 182605,
+      "sum_request_latency_seconds": 1696.4,
+      "http_status_counts": {
+        "200": 13
+      },
+      "models_used": {
+        "scorpio.reepool.com:deepseek-v4-flash": 4,
+        "scorpio.reepool.com:grok-4.7": 4,
+        "scorpio.reepool.com:gpt-6.2-sol": 4,
+        "open.bigmodel.cn:glm-5.3-flash": 1
+      },
+      "local_pdf_parse_seconds": null,
+      "pdf_pages": 211
+    },
+    {
+      "instrument_id": "002314.SZ",
+      "name": "南山控股",
+      "group": "multiple_businesses",
+      "success": true,
+      "query_export_fresh_equal": true,
+      "source_gap_follow_up_state": "completed",
+      "physical_requests": 16,
+      "receipt_count": 16,
+      "recoveries": 0,
+      "conservative_tokens": 537835,
+      "reported_prompt_tokens": 341798,
+      "reported_completion_tokens": 119894,
+      "reported_total_tokens": 537835,
+      "reported_cached_tokens": 10624,
+      "reported_reasoning_tokens": 171468,
+      "sum_request_latency_seconds": 1647.71,
+      "http_status_counts": {
+        "200": 16
+      },
+      "models_used": {
+        "scorpio.reepool.com:deepseek-v4-flash": 5,
+        "scorpio.reepool.com:grok-4.7": 5,
+        "scorpio.reepool.com:gpt-6.2-sol": 5,
+        "open.bigmodel.cn:glm-5.3-flash": 1
+      },
+      "local_pdf_parse_seconds": null,
+      "pdf_pages": 202
+    },
+    {
+      "instrument_id": "002243.SZ",
+      "name": "力合科创",
+      "group": "multiple_businesses",
+      "success": true,
+      "query_export_fresh_equal": true,
+      "source_gap_follow_up_state": "not_needed",
+      "physical_requests": 9,
+      "receipt_count": 9,
+      "recoveries": 0,
+      "conservative_tokens": 372849,
+      "reported_prompt_tokens": 232199,
+      "reported_completion_tokens": 77073,
+      "reported_total_tokens": 372849,
+      "reported_cached_tokens": 5504,
+      "reported_reasoning_tokens": 124408,
+      "sum_request_latency_seconds": 1259.77,
+      "http_status_counts": {
+        "200": 9
+      },
+      "models_used": {
+        "scorpio.reepool.com:deepseek-v4-flash": 3,
+        "scorpio.reepool.com:grok-4.7": 3,
+        "scorpio.reepool.com:gpt-6.2-sol": 3
+      },
+      "local_pdf_parse_seconds": null,
+      "pdf_pages": 224
+    },
+    {
+      "instrument_id": "603071.SH",
+      "name": "物产环能",
+      "group": "multiple_businesses",
+      "success": true,
+      "query_export_fresh_equal": true,
+      "source_gap_follow_up_state": "completed",
+      "physical_requests": 15,
+      "receipt_count": 15,
+      "recoveries": 0,
+      "conservative_tokens": 474036,
+      "reported_prompt_tokens": 318057,
+      "reported_completion_tokens": 100271,
+      "reported_total_tokens": 474036,
+      "reported_cached_tokens": 9856,
+      "reported_reasoning_tokens": 141886,
+      "sum_request_latency_seconds": 1497.84,
+      "http_status_counts": {
+        "200": 15
+      },
+      "models_used": {
+        "scorpio.reepool.com:deepseek-v4-flash": 5,
+        "scorpio.reepool.com:grok-4.7": 5,
+        "scorpio.reepool.com:gpt-6.2-sol": 4,
+        "open.bigmodel.cn:glm-5.3-flash": 1
+      },
+      "local_pdf_parse_seconds": null,
+      "pdf_pages": 211
+    }
+  ]
+}

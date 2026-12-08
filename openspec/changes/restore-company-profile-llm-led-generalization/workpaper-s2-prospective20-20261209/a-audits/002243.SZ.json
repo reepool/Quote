@@ -1,0 +1,62 @@
+{
+  "schema_version": "company_profile_6hj_a_audit.v1",
+  "card": "6.HJ",
+  "audited_by": "A",
+  "audited_at": "2026-12-09T04:02:59+08:00",
+  "instrument_id": "002243.SZ",
+  "name": "力合科创",
+  "group": "multiple_businesses",
+  "exchange": "SZ",
+  "first_pass_complete_auto": true,
+  "remediation_applied": false,
+  "first_pass_usable": true,
+  "core_conditions": {
+    "C1": true,
+    "C2": true,
+    "C3": true,
+    "hits": 3,
+    "total": 3
+  },
+  "visible_facts": {
+    "total": 33,
+    "core": 18,
+    "supplement": 15,
+    "reviewed": 22,
+    "limited": 11
+  },
+  "audit_coverage": {
+    "core_audited": 18,
+    "supplement_population": 15,
+    "supplement_seeded_target": 15,
+    "supplement_audited": 15,
+    "supplement_seeded_ids": [
+      "CM-F01",
+      "CM-N02",
+      "OD-N02",
+      "OD-F01",
+      "OD-N03",
+      "OD-N01",
+      "OI-F01",
+      "OI-N02",
+      "MC-N01",
+      "OI-N01",
+      "CM-N01",
+      "OD-N04",
+      "OI-F02",
+      "CM-F02",
+      "MC-F01"
+    ],
+    "total_audited": 33
+  },
+  "metrics": {
+    "total": 43,
+    "computable_non_null": 0,
+    "raw_preserved_null": 43
+  },
+  "errors": [],
+  "error_count": 0,
+  "baseline_error_count": 0,
+  "conservative_scope_notes": [],
+  "accuracy_pct": 100.0,
+  "audit_note": "33/33 visible facts supported (0 errors). Dual-engine sci-tech services + strategic emerging industry (Leixing packaging/OEM 70.35% of revenue) + VC investment/FV gains (304.38M / 76.34M) fully captured. Note: 43/43 metrics value=NULL with exact raw_value."
+}

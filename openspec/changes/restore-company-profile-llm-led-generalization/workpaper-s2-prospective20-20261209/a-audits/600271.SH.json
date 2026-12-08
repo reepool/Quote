@@ -1,0 +1,67 @@
+{
+  "schema_version": "company_profile_6hj_a_audit.v1",
+  "card": "6.HJ",
+  "audited_by": "A",
+  "audited_at": "2026-12-09T04:02:59+08:00",
+  "instrument_id": "600271.SH",
+  "name": "航天信息",
+  "group": "services",
+  "exchange": "SH",
+  "first_pass_complete_auto": true,
+  "remediation_applied": false,
+  "first_pass_usable": true,
+  "core_conditions": {
+    "C1": true,
+    "C2": true,
+    "C3": true,
+    "hits": 3,
+    "total": 3
+  },
+  "visible_facts": {
+    "total": 53,
+    "core": 28,
+    "supplement": 25,
+    "reviewed": 49,
+    "limited": 4
+  },
+  "audit_coverage": {
+    "core_audited": 28,
+    "supplement_population": 25,
+    "supplement_seeded_target": 20,
+    "supplement_audited": 25,
+    "supplement_seeded_ids": [
+      "NF-OD-002",
+      "F-OD-002",
+      "NF-OD-004",
+      "NF-MC-003",
+      "NF-CC-002",
+      "NF-OD-001",
+      "F-CC-002",
+      "F-OD-003",
+      "NF-MC-005",
+      "F-CC-001",
+      "F-MC-001",
+      "F-OI-001",
+      "NF-MC-002",
+      "F-OD-004",
+      "F-MC-002",
+      "F-OI-002",
+      "F-OI-004",
+      "F-MC-004",
+      "F-MC-003",
+      "NF-CC-001"
+    ],
+    "total_audited": 53
+  },
+  "metrics": {
+    "total": 78,
+    "computable_non_null": 78,
+    "raw_preserved_null": 0
+  },
+  "errors": [],
+  "error_count": 0,
+  "baseline_error_count": 0,
+  "conservative_scope_notes": [],
+  "accuracy_pct": 100.0,
+  "audit_note": "53/53 visible facts supported (0 errors). 万元 unit (555,355.62万元), negative net profit (-74,552.56万元), and negative OCF (-3.89亿元) exact; external policy marked unclear; auto-enrich completed cleanly."
+}

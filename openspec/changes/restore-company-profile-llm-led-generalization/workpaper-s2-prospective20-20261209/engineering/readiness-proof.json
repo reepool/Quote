@@ -1,0 +1,187 @@
+{
+  "schema_version": "company_profile_6hj_readiness_proof.v1",
+  "card": "6.HJ2",
+  "state": "all_three_offline_readiness_proofs_passed",
+  "verified_at": 1796748915.0641887,
+  "elapsed_seconds": 278.243,
+  "real_supplier_requests": 0,
+  "network_attempts": [],
+  "owner_code_sha256": {
+    "research/company_profile/task_entry.py": "3f8d0a890697989a76e86e144c7dc4eb3bf52b5d486d78c4875a3acc35d06c98",
+    "research/company_profile/operations.py": "f3e625e764a6f5d3bb8ec1bf26bce7af9637fbb0ca9a59a42b96925dc4ea198d",
+    "research/company_profile/workpaper_llm.py": "41c99d869454b91db0190787baed19118553e1162fc0481111a9fa4c974a270f",
+    "research/company_profile/workpaper_review.py": "48b02dc58297a812447ee9ac51c2a02a399a6b42fe2165426f2adb4a45219216",
+    "research/company_profile/workpaper_semantic_policy.py": "71cbe92260ae3a35c800a6c4491e5c4bed031d90c7b6b34d6cd5c2f264f1e19c",
+    "research/company_profile/reads.py": "8fd731f2924d768f0caef045c0759ce56fd2d89419c64e17827f7aafa7c816ab"
+  },
+  "proof_1_real_asset_wire_capture": {
+    "state": "passed",
+    "seal_state": "sealed_planned_only",
+    "inspect_companies_verified": 20,
+    "stocks": {
+      "920069.BJ": {
+        "instrument_id": "920069.BJ",
+        "name": "普昂医疗",
+        "exchange": "BJ",
+        "group": "manufacturing",
+        "asset_id": "asset_c229bf3aca1d1f132ee8ecab8f5c1214",
+        "report_id_equals_asset_id": true,
+        "planned_rejected_before_client": true,
+        "send_guard_passed": true,
+        "receipts_written": [
+          "001.json",
+          "002.json"
+        ],
+        "ledger_physical_requests": 2,
+        "bound_processing_identity": {
+          "section_guide_version": "company_profile_section_guide.2026-12-06.focused-review.v11",
+          "workpaper_review_policy": "company_profile_workpaper_review.v19.focused-source-review",
+          "workpaper_semantic_boundary_policy": "company_profile_semantic_boundary.v2",
+          "workpaper_review_owner_binding_policy": "unique_existing_fact_id_and_review_local_additions.v2",
+          "focused_review_shard_size": 10,
+          "workpaper_source_follow_up": true,
+          "workpaper_subject_scope_limit_policy": "source_review_exact_subject_limits.v1"
+        },
+        "captured_wires": [
+          {
+            "stage": "select_profile_sections",
+            "model": "deepseek-v4-flash",
+            "report_id": "asset_c229bf3aca1d1f132ee8ecab8f5c1214",
+            "asset_id_matches": true,
+            "section_guide_version": "company_profile_section_guide.2026-12-06.focused-review.v11",
+            "semantic_boundary_policy": "company_profile_semantic_boundary.v2",
+            "semantic_boundary_instructions_present": true,
+            "heading_count": 828,
+            "payload_sha256": "5a7b81789a4315f5bee68bd4e3ff09df8e14b36663f0c71cbcf87a0880e92f82"
+          },
+          {
+            "stage": "extract_profile_workpaper",
+            "model": "deepseek-v4-flash",
+            "report_id": "asset_c229bf3aca1d1f132ee8ecab8f5c1214",
+            "asset_id_matches": true,
+            "semantic_boundary_policy": "company_profile_semantic_boundary.v2",
+            "semantic_boundary_instructions_present": true,
+            "semantic_boundary_wire_schema_present": true,
+            "payload_sha256": "4ac5814912a37c406e5580eadc025cb6c2632d963e895b45799ff7c1872fac26"
+          }
+        ]
+      },
+      "601128.SH": {
+        "instrument_id": "601128.SH",
+        "name": "常熟银行",
+        "exchange": "SH",
+        "group": "financial",
+        "asset_id": "asset_c5d22ff9a8c1e5e83ebcf366b679c194",
+        "report_id_equals_asset_id": true,
+        "planned_rejected_before_client": true,
+        "send_guard_passed": true,
+        "receipts_written": [
+          "001.json",
+          "002.json"
+        ],
+        "ledger_physical_requests": 2,
+        "bound_processing_identity": {
+          "section_guide_version": "company_profile_section_guide.2026-12-06.focused-review.v11",
+          "workpaper_review_policy": "company_profile_workpaper_review.v19.focused-source-review",
+          "workpaper_semantic_boundary_policy": "company_profile_semantic_boundary.v2",
+          "workpaper_review_owner_binding_policy": "unique_existing_fact_id_and_review_local_additions.v2",
+          "focused_review_shard_size": 10,
+          "workpaper_source_follow_up": true,
+          "workpaper_subject_scope_limit_policy": "source_review_exact_subject_limits.v1"
+        },
+        "captured_wires": [
+          {
+            "stage": "select_profile_sections",
+            "model": "deepseek-v4-flash",
+            "report_id": "asset_c5d22ff9a8c1e5e83ebcf366b679c194",
+            "asset_id_matches": true,
+            "section_guide_version": "company_profile_section_guide.2026-12-06.focused-review.v11",
+            "semantic_boundary_policy": "company_profile_semantic_boundary.v2",
+            "semantic_boundary_instructions_present": true,
+            "heading_count": 639,
+            "payload_sha256": "9bb797f410601a25bbc7fff2d39faf7b600715eff9652cc2c2324d6bcd064fb5"
+          },
+          {
+            "stage": "extract_profile_workpaper",
+            "model": "deepseek-v4-flash",
+            "report_id": "asset_c5d22ff9a8c1e5e83ebcf366b679c194",
+            "asset_id_matches": true,
+            "semantic_boundary_policy": "company_profile_semantic_boundary.v2",
+            "semantic_boundary_instructions_present": true,
+            "semantic_boundary_wire_schema_present": true,
+            "payload_sha256": "0259d444cbb495f3a5d18c7b6856d8e364948989a140b656d1ca7fd848b0b19a"
+          }
+        ]
+      }
+    },
+    "real_supplier_requests": 0,
+    "network_attempts": []
+  },
+  "proof_2_controlled_full_run_id_collision": {
+    "state": "passed",
+    "stages": [
+      "select",
+      "extract",
+      "shard",
+      "macro",
+      "repair",
+      "final",
+      "select",
+      "extract",
+      "shard",
+      "macro",
+      "repair",
+      "final"
+    ],
+    "mock_physical_requests": 12,
+    "one_client_one_budget": true,
+    "collision_original_fact_id": "review-add:M:macro-01",
+    "collision_original_preserved": true,
+    "allocated_review_local_id": "review-add:M:macro-01:local-6dd24684822d9496",
+    "own_final_accepted": true,
+    "core_enrich_completed": true,
+    "enrich_work_id": "bp-work-6f87f9b7b70ad8ddb54754ea",
+    "query_export_annual_fresh_equal": true,
+    "processing_policy": {
+      "section_guide_version": "company_profile_section_guide.2026-12-06.focused-review.v11",
+      "prompt_version": "company_profile_workpaper.2026-12-01.stage-bound.v24",
+      "preprocessing_version": "toc_sections_native_layout.v9.nested-parenthetical-items",
+      "workpaper_review_policy": "company_profile_workpaper_review.v19.focused-source-review",
+      "workpaper_review_owner_binding_policy": "unique_existing_fact_id_and_review_local_additions.v2",
+      "workpaper_semantic_boundary_policy": "company_profile_semantic_boundary.v2"
+    },
+    "fact_ids_visible": [
+      "main",
+      "pos-1",
+      "rev-answer",
+      "review-add:M:macro-01",
+      "review-add:M:macro-01:local-6dd24684822d9496"
+    ],
+    "real_supplier_requests": 0,
+    "network_attempts": []
+  },
+  "proof_3_hosted_concurrency_early_stop": {
+    "state": "passed",
+    "scenario_a_first_two_then_rest": {
+      "first_two_state": "awaiting_rest_after_first_two",
+      "rest_state": "terminal",
+      "completed_count": 20,
+      "peak_in_flight": 4,
+      "group_clock_preserved": true,
+      "open_findings_treated_as_complete": true
+    },
+    "scenario_b_two_failure_early_stop": {
+      "stop_reason": "two_incomplete_chains_core_upper_bound_below_95",
+      "started_count": 4,
+      "completed_in_flight_count": 2,
+      "failed_count": 2,
+      "undispatched_halted_count": 16,
+      "in_flight_drained": true
+    },
+    "scenario_c_rest_blocked_on_first_two_failure": {
+      "rest_rejected": true
+    },
+    "real_supplier_requests": 0,
+    "network_attempts": []
+  }
+}

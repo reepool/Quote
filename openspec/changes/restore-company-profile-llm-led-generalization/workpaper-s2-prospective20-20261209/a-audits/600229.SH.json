@@ -1,0 +1,67 @@
+{
+  "schema_version": "company_profile_6hj_a_audit.v1",
+  "card": "6.HJ",
+  "audited_by": "A",
+  "audited_at": "2026-12-09T04:02:59+08:00",
+  "instrument_id": "600229.SH",
+  "name": "城市传媒",
+  "group": "services",
+  "exchange": "SH",
+  "first_pass_complete_auto": true,
+  "remediation_applied": false,
+  "first_pass_usable": true,
+  "core_conditions": {
+    "C1": true,
+    "C2": true,
+    "C3": true,
+    "hits": 3,
+    "total": 3
+  },
+  "visible_facts": {
+    "total": 78,
+    "core": 46,
+    "supplement": 32,
+    "reviewed": 56,
+    "limited": 22
+  },
+  "audit_coverage": {
+    "core_audited": 46,
+    "supplement_population": 32,
+    "supplement_seeded_target": 20,
+    "supplement_audited": 32,
+    "supplement_seeded_ids": [
+      "mc-n1",
+      "op-n2",
+      "mc-f1",
+      "op-n4",
+      "mc-n3",
+      "mc-n5",
+      "op-f1",
+      "op-f2",
+      "od3",
+      "mc-n2",
+      "cc-n3",
+      "od-n2",
+      "mc-n7",
+      "od7",
+      "od4",
+      "cc-f2",
+      "cc-f4",
+      "op-n1",
+      "od2",
+      "cc-f5"
+    ],
+    "total_audited": 78
+  },
+  "metrics": {
+    "total": 66,
+    "computable_non_null": 58,
+    "raw_preserved_null": 8
+  },
+  "errors": [],
+  "error_count": 0,
+  "baseline_error_count": 0,
+  "conservative_scope_notes": [],
+  "accuracy_pct": 100.0,
+  "audit_note": "78/78 visible facts supported (0 errors). Explicitly caught internal elimination (-218M) between pre-elimination subtotal (2.157B) and consolidated main revenue (1.939B); negative net profit (-396.99M) preserved; external book market 98.713B marked unclear; auto-enrich covered leasing revenue."
+}

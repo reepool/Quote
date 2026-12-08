@@ -1,0 +1,67 @@
+{
+  "schema_version": "company_profile_6hj_a_audit.v1",
+  "card": "6.HJ",
+  "audited_by": "A",
+  "audited_at": "2026-12-09T04:02:59+08:00",
+  "instrument_id": "600141.SH",
+  "name": "兴发集团",
+  "group": "manufacturing",
+  "exchange": "SH",
+  "first_pass_complete_auto": true,
+  "remediation_applied": false,
+  "first_pass_usable": true,
+  "core_conditions": {
+    "C1": true,
+    "C2": true,
+    "C3": true,
+    "hits": 3,
+    "total": 3
+  },
+  "visible_facts": {
+    "total": 57,
+    "core": 32,
+    "supplement": 25,
+    "reviewed": 45,
+    "limited": 12
+  },
+  "audit_coverage": {
+    "core_audited": 32,
+    "supplement_population": 25,
+    "supplement_seeded_target": 20,
+    "supplement_audited": 25,
+    "supplement_seeded_ids": [
+      "od-f5",
+      "ops-f4",
+      "ops-f1",
+      "od-n2",
+      "mc-n2",
+      "ops-n1",
+      "ops-f3",
+      "ops-f2",
+      "mc-n1",
+      "od-n4",
+      "od-f3",
+      "cm-n1",
+      "mc-n3",
+      "od-n3",
+      "od-f2",
+      "od-f1",
+      "od-n1",
+      "ops-f6",
+      "cm-f1",
+      "ops-n2"
+    ],
+    "total_audited": 57
+  },
+  "metrics": {
+    "total": 90,
+    "computable_non_null": 88,
+    "raw_preserved_null": 2
+  },
+  "errors": [],
+  "error_count": 0,
+  "baseline_error_count": 0,
+  "conservative_scope_notes": [],
+  "accuracy_pct": 100.0,
+  "audit_note": "57/57 visible facts supported (0 errors). Cleanly distinguished self-produced chemicals vs trading (3.280B logistics/trading vs 3.232B trading口径), caught 26% associate 宜安实业 boundary (unclear), auto-enrich completed cleanly."
+}

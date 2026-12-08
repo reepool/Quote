@@ -1,0 +1,63 @@
+{
+  "schema_version": "company_profile_6hj_a_audit.v1",
+  "card": "6.HJ",
+  "audited_by": "A",
+  "audited_at": "2026-12-09T04:02:59+08:00",
+  "instrument_id": "600269.SH",
+  "name": "赣粤高速",
+  "group": "services",
+  "exchange": "SH",
+  "first_pass_complete_auto": true,
+  "remediation_applied": false,
+  "first_pass_usable": true,
+  "core_conditions": {
+    "C1": true,
+    "C2": true,
+    "C3": true,
+    "hits": 3,
+    "total": 3
+  },
+  "visible_facts": {
+    "total": 40,
+    "core": 24,
+    "supplement": 16,
+    "reviewed": 22,
+    "limited": 18
+  },
+  "audit_coverage": {
+    "core_audited": 24,
+    "supplement_population": 16,
+    "supplement_seeded_target": 16,
+    "supplement_audited": 16,
+    "supplement_seeded_ids": [
+      "mc-f01",
+      "oi-f02",
+      "cc-n01",
+      "od-f02",
+      "od-n01",
+      "cc-n02",
+      "mc-n01",
+      "od-f04",
+      "cc-f01",
+      "od-f01",
+      "mc-n03",
+      "oi-n02",
+      "oi-f01",
+      "mc-n02",
+      "od-f03",
+      "mc-f02"
+    ],
+    "total_audited": 40
+  },
+  "metrics": {
+    "total": 29,
+    "computable_non_null": 11,
+    "raw_preserved_null": 18
+  },
+  "errors": [],
+  "error_count": 0,
+  "baseline_error_count": 0,
+  "conservative_scope_notes": [],
+  "accuracy_pct": 100.0,
+  "audit_note": "40/40 visible facts supported (0 errors). All 5 segments (toll roads 3.608B, oil 1.356B, smart traffic 1.049B, real estate 0.123B, other 0.147B) accurate; auto-enrich covered Fangxing smart-traffic revenue recognition; multi-entity/JV swap-station properly limited."
+}

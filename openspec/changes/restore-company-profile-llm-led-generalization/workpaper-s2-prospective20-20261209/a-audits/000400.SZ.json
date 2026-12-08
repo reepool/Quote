@@ -1,0 +1,76 @@
+{
+  "schema_version": "company_profile_6hj_a_audit.v1",
+  "card": "6.HJ",
+  "audited_by": "A",
+  "audited_at": "2026-12-09T04:02:59+08:00",
+  "instrument_id": "000400.SZ",
+  "name": "许继电气",
+  "group": "manufacturing",
+  "exchange": "SZ",
+  "first_pass_complete_auto": true,
+  "remediation_applied": false,
+  "first_pass_usable": true,
+  "core_conditions": {
+    "C1": true,
+    "C2": true,
+    "C3": true,
+    "hits": 3,
+    "total": 3
+  },
+  "visible_facts": {
+    "total": 49,
+    "core": 25,
+    "supplement": 24,
+    "reviewed": 39,
+    "limited": 10
+  },
+  "audit_coverage": {
+    "core_audited": 25,
+    "supplement_population": 24,
+    "supplement_seeded_target": 20,
+    "supplement_audited": 24,
+    "supplement_seeded_ids": [
+      "mc-1",
+      "noi-2",
+      "oi-1",
+      "cm-2",
+      "nod-1",
+      "cm-4",
+      "mc-4",
+      "nmc-1",
+      "cm-1",
+      "oi-2",
+      "ncm-1",
+      "oi-6",
+      "mc-2",
+      "nod-2",
+      "oi-3",
+      "noi-1",
+      "cm-3",
+      "ncm-2",
+      "od-5",
+      "od-1"
+    ],
+    "total_audited": 49
+  },
+  "metrics": {
+    "total": 27,
+    "computable_non_null": 0,
+    "raw_preserved_null": 27
+  },
+  "errors": [
+    {
+      "fact_id": "sm-4",
+      "element": "scale_and_mix",
+      "severity": "structural_scope_label",
+      "is_baseline_error": false,
+      "affected_metric_count": 4,
+      "detail": "Regional revenue slice fact (limited, all 4 metrics value=NULL with exact raw_value) carries metric.subject_scope=consolidated_group instead of unclear under semantic_boundary.v2. Text and numbers are faithful to PDF; counted strictly as 1 fact-level error."
+    }
+  ],
+  "error_count": 1,
+  "baseline_error_count": 0,
+  "conservative_scope_notes": [],
+  "accuracy_pct": 97.96,
+  "audit_note": "C1/C2/C3 3/3 pass; 48/49 visible facts fully supported; 1 structural subject_scope error on sm-4 (regional metrics labeled consolidated_group, though limited and value=NULL). Note: all 27 visible metrics have value=NULL with exact raw_value preserved (computable-metric coverage gap, not factual error)."
+}

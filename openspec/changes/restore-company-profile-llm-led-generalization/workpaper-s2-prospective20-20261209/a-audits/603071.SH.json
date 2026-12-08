@@ -1,0 +1,69 @@
+{
+  "schema_version": "company_profile_6hj_a_audit.v1",
+  "card": "6.HJ",
+  "audited_by": "A",
+  "audited_at": "2026-12-09T04:02:59+08:00",
+  "instrument_id": "603071.SH",
+  "name": "物产环能",
+  "group": "multiple_businesses",
+  "exchange": "SH",
+  "first_pass_complete_auto": true,
+  "remediation_applied": false,
+  "first_pass_usable": true,
+  "core_conditions": {
+    "C1": true,
+    "C2": true,
+    "C3": true,
+    "hits": 3,
+    "total": 3
+  },
+  "visible_facts": {
+    "total": 44,
+    "core": 22,
+    "supplement": 22,
+    "reviewed": 38,
+    "limited": 6
+  },
+  "audit_coverage": {
+    "core_audited": 22,
+    "supplement_population": 22,
+    "supplement_seeded_target": 20,
+    "supplement_audited": 22,
+    "supplement_seeded_ids": [
+      "oi-n1",
+      "mc-f2",
+      "oi-n3",
+      "od-f1",
+      "mc-f4",
+      "od-n2",
+      "cc-n3",
+      "od-f3",
+      "oi-f1",
+      "cc-n4",
+      "mc-f1",
+      "oi-f3",
+      "od-n1",
+      "cc-n2",
+      "od-f2",
+      "mc-f3",
+      "od-n3",
+      "oi-f2",
+      "oi-n2",
+      "cc-f1"
+    ],
+    "total_audited": 44
+  },
+  "metrics": {
+    "total": 43,
+    "computable_non_null": 43,
+    "raw_preserved_null": 0
+  },
+  "errors": [],
+  "error_count": 0,
+  "baseline_error_count": 0,
+  "conservative_scope_notes": [
+    "sm-n2 (0-metric regional overview narrative with fact.subject_scope=consolidated_group)"
+  ],
+  "accuracy_pct": 100.0,
+  "audit_note": "44/44 visible facts supported (0 errors). Nailed exact dual-engine profit split (coal trading 34.18B rev / 309M net profit vs energy industry cogeneration/new energy 3.12B rev / 506M net profit); 2026 Nantaihu acquisition non-consolidation boundary exact; auto-enrich completed cleanly."
+}

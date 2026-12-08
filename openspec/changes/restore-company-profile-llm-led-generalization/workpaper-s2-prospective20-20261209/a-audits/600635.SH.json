@@ -1,0 +1,67 @@
+{
+  "schema_version": "company_profile_6hj_a_audit.v1",
+  "card": "6.HJ",
+  "audited_by": "A",
+  "audited_at": "2026-12-09T04:02:59+08:00",
+  "instrument_id": "600635.SH",
+  "name": "大众公用",
+  "group": "multiple_businesses",
+  "exchange": "SH",
+  "first_pass_complete_auto": true,
+  "remediation_applied": false,
+  "first_pass_usable": true,
+  "core_conditions": {
+    "C1": true,
+    "C2": true,
+    "C3": true,
+    "hits": 3,
+    "total": 3
+  },
+  "visible_facts": {
+    "total": 49,
+    "core": 31,
+    "supplement": 18,
+    "reviewed": 37,
+    "limited": 12
+  },
+  "audit_coverage": {
+    "core_audited": 31,
+    "supplement_population": 18,
+    "supplement_seeded_target": 18,
+    "supplement_audited": 18,
+    "supplement_seeded_ids": [
+      "od-n3",
+      "od-f1",
+      "oi-n1",
+      "oi-n2",
+      "mc-n3",
+      "od-n4",
+      "mc-n2",
+      "oi-f1",
+      "od-n1",
+      "ccm-n3",
+      "ccm-n1",
+      "mc-n1",
+      "ccm-f1",
+      "od-n2",
+      "oi-n3",
+      "od-f3",
+      "od-f2",
+      "ccm-n2"
+    ],
+    "total_audited": 49
+  },
+  "metrics": {
+    "total": 74,
+    "computable_non_null": 58,
+    "raw_preserved_null": 16
+  },
+  "errors": [],
+  "error_count": 0,
+  "baseline_error_count": 0,
+  "conservative_scope_notes": [
+    "sm-f4 (0-metric limited regional overview with fact.subject_scope=consolidated_group)"
+  ],
+  "accuracy_pct": 100.0,
+  "audit_note": "49/49 visible facts supported (0 errors). Dual-engine utility + financial/VC structure complete across all 7 main industries + 719.51M equity-method investment income; 6.023B vs 5.956B distinguished; mc-n1 verified verbatim against PDF p.9/p.11; auto-enrich covered leasing."
+}

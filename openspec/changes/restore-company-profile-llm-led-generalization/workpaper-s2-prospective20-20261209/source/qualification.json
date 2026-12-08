@@ -1,0 +1,1589 @@
+{
+  "schema_version": "company_profile_6hj_qualification.v1",
+  "card": "6.HJ2",
+  "checked_at": "2026-12-08T16:27:03.929668+00:00",
+  "knowledge_cutoff": "2026-12-09",
+  "historical_index": {
+    "path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-independent-core-prospective20-plan-20261130/b-qualification.json",
+    "sha256": "1cdd2983092aee8e7881d3341136e5f7d094187c6a6c5518f5d3f11569858dad",
+    "b_qualification_witness_company_count": 206,
+    "file_scan_distinct_code_counts": {
+      "openspec": 742,
+      "data/research": 428,
+      "data/checkpoints": 468,
+      "union_files": 1015
+    },
+    "excluded_db_tables_checked": [
+      "business_profile_evidence",
+      "business_profile_exceptions",
+      "business_profile_publication_manifests",
+      "business_profile_readiness_blockers",
+      "business_profile_review_audit",
+      "business_profile_semantic_artifacts",
+      "business_profile_semantic_runs",
+      "business_profile_work_items",
+      "company_business_profile_events",
+      "company_business_profile_regimes",
+      "company_profiles"
+    ],
+    "excluded_db_table_note": "business_profile_announcement_frontier covers the full market announcement discovery index (5,455 stocks) and is not semantic profile execution; all 11 work/evidence/exception/audit/semantic/publication tables are strictly checked for zero rows."
+  },
+  "summary": {
+    "primary_checked": 20,
+    "primary_strictly_unseen": 20,
+    "reserves_checked": 17,
+    "reserves_strictly_unseen": 17,
+    "insurers_audited": 6,
+    "insurers_unseen_2025": 0
+  },
+  "database_mode": "SQLite URI mode=ro; PRAGMA query_only=ON",
+  "pdf_semantic_content_read": false,
+  "network_attempts": [],
+  "model_calls": 0,
+  "checks": {
+    "000158.SZ": {
+      "status": "eligible_strictly_unseen",
+      "checked_identities": [
+        "000158.SZ"
+      ],
+      "aliases": [
+        "000158.SZ"
+      ],
+      "security": {
+        "instrument_id": "000158.SZ",
+        "name": "常山北明",
+        "exchange": "SZSE",
+        "industry": "I 信息技术",
+        "status": "active",
+        "is_active": 1,
+        "listed_date": "2000-07-24 00:00:00.000000",
+        "delisted_date": null
+      },
+      "effective_2025_asset_metadata": {
+        "asset_id": "asset_076eb581082f012ef1ed4f4ea0b62f8e",
+        "instrument_id": "000158.SZ",
+        "fiscal_year": 2025,
+        "report_period": "2025-12-31",
+        "content_hash": "9ff8fe848e2850e144b8ef503048c936a36e092e384208c4928331d3a2ed5aa6",
+        "published_at": "2026-04-02T16:00:00+00:00",
+        "availability": "local_valid",
+        "is_full_report": 1,
+        "visibility_state": "production"
+      },
+      "historical_file_match_count": 0,
+      "historical_file_matches": [],
+      "historical_db_matches": {},
+      "b_qualification_witness_count": 0,
+      "semantic_output_loaded": false
+    },
+    "000400.SZ": {
+      "status": "eligible_strictly_unseen",
+      "checked_identities": [
+        "000400.SZ"
+      ],
+      "aliases": [
+        "000400.SZ"
+      ],
+      "security": {
+        "instrument_id": "000400.SZ",
+        "name": "许继电气",
+        "exchange": "SZSE",
+        "industry": "C 制造业",
+        "status": "active",
+        "is_active": 1,
+        "listed_date": "1997-04-18 00:00:00.000000",
+        "delisted_date": null
+      },
+      "effective_2025_asset_metadata": {
+        "asset_id": "asset_efe9e66b22a854b2920e598ab5a7db45",
+        "instrument_id": "000400.SZ",
+        "fiscal_year": 2025,
+        "report_period": "2025-12-31",
+        "content_hash": "518288c88fd02a3d996a17048a258843f60ef9705dc05687ff795269cccdaa9b",
+        "published_at": "2026-04-10T16:00:00+00:00",
+        "availability": "local_valid",
+        "is_full_report": 1,
+        "visibility_state": "production"
+      },
+      "historical_file_match_count": 0,
+      "historical_file_matches": [],
+      "historical_db_matches": {},
+      "b_qualification_witness_count": 0,
+      "semantic_output_loaded": false
+    },
+    "000417.SZ": {
+      "status": "eligible_strictly_unseen",
+      "checked_identities": [
+        "000417.SZ"
+      ],
+      "aliases": [
+        "000417.SZ"
+      ],
+      "security": {
+        "instrument_id": "000417.SZ",
+        "name": "合百集团",
+        "exchange": "SZSE",
+        "industry": "F 批发零售",
+        "status": "active",
+        "is_active": 1,
+        "listed_date": "1996-08-12 00:00:00.000000",
+        "delisted_date": null
+      },
+      "effective_2025_asset_metadata": {
+        "asset_id": "asset_4990129b6e698b55168b03b540eedd7f",
+        "instrument_id": "000417.SZ",
+        "fiscal_year": 2025,
+        "report_period": "2025-12-31",
+        "content_hash": "729f560a3b2355c8045e94911f11754e03440616b29d60a0c4fad82d54a7dced",
+        "published_at": "2026-04-17T16:00:00+00:00",
+        "availability": "local_valid",
+        "is_full_report": 1,
+        "visibility_state": "production"
+      },
+      "historical_file_match_count": 0,
+      "historical_file_matches": [],
+      "historical_db_matches": {},
+      "b_qualification_witness_count": 0,
+      "semantic_output_loaded": false
+    },
+    "000425.SZ": {
+      "status": "eligible_strictly_unseen",
+      "checked_identities": [
+        "000425.SZ"
+      ],
+      "aliases": [
+        "000425.SZ"
+      ],
+      "security": {
+        "instrument_id": "000425.SZ",
+        "name": "徐工机械",
+        "exchange": "SZSE",
+        "industry": "C 制造业",
+        "status": "active",
+        "is_active": 1,
+        "listed_date": "1996-08-28 00:00:00.000000",
+        "delisted_date": null
+      },
+      "effective_2025_asset_metadata": {
+        "asset_id": "asset_3a3b08c0ecf423d73a51d1fe21778f42",
+        "instrument_id": "000425.SZ",
+        "fiscal_year": 2025,
+        "report_period": "2025-12-31",
+        "content_hash": "9b0776f648e833253fa583cddacc6cc1e696fd4e12eeb04eff3b4efa94a7c114",
+        "published_at": "2026-04-28T16:00:00+00:00",
+        "availability": "local_valid",
+        "is_full_report": 1,
+        "visibility_state": "production"
+      },
+      "historical_file_match_count": 0,
+      "historical_file_matches": [],
+      "historical_db_matches": {},
+      "b_qualification_witness_count": 0,
+      "semantic_output_loaded": false
+    },
+    "000521.SZ": {
+      "status": "eligible_strictly_unseen",
+      "checked_identities": [
+        "000521.SZ"
+      ],
+      "aliases": [
+        "000521.SZ"
+      ],
+      "security": {
+        "instrument_id": "000521.SZ",
+        "name": "长虹美菱",
+        "exchange": "SZSE",
+        "industry": "C 制造业",
+        "status": "active",
+        "is_active": 1,
+        "listed_date": "1993-10-18 00:00:00.000000",
+        "delisted_date": null
+      },
+      "effective_2025_asset_metadata": {
+        "asset_id": "asset_732267b89f97d2855e9675f2a48d2578",
+        "instrument_id": "000521.SZ",
+        "fiscal_year": 2025,
+        "report_period": "2025-12-31",
+        "content_hash": "0c17719c5b657e32791332745e86252352bc968203bb539e764e3eca9a0a8adc",
+        "published_at": "2026-04-02T16:00:00+00:00",
+        "availability": "local_valid",
+        "is_full_report": 1,
+        "visibility_state": "production"
+      },
+      "historical_file_match_count": 0,
+      "historical_file_matches": [],
+      "historical_db_matches": {},
+      "b_qualification_witness_count": 0,
+      "semantic_output_loaded": false
+    },
+    "000532.SZ": {
+      "status": "eligible_strictly_unseen",
+      "checked_identities": [
+        "000532.SZ"
+      ],
+      "aliases": [
+        "000532.SZ"
+      ],
+      "security": {
+        "instrument_id": "000532.SZ",
+        "name": "华金资本",
+        "exchange": "SZSE",
+        "industry": "S 综合",
+        "status": "active",
+        "is_active": 1,
+        "listed_date": "1994-01-03 00:00:00.000000",
+        "delisted_date": null
+      },
+      "effective_2025_asset_metadata": {
+        "asset_id": "asset_e8ee66564e80baf59afc63707680e417",
+        "instrument_id": "000532.SZ",
+        "fiscal_year": 2025,
+        "report_period": "2025-12-31",
+        "content_hash": "22ca6e743ccf04564817cc6d94865d19cf6a9b8688af7c8acd1ff220c4ec3fbe",
+        "published_at": "2026-04-16T16:00:00+00:00",
+        "availability": "local_valid",
+        "is_full_report": 1,
+        "visibility_state": "production"
+      },
+      "historical_file_match_count": 0,
+      "historical_file_matches": [],
+      "historical_db_matches": {},
+      "b_qualification_witness_count": 0,
+      "semantic_output_loaded": false
+    },
+    "000544.SZ": {
+      "status": "eligible_strictly_unseen",
+      "checked_identities": [
+        "000544.SZ"
+      ],
+      "aliases": [
+        "000544.SZ"
+      ],
+      "security": {
+        "instrument_id": "000544.SZ",
+        "name": "中原环保",
+        "exchange": "SZSE",
+        "industry": "D 水电煤气",
+        "status": "active",
+        "is_active": 1,
+        "listed_date": "1993-12-08 00:00:00.000000",
+        "delisted_date": null
+      },
+      "effective_2025_asset_metadata": {
+        "asset_id": "asset_2c19d3a12d29bd66e31f579c6730b02a",
+        "instrument_id": "000544.SZ",
+        "fiscal_year": 2025,
+        "report_period": "2025-12-31",
+        "content_hash": "55bac5078b18dfe1c7ff5bf79c90bf985e2635a7432c1aed2de579a63fe55002",
+        "published_at": "2026-04-02T16:00:00+00:00",
+        "availability": "local_valid",
+        "is_full_report": 1,
+        "visibility_state": "production"
+      },
+      "historical_file_match_count": 0,
+      "historical_file_matches": [],
+      "historical_db_matches": {},
+      "b_qualification_witness_count": 0,
+      "semantic_output_loaded": false
+    },
+    "000550.SZ": {
+      "status": "eligible_strictly_unseen",
+      "checked_identities": [
+        "000550.SZ"
+      ],
+      "aliases": [
+        "000550.SZ"
+      ],
+      "security": {
+        "instrument_id": "000550.SZ",
+        "name": "江铃汽车",
+        "exchange": "SZSE",
+        "industry": "C 制造业",
+        "status": "active",
+        "is_active": 1,
+        "listed_date": "1993-12-01 00:00:00.000000",
+        "delisted_date": null
+      },
+      "effective_2025_asset_metadata": {
+        "asset_id": "asset_2edcc5ef9f73a0cab61ee7b9835f96e1",
+        "instrument_id": "000550.SZ",
+        "fiscal_year": 2025,
+        "report_period": "2025-12-31",
+        "content_hash": "75efa368ce6ff41ac1f72c309a11bad08fa23eeb0a9c9ad43a2abe4bc1c32c05",
+        "published_at": "2026-03-27T16:00:00+00:00",
+        "availability": "local_valid",
+        "is_full_report": 1,
+        "visibility_state": "production"
+      },
+      "historical_file_match_count": 0,
+      "historical_file_matches": [],
+      "historical_db_matches": {},
+      "b_qualification_witness_count": 0,
+      "semantic_output_loaded": false
+    },
+    "000627.SZ": {
+      "status": "excluded_historical_company_profile_reference",
+      "checked_identities": [
+        "000627.SZ"
+      ],
+      "aliases": [
+        "000627.SZ"
+      ],
+      "security": {
+        "instrument_id": "000627.SZ",
+        "name": "*ST天茂",
+        "exchange": "SZSE",
+        "industry": "",
+        "status": "delisted",
+        "is_active": 0,
+        "listed_date": "1996-11-12 00:00:00.000000",
+        "delisted_date": "2025-09-30 00:00:00.000000"
+      },
+      "effective_2025_asset_metadata": null,
+      "historical_file_match_count": 7,
+      "historical_file_matches": [
+        "openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/a-sample-manifest.json",
+        "openspec/changes/restore-company-profile-llm-led-generalization/workpaper-hosted-prospective20-20261207/source/prepare_sources.py",
+        "openspec/changes/restore-company-profile-llm-led-generalization/workpaper-hosted-prospective20-20261207/source/qualification.json",
+        "openspec/changes/restore-company-profile-llm-led-generalization/workpaper-hosted-prospective20-20261207/source/summary.json",
+        "openspec/changes/restore-company-profile-llm-led-generalization/workpaper-v19-prospective20-20261207/source/qualification-summary.json"
+      ],
+      "historical_db_matches": {},
+      "b_qualification_witness_count": 0,
+      "semantic_output_loaded": false
+    },
+    "000721.SZ": {
+      "status": "eligible_strictly_unseen",
+      "checked_identities": [
+        "000721.SZ"
+      ],
+      "aliases": [
+        "000721.SZ"
+      ],
+      "security": {
+        "instrument_id": "000721.SZ",
+        "name": "西安饮食",
+        "exchange": "SZSE",
+        "industry": "H 住宿餐饮",
+        "status": "active",
+        "is_active": 1,
+        "listed_date": "1997-04-30 00:00:00.000000",
+        "delisted_date": null
+      },
+      "effective_2025_asset_metadata": {
+        "asset_id": "asset_5fc4bcfca2d49444fe8da8961bdc120b",
+        "instrument_id": "000721.SZ",
+        "fiscal_year": 2025,
+        "report_period": "2025-12-31",
+        "content_hash": "278f8647e1da5f25cfbec764b6ec68ea9281dc35b2f432ed0d2f8faf293c8cf1",
+        "published_at": "2026-04-23T16:00:00+00:00",
+        "availability": "local_valid",
+        "is_full_report": 1,
+        "visibility_state": "production"
+      },
+      "historical_file_match_count": 0,
+      "historical_file_matches": [],
+      "historical_db_matches": {},
+      "b_qualification_witness_count": 0,
+      "semantic_output_loaded": false
+    },
+    "000839.SZ": {
+      "status": "eligible_strictly_unseen",
+      "checked_identities": [
+        "000839.SZ"
+      ],
+      "aliases": [
+        "000839.SZ"
+      ],
+      "security": {
+        "instrument_id": "000839.SZ",
+        "name": "国安股份",
+        "exchange": "SZSE",
+        "industry": "I 信息技术",
+        "status": "active",
+        "is_active": 1,
+        "listed_date": "1997-10-31 00:00:00.000000",
+        "delisted_date": null
+      },
+      "effective_2025_asset_metadata": {
+        "asset_id": "asset_d18c4fbfbfbdd23fc12b24558e1844e8",
+        "instrument_id": "000839.SZ",
+        "fiscal_year": 2025,
+        "report_period": "2025-12-31",
+        "content_hash": "d655b50c1f6d1e51fe69889445145bc763a6115e343c3edfc6d2011981e49afe",
+        "published_at": "2026-04-27T16:00:00+00:00",
+        "availability": "local_valid",
+        "is_full_report": 1,
+        "visibility_state": "production"
+      },
+      "historical_file_match_count": 0,
+      "historical_file_matches": [],
+      "historical_db_matches": {},
+      "b_qualification_witness_count": 0,
+      "semantic_output_loaded": false
+    },
+    "000883.SZ": {
+      "status": "eligible_strictly_unseen",
+      "checked_identities": [
+        "000883.SZ"
+      ],
+      "aliases": [
+        "000883.SZ"
+      ],
+      "security": {
+        "instrument_id": "000883.SZ",
+        "name": "湖北能源",
+        "exchange": "SZSE",
+        "industry": "D 水电煤气",
+        "status": "active",
+        "is_active": 1,
+        "listed_date": "1998-05-19 00:00:00.000000",
+        "delisted_date": null
+      },
+      "effective_2025_asset_metadata": {
+        "asset_id": "asset_a1527c61201b001b24ceb025b730a7c5",
+        "instrument_id": "000883.SZ",
+        "fiscal_year": 2025,
+        "report_period": "2025-12-31",
+        "content_hash": "e9dc6572c45b306e1fdae8394bc7b4d6d21d846fc0fb1614a5272b786f34695c",
+        "published_at": "2026-04-28T16:00:00+00:00",
+        "availability": "local_valid",
+        "is_full_report": 1,
+        "visibility_state": "production"
+      },
+      "historical_file_match_count": 0,
+      "historical_file_matches": [],
+      "historical_db_matches": {},
+      "b_qualification_witness_count": 0,
+      "semantic_output_loaded": false
+    },
+    "002243.SZ": {
+      "status": "eligible_strictly_unseen",
+      "checked_identities": [
+        "002243.SZ"
+      ],
+      "aliases": [
+        "002243.SZ"
+      ],
+      "security": {
+        "instrument_id": "002243.SZ",
+        "name": "力合科创",
+        "exchange": "SZSE",
+        "industry": "C 制造业",
+        "status": "active",
+        "is_active": 1,
+        "listed_date": "2008-05-28 00:00:00.000000",
+        "delisted_date": null
+      },
+      "effective_2025_asset_metadata": {
+        "asset_id": "asset_57edde8bbf170c6add005b5b5d86fe5f",
+        "instrument_id": "002243.SZ",
+        "fiscal_year": 2025,
+        "report_period": "2025-12-31",
+        "content_hash": "a3b5dedaa18ab64e8ceb0073c85e0058fef4ed87eb3192d8880acb04c3ea7236",
+        "published_at": "2026-03-26T16:00:00+00:00",
+        "availability": "local_valid",
+        "is_full_report": 1,
+        "visibility_state": "production"
+      },
+      "historical_file_match_count": 0,
+      "historical_file_matches": [],
+      "historical_db_matches": {},
+      "b_qualification_witness_count": 0,
+      "semantic_output_loaded": false
+    },
+    "002314.SZ": {
+      "status": "eligible_strictly_unseen",
+      "checked_identities": [
+        "002314.SZ"
+      ],
+      "aliases": [
+        "002314.SZ"
+      ],
+      "security": {
+        "instrument_id": "002314.SZ",
+        "name": "南山控股",
+        "exchange": "SZSE",
+        "industry": "K 房地产",
+        "status": "active",
+        "is_active": 1,
+        "listed_date": "2009-12-03 00:00:00.000000",
+        "delisted_date": null
+      },
+      "effective_2025_asset_metadata": {
+        "asset_id": "asset_01ed61667e3714894e032f9f62abd43f",
+        "instrument_id": "002314.SZ",
+        "fiscal_year": 2025,
+        "report_period": "2025-12-31",
+        "content_hash": "929f6d0f7ef10d1eb5972b0a8f45e0291f40cc96f8cd18301368fc0ef17ecd41",
+        "published_at": "2026-04-28T16:00:00+00:00",
+        "availability": "local_valid",
+        "is_full_report": 1,
+        "visibility_state": "production"
+      },
+      "historical_file_match_count": 0,
+      "historical_file_matches": [],
+      "historical_db_matches": {},
+      "b_qualification_witness_count": 0,
+      "semantic_output_loaded": false
+    },
+    "002939.SZ": {
+      "status": "eligible_strictly_unseen",
+      "checked_identities": [
+        "002939.SZ"
+      ],
+      "aliases": [
+        "002939.SZ"
+      ],
+      "security": {
+        "instrument_id": "002939.SZ",
+        "name": "长城证券",
+        "exchange": "SZSE",
+        "industry": "J 金融业",
+        "status": "active",
+        "is_active": 1,
+        "listed_date": "2018-10-26 00:00:00.000000",
+        "delisted_date": null
+      },
+      "effective_2025_asset_metadata": {
+        "asset_id": "asset_e028eababead4dc0586359ee5e092e75",
+        "instrument_id": "002939.SZ",
+        "fiscal_year": 2025,
+        "report_period": "2025-12-31",
+        "content_hash": "e3d696b7378ca0363dc02317a05366ae24ceb3405ece0bcbea09fe1662bb0856",
+        "published_at": "2026-04-20T16:00:00+00:00",
+        "availability": "local_valid",
+        "is_full_report": 1,
+        "visibility_state": "production"
+      },
+      "historical_file_match_count": 0,
+      "historical_file_matches": [],
+      "historical_db_matches": {},
+      "b_qualification_witness_count": 0,
+      "semantic_output_loaded": false
+    },
+    "002948.SZ": {
+      "status": "eligible_strictly_unseen",
+      "checked_identities": [
+        "002948.SZ"
+      ],
+      "aliases": [
+        "002948.SZ"
+      ],
+      "security": {
+        "instrument_id": "002948.SZ",
+        "name": "青岛银行",
+        "exchange": "SZSE",
+        "industry": "J 金融业",
+        "status": "active",
+        "is_active": 1,
+        "listed_date": "2019-01-16 00:00:00.000000",
+        "delisted_date": null
+      },
+      "effective_2025_asset_metadata": {
+        "asset_id": "asset_cceda702f50b756232eb51654494c854",
+        "instrument_id": "002948.SZ",
+        "fiscal_year": 2025,
+        "report_period": "2025-12-31",
+        "content_hash": "5cd62c0e37fea097de15d3d89910f7ad3c13c78891d800f35e7e63dd90a36787",
+        "published_at": "2026-03-26T16:00:00+00:00",
+        "availability": "local_valid",
+        "is_full_report": 1,
+        "visibility_state": "production"
+      },
+      "historical_file_match_count": 0,
+      "historical_file_matches": [],
+      "historical_db_matches": {},
+      "b_qualification_witness_count": 0,
+      "semantic_output_loaded": false
+    },
+    "002958.SZ": {
+      "status": "eligible_strictly_unseen",
+      "checked_identities": [
+        "002958.SZ"
+      ],
+      "aliases": [
+        "002958.SZ"
+      ],
+      "security": {
+        "instrument_id": "002958.SZ",
+        "name": "青农商行",
+        "exchange": "SZSE",
+        "industry": "J 金融业",
+        "status": "active",
+        "is_active": 1,
+        "listed_date": "2019-03-26 00:00:00.000000",
+        "delisted_date": null
+      },
+      "effective_2025_asset_metadata": {
+        "asset_id": "asset_ea6b0d46e55fccde39f4597e1fe61c20",
+        "instrument_id": "002958.SZ",
+        "fiscal_year": 2025,
+        "report_period": "2025-12-31",
+        "content_hash": "80ef8aa7bb90d17b3dd6f136e52cedbe2a957a3e02b0e849ebe701a2196cbd0d",
+        "published_at": "2026-04-28T16:00:00+00:00",
+        "availability": "local_valid",
+        "is_full_report": 1,
+        "visibility_state": "production"
+      },
+      "historical_file_match_count": 0,
+      "historical_file_matches": [],
+      "historical_db_matches": {},
+      "b_qualification_witness_count": 0,
+      "semantic_output_loaded": false
+    },
+    "600141.SH": {
+      "status": "eligible_strictly_unseen",
+      "checked_identities": [
+        "600141.SH"
+      ],
+      "aliases": [
+        "600141.SH"
+      ],
+      "security": {
+        "instrument_id": "600141.SH",
+        "name": "兴发集团",
+        "exchange": "SSE",
+        "industry": "制造业",
+        "status": "active",
+        "is_active": 1,
+        "listed_date": "1999-06-16 00:00:00.000000",
+        "delisted_date": null
+      },
+      "effective_2025_asset_metadata": {
+        "asset_id": "asset_0b6a38db341e1105aa525a6d3bd6f6b1",
+        "instrument_id": "600141.SH",
+        "fiscal_year": 2025,
+        "report_period": "2025-12-31",
+        "content_hash": "9235c74ba25a6a628ca6f79dca1939317263970eaa5e9d0cde713f37622eef7e",
+        "published_at": "2026-04-03T16:00:00+00:00",
+        "availability": "local_valid",
+        "is_full_report": 1,
+        "visibility_state": "production"
+      },
+      "historical_file_match_count": 0,
+      "historical_file_matches": [],
+      "historical_db_matches": {},
+      "b_qualification_witness_count": 0,
+      "semantic_output_loaded": false
+    },
+    "600157.SH": {
+      "status": "eligible_strictly_unseen",
+      "checked_identities": [
+        "600157.SH"
+      ],
+      "aliases": [
+        "600157.SH"
+      ],
+      "security": {
+        "instrument_id": "600157.SH",
+        "name": "永泰能源",
+        "exchange": "SSE",
+        "industry": "电力、热力、燃气及水生产和供应业",
+        "status": "active",
+        "is_active": 1,
+        "listed_date": "1998-05-13 00:00:00.000000",
+        "delisted_date": null
+      },
+      "effective_2025_asset_metadata": {
+        "asset_id": "asset_0f267969d86301717a9cd834c682c67e",
+        "instrument_id": "600157.SH",
+        "fiscal_year": 2025,
+        "report_period": "2025-12-31",
+        "content_hash": "0b286b849510b250c729f143d07157cb5e284cfb146686d06172f37e30a65113",
+        "published_at": "2026-04-22T16:00:00+00:00",
+        "availability": "local_valid",
+        "is_full_report": 1,
+        "visibility_state": "production"
+      },
+      "historical_file_match_count": 0,
+      "historical_file_matches": [],
+      "historical_db_matches": {},
+      "b_qualification_witness_count": 0,
+      "semantic_output_loaded": false
+    },
+    "600161.SH": {
+      "status": "eligible_strictly_unseen",
+      "checked_identities": [
+        "600161.SH"
+      ],
+      "aliases": [
+        "600161.SH"
+      ],
+      "security": {
+        "instrument_id": "600161.SH",
+        "name": "天坛生物",
+        "exchange": "SSE",
+        "industry": "制造业",
+        "status": "active",
+        "is_active": 1,
+        "listed_date": "1998-06-16 00:00:00.000000",
+        "delisted_date": null
+      },
+      "effective_2025_asset_metadata": {
+        "asset_id": "asset_3aa333b5f8e64dc43e7f109b81bc14b2",
+        "instrument_id": "600161.SH",
+        "fiscal_year": 2025,
+        "report_period": "2025-12-31",
+        "content_hash": "775a7d6f736aec5e42f5caa8fa139a9d6c39bcdd78c93d57570cab5a550f669f",
+        "published_at": "2026-03-27T16:00:00+00:00",
+        "availability": "local_valid",
+        "is_full_report": 1,
+        "visibility_state": "production"
+      },
+      "historical_file_match_count": 0,
+      "historical_file_matches": [],
+      "historical_db_matches": {},
+      "b_qualification_witness_count": 0,
+      "semantic_output_loaded": false
+    },
+    "600171.SH": {
+      "status": "eligible_strictly_unseen",
+      "checked_identities": [
+        "600171.SH"
+      ],
+      "aliases": [
+        "600171.SH"
+      ],
+      "security": {
+        "instrument_id": "600171.SH",
+        "name": "上海贝岭",
+        "exchange": "SSE",
+        "industry": "制造业",
+        "status": "active",
+        "is_active": 1,
+        "listed_date": "1998-09-24 00:00:00.000000",
+        "delisted_date": null
+      },
+      "effective_2025_asset_metadata": {
+        "asset_id": "asset_12b8bab472cfbd5c3ac3b9c0fafc3881",
+        "instrument_id": "600171.SH",
+        "fiscal_year": 2025,
+        "report_period": "2025-12-31",
+        "content_hash": "848411b8d6edcf36606090834f64d71962e8d916dd117756d97a37c32157f9db",
+        "published_at": "2026-03-30T16:00:00+00:00",
+        "availability": "local_valid",
+        "is_full_report": 1,
+        "visibility_state": "production"
+      },
+      "historical_file_match_count": 0,
+      "historical_file_matches": [],
+      "historical_db_matches": {},
+      "b_qualification_witness_count": 0,
+      "semantic_output_loaded": false
+    },
+    "600210.SH": {
+      "status": "eligible_strictly_unseen",
+      "checked_identities": [
+        "600210.SH"
+      ],
+      "aliases": [
+        "600210.SH"
+      ],
+      "security": {
+        "instrument_id": "600210.SH",
+        "name": "紫江企业",
+        "exchange": "SSE",
+        "industry": "制造业",
+        "status": "active",
+        "is_active": 1,
+        "listed_date": "1999-08-24 00:00:00.000000",
+        "delisted_date": null
+      },
+      "effective_2025_asset_metadata": {
+        "asset_id": "asset_4ca1916aceb777acfa62cb1628984375",
+        "instrument_id": "600210.SH",
+        "fiscal_year": 2025,
+        "report_period": "2025-12-31",
+        "content_hash": "2bebeb2350e2ca6d05025d7a72f6a2680a8e88e3ee4f87ff033f6b96470b5790",
+        "published_at": "2026-04-28T16:00:00+00:00",
+        "availability": "local_valid",
+        "is_full_report": 1,
+        "visibility_state": "production"
+      },
+      "historical_file_match_count": 0,
+      "historical_file_matches": [],
+      "historical_db_matches": {},
+      "b_qualification_witness_count": 0,
+      "semantic_output_loaded": false
+    },
+    "600229.SH": {
+      "status": "eligible_strictly_unseen",
+      "checked_identities": [
+        "600229.SH"
+      ],
+      "aliases": [
+        "600229.SH"
+      ],
+      "security": {
+        "instrument_id": "600229.SH",
+        "name": "城市传媒",
+        "exchange": "SSE",
+        "industry": "文化、体育和娱乐业",
+        "status": "active",
+        "is_active": 1,
+        "listed_date": "2000-03-09 00:00:00.000000",
+        "delisted_date": null
+      },
+      "effective_2025_asset_metadata": {
+        "asset_id": "asset_7d2987d7af4b6a6438b847b9b217f30e",
+        "instrument_id": "600229.SH",
+        "fiscal_year": 2025,
+        "report_period": "2025-12-31",
+        "content_hash": "b01e959522d697d9fc310e81de7a2b09ef5d6abed745a934c9fbc775fbd575cc",
+        "published_at": "2026-04-29T16:00:00+00:00",
+        "availability": "local_valid",
+        "is_full_report": 1,
+        "visibility_state": "production"
+      },
+      "historical_file_match_count": 0,
+      "historical_file_matches": [],
+      "historical_db_matches": {},
+      "b_qualification_witness_count": 0,
+      "semantic_output_loaded": false
+    },
+    "600269.SH": {
+      "status": "eligible_strictly_unseen",
+      "checked_identities": [
+        "600269.SH"
+      ],
+      "aliases": [
+        "600269.SH"
+      ],
+      "security": {
+        "instrument_id": "600269.SH",
+        "name": "赣粤高速",
+        "exchange": "SSE",
+        "industry": "交通运输、仓储和邮政业",
+        "status": "active",
+        "is_active": 1,
+        "listed_date": "2000-05-18 00:00:00.000000",
+        "delisted_date": null
+      },
+      "effective_2025_asset_metadata": {
+        "asset_id": "asset_6886480306456e18460f5db62d770296",
+        "instrument_id": "600269.SH",
+        "fiscal_year": 2025,
+        "report_period": "2025-12-31",
+        "content_hash": "f09a7e51349cdb6b99f86cdc97c7eadbdba5f61f792617fda3c2534ff25f822a",
+        "published_at": "2026-03-30T16:00:00+00:00",
+        "availability": "local_valid",
+        "is_full_report": 1,
+        "visibility_state": "production"
+      },
+      "historical_file_match_count": 0,
+      "historical_file_matches": [],
+      "historical_db_matches": {},
+      "b_qualification_witness_count": 0,
+      "semantic_output_loaded": false
+    },
+    "600271.SH": {
+      "status": "eligible_strictly_unseen",
+      "checked_identities": [
+        "600271.SH"
+      ],
+      "aliases": [
+        "600271.SH"
+      ],
+      "security": {
+        "instrument_id": "600271.SH",
+        "name": "航天信息",
+        "exchange": "SSE",
+        "industry": "信息传输、软件和信息技术服务业",
+        "status": "active",
+        "is_active": 1,
+        "listed_date": "2003-07-11 00:00:00.000000",
+        "delisted_date": null
+      },
+      "effective_2025_asset_metadata": {
+        "asset_id": "asset_46f912585360658eef27af717a850a9d",
+        "instrument_id": "600271.SH",
+        "fiscal_year": 2025,
+        "report_period": "2025-12-31",
+        "content_hash": "1188cbbba231424231e05319268bbb48d39da1d88447e7d74f2d0b1811114f8c",
+        "published_at": "2026-04-17T16:00:00+00:00",
+        "availability": "local_valid",
+        "is_full_report": 1,
+        "visibility_state": "production"
+      },
+      "historical_file_match_count": 0,
+      "historical_file_matches": [],
+      "historical_db_matches": {},
+      "b_qualification_witness_count": 0,
+      "semantic_output_loaded": false
+    },
+    "600323.SH": {
+      "status": "eligible_strictly_unseen",
+      "checked_identities": [
+        "600323.SH"
+      ],
+      "aliases": [
+        "600323.SH"
+      ],
+      "security": {
+        "instrument_id": "600323.SH",
+        "name": "瀚蓝环境",
+        "exchange": "SSE",
+        "industry": "水利、环境和公共设施管理业",
+        "status": "active",
+        "is_active": 1,
+        "listed_date": "2000-12-25 00:00:00.000000",
+        "delisted_date": null
+      },
+      "effective_2025_asset_metadata": {
+        "asset_id": "asset_30842e599c2e38f176e71fca725706e6",
+        "instrument_id": "600323.SH",
+        "fiscal_year": 2025,
+        "report_period": "2025-12-31",
+        "content_hash": "aa9972a1838548cb10edf1408f6442da07a3d1ad96b00d88243c44db6400285c",
+        "published_at": "2026-04-23T16:00:00+00:00",
+        "availability": "local_valid",
+        "is_full_report": 1,
+        "visibility_state": "production"
+      },
+      "historical_file_match_count": 0,
+      "historical_file_matches": [],
+      "historical_db_matches": {},
+      "b_qualification_witness_count": 0,
+      "semantic_output_loaded": false
+    },
+    "600635.SH": {
+      "status": "eligible_strictly_unseen",
+      "checked_identities": [
+        "600635.SH"
+      ],
+      "aliases": [
+        "600635.SH"
+      ],
+      "security": {
+        "instrument_id": "600635.SH",
+        "name": "大众公用",
+        "exchange": "SSE",
+        "industry": "电力、热力、燃气及水生产和供应业",
+        "status": "active",
+        "is_active": 1,
+        "listed_date": "1993-03-04 00:00:00.000000",
+        "delisted_date": null
+      },
+      "effective_2025_asset_metadata": {
+        "asset_id": "asset_d2f93334c5964336f57d93c6b118eef2",
+        "instrument_id": "600635.SH",
+        "fiscal_year": 2025,
+        "report_period": "2025-12-31",
+        "content_hash": "7f1d1dfb49600fb230009990038fa0ae1b4f1ababfe3998c450a4aa2b3caffe0",
+        "published_at": "2026-03-30T16:00:00+00:00",
+        "availability": "local_valid",
+        "is_full_report": 1,
+        "visibility_state": "production"
+      },
+      "historical_file_match_count": 0,
+      "historical_file_matches": [],
+      "historical_db_matches": {},
+      "b_qualification_witness_count": 0,
+      "semantic_output_loaded": false
+    },
+    "600648.SH": {
+      "status": "eligible_strictly_unseen",
+      "checked_identities": [
+        "600648.SH"
+      ],
+      "aliases": [
+        "600648.SH"
+      ],
+      "security": {
+        "instrument_id": "600648.SH",
+        "name": "外高桥",
+        "exchange": "SSE",
+        "industry": "批发和零售业",
+        "status": "active",
+        "is_active": 1,
+        "listed_date": "1993-05-04 00:00:00.000000",
+        "delisted_date": null
+      },
+      "effective_2025_asset_metadata": {
+        "asset_id": "asset_840853e6b57face532935ecc00e72bf8",
+        "instrument_id": "600648.SH",
+        "fiscal_year": 2025,
+        "report_period": "2025-12-31",
+        "content_hash": "ffbc32211a2a378311b1bd17e6cda56ce1c88c4518dd519ba087a9fecb74dd2e",
+        "published_at": "2026-04-14T16:00:00+00:00",
+        "availability": "local_valid",
+        "is_full_report": 1,
+        "visibility_state": "production"
+      },
+      "historical_file_match_count": 0,
+      "historical_file_matches": [],
+      "historical_db_matches": {},
+      "b_qualification_witness_count": 0,
+      "semantic_output_loaded": false
+    },
+    "601066.SH": {
+      "status": "eligible_strictly_unseen",
+      "checked_identities": [
+        "601066.SH"
+      ],
+      "aliases": [
+        "601066.SH"
+      ],
+      "security": {
+        "instrument_id": "601066.SH",
+        "name": "中信建投",
+        "exchange": "SSE",
+        "industry": "金融业",
+        "status": "active",
+        "is_active": 1,
+        "listed_date": "2018-06-20 00:00:00.000000",
+        "delisted_date": null
+      },
+      "effective_2025_asset_metadata": {
+        "asset_id": "asset_80b8873a8ea0b29131c4d8f8c2fa5610",
+        "instrument_id": "601066.SH",
+        "fiscal_year": 2025,
+        "report_period": "2025-12-31",
+        "content_hash": "4060e20492018c00f9ee615b104fbf36d0ace4af3bcba59423e8520549a41b07",
+        "published_at": "2026-03-26T16:00:00+00:00",
+        "availability": "local_valid",
+        "is_full_report": 1,
+        "visibility_state": "production"
+      },
+      "historical_file_match_count": 0,
+      "historical_file_matches": [],
+      "historical_db_matches": {},
+      "b_qualification_witness_count": 0,
+      "semantic_output_loaded": false
+    },
+    "601128.SH": {
+      "status": "eligible_strictly_unseen",
+      "checked_identities": [
+        "601128.SH"
+      ],
+      "aliases": [
+        "601128.SH"
+      ],
+      "security": {
+        "instrument_id": "601128.SH",
+        "name": "常熟银行",
+        "exchange": "SSE",
+        "industry": "金融业",
+        "status": "active",
+        "is_active": 1,
+        "listed_date": "2016-09-30 00:00:00.000000",
+        "delisted_date": null
+      },
+      "effective_2025_asset_metadata": {
+        "asset_id": "asset_c5d22ff9a8c1e5e83ebcf366b679c194",
+        "instrument_id": "601128.SH",
+        "fiscal_year": 2025,
+        "report_period": "2025-12-31",
+        "content_hash": "b58c886eed7ec05daa4edab858a1dc18199ed529eba97b4463144e5146bee85e",
+        "published_at": "2026-04-23T16:00:00+00:00",
+        "availability": "local_valid",
+        "is_full_report": 1,
+        "visibility_state": "production"
+      },
+      "historical_file_match_count": 0,
+      "historical_file_matches": [],
+      "historical_db_matches": {},
+      "b_qualification_witness_count": 0,
+      "semantic_output_loaded": false
+    },
+    "601136.SH": {
+      "status": "eligible_strictly_unseen",
+      "checked_identities": [
+        "601136.SH"
+      ],
+      "aliases": [
+        "601136.SH"
+      ],
+      "security": {
+        "instrument_id": "601136.SH",
+        "name": "首创证券",
+        "exchange": "SSE",
+        "industry": "金融业",
+        "status": "active",
+        "is_active": 1,
+        "listed_date": "2022-12-22 00:00:00.000000",
+        "delisted_date": null
+      },
+      "effective_2025_asset_metadata": {
+        "asset_id": "asset_7c1e54991de7f4eb43b453e335b9e948",
+        "instrument_id": "601136.SH",
+        "fiscal_year": 2025,
+        "report_period": "2025-12-31",
+        "content_hash": "87306a8c7962efdc496296459fc18c2022fc9993b405942bf6c9d1191bc03099",
+        "published_at": "2026-03-20T16:00:00+00:00",
+        "availability": "local_valid",
+        "is_full_report": 1,
+        "visibility_state": "production"
+      },
+      "historical_file_match_count": 0,
+      "historical_file_matches": [],
+      "historical_db_matches": {},
+      "b_qualification_witness_count": 0,
+      "semantic_output_loaded": false
+    },
+    "601318.SH": {
+      "status": "excluded_historical_company_profile_reference",
+      "checked_identities": [
+        "601318.SH"
+      ],
+      "aliases": [
+        "601318.SH"
+      ],
+      "security": {
+        "instrument_id": "601318.SH",
+        "name": "中国平安",
+        "exchange": "SSE",
+        "industry": "金融业",
+        "status": "active",
+        "is_active": 1,
+        "listed_date": "2007-03-01 00:00:00.000000",
+        "delisted_date": null
+      },
+      "effective_2025_asset_metadata": {
+        "asset_id": "asset_502014c0f11bb2cf3e010db9ddc1eb6e",
+        "instrument_id": "601318.SH",
+        "fiscal_year": 2025,
+        "report_period": "2025-12-31",
+        "content_hash": "860c455bbad9be59d3d1bf64bf683733feb79157212532df44b91d49a0b03c2a",
+        "published_at": "2026-03-26T16:00:00+00:00",
+        "availability": "local_valid",
+        "is_full_report": 1,
+        "visibility_state": "production"
+      },
+      "historical_file_match_count": 142,
+      "historical_file_matches": [
+        "data/checkpoints/business_profile_async/bp-work-9dbcd921fcbb9ebec66e9958.force-replay-d58bf62e3dde.force-replay-db07221e791a.force-replay-1d40d1c1be9e.force-replay-0e5f6d5d16cc.force-replay-8b2ab86e8f66.force-replay-1b3515f2e39f.json",
+        "data/checkpoints/business_profile_semantic/artifacts/disclosure_plans/601318.SH/2026-08-24/214fbbfa8a92604c2b27443fec0dbbcf282fd0ff633a9683a2e5e814b5494943.json",
+        "data/checkpoints/business_profile_semantic/artifacts/disclosure_plans/601318.SH/2026-08-24/7484b0de6b3aeffce6a0d81bea286be7605f538ed15c690c905be1fe9987a6b2.json",
+        "data/checkpoints/business_profile_semantic/artifacts/disclosure_plans/601318.SH/2026-08-26/77d389829e1aebf5643b61348fe68c25971bf4d5b09fc7a6df54f9b42dff28b2.json",
+        "data/checkpoints/business_profile_semantic/artifacts/disclosure_plans/601318.SH/2026-08-26/8db458b71b1329fc7f5e8cace0521f85b984af93ab3160aa99e9832646a3544c.json"
+      ],
+      "historical_db_matches": {
+        "601318.SH": {
+          "business_profile_evidence": 6,
+          "business_profile_exceptions": 22,
+          "business_profile_review_audit": 60,
+          "business_profile_semantic_artifacts": 1,
+          "business_profile_semantic_runs": 1,
+          "business_profile_work_items": 1
+        }
+      },
+      "b_qualification_witness_count": 8,
+      "semantic_output_loaded": false
+    },
+    "601319.SH": {
+      "status": "excluded_historical_company_profile_reference",
+      "checked_identities": [
+        "601319.SH"
+      ],
+      "aliases": [
+        "601319.SH"
+      ],
+      "security": {
+        "instrument_id": "601319.SH",
+        "name": "中国人保",
+        "exchange": "SSE",
+        "industry": "金融业",
+        "status": "active",
+        "is_active": 1,
+        "listed_date": "2018-11-16 00:00:00.000000",
+        "delisted_date": null
+      },
+      "effective_2025_asset_metadata": {
+        "asset_id": "asset_ab3e9a94e3862d0173fbf46216d950c6",
+        "instrument_id": "601319.SH",
+        "fiscal_year": 2025,
+        "report_period": "2025-12-31",
+        "content_hash": "c8e5ed5435197ff0c056ee9ad6aa630b6e7a655a47ba61e18d352e89745791fe",
+        "published_at": "2026-03-26T16:00:00+00:00",
+        "availability": "local_valid",
+        "is_full_report": 1,
+        "visibility_state": "production"
+      },
+      "historical_file_match_count": 75,
+      "historical_file_matches": [
+        "data/checkpoints/company_profile_prospective20_20261122/601319/control/task_control.json",
+        "data/checkpoints/company_profile_prospective20_20261122/601319/executions/6eu-601319-first_read/receipts/001.json",
+        "data/checkpoints/company_profile_prospective20_20261122/601319/executions/6eu-601319-first_read/receipts/002.json",
+        "data/checkpoints/company_profile_prospective20_20261122/601319/executions/6eu-601319-first_read/result.json",
+        "data/checkpoints/company_profile_prospective20_20261122/601319/executions/6eu-601319-review_batch/receipts/001.json"
+      ],
+      "historical_db_matches": {
+        "601319.SH": {
+          "business_profile_work_items": 2
+        }
+      },
+      "b_qualification_witness_count": 19,
+      "semantic_output_loaded": false
+    },
+    "601336.SH": {
+      "status": "excluded_historical_company_profile_reference",
+      "checked_identities": [
+        "601336.SH"
+      ],
+      "aliases": [
+        "601336.SH"
+      ],
+      "security": {
+        "instrument_id": "601336.SH",
+        "name": "新华保险",
+        "exchange": "SSE",
+        "industry": "金融业",
+        "status": "active",
+        "is_active": 1,
+        "listed_date": "2011-12-16 00:00:00.000000",
+        "delisted_date": null
+      },
+      "effective_2025_asset_metadata": {
+        "asset_id": "asset_7dfa55216253948350c368466383da45",
+        "instrument_id": "601336.SH",
+        "fiscal_year": 2025,
+        "report_period": "2025-12-31",
+        "content_hash": "4a5d6ee54dc0a351acac6d9d3ce1d0eee6d4a388c4c36c1668a35d5ffd35c528",
+        "published_at": "2026-03-27T16:00:00+00:00",
+        "availability": "local_valid",
+        "is_full_report": 1,
+        "visibility_state": "production"
+      },
+      "historical_file_match_count": 56,
+      "historical_file_matches": [
+        "data/research/company_profile_research_v1_20261123/company_profile_common_core.v1/bp-work-333c540601b9ccb09a5647f1.json",
+        "data/research/company_profile_research_v1_20261123/company_profile_common_core.v1/bp-work-406e2ee2dd9631a69c4b76d8.json",
+        "data/research/company_profile_research_v1_20261123/twenty-reviewed-current-6fy-20261128.json",
+        "data/research/company_profile_research_v1_20261123/twenty-reviewed-current-6fy-20261128.md",
+        "openspec/changes/prepare-company-profile-s1-s2-bounded-acceptance/s2-source-preparation-manifest.json"
+      ],
+      "historical_db_matches": {},
+      "b_qualification_witness_count": 6,
+      "semantic_output_loaded": false
+    },
+    "601601.SH": {
+      "status": "excluded_historical_company_profile_reference",
+      "checked_identities": [
+        "601601.SH"
+      ],
+      "aliases": [
+        "601601.SH"
+      ],
+      "security": {
+        "instrument_id": "601601.SH",
+        "name": "中国太保",
+        "exchange": "SSE",
+        "industry": "金融业",
+        "status": "active",
+        "is_active": 1,
+        "listed_date": "2007-12-25 00:00:00.000000",
+        "delisted_date": null
+      },
+      "effective_2025_asset_metadata": {
+        "asset_id": "asset_63c18027279be38b8a799d0694729926",
+        "instrument_id": "601601.SH",
+        "fiscal_year": 2025,
+        "report_period": "2025-12-31",
+        "content_hash": "3787b6a6ec1bf480be2092e7bae156bd0f1d1b7f9f28bd9226d038951c788dee",
+        "published_at": "2026-03-26T16:00:00+00:00",
+        "availability": "local_valid",
+        "is_full_report": 1,
+        "visibility_state": "production"
+      },
+      "historical_file_match_count": 60,
+      "historical_file_matches": [
+        "data/research/company_profile_batch_reviewed_20261121/company_profile_common_core.v1/bp-work-e27361c6f6d02924c70764e2.json",
+        "data/research/company_profile_galaxy_enriched_20261120/company_profile_common_core.v1/bp-work-e27361c6f6d02924c70764e2.json",
+        "data/research/company_profile_galaxy_v7_20261120/company_profile_common_core.v1/bp-work-e27361c6f6d02924c70764e2.json",
+        "data/research/company_profile_readable_20261121/reviewed_15/annual_profiles.json",
+        "data/research/company_profile_readable_20261121/reviewed_15/annual_profiles.md"
+      ],
+      "historical_db_matches": {},
+      "b_qualification_witness_count": 9,
+      "semantic_output_loaded": false
+    },
+    "601628.SH": {
+      "status": "excluded_historical_company_profile_reference",
+      "checked_identities": [
+        "601628.SH"
+      ],
+      "aliases": [
+        "601628.SH"
+      ],
+      "security": {
+        "instrument_id": "601628.SH",
+        "name": "中国人寿",
+        "exchange": "SSE",
+        "industry": "金融业",
+        "status": "active",
+        "is_active": 1,
+        "listed_date": "2007-01-09 00:00:00.000000",
+        "delisted_date": null
+      },
+      "effective_2025_asset_metadata": {
+        "asset_id": "asset_6559b00550026add1c22f989a809c54d",
+        "instrument_id": "601628.SH",
+        "fiscal_year": 2025,
+        "report_period": "2025-12-31",
+        "content_hash": "575a833fd7b83ad3568483273645236eddb751a92ab89f7e1c09105d92cedb27",
+        "published_at": "2026-03-25T16:00:00+00:00",
+        "availability": "local_valid",
+        "is_full_report": 1,
+        "visibility_state": "production"
+      },
+      "historical_file_match_count": 74,
+      "historical_file_matches": [
+        "data/checkpoints/company_profile_v1_acceptance_20261125/601628.SH/control/task_control.json",
+        "data/checkpoints/company_profile_v1_acceptance_20261125/601628.SH/execution/automatic-final-api.json",
+        "data/checkpoints/company_profile_v1_acceptance_20261125/601628.SH/execution/first-api.json",
+        "data/checkpoints/company_profile_v1_acceptance_20261125/601628.SH/execution/first-result.json",
+        "data/checkpoints/company_profile_v1_acceptance_20261125/601628.SH/execution/official-metadata-seed.json"
+      ],
+      "historical_db_matches": {},
+      "b_qualification_witness_count": 9,
+      "semantic_output_loaded": false
+    },
+    "601878.SH": {
+      "status": "eligible_strictly_unseen",
+      "checked_identities": [
+        "601878.SH"
+      ],
+      "aliases": [
+        "601878.SH"
+      ],
+      "security": {
+        "instrument_id": "601878.SH",
+        "name": "浙商证券",
+        "exchange": "SSE",
+        "industry": "金融业",
+        "status": "active",
+        "is_active": 1,
+        "listed_date": "2017-06-26 00:00:00.000000",
+        "delisted_date": null
+      },
+      "effective_2025_asset_metadata": {
+        "asset_id": "asset_da5c459c9edef9a0b33fa711d3a2cf53",
+        "instrument_id": "601878.SH",
+        "fiscal_year": 2025,
+        "report_period": "2025-12-31",
+        "content_hash": "0db495368aa4db8f1a946539259efc6de95db324bde3732f828facd497d1dafe",
+        "published_at": "2026-04-17T16:00:00+00:00",
+        "availability": "local_valid",
+        "is_full_report": 1,
+        "visibility_state": "production"
+      },
+      "historical_file_match_count": 0,
+      "historical_file_matches": [],
+      "historical_db_matches": {},
+      "b_qualification_witness_count": 0,
+      "semantic_output_loaded": false
+    },
+    "601963.SH": {
+      "status": "eligible_strictly_unseen",
+      "checked_identities": [
+        "601963.SH"
+      ],
+      "aliases": [
+        "601963.SH"
+      ],
+      "security": {
+        "instrument_id": "601963.SH",
+        "name": "重庆银行",
+        "exchange": "SSE",
+        "industry": "金融业",
+        "status": "active",
+        "is_active": 1,
+        "listed_date": "2021-02-05 00:00:00.000000",
+        "delisted_date": null
+      },
+      "effective_2025_asset_metadata": {
+        "asset_id": "asset_bfe64f02007ad9fecbd5745338490281",
+        "instrument_id": "601963.SH",
+        "fiscal_year": 2025,
+        "report_period": "2025-12-31",
+        "content_hash": "c058c0b4d92794325f47d0910681311d0c783c23534fc473c9ba8feddbda434f",
+        "published_at": "2026-03-24T16:00:00+00:00",
+        "availability": "local_valid",
+        "is_full_report": 1,
+        "visibility_state": "production"
+      },
+      "historical_file_match_count": 0,
+      "historical_file_matches": [],
+      "historical_db_matches": {},
+      "b_qualification_witness_count": 0,
+      "semantic_output_loaded": false
+    },
+    "603071.SH": {
+      "status": "eligible_strictly_unseen",
+      "checked_identities": [
+        "603071.SH"
+      ],
+      "aliases": [
+        "603071.SH"
+      ],
+      "security": {
+        "instrument_id": "603071.SH",
+        "name": "物产环能",
+        "exchange": "SSE",
+        "industry": "批发和零售业",
+        "status": "active",
+        "is_active": 1,
+        "listed_date": "2021-12-16 00:00:00.000000",
+        "delisted_date": null
+      },
+      "effective_2025_asset_metadata": {
+        "asset_id": "asset_d2c7cdedacdd8444d99a670fb95c3452",
+        "instrument_id": "603071.SH",
+        "fiscal_year": 2025,
+        "report_period": "2025-12-31",
+        "content_hash": "eb7a2776d27f91e39d513a88336e267996568054ed5c3466984e801038aae0eb",
+        "published_at": "2026-04-20T16:00:00+00:00",
+        "availability": "local_valid",
+        "is_full_report": 1,
+        "visibility_state": "production"
+      },
+      "historical_file_match_count": 0,
+      "historical_file_matches": [],
+      "historical_db_matches": {},
+      "b_qualification_witness_count": 0,
+      "semantic_output_loaded": false
+    },
+    "920062.BJ": {
+      "status": "eligible_strictly_unseen",
+      "checked_identities": [
+        "920062.BJ"
+      ],
+      "aliases": [
+        "920062.BJ"
+      ],
+      "security": {
+        "instrument_id": "920062.BJ",
+        "name": "科润智控",
+        "exchange": "BSE",
+        "industry": "电气机械和器材制造业",
+        "status": "active",
+        "is_active": 1,
+        "listed_date": "2022-07-13 00:00:00.000000",
+        "delisted_date": null
+      },
+      "effective_2025_asset_metadata": {
+        "asset_id": "asset_ca79b0008507dc80748451cfbbde202c",
+        "instrument_id": "920062.BJ",
+        "fiscal_year": 2025,
+        "report_period": "2025-12-31",
+        "content_hash": "afc39af7c63e9a161e397a5d9448ecdfc93cdd239b10e9b3057580714f3df694",
+        "published_at": "2026-04-23T16:00:00+00:00",
+        "availability": "local_valid",
+        "is_full_report": 1,
+        "visibility_state": "production"
+      },
+      "historical_file_match_count": 0,
+      "historical_file_matches": [],
+      "historical_db_matches": {},
+      "b_qualification_witness_count": 0,
+      "semantic_output_loaded": false
+    },
+    "920069.BJ": {
+      "status": "eligible_strictly_unseen",
+      "checked_identities": [
+        "920069.BJ"
+      ],
+      "aliases": [
+        "920069.BJ"
+      ],
+      "security": {
+        "instrument_id": "920069.BJ",
+        "name": "普昂医疗",
+        "exchange": "BSE",
+        "industry": "专用设备制造业",
+        "status": "active",
+        "is_active": 1,
+        "listed_date": "2026-03-27 00:00:00.000000",
+        "delisted_date": null
+      },
+      "effective_2025_asset_metadata": {
+        "asset_id": "asset_c229bf3aca1d1f132ee8ecab8f5c1214",
+        "instrument_id": "920069.BJ",
+        "fiscal_year": 2025,
+        "report_period": "2025-12-31",
+        "content_hash": "b1bf0ae12e9d0bf58c01ccd9a81158ec87514361adde07a035cde4515480d620",
+        "published_at": "2026-04-22T16:00:00+00:00",
+        "availability": "local_valid",
+        "is_full_report": 1,
+        "visibility_state": "production"
+      },
+      "historical_file_match_count": 0,
+      "historical_file_matches": [],
+      "historical_db_matches": {},
+      "b_qualification_witness_count": 0,
+      "semantic_output_loaded": false
+    },
+    "920122.BJ": {
+      "status": "eligible_strictly_unseen",
+      "checked_identities": [
+        "920122.BJ"
+      ],
+      "aliases": [
+        "920122.BJ"
+      ],
+      "security": {
+        "instrument_id": "920122.BJ",
+        "name": "中纺标",
+        "exchange": "BSE",
+        "industry": "专业技术服务业",
+        "status": "active",
+        "is_active": 1,
+        "listed_date": "2022-09-27 00:00:00.000000",
+        "delisted_date": null
+      },
+      "effective_2025_asset_metadata": {
+        "asset_id": "asset_576fe83a6966f1189eab3d82006cf482",
+        "instrument_id": "920122.BJ",
+        "fiscal_year": 2025,
+        "report_period": "2025-12-31",
+        "content_hash": "b30c87c1fde96490e43e57745c3bf0bc85e0336278571232373e47620b31af72",
+        "published_at": "2026-04-27T16:00:00+00:00",
+        "availability": "local_valid",
+        "is_full_report": 1,
+        "visibility_state": "production"
+      },
+      "historical_file_match_count": 0,
+      "historical_file_matches": [],
+      "historical_db_matches": {},
+      "b_qualification_witness_count": 0,
+      "semantic_output_loaded": false
+    },
+    "920351.BJ": {
+      "status": "eligible_strictly_unseen",
+      "checked_identities": [
+        "920351.BJ"
+      ],
+      "aliases": [
+        "920351.BJ"
+      ],
+      "security": {
+        "instrument_id": "920351.BJ",
+        "name": "华光源海",
+        "exchange": "BSE",
+        "industry": "多式联运和运输代理业",
+        "status": "active",
+        "is_active": 1,
+        "listed_date": "2022-12-29 00:00:00.000000",
+        "delisted_date": null
+      },
+      "effective_2025_asset_metadata": {
+        "asset_id": "asset_93fe01bc749a6726ba611813c94320d5",
+        "instrument_id": "920351.BJ",
+        "fiscal_year": 2025,
+        "report_period": "2025-12-31",
+        "content_hash": "989b4f5caed238bdbeac5d127f9c2478a6d21349f25724ab408096ef4debad4e",
+        "published_at": "2026-04-22T16:00:00+00:00",
+        "availability": "local_valid",
+        "is_full_report": 1,
+        "visibility_state": "production"
+      },
+      "historical_file_match_count": 0,
+      "historical_file_matches": [],
+      "historical_db_matches": {},
+      "b_qualification_witness_count": 0,
+      "semantic_output_loaded": false
+    }
+  }
+}
