@@ -1,0 +1,173 @@
+{
+  "operator": "A",
+  "basis": "independent_original_PDF_review_not_model_flags",
+  "instrument_id": "600787.SH",
+  "binding": {
+    "report": {
+      "instrument_id": "600787.SH",
+      "report_id": "asset_4784e585a59748342f9b77aad3b2f401",
+      "document_version": "ebdc360f42b2f1484a99b9982681e263c2f0a9a3190e1f160e575b289ebfc1d3",
+      "report_period": "2025-12-31",
+      "published_at": "2026-03-30T16:00:00+00:00",
+      "document_type": "annual_report"
+    },
+    "export_sha256": "f23fc1be8052e0c53d2d06faddfbd8dc3ba10f84af248df1cf893e028a590630",
+    "readings": [
+      {
+        "work_id": "bp-work-e81778b94882d477ad07d2dc",
+        "record_sha256": "085ed755e90636b60fac34f3269786e82a7554e5e37bca550a38e40a9e8be8fa"
+      },
+      {
+        "work_id": "bp-work-6149f28029252a867e6a97b1",
+        "record_sha256": "44b5b668c0286c854dd96f387c9bbbc0a26c210cb16f87b32d4d2e586c1d89d6"
+      }
+    ],
+    "current_fact_ids": [
+      "bs-001",
+      "bs-002",
+      "bs-003",
+      "ps-001",
+      "ps-002",
+      "ps-003",
+      "ps-004",
+      "ps-005",
+      "ps-006",
+      "ps-007",
+      "ps-008",
+      "rm-001",
+      "rm-002",
+      "rm-003",
+      "rm-004",
+      "rm-005",
+      "sm-001",
+      "sm-002",
+      "sm-003",
+      "sm-004",
+      "sm-005",
+      "sm-006",
+      "oi-002",
+      "oi-003",
+      "oi-005",
+      "oi-006",
+      "oi-007",
+      "cc-001",
+      "cc-003",
+      "cc-005",
+      "od-002",
+      "od-003",
+      "od-006",
+      "mc-001",
+      "mc-002",
+      "mc-003",
+      "mc-006"
+    ]
+  },
+  "physical_PDF_pages_read": [
+    5,
+    7,
+    8,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    23,
+    24,
+    25,
+    27,
+    31,
+    160,
+    161,
+    244,
+    245
+  ],
+  "core": {
+    "C1": {
+      "supported": true,
+      "fact_ids": [
+        "bs-002",
+        "bs-003"
+      ],
+      "pages": [
+        13,
+        14
+      ]
+    },
+    "C2": {
+      "supported": true,
+      "fact_ids": [
+        "ps-001",
+        "ps-004",
+        "ps-005",
+        "ps-006",
+        "ps-007",
+        "ps-008"
+      ],
+      "pages": [
+        13,
+        14,
+        15
+      ]
+    },
+    "C3": {
+      "supported": true,
+      "fact_ids": [
+        "rm-001",
+        "rm-002",
+        "rm-004",
+        "rm-005"
+      ],
+      "pages": [
+        13,
+        14,
+        25,
+        245
+      ],
+      "note": "Storage/handling/rental and goods trading versus smart-logistics transport are distinct; actual obligations/payments and principal status appear in245.160/161 supplies additional independent carrier/progress/gross-net context, not a new mandatory field or a claim that it was supplied to the model."
+    }
+  },
+  "automatic_quality": {
+    "current_protocol_objects_checked": 37,
+    "supported_current_protocol_objects": 37,
+    "known_incorrect": 0,
+    "unconfirmed_in_audited_scope": 0,
+    "duplicate_groups": [
+      [
+        "bs-002",
+        "od-003"
+      ],
+      [
+        "ps-001",
+        "rm-001"
+      ],
+      [
+        "ps-004",
+        "rm-002"
+      ],
+      [
+        "ps-007",
+        "rm-003"
+      ]
+    ],
+    "non_economic_disclosures_excluded": [
+      "cc-003",
+      "mc-006"
+    ],
+    "unique_source_supported_research_bundles_checked": 31,
+    "supported_unique_bundles": 31,
+    "initial_draft_accuracy": "not_fully_rescored",
+    "historical_scores_used": false
+  },
+  "limitations": [
+    "All37 actual visible non-superseded objects and asserted metrics checked;3 limited states and12 information gaps retained. Scope uncertainty does not automatically make the faithful narrative false or numerically aggregable.",
+    "Statutory product-type trade17216588901.05 and MD&A supply-chain category17496304807.72 are separate disclosure slices; no forced equality, source totals/classes retained. sm-005 limited metrics not promoted to fully standardized coverage.",
+    "Page7 comparisons use adjusted2024; revenue/cost/net profit/nonrecurring-adjusted loss/cashflow and period-end equity/assets kept distinct. Source investment4.49 versus1.80+2.70 rounding not replaced by invented reconciliation.",
+    "Source18 operational resource quantities retained in FY2025 context, not combined with the160-plus network railway-lines or300-plus-ten-thousand platform vehicles as owned fleet. No added precision or supply-chain detail is required.",
+    "cc-003/mc-006 faithfully state disclosure applicability only, not economic no-change/no-dependence conclusions; they remain source-checked protocol content but do not inflate economic accuracy.",
+    "Observed31/31 on one completed research continuation is not full-report recall, all11quality or an oldHE/unseenS2 pass; no new supplier request or independent manual content correction."
+  ]
+}

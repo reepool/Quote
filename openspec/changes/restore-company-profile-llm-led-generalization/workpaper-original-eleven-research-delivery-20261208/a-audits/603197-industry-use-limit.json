@@ -1,0 +1,45 @@
+{
+  "operator": "A",
+  "instrument_id": "603197.SH",
+  "reading_work_id": "bp-work-fb197e09f2141451ebe8e550",
+  "original_record_sha256": "826347cef877dd6051c34fc0798d467e47dc1672b7d502bf8678e6475bfa5cf3",
+  "facts": [
+    {
+      "fact_id": "OD-F02",
+      "fact_sha256": "21f82f084a4dcb5f7f1d2026cb06d63dd8572157e713729cb3371ce2f0dbf1a8",
+      "evidence_ids": [
+        "source-0011"
+      ],
+      "metric_indices": [
+        0,
+        1,
+        2
+      ]
+    },
+    {
+      "fact_id": "OD-F03",
+      "fact_sha256": "b719a86a107b1517e174821738b91a8e32238b8202e3bf66e0490e3335b8ba35",
+      "evidence_ids": [
+        "source-0013"
+      ],
+      "metric_indices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    }
+  ],
+  "source_physical_pages": [
+    13,
+    15
+  ],
+  "disposition": "source_checked",
+  "limitation": "行业背景统计，不是保隆集团、母公司或业务分部经营指标；仅用于阅读报告引用的市场背景，不参与公司规模、收入、产销或公司分部加总及比较。",
+  "subject_scope_restriction": "原文及指标名明确是中国新能源汽车销量/中国乘用车行业渗透率；business_segment不能表示第三方行业总体。保留有源正文，将事实主体投影为unclear，并限制所有对应指标用于公司口径计算。",
+  "reason": "正文、数值、期间与原文相符；问题是结构标签不能忠实表达行业总体，而不是将1550.23万辆当成保隆销量的经济主张。现有模型源核未标出该关系，采用既有UseReview局部保护，不改原响应、历史成绩或其余正文。",
+  "new_supplier_calls": 0,
+  "main_writes": 0
+}

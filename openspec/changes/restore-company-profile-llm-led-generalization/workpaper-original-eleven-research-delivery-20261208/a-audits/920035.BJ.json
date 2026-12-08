@@ -1,0 +1,176 @@
+{
+  "operator": "A",
+  "basis": "independent_original_PDF_core_high_risk_and_underpopulation_supplement_review",
+  "instrument_id": "920035.BJ",
+  "binding": {
+    "report": {
+      "instrument_id": "920035.BJ",
+      "report_id": "asset_a8ab4d3523b48408d2bbffecadb89870",
+      "document_version": "bfc6f83109c13d86fa10948f5aa66c1a3268d39773bfa2ad1b18567eaf3da9b7",
+      "report_period": "2025-12-31",
+      "published_at": "2026-03-29T16:00:00+00:00",
+      "document_type": "annual_report"
+    },
+    "export_sha256": "8f01254d56130cfd9095530ec774d11963c9907daffbc50c92a7112103b1e6b1",
+    "readings": [
+      {
+        "work_id": "bp-work-2b4e3834d01ff1b2b5c7dce1",
+        "record_sha256": "0a3938a456402ae805d0221674a3233582b29b3dfa989deda305a2abfe954279"
+      },
+      {
+        "work_id": "bp-work-d9d96be29e45a103d3e3b066",
+        "record_sha256": "ef50db49f579df6f638759aada9f23762f2b27aa243b95f2a89fadbf52634551"
+      }
+    ]
+  },
+  "sampling": {
+    "seed": "6hg-original-eleven-20261208-source-check-v1",
+    "total": 39,
+    "required_ids": [
+      "bs-001",
+      "bs-002",
+      "bs-003",
+      "bs-004",
+      "ps-f001",
+      "ps-f002",
+      "ps-f003",
+      "ps-f004",
+      "ps-n001",
+      "ps-n003",
+      "rm-001",
+      "rm-002",
+      "rm-003",
+      "rm-004",
+      "rm-005",
+      "sm-f001",
+      "sm-f002",
+      "sm-f003",
+      "sm-f004",
+      "oi-f001",
+      "cc-f001",
+      "od-f001",
+      "mc-f001",
+      "mc-n001",
+      "mc-n003",
+      "mc-n004",
+      "mc-n005"
+    ],
+    "supplement_target": 20,
+    "supplement_population": 12,
+    "supplement_checked_ids": [
+      "ps-n002",
+      "ps-n004",
+      "sm-n001",
+      "oi-n001",
+      "oi-n002",
+      "oi-n003",
+      "cc-n001",
+      "cc-n002",
+      "cc-n003",
+      "od-n001",
+      "od-n002",
+      "mc-n002"
+    ],
+    "underpopulation_all_checked": true
+  },
+  "physical_PDF_pages_read": [
+    5,
+    10,
+    14,
+    15,
+    16,
+    17,
+    30,
+    31,
+    32,
+    33,
+    40,
+    42,
+    45,
+    47,
+    162
+  ],
+  "core": {
+    "C1": {
+      "supported": true,
+      "fact_ids": [
+        "bs-003",
+        "ps-n001"
+      ],
+      "pages": [
+        14,
+        17
+      ]
+    },
+    "C2": {
+      "supported": true,
+      "fact_ids": [
+        "ps-f001",
+        "ps-f002",
+        "ps-f003",
+        "ps-n001",
+        "ps-n003"
+      ],
+      "pages": [
+        14,
+        17,
+        31,
+        32
+      ]
+    },
+    "C3": {
+      "supported": true,
+      "fact_ids": [
+        "rm-001",
+        "rm-002",
+        "rm-003",
+        "rm-004",
+        "rm-005"
+      ],
+      "pages": [
+        14,
+        15,
+        40
+      ]
+    }
+  },
+  "automatic_quality": {
+    "current_protocol_objects_total": 39,
+    "current_protocol_objects_checked": 39,
+    "supported_current_protocol_objects": 39,
+    "known_incorrect": 0,
+    "unconfirmed_in_audited_scope": 0,
+    "duplicate_groups": [
+      [
+        "ps-n003",
+        "rm-001"
+      ],
+      [
+        "ps-n004",
+        "cc-n003"
+      ],
+      [
+        "rm-002",
+        "rm-003",
+        "cc-n001"
+      ]
+    ],
+    "non_economic_disclosures_excluded": [
+      "mc-n002"
+    ],
+    "unique_source_supported_research_bundles_checked": 34,
+    "supported_unique_bundles": 34,
+    "initial_draft_accuracy": "not_fully_rescored",
+    "historical_scores_used": false
+  },
+  "limits": [
+    "39currentobjectschecked/34economicbundlesafterproduct/channel/applicationrepeatsand1disclosure-state-onlyitem.16APIgapsand12limitedstatesretained,null/rawmetricsnotcountedascomputablevalues. No A override/new suppliercall.",
+    "Cold-chainhardware/environmentaldetectionandmonitoringserviceareallretained;other11557420.90元includesleasing,notallcalledcloudrevenue. Companymanufacturescontrol/measurementhardwareandprovidesservices,notacold-chaintransportoperator.",
+    "Source14-15distinguishestradebuyout,consignmentconsumption/monthlysettlement,B2CendcustomersandJD-FCSdirectplatformcustomer;stockinginwarehouseisnotautomaticallyfinalsale. Source40auditdescriptionexplicitlyconfirmsproductcontrol-transferandtime/pointserviceobligations;notguessedfromgeneralaccountingpolicy.",
+    "Source162formalgeographicsegmenttable469419286.45/164229876.13beforeeliminationdiffersfromsource32domestic246715642.87/foreign304042166.64marketclassification. Modeldoesnotmixoraddthetwotables;source-mappedsubjectuncertaintyinsm-f004remains.",
+    "Definition5callsThaiunitwhollyowned;source42explains99%direct+1%bywhollyownedUSsub. Bothareaccurateatgroupownershiplevel,notanissuer100%directholdingassertion. Shenzhenformerunitcancellationstaysdistinctfrombranch.",
+    "Source45sales/servicepresenceinThailanddoesnotclaim2025Thaifactoryproduction;2026factoryplanisnotbackdated. IPOcapitalandissuecostsare2025financialevent,notoperatingincome.",
+    "Source14businessmodelunchanged,source32revenuecompositionunchanged,source47riskunchanged/noadditionalriskareexplicitprose;notblank-checkboxeconomicinference. mc-n002onlyrecordsdisclosurecheckboxstatus.",
+    "Allknownrelevantbusiness/metric/timequestionschecked;noall-reportcompletenessorformalunseenS2claim. Originalquery/export/freshandautomaticlineageunchanged."
+  ]
+}

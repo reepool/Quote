@@ -1,0 +1,80 @@
+{
+  "archive_hash": "aefeccaca5f3a097a19375ca20f81da12991887b204735c339aa040cf01d1178",
+  "new_original_files": 345,
+  "inherited_files_verified": 301,
+  "missing_originals": [],
+  "all11_normal_terminal": true,
+  "group_normal_terminal": true,
+  "main_files": 601,
+  "main_sha256": "1b91b8f5406a6a2544f26767c3ff5bc7967e42e1b1a2947284652df9404508f9",
+  "protected_hashes_unchanged": {
+    "config/13_llm.json": true,
+    "research/company_profile/core_skeleton.py": true,
+    "research/company_profile/core_evidence_selection.py": true,
+    "openspec/changes/restore-company-profile-llm-led-generalization/workpaper-conditional-cohort-execution-20261208/execution/original-execution-overlay.tar.gz": true,
+    "openspec/changes/restore-company-profile-llm-led-generalization/workpaper-hosted-prospective20-20261207/execution/original-execution.tar.gz": true
+  },
+  "original_dirty_document_bodies": {
+    "docs/development/company_profile_acceptance_program.md": {
+      "original_body_preserved": true,
+      "only_new_HG_prefix": true
+    },
+    "docs/development/company_profile_delivery_plan.md": {
+      "original_body_preserved": true,
+      "only_new_HG_prefix": true
+    },
+    "openspec/changes/restore-company-profile-llm-led-generalization/tasks.md": {
+      "original_body_preserved": true,
+      "only_new_HG_prefix": true
+    },
+    "openspec/changes/restore-company-profile-llm-led-generalization/design.md": {
+      "original_body_preserved": true,
+      "only_new_HG_prefix": true
+    }
+  },
+  "cleanup_exact_roots": {
+    "/home/python/Quote/data/QuoteBak/company-profile-6hc-b2-6hg-seal-jAQucVom": 92232684,
+    "/home/python/Quote/data/QuoteBak/company-profile-6hb-b2-6hc-6hg-seal-jAQucVom": 19229,
+    "/home/python/Quote/data/QuoteBak/company-profile-6hg-a-wYPDcM3W": 7143170,
+    "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-original-eleven-research-delivery-20261208/delivery/logs": 94
+  },
+  "bytes_to_remove": 99395177,
+  "open_task_handles_previous_scan": 0,
+  "same_user_processes_denied": 0,
+  "cleanup_performed": true,
+  "removed_bytes": 99395177,
+  "removed_roots_verified_absent": true,
+  "cleanup_recoverability": "Removed only reconstructible app/DB/host/log/helper copies. Exact selected source originals and safe records recover from HC+HE+HG archives and persistent delivery; formalPDF/native caches and pre-existing worktree content untouched.",
+  "validation": {
+    "openspec_strict": "passed",
+    "closeout_ruff_F": "passed",
+    "actual_company_flows": "11 completed, all query/export/fresh equal",
+    "actual_combined_delivery": "20 profiles/48 records/854 current objects, query/export/fresh/annual/source equal",
+    "independent_review": "428/450 current objects, 359 economic bundles, 355fullyconfirmed/2scopeerrors/2unconfirmed;22unchecked remain",
+    "new_supplier_calls_during_A_closeout": 0,
+    "git_diff_check": {
+      "exit": 2,
+      "classification": "nonblocking generated source-quotation whitespace and CSV CRLF, plus final blank line",
+      "affected_exports": ["annual_profiles.md", "profiles.csv"],
+      "source_bytes_preserved": true,
+      "not_a_zero_warning_claim": true
+    }
+  },
+  "review": {
+    "blocking_findings_fixed": 3,
+    "items": [
+      "tuple snapshot iteration",
+      "complete A-safe reading lineage and UseReview-only differences",
+      "private native parent member/hash inheritance"
+    ],
+    "nonblocking_followups_not_implemented": [
+      "Optional amount normalization/ordinary details/supplychain completeness are not this card's exit gate."
+    ],
+    "frozen_runtime_modified_during_run": false,
+    "source_classification": "Industry label residual is authored/accepted by model semantics, not a wrong numeric parse. Existing typed UseReview safely restricts local delivery without guessing replacement facts."
+  },
+  "git": {
+    "runtime_code": "a57b9962 already pushed",
+    "closeout": "This artifact belongs to the isolated HG closeout commit; Git records the final hash and the handoff reports the ordinary push, avoiding a self-referential commit hash."
+  }
+}

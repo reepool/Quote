@@ -1,0 +1,167 @@
+{
+  "operator": "A",
+  "basis": "independent_original_PDF_core_high_risk_and_underpopulation_supplement_review",
+  "instrument_id": "600128.SH",
+  "binding": {
+    "report": {
+      "instrument_id": "600128.SH",
+      "report_id": "asset_2e748a5abd018c96edd1acf1864c8436",
+      "document_version": "8f2e0e012d719b307ac33587f61e46b388ce9c0867823cad4abb8ac13fe0e9b1",
+      "report_period": "2025-12-31",
+      "published_at": "2026-04-07T16:00:00+00:00",
+      "document_type": "annual_report"
+    },
+    "export_sha256": "713996e15eba5f3e6a805a4b82946100f3e38ad85c86904a51dae561264af6e8",
+    "readings": [
+      {
+        "work_id": "bp-work-c204bc4586333fdfcc4aad11",
+        "record_sha256": "c57e0542d30eb5d5822c492f4c8729feb0f4148170c786ca965894689a2dab79"
+      },
+      {
+        "work_id": "bp-work-90d02b130f3b0b0977810276",
+        "record_sha256": "5923370b96aad5a88311e6a557712f40adcc33aeb4ed272b19e1d63bf8670e57"
+      }
+    ]
+  },
+  "sampling": {
+    "seed": "6hg-original-eleven-20261208-source-check-v1",
+    "total": 37,
+    "required_ids": [
+      "bs-001",
+      "bs-002",
+      "bs-003",
+      "ps-001",
+      "ps-002",
+      "ps-003",
+      "rm-f001",
+      "rm-001",
+      "rm-002",
+      "rm-003",
+      "sm-f001",
+      "sm-f002",
+      "sm-f003",
+      "sm-f004",
+      "sm-f005",
+      "sm-f006",
+      "oi-f001",
+      "cc-f002",
+      "od-f001",
+      "od-f002",
+      "mc-f001",
+      "mc-f002",
+      "mc-f003",
+      "mc-001",
+      "mc-003",
+      "mc-004"
+    ],
+    "supplement_target": 20,
+    "supplement_population": 11,
+    "supplement_checked_ids": [
+      "sm-n001",
+      "oi-f002",
+      "oi-f003",
+      "oi-f004",
+      "oi-n001",
+      "cc-f001",
+      "cc-f003",
+      "cc-n001",
+      "od-001",
+      "od-002",
+      "mc-002"
+    ],
+    "underpopulation_all_checked": true
+  },
+  "physical_PDF_pages_read": [
+    6,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    20,
+    22,
+    26,
+    27,
+    121,
+    186,
+    187,
+    188
+  ],
+  "core": {
+    "C1": {
+      "supported": true,
+      "fact_ids": [
+        "bs-001",
+        "bs-003"
+      ],
+      "pages": [
+        10
+      ]
+    },
+    "C2": {
+      "supported": true,
+      "fact_ids": [
+        "bs-002",
+        "ps-001",
+        "ps-002",
+        "ps-003"
+      ],
+      "pages": [
+        10
+      ]
+    },
+    "C3": {
+      "supported": true,
+      "fact_ids": [
+        "rm-001",
+        "rm-002",
+        "rm-003",
+        "od-f001"
+      ],
+      "pages": [
+        10,
+        14,
+        121,
+        187
+      ],
+      "limits": "Trade sales/control transfer, cultural design/construction progress and investment/dividend drivers are grounded; no need for every investment line or a fabricated standalone platform fee."
+    }
+  },
+  "automatic_quality": {
+    "current_protocol_objects_total": 37,
+    "current_protocol_objects_checked": 37,
+    "supported_current_protocol_objects": 37,
+    "known_incorrect": 0,
+    "unconfirmed_in_audited_scope": 0,
+    "duplicate_groups": [
+      [
+        "bs-002",
+        "ps-001"
+      ],
+      [
+        "oi-f001",
+        "oi-n001"
+      ]
+    ],
+    "non_economic_disclosures_excluded": [
+      "mc-002"
+    ],
+    "unique_source_supported_research_bundles_checked": 34,
+    "supported_unique_bundles": 34,
+    "initial_draft_accuracy": "not_fully_rescored",
+    "historical_scores_used": false
+  },
+  "limits": [
+    "All37actual current objects checked against originalPDF;34unique economic bundles after2fully overlapping groups/1disclosure-status-only object. Null/raw values were verified as source text, not promoted to normalized computational values;24API gaps and20limited states remain.",
+    "Trade vs manufacturing, domestic/export transaction type vs geographic domestic/foreign revenue, USD export totals vs CNY revenue remain distinct. No summing the different classification slices.",
+    "Source17-18 exact customer table supports895505540.51元;source17 rounded headline89550.55万元 is not a contradictory precision requirement. The awkward 'trade revenue>10%' heading scopes trade activity, not a claim that each named customer exceeds10%;their printed3.01/2.38/2.20/2.00/2.00%remain.",
+    "Source10/13 explicitly state business/model and core competitiveness unchanged;mc-001 is not a checkbox-only expansion. mc-002 explicitly limits itself to disclosure flags and is not counted as a positive economic accuracy bundle.",
+    "Source22 records a new subsidiary with5000万元/100%;source27 distinguishes Myanmar liquidation and1212.67万元 group-attributable profit impact from Yongxin forced liquidation with no material group impact. Existingunclear/fact-vs-metric limits correctly prevent a single enum from flattening these relations.",
+    "Source188 remaining obligations94462.52万元 and93812.52/650 future recognition retained as future-not-current;rm-f001subject uncertainty does not invalidate the source text. Source26 remaining land collection2043.20万元 on2025-12-26 not a new2025sale price.",
+    "9new physical/actual query-export-fresh equality retained; no A data edit,extra supplier call,main write or new tail window. This is research delivery scope, not unseenS2or whole-report completeness."
+  ]
+}

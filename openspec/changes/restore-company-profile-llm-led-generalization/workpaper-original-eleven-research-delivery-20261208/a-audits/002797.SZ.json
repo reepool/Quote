@@ -1,0 +1,244 @@
+{
+  "operator": "A",
+  "basis": "independent_original_PDF_core_major_numbers_and_seeded_supplement_review",
+  "instrument_id": "002797.SZ",
+  "binding": {
+    "report": {
+      "instrument_id": "002797.SZ",
+      "report_id": "asset_f927d70e643e812757d3f832f31fa3d5",
+      "document_version": "396c735b923c8f1b49caa4a9fdb70c79d045c0732d2ba63d3bacafb8fe43965f",
+      "report_period": "2025-12-31",
+      "published_at": "2026-04-28T16:00:00+00:00",
+      "document_type": "annual_report"
+    },
+    "export_sha256": "101fb828629d13a2337db1eee648447a034c3999f812eb9b4c8f445cf44848cd",
+    "readings": [
+      {
+        "work_id": "bp-work-4556e7fb5f33c79b313c3e14",
+        "record_sha256": "b62541d671fbb6ed0d56d98f4e6d1c09b8fa3bf0bb57174d2cb1e5a09e29e3a6"
+      },
+      {
+        "work_id": "bp-work-1e23e381636455ed15038d44",
+        "record_sha256": "8fcb1a05c55216169fbce0e396eb00d4b6fedbe4e7b5828c954fcadc4cf0822c"
+      },
+      {
+        "work_id": "bp-work-6baacf2cbefc1af60d2da50c",
+        "record_sha256": "8fc522ebc593c9441b32b014fb99655fccf0429f25b472d0fe9542f9612ec994"
+      }
+    ]
+  },
+  "sampling": {
+    "seed": "6hg-original-eleven-20261208-source-check-v1",
+    "stock": "002797.SZ",
+    "total": 44,
+    "required_ids": [
+      "BS-001",
+      "BS-002",
+      "PS-001",
+      "PS-002",
+      "PS-003",
+      "PS-004",
+      "PS-005",
+      "PS-006",
+      "RM-002",
+      "RM-003",
+      "review-add:M:MO-001",
+      "SM-002",
+      "SM-004",
+      "SM-005",
+      "SM-006",
+      "SM-007",
+      "SM-008",
+      "SM-001",
+      "F-REV-001",
+      "F-REV-003",
+      "F-REV-006",
+      "review-add:M:finding-001"
+    ],
+    "supplement_population": 22,
+    "supplement_target": 20,
+    "supplement_checked_ids": [
+      "CCM-005",
+      "CCM-004",
+      "OD-005",
+      "CCM-002",
+      "OD-006",
+      "CCM-001",
+      "PS-007",
+      "OI-004",
+      "OD-003",
+      "OD-001",
+      "RM-001",
+      "MC-002",
+      "OI-003",
+      "F-REV-004",
+      "OD-002",
+      "MC-001",
+      "F-REV-002",
+      "F-REV-005",
+      "CCM-003",
+      "OI-001"
+    ],
+    "unchecked_ids": [
+      "OI-002",
+      "OD-004"
+    ],
+    "pages": [
+      5,
+      11,
+      14,
+      19,
+      20,
+      21,
+      23,
+      24,
+      26,
+      28,
+      29,
+      30,
+      31,
+      32,
+      34,
+      35,
+      36,
+      37,
+      38,
+      40,
+      41,
+      47,
+      160,
+      227
+    ],
+    "checked_objects": 42,
+    "method": "22 core/major financial/specific future-period objects,20of22actual supplements stratified metric/narrative then stable SHA256 rank. OI-002/OD-004 not credited. Expanded only two nondisclosure-wording doubts with targeted full-PDF term search."
+  },
+  "physical_PDF_pages_read": [
+    5,
+    11,
+    14,
+    19,
+    20,
+    21,
+    23,
+    24,
+    26,
+    28,
+    29,
+    30,
+    31,
+    32,
+    34,
+    35,
+    36,
+    37,
+    38,
+    40,
+    41,
+    47,
+    160,
+    227
+  ],
+  "core": {
+    "C1": {
+      "supported": true,
+      "fact_ids": [
+        "BS-001",
+        "BS-002"
+      ],
+      "pages": [
+        21
+      ]
+    },
+    "C2": {
+      "supported": true,
+      "fact_ids": [
+        "PS-001",
+        "PS-002",
+        "PS-003",
+        "PS-004",
+        "PS-005",
+        "PS-006",
+        "SM-001"
+      ],
+      "pages": [
+        21,
+        227
+      ]
+    },
+    "C3": {
+      "supported": true,
+      "fact_ids": [
+        "PS-002",
+        "PS-005",
+        "RM-001",
+        "RM-003",
+        "F-REV-001",
+        "review-add:M:finding-001"
+      ],
+      "pages": [
+        21,
+        37,
+        38,
+        160,
+        227
+      ],
+      "limits": "Fixed-income own investment versus customer services,credit interest and fund/AM/underwriting consideration are substantively present. Exact separate mother/fund pricing or every market-making fee formula remains unknown/optional; not a required extra window."
+    }
+  },
+  "automatic_quality": {
+    "current_protocol_objects_total": 44,
+    "current_protocol_objects_checked": 42,
+    "supported_current_protocol_objects": 40,
+    "known_incorrect": 0,
+    "unconfirmed_in_audited_scope": 2,
+    "unconfirmed_ids": [
+      "F-REV-004",
+      "F-REV-005"
+    ],
+    "unchecked_ids": [
+      "OI-002",
+      "OD-004"
+    ],
+    "duplicate_groups": [
+      [
+        "BS-001",
+        "CCM-001"
+      ],
+      [
+        "PS-002",
+        "F-REV-003",
+        "OD-003"
+      ],
+      [
+        "RM-001",
+        "RM-003",
+        "review-add:M:MO-001"
+      ]
+    ],
+    "non_economic_disclosures_excluded": [
+      "MC-001"
+    ],
+    "unique_source_supported_research_bundles_checked": 36,
+    "supported_unique_bundles": 34,
+    "raw_economic_observed_support_percent": 94.44444444444444,
+    "initial_draft_accuracy": "not_fully_rescored",
+    "historical_scores_used": false
+  },
+  "research_protection": {
+    "reference": "002797-scope-use-limit.json",
+    "method": "Existing typed source_checked+limitation in separate copy, not new code or changed model text; qualifies the2unconfirmed report-wide negatives to actually selected/inspected material.",
+    "safe_root": "/home/python/Quote/data/QuoteBak/company-profile-6hg-a-wYPDcM3W/safe-002797",
+    "original_auto_unchanged": true,
+    "all44visible_facts_and3reading_lineage_preserved": true,
+    "query_export_fresh_equal": true,
+    "new_supplier_calls": 0
+  },
+  "limits": [
+    "Negative rates/disclosure wording is not proved false but cannot be scored fully correct as a report-wide absence from limited excerpts or keyword search. Both usable role descriptions retained with explicit limitation, not entire-portrait rejection or another paid review.",
+    "15new physical/507281known tokens and original three-read equality observed; first-run/automatic scores remain pre-A, annotated research layer not used to manufacture99%.",
+    "Seven disclosed business-category values omit the small source elimination line-4582546.33; source total is retained and no direct-additivity claim or forced equality is made. Category other149508459.70 differs from statutory other income212714993.29.",
+    "Financial statements/managed client money/own investments and named controlling/participating funds remain separate. Source母公司资管621.06亿元与创金4937.41亿元 are managed volumes, not group own assets or earnings.",
+    "Specific2026investment outlook is visibly labelled future, not2025achievement. Market index/turnover/two-financing statistics explicitly remain market-level. No precision or disclosure item is forced into a company-specific fact.",
+    "Full frozen three-question business meanings checked; actual supplementary sample20/22only, not all44accuracy or complete annual-report coverage."
+  ]
+}

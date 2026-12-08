@@ -1,0 +1,204 @@
+{
+  "operator": "A",
+  "basis": "independent_original_PDF_core_high_risk_and_underpopulation_supplement_review",
+  "instrument_id": "603197.SH",
+  "binding": {
+    "report": {
+      "instrument_id": "603197.SH",
+      "report_id": "asset_9ef86285611ae1e09e388895adf4e2e8",
+      "document_version": "81292f2b6e20d876f6416a4b3f4070d7895b76b1fd460cf1bd8ba7120bf8dbb6",
+      "report_period": "2025-12-31",
+      "published_at": "2026-04-27T16:00:00+00:00",
+      "document_type": "annual_report"
+    },
+    "export_sha256": "e080aad54b6ca5d4009c2dc60e3fb3ea052df090b8f45e2ab04ec9ee57605074",
+    "readings": [
+      {
+        "work_id": "bp-work-5edba65ac6f4af11f0472dc4",
+        "record_sha256": "b27fc313efd0e9086b8caa667e646509ac657454873482df38fe9d27b75851f4"
+      },
+      {
+        "work_id": "bp-work-fb197e09f2141451ebe8e550",
+        "record_sha256": "826347cef877dd6051c34fc0798d467e47dc1672b7d502bf8678e6475bfa5cf3"
+      }
+    ]
+  },
+  "sampling": {
+    "seed": "6hg-original-eleven-20261208-source-check-v1",
+    "total": 42,
+    "required_ids": [
+      "BS-01",
+      "BS-02",
+      "BS-03",
+      "BS-05",
+      "review-add:M:macro-02",
+      "PS-01",
+      "RM-01",
+      "RM-02",
+      "review-add:M:macro-01",
+      "SM-F01",
+      "SM-F02",
+      "SM-F03",
+      "SM-F04",
+      "SM-F05",
+      "SM-F06",
+      "SM-F07",
+      "SM-F08",
+      "OI-F02",
+      "CC-F01",
+      "CC-F02",
+      "CC-F03",
+      "OD-F01",
+      "OD-F02",
+      "OD-F03",
+      "MC-F01",
+      "MC-N01",
+      "MC-N03",
+      "MC-N04"
+    ],
+    "supplement_target": 20,
+    "supplement_population": 14,
+    "supplement_checked_ids": [
+      "BS-04",
+      "SM-N01",
+      "OI-N01",
+      "OI-N02",
+      "OI-N03",
+      "OI-N04",
+      "OI-N05",
+      "CC-N01",
+      "CC-N02",
+      "OD-N01",
+      "OD-N02",
+      "OD-N03",
+      "OD-N04",
+      "MC-N02"
+    ],
+    "underpopulation_all_checked": true
+  },
+  "physical_PDF_pages_read": [
+    5,
+    6,
+    7,
+    9,
+    10,
+    13,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    22,
+    26,
+    28,
+    29,
+    31,
+    32,
+    59,
+    92,
+    106,
+    154
+  ],
+  "core": {
+    "C1": {
+      "supported": true,
+      "fact_ids": [
+        "BS-03",
+        "PS-01"
+      ],
+      "pages": [
+        9,
+        10,
+        92
+      ]
+    },
+    "C2": {
+      "supported": true,
+      "fact_ids": [
+        "PS-01",
+        "SM-F03",
+        "SM-F04",
+        "SM-F05",
+        "SM-F06",
+        "SM-F07",
+        "SM-F08"
+      ],
+      "pages": [
+        10,
+        16
+      ]
+    },
+    "C3": {
+      "supported": true,
+      "fact_ids": [
+        "RM-01",
+        "RM-02",
+        "review-add:M:macro-01"
+      ],
+      "pages": [
+        10,
+        106
+      ]
+    }
+  },
+  "automatic_quality": {
+    "current_protocol_objects_total": 42,
+    "current_protocol_objects_checked": 42,
+    "supported_current_protocol_objects": 40,
+    "known_incorrect": 2,
+    "known_incorrect_ids": [
+      "OD-F02",
+      "OD-F03"
+    ],
+    "incorrect_kind": "industry_statistics_labeled_company_business_segment_in_normalized_fact_and_metrics",
+    "source_supported_narratives": 42,
+    "known_economic_narrative_errors": 0,
+    "unconfirmed_in_audited_scope": 0,
+    "duplicate_groups": [
+      [
+        "BS-03",
+        "PS-01"
+      ],
+      [
+        "BS-05",
+        "review-add:M:macro-02"
+      ],
+      [
+        "RM-02",
+        "review-add:M:macro-01"
+      ],
+      [
+        "SM-N01",
+        "OD-N01"
+      ]
+    ],
+    "non_economic_disclosures_excluded": [
+      "MC-N02"
+    ],
+    "unique_source_supported_research_bundles_checked": 37,
+    "supported_unique_bundles": 35,
+    "initial_draft_accuracy": "not_fully_rescored",
+    "historical_scores_used": false
+  },
+  "research_protection": {
+    "finding": "603197-industry-use-limit.json",
+    "proof": "603197-local-use-limit.json",
+    "source_checked_narrative_retained": true,
+    "facts_preserved": 42,
+    "affected_facts": 2,
+    "restricted_metrics": 9,
+    "original_auto_unchanged": true,
+    "no_new_model_or_main_write": true
+  },
+  "limits": [
+    "All42actualcurrentobjectschecked;40completeobjectsconfirmedand2normalization-scopeerrors,not2falseeconomicnarratives. BothstateChinaindustryintheirtextandmetricnames. AdoesnotreinterpretthesingleenumintoaclaimthatBaolongsold1550.23万辆. Researchprojectionkeepsnarratives,setsfactscopeunclearandrestrictsall9metricsfromcompanycalculation. Original2objectsremaincountedinrawquality,notremovedtomake99%.",
+    "Unique37economicbundlesafter4overlaps/1disclosure-statusitem,35fullysupportedasstructured. A-protected35+2source-backedlimitedbundlesarenotnewautomaticaccuracyorformalunseenpass.",
+    "RM-02andmacro-01correctlydescribecontroltransfer,directandwarehousinggoodsales;warehousingisnotseparatefeeincome. Mixedissuer/groupquotationrestrictiononRM-02andmarket/geographiclimitsremain.",
+    "Source154mainrevenue8532605008.83/other214673753.60differsfrom8747278762.43total;source16-17in万元not元. Other125513.27万元notallrenamedADAS. Productionexcludespurchasedproductsbutsalesincludespurchasedproducts;componentvalvesnotdouble-counted.",
+    "OD-F01mainmargin21.02%/3.86pointdeclineiseconomicallyconfirmedwithsource154current/priorrevenuesandcosts:exactmargins21.022986/24.878376,difference-3.855390pointsrounds-3.86. Notacceptedsolelybecausepercentheader;existingrejectedcomparisonmetricnotrestoredbyA.",
+    "Source31ThaiQ12026operationandUS2027expectedoperationremain2026/futureevents;notcountedas2025completedcapacity. Source59datesarehonestlyunresolvedbecauseboundexcerptlacksfullcolumnheading;noinventeddatecolumnorforcedcompletion.",
+    "Company/subsidiaryroleson28-29explicitlymatchsource;DILLmanufacturesvalvesbutsellsTPMS,notassumedTPMSmanufacture.45%Weifuassociateisnotconsolidatedsubsidiary. Simpledisclosurecheckboxesarenotnewno-eventclaims.",
+    "Allremaining23APIgaps/6originalmodel-limitedstatesretainedbeforeAlimits;noadditionalwindow,paidreview,mainAPIpublishorcompany-specificbusinessrule."
+  ]
+}

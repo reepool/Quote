@@ -1,0 +1,256 @@
+{
+  "operator": "A",
+  "basis": "independent_original_PDF_core_major_number_and_seeded_supplement_review",
+  "instrument_id": "000686.SZ",
+  "binding": {
+    "report": {
+      "instrument_id": "000686.SZ",
+      "report_id": "asset_6ce772c197af58849e012ea941558e9d",
+      "document_version": "acd6a7bac624bb2f5e15fd04a6a122b4d13d239d08636c4a8776eea4936d00a6",
+      "report_period": "2025-12-31",
+      "published_at": "2026-04-24T16:00:00+00:00",
+      "document_type": "annual_report"
+    },
+    "export_sha256": "8a656c76f15c1dc1718aa9b79009436105aba12cf7ba75913349234c7d93b59a",
+    "readings": [
+      {
+        "work_id": "bp-work-6a5b666983ccbf5f45693071",
+        "record_sha256": "2cba099cf504926fbbd29b71800d6a790822de7159c68e37e11e1db89cebf2a6"
+      },
+      {
+        "work_id": "bp-work-475744165f45424e2e110e19",
+        "record_sha256": "606ac9dc351c3c6a16d09de8141380c364376c3e209c8d8f00a6a034168eb98b"
+      }
+    ]
+  },
+  "sampling": {
+    "seed": "6hg-original-eleven-20261208-source-check-v1",
+    "stock": "000686.SZ",
+    "total": 67,
+    "required_ids": [
+      "BS-F02",
+      "BS-N01",
+      "BS-N02",
+      "PS-N01",
+      "PS-N02",
+      "PS-N03",
+      "PS-N04",
+      "RM-F02",
+      "RM-N01",
+      "RM-N02",
+      "RM-N03",
+      "RM-N04",
+      "RM-N05",
+      "review-add:M:F05",
+      "SM-F01",
+      "SM-F04",
+      "SM-F05",
+      "SM-F06",
+      "SM-F07",
+      "SM-F09",
+      "OI-F01",
+      "OI-F02",
+      "CC-F01",
+      "MC-F01",
+      "MC-N01",
+      "MC-N04",
+      "MC-N05"
+    ],
+    "supplement_population": 40,
+    "supplement_target": 20,
+    "supplement_checked_ids": [
+      "SM-F02",
+      "OD-F02",
+      "SM-F08",
+      "SM-F03",
+      "RM-F03",
+      "OD-F03",
+      "CC-N02",
+      "OD-N06",
+      "OD-F01",
+      "CC-N03",
+      "review-add:M:F01",
+      "BS-N04",
+      "OD-N01",
+      "OI-N01",
+      "OD-N02",
+      "review-add:M:F02",
+      "CC-N04",
+      "OI-N04",
+      "OI-N02",
+      "OI-N03"
+    ],
+    "unchecked_ids": [
+      "BS-N03",
+      "PS-N05",
+      "PS-N06",
+      "PS-N07",
+      "PS-N08",
+      "PS-N09",
+      "review-add:M:F03",
+      "review-add:M:F04",
+      "SM-N01",
+      "SM-N02",
+      "SM-N03",
+      "CC-N01",
+      "CC-N05",
+      "CC-N06",
+      "OD-N03",
+      "OD-N04",
+      "OD-N05",
+      "OD-N07",
+      "MC-N02",
+      "MC-N03"
+    ],
+    "pages": [
+      10,
+      11,
+      12,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      28,
+      29,
+      30,
+      31,
+      32,
+      34,
+      71,
+      197,
+      199,
+      200
+    ],
+    "checked_objects": 47,
+    "method": "27core/major monetary/ownership/explicit-period or actual-change objects and20of40supplements selected by fixed SHA256 rank within metric/narrative strata. Unchecked20not credited."
+  },
+  "physical_PDF_pages_read": [
+    10,
+    11,
+    12,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    28,
+    29,
+    30,
+    31,
+    32,
+    34,
+    71,
+    197,
+    199,
+    200
+  ],
+  "core": {
+    "C1": {
+      "supported": true,
+      "fact_ids": [
+        "BS-N01",
+        "BS-N02"
+      ],
+      "pages": [
+        17,
+        18,
+        23,
+        28,
+        29,
+        30,
+        31
+      ]
+    },
+    "C2": {
+      "supported": true,
+      "fact_ids": [
+        "PS-N01",
+        "PS-N02",
+        "PS-N03",
+        "PS-N04"
+      ],
+      "pages": [
+        17,
+        18
+      ]
+    },
+    "C3": {
+      "supported": true,
+      "fact_ids": [
+        "RM-N01",
+        "RM-N02",
+        "RM-N03",
+        "RM-N04",
+        "RM-N05",
+        "review-add:M:F05"
+      ],
+      "pages": [
+        18,
+        31,
+        197,
+        199,
+        200
+      ]
+    }
+  },
+  "automatic_quality": {
+    "current_protocol_objects_total": 67,
+    "current_protocol_objects_checked": 47,
+    "supported_current_protocol_objects": 47,
+    "known_incorrect": 0,
+    "unconfirmed_in_audited_scope": 0,
+    "duplicate_groups": [
+      [
+        "PS-N03",
+        "RM-N03",
+        "review-add:M:F05"
+      ],
+      [
+        "PS-N04",
+        "RM-N04"
+      ],
+      [
+        "PS-N01",
+        "RM-N01"
+      ],
+      [
+        "PS-N02",
+        "RM-N02"
+      ],
+      [
+        "RM-F02",
+        "RM-N05"
+      ]
+    ],
+    "non_economic_disclosures_excluded": [],
+    "unique_source_supported_research_bundles_checked": 41,
+    "supported_unique_bundles": 41,
+    "initial_draft_accuracy": "not_fully_rescored",
+    "historical_scores_used": false
+  },
+  "limits": [
+    "Observed47/47audited protocol objects,41/41bundles are scoped sampling findings, not all67accuracy or full-report coverage.14limited states/21gaps retained; unchecked items are not presumed correct.",
+    "Disclosure-date131branches/50companies/81salesoffices are not period-end132operating-network rows including5withdrawn branches; distinct date/statistical boundaries preserved. Mother2944plus major-subs660staff is not an invented unconstrained group count.",
+    "Market two-financing25406.82亿元 differs from company184.35亿元; managed funds东方1268.19亿元/银华6533.64亿元 are not company-owned assets. Participating银华18.90%is not silently consolidated.",
+    "Source explicitly says2025profit composition did not materially change on21, so MC-N04 is supported, not a checkbox expansion. Separate subsidiary unchanged versus structured consolidation+28/-27supported on32; no assumption of no group changes.",
+    "Major account/policy/quarter restatements and mother-only risk-capital16 remain separate. Gross brokerage subitems on197 are not net brokerage1297378764.90, and missing excerpt currency stays null rather than guessed.",
+    "No source rewriting, independent manual data replacement or further supplier send.14new physical/584098known ledger and three-read equality observed; source-gap not needed by actual model record, not disabled by A."
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "state": "local_scoped_use_limit_only",
+  "visible_before": 44,
+  "visible_after": 44,
+  "limited_fact_ids": [
+    "F-REV-004",
+    "F-REV-005"
+  ],
+  "other_visible_facts_unchanged": true,
+  "reading_lineage_and_original_auto_unchanged": true,
+  "query_export_fresh_equal": true,
+  "new_supplier_calls": 0,
+  "main_writes": 0,
+  "safe_root": "/home/python/Quote/data/QuoteBak/company-profile-6hg-a-wYPDcM3W/safe-002797",
+  "automatic_unconfirmed2_not_rescored_as_correct": true
+}

@@ -1,0 +1,198 @@
+{
+  "operator": "A",
+  "basis": "independent_original_PDF_core_high_risk_and_underpopulation_supplement_review",
+  "instrument_id": "000027.SZ",
+  "binding": {
+    "report": {
+      "instrument_id": "000027.SZ",
+      "report_id": "asset_3fb104f28030426e04d2b2a2b10db9c0",
+      "document_version": "f44dd074f730046eb6775e90b183ebc5b625de3aa6a34ef6f78f35fbef7780ba",
+      "report_period": "2025-12-31",
+      "published_at": "2026-04-16T16:00:00+00:00",
+      "document_type": "annual_report"
+    },
+    "export_sha256": "109f2e8bf760796231678332699af91d5016669dec48019b5ecb5a2003b2ddf2",
+    "readings": [
+      {
+        "work_id": "bp-work-215431aa36941347cc4e7b74",
+        "record_sha256": "af4311266dd6cc4dfc84369d7c1cd4f3ea1321a988e3a3ead472b1e2a9c0044f"
+      },
+      {
+        "work_id": "bp-work-ad8015ea15e329791ef998b5",
+        "record_sha256": "7b42ea1ca142ae5a67aba2f4c13f61ab7f9654652c332616e130f739b73fbe90"
+      },
+      {
+        "work_id": "bp-work-70729882f02371b72036a3f9",
+        "record_sha256": "d404043a647a4e601bf406c452abb9f7103ce0808161894c0af3557ca6a44b3f"
+      }
+    ]
+  },
+  "sampling": {
+    "seed": "6hg-original-eleven-20261208-source-check-v1",
+    "total": 42,
+    "required_ids": [
+      "bs-n1",
+      "bs-n2",
+      "ps-n1",
+      "ps-n2",
+      "rm-f1",
+      "rm-n1",
+      "review-add:M:macro-03",
+      "sm-f2",
+      "sm-f5",
+      "sm-f6",
+      "sm-f8",
+      "review-add:M:macro-01",
+      "od-f2",
+      "od-f3",
+      "mc-n3",
+      "RM-01",
+      "RM-02",
+      "RM-03",
+      "RM-04",
+      "RM-05",
+      "RM-06",
+      "RM-N1",
+      "review-add:M:F-01"
+    ],
+    "supplement_target": 20,
+    "supplement_population": 19,
+    "supplement_checked_ids": [
+      "review-add:M:macro-02",
+      "ps-n3",
+      "review-add:M:macro-04",
+      "oi-f2",
+      "oi-n1",
+      "oi-n2",
+      "cm-f3",
+      "cm-f4",
+      "cm-n1",
+      "od-f4",
+      "od-n1",
+      "PS-01",
+      "PS-02",
+      "PS-03",
+      "PS-04",
+      "PS-05",
+      "PS-06",
+      "PS-07",
+      "PS-N1"
+    ],
+    "underpopulation_all_checked": true
+  },
+  "physical_PDF_pages_read": [
+    5,
+    7,
+    10,
+    11,
+    12,
+    13,
+    15,
+    18,
+    30,
+    31,
+    32,
+    177,
+    181,
+    183,
+    184,
+    249,
+    265
+  ],
+  "core": {
+    "C1": {
+      "supported": true,
+      "fact_ids": [
+        "bs-n1",
+        "ps-n1"
+      ],
+      "pages": [
+        10
+      ]
+    },
+    "C2": {
+      "supported": true,
+      "fact_ids": [
+        "ps-n2",
+        "review-add:M:macro-02",
+        "review-add:M:macro-04",
+        "PS-N1"
+      ],
+      "pages": [
+        10,
+        11
+      ]
+    },
+    "C3": {
+      "supported": true,
+      "fact_ids": [
+        "rm-f1",
+        "rm-n1",
+        "RM-01",
+        "RM-02",
+        "RM-03",
+        "RM-04",
+        "RM-N1"
+      ],
+      "pages": [
+        13,
+        177,
+        181,
+        183,
+        184,
+        249
+      ],
+      "limits": "Distinct generation/sale,gas supply/trade and waste/PPP/municipal service roles are present; no requirement to acquire every gas tariff,project payer or external digital contract. Digital internal capacity does not become proven external fee income."
+    }
+  },
+  "automatic_quality": {
+    "current_protocol_objects_total": 42,
+    "current_protocol_objects_checked": 42,
+    "supported_current_protocol_objects": 42,
+    "known_incorrect": 0,
+    "unconfirmed_in_audited_scope": 0,
+    "duplicate_groups": [
+      [
+        "bs-n1",
+        "ps-n1",
+        "oi-n1"
+      ],
+      [
+        "review-add:M:macro-04",
+        "PS-01",
+        "PS-N1"
+      ],
+      [
+        "rm-f1",
+        "RM-06",
+        "PS-07"
+      ],
+      [
+        "sm-f8",
+        "od-f4"
+      ],
+      [
+        "cm-n1",
+        "RM-05"
+      ],
+      [
+        "RM-01",
+        "RM-N1"
+      ]
+    ],
+    "non_economic_disclosures_excluded": [],
+    "unique_source_supported_research_bundles_checked": 33,
+    "supported_unique_bundles": 33,
+    "initial_draft_accuracy": "not_fully_rescored",
+    "historical_scores_used": false
+  },
+  "limits": [
+    "42actual objects/33deduplicated bundles supported within audited scope;20limited states/23API gaps retained, not complete computable data or all-report completeness.",
+    "Source30 explicitly says公司报告期未出售重大资产, so that part ofmc-n3 is grounded rather than a checkbox-only no-event expansion. New/closed subsidiaries and real zero-profit entries are printed; no blank-as-zero inference.",
+    "Four-core digital integration,217enterprise finance platform,5site forecasting and selected integrated-energy project are described as internal capabilities/project stages. Statements say所绑原文/该节未明确 external products/payers, not a fabricated report-wide absence.",
+    "Source249 excerpt lacks own currency line; null/raw on that child remains valid. Monetary amounts marked元 elsewhere align report/account context without forcing every model restriction to be lifted; no 'other'renamed entirely as digital revenue.",
+    "Contract-sale electricity29636740879.13 differs from industry electricity27152764890.30; gas contract5080504109.32 differs from gas segment5380041348.73. They are different source classifications, not errors to reconcile or add twice.",
+    "Installed2559.40万千瓦,under-construction740.95andapproved-not-started320.46remain distinct; clean76.48%is not identical to renewable36.55%. Metered/contract obligations,internal plants and public-grid buyers retained with actual scope.",
+    "PPP recognition reproduces source177/184 conditions,not an assumption that all projects have one payer or tariff.15new physical/502850known ledger and query/export/fresh equality observed; no A new model call,main write or paid tail repair."
+  ]
+}

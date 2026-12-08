@@ -1,0 +1,789 @@
+{
+  "snapshot_utc": "2026-12-08T07:05:19.883924+00:00",
+  "state": "terminal",
+  "runtime_root": "/home/python/Quote/data/QuoteBak/company-profile-6hc-b2-6hg-seal-jAQucVom",
+  "host_root": "/home/python/Quote/data/QuoteBak/company-profile-6hb-b2-6hc-6hg-seal-jAQucVom",
+  "readonly": true,
+  "network_or_business_actions": 0,
+  "in_flight": [],
+  "undispatched": [],
+  "stop_reason": null,
+  "new_group": {
+    "physical_requests": 126,
+    "logical_requests": 122,
+    "known_logical_ids": 122,
+    "missing_logical_ids": 0,
+    "recoveries": 4,
+    "reported_usage_requests": 124,
+    "unknown_usage_requests": 2,
+    "reported_input_tokens": 2741145,
+    "reported_output_tokens": 824664,
+    "reported_total_tokens": 4363328,
+    "reported_cached_tokens": 126848,
+    "reported_reasoning_tokens": 1451179,
+    "charged_tokens": 4605482,
+    "unknown_usage_reserved_tokens": 242154,
+    "inflight_attempts": 0,
+    "no_inference_http_rejections": 0,
+    "recorded_known_cost_cny": null,
+    "total_fees": "unknown",
+    "coverage": "all_currently_readable_company_ledgers",
+    "unreadable_active_company_ledgers": []
+  },
+  "stages": {
+    "extraction": 10,
+    "review": 53,
+    "review_macro": 15,
+    "repair": 14,
+    "unknown": 14,
+    "enrichment_selection": 4,
+    "enrichment_extraction": 5,
+    "selection": 11
+  },
+  "http": {
+    "200": 124,
+    "unknown_or_inflight": 2
+  },
+  "length_responses": 1,
+  "http_429": 0,
+  "finish_reasons": {
+    "stop": 123,
+    "unknown_or_inflight": 2,
+    "length": 1
+  },
+  "unreadable_receipts": 0,
+  "actual_profiles": [
+    {
+      "profile": "semantic_extraction__scorpio_deepseek",
+      "model": "deepseek-v4-flash",
+      "reasoning_effort": "high",
+      "disable_thinking": null,
+      "source_label": "scorpio:deepseek-flash",
+      "physical_requests": 41,
+      "logical_requests": 38,
+      "known_logical_ids": 38,
+      "missing_logical_ids": 0,
+      "recoveries": 3,
+      "reported_usage_requests": 40,
+      "unknown_usage_requests": 1,
+      "reported_input_tokens": 1044182,
+      "reported_output_tokens": 646011,
+      "reported_total_tokens": 1690193,
+      "reported_cached_tokens": 78464,
+      "reported_reasoning_tokens": 535681,
+      "charged_tokens": 1811268,
+      "unknown_usage_reserved_tokens": 121075,
+      "inflight_attempts": 0,
+      "no_inference_http_rejections": 0,
+      "recorded_known_cost_cny": null,
+      "total_fees": "unknown"
+    },
+    {
+      "profile": "workpaper_review__scorpio_grok",
+      "model": "grok-4.7",
+      "reasoning_effort": "high",
+      "disable_thinking": null,
+      "source_label": "scorpio:grok-4.7",
+      "physical_requests": 43,
+      "logical_requests": 43,
+      "known_logical_ids": 43,
+      "missing_logical_ids": 0,
+      "recoveries": 0,
+      "reported_usage_requests": 42,
+      "unknown_usage_requests": 1,
+      "reported_input_tokens": 831781,
+      "reported_output_tokens": 27706,
+      "reported_total_tokens": 1657006,
+      "reported_cached_tokens": 48384,
+      "reported_reasoning_tokens": 797519,
+      "charged_tokens": 1778085,
+      "unknown_usage_reserved_tokens": 121079,
+      "inflight_attempts": 0,
+      "no_inference_http_rejections": 0,
+      "recorded_known_cost_cny": null,
+      "total_fees": "unknown"
+    },
+    {
+      "profile": "workpaper_review__scorpio_chatgpt_sol",
+      "model": "gpt-6.2-sol",
+      "reasoning_effort": "xhigh",
+      "disable_thinking": null,
+      "source_label": "scorpio:chatgpt-sol",
+      "physical_requests": 39,
+      "logical_requests": 39,
+      "known_logical_ids": 39,
+      "missing_logical_ids": 0,
+      "recoveries": 0,
+      "reported_usage_requests": 39,
+      "unknown_usage_requests": 0,
+      "reported_input_tokens": 775787,
+      "reported_output_tokens": 122604,
+      "reported_total_tokens": 898391,
+      "reported_cached_tokens": null,
+      "reported_reasoning_tokens": 91539,
+      "charged_tokens": 898391,
+      "unknown_usage_reserved_tokens": 0,
+      "inflight_attempts": 0,
+      "no_inference_http_rejections": 0,
+      "recorded_known_cost_cny": null,
+      "total_fees": "unknown"
+    },
+    {
+      "profile": "semantic_extraction__zai",
+      "model": "glm-5.3-flash",
+      "reasoning_effort": "high",
+      "disable_thinking": null,
+      "source_label": "zai:glm-5.3-flash",
+      "physical_requests": 3,
+      "logical_requests": 3,
+      "known_logical_ids": 3,
+      "missing_logical_ids": 0,
+      "recoveries": 0,
+      "reported_usage_requests": 3,
+      "unknown_usage_requests": 0,
+      "reported_input_tokens": 89395,
+      "reported_output_tokens": 28343,
+      "reported_total_tokens": 117738,
+      "reported_cached_tokens": 0,
+      "reported_reasoning_tokens": 26440,
+      "charged_tokens": 117738,
+      "unknown_usage_reserved_tokens": 0,
+      "inflight_attempts": 0,
+      "no_inference_http_rejections": 0,
+      "recorded_known_cost_cny": null,
+      "total_fees": "unknown"
+    }
+  ],
+  "companies": [
+    {
+      "instrument_id": "600787.SH",
+      "state": "terminal",
+      "host_result": "normal",
+      "elapsed_business_seconds": 926.632,
+      "elapsed_host_seconds": 927.794,
+      "ledger": {
+        "state": "read",
+        "sha256": "c874b1c4bf2d24f02263bc1faa5bda2bb49ed9f069c018fd2a9f93e09ad50cd9",
+        "mtime_ns": 1796705357361824300
+      },
+      "ledger_path": "/home/python/Quote/data/QuoteBak/company-profile-6hc-b2-6hg-seal-jAQucVom/companies/600787.SH/checkpoints/executions/6hg-600787.SH/budget.json",
+      "resources": {
+        "physical_requests": 8,
+        "logical_requests": 8,
+        "known_logical_ids": 8,
+        "missing_logical_ids": 0,
+        "recoveries": 0,
+        "reported_usage_requests": 8,
+        "unknown_usage_requests": 0,
+        "reported_input_tokens": 172873,
+        "reported_output_tokens": 42667,
+        "reported_total_tokens": 266943,
+        "reported_cached_tokens": 3456,
+        "reported_reasoning_tokens": 82699,
+        "charged_tokens": 266943,
+        "unknown_usage_reserved_tokens": 0,
+        "inflight_attempts": 0,
+        "no_inference_http_rejections": 0,
+        "recorded_known_cost_cny": null,
+        "total_fees": "unknown"
+      },
+      "stages": {
+        "extraction": 1,
+        "review": 4,
+        "review_macro": 1,
+        "repair": 1,
+        "unknown": 1
+      },
+      "http": {
+        "200": 8
+      },
+      "finish_reasons": {
+        "stop": 8
+      },
+      "ledger_counter_check": {
+        "physical_matches": true,
+        "charged_matches": true
+      },
+      "stable_across_receipt_reads": true
+    },
+    {
+      "instrument_id": "600919.SH",
+      "state": "terminal",
+      "host_result": "normal",
+      "elapsed_business_seconds": 1536.309,
+      "elapsed_host_seconds": 1537.657,
+      "ledger": {
+        "state": "read",
+        "sha256": "345214baec991834eb1a461471905f0140eecb036210efead5c5b217c9c2efb5",
+        "mtime_ns": 1796705964734561500
+      },
+      "ledger_path": "/home/python/Quote/data/QuoteBak/company-profile-6hc-b2-6hg-seal-jAQucVom/companies/600919.SH/checkpoints/executions/6hg-600919.SH/budget.json",
+      "resources": {
+        "physical_requests": 11,
+        "logical_requests": 11,
+        "known_logical_ids": 11,
+        "missing_logical_ids": 0,
+        "recoveries": 0,
+        "reported_usage_requests": 11,
+        "unknown_usage_requests": 0,
+        "reported_input_tokens": 191839,
+        "reported_output_tokens": 55804,
+        "reported_total_tokens": 332854,
+        "reported_cached_tokens": 6656,
+        "reported_reasoning_tokens": 129228,
+        "charged_tokens": 332854,
+        "unknown_usage_reserved_tokens": 0,
+        "inflight_attempts": 0,
+        "no_inference_http_rejections": 0,
+        "recorded_known_cost_cny": null,
+        "total_fees": "unknown"
+      },
+      "stages": {
+        "review": 5,
+        "review_macro": 2,
+        "repair": 1,
+        "unknown": 1,
+        "enrichment_selection": 1,
+        "enrichment_extraction": 1
+      },
+      "http": {
+        "200": 11
+      },
+      "finish_reasons": {
+        "stop": 11
+      },
+      "ledger_counter_check": {
+        "physical_matches": true,
+        "charged_matches": true
+      },
+      "stable_across_receipt_reads": true
+    },
+    {
+      "instrument_id": "002797.SZ",
+      "state": "terminal",
+      "host_result": "normal",
+      "elapsed_business_seconds": 1666.938,
+      "elapsed_host_seconds": 1668.124,
+      "ledger": {
+        "state": "read",
+        "sha256": "4956bbcb0f9cf2f7e9f198e72808e24943899dbe870906aee2a1084d45fe3b22",
+        "mtime_ns": 1796707025624810000
+      },
+      "ledger_path": "/home/python/Quote/data/QuoteBak/company-profile-6hc-b2-6hg-seal-jAQucVom/companies/002797.SZ/checkpoints/executions/6hg-002797.SZ/budget.json",
+      "resources": {
+        "physical_requests": 15,
+        "logical_requests": 15,
+        "known_logical_ids": 15,
+        "missing_logical_ids": 0,
+        "recoveries": 0,
+        "reported_usage_requests": 15,
+        "unknown_usage_requests": 0,
+        "reported_input_tokens": 341067,
+        "reported_output_tokens": 79820,
+        "reported_total_tokens": 507281,
+        "reported_cached_tokens": 10368,
+        "reported_reasoning_tokens": 149996,
+        "charged_tokens": 507281,
+        "unknown_usage_reserved_tokens": 0,
+        "inflight_attempts": 0,
+        "no_inference_http_rejections": 0,
+        "recorded_known_cost_cny": null,
+        "total_fees": "unknown"
+      },
+      "stages": {
+        "selection": 1,
+        "extraction": 1,
+        "review": 5,
+        "review_macro": 2,
+        "repair": 2,
+        "unknown": 2,
+        "enrichment_selection": 1,
+        "enrichment_extraction": 1
+      },
+      "http": {
+        "200": 15
+      },
+      "finish_reasons": {
+        "stop": 15
+      },
+      "ledger_counter_check": {
+        "physical_matches": true,
+        "charged_matches": true
+      },
+      "stable_across_receipt_reads": true
+    },
+    {
+      "instrument_id": "000686.SZ",
+      "state": "terminal",
+      "host_result": "normal",
+      "elapsed_business_seconds": 2493.918,
+      "elapsed_host_seconds": 2495.154,
+      "ledger": {
+        "state": "read",
+        "sha256": "14336aac7ed3078f6581ff260870d6cce0a9f0551c148c065292ea3469179d14",
+        "mtime_ns": 1796708463170957300
+      },
+      "ledger_path": "/home/python/Quote/data/QuoteBak/company-profile-6hc-b2-6hg-seal-jAQucVom/companies/000686.SZ/checkpoints/executions/6hg-000686.SZ/budget.json",
+      "resources": {
+        "physical_requests": 14,
+        "logical_requests": 12,
+        "known_logical_ids": 12,
+        "missing_logical_ids": 0,
+        "recoveries": 2,
+        "reported_usage_requests": 13,
+        "unknown_usage_requests": 1,
+        "reported_input_tokens": 302221,
+        "reported_output_tokens": 85007,
+        "reported_total_tokens": 463019,
+        "reported_cached_tokens": 35456,
+        "reported_reasoning_tokens": 136297,
+        "charged_tokens": 584098,
+        "unknown_usage_reserved_tokens": 121079,
+        "inflight_attempts": 0,
+        "no_inference_http_rejections": 0,
+        "recorded_known_cost_cny": null,
+        "total_fees": "unknown"
+      },
+      "stages": {
+        "selection": 2,
+        "extraction": 1,
+        "review": 8,
+        "review_macro": 1,
+        "repair": 1,
+        "unknown": 1
+      },
+      "http": {
+        "200": 13,
+        "unknown_or_inflight": 1
+      },
+      "finish_reasons": {
+        "stop": 13,
+        "unknown_or_inflight": 1
+      },
+      "ledger_counter_check": {
+        "physical_matches": true,
+        "charged_matches": true
+      },
+      "stable_across_receipt_reads": true
+    },
+    {
+      "instrument_id": "000027.SZ",
+      "state": "terminal",
+      "host_result": "normal",
+      "elapsed_business_seconds": 1949.103,
+      "elapsed_host_seconds": 1950.358,
+      "ledger": {
+        "state": "read",
+        "sha256": "e3336a5f8cad6806869e39ca4ce0fe869784a34e81832e07be5e9bf8eb1df7e5",
+        "mtime_ns": 1796708976833729500
+      },
+      "ledger_path": "/home/python/Quote/data/QuoteBak/company-profile-6hc-b2-6hg-seal-jAQucVom/companies/000027.SZ/checkpoints/executions/6hg-000027.SZ/budget.json",
+      "resources": {
+        "physical_requests": 15,
+        "logical_requests": 15,
+        "known_logical_ids": 15,
+        "missing_logical_ids": 0,
+        "recoveries": 0,
+        "reported_usage_requests": 15,
+        "unknown_usage_requests": 0,
+        "reported_input_tokens": 318755,
+        "reported_output_tokens": 104465,
+        "reported_total_tokens": 502850,
+        "reported_cached_tokens": 7808,
+        "reported_reasoning_tokens": 159477,
+        "charged_tokens": 502850,
+        "unknown_usage_reserved_tokens": 0,
+        "inflight_attempts": 0,
+        "no_inference_http_rejections": 0,
+        "recorded_known_cost_cny": null,
+        "total_fees": "unknown"
+      },
+      "stages": {
+        "selection": 1,
+        "extraction": 1,
+        "review": 5,
+        "review_macro": 2,
+        "repair": 2,
+        "unknown": 2,
+        "enrichment_selection": 1,
+        "enrichment_extraction": 1
+      },
+      "http": {
+        "200": 15
+      },
+      "finish_reasons": {
+        "stop": 15
+      },
+      "ledger_counter_check": {
+        "physical_matches": true,
+        "charged_matches": true
+      },
+      "stable_across_receipt_reads": true
+    },
+    {
+      "instrument_id": "000090.SZ",
+      "state": "terminal",
+      "host_result": "normal",
+      "elapsed_business_seconds": 2263.801,
+      "elapsed_host_seconds": 2264.994,
+      "ledger": {
+        "state": "read",
+        "sha256": "b0b46d3fe756220ea6fd6987bd6ea5025953454081667db1759b9ae787a4a8a9",
+        "mtime_ns": 1796710728886472200
+      },
+      "ledger_path": "/home/python/Quote/data/QuoteBak/company-profile-6hc-b2-6hg-seal-jAQucVom/companies/000090.SZ/checkpoints/executions/6hg-000090.SZ/budget.json",
+      "resources": {
+        "physical_requests": 16,
+        "logical_requests": 15,
+        "known_logical_ids": 15,
+        "missing_logical_ids": 0,
+        "recoveries": 1,
+        "reported_usage_requests": 16,
+        "unknown_usage_requests": 0,
+        "reported_input_tokens": 314338,
+        "reported_output_tokens": 154656,
+        "reported_total_tokens": 554184,
+        "reported_cached_tokens": 10112,
+        "reported_reasoning_tokens": 221239,
+        "charged_tokens": 554184,
+        "unknown_usage_reserved_tokens": 0,
+        "inflight_attempts": 0,
+        "no_inference_http_rejections": 0,
+        "recorded_known_cost_cny": null,
+        "total_fees": "unknown"
+      },
+      "stages": {
+        "selection": 1,
+        "extraction": 1,
+        "review": 5,
+        "review_macro": 2,
+        "repair": 2,
+        "unknown": 2,
+        "enrichment_selection": 1,
+        "enrichment_extraction": 2
+      },
+      "http": {
+        "200": 16
+      },
+      "finish_reasons": {
+        "stop": 15,
+        "length": 1
+      },
+      "ledger_counter_check": {
+        "physical_matches": true,
+        "charged_matches": true
+      },
+      "stable_across_receipt_reads": true
+    },
+    {
+      "instrument_id": "600128.SH",
+      "state": "terminal",
+      "host_result": "normal",
+      "elapsed_business_seconds": 1485.501,
+      "elapsed_host_seconds": 1486.743,
+      "ledger": {
+        "state": "read",
+        "sha256": "9f467ec4a3dc753e4b247489adb6b43d936291c58d12299b1df04cb9b92af3c1",
+        "mtime_ns": 1796710464280923100
+      },
+      "ledger_path": "/home/python/Quote/data/QuoteBak/company-profile-6hc-b2-6hg-seal-jAQucVom/companies/600128.SH/checkpoints/executions/6hg-600128.SH/budget.json",
+      "resources": {
+        "physical_requests": 9,
+        "logical_requests": 9,
+        "known_logical_ids": 9,
+        "missing_logical_ids": 0,
+        "recoveries": 0,
+        "reported_usage_requests": 9,
+        "unknown_usage_requests": 0,
+        "reported_input_tokens": 229754,
+        "reported_output_tokens": 76172,
+        "reported_total_tokens": 383224,
+        "reported_cached_tokens": 5504,
+        "reported_reasoning_tokens": 137663,
+        "charged_tokens": 383224,
+        "unknown_usage_reserved_tokens": 0,
+        "inflight_attempts": 0,
+        "no_inference_http_rejections": 0,
+        "recorded_known_cost_cny": null,
+        "total_fees": "unknown"
+      },
+      "stages": {
+        "selection": 1,
+        "extraction": 1,
+        "review": 4,
+        "review_macro": 1,
+        "repair": 1,
+        "unknown": 1
+      },
+      "http": {
+        "200": 9
+      },
+      "finish_reasons": {
+        "stop": 9
+      },
+      "ledger_counter_check": {
+        "physical_matches": true,
+        "charged_matches": true
+      },
+      "stable_across_receipt_reads": true
+    },
+    {
+      "instrument_id": "000301.SZ",
+      "state": "terminal",
+      "host_result": "normal",
+      "elapsed_business_seconds": 1347.637,
+      "elapsed_host_seconds": 1348.841,
+      "ledger": {
+        "state": "read",
+        "sha256": "a49e34c72c2ed3022f7e4973dd458722486b98f7ded39af17bc187ba1ed3b877",
+        "mtime_ns": 1796711814217233200
+      },
+      "ledger_path": "/home/python/Quote/data/QuoteBak/company-profile-6hc-b2-6hg-seal-jAQucVom/companies/000301.SZ/checkpoints/executions/6hg-000301.SZ/budget.json",
+      "resources": {
+        "physical_requests": 10,
+        "logical_requests": 9,
+        "known_logical_ids": 9,
+        "missing_logical_ids": 0,
+        "recoveries": 1,
+        "reported_usage_requests": 9,
+        "unknown_usage_requests": 1,
+        "reported_input_tokens": 225590,
+        "reported_output_tokens": 59388,
+        "reported_total_tokens": 344124,
+        "reported_cached_tokens": 29824,
+        "reported_reasoning_tokens": 104209,
+        "charged_tokens": 465199,
+        "unknown_usage_reserved_tokens": 121075,
+        "inflight_attempts": 0,
+        "no_inference_http_rejections": 0,
+        "recorded_known_cost_cny": null,
+        "total_fees": "unknown"
+      },
+      "stages": {
+        "selection": 2,
+        "extraction": 1,
+        "review": 4,
+        "review_macro": 1,
+        "repair": 1,
+        "unknown": 1
+      },
+      "http": {
+        "200": 9,
+        "unknown_or_inflight": 1
+      },
+      "finish_reasons": {
+        "unknown_or_inflight": 1,
+        "stop": 9
+      },
+      "ledger_counter_check": {
+        "physical_matches": true,
+        "charged_matches": true
+      },
+      "stable_across_receipt_reads": true
+    },
+    {
+      "instrument_id": "603197.SH",
+      "state": "terminal",
+      "host_result": "normal",
+      "elapsed_business_seconds": 1417.102,
+      "elapsed_host_seconds": 1418.415,
+      "ledger": {
+        "state": "read",
+        "sha256": "387879fb780eb98db77218f757c48bb8e0f43074dea3cccd6665ab5f15afb81c",
+        "mtime_ns": 1796712148536244200
+      },
+      "ledger_path": "/home/python/Quote/data/QuoteBak/company-profile-6hc-b2-6hg-seal-jAQucVom/companies/603197.SH/checkpoints/executions/6hg-603197.SH/budget.json",
+      "resources": {
+        "physical_requests": 10,
+        "logical_requests": 10,
+        "known_logical_ids": 10,
+        "missing_logical_ids": 0,
+        "recoveries": 0,
+        "reported_usage_requests": 10,
+        "unknown_usage_requests": 0,
+        "reported_input_tokens": 235349,
+        "reported_output_tokens": 64457,
+        "reported_total_tokens": 397733,
+        "reported_cached_tokens": 6656,
+        "reported_reasoning_tokens": 147542,
+        "charged_tokens": 397733,
+        "unknown_usage_reserved_tokens": 0,
+        "inflight_attempts": 0,
+        "no_inference_http_rejections": 0,
+        "recorded_known_cost_cny": null,
+        "total_fees": "unknown"
+      },
+      "stages": {
+        "selection": 1,
+        "extraction": 1,
+        "review": 5,
+        "review_macro": 1,
+        "repair": 1,
+        "unknown": 1
+      },
+      "http": {
+        "200": 10
+      },
+      "finish_reasons": {
+        "stop": 10
+      },
+      "ledger_counter_check": {
+        "physical_matches": true,
+        "charged_matches": true
+      },
+      "stable_across_receipt_reads": true
+    },
+    {
+      "instrument_id": "002028.SZ",
+      "state": "terminal",
+      "host_result": "normal",
+      "elapsed_business_seconds": 721.109,
+      "elapsed_host_seconds": 722.246,
+      "ledger": {
+        "state": "read",
+        "sha256": "aaba6746debf2861ab029194a05216b38004d4506cf08db6c17d398ac540cbcc",
+        "mtime_ns": 1796712537536402200
+      },
+      "ledger_path": "/home/python/Quote/data/QuoteBak/company-profile-6hc-b2-6hg-seal-jAQucVom/companies/002028.SZ/checkpoints/executions/6hg-002028.SZ/budget.json",
+      "resources": {
+        "physical_requests": 9,
+        "logical_requests": 9,
+        "known_logical_ids": 9,
+        "missing_logical_ids": 0,
+        "recoveries": 0,
+        "reported_usage_requests": 9,
+        "unknown_usage_requests": 0,
+        "reported_input_tokens": 172274,
+        "reported_output_tokens": 46443,
+        "reported_total_tokens": 259747,
+        "reported_cached_tokens": 5504,
+        "reported_reasoning_tokens": 81049,
+        "charged_tokens": 259747,
+        "unknown_usage_reserved_tokens": 0,
+        "inflight_attempts": 0,
+        "no_inference_http_rejections": 0,
+        "recorded_known_cost_cny": null,
+        "total_fees": "unknown"
+      },
+      "stages": {
+        "selection": 1,
+        "extraction": 1,
+        "review": 4,
+        "review_macro": 1,
+        "repair": 1,
+        "unknown": 1
+      },
+      "http": {
+        "200": 9
+      },
+      "finish_reasons": {
+        "stop": 9
+      },
+      "ledger_counter_check": {
+        "physical_matches": true,
+        "charged_matches": true
+      },
+      "stable_across_receipt_reads": true
+    },
+    {
+      "instrument_id": "920035.BJ",
+      "state": "terminal",
+      "host_result": "normal",
+      "elapsed_business_seconds": 1125.141,
+      "elapsed_host_seconds": 1126.348,
+      "ledger": {
+        "state": "read",
+        "sha256": "3ba165e4c24f56f646f333903323c471d0aae13a6b2dc2c1ffeba283cff5f3c9",
+        "mtime_ns": 1796713275887886300
+      },
+      "ledger_path": "/home/python/Quote/data/QuoteBak/company-profile-6hc-b2-6hg-seal-jAQucVom/companies/920035.BJ/checkpoints/executions/6hg-920035.BJ/budget.json",
+      "resources": {
+        "physical_requests": 9,
+        "logical_requests": 9,
+        "known_logical_ids": 9,
+        "missing_logical_ids": 0,
+        "recoveries": 0,
+        "reported_usage_requests": 9,
+        "unknown_usage_requests": 0,
+        "reported_input_tokens": 237085,
+        "reported_output_tokens": 55785,
+        "reported_total_tokens": 351369,
+        "reported_cached_tokens": 5504,
+        "reported_reasoning_tokens": 101780,
+        "charged_tokens": 351369,
+        "unknown_usage_reserved_tokens": 0,
+        "inflight_attempts": 0,
+        "no_inference_http_rejections": 0,
+        "recorded_known_cost_cny": null,
+        "total_fees": "unknown"
+      },
+      "stages": {
+        "selection": 1,
+        "extraction": 1,
+        "review": 4,
+        "review_macro": 1,
+        "repair": 1,
+        "unknown": 1
+      },
+      "http": {
+        "200": 9
+      },
+      "finish_reasons": {
+        "stop": 9
+      },
+      "ledger_counter_check": {
+        "physical_matches": true,
+        "charged_matches": true
+      },
+      "stable_across_receipt_reads": true
+    }
+  ],
+  "parent_reconciliation": {
+    "source": {
+      "state": "terminal_file",
+      "sha256": "f12e29a061222a45634610b995c5ea1f866c38dab11bb447ce13b6281b9c435c"
+    },
+    "completed_ledger": {
+      "physical": 126,
+      "tokens": 4605482
+    },
+    "company_ledgers_for_parent_results": {
+      "physical": 126,
+      "tokens": 4605482
+    },
+    "agrees": true,
+    "inflight_company_window_reservation": {
+      "physical": 0,
+      "tokens": 0
+    },
+    "terminal_unknown_window_reservation": {
+      "physical": 0,
+      "tokens": 0
+    },
+    "note": "Parent is a separate timestamped dispatch snapshot; an advancing ledger can temporarily differ. Company-window reservations are NOT summed into physical attempts/unknown attempt reservations."
+  },
+  "elapsed_group_business_seconds": 8848.141,
+  "elapsed_group_host_seconds": 8849.612,
+  "inherited_HE_excluded": {
+    "physical": 3,
+    "charged_tokens": 135405,
+    "companies": [
+      {
+        "instrument_id": "600787.SH",
+        "physical": 1,
+        "charged_tokens": 47403,
+        "budget_sha256": "fb9e783e43848c201580d470e502601783b55a3f7af121b8bef0b32bf59f4fb1"
+      },
+      {
+        "instrument_id": "600919.SH",
+        "physical": 2,
+        "charged_tokens": 88002,
+        "budget_sha256": "21488142c86e09d57192994959929343f1d26799de527e1f42e9d73244f545aa"
+      }
+    ],
+    "source_archive": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-conditional-cohort-execution-20261208/execution/original-execution-overlay.tar.gz",
+    "included_in_new_totals": false
+  },
+  "fees": "unknown",
+  "limits": "No supplier usage is inferred from body length, pending receipts, process state or reservations. Profile effort falls back only to the actual selected frozen profile if absent from wire. This is one non-atomic read-only snapshot, not a quality or completion judgment."
+}

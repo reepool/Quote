@@ -1,0 +1,323 @@
+{
+  "operator": "A",
+  "basis": "independent_original_PDF_review_of_combined_current_readings",
+  "instrument_id": "600919.SH",
+  "binding": {
+    "report": {
+      "instrument_id": "600919.SH",
+      "report_id": "asset_ddffa4934f93871ebc3a56fbee9bd509",
+      "document_version": "63f6612a6d97530a7572ddf7ead66e8b61c97d7b5c72197e2d0ed94b7c36d566",
+      "report_period": "2025-12-31",
+      "published_at": "2026-04-28T16:00:00+00:00",
+      "document_type": "annual_report"
+    },
+    "export_sha256": "eca6c22e9429b8b3f24b70e21ef20f74fc60ccc2f097f968c022f02decf3ec92",
+    "readings": [
+      {
+        "work_id": "bp-work-1288ff6c6229f158f1c63389",
+        "record_sha256": "d23628deb3f9ee712938d5eb752ed5525a4653d8ee20d80f816deb8849b154d3"
+      },
+      {
+        "work_id": "bp-work-01fcd3676e76b84198005e2e",
+        "record_sha256": "560334e75a4e2785ef954cedcf195eded69c34ecfd178744c2d0a8108b2854be"
+      },
+      {
+        "work_id": "bp-work-c57a2b51f1a54b5cc11b6267",
+        "record_sha256": "4a602b9dab11f0a8285b5d07ea31906b260537aa1bf83ded8ddd2b68772982ab"
+      }
+    ],
+    "current_fact_ids": [
+      {
+        "work_id": "bp-work-01fcd3676e76b84198005e2e",
+        "fact_id": "bs-f1"
+      },
+      {
+        "work_id": "bp-work-01fcd3676e76b84198005e2e",
+        "fact_id": "bs-n1"
+      },
+      {
+        "work_id": "bp-work-01fcd3676e76b84198005e2e",
+        "fact_id": "bs-n2"
+      },
+      {
+        "work_id": "bp-work-01fcd3676e76b84198005e2e",
+        "fact_id": "bs-n3"
+      },
+      {
+        "work_id": "bp-work-01fcd3676e76b84198005e2e",
+        "fact_id": "bs-n4"
+      },
+      {
+        "work_id": "bp-work-01fcd3676e76b84198005e2e",
+        "fact_id": "ps-n1"
+      },
+      {
+        "work_id": "bp-work-01fcd3676e76b84198005e2e",
+        "fact_id": "ps-n2"
+      },
+      {
+        "work_id": "bp-work-01fcd3676e76b84198005e2e",
+        "fact_id": "ps-n3"
+      },
+      {
+        "work_id": "bp-work-01fcd3676e76b84198005e2e",
+        "fact_id": "ps-n4"
+      },
+      {
+        "work_id": "bp-work-01fcd3676e76b84198005e2e",
+        "fact_id": "ps-n5"
+      },
+      {
+        "work_id": "bp-work-01fcd3676e76b84198005e2e",
+        "fact_id": "ps-n6"
+      },
+      {
+        "work_id": "bp-work-01fcd3676e76b84198005e2e",
+        "fact_id": "ps-n7"
+      },
+      {
+        "work_id": "bp-work-01fcd3676e76b84198005e2e",
+        "fact_id": "ps-n8"
+      },
+      {
+        "work_id": "bp-work-01fcd3676e76b84198005e2e",
+        "fact_id": "ps-n9"
+      },
+      {
+        "work_id": "bp-work-01fcd3676e76b84198005e2e",
+        "fact_id": "rm-f2"
+      },
+      {
+        "work_id": "bp-work-01fcd3676e76b84198005e2e",
+        "fact_id": "rm-f3"
+      },
+      {
+        "work_id": "bp-work-01fcd3676e76b84198005e2e",
+        "fact_id": "rm-n1"
+      },
+      {
+        "work_id": "bp-work-01fcd3676e76b84198005e2e",
+        "fact_id": "review-add:M:macro-omission-operating-revenue-composition"
+      },
+      {
+        "work_id": "bp-work-01fcd3676e76b84198005e2e",
+        "fact_id": "sm-f4"
+      },
+      {
+        "work_id": "bp-work-01fcd3676e76b84198005e2e",
+        "fact_id": "sm-f6"
+      },
+      {
+        "work_id": "bp-work-01fcd3676e76b84198005e2e",
+        "fact_id": "sm-n1"
+      },
+      {
+        "work_id": "bp-work-01fcd3676e76b84198005e2e",
+        "fact_id": "oi-n1"
+      },
+      {
+        "work_id": "bp-work-01fcd3676e76b84198005e2e",
+        "fact_id": "oi-n2"
+      },
+      {
+        "work_id": "bp-work-01fcd3676e76b84198005e2e",
+        "fact_id": "cc-f1"
+      },
+      {
+        "work_id": "bp-work-01fcd3676e76b84198005e2e",
+        "fact_id": "cc-n1"
+      },
+      {
+        "work_id": "bp-work-01fcd3676e76b84198005e2e",
+        "fact_id": "cc-n2"
+      },
+      {
+        "work_id": "bp-work-01fcd3676e76b84198005e2e",
+        "fact_id": "od-f1"
+      },
+      {
+        "work_id": "bp-work-01fcd3676e76b84198005e2e",
+        "fact_id": "od-f2"
+      },
+      {
+        "work_id": "bp-work-01fcd3676e76b84198005e2e",
+        "fact_id": "od-n1"
+      },
+      {
+        "work_id": "bp-work-01fcd3676e76b84198005e2e",
+        "fact_id": "mc-f3"
+      },
+      {
+        "work_id": "bp-work-01fcd3676e76b84198005e2e",
+        "fact_id": "mc-n1"
+      },
+      {
+        "work_id": "bp-work-c57a2b51f1a54b5cc11b6267",
+        "fact_id": "rev-fact-001"
+      },
+      {
+        "work_id": "bp-work-c57a2b51f1a54b5cc11b6267",
+        "fact_id": "rev-fact-002"
+      },
+      {
+        "work_id": "bp-work-c57a2b51f1a54b5cc11b6267",
+        "fact_id": "rev-narr-001"
+      },
+      {
+        "work_id": "bp-work-c57a2b51f1a54b5cc11b6267",
+        "fact_id": "rev-narr-002"
+      }
+    ]
+  },
+  "physical_PDF_pages_read": [
+    4,
+    5,
+    6,
+    11,
+    17,
+    18,
+    23,
+    28,
+    29,
+    30,
+    31,
+    32,
+    34,
+    35,
+    40,
+    44,
+    45,
+    46,
+    47,
+    48,
+    49,
+    52
+  ],
+  "core": {
+    "C1": {
+      "supported": true,
+      "fact_ids": [
+        "bs-n1",
+        "bs-n2",
+        "bs-n3",
+        "bs-n4"
+      ],
+      "pages": [
+        4,
+        11
+      ]
+    },
+    "C2": {
+      "supported": true,
+      "fact_ids": [
+        "ps-n2",
+        "ps-n3",
+        "ps-n4",
+        "ps-n5",
+        "ps-n7",
+        "ps-n8",
+        "ps-n9"
+      ],
+      "pages": [
+        44,
+        45,
+        46,
+        47,
+        48,
+        49
+      ]
+    },
+    "C3": {
+      "supported": false,
+      "status": "partial_under_full_frozen_reference",
+      "basic_earning_description_present": true,
+      "fact_ids": [
+        "rm-f2",
+        "rm-f3",
+        "rm-n1",
+        "rev-fact-001",
+        "rev-fact-002",
+        "rev-narr-001",
+        "rev-narr-002"
+      ],
+      "pages": [
+        23,
+        28,
+        30,
+        31,
+        46
+      ],
+      "note": "Net-interest sources/costs, agency/commitment/custody fees and funds/investment/trading activities are genuinely present. Exact source-requested other noninterest items and their earning attribution were not acquired. Do not call the portrait rejected or invent missing values; current research remains useful with explicit gap. Do not give full frozen-C3 credit from fee/interest labels alone."
+    }
+  },
+  "research_delivery": {
+    "usable_supported_content": true,
+    "portrait_rejected_for_missing_items": false,
+    "classification": "research_delivered_with_explicit_acquisition_and_metric_limits",
+    "base_structure_and_products_supported": true,
+    "do_not_rerun_or_append_paid_window": true
+  },
+  "automatic_quality": {
+    "current_protocol_objects_checked": 35,
+    "supported_current_protocol_objects": 35,
+    "known_incorrect": 0,
+    "unconfirmed_in_audited_scope": 0,
+    "duplicate_groups": [
+      [
+        "rm-f2",
+        "rm-n1",
+        "rev-fact-001",
+        "rev-narr-001"
+      ],
+      [
+        "rm-f3",
+        "rev-fact-002",
+        "rev-narr-002"
+      ],
+      [
+        "sm-f6",
+        "sm-n1",
+        "oi-n1"
+      ],
+      [
+        "ps-n2",
+        "cc-n1"
+      ],
+      [
+        "ps-n3",
+        "cc-n2"
+      ]
+    ],
+    "non_economic_disclosures_excluded": [],
+    "unique_source_supported_research_bundles_checked": 26,
+    "supported_unique_bundles": 26,
+    "initial_draft_accuracy": "not_fully_rescored",
+    "historical_scores_used": false
+  },
+  "acquisition_outcome": {
+    "request_id": "source-request-232ee3e7f99768ca290e0eb4",
+    "state": "unresolved_after_model_source_acquisition",
+    "API_active_gap_verified": true,
+    "selected_sections": [
+      "section-0070",
+      "section-0076"
+    ],
+    "actual_new_pages": [
+      28,
+      29,
+      30,
+      31,
+      32
+    ],
+    "cause": "The actual model selected a likely but insufficient local profit-summary/operating-discussion span, yielding interest/fee detail again, not the requested other components. Request/response and the accepted draft were consumed; not a lost response, replayed extraction, nonexistent disclosure or proven reviewer gateway defect. Repeated running-header headings/ambiguous indexed context may have contributed; no unproved sole-cause or model-capacity guarantee.",
+    "owner": "LLM selection/source-context sufficiency for a future concrete research question; no hotfix/extra send in this card"
+  },
+  "limits": [
+    "35current objects across2active readings checked; original seed superseded, all actual3reading identities retained.16limited states/30API gaps remain. Accurate actual assertions do not imply full-reference recall or all numerical computability.",
+    "Original source-request outcome explicitly says unresolved and refuses to treat debt-investment interest as additional noninterest investment income. API keeps not_acquired/active, so no silent automatic closure or need for new gap machinery.",
+    "Supplement-only new questions about business/products describe that packet's limited scope, not absence of already available parent structure/products. A assessed the combined portrait, not only latest supplement or a core-priority boolean.",
+    "Issuer546branches/17486staff differs from group20000-plus staff. Deposit/loan gross balances, net carrying assets, managed wealth assets and annual earnings are distinct; no addition or revenue conversion inferred.",
+    "Raw/null and unclear group-scope flags remain as limits; page32/40surrounding prose can support group context but the output explicitly restricts its claim to the cited table rather than inventing a calculable group value. This conservative restriction is not an economic error or mandatory new repair.",
+    "11new physical requests/332854known tokens/three-read equality observed in original business terminal; old2requests/88002remain old. No human data supplementation, main write or new model request from A."
+  ]
+}

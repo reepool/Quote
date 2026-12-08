@@ -1,0 +1,17 @@
+{
+  "state": "local_industry_scope_limit_only",
+  "visible_before": 42,
+  "visible_after": 42,
+  "limited_fact_ids": [
+    "OD-F02",
+    "OD-F03"
+  ],
+  "metric_indices_restricted": 9,
+  "other_visible_facts_unchanged": true,
+  "lineage_and_original_auto_unchanged": true,
+  "query_export_fresh_equal": true,
+  "new_supplier_calls": 0,
+  "main_writes": 0,
+  "safe_root": "/home/python/Quote/data/QuoteBak/company-profile-6hg-a-wYPDcM3W/safe-603197",
+  "local_setup_failures": "Two offline helper attribute errors before any UseReview write; corrected to use existing workpaper_elements(...).facts. Original models/outputs untouched; no supplier request."
+}

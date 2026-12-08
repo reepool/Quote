@@ -1,0 +1,871 @@
+{
+  "state": "isolated_research_delivery_only",
+  "stock_sources": {
+    "603181.SH": {
+      "source": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-conditional-cohort-execution-20261208/delivery",
+      "readable": true,
+      "origin": "unchanged_HE_safe9",
+      "current_work_id": "bp-work-b619ffbfab6798dd7d32b6d8"
+    },
+    "920020.BJ": {
+      "source": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-conditional-cohort-execution-20261208/delivery",
+      "readable": true,
+      "origin": "unchanged_HE_safe9",
+      "current_work_id": "bp-work-49d8e42dba36f6458f7d8cb1"
+    },
+    "920029.BJ": {
+      "source": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-conditional-cohort-execution-20261208/delivery",
+      "readable": true,
+      "origin": "unchanged_HE_safe9",
+      "current_work_id": "bp-work-73fb2cd49adb77721c1fa00c"
+    },
+    "000428.SZ": {
+      "source": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-conditional-cohort-execution-20261208/delivery",
+      "readable": true,
+      "origin": "unchanged_HE_safe9",
+      "current_work_id": "bp-work-85e52dd3925a1f8ff47598b8"
+    },
+    "000507.SZ": {
+      "source": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-conditional-cohort-execution-20261208/delivery",
+      "readable": true,
+      "origin": "unchanged_HE_safe9",
+      "current_work_id": "bp-work-174a38a7f17c271fadcead88"
+    },
+    "603598.SH": {
+      "source": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-conditional-cohort-execution-20261208/delivery",
+      "readable": true,
+      "origin": "unchanged_HE_safe9",
+      "current_work_id": "bp-work-3c0727328380d4a37f4a7532"
+    },
+    "600368.SH": {
+      "source": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-conditional-cohort-execution-20261208/delivery",
+      "readable": true,
+      "origin": "unchanged_HE_safe9",
+      "current_work_id": "bp-work-ff9fea77b310adde591cf96f"
+    },
+    "002707.SZ": {
+      "source": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-conditional-cohort-execution-20261208/delivery",
+      "readable": true,
+      "origin": "unchanged_HE_safe9",
+      "current_work_id": "bp-work-1f6a7d43ab78708998e6d69c"
+    },
+    "601229.SH": {
+      "source": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-conditional-cohort-execution-20261208/delivery",
+      "readable": true,
+      "origin": "unchanged_HE_safe9",
+      "current_work_id": "bp-work-d83c2ebd5951c3f6c63a4c2c"
+    },
+    "600787.SH": {
+      "source": "/home/python/Quote/data/QuoteBak/company-profile-6hc-b2-6hg-seal-jAQucVom/companies/600787.SH/output",
+      "readable": true,
+      "origin": "actual_HG_lineage",
+      "current_work_id": "bp-work-6149f28029252a867e6a97b1"
+    },
+    "600919.SH": {
+      "source": "/home/python/Quote/data/QuoteBak/company-profile-6hc-b2-6hg-seal-jAQucVom/companies/600919.SH/output",
+      "readable": true,
+      "origin": "actual_HG_lineage",
+      "current_work_id": "bp-work-c57a2b51f1a54b5cc11b6267"
+    },
+    "002797.SZ": {
+      "source": "/home/python/Quote/data/QuoteBak/company-profile-6hg-a-wYPDcM3W/safe-002797",
+      "readable": true,
+      "origin": "A_independent_safe_source",
+      "current_work_id": "bp-work-6baacf2cbefc1af60d2da50c"
+    },
+    "000686.SZ": {
+      "source": "/home/python/Quote/data/QuoteBak/company-profile-6hc-b2-6hg-seal-jAQucVom/companies/000686.SZ/output",
+      "readable": true,
+      "origin": "actual_HG_lineage",
+      "current_work_id": "bp-work-475744165f45424e2e110e19"
+    },
+    "000027.SZ": {
+      "source": "/home/python/Quote/data/QuoteBak/company-profile-6hc-b2-6hg-seal-jAQucVom/companies/000027.SZ/output",
+      "readable": true,
+      "origin": "actual_HG_lineage",
+      "current_work_id": "bp-work-70729882f02371b72036a3f9"
+    },
+    "000090.SZ": {
+      "source": "/home/python/Quote/data/QuoteBak/company-profile-6hc-b2-6hg-seal-jAQucVom/companies/000090.SZ/output",
+      "readable": true,
+      "origin": "actual_HG_lineage",
+      "current_work_id": "bp-work-0e2c7319ff45093cb0c2c5ac"
+    },
+    "600128.SH": {
+      "source": "/home/python/Quote/data/QuoteBak/company-profile-6hc-b2-6hg-seal-jAQucVom/companies/600128.SH/output",
+      "readable": true,
+      "origin": "actual_HG_lineage",
+      "current_work_id": "bp-work-90d02b130f3b0b0977810276"
+    },
+    "000301.SZ": {
+      "source": "/home/python/Quote/data/QuoteBak/company-profile-6hc-b2-6hg-seal-jAQucVom/companies/000301.SZ/output",
+      "readable": true,
+      "origin": "actual_HG_lineage",
+      "current_work_id": "bp-work-11234172757f64cce1b44d02"
+    },
+    "603197.SH": {
+      "source": "/home/python/Quote/data/QuoteBak/company-profile-6hg-a-wYPDcM3W/safe-603197",
+      "readable": true,
+      "origin": "A_independent_safe_source",
+      "current_work_id": "bp-work-fb197e09f2141451ebe8e550"
+    },
+    "002028.SZ": {
+      "source": "/home/python/Quote/data/QuoteBak/company-profile-6hc-b2-6hg-seal-jAQucVom/companies/002028.SZ/output",
+      "readable": true,
+      "origin": "actual_HG_lineage",
+      "current_work_id": "bp-work-0f3d2921d3772fc4e19a9b76"
+    },
+    "920035.BJ": {
+      "source": "/home/python/Quote/data/QuoteBak/company-profile-6hc-b2-6hg-seal-jAQucVom/companies/920035.BJ/output",
+      "readable": true,
+      "origin": "actual_HG_lineage",
+      "current_work_id": "bp-work-d9d96be29e45a103d3e3b066"
+    }
+  },
+  "source_files": {
+    "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-conditional-cohort-execution-20261208/delivery/company_profile_common_core.v1/bp-work-f8d765e771631e3af32c20e6.json": "d924d4f81840eca0fa9c1e64e2c0d595219b53ff5a2626bda62811aa72e216d0",
+    "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-conditional-cohort-execution-20261208/delivery/company_profile_common_core.v1/bp-work-b619ffbfab6798dd7d32b6d8.json": "a151fc67cdc4de8463af8786d440769d1f2be74430293b22c7afc5865b05bfbe",
+    "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-conditional-cohort-execution-20261208/delivery/company_profile_common_core.v1/bp-work-49d8e42dba36f6458f7d8cb1.json": "d1a55cd19f8353a556e8e079829a4c5a7aefdba512d08fd375d6d4ec2fb957c2",
+    "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-conditional-cohort-execution-20261208/delivery/company_profile_common_core.v1/bp-work-f5018b70f3e86f1e18cdfa67.json": "34eabecb6554c7000a90b0917dcd9e24129e2b035158bc62660c2cb08a05e15b",
+    "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-conditional-cohort-execution-20261208/delivery/company_profile_common_core.v1/bp-work-46f3ebf85ff4e15562f7925a.json": "5e983f6804f7a4019a44765830e982b59b552af86578c7eb8593556f88447938",
+    "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-conditional-cohort-execution-20261208/delivery/company_profile_common_core.v1/bp-work-285035645498983b64df5585.json": "be28156516eccff958e3bdc9c6aafb71d2ddcd353b40a80b10ad1d898932e3ef",
+    "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-conditional-cohort-execution-20261208/delivery/company_profile_common_core.v1/bp-work-73fb2cd49adb77721c1fa00c.json": "548c0b9c311d6ed5d92f084a7c368a0f58a77e90fe22b45e466e689da028cf21",
+    "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-conditional-cohort-execution-20261208/delivery/company_profile_common_core.v1/bp-work-1b3797803727069f47e2661d.json": "d49de21ff562ba73724660ad51e3869a47413eff400864005a2119ec7bba4af3",
+    "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-conditional-cohort-execution-20261208/delivery/company_profile_common_core.v1/bp-work-85e52dd3925a1f8ff47598b8.json": "81833acdc892c4f26a1c6226da5bf8621614b621d9193f42a64945bcd75b78ea",
+    "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-conditional-cohort-execution-20261208/delivery/company_profile_common_core.v1/bp-work-132bcbeb65ac1f818b772a75.json": "dc0ebaa4185172c5037d19469cb7de8f098febb4c8d7ed2d8a2447c0b729a3ee",
+    "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-conditional-cohort-execution-20261208/delivery/company_profile_common_core.v1/bp-work-57176924a08b6895f74d75a6.json": "cde4db546fd449af35bc55da0c97b374d3b2a35ee8e34c56e53514f3c6a652cf",
+    "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-conditional-cohort-execution-20261208/delivery/company_profile_common_core.v1/bp-work-174a38a7f17c271fadcead88.json": "23bead210ff5c6a4fc9343f8fe39e7e4eccedcfd89dd48d5e495d62e39cfe04f",
+    "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-conditional-cohort-execution-20261208/delivery/company_profile_common_core.v1/bp-work-8a4f2f8f5a645b5168c4fb6d.json": "d99064051e15c5d9478660ba096d5cacf1bccd507aaf6fcbc146a00651d5c0c4",
+    "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-conditional-cohort-execution-20261208/delivery/company_profile_common_core.v1/bp-work-3c0727328380d4a37f4a7532.json": "3eab73b951fbea0c7f5801d221e943b37ea6af9790ca8caf92dc9811b6f29e16",
+    "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-conditional-cohort-execution-20261208/delivery/company_profile_common_core.v1/bp-work-6ac419ac087f5afaa436060f.json": "1bf8682806c3dd61744cfe3f993035df477737dc41195ae4fd54250d86d1d4bf",
+    "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-conditional-cohort-execution-20261208/delivery/company_profile_common_core.v1/bp-work-917ef11d5155d0326462ce4f.json": "2209829e9d17b0c375434f51080b14f4d40aeeb64cd671634e225b864851b602",
+    "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-conditional-cohort-execution-20261208/delivery/company_profile_common_core.v1/bp-work-ff9fea77b310adde591cf96f.json": "01e7c3f4820ffc16ae08e39118eaf98411ff5f95a5b940e60a7ae7327e7e50fd",
+    "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-conditional-cohort-execution-20261208/delivery/company_profile_common_core.v1/bp-work-39c0106f57e409f58837c778.json": "6900aa0f4e3e3c7d116429ed78905788438f894db9c97468deaf7b6de4689ecc",
+    "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-conditional-cohort-execution-20261208/delivery/company_profile_common_core.v1/bp-work-1f6a7d43ab78708998e6d69c.json": "68560169224b6ec0a4905f1a04eacdfc0cf6a58a7f557667db454dfcd8bd98df",
+    "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-conditional-cohort-execution-20261208/delivery/company_profile_common_core.v1/bp-work-6a88a5ffd7e9303226372deb.json": "6c389c1a2fc8e13a9939f2ebe4bbcbf129df7db817d680dbe6acf1bc7fe07864",
+    "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-conditional-cohort-execution-20261208/delivery/company_profile_common_core.v1/bp-work-d83c2ebd5951c3f6c63a4c2c.json": "441134a2ef32a87e9ce535d1a2b0b43b56ed090b6805cc40d73a2ea52364e91e",
+    "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-conditional-cohort-execution-20261208/delivery/company_profile_common_core.v1/bp-work-18c5530aa1495d8f48faaa57.json": "91659706302c4cef70480e1f85baf3ba8be411cb5b021cea6ba9a4e86df004bb",
+    "/home/python/Quote/data/QuoteBak/company-profile-6hc-b2-6hg-seal-jAQucVom/companies/600787.SH/output/company_profile_common_core.v1/bp-work-6149f28029252a867e6a97b1.json": "44b5b668c0286c854dd96f387c9bbbc0a26c210cb16f87b32d4d2e586c1d89d6",
+    "/home/python/Quote/data/QuoteBak/company-profile-6hc-b2-6hg-seal-jAQucVom/companies/600787.SH/output/company_profile_common_core.v1/bp-work-e81778b94882d477ad07d2dc.json": "085ed755e90636b60fac34f3269786e82a7554e5e37bca550a38e40a9e8be8fa",
+    "/home/python/Quote/data/QuoteBak/company-profile-6hc-b2-6hg-seal-jAQucVom/companies/600919.SH/output/company_profile_common_core.v1/bp-work-1288ff6c6229f158f1c63389.json": "d23628deb3f9ee712938d5eb752ed5525a4653d8ee20d80f816deb8849b154d3",
+    "/home/python/Quote/data/QuoteBak/company-profile-6hc-b2-6hg-seal-jAQucVom/companies/600919.SH/output/company_profile_common_core.v1/bp-work-01fcd3676e76b84198005e2e.json": "560334e75a4e2785ef954cedcf195eded69c34ecfd178744c2d0a8108b2854be",
+    "/home/python/Quote/data/QuoteBak/company-profile-6hc-b2-6hg-seal-jAQucVom/companies/600919.SH/output/company_profile_common_core.v1/bp-work-c57a2b51f1a54b5cc11b6267.json": "4a602b9dab11f0a8285b5d07ea31906b260537aa1bf83ded8ddd2b68772982ab",
+    "/home/python/Quote/data/QuoteBak/company-profile-6hg-a-wYPDcM3W/safe-002797/company_profile_common_core.v1/bp-work-1e23e381636455ed15038d44.json": "8fcb1a05c55216169fbce0e396eb00d4b6fedbe4e7b5828c954fcadc4cf0822c",
+    "/home/python/Quote/data/QuoteBak/company-profile-6hg-a-wYPDcM3W/safe-002797/company_profile_common_core.v1/bp-work-4556e7fb5f33c79b313c3e14.json": "b62541d671fbb6ed0d56d98f4e6d1c09b8fa3bf0bb57174d2cb1e5a09e29e3a6",
+    "/home/python/Quote/data/QuoteBak/company-profile-6hg-a-wYPDcM3W/safe-002797/company_profile_common_core.v1/bp-work-6baacf2cbefc1af60d2da50c.json": "2180b4b719b089d8ed833e91cdd72e1853fde8855d8c3b667857f961eb74722b",
+    "/home/python/Quote/data/QuoteBak/company-profile-6hc-b2-6hg-seal-jAQucVom/companies/000686.SZ/output/company_profile_common_core.v1/bp-work-475744165f45424e2e110e19.json": "606ac9dc351c3c6a16d09de8141380c364376c3e209c8d8f00a6a034168eb98b",
+    "/home/python/Quote/data/QuoteBak/company-profile-6hc-b2-6hg-seal-jAQucVom/companies/000686.SZ/output/company_profile_common_core.v1/bp-work-6a5b666983ccbf5f45693071.json": "2cba099cf504926fbbd29b71800d6a790822de7159c68e37e11e1db89cebf2a6",
+    "/home/python/Quote/data/QuoteBak/company-profile-6hc-b2-6hg-seal-jAQucVom/companies/000027.SZ/output/company_profile_common_core.v1/bp-work-ad8015ea15e329791ef998b5.json": "7b42ea1ca142ae5a67aba2f4c13f61ab7f9654652c332616e130f739b73fbe90",
+    "/home/python/Quote/data/QuoteBak/company-profile-6hc-b2-6hg-seal-jAQucVom/companies/000027.SZ/output/company_profile_common_core.v1/bp-work-215431aa36941347cc4e7b74.json": "af4311266dd6cc4dfc84369d7c1cd4f3ea1321a988e3a3ead472b1e2a9c0044f",
+    "/home/python/Quote/data/QuoteBak/company-profile-6hc-b2-6hg-seal-jAQucVom/companies/000027.SZ/output/company_profile_common_core.v1/bp-work-70729882f02371b72036a3f9.json": "d404043a647a4e601bf406c452abb9f7103ce0808161894c0af3557ca6a44b3f",
+    "/home/python/Quote/data/QuoteBak/company-profile-6hc-b2-6hg-seal-jAQucVom/companies/000090.SZ/output/company_profile_common_core.v1/bp-work-0e2c7319ff45093cb0c2c5ac.json": "778c5266f119def29fd2c00d2980d19453a43831a4d72641ea1e4cca577ede59",
+    "/home/python/Quote/data/QuoteBak/company-profile-6hc-b2-6hg-seal-jAQucVom/companies/000090.SZ/output/company_profile_common_core.v1/bp-work-a63d0c3a3fa785be95c112dc.json": "cff5523b36864a2037bdf1776ad514bdcf37cc478a4554c4652d1491ab858b6d",
+    "/home/python/Quote/data/QuoteBak/company-profile-6hc-b2-6hg-seal-jAQucVom/companies/000090.SZ/output/company_profile_common_core.v1/bp-work-d86c00727f6f7d59667e491c.json": "366d1235fa99883227842363be9bb00b35f6c5a054bcf95e70162e69a8e558e0",
+    "/home/python/Quote/data/QuoteBak/company-profile-6hc-b2-6hg-seal-jAQucVom/companies/600128.SH/output/company_profile_common_core.v1/bp-work-c204bc4586333fdfcc4aad11.json": "c57e0542d30eb5d5822c492f4c8729feb0f4148170c786ca965894689a2dab79",
+    "/home/python/Quote/data/QuoteBak/company-profile-6hc-b2-6hg-seal-jAQucVom/companies/600128.SH/output/company_profile_common_core.v1/bp-work-90d02b130f3b0b0977810276.json": "5923370b96aad5a88311e6a557712f40adcc33aeb4ed272b19e1d63bf8670e57",
+    "/home/python/Quote/data/QuoteBak/company-profile-6hc-b2-6hg-seal-jAQucVom/companies/000301.SZ/output/company_profile_common_core.v1/bp-work-75e3f4ceaaddac776acda38f.json": "c95f08a52250ed0703e12b969469ec0ecf61a48efe7fc0c9a8a42a2aa42a63e4",
+    "/home/python/Quote/data/QuoteBak/company-profile-6hc-b2-6hg-seal-jAQucVom/companies/000301.SZ/output/company_profile_common_core.v1/bp-work-11234172757f64cce1b44d02.json": "c667b44541c1a8d06b8dc1ef1ca79a81ce220bbaa10c51a55ed23bae5c32c526",
+    "/home/python/Quote/data/QuoteBak/company-profile-6hg-a-wYPDcM3W/safe-603197/company_profile_common_core.v1/bp-work-5edba65ac6f4af11f0472dc4.json": "b27fc313efd0e9086b8caa667e646509ac657454873482df38fe9d27b75851f4",
+    "/home/python/Quote/data/QuoteBak/company-profile-6hg-a-wYPDcM3W/safe-603197/company_profile_common_core.v1/bp-work-fb197e09f2141451ebe8e550.json": "ef489b6a6a9b216d47c6be4b595fa2becec370ca17c2739da116013b2125ee01",
+    "/home/python/Quote/data/QuoteBak/company-profile-6hc-b2-6hg-seal-jAQucVom/companies/002028.SZ/output/company_profile_common_core.v1/bp-work-cf08b26e82a6057b4225bb19.json": "93ea92b59cec788abd8eddea912e99ea285738103001c096881f845a943135f7",
+    "/home/python/Quote/data/QuoteBak/company-profile-6hc-b2-6hg-seal-jAQucVom/companies/002028.SZ/output/company_profile_common_core.v1/bp-work-0f3d2921d3772fc4e19a9b76.json": "b33cdf73cbff2866630df3b034ea40e1cd13b07b098fcb3d224832467838d98f",
+    "/home/python/Quote/data/QuoteBak/company-profile-6hc-b2-6hg-seal-jAQucVom/companies/920035.BJ/output/company_profile_common_core.v1/bp-work-d9d96be29e45a103d3e3b066.json": "ef50db49f579df6f638759aada9f23762f2b27aa243b95f2a89fadbf52634551",
+    "/home/python/Quote/data/QuoteBak/company-profile-6hc-b2-6hg-seal-jAQucVom/companies/920035.BJ/output/company_profile_common_core.v1/bp-work-2b4e3834d01ff1b2b5c7dce1.json": "0a3938a456402ae805d0221674a3233582b29b3dfa989deda305a2abfe954279"
+  },
+  "A_source_overrides": {
+    "002797.SZ": "/home/python/Quote/data/QuoteBak/company-profile-6hg-a-wYPDcM3W/safe-002797",
+    "603197.SH": "/home/python/Quote/data/QuoteBak/company-profile-6hg-a-wYPDcM3W/safe-603197"
+  },
+  "HE_safe9": [
+    "603181.SH",
+    "920020.BJ",
+    "920029.BJ",
+    "000428.SZ",
+    "000507.SZ",
+    "603598.SH",
+    "600368.SH",
+    "002707.SZ",
+    "601229.SH"
+  ],
+  "HG11": [
+    "600787.SH",
+    "600919.SH",
+    "002797.SZ",
+    "000686.SZ",
+    "000027.SZ",
+    "000090.SZ",
+    "600128.SH",
+    "000301.SZ",
+    "603197.SH",
+    "002028.SZ",
+    "920035.BJ"
+  ],
+  "original_HG_terminal": {
+    "admissions": {},
+    "completed_ledger": {
+      "physical": 126,
+      "tokens": 4605482
+    },
+    "fixed_denominator": 11,
+    "in_flight": [],
+    "inflight_reserved": {
+      "physical": 0,
+      "tokens": 0
+    },
+    "max_in_flight": 2,
+    "result_classification": "original_eleven_research_successor_not_old_first_run",
+    "results": [
+      {
+        "conservative_tokens": 266943,
+        "failure_detail": null,
+        "failure_key": null,
+        "first_work_ids": [
+          "bp-work-e81778b94882d477ad07d2dc"
+        ],
+        "host_terminal": {
+          "finished_at": 1796705364.4952648,
+          "result": "normal",
+          "runtime_limit_evidence": {
+            "earlier_effective_stop": false,
+            "latest_runtime_bound_monotonic": 1044735.998709653,
+            "observed_monotonic": 1027573.413899903
+          },
+          "runtime_max_sec": 18090,
+          "session_limit": "Linger=no: user-manager/session shutdown may stop this run",
+          "state": "terminal",
+          "stop_grace_sec": 30,
+          "stop_requested": false,
+          "stop_response": null,
+          "telemetry": {
+            "EXIT_CODE": "exited",
+            "EXIT_STATUS": "0",
+            "SERVICE_RESULT": "success"
+          },
+          "unit": "quote-cp-6hb-b18346ddb745fca961faffb8.service"
+        },
+        "instrument_id": "600787.SH",
+        "item": {
+          "instrument_id": "600787.SH",
+          "request_id": "source-review-c8d4cd3f8691ee20a9aff5159f9f4baeb28467e885ebcb3d596479a474fde503",
+          "review_status": "completed_with_open_findings",
+          "source_gap_follow_up": {
+            "reason": "no_core_source_requests",
+            "state": "not_needed"
+          },
+          "state": "completed",
+          "work_id": "bp-work-6149f28029252a867e6a97b1"
+        },
+        "outcome": "completed",
+        "physical_requests": 8,
+        "plan_path": "/home/python/Quote/data/QuoteBak/company-profile-6hc-b2-6hg-seal-jAQucVom/planned/600787.SH.json",
+        "query_export_fresh_equal": true,
+        "run_root": "/home/python/Quote/data/QuoteBak/company-profile-6hc-b2-6hg-seal-jAQucVom/companies/600787.SH/checkpoints/executions/6hg-600787.SH",
+        "state": "completed",
+        "success": true,
+        "terminal_wall": 1796705362.6908119
+      },
+      {
+        "conservative_tokens": 332854,
+        "failure_detail": null,
+        "failure_key": null,
+        "first_work_ids": [],
+        "host_terminal": {
+          "finished_at": 1796705975.4406085,
+          "result": "normal",
+          "runtime_limit_evidence": {
+            "earlier_effective_stop": false,
+            "latest_runtime_bound_monotonic": 1044737.208913786,
+            "observed_monotonic": 1028184.359245539
+          },
+          "runtime_max_sec": 18090,
+          "session_limit": "Linger=no: user-manager/session shutdown may stop this run",
+          "state": "terminal",
+          "stop_grace_sec": 30,
+          "stop_requested": false,
+          "stop_response": null,
+          "telemetry": {
+            "EXIT_CODE": "exited",
+            "EXIT_STATUS": "0",
+            "SERVICE_RESULT": "success"
+          },
+          "unit": "quote-cp-6hb-498df67192892fb84a9647ac.service"
+        },
+        "instrument_id": "600919.SH",
+        "item": {
+          "instrument_id": "600919.SH",
+          "request_id": "6hg-source-review-600919.SH",
+          "review_status": "completed_with_open_findings",
+          "source_gap_follow_up": {
+            "enrichment_plan": {
+              "base_work_id": "bp-work-01fcd3676e76b84198005e2e",
+              "base_workpaper_sha256": "067d0c15df53ff10053e56def26ec583f86798630dac9785dae7fd10e875dbe3",
+              "report": {
+                "document_type": "annual_report",
+                "document_version": "63f6612a6d97530a7572ddf7ead66e8b61c97d7b5c72197e2d0ed94b7c36d566",
+                "instrument_id": "600919.SH",
+                "published_at": "2026-04-28T16:00:00+00:00",
+                "report_id": "asset_ddffa4934f93871ebc3a56fbee9bd509",
+                "report_period": "2025-12-31"
+              },
+              "request_id": "source-gap-6a6b44cbde3e36d8205d111212d0665425a3345eb52ea6038ba1f528f8f0aad7",
+              "schema_version": "company_profile_enrichment.v1",
+              "targets": [
+                {
+                  "element": "revenue_model",
+                  "question": "请在利润表、营业收入附注或经营情况讨论中定位报告期营业收入除利息净收入和手续费及佣金净收入以外的组成项目，逐项给出项目名称、本期金额、集团或本行口径，以及对应的业务活动（如投资收益、公允价值变动、汇兑、其他业务收入）。选定章节只并列给出营业收入、利息净收入和手续费及佣金净收入，没有说明其余部分。"
+                }
+              ]
+            },
+            "review_status": "completed_with_open_findings",
+            "state": "completed",
+            "work_id": "bp-work-c57a2b51f1a54b5cc11b6267"
+          },
+          "state": "completed",
+          "work_id": "bp-work-01fcd3676e76b84198005e2e"
+        },
+        "outcome": "completed",
+        "physical_requests": 11,
+        "plan_path": "/home/python/Quote/data/QuoteBak/company-profile-6hc-b2-6hg-seal-jAQucVom/planned/600919.SH.json",
+        "query_export_fresh_equal": true,
+        "run_root": "/home/python/Quote/data/QuoteBak/company-profile-6hc-b2-6hg-seal-jAQucVom/companies/600919.SH/checkpoints/executions/6hg-600919.SH",
+        "state": "completed",
+        "success": true,
+        "terminal_wall": 1796705971.9852648
+      },
+      {
+        "conservative_tokens": 507281,
+        "failure_detail": null,
+        "failure_key": null,
+        "first_work_ids": [
+          "bp-work-4556e7fb5f33c79b313c3e14"
+        ],
+        "host_terminal": {
+          "finished_at": 1796707033.277326,
+          "result": "normal",
+          "runtime_limit_evidence": {
+            "earlier_effective_stop": false,
+            "latest_runtime_bound_monotonic": 1045664.452213885,
+            "observed_monotonic": 1029242.19596294
+          },
+          "runtime_max_sec": 18090,
+          "session_limit": "Linger=no: user-manager/session shutdown may stop this run",
+          "state": "terminal",
+          "stop_grace_sec": 30,
+          "stop_requested": false,
+          "stop_response": null,
+          "telemetry": {
+            "EXIT_CODE": "exited",
+            "EXIT_STATUS": "0",
+            "SERVICE_RESULT": "success"
+          },
+          "unit": "quote-cp-6hb-5830162a8d9032cc1319f860.service"
+        },
+        "instrument_id": "002797.SZ",
+        "item": {
+          "instrument_id": "002797.SZ",
+          "request_id": "source-review-727253ecd01a8242bbd88f7a2c3c160fe2c6bf2873d061f93228d405e9b2310d",
+          "review_status": "completed_with_open_findings",
+          "source_gap_follow_up": {
+            "enrichment_plan": {
+              "base_work_id": "bp-work-1e23e381636455ed15038d44",
+              "base_workpaper_sha256": "172654881f45bb957941ba5f1c79ef7cfc770902f496eb8745b038dbc9890802",
+              "report": {
+                "document_type": "annual_report",
+                "document_version": "396c735b923c8f1b49caa4a9fdb70c79d045c0732d2ba63d3bacafb8fe43965f",
+                "instrument_id": "002797.SZ",
+                "published_at": "2026-04-28T16:00:00+00:00",
+                "report_id": "asset_f927d70e643e812757d3f832f31fa3d5",
+                "report_period": "2025-12-31"
+              },
+              "request_id": "source-gap-6b30ceabfe3dce7205c27b75de0e43d2d00da3371b30bf6db80180f3cb0a7d04",
+              "schema_version": "company_profile_enrichment.v1",
+              "targets": [
+                {
+                  "element": "revenue_model",
+                  "question": "母公司券商资管业务和创金合信基金管理业务分别向谁收取报酬，主要按什么基础计费，哪些报酬取决于投资业绩？"
+                },
+                {
+                  "element": "revenue_model",
+                  "question": "固定收益客需业务中的债券销售和做市交易分别如何取得收入，其收益机制与自营投资有何区别？"
+                }
+              ]
+            },
+            "review_status": "completed",
+            "state": "completed",
+            "work_id": "bp-work-6baacf2cbefc1af60d2da50c"
+          },
+          "state": "completed",
+          "work_id": "bp-work-1e23e381636455ed15038d44"
+        },
+        "outcome": "completed",
+        "physical_requests": 15,
+        "plan_path": "/home/python/Quote/data/QuoteBak/company-profile-6hc-b2-6hg-seal-jAQucVom/planned/002797.SZ.json",
+        "query_export_fresh_equal": true,
+        "run_root": "/home/python/Quote/data/QuoteBak/company-profile-6hc-b2-6hg-seal-jAQucVom/companies/002797.SZ/checkpoints/executions/6hg-002797.SZ",
+        "state": "completed",
+        "success": true,
+        "terminal_wall": 1796707031.0263164
+      },
+      {
+        "conservative_tokens": 584098,
+        "failure_detail": null,
+        "failure_key": null,
+        "first_work_ids": [
+          "bp-work-6a5b666983ccbf5f45693071"
+        ],
+        "host_terminal": {
+          "finished_at": 1796708471.356644,
+          "result": "normal",
+          "runtime_limit_evidence": {
+            "earlier_effective_stop": false,
+            "latest_runtime_bound_monotonic": 1046275.492197481,
+            "observed_monotonic": 1030680.275277928
+          },
+          "runtime_max_sec": 18090,
+          "session_limit": "Linger=no: user-manager/session shutdown may stop this run",
+          "state": "terminal",
+          "stop_grace_sec": 30,
+          "stop_requested": false,
+          "stop_response": null,
+          "telemetry": {
+            "EXIT_CODE": "exited",
+            "EXIT_STATUS": "0",
+            "SERVICE_RESULT": "success"
+          },
+          "unit": "quote-cp-6hb-b7db429ca6f06eee40619406.service"
+        },
+        "instrument_id": "000686.SZ",
+        "item": {
+          "instrument_id": "000686.SZ",
+          "request_id": "source-review-d0dfd7840df55639fba0dcc1acc2a295743fdaf2191cd950dc418e9f48334f1f",
+          "review_status": "completed_with_open_findings",
+          "source_gap_follow_up": {
+            "reason": "no_core_source_requests",
+            "state": "not_needed"
+          },
+          "state": "completed",
+          "work_id": "bp-work-475744165f45424e2e110e19"
+        },
+        "outcome": "completed",
+        "physical_requests": 14,
+        "plan_path": "/home/python/Quote/data/QuoteBak/company-profile-6hc-b2-6hg-seal-jAQucVom/planned/000686.SZ.json",
+        "query_export_fresh_equal": true,
+        "run_root": "/home/python/Quote/data/QuoteBak/company-profile-6hc-b2-6hg-seal-jAQucVom/companies/000686.SZ/checkpoints/executions/6hg-000686.SZ",
+        "state": "completed",
+        "success": true,
+        "terminal_wall": 1796708468.9375541
+      },
+      {
+        "conservative_tokens": 502850,
+        "failure_detail": null,
+        "failure_key": null,
+        "first_work_ids": [
+          "bp-work-215431aa36941347cc4e7b74"
+        ],
+        "host_terminal": {
+          "finished_at": 1796708984.552501,
+          "result": "normal",
+          "runtime_limit_evidence": {
+            "earlier_effective_stop": false,
+            "latest_runtime_bound_monotonic": 1047333.501277712,
+            "observed_monotonic": 1031193.471135962
+          },
+          "runtime_max_sec": 18090,
+          "session_limit": "Linger=no: user-manager/session shutdown may stop this run",
+          "state": "terminal",
+          "stop_grace_sec": 30,
+          "stop_requested": false,
+          "stop_response": null,
+          "telemetry": {
+            "EXIT_CODE": "exited",
+            "EXIT_STATUS": "0",
+            "SERVICE_RESULT": "success"
+          },
+          "unit": "quote-cp-6hb-cf42b8281b4bd095eb295bce.service"
+        },
+        "instrument_id": "000027.SZ",
+        "item": {
+          "instrument_id": "000027.SZ",
+          "request_id": "source-review-802004b3dc547599093bc0a18cf7914be01e606c9e4d62ff37c9dd2ee40e96eb",
+          "review_status": "completed_with_open_findings",
+          "source_gap_follow_up": {
+            "enrichment_plan": {
+              "base_work_id": "bp-work-ad8015ea15e329791ef998b5",
+              "base_workpaper_sha256": "17c2264b10d505e814930d9a00196a6d71092c81d1752e76c0cad9e3d201d996",
+              "report": {
+                "document_type": "annual_report",
+                "document_version": "f44dd074f730046eb6775e90b183ebc5b625de3aa6a34ef6f78f35fbef7780ba",
+                "instrument_id": "000027.SZ",
+                "published_at": "2026-04-16T16:00:00+00:00",
+                "report_id": "asset_3fb104f28030426e04d2b2a2b10db9c0",
+                "report_period": "2025-12-31"
+              },
+              "request_id": "source-gap-673ffbc1a6e86894d51ff00f9efe7d57e8f1908cc56891d1541446fd03056b4f",
+              "schema_version": "company_profile_enrichment.v1",
+              "targets": [
+                {
+                  "element": "revenue_model",
+                  "question": "深圳能源2025年度已运营的垃圾焚烧发电、环卫服务和PPP项目中，报告对典型项目分别披露了哪些合同交付、付款方和结算依据？如同一项目同时涉及建设、运营、垃圾处理或上网售电，报告如何区分这些对价？"
+                },
+                {
+                  "element": "products_services",
+                  "question": "深圳能源2025年度数智服务板块有哪些已向集团外客户实际交付的产品或服务？如有披露，集团在相关数智或综合能源项目中承担什么职责、交付什么成果、按什么方式取得对价？"
+                }
+              ]
+            },
+            "review_status": "completed_with_open_findings",
+            "state": "completed",
+            "work_id": "bp-work-70729882f02371b72036a3f9"
+          },
+          "state": "completed",
+          "work_id": "bp-work-ad8015ea15e329791ef998b5"
+        },
+        "outcome": "completed",
+        "physical_requests": 15,
+        "plan_path": "/home/python/Quote/data/QuoteBak/company-profile-6hc-b2-6hg-seal-jAQucVom/planned/000027.SZ.json",
+        "query_export_fresh_equal": true,
+        "run_root": "/home/python/Quote/data/QuoteBak/company-profile-6hc-b2-6hg-seal-jAQucVom/companies/000027.SZ/checkpoints/executions/6hg-000027.SZ",
+        "state": "completed",
+        "success": true,
+        "terminal_wall": 1796708982.3249936
+      },
+      {
+        "conservative_tokens": 383224,
+        "failure_detail": null,
+        "failure_key": null,
+        "first_work_ids": [
+          "bp-work-c204bc4586333fdfcc4aad11"
+        ],
+        "host_terminal": {
+          "finished_at": 1796710472.1852627,
+          "result": "normal",
+          "runtime_limit_evidence": {
+            "earlier_effective_stop": false,
+            "latest_runtime_bound_monotonic": 1049284.747086275,
+            "observed_monotonic": 1032681.103895726
+          },
+          "runtime_max_sec": 18090,
+          "session_limit": "Linger=no: user-manager/session shutdown may stop this run",
+          "state": "terminal",
+          "stop_grace_sec": 30,
+          "stop_requested": false,
+          "stop_response": null,
+          "telemetry": {
+            "EXIT_CODE": "exited",
+            "EXIT_STATUS": "0",
+            "SERVICE_RESULT": "success"
+          },
+          "unit": "quote-cp-6hb-9aa8c625f99efc1ac3138d11.service"
+        },
+        "instrument_id": "600128.SH",
+        "item": {
+          "instrument_id": "600128.SH",
+          "request_id": "source-review-0209e534249155d230d270006da056ec818a3a81f1b23da761cb53f8365a0665",
+          "review_status": "completed_with_open_findings",
+          "source_gap_follow_up": {
+            "reason": "no_core_source_requests",
+            "state": "not_needed"
+          },
+          "state": "completed",
+          "work_id": "bp-work-90d02b130f3b0b0977810276"
+        },
+        "outcome": "completed",
+        "physical_requests": 9,
+        "plan_path": "/home/python/Quote/data/QuoteBak/company-profile-6hc-b2-6hg-seal-jAQucVom/planned/600128.SH.json",
+        "query_export_fresh_equal": true,
+        "run_root": "/home/python/Quote/data/QuoteBak/company-profile-6hc-b2-6hg-seal-jAQucVom/companies/600128.SH/checkpoints/executions/6hg-600128.SH",
+        "state": "completed",
+        "success": true,
+        "terminal_wall": 1796710469.8783696
+      },
+      {
+        "conservative_tokens": 554184,
+        "failure_detail": null,
+        "failure_key": null,
+        "first_work_ids": [
+          "bp-work-a63d0c3a3fa785be95c112dc"
+        ],
+        "host_terminal": {
+          "finished_at": 1796710737.2331746,
+          "result": "normal",
+          "runtime_limit_evidence": {
+            "earlier_effective_stop": false,
+            "latest_runtime_bound_monotonic": 1048771.553992196,
+            "observed_monotonic": 1032946.151808546
+          },
+          "runtime_max_sec": 18090,
+          "session_limit": "Linger=no: user-manager/session shutdown may stop this run",
+          "state": "terminal",
+          "stop_grace_sec": 30,
+          "stop_requested": false,
+          "stop_response": null,
+          "telemetry": {
+            "EXIT_CODE": "exited",
+            "EXIT_STATUS": "0",
+            "SERVICE_RESULT": "success"
+          },
+          "unit": "quote-cp-6hb-52fcb457863ce57a20c89a99.service"
+        },
+        "instrument_id": "000090.SZ",
+        "item": {
+          "instrument_id": "000090.SZ",
+          "request_id": "source-review-d2746beeb8f74d552d2e164ab2403b28f3eabbe0d054416c26130bc7f50dfc15",
+          "review_status": "completed_with_open_findings",
+          "source_gap_follow_up": {
+            "enrichment_plan": {
+              "base_work_id": "bp-work-d86c00727f6f7d59667e491c",
+              "base_workpaper_sha256": "c72984b0c085eaf1de3e197916dab26e39ea7f5681215da46abab9d1930d9469",
+              "report": {
+                "document_type": "annual_report",
+                "document_version": "64ecdad2e6395d1f9f94137ad4a13619e823c05150b87fe9d50f55d9040e33d6",
+                "instrument_id": "000090.SZ",
+                "published_at": "2026-04-20T16:00:00+00:00",
+                "report_id": "asset_7199be8e3640cea030aa3fd5fb0a7fda",
+                "report_period": "2025-12-31"
+              },
+              "request_id": "source-gap-5e17ab8eada839885a7c3ac4930ff696452dbea2cfaa47d6545d8fa163a70097",
+              "schema_version": "company_profile_enrichment.v1",
+              "targets": [
+                {
+                  "element": "revenue_model",
+                  "question": "城市基础设施管养业务中，道路、桥梁和隧道的日常养护及应急抢险由谁委托、由谁付费，合同按什么依据计价和结算？"
+                },
+                {
+                  "element": "revenue_model",
+                  "question": "在报告列举的城中村改造前期服务和学校代建项目中，公司分别受托交付什么成果，由谁按什么依据支付服务对价？"
+                },
+                {
+                  "element": "revenue_model",
+                  "question": "物业管理和城市空间服务分别向谁提供服务、由谁付费，服务费用如何确定和结算？"
+                }
+              ]
+            },
+            "review_status": "completed_with_open_findings",
+            "state": "completed",
+            "work_id": "bp-work-0e2c7319ff45093cb0c2c5ac"
+          },
+          "state": "completed",
+          "work_id": "bp-work-d86c00727f6f7d59667e491c"
+        },
+        "outcome": "completed",
+        "physical_requests": 16,
+        "plan_path": "/home/python/Quote/data/QuoteBak/company-profile-6hc-b2-6hg-seal-jAQucVom/planned/000090.SZ.json",
+        "query_export_fresh_equal": true,
+        "run_root": "/home/python/Quote/data/QuoteBak/company-profile-6hc-b2-6hg-seal-jAQucVom/companies/000090.SZ/checkpoints/executions/6hg-000090.SZ",
+        "state": "completed",
+        "success": true,
+        "terminal_wall": 1796710734.7587893
+      },
+      {
+        "conservative_tokens": 465199,
+        "failure_detail": null,
+        "failure_key": null,
+        "first_work_ids": [
+          "bp-work-75e3f4ceaaddac776acda38f"
+        ],
+        "host_terminal": {
+          "finished_at": 1796711821.948482,
+          "result": "normal",
+          "runtime_limit_evidence": {
+            "earlier_effective_stop": false,
+            "latest_runtime_bound_monotonic": 1050772.406274789,
+            "observed_monotonic": 1034030.867116864
+          },
+          "runtime_max_sec": 18090,
+          "session_limit": "Linger=no: user-manager/session shutdown may stop this run",
+          "state": "terminal",
+          "stop_grace_sec": 30,
+          "stop_requested": false,
+          "stop_response": null,
+          "telemetry": {
+            "EXIT_CODE": "exited",
+            "EXIT_STATUS": "0",
+            "SERVICE_RESULT": "success"
+          },
+          "unit": "quote-cp-6hb-09ea9464b9e11107a2433348.service"
+        },
+        "instrument_id": "000301.SZ",
+        "item": {
+          "instrument_id": "000301.SZ",
+          "request_id": "source-review-ebaa14e443e60811866553b01a52c4d938b238b98f7dc2d4eab5c6b5dec2d97e",
+          "review_status": "completed_with_open_findings",
+          "source_gap_follow_up": {
+            "reason": "no_core_source_requests",
+            "state": "not_needed"
+          },
+          "state": "completed",
+          "work_id": "bp-work-11234172757f64cce1b44d02"
+        },
+        "outcome": "completed",
+        "physical_requests": 10,
+        "plan_path": "/home/python/Quote/data/QuoteBak/company-profile-6hc-b2-6hg-seal-jAQucVom/planned/000301.SZ.json",
+        "query_export_fresh_equal": true,
+        "run_root": "/home/python/Quote/data/QuoteBak/company-profile-6hc-b2-6hg-seal-jAQucVom/companies/000301.SZ/checkpoints/executions/6hg-000301.SZ",
+        "state": "completed",
+        "success": true,
+        "terminal_wall": 1796711819.8576548
+      },
+      {
+        "conservative_tokens": 397733,
+        "failure_detail": null,
+        "failure_key": null,
+        "first_work_ids": [
+          "bp-work-5edba65ac6f4af11f0472dc4"
+        ],
+        "host_terminal": {
+          "finished_at": 1796712156.513608,
+          "result": "normal",
+          "runtime_limit_evidence": {
+            "earlier_effective_stop": false,
+            "latest_runtime_bound_monotonic": 1051037.524752433,
+            "observed_monotonic": 1034365.432243155
+          },
+          "runtime_max_sec": 18090,
+          "session_limit": "Linger=no: user-manager/session shutdown may stop this run",
+          "state": "terminal",
+          "stop_grace_sec": 30,
+          "stop_requested": false,
+          "stop_response": null,
+          "telemetry": {
+            "EXIT_CODE": "exited",
+            "EXIT_STATUS": "0",
+            "SERVICE_RESULT": "success"
+          },
+          "unit": "quote-cp-6hb-580330d1fbb6e29313c940b6.service"
+        },
+        "instrument_id": "603197.SH",
+        "item": {
+          "instrument_id": "603197.SH",
+          "request_id": "source-review-ead37f87d03708f5541f756ef52cce167e53f0494c7e3ed4c364c7861cda0753",
+          "review_status": "completed_with_open_findings",
+          "source_gap_follow_up": {
+            "reason": "no_core_source_requests",
+            "state": "not_needed"
+          },
+          "state": "completed",
+          "work_id": "bp-work-fb197e09f2141451ebe8e550"
+        },
+        "outcome": "completed",
+        "physical_requests": 10,
+        "plan_path": "/home/python/Quote/data/QuoteBak/company-profile-6hc-b2-6hg-seal-jAQucVom/planned/603197.SH.json",
+        "query_export_fresh_equal": true,
+        "run_root": "/home/python/Quote/data/QuoteBak/company-profile-6hc-b2-6hg-seal-jAQucVom/companies/603197.SH/checkpoints/executions/6hg-603197.SH",
+        "state": "completed",
+        "success": true,
+        "terminal_wall": 1796712154.2587645
+      },
+      {
+        "conservative_tokens": 259747,
+        "failure_detail": null,
+        "failure_key": null,
+        "first_work_ids": [
+          "bp-work-cf08b26e82a6057b4225bb19"
+        ],
+        "host_terminal": {
+          "finished_at": 1796712544.931022,
+          "result": "normal",
+          "runtime_limit_evidence": {
+            "earlier_effective_stop": false,
+            "latest_runtime_bound_monotonic": 1052121.9711147458,
+            "observed_monotonic": 1034753.849656321
+          },
+          "runtime_max_sec": 18090,
+          "session_limit": "Linger=no: user-manager/session shutdown may stop this run",
+          "state": "terminal",
+          "stop_grace_sec": 30,
+          "stop_requested": false,
+          "stop_response": null,
+          "telemetry": {
+            "EXIT_CODE": "exited",
+            "EXIT_STATUS": "0",
+            "SERVICE_RESULT": "success"
+          },
+          "unit": "quote-cp-6hb-57a1b5da730bbdd093cd86fc.service"
+        },
+        "instrument_id": "002028.SZ",
+        "item": {
+          "instrument_id": "002028.SZ",
+          "request_id": "source-review-8359eb8876768ef1cd197b7d79237a69b7ec1cfa637e21459bee712dcae476dc",
+          "review_status": "completed_with_open_findings",
+          "source_gap_follow_up": {
+            "reason": "no_core_source_requests",
+            "state": "not_needed"
+          },
+          "state": "completed",
+          "work_id": "bp-work-0f3d2921d3772fc4e19a9b76"
+        },
+        "outcome": "completed",
+        "physical_requests": 9,
+        "plan_path": "/home/python/Quote/data/QuoteBak/company-profile-6hc-b2-6hg-seal-jAQucVom/planned/002028.SZ.json",
+        "query_export_fresh_equal": true,
+        "run_root": "/home/python/Quote/data/QuoteBak/company-profile-6hc-b2-6hg-seal-jAQucVom/companies/002028.SZ/checkpoints/executions/6hg-002028.SZ",
+        "state": "completed",
+        "success": true,
+        "terminal_wall": 1796712542.8550756
+      },
+      {
+        "conservative_tokens": 351369,
+        "failure_detail": null,
+        "failure_key": null,
+        "first_work_ids": [
+          "bp-work-2b4e3834d01ff1b2b5c7dce1"
+        ],
+        "host_terminal": {
+          "finished_at": 1796713283.4754746,
+          "result": "normal",
+          "runtime_limit_evidence": {
+            "earlier_effective_stop": false,
+            "latest_runtime_bound_monotonic": 1052456.425993188,
+            "observed_monotonic": 1035492.394097981
+          },
+          "runtime_max_sec": 18090,
+          "session_limit": "Linger=no: user-manager/session shutdown may stop this run",
+          "state": "terminal",
+          "stop_grace_sec": 30,
+          "stop_requested": false,
+          "stop_response": null,
+          "telemetry": {
+            "EXIT_CODE": "exited",
+            "EXIT_STATUS": "0",
+            "SERVICE_RESULT": "success"
+          },
+          "unit": "quote-cp-6hb-31bd64c1424ccb8cc326b016.service"
+        },
+        "instrument_id": "920035.BJ",
+        "item": {
+          "instrument_id": "920035.BJ",
+          "request_id": "source-review-5e176c98365b9e587e7e6bc5de6782f70ed0f092bbb5e2264b5d525a532f5f38",
+          "review_status": "completed",
+          "source_gap_follow_up": {
+            "reason": "no_core_source_requests",
+            "state": "not_needed"
+          },
+          "state": "completed",
+          "work_id": "bp-work-d9d96be29e45a103d3e3b066"
+        },
+        "outcome": "completed",
+        "physical_requests": 9,
+        "plan_path": "/home/python/Quote/data/QuoteBak/company-profile-6hc-b2-6hg-seal-jAQucVom/planned/920035.BJ.json",
+        "query_export_fresh_equal": true,
+        "run_root": "/home/python/Quote/data/QuoteBak/company-profile-6hc-b2-6hg-seal-jAQucVom/companies/920035.BJ/checkpoints/executions/6hg-920035.BJ",
+        "state": "completed",
+        "success": true,
+        "terminal_wall": 1796713281.3033707
+      }
+    ],
+    "scope": "original_eleven_research_delivery",
+    "state": "terminal",
+    "stop_reason": null,
+    "terminal_unknown_reserved": {
+      "physical": 0,
+      "tokens": 0
+    },
+    "undispatched": []
+  },
+  "query_export_fresh_equal": true,
+  "source_annual_equal": true,
+  "no_HE_JS_seed_imported": true,
+  "quality_pass_claim": false,
+  "main_writes": 0,
+  "old_scores_unchanged": true
+}

@@ -1,0 +1,168 @@
+{
+  "operator": "A",
+  "basis": "independent_original_PDF_core_high_risk_and_underpopulation_supplement_review",
+  "instrument_id": "002028.SZ",
+  "binding": {
+    "report": {
+      "instrument_id": "002028.SZ",
+      "report_id": "asset_44bc76fde66dde5b4d5e6fb3a5849f29",
+      "document_version": "ba7058e704759a6e59b21f5d4340dd8082eeec24839354bfece02c2ed4558ecd",
+      "report_period": "2025-12-31",
+      "published_at": "2026-04-17T16:00:00+00:00",
+      "document_type": "annual_report"
+    },
+    "export_sha256": "84b123875ba8400dfb5e6a1ddbcaf468f2fba8fef186a9b102928c7e8cb472cf",
+    "readings": [
+      {
+        "work_id": "bp-work-cf08b26e82a6057b4225bb19",
+        "record_sha256": "93ea92b59cec788abd8eddea912e99ea285738103001c096881f845a943135f7"
+      },
+      {
+        "work_id": "bp-work-0f3d2921d3772fc4e19a9b76",
+        "record_sha256": "b33cdf73cbff2866630df3b034ea40e1cd13b07b098fcb3d224832467838d98f"
+      }
+    ]
+  },
+  "sampling": {
+    "seed": "6hg-original-eleven-20261208-source-check-v1",
+    "total": 30,
+    "required_ids": [
+      "bs-n1",
+      "bs-n2",
+      "bs-n3",
+      "bs-n4",
+      "ps-n1",
+      "ps-n2",
+      "ps-n3",
+      "rm-n1",
+      "rm-n2",
+      "rm-n3",
+      "sm-f1",
+      "sm-f2",
+      "sm-f3",
+      "oi-f1",
+      "oi-f2",
+      "cc-f1",
+      "cc-f2",
+      "cc-f3",
+      "od-f1",
+      "mc-f1",
+      "mc-n1",
+      "mc-n2"
+    ],
+    "supplement_target": 20,
+    "supplement_population": 8,
+    "supplement_checked_ids": [
+      "sm-n1",
+      "sm-n2",
+      "oi-n1",
+      "oi-n2",
+      "cc-n1",
+      "od-n1",
+      "od-n2",
+      "mc-n3"
+    ],
+    "underpopulation_all_checked": true
+  },
+  "physical_PDF_pages_read": [
+    11,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    21,
+    25,
+    84,
+    182
+  ],
+  "core": {
+    "C1": {
+      "supported": true,
+      "fact_ids": [
+        "bs-n1",
+        "bs-n2"
+      ],
+      "pages": [
+        14,
+        84
+      ]
+    },
+    "C2": {
+      "supported": true,
+      "fact_ids": [
+        "bs-n2",
+        "ps-n1",
+        "ps-n2",
+        "ps-n3",
+        "sm-f3"
+      ],
+      "pages": [
+        11,
+        14,
+        17
+      ]
+    },
+    "C3": {
+      "supported": true,
+      "fact_ids": [
+        "rm-n1",
+        "rm-n2",
+        "rm-n3",
+        "ps-n2",
+        "cc-f2"
+      ],
+      "pages": [
+        11,
+        17
+      ]
+    }
+  },
+  "automatic_quality": {
+    "current_protocol_objects_total": 30,
+    "current_protocol_objects_checked": 30,
+    "supported_current_protocol_objects": 30,
+    "known_incorrect": 0,
+    "unconfirmed_in_audited_scope": 0,
+    "duplicate_groups": [
+      [
+        "bs-n3",
+        "mc-n1"
+      ],
+      [
+        "rm-n2",
+        "rm-n3",
+        "oi-n1"
+      ],
+      [
+        "sm-f1",
+        "sm-n1"
+      ],
+      [
+        "sm-f3",
+        "sm-n2"
+      ],
+      [
+        "mc-f1",
+        "mc-n2"
+      ]
+    ],
+    "non_economic_disclosures_excluded": [
+      "mc-n3"
+    ],
+    "unique_source_supported_research_bundles_checked": 23,
+    "supported_unique_bundles": 23,
+    "initial_draft_accuracy": "not_fully_rescored",
+    "historical_scores_used": false
+  },
+  "limits": [
+    "30actual current objects source-checked;23economic bundles after overlapping consolidation/order-production/scale/composition/investment totals and1disclosure-state-only object.13APIgaps and10limited states retained;nullmetricsarequoteddata,notcompletecomputationalcoverage.",
+    "All6majorbusinesslinesarepresent;nomissingEPC,powerelectronicsorstorageconcealedbylarge-switch/transformerfigures. ProducttechnicalkVratingsnotcalledproductioncapacity;device/EPCsalesnotpowergeneration/saleselectricity.",
+    "Source182explicitlyhasnoreportablesegmentfinancialdisclosure;product/operatingbusinesscategoryslicesinMD&Aareseparatefromformalreportablesegments. Thetextdoesnotinvent5or6IFRS/CASsegments. Existingnullproductmetricsarenotpromotedtosegment-computationalfigures.",
+    "Source15reportsorder288.91亿元excludingtax,revenue215.39亿元andnetprofit31.50亿元;notaddingordersasincome. Source18rawmaterialcost12519346043.60元/83.96%iscompanyMD&Aindustryclassification,notanexternalChina-industrytotal.",
+    "Source16supercapacitorsgraduallymovingfrompilotstobatchapplicationspreservesdegree/time;doesnotassertallfuturemicrogrid/DCopportunitiesarecurrentrevenues. Sixfigureinvestmentprogressisconstructionstage,notbusinessoutput.",
+    "Source19/84explicitlyrecords63subsidiariesand3domestic+4overseasnew/1domestic+1overseasclosed. Nofalse 'nochangetoallbusiness'fromcheckboxmc-n3;itisonlydisclosurestatusandnotcountedaseconomicaccuracy.",
+    "No A override/new supplier call,mainwrite,tailwindoworwhole-report/formalunseenclaim. Sourcebindings/actualquery-export-freshresult remainoriginal."
+  ]
+}

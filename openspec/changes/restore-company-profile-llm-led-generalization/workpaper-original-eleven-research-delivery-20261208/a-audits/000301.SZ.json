@@ -1,0 +1,169 @@
+{
+  "operator": "A",
+  "basis": "independent_original_PDF_core_high_risk_and_underpopulation_supplement_review",
+  "instrument_id": "000301.SZ",
+  "binding": {
+    "report": {
+      "instrument_id": "000301.SZ",
+      "report_id": "asset_325928f4d239f2a6be9f24e8d0adeac7",
+      "document_version": "da3ed137a85d3217cc60a56dfa656268423831fbeb194b3be9658b3ea1b8d2fc",
+      "report_period": "2025-12-31",
+      "published_at": "2026-04-28T16:00:00+00:00",
+      "document_type": "annual_report"
+    },
+    "export_sha256": "570790b44448446f9ee00b9b4029ca9419d07d80ac8b7ca4f6922162c1bead25",
+    "readings": [
+      {
+        "work_id": "bp-work-75e3f4ceaaddac776acda38f",
+        "record_sha256": "c95f08a52250ed0703e12b969469ec0ecf61a48efe7fc0c9a8a42a2aa42a63e4"
+      },
+      {
+        "work_id": "bp-work-11234172757f64cce1b44d02",
+        "record_sha256": "c667b44541c1a8d06b8dc1ef1ca79a81ce220bbaa10c51a55ed23bae5c32c526"
+      }
+    ]
+  },
+  "sampling": {
+    "seed": "6hg-original-eleven-20261208-source-check-v1",
+    "total": 32,
+    "required_ids": [
+      "bs-001",
+      "bs-002",
+      "bs-003",
+      "ps-001",
+      "ps-002",
+      "rm-003",
+      "rm-004",
+      "sm-001",
+      "sm-002",
+      "sm-003",
+      "sm-004",
+      "sm-005",
+      "sm-006",
+      "sm-007",
+      "oi-f001",
+      "ccm-f001",
+      "od-f001",
+      "mc-f001",
+      "mc-001",
+      "mc-002",
+      "mc-003"
+    ],
+    "supplement_target": 20,
+    "supplement_population": 11,
+    "supplement_checked_ids": [
+      "ps-003",
+      "sc-001",
+      "oi-002",
+      "oi-003",
+      "oi-004",
+      "ccm-001",
+      "ccm-003",
+      "od-001",
+      "od-002",
+      "od-003",
+      "od-004"
+    ],
+    "underpopulation_all_checked": true
+  },
+  "physical_PDF_pages_read": [
+    9,
+    10,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    23,
+    24,
+    25,
+    26,
+    29,
+    31
+  ],
+  "core": {
+    "C1": {
+      "supported": true,
+      "fact_ids": [
+        "bs-001",
+        "bs-002",
+        "bs-003"
+      ],
+      "pages": [
+        12,
+        13
+      ]
+    },
+    "C2": {
+      "supported": true,
+      "fact_ids": [
+        "ps-001",
+        "ps-002",
+        "sm-003",
+        "sm-004"
+      ],
+      "pages": [
+        13,
+        14,
+        24
+      ]
+    },
+    "C3": {
+      "supported": true,
+      "fact_ids": [
+        "ps-001",
+        "bs-002",
+        "rm-003",
+        "rm-004",
+        "oi-002",
+        "oi-003",
+        "oi-004",
+        "ccm-001"
+      ],
+      "pages": [
+        12,
+        13,
+        15
+      ],
+      "limits": "Manufacture/sale,raw-material integration and polyester direct sale/payment mechanisms present; not every petrochemical credit exception or product tariff is needed. No internal intermediate output added as external sales."
+    }
+  },
+  "automatic_quality": {
+    "current_protocol_objects_total": 32,
+    "current_protocol_objects_checked": 32,
+    "supported_current_protocol_objects": 32,
+    "known_incorrect": 0,
+    "unconfirmed_in_audited_scope": 0,
+    "duplicate_groups": [
+      [
+        "sm-001",
+        "mc-001",
+        "sc-001"
+      ],
+      [
+        "sm-005",
+        "ccm-003"
+      ],
+      [
+        "od-f001",
+        "od-002"
+      ]
+    ],
+    "non_economic_disclosures_excluded": [],
+    "unique_source_supported_research_bundles_checked": 28,
+    "supported_unique_bundles": 28,
+    "initial_draft_accuracy": "not_fully_rescored",
+    "historical_scores_used": false
+  },
+  "limits": [
+    "All32current objects source-checked;28economic bundles after overlapping result-turnaround,geographic mix anddifferentiated-polyester descriptions. Existing4limitedstates/11gapsretained; no A edit or new supplier call.",
+    "Physicalpagesareonegreaterthanprinted;coverpage1OCRrequirementdoesnotmeanbusinesspagesunreadable. Neither model oil/coal/gas feedstock pathways nor EVA/POE photovoltaic uses imply owningmines,gasproduction,PVmodulesorpowerplants.",
+    "Source12-13/17/24 supportdesign/rawprocessingcapacity,notactualannualproduction. 1600/240/70/630separatecapacitiesnotadded;approximately360/60andgreater-than90%retainqualifiers. Existingunclearfactscopeplusindividuallyboundsubsidiary/groupmetricscorrectlyseparatemixedsubjects.",
+    "sm-001105.82%and79.54%copyreportedcomparisonagainstnegative2024netincome;wordingrecordsrecovery/turnaround,notanindependentnormalgrowthcalculation. Source29assetmix6.23%/-6.01%iscopiedas比重增减,notrecastasrelativefixedassetgrowth.",
+    "Modelacceptedsource-backed32currentfacts;missing/rejectedrepairtargetsarenotfilledbyA. Coredescriptionisadequatewithoutpretendingeveryoptionalpurchase/paymentdetailwasacquired.",
+    "Source16AIplatformisin-houseandfuture数智员工extensionsremainfuture;notinferredexternalplatformsales. Source16/23EVA+40capacityandQ3POEoperationarecurrentstatedevents,notfutureplans. Groupresultturnarounddoesnotmeanallsegmentprofitsareknown.",
+    "Noformalunseenorwhole-reportcompletenessclaim;originalHEandearlierfailuresremainseparate,asdoanyexistingnumeric/subjectrestrictions."
+  ]
+}

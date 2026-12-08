@@ -1,0 +1,45 @@
+{
+  "operator": "A",
+  "basis": "independent_original_source_scope_review",
+  "instrument_id": "002797.SZ",
+  "report": {
+    "instrument_id": "002797.SZ",
+    "report_id": "asset_f927d70e643e812757d3f832f31fa3d5",
+    "document_version": "396c735b923c8f1b49caa4a9fdb70c79d045c0732d2ba63d3bacafb8fe43965f",
+    "report_period": "2025-12-31",
+    "published_at": "2026-04-28T16:00:00+00:00",
+    "document_type": "annual_report"
+  },
+  "reading_work_id": "bp-work-6baacf2cbefc1af60d2da50c",
+  "facts": [
+    {
+      "fact_id": "F-REV-004",
+      "fact_sha256": "4946a506beb7ec1f9ea3f13356b1a58c4975fceb9ec6c1870595fed2dcc66d9d",
+      "evidence_ids": [
+        "source-0011"
+      ],
+      "text": "做市交易业务方面，公司按投资属性及业务品种实施专人专岗报价交易机制，强化客户联动，持续提升做市、定价及交易能力，以助力市场流动性提升；报告未明确披露该业务收入的具体计费基础。"
+    },
+    {
+      "fact_id": "F-REV-005",
+      "fact_sha256": "4c6fc8e8c6102ca08496cacb0fd799324636fcbb59b90d59d57f592b17c88328",
+      "evidence_ids": [
+        "source-0012"
+      ],
+      "text": "债券销售业务方面，公司主要参与国债、地方政府债、政策性金融债、非金融企业债务融资工具等固定收益产品的参团及销售，深度覆盖银行、基金、保险、信托、财务公司等投资机构，并通过专业服务提升客户黏性与满意度；报告未明确披露该业务收入的具体计费基础。"
+    }
+  ],
+  "classification": "two_report_wide_nondisclosure_wordings_not_fully_confirmed_not_proved_false",
+  "source_pages": [
+    21,
+    30,
+    31,
+    50,
+    160,
+    227
+  ],
+  "inspection": "Original clauses and targeted full-PDF term search for做市交易/债券销售/做市收入 support actual roles and no specified rate in those located passages; this does not prove report-wide absence under other wording. Generic underwriting recognition on160 is not a fee formula for every sale/making activity.",
+  "decision": "Keep both factual descriptions; existing UseReview source_checked plus explicit limitation qualifies negative wording to the actually inspected material. Do not rewrite raw facts, promote unconfirmed automatic assertions, infer a rate, delete the portrait or send more models.",
+  "limitation": "其中“报告未明确披露”仅按本次所引/核查材料未获取具体计费基础理解；不能据此认定整份年报不存在相关披露，不能把承销通用会计政策外推为所有销售/做市的计费公式。主体服务描述可研究，具体计费仍标建议获取。",
+  "new_supplier_calls": 0
+}
