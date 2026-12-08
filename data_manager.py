@@ -32388,11 +32388,7 @@ class DataManager:
                         persisted_title = _normalize_title_text(
                             persisted_row.get("announcement_title")
                         )
-                        if (
-                            expected_title
-                            and persisted_title
-                            and persisted_title != expected_title
-                        ):
+                        if expected_title != persisted_title:
                             can_reuse = False
                             break
                         raw_payload_value = persisted_row.get(
@@ -33471,11 +33467,39 @@ class DataManager:
             )
             return None
         if not gates.get("semantic_verification_complete"):
-            dm_logger.info(
-                "[DataManager] CNInfo resume requires semantic repair: event=%s",
-                event.get("source_event_key"),
-            )
-            return None
+            verified_with_conflicts = False
+            if normalized.get("semantic_verifier_conflicts"):
+                conflict_free_probe = deepcopy(result)
+                conflict_free_probe["semantic_verifier_conflicts"] = []
+                try:
+                    _, probe_gates, _ = validate_analysis(
+                        conflict_free_probe,
+                        instrument_id=str(event.get("instrument_id") or ""),
+                        source_event_key=str(
+                            event.get("source_event_key") or ""
+                        ),
+                        pages=pages,
+                        allowed_start=allowed_start,
+                        allowed_end=allowed_end,
+                        source_profile=event.get("source_profile"),
+                        action_type=event.get("action_type"),
+                        candidate_titles=[
+                            str(item.get("announcement_title") or "")
+                            for item in event.get("candidates") or []
+                            if isinstance(item, dict)
+                        ],
+                    )
+                    verified_with_conflicts = bool(
+                        probe_gates.get("semantic_verification_complete")
+                    )
+                except Exception:
+                    verified_with_conflicts = False
+            if not verified_with_conflicts:
+                dm_logger.info(
+                    "[DataManager] CNInfo resume requires semantic repair: event=%s",
+                    event.get("source_event_key"),
+                )
+                return None
         for key, value in result.items():
             if str(key).startswith("_") and key not in normalized:
                 normalized[key] = value

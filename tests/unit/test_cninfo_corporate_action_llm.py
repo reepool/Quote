@@ -384,6 +384,54 @@ def test_resume_revalidates_successful_semantics_and_retries_failed_verifier():
     ) is None
 
 
+def test_resume_revalidation_reuses_completed_manual_review_with_verifier_conflicts():
+    page = _page()
+    result = _v3_result(page)
+    result.update({
+        "analysis_status": "manual_required",
+        "_semantic_verifier": {"status": "success"},
+        "semantic_verifier_conflicts": [
+            "Converted shares are not distributed to original shareholders."
+        ],
+    })
+    analysis = {
+        "analysis_id": 2,
+        "analysis_key": "analysis-key-conflict",
+        "instrument_id": "000001.SZ",
+        "source_event_key": "event-1",
+        "validation_status": "manual_required",
+        "result": result,
+    }
+    event = {
+        "instrument_id": "000001.SZ",
+        "source_event_key": "event-1",
+        "source_profile": "cninfo_dividend",
+        "action_type": "dividend",
+        "candidates": [{"announcement_title": "权益分派实施公告"}],
+    }
+    reused = DataManager()._revalidate_resumable_cninfo_analysis(
+        analysis=analysis,
+        event=event,
+        pages=[page],
+        allowed_start=date(2026, 1, 1),
+        allowed_end=date(2026, 12, 31),
+    )
+    assert reused is not None
+    assert reused["validation_status"] == "manual_required"
+    assert reused["gate_results"]["semantic_verifier_no_conflict"] is False
+    assert reused["gate_results"]["semantic_verification_complete"] is False
+
+    incomplete_with_conflict = deepcopy(analysis)
+    incomplete_with_conflict["result"]["semantic_verifications"] = []
+    assert DataManager()._revalidate_resumable_cninfo_analysis(
+        analysis=incomplete_with_conflict,
+        event=event,
+        pages=[page],
+        allowed_start=date(2026, 1, 1),
+        allowed_end=date(2026, 12, 31),
+    ) is None
+
+
 def test_current_native_all_gate_candidate_is_auto_promotable():
     page, status, gates, normalized = _eligible_auto_promotion_case()
     decision = classify_auto_promotion_eligibility(
