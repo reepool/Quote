@@ -1,0 +1,23 @@
+{
+  "card": "6.HL",
+  "seal_root": "/home/python/Quote/data/QuoteBak/company-profile-6hl-seal",
+  "seal_sha256": "d545b6049a41d3d723d259e5f18e9f0fdae1a7bfe47d5e1fca61325763227000",
+  "approval_reference": "user-20261209-standing-auth-and-explicit-s3-launch-6hl",
+  "host_root": "/home/python/Quote/data/QuoteBak/company-profile-6hb-b2-company-profile-6hl-seal",
+  "companies_total": 100,
+  "wave1_gate_size": 8,
+  "wave1_instruments": [
+    "000528.SZ",
+    "920139.BJ",
+    "600845.SH",
+    "920571.BJ",
+    "601939.SH",
+    "601901.SH",
+    "600710.SH",
+    "000032.SZ"
+  ],
+  "wave1_max_in_flight": 8,
+  "wave2_planned_max_in_flight": 10,
+  "launch_stagger_seconds": 5.0,
+  "production_authorization": "not_authorized"
+}

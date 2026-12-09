@@ -1,0 +1,97 @@
+{
+  "schema_version": "company_profile_task_plan.v2",
+  "run_id": "6hl-s3-601077.SH",
+  "authorization_status": "planned",
+  "approval_reference": "",
+  "action": "run",
+  "instrument_ids": [
+    "601077.SH"
+  ],
+  "document_versions": {
+    "601077.SH": "8ab63c6b018f7a82723042710c2fc4995b24a36e5771afa6216e5c65cefb2d32"
+  },
+  "knowledge_cutoff": "2026-12-09",
+  "output_root": "/home/python/Quote/data/QuoteBak/company-profile-6hl-planned/601077.SH/output",
+  "checkpoint_root": "/home/python/Quote/data/QuoteBak/company-profile-6hl-planned/601077.SH/checkpoints",
+  "extract": {
+    "name": "semantic_extraction",
+    "pool": "shared_semantic",
+    "route_fingerprint": "071b70ff9d66daad2bc596512eb5cc12d4903d6b1880540d9533a743652f71d9",
+    "config_fingerprint": "8b830b2f142dbf6234bdff6188265a1ec080c4fc0527a8ce7711a26eeb15120b",
+    "logical_seconds": 2700.0,
+    "members": [
+      {
+        "name": "semantic_extraction__scorpio_deepseek",
+        "resource": "scorpio:deepseek",
+        "model": "deepseek-v4-flash",
+        "host": "scorpio.reepool.com"
+      },
+      {
+        "name": "semantic_extraction__zai",
+        "resource": "zai",
+        "model": "glm-5.3-flash",
+        "host": "open.bigmodel.cn"
+      },
+      {
+        "name": "semantic_extraction__deepseek",
+        "resource": "deepseek",
+        "model": "deepseek-flash",
+        "host": "api.deepseek.com"
+      }
+    ]
+  },
+  "review": {
+    "name": "workpaper_review",
+    "pool": "workpaper_review",
+    "route_fingerprint": "be576e9c85a9e5451cd787ce53d2961c01db33ba928e815b87b35390e6b4a69f",
+    "config_fingerprint": "8d003c6de499c2efe35f0a440f8ff39a789011088215193f0011e24aa6e8c6e9",
+    "logical_seconds": 2700.0,
+    "members": [
+      {
+        "name": "workpaper_review__scorpio_grok",
+        "resource": "scorpio:grok",
+        "model": "grok-4.7",
+        "host": "scorpio.reepool.com"
+      },
+      {
+        "name": "workpaper_review__scorpio_chatgpt_sol",
+        "resource": "scorpio:chatgpt",
+        "model": "gpt-6.2-sol",
+        "host": "scorpio.reepool.com"
+      },
+      {
+        "name": "workpaper_review__scorpio_deepseek",
+        "resource": "scorpio:deepseek",
+        "model": "deepseek-v4-flash",
+        "host": "scorpio.reepool.com"
+      },
+      {
+        "name": "workpaper_review__deepseek",
+        "resource": "deepseek",
+        "model": "deepseek-flash",
+        "host": "api.deepseek.com"
+      }
+    ]
+  },
+  "budget": {
+    "seconds": 18000.0,
+    "tokens": 15000000,
+    "physical_requests": 35,
+    "recoveries": 8,
+    "logical_seconds": 2700.0,
+    "priced_cost_cny": "10",
+    "billing_mode": "development_unpriced",
+    "max_per_logical_request": 1
+  },
+  "review_plans": [],
+  "enrichment_plan": null,
+  "subject_scope_limits": true,
+  "section_guide_version": "company_profile_section_guide.2026-12-06.focused-review.v11",
+  "source_gap_follow_up": true,
+  "high_output_compact_mode": true,
+  "review_owner_binding_policy": "unique_existing_fact_id_and_review_local_additions.v2",
+  "workpaper_review_policy": "company_profile_workpaper_review.v19.focused-source-review",
+  "workpaper_semantic_boundary_policy": "company_profile_semantic_boundary.v2",
+  "workpaper_metric_format_policy": "source_metric_unparsed_value_null.v5.exact-decimal-and-unit-spelling",
+  "focused_review_shard_size": 10
+}

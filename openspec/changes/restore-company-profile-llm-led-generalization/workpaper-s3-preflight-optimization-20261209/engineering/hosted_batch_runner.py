@@ -424,7 +424,11 @@ def expected_wire_report(company: dict[str, Any]) -> dict[str, Any]:
         document_version=company["document_version"],
         report_period=source["report_period"],
         published_at=source["published_at"],
-        document_type="annual_report",
+        document_type=(
+            "annual_report_correction"
+            if source.get("variant") != "original"
+            else "annual_report"
+        ),
     ).model_dump(mode="json")
 
 

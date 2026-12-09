@@ -1,0 +1,18 @@
+{
+  "schema_version": "company_profile_6hl_closeout.v1",
+  "card": "6.HL",
+  "verdict": "PASS_S3",
+  "closed_at": 1796858793.4427752,
+  "archive_file_count": 445,
+  "archive_bytes": 9412101,
+  "archive_sha256": "3135ecc3771fbaa7f914550789501dc28ece9e821a1cf9687fa8dc91c50bf697",
+  "quotebak_cleaned_count": 11,
+  "quotebak_freed_bytes": 877785708,
+  "quotebak_freed_mb": 837.12,
+  "quotebak_remaining_6hl": [],
+  "protected_baselines": {
+    "research_v1_20261123_files": 649,
+    "config_13_llm_sha256": "6d615109faa2ec6a0226e2062100d0dbdfa1b43b68128b2527160d1a3684e7d8",
+    "production_authorization": "not_authorized"
+  }
+}

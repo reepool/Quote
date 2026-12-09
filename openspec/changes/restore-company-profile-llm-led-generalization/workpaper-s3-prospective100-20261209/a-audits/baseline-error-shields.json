@@ -1,0 +1,84 @@
+{
+  "schema_version": "company_profile_6hl_baseline_shields.v1",
+  "card": "6.HL",
+  "total_companies_limited": 3,
+  "total_baseline_errors_shielded": 6,
+  "known_baseline_errors_released_as_certain": 0,
+  "shields": [
+    {
+      "instrument_id": "000528.SZ",
+      "name": "柳    工",
+      "group": "manufacturing",
+      "delivery_grade": "limited",
+      "action": "shielded_via_a_use_review_limitation",
+      "baseline_errors_shielded": [
+        {
+          "fact_id": "rv-f01",
+          "bucket": "core",
+          "severity": "baseline_error",
+          "category": "subject_scope",
+          "detail": "Sales-mode slice metrics ('融资租赁模式销售金额'=82.4亿元, '占收入比例'=24.9%) from PDF p.14 ('公司销售模式分为一般信用销售和融资租赁销售等') are mislabeled subject_scope='consolidated_group' instead of 'unclear'."
+        }
+      ],
+      "released_as_certain_facts": 0,
+      "recovery_condition": "Future common prompt/schema refinement distinguishing bank parent ('本行') vs consolidated ('本集团') and finance-lease sales-mode slices; unrelated verified facts remain usable with explicit scope limitation."
+    },
+    {
+      "instrument_id": "601077.SH",
+      "name": "渝农商行",
+      "group": "financial",
+      "delivery_grade": "limited",
+      "action": "shielded_via_a_use_review_limitation",
+      "baseline_errors_shielded": [
+        {
+          "fact_id": "sm-f1",
+          "bucket": "core",
+          "severity": "baseline_error",
+          "category": "entity_swap",
+          "detail": "Parent vs consolidated mixup: labels 16,657.44亿元 as '本行资产规模' with subject_scope='issuer', whereas PDF p.41 & p.195 show 1,665,744,135千元 (16,657.44亿元) is consolidated_group total assets and parent ('本行') total assets are 1,556,630,081千元 (15,566.30亿元)."
+        },
+        {
+          "fact_id": "sm-f2",
+          "bucket": "core",
+          "severity": "baseline_error",
+          "category": "entity_swap",
+          "detail": "Parent vs consolidated mixup: labels 10,287.28亿元 as '本行存款余额' with subject_scope='issuer', whereas PDF p.46 & p.196 show 1,028,727,509千元 (10,287.28亿元) is consolidated_group deposits and parent ('本行') deposits are 1,026,144,688千元 (10,261.45亿元)."
+        },
+        {
+          "fact_id": "sm-f3",
+          "bucket": "core",
+          "severity": "baseline_error",
+          "category": "entity_swap",
+          "detail": "Parent vs consolidated mixup: labels 7,972.87亿元 as '本行贷款余额' with subject_scope='issuer', whereas PDF p.42 & p.195 show 797,287.0百万元 gross (765,892,687千元 net) is consolidated_group loans vs parent ('本行') net loans 691,627,900千元."
+        },
+        {
+          "fact_id": "sm-f6",
+          "bucket": "core",
+          "severity": "baseline_error",
+          "category": "entity_swap",
+          "detail": "Parent vs consolidated mixup: labels capital adequacy ratio 14.46% as '全行资本充足率' with subject_scope='issuer', whereas PDF p.348 explicitly discloses 14.46% as consolidated_group ('本集团') CAR."
+        }
+      ],
+      "released_as_certain_facts": 0,
+      "recovery_condition": "Future common prompt/schema refinement distinguishing bank parent ('本行') vs consolidated ('本集团') and finance-lease sales-mode slices; unrelated verified facts remain usable with explicit scope limitation."
+    },
+    {
+      "instrument_id": "600908.SH",
+      "name": "无锡银行",
+      "group": "financial",
+      "delivery_grade": "limited",
+      "action": "shielded_via_a_use_review_limitation",
+      "baseline_errors_shielded": [
+        {
+          "fact_id": "oi-f001",
+          "bucket": "supp",
+          "severity": "baseline_error",
+          "category": "entity_swap",
+          "detail": "Parent vs consolidated mixup: labels parent-only branch table totals (网点数=115, 员工数=1,756) as subject_scope='consolidated_group', whereas PDF p.44 & p.199 prove 1,756 is parent ('母公司') headcount (consolidated total is 1,797 including 41 subsidiary staff; branch table asset total 279,513,610千元 < consolidated 280,626,911千元)."
+        }
+      ],
+      "released_as_certain_facts": 0,
+      "recovery_condition": "Future common prompt/schema refinement distinguishing bank parent ('本行') vs consolidated ('本集团') and finance-lease sales-mode slices; unrelated verified facts remain usable with explicit scope limitation."
+    }
+  ]
+}

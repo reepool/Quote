@@ -1,0 +1,131 @@
+{
+  "schema_version": "company_profile_6hl_s3_consistency_proof.v1",
+  "card": "6.HL1",
+  "state": "all_s3_offline_consistency_proofs_passed",
+  "verified_at": 1796833414.8980472,
+  "elapsed_seconds": 117.078,
+  "llm_calls": 0,
+  "network_attempts": [],
+  "proof_1_full_100_seal_and_inspect": {
+    "state": "passed",
+    "seal_state": "sealed_planned_only",
+    "inspect_state": "inspected_ready_planned_only",
+    "plans_verified": 100,
+    "native_cached": 100,
+    "all_plans_v5_policy_verified": true,
+    "workpaper_metric_format_policy": "source_metric_unparsed_value_null.v5.exact-decimal-and-unit-spelling",
+    "secrets_copied": false,
+    "supplier_calls": 0,
+    "network_attempts": []
+  },
+  "proof_2_stop_resume_dispatch": {
+    "state": "passed",
+    "scenario_a_first_gate_then_rest": {
+      "cohort_order": [
+        "000528.SZ",
+        "920139.BJ",
+        "600845.SH",
+        "920571.BJ"
+      ],
+      "stage_a_mode": "first-gate",
+      "stage_a_state": "awaiting_rest_after_gate",
+      "stage_a_started": [
+        "000528.SZ",
+        "920139.BJ"
+      ],
+      "stage_a_launches_count": 2,
+      "stage_a_completed_count": 2,
+      "stage_b_mode": "rest",
+      "stage_b_state": "terminal",
+      "stage_b_started": [
+        "600845.SH",
+        "920571.BJ"
+      ],
+      "stage_b_launches_count": 2,
+      "first_two_not_redispatched": true,
+      "total_unique_admissions": 4,
+      "final_completed_count": 4,
+      "group_clock_preserved": true,
+      "all_query_export_fresh_equal": true
+    },
+    "scenario_b_stop_dispatch_halt_and_resume": {
+      "cohort_order": [
+        "000528.SZ",
+        "920139.BJ",
+        "600845.SH",
+        "920571.BJ"
+      ],
+      "halt_stop_reason": "explicit_stop_dispatch",
+      "halt_started": [
+        "000528.SZ",
+        "920139.BJ"
+      ],
+      "halt_completed_after_drain": 2,
+      "halt_in_flight": [],
+      "halt_undispatched_total": [
+        "600845.SH",
+        "920571.BJ"
+      ],
+      "resume_mode": "all",
+      "resume_started": [
+        "600845.SH",
+        "920571.BJ"
+      ],
+      "resume_launches_count": 2,
+      "already_completed_not_redispatched": true,
+      "total_unique_admissions": 4,
+      "final_completed_count": 4,
+      "final_stop_reason": null,
+      "all_query_export_fresh_equal": true
+    },
+    "llm_calls": 0,
+    "network_attempts": []
+  },
+  "proof_3_same_version_idempotent_update": {
+    "state": "passed",
+    "writer": "company_profile_research_writer.v1",
+    "storage_namespace": "company_profile_common_core.v1",
+    "instrument_id": "000528.SZ",
+    "document_version": "767e6598974ed23494f37d15deb5412bab4ee5dec950aa4494e9eea9a0a8e744",
+    "work_id": "6hl-idem-000528.SZ-767e6598974e",
+    "same_target_path": true,
+    "write_1": {
+      "file_count": 1,
+      "file_hashes": {
+        "6hl-idem-000528.SZ-767e6598974e.json": "0a5f2f6b7ec0f45c171ef5cedb55f56d0fd4d26375667ca41b722e458a759ff9"
+      },
+      "delivered_count": 1,
+      "reading_count": 1,
+      "query_sha256": "f09cb05fdc5b77fc101a9f1e76c57b5329e59a661e7cda8a203a67c336f5fb9c",
+      "research_profile_sha256": "8af35e572412505312a5139693ddd7fea12132a406109c5934107f987acd2e74",
+      "export_profiles_sha256": "540d1cb04f8b2293b6e8464e6a984d2ed5d7fa41f46d2659b705b9dbf336220d",
+      "annual_profiles_sha256": "2b0b5ef966bfeb6b664c1d8841a51b09e10b2b99bcfe773348e4ab0c3dd1ffe8",
+      "fresh_profile_sha256": "8af35e572412505312a5139693ddd7fea12132a406109c5934107f987acd2e74",
+      "query_export_fresh_equal": true,
+      "fact_count": 2,
+      "metric_count": 1
+    },
+    "write_2": {
+      "file_count": 1,
+      "file_hashes": {
+        "6hl-idem-000528.SZ-767e6598974e.json": "0a5f2f6b7ec0f45c171ef5cedb55f56d0fd4d26375667ca41b722e458a759ff9"
+      },
+      "delivered_count": 1,
+      "reading_count": 1,
+      "query_sha256": "f09cb05fdc5b77fc101a9f1e76c57b5329e59a661e7cda8a203a67c336f5fb9c",
+      "research_profile_sha256": "8af35e572412505312a5139693ddd7fea12132a406109c5934107f987acd2e74",
+      "export_profiles_sha256": "540d1cb04f8b2293b6e8464e6a984d2ed5d7fa41f46d2659b705b9dbf336220d",
+      "annual_profiles_sha256": "2b0b5ef966bfeb6b664c1d8841a51b09e10b2b99bcfe773348e4ab0c3dd1ffe8",
+      "fresh_profile_sha256": "8af35e572412505312a5139693ddd7fea12132a406109c5934107f987acd2e74",
+      "query_export_fresh_equal": true,
+      "fact_count": 2,
+      "metric_count": 1
+    },
+    "zero_duplicate_files": true,
+    "record_file_sha256_identical": true,
+    "query_export_fresh_identical_across_writes": true,
+    "fact_and_metric_counts_identical": true,
+    "llm_calls": 0,
+    "network_attempts": []
+  }
+}
