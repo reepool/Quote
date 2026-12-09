@@ -44,7 +44,8 @@ from .workpaper import (
 from .models import ReportIdentity
 from .workpaper_sections import SectionPacket, extract_selected_layout, index_sections
 from .workpaper_metric_format import (
-    METRIC_FORMAT_FLAG, LOCAL_METRIC_PRESERVATION_POLICY, normalize_directional_metric_format,
+    EXACT_DECIMAL_METRIC_FORMAT_POLICY, LOCAL_PRESERVATION_POLICIES, METRIC_FORMAT_FLAG,
+    normalize_directional_metric_format,
 )
 from .workpaper_source_requests import (
     SOURCE_ACQUISITION_INSTRUCTIONS, source_response_type, normalize_source_requests,
@@ -1778,6 +1779,7 @@ def review_workpaper(
 ):
     """Bounded local correction; any failure leaves a queryable limited projection."""
     from .workpaper_llm import (_model_call, METRIC_FORMAT_INSTRUCTIONS,
+        EXACT_DECIMAL_METRIC_INSTRUCTIONS,
         EARNING_FIRST_SECTION_GUIDE_VERSION, EARNING_FIRST_INSTRUCTIONS,
         EARNING_CONSIDERATION_SECTION_GUIDE_VERSION, EARNING_CONSIDERATION_INSTRUCTIONS,
         EVIDENCE_REVIEW_SECTION_GUIDES)
@@ -2088,6 +2090,8 @@ def review_workpaper(
         enrichment = identity.get("workpaper_enrichment")
         if not compact_core and focused_mode is None and purpose == "repair_profile_workpaper" and identity.get(METRIC_FORMAT_FLAG):
             instructions += "\n" + METRIC_FORMAT_INSTRUCTIONS
+        if purpose == "repair_profile_workpaper" and identity.get(METRIC_FORMAT_FLAG) == EXACT_DECIMAL_METRIC_FORMAT_POLICY:
+            instructions += "\n" + EXACT_DECIMAL_METRIC_INSTRUCTIONS
         if enrichment:
             content = {**content, "targeted_reading": {"targets": enrichment["targets"]}}
             if boundary_policy:
@@ -2640,8 +2644,8 @@ def review_workpaper(
         execution_failure=execution_failure,
         metric_limit_policy=METRIC_LIMIT_POLICY if metric_limits_enabled else None,
         subject_scope_limit_policy=SUBJECT_LIMIT_POLICY if subject_limits_enabled else None,
-        local_metric_format_policy=(LOCAL_METRIC_PRESERVATION_POLICY
-            if identity.get(METRIC_FORMAT_FLAG) == LOCAL_METRIC_PRESERVATION_POLICY else None),
+        local_metric_format_policy=(identity.get(METRIC_FORMAT_FLAG)
+            if identity.get(METRIC_FORMAT_FLAG) in LOCAL_PRESERVATION_POLICIES else None),
     )
     safe = standardize_workpaper_metrics(_project(paper, review=quality, findings=findings,
         replacements=replacements, scope_note_ids=scope_note_ids, scope_limitations=scope_limitations))

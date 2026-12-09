@@ -7,6 +7,7 @@ Human references and model drafts use the same content contract and stay distinc
 from __future__ import annotations
 
 import hashlib
+import itertools
 import json
 import re
 from collections.abc import Mapping, Sequence
@@ -437,11 +438,11 @@ class WorkpaperMetric(_Model):
     @model_validator(mode="after")
     def decimal_value(self, info: ValidationInfo):
         from .workpaper_metric_format import (
-            LOCAL_METRIC_PRESERVATION_POLICY, LOCAL_PRESERVATION_REASON, check_local_metric_units,
+            LOCAL_PRESERVATION_POLICIES, LOCAL_PRESERVATION_REASON, check_local_metric_units,
         )
 
         spelling = bool(info.context and info.context.get("source_spelling_v24"))
-        if (info.context and info.context.get("workpaper_metric_format_policy") == LOCAL_METRIC_PRESERVATION_POLICY
+        if (info.context and info.context.get("workpaper_metric_format_policy") in LOCAL_PRESERVATION_POLICIES
             and not info.context.get("local_metric_preservation_readback")
             or LOCAL_PRESERVATION_REASON in (self.uncertainty_reason or "")):
             check_local_metric_units({"unit": self.unit, "source_unit": self.source_unit,
@@ -476,6 +477,13 @@ class WorkpaperMetric(_Model):
             raw_unit = "个百分点"
         if raw_number.endswith(raw_unit):
             raw_number = raw_number[:-len(raw_unit)].strip()
+        elif raw_unit in {"%", "％"} and raw_number.endswith(("%", "％")):
+            raw_number = raw_number[:-1].strip()
+        elif (scale := _money_unit_spelling(raw_unit)):
+            for money_suffix in (f"人民币{scale}", f"{scale}人民币", scale):
+                if raw_number.endswith(money_suffix):
+                    raw_number = raw_number[:-len(money_suffix)].strip()
+                    break
         try:
             raw = Decimal(raw_number.replace(",", "").replace("，", ""))
             normalized = Decimal(self.value)
@@ -565,7 +573,7 @@ def _wrapped_table_cells(quote: str) -> list[tuple[str, int, int]]:
     cells = []
     lines = quote.splitlines(keepends=True)
     offset = 0
-    for upper, lower in zip(lines, lines[1:]):
+    for line_idx, (upper, lower) in enumerate(itertools.pairwise(lines)):
         change = re.search(r"(增加|减少)\s*(\d+(?:\.\d+)?)\s*$", upper.rstrip())
         unit = re.search(r"个百分点\s*$", lower.rstrip())
         header = re.search(r"单位\s*[:：]\s*(?:人民币\s*)?(亿元|万元|千元|元)", quote[:offset])
@@ -677,6 +685,84 @@ def _wrapped_table_cells(quote: str) -> list[tuple[str, int, int]]:
                     # confirmation from unrelated decimal-only continuations.
                     if len(set(kinds)) == 1 and len({start for _, start, _ in joins}) == len(prefixes):
                         cells.extend(joins)
+        # Standard A-share restated multi-year financial summary tables (e.g.,
+        # 六、主要会计数据和财务指标) place the monetary unit in the 1-3 line row
+        # label (such as 营业收入（元） or 归属于上市公司股东的 / 净利润（元）) under
+        # comparative year headers, with >= 3 grouped amount columns that may
+        # mix group-wraps (100,822,903,51 + 2.12) and decimal-wraps (93,037,413,551 + .56).
+        token = r"(?<![\d.,])-?(?:\d[\d,]*(?:\.\d*)?|\.\d+)[%％]?(?![\d.,])"
+        top = list(re.finditer(token, upper))
+        bottom = list(re.finditer(token, lower))
+        rates = [m for m in (*top, *bottom) if m.group().endswith(("%", "％"))]
+        prefixes = [m for m in top if not m.group().endswith(("%", "％"))]
+        fragments = [m for m in bottom if not m.group().endswith(("%", "％"))]
+        if (
+            len(prefixes) == len(fragments) >= 3
+            and not _MONEY_HEADER.search(lower)
+            and not any(
+                re.sub(token, "", line[tokens[0].start() :]).strip()
+                for line, tokens in ((upper, top), (lower, bottom))
+            )
+        ):
+            prior_text = quote[:offset]
+            has_comparative_years = len(re.findall(r"\d{4}\s*年(?:末)?", prior_text)) >= 2
+            label_parts = [upper[: prefixes[0].start()].strip(), lower[: fragments[0].start()].strip()]
+            if line_idx + 2 < len(lines):
+                third_line = lines[line_idx + 2].strip()
+                if third_line and not re.search(r"\d", third_line):
+                    label_parts.append(third_line)
+            row_label_unit = bool(
+                re.search(
+                    r"[（(]\s*(?:人民币\s*)?(?:万亿元|亿元|百万元|万元|千元|元)\s*[)）]",
+                    "".join(label_parts),
+                )
+            )
+            if has_comparative_years and (row_label_unit or bool(monetary_headers)):
+                summary_joins = []
+                used_frag_starts: set[int] = set()
+                for index, prefix in enumerate(prefixes):
+                    right = min(
+                        [m.start() for m in rates if m.start() >= prefix.end()]
+                        + [p.start() for p in prefixes[index + 1 :]]
+                        + [len(lower)]
+                    )
+                    aligned = [
+                        m for m in fragments if prefix.start() <= m.start() and m.end() <= right
+                    ]
+                    if len(aligned) != 1 or aligned[0].start() in used_frag_starts:
+                        break
+                    fragment = aligned[0]
+                    p_txt, f_txt = prefix.group(), fragment.group()
+                    value = p_txt + f_txt
+                    if not re.fullmatch(r"-?\d{1,3}(?:,\d{3})+\.\d{2}", value):
+                        break
+                    valid_group_wrap = bool(
+                        re.fullmatch(r"-?\d{1,3}(?:,\d{3})*,\d{1,2}", p_txt)
+                        and re.fullmatch(r"\d{1,2}\.\d{2}", f_txt)
+                    )
+                    valid_decimal_wrap = bool(
+                        (
+                            re.fullmatch(r"-?\d{1,3}(?:,\d{3})+\.", p_txt)
+                            and re.fullmatch(r"\d{2}", f_txt)
+                        )
+                        or (
+                            re.fullmatch(r"-?\d{1,3}(?:,\d{3})+\.\d", p_txt)
+                            and re.fullmatch(r"\d", f_txt)
+                        )
+                        or (
+                            re.fullmatch(r"-?\d{1,3}(?:,\d{3})+", p_txt)
+                            and re.fullmatch(r"\.\d{2}", f_txt)
+                        )
+                    )
+                    if not (valid_group_wrap or valid_decimal_wrap):
+                        break
+                    used_frag_starts.add(fragment.start())
+                    summary_joins.append((value, offset + prefix.start(), offset + prefix.end()))
+                else:
+                    existing_starts = {s for _, s, _ in cells}
+                    for item in summary_joins:
+                        if item[1] not in existing_starts:
+                            cells.append(item)
         offset += len(upper)
     return cells
 
@@ -1045,7 +1131,10 @@ class WorkpaperGenerationMetadata(_Model):
     local_format_normalization: WorkpaperFormatNormalization | None = None
     local_schema_normalization: WorkpaperUnreadNormalization | None = None
     local_complete_consumption: WorkpaperCompleteConsumption | None = None
-    local_metric_format_policy: Literal["source_metric_unparsed_value_null.v4.local-preservation"] | None = None
+    local_metric_format_policy: Literal[
+        "source_metric_unparsed_value_null.v4.local-preservation",
+        "source_metric_unparsed_value_null.v5.exact-decimal-and-unit-spelling",
+    ] | None = None
 
     @model_serializer(mode="wrap")
     def preserve_legacy_shape(self, handler):
@@ -1372,7 +1461,10 @@ class WorkpaperQualityReview(_Model):
     metric_limit_policy: Literal["source_review_exact_metric_limits.v1"] | None = None
     subject_scope_limit_policy: Literal["source_review_exact_subject_limits.v1"] | None = None
     # A new repair may use v4 even when its immutable author generation is old.
-    local_metric_format_policy: Literal["source_metric_unparsed_value_null.v4.local-preservation"] | None = None
+    local_metric_format_policy: Literal[
+        "source_metric_unparsed_value_null.v4.local-preservation",
+        "source_metric_unparsed_value_null.v5.exact-decimal-and-unit-spelling",
+    ] | None = None
     source_acquisition_policy: Literal["source_acquisition.v1"] | None = None
     source_requests: tuple[WorkpaperSourceRequest, ...] = ()
     source_request_outcomes: tuple[WorkpaperSourceOutcome, ...] = ()
@@ -1850,7 +1942,18 @@ def bind_workpaper_draft(
     cleaned_elements = {}
     binding_notes = [note for name in ELEMENT_LABELS
                      for note in getattr(response.elements, name).limitations
-                     if note.startswith("指标格式隔离：")]
+                     if note.startswith("指标格式隔离：") or "程序格式规范化（v5）：" in note]
+    if response.supply_chain is not None:
+        binding_notes.extend(
+            note for name in SUPPLY_CHAIN_LABELS
+            for note in getattr(response.supply_chain, name).limitations
+            if "程序格式规范化（v5）：" in note
+        )
+    if response.company_features is not None:
+        binding_notes.extend(
+            note for note in response.company_features.limitations
+            if "程序格式规范化（v5）：" in note
+        )
     for name in ELEMENT_LABELS:
         element = getattr(response.elements, name)
         kept, rejected = [], []

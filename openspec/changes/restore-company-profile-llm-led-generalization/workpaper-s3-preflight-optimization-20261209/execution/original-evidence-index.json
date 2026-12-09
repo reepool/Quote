@@ -1,0 +1,417 @@
+{
+  "schema_version": "company_profile_6hk3_original_evidence_index.v1",
+  "card": "6.HK3",
+  "archived_at": "2026-12-09T23:21:22+08:00",
+  "seal_sha256": null,
+  "archive_path": "execution/original-execution-evidence.tar.gz",
+  "archive_bytes": 1907720,
+  "archive_sha256": "f90770ca6259472e1c87bb721e47544045b7cf397bd1d028e559522a2fa3d46a",
+  "entry_count": 81,
+  "entries": [
+    {
+      "arcname": "seal/seal.json",
+      "bytes": 55973,
+      "sha256": "362d55af0e285b5e30891c8ba30cc93ce75a9b54b9b0c5fd05bdc5007cd0dcd2"
+    },
+    {
+      "arcname": "seal/approval.json",
+      "bytes": 747,
+      "sha256": "21e16306095f46468f2c939f1e2aff642a7b443cbd34bd29e0f1ac941f45cb97"
+    },
+    {
+      "arcname": "seal/status.json",
+      "bytes": 10442,
+      "sha256": "695be5f0c81d044c354fe85b21c660fbdf3223aa3b558a8f75a7e0d980437e3f"
+    },
+    {
+      "arcname": "seal/group-terminal.json",
+      "bytes": 10442,
+      "sha256": "695be5f0c81d044c354fe85b21c660fbdf3223aa3b558a8f75a7e0d980437e3f"
+    },
+    {
+      "arcname": "companies/000425.SZ/authorized-plan.json",
+      "bytes": 3409,
+      "sha256": "46b206169f1fa7011749a2f5ad1a27e8dc664053d1cbaee4ae3c1ecc77d9a1c8"
+    },
+    {
+      "arcname": "companies/000425.SZ/business-terminal.json",
+      "bytes": 2056,
+      "sha256": "36dabf818432d51818cf37558940997bc0f2e9cb133e47c9e1cb156d3caec136"
+    },
+    {
+      "arcname": "companies/000425.SZ/owner-result.json",
+      "bytes": 126361,
+      "sha256": "3fdc2f97b6af28937cf9ba2383db9cba222a6ebdfb8fe0a13817ae20ebbe47ca"
+    },
+    {
+      "arcname": "companies/000425.SZ/preflight.json",
+      "bytes": 298,
+      "sha256": "8e6458c246a3d424a76596f376441d709e581ba1ed99bf22f590bce16f5ff375"
+    },
+    {
+      "arcname": "companies/000425.SZ/entry.json",
+      "bytes": 73,
+      "sha256": "d6627a59453bb984889c91700e7675f6c39bdd8e07267c16c650474918e405f5"
+    },
+    {
+      "arcname": "companies/000425.SZ/export/annual_profiles.json",
+      "bytes": 631435,
+      "sha256": "2ea0435ec050add4ef79fa97df82b0af534d7562dc853dd3111749ecc1cab5e7"
+    },
+    {
+      "arcname": "companies/000425.SZ/receipts/001.json",
+      "bytes": 98072,
+      "sha256": "03bc45fe98d189c258574e099fdb546e3e0983c77aeab21b10a9161066e97808"
+    },
+    {
+      "arcname": "companies/000425.SZ/receipts/002.json",
+      "bytes": 176034,
+      "sha256": "6b31526c34ad42d97c98031fe7485a254cd14a35ea9151151e7c1f0a1be75c50"
+    },
+    {
+      "arcname": "companies/000425.SZ/receipts/003.json",
+      "bytes": 209141,
+      "sha256": "ab5ce529d896ff190718792ecb7073e26147c54065bb5a2fda5513d45ab8f489"
+    },
+    {
+      "arcname": "companies/000425.SZ/receipts/004.json",
+      "bytes": 38871,
+      "sha256": "ad56aecfe27f2a5457a8d8622299b27474136a41e7950b0e5422afb6ab02522d"
+    },
+    {
+      "arcname": "companies/000425.SZ/receipts/005.json",
+      "bytes": 56977,
+      "sha256": "e493ccf99159ae4405b252bfefbc6607eaba221f062983944f41cdb0143ac7a6"
+    },
+    {
+      "arcname": "companies/000425.SZ/receipts/006.json",
+      "bytes": 61957,
+      "sha256": "def4bfc441f999989c50cbff76c82da601aafaaa075b131723db6cdb345cce37"
+    },
+    {
+      "arcname": "companies/000425.SZ/receipts/007.json",
+      "bytes": 79448,
+      "sha256": "4d455f0a0b8295d8442c13a3cc9309958858cca0a02ad8dc1bf2208cdc99a09f"
+    },
+    {
+      "arcname": "companies/000425.SZ/receipts/008.json",
+      "bytes": 34088,
+      "sha256": "5eb66bae6e12e6c125fe0b8d7594a946ca16cc86b453a45ca41b385eb0f9e608"
+    },
+    {
+      "arcname": "companies/000425.SZ/receipts/009.json",
+      "bytes": 193185,
+      "sha256": "4ebb4505c17cc013442cb71c6c683d14434b4688291957d532b82fb7c9006218"
+    },
+    {
+      "arcname": "companies/000425.SZ/receipts/010.json",
+      "bytes": 193237,
+      "sha256": "a02dbdd442ce976fb1d1a1465c97222cbfdc096181cd0ae478b23d8566fba7eb"
+    },
+    {
+      "arcname": "companies/000425.SZ/receipts/011.json",
+      "bytes": 192862,
+      "sha256": "e7ad68c8c7fde137a8efdeac1525873d3fde6ea95fa81e8b785f809a9a1150c4"
+    },
+    {
+      "arcname": "companies/000425.SZ/receipts/012.json",
+      "bytes": 105037,
+      "sha256": "474c3204db6c94954940efc4e8d8710fbd295450a3ba66388be0a8da43cc32dd"
+    },
+    {
+      "arcname": "companies/000425.SZ/receipts/013.json",
+      "bytes": 147144,
+      "sha256": "ab026146af4db73eca7d2b322dee33c6d60ee284102508b11a8e1c438ed59758"
+    },
+    {
+      "arcname": "companies/000425.SZ/receipts/014.json",
+      "bytes": 60665,
+      "sha256": "a962942034db23384866099cac4fbc93cc4f86f664d2f6a2c68ae2cf4dceab94"
+    },
+    {
+      "arcname": "companies/000425.SZ/receipts/015.json",
+      "bytes": 69192,
+      "sha256": "b47207e1987805e7e79f318d7551669901700c30d8c1263fbf2bdf9bb5bb183d"
+    },
+    {
+      "arcname": "companies/000425.SZ/receipts/016.json",
+      "bytes": 126871,
+      "sha256": "763dbbb1c4177d1314c6f7bf3e8553fbb7fdd30760796ef1bfbd4694aa76092f"
+    },
+    {
+      "arcname": "companies/000425.SZ/receipts/017.json",
+      "bytes": 134561,
+      "sha256": "3e3211968a193cfbfeee109e20918be09fec7c0b58fc0008282c8b99a7b91210"
+    },
+    {
+      "arcname": "companies/000425.SZ/receipts/018.json",
+      "bytes": 141876,
+      "sha256": "2bc0d59dadfa4a5ca2d4d333edb2da73610ee044b1d8942b91e2cd74cf3ffd9b"
+    },
+    {
+      "arcname": "companies/000400.SZ/authorized-plan.json",
+      "bytes": 3409,
+      "sha256": "760cb0ec2e0ff250ec226648e8b8184858eec34b1dc3799631d9a20722fdddc4"
+    },
+    {
+      "arcname": "companies/000400.SZ/business-terminal.json",
+      "bytes": 2030,
+      "sha256": "98cd0eeaa40ac98314bedc73432462cd188a63427359af076dca3d8ae3ed4977"
+    },
+    {
+      "arcname": "companies/000400.SZ/owner-result.json",
+      "bytes": 126335,
+      "sha256": "723b54ba6a3a919545ef556ab467181050b03110e822b9c1544bf4538f84683b"
+    },
+    {
+      "arcname": "companies/000400.SZ/preflight.json",
+      "bytes": 298,
+      "sha256": "8e6458c246a3d424a76596f376441d709e581ba1ed99bf22f590bce16f5ff375"
+    },
+    {
+      "arcname": "companies/000400.SZ/entry.json",
+      "bytes": 73,
+      "sha256": "fdb785901c57a1ac4916a24ee58aa4815c6a7eab0c931a08b827aa86aa0308dd"
+    },
+    {
+      "arcname": "companies/000400.SZ/export/annual_profiles.json",
+      "bytes": 498334,
+      "sha256": "0da6c174ea100d36c4955a049ebd32325dbf8cfbfccde3d9164bcff89ff49a54"
+    },
+    {
+      "arcname": "companies/000400.SZ/receipts/001.json",
+      "bytes": 85058,
+      "sha256": "ab6347aa714bacb175bc5a6977e9e9d96a0ef45f12ecb9360e119eee13815dec"
+    },
+    {
+      "arcname": "companies/000400.SZ/receipts/002.json",
+      "bytes": 190262,
+      "sha256": "b86c3a11b1a79ec60d0f0b23cf7e77f99d174d61b626940ce33c20f6e241a6a7"
+    },
+    {
+      "arcname": "companies/000400.SZ/receipts/003.json",
+      "bytes": 41347,
+      "sha256": "7de0ae6fa638cf5eb1e8cff334f8695c00b7f287a323cd073c59482ecee7a6b1"
+    },
+    {
+      "arcname": "companies/000400.SZ/receipts/004.json",
+      "bytes": 62605,
+      "sha256": "2418b0f30b47c7ed33875a292b128c9d1b26f313effd45ad52d131dced113890"
+    },
+    {
+      "arcname": "companies/000400.SZ/receipts/005.json",
+      "bytes": 66204,
+      "sha256": "2e8636dd86ad37f7906cf4bc67c01dd7b301c933bd551377c10d331072d44b07"
+    },
+    {
+      "arcname": "companies/000400.SZ/receipts/006.json",
+      "bytes": 57466,
+      "sha256": "9ab02f641f390ed6cf946fea138aa858356d1d18740eed16f26b8e0817fabf13"
+    },
+    {
+      "arcname": "companies/000400.SZ/receipts/007.json",
+      "bytes": 36983,
+      "sha256": "dc8f34ccf50c58537ef45c71b2ee16c4e9867542e55d3949058c4ff439515681"
+    },
+    {
+      "arcname": "companies/000400.SZ/receipts/008.json",
+      "bytes": 169327,
+      "sha256": "c105a245796fb09d12791f115399195fc8e42488eefcb578554451aa75bcb643"
+    },
+    {
+      "arcname": "companies/000400.SZ/receipts/009.json",
+      "bytes": 181365,
+      "sha256": "d252fe00b0180302cd27ac796bf1cf7d6eb4b31a3d095623b54d321f28804d7c"
+    },
+    {
+      "arcname": "companies/000400.SZ/receipts/010.json",
+      "bytes": 172170,
+      "sha256": "6ed67f992040d6d1fabceaa831ee13da3af7a38cedd01055f59687c0ca0fe898"
+    },
+    {
+      "arcname": "companies/000400.SZ/receipts/011.json",
+      "bytes": 94410,
+      "sha256": "3f9de1beed2a992d6d0d47afc943d47f52ba274928b20250ef6c8295a674ebd2"
+    },
+    {
+      "arcname": "companies/000400.SZ/receipts/012.json",
+      "bytes": 71157,
+      "sha256": "9fea8606c232e4b557bf98e0d6d6dc843fd2579e2af5cd75246e4fe16da72b3e"
+    },
+    {
+      "arcname": "companies/000400.SZ/receipts/013.json",
+      "bytes": 51260,
+      "sha256": "7f7d3acbcc82b41d06c50644fb6606006eb3fe22f803ca04adc79189e936f2ed"
+    },
+    {
+      "arcname": "companies/000400.SZ/receipts/014.json",
+      "bytes": 28541,
+      "sha256": "5b1a355dbbe745d28156a023f7ee48841e1cfc09ca8a5d34ea6af2524bc7df6f"
+    },
+    {
+      "arcname": "companies/000400.SZ/receipts/015.json",
+      "bytes": 59682,
+      "sha256": "1a5cec9f9f27a19b9d4e521de5f2724884ec18e33c657752dfe7f461aa0ae78b"
+    },
+    {
+      "arcname": "companies/000400.SZ/receipts/016.json",
+      "bytes": 44922,
+      "sha256": "cd7727e0688dbaf37e6efcc20d5ec0bb5e48cae8f35e9b71eb05992dc3afba89"
+    },
+    {
+      "arcname": "companies/000400.SZ/receipts/017.json",
+      "bytes": 56942,
+      "sha256": "942b464a0a3060811e0c199a94700bc7c88c0ebdd5d4b9e288f090b37f71a5b2"
+    },
+    {
+      "arcname": "companies/920069.BJ/authorized-plan.json",
+      "bytes": 3409,
+      "sha256": "1812559487b9e4b3cc7e66f16b5da06ce5c694e84f2a0668b92fe85973f019c7"
+    },
+    {
+      "arcname": "companies/920069.BJ/business-terminal.json",
+      "bytes": 855,
+      "sha256": "e957991a26333d96f46018da8ded8206b4a0184afd61e8733016bc7e6d70d54c"
+    },
+    {
+      "arcname": "companies/920069.BJ/owner-result.json",
+      "bytes": 123701,
+      "sha256": "8a333cf0e1824b7837cd6f94cb35b006f62b4cd7bc723d67560008b2c1485250"
+    },
+    {
+      "arcname": "companies/920069.BJ/preflight.json",
+      "bytes": 298,
+      "sha256": "8e6458c246a3d424a76596f376441d709e581ba1ed99bf22f590bce16f5ff375"
+    },
+    {
+      "arcname": "companies/920069.BJ/entry.json",
+      "bytes": 73,
+      "sha256": "f130465bd503c757675be6ba486f90e84d4fda1877325e5a4e9d00646c2227ea"
+    },
+    {
+      "arcname": "companies/920069.BJ/export/annual_profiles.json",
+      "bytes": 384795,
+      "sha256": "092d278798995723d246106981f9d688244a2a24bc5bca377f7fe62b72cd4266"
+    },
+    {
+      "arcname": "companies/920069.BJ/receipts/001.json",
+      "bytes": 84466,
+      "sha256": "42db9007712568c36ea80181d57baa4313ca086f82ef11e71109973b0c66f6a1"
+    },
+    {
+      "arcname": "companies/920069.BJ/receipts/002.json",
+      "bytes": 182922,
+      "sha256": "9e49953810495d3b422798942ab758fd38e98efe965353886fadf1c9ea1198bc"
+    },
+    {
+      "arcname": "companies/920069.BJ/receipts/003.json",
+      "bytes": 52780,
+      "sha256": "d622a0aeb1486be0274950cc0bf3434f1c469cb7f17a57e167959fc6bdb52d32"
+    },
+    {
+      "arcname": "companies/920069.BJ/receipts/004.json",
+      "bytes": 77125,
+      "sha256": "99f288e7c8f8b8fabf62a333c2534f3c24ee025ea8923adb7c86cd8e30508799"
+    },
+    {
+      "arcname": "companies/920069.BJ/receipts/005.json",
+      "bytes": 62386,
+      "sha256": "55560a6b8adefa1946d59f338b47ef1df458b47b8e633d1a90b63e05f84f8a58"
+    },
+    {
+      "arcname": "companies/920069.BJ/receipts/006.json",
+      "bytes": 66813,
+      "sha256": "55c0e23052eff7d9b3b0d512ecf3b74977ebe0cc7c2f3c88c2b29ec13317d237"
+    },
+    {
+      "arcname": "companies/920069.BJ/receipts/007.json",
+      "bytes": 169381,
+      "sha256": "a88e9e91e315f61911ebb7ee9130be91e9caa24418789cf1b8cbe518d93ab88d"
+    },
+    {
+      "arcname": "companies/920069.BJ/receipts/008.json",
+      "bytes": 171922,
+      "sha256": "101838f459e55eb67b8cfdaa30251e286b7ba4c3da783c3cb93f92d3b412134a"
+    },
+    {
+      "arcname": "companies/920069.BJ/receipts/009.json",
+      "bytes": 167821,
+      "sha256": "7f7a46a538f5aa314d4d9d1e95e800825a4221e1d26b58721626d13db6a67cae"
+    },
+    {
+      "arcname": "companies/002939.SZ/authorized-plan.json",
+      "bytes": 3409,
+      "sha256": "c4897bb4f76d190f4c32ce9d0512242d2d5bc8f7c760a5824fd74afc12396463"
+    },
+    {
+      "arcname": "companies/002939.SZ/business-terminal.json",
+      "bytes": 855,
+      "sha256": "e184248d5c1c29a1af9df7d72b9e557e307283203d0e6bea4f8fcba3bf6da197"
+    },
+    {
+      "arcname": "companies/002939.SZ/owner-result.json",
+      "bytes": 123708,
+      "sha256": "3ab850401d8fb660e977bcb543bc89da9ff4eda3dbc5202726c7fcca0599f0eb"
+    },
+    {
+      "arcname": "companies/002939.SZ/preflight.json",
+      "bytes": 298,
+      "sha256": "8e6458c246a3d424a76596f376441d709e581ba1ed99bf22f590bce16f5ff375"
+    },
+    {
+      "arcname": "companies/002939.SZ/entry.json",
+      "bytes": 72,
+      "sha256": "318161ca60989451de6a2850828747b98accb7141984688fc742086a30c4f62a"
+    },
+    {
+      "arcname": "companies/002939.SZ/export/annual_profiles.json",
+      "bytes": 441259,
+      "sha256": "03fe8417eec48c1011b7905d96c0d457cb4ed68dfe319fa692b5dd40b364c4ff"
+    },
+    {
+      "arcname": "companies/002939.SZ/receipts/001.json",
+      "bytes": 104502,
+      "sha256": "54e7b2f9e9d94e1b43d7fce602ec34cb8e0719d921eda1475bf0629840ec8473"
+    },
+    {
+      "arcname": "companies/002939.SZ/receipts/002.json",
+      "bytes": 208410,
+      "sha256": "094f6e985fa58a6a0712fc3566ca7e883407844b0700edd6c587cb06c3b5cd12"
+    },
+    {
+      "arcname": "companies/002939.SZ/receipts/003.json",
+      "bytes": 39848,
+      "sha256": "e2488bfcb1a4b8651f8c2c30a0e65b7b928dc6a224a979b093c0a6ed5fb3f702"
+    },
+    {
+      "arcname": "companies/002939.SZ/receipts/004.json",
+      "bytes": 72809,
+      "sha256": "078aee28cba8df2ec850e6ca6e706a9cf64e5bcf0537a9125afed44475361b38"
+    },
+    {
+      "arcname": "companies/002939.SZ/receipts/005.json",
+      "bytes": 64877,
+      "sha256": "f0e9c1b694652c1e32f6699685896ead86ae8f62c08676163f3c14705f7504be"
+    },
+    {
+      "arcname": "companies/002939.SZ/receipts/006.json",
+      "bytes": 45163,
+      "sha256": "e9b9420b3425d923d7799a28aaf7e1e74168cb090a407eec62dd6fec2a4a78ba"
+    },
+    {
+      "arcname": "companies/002939.SZ/receipts/007.json",
+      "bytes": 173702,
+      "sha256": "850e2f5c24a28138dc3e2e59e4738c38b2ef8a839332f09ef88f5f7d7eca29af"
+    },
+    {
+      "arcname": "companies/002939.SZ/receipts/008.json",
+      "bytes": 180779,
+      "sha256": "561a44ca34ed652a7e3fa762a1af26af1b0fada675563c078b555965f43f709f"
+    },
+    {
+      "arcname": "companies/002939.SZ/receipts/009.json",
+      "bytes": 170832,
+      "sha256": "5743eafa06c636df98f6c3cc41f73e5747b22aa8b05304be3a28ed5345ad468f"
+    }
+  ]
+}

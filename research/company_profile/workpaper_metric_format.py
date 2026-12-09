@@ -14,7 +14,15 @@ METRIC_FORMAT_POLICY = "source_metric_unparsed_value_null.v1"
 RAW_NULL_METRIC_FORMAT_POLICY = "source_metric_unparsed_value_null.v2.raw-null-accounting"
 GROUPED_DECIMAL_METRIC_FORMAT_POLICY = "source_metric_unparsed_value_null.v3.grouped-decimal"
 LOCAL_METRIC_PRESERVATION_POLICY = "source_metric_unparsed_value_null.v4.local-preservation"
-METRIC_FORMAT_POLICIES = (METRIC_FORMAT_POLICY, RAW_NULL_METRIC_FORMAT_POLICY, GROUPED_DECIMAL_METRIC_FORMAT_POLICY, LOCAL_METRIC_PRESERVATION_POLICY)
+EXACT_DECIMAL_METRIC_FORMAT_POLICY = "source_metric_unparsed_value_null.v5.exact-decimal-and-unit-spelling"
+LOCAL_PRESERVATION_POLICIES = (LOCAL_METRIC_PRESERVATION_POLICY, EXACT_DECIMAL_METRIC_FORMAT_POLICY)
+METRIC_FORMAT_POLICIES = (
+    METRIC_FORMAT_POLICY,
+    RAW_NULL_METRIC_FORMAT_POLICY,
+    GROUPED_DECIMAL_METRIC_FORMAT_POLICY,
+    LOCAL_METRIC_PRESERVATION_POLICY,
+    EXACT_DECIMAL_METRIC_FORMAT_POLICY,
+)
 METRIC_FORMAT_FLAG = "workpaper_metric_format_policy"
 _DIRECTIONAL_PERCENT = re.compile(r"(?:同比)?(?:下降|增长)[0-9]+(?:\.[0-9]+)?%")
 _DECIMAL_STRING = re.compile(r"-?[0-9]+(?:\.[0-9]+)?")
@@ -24,6 +32,9 @@ _ACCOUNTING_REASON = "程序说明：原会计括号写法与模型明确负值�
 _ACCOUNTING_NUMBER = re.compile(r"(?:\((\d+|\d{1,3}(?:,\d{3})+)(\.\d+)?\)|（(\d+|\d{1,3}(?:,\d{3})+)(\.\d+)?）)")
 _GROUPED_DECIMAL = re.compile(r"[+-]?[1-9][0-9]{0,2}(?:,[0-9]{3})+(?:\.[0-9]+)?")
 _PLAIN_DECIMAL = re.compile(r"[+-]?[0-9]+(?:\.[0-9]+)?")
+_EXACT_RAW_WITH_UNIT = re.compile(
+    r"^([+-]?(?:[1-9][0-9]{0,2}(?:,[0-9]{3})+|[0-9]+)(?:\.[0-9]+)?)\s*(万亿元|亿元|百万元|万元|千元|元|%|％)$"
+)
 LOCAL_PRESERVATION_REASON = "程序说明：v4单指标格式保真；保留原文和null，不推断数值或符号。"
 
 
@@ -182,6 +193,92 @@ def _compatible_units(metric):
         or bool(_money_unit_spelling(unit) and _money_unit_spelling(unit) == _money_unit_spelling(source)))
 
 
+def _exact_decimal_v5_normalize(metric, fact_id, index):
+    """Deterministic zero-inference v5 normalization for omitted value/unit on exact decimals.
+
+    Never guesses a sign, converts magnitude, splits compound cells, or overrides
+    an explicit uncertainty_reason or non-exact qualifier. Callers still enforce
+    WorkpaperMetric validation and strict _check_fact_source / unit checks.
+    """
+    from .workpaper import _money_unit_spelling
+
+    raw = metric.get("raw_value")
+    if (
+        metric.get("value") is not None
+        or metric.get("uncertainty_reason") is not None
+        or metric.get("qualifier", "exact") != "exact"
+        or not isinstance(raw, str)
+        or not raw.strip()
+        or local_metric_qualifier(raw) != "exact"
+    ):
+        return None
+    try:
+        check_local_metric_units(metric)
+    except ValueError:
+        return None
+
+    unit, source_unit = metric.get("unit"), metric.get("source_unit")
+    stripped_raw = raw.strip()
+
+    # Case A: declared compatible unit, omitted value.
+    if (
+        isinstance(unit, str)
+        and unit.strip()
+        and (source_unit is None or (isinstance(source_unit, str) and source_unit.strip()))
+        and (
+            _compatible_units(metric)
+            or (isinstance(source_unit, str) and source_unit.replace("／", "/") == unit.replace("／", "/"))
+        )
+        and not (unit == "百分点" and source_unit in {"%", "％"})
+    ):
+        candidate = stripped_raw.replace("／", "/")
+        remaining = None
+        if _PLAIN_DECIMAL.fullmatch(candidate) or _GROUPED_DECIMAL.fullmatch(candidate):
+            remaining = candidate
+        else:
+            allowed_suffixes: set[str] = set()
+            for u in (source_unit, unit):
+                if isinstance(u, str) and u.strip():
+                    allowed_suffixes.add(u.strip().replace("／", "/"))
+            if unit in {"%", "％"} or source_unit in {"%", "％"}:
+                allowed_suffixes.update({"%", "％"})
+            if unit == "百分点" and source_unit in (None, "百分点", "个百分点"):
+                allowed_suffixes.update({"个百分点", "百分点"})
+            money_scale = _money_unit_spelling(source_unit or unit)
+            if money_scale:
+                allowed_suffixes.update({money_scale, f"人民币{money_scale}", f"{money_scale}人民币"})
+            for suffix in sorted(allowed_suffixes, key=len, reverse=True):
+                if candidate.endswith(suffix):
+                    head = candidate[: -len(suffix)].strip()
+                    if _PLAIN_DECIMAL.fullmatch(head) or _GROUPED_DECIMAL.fullmatch(head):
+                        remaining = head
+                        break
+        if remaining is not None:
+            plain = remaining.replace(",", "")
+            metric["value"] = plain
+            return (
+                f"事实{fact_id}.metrics.{index}：程序格式规范化（v5）："
+                f"value=null→{plain}；仅由精确原文与已声明兼容单位提取纯十进制值，"
+                "原raw/单位/期间/引用未改，非新的模型源核或语义接受。"
+            )
+        return None
+
+    # Case B: omitted BOTH value and unit, exact single number + unambiguous trailing monetary/percent unit.
+    if unit is None and source_unit is None:
+        matched = _EXACT_RAW_WITH_UNIT.fullmatch(stripped_raw)
+        if matched is not None:
+            plain = matched.group(1).replace(",", "")
+            norm_unit = "%" if matched.group(2) == "％" else matched.group(2)
+            metric["value"] = plain
+            metric["unit"] = norm_unit
+            return (
+                f"事实{fact_id}.metrics.{index}：程序格式规范化（v5）："
+                f"value=null→{plain}，unit=null→{norm_unit}；"
+                "仅由精确单数字及无歧义尾部单位分离规范化，原raw/期间/引用未改，仍须通过严格源核验。"
+            )
+    return None
+
+
 def normalize_directional_metric_format(raw_fact, *, policy=None):
     """Copy one raw fact, preserving narrow source phrases with null values.
 
@@ -192,6 +289,9 @@ def normalize_directional_metric_format(raw_fact, *, policy=None):
     number; it preserves the sign/decimal spelling and records the operation.
     V4 additionally preserves recognized decoration/qualifier spellings at the
     original metric index, after checking the proposal and explicit units.
+    V5 additionally extracts deterministic exact decimals (and unambiguous
+    trailing monetary/percent units when both value and unit were omitted)
+    before falling back to v4 preservation; strict source/unit checks remain.
     All other fields survive typed/source checks; none are dropped or guessed.
     """
     if policy not in (None, *METRIC_FORMAT_POLICIES):
@@ -207,7 +307,11 @@ def normalize_directional_metric_format(raw_fact, *, policy=None):
         if not isinstance(metric, dict):
             continue
         raw, value = metric.get("raw_value"), metric.get("value")
-        if policy in (GROUPED_DECIMAL_METRIC_FORMAT_POLICY, LOCAL_METRIC_PRESERVATION_POLICY):
+        if policy in (
+            GROUPED_DECIMAL_METRIC_FORMAT_POLICY,
+            LOCAL_METRIC_PRESERVATION_POLICY,
+            EXACT_DECIMAL_METRIC_FORMAT_POLICY,
+        ):
             plain = _same_unit_grouped_value(metric)
             if plain is not None:
                 metric["value"] = plain
@@ -215,6 +319,14 @@ def normalize_directional_metric_format(raw_fact, *, policy=None):
                     f"value={value}→{plain}；仅去除正确三位千分组，原raw/单位/符号/期间/引用未改，"
                     "非新的模型源核或语义接受。")
                 continue
+        if policy == EXACT_DECIMAL_METRIC_FORMAT_POLICY:
+            v5_note = _exact_decimal_v5_normalize(metric, copied.get("fact_id", "未知编号"), index)
+            if v5_note is not None:
+                notes.append(v5_note)
+                continue
+            if _preserve_local_metric(metric):
+                notes.append(f"事实{copied.get('fact_id', '未知编号')}.metrics.{index}：{LOCAL_PRESERVATION_REASON}")
+            continue
         if policy == LOCAL_METRIC_PRESERVATION_POLICY:
             if _preserve_local_metric(metric):
                 notes.append(f"事实{copied.get('fact_id', '未知编号')}.metrics.{index}：{LOCAL_PRESERVATION_REASON}")

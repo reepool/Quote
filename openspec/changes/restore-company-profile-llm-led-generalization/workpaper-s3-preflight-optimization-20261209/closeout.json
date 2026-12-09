@@ -1,0 +1,44 @@
+{
+  "schema_version": "company_profile_6hk_closeout.v1",
+  "card": "6.HK",
+  "closed_at": "2026-12-09T23:21:22+08:00",
+  "verdict": "PASS_6HK",
+  "production_authorization": "not_authorized",
+  "authoritative_archive_verified": {
+    "path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-s3-preflight-optimization-20261209/execution/original-execution-evidence.tar.gz",
+    "bytes": 1907720,
+    "sha256": "f90770ca6259472e1c87bb721e47544045b7cf397bd1d028e559522a2fa3d46a",
+    "entry_count": 81
+  },
+  "cleanup": {
+    "directories_removed": [
+      {
+        "path": "/home/python/Quote/data/QuoteBak/company-profile-6hk-seal",
+        "freed_bytes": 42311482,
+        "file_count": 481,
+        "removed": true
+      },
+      {
+        "path": "/home/python/Quote/data/QuoteBak/company-profile-6hk3-prep",
+        "freed_bytes": 777309,
+        "file_count": 11,
+        "removed": true
+      },
+      {
+        "path": "/home/python/Quote/data/QuoteBak/company-profile-6hb-b2-company-profile-6hk-seal",
+        "freed_bytes": 7948,
+        "file_count": 25,
+        "removed": true
+      }
+    ],
+    "total_freed_bytes": 43096739,
+    "total_freed_mb": 41.1,
+    "remaining_6hk_in_quotebak": []
+  },
+  "protected_baselines": {
+    "main_research_file_count": 649,
+    "main_research_intact": true,
+    "llm_config_sha256": "6d615109faa2ec6a0226e2062100d0dbdfa1b43b68128b2527160d1a3684e7d8",
+    "llm_config_intact": true
+  }
+}

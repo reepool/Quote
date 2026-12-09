@@ -1,0 +1,133 @@
+{
+  "schema_version": "company_profile_6hk3_live_diagnostic.v1",
+  "card": "6.HK3",
+  "generated_at": "2026-12-09T23:21:22+08:00",
+  "verdict": "PASS_6HK",
+  "non_retroactive_note": "Diagnostic verification of v5 on 4 S2 companies in isolated QuoteBak; historical S2 (6.HJ) scores and main research dir (139/649) remain untouched.",
+  "seal_sha256": null,
+  "execution": {
+    "completed": 4,
+    "failed": 0,
+    "recoveries": 0,
+    "physical_requests": 53,
+    "conservative_tokens": 1907610,
+    "elapsed_group_seconds": 2652.941,
+    "max_in_flight": 4,
+    "launch_stagger_seconds": 5.0,
+    "min_launch_gap_seconds": 5.084,
+    "all_query_export_fresh_equal": true,
+    "cost_usd": "unknown"
+  },
+  "aggregate": {
+    "s2_v4_computable": "0/121 (0.00%)",
+    "v5_live_facts": 193,
+    "v5_live_metrics": 248,
+    "v5_live_computable": "248/248 (100.00%)",
+    "usable": "4/4",
+    "core_hits": "12/12",
+    "regional_scope_errors": 0,
+    "baseline_errors": 0
+  },
+  "companies": {
+    "000425.SZ": {
+      "s2_v4_baseline_unchanged": {
+        "cur_facts": 20,
+        "metrics": 0,
+        "computable": 0,
+        "usable": false,
+        "c_hits": "2/3",
+        "errors": 0
+      },
+      "v5_live": {
+        "success": true,
+        "query_export_fresh_equal": true,
+        "physical_requests": 18,
+        "recoveries": 0,
+        "conservative_tokens": 764632,
+        "cur_facts": 60,
+        "metrics_total": 86,
+        "computable_non_null": 86,
+        "computable_pct": 100.0,
+        "core_hits": "3/3",
+        "usable": true,
+        "regional_scope_errors": 0,
+        "baseline_errors": 0
+      }
+    },
+    "000400.SZ": {
+      "s2_v4_baseline_unchanged": {
+        "cur_facts": 49,
+        "metrics": 27,
+        "computable": 0,
+        "usable": true,
+        "c_hits": "3/3",
+        "errors": 1
+      },
+      "v5_live": {
+        "success": true,
+        "query_export_fresh_equal": true,
+        "physical_requests": 17,
+        "recoveries": 0,
+        "conservative_tokens": 467934,
+        "cur_facts": 59,
+        "metrics_total": 77,
+        "computable_non_null": 77,
+        "computable_pct": 100.0,
+        "core_hits": "3/3",
+        "usable": true,
+        "regional_scope_errors": 0,
+        "baseline_errors": 0
+      }
+    },
+    "920069.BJ": {
+      "s2_v4_baseline_unchanged": {
+        "cur_facts": 28,
+        "metrics": 41,
+        "computable": 0,
+        "usable": true,
+        "c_hits": "3/3",
+        "errors": 0
+      },
+      "v5_live": {
+        "success": true,
+        "query_export_fresh_equal": true,
+        "physical_requests": 9,
+        "recoveries": 0,
+        "conservative_tokens": 317331,
+        "cur_facts": 37,
+        "metrics_total": 31,
+        "computable_non_null": 31,
+        "computable_pct": 100.0,
+        "core_hits": "3/3",
+        "usable": true,
+        "regional_scope_errors": 0,
+        "baseline_errors": 0
+      }
+    },
+    "002939.SZ": {
+      "s2_v4_baseline_unchanged": {
+        "cur_facts": 30,
+        "metrics": 53,
+        "computable": 0,
+        "usable": true,
+        "c_hits": "3/3",
+        "errors": 0
+      },
+      "v5_live": {
+        "success": true,
+        "query_export_fresh_equal": true,
+        "physical_requests": 9,
+        "recoveries": 0,
+        "conservative_tokens": 357713,
+        "cur_facts": 37,
+        "metrics_total": 54,
+        "computable_non_null": 54,
+        "computable_pct": 100.0,
+        "core_hits": "3/3",
+        "usable": true,
+        "regional_scope_errors": 0,
+        "baseline_errors": 0
+      }
+    }
+  }
+}

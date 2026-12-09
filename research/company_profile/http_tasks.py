@@ -420,6 +420,8 @@ class CompanyProfileHttpTasks:
                 "supported_section_guides": list(supported_task_section_guides()),
                 **({"workpaper_semantic_boundary_policy": template.workpaper_semantic_boundary_policy}
                    if template.workpaper_semantic_boundary_policy is not None else {}),
+                **({"workpaper_metric_format_policy": template.workpaper_metric_format_policy}
+                   if template.workpaper_metric_format_policy is not None else {}),
                 **({"workpaper_review_policy": template.workpaper_review_policy,
                     "supported_review_policies": list(supported_task_review_policies())}
                    if template.workpaper_review_policy is not None else {}),

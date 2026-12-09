@@ -1,0 +1,35 @@
+{
+  "schema_version": "company_profile_6hk2_runner_readiness_proof.v1",
+  "runner": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-s3-preflight-optimization-20261209/engineering/hosted_batch_runner.py",
+  "llm_calls": 0,
+  "network_calls": 0,
+  "preparse_check": {
+    "pdf_workers": 4,
+    "engine_profile": "pdfium_native",
+    "pdf_count": 2,
+    "total_pages": 405,
+    "wall_seconds": 8.371,
+    "pages_per_second": 48.38
+  },
+  "v5_seal_and_inspect_check": {
+    "companies_verified": 12,
+    "workpaper_metric_format_policy": "source_metric_unparsed_value_null.v5.exact-decimal-and-unit-spelling",
+    "all_plans_v5_verified": true,
+    "secrets_copied": false,
+    "network_attempts": []
+  },
+  "concurrent_dispatch_check": {
+    "companies_total": 12,
+    "max_in_flight": 10,
+    "peak_in_flight": 10,
+    "launch_stagger_seconds": 0.05,
+    "min_launch_gap_seconds": 0.3083,
+    "completed_count": 12,
+    "failed_count": 0,
+    "wall_seconds": 8.668,
+    "status_write_count": 11,
+    "status_throttled": true,
+    "all_query_export_fresh_equal": true,
+    "stop_reason": null
+  }
+}

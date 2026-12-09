@@ -12,7 +12,8 @@ from typing import Any
 from .models import ReportIdentity
 from .contracts import SemanticProviderError
 from .workpaper_metric_format import (
-    METRIC_FORMAT_FLAG, METRIC_FORMAT_POLICIES, RAW_NULL_METRIC_FORMAT_POLICY, LOCAL_METRIC_PRESERVATION_POLICY,
+    EXACT_DECIMAL_METRIC_FORMAT_POLICY, LOCAL_PRESERVATION_POLICIES, METRIC_FORMAT_FLAG,
+    METRIC_FORMAT_POLICIES, RAW_NULL_METRIC_FORMAT_POLICY,
 )
 from .workpaper import (
     ELEMENT_LABELS, SUPPLY_CHAIN_LABELS, FEATURE_ELEMENT, CompanyProfileWorkpaper, WorkpaperDraftResponse,
@@ -196,6 +197,9 @@ When this local format cannot safely be normalized, set value=null and explain
 the limitation in uncertainty_reason. Do not infer a sign or amount from Chinese
 direction words, convert units, fill unknown values with zero, or remove metrics
 to disguise incorrect narrative/evidence. Source review is still required."""
+EXACT_DECIMAL_METRIC_INSTRUCTIONS = """Every exact, unambiguous numeric metric MUST explicitly populate BOTH value (a plain decimal string with no commas or unit) and unit; do NOT omit value or unit in compact mode, do NOT append table-header units onto bare cell numbers in raw_value, and put ONE metric per object (never pack multiple numbers separated by ； into one raw_value).
+Only set value=null with an explicit uncertainty_reason when the source wording genuinely cannot be safely normalized.
+Regional and sales-mode breakdowns (e.g., 华东/华北/境内/境外/中国大陆/直销/经销) are statistical slices, NOT consolidated_group or business_segment; for each regional/sales-mode slice metric, set subject_scope="unclear" with a concise uncertainty_reason."""
 
 
 def workpaper_processing_identity(
@@ -208,8 +212,12 @@ def workpaper_processing_identity(
     review_owner_binding_policy: str | None = None,
     focused_review: bool = False,
     semantic_boundary_policy: str | None = None,
+    metric_format_policy: str | None = None,
 ) -> dict[str, Any]:
     from .workpaper_review import REVIEW_OWNER_BINDING_FLAG, REVIEW_OWNER_BINDING_POLICIES
+
+    if metric_format_policy not in (None, *METRIC_FORMAT_POLICIES):
+        raise ValueError(f"unknown workpaper metric format policy: {metric_format_policy!r}")
 
     if focused_review and (
         not review or not subject_scope_limits
@@ -242,7 +250,7 @@ def workpaper_processing_identity(
             if business_role_review_policy == BUSINESS_ROLE_INDEPENDENT_CORE_POLICY
             else "company_workpaper_source_literals.column-wrapped-amounts.v8"),
         "workpaper_format_recovery": AUTO_FORMAT_RECOVERY,
-        METRIC_FORMAT_FLAG: RAW_NULL_METRIC_FORMAT_POLICY,
+        METRIC_FORMAT_FLAG: metric_format_policy or RAW_NULL_METRIC_FORMAT_POLICY,
         "product_contract": "company_profile_product_contract.2026-11-11.chapter-workpaper.v9",
         "execution_mode": "provider" if real else "offline_fake",
         "semantic_reuse": False,
@@ -886,6 +894,7 @@ def run_workpaper(
             + ("\nFor this supplemental reading, select complete report-local subsections answering targeted_reading only; do not repeat a whole-company first read." if enrichment else "")
             + ("\n" + SEMANTIC_BOUNDARY_INSTRUCTIONS if boundary_policy else "")
             + ("\n" + COMPLEMENTARY_READING_INSTRUCTIONS if boundary_policy and enrichment else "")
+            + ("\n" + EXACT_DECIMAL_METRIC_INSTRUCTIONS if metric_format_policy == EXACT_DECIMAL_METRIC_FORMAT_POLICY else "")
         )
         selected = complete(
             request_id=selection_id, purpose="select_profile_sections",
@@ -1028,6 +1037,7 @@ def run_workpaper(
             + ("\nThis is a supplemental reading: answer only targeted_reading questions from these original sections. Do not regenerate unrelated profile content. Keep required element keys; non-target elements have no facts and an explicit not-read-for-this-task limitation. Retain any remaining uncertainty; an answer does not establish exhaustive coverage." if enrichment else "")
             + ("\n" + SEMANTIC_BOUNDARY_INSTRUCTIONS if boundary_policy else "")
             + ("\n" + COMPLEMENTARY_READING_INSTRUCTIONS if boundary_policy and enrichment else "")
+            + ("\n" + EXACT_DECIMAL_METRIC_INSTRUCTIONS if metric_format_policy == EXACT_DECIMAL_METRIC_FORMAT_POLICY else "")
         )
 
         def _reconsume_accepted_extraction(req_id: str, raw_extracted: Any) -> Any:
@@ -1207,8 +1217,8 @@ def run_workpaper(
         local_format_normalization=normalization,
         local_schema_normalization=schema_normalization,
         local_complete_consumption=complete_consumption,
-        local_metric_format_policy=(LOCAL_METRIC_PRESERVATION_POLICY
-            if metric_format_policy == LOCAL_METRIC_PRESERVATION_POLICY else None),
+        local_metric_format_policy=(metric_format_policy
+            if metric_format_policy in LOCAL_PRESERVATION_POLICIES else None),
         extraction=primary_extraction_call,
         extraction_phases=split_phase_calls,
     )

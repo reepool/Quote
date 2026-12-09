@@ -1,0 +1,610 @@
+{
+  "schema_version": "company_profile_6hk_offline_replay.v1",
+  "archive": "openspec/changes/restore-company-profile-llm-led-generalization/workpaper-s2-prospective20-20261209/execution/original-execution-evidence.tar.gz",
+  "policies": {
+    "v4": "source_metric_unparsed_value_null.v4.local-preservation",
+    "v5": "source_metric_unparsed_value_null.v5.exact-decimal-and-unit-spelling"
+  },
+  "strict_source_binding_enforced": true,
+  "llm_calls": 0,
+  "network_calls": 0,
+  "aggregate": {
+    "v4": {
+      "kept_facts": 164,
+      "kept_numeric_facts": 43,
+      "kept_metrics_total": 195,
+      "kept_metrics_non_null_value": 0,
+      "quarantined_fact_count": 13,
+      "non_null_value_rate": 0.0
+    },
+    "v5": {
+      "kept_facts": 170,
+      "kept_numeric_facts": 49,
+      "kept_metrics_total": 221,
+      "kept_metrics_non_null_value": 217,
+      "quarantined_fact_count": 7,
+      "non_null_value_rate": 0.9819
+    },
+    "delta": {
+      "recovered_facts": 6,
+      "recovered_numeric_facts": 6,
+      "recovered_non_null_metrics": 217,
+      "quarantined_reduction": 6,
+      "non_null_value_rate_gain": 0.9819
+    }
+  },
+  "companies": {
+    "000425.SZ": {
+      "source_receipt": "companies/000425.SZ/receipts/002.json",
+      "source_text_exact_match": true,
+      "raw_extracted_metrics_total": 49,
+      "v4": {
+        "kept_facts": 20,
+        "kept_numeric_facts": 0,
+        "kept_fact_ids_numeric": [],
+        "kept_metrics_total": 0,
+        "kept_metrics_non_null_value": 0,
+        "kept_metrics_null_value": 0,
+        "non_null_value_rate": 0.0,
+        "quarantined_fact_count": 11,
+        "quarantined_reasons_sample": [
+          "事实rm-02已隔离，未作为结论采用：uncertain metric original wording is absent from cited source: 对外按揭模式销售金额",
+          "事实sm-01已隔离，未作为结论采用：uncertain metric original wording is absent from cited source: 营业收入",
+          "事实sm-02已隔离，未作为结论采用：uncertain metric original wording is absent from cited source: 总资产",
+          "事实sm-03已隔离，未作为结论采用：uncertain metric original wording is absent from cited source: 起重机械营业收入",
+          "事实sm-04已隔离，未作为结论采用：uncertain metric original wording is absent from cited source: 境内营业收入",
+          "事实op-02已隔离，未作为结论采用：uncertain metric original wording is absent from cited source: 工程机械产品销售量",
+          "事实op-03已隔离，未作为结论采用：uncertain metric original wording is absent from cited source: 营业成本合计",
+          "事实op-04已隔离，未作为结论采用：uncertain metric original wording is absent from cited source: 前五名供应商合计采购金额",
+          "事实op-05a已隔离，未作为结论采用：uncertain metric original wording is absent from cited source: 研发费用",
+          "事实op-05b已隔离，未作为结论采用：uncertain metric original wording is absent from cited source: 研发人员数量"
+        ],
+        "v5_normalization_notes_count": 0,
+        "remaining_null_raw_samples": []
+      },
+      "v5": {
+        "kept_facts": 25,
+        "kept_numeric_facts": 5,
+        "kept_fact_ids_numeric": [
+          "sm-01",
+          "sm-02",
+          "op-04",
+          "op-05a",
+          "cc-02"
+        ],
+        "kept_metrics_total": 22,
+        "kept_metrics_non_null_value": 22,
+        "kept_metrics_null_value": 0,
+        "non_null_value_rate": 1.0,
+        "quarantined_fact_count": 6,
+        "quarantined_reasons_sample": [
+          "事实rm-02已隔离，未作为结论采用：uncertain metric original wording is absent from cited source: 对外按揭模式销售金额",
+          "事实sm-03已隔离，未作为结论采用：uncertain metric original wording is absent from cited source: 起重机械营业收入",
+          "事实sm-04已隔离，未作为结论采用：uncertain metric original wording is absent from cited source: 境内营业收入",
+          "事实op-02已隔离，未作为结论采用：uncertain metric original wording is absent from cited source: 工程机械产品销售量",
+          "事实op-03已隔离，未作为结论采用：uncertain metric original wording is absent from cited source: 原材料成本",
+          "事实op-05b已隔离，未作为结论采用：uncertain metric original wording is absent from cited source: 研发人员数量"
+        ],
+        "v5_normalization_notes_count": 29,
+        "remaining_null_raw_samples": []
+      },
+      "delta": {
+        "recovered_facts": 5,
+        "recovered_numeric_facts": 5,
+        "recovered_non_null_metrics": 22,
+        "quarantined_reduction": 5,
+        "non_null_value_rate_gain": 1.0
+      }
+    },
+    "920069.BJ": {
+      "source_receipt": "companies/920069.BJ/receipts/002.json",
+      "source_text_exact_match": true,
+      "raw_extracted_metrics_total": 47,
+      "v4": {
+        "kept_facts": 27,
+        "kept_numeric_facts": 8,
+        "kept_fact_ids_numeric": [
+          "RM-002",
+          "SM-001",
+          "SM-002",
+          "SM-003",
+          "CM-002",
+          "OD-002",
+          "OD-003",
+          "MC-005"
+        ],
+        "kept_metrics_total": 47,
+        "kept_metrics_non_null_value": 0,
+        "kept_metrics_null_value": 47,
+        "non_null_value_rate": 0.0,
+        "quarantined_fact_count": 0,
+        "quarantined_reasons_sample": [],
+        "v5_normalization_notes_count": 0,
+        "remaining_null_raw_samples": [
+          {
+            "name": "糖尿病护理、通用给药输注、微创介入类医疗器械业务营业收入",
+            "raw_value": "381,129,072.25",
+            "unit": "元",
+            "qualifier": "exact",
+            "uncertainty_reason": "程序说明：v4单指标格式保真；保留原文和null，不推断数值或符号。"
+          },
+          {
+            "name": "占营业收入比例",
+            "raw_value": "99.72",
+            "unit": "%",
+            "qualifier": "exact",
+            "uncertainty_reason": "程序说明：v4单指标格式保真；保留原文和null，不推断数值或符号。"
+          },
+          {
+            "name": "营业收入",
+            "raw_value": "382,193,622.56",
+            "unit": "元",
+            "qualifier": "exact",
+            "uncertainty_reason": "程序说明：v4单指标格式保真；保留原文和null，不推断数值或符号。"
+          },
+          {
+            "name": "营业收入同比增长",
+            "raw_value": "20.07",
+            "unit": "%",
+            "qualifier": "exact",
+            "uncertainty_reason": "程序说明：v4单指标格式保真；保留原文和null，不推断数值或符号。"
+          },
+          {
+            "name": "归属于上市公司股东的净利润",
+            "raw_value": "89,775,785.62",
+            "unit": "元",
+            "qualifier": "exact",
+            "uncertainty_reason": "程序说明：v4单指标格式保真；保留原文和null，不推断数值或符号。"
+          },
+          {
+            "name": "归属于上市公司股东的净利润同比增长",
+            "raw_value": "38.37",
+            "unit": "%",
+            "qualifier": "exact",
+            "uncertainty_reason": "程序说明：v4单指标格式保真；保留原文和null，不推断数值或符号。"
+          },
+          {
+            "name": "综合毛利率",
+            "raw_value": "52.03",
+            "unit": "%",
+            "qualifier": "exact",
+            "uncertainty_reason": "程序说明：v4单指标格式保真；保留原文和null，不推断数值或符号。"
+          },
+          {
+            "name": "糖尿病护理类营业收入",
+            "raw_value": "306,155,581.52",
+            "unit": "元",
+            "qualifier": "exact",
+            "uncertainty_reason": "程序说明：v4单指标格式保真；保留原文和null，不推断数值或符号。"
+          }
+        ]
+      },
+      "v5": {
+        "kept_facts": 27,
+        "kept_numeric_facts": 8,
+        "kept_fact_ids_numeric": [
+          "RM-002",
+          "SM-001",
+          "SM-002",
+          "SM-003",
+          "CM-002",
+          "OD-002",
+          "OD-003",
+          "MC-005"
+        ],
+        "kept_metrics_total": 47,
+        "kept_metrics_non_null_value": 47,
+        "kept_metrics_null_value": 0,
+        "non_null_value_rate": 1.0,
+        "quarantined_fact_count": 0,
+        "quarantined_reasons_sample": [],
+        "v5_normalization_notes_count": 47,
+        "remaining_null_raw_samples": []
+      },
+      "delta": {
+        "recovered_facts": 0,
+        "recovered_numeric_facts": 0,
+        "recovered_non_null_metrics": 47,
+        "quarantined_reduction": 0,
+        "non_null_value_rate_gain": 1.0
+      }
+    },
+    "000400.SZ": {
+      "source_receipt": "companies/000400.SZ/receipts/002.json",
+      "source_text_exact_match": true,
+      "raw_extracted_metrics_total": 31,
+      "v4": {
+        "kept_facts": 52,
+        "kept_numeric_facts": 12,
+        "kept_fact_ids_numeric": [
+          "rm-3",
+          "sm-1",
+          "sm-2",
+          "sm-3",
+          "sm-4",
+          "sm-5",
+          "oi-3",
+          "oi-6",
+          "cm-1",
+          "cm-2",
+          "od-1",
+          "od-2"
+        ],
+        "kept_metrics_total": 31,
+        "kept_metrics_non_null_value": 0,
+        "kept_metrics_null_value": 31,
+        "non_null_value_rate": 0.0,
+        "quarantined_fact_count": 0,
+        "quarantined_reasons_sample": [],
+        "v5_normalization_notes_count": 0,
+        "remaining_null_raw_samples": [
+          {
+            "name": "直销收入占营业收入比例",
+            "raw_value": "100.00%",
+            "unit": "%",
+            "qualifier": "exact",
+            "uncertainty_reason": "程序说明：v4单指标格式保真；保留原文和null，不推断数值或符号。"
+          },
+          {
+            "name": "营业收入",
+            "raw_value": "14,991,906,066.24",
+            "unit": "元",
+            "qualifier": "exact",
+            "uncertainty_reason": "程序说明：v4单指标格式保真；保留原文和null，不推断数值或符号。"
+          },
+          {
+            "name": "归属于上市公司股东的净利润",
+            "raw_value": "1,167,210,009.73",
+            "unit": "元",
+            "qualifier": "exact",
+            "uncertainty_reason": "程序说明：v4单指标格式保真；保留原文和null，不推断数值或符号。"
+          },
+          {
+            "name": "毛利率",
+            "raw_value": "23.36%",
+            "unit": "%",
+            "qualifier": "exact",
+            "uncertainty_reason": "程序说明：v4单指标格式保真；保留原文和null，不推断数值或符号。"
+          },
+          {
+            "name": "经营活动产生的现金流量净额",
+            "raw_value": "2,670,382,574.97",
+            "unit": "元",
+            "qualifier": "exact",
+            "uncertainty_reason": "程序说明：v4单指标格式保真；保留原文和null，不推断数值或符号。"
+          },
+          {
+            "name": "智能变配电系统营业收入",
+            "raw_value": "4,106,566,461.80",
+            "unit": "元",
+            "qualifier": "exact",
+            "uncertainty_reason": "程序说明：v4单指标格式保真；保留原文和null，不推断数值或符号。"
+          },
+          {
+            "name": "智能电表营业收入",
+            "raw_value": "3,945,506,302.78",
+            "unit": "元",
+            "qualifier": "exact",
+            "uncertainty_reason": "程序说明：v4单指标格式保真；保留原文和null，不推断数值或符号。"
+          },
+          {
+            "name": "智能中压供用电设备营业收入",
+            "raw_value": "3,150,235,573.07",
+            "unit": "元",
+            "qualifier": "exact",
+            "uncertainty_reason": "程序说明：v4单指标格式保真；保留原文和null，不推断数值或符号。"
+          }
+        ]
+      },
+      "v5": {
+        "kept_facts": 52,
+        "kept_numeric_facts": 12,
+        "kept_fact_ids_numeric": [
+          "rm-3",
+          "sm-1",
+          "sm-2",
+          "sm-3",
+          "sm-4",
+          "sm-5",
+          "oi-3",
+          "oi-6",
+          "cm-1",
+          "cm-2",
+          "od-1",
+          "od-2"
+        ],
+        "kept_metrics_total": 31,
+        "kept_metrics_non_null_value": 31,
+        "kept_metrics_null_value": 0,
+        "non_null_value_rate": 1.0,
+        "quarantined_fact_count": 0,
+        "quarantined_reasons_sample": [],
+        "v5_normalization_notes_count": 31,
+        "remaining_null_raw_samples": []
+      },
+      "delta": {
+        "recovered_facts": 0,
+        "recovered_numeric_facts": 0,
+        "recovered_non_null_metrics": 31,
+        "quarantined_reduction": 0,
+        "non_null_value_rate_gain": 1.0
+      }
+    },
+    "002939.SZ": {
+      "source_receipt": "companies/002939.SZ/receipts/002.json",
+      "source_text_exact_match": true,
+      "raw_extracted_metrics_total": 65,
+      "v4": {
+        "kept_facts": 31,
+        "kept_numeric_facts": 12,
+        "kept_fact_ids_numeric": [
+          "RM01",
+          "RM02",
+          "RM03",
+          "RM04",
+          "SM01",
+          "SM02",
+          "SM03",
+          "SM04",
+          "OI04",
+          "CC01",
+          "OD01",
+          "OD02"
+        ],
+        "kept_metrics_total": 65,
+        "kept_metrics_non_null_value": 0,
+        "kept_metrics_null_value": 65,
+        "non_null_value_rate": 0.0,
+        "quarantined_fact_count": 1,
+        "quarantined_reasons_sample": [
+          "事实CC02已隔离，未作为结论采用：narrative number is absent from cited source: 10%"
+        ],
+        "v5_normalization_notes_count": 0,
+        "remaining_null_raw_samples": [
+          {
+            "name": "营业总收入",
+            "raw_value": "5,195,751,651.24",
+            "unit": "元",
+            "qualifier": "exact",
+            "uncertainty_reason": "程序说明：v4单指标格式保真；保留原文和null，不推断数值或符号。"
+          },
+          {
+            "name": "手续费及佣金净收入",
+            "raw_value": "1,634,427,700.58",
+            "unit": "元",
+            "qualifier": "exact",
+            "uncertainty_reason": "程序说明：v4单指标格式保真；保留原文和null，不推断数值或符号。"
+          },
+          {
+            "name": "利息净收入",
+            "raw_value": "315,161,069.30",
+            "unit": "元",
+            "qualifier": "exact",
+            "uncertainty_reason": "程序说明：v4单指标格式保真；保留原文和null，不推断数值或符号。"
+          },
+          {
+            "name": "投资收益及公允价值变动收益",
+            "raw_value": "3,233,141,348.07",
+            "unit": "元",
+            "qualifier": "exact",
+            "uncertainty_reason": "程序说明：v4单指标格式保真；保留原文和null，不推断数值或符号。"
+          },
+          {
+            "name": "其他收益",
+            "raw_value": "7,185,046.01",
+            "unit": "元",
+            "qualifier": "exact",
+            "uncertainty_reason": "程序说明：v4单指标格式保真；保留原文和null，不推断数值或符号。"
+          },
+          {
+            "name": "汇兑收益",
+            "raw_value": "-1,392,363.47",
+            "unit": "元",
+            "qualifier": "exact",
+            "uncertainty_reason": "程序说明：v4单指标格式保真；保留原文和null，不推断数值或符号。"
+          },
+          {
+            "name": "其他业务收入",
+            "raw_value": "7,228,850.75",
+            "unit": "元",
+            "qualifier": "exact",
+            "uncertainty_reason": "程序说明：v4单指标格式保真；保留原文和null，不推断数值或符号。"
+          },
+          {
+            "name": "证券经纪业务净收入",
+            "raw_value": "948,666,652.88",
+            "unit": "元",
+            "qualifier": "exact",
+            "uncertainty_reason": "程序说明：v4单指标格式保真；保留原文和null，不推断数值或符号。"
+          }
+        ]
+      },
+      "v5": {
+        "kept_facts": 31,
+        "kept_numeric_facts": 12,
+        "kept_fact_ids_numeric": [
+          "RM01",
+          "RM02",
+          "RM03",
+          "RM04",
+          "SM01",
+          "SM02",
+          "SM03",
+          "SM04",
+          "OI04",
+          "CC01",
+          "OD01",
+          "OD02"
+        ],
+        "kept_metrics_total": 65,
+        "kept_metrics_non_null_value": 65,
+        "kept_metrics_null_value": 0,
+        "non_null_value_rate": 1.0,
+        "quarantined_fact_count": 1,
+        "quarantined_reasons_sample": [
+          "事实CC02已隔离，未作为结论采用：narrative number is absent from cited source: 10%"
+        ],
+        "v5_normalization_notes_count": 65,
+        "remaining_null_raw_samples": []
+      },
+      "delta": {
+        "recovered_facts": 0,
+        "recovered_numeric_facts": 0,
+        "recovered_non_null_metrics": 65,
+        "quarantined_reduction": 0,
+        "non_null_value_rate_gain": 1.0
+      }
+    },
+    "002243.SZ": {
+      "source_receipt": "companies/002243.SZ/receipts/002.json",
+      "source_text_exact_match": true,
+      "raw_extracted_metrics_total": 56,
+      "v4": {
+        "kept_facts": 34,
+        "kept_numeric_facts": 11,
+        "kept_fact_ids_numeric": [
+          "RM-F01",
+          "SM-F02",
+          "SM-F03",
+          "SM-F04",
+          "SM-F05",
+          "OI-F01",
+          "OI-F02",
+          "CM-F01",
+          "CM-F02",
+          "OD-F01",
+          "MC-F01"
+        ],
+        "kept_metrics_total": 52,
+        "kept_metrics_non_null_value": 0,
+        "kept_metrics_null_value": 52,
+        "non_null_value_rate": 0.0,
+        "quarantined_fact_count": 1,
+        "quarantined_reasons_sample": [
+          "事实SM-F01已隔离，未作为结论采用：uncertain metric original wording is absent from cited source: 归母净利润同比"
+        ],
+        "v5_normalization_notes_count": 0,
+        "remaining_null_raw_samples": [
+          {
+            "name": "投资收益",
+            "raw_value": "304,375,811.33",
+            "unit": "元",
+            "qualifier": "exact",
+            "uncertainty_reason": "程序说明：v4单指标格式保真；保留原文和null，不推断数值或符号。"
+          },
+          {
+            "name": "投资收益占利润总额比例",
+            "raw_value": "180.55%",
+            "unit": "%",
+            "qualifier": "exact",
+            "uncertainty_reason": "程序说明：v4单指标格式保真；保留原文和null，不推断数值或符号。"
+          },
+          {
+            "name": "公允价值变动损益",
+            "raw_value": "76,343,987.57",
+            "unit": "元",
+            "qualifier": "exact",
+            "uncertainty_reason": "程序说明：v4单指标格式保真；保留原文和null，不推断数值或符号。"
+          },
+          {
+            "name": "公允价值变动损益占利润总额比例",
+            "raw_value": "45.29%",
+            "unit": "%",
+            "qualifier": "exact",
+            "uncertainty_reason": "程序说明：v4单指标格式保真；保留原文和null，不推断数值或符号。"
+          },
+          {
+            "name": "科技创新服务营业收入",
+            "raw_value": "574,640,610.06",
+            "unit": "元",
+            "qualifier": "exact",
+            "uncertainty_reason": "程序说明：v4单指标格式保真；保留原文和null，不推断数值或符号。"
+          },
+          {
+            "name": "科技创新服务收入占比",
+            "raw_value": "24.35%",
+            "unit": "%",
+            "qualifier": "exact",
+            "uncertainty_reason": "程序说明：v4单指标格式保真；保留原文和null，不推断数值或符号。"
+          },
+          {
+            "name": "科技创新服务收入同比",
+            "raw_value": "-19.12%",
+            "unit": "%",
+            "qualifier": "exact",
+            "uncertainty_reason": "程序说明：v4单指标格式保真；保留原文和null，不推断数值或符号。"
+          },
+          {
+            "name": "战略性新兴产业营业收入",
+            "raw_value": "1,752,639,822.46",
+            "unit": "元",
+            "qualifier": "exact",
+            "uncertainty_reason": "程序说明：v4单指标格式保真；保留原文和null，不推断数值或符号。"
+          }
+        ]
+      },
+      "v5": {
+        "kept_facts": 35,
+        "kept_numeric_facts": 12,
+        "kept_fact_ids_numeric": [
+          "RM-F01",
+          "SM-F01",
+          "SM-F02",
+          "SM-F03",
+          "SM-F04",
+          "SM-F05",
+          "OI-F01",
+          "OI-F02",
+          "CM-F01",
+          "CM-F02",
+          "OD-F01",
+          "MC-F01"
+        ],
+        "kept_metrics_total": 56,
+        "kept_metrics_non_null_value": 52,
+        "kept_metrics_null_value": 4,
+        "non_null_value_rate": 0.9286,
+        "quarantined_fact_count": 0,
+        "quarantined_reasons_sample": [],
+        "v5_normalization_notes_count": 52,
+        "remaining_null_raw_samples": [
+          {
+            "name": "完成投资项目数量",
+            "raw_value": "43",
+            "unit": "个",
+            "qualifier": "exact",
+            "uncertainty_reason": "口径包含公司直接投资、作为基金管理人及实际控制的基金，未拆分至单一合并范围；程序说明：v4单指标格式保真；保留原文和null，不推断数值或符号。"
+          },
+          {
+            "name": "总投资额",
+            "raw_value": "约2.9",
+            "unit": "亿元",
+            "qualifier": "approximate",
+            "uncertainty_reason": "口径包含公司直接投资、作为基金管理人及实际控制的基金，未拆分至单一合并范围；程序说明：v4单指标格式保真；保留原文和null，不推断数值或符号。"
+          },
+          {
+            "name": "在投项目数量",
+            "raw_value": "272",
+            "unit": "个",
+            "qualifier": "exact",
+            "uncertainty_reason": "口径包含公司直接投资、作为基金管理人及实际控制的基金，未拆分至单一合并范围；程序说明：v4单指标格式保真；保留原文和null，不推断数值或符号。"
+          },
+          {
+            "name": "项目退出回笼资金",
+            "raw_value": "约2.48",
+            "unit": "亿元",
+            "qualifier": "approximate",
+            "uncertainty_reason": "口径包含公司直接投资、作为基金管理人及实际控制的基金，未拆分至单一合并范围；程序说明：v4单指标格式保真；保留原文和null，不推断数值或符号。"
+          }
+        ]
+      },
+      "delta": {
+        "recovered_facts": 1,
+        "recovered_numeric_facts": 1,
+        "recovered_non_null_metrics": 52,
+        "quarantined_reduction": 1,
+        "non_null_value_rate_gain": 0.9286
+      }
+    }
+  }
+}

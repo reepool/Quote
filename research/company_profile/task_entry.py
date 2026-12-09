@@ -56,6 +56,13 @@ def supported_task_review_policies() -> tuple[str, ...]:
     return (WORKPAPER_FOCUSED_REVIEW_POLICY,)
 
 
+def supported_task_metric_format_policies() -> tuple[str, ...]:
+    """Optional explicit metric format policies selectable on v2 task plans."""
+    from .workpaper_metric_format import LOCAL_PRESERVATION_POLICIES
+
+    return LOCAL_PRESERVATION_POLICIES
+
+
 def min_v19_physical_requests(fact_count: int, *, shard_size: int = 10) -> int:
     """Minimum physical requests for one v19 company review (K shards + macro + repair + verify)."""
     shards = math.ceil(fact_count / shard_size) if fact_count > 0 else 0
@@ -200,6 +207,10 @@ class CompanyProfileTaskPlan(_PlanModel):
     ] | None = None
     workpaper_review_policy: Literal["company_profile_workpaper_review.v19.focused-source-review"] | None = None
     workpaper_semantic_boundary_policy: Literal["company_profile_semantic_boundary.v2"] | None = None
+    workpaper_metric_format_policy: Literal[
+        "source_metric_unparsed_value_null.v4.local-preservation",
+        "source_metric_unparsed_value_null.v5.exact-decimal-and-unit-spelling",
+    ] | None = None
     focused_review_shard_size: int | None = Field(default=None, ge=1, le=30)
 
     @model_serializer(mode="wrap")
@@ -219,6 +230,8 @@ class CompanyProfileTaskPlan(_PlanModel):
             payload.pop("workpaper_review_policy", None)
         if self.workpaper_semantic_boundary_policy is None:
             payload.pop("workpaper_semantic_boundary_policy", None)
+        if self.workpaper_metric_format_policy is None:
+            payload.pop("workpaper_metric_format_policy", None)
         if self.focused_review_shard_size is None:
             payload.pop("focused_review_shard_size", None)
         if self.saved_selection is None:
@@ -239,6 +252,8 @@ class CompanyProfileTaskPlan(_PlanModel):
         routed = self.schema_version == "company_profile_task_plan.v2"
         if self.workpaper_semantic_boundary_policy is not None and not routed:
             raise ValueError("workpaper_semantic_boundary_policy requires an explicit v2 task plan")
+        if self.workpaper_metric_format_policy is not None and not routed:
+            raise ValueError("workpaper_metric_format_policy requires an explicit v2 task plan")
         if self.saved_selection is not None and (
             not routed or len(self.instrument_ids) != 1 or self.action not in {"run", "first_read"}
         ):
@@ -744,7 +759,9 @@ async def execute_configured_task(
                 METRIC_FORMAT_FLAG,
             )
 
-            identity[METRIC_FORMAT_FLAG] = LOCAL_METRIC_PRESERVATION_POLICY
+            identity[METRIC_FORMAT_FLAG] = (
+                plan.workpaper_metric_format_policy or LOCAL_METRIC_PRESERVATION_POLICY
+            )
             identity.update(section_guide_version=guide_version,
                 preprocessing_version=NESTED_NUMBERING_PREPROCESSING_VERSION)
             identity["task_route_snapshots"] = [spec.model_dump(mode="json") for spec in provider.route_specs]
@@ -779,6 +796,10 @@ async def execute_configured_task(
                 from .workpaper_semantic_policy import SEMANTIC_BOUNDARY_FLAG
 
                 result["execution_plan"]["processing_policy"][SEMANTIC_BOUNDARY_FLAG] = semantic_boundary_policy
+            if plan.workpaper_metric_format_policy is not None:
+                from .workpaper_metric_format import METRIC_FORMAT_FLAG
+
+                result["execution_plan"]["processing_policy"][METRIC_FORMAT_FLAG] = identity[METRIC_FORMAT_FLAG]
         _save_result(result_path, result)
         return result
     except Exception as exc:
