@@ -14667,5 +14667,79 @@ class ScheduledTasks:
             f"继续后续: `{result.continued_after_failure}`"
         )
 
+    async def company_profile_annual_batch_sync(
+        self,
+        job_config: JobConfig | None = None,
+        **kwargs: Any,
+    ) -> dict[str, Any]:
+        """公司画像全市场年报批量处理（薄转发到 research.company_profile.batch_service）。"""
+        from research.company_profile.batch_service import (
+            run_company_profile_annual_batch,
+        )
+        from utils import worker_context
+
+        task_id = "company_profile_annual_batch_sync"
+        self._active_tasks.add(task_id)
+
+        async def _send_progress(message: str) -> None:
+            if not self.telegram_enabled or not self.bot:
+                return
+
+            async def _deliver() -> None:
+                await self.bot.send_task_notification(
+                    message,
+                    task_name=task_id,
+                    level="info",
+                )
+
+            if worker_context.get_current_run_state() is not None:
+                await worker_context.run_on_main_loop(_deliver)
+            else:
+                await _deliver()
+
+        try:
+            result = await run_company_profile_annual_batch(
+                progress_callback=_send_progress,
+                notify_on_complete=False,
+                **kwargs,
+            )
+            await self._send_task_report(
+                report_data={
+                    "name": "公司画像全市场批量处理",
+                    "status": result.get("status", "failed"),
+                    "content": result.get("summary", ""),
+                    "result": result,
+                },
+                report_type="maintenance_report",
+                task_name=task_id,
+                job_config=job_config,
+            )
+            return result
+        except asyncio.CancelledError:
+            raise
+        except Exception as exc:  # noqa: BLE001 - report top-level scheduler failure
+            scheduler_logger.exception(
+                "[Scheduler] %s failed: %s", task_id, exc
+            )
+            failure = {
+                "status": "failed",
+                "error": f"{type(exc).__name__}: {exc}",
+            }
+            await self._send_task_report(
+                report_data={
+                    "name": "公司画像全市场批量处理",
+                    "status": "failed",
+                    "content": f"❌ 公司画像全市场批量处理失败: `{exc}`",
+                    "result": failure,
+                },
+                report_type="maintenance_report",
+                task_name=task_id,
+                job_config=job_config,
+            )
+            return failure
+        finally:
+            self._active_tasks.discard(task_id)
+
+
 # 全局定时任务实例
 scheduled_tasks = ScheduledTasks()

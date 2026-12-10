@@ -199,7 +199,8 @@ direction words, convert units, fill unknown values with zero, or remove metrics
 to disguise incorrect narrative/evidence. Source review is still required."""
 EXACT_DECIMAL_METRIC_INSTRUCTIONS = """Every exact, unambiguous numeric metric MUST explicitly populate BOTH value (a plain decimal string with no commas or unit) and unit; do NOT omit value or unit in compact mode, do NOT append table-header units onto bare cell numbers in raw_value, and put ONE metric per object (never pack multiple numbers separated by ； into one raw_value).
 Only set value=null with an explicit uncertainty_reason when the source wording genuinely cannot be safely normalized.
-Regional and sales-mode breakdowns (e.g., 华东/华北/境内/境外/中国大陆/直销/经销) are statistical slices, NOT consolidated_group or business_segment; for each regional/sales-mode slice metric, set subject_scope="unclear" with a concise uncertainty_reason."""
+Regional and sales-mode breakdowns (e.g., 华东/华北/境内/境外/中国大陆/直销/经销/融资租赁销售/分期付款销售) are statistical slices, NOT consolidated_group or business_segment; for each regional/sales-mode slice metric, set subject_scope="unclear" with a concise uncertainty_reason.
+Distinguish consolidated vs. parent scope strictly by reporting basis: narrative wording like "本行" or "本公司" does NOT turn consolidated ("合并"/"本集团") assets, deposits, loans, or capital-adequacy figures into issuer, and conversely explicitly parent-only ("母公司") branch, headcount, or standalone statement figures MUST NOT be labeled consolidated_group."""
 
 
 def workpaper_processing_identity(

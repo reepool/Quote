@@ -2750,6 +2750,34 @@
           ],
           "limit_per_exchange": 200
         }
+      },
+      "company_profile_annual_batch_sync": {
+        "enabled": true,
+        "manual_only": true,
+        "description": "公司画像全市场年报批量处理（仅手工 /run 触发，支持断点续跑、dry_run、进度推送与 /stop）",
+        "report": true,
+        "pre_run_notify": true,
+        "max_instances": 1,
+        "misfire_grace_time": 1800,
+        "coalesce": true,
+        "parameters": {
+          "run_on_main_loop": false,
+          "fiscal_year": 2025,
+          "concurrency": 16,
+          "pdf_workers": 4,
+          "launch_stagger_seconds": 5.0,
+          "limit": 0,
+          "exchanges": null,
+          "instrument_ids": null,
+          "skip_existing": true,
+          "dry_run": false,
+          "progress_interval_seconds": 1800.0,
+          "progress_every_companies": 50,
+          "log_every_companies": 10,
+          "max_consecutive_failures": 10,
+          "ocr_fallback_enabled": true,
+          "max_runtime_seconds": 864000
+        }
       }
     }
   }

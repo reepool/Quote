@@ -23,6 +23,7 @@ BUSINESS_PROFILE_PDF_ARTIFACT_SCHEMA_VERSION = "business_profile_pdf_artifact.v2
 # whose page-level diagnostics under-reported these pages.
 BUSINESS_PROFILE_PDF_EXTRACTOR_VERSION = "business_profile_pdfium_recovery.v4"
 DEFAULT_LOW_TEXT_CHARACTER_THRESHOLD = 40
+DEFAULT_ZERO_TEXT_DISCOVERY_PAGES = 40
 DEFAULT_GLYPH_DECODING_RATIO_THRESHOLD = 0.05
 DEFAULT_GLYPH_DECODING_MIN_CHARACTERS = 3
 DEFAULT_HEADING_ALIASES: Dict[str, Sequence[str]] = {
@@ -71,6 +72,7 @@ PARSER_DIAGNOSTIC_STAGES = {
         "unsupported",
     },
     "page_text": {
+        "document_zero_native_text",
         "glyph_decoding",
         "native_text_extraction_failure",
         "ocr_required",
@@ -426,7 +428,9 @@ class BusinessProfilePdfArtifactExtractor:
                 encrypted=encrypted,
             )
 
-        pages: List[BusinessProfilePdfPageArtifact] = []
+        page_entries: list[
+            tuple[dict[str, Any], list[BusinessProfileHeadingMatch], str]
+        ] = []
         heading_index: List[BusinessProfileHeadingMatch] = []
         parser_diagnostics: List[BusinessProfileParserDiagnostic] = []
         extraction_error_pages: List[int] = []
@@ -519,18 +523,55 @@ class BusinessProfilePdfArtifactExtractor:
                 "printed_page_label": shared_page.printed_page_label,
                 "bookmark_title": shared_page.bookmark_title,
             }
-            pages.append(
-                BusinessProfilePdfPageArtifact(
-                    text=text,
-                    page_artifact_hash=self._stable_hash(page_payload),
-                    **{
-                        key: value
-                        for key, value in page_payload.items()
-                        if key != "heading_matches"
-                    },
-                    heading_matches=matches,
+            page_entries.append((page_payload, matches, text))
+
+        native_text_page_count = sum(
+            entry[0]["native_text_status"] == "extracted" for entry in page_entries
+        )
+        ocr_page_count = sum(
+            entry[0]["extraction_method"] == "ocr" for entry in page_entries
+        )
+        document_zero_native_text = (
+            page_count > 0
+            and bool(page_entries)
+            and native_text_page_count == 0
+            and ocr_page_count == 0
+            and not glyph_decoding_pages
+            and not extraction_error_pages
+        )
+        discovery_pages: list[int] = []
+        if document_zero_native_text:
+            if target_pages:
+                discovery_pages = sorted(
+                    entry[0]["page_number"]
+                    for entry in page_entries
+                    if entry[0]["page_number"] in target_pages
                 )
+            else:
+                discovery_limit = min(page_count, DEFAULT_ZERO_TEXT_DISCOVERY_PAGES)
+                discovery_pages = sorted(
+                    entry[0]["page_number"]
+                    for entry in page_entries
+                    if entry[0]["page_number"] <= discovery_limit
+                )
+            discovery_set = set(discovery_pages)
+            for page_payload, _matches, _text in page_entries:
+                if page_payload["page_number"] in discovery_set:
+                    page_payload["ocr_required"] = True
+
+        pages: list[BusinessProfilePdfPageArtifact] = [
+            BusinessProfilePdfPageArtifact(
+                text=text,
+                page_artifact_hash=self._stable_hash(page_payload),
+                **{
+                    key: value
+                    for key, value in page_payload.items()
+                    if key != "heading_matches"
+                },
+                heading_matches=matches,
             )
+            for page_payload, matches, text in page_entries
+        ]
 
         low_text_pages = [
             item.page_number
@@ -538,6 +579,15 @@ class BusinessProfilePdfArtifactExtractor:
             if item.non_whitespace_character_count < self.low_text_character_threshold
         ]
         ocr_required_pages = [item.page_number for item in pages if item.ocr_required]
+        if document_zero_native_text:
+            parser_diagnostics.append(
+                BusinessProfileParserDiagnostic(
+                    stage="page_text",
+                    outcome="document_zero_native_text",
+                    page_numbers=discovery_pages,
+                    retryable=True,
+                )
+            )
         if extraction_error_pages:
             parser_diagnostics.append(
                 BusinessProfileParserDiagnostic(
@@ -576,23 +626,24 @@ class BusinessProfilePdfArtifactExtractor:
             "glyph_decoding_ratio_threshold": self.glyph_decoding_ratio_threshold,
             "glyph_decoding_min_characters": self.glyph_decoding_min_characters,
             "target_page_numbers": sorted(target_pages),
-            "native_text_page_count": sum(
-                item.native_text_status == "extracted" for item in pages
-            ),
+            "native_text_page_count": native_text_page_count,
             "empty_text_page_count": sum(
                 item.native_text_status == "empty" for item in pages
             ),
+            "document_zero_native_text": document_zero_native_text,
             "extraction_error_pages": extraction_error_pages,
             "glyph_decoding_pages": glyph_decoding_pages,
             "heading_match_count": len(heading_index),
             "engine_profile": self.engine_profile,
             "extraction_methods": sorted({item.extraction_method for item in pages}),
-            "ocr_page_count": sum(item.extraction_method == "ocr" for item in pages),
+            "ocr_page_count": ocr_page_count,
             "ocr_mode": ocr_mode,
             "recovery_policy": recovery_policy,
         }
         recovery_state = (
-            "partial_ocr"
+            "document_ocr_required"
+            if document_zero_native_text
+            else "partial_ocr"
             if any(item.extraction_method == "ocr" for item in pages)
             and any(item.ocr_required for item in pages)
             else "native_ready"

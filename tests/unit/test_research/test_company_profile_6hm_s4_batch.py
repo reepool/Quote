@@ -1,0 +1,1078 @@
+"""6.HM offline unit tests: zero-text PDF detection, v5 prompt clarity, and S4 batch service."""
+
+from __future__ import annotations
+
+import asyncio
+import hashlib
+import json
+import logging
+import sqlite3
+import time
+from io import BytesIO
+from pathlib import Path
+from types import SimpleNamespace
+from unittest.mock import AsyncMock
+
+import pytest
+from pypdf import PdfWriter
+from pypdf.generic import DictionaryObject, NameObject, StreamObject
+
+from research.business_profile_pdf_artifacts import (
+    DEFAULT_ZERO_TEXT_DISCOVERY_PAGES,
+    BusinessProfilePdfArtifactExtractor,
+)
+from research.company_profile import batch_service
+from research.company_profile.batch_service import (
+    COMPANY_BUDGET,
+    REQUIRED_BATCH_POLICIES,
+    BatchCandidate,
+    CompanyBatchOutcome,
+    _preparse_candidate_pdf,
+    build_company_task_plan,
+    discover_batch_candidates,
+    format_batch_progress_message,
+    run_company_profile_annual_batch,
+)
+from research.company_profile.core_assessment_projection import (
+    CompanyProfileCoreAssessment,
+    CoreDimensionAssessment,
+)
+from research.company_profile.execution import (
+    CompanyProfileExecutionRecord,
+    CompanyProfileInputIdentity,
+    CompanyProfileTokenBudget,
+)
+from research.company_profile.models import ReportIdentity
+from research.company_profile.runtime import (
+    CompanyProfileResearchWriter,
+    CompanyProfileRuntimeRecordV3,
+)
+from research.company_profile.task_entry import logical_route_snapshot
+from research.company_profile.workpaper import (
+    BUSINESS_ROLE_INDEPENDENT_CORE_POLICY,
+    WORKPAPER_STAGE_PROMPT_VERSION,
+    WorkpaperDraftResponse,
+    WorkpaperGenerationMetadata,
+    WorkpaperModelCall,
+    bind_workpaper_draft,
+    normalize_workpaper_draft,
+    workpaper_validation_context,
+)
+from research.company_profile.workpaper_llm import (
+    EXACT_DECIMAL_METRIC_INSTRUCTIONS,
+    run_workpaper,
+    workpaper_processing_identity,
+)
+from research.company_profile.workpaper_metric_format import (
+    EXACT_DECIMAL_METRIC_FORMAT_POLICY as V5,
+)
+from research.company_profile.workpaper_metric_format import (
+    LOCAL_METRIC_PRESERVATION_POLICY as V4,
+)
+from research.company_profile.workpaper_sections import (
+    build_section_packet,
+    index_sections,
+)
+from tests.unit.test_research.test_company_profile_workpaper import (
+    PAGES,
+    _draft,
+    _report,
+    _selection,
+)
+from utils import worker_context
+from utils.llm.models import LlmConfig
+
+
+@pytest.fixture(autouse=True)
+def no_network(monkeypatch):
+    def denied(*args, **kwargs):
+        raise AssertionError("6.HM offline unit tests must never touch the network")
+
+    monkeypatch.setattr("socket.getaddrinfo", denied)
+    monkeypatch.setattr("socket.create_connection", denied)
+
+
+def _pdf_bytes(page_texts: list[str]) -> bytes:
+    writer = PdfWriter()
+    for text in page_texts:
+        page = writer.add_blank_page(width=612, height=792)
+        if text:
+            font = DictionaryObject(
+                {
+                    NameObject("/Type"): NameObject("/Font"),
+                    NameObject("/Subtype"): NameObject("/Type1"),
+                    NameObject("/BaseFont"): NameObject("/Helvetica"),
+                }
+            )
+            page[NameObject("/Resources")] = DictionaryObject(
+                {
+                    NameObject("/Font"): DictionaryObject(
+                        {NameObject("/F1"): writer._add_object(font)}
+                    )
+                }
+            )
+            escaped = (
+                str(text).replace("\\", "\\\\").replace("(", "\\(").replace(")", "\\)")
+            )
+            stream = StreamObject()
+            stream.set_data(f"BT /F1 12 Tf 72 720 Td ({escaped}) Tj ET".encode("latin-1"))
+            page[NameObject("/Contents")] = writer._add_object(stream)
+    buf = BytesIO()
+    writer.write(buf)
+    return buf.getvalue()
+
+
+def _persist_valid_v3_record(
+    output_root: Path,
+    *,
+    instrument_id: str,
+    document_version: str,
+    report_id: str,
+    work_id: str,
+) -> Path:
+    report = ReportIdentity(
+        instrument_id=instrument_id,
+        report_id=report_id,
+        document_version=document_version,
+        report_period="2025-12-31",
+        published_at="2026-04-20T00:00:00+00:00",
+        document_type="annual_report",
+    )
+    sections = index_sections(PAGES)
+    packet = build_section_packet(report, PAGES, sections, _selection(sections))
+    raw_draft = _draft(packet).model_dump(mode="json")
+    normalized = normalize_workpaper_draft(
+        raw_draft,
+        metric_format_policy=V5,
+        business_role_policy=BUSINESS_ROLE_INDEPENDENT_CORE_POLICY,
+        prompt_version=WORKPAPER_STAGE_PROMPT_VERSION,
+    )
+    validated = WorkpaperDraftResponse.model_validate(
+        normalized,
+        context=workpaper_validation_context(WORKPAPER_STAGE_PROMPT_VERSION, V5),
+    )
+    selected_ids = tuple(s.section_id for s in packet.reading_scope.sections)
+    source_pages = tuple(
+        sorted({sp.page for e in packet.evidence for sp in e.source_spans})
+    )
+    generation = WorkpaperGenerationMetadata(
+        prompt_version=WORKPAPER_STAGE_PROMPT_VERSION,
+        preprocessing_version="toc_sections_native_layout.v9.nested-parenthetical-items",
+        selection=WorkpaperModelCall(
+            purpose="select_profile_sections",
+            request_id=f"req-sel-{work_id}",
+            scope_kind="report_heading_index",
+            contract_status="accepted",
+            section_ids=selected_ids,
+        ),
+        extraction=WorkpaperModelCall(
+            purpose="extract_profile_workpaper",
+            request_id=f"req-ext-{work_id}",
+            scope_kind="selected_source_sections",
+            contract_status="accepted",
+            section_ids=selected_ids,
+            physical_pages=source_pages,
+        ),
+        local_metric_format_policy=V5,
+    )
+    workpaper = bind_workpaper_draft(
+        validated,
+        report=report,
+        reading_scope=packet.reading_scope,
+        evidence=packet.evidence,
+        origin="controlled_fixture",
+        generation=generation,
+    )
+    assessment = CompanyProfileCoreAssessment(
+        report=report,
+        principal_business=CoreDimensionAssessment(
+            dimension_id="principal_business",
+            answered=False,
+            missing_reason="no_accepted_evidence",
+        ),
+        products_services=CoreDimensionAssessment(
+            dimension_id="products_services",
+            answered=False,
+            missing_reason="no_accepted_evidence",
+        ),
+        revenue_model=CoreDimensionAssessment(
+            dimension_id="revenue_model",
+            answered=False,
+            missing_reason="no_accepted_evidence",
+        ),
+        core_complete=False,
+    )
+    record = CompanyProfileRuntimeRecordV3(
+        work_id=work_id,
+        report=report,
+        assessment=assessment,
+        activated_chapters=(),
+        evidence_gap_codes=(),
+        provider_calls=(),
+        provider_blocked=False,
+        workpaper=workpaper,
+        execution=CompanyProfileExecutionRecord(
+            input_identity=CompanyProfileInputIdentity(
+                instrument_id=instrument_id,
+                report_id=report_id,
+                document_version=document_version,
+                report_period="2025-12-31",
+                policy_version="company_profile_common_core.v1",
+                processing_identity={"reading_strategy": "workpaper_v1"},
+            ),
+            token_budget=CompanyProfileTokenBudget(
+                total_token_budget=1000,
+                extract_max_output_tokens=500,
+                verify_max_output_tokens=500,
+                tokens_used=100,
+                tokens_remaining=900,
+            ),
+            transport_retries=0,
+        ),
+    )
+    writer = CompanyProfileResearchWriter(output_root)
+    return writer.persist(record)
+
+
+def _build_fixture_dbs(
+    tmp_path: Path,
+    entries: list[dict[str, object]],
+) -> tuple[Path, dict[str, Path]]:
+    db_dir = tmp_path / "data"
+    pdf_dir = tmp_path / "pdfs"
+    db_dir.mkdir(parents=True, exist_ok=True)
+    pdf_dir.mkdir(parents=True, exist_ok=True)
+
+    qconn = sqlite3.connect(db_dir / "quotes.db")
+    qconn.execute(
+        """
+        CREATE TABLE instruments (
+            instrument_id TEXT PRIMARY KEY,
+            name TEXT,
+            exchange TEXT,
+            type TEXT,
+            status TEXT,
+            is_active INTEGER,
+            is_st INTEGER,
+            delisted_date TEXT
+        )
+        """
+    )
+    rconn = sqlite3.connect(db_dir / "research.db")
+    rconn.execute(
+        """
+        CREATE TABLE effective_annual_reports (
+            asset_id TEXT PRIMARY KEY,
+            instrument_id TEXT,
+            fiscal_year INTEGER,
+            report_period TEXT,
+            announcement_id TEXT,
+            attachment_id TEXT,
+            version_id TEXT,
+            content_hash TEXT,
+            source TEXT,
+            source_announcement_id TEXT,
+            published_at TEXT,
+            document_family TEXT,
+            variant TEXT,
+            is_full_report INTEGER,
+            decision_state TEXT,
+            availability TEXT,
+            visibility_state TEXT
+        )
+        """
+    )
+    rconn.execute(
+        """
+        CREATE TABLE official_document_blobs (
+            content_hash TEXT PRIMARY KEY,
+            canonical_path TEXT,
+            content_length INTEGER,
+            integrity_status TEXT,
+            signature_status TEXT,
+            first_available_at TEXT
+        )
+        """
+    )
+
+    pdf_paths: dict[str, Path] = {}
+    for idx, entry in enumerate(entries):
+        code = str(entry["instrument_id"])
+        name = str(entry.get("name", f"测试公司{idx}"))
+        exchange = code.split(".")[-1]
+        qconn.execute(
+            "INSERT INTO instruments VALUES (?, ?, ?, ?, ?, ?, ?, ?)",
+            (
+                code,
+                name,
+                exchange,
+                str(entry.get("type", "stock")),
+                str(entry.get("status", "active")),
+                int(entry.get("is_active", 1)),
+                int(entry.get("is_st", 0)),
+                entry.get("delisted_date"),
+            ),
+        )
+        page_texts = entry.get(
+            "page_texts",
+            [f"Principal Business native text for {code} annual report 2025."],
+        )
+        pdf_bytes = _pdf_bytes(list(page_texts))
+        digest = hashlib.sha256(pdf_bytes).hexdigest()
+        pdf_path = pdf_dir / f"{code}.pdf"
+        if entry.get("write_pdf", True):
+            pdf_path.write_bytes(pdf_bytes)
+        pdf_paths[code] = pdf_path
+        rconn.execute(
+            "INSERT INTO effective_annual_reports VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)",
+            (
+                f"asset_{idx}_{code}",
+                code,
+                int(entry.get("fiscal_year", 2025)),
+                f"{int(entry.get('fiscal_year', 2025))}-12-31",
+                f"ann_{idx}",
+                f"att_{idx}",
+                f"ver_{idx}",
+                digest,
+                "cninfo",
+                f"src_{idx}",
+                str(entry.get("published_at", "2026-04-20T00:00:00+00:00")),
+                "annual_report",
+                str(entry.get("variant", "original")),
+                int(entry.get("is_full_report", 1)),
+                "current",
+                str(entry.get("availability", "local_valid")),
+                str(entry.get("visibility_state", "production")),
+            ),
+        )
+        rconn.execute(
+            "INSERT OR REPLACE INTO official_document_blobs VALUES (?,?,?,?,?,?)",
+            (
+                digest,
+                str(pdf_path),
+                len(pdf_bytes),
+                str(entry.get("integrity_status", "valid")),
+                str(entry.get("signature_status", "valid_pdf")),
+                "2026-04-20T00:00:00+00:00",
+            ),
+        )
+    qconn.commit()
+    qconn.close()
+    rconn.commit()
+    rconn.close()
+    return db_dir, pdf_paths
+
+
+# ---------------------------------------------------------------------------
+# 6.HM1: Pure zero-text scanned PDF detection
+# ---------------------------------------------------------------------------
+
+
+def test_hm1_synthetic_zero_text_pdf_detected_with_bounded_discovery_pages():
+    content = _pdf_bytes([""] * 50)
+    extractor = BusinessProfilePdfArtifactExtractor(engine_profile="pypdf_native")
+
+    artifact = extractor.extract_bytes(content, source_file_id="scan-50p")
+
+    assert artifact.page_count == 50
+    assert artifact.status == "ocr_required"
+    assert artifact.recovery_state == "document_ocr_required"
+    assert artifact.diagnostics["document_zero_native_text"] is True
+    assert artifact.diagnostics["native_text_page_count"] == 0
+    assert artifact.diagnostics["empty_text_page_count"] == 50
+    expected_pages = list(range(1, DEFAULT_ZERO_TEXT_DISCOVERY_PAGES + 1))
+    assert artifact.ocr_required_pages == expected_pages
+    assert [p.page_number for p in artifact.pages if p.ocr_required] == expected_pages
+    assert all(not p.ocr_required for p in artifact.pages[40:])
+
+    zero_diags = [
+        d for d in artifact.parser_diagnostics if d.outcome == "document_zero_native_text"
+    ]
+    assert len(zero_diags) == 1
+    assert zero_diags[0].stage == "page_text"
+    assert zero_diags[0].page_numbers == expected_pages
+    assert zero_diags[0].retryable is True
+
+    # Verify page_artifact_hash consistency after marking ocr_required=True.
+    for page in artifact.pages:
+        payload = page.to_dict()
+        payload.pop("text")
+        payload.pop("page_artifact_hash")
+        assert page.page_artifact_hash == extractor._stable_hash(payload)
+
+
+def test_hm1_zero_text_pdf_with_explicit_target_pages():
+    content = _pdf_bytes([""] * 10)
+    extractor = BusinessProfilePdfArtifactExtractor(engine_profile="pypdf_native")
+
+    artifact = extractor.extract_bytes(
+        content, source_file_id="scan-10p", target_page_numbers=[3, 7]
+    )
+
+    assert artifact.status == "ocr_required"
+    assert artifact.recovery_state == "document_ocr_required"
+    assert artifact.diagnostics["document_zero_native_text"] is True
+    assert artifact.ocr_required_pages == [3, 7]
+    zero_diag = next(
+        d for d in artifact.parser_diagnostics if d.outcome == "document_zero_native_text"
+    )
+    assert zero_diag.page_numbers == [3, 7]
+
+
+def test_hm1_normal_pdf_with_blank_divider_pages_unchanged():
+    content = _pdf_bytes(
+        [
+            "",
+            "Principal Business overview with sufficient native text content for parsing.",
+            "",
+            "Segment Information revenue and operating profit breakdown details.",
+            "Business model and customer channel explanation text.",
+        ]
+    )
+    extractor = BusinessProfilePdfArtifactExtractor(
+        engine_profile="pypdf_native", low_text_character_threshold=10
+    )
+
+    artifact = extractor.extract_bytes(content, source_file_id="normal-5p")
+
+    assert artifact.status == "parsed"
+    assert artifact.recovery_state == "native_ready"
+    assert artifact.diagnostics["document_zero_native_text"] is False
+    assert artifact.diagnostics["native_text_page_count"] == 3
+    assert artifact.diagnostics["empty_text_page_count"] == 2
+    assert artifact.ocr_required_pages == []
+    assert not any(
+        d.outcome == "document_zero_native_text" for d in artifact.parser_diagnostics
+    )
+
+
+def test_hm1_real_300773_pdf_detected_as_document_ocr_required():
+    research_db = Path("data/research.db")
+    if not research_db.is_file():
+        pytest.skip("local data/research.db not present")
+    conn = sqlite3.connect(f"{research_db.resolve().as_uri()}?mode=ro", uri=True)
+    conn.row_factory = sqlite3.Row
+    try:
+        row = conn.execute(
+            """
+            SELECT e.asset_id, b.canonical_path
+            FROM effective_annual_reports e
+            JOIN official_document_blobs b ON b.content_hash = e.content_hash
+            WHERE e.instrument_id = '300773.SZ'
+              AND e.fiscal_year = 2025
+              AND e.document_family = 'annual_report'
+              AND e.visibility_state = 'production'
+            LIMIT 1
+            """
+        ).fetchone()
+    finally:
+        conn.close()
+    if row is None or not Path(row["canonical_path"]).is_file():
+        pytest.skip("local 300773.SZ 2025 annual report PDF not present")
+
+    extractor = BusinessProfilePdfArtifactExtractor(engine_profile="pdfium_native")
+    artifact = extractor.extract_file(
+        Path(row["canonical_path"]), source_file_id=str(row["asset_id"])
+    )
+
+    assert artifact.page_count > 40
+    assert artifact.status == "ocr_required"
+    assert artifact.recovery_state == "document_ocr_required"
+    assert artifact.diagnostics["document_zero_native_text"] is True
+    assert artifact.diagnostics["native_text_page_count"] == 0
+    assert len(artifact.ocr_required_pages) == 40
+    assert artifact.ocr_required_pages == list(range(1, 41))
+    assert any(
+        d.outcome == "document_zero_native_text" and d.retryable is True
+        for d in artifact.parser_diagnostics
+    )
+
+
+# ---------------------------------------------------------------------------
+# 6.HM2: Bank parent-vs-consolidated & finance-lease sales-mode v5 prompt clarity
+# ---------------------------------------------------------------------------
+
+
+def test_hm2_v5_prompt_includes_bank_parent_consolidated_and_finance_lease_clauses():
+    assert "融资租赁销售/分期付款销售" in EXACT_DECIMAL_METRIC_INSTRUCTIONS
+    assert "本行" in EXACT_DECIMAL_METRIC_INSTRUCTIONS
+    assert "合并" in EXACT_DECIMAL_METRIC_INSTRUCTIONS
+    assert "母公司" in EXACT_DECIMAL_METRIC_INSTRUCTIONS
+    assert "consolidated_group" in EXACT_DECIMAL_METRIC_INSTRUCTIONS
+    assert "issuer" in EXACT_DECIMAL_METRIC_INSTRUCTIONS
+
+    sections = index_sections(PAGES)
+    sel = _selection(sections)
+    packet = build_section_packet(_report(), PAGES, sections, sel)
+    draft_payload = _draft(packet).model_dump(mode="json")
+
+    def _capture_instructions(policy: str | None) -> str:
+        from copy import deepcopy
+
+        for elem in draft_payload["elements"].values():
+            elem["narrative_facts"] = []
+
+        class _CapturingProvider:
+            offline_only = True
+
+            def __init__(self):
+                self.calls: list[dict[str, object]] = []
+                self.workpaper_receipts: list[dict[str, object]] = []
+
+            def workpaper_request(self, **kwargs):
+                self.calls.append(kwargs)
+                if kwargs["purpose"] == "select_profile_sections":
+                    return sel.model_dump(mode="json")
+                return deepcopy(draft_payload)
+
+        prov = _CapturingProvider()
+        ident = workpaper_processing_identity(
+            real=False,
+            review=True,
+            subject_scope_limits=True,
+            business_role_review_policy=BUSINESS_ROLE_INDEPENDENT_CORE_POLICY,
+            compact_high_output=True,
+            metric_format_policy=policy,
+        )
+        run_workpaper(
+            report=_report(),
+            pages=PAGES,
+            processing_identity=ident,
+            provider=prov,
+            work_id=f"wk-hm2-{policy or 'none'}",
+        )
+        extract_call = next(
+            c for c in prov.calls if c["purpose"] == "extract_profile_workpaper"
+        )
+        return str(extract_call["instructions"])
+
+    instr_none = _capture_instructions(None)
+    instr_v4 = _capture_instructions(V4)
+    instr_v5 = _capture_instructions(V5)
+
+    for older in (instr_none, instr_v4):
+        assert "融资租赁销售/分期付款销售" not in older
+        assert "本行" not in older
+        assert EXACT_DECIMAL_METRIC_INSTRUCTIONS not in older
+
+    assert EXACT_DECIMAL_METRIC_INSTRUCTIONS in instr_v5
+    assert "融资租赁销售/分期付款销售" in instr_v5
+    assert "本行" in instr_v5
+    assert "母公司" in instr_v5
+
+
+# ---------------------------------------------------------------------------
+# 6.HM3: Authoritative batch service, progress, circuit breaker, /stop, scheduler
+# ---------------------------------------------------------------------------
+
+
+def test_hm3_candidate_discovery_filters_st_delisted_inactive_and_exchanges(tmp_path):
+    db_dir, _ = _build_fixture_dbs(
+        tmp_path,
+        [
+            {"instrument_id": "600519.SH", "name": "贵州茅台", "variant": "original"},
+            {"instrument_id": "000001.SZ", "name": "平安银行", "variant": "revision"},
+            {"instrument_id": "830799.BJ", "name": "艾融软件"},
+            {"instrument_id": "600001.SH", "name": "*ST测试", "is_st": 1},
+            {"instrument_id": "600002.SH", "name": "ST名称过滤"},
+            {"instrument_id": "600003.SH", "name": "某退市股"},
+            {"instrument_id": "600004.SH", "name": "已退市", "delisted_date": "2025-06-01"},
+            {"instrument_id": "600005.SH", "name": "非活跃", "is_active": 0},
+            {"instrument_id": "600006.SH", "name": "缺失PDF", "write_pdf": False},
+            {"instrument_id": "600007.SH", "name": "摘要非全文", "is_full_report": 0},
+        ],
+    )
+
+    all_cands = discover_batch_candidates(fiscal_year=2025, db_dir=db_dir)
+    assert [c.instrument_id for c in all_cands] == [
+        "000001.SZ",
+        "600519.SH",
+        "830799.BJ",
+    ]
+    assert all_cands[0].document_type == "annual_report_correction"
+    assert all_cands[0].to_asset_dict()["is_correction"] is True
+    assert all_cands[1].document_type == "annual_report"
+    assert all_cands[1].to_asset_dict()["is_correction"] is False
+
+    sh_sz = discover_batch_candidates(
+        fiscal_year=2025, db_dir=db_dir, exchanges="SSE,SZ"
+    )
+    assert [c.instrument_id for c in sh_sz] == ["000001.SZ", "600519.SH"]
+
+    explicit = discover_batch_candidates(
+        fiscal_year=2025, db_dir=db_dir, instrument_ids="830799.BJ,600519.SH"
+    )
+    assert [c.instrument_id for c in explicit] == ["830799.BJ", "600519.SH"]
+
+
+def test_hm3_skip_existing_idempotency_and_dry_run(tmp_path):
+    db_dir, _ = _build_fixture_dbs(
+        tmp_path,
+        [
+            {"instrument_id": "600519.SH", "name": "贵州茅台"},
+            {"instrument_id": "000001.SZ", "name": "平安银行"},
+            {"instrument_id": "830799.BJ", "name": "艾融软件"},
+        ],
+    )
+    cands = discover_batch_candidates(fiscal_year=2025, db_dir=db_dir)
+    output_root = tmp_path / "output"
+    checkpoint_root = tmp_path / "checkpoints"
+
+    # Persist valid v3 record for 000001.SZ matching exact document_version.
+    first = cands[0]
+    _persist_valid_v3_record(
+        output_root,
+        instrument_id=first.instrument_id,
+        document_version=first.content_hash,
+        report_id=first.asset_id,
+        work_id="bp-work-existing-1",
+    )
+
+    executed: list[str] = []
+
+    async def _never_called(cand: BatchCandidate, out: Path, ckpt: Path):
+        executed.append(cand.instrument_id)
+        return CompanyBatchOutcome(cand.instrument_id, cand.name, "succeeded", 0.01)
+
+    notifications: list[str] = []
+
+    result = asyncio.run(
+        run_company_profile_annual_batch(
+            fiscal_year="2025",
+            concurrency="16",
+            skip_existing="true",
+            dry_run="true",
+            db_dir=db_dir,
+            output_root=output_root,
+            checkpoint_root=checkpoint_root,
+            company_executor=_never_called,
+            progress_callback=notifications.append,
+        )
+    )
+
+    assert result["status"] == "dry_run"
+    assert result["phase"] == "dry_run"
+    assert result["total_candidates"] == 3
+    assert result["skipped_existing"] == 1
+    assert result["target_count"] == 2
+    assert executed == []
+    assert len(notifications) == 1
+    assert "预检" in notifications[0]
+
+    progress_doc = json.loads((checkpoint_root / "batch_progress.json").read_text())
+    assert progress_doc["phase"] == "dry_run"
+    assert progress_doc["skipped_existing"] == 1
+    assert progress_doc["target_count"] == 2
+
+
+def test_hm3_concurrent_stagger_progress_logging_and_callbacks(tmp_path, caplog):
+    db_dir, _ = _build_fixture_dbs(
+        tmp_path,
+        [
+            {"instrument_id": f"60000{i}.SH", "name": f"公司{i}"}
+            for i in range(1, 7)
+        ],
+    )
+    output_root = tmp_path / "output"
+    checkpoint_root = tmp_path / "checkpoints"
+
+    launch_times: list[float] = []
+    in_flight_now = 0
+    max_in_flight = 0
+
+    async def _mock_exec(cand: BatchCandidate, _out: Path, _ckpt: Path):
+        nonlocal in_flight_now, max_in_flight
+        launch_times.append(time.monotonic())
+        in_flight_now += 1
+        max_in_flight = max(max_in_flight, in_flight_now)
+        try:
+            await asyncio.sleep(0.08)
+        finally:
+            in_flight_now -= 1
+        return CompanyBatchOutcome(
+            instrument_id=cand.instrument_id,
+            name=cand.name,
+            outcome="succeeded",
+            elapsed_seconds=0.08,
+            physical_requests=12,
+            conservative_tokens=250_000,
+            recoveries=1,
+            review_status="completed",
+        )
+
+    messages: list[str] = []
+
+    async def _cb(text: str) -> None:
+        messages.append(text)
+
+    state = worker_context.WorkerRunState(
+        job_id="company_profile_annual_batch_sync",
+        run_id="test-run",
+    )
+
+    async def _run():
+        worker_context.bind_current_run(state)
+        return await run_company_profile_annual_batch(
+            fiscal_year=2025,
+            concurrency=3,
+            launch_stagger_seconds=0.03,
+            progress_every_companies=2,
+            log_every_companies=2,
+            db_dir=db_dir,
+            output_root=output_root,
+            checkpoint_root=checkpoint_root,
+            company_executor=_mock_exec,
+            progress_callback=_cb,
+        )
+
+    with caplog.at_level(logging.INFO, logger=batch_service.__name__):
+        result = asyncio.run(_run())
+
+    assert result["status"] == "success"
+    assert result["completed"] == 6
+    assert result["succeeded"] == 6
+    assert result["failed"] == 0
+    assert result["physical_requests"] == 72
+    assert result["conservative_tokens"] == 1_500_000
+    assert result["recoveries"] == 6
+    assert 2 <= max_in_flight <= 3
+    # Verify launch stagger between consecutive early launches.
+    assert launch_times[1] - launch_times[0] >= 0.025
+    assert launch_times[2] - launch_times[1] >= 0.025
+
+    # Progress file atomically written with final totals.
+    saved = json.loads((checkpoint_root / "batch_progress.json").read_text())
+    assert saved["completed"] == 6
+    assert saved["phase"] == "completed"
+    assert saved["physical_requests"] == 72
+
+    # Structured INFO logs emitted for companies and periodic summaries.
+    info_msgs = [rec.getMessage() for rec in caplog.records if rec.levelno == logging.INFO]
+    assert sum("company_done" in msg for msg in info_msgs) == 6
+    assert sum("[CompanyProfileBatch] summary" in msg for msg in info_msgs) >= 3
+
+    # Start + periodic (2, 4, 6) + completion messages delivered.
+    assert len(messages) >= 4
+    assert "公司画像批量处理" in messages[0]
+
+    # WorkerRunState captured final progress for Telegram /status.
+    snap = state.snapshot()
+    assert snap["phase"] == "completed"
+    assert snap["progress"]["completed"] == 6
+    assert snap["progress"]["total"] == 6
+    assert snap["progress"]["succeeded"] == 6
+
+
+def test_hm3_zero_text_pdf_preparse_skips_without_llm_and_no_breaker_penalty(tmp_path):
+    db_dir, _ = _build_fixture_dbs(
+        tmp_path,
+        [
+            {"instrument_id": "300773.SZ", "name": "拉卡拉", "page_texts": ["", "", ""]},
+            {"instrument_id": "600519.SH", "name": "贵州茅台"},
+        ],
+    )
+    cands = discover_batch_candidates(fiscal_year=2025, db_dir=db_dir)
+    scan_cand = next(c for c in cands if c.instrument_id == "300773.SZ")
+
+    parsed = _preparse_candidate_pdf(scan_cand, ocr_fallback_enabled=False)
+    assert parsed["status"] == "ocr_required_skipped"
+    assert parsed["ocr_required_pages"] == 3
+
+    executed: list[str] = []
+
+    async def _exec(cand: BatchCandidate, _out: Path, _ckpt: Path):
+        executed.append(cand.instrument_id)
+        return CompanyBatchOutcome(cand.instrument_id, cand.name, "succeeded", 0.01)
+
+    result = asyncio.run(
+        run_company_profile_annual_batch(
+            fiscal_year=2025,
+            concurrency=2,
+            launch_stagger_seconds=0.0,
+            max_consecutive_failures=1,
+            ocr_fallback_enabled=False,
+            db_dir=db_dir,
+            output_root=tmp_path / "output",
+            checkpoint_root=tmp_path / "checkpoints",
+            company_executor=_exec,
+            pdf_preparser=lambda c, ocr_on: _preparse_candidate_pdf(
+                c, ocr_fallback_enabled=ocr_on
+            ),
+        )
+    )
+
+    assert result["status"] == "success"
+    assert result["ocr_skipped"] == 1
+    assert result["succeeded"] == 1
+    assert result["failed"] == 0
+    assert result["consecutive_failures"] == 0
+    assert executed == ["600519.SH"]
+
+
+def test_hm3_circuit_breaker_trips_on_max_consecutive_failures(tmp_path):
+    db_dir, _ = _build_fixture_dbs(
+        tmp_path,
+        [{"instrument_id": f"60001{i}.SH", "name": f"失败{i}"} for i in range(6)],
+    )
+    attempted: list[str] = []
+
+    async def _always_fail(cand: BatchCandidate, _out: Path, _ckpt: Path):
+        attempted.append(cand.instrument_id)
+        return CompanyBatchOutcome(
+            cand.instrument_id, cand.name, "failed", 0.01, error="provider_503"
+        )
+
+    alerts: list[str] = []
+    result = asyncio.run(
+        run_company_profile_annual_batch(
+            fiscal_year=2025,
+            concurrency=1,
+            launch_stagger_seconds=0.0,
+            max_consecutive_failures=3,
+            db_dir=db_dir,
+            output_root=tmp_path / "output",
+            checkpoint_root=tmp_path / "checkpoints",
+            company_executor=_always_fail,
+            progress_callback=alerts.append,
+        )
+    )
+
+    assert result["status"] == "circuit_broken"
+    assert result["phase"] == "circuit_broken"
+    assert result["failed"] == 3
+    assert result["completed"] == 3
+    assert len(attempted) == 3
+    assert "circuit_breaker" in str(result["stop_reason"])
+    assert any("circuit_breaker" in msg for msg in alerts)
+
+
+def test_hm3_cancel_stop_and_resume_skips_completed_companies(tmp_path):
+    db_dir, _ = _build_fixture_dbs(
+        tmp_path,
+        [{"instrument_id": f"60002{i}.SH", "name": f"续跑{i}"} for i in range(4)],
+    )
+    output_root = tmp_path / "output"
+    checkpoint_root = tmp_path / "checkpoints"
+    wave1_runs: list[str] = []
+    two_done = asyncio.Event()
+
+    async def _wave1_exec(cand: BatchCandidate, out: Path, _ckpt: Path):
+        wave1_runs.append(cand.instrument_id)
+        if len(wave1_runs) > 2:
+            # Hold 3rd item before persisting so cancellation lands mid-flight.
+            await asyncio.sleep(10.0)
+        _persist_valid_v3_record(
+            out,
+            instrument_id=cand.instrument_id,
+            document_version=cand.content_hash,
+            report_id=cand.asset_id,
+            work_id=f"bp-work-{cand.instrument_id}",
+        )
+        if len(wave1_runs) == 2:
+            two_done.set()
+            await asyncio.sleep(0.01)
+        return CompanyBatchOutcome(cand.instrument_id, cand.name, "succeeded", 0.01)
+
+    async def _run_and_cancel():
+        task = asyncio.create_task(
+            run_company_profile_annual_batch(
+                fiscal_year=2025,
+                concurrency=1,
+                launch_stagger_seconds=0.0,
+                db_dir=db_dir,
+                output_root=output_root,
+                checkpoint_root=checkpoint_root,
+                company_executor=_wave1_exec,
+            )
+        )
+        await asyncio.wait_for(two_done.wait(), timeout=5.0)
+        await asyncio.sleep(0.05)
+        task.cancel()
+        with pytest.raises(asyncio.CancelledError):
+            await task
+
+    asyncio.run(_run_and_cancel())
+
+    stopped_doc = json.loads((checkpoint_root / "batch_progress.json").read_text())
+    assert stopped_doc["phase"] == "stopped"
+    assert stopped_doc["succeeded"] == 2
+    assert stopped_doc["stop_reason"] == "operator_stop_or_cancelled"
+
+    # Wave 2 resume: only remaining 2 companies must execute; first 2 skipped!
+    wave2_runs: list[str] = []
+
+    async def _wave2_exec(cand: BatchCandidate, out: Path, _ckpt: Path):
+        wave2_runs.append(cand.instrument_id)
+        _persist_valid_v3_record(
+            out,
+            instrument_id=cand.instrument_id,
+            document_version=cand.content_hash,
+            report_id=cand.asset_id,
+            work_id=f"bp-work-resume-{cand.instrument_id}",
+        )
+        return CompanyBatchOutcome(cand.instrument_id, cand.name, "succeeded", 0.01)
+
+    resumed = asyncio.run(
+        run_company_profile_annual_batch(
+            fiscal_year=2025,
+            concurrency=2,
+            launch_stagger_seconds=0.0,
+            skip_existing=True,
+            db_dir=db_dir,
+            output_root=output_root,
+            checkpoint_root=checkpoint_root,
+            company_executor=_wave2_exec,
+        )
+    )
+
+    assert resumed["status"] == "success"
+    assert resumed["total_candidates"] == 4
+    assert resumed["skipped_existing"] == 2
+    assert resumed["target_count"] == 2
+    assert resumed["succeeded"] == 2
+    assert set(wave2_runs) == {"600022.SH", "600023.SH"}
+    assert not (set(wave2_runs) & {"600020.SH", "600021.SH"})
+
+
+def test_hm3_build_company_task_plan_binds_v2_v5_policies_and_budget(tmp_path):
+    llm_raw = json.loads(Path("config/13_llm.json").read_text(encoding="utf-8"))
+    llm_cfg = LlmConfig.from_mapping(llm_raw["llm"])
+    extract_snap = logical_route_snapshot(
+        llm_cfg, "semantic_extraction", member_timeout_envelope=True
+    )
+    review_snap = logical_route_snapshot(
+        llm_cfg, "workpaper_review", member_timeout_envelope=True
+    )
+    cand = BatchCandidate(
+        instrument_id="600519.SH",
+        name="贵州茅台",
+        exchange="SH",
+        fiscal_year=2025,
+        asset_id="asset_test_600519",
+        report_period="2025-12-31",
+        announcement_id="ann_1",
+        attachment_id="att_1",
+        version_id="ver_1",
+        content_hash="a" * 64,
+        source="cninfo",
+        source_announcement_id="123456",
+        published_at="2026-04-20T00:00:00+00:00",
+        variant="original",
+        canonical_path=str(tmp_path / "dummy.pdf"),
+        content_length=1024,
+        integrity_status="valid",
+        signature_status="valid_pdf",
+        first_available_at="2026-04-20T00:00:00+00:00",
+    )
+
+    plan = build_company_task_plan(
+        batch_run_id="cp-batch-2025-test",
+        candidate=cand,
+        output_root=tmp_path / "output",
+        company_checkpoint_root=tmp_path / "ckpt",
+        extract_snapshot=extract_snap,
+        review_snapshot=review_snap,
+        knowledge_cutoff="2026-12-10",
+    )
+    dumped = plan.model_dump(mode="json")
+
+    assert plan.schema_version == "company_profile_task_plan.v2"
+    assert plan.action == "run"
+    assert plan.authorization_status == "authorized"
+    assert plan.approval_reference == "telegram_batch:company_profile_annual_batch_sync"
+    assert plan.instrument_ids == ("600519.SH",)
+    assert plan.document_versions == {"600519.SH": "a" * 64}
+    assert dumped["budget"] == COMPANY_BUDGET
+    for key, expected_val in REQUIRED_BATCH_POLICIES.items():
+        assert dumped[key] == expected_val
+
+
+def test_hm3_scheduler_config_registration_and_thin_task_forwarding(monkeypatch):
+    raw = json.loads(Path("config/05_scheduler.json").read_text(encoding="utf-8"))
+    job = raw["scheduler_config"]["jobs"]["company_profile_annual_batch_sync"]
+
+    assert job["enabled"] is True
+    assert job["manual_only"] is True
+    assert "trigger" not in job
+    assert job["report"] is True
+    assert job["pre_run_notify"] is True
+    assert job["max_instances"] == 1
+    params = job["parameters"]
+    assert params["run_on_main_loop"] is False
+    assert params["fiscal_year"] == 2025
+    assert params["concurrency"] == 16
+    assert params["pdf_workers"] == 4
+    assert params["launch_stagger_seconds"] == 5.0
+    assert params["skip_existing"] is True
+    assert params["dry_run"] is False
+    assert params["max_runtime_seconds"] == 864000
+
+    # JobConfigManager parses it as manual_only with trigger=None (never auto-scheduled).
+    from scheduler.job_config import JobConfigManager
+    from utils.config_manager import UnifiedConfigManager
+
+    mgr = JobConfigManager(UnifiedConfigManager("config"))
+    loaded = mgr.load_job_configs()
+    cfg = loaded["company_profile_annual_batch_sync"]
+    assert cfg.manual_only is True
+    assert cfg.trigger is None
+    assert cfg.enabled is True
+
+    # ScheduledTasks.company_profile_annual_batch_sync forwards cleanly.
+    from scheduler.tasks import ScheduledTasks
+
+    tasks_obj = ScheduledTasks.__new__(ScheduledTasks)
+    tasks_obj._active_tasks = set()
+    tasks_obj.telegram_enabled = True
+    tasks_obj.bot = SimpleNamespace(send_task_notification=AsyncMock())
+    tasks_obj._send_task_report = AsyncMock(return_value=True)
+
+    called_kwargs: dict[str, object] = {}
+
+    async def _fake_batch(**kwargs):
+        called_kwargs.update(kwargs)
+        cb = kwargs.get("progress_callback")
+        if cb is not None:
+            await cb("progress-ping")
+        return {
+            "status": "dry_run",
+            "phase": "dry_run",
+            "summary": format_batch_progress_message(
+                {
+                    "phase": "dry_run",
+                    "fiscal_year": 2025,
+                    "run_id": "cp-test",
+                    "total_candidates": 10,
+                    "skipped_existing": 2,
+                    "target_count": 8,
+                    "completed": 0,
+                    "estimated_hours": 0.4,
+                }
+            ),
+        }
+
+    monkeypatch.setattr(
+        batch_service, "run_company_profile_annual_batch", _fake_batch
+    )
+
+    out = asyncio.run(
+        tasks_obj.company_profile_annual_batch_sync(
+            job_config=cfg, dry_run=True, limit=50, concurrency=16
+        )
+    )
+    assert out["status"] == "dry_run"
+    assert called_kwargs["dry_run"] is True
+    assert called_kwargs["limit"] == 50
+    assert called_kwargs["concurrency"] == 16
+    assert called_kwargs["notify_on_complete"] is False
+    tasks_obj.bot.send_task_notification.assert_awaited_once()
+    tasks_obj._send_task_report.assert_awaited_once()
+
+    # Telegram help/docs expose the new command.
+    for rel_path in (
+        "utils/task_manager/handlers.py",
+        "utils/task_manager/task_manager.py",
+        "docs/telegram_task_manager.md",
+    ):
+        content = Path(rel_path).read_text(encoding="utf-8")
+        assert "company_profile_annual_batch_sync" in content

@@ -1,5 +1,14 @@
 # 实施任务：A/B 连续开发与末端审核
 
+### 6.HM S4 全市场前置收口与 Telegram 批量任务集成（PASS 6.HM 收口）
+
+- [x] 6.HM0 A 冻结并下发 `company-profile-s4-preflight-telegram-batch-6hm-card.md`，明确零网络离线开发、单一权威应用服务、薄接入与保护边界。
+- [x] 6.HM1 B 修复 `research/business_profile_pdf_artifacts.py` 纯零原生文本 PDF 误标问题（实测 `300773.SZ` 0/209 页标为 `status="ocr_required"`、`recovery_state="document_ocr_required"`、`document_zero_native_text=True`、有界探索页 1..40；正常文本 PDF 0 回归）。
+- [x] 6.HM2 B 仅在 `research/company_profile/workpaper_llm.py` `EXACT_DECIMAL_METRIC_INSTRUCTIONS`（`v5` 专属）补充银行“本行/本公司”合并 vs 母公司口径及融资租赁/分期付款销售切片约束（`v1..v4` 0 影响）。
+- [x] 6.HM3 B 新建 `research/company_profile/batch_service.py` 并在 `config/05_scheduler.json`（`enabled=true, manual_only=true` 无 `trigger`）、`scheduler/tasks.py`、`utils/task_manager/*`、`docs/telegram_task_manager.md` 完成 Telegram `/run company_profile_annual_batch_sync` 薄接入与 13 项离线单测。
+- [x] 6.HM4 A 独立审核代码与现网实测离线 `dry_run=true`：优化 `find_existing_document_versions` 由 >65s Pydantic 深拷贝降为 0.89s 轻量结构校验（全市场 `dry_run` `8.90s`：候选 5,277 / 跳过 139 / 待处理 5,138）、补齐单家 `storage.close()` 与成功后清理临时 `comp_dir` 防磁盘堆积；Ruff 0 错、`64 passed`。
+- [x] 6.HM5 A 核查 `QuoteBak` 0 残留与主 139/649/`13_llm.json`/旧分/dirty 完好，归档 `result.md`、更新文档并孤立 Git 提交推送。
+
 ### 6.HL S3 固定 100 家全新未见新股同版本自动化验收（PASS S3 收口）
 
 - [x] 6.HL0 A 盘点本地 4,542 份严格未见 2025 年报语料（含 35 家严格未见金融、0 未见纯保险），冻结并下发 `company-profile-s3-prospective100-6hl-card.md`。
