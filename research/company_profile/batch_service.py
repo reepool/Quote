@@ -95,7 +95,7 @@ MAX_CONCURRENCY = 20
 DEFAULT_PDF_WORKERS = 4
 MIN_PDF_WORKERS = 1
 MAX_PDF_WORKERS = 8
-DEFAULT_LAUNCH_STAGGER_SECONDS = 5.0
+DEFAULT_LAUNCH_STAGGER_SECONDS = 20.0
 DEFAULT_PROGRESS_INTERVAL_SECONDS = 1800.0
 DEFAULT_PROGRESS_EVERY_COMPANIES = 50
 DEFAULT_LOG_EVERY_COMPANIES = 10
@@ -137,7 +137,7 @@ COMPANY_BUDGET: dict[str, Any] = {
     "logical_seconds": 2700.0,
     "priced_cost_cny": "10",
     "billing_mode": "development_unpriced",
-    "max_per_logical_request": 1,
+    "max_per_logical_request": 2,
 }
 
 ProgressCallback = Callable[[str], Awaitable[Any] | None]

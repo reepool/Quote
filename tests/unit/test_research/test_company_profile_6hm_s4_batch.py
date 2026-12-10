@@ -1007,6 +1007,7 @@ def test_hm3_build_company_task_plan_binds_v2_v5_policies_and_budget(tmp_path):
     assert plan.instrument_ids == ("600519.SH",)
     assert plan.document_versions == {"600519.SH": "a" * 64}
     assert dumped["budget"] == COMPANY_BUDGET
+    assert dumped["budget"]["max_per_logical_request"] == 2
     for key, expected_val in REQUIRED_BATCH_POLICIES.items():
         assert dumped[key] == expected_val
 
@@ -1026,7 +1027,7 @@ def test_hm3_scheduler_config_registration_and_thin_task_forwarding(monkeypatch)
     assert params["fiscal_year"] == 2025
     assert params["concurrency"] == 16
     assert params["pdf_workers"] == 4
-    assert params["launch_stagger_seconds"] == 5.0
+    assert params["launch_stagger_seconds"] == 20.0
     assert params["skip_existing"] is True
     assert params["dry_run"] is False
     assert params["max_runtime_seconds"] == 864000

@@ -2765,7 +2765,7 @@
           "fiscal_year": 2025,
           "concurrency": 16,
           "pdf_workers": 4,
-          "launch_stagger_seconds": 5.0,
+          "launch_stagger_seconds": 20.0,
           "limit": 0,
           "exchanges": null,
           "instrument_ids": null,
