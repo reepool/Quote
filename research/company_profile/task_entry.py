@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import hashlib
+import inspect
 import json
 import math
 import os
@@ -24,6 +25,11 @@ from utils.llm.budget import (
     LogicalRecoveryPolicy,
 )
 from utils.llm.models import project_root
+from utils.llm.orchestration import (
+    LlmPoolCoordinatorRegistry,
+    ProviderCoordinatorRegistry,
+)
+from utils.llm.rate_limit import ProfileLimiterRegistry
 
 from .models import PRODUCTION_AUTHORIZATION
 from .operations import execute_published_task
@@ -31,6 +37,30 @@ from .publication import load_publication_control, publication_allows_new_writes
 from .stage5_provider import CommonGatewaySemanticProvider
 from .workpaper_enrichment import WorkpaperEnrichmentPlan
 from .workpaper_llm import workpaper_processing_identity
+
+
+def _build_task_llm_client(config: Any, *, physical_budget: Any) -> Any:
+    """Construct LlmClient with fresh per-call registries when supported.
+
+    Per-call isolated registries avoid cross-event-loop ``asyncio.Lock`` crashes
+    when ``task_entry`` runs across concurrent tasks or distinct event loops,
+    while staying compatible with unit-test stubs accepting only
+    ``(config, physical_budget=...)``.
+    """
+    registry_kwargs: dict[str, Any] = {
+        "limiter_registry": ProfileLimiterRegistry(),
+        "provider_coordinator_registry": ProviderCoordinatorRegistry(),
+        "pool_coordinator_registry": LlmPoolCoordinatorRegistry(),
+    }
+    try:
+        sig = inspect.signature(LlmClient)
+    except (TypeError, ValueError):
+        return LlmClient(config, physical_budget=physical_budget, **registry_kwargs)
+    params = sig.parameters
+    if any(p.kind is inspect.Parameter.VAR_KEYWORD for p in params.values()):
+        return LlmClient(config, physical_budget=physical_budget, **registry_kwargs)
+    accepted = {key: value for key, value in registry_kwargs.items() if key in params}
+    return LlmClient(config, physical_budget=physical_budget, **accepted)
 
 
 def supported_task_section_guides() -> tuple[str, ...]:
@@ -718,7 +748,7 @@ async def execute_configured_task(
         run_authorization="company_profile_workpaper_development.2026-11-11")
     client = None
     try:
-        client = LlmClient(config, physical_budget=budget)
+        client = _build_task_llm_client(config, physical_budget=budget)
         def check_routes():
             for spec in (plan.extract, plan.review):
                 _validate_route_snapshot(client.config, spec)

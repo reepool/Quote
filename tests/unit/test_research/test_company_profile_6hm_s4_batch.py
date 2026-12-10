@@ -6,8 +6,12 @@ import asyncio
 import hashlib
 import json
 import logging
+import os
 import sqlite3
+import sys
 import time
+from dataclasses import asdict
+from datetime import date
 from io import BytesIO
 from pathlib import Path
 from types import SimpleNamespace
@@ -20,16 +24,24 @@ from pypdf.generic import DictionaryObject, NameObject, StreamObject
 from research.business_profile_pdf_artifacts import (
     DEFAULT_ZERO_TEXT_DISCOVERY_PAGES,
     BusinessProfilePdfArtifactExtractor,
+    BusinessProfilePdfArtifactStore,
 )
-from research.company_profile import batch_service
+from research.company_profile import batch_service, task_entry
 from research.company_profile.batch_service import (
     COMPANY_BUDGET,
     REQUIRED_BATCH_POLICIES,
+    WORKER_SPEC_SCHEMA_VERSION,
     BatchCandidate,
     CompanyBatchOutcome,
+    _build_worker_subprocess_env,
+    _execute_single_company_default,
+    _PinnedPdfArtifactStore,
     _preparse_candidate_pdf,
+    _publish_staged_v3_outputs,
+    _run_single_company_worker,
     build_company_task_plan,
     discover_batch_candidates,
+    find_existing_document_versions,
     format_batch_progress_message,
     run_company_profile_annual_batch,
 )
@@ -44,6 +56,7 @@ from research.company_profile.execution import (
 )
 from research.company_profile.models import ReportIdentity
 from research.company_profile.runtime import (
+    COMMON_CORE_STORAGE_NAMESPACE,
     CompanyProfileResearchWriter,
     CompanyProfileRuntimeRecordV3,
 )
@@ -54,6 +67,7 @@ from research.company_profile.workpaper import (
     WorkpaperDraftResponse,
     WorkpaperGenerationMetadata,
     WorkpaperModelCall,
+    WorkpaperQualityReview,
     bind_workpaper_draft,
     normalize_workpaper_draft,
     workpaper_validation_context,
@@ -129,6 +143,7 @@ def _persist_valid_v3_record(
     document_version: str,
     report_id: str,
     work_id: str,
+    review_status: str | None = "completed_with_open_findings",
 ) -> Path:
     report = ReportIdentity(
         instrument_id=instrument_id,
@@ -183,6 +198,15 @@ def _persist_valid_v3_record(
         origin="controlled_fixture",
         generation=generation,
     )
+    if review_status is not None:
+        workpaper = workpaper.model_copy(
+            update={
+                "quality_review": WorkpaperQualityReview(
+                    status=review_status,
+                    original_draft_hash="0" * 64,
+                )
+            }
+        )
     assessment = CompanyProfileCoreAssessment(
         report=report,
         principal_business=CoreDimensionAssessment(
@@ -1076,3 +1100,457 @@ def test_hm3_scheduler_config_registration_and_thin_task_forwarding(monkeypatch)
     ):
         content = Path(rel_path).read_text(encoding="utf-8")
         assert "company_profile_annual_batch_sync" in content
+
+
+# ---------------------------------------------------------------------------
+# 6.HM hotfix: review-status skip, atomic staged publish, subprocess worker,
+#              and isolated LlmClient registries
+# ---------------------------------------------------------------------------
+
+
+def test_hm3_find_existing_document_versions_requires_complete_review_status(tmp_path):
+    output_root = tmp_path / "output"
+    _persist_valid_v3_record(
+        output_root,
+        instrument_id="600519.SH",
+        document_version="1" * 64,
+        report_id="rep-completed",
+        work_id="wk-completed",
+        review_status="completed",
+    )
+    _persist_valid_v3_record(
+        output_root,
+        instrument_id="000001.SZ",
+        document_version="2" * 64,
+        report_id="rep-open-findings",
+        work_id="wk-open-findings",
+        review_status="completed_with_open_findings",
+    )
+    _persist_valid_v3_record(
+        output_root,
+        instrument_id="000002.SZ",
+        document_version="3" * 64,
+        report_id="rep-unreviewed",
+        work_id="wk-unreviewed",
+        review_status=None,
+    )
+    _persist_valid_v3_record(
+        output_root,
+        instrument_id="300750.SZ",
+        document_version="4" * 64,
+        report_id="rep-incomplete",
+        work_id="wk-incomplete",
+        review_status="incomplete",
+    )
+    _persist_valid_v3_record(
+        output_root,
+        instrument_id="688981.SH",
+        document_version="5" * 64,
+        report_id="rep-failed",
+        work_id="wk-failed",
+        review_status="failed",
+    )
+    # Stray checkpoint file under namespace subdir must never be scanned.
+    ckpt_dir = output_root / COMMON_CORE_STORAGE_NAMESPACE / "checkpoints"
+    ckpt_dir.mkdir(parents=True, exist_ok=True)
+    (ckpt_dir / "nested.json").write_text("{}", encoding="utf-8")
+
+    existing = find_existing_document_versions(output_root)
+    assert existing == {
+        "600519.SH": {"1" * 64},
+        "000001.SZ": {"2" * 64},
+    }
+
+
+def test_hm3_publish_staged_v3_outputs_atomic_and_rejects_unreviewed(tmp_path):
+    staged_root = tmp_path / "staged"
+    output_root = tmp_path / "authoritative"
+    doc_ver = "a" * 64
+
+    # Only an unreviewed draft + checkpoints subdir: must refuse and keep output_root untouched.
+    _persist_valid_v3_record(
+        staged_root,
+        instrument_id="600519.SH",
+        document_version=doc_ver,
+        report_id="rep-draft",
+        work_id="wk-draft-only",
+        review_status=None,
+    )
+    staged_ckpt = staged_root / COMMON_CORE_STORAGE_NAMESPACE / "checkpoints"
+    staged_ckpt.mkdir(parents=True, exist_ok=True)
+    (staged_ckpt / "resume.json").write_text('{"checkpoint": true}', encoding="utf-8")
+
+    with pytest.raises(ValueError, match="complete quality_review"):
+        _publish_staged_v3_outputs(
+            staged_root,
+            output_root,
+            expected_instrument_id="600519.SH",
+            expected_document_version=doc_ver,
+        )
+    assert not output_root.exists()
+
+    # Add a reviewed record: identity mismatch must still reject before writing anything.
+    _persist_valid_v3_record(
+        staged_root,
+        instrument_id="600519.SH",
+        document_version=doc_ver,
+        report_id="rep-reviewed",
+        work_id="wk-reviewed",
+        review_status="completed_with_open_findings",
+    )
+    with pytest.raises(ValueError, match="identity mismatch"):
+        _publish_staged_v3_outputs(
+            staged_root,
+            output_root,
+            expected_instrument_id="000001.SZ",
+            expected_document_version=doc_ver,
+        )
+    assert not output_root.exists()
+
+    # Valid publish: copies both top-level JSONs atomically and skips checkpoints/.
+    published = _publish_staged_v3_outputs(
+        staged_root,
+        output_root,
+        expected_instrument_id="600519.SH",
+        expected_document_version=doc_ver,
+    )
+    assert published == 2
+    dest_ns = output_root / COMMON_CORE_STORAGE_NAMESPACE
+    published_files = sorted(p.name for p in dest_ns.iterdir())
+    assert published_files == ["wk-draft-only.json", "wk-reviewed.json"]
+    assert not (dest_ns / "checkpoints").exists()
+    assert find_existing_document_versions(output_root) == {"600519.SH": {doc_ver}}
+
+
+def test_hm3_worker_roundtrip_and_pdf_cache_reuse(tmp_path, monkeypatch):
+    db_dir, _ = _build_fixture_dbs(
+        tmp_path,
+        [{"instrument_id": "600519.SH", "name": "贵州茅台"}],
+    )
+    cand = discover_batch_candidates(fiscal_year=2025, db_dir=db_dir)[0]
+    parsed = _preparse_candidate_pdf(cand, ocr_fallback_enabled=False)
+    assert parsed["status"] == "ready"
+    artifact = parsed["artifact"]
+
+    comp_dir = tmp_path / "comp_work"
+    comp_checkpoints = comp_dir / "checkpoints"
+    staged_output = comp_dir / "staged_output"
+    output_root = tmp_path / "authoritative_output"
+    write_res = BusinessProfilePdfArtifactStore().write(
+        artifact, source_pdf_path=comp_dir / "pdf_cache" / "source.pdf"
+    )
+
+    llm_raw = json.loads(Path("config/13_llm.json").read_text(encoding="utf-8"))
+    llm_cfg = LlmConfig.from_mapping(llm_raw["llm"])
+    for profile in llm_cfg.profiles.values():
+        if profile.api_key_env:
+            monkeypatch.setenv(profile.api_key_env, "offline-test-only")
+    extract_snap = logical_route_snapshot(
+        llm_cfg, "semantic_extraction", member_timeout_envelope=True
+    )
+    review_snap = logical_route_snapshot(
+        llm_cfg, "workpaper_review", member_timeout_envelope=True
+    )
+    plan = build_company_task_plan(
+        batch_run_id="cp-worker-test",
+        candidate=cand,
+        output_root=staged_output,
+        company_checkpoint_root=comp_checkpoints,
+        extract_snapshot=extract_snap,
+        review_snapshot=review_snap,
+        knowledge_cutoff=date(2026, 12, 10),
+    )
+    plan_file = comp_dir / "authorized-plan.json"
+    plan_file.parent.mkdir(parents=True, exist_ok=True)
+    plan_file.write_text(plan.model_dump_json(indent=2), encoding="utf-8")
+
+    result_path = comp_dir / "worker_result.json"
+    spec_path = comp_dir / "worker_spec.json"
+    spec_path.write_text(
+        json.dumps(
+            {
+                "schema_version": WORKER_SPEC_SCHEMA_VERSION,
+                "batch_run_id": "cp-worker-test",
+                "action": plan.action,
+                "candidate": asdict(cand),
+                "comp_dir": str(comp_dir),
+                "staged_output_root": str(staged_output),
+                "comp_checkpoints": str(comp_checkpoints),
+                "plan_file": str(plan_file),
+                "plan_run_id": plan.run_id,
+                "artifact_path": write_res.artifact_path,
+                "result_path": str(result_path),
+            },
+            ensure_ascii=False,
+        ),
+        encoding="utf-8",
+    )
+
+    observed: dict[str, object] = {}
+
+    async def _fake_execute(**kwargs):
+        observed["action"] = kwargs["action"]
+        observed["plan_file"] = kwargs["execution_plan_file"]
+        observed["artifact_store"] = kwargs["page_source"].artifact_store
+        loaded_plan = json.loads(Path(kwargs["execution_plan_file"]).read_text(encoding="utf-8"))
+        assert Path(loaded_plan["output_root"]) == staged_output.resolve()
+        ledger = comp_checkpoints / "executions" / plan.run_id / "budget.json"
+        ledger.parent.mkdir(parents=True, exist_ok=True)
+        ledger.write_text(
+            json.dumps({"physical_requests": 9, "charged_tokens": 123456, "recoveries": [1]}),
+            encoding="utf-8",
+        )
+        _persist_valid_v3_record(
+            staged_output,
+            instrument_id=cand.instrument_id,
+            document_version=cand.content_hash,
+            report_id=cand.asset_id,
+            work_id="wk-worker-ok",
+            review_status="completed",
+        )
+        return {
+            "state": "completed",
+            "review_batch": {"items": [{"review_status": "completed"}]},
+        }
+
+    monkeypatch.setattr(task_entry, "execute_configured_task", _fake_execute)
+    rc = _run_single_company_worker(spec_path, llm_config=llm_cfg)
+    assert rc == 0
+    assert isinstance(observed["artifact_store"], _PinnedPdfArtifactStore)
+    cached_artifact = observed["artifact_store"].read_artifact(write_res.artifact_path)
+    assert cached_artifact.artifact_hash == artifact.artifact_hash
+    assert not output_root.exists()
+
+    worker_res = json.loads(result_path.read_text(encoding="utf-8"))
+    assert worker_res["outcome"] == "succeeded"
+    assert worker_res["review_status"] == "completed"
+    assert worker_res["physical_requests"] == 9
+    assert worker_res["conservative_tokens"] == 123456
+    assert worker_res["recoveries"] == 1
+
+    count = _publish_staged_v3_outputs(
+        staged_output,
+        output_root,
+        expected_instrument_id=cand.instrument_id,
+        expected_document_version=cand.content_hash,
+    )
+    assert count == 1
+    assert find_existing_document_versions(output_root) == {
+        cand.instrument_id: {cand.content_hash}
+    }
+
+    # Failure path: exception inside task_entry yields rc=1 and structured worker_result.json.
+    async def _failing_execute(**kwargs):
+        del kwargs
+        raise RuntimeError("offline_simulated_worker_error")
+
+    monkeypatch.setattr(task_entry, "execute_configured_task", _failing_execute)
+    rc_fail = _run_single_company_worker(spec_path, llm_config=llm_cfg)
+    assert rc_fail == 1
+    failed_res = json.loads(result_path.read_text(encoding="utf-8"))
+    assert failed_res["outcome"] == "failed"
+    assert "offline_simulated_worker_error" in str(failed_res["error"])
+
+
+def test_hm3_subprocess_worker_cli_smoke_and_graceful_cancel(tmp_path, monkeypatch):
+    # Verify worker env defaults to QuoteBak temp dirs without clobbering explicit values.
+    monkeypatch.delenv("TMPDIR", raising=False)
+    monkeypatch.delenv("SQLITE_TMPDIR", raising=False)
+    worker_env = _build_worker_subprocess_env()
+    assert worker_env["TMPDIR"].endswith("data/QuoteBak")
+    assert worker_env["SQLITE_TMPDIR"].endswith("data/QuoteBak")
+    assert worker_env["PYTHONUNBUFFERED"] == "1"
+
+    db_dir, _ = _build_fixture_dbs(
+        tmp_path,
+        [{"instrument_id": "600519.SH", "name": "贵州茅台"}],
+    )
+    cand = discover_batch_candidates(fiscal_year=2025, db_dir=db_dir)[0]
+    llm_raw = json.loads(Path("config/13_llm.json").read_text(encoding="utf-8"))
+    llm_cfg = LlmConfig.from_mapping(llm_raw["llm"])
+    for profile in llm_cfg.profiles.values():
+        if profile.api_key_env:
+            monkeypatch.setenv(profile.api_key_env, "offline-test-only")
+    extract_snap = logical_route_snapshot(
+        llm_cfg, "semantic_extraction", member_timeout_envelope=True
+    )
+    review_snap = logical_route_snapshot(
+        llm_cfg, "workpaper_review", member_timeout_envelope=True
+    )
+
+    # Part 1: Real subprocess invocation of `python -m research.company_profile.batch_service --worker`
+    # with an intentionally altered route fingerprint so task_entry fails fast offline (0 network).
+    bad_extract = {**extract_snap, "config_fingerprint": "0" * 64}
+    output_root = tmp_path / "output_smoke"
+    ckpt_root = tmp_path / "ckpt_smoke"
+
+    outcome = asyncio.run(
+        _execute_single_company_default(
+            batch_run_id="cp-subproc-smoke",
+            candidate=cand,
+            output_root=output_root,
+            checkpoint_root=ckpt_root,
+            extract_snapshot=bad_extract,
+            review_snapshot=review_snap,
+            llm_config=llm_cfg,
+            knowledge_cutoff=date(2026, 12, 10),
+            pdf_semaphore=asyncio.Semaphore(1),
+            ocr_fallback_enabled=False,
+            pdf_preparser=lambda _c, _o: {"status": "ready"},
+        )
+    )
+    assert outcome.outcome == "failed"
+    assert outcome.error
+    comp_dir = ckpt_root / "runs" / "cp-subproc-smoke" / cand.instrument_id
+    assert (comp_dir / "worker.log").is_file()
+    assert (comp_dir / "worker_result.json").is_file()
+    assert not output_root.exists()
+
+    # Part 2: Real subprocess cancellation -> SIGTERM cleans up child with 0 orphans.
+    real_create_subprocess_exec = asyncio.create_subprocess_exec
+    spawned: dict[str, object] = {}
+    started_event = asyncio.Event()
+
+    async def _spawning_sleep(*args, **kwargs):
+        del args
+        proc = await real_create_subprocess_exec(
+            sys.executable,
+            "-c",
+            "import time; time.sleep(60)",
+            cwd=kwargs.get("cwd"),
+            env=kwargs.get("env"),
+            stdout=kwargs.get("stdout"),
+            stderr=kwargs.get("stderr"),
+        )
+        spawned["proc"] = proc
+        spawned["pid"] = proc.pid
+        started_event.set()
+        return proc
+
+    monkeypatch.setattr(asyncio, "create_subprocess_exec", _spawning_sleep)
+
+    async def _run_and_cancel_child():
+        task = asyncio.create_task(
+            _execute_single_company_default(
+                batch_run_id="cp-subproc-cancel",
+                candidate=cand,
+                output_root=tmp_path / "output_cancel",
+                checkpoint_root=tmp_path / "ckpt_cancel",
+                extract_snapshot=extract_snap,
+                review_snapshot=review_snap,
+                llm_config=llm_cfg,
+                knowledge_cutoff=date(2026, 12, 10),
+                pdf_semaphore=asyncio.Semaphore(1),
+                ocr_fallback_enabled=False,
+                pdf_preparser=lambda _c, _o: {"status": "ready"},
+            )
+        )
+        await asyncio.wait_for(started_event.wait(), timeout=5.0)
+        pid = int(spawned["pid"])
+        os.kill(pid, 0)  # Child process is alive before cancel.
+        task.cancel()
+        with pytest.raises(asyncio.CancelledError):
+            await task
+        proc = spawned["proc"]
+        assert proc.returncode is not None
+        with pytest.raises(ProcessLookupError):
+            os.kill(pid, 0)
+
+    asyncio.run(_run_and_cancel_child())
+    assert not (tmp_path / "output_cancel").exists()
+
+
+def test_hm3_task_entry_constructs_isolated_llm_client_registries(tmp_path, monkeypatch):
+    from utils.llm.client import (
+        _GLOBAL_LIMITERS,
+        _GLOBAL_POOL_COORDINATORS,
+        _GLOBAL_PROVIDER_COORDINATORS,
+    )
+    from utils.llm.orchestration import (
+        LlmPoolCoordinatorRegistry,
+        ProviderCoordinatorRegistry,
+    )
+    from utils.llm.rate_limit import ProfileLimiterRegistry
+
+    llm_raw = json.loads(Path("config/13_llm.json").read_text(encoding="utf-8"))
+    llm_cfg = LlmConfig.from_mapping(llm_raw["llm"])
+    for profile in llm_cfg.profiles.values():
+        if profile.api_key_env:
+            monkeypatch.setenv(profile.api_key_env, "offline-test-only")
+    extract_snap = logical_route_snapshot(
+        llm_cfg, "semantic_extraction", member_timeout_envelope=True
+    )
+    review_snap = logical_route_snapshot(
+        llm_cfg, "workpaper_review", member_timeout_envelope=True
+    )
+    cand = BatchCandidate(
+        instrument_id="600519.SH",
+        name="贵州茅台",
+        exchange="SH",
+        fiscal_year=2025,
+        asset_id="asset_reg_test",
+        report_period="2025-12-31",
+        announcement_id="ann_1",
+        attachment_id="att_1",
+        version_id="ver_1",
+        content_hash="b" * 64,
+        source="cninfo",
+        source_announcement_id="123456",
+        published_at="2026-04-20T00:00:00+00:00",
+        variant="original",
+        canonical_path=str(tmp_path / "dummy.pdf"),
+        content_length=1024,
+        integrity_status="valid",
+        signature_status="valid_pdf",
+        first_available_at="2026-04-20T00:00:00+00:00",
+    )
+
+    captured_clients: list[object] = []
+
+    async def _capture_execute(**kwargs):
+        captured_clients.append(kwargs["provider"]._client)
+        return {"state": "controlled_registry_check"}
+
+    monkeypatch.setattr(task_entry, "load_project_environment", lambda: None)
+    monkeypatch.setattr(task_entry, "execute_published_task", _capture_execute)
+
+    for idx in range(2):
+        plan = build_company_task_plan(
+            batch_run_id=f"cp-reg-check-{idx}",
+            candidate=cand,
+            output_root=tmp_path / f"out_{idx}",
+            company_checkpoint_root=tmp_path / f"ckpt_{idx}",
+            extract_snapshot=extract_snap,
+            review_snapshot=review_snap,
+            knowledge_cutoff=date(2026, 12, 10),
+        )
+        plan_file = tmp_path / f"plan_{idx}.json"
+        plan_file.write_text(plan.model_dump_json(indent=2), encoding="utf-8")
+        res = asyncio.run(
+            task_entry.execute_configured_task(
+                action="run",
+                storage=object(),
+                execution_plan_file=plan_file,
+                llm_config=llm_cfg,
+            )
+        )
+        assert res["state"] == "controlled_registry_check"
+
+    assert len(captured_clients) == 2
+    for client in captured_clients:
+        assert isinstance(client.limiter_registry, ProfileLimiterRegistry)
+        assert isinstance(client.provider_coordinator_registry, ProviderCoordinatorRegistry)
+        assert isinstance(client.pool_coordinator_registry, LlmPoolCoordinatorRegistry)
+        assert client.limiter_registry is not _GLOBAL_LIMITERS
+        assert client.provider_coordinator_registry is not _GLOBAL_PROVIDER_COORDINATORS
+        assert client.pool_coordinator_registry is not _GLOBAL_POOL_COORDINATORS
+
+    assert captured_clients[0].limiter_registry is not captured_clients[1].limiter_registry
+    assert (
+        captured_clients[0].provider_coordinator_registry
+        is not captured_clients[1].provider_coordinator_registry
+    )
+    assert (
+        captured_clients[0].pool_coordinator_registry
+        is not captured_clients[1].pool_coordinator_registry
+    )

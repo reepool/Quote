@@ -21,6 +21,7 @@ Responsibilities:
 
 from __future__ import annotations
 
+import argparse
 import asyncio
 import contextlib
 import hashlib
@@ -30,10 +31,11 @@ import os
 import re
 import shutil
 import sqlite3
+import sys
 import tempfile
 import time
 from collections.abc import Awaitable, Callable, Mapping, Sequence
-from dataclasses import dataclass
+from dataclasses import asdict, dataclass
 from datetime import date
 from pathlib import Path
 from typing import Any
@@ -83,6 +85,8 @@ from utils.llm.models import project_root
 logger = logging.getLogger(__name__)
 
 BATCH_PROGRESS_SCHEMA_VERSION = "company_profile_annual_batch_progress.v1"
+WORKER_SPEC_SCHEMA_VERSION = "company_profile_batch_worker_spec.v1"
+DEFAULT_SUBPROCESS_TERMINATE_TIMEOUT_SECONDS = 5.0
 DEFAULT_BATCH_CHECKPOINT_ROOT = Path("data/checkpoints/company_profile_annual_batch")
 DEFAULT_FISCAL_YEAR = 2025
 DEFAULT_CONCURRENCY = 16
@@ -335,6 +339,23 @@ def _sha256_file(path: Path) -> str:
     return hasher.hexdigest()
 
 
+def _write_bytes_atomic(path: Path, data: bytes) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    fd, tmp_name = tempfile.mkstemp(
+        prefix=f".{path.name}.", suffix=".tmp", dir=path.parent
+    )
+    try:
+        with os.fdopen(fd, "wb") as stream:
+            stream.write(data)
+            stream.flush()
+            os.fsync(stream.fileno())
+        os.replace(tmp_name, path)
+    finally:
+        if os.path.exists(tmp_name):
+            with contextlib.suppress(OSError):
+                os.unlink(tmp_name)
+
+
 def _write_json_atomic(path: Path, payload: Mapping[str, Any]) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
     fd, tmp_name = tempfile.mkstemp(prefix=f".{path.name}.", suffix=".tmp", dir=path.parent)
@@ -514,6 +535,12 @@ def find_existing_document_versions(output_root: Path) -> dict[str, set[str]]:
             continue
         elements = workpaper.get("elements")
         if not isinstance(elements, (dict, list)) or not elements:
+            continue
+        quality_review = workpaper.get("quality_review")
+        if (
+            not isinstance(quality_review, dict)
+            or quality_review.get("status") not in COMPLETE_REVIEW_STATUSES
+        ):
             continue
         inst_id = str(report.get("instrument_id") or "").strip().upper()
         doc_ver = str(report.get("document_version") or "").strip()
@@ -730,6 +757,306 @@ def _extract_budget_metrics(ledger_path: Path) -> tuple[int, int, int]:
     return physical_requests, conservative_tokens, recoveries
 
 
+def _publish_staged_v3_outputs(
+    staged_output_root: Path,
+    output_root: Path,
+    *,
+    expected_instrument_id: str,
+    expected_document_version: str,
+) -> int:
+    """Validate and atomically publish top-level v3 JSON files from staged output.
+
+    Scans only top-level ``*.json`` files inside
+    ``staged_output_root / COMMON_CORE_STORAGE_NAMESPACE`` (never copies any
+    ``checkpoints/`` or other subdirectory). Refuses to publish any file unless
+    all top-level JSON files belong to ``expected_instrument_id`` +
+    ``expected_document_version`` and at least one carries a completed
+    ``workpaper.quality_review.status`` in ``COMPLETE_REVIEW_STATUSES``.
+    """
+    staged_ns = staged_output_root / COMMON_CORE_STORAGE_NAMESPACE
+    if not staged_ns.is_dir():
+        raise ValueError(f"staged namespace directory missing: {staged_ns}")
+
+    expected_inst = str(expected_instrument_id or "").strip().upper()
+    expected_ver = str(expected_document_version or "").strip()
+    if not expected_inst or not expected_ver:
+        raise ValueError("expected_instrument_id and expected_document_version are required")
+
+    candidates = sorted(
+        p for p in staged_ns.iterdir() if p.is_file() and p.suffix == ".json"
+    )
+    if not candidates:
+        raise ValueError(f"no staged v3 JSON files found in {staged_ns}")
+
+    validated_files: list[tuple[str, bytes]] = []
+    has_complete_review = False
+    for src_path in candidates:
+        raw_bytes = src_path.read_bytes()
+        try:
+            data = json.loads(raw_bytes)
+        except ValueError as exc:
+            raise ValueError(f"invalid staged JSON in {src_path.name}: {exc}") from exc
+        if not isinstance(data, dict):
+            raise TypeError(f"staged JSON root must be object: {src_path.name}")
+        if data.get("schema_version") != "company_profile_common_core_runtime.v3":
+            raise ValueError(f"unexpected staged schema_version in {src_path.name}")
+        if data.get("storage_namespace") != COMMON_CORE_STORAGE_NAMESPACE:
+            raise ValueError(f"unexpected staged storage_namespace in {src_path.name}")
+        work_id = data.get("work_id")
+        if not isinstance(work_id, str) or not work_id.strip():
+            raise ValueError(f"missing staged work_id in {src_path.name}")
+        report = data.get("report")
+        workpaper = data.get("workpaper")
+        execution = data.get("execution")
+        if (
+            not isinstance(report, dict)
+            or not isinstance(workpaper, dict)
+            or not isinstance(execution, dict)
+        ):
+            raise TypeError(f"incomplete staged v3 structure in {src_path.name}")
+        elements = workpaper.get("elements")
+        if not isinstance(elements, (dict, list)) or not elements:
+            raise ValueError(f"empty staged workpaper elements in {src_path.name}")
+        inst_id = str(report.get("instrument_id") or "").strip().upper()
+        doc_ver = str(report.get("document_version") or "").strip()
+        if inst_id != expected_inst or doc_ver != expected_ver:
+            raise ValueError(
+                f"staged record identity mismatch in {src_path.name}: "
+                f"got ({inst_id}, {doc_ver[:12]}), expected ({expected_inst}, {expected_ver[:12]})"
+            )
+        quality_review = workpaper.get("quality_review")
+        if (
+            isinstance(quality_review, dict)
+            and quality_review.get("status") in COMPLETE_REVIEW_STATUSES
+        ):
+            has_complete_review = True
+        validated_files.append((src_path.name, raw_bytes))
+
+    if not has_complete_review:
+        raise ValueError(
+            f"no staged v3 record has complete quality_review for {expected_inst}"
+        )
+
+    dest_ns = output_root / COMMON_CORE_STORAGE_NAMESPACE
+    dest_ns.mkdir(parents=True, exist_ok=True)
+    for filename, raw_bytes in validated_files:
+        _write_bytes_atomic(dest_ns / filename, raw_bytes)
+    return len(validated_files)
+
+
+def _build_worker_subprocess_env() -> dict[str, str]:
+    """Build subprocess environment inheriting os.environ with QuoteBak temp defaults."""
+    env = os.environ.copy()
+    default_tmp = str((project_root() / "data" / "QuoteBak").resolve())
+    for key in ("TMPDIR", "TMP", "TEMP", "SQLITE_TMPDIR"):
+        if not str(env.get(key) or "").strip():
+            env[key] = default_tmp
+    env["PYTHONUNBUFFERED"] = "1"
+    return env
+
+
+def _read_log_tail(log_path: Path, *, max_chars: int = 200) -> str:
+    """Return the last non-empty line from a worker log file without unbounded reads."""
+    if not log_path.is_file():
+        return ""
+    try:
+        with log_path.open("rb") as stream:
+            stream.seek(0, os.SEEK_END)
+            size = stream.tell()
+            stream.seek(max(0, size - 8192), os.SEEK_SET)
+            chunk = stream.read()
+    except OSError:
+        return ""
+    lines = [
+        line.strip()
+        for line in chunk.decode("utf-8", errors="replace").splitlines()
+        if line.strip()
+    ]
+    if not lines:
+        return ""
+    return lines[-1][-max_chars:]
+
+
+async def _terminate_subprocess(
+    proc: asyncio.subprocess.Process,
+    *,
+    timeout_seconds: float = DEFAULT_SUBPROCESS_TERMINATE_TIMEOUT_SECONDS,
+) -> None:
+    """Gracefully terminate a child worker subprocess (SIGTERM -> wait -> SIGKILL)."""
+    if proc.returncode is not None:
+        return
+    with contextlib.suppress(ProcessLookupError):
+        proc.terminate()
+    try:
+        await asyncio.wait_for(proc.wait(), timeout=timeout_seconds)
+        return
+    except (asyncio.TimeoutError, TimeoutError):
+        pass
+    except asyncio.CancelledError:
+        with contextlib.suppress(ProcessLookupError):
+            proc.kill()
+        with contextlib.suppress(BaseException):
+            await asyncio.wait_for(proc.wait(), timeout=2.0)
+        raise
+    if proc.returncode is None:
+        with contextlib.suppress(ProcessLookupError):
+            proc.kill()
+        with contextlib.suppress(Exception):
+            await asyncio.wait_for(proc.wait(), timeout=5.0)
+
+
+async def _execute_worker_spec(
+    spec_path: Path,
+    *,
+    llm_config: Any = None,
+) -> CompanyBatchOutcome:
+    """Execute one isolated company worker spec inside the child process."""
+    started = time.monotonic()
+    spec = json.loads(spec_path.read_text(encoding="utf-8"))
+    candidate = BatchCandidate(**spec["candidate"])
+    comp_dir = Path(spec["comp_dir"])
+    comp_checkpoints = Path(spec["comp_checkpoints"])
+    plan_file = Path(spec["plan_file"])
+    plan_run_id = str(spec["plan_run_id"])
+    plan_action = str(spec.get("action") or "run")
+    result_path = Path(spec["result_path"])
+    artifact_path_raw = spec.get("artifact_path")
+
+    comp_dir.mkdir(parents=True, exist_ok=True)
+    ledger_path = comp_checkpoints / "executions" / plan_run_id / "budget.json"
+    storage: ResearchStorageManager | None = None
+    outcome: CompanyBatchOutcome | None = None
+    try:
+        resolved_llm_config = (
+            llm_config
+            if llm_config is not None
+            else UnifiedConfigManager("config").get_llm_config()
+        )
+        db_path = comp_dir / "research.db"
+        storage_cfg = ResearchStorageConfig(
+            db_path=str(db_path),
+            financials_db_path=str(db_path),
+            valuation_db_path=str(db_path),
+            interests_db_path=str(db_path),
+            quotes_db_path=str(comp_dir / "quotes.db"),
+            attach_quotes_db=False,
+        )
+        storage = ResearchStorageManager(ResearchConfig(storage=storage_cfg))
+        storage.initialize()
+        register_business_profile_shared_annual_report_asset(
+            storage=storage, asset=candidate.to_asset_dict()
+        )
+
+        access = _SingleCandidateAssetAccess(candidate)
+        artifact_store: _PinnedPdfArtifactStore | None = None
+        if artifact_path_raw:
+            artifact_file = Path(str(artifact_path_raw))
+            artifact = BusinessProfilePdfArtifactStore().read_artifact(
+                artifact_file,
+                source_file_id=candidate.asset_id,
+                source_pdf_path=candidate.canonical_path,
+                expected_content_hash=candidate.content_hash,
+            )
+            artifact_store = _PinnedPdfArtifactStore(
+                expected_hash=candidate.content_hash,
+                artifact_path=artifact_file,
+                artifact=artifact,
+            )
+
+        repo = BusinessProfileWorkRepository(
+            storage,
+            checkpoint_root=comp_checkpoints,
+            shared_asset_access=access,
+        )
+        page_source = OfficialAnnualReportPageSource(
+            repo, artifact_store=artifact_store
+        )
+        result = await task_entry.execute_configured_task(
+            action=plan_action,
+            storage=storage,
+            execution_plan_file=plan_file,
+            shared_asset_access=access,
+            page_source=page_source,
+            llm_config=resolved_llm_config,
+        )
+    except asyncio.CancelledError:
+        raise
+    except Exception as exc:
+        logger.exception(
+            "[CompanyProfileBatchWorker] execution failed for %s",
+            candidate.instrument_id,
+        )
+        req, tok, rec = _extract_budget_metrics(ledger_path)
+        outcome = CompanyBatchOutcome(
+            instrument_id=candidate.instrument_id,
+            name=candidate.name,
+            outcome="failed",
+            elapsed_seconds=round(time.monotonic() - started, 3),
+            physical_requests=req,
+            conservative_tokens=tok,
+            recoveries=rec,
+            error=f"{type(exc).__name__}: {str(exc)[:300]}",
+        )
+    finally:
+        if storage is not None:
+            with contextlib.suppress(Exception):
+                storage.close()
+
+    if outcome is None:
+        req, tok, rec = _extract_budget_metrics(ledger_path)
+        batch_block = result.get("review_batch") or {}
+        items = batch_block.get("items") or []
+        item = items[0] if len(items) == 1 else {}
+        follow = item.get("source_gap_follow_up") or {}
+        review_status = item.get("review_status")
+        succeeded = (
+            result.get("state") == "completed"
+            and review_status in COMPLETE_REVIEW_STATUSES
+            and follow.get("state") not in BAD_FOLLOW_UP_STATES
+        )
+        if succeeded:
+            outcome = CompanyBatchOutcome(
+                instrument_id=candidate.instrument_id,
+                name=candidate.name,
+                outcome="succeeded",
+                elapsed_seconds=round(time.monotonic() - started, 3),
+                physical_requests=req,
+                conservative_tokens=tok,
+                recoveries=rec,
+                review_status=str(review_status),
+            )
+        else:
+            detail = (
+                result.get("stop_reason")
+                or batch_block.get("stop_reason")
+                or f"state={result.get('state')},review={review_status},follow_up={follow.get('state')}"
+            )
+            outcome = CompanyBatchOutcome(
+                instrument_id=candidate.instrument_id,
+                name=candidate.name,
+                outcome="failed",
+                elapsed_seconds=round(time.monotonic() - started, 3),
+                physical_requests=req,
+                conservative_tokens=tok,
+                recoveries=rec,
+                review_status=None if review_status is None else str(review_status),
+                error=str(detail)[:300],
+            )
+
+    _write_json_atomic(result_path, asdict(outcome))
+    return outcome
+
+
+def _run_single_company_worker(
+    spec_path: Path,
+    *,
+    llm_config: Any = None,
+) -> int:
+    """Run one company worker synchronously from a spec JSON file."""
+    outcome = asyncio.run(_execute_worker_spec(spec_path, llm_config=llm_config))
+    return 0 if outcome.outcome == "succeeded" else 1
+
+
 async def _execute_single_company_default(
     *,
     batch_run_id: str,
@@ -745,7 +1072,8 @@ async def _execute_single_company_default(
     pdf_preparser: PdfPreparser | None = None,
     approval_reference: str = DEFAULT_APPROVAL_REFERENCE,
 ) -> CompanyBatchOutcome:
-    """Execute one company through the single authoritative task_entry owner."""
+    """Execute one company in an isolated child subprocess and atomically publish v3 output."""
+    del llm_config
     started = time.monotonic()
     preparser = pdf_preparser or (
         lambda cand, ocr_on: _preparse_candidate_pdf(cand, ocr_fallback_enabled=ocr_on)
@@ -770,48 +1098,37 @@ async def _execute_single_company_default(
             error=str(parsed.get("reason") or "pdf_preparse_failed"),
         )
 
-    comp_dir = checkpoint_root / "runs" / batch_run_id / candidate.instrument_id
+    comp_dir = (checkpoint_root / "runs" / batch_run_id / candidate.instrument_id).resolve()
     comp_checkpoints = comp_dir / "checkpoints"
+    staged_output_root = comp_dir / "staged_output"
     comp_dir.mkdir(parents=True, exist_ok=True)
-    db_path = comp_dir / "research.db"
-    storage_cfg = ResearchStorageConfig(
-        db_path=str(db_path),
-        financials_db_path=str(db_path),
-        valuation_db_path=str(db_path),
-        interests_db_path=str(db_path),
-        quotes_db_path=str(comp_dir / "quotes.db"),
-        attach_quotes_db=False,
-    )
-    storage = ResearchStorageManager(ResearchConfig(storage=storage_cfg))
-    storage.initialize()
-    register_business_profile_shared_annual_report_asset(
-        storage=storage, asset=candidate.to_asset_dict()
-    )
+    if staged_output_root.exists():
+        shutil.rmtree(staged_output_root, ignore_errors=True)
+    staged_output_root.mkdir(parents=True, exist_ok=True)
 
-    access = _SingleCandidateAssetAccess(candidate)
+    artifact_path: Path | None = None
     artifact = parsed.get("artifact")
-    marker_path = comp_dir / "preparsed.marker"
-    marker_path.write_text("ready\n", encoding="utf-8")
-    artifact_store = (
-        _PinnedPdfArtifactStore(
-            expected_hash=candidate.content_hash,
-            artifact_path=marker_path,
-            artifact=artifact,
-        )
-        if artifact is not None
-        else None
-    )
-    repo = BusinessProfileWorkRepository(
-        storage,
-        checkpoint_root=comp_checkpoints,
-        shared_asset_access=access,
-    )
-    page_source = OfficialAnnualReportPageSource(repo, artifact_store=artifact_store)
+    if isinstance(artifact, BusinessProfilePdfArtifact):
+        try:
+            write_result = await asyncio.to_thread(
+                BusinessProfilePdfArtifactStore().write,
+                artifact,
+                source_pdf_path=comp_dir / "pdf_cache" / "source.pdf",
+            )
+            artifact_path = Path(write_result.artifact_path)
+        except Exception as exc:  # noqa: BLE001 - isolate cache persistence failure
+            return CompanyBatchOutcome(
+                instrument_id=candidate.instrument_id,
+                name=candidate.name,
+                outcome="failed",
+                elapsed_seconds=round(time.monotonic() - started, 3),
+                error=f"pdf_cache_write_failed:{type(exc).__name__}:{str(exc)[:240]}",
+            )
 
     plan = build_company_task_plan(
         batch_run_id=batch_run_id,
         candidate=candidate,
-        output_root=output_root,
+        output_root=staged_output_root,
         company_checkpoint_root=comp_checkpoints,
         extract_snapshot=extract_snapshot,
         review_snapshot=review_snapshot,
@@ -821,73 +1138,120 @@ async def _execute_single_company_default(
     plan_file = comp_dir / "authorized-plan.json"
     _write_json_atomic(plan_file, plan.model_dump(mode="json"))
 
-    ledger_path = comp_checkpoints / "executions" / plan.run_id / "budget.json"
-    try:
-        try:
-            result = await task_entry.execute_configured_task(
-                action=plan.action,
-                storage=storage,
-                execution_plan_file=plan_file,
-                shared_asset_access=access,
-                page_source=page_source,
-                llm_config=llm_config,
-            )
-        except asyncio.CancelledError:
-            raise
-        except Exception as exc:  # noqa: BLE001 - isolate per-company failure from batch
-            req, tok, rec = _extract_budget_metrics(ledger_path)
-            return CompanyBatchOutcome(
-                instrument_id=candidate.instrument_id,
-                name=candidate.name,
-                outcome="failed",
-                elapsed_seconds=round(time.monotonic() - started, 3),
-                physical_requests=req,
-                conservative_tokens=tok,
-                recoveries=rec,
-                error=f"{type(exc).__name__}: {str(exc)[:300]}",
-            )
-    finally:
-        with contextlib.suppress(Exception):
-            storage.close()
+    result_path = comp_dir / "worker_result.json"
+    if result_path.exists():
+        with contextlib.suppress(OSError):
+            result_path.unlink()
 
-    req, tok, rec = _extract_budget_metrics(ledger_path)
-    batch_block = result.get("review_batch") or {}
-    items = batch_block.get("items") or []
-    item = items[0] if len(items) == 1 else {}
-    follow = item.get("source_gap_follow_up") or {}
-    review_status = item.get("review_status")
-    succeeded = (
-        result.get("state") == "completed"
-        and review_status in COMPLETE_REVIEW_STATUSES
-        and follow.get("state") not in BAD_FOLLOW_UP_STATES
+    spec_path = comp_dir / "worker_spec.json"
+    _write_json_atomic(
+        spec_path,
+        {
+            "schema_version": WORKER_SPEC_SCHEMA_VERSION,
+            "batch_run_id": batch_run_id,
+            "action": plan.action,
+            "candidate": asdict(candidate),
+            "comp_dir": str(comp_dir),
+            "staged_output_root": str(staged_output_root),
+            "comp_checkpoints": str(comp_checkpoints),
+            "plan_file": str(plan_file),
+            "plan_run_id": plan.run_id,
+            "artifact_path": str(artifact_path) if artifact_path is not None else None,
+            "result_path": str(result_path),
+        },
     )
-    if succeeded:
-        shutil.rmtree(comp_dir, ignore_errors=True)
+
+    log_path = comp_dir / "worker.log"
+    ledger_path = comp_checkpoints / "executions" / plan.run_id / "budget.json"
+    with log_path.open("wb") as log_file:
+        proc = await asyncio.create_subprocess_exec(
+            sys.executable,
+            "-m",
+            "research.company_profile.batch_service",
+            "--worker",
+            str(spec_path),
+            cwd=str(project_root()),
+            env=_build_worker_subprocess_env(),
+            stdout=log_file,
+            stderr=asyncio.subprocess.STDOUT,
+        )
+
+    try:
+        returncode = await proc.wait()
+    except asyncio.CancelledError:
+        await _terminate_subprocess(proc)
+        raise
+
+    worker_outcome: CompanyBatchOutcome | None = None
+    if result_path.is_file():
+        try:
+            raw_result = json.loads(result_path.read_text(encoding="utf-8"))
+            if isinstance(raw_result, Mapping):
+                worker_outcome = _coerce_outcome(
+                    candidate, raw_result, time.monotonic() - started
+                )
+        except (OSError, ValueError):
+            worker_outcome = None
+
+    if worker_outcome is None:
+        req, tok, rec = _extract_budget_metrics(ledger_path)
+        tail = _read_log_tail(log_path)
+        detail = f"worker_exit_code={returncode}" + (f": {tail}" if tail else "")
         return CompanyBatchOutcome(
             instrument_id=candidate.instrument_id,
             name=candidate.name,
-            outcome="succeeded",
+            outcome="failed",
             elapsed_seconds=round(time.monotonic() - started, 3),
             physical_requests=req,
             conservative_tokens=tok,
             recoveries=rec,
-            review_status=str(review_status),
+            error=detail[:300],
         )
-    detail = (
-        result.get("stop_reason")
-        or batch_block.get("stop_reason")
-        or f"state={result.get('state')},review={review_status},follow_up={follow.get('state')}"
-    )
+
+    if worker_outcome.outcome != "succeeded":
+        return CompanyBatchOutcome(
+            instrument_id=candidate.instrument_id,
+            name=candidate.name,
+            outcome=worker_outcome.outcome,
+            elapsed_seconds=round(time.monotonic() - started, 3),
+            physical_requests=worker_outcome.physical_requests,
+            conservative_tokens=worker_outcome.conservative_tokens,
+            recoveries=worker_outcome.recoveries,
+            review_status=worker_outcome.review_status,
+            error=worker_outcome.error,
+        )
+
+    try:
+        await asyncio.to_thread(
+            _publish_staged_v3_outputs,
+            staged_output_root,
+            output_root,
+            expected_instrument_id=candidate.instrument_id,
+            expected_document_version=candidate.content_hash,
+        )
+    except Exception as exc:  # noqa: BLE001 - preserve staged debug artifacts on publish failure
+        return CompanyBatchOutcome(
+            instrument_id=candidate.instrument_id,
+            name=candidate.name,
+            outcome="failed",
+            elapsed_seconds=round(time.monotonic() - started, 3),
+            physical_requests=worker_outcome.physical_requests,
+            conservative_tokens=worker_outcome.conservative_tokens,
+            recoveries=worker_outcome.recoveries,
+            review_status=worker_outcome.review_status,
+            error=f"publish_failed:{type(exc).__name__}:{str(exc)[:240]}",
+        )
+
+    shutil.rmtree(comp_dir, ignore_errors=True)
     return CompanyBatchOutcome(
         instrument_id=candidate.instrument_id,
         name=candidate.name,
-        outcome="failed",
+        outcome="succeeded",
         elapsed_seconds=round(time.monotonic() - started, 3),
-        physical_requests=req,
-        conservative_tokens=tok,
-        recoveries=rec,
-        review_status=None if review_status is None else str(review_status),
-        error=str(detail)[:300],
+        physical_requests=worker_outcome.physical_requests,
+        conservative_tokens=worker_outcome.conservative_tokens,
+        recoveries=worker_outcome.recoveries,
+        review_status=worker_outcome.review_status,
     )
 
 
@@ -1600,3 +1964,25 @@ async def run_company_profile_annual_batch(
     if circuit_broken or notify_on_complete:
         await _emit_progress(progress_callback, final_snap)
     return {**final_snap, "status": final_status, "summary": summary_text}
+
+
+def _main(argv: Sequence[str] | None = None) -> int:
+    parser = argparse.ArgumentParser(
+        description="Company-profile annual batch isolated worker entrypoint"
+    )
+    parser.add_argument(
+        "--worker",
+        type=Path,
+        required=True,
+        help="Path to per-company worker_spec.json",
+    )
+    args = parser.parse_args(list(argv) if argv is not None else None)
+    logging.basicConfig(
+        level=logging.INFO,
+        format="%(asctime)s %(levelname)s %(name)s: %(message)s",
+    )
+    return _run_single_company_worker(args.worker)
+
+
+if __name__ == "__main__":
+    raise SystemExit(_main())
