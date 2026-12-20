@@ -10,12 +10,14 @@ from __future__ import annotations
 import asyncio
 import hashlib
 import json
+import ssl
 from io import BytesIO, StringIO
 from pathlib import Path
 from typing import Any, Dict, Iterable, List, Optional
 
 import aiohttp
 import pandas as pd
+from urllib3.util.ssl_ import create_urllib3_context
 
 from utils import ds_logger, get_shanghai_time
 
@@ -43,6 +45,7 @@ class AShareOfficialStockMasterSource(BaseDataSource):
         self.parser_version = self.config.get("parser_version") or PARSER_VERSION
         self.timeout_sec = float(self.config.get("timeout_sec", 30) or 30)
         self._session_loop = None
+        self._bse_ssl_context: Optional[ssl.SSLContext] = None
         self.current_list_coverage: Dict[str, Dict[str, Any]] = {}
         self.user_agent = self.config.get(
             "user_agent",
@@ -337,7 +340,8 @@ class AShareOfficialStockMasterSource(BaseDataSource):
             "sortfield": cfg.get("sortfield") or "xxzqdm",
             "sorttype": cfg.get("sorttype") or "asc",
         }
-        raw = await self._http_post(url, data=payload)
+        ssl_context = self._get_bse_ssl_context()
+        raw = await self._http_post(url, data=payload, ssl_context=ssl_context)
         if raw is None:
             return None, url
         pages = _extract_bse_pages(raw)
@@ -348,7 +352,7 @@ class AShareOfficialStockMasterSource(BaseDataSource):
         for page in range(1, pages):
             page_payload = dict(payload)
             page_payload["page"] = str(page)
-            page_raw = await self._http_post(url, data=page_payload)
+            page_raw = await self._http_post(url, data=page_payload, ssl_context=ssl_context)
             if page_raw:
                 payloads.append(page_raw)
             else:
@@ -357,6 +361,15 @@ class AShareOfficialStockMasterSource(BaseDataSource):
         for item in payloads:
             merged_content.extend(_extract_bse_content(item))
         return json.dumps(merged_content, ensure_ascii=False).encode("utf-8"), url
+
+    def _get_bse_ssl_context(self) -> ssl.SSLContext:
+        """Use urllib3-compatible verified TLS only for BSE current-list requests."""
+        if self._bse_ssl_context is None:
+            context = create_urllib3_context()
+            context.load_default_certs()
+            context.set_alpn_protocols(["http/1.1"])
+            self._bse_ssl_context = context
+        return self._bse_ssl_context
 
     async def _http_get(
         self,
@@ -372,8 +385,17 @@ class AShareOfficialStockMasterSource(BaseDataSource):
             headers=headers,
         )
 
-    async def _http_post(self, url: str, *, data: Dict[str, Any]) -> Optional[bytes]:
-        return await self._http_request("POST", url, data=data)
+    async def _http_post(
+        self,
+        url: str,
+        *,
+        data: Dict[str, Any],
+        ssl_context: Optional[ssl.SSLContext] = None,
+    ) -> Optional[bytes]:
+        kwargs: Dict[str, Any] = {"data": data}
+        if ssl_context is not None:
+            kwargs["ssl"] = ssl_context
+        return await self._http_request("POST", url, **kwargs)
 
     async def _http_request(
         self,

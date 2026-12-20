@@ -36,6 +36,7 @@ yfinance==0.2.50
 akshare==1.20.70
 akshare-proxy-patch==0.5.0
 aiohttp>=3.11.13
+urllib3>=2.0,<3.0  # BSE official master: verified TLS context compatibility
 baostock
 telethon
 nodriver==0.50.3

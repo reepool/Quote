@@ -1,4 +1,6 @@
 import asyncio
+import json
+import ssl
 from pathlib import Path
 from unittest.mock import AsyncMock, Mock
 
@@ -103,6 +105,62 @@ async def test_official_source_retries_transient_http_failure():
 
 
 @pytest.mark.asyncio
+async def test_bse_pages_use_verified_urllib3_context_without_changing_other_requests():
+    from urllib3.util.ssl_ import create_urllib3_context
+
+    calls = []
+
+    class Response:
+        def __init__(self, page):
+            self.page = page
+
+        async def __aenter__(self):
+            return self
+
+        async def __aexit__(self, *args):
+            return False
+
+        def raise_for_status(self):
+            return None
+
+        async def read(self):
+            row = {"证券代码": f"92000{self.page}", "证券简称": f"北证样本{self.page}"}
+            return ("callback(" + json.dumps([{"totalPages": 2, "content": [row]}]) + ")").encode()
+
+    class RecordingSession:
+        def request(self, method, url, **kwargs):
+            calls.append((method, url, kwargs))
+            return Response(int(kwargs.get("data", {}).get("page", 0)))
+
+    source = AShareOfficialStockMasterSource(
+        "exchange_official_a_stock", config={"bse": {"current_list_url": "https://bse.example/current"}}
+    )
+    source.session = RecordingSession()
+    source._ensure_session_for_running_loop = AsyncMock()
+    rows = await source.get_instrument_list("BSE", instrument_types=["stock"])
+
+    assert [row["instrument_id"] for row in rows] == ["920000.BJ", "920001.BJ"]
+    assert source.current_list_coverage["BSE"]["complete"] is True
+    assert len(calls) == 2
+    context = calls[0][2].get("ssl")
+    assert isinstance(context, ssl.SSLContext), "BSE requests need their dedicated verified context"
+    expected = create_urllib3_context()
+    assert context.verify_mode == ssl.CERT_REQUIRED
+    assert context.check_hostname is True
+    assert context.minimum_version == expected.minimum_version
+    assert context.options == expected.options
+    assert context.post_handshake_auth == expected.post_handshake_auth
+    assert context.get_ciphers() == expected.get_ciphers()
+    assert context.cert_store_stats()["x509_ca"] > 0
+    assert calls[1][2]["ssl"] is context
+
+    await source._http_get("https://query.sse.com.cn/example")
+    await source._http_get("https://www.szse.cn/example")
+    await source._http_post("https://other.example/endpoint", data={"page": "0"})
+    assert all("ssl" not in kwargs for _, _, kwargs in calls[2:])
+
+
+@pytest.mark.asyncio
 async def test_official_source_normalizes_exchange_stock_lists(tmp_path):
     sse_file = _csv(
         tmp_path / "sse.csv",
@@ -137,6 +195,7 @@ async def test_official_source_normalizes_exchange_stock_lists(tmp_path):
     assert szse[0]["name"] == "平安银行"
     assert bse[0]["instrument_id"] == "920001.BJ"
     assert bse[0]["official_lifecycle_source"] == "bse_official"
+    assert source._bse_ssl_context is None  # Local snapshots do not initialize BSE TLS.
 
 
 @pytest.mark.asyncio

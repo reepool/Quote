@@ -145,6 +145,30 @@ SSE终止名单请求仅取 `STOCK_TYPE=1,8`，解析时继续排除B股类型2�
 
 ## BSE 退市确认
 
+### 北交所当前名单的 HTTPS 兼容处理
+
+**适用范围**：仅 `AShareOfficialStockMasterSource._load_bse_payload()` 获取北交所当前证券名单的首屏和后续分页，包括通过 `bse.current_list_url` 配置的同一业务请求。沪深当前名单、沪深终止上市名单、HKEX、行情、公告及其他 HTTP 请求不传入该专用上下文；共享 `ClientSession` / `TCPConnector` 的默认 TLS 配置不变。本修复不改变主数据源优先级、解析口径、调度、报告降级规则或生命周期写入 owner。
+
+**症状与诊断（2026-12-20）**：日常报告自 2026-12-16 起记录 BSE 官方列表未提供有效名单，回退 AkShare 后出现 `official_current_list_complete=false` 与 `official current-list coverage not verified`。同机对照中，自有 aiohttp 实现返回 HTTP 403，AkShare 1.20.82 的 `stock_info_bj_name_code()` 则通过 `akshare.utils.http.post -> requests -> urllib3` 访问同一个官方接口。requests 首次 POST 收到 307 及服务器下发的会话 Cookie，自动携带 Cookie 重发后取得真实名单。AkShare 的该函数没有北交所专用的浏览器、验证码或 Cookie 解算逻辑；本项目已配置的代理补丁 hook 域名也不包含 `bse.cn`。
+
+对照排除了已测的 HTTP 表单正文、User-Agent、Accept/Accept-Encoding、Content-Type/Length、Connection 请求头和目标服务器 IP 差异。仅复制 Cookie 到默认 aiohttp 也不能恢复。urllib 标准库出现过 HTTP 200 的短 JavaScript 校验页及同地址重定向，因此 **HTTP 200 不等于名单有效**，必须继续检查可解析的证券记录、分页和完整性。
+
+**实现**：`_get_bse_ssl_context()` 在第一次真实 BSE 名单请求时懒创建并缓存 urllib3 的 `create_urllib3_context()`，调用 `load_default_certs()` 加载系统信任证书，再声明 ALPN `http/1.1`。`_load_bse_payload()` 仅通过该业务请求的 `ssl=` 参数使用专用上下文，全部分页复用该上下文；本地 `current_list_file` 快照路径不创建它。仍由现有 `_http_request()` 管理会话与重试，aiohttp 负责正常重定向和 Cookie。新增直接依赖 `urllib3>=2.0,<3.0`，不需要安装浏览器或升级现有环境。
+
+**安全边界**：保持 `CERT_REQUIRED`、主机名验证和系统 CA，最低 TLS 版本不降低。不使用 `ssl=False`、手工关闭证书验证、写死临时 Cookie或全局修改 SSL 默认值。后续库升级应复核实际标准上下文和兼容结果，不把一轮实测当作永久可用承诺。
+
+**定位证据与限制**：现场环境为 aiohttp 3.12.15、requests 2.32.5、urllib3 2.5.0。在本轮检查的可观测配置中，aiohttp 默认上下文与 urllib3 标准上下文的差异是 `OP_NO_TICKET` 和 `post_handshake_auth`。单变量两轮、第二轮反向顺序验证中，aiohttp 默认两次403；单独设置 `OP_NO_TICKET`、单独开启 `post_handshake_auth`、同时对齐及 urllib3 标准上下文均两次返回有效名单。生产实现按已批准方案整体复用标准上下文，不硬编码某个单项调参方案。TLS 已建立后才收到 HTTP 403，不能将其描述为证书错误或握手失败；也不能据此推断服务器具体访问控制规则、该规则上线日期，或声称网站实际要求客户端证书。
+
+**验证与验收**：
+
+- 单测使用两页内联响应，核验首屏/分页使用同一已验证的 urllib3 上下文；同时核验 SSE、SZSE 和无关 POST 不收到专用 `ssl` 参数，既有本地快照及会话重建行为保持不变。
+- 现场独立兼容测试取得18页、360条、360个不重复代码，且项目原解析器的证券代码/简称逐条匹配；这是当次观测值，不是程序写死的名单数量。默认配置在扫描前后均为403，3个新会话及项目原User-Agent/DNS/超时配置对照均成功。
+- 修改后必须以实际官方适配器和 `DataSourceFactory` 的 `force_refresh=True, enrich_from_backup_sources=False, persist=False` 路径做只读验证，确认选择 `exchange_official`、`source_authority=official` 和官方完整性标记正常；不以测试之名执行全市场主数据/退市写入，也不凭传输测试宣称所有生命周期证据已核验。
+- 修复后真实适配器/工厂只读验收已通过：`exchange_official` 返回360条、360个不重复代码，`source_authority=official`、`official_current_list_complete=true`、拒绝/重复记录均为0、无备源接管及warning/error；共享connector默认SSL设置保持不变。174项聚焦回归通过。该验收没有写入生产主数据或执行退市治理，因此不追改历史报告，也不将其称为全市场生命周期验收。
+- 聚焦回归：`tests/unit/test_a_share_official_stock_master.py`、`test_instrument_master_sync.py`、`test_master_governance_orchestration.py` 及 `test_data_sources/test_source_factory_routing.py`。开发命令必须经 `scripts/quote_dev_env.sh`，临时结果只放在 `data/QuoteBak`，不依赖临时脚本作为生产实现。
+
+**生效与回退**：已运行进程不会因文件变更自动替换已导入类；应在经授权的正常发布/重启窗口加载。若需回退，仅撤销本次适配器、测试、依赖声明和本文档变更，不修改业务配置或数据库。未来再次被拒绝时保留明确失败/降级，不关闭完整性和退市保护。
+
 北交所当前上市名单使用 BSE 官方 `nqxxController/nqxxCnzq.do` 当前列表口径。2026-05-26 现场验证显示，`xxfcbj[]=2` 返回当前 BSE 上市股票 `315` 只，且包含停牌未退市股票：名单中 `xxtpbz=T` 的 `920058.BJ`、`920305.BJ` 仍在当前列表内；已公告终止上市并摘牌的 `920680.BJ` 不在当前列表中。因此，BSE 当前名单“消失”可以作为退市候选信号，但不能单独作为正式退市依据。
 
 `DataManager.sync_instrument_master()` 在 BSE 主数据刷新后会执行二次确认：
