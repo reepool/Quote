@@ -36,6 +36,7 @@ FinancialDisclosureIncrementalSyncService.sync(reconciliation=True)
 
 - 不延长 18,000 秒超时，不缩小股票池、报告期或候选集合。
 - 不缓存最终 readiness，不删除 fresh recheck，不跳过上市前核对。
+- 不实施 `cut-financial-disclosure-read-amplification` 的 run 级事实只读一次方案；两个 change 的读取契约不能同时生效。
 - 不把状态写入推迟到任务末尾，不让 PIT 批量阻塞取消收尾。
 - 不新增覆盖索引，不拆库，不建通用缓存平台，不做 W5 repository 拆分。
 - 不把样本加速倍数写成全量完成时间承诺。

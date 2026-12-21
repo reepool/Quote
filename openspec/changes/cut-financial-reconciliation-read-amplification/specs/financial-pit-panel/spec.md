@@ -9,7 +9,7 @@
 - **WHEN** 一个披露状态 pair 在 financial facts 中没有对应行
 - **THEN** PIT 刷新 SHALL 删除该 pair 的现有 panel 行并提交
 - **AND** 该 pair MUST NOT 单独触发交易日历或估值历史读取
-- **AND** 同一批次中其他有事实 pair 所需的一次共享日历读取 SHALL NOT 视为该 pair 的重复读取
+- **AND** 同一批次中其他有事实 pair 所需的一次共享日历或估值读取 SHALL 允许保留
 
 #### Scenario: Financial facts exist
 
