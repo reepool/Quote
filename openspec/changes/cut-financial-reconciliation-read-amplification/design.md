@@ -68,9 +68,9 @@ FinancialDisclosureIncrementalSyncService.sync(reconciliation=True)
 
 ### D4 PIT 分两步，不与只读优化捆绑
 
-第一步只改变单 pair 刷新顺序：先判断 financial facts 是否存在；不存在时直接执行原来的 DELETE、commit 和异常语义，不先加载日历与估值。sibling facts 和 indicator 改为同 owner 内的一次批量读取，保持缺行、排序和选择结果。
+第一步只改变单 pair 刷新顺序：先判断 financial facts 是否存在；不存在时直接执行原来的 DELETE、commit 和异常语义，不为此单独加载日历与估值。sibling facts 和 indicator 改为同 owner 内的一次批量读取，保持缺行、排序和选择结果。当前 `refresh_pairs` 已能在一次调用内共享日历和估值，但调用方每次只传一个 pair，所以共享必须发生在调用边界，不能靠函数内部实现假装已经跨候选复用。
 
-第二步才评估 25 到 50 个 pair 的小批刷新。批量大小是待测参数。状态写入与 dirty pair 标记必须同批可恢复；PIT 成功后才清除标记。取消时先完成当前 pair 的状态收尾，不为了刷完一批推迟 `CancelledError`。
+第二步才评估 25 到 50 个 pair 的小批刷新。批量大小是待测参数。状态写入与 dirty pair 标记必须处于可恢复边界；PIT 成功后才清除标记。dirty 记录不得改变三张既有表的结构，也不得改写披露状态、分类、原因或缺失字段。取消时先完成当前 pair 的状态收尾，不为了刷完一批推迟 `CancelledError`。PIT 失败仍不得回滚已提交的披露状态。
 
 备选方案是任务结束时统一刷新。它会扩大取消和崩溃后的漏刷窗口，否决。
 
@@ -87,6 +87,9 @@ FinancialDisclosureIncrementalSyncService.sync(reconciliation=True)
 - [窄查询漏掉来源字段导致错误合并] → 比较完整序列化答案，不只比较 ready 标志；保留 raw lineage。
 - [无事实短路漏删旧 panel] → 短路只跳过输入加载，不跳过原 DELETE 和 commit。
 - [小批 PIT 在取消或崩溃后漏刷] → dirty 标记先持久化，恢复任务继续刷新；未完成前不得报告 panel 已更新。
+- [dirty 标记改写披露状态] → 不改三张表结构，不把恢复标记写入状态、分类、原因或缺失字段。
+- [无事实短路与批次共享读取冲突] → 无事实 pair 不得单独触发日历或估值读取；批次内有事实 pair 所需的一次共享读取允许保留。
+- [30 秒 PIT 上限被误用到周度积压] → 该上限只约束常规财务报表同步批次，不要求周度披露状态积压在 30 秒内刷完。
 - [样本收益不能外推全量] → 文档和验收都写明限制，不修改超时配置。
 
 ## Migration Plan

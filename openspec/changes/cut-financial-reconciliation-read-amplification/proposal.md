@@ -10,8 +10,9 @@
 - 对不随报告期变化的公司与行业资料使用带版本失效的运行期快照，保留运行期间外部更新的可见性。
 - 官方事实合并只查询目标证券、报告期和缺失的 canonical facts，同时保留来源识别、版本、lineage 与冲突选择所需字段。
 - 保留扫描、应用前、应用后及 fresh recheck 的业务重读；不缓存最终 readiness 答案。
-- 第二阶段单独优化 PIT：无财务事实时跳过无用日历和估值加载，但保留原删除与清理；同证券输入合并读取；小批刷新必须有持久 dirty 标记和取消、崩溃恢复。
-- 不新增大型覆盖索引，不改变股票池、报告期、判定口径、超时、调度或写入 owner。
+- 第二阶段单独优化 PIT：无财务事实的 pair 不单独触发日历和估值加载，但保留原删除与清理；同一刷新范围只加载一次日历和同一证券的估值序列；小批刷新必须有持久 dirty 标记和取消、崩溃恢复。
+- 同一任务末尾的 stale local-gap 清理复用上述只读优化，不改变清理条件和清理结果。
+- 不新增大型覆盖索引，不改变股票池、报告期、判定口径、生命周期分类、超时、调度或写入 owner。
 
 ## Capabilities
 
@@ -26,7 +27,8 @@
 ## Impact
 
 - 受影响代码：`research/financial_disclosure_incremental_sync.py`、`research/financial_statement_maintenance_repair.py`、`research/storage.py` 的只读查询路径，以及 `research/financial_pit_panel.py` 的单 pair 刷新路径。
-- 不改 `financial_disclosure_event_state`、财务事实、panel 表结构，不改 scheduler job、超时和报告字段。
+- 不改变 `financial_disclosure_event_state`、财务事实和 panel 的表结构，也不改变披露状态、分类、原因和缺失字段的既有语义。PIT dirty 记录不得写入这些业务字段。
+- 不改 scheduler job、超时和报告字段。
 - 与已完成的 `accelerate-financial-readiness-queries` 互补：该 change 已收窄本地 core facts；本 change 处理其未覆盖的官方合并宽读、连接抖动和 PIT 刷新。
 - 不实施 `cut-financial-disclosure-read-amplification` 中“同一输入全程只读一次并共享最终判定”的方案，因为这会削弱 fresh-read。
 - 生产不变量：扫描期零写、判定结果、来源标注、accepted gap、取消收尾和 PIT 可见性保持不变。运行中的常驻进程需重启后才加载新代码，本 change 不授权重启或全量重跑。

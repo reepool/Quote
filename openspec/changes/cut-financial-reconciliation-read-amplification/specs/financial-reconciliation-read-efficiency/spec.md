@@ -92,6 +92,19 @@
 - **THEN** 系统 SHALL 使用独立的新读取视图重新判定
 - **AND** 新读取视图 SHALL 看见此前已提交的事实
 
+#### Scenario: Lifecycle classification remains equivalent
+
+- **WHEN** 同一证券和报告期在读取优化前后分别评估
+- **THEN** 生命周期分类、accepted-gap 原因和缺失字段集合 SHALL 保持不变
+- **AND** 系统 MUST NOT 因减少读取而改变上市前、上市后或已接受披露缺口的分类
+
+#### Scenario: Stale local-gap cleanup uses the same optimized reads
+
+- **WHEN** 同一任务在候选应用后评估 stale local-gap 状态
+- **THEN** 这些 readiness 读取 SHALL 使用同一套连接复用、证券级资料复用和官方窄查询
+- **AND** 被清理的状态集合 SHALL 与优化前一致
+- **AND** 系统 MUST NOT 为了减少读取而扩大或缩小清理范围
+
 #### Scenario: Cancellation occurs during optimized reads
 
 - **WHEN** 调度器在只读扫描或复核期间请求取消
