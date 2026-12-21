@@ -6,6 +6,7 @@ from __future__ import annotations
 
 import asyncio
 import time
+from contextlib import nullcontext
 from dataclasses import asdict, dataclass, field, replace
 from datetime import datetime, timedelta
 from pathlib import Path
@@ -909,62 +910,63 @@ class FinancialDisclosureIncrementalSyncService:
         if report_periods:
             scanned_since_checkpoint = 0
             last_checkpoint_at = scan_started_at
-            for instrument in instruments:
-                for report_period in report_periods:
+            with self._reusable_read_connections():
+                for instrument in instruments:
+                    for report_period in report_periods:
+                        if max_candidates > 0 and len(candidates) >= max_candidates:
+                            break
+                        scanned_total += 1
+                        scanned_since_checkpoint += 1
+                        # Checkpoint contract: yield control at batch boundaries so
+                        # worker-loop cancellation lands within the configured bound.
+                        if (
+                            scanned_since_checkpoint >= checkpoint_every_candidates
+                            or time.monotonic() - last_checkpoint_at >= checkpoint_interval_seconds
+                        ):
+                            scanned_since_checkpoint = 0
+                            last_checkpoint_at = time.monotonic()
+                            scan_elapsed = max(1e-6, last_checkpoint_at - scan_started_at)
+                            await worker_context.yield_checkpoint(
+                                phase="reconciliation_scan",
+                                scanned=scanned_total,
+                                candidates=len(candidates),
+                                scan_rate_per_sec=round(scanned_total / scan_elapsed, 2),
+                            )
+                        candidate = self._candidate_for_period(instrument, report_period)
+                        if candidate.key in candidates:
+                            continue
+                        readiness = self._readiness_for_candidate(
+                            candidate,
+                            required_core_facts=self._required_core_facts_for_profile(
+                                candidate.profile,
+                                required_core_facts,
+                            ),
+                            mapping_version=mapping_version,
+                        )
+                        # Do not wait for 200 slow reads or the reporting interval.
+                        # One synchronous candidate remains the cancellation bound.
+                        await asyncio.sleep(0)
+                        if not readiness.get("ready"):
+                            audit_event = self._disclosure_risk_event_for_candidate(
+                                candidate,
+                                risk_audits_by_instrument.get(candidate.instrument_id, []),
+                            )
+                            if audit_event is not None:
+                                candidate.events.append(audit_event)
+                                candidate.reasons.extend(
+                                    reason
+                                    for reason in audit_event.reasons
+                                    if reason not in candidate.reasons
+                                )
+                            elif candidate.lifecycle_classification:
+                                candidate.reasons.append(
+                                    f"lifecycle:{candidate.lifecycle_classification}"
+                                )
+                            else:
+                                candidate.reasons.append("missing_or_incomplete_local_core")
+                            candidates[candidate.key] = candidate
                     if max_candidates > 0 and len(candidates) >= max_candidates:
                         break
-                    scanned_total += 1
-                    scanned_since_checkpoint += 1
-                    # Checkpoint contract: yield control at batch boundaries so
-                    # worker-loop cancellation lands within the configured bound.
-                    if (
-                        scanned_since_checkpoint >= checkpoint_every_candidates
-                        or time.monotonic() - last_checkpoint_at >= checkpoint_interval_seconds
-                    ):
-                        scanned_since_checkpoint = 0
-                        last_checkpoint_at = time.monotonic()
-                        scan_elapsed = max(1e-6, last_checkpoint_at - scan_started_at)
-                        await worker_context.yield_checkpoint(
-                            phase="reconciliation_scan",
-                            scanned=scanned_total,
-                            candidates=len(candidates),
-                            scan_rate_per_sec=round(scanned_total / scan_elapsed, 2),
-                        )
-                    candidate = self._candidate_for_period(instrument, report_period)
-                    if candidate.key in candidates:
-                        continue
-                    readiness = self._readiness_for_candidate(
-                        candidate,
-                        required_core_facts=self._required_core_facts_for_profile(
-                            candidate.profile,
-                            required_core_facts,
-                        ),
-                        mapping_version=mapping_version,
-                    )
-                    # Do not wait for 200 slow reads or the reporting interval.
-                    # One synchronous candidate remains the cancellation bound.
-                    await asyncio.sleep(0)
-                    if not readiness.get("ready"):
-                        audit_event = self._disclosure_risk_event_for_candidate(
-                            candidate,
-                            risk_audits_by_instrument.get(candidate.instrument_id, []),
-                        )
-                        if audit_event is not None:
-                            candidate.events.append(audit_event)
-                            candidate.reasons.extend(
-                                reason
-                                for reason in audit_event.reasons
-                                if reason not in candidate.reasons
-                            )
-                        elif candidate.lifecycle_classification:
-                            candidate.reasons.append(
-                                f"lifecycle:{candidate.lifecycle_classification}"
-                            )
-                        else:
-                            candidate.reasons.append("missing_or_incomplete_local_core")
-                        candidates[candidate.key] = candidate
-                if max_candidates > 0 and len(candidates) >= max_candidates:
-                    break
         for candidate in candidates.values():
             if candidate.lifecycle_classification != "pre_listing_period":
                 continue
@@ -1020,48 +1022,49 @@ class FinancialDisclosureIncrementalSyncService:
         cleared = 0
         scanned_states = 0
         last_checkpoint_at = time.monotonic()
-        for state in states:
-            scanned_states += 1
-            if scanned_states % 20 == 0 or time.monotonic() - last_checkpoint_at >= 30:
-                last_checkpoint_at = time.monotonic()
-                await worker_context.yield_checkpoint(
-                    phase="clear_stale_local_gap_states",
-                    scanned=scanned_states,
-                    total=len(states),
-                    cleared=cleared,
+        with self._reusable_read_connections():
+            for state in states:
+                scanned_states += 1
+                if scanned_states % 20 == 0 or time.monotonic() - last_checkpoint_at >= 30:
+                    last_checkpoint_at = time.monotonic()
+                    await worker_context.yield_checkpoint(
+                        phase="clear_stale_local_gap_states",
+                        scanned=scanned_states,
+                        total=len(states),
+                        cleared=cleared,
+                    )
+                instrument_id = str(state.get("instrument_id") or "")
+                report_period = str(state.get("report_period") or "")
+                announcement_id = str(state.get("announcement_id") or "")
+                instrument = instruments_by_id.get(instrument_id)
+                if instrument is None or not report_period:
+                    continue
+                if announcement_id != f"local-gap:{instrument_id}:{report_period}":
+                    continue
+                candidate = self._candidate_for_period(instrument, report_period)
+                readiness = self._readiness_for_candidate(
+                    candidate,
+                    required_core_facts=self._required_core_facts_for_profile(
+                        candidate.profile,
+                        required_core_facts,
+                    ),
+                    mapping_version=mapping_version,
                 )
-            instrument_id = str(state.get("instrument_id") or "")
-            report_period = str(state.get("report_period") or "")
-            announcement_id = str(state.get("announcement_id") or "")
-            instrument = instruments_by_id.get(instrument_id)
-            if instrument is None or not report_period:
-                continue
-            if announcement_id != f"local-gap:{instrument_id}:{report_period}":
-                continue
-            candidate = self._candidate_for_period(instrument, report_period)
-            readiness = self._readiness_for_candidate(
-                candidate,
-                required_core_facts=self._required_core_facts_for_profile(
-                    candidate.profile,
-                    required_core_facts,
-                ),
-                mapping_version=mapping_version,
-            )
-            # The batch timer reports progress; cancellation must not wait for
-            # another 20 potentially slow readiness reads, including the tail.
-            await asyncio.sleep(0)
-            if not readiness.get("ready"):
-                continue
-            cleared += 1
-            if dry_run:
-                continue
-            with self.storage.financial_database_scope():
-                self.storage.delete_financial_disclosure_event_state(
-                    instrument_id=instrument_id,
-                    report_period=report_period,
-                    announcement_id=announcement_id,
-                    statuses=list(STALE_LOCAL_GAP_STATE_STATUSES),
-                )
+                # The batch timer reports progress; cancellation must not wait for
+                # another 20 potentially slow readiness reads, including the tail.
+                await asyncio.sleep(0)
+                if not readiness.get("ready"):
+                    continue
+                cleared += 1
+                if dry_run:
+                    continue
+                with self.storage.financial_database_scope():
+                    self.storage.delete_financial_disclosure_event_state(
+                        instrument_id=instrument_id,
+                        report_period=report_period,
+                        announcement_id=announcement_id,
+                        statuses=list(STALE_LOCAL_GAP_STATE_STATUSES),
+                    )
         if cleared:
             dm_logger.info(
                 "[FinancialDisclosure] Cleared stale ready local-gap states count=%s dry_run=%s",
@@ -1413,8 +1416,12 @@ class FinancialDisclosureIncrementalSyncService:
         report_period: str,
     ) -> FinancialDisclosureMaintenanceCandidate:
         instrument_id = str(instrument.get("instrument_id") or "")
-        industry_membership = self._load_profile_industry_membership(instrument_id)
-        company_profile = self._load_profile_company_profile(instrument_id)
+        getter = getattr(self.storage, "get_reconciliation_profile_inputs", None)
+        if getter is None:
+            industry_membership = self._load_profile_industry_membership(instrument_id)
+            company_profile = self._load_profile_company_profile(instrument_id)
+        else:
+            industry_membership, company_profile = getter(instrument_id)
         resolution = resolve_financial_statement_profile(
             industry_membership=industry_membership,
             company_profile=company_profile,
@@ -1659,21 +1666,22 @@ class FinancialDisclosureIncrementalSyncService:
         progress: Optional[Dict[str, Any]] = None,
     ) -> Dict[str, Any]:
         before_ready: Dict[Tuple[str, str], Dict[str, Any]] = {}
-        for candidate in candidates:
-            before_ready[candidate.key] = self._readiness_for_candidate(
-                candidate,
-                required_core_facts=self._required_core_facts_for_profile(
-                    candidate.profile,
-                    required_core_facts,
-                ),
-                mapping_version=mapping_version,
-            )
-            # Candidate I/O is variable-cost; yield after every read rather
-            # than allowing 200 slow candidates to defer cancellation.
-            await worker_context.yield_checkpoint(
-                phase="apply_precheck",
-                processed=len(before_ready),
-            )
+        with self._reusable_read_connections():
+            for candidate in candidates:
+                before_ready[candidate.key] = self._readiness_for_candidate(
+                    candidate,
+                    required_core_facts=self._required_core_facts_for_profile(
+                        candidate.profile,
+                        required_core_facts,
+                    ),
+                    mapping_version=mapping_version,
+                )
+                # Candidate I/O is variable-cost; yield after every read rather
+                # than allowing 200 slow candidates to defer cancellation.
+                await worker_context.yield_checkpoint(
+                    phase="apply_precheck",
+                    processed=len(before_ready),
+                )
         to_fetch = [
             candidate
             for candidate in candidates
@@ -1727,92 +1735,93 @@ class FinancialDisclosureIncrementalSyncService:
                 self._last_repair_source_summary = self.repair_router.default_summary()
                 self._last_repair_source_summary["errors"] = [str(exc)]
         applied_total = 0
-        for candidate in candidates:
-            applied_total += 1
-            before = before_ready[candidate.key]
-            after = self._readiness_for_candidate(
-                candidate,
-                required_core_facts=self._required_core_facts_for_profile(
-                    candidate.profile,
-                    required_core_facts,
-                ),
-                mapping_version=mapping_version,
-                allow_fresh_read=True,
-            )
-            status = "unchanged" if before.get("ready") else "pending_recheck"
-            if after.get("ready") and not before.get("ready"):
-                status = "changed"
-                changed += 1
-                written += 1
-            elif after.get("ready"):
-                status = "unchanged"
-            elif failed and candidate in to_fetch:
-                status = "failed"
-            elif candidate.classification in ACCEPTED_LIFECYCLE_GAP_CLASSIFICATIONS:
-                status = "accepted_disclosure_gap"
-                accepted += 1
-                if candidate.classification == "pre_listing_period":
-                    lifecycle_summary["pre_listing"] += 1
-                elif candidate.classification == "post_delisting_or_no_disclosure":
-                    lifecycle_summary["post_delisting"] += 1
-            elif candidate.classification == PENDING_DELISTING_RISK_CLASSIFICATION:
-                status = (
-                    "accepted_disclosure_gap"
-                    if "pending_recheck_expired" in candidate.reasons
-                    else "pending_delisting_risk"
+        with self._reusable_read_connections():
+            for candidate in candidates:
+                applied_total += 1
+                before = before_ready[candidate.key]
+                after = self._readiness_for_candidate(
+                    candidate,
+                    required_core_facts=self._required_core_facts_for_profile(
+                        candidate.profile,
+                        required_core_facts,
+                    ),
+                    mapping_version=mapping_version,
+                    allow_fresh_read=True,
                 )
-                pending_delisting += 1
-                accepted += 1
-                lifecycle_summary["disclosure_events"] += 1
-            elif candidate.classification in ACCEPTED_FINANCIAL_DISCLOSURE_CLASSIFICATIONS:
-                status = "accepted_disclosure_gap"
-                accepted += 1
-                lifecycle_summary["disclosure_events"] += 1
-            elif self._has_mapping_policy_gap(after):
-                status = "mapping_policy_gap"
-                mapping_policy += 1
-            elif candidate.events:
-                status = "pending_recheck"
-                pending += 1
-            else:
-                status = "blocking_gap"
-                blocking += 1
-                if self._has_source_missing_gap(after):
-                    source_missing += 1
-            if status == "failed":
-                failed += 0
-            outcome = self._record_candidate_state(
-                candidate=candidate,
-                status=status,
-                readiness=after,
-                pending_recheck_days=pending_recheck_days,
-                run_id=run_id,
-                dry_run=dry_run,
-            )
-            outcomes.append(outcome)
-            # Publish only after this candidate's state has been persisted.
-            # These counters survive cancellation before the result is returned.
-            if progress is not None:
-                progress.update(
-                    processed_count=len(outcomes),
-                    written_count=written,
-                    changed_count=changed,
-                    accepted_gap_count=accepted,
-                    pending_recheck_count=pending,
-                    blocking_gap_count=blocking,
-                    mapping_policy_gap_count=mapping_policy,
-                    failed_count=failed,
+                status = "unchanged" if before.get("ready") else "pending_recheck"
+                if after.get("ready") and not before.get("ready"):
+                    status = "changed"
+                    changed += 1
+                    written += 1
+                elif after.get("ready"):
+                    status = "unchanged"
+                elif failed and candidate in to_fetch:
+                    status = "failed"
+                elif candidate.classification in ACCEPTED_LIFECYCLE_GAP_CLASSIFICATIONS:
+                    status = "accepted_disclosure_gap"
+                    accepted += 1
+                    if candidate.classification == "pre_listing_period":
+                        lifecycle_summary["pre_listing"] += 1
+                    elif candidate.classification == "post_delisting_or_no_disclosure":
+                        lifecycle_summary["post_delisting"] += 1
+                elif candidate.classification == PENDING_DELISTING_RISK_CLASSIFICATION:
+                    status = (
+                        "accepted_disclosure_gap"
+                        if "pending_recheck_expired" in candidate.reasons
+                        else "pending_delisting_risk"
+                    )
+                    pending_delisting += 1
+                    accepted += 1
+                    lifecycle_summary["disclosure_events"] += 1
+                elif candidate.classification in ACCEPTED_FINANCIAL_DISCLOSURE_CLASSIFICATIONS:
+                    status = "accepted_disclosure_gap"
+                    accepted += 1
+                    lifecycle_summary["disclosure_events"] += 1
+                elif self._has_mapping_policy_gap(after):
+                    status = "mapping_policy_gap"
+                    mapping_policy += 1
+                elif candidate.events:
+                    status = "pending_recheck"
+                    pending += 1
+                else:
+                    status = "blocking_gap"
+                    blocking += 1
+                    if self._has_source_missing_gap(after):
+                        source_missing += 1
+                if status == "failed":
+                    failed += 0
+                outcome = self._record_candidate_state(
+                    candidate=candidate,
+                    status=status,
+                    readiness=after,
+                    pending_recheck_days=pending_recheck_days,
+                    run_id=run_id,
+                    dry_run=dry_run,
                 )
-            if status in {"blocking_gap", "mapping_policy_gap", "failed"}:
-                blocker_samples.append(outcome)
-            # Yield after committing this candidate and publishing its counters,
-            # including the final candidate (which may be fewer than 200).
-            await worker_context.yield_checkpoint(
-                phase="apply_candidates",
-                applied=applied_total,
-                changed=changed,
-                written=written,
-            )
+                outcomes.append(outcome)
+                # Publish only after this candidate's state has been persisted.
+                # These counters survive cancellation before the result is returned.
+                if progress is not None:
+                    progress.update(
+                        processed_count=len(outcomes),
+                        written_count=written,
+                        changed_count=changed,
+                        accepted_gap_count=accepted,
+                        pending_recheck_count=pending,
+                        blocking_gap_count=blocking,
+                        mapping_policy_gap_count=mapping_policy,
+                        failed_count=failed,
+                    )
+                if status in {"blocking_gap", "mapping_policy_gap", "failed"}:
+                    blocker_samples.append(outcome)
+                # Yield after committing this candidate and publishing its counters,
+                # including the final candidate (which may be fewer than 200).
+                await worker_context.yield_checkpoint(
+                    phase="apply_candidates",
+                    applied=applied_total,
+                    changed=changed,
+                    written=written,
+                )
         return {
             "changed_count": changed,
             "unchanged_count": unchanged,
@@ -1898,6 +1907,12 @@ class FinancialDisclosureIncrementalSyncService:
 
     def _source_fact_reconciliation_enabled(self) -> bool:
         return bool(self._source_fact_reconciliation_cfg().get("enabled", True))
+
+    def _reusable_read_connections(self):
+        # Keep the shared incremental service compatible with injected
+        # storage adapters that do not offer scoped SQLite readers.
+        scope = getattr(self.storage, "reusable_read_connections", nullcontext)
+        return scope()
 
     def _readiness_for_candidate(
         self,

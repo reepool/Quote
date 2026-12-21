@@ -9,6 +9,7 @@ Phase 0 scope:
 
 from __future__ import annotations
 
+import asyncio
 import json
 import os
 import logging
@@ -16,10 +17,12 @@ import sqlite3
 import hashlib
 import threading
 import time
-from contextlib import contextmanager
-from dataclasses import asdict, dataclass
+from contextlib import ExitStack, closing, contextmanager
+from contextvars import ContextVar
+from dataclasses import asdict, dataclass, field
 from datetime import timedelta
-from typing import Any, Dict, Generator, List, Optional, Sequence, Tuple
+from pathlib import Path
+from typing import Any, Callable, Dict, Generator, List, Optional, Sequence, Tuple
 
 logger = logging.getLogger(__name__)
 
@@ -428,6 +431,44 @@ class FinancialStatementStorageRepository:
                 limit=limit,
             )
 
+    def get_official_merge_candidates(
+        self,
+        instrument_id: str,
+        *,
+        report_period: str,
+        missing_canonical_facts: Sequence[str],
+    ) -> List[Dict[str, Any]]:
+        """Read full-lineage rows only for the missing canonicals of one target."""
+        canonical = sorted(set(missing_canonical_facts))
+        if not instrument_id or not report_period or not canonical:
+            return []
+        with self._storage.financial_database_scope():
+            return self._storage._query_financial_numeric_facts(
+                instrument_id,
+                include_history=True,
+                report_period=report_period,
+                canonical_facts=canonical,
+            )
+
+    def has_official_merge_source(
+        self,
+        instrument_id: str,
+        *,
+        report_period: str,
+        checked_canonical_facts: Sequence[str],
+        is_official: Callable[[Dict[str, Any]], bool],
+    ) -> bool:
+        """Check only for an official source outside the already-tested canonicals."""
+        if not instrument_id or not report_period or not checked_canonical_facts:
+            return False
+        with self._storage.financial_database_scope():
+            return self._storage._has_financial_numeric_fact_source(
+                instrument_id,
+                report_period=report_period,
+                checked_canonical_facts=checked_canonical_facts,
+                is_official=is_official,
+            )
+
     def detect_coverage_gaps(
         self,
         *,
@@ -471,6 +512,36 @@ class FinancialStatementStorageRepository:
                 instrument_id=instrument_id,
                 hot_quarter_window=hot_quarter_window,
             )
+
+
+_FinancialProfileInputs = Tuple[Optional[Dict[str, Any]], Optional[Dict[str, Any]]]
+
+
+@dataclass
+class _ReadConnectionScope:
+    storage: ResearchStorageManager
+    worker: Tuple[int, Optional[asyncio.Task]]
+    cleanup: ExitStack
+    connections: Dict[str, sqlite3.Connection] = field(default_factory=dict)
+    profile_inputs: Dict[str, Tuple[int, Dict[str, _FinancialProfileInputs]]] = field(default_factory=dict)
+
+
+_READ_CONNECTION_SCOPE: ContextVar[Optional[_ReadConnectionScope]] = ContextVar(
+    "financial_read_connection_scope", default=None,
+)
+_PINNED_READ_CONNECTION: ContextVar[Optional[Tuple[_ReadConnectionScope, str]]] = ContextVar(
+    "pinned_financial_read_connection", default=None,
+)
+
+
+def _read_worker() -> Tuple[int, Optional[asyncio.Task]]:
+    # Context variables propagate to asyncio child tasks and to_thread; the
+    # owner check prevents those workers from inheriting a usable connection.
+    try:
+        task = asyncio.current_task()
+    except RuntimeError:
+        task = None
+    return threading.get_ident(), task
 
 
 class ResearchStorageManager:
@@ -648,58 +719,65 @@ class ResearchStorageManager:
             )
 
     @contextmanager
-    def pinned_financial_read_connection(self) -> Generator[None, None, None]:
-        """Reuse one financial-db read connection within this block (per thread).
+    def reusable_read_connections(self) -> Generator[None, None, None]:
+        """Own idle readers for a loop; only explicit pins can borrow them.
 
-        get_connection() inside the block yields the pinned connection instead
-        of opening a new one (opens on first use, closes on block exit). Nested
-        scopes on a different active db path fall back to their own connection,
-        so routing semantics are preserved.
+        The loop may yield or write between reads. No route, active cursor or
+        transaction is held across those boundaries.
         """
-        state = self._db_route_state
-        prev = getattr(state, "pinned_read", None)
-        state.pinned_read = {"conn": None, "path": None}
-        try:
+        worker = _read_worker()
+        current = _READ_CONNECTION_SCOPE.get()
+        if current is not None and current.storage is self and current.worker == worker:
             yield
-        finally:
-            entry = getattr(state, "pinned_read", None)
-            state.pinned_read = prev
-            if entry and entry["conn"] is not None:
-                try:
-                    entry["conn"].close()
-                except sqlite3.Error:
-                    pass
+            return
+        with ExitStack() as cleanup:
+            scope = _ReadConnectionScope(self, worker, cleanup)
+            token = _READ_CONNECTION_SCOPE.set(scope)
+            try:
+                yield
+            finally:
+                _READ_CONNECTION_SCOPE.reset(token)
+
+    @contextmanager
+    def pinned_financial_read_connection(self) -> Generator[None, None, None]:
+        """Pin reads to this route; same-path nested calls borrow the reader."""
+        with self.reusable_read_connections():
+            scope = _READ_CONNECTION_SCOPE.get()
+            path = os.path.abspath(self.active_storage_db_path())
+            token = _PINNED_READ_CONNECTION.set((scope, path))
+            try:
+                yield
+            finally:
+                _PINNED_READ_CONNECTION.reset(token)
+
+    def _pinned_read_scope(self) -> Optional[Tuple[_ReadConnectionScope, str]]:
+        pin = _PINNED_READ_CONNECTION.get()
+        if pin is not None and pin[0].storage is self and pin[0].worker == _read_worker():
+            if pin[1] == os.path.abspath(self.active_storage_db_path()):
+                return pin
+        return None
+
+    def _apply_read_pragmas(self, conn: sqlite3.Connection) -> None:
+        # Scoped connections are opened in mode=ro and configured once.
+        if self._pinned_read_scope() is None:
+            self._apply_pragmas(conn)
 
     @contextmanager
     def get_connection(self) -> Generator[sqlite3.Connection, None, None]:
-        """Yield a sqlite3 connection for the research database."""
-        pinned = getattr(self._db_route_state, "pinned_read", None)
-        active = self._active_db_path or self.db_path
-        if pinned is not None:
-            if pinned["conn"] is not None and pinned["path"] == active:
-                raw_conn = pinned["conn"]
-                raw_conn.row_factory = sqlite3.Row
-                coordinator = getattr(self._db_route_state, "write_coordinator", None)
-                conn: Any = (
-                    _CoordinatedSQLiteConnection(raw_conn, coordinator)
-                    if coordinator is not None
-                    else raw_conn
-                )
-                yield conn
-                return
-            if pinned["conn"] is None:
-                raw_conn = sqlite3.connect(active)
-                raw_conn.row_factory = sqlite3.Row
-                pinned["conn"] = raw_conn
-                pinned["path"] = active
-                coordinator = getattr(self._db_route_state, "write_coordinator", None)
-                conn = (
-                    _CoordinatedSQLiteConnection(raw_conn, coordinator)
-                    if coordinator is not None
-                    else raw_conn
-                )
-                yield conn
-                return
+        """Yield a sqlite3 connection for the active storage route."""
+        pin = self._pinned_read_scope()
+        if pin is not None:
+            scope, path = pin
+            conn = scope.connections.get(path)
+            if conn is None:
+                conn = scope.cleanup.enter_context(closing(sqlite3.connect(
+                    Path(path).as_uri() + "?mode=ro", uri=True, isolation_level=None,
+                )))
+                conn.row_factory = sqlite3.Row
+                conn.execute("PRAGMA query_only=ON").close()
+                scope.connections[path] = conn
+            yield conn
+            return
         raw_conn = sqlite3.connect(self._active_db_path or self.db_path)
         raw_conn.row_factory = sqlite3.Row
         coordinator = getattr(self._db_route_state, "write_coordinator", None)
@@ -2143,11 +2221,12 @@ class ResearchStorageManager:
     ) -> List[Dict[str, Any]]:
         """Read persisted source-field mapping decisions.
 
-        Results are memoized per (profile, approved_for_core, mapping_version)
+        Results are memoized per (database, profile, approved_for_core, mapping_version)
         with a short TTL; empty results are never cached so a catalog loaded
         while the process runs is picked up on the next call (V6 incident).
         """
         cache_key = (
+            os.path.abspath(self.active_storage_db_path()),
             profile if profile is not None else None,
             approved_for_core if approved_for_core is not None else None,
             mapping_version if mapping_version is not None else None,
@@ -2166,6 +2245,9 @@ class ResearchStorageManager:
         )
         if rows:
             with _FINANCIAL_MAPPING_REGISTRY_LOCK:
+                for key, (expires, _) in list(_FINANCIAL_MAPPING_REGISTRY_CACHE.items()):
+                    if expires <= now:
+                        del _FINANCIAL_MAPPING_REGISTRY_CACHE[key]
                 _FINANCIAL_MAPPING_REGISTRY_CACHE[cache_key] = (
                     time.monotonic() + _FINANCIAL_MAPPING_REGISTRY_TTL_SECONDS,
                     rows,
@@ -2192,7 +2274,7 @@ class ResearchStorageManager:
             params.append(mapping_version)
         where_sql = f"WHERE {' AND '.join(clauses)}" if clauses else ""
         with self.get_connection() as conn:
-            self._apply_pragmas(conn)
+            self._apply_read_pragmas(conn)
             rows = conn.execute(
                 f"""
                 SELECT *
@@ -2570,6 +2652,28 @@ class ResearchStorageManager:
         limit: Optional[int] = None,
     ) -> List[Dict[str, Any]]:
         """Fetch long-form financial numeric facts through logical tier semantics."""
+        return self._query_financial_numeric_facts(
+            instrument_id,
+            include_history=include_history,
+            report_period=report_period,
+            fact_name=fact_name,
+            canonical_fact_name=canonical_fact_name,
+            limit=limit,
+        )
+
+    def _query_financial_numeric_facts(
+        self,
+        instrument_id: str,
+        *,
+        include_history: bool,
+        report_period: Optional[str],
+        fact_name: Optional[str] = None,
+        canonical_fact_name: Optional[str] = None,
+        canonical_facts: Sequence[str] = (),
+        limit: Optional[int] = None,
+    ) -> List[Dict[str, Any]]:
+        # Use the same tier union, ORDER BY and decoder for the broad reader
+        # and the official merge, which publishes complete rows in readiness.
         tables = ["financial_numeric_facts_hot"]
         if include_history:
             tables.append("financial_numeric_facts_history")
@@ -2588,12 +2692,16 @@ class ResearchStorageManager:
         if canonical_fact_name:
             filters.append("canonical_fact_name = ?")
             params.append(canonical_fact_name)
+        if canonical_facts:
+            placeholders = ", ".join("?" for _ in canonical_facts)
+            filters.append(f"canonical_fact_name IN ({placeholders})")
+            params.extend(canonical_facts)
         limit_clause = "" if limit is None else "LIMIT ?"
         if limit is not None:
             params.append(int(limit))
 
         with self.get_connection() as conn:
-            self._apply_pragmas(conn)
+            self._apply_read_pragmas(conn)
             rows = conn.execute(
                 f"""
                 SELECT *
@@ -2606,6 +2714,38 @@ class ResearchStorageManager:
             ).fetchall()
 
         return [self._decode_financial_numeric_fact_row(row) for row in rows]
+
+    def _has_financial_numeric_fact_source(
+        self,
+        instrument_id: str,
+        *,
+        report_period: str,
+        checked_canonical_facts: Sequence[str],
+        is_official: Callable[[Dict[str, Any]], bool],
+    ) -> bool:
+        # Same target and tiers as the merge, without full rows, ordering, or
+        # dimensions decoding. Stop as soon as the merge predicate sees a hit.
+        placeholders = ", ".join("?" for _ in checked_canonical_facts)
+        other_facts = " UNION ALL ".join(
+            f"""
+            SELECT source, source_mode, parser_version, raw_fact_json
+            FROM {table}
+            WHERE instrument_id = ? AND report_period = ?
+              AND canonical_fact_name <> ''
+              AND canonical_fact_name NOT IN ({placeholders})
+            """
+            for table in ("financial_numeric_facts_hot", "financial_numeric_facts_history")
+        )
+        params = (instrument_id, report_period, *checked_canonical_facts)
+        with self.get_connection() as conn:
+            self._apply_read_pragmas(conn)
+            with closing(conn.execute(other_facts, params * 2)) as rows:
+                for row in rows:
+                    metadata = dict(row)
+                    metadata["raw_fact"] = self._deserialize_json(metadata.pop("raw_fact_json")) or {}
+                    if is_official(metadata):
+                        return True
+        return False
 
     def get_financial_core_fact_readiness_rows(
         self,
@@ -2649,7 +2789,7 @@ class ResearchStorageManager:
         filters.append(f"canonical_fact_name IN ({placeholders})")
         params.extend(canonical)
         with self.get_connection() as conn:
-            self._apply_pragmas(conn)
+            self._apply_read_pragmas(conn)
             rows = conn.execute(
                 f"""
                 SELECT instrument_id, report_period, fact_name, canonical_fact_name,
@@ -6767,6 +6907,43 @@ class ResearchStorageManager:
             conditions.append("is_active = 1")
         return "WHERE " + " AND ".join(conditions), params
 
+    def get_reconciliation_profile_inputs(self, instrument_id: str) -> _FinancialProfileInputs:
+        """Reuse only metadata; observe committed changes on the same reader."""
+        if not instrument_id:
+            return None, None
+
+        def load() -> _FinancialProfileInputs:
+            return (
+                self.get_industry_membership(instrument_id, include_snapshot=False),
+                self.get_company_profile(instrument_id, include_snapshot=False),
+            )
+
+        scope = _READ_CONNECTION_SCOPE.get()
+        if scope is None or scope.storage is not self or scope.worker != _read_worker():
+            return load()
+        path = os.path.abspath(self.active_storage_db_path())
+        with self.pinned_financial_read_connection(), self.get_connection() as conn:
+            # data_version is comparable only on one connection; any outside
+            # commit (including a delete or insert with unchanged timestamps)
+            # invalidates the metadata for this path. Never cache facts here.
+            try:
+                with closing(conn.execute("PRAGMA data_version")) as cursor:
+                    row = cursor.fetchone()
+            except sqlite3.Error:
+                row = None
+            if row is None or not isinstance(row[0], int):
+                scope.profile_inputs.pop(path, None)
+                return load()
+            version = row[0]
+            cached = scope.profile_inputs.get(path)
+            if cached is None or cached[0] != version:
+                cached = (version, {})
+                scope.profile_inputs[path] = cached
+            inputs = cached[1]
+            if instrument_id not in inputs:
+                inputs[instrument_id] = load()
+            return inputs[instrument_id]
+
     def get_company_profile(
         self,
         instrument_id: str,
@@ -6775,7 +6952,7 @@ class ResearchStorageManager:
     ) -> Optional[Dict[str, Any]]:
         """Fetch one normalized company profile row."""
         with self.get_connection() as conn:
-            self._apply_pragmas(conn)
+            self._apply_read_pragmas(conn)
             row = conn.execute(
                 """
                 SELECT
@@ -8972,7 +9149,7 @@ class ResearchStorageManager:
     ) -> Optional[Dict[str, Any]]:
         """Fetch the preferred latest industry membership row for one instrument."""
         with self.get_connection() as conn:
-            self._apply_pragmas(conn)
+            self._apply_read_pragmas(conn)
             row = conn.execute(
                 """
                 SELECT

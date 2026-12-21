@@ -65,6 +65,8 @@ FinancialDisclosureIncrementalSyncService.sync(reconciliation=True)
 
 不能用简单 `source='cninfo'` 代替现有识别。当前匹配还看 parser 和 raw 元数据。hot/history 优先级、`updated_at` 选择和空结果语义保持不变。既有宽查询的其他调用方不改。
 
+兼容历史映射：旧合并逻辑只有在同一证券和报告期存在任意官方 canonical 时，才会移除本地 `facts` 中已有值的缺失项（例如旧血缘仍有值、但当前目录已不批准的字段）。仅在 `facts` 与 `missing_fields` 重叠且窄查询未找到官方行时，对同一证券和报告期的其余 hot/history canonical 做一次存在性探测。它只扫描来源判定所需的列并使用同一个解析后的判定规则，命中立即结束；未命中时可能扫描该目标的剩余行，但不返回宽行、不解码 dimensions、不添加无关事实。正常路径没有这次探测，不调整批准规则或诊断语义。
+
 已有索引足够定位。只有窄查询上线后、同谓词 EXPLAIN 和中等范围计时仍证明索引是瓶颈，才另立索引 change。
 
 ### D4 PIT 分两步，不与只读优化捆绑

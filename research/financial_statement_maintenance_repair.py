@@ -587,9 +587,21 @@ class FinancialMaintenanceRepairRouter:
         }
         if not missing_facts:
             return result
-        official_facts = self._official_cninfo_facts_by_canonical(target)
+        official_facts = self._official_cninfo_facts_by_canonical(target, missing_facts)
         if not official_facts:
-            return result
+            # The wide reader opened the merge gate for any official canonical,
+            # even an unrelated one. That matters only when filtering missing
+            # entries would remove a fact already supplied by local readiness.
+            if missing_facts.isdisjoint(result.get("facts") or {}):
+                return result
+            probe = getattr(self.storage.financial_statements, "has_official_merge_source", None)
+            if probe is None or not probe(
+                target.instrument_id,
+                report_period=target.report_period,
+                checked_canonical_facts=sorted(missing_facts),
+                is_official=self._is_cninfo_data20_numeric_fact,
+            ):
+                return result
         merged = dict(result)
         facts = dict(merged.get("facts") or {})
         for fact_name in sorted(missing_facts):
@@ -614,18 +626,29 @@ class FinancialMaintenanceRepairRouter:
     def _official_cninfo_facts_by_canonical(
         self,
         target: FinancialMaintenanceRepairTarget,
+        missing_facts: set[str],
     ) -> Dict[str, Dict[str, Any]]:
-        getter = getattr(self.storage.financial_statements, "get_numeric_facts", None)
-        if getter is None:
-            return {}
-        try:
-            rows = getter(
+        repository = self.storage.financial_statements
+        narrow_getter = getattr(repository, "get_official_merge_candidates", None)
+        if narrow_getter is not None:
+            rows = narrow_getter(
                 target.instrument_id,
                 report_period=target.report_period,
-                include_history=True,
+                missing_canonical_facts=sorted(missing_facts),
             )
-        except TypeError:
-            return {}
+        else:
+            # Compatibility for injected repositories exposing only the original reader.
+            getter = getattr(repository, "get_numeric_facts", None)
+            if getter is None:
+                return {}
+            try:
+                rows = getter(
+                    target.instrument_id,
+                    report_period=target.report_period,
+                    include_history=True,
+                )
+            except TypeError:
+                return {}
         official: Dict[str, Dict[str, Any]] = {}
         for row in rows or []:
             canonical = str(row.get("canonical_fact_name") or "")
