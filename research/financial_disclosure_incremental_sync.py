@@ -5,12 +5,14 @@ Financial statement maintenance driven by CNInfo disclosure announcements.
 from __future__ import annotations
 
 import asyncio
+import os
 import time
-from contextlib import nullcontext
+from contextlib import asynccontextmanager, nullcontext
+from contextvars import ContextVar
 from dataclasses import asdict, dataclass, field, replace
 from datetime import datetime, timedelta
 from pathlib import Path
-from typing import Any, Dict, List, Mapping, Optional, Sequence, Tuple
+from typing import Any, AsyncIterator, Dict, List, Mapping, Optional, Sequence, Tuple
 
 from research.announcements import (
     AnnouncementAcquisitionService,
@@ -36,6 +38,8 @@ from research.financial_disclosure_events import (
     is_financial_disclosure_like_title,
     is_non_primary_financial_announcement_title,
 )
+from research.financial_pit_dirty import DisclosurePitDirty, Pair
+from research.financial_pit_panel import FinancialPitPanelStore
 from research.financial_source_fact_reconciliation import (
     merge_reconciliation_summaries,
 )
@@ -91,6 +95,8 @@ DEFAULT_MAX_PAGES_PER_MARKET = 0  # 0 = no page cap; stop at watermark/last page
 # Progress-report cadence for reconciliation scans. Cancellation also yields
 # after each readiness read; a row count alone cannot bound slow synchronous I/O.
 DEFAULT_CHECKPOINT_EVERY_CANDIDATES = 200
+# Lower end of the proposed 25–50 range; not an optimized production size.
+_PIT_DISCLOSURE_BATCH_SIZE = 25
 STALE_FINANCIAL_JOB_NAMES = (
     "financial_disclosure_incremental_sync",
     "financial_disclosure_reconciliation_sync",
@@ -186,6 +192,14 @@ def _event_is_formal_periodic_report(event: FinancialDisclosureEvent) -> bool:
     )
 
 
+@dataclass
+class _DisclosurePitRun:
+    dirty: DisclosurePitDirty
+    batch_size: int = 1
+    pending: Dict[Pair, int] = field(default_factory=dict)
+    store: Optional[FinancialPitPanelStore] = None
+
+
 class FinancialDisclosureIncrementalSyncService:
     """Run targeted Financial L1 maintenance from CNInfo disclosure events."""
 
@@ -215,6 +229,9 @@ class FinancialDisclosureIncrementalSyncService:
         self._last_candidate_unlimited_count: int = 0
         self._last_candidate_limit: int = 0
         self._last_expired_pending_count: int = 0
+        self._pit_run: ContextVar[Optional[_DisclosurePitRun]] = ContextVar(
+            "disclosure_pit_run", default=None,
+        )
 
     async def sync(
         self,
@@ -329,7 +346,20 @@ class FinancialDisclosureIncrementalSyncService:
             "written_count": 0,
             "accepted_gap_count": 0,
         }
+        pit_scope = self._pit_run.set(None)
         try:
+            if not dry_run:
+                dirty = self._disclosure_pit_dirty()
+                if dirty is not None:
+                    self._pit_run.set(_DisclosurePitRun(
+                        dirty,
+                        batch_size=(
+                            _PIT_DISCLOSURE_BATCH_SIZE
+                            if os.environ.get("QUOTE_ENABLE_DISCLOSURE_PIT_BATCH") == "1"
+                            else 1
+                        ),
+                    ))
+                    await self._recover_disclosure_pit()
             instruments = await self._load_active_instruments(
                 target_exchanges,
                 target_instrument_ids=target_instrument_ids,
@@ -399,6 +429,7 @@ class FinancialDisclosureIncrementalSyncService:
                 mapping_version=MAPPING_VERSION,
                 dry_run=dry_run,
             )
+            await self._flush_disclosure_pit(tail=True)
             elapsed = round(time.monotonic() - started_at, 3)
             cninfo_access = snapshot_cninfo_access_runtime(
                 sources=getattr(self.research_config, "sources", None)
@@ -520,6 +551,9 @@ class FinancialDisclosureIncrementalSyncService:
                         },
                     )
             raise
+        finally:
+            # No PIT I/O in finalization: cancellation leaves dirty intents.
+            self._pit_run.reset(pit_scope)
 
     def _build_announcement_service(self) -> AnnouncementAcquisitionService:
         acquisition_config = load_announcement_acquisition_config(
@@ -856,12 +890,14 @@ class FinancialDisclosureIncrementalSyncService:
                 and self._is_stale_filtered_pending_state(state)
             ):
                 filtered_stale_pending += 1
-                self._record_filtered_stale_pending_state(
+                await self._record_filtered_stale_pending_state(
                     state,
                     instrument=instrument,
                     run_id=run_id,
                     dry_run=dry_run,
                 )
+                await asyncio.sleep(0)
+                await self._flush_disclosure_pit()
                 continue
             horizon_expired = (
                 state_status in {"pending_recheck", "pending_delisting_risk"}
@@ -869,11 +905,13 @@ class FinancialDisclosureIncrementalSyncService:
             )
             if horizon_expired:
                 expired_pending += 1
-                self._record_expired_pending_state(
+                await self._record_expired_pending_state(
                     state,
                     run_id=run_id,
                     dry_run=dry_run,
                 )
+                await asyncio.sleep(0)
+                await self._flush_disclosure_pit()
                 if not has_risk:
                     self._remove_expired_state_event(candidates, state)
                     continue
@@ -1186,7 +1224,7 @@ class FinancialDisclosureIncrementalSyncService:
                 reason for reason in event.reasons if reason not in candidate.reasons
             )
 
-    def _record_expired_pending_state(
+    async def _record_expired_pending_state(
         self,
         state: Mapping[str, Any],
         *,
@@ -1200,10 +1238,11 @@ class FinancialDisclosureIncrementalSyncService:
         if "pending_recheck_expired" not in reasons:
             reasons.append("pending_recheck_expired")
         keep_as_accepted_gap = self._state_has_disclosure_risk_reasons(state)
-        with self.storage.financial_database_scope():
+        pair = (str(state.get("instrument_id") or ""), str(state.get("report_period") or ""))
+        async with self._pit_disclosure_write(pair):
             self.storage.upsert_financial_disclosure_event_state(
-                instrument_id=str(state.get("instrument_id") or ""),
-                report_period=str(state.get("report_period") or ""),
+                instrument_id=pair[0],
+                report_period=pair[1],
                 announcement_id=str(state.get("announcement_id") or "pending"),
                 symbol=state.get("symbol"),
                 exchange=state.get("exchange"),
@@ -1228,45 +1267,80 @@ class FinancialDisclosureIncrementalSyncService:
                 },
                 ingestion_run_id=run_id,
             )
-        self._refresh_pit_panel_for_event(
-            instrument_id=str(state.get("instrument_id") or ""),
-            report_period=str(state.get("report_period") or ""),
+
+    def _disclosure_pit_dirty(self) -> Optional[DisclosurePitDirty]:
+        # Use the database the disclosure state actually commits to, not the
+        # optional repair/import path supplied by the caller.
+        path = getattr(self.storage, "financials_db_path", None) or getattr(
+            self.storage, "db_path", None,
         )
+        return DisclosurePitDirty(path) if path else None
 
-    def _refresh_pit_panel_for_event(self, *, instrument_id: str, report_period: str) -> None:
-        """Best-effort PIT panel availability re-derivation after an event upsert.
+    @asynccontextmanager
+    async def _pit_disclosure_write(self, pair: Pair) -> AsyncIterator[None]:
+        run = self._pit_run.get()
+        dirty = run.dirty if run else self._disclosure_pit_dirty()
+        key = pair[0], pair[1][:10]
+        if dirty is None or not key[0] or len(key[1]) != 10:
+            with self.storage.financial_database_scope():
+                yield
+            return
+        async with dirty.async_disclosure_write(key) as generation:
+            with self.storage.financial_database_scope():
+                yield
+        if run is not None:
+            run.pending[key] = generation
 
-        Disclosure events feed the availability chain (exact_event /
-        delayed_estimate), so an insert or update must re-evaluate the affected
-        panel row. Failures are logged, never raised: the panel is a derived
-        read model and a later full rebuild converges.
-        """
-        if not instrument_id or not report_period:
+    async def _recover_disclosure_pit(self) -> None:
+        run = self._pit_run.get()
+        if run is None:
             return
         try:
-            from research.financial_pit_panel import FinancialPitPanelStore
+            through = await run.dirty.high_water()
+            after = 0
+            while after < through:
+                await asyncio.sleep(0)
+                batch = await run.dirty.startup_page(_PIT_DISCLOSURE_BATCH_SIZE, after=after, through=through)
+                if not batch:
+                    break
+                after = max(batch.values())
+                await self._run_disclosure_pit(run, batch)
+        except Exception:
+            dm_logger.exception("[FinancialDisclosure] PIT recovery queue unavailable")
 
-            store = getattr(self, "_pit_panel_store", None)
-            if store is None:
-                storage_cfg = (
-                    getattr(self, "research_config", None) is not None
-                    and getattr(self.research_config, "storage", None)
-                ) or None
-                store = FinancialPitPanelStore(
-                    self.storage.financials_db_path,
-                    quotes_db_path=getattr(storage_cfg, "quotes_db_path", None),
-                    valuation_db_path=getattr(storage_cfg, "valuation_db_path", None),
-                )
-                store.initialize()
-                self._pit_panel_store = store
-            store.refresh_pairs([(instrument_id, str(report_period)[:10])])
-        except Exception as exc:  # noqa: BLE001 - derived model must not block sync
-            dm_logger.warning(
-                "financial_pit_panel refresh after disclosure event failed for %s %s: %s",
-                instrument_id,
-                report_period,
-                exc,
+    async def _flush_disclosure_pit(self, *, tail: bool = False) -> None:
+        run = self._pit_run.get()
+        if run is None or not run.pending:
+            return
+        if not tail and len(run.pending) < run.batch_size:
+            return
+        # Only attempt each in-memory batch once. Failed or cancelled attempts
+        # remain in the on-disk queue for a later normal run.
+        batch = dict(run.pending)
+        run.pending.clear()
+        try:
+            await self._run_disclosure_pit(run, batch)
+        except Exception:
+            dm_logger.exception("[FinancialDisclosure] PIT batch remains pending")
+
+    async def _run_disclosure_pit(self, run: _DisclosurePitRun, batch: Dict[Pair, int]) -> None:
+        if not batch:
+            return
+        await asyncio.sleep(0)
+        if run.store is None:
+            storage_cfg = self.research_config.storage
+            store = FinancialPitPanelStore(
+                run.dirty.db_path,
+                quotes_db_path=getattr(storage_cfg, "quotes_db_path", None),
+                valuation_db_path=getattr(storage_cfg, "valuation_db_path", None),
             )
+            store.initialize(busy_timeout_ms=0)
+            run.store = store
+        if run.batch_size == 1:
+            for pair, generation in batch.items():
+                await run.store.refresh_disclosure_batch(run.dirty, {pair: generation})
+        else:
+            await run.store.refresh_disclosure_batch(run.dirty, batch)
 
     @classmethod
     def _state_has_disclosure_risk_reasons(cls, state: Mapping[str, Any]) -> bool:
@@ -1330,7 +1404,7 @@ class FinancialDisclosureIncrementalSyncService:
         report_period = str(state.get("report_period") or "")
         return report_period not in infer_report_periods_from_title(title)
 
-    def _record_filtered_stale_pending_state(
+    async def _record_filtered_stale_pending_state(
         self,
         state: Mapping[str, Any],
         *,
@@ -1344,10 +1418,11 @@ class FinancialDisclosureIncrementalSyncService:
         reasons = list(state.get("selection_reasons") or [])
         if "filtered_by_current_announcement_rules" not in reasons:
             reasons.append("filtered_by_current_announcement_rules")
-        with self.storage.financial_database_scope():
+        pair = (str(state.get("instrument_id") or ""), str(state.get("report_period") or ""))
+        async with self._pit_disclosure_write(pair):
             self.storage.upsert_financial_disclosure_event_state(
-                instrument_id=str(state.get("instrument_id") or ""),
-                report_period=str(state.get("report_period") or ""),
+                instrument_id=pair[0],
+                report_period=pair[1],
                 announcement_id=str(state.get("announcement_id") or "pending"),
                 symbol=str(state.get("symbol") or instrument.get("symbol") or ""),
                 exchange=str(state.get("exchange") or instrument.get("exchange") or ""),
@@ -1367,10 +1442,6 @@ class FinancialDisclosureIncrementalSyncService:
                 },
                 ingestion_run_id=run_id,
             )
-        self._refresh_pit_panel_for_event(
-            instrument_id=str(state.get("instrument_id") or ""),
-            report_period=str(state.get("report_period") or ""),
-        )
 
     def _candidate_for_event(
         self,
@@ -1790,7 +1861,7 @@ class FinancialDisclosureIncrementalSyncService:
                         source_missing += 1
                 if status == "failed":
                     failed += 0
-                outcome = self._record_candidate_state(
+                outcome = await self._record_candidate_state(
                     candidate=candidate,
                     status=status,
                     readiness=after,
@@ -1822,6 +1893,7 @@ class FinancialDisclosureIncrementalSyncService:
                     changed=changed,
                     written=written,
                 )
+                await self._flush_disclosure_pit()
         return {
             "changed_count": changed,
             "unchanged_count": unchanged,
@@ -2106,7 +2178,7 @@ class FinancialDisclosureIncrementalSyncService:
             classification=candidate.classification if candidate.events else "local_core_gap",
         )
 
-    def _record_candidate_state(
+    async def _record_candidate_state(
         self,
         *,
         candidate: FinancialDisclosureMaintenanceCandidate,
@@ -2150,7 +2222,7 @@ class FinancialDisclosureIncrementalSyncService:
         if pending_until:
             outcome["pending_recheck_until"] = pending_until
         if not dry_run:
-            with self.storage.financial_database_scope():
+            async with self._pit_disclosure_write(candidate.key):
                 self.storage.upsert_financial_disclosure_event_state(
                     instrument_id=candidate.instrument_id,
                     report_period=candidate.report_period,
@@ -2171,10 +2243,6 @@ class FinancialDisclosureIncrementalSyncService:
                         "lifecycle_classification": candidate.lifecycle_classification,
                     },
                     ingestion_run_id=run_id,
-                )
-                self._refresh_pit_panel_for_event(
-                    instrument_id=candidate.instrument_id,
-                    report_period=candidate.report_period,
                 )
                 if (
                     str(announcement_id) != local_gap_announcement_id

@@ -4,6 +4,8 @@ from __future__ import annotations
 
 import json
 import sqlite3
+from contextlib import closing
+from datetime import datetime
 from pathlib import Path
 
 import pytest
@@ -29,7 +31,8 @@ CREATE TABLE financial_indicator_snapshots (
     instrument_id TEXT, report_period TEXT,
     gross_margin REAL, operating_margin REAL, net_margin REAL, roe REAL,
     roa REAL, current_ratio REAL, quick_ratio REAL, asset_liability_ratio REAL,
-    revenue_per_share REAL, book_value_per_share REAL
+    revenue_per_share REAL, book_value_per_share REAL,
+    PRIMARY KEY (instrument_id, report_period)
 );
 CREATE TABLE financial_disclosure_event_state (
     instrument_id TEXT, report_period TEXT, announcement_time TEXT,
@@ -90,6 +93,43 @@ def _make_dbs(tmp_path: Path) -> tuple[Path, Path, Path]:
     with sqlite3.connect(valuation) as conn:
         conn.executescript(VALUATION_DDL)
     return financials, quotes, valuation
+
+
+@pytest.mark.parametrize("operation", ["refresh_pairs", "build_full"])
+@pytest.mark.parametrize("broken_source", ["calendar", "valuation", "both"])
+def test_ordinary_panel_writes_use_legacy_fallback_for_optional_sql_failure(tmp_path, operation, broken_source):
+    financials, quotes, valuation = _make_dbs(tmp_path)
+    pair = ("600001.SH", "2025-12-31")
+    store = FinancialPitPanelStore(financials, quotes, valuation)
+    store.initialize()
+    with closing(store.connect()) as conn, conn:
+        _insert_fact(conn, *pair)
+        conn.execute("""
+            INSERT INTO financial_numeric_facts_hot
+                (instrument_id, report_period, canonical_fact_name, fact_name, fact_value)
+            VALUES (?, ?, 'share_capital_amount', 'equity', 80)
+        """, pair)
+    with closing(sqlite3.connect(quotes)) as conn, conn:
+        conn.execute("INSERT INTO trading_calendar VALUES ('SSE', '2026-05-05', 1)")
+        if broken_source != "valuation":
+            conn.execute("ALTER TABLE trading_calendar RENAME COLUMN is_trading_day TO legacy_flag")
+    with closing(sqlite3.connect(valuation)) as conn, conn:
+        conn.execute("INSERT INTO valuation_history VALUES (?, '2026-01-01', 10, 1000)", (pair[0],))
+        if broken_source != "calendar":
+            conn.execute("ALTER TABLE valuation_history RENAME COLUMN market_cap TO legacy_cap")
+
+    if operation == "refresh_pairs":
+        assert store.refresh_pairs([pair])["refreshed"] == 1
+    else:
+        assert store.build_full()["rows"] == 1
+    with closing(store.connect()) as conn:
+        row = conn.execute("SELECT effective_at, shares_outstanding, share_basis, bps, share_candidates_json FROM financial_pit_panel").fetchone()
+    assert row["effective_at"] == ("2026-05-05" if broken_source == "valuation" else None)
+    assert row["shares_outstanding"] == 80
+    assert row["share_basis"] == "ths_share_capital"
+    assert row["bps"] == pytest.approx(500 / 80)
+    valuation_anchor = json.loads(row["share_candidates_json"])["anchors"]["valuation_implied"]
+    assert valuation_anchor["value"] == (100 if broken_source == "calendar" else None)
 
 
 def _insert_fact(
@@ -949,27 +989,176 @@ def test_refresh_pairs_updates_single_row(store: FinancialPitPanelStore) -> None
     assert row["share_basis"] is None
 
 
+@pytest.mark.parametrize("failure", [None, "delete", "commit"])
 def test_refresh_pairs_deletes_rows_missing_from_source(
-    store: FinancialPitPanelStore,
+    store: FinancialPitPanelStore, monkeypatch, failure: str | None,
 ) -> None:
     store.build_full("test-v1")
+    pair = ("600002.SZ", "2024-06-30")
     with sqlite3.connect(store.db_path) as conn:
         conn.execute(
-            """
-            DELETE FROM financial_facts
-            WHERE instrument_id = '600002.SZ' AND report_period = '2024-06-30'
-            """
+            "DELETE FROM financial_facts WHERE instrument_id = ? AND report_period = ?",
+            pair,
         )
-        conn.commit()
-    store.refresh_pairs([("600002.SZ", "2024-06-30")])
-    with store.connect() as conn:
+        if failure == "delete":
+            conn.executescript("""
+                CREATE TRIGGER fail_pit_delete BEFORE DELETE ON financial_pit_panel
+                BEGIN SELECT RAISE(ABORT, 'PIT delete failed'); END;
+                """)
+        elif failure == "commit":
+            conn.executescript("""
+                CREATE TABLE pit_reference (
+                    instrument_id TEXT, report_period TEXT,
+                    FOREIGN KEY(instrument_id, report_period)
+                        REFERENCES financial_pit_panel(instrument_id, report_period)
+                        DEFERRABLE INITIALLY DEFERRED
+                );
+                """)
+            conn.execute("INSERT INTO pit_reference VALUES (?, ?)", pair)
+
+    if failure == "commit":
+        connect = store.connect
+
+        def connect_with_foreign_keys():
+            connection = connect()
+            connection.execute("PRAGMA foreign_keys=ON")
+            return connection
+
+        monkeypatch.setattr(store, "connect", connect_with_foreign_keys)
+
+    def unexpected_shared_read(*args):
+        pytest.fail("A fact-free refresh must not load calendar or valuation inputs")
+
+    monkeypatch.setattr(store, "_load_trading_days", unexpected_shared_read)
+    monkeypatch.setattr(store, "_load_valuation_shares", unexpected_shared_read)
+    if failure:
+        match = "PIT delete failed" if failure == "delete" else "FOREIGN KEY constraint failed"
+        with pytest.raises(sqlite3.IntegrityError, match=match):
+            store.refresh_pairs([pair])
+    else:
+        result = store.refresh_pairs([pair])
+        assert result["refreshed"] == 0
+        assert result["built_at"]
+
+    with sqlite3.connect(store.db_path) as conn:
         remaining = conn.execute(
-            """
-            SELECT COUNT(*) FROM financial_pit_panel
-            WHERE instrument_id = '600002.SZ' AND report_period = '2024-06-30'
-            """
+            "SELECT COUNT(*) FROM financial_pit_panel WHERE instrument_id = ? AND report_period = ?",
+            pair,
         ).fetchone()[0]
-    assert remaining == 0
+    assert remaining == int(failure is not None)
+
+
+def test_sibling_periods_batch_preserves_order_snapshot_selection_and_absence(
+    store: FinancialPitPanelStore,
+) -> None:
+    instrument = "600001.SH"
+    with sqlite3.connect(store.db_path) as conn:
+        # The earlier period is inserted last. A timestamped fact key sorts after
+        # the date-only variant, but both use the exact date-only indicator key.
+        _insert_fact(conn, instrument, "2024-12-31T10:00:00", revenue=2345.0)
+        _insert_fact(conn, instrument, "2021-12-31")
+        conn.executemany(
+            """
+            INSERT INTO financial_indicator_snapshots
+                (instrument_id, report_period, gross_margin)
+            VALUES (?, ?, ?)
+            """,
+            [
+                (instrument, "2024-12-31T10:00:00", 0.02),
+                (instrument, "2023-12-31", None),
+                (instrument, "2020-12-31", 0.05),
+                ("600002.SZ", "2024-03-31", 0.09),
+            ],
+        )
+
+    statements = []
+    with closing(store.connect()) as conn:
+        conn.set_trace_callback(statements.append)
+        siblings = store._load_sibling_periods(conn, instrument)
+
+    assert list(siblings) == [
+        "2021-12-31", "2022-12-31", "2023-12-31", "2024-03-31", "2024-06-30",
+        "2024-09-30", "2024-12-31", "2025-03-31",
+    ]
+    assert siblings["2024-12-31"]["revenue"] == 2345.0
+    assert siblings["2024-12-31"]["gross_margin"] == 0.914
+    assert siblings["2023-12-31"]["gross_margin"] is None
+    assert "gross_margin" not in siblings["2024-03-31"]
+    assert len(statements) == 1
+
+
+def test_refresh_pairs_mixed_scope_matches_single_pair_output(
+    store: FinancialPitPanelStore, monkeypatch,
+) -> None:
+    monkeypatch.setattr(
+        "research.financial_pit_panel.get_shanghai_time",
+        lambda: datetime.fromisoformat("2026-06-01T12:00:00+08:00"),
+    )
+    stale_pair = ("600002.SZ", "2024-06-30")
+    fact_pairs = [
+        ("600001.SH", "2024-12-31"),
+        ("600001.SH", "2025-03-31"),
+        ("600006.SH", "2024-12-31"),
+        ("600007.SH", "2024-12-31"),
+    ]
+    pairs = [stale_pair, *fact_pairs, ("600001.SH", "2021-12-31")]
+
+    def snapshot():
+        with sqlite3.connect(store.db_path) as conn:
+            return conn.execute(
+                "SELECT * FROM financial_pit_panel ORDER BY instrument_id, report_period"
+            ).fetchall()
+
+    store.build_full("before")
+    with sqlite3.connect(store.db_path) as conn:
+        stale_row = conn.execute(
+            "SELECT * FROM financial_pit_panel WHERE instrument_id = ? AND report_period = ?",
+            stale_pair,
+        ).fetchone()
+        conn.execute(
+            "DELETE FROM financial_facts WHERE instrument_id = ? AND report_period = ?",
+            stale_pair,
+        )
+    for pair in pairs:
+        store.refresh_pairs([pair], "after")
+    expected = snapshot()
+    assert len(expected) == 14
+    with sqlite3.connect(store.db_path) as conn:
+        conn.execute(
+            f"INSERT INTO financial_pit_panel VALUES ({','.join('?' for _ in stale_row)})",
+            stale_row,
+        )
+        conn.execute("UPDATE financial_pit_panel SET panel_version = 'before'")
+
+    calendar_reads = []
+    valued_instruments = []
+    sibling_instruments = []
+    load_calendar = store._load_trading_days
+    load_valuations = store._load_valuation_shares
+    load_siblings = store._load_sibling_periods
+
+    def read_calendar(**kwargs):
+        calendar_reads.append(True)
+        return load_calendar(**kwargs)
+
+    def read_valuations(instrument_ids, **kwargs):
+        valued_instruments.extend(instrument_ids)
+        return load_valuations(instrument_ids, **kwargs)
+
+    def read_siblings(conn, instrument_id):
+        sibling_instruments.append(instrument_id)
+        return load_siblings(conn, instrument_id)
+
+    monkeypatch.setattr(store, "_load_sibling_periods", read_siblings)
+    monkeypatch.setattr(store, "_load_trading_days", read_calendar)
+    monkeypatch.setattr(store, "_load_valuation_shares", read_valuations)
+    result = store.refresh_pairs(pairs, "after")
+    assert result["refreshed"] == len(fact_pairs)
+    assert snapshot() == expected
+    assert calendar_reads == [True]
+    expected_instruments = sorted({instrument_id for instrument_id, _ in fact_pairs})
+    assert sorted(valued_instruments) == expected_instruments
+    assert sorted(sibling_instruments) == expected_instruments
 
 
 def test_panel_raw_access_and_filters(store: FinancialPitPanelStore) -> None:
