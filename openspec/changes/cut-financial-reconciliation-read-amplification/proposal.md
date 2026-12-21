@@ -30,5 +30,5 @@
 - 不改变 `financial_disclosure_event_state`、财务事实和 panel 的表结构，也不改变披露状态、分类、原因和缺失字段的既有语义。PIT dirty 记录不得写入这些业务字段。
 - 不改 scheduler job、超时和报告字段。
 - 与已完成的 `accelerate-financial-readiness-queries` 互补：该 change 已收窄本地 core facts；本 change 处理其未覆盖的官方合并宽读、连接抖动和 PIT 刷新。
-- 不实施 `cut-financial-disclosure-read-amplification` 中“同一输入全程只读一次并共享最终判定”的方案，因为这会削弱 fresh-read。
+- 已移除活动变更 `cut-financial-disclosure-read-amplification`。它要求同一次运行内事实只读一次并共享最终判定，会削弱 fresh-read；不要恢复该 change，也不要合并它的 spec。
 - 生产不变量：扫描期零写、判定结果、来源标注、accepted gap、取消收尾和 PIT 可见性保持不变。运行中的常驻进程需重启后才加载新代码，本 change 不授权重启或全量重跑。

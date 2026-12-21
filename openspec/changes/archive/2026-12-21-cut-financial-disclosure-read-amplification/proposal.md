@@ -1,3 +1,5 @@
+> 状态：未实施，已从活动变更移除。2026-12-21 实测否定了“同一次运行内事实只读一次并共享最终判定”。后续以 `cut-financial-reconciliation-read-amplification` 为准。不要恢复本 change，也不要把本 spec 合并进主 spec。
+
 # 消除财报披露同步的读放大
 
 ## Why
