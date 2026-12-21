@@ -259,7 +259,7 @@ class AkshareShareholdersProvider(BaseShareholderProvider):
                 message="Downcasting object dtype arrays on .*",
                 category=FutureWarning,
             )
-            return akshare.stock_main_stock_holder(stock=symbol)
+            return akshare.stock_main_stock_holder(symbol=symbol)
 
     def _fetch_top_holders_with_retry(
         self,

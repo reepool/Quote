@@ -1,6 +1,8 @@
 from contextlib import contextmanager
 import asyncio
 
+import pytest
+
 from research.announcements import (
     AnnouncementRecord,
     AnnouncementRouteAttempt,
@@ -2442,3 +2444,231 @@ def test_reconciliation_keeps_unready_local_gap_bookmarks(tmp_path):
 
     assert result["stale_local_gap_cleared"] == 0
     assert storage.deleted_states == []
+
+
+@pytest.mark.parametrize("dry_run", [False, True])
+def test_sync_cancellation_finalizes_only_owned_run(tmp_path, monkeypatch, dry_run):
+    storage = _FakeStorage()
+    service = FinancialDisclosureIncrementalSyncService(
+        db_ops=_FakeDbOps(), storage=storage,
+        research_config=_research_config(tmp_path),
+        announcement_service=_FakeAnnouncementService([]),
+    )
+    finished = {99: {"status": "running", "rows_written": 7}}
+
+    def finish(run_id, **kwargs):
+        finished[run_id] = kwargs
+
+    async def cancel(**kwargs):
+        raise asyncio.CancelledError("operator stop")
+
+    monkeypatch.setattr(storage, "finish_ingestion_run", finish)
+    monkeypatch.setattr(service, "_build_candidates", cancel)
+    with pytest.raises(asyncio.CancelledError, match="operator stop"):
+        _run(service.sync(
+            exchanges=["SZSE"], reconciliation=True, dry_run=dry_run,
+            target_instrument_ids=["002731.SZ"], target_symbols=["002731"],
+            announcement_search_key="periodic scope",
+        ))
+    assert finished[99] == {"status": "running", "rows_written": 7}
+    if dry_run:
+        assert set(finished) == {99}
+    else:
+        assert finished[1]["status"] == "failed"
+        assert finished[1]["rows_written"] == 0
+        assert finished[1]["metadata"]["cancelled"] is True
+        assert finished[1]["metadata"]["target_instrument_ids"] == ["002731.SZ"]
+        assert finished[1]["metadata"]["target_symbols"] == ["002731"]
+        assert finished[1]["metadata"]["announcement_search_key"] == "periodic scope"
+        assert "operator stop" in finished[1]["error_message"]
+
+
+def test_sync_cancellation_preserves_written_and_accepted_progress(tmp_path, monkeypatch):
+    storage = _FakeStorage()
+    service = FinancialDisclosureIncrementalSyncService(
+        db_ops=_FakeDbOps(), storage=storage,
+        research_config=_research_config(tmp_path),
+        announcement_service=_FakeAnnouncementService([]),
+    )
+    candidates = [
+        FinancialDisclosureMaintenanceCandidate(
+            instrument_id="002731.SZ", symbol="002731", exchange="SZSE",
+            report_period=period, profile="general",
+            lifecycle_classification="pre_listing_period" if index else None,
+        )
+        for index, period in enumerate(["2025-12-31", "2025-09-30"])
+    ]
+
+    async def build(**kwargs):
+        return {candidate.key: candidate for candidate in candidates}
+
+    async def repair(**kwargs):
+        return service.repair_router.default_summary()
+
+    async def cancel(**kwargs):
+        raise asyncio.CancelledError("cleanup stop")
+
+    def readiness(candidate, **kwargs):
+        return {"ready": candidate is candidates[0] and kwargs.get("allow_fresh_read", False),
+                "missing_fields": []}
+
+    monkeypatch.setattr(service, "_build_candidates", build)
+    monkeypatch.setattr(service, "_run_targeted_import", repair)
+    monkeypatch.setattr(service, "_readiness_for_candidate", readiness)
+    monkeypatch.setattr(service, "_clear_stale_ready_local_gap_states", cancel)
+    with pytest.raises(asyncio.CancelledError, match="cleanup stop"):
+        _run(service.sync(exchanges=["SZSE"], reconciliation=True))
+    assert [state["status"] for state in storage.states] == [
+        "changed", "accepted_disclosure_gap",
+    ]
+    finished = storage.finished_run
+    assert finished["args"] == (1,)
+    assert finished["kwargs"]["status"] == "failed"
+    assert finished["kwargs"]["rows_written"] == 1
+    assert finished["kwargs"]["metadata"]["processed_count"] == 2
+    assert finished["kwargs"]["metadata"]["accepted_gap_count"] == 1
+
+
+@pytest.mark.parametrize("candidate_count", [1, 3])
+@pytest.mark.parametrize("phase", [
+    "apply_precheck", "apply_candidates", "reconciliation_scan", "clear_stale_local_gap_states",
+])
+def test_candidate_loop_cancellation_does_not_wait_for_200_rows(
+    tmp_path, monkeypatch, phase, candidate_count,
+):
+    storage = _FakeStorage(ready=True)
+    service = FinancialDisclosureIncrementalSyncService(
+        db_ops=_FakeDbOps(), storage=storage,
+        research_config=_research_config(tmp_path),
+        announcement_service=_FakeAnnouncementService([]),
+    )
+    reads = []
+    records = []
+    periods = ["2025-12-31", "2025-09-30", "2025-06-30"][:candidate_count]
+    candidates = [
+        FinancialDisclosureMaintenanceCandidate(
+            instrument_id="002731.SZ", symbol="002731", exchange="SZSE",
+            report_period=period, profile="general",
+        ) for period in periods
+    ]
+
+    def request_cancel():
+        loop = asyncio.get_running_loop()
+        loop.call_soon(asyncio.current_task().cancel, "checkpoint stop")
+
+    def readiness(candidate, **kwargs):
+        reads.append(candidate.key)
+        if len(reads) == 1 and phase != "apply_candidates":
+            request_cancel()
+        return {"ready": True, "missing_fields": []}
+
+    def record(**kwargs):
+        records.append(kwargs["candidate"].key)
+        if len(records) == 1 and phase == "apply_candidates":
+            request_cancel()
+        return {"status": kwargs["status"]}
+
+    monkeypatch.setattr(service, "_readiness_for_candidate", readiness)
+    monkeypatch.setattr(service, "_record_candidate_state", record)
+    progress = {}
+    if phase == "clear_stale_local_gap_states":
+        storage.pending_states = [
+            {"instrument_id": "002731.SZ", "report_period": period,
+             "announcement_id": f"local-gap:002731.SZ:{period}", "status": "blocking_gap"}
+            for period in periods
+        ]
+        coro = service._clear_stale_ready_local_gap_states(
+            instruments=[{"instrument_id": "002731.SZ", "symbol": "002731", "exchange": "SZSE"}],
+            required_core_facts=["total_assets"], mapping_version="test", dry_run=False,
+        )
+    elif phase == "reconciliation_scan":
+        coro = service._build_candidates(
+            instruments=[{"instrument_id": "002731.SZ", "symbol": "002731", "exchange": "SZSE"}],
+            events=[], report_periods=periods, required_core_facts=["total_assets"],
+            mapping_version="test", max_candidates=0, run_id=1, dry_run=False,
+        )
+    else:
+        coro = service._apply_candidates(
+            candidates=candidates, required_core_facts=["total_assets"],
+            mapping_version="test", db_path=tmp_path / "financials.db",
+            request_interval_seconds=0, request_timeout_seconds=1,
+            pending_recheck_days=5, run_id=1, dry_run=False, progress=progress,
+        )
+    with pytest.raises(asyncio.CancelledError, match="checkpoint stop"):
+        _run(coro)
+    if phase == "apply_candidates":
+        assert len(records) == 1
+        assert progress["processed_count"] == 1
+        assert len(reads) == len(candidates) + 1
+    else:
+        assert len(reads) == 1
+        assert records == []
+
+
+def test_sync_cancellation_is_not_masked_by_finalization_failure(tmp_path, monkeypatch):
+    storage = _FakeStorage()
+    service = FinancialDisclosureIncrementalSyncService(
+        db_ops=_FakeDbOps(), storage=storage,
+        research_config=_research_config(tmp_path),
+        announcement_service=_FakeAnnouncementService([]),
+    )
+    cancellation = asyncio.CancelledError("original cancellation")
+
+    async def cancel(**kwargs):
+        raise cancellation
+
+    def finish(*args, **kwargs):
+        raise OSError("fixture storage unavailable")
+
+    monkeypatch.setattr(service, "_build_candidates", cancel)
+    monkeypatch.setattr(storage, "finish_ingestion_run", finish)
+    with pytest.raises(asyncio.CancelledError) as caught:
+        _run(service.sync(exchanges=["SZSE"], reconciliation=True))
+    assert caught.value is cancellation
+
+
+def test_sync_cancellation_mid_apply_keeps_committed_progress(tmp_path, monkeypatch):
+    storage = _FakeStorage()
+    service = FinancialDisclosureIncrementalSyncService(
+        db_ops=_FakeDbOps(), storage=storage,
+        research_config=_research_config(tmp_path),
+        announcement_service=_FakeAnnouncementService([]),
+    )
+    candidates = [
+        FinancialDisclosureMaintenanceCandidate(
+            instrument_id="002731.SZ", symbol="002731", exchange="SZSE",
+            report_period=period, profile="general",
+            lifecycle_classification="pre_listing_period",
+        ) for period in ["2025-12-31", "2025-09-30", "2025-06-30"]
+    ]
+
+    async def build(**kwargs):
+        return {candidate.key: candidate for candidate in candidates}
+
+    def readiness(candidate, **kwargs):
+        return {"ready": candidate is candidates[0] and kwargs.get("allow_fresh_read", False),
+                "missing_fields": []}
+
+    original_record = service._record_candidate_state
+
+    def record(**kwargs):
+        outcome = original_record(**kwargs)
+        if len(storage.states) == 2:
+            asyncio.get_running_loop().call_soon(
+                asyncio.current_task().cancel, "mid-apply stop",
+            )
+        return outcome
+
+    monkeypatch.setattr(service, "_build_candidates", build)
+    monkeypatch.setattr(service, "_readiness_for_candidate", readiness)
+    monkeypatch.setattr(service, "_record_candidate_state", record)
+    with pytest.raises(asyncio.CancelledError, match="mid-apply stop"):
+        _run(service.sync(exchanges=["SZSE"], reconciliation=True))
+    assert [state["status"] for state in storage.states] == [
+        "changed", "accepted_disclosure_gap",
+    ]
+    finished = storage.finished_run["kwargs"]
+    assert finished["status"] == "failed"
+    assert finished["rows_written"] == 1
+    assert finished["metadata"]["processed_count"] == 2
+    assert finished["metadata"]["accepted_gap_count"] == 1

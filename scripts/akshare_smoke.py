@@ -6,8 +6,9 @@
   2. 人工排查"某源突然失效"时快速定位。
 
 覆盖生产在用的关键行情接口：LME 新浪主源、东财备源、100ppi 现货、
-央行 SAFE 汇率、中美国债收益率、A 股日线、交易日历，以及项目自有的
-CNInfo 公司行动适配器（含 akshare.utils.http 绑定链路）。A 股后复权因子和
+央行 SAFE 汇率、中美国债收益率、A 股日线、交易日历、沪深前十大股东生产适配器，
+以及项目自有的 CNInfo 公司行动适配器（含 akshare.utils.http 绑定链路）。
+A 股后复权因子和
 港股前复权因子必须调用项目生产取数函数，不能只用名称相近的公开行情接口代替。
 走项目统一的 proxy_patch 加载路径，冒烟结果即代表服务运行环境的可用性。
 
@@ -124,6 +125,30 @@ def _hk_sina_qfq_factor_case() -> Tuple[str, Callable, Dict[str, Any]]:
     )
 
 
+def _shareholder_top10_case(symbol: str) -> Tuple[str, Callable, Dict[str, Any]]:
+    """Exercise the production top-holder call and parser, not holder-count fallback."""
+
+    def _call(akshare):
+        import pandas as pd
+
+        from research.providers.akshare_shareholders import AkshareShareholdersProvider
+
+        provider = AkshareShareholdersProvider()
+        payload = provider._fetch_top_holders_payload(akshare, symbol)
+        report_date, holders, *_ = provider._extract_top_holders_info(payload)
+        if not report_date:
+            raise AssertionError("top-holder report date is missing")
+        if not all(str(item.get("holder_name") or "").strip() for item in holders):
+            raise AssertionError("top-holder names contain empty values")
+        return pd.DataFrame(holders)
+
+    return (
+        f"shareholder_top10_provider_{symbol}",
+        _call,
+        {"min_rows": 10, "required_columns": ["rank", "holder_name", "report_date"]},
+    )
+
+
 def build_cases(today: Optional[date] = None) -> List[Tuple[str, Callable, Dict[str, Any]]]:
     """返回冒烟用例表：名称、akshare 调用、结构断言参数。"""
     today = today or date.today()
@@ -191,6 +216,8 @@ def build_cases(today: Optional[date] = None) -> List[Tuple[str, Callable, Dict[
         _cninfo_corporate_action_case(today),
         _a_share_sina_hfq_factor_case(),
         _hk_sina_qfq_factor_case(),
+        _shareholder_top10_case("600519"),
+        _shareholder_top10_case("000001"),
     ]
 
 

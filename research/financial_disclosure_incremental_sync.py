@@ -4,6 +4,7 @@ Financial statement maintenance driven by CNInfo disclosure announcements.
 
 from __future__ import annotations
 
+import asyncio
 import time
 from dataclasses import asdict, dataclass, field, replace
 from datetime import datetime, timedelta
@@ -86,8 +87,8 @@ _BSE_PERIODIC_ANNOUNCEMENT_ENDPOINT = (
 DEFAULT_STALE_RUNNING_TIMEOUT_SECONDS = 6 * 60 * 60
 DEFAULT_MAX_CANDIDATES = 0  # 0 = unlimited; finish every selected candidate in the same run
 DEFAULT_MAX_PAGES_PER_MARKET = 0  # 0 = no page cap; stop at watermark/last page/reported total
-# Checkpoint cadence for long candidate loops (worker-loop cancellation bound):
-# yield control every N candidates so cancellation lands within the configured interval.
+# Progress-report cadence for reconciliation scans. Cancellation also yields
+# after each readiness read; a row count alone cannot bound slow synchronous I/O.
 DEFAULT_CHECKPOINT_EVERY_CANDIDATES = 200
 STALE_FINANCIAL_JOB_NAMES = (
     "financial_disclosure_incremental_sync",
@@ -321,6 +322,12 @@ class FinancialDisclosureIncrementalSyncService:
                     },
                 )
 
+        # Local to this invocation: concurrent sync runs must not share counters.
+        progress: Dict[str, Any] = {
+            "processed_count": 0,
+            "written_count": 0,
+            "accepted_gap_count": 0,
+        }
         try:
             instruments = await self._load_active_instruments(
                 target_exchanges,
@@ -383,6 +390,7 @@ class FinancialDisclosureIncrementalSyncService:
                 pending_recheck_days=recheck_days,
                 run_id=run_id,
                 dry_run=dry_run,
+                progress=progress,
             )
             stale_local_gap_cleared = await self._clear_stale_ready_local_gap_states(
                 instruments=instruments,
@@ -466,6 +474,36 @@ class FinancialDisclosureIncrementalSyncService:
                         metadata=result,
                     )
             return result
+        except asyncio.CancelledError as exc:
+            # CancelledError is a BaseException: the ordinary failure handler
+            # below cannot finalize it. Only finish the ingestion run we own.
+            try:
+                if run_id is not None:
+                    with self.storage.financial_database_scope():
+                        self.storage.finish_ingestion_run(
+                            run_id,
+                            status="failed",
+                            rows_written=progress["written_count"],
+                            error_message=f"CancelledError: {exc}",
+                            metadata={
+                                "exchanges": target_exchanges,
+                                "report_periods": target_periods,
+                                "reconciliation": reconciliation,
+                                "target_instrument_ids": list(target_instrument_ids or []),
+                                "target_symbols": list(target_symbols or []),
+                                "announcement_search_key": announcement_search_key,
+                                "dry_run": dry_run,
+                                "cancelled": True,
+                                **progress,
+                                "elapsed_seconds": round(time.monotonic() - started_at, 3),
+                            },
+                        )
+            except Exception:
+                dm_logger.exception(
+                    "[FinancialDisclosure] cancellation finalization failed run_id=%s",
+                    run_id,
+                )
+            raise
         except Exception as exc:
             if run_id is not None:
                 with self.storage.financial_database_scope():
@@ -903,6 +941,9 @@ class FinancialDisclosureIncrementalSyncService:
                         ),
                         mapping_version=mapping_version,
                     )
+                    # Do not wait for 200 slow reads or the reporting interval.
+                    # One synchronous candidate remains the cancellation bound.
+                    await asyncio.sleep(0)
                     if not readiness.get("ready"):
                         audit_event = self._disclosure_risk_event_for_candidate(
                             candidate,
@@ -1006,6 +1047,9 @@ class FinancialDisclosureIncrementalSyncService:
                 ),
                 mapping_version=mapping_version,
             )
+            # The batch timer reports progress; cancellation must not wait for
+            # another 20 potentially slow readiness reads, including the tail.
+            await asyncio.sleep(0)
             if not readiness.get("ready"):
                 continue
             cleared += 1
@@ -1612,6 +1656,7 @@ class FinancialDisclosureIncrementalSyncService:
         pending_recheck_days: int,
         run_id: Optional[int],
         dry_run: bool,
+        progress: Optional[Dict[str, Any]] = None,
     ) -> Dict[str, Any]:
         before_ready: Dict[Tuple[str, str], Dict[str, Any]] = {}
         for candidate in candidates:
@@ -1623,13 +1668,12 @@ class FinancialDisclosureIncrementalSyncService:
                 ),
                 mapping_version=mapping_version,
             )
-            # Pre-import readiness sweep reads the financial database per
-            # candidate; yield at batch boundaries for cancellation.
-            if len(before_ready) % DEFAULT_CHECKPOINT_EVERY_CANDIDATES == 0:
-                await worker_context.yield_checkpoint(
-                    phase="apply_precheck",
-                    processed=len(before_ready),
-                )
+            # Candidate I/O is variable-cost; yield after every read rather
+            # than allowing 200 slow candidates to defer cancellation.
+            await worker_context.yield_checkpoint(
+                phase="apply_precheck",
+                processed=len(before_ready),
+            )
         to_fetch = [
             candidate
             for candidate in candidates
@@ -1685,15 +1729,6 @@ class FinancialDisclosureIncrementalSyncService:
         applied_total = 0
         for candidate in candidates:
             applied_total += 1
-            # Apply-phase checkpoint: post-import readiness reads the financial
-            # database per candidate; yield at batch boundaries for cancellation.
-            if applied_total % DEFAULT_CHECKPOINT_EVERY_CANDIDATES == 0:
-                await worker_context.yield_checkpoint(
-                    phase="apply_candidates",
-                    applied=applied_total,
-                    changed=changed,
-                    written=written,
-                )
             before = before_ready[candidate.key]
             after = self._readiness_for_candidate(
                 candidate,
@@ -1755,8 +1790,29 @@ class FinancialDisclosureIncrementalSyncService:
                 dry_run=dry_run,
             )
             outcomes.append(outcome)
+            # Publish only after this candidate's state has been persisted.
+            # These counters survive cancellation before the result is returned.
+            if progress is not None:
+                progress.update(
+                    processed_count=len(outcomes),
+                    written_count=written,
+                    changed_count=changed,
+                    accepted_gap_count=accepted,
+                    pending_recheck_count=pending,
+                    blocking_gap_count=blocking,
+                    mapping_policy_gap_count=mapping_policy,
+                    failed_count=failed,
+                )
             if status in {"blocking_gap", "mapping_policy_gap", "failed"}:
                 blocker_samples.append(outcome)
+            # Yield after committing this candidate and publishing its counters,
+            # including the final candidate (which may be fewer than 200).
+            await worker_context.yield_checkpoint(
+                phase="apply_candidates",
+                applied=applied_total,
+                changed=changed,
+                written=written,
+            )
         return {
             "changed_count": changed,
             "unchanged_count": unchanged,
