@@ -385,7 +385,17 @@
             "rubber": ["天然橡胶", "丁二烯橡胶", "橡胶", "ru", "br"],
             "pulp_paper": ["纸浆", "胶版印刷纸", "sp", "op"]
           },
-          "known_products": {}
+          "known_products": {
+            "CM": {
+              "name": "瓦楞原纸",
+              "category": "pulp_paper",
+              "currency": "CNY",
+              "unit": "CNY/ton",
+              "contract_multiplier": 60.0,
+              "tick_size": 1.0,
+              "source_url": "https://www.shfe.com.cn/products/futures/energyandchemical/cm_f/standard_cm_f/202612/t20261207_834363.html"
+            }
+          }
         },
         "INE": {
           "enabled": true,
