@@ -359,10 +359,24 @@ class IndustryStandardSyncService:
                         force_refresh=force_component_refresh,
                     )
                     if official_result is not None:
-                        if official_result.get("status") == "success":
+                        official_status = official_result.get("status")
+                        # A valid publisher snapshot is authoritative even with partial
+                        # symbol coverage. A lower-priority provider must not rewrite it.
+                        if official_status == "success" or (
+                            candidate.source == "swsresearch"
+                            and official_status == "degraded"
+                            and not official_result.get("source_unavailable")
+                            and (
+                                official_result.get("source_files_written")
+                                or any(
+                                    (item.get("diagnostics") or {}).get("existing_authoritative_memberships", 0)
+                                    for item in official_result.get("exchanges", [])
+                                )
+                            )
+                        ):
                             self.storage.finish_ingestion_run(
                                 run_id,
-                                status="success",
+                                status=official_status,
                                 rows_written=(
                                     int(official_result.get("taxonomy_nodes_written", 0))
                                     + int(
@@ -390,6 +404,7 @@ class IndustryStandardSyncService:
                                     "attempted_sources": attempted_sources,
                                     "official_classification_primary": True,
                                     "exchange_results": official_result.get("exchanges", []),
+                                    "source_coverage_incomplete": official_status == "degraded",
                                 },
                             )
                             return official_result
@@ -1116,13 +1131,33 @@ class IndustryStandardSyncService:
         memberships_written = 0
         official_classifications_written = 0
         unresolved_instrument_ids: List[str] = []
+        missing_source_ids: List[str] = []
+        is_fallback = bool(diagnostics.get("fallback"))
+        protected_ids: set[str] = set()
+        if is_fallback:
+            taxonomy_system, taxonomy_version = self._resolve_taxonomy_identity(taxonomy_nodes)
+            with self.storage.get_connection() as conn:
+                protected_ids = {
+                    row[0] for row in conn.execute(
+                        "SELECT instrument_id FROM industry_memberships WHERE exchange = ? "
+                        "AND taxonomy_system = ? AND taxonomy_version = ? "
+                        "AND source = 'swsresearch' AND mapping_status = 'authoritative'",
+                        (exchange, taxonomy_system, taxonomy_version),
+                    )
+                }
+        preserved_count = 0
         for instrument in stock_instruments:
+            if str(instrument.get("instrument_id") or "") in protected_ids:
+                preserved_count += 1
+                continue
             symbol = str(instrument.get("symbol") or "").strip()
             if not symbol:
                 symbol = str(instrument.get("instrument_id") or "").split(".", 1)[0]
             official_snapshot = latest_by_symbol.get(symbol)
             if official_snapshot is None:
-                unresolved_instrument_ids.append(str(instrument.get("instrument_id") or ""))
+                instrument_id = str(instrument.get("instrument_id") or "")
+                missing_source_ids.append(instrument_id)
+                unresolved_instrument_ids.append(instrument_id)
                 continue
             classification_snapshot, membership_snapshot = (
                 self._build_direct_official_classification_snapshots(
@@ -1158,7 +1193,7 @@ class IndustryStandardSyncService:
             memberships_written += 1
 
         stale_memberships_removed = 0
-        if unresolved_instrument_ids:
+        if unresolved_instrument_ids and not is_fallback:
             taxonomy_system, taxonomy_version = self._resolve_taxonomy_identity(taxonomy_nodes)
             stale_memberships_removed = self.storage.delete_industry_memberships(
                 taxonomy_system=taxonomy_system,
@@ -1178,7 +1213,13 @@ class IndustryStandardSyncService:
         if unresolved_instrument_ids:
             result_diagnostics["unresolved_instrument_ids"] = unresolved_instrument_ids[:20]
 
-        if memberships_written >= len(stock_instruments):
+        if source == "swsresearch" and missing_source_ids:
+            result_diagnostics["missing_official_instrument_ids"] = missing_source_ids[:20]
+
+        if is_fallback:
+            result_diagnostics["preserved_publisher_memberships"] = preserved_count
+
+        if memberships_written + preserved_count >= len(stock_instruments):
             status = "success"
             error_message = None
         else:

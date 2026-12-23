@@ -1220,6 +1220,54 @@ async def test_industry_standard_sync_repairs_missing_membership_when_source_fil
 
 
 @pytest.mark.asyncio
+async def test_valid_partial_sws_bundle_does_not_let_fallback_remove_memberships(tmp_path):
+    cfg = _build_research_config(tmp_path, industry_module={
+        "enabled": True, "standard": {"enabled": True, "taxonomy_system": "sw",
+        "taxonomy_version": "sw_2021", "classification_primary_enabled": True},
+    })
+    cfg.routing["industry_standard"]["free_chain"] = [
+        {"source": "swsresearch", "mode": "direct"}, {"source": "akshare", "mode": "direct"},
+    ]
+    for name in ("swsresearch", "akshare"):
+        cfg.sources[name] = {"enabled": True, "supports_proxy_patch": False, "cost_tier": "free"}
+    storage = ResearchStorageManager(cfg)
+    storage.initialize()
+    fallback = _MockOfficialIndustryProvider(latest_code=None, all_codes={})
+    stocks = [
+        {"instrument_id": "600519.SH", "symbol": "600519", "exchange": "SSE", "type": "stock", "is_active": True},
+        {"instrument_id": "920097.BJ", "symbol": "920097", "exchange": "BSE", "type": "stock", "is_active": True},
+    ]
+    service = IndustryStandardSyncService(
+        db_ops=_MockDbOps(instruments=stocks), storage=storage, research_config=cfg,
+        resolver=ResearchSourcePolicyResolver(cfg),
+        registry=IndustryStandardProviderRegistry({
+            "swsresearch": _MockSWSResearchOfficialBundleProvider(), "akshare": _MockIndustryStandardProvider(),
+        }),
+        official_registry=OfficialIndustryHistoryProviderRegistry({"akshare": fallback}),
+    )
+    result = await service.sync(exchanges=["SSE", "BSE"])
+    with storage.get_connection() as conn:
+        actual = conn.execute("SELECT instrument_id, source FROM industry_memberships").fetchall()
+    assert [tuple(row) for row in actual] == [("600519.SH", "swsresearch")]
+    assert fallback.fetch_all_calls == 0
+    assert result["status"] == "degraded"
+    assert result["total_memberships_written"] == 1
+    bse = next(x for x in result["exchanges"] if x["exchange"] == "BSE")
+    assert bse["diagnostics"]["missing_official_instrument_ids"] == ["920097.BJ"]
+
+    # A later outage may still invoke AkShare, but must preserve an official row.
+    service.registry = IndustryStandardProviderRegistry({
+        "swsresearch": _FailingSWSResearchOfficialBundleProvider(), "akshare": _MockIndustryStandardProvider(),
+    })
+    await service.sync(exchanges=["SSE", "BSE"])
+    assert fallback.fetch_all_calls == 1
+    with storage.get_connection() as conn:
+        assert [tuple(row) for row in conn.execute(
+            "SELECT instrument_id, source FROM industry_memberships"
+        )] == [("600519.SH", "swsresearch")]
+
+
+@pytest.mark.asyncio
 async def test_industry_standard_sync_keeps_sws_unchanged_result_when_fallback_fails(
     tmp_path,
 ):

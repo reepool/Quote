@@ -3470,11 +3470,13 @@ def _format_industry_standard_scheduler_report(result: Dict[str, Any]) -> str:
         coverage = f", existing={existing}/{target}" if existing is not None and target is not None else ""
         unchanged = ", source_files=unchanged" if diagnostics.get("source_files_unchanged") else ""
         error = f", reason={item.get('error_message')}" if item.get("error_message") else ""
+        missing = diagnostics.get("missing_official_instrument_ids") or []
+        pending = f", 待申万发布: {', '.join(missing)}" if missing else ""
         exchange_lines.append(
             f"{item.get('exchange', 'UNKNOWN')}: {item.get('status', 'unknown')}, "
             f"memberships={item.get('memberships_written', 0)}, "
             f"official={item.get('official_classifications_written', 0)}"
-            f"{coverage}{unchanged}{error}"
+            f"{coverage}{unchanged}{error}{pending}"
         )
     if not exchange_lines:
         exchange_lines.append(reason or "无交易所明细")
