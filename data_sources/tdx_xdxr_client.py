@@ -7,9 +7,9 @@ from collections.abc import Mapping
 from datetime import datetime
 from types import SimpleNamespace
 
-from pytdx.hq import TdxHq_API
 from pytdx.parser.get_xdxr_info import GetXdXrInfo
 
+from .tdx_compat import CompatibleTdxHqAPI as TdxHq_API
 from .tdx_factor_engine import TdxFactorEngine
 from .tdx_source import _parse_instrument_id, close_tdx_socket
 

@@ -81,3 +81,11 @@ async def test_weekly_manager_continues_other_markets_after_probe_failure():
     assert calls == ['600001.SH','600002.SH']
     assert [c.args[0]['instrument_id'] for c in write.await_args_list] == ['600001.SH']
     assert write.await_args.args[0]['coverage_status'] == 'complete_no_events'
+
+
+def test_strict_hq_api_inherits_compatible_handshake():
+    from data_sources.tdx_compat import CompatibleTdxHqAPI
+    from data_sources.tdx_xdxr_client import _StrictHqApi
+
+    assert issubclass(_StrictHqApi, CompatibleTdxHqAPI)
+
