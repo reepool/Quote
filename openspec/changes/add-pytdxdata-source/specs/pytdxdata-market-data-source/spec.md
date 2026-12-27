@@ -33,7 +33,7 @@
 - **THEN** the earliest returned bar SHALL set `pre_close=None`, `change=0.0`, and `pct_change=0.0`
 
 ### Requirement: Batch daily retrieval uses pipelining for short windows with per-instrument fault isolation
-`PytdxDataSource.get_daily_data_batch` SHALL support batched daily retrieval for multiple instruments. For short windows suitable for single-request pipelining, it SHALL invoke `pytdxdata`'s multi-symbol `get_bars(symbols, ...)` in bounded chunks and group the returned flat `list[SecurityBar]` by normalized `bar.symbol` back to each requested `instrument_id`; if a batch call fails or the window requires deep historical fetching, it SHALL fall back to per-instrument retrieval without aborting the remaining instruments.
+`PytdxDataSource.get_daily_data_batch` SHALL support batched daily retrieval for multiple instruments. For short windows suitable for single-request pipelining, it SHALL invoke `pytdxdata`'s multi-symbol `get_bars(symbols, ...)` in bounded chunks and group the returned flat `list[SecurityBar]` using an explicit request map (`pytdx_symbol -> instrument_id`) back to each requested `instrument_id`; if a batch call fails or the window requires deep historical fetching, it SHALL fall back to per-instrument retrieval without aborting the remaining instruments.
 
 #### Scenario: Flat multi-symbol bar list is grouped by symbol accurately
 - **WHEN** `get_daily_data_batch` receives a flat `list[SecurityBar]` containing interleaved bars with `symbol="sh600000"` and `symbol="sz000001"`
@@ -55,12 +55,17 @@
 - **THEN** it SHALL return `{}`
 
 ### Requirement: XDXR events and audit adjustment factors normalize units to Quote's per-10-shares contract
-`PytdxDataSource.get_xdxr_events` SHALL fetch raw corporate action events via `td.get_xdxr(psym)`, retain only `category == 1` events, and normalize unit-scaled fields according to `pytdxdata`'s parser contract: multiply `fenhong`, `songzhuangu`, and `peigu` by `10.0` (per-share to Quote's per-10-shares schema) while keeping `peigujia` (yuan per share) and `suogu` unscaled (`×1.0`), emitting Quote's standard XDXR dict schema (`date`, `category`, `fenhong`, `songzhuangu`, `peigu`, `peigujia`, `suogu`, `instrument_id`). `PytdxDataSource.get_adjustment_factors` SHALL reuse `TdxFactorEngine` with the normalized events and `pre_close_overrides` (falling back to fetched daily closes only for missing dates) without duplicating factor formulas, and SHALL tag returned audit factor records with `source="pytdxdata_xdxr"` while preserving `TdxFactorEngine`'s existing default `"tdx_xdxr"` for `TdxSource`.
+`PytdxDataSource.get_xdxr_events` SHALL fetch raw corporate action events via `td.get_xdxr(psym)`, retain only `category == 1` events, and normalize unit-scaled fields according to `pytdxdata`'s parser contract: multiply `fenhong`, `songzhuangu`, and `peigu` by `10.0` (per-share to Quote's per-10-shares schema) while keeping `peigujia` (yuan per share) and `suogu` unscaled (`×1.0`), emitting Quote's standard XDXR dict schema (`date`, `category`, `fenhong`, `songzhuangu`, `peigu`, `peigujia`, `suogu`, `instrument_id`). `PytdxDataSource.get_adjustment_factors` SHALL reuse `TdxFactorEngine` with the normalized events and `pre_close_overrides` without duplicating factor formulas and without performing network I/O inside synchronous `TdxFactorEngine` callbacks: any event dates missing from `pre_close_overrides` SHALL be prefetched asynchronously before passing a pure in-memory synchronous adapter to `TdxFactorEngine.compute_factors(...)`. Returned audit factor records SHALL be tagged with `source="pytdxdata_xdxr"` while preserving `TdxFactorEngine`'s existing default `"tdx_xdxr"` for `TdxSource`.
 
 #### Scenario: Per-share dividend, bonus, and rights fields are normalized while peigujia stays unscaled
 - **WHEN** `pytdxdata.get_xdxr("sh600519")` returns a `category=1` event on `2026-12-18` with `fenhong=25.6`, `songzhuangu=0.5`, `peigu=0.2`, `peigujia=10.0`, `suogu=0.0` and `pre_close_overrides` provides `1512.0`
 - **THEN** `get_xdxr_events("600519.SH")` SHALL emit `fenhong=256.0`, `songzhuangu=5.0`, `peigu=2.0`, `peigujia=10.0`, `suogu=0.0`
 - **AND** `get_adjustment_factors` SHALL compute the identical factor as `TdxSource` and tag each returned record with `source="pytdxdata_xdxr"`
+
+#### Scenario: Missing pre_close overrides are prefetched asynchronously without blocking the event loop
+- **WHEN** `await source.get_adjustment_factors("600519.SH", "600519", start, end, pre_close_overrides=None)` runs inside an active `asyncio` event loop
+- **THEN** the source SHALL prefetch required daily bars asynchronously before invoking synchronous `TdxFactorEngine.compute_factors(...)` with an in-memory adapter
+- **AND** SHALL NOT call `asyncio.run()` or perform network I/O inside `TdxFactorEngine`
 
 #### Scenario: Non-dividend XDXR categories are excluded
 - **WHEN** `pytdxdata.get_xdxr` returns both `category=1` (除权除息) and `category=5` (股本变化) records

@@ -29,19 +29,20 @@ Quote 当前 A 股股票日线路由为 `pytdx → tencent → baostock → aksh
 ## Decisions
 
 ### Decision 1: 两层拆分——共享运行时 `PytdxDataRuntime` 与业务适配器 `PytdxDataSource`
-- **选择**：拆为 `data_sources/pytdxdata_client.py`（`PytdxDataRuntime` + 符号映射 + 单位/记录清洗原语）和 `data_sources/pytdxdata_source.py`（`PytdxDataSource(BaseDataSource)`）。
+- **选择**：拆为 `data_sources/pytdxdata_client.py`（`PytdxDataRuntime` + 符号映射 + 单位/记录清洗原语）和 `data_sources/pytdxdata_source.py`（`PytdxDataSource(BaseDataSource)`）。`PytdxDataSource` 支持可选注入外部 `runtime: PytdxDataRuntime | None = None`（未注入时自行创建并托管生命周期），便于未来在 `DataSourceFactory` 同时启用多地区（如 `pytdxdata_a_stock` + `pytdxdata_hk_stock`）或研究侧 Provider 时共享同一个 `TdxData` 连接池；且 `PytdxDataSource` 的允许市场集合动态读取 `self.supported_exchanges`（兼容 `DataSourceFactory.initialize()` 在 `initialize()` 之后回写 `supported_exchanges` 的机制）。
 - **原因**：`pytdxdata.TdxData` 内部维护 Standard/MAC/EX 三个异步连接池、测速缓存和并发信号量。未来若研究侧（F10/`gpcw`/行业/板块）、港股/美股日线、分钟/逐笔各自直接 `TdxData()`，会造成连接池重复、缓存路径失控、符号与单位口径分裂。将生命周期、缓存隔离、符号编解码与错误分类收口在极薄的 `PytdxDataRuntime` 中，未来任何新域 Provider 只需注入或从工厂获取同一运行时（`source.runtime` / `runtime.get_client()`）即可复用连接池，而无需修改 `PytdxDataSource` 的日线逻辑。
 - **替代方案**：把全部逻辑直接写死在 `PytdxDataSource` 单文件里。放弃原因：后续研究侧（`research/providers/`）若要复用 `pytdxdata` 的 F10、`gpcw` 或 `tdxhy.cfg`，会重演当前 `pytdx_support.py` 与 `tdx_source.py` 分散建连的问题。
 
 ### Decision 2: 跨市场符号映射注册表与首期市场门控
-- **选择**：在 `pytdxdata_client.py` 中集中维护 Quote canonical `instrument_id` ↔ `pytdxdata` 字符串标的的映射（严格对齐 `pytdxdata.symbols` 源码别名表）：
-  - Phase 1 默认启用的市场：`SSE`（`.SH` → `sh`）、`SZSE`（`.SZ` → `sz`）、`BSE`（`.BJ` → `bj`）；
-  - 预留且可测试的扩展映射规则（以 `pytdxdata.symbols._EX_ALIASES` 为准）：
+- **选择**：在 `pytdxdata_client.py` 中集中维护 Quote canonical `instrument_id` → `pytdxdata` 字符串标的的正向映射 `to_pytdxdata_symbol()`（严格对齐 `pytdxdata.symbols` 源码别名与冒号规则：2 字母前缀无冒号，>2 字母前缀带冒号）：
+  - Phase 1 默认启用的市场：`SSE`（`.SH` → `sh600000`）、`SZSE`（`.SZ` → `sz000001`）、`BSE`（`.BJ` → `bj920002`）；
+  - 预留且可测试的扩展正向映射规则（以 `pytdxdata.symbols._EX_ALIASES` 与 `format_symbol` 为准）：
     - `HKEX` 主板（`.HK` → `hk`，5 位左侧补零，如 `0700.HK` / `00700.HK` → `hk00700`；未来若覆盖港股创业板需显式路由到 `hk_gem:`）；
-    - 美股（`.US` / `.NASDAQ` / `.NYSE` → `us`，如 `AAPL.US` → `usAAPL`）；
-    - 国内期货按 `pytdxdata` 实际前缀映射：`cffex:`（中金所）、`shf:`（上期所）、`dl` / `dl_futures:`（大商所）、`zz` / `zz_futures:`（郑商所）、`gz` / `gz_futures:`（广期所）。
-  - `PytdxDataSource` 显式维护 `supported_exchanges = ['SSE', 'SZSE', 'BSE']`（按配置受控），Phase 1 拒绝未授权扩展市场进入日线入库链路，防止未核对口径的港美股数据意外落库。
-- **原因**：既保证 Phase 1 边界清晰安全，又避免未来扩展港股/美股/期货时各处散落字符串拼接逻辑或写错上游前缀。
+    - 美股（`.US` / `.NASDAQ` / `.NYSE` → `us`，如 `AAPL.US` / `AAPL.NASDAQ` → `usAAPL`）；
+    - 国内期货按 `pytdxdata` 实际格式映射：`cffex:`（中金所，带冒号）、`shf:`（上期所，带冒号）、`dl`（大商所，2 字母无冒号，或 `dl_futures:`）、`zz`（郑商所，2 字母无冒号，或 `zz_futures:`）、`gz`（广期所，2 字母无冒号，或 `gz_futures:`）。
+  - 反向映射 `from_pytdxdata_symbol()` **仅针对双射市场**定义（`sh`→`.SH`、`sz`→`.SZ`、`bj`→`.BJ`、`hk`/`hk_gem:`→`.HK`），不对多对一的美股（`.NASDAQ`/`.NYSE`/`.US`）强行反推；在 `get_daily_data_batch` 中优先使用本次请求建立的 `pytdx_symbol → instrument_id` 显式字典回映射，避免任何反解歧义。
+  - `PytdxDataSource` 默认 `supported_exchanges = ['SSE', 'SZSE', 'BSE']`，每次映射动态以 `self.supported_exchanges` 作为 `allowed_exchanges` 门控，防止未核对口径的港美股数据在 Phase 1 意外落库。
+- **原因**：既保证 Phase 1 边界清晰安全，又避免未来扩展港股/美股/期货时写错上游前缀或把多对一映射误设计为可逆函数。
 
 ### Decision 3: 日线强制不复权、精确股数 `vol×1` 与换手率缺失语义
 - **选择**：
@@ -60,21 +61,27 @@ Quote 当前 A 股股票日线路由为 `pytdx → tencent → baostock → aksh
 - **选择**：当批量请求的窗口跨度较短（如日更场景估算 `count <= 60`）且标的数 `>= 2` 时，按 `batch_size` 分块调用 `await td.get_bars(symbol_batch, KlinePeriod.DAY, count=N, adjust=Adjust.NONE)` 利用 `pytdxdata` 多连接 TCP 流水线加速。由于 `td.get_bars(list[str], ...)` 返回的是**扁平 `list[SecurityBar]`**（每条记录携带 `.symbol`），适配层须按 `bar.symbol` 分组回映射至各请求 `instrument_id` 再分别转换；若批量调用抛出异常或请求超长历史窗口，自动降级为逐只调用并捕获单只异常，确保个别退市/异常代码不中断整批。
 - **原因**：既兑现 `pytdxdata` 50 只×10 根日线 0.48s 的核心性能优势，又维持与 `BaseDataSource` / `TdxSource` 一致的容错语义。
 
-### Decision 6: XDXR 单位精确归一化并复用 `TdxFactorEngine`
+### Decision 6: XDXR 单位精确归一化并复用 `TdxFactorEngine`（异步预取、零阻塞）
 - **选择**：
   - 经源码审计 `pytdxdata/protocol/commands/xdxr.py`（v1.0.1）与 2026-12-27 实盘抓包核实，上游解析规则为：
     - `category == 1`（除权除息）：`fenhong = raw / 10.0`（每股元）、`songzhuangu = raw / 10.0`（每股股）、`peigu = raw / 10.0`（每股股）、`peigujia = raw`（每股元，未缩放）；
     - `category in (11, 12)`（扩缩股）：`suogu = raw`（未除以 10，且 `category == 1` 时恒为 `0.0`）。
   - Quote 的 `TdxSource.get_xdxr_events()` 与 `TdxFactorEngine.calculate_day_factor()` 契约约定 `fenhong`/`songzhuangu`/`peigu` 为**每 10 股**（内部 `÷10`），`peigujia` 为**每股元**。因此在 `pytdxdata_client.py` 中集中实现 `normalize_xdxr_record()`：对 `category == 1` 记录执行 `fenhong * 10.0`、`songzhuangu * 10.0`、`peigu * 10.0`，保持 `peigujia` 与 `suogu` 原值不缩放。
-  - `PytdxDataSource.get_adjustment_factors()` 通过薄 `SimpleNamespace` 适配器向现有 `TdxFactorEngine.compute_factors()` 注入归一化后的 XDXR 事件与按需日线收盘价（优先使用 `pre_close_overrides`），不复制复权因子公式，也不修改 `TdxFactorEngine` 对 `pytdx` 的默认 `"tdx_xdxr"` 行为；返回前在 `PytdxDataSource` 侧将每条记录的 `source` 显式改写为 `"pytdxdata_xdxr"` 以区分审计来源。
-- **原因**：避免重复维护金融公式，杜绝分红/送转/配股 10 倍偏差，同时不误缩放 `peigujia`/`suogu` 且清晰区分来源。
+  - **严格避免异步事件循环阻塞/死锁**：因为 `TdxFactorEngine.compute_factors()` 是同步方法，其内部 `_build_pre_close_map()` 会同步调用 `api.get_security_bars(...)`，而 `PytdxDataSource.get_adjustment_factors()` 运行在 `asyncio` 事件循环上，绝不能在同步回调里调用 `asyncio.run()`。实现必须采用“先异步预取、再纯内存同步计算”模式：
+    1. 先 `await td.get_xdxr(psym)` 获取并归一化 `category == 1` 事件；
+    2. 检查 `[start_date, end_date]` 内哪些除权日不在 `pre_close_overrides` 中；
+    3. 仅当存在缺失除权日时，先异步 `await` 拉取覆盖 `min(missing_dates) - 30d` 至 `end_date` 的日线，将结果转为纯内存字典列表（含 `datetime` 与 `close`）；
+    4. 构造纯内存同步 `SimpleNamespace(get_xdxr_info=lambda *_: normalized_xdxr, get_security_bars=...)`（零网络 I/O）交给 `TdxFactorEngine.compute_factors()`，返回前将每条记录的 `source` 显式改写为 `"pytdxdata_xdxr"`（保持 `TdxFactorEngine` 对 `pytdx` 的默认 `"tdx_xdxr"` 不变）。
+- **原因**：避免重复维护金融公式、杜绝分红/送转/配股 10 倍偏差与事件循环死锁，同时清晰区分审计来源。
 
-### Decision 7: 受控缓存/测速目录治理、离线测试隔离与 `source_factory` 前缀防碰撞
+### Decision 7: 受控缓存治理（含内存日线缓存防陈旧）、离线测试隔离与 `source_factory` 前缀防碰撞
 - **选择**：
   - `PytdxDataRuntime` 初始化时按配置设置 `PYPYTDX_DATA_CACHE_DIR`（默认生产 `data/runtime/pytdxdata`，开发/测试通过 `scripts/quote_dev_env.sh` 统一指向 `data/QuoteBak/cache/pytdxdata`），绝不写默认 `~/.cache/pytdxdata`；离线单元测试同时支持通过 `PYPYTDX_DATA_DISABLE_PROBE=1` 与 `PYPYTDX_DATA_DISABLE_DECIMAL_SYNC=1` 阻止后台网络探测。
-  - 默认 `enable_disk_cache = false`（构造 `TdxData(cache_dir=None, ...)`），仅保留当日主机测速缓存（`hosts-today.json`）加速启动，**不在日线采集链路使用跨请求磁盘 TTL 缓存**，避免盘中未收盘 bar 缓存在磁盘上遮蔽收盘后最终 bar。
+  - **同时治理磁盘缓存与内存 TTL 缓存（关键防线）**：源码审计 `pytdxdata/cache/ttl.py` 与 `native_adapter.py` / `manager.py` 证实，即使传入 `cache_dir=None` 关闭 SQLite 磁盘缓存，`TdxData` 仍默认启用**内存 LRU 缓存**，且日线（`category="kline"`）的 TTL 为 `_until_next_midnight()`（最长 12 小时，次日 00:30 才失效）。在 Quote 常驻进程中，这会造成两个严重问题：① 盘中查询或 `health_check()` 缓存了未收盘 bar 后，收盘后日更会静默拿到盘中旧 bar；② `health_check()` 第二次调用起全走内存缓存（0 网络 I/O），服务器全挂仍误报健康。因此 `PytdxDataRuntime` 必须封装 `invalidate_cache(category, market=..., code=...)`（调用 `td._cache.invalidate(...)`，兼容 Rust `NativeCacheAdapter` 与 Python `CacheManager`）：
+    - `health_check()` 探测前**必须**先失效探针标的的 `"kline"` 缓存，确保每次健康检查都是真实网络往返；
+    - `get_daily_data()` / `get_latest_daily_data()` / `get_daily_data_batch()` 当请求窗口覆盖上海当日（`end_date.date() >= shanghai_today`）时，**必须**在拉取前失效对应标的（或整类）的 `"kline"` 内存缓存，确保盘后日更绝不被盘中残留内存缓存遮蔽；历史纯往日查询可保留缓存加速。
   - **修复 `DataSourceFactory._find_source_by_base_name` 前缀碰撞**：当前 `source_factory.py` 使用 `name.startswith(base_name)`，会导致 `"pytdxdata_a_stock".startswith("pytdx")` 为 `True`，一旦 `pytdxdata` 注册而 `pytdx` 未初始化或遍历在后，会错误劫持所有按 `'pytdx'` 查找的调用方（如 `data_manager.py` 的审计/XDXR 回填）。须改为精确基名匹配 `self._source_base_name(source) == base_name`（或 `name == base_name or name.startswith(f"{base_name}_")`）。
-- **原因**：符合 `AGENTS.md` §2.3 与 §7 缓存治理规则，保障盘后日更数据新鲜度，并根除新旧两个 TDX 数据源并存时的静默路由劫持风险。
+- **原因**：符合 `AGENTS.md` §2.3 与 §7 缓存治理规则，彻底杜绝盘中/盘后日线缓存污染与虚假健康检查，并根除新旧两个 TDX 数据源并存时的静默路由劫持风险。
 
 ### Decision 8: 面向未来扩展的复用蓝图（预留准备、不提前过度实现）
 通过 `PytdxDataRuntime.get_client()` 与集中符号映射，后续各类 `pytdxdata` 能力按需另立独立 change 接入，架构路径统一如下：
@@ -93,6 +100,7 @@ Quote 当前 A 股股票日线路由为 `pytdx → tencent → baostock → aksh
 - **[上游仓库较年轻（2026-08 起步），未来可能调整 API 或停止维护]** → 通过默认关闭并存、严格锁版本（`pytdxdata==1.0.1`）、只依赖稳定统一接口（`get_bars`/`get_xdxr`/`get_universe`）且保留已修复的 `pytdx` 作为当前主源，观察 4–8 周后再决定去留。
 - **[内置 Rust 二进制扩展 `_core.abi3.so` 在不同环境或长期运行中可能出现兼容/句柄泄漏]** → 仅在已验证的 Linux x86_64 + Python 3.11 环境锁版部署；`close()` 严格释放连接池与缓存；观察期监控进程 RSS 与打开 socket 数（`lsof` / 健康检查）。
 - **[`pytdx` 与 `pytdxdata` 并存时发生名称前缀碰撞]** → 在本 change 同步修复 `DataSourceFactory._find_source_by_base_name()` 为精确基名匹配，并补回归单测；另核实 `database/operations.py:1222` 中 `'pytdx' in source_text` 属于非官方源退市保护，对 `pytdxdata` 同样安全适用。
+- **[内存日线缓存（TTL 至次日 00:30）遮蔽收盘后最终价或导致健康检查假阳性]** → `PytdxDataRuntime` 封装 `invalidate_cache()`：`health_check()` 探测前强制失效探针标的 `"kline"` 缓存，当日窗口日线拉取前强制失效目标 `"kline"` 缓存；若上游未来改动内部 `_cache` 接口则安全回退并记告警，单测覆盖两类场景。
 - **[磁盘缓存开启可能遮蔽收盘后修正数据]** → 默认禁用磁盘数据缓存（`cache_dir=None`），仅在明确只读离线研究场景才允许按配置开启。
 - **[上游自动依赖升级误升未验证版本]** → `utils/market_dependency_versions.py` 仅将 `pytdxdata` 列入只读版本巡检列表，观察期内不加入 `auto_upgrade_packages`。
 
