@@ -21697,7 +21697,8 @@ class DataManager:
                   AND date(ex_date) BETWEEN :start_date AND :end_date
                   AND factor IS NOT NULL
                   AND factor > 0
-                  AND COALESCE(validation_result, '') NOT LIKE 'pending_%'
+                  AND (COALESCE(validation_result, '') NOT LIKE 'pending_%'
+                       OR validation_result = 'pending_cumulative_missing_pre_close')
                 ORDER BY instrument_id, ex_date
                 """,
                 query_parameters,
@@ -21727,7 +21728,15 @@ class DataManager:
                 )
             ),
         )
-        tdx_event_product_rows = build_event_product_path(tdx_rows)
+        # These rows are valid daily evidence, but a known upstream factor gap
+        # makes their cumulative path unsuitable for comparison.
+        incomplete_tdx_paths = {
+            row['instrument_id'] for row in tdx_rows
+            if row.get('validation_result') == 'pending_cumulative_missing_pre_close'
+        }
+        tdx_event_product_rows = build_event_product_path(
+            row for row in tdx_rows if row['instrument_id'] not in incomplete_tdx_paths
+        )
         tdx_path_comparison = compare_normalized_cumulative_paths(
             canonical_rows, tdx_event_product_rows
         )
@@ -38132,7 +38141,8 @@ class DataManager:
             validation_result = str(row.get('validation_result') or '')
             comparable_factor = (
                 None
-                if validation_result.startswith('pending_')
+                if (validation_result.startswith('pending_')
+                    and validation_result != 'pending_cumulative_missing_pre_close')
                 else _positive_float(row.get('factor'))
             )
             tdx_events.append({
@@ -38573,6 +38583,8 @@ class DataManager:
         per_instrument_timeout_sec: Optional[int] = 30,
         progress_log_every: int = 200,
         dry_run: bool = False,
+        *,
+        xdxr_client: Optional[Any] = None,
     ) -> Dict[str, Any]:
         """Backfill raw TDX XDXR history without dropping uncomputable events.
 
@@ -38594,10 +38606,12 @@ class DataManager:
         if unsupported:
             raise ValueError(f"Unsupported A-share exchanges: {unsupported}")
 
-        if not hasattr(self, 'source_factory') or not self.source_factory:
-            from data_sources.source_factory import get_data_source_factory
-            self.source_factory = await get_data_source_factory(self.db_ops)
-        tdx_source = self.source_factory._find_source_by_base_name('pytdx')
+        tdx_source = xdxr_client
+        if tdx_source is None:
+            if not getattr(self, 'source_factory', None):
+                from data_sources.source_factory import get_data_source_factory
+                self.source_factory = await get_data_source_factory(self.db_ops)
+            tdx_source = self.source_factory._find_source_by_base_name('pytdx')
         if not tdx_source or not hasattr(tdx_source, 'get_xdxr_events'):
             return {
                 'status': 'failed',
@@ -38643,6 +38657,18 @@ class DataManager:
         pending_factor_instrument_ids: Set[str] = set()
 
         for exchange in exchanges:
+            if xdxr_client is not None:
+                try:
+                    await xdxr_client.prepare_exchange(exchange)
+                except ConnectionError as exc:
+                    reason = str(exc)
+                    result['by_exchange'][exchange] = {
+                        'status': 'source_unavailable', 'error': reason,
+                        'processed_instruments': 0, 'errors': 1, 'timeouts': 0,
+                    }
+                    result['errors'].append(reason)
+                    result['totals']['errors'] += 1
+                    continue
             raw_instruments = await self.db_ops.get_repair_universe_instruments(
                 exchange,
                 instrument_types=['stock'],
@@ -38777,10 +38803,13 @@ class DataManager:
                     stats['existing_events_refreshed'] += len(event_dates & existing_dates)
                     derived_dates = set()
                     if not dry_run:
-                        stats['saved_events'] += await self.db_ops.save_tdx_audit_factors(
+                        saved_events = await self.db_ops.save_tdx_audit_factors(
                             raw_rows,
                             preserve_computed_fields=True,
                         )
+                        stats['saved_events'] += saved_events
+                        if xdxr_client is not None and saved_events != len(raw_rows):
+                            raise RuntimeError(f'XDXR raw write incomplete: {saved_events}/{len(raw_rows)}')
 
                     if derive_factors:
                         pre_close_overrides = await self.db_ops.get_xdxr_pre_close_overrides(
@@ -38799,6 +38828,7 @@ class DataManager:
                             datetime.combine(effective_start, datetime.min.time()),
                             datetime.combine(effective_end, datetime.max.time()),
                             pre_close_overrides=pre_close_overrides,
+                            **({'events': filtered_events} if xdxr_client is not None else {}),
                         )
                         factors = (
                             await asyncio.wait_for(factor_coro, timeout=per_instrument_timeout_sec)
@@ -38809,17 +38839,23 @@ class DataManager:
                             factor.setdefault('validation_result', 'computed_unvalidated')
                             factor.setdefault('source', 'tdx_xdxr')
                             derived_date = self._date_from_any(factor.get('ex_date'))
-                            if derived_date is not None:
+                            if derived_date is not None and not factor.get('preserve_cumulative_factor'):
                                 derived_dates.add(derived_date)
                         if factors:
                             if dry_run:
                                 stats['derived_factors'] += len(factors)
                             else:
-                                stats['derived_factors'] += await self.db_ops.save_tdx_audit_factors(
-                                    factors
-                                )
+                                saved_factors = await self.db_ops.save_tdx_audit_factors(factors)
+                                stats['derived_factors'] += saved_factors
+                                if xdxr_client is not None and saved_factors != len(factors):
+                                    raise RuntimeError(f'XDXR factor write incomplete: {saved_factors}/{len(factors)}')
 
                     pending_event_dates = event_dates - computed_dates - derived_dates
+                    if xdxr_client is not None and derive_factors:
+                        pending_event_dates.update(
+                            self._date_from_any(f.get('ex_date')) for f in factors or []
+                            if f.get('preserve_cumulative_factor')
+                        )
                     stats['pending_factors'] += len(pending_event_dates)
                     if pending_event_dates:
                         pending_factor_instrument_ids.add(instrument_id)
@@ -38898,7 +38934,10 @@ class DataManager:
             pending_factor_instrument_ids
         )
         if result['totals']['errors'] or result['totals']['timeouts']:
-            result['status'] = 'partial'
+            result['status'] = (
+                'failed' if xdxr_client is not None and not result['totals']['processed_instruments']
+                else 'partial'
+            )
         return result
 
     async def update_daily_data(self, exchanges: Optional[List[str]] = None,

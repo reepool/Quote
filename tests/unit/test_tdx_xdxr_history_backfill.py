@@ -77,6 +77,16 @@ async def test_raw_tdx_upsert_preserves_computed_fields():
     assert existing.pre_close == 10.0
     assert existing.validation_result == "all_pass"
 
+    saved = await operations.save_tdx_audit_factors([{
+        "instrument_id": "600000.SH", "ex_date": datetime(2020, 6, 1),
+        "factor": 1.1, "pre_close": 12.0, "preserve_cumulative_factor": True,
+        "validation_result": "pending_cumulative_missing_pre_close",
+    }])
+    assert saved == 1
+    assert existing.factor == 1.1
+    assert existing.cumulative_factor == 2.5
+    assert existing.validation_result == "pending_cumulative_missing_pre_close"
+
 
 class _FakeTdxSource:
     def __init__(self, factors=None):
@@ -274,3 +284,22 @@ async def test_xdxr_history_persists_confirmed_no_event_coverage():
         "latest_event_date": None,
         "ingestion_run_id": "tdx_xdxr_19901219_20201231",
     }]
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize("saved_counts", [[0, 1], [1, 0]])
+async def test_weekly_xdxr_incomplete_persistence_does_not_mark_coverage(saved_counts):
+    factor = {"instrument_id": "600000.SH", "ex_date": datetime(2020, 6, 1),
+              "factor": 1.02, "pre_close": 10.0}
+    client = _FakeTdxSource([factor])
+    client.prepare_exchange = AsyncMock()
+    manager = _build_manager(client)
+    manager.db_ops.save_tdx_audit_factors = AsyncMock(side_effect=saved_counts)
+    result = await manager.backfill_tdx_xdxr_history(
+        exchanges=["SSE"], start_date=date(2020, 1, 1), end_date=date(2020, 12, 31),
+        xdxr_client=client,
+    )
+    assert manager.db_ops.coverage_statuses == []
+    assert result["status"] == "failed" and result["totals"]["errors"] == 1
+    assert result["totals"]["processed_instruments"] == 0
+    assert "write incomplete" in result["errors"][0]

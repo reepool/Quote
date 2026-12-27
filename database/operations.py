@@ -9736,7 +9736,8 @@ class DatabaseOperations:
                             existing.source = f.get('source', 'tdx_xdxr')
                             if not preserve_computed_fields:
                                 existing.factor = float(f.get('factor', 1.0))
-                                existing.cumulative_factor = float(f.get('cumulative_factor', 1.0))
+                                if not f.get('preserve_cumulative_factor'):
+                                    existing.cumulative_factor = float(f.get('cumulative_factor', 1.0))
                                 existing.pre_close = float(f.get('pre_close', 0.0))
                                 existing.validation_result = f.get('validation_result')
                                 existing.ref_factor = (

@@ -86,7 +86,7 @@ async def test_xdxr_reconciliation_reports_overlap_and_both_single_sided_sets():
                 'instrument_id': '600000.SH',
                 'ex_date': '2020-06-01',
                 'factor': 1.1,
-                'validation_result': 'computed_unvalidated',
+                'validation_result': 'pending_cumulative_missing_pre_close',
             },
             {
                 'instrument_id': '600000.SH',

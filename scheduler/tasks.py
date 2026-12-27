@@ -8043,6 +8043,7 @@ class ScheduledTasks:
         job_config: Optional[JobConfig] = None,
     ) -> Dict[str, Any]:
         """Refresh the full TDX XDXR reference universe on a periodic schedule."""
+        from data_sources.tdx_xdxr_client import TdxXdxrClient
         from utils.a_share_historical_backfill import coerce_date
 
         task_id = "a_share_tdx_corporate_action_weekly_full_refresh"
@@ -8057,31 +8058,40 @@ class ScheduledTasks:
                 field_name="start_date",
             )
             started_at = time_module.monotonic()
-            result = await data_manager.backfill_tdx_xdxr_history(
-                exchanges=exchanges,
-                start_date=normalized_start,
-                end_date=normalized_end,
-                instrument_ids=None,
-                derive_factors=True,
-                repair_universe_mode="current_repair",
-                per_instrument_timeout_sec=int(per_instrument_timeout_sec),
-                dry_run=False,
-            )
-            result.setdefault("backtest_stages", {})[
-                "canonical_corporate_actions"
-            ] = await _run_backtest_stage(
-                "canonical_corporate_actions",
-                CanonicalCorporateActionProjector(
-                    _quote_database_path()
-                ).project,
-            )
+            async with TdxXdxrClient() as xdxr_client:
+                result = await data_manager.backfill_tdx_xdxr_history(
+                    exchanges=exchanges,
+                    start_date=normalized_start,
+                    end_date=normalized_end,
+                    instrument_ids=None,
+                    derive_factors=True,
+                    repair_universe_mode="current_repair",
+                    per_instrument_timeout_sec=int(per_instrument_timeout_sec),
+                    dry_run=False,
+                    xdxr_client=xdxr_client,
+                )
+            totals = result.get("totals") or {}
+            if totals.get("processed_instruments", 0):
+                result.setdefault("backtest_stages", {})[
+                    "canonical_corporate_actions"
+                ] = await _run_backtest_stage(
+                    "canonical_corporate_actions",
+                    CanonicalCorporateActionProjector(_quote_database_path()).project,
+                )
             result["refresh_mode"] = "full"
             result["duration_seconds"] = round(
                 time_module.monotonic() - started_at,
                 3,
             )
             if self.telegram_enabled:
-                totals = result.get("totals") or {}
+                unavailable = [exchange for exchange, stats in (result.get("by_exchange") or {}).items()
+                               if stats.get("status") == "source_unavailable"]
+                errors = result.get("errors") or []
+                reason = str(result.get("error") or (errors[0] if errors else ""))
+                reason = " ".join(reason.replace("`", "'").split())[:220]
+                details = (f"未覆盖市场: `{', '.join(unavailable)}`\n" if unavailable else "")
+                if reason:
+                    details += f"首个错误: `{reason}`\n"
                 await self._send_task_report(
                     report_data={
                         "name": "A 股 TDX 公司行动周度全市场参考刷新",
@@ -8095,6 +8105,7 @@ class ScheduledTasks:
                             f"错误: `{totals.get('errors', 0)}`；"
                             f"超时: `{totals.get('timeouts', 0)}`\n"
                             f"耗时: `{result.get('duration_seconds', 0):.1f}s`\n"
+                            f"{details}"
                             "说明: `TDX 仅为参考源，不改变 CNInfo 主源就绪度`"
                         ),
                         "result": result,
