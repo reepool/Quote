@@ -24,7 +24,7 @@
 - **THEN** `TdxData` SHALL be instantiated with `cache_dir="/path/to/cache"`
 
 ### Requirement: Extensible canonical multi-market symbol translation
-`data_sources/pytdxdata_client.py` SHALL provide deterministic symbol translation functions mapping Quote canonical `instrument_id` values to `pytdxdata` string symbols. The mapping SHALL support A-share suffixes (`.SH` → `sh`, `.SZ` → `sz`, `.BJ` → `bj`) and SHALL define extensible market adapters for future expansion (`.HK` → `hk` with 5-digit zero-padding, `.US`/`.NASDAQ`/`.NYSE` → `us`), while enforcing an `allowed_exchanges` guard so Phase 1 callers reject unenabled markets explicitly with `ValueError`.
+`data_sources/pytdxdata_client.py` SHALL provide deterministic symbol translation functions mapping Quote canonical `instrument_id` values to `pytdxdata` string symbols aligned with `pytdxdata.symbols`. The mapping SHALL support A-share suffixes (`.SH` → `sh`, `.SZ` → `sz`, `.BJ` → `bj`) and SHALL define extensible market adapters for future expansion (`.HK` main board → `hk` with 5-digit zero-padding and explicit GEM slot `hk_gem:`, `.US`/`.NASDAQ`/`.NYSE` → `us`, and domestic futures exchange aliases `cffex:`, `shf:`, `dl`, `zz`, `gz`), while enforcing an `allowed_exchanges` guard so Phase 1 callers reject unenabled markets explicitly with `ValueError`.
 
 #### Scenario: A-share canonical IDs translate with exact exchange prefixes
 - **WHEN** `to_pytdxdata_symbol` is called with `"600000.SH"`, `"000001.SZ"`, and `"920002.BJ"`
@@ -46,9 +46,13 @@
 - **THEN** `await runtime.health_check()` SHALL return `False`
 - **AND** `await runtime.start()` SHALL raise `ConnectionError`
 
-### Requirement: Dependency smoke check covers pytdxdata independently
-`scripts/dependency_smoke.py` SHALL expose a `pytdxdata` package smoke case (`--package pytdxdata`) that initializes `PytdxDataRuntime` against a temporary cache directory under `data/QuoteBak`, verifies live daily bars and XDXR retrieval, and closes cleanly. Running `--package pytdx` or other packages SHALL remain unaffected.
+### Requirement: Dependency smoke check and read-only version tracking cover pytdxdata independently
+`scripts/dependency_smoke.py` SHALL expose a `pytdxdata` package smoke case (`--package pytdxdata`) that initializes `PytdxDataRuntime` against a temporary cache directory under `data/QuoteBak`, verifies live daily bars and XDXR retrieval, and closes cleanly. Running `--package pytdx` or other packages SHALL remain unaffected. `utils/market_dependency_versions.py` SHALL register `pytdxdata` in `DEFAULT_MARKET_DEPENDENCIES` for read-only PyPI version tracking without adding it to `auto_upgrade_packages` during the observation period.
 
 #### Scenario: Smoke CLI lists and isolates pytdxdata case
 - **WHEN** `scripts/dependency_smoke.py --list-cases --package pytdxdata` is executed
 - **THEN** it SHALL report the `pytdxdata` smoke case without running other dependency checks
+
+#### Scenario: Dependency version tracker includes pytdxdata
+- **WHEN** `utils.market_dependency_versions.DEFAULT_MARKET_DEPENDENCIES` is inspected
+- **THEN** it SHALL include an entry for `pytdxdata` matching distribution `"pytdxdata"`

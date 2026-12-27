@@ -13,6 +13,7 @@ Quote 的 A 股高速日线主源与 `tdx_xdxr` 审计链路长期依赖 `pytdx 
 
 - 新增依赖与运行环境适配：
   - `requirements.txt` 锁定 `pytdxdata==1.0.1`（不安装 `pandas`/`polars`/`uvloop` 等可选 extras）；
+  - `utils/market_dependency_versions.py` 的 `DEFAULT_MARKET_DEPENDENCIES` 登记 `pytdxdata`（仅只读版本检查，观察期内不加入自动升级列表）；
   - `scripts/dependency_smoke.py` 新增 `pytdxdata` 冒烟用例。
 - 新增共享运行时与协议边界层 `data_sources/pytdxdata_client.py`（`PytdxDataRuntime`）：
   - 统一管理 `pytdxdata.TdxData` 的生命周期（`start` / `close` / `health_check` / `reconnect`）、连接池上限、受控缓存目录（`PYPYTDX_DATA_CACHE_DIR`）与日线盘后磁盘缓存开关；
@@ -23,7 +24,7 @@ Quote 的 A 股高速日线主源与 `tdx_xdxr` 审计链路长期依赖 `pytdx 
   - `get_xdxr_events` / `get_adjustment_factors`：获取 `category=1` 除权除息事件，完成单位归一化后复用既有 `TdxFactorEngine` 进行复权因子审计；
   - `get_instrument_list`：辅助用途（沪/深经 `get_universe` 过滤股票前缀，北交所按协议限制返回 `[]`，不进入主数据权威路由）。
 - 工厂、配置与口径登记接线：
-  - `data_sources/source_factory.py` 增加 `pytdxdata` 实例创建与 `tdx_xdxr` / 路由识别支持；
+  - `data_sources/source_factory.py` 增加 `pytdxdata` 实例创建支持，并修复 `_find_source_by_base_name()` 的前缀碰撞 Bug（避免 `"pytdxdata_a_stock".startswith("pytdx")` 误把 `pytdxdata` 当作 `pytdx` 返回）；
   - `data_sources/__init__.py` 导出 `pytdxdata_client`、`pytdxdata_source`；
   - `data_sources/adjustment_config.py` 新增 `DataSourceAdjustment.PYTDXDATA` 非复权声明；
   - `research/quote_read_semantics.py` 将 `"pytdxdata"` 加入 `MISSING_TURNOVER_SOURCES`；
@@ -47,6 +48,6 @@ Quote 的 A 股高速日线主源与 `tdx_xdxr` 审计链路长期依赖 `pytdx 
 
 ## Impact
 
-- 代码：`data_sources/pytdxdata_client.py`（新增）、`data_sources/pytdxdata_source.py`（新增）、`data_sources/source_factory.py`、`data_sources/__init__.py`、`data_sources/adjustment_config.py`、`research/quote_read_semantics.py`、`config/03_data.json`、`requirements.txt`、`scripts/dependency_smoke.py`、`docs/configuration/config_file.md`。
+- 代码：`data_sources/pytdxdata_client.py`（新增）、`data_sources/pytdxdata_source.py`（新增）、`data_sources/source_factory.py`、`data_sources/__init__.py`、`data_sources/adjustment_config.py`、`research/quote_read_semantics.py`、`utils/market_dependency_versions.py`、`config/03_data.json`、`requirements.txt`、`scripts/dependency_smoke.py`、`docs/configuration/config_file.md`。
 - 测试：新增离线单元测试 `tests/unit/test_data_sources/test_pytdxdata_source.py`（覆盖符号映射、精确股数 `vol×1`、XDXR 单位归一化、`pre_close` 回看、`year=0` 过滤、批量隔离、缓存目录隔离、异常分级与工厂注册/禁用）；实盘验收使用受控联网环境交叉对账 `pytdx` / `tencent` / `baostock` 样本并运行 `dependency_smoke.py --package pytdxdata`。
 - 架构治理合规：遵循 `docs/development/project_development_governance.md`——`PytdxDataSource` 与 `PytdxDataRuntime` 仅拥有上游协议与源字段语义，canonical 写入 owner 仍归 `DataManager → database/operations.py`；不修改 `data_manager.py`、`research/storage.py`、`scheduler/tasks.py`、`api/routes.py`；不为未来能力提前建设未使用的数据表或平台框架，仅保留轻量的运行时复用边界。
