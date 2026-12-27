@@ -21,9 +21,9 @@ from datetime import datetime, timedelta
 from typing import Any, Dict, List, Optional, Tuple
 
 from pytdx.base_socket_client import TrafficStatSocket
-from pytdx.hq import TdxHq_API
 
 from .base_source import BaseDataSource, RateLimitConfig
+from .tdx_compat import CompatibleTdxHqAPI as TdxHq_API
 from .tdx_hq_extra_hosts import SUPPLEMENTAL_HQ_HOSTS
 
 tdx_logger = logging.getLogger("tdx_source")

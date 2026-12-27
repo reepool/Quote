@@ -26,11 +26,11 @@ QUOTE_BAK = PROJECT_ROOT / "data" / "QuoteBak"
 
 def _pytdx_daily_bars() -> Any:
     from data_sources.tdx_source import (
+        TdxHq_API,
         TdxIPManager,
         close_tdx_socket,
         first_parseable_daily_bars,
     )
-    from pytdx.hq import TdxHq_API
 
     manager = TdxIPManager()
     manager.refresh(force=True)

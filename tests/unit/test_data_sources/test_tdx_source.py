@@ -1454,3 +1454,111 @@ class TestPytdxZeroHostFactoryFallback:
         assert rows == quote
         baostock.get_daily_data.assert_awaited()
 
+
+class TestCompatibleTdxHqAPI:
+    """2026-12 pytdx 握手兼容与证券列表 GBK 容错单元测试。"""
+
+    def test_setup_sends_only_cmd1_and_cmd2_without_setup_cmd3(self):
+        import socket
+        import struct
+        from pytdx.base_socket_client import TrafficStatSocket
+        from pytdx.parser.setup_commands import SetupCmd1, SetupCmd2, SetupCmd3
+        from data_sources.tdx_compat import CompatibleTdxHqAPI
+
+        sent_payloads: list[bytes] = []
+        reply_body = b"\x00\x00"
+        reply_frame = struct.pack("<IIIHH", 0, 0, 0, len(reply_body), len(reply_body)) + reply_body
+        inbox = bytearray(reply_frame * 2)
+
+        sock = TrafficStatSocket(socket.AF_INET, socket.SOCK_STREAM)
+
+        def fake_send(data: bytes, flags: int = 0) -> int:
+            sent_payloads.append(bytes(data))
+            return len(data)
+
+        def fake_recv(bufsize: int, flags: int = 0) -> bytes:
+            n = min(bufsize, len(inbox))
+            chunk = bytes(inbox[:n])
+            del inbox[:n]
+            return chunk
+
+        sock.send = fake_send
+        sock.recv = fake_recv
+
+        try:
+            api = CompatibleTdxHqAPI(heartbeat=False, auto_retry=False, raise_exception=True)
+            api.client = sock
+            api.setup()
+        finally:
+            sock.close()
+
+        cmd1 = SetupCmd1(None)
+        cmd1.setup()
+        cmd2 = SetupCmd2(None)
+        cmd2.setup()
+        cmd3 = SetupCmd3(None)
+        cmd3.setup()
+        assert sent_payloads == [cmd1.send_pkg, cmd2.send_pkg]
+        assert cmd3.send_pkg not in sent_payloads
+
+    def test_get_security_list_tolerates_truncated_gbk_name(self):
+        import socket
+        import struct
+        from pytdx.base_socket_client import TrafficStatSocket
+        from data_sources.tdx_compat import CompatibleTdxHqAPI
+
+        row_truncated = struct.pack(
+            "<6sH8s4sBI4s",
+            b"880999",
+            100,
+            b"ChatGPT\xb8",
+            b"\x00\x00\x00\x00",
+            2,
+            0,
+            b"\x00\x00\x00\x00",
+        )
+        row_valid = struct.pack(
+            "<6sH8s4sBI4s",
+            b"600000",
+            100,
+            "浦发银行".encode("gbk").ljust(8, b"\x00"),
+            b"\x00\x00\x00\x00",
+            2,
+            0,
+            b"\x00\x00\x00\x00",
+        )
+        body = struct.pack("<H", 2) + row_truncated + row_valid
+        frame = struct.pack("<IIIHH", 0, 0, 0, len(body), len(body)) + body
+        inbox = bytearray(frame)
+
+        sock = TrafficStatSocket(socket.AF_INET, socket.SOCK_STREAM)
+        sock.send = lambda data, flags=0: len(data)
+
+        def fake_recv(bufsize: int, flags: int = 0) -> bytes:
+            n = min(bufsize, len(inbox))
+            chunk = bytes(inbox[:n])
+            del inbox[:n]
+            return chunk
+
+        sock.recv = fake_recv
+
+        try:
+            api = CompatibleTdxHqAPI(heartbeat=False, auto_retry=False, raise_exception=True)
+            api.client = sock
+            rows = api.get_security_list(1, 0)
+        finally:
+            sock.close()
+
+        assert len(rows) == 2
+        assert rows[0]["code"] == "880999"
+        assert rows[0]["name"] == "ChatGPT"
+        assert rows[1]["code"] == "600000"
+        assert rows[1]["name"] == "浦发银行"
+
+    def test_callers_use_compatible_tdx_api(self):
+        from data_sources import tdx_source
+        from data_sources.tdx_compat import CompatibleTdxHqAPI
+        from research.providers import pytdx_support
+
+        assert tdx_source.TdxHq_API is CompatibleTdxHqAPI
+        assert pytdx_support.TdxHq_API is CompatibleTdxHqAPI
