@@ -320,6 +320,26 @@
       "max_requests_per_hour": 300000,
       "max_requests_per_day": 5000000
     },
+    "pytdxdata": {
+      "enabled": true,
+      "exchanges_supported": [
+        "a_stock"
+      ],
+      "timeout_sec": 5.0,
+      "pool_min": 3,
+      "pool_max": 12,
+      "std_pool_cap": 4,
+      "mac_pool_cap": 2,
+      "ex_pool_cap": 2,
+      "max_inflight": 32,
+      "cache_dir": "data/runtime/pytdxdata",
+      "enable_disk_cache": false,
+      "retry_times": 3,
+      "retry_interval": 1.0,
+      "max_requests_per_minute": 6000,
+      "max_requests_per_hour": 300000,
+      "max_requests_per_day": 5000000
+    },
     "tencent": {
       "enabled": true,
       "exchanges_supported": [
@@ -518,6 +538,7 @@
       "SSE": {
         "stock": [
           "pytdx",
+          "pytdxdata",
           "tencent",
           "baostock",
           "akshare"
@@ -531,6 +552,7 @@
       "SZSE": {
         "stock": [
           "pytdx",
+          "pytdxdata",
           "tencent",
           "baostock",
           "akshare"
@@ -544,6 +566,7 @@
       "BSE": {
         "stock": [
           "pytdx",
+          "pytdxdata",
           "tencent",
           "akshare"
         ],

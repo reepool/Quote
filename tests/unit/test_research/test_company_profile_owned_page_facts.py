@@ -22,6 +22,8 @@ from research.company_profile.core_assessment_projection import (
     project_core_assessment,
 )
 from research.company_profile.core_evidence_selection import (
+    CoreEvidenceSpan,
+    _prepared_evidence,
     project_owned_page_facts,
     select_core_evidence,
 )
@@ -531,6 +533,38 @@ def test_company_total_alone_keeps_revenue_model_numeric_total_only():
     assessment = project_core_assessment(report=report, task_results=(result,))
     assert assessment.revenue_model.answered is False
     assert assessment.revenue_model.missing_reason == "numeric_total_only"
+
+
+def test_prepared_evidence_identity_includes_section_title():
+    report = _report(instrument_id="600000.SH", report_id="asset-evidence-id")
+    spans = (
+        CoreEvidenceSpan(
+            page=71,
+            section_title="利润表分析",
+            excerpt="同一摘录",
+            bounded_quote="同一摘录",
+            chapter_task="extract_segment_financials",
+            field_ids=("operating_revenue",),
+        ),
+        CoreEvidenceSpan(
+            page=71,
+            section_title="营业收入和营业成本情况",
+            excerpt="同一摘录",
+            bounded_quote="同一摘录",
+            chapter_task="extract_segment_financials",
+            field_ids=("operating_revenue",),
+        ),
+    )
+
+    prepared = [
+        item.evidence for span in spans for item in _prepared_evidence(report, span)
+    ]
+
+    assert len({item.evidence_id for item in prepared}) == 2
+    assert {item.section_title for item in prepared} == {
+        "利润表分析",
+        "营业收入和营业成本情况",
+    }
 
 
 def test_spdb_income_analysis_projects_group_mix_and_skips_business_total():

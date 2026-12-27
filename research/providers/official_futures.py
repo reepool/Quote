@@ -1832,7 +1832,12 @@ class OfficialFuturesMarketDataProvider:
             for symbol, url in sorted(page_map.items()):
                 try:
                     html = self._request_gfex_product_rule_page(session, url, symbol)
-                    spec = self._parse_gfex_product_page_html(html, symbol=symbol, source_url=url)
+                    spec = self._parse_gfex_product_page_html(
+                        html,
+                        symbol=symbol,
+                        source_url=url,
+                        adapter_cfg=adapter_cfg,
+                    )
                 except Exception as exc:
                     failures[symbol] = str(exc)
                     continue
@@ -2628,7 +2633,14 @@ class OfficialFuturesMarketDataProvider:
             field_sources=field_sources,
         )
 
-    def _parse_gfex_product_page_html(self, html: str, *, symbol: str, source_url: str) -> FuturesProductSpec:
+    def _parse_gfex_product_page_html(
+        self,
+        html: str,
+        *,
+        symbol: str,
+        source_url: str,
+        adapter_cfg: Optional[Mapping[str, Any]] = None,
+    ) -> FuturesProductSpec:
         texts = _html_text_chunks(html)
         field_map = {
             "product_name": _field_after_label(texts, ("交易品种",)) or _gfex_meta_content(html, "ColumnName"),
@@ -2647,6 +2659,13 @@ class OfficialFuturesMarketDataProvider:
         currency = "CNY" if unit.startswith("CNY/") or "人民币" in quote_unit_text or "元" in quote_unit_text else ""
         multiplier = _first_number(field_map.get("trade_unit"))
         tick_size = _first_number(field_map.get("tick_size"))
+        category, category_source = _category_from_adapter_rules(
+            adapter_cfg or {},
+            symbol=product_symbol,
+            name=name,
+            source_url=source_url,
+            page_text=" ".join(texts[:300]),
+        )
         source_ref = source_url
         field_sources = {
             field_name: {
@@ -2663,10 +2682,17 @@ class OfficialFuturesMarketDataProvider:
             )
             if value not in (None, "")
         }
+        if category:
+            field_sources["category"] = {
+                "source_type": "governed_rule_metadata",
+                "source_ref": category_source,
+                "quality_flag": "governed_rule_verified",
+            }
         return FuturesProductSpec(
             exchange="GFEX",
             symbol=product_symbol,
             name=name,
+            category=category,
             currency=currency or "CNY",
             unit=unit,
             contract_multiplier=multiplier,
@@ -2674,12 +2700,15 @@ class OfficialFuturesMarketDataProvider:
             source_profile="exchange_official_product_rule_page",
             source_interface="official_gfex_product_page",
             source_url=source_url,
-            quality_flag="official_product_spec_partial",
+            quality_flag="official_product_spec_complete" if category and name and unit and currency else "official_product_spec_partial",
             evidence={
                 "field_map": {key: value for key, value in field_map.items() if value},
                 "source_limitations": [
-                    "gfex_product_page_does_not_provide_project_category",
+                    "gfex_product_page_category_uses_governed_rules"
+                    if category
+                    else "gfex_product_page_does_not_provide_project_category"
                 ],
+                "category_rule_source": category_source if category else "",
             },
             field_sources=field_sources,
         )
@@ -3087,8 +3116,16 @@ class OfficialFuturesMarketDataProvider:
                 instrument_id=series.instrument_id,
                 exchange=row.exchange,
                 exchange_contract_code=row.contract,
-                contract_month=infer_contract_month(row.contract),
-                delivery_month=infer_contract_month(row.contract),
+                contract_month=infer_contract_month(
+                    row.contract,
+                    exchange=row.exchange,
+                    trade_date=row.trade_date,
+                ),
+                delivery_month=infer_contract_month(
+                    row.contract,
+                    exchange=row.exchange,
+                    trade_date=row.trade_date,
+                ),
                 currency=series.currency or "CNY",
                 unit=series.unit,
                 active=True,

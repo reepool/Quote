@@ -25,6 +25,7 @@ from .akshare_source import AkShareSource
 from .tushare_source import TushareSource
 from .baostock_source import BaostockSource
 from .tdx_source import TdxSource
+from .pytdxdata_source import PytdxDataSource
 from .tencent_source import TencentSource
 from .official_index_source import CNIndexSource, CSIndexSource
 from .a_share_official_stock_master import AShareOfficialStockMasterSource
@@ -170,6 +171,8 @@ class DataSourceFactory:
                 host_probe_timeout_sec=source_config.get('host_probe_timeout_sec', 0.7),
                 host_refresh_deadline_sec=source_config.get('host_refresh_deadline_sec', 8),
             )
+        elif source_name == 'pytdxdata':
+            return PytdxDataSource(instance_name, rate_limit_config, config=source_config)
         elif source_name == 'baostock':
             connection_timeout = source_config.get(
                 'connection_timeout',
@@ -268,9 +271,13 @@ class DataSourceFactory:
             )
 
     def _find_source_by_base_name(self, base_name: str) -> Optional[BaseDataSource]:
-        """按数据源基名称查找已注册的实例 (如 'baostock' 匹配 'baostock_a_stock')"""
+        """按数据源基名称查找已注册的实例 (精确基名匹配, 避免 pytdx 与 pytdxdata 前缀碰撞)"""
         for name, source in self.sources.items():
-            if name.startswith(base_name):
+            if (
+                self._source_base_name(source) == base_name
+                or name == base_name
+                or name.startswith(f"{base_name}_")
+            ):
                 return source
         return None
 
@@ -1534,6 +1541,35 @@ class DataSourceFactory:
             )
         return kept
 
+    async def _validate_csindex_distinct_traded_sessions(
+        self, data: List[Dict[str, Any]], *, exchange: str,
+        start_date: datetime, end_date: datetime, symbol: str,
+    ) -> bool:
+        """Reject an apparent duplicated traded bar before a fallback or write."""
+        fields = ('open', 'high', 'low', 'close', 'volume', 'amount')
+        by_date = {}
+        for row in data:
+            day = self._quote_date(row.get('time'))
+            if day is None:
+                continue
+            try:
+                values = tuple(float(row[key]) for key in fields)
+            except (KeyError, TypeError, ValueError, OverflowError):
+                continue
+            if values[-2] > 0 and values[-1] > 0:
+                by_date[day] = values
+        if len(by_date) < 2:
+            return True
+        sessions = sorted(set(await self._get_requested_trading_days(exchange, start_date, end_date)))
+        for first, second in zip(sessions, sessions[1:]):
+            if first in by_date and by_date[first] == by_date.get(second):
+                ds_logger.warning(
+                    '[DataSourceFactory] Duplicate traded CSIndex bars for %s on %s and %s; trying fallback',
+                    symbol, first, second,
+                )
+                return False
+        return True
+
     async def _validate_daily_date_coverage(
         self,
         data: List[Dict[str, Any]],
@@ -1553,6 +1589,12 @@ class DataSourceFactory:
                 (instrument_type or "stock").lower() == "index",
             )
         )
+        if end_date and (instrument_type or '').lower() == 'index' and (
+            source_name == 'csindex' or source_name.startswith('csindex_')
+        ) and not await self._validate_csindex_distinct_traded_sessions(
+            data, exchange=exchange, start_date=start_date, end_date=end_date, symbol=symbol,
+        ):
+            return False
         if not require_end_date_coverage or not end_date:
             return True
 

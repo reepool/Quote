@@ -8,7 +8,8 @@ Responsibilities:
 - Idempotent skipping of companies already persisted in ``output_root`` with a
   valid ``CompanyProfileRuntimeRecordV3`` matching the same ``document_version``.
 - Bounded local PDF pre-parsing (``pdfium_native``) with zero-text scanned PDF
-  detection (``6.HM1``) and bounded optional ``pdfium_paddleocr_cpu`` fallback.
+  detection (``6.HM1``) and bounded GPU-first OCR fallback
+  (``pdfium_paddleocr_gpu`` when available, else ``pdfium_paddleocr_cpu``).
 - Bounded company-level concurrency (default 16, clamped 1..20) with launch
   stagger, delegating every company directly to the single authoritative owner
   ``research.company_profile.task_entry.execute_configured_task`` (never
@@ -54,6 +55,11 @@ from research.company_profile import task_entry
 from research.company_profile.operations import (
     DEFAULT_OUTPUT_ROOT,
     OfficialAnnualReportPageSource,
+)
+from research.company_profile.reads import (
+    READ_INDEX_FILENAME,
+    CompanyProfileReadService,
+    _CompanyProfileReadIndex,
 )
 from research.company_profile.runtime import COMMON_CORE_STORAGE_NAMESPACE
 from research.company_profile.task_entry import (
@@ -500,13 +506,21 @@ def discover_batch_candidates(
 def find_existing_document_versions(output_root: Path) -> dict[str, set[str]]:
     """Return {instrument_id: {document_version, ...}} for valid persisted v3 records.
 
-    Uses lightweight structural JSON validation instead of full Pydantic deep-copy
-    snapshot loading so scanning thousands of persisted workpapers stays sub-second
-    and bounded in memory.
+    Reuses the derived per-root SQLite read index when present so resuming a
+    multi-thousand-company batch completes in milliseconds, falling back cleanly
+    to lightweight structural JSON scanning otherwise.
     """
     namespace_root = output_root / COMMON_CORE_STORAGE_NAMESPACE
     if not namespace_root.is_dir():
         return {}
+    if (output_root / READ_INDEX_FILENAME).is_file():
+        try:
+            return CompanyProfileReadService(output_root).find_reviewed_document_versions()
+        except (OSError, sqlite3.Error) as exc:
+            logger.warning(
+                "company_profile_annual_batch_sync read-index lookup failed (%s); falling back to JSON scan",
+                exc,
+            )
     existing: dict[str, set[str]] = {}
     for path in namespace_root.glob("*.json"):
         if not path.is_file():
@@ -663,6 +677,20 @@ class _PinnedPdfArtifactStore(BusinessProfilePdfArtifactStore):
         return self._artifact
 
 
+def _resolve_ocr_engine_profile() -> str:
+    """Prefer configured/approved GPU OCR profile, falling back to CPU OCR."""
+    configured = str(os.environ.get("QUOTE_PDF_ENGINE_PROFILE") or "").strip()
+    if configured in {"pdfium_paddleocr_gpu", "pdfium_paddleocr_cpu"}:
+        return configured
+    gpu_worker = str(os.environ.get("QUOTE_PDF_GPU_OCR_WORKER") or "").strip()
+    gpu_approved = (
+        str(os.environ.get("QUOTE_PDF_GPU_CANARY_APPROVED") or "").strip().lower()
+    )
+    if gpu_worker and gpu_approved in {"1", "true", "yes", "on"}:
+        return "pdfium_paddleocr_gpu"
+    return "pdfium_paddleocr_cpu"
+
+
 def _preparse_candidate_pdf(
     candidate: BatchCandidate,
     *,
@@ -695,29 +723,57 @@ def _preparse_candidate_pdf(
                 "ocr_required_pages": len(artifact.ocr_required_pages),
             }
         try:
+            ocr_profile = _resolve_ocr_engine_profile()
+            target_pages = list(artifact.ocr_required_pages)
+            # ``section_extract`` enforces ``max_ocr_pages=20`` per call; on GPU
+            # we process up to ``DEFAULT_ZERO_TEXT_DISCOVERY_PAGES`` (40 pages)
+            # in 20-page chunks so Section 3 (MD&A) is covered without full-book
+            # OCR, while CPU stays bounded to a single 20-page pass.
+            chunk_size = 20
+            max_chunks = 2 if ocr_profile == "pdfium_paddleocr_gpu" else 1
+            chunks = [
+                target_pages[idx : idx + chunk_size]
+                for idx in range(0, len(target_pages), chunk_size)
+            ][:max_chunks]
+            logger.info(
+                "[CompanyProfileBatch] running local OCR fallback for %s profile=%s pages=%d chunks=%d",
+                candidate.instrument_id,
+                ocr_profile,
+                sum(len(chunk) for chunk in chunks),
+                len(chunks),
+            )
             ocr_extractor = BusinessProfilePdfArtifactExtractor(
-                engine_profile="pdfium_paddleocr_cpu"
+                engine_profile=ocr_profile
             )
-            recovered = ocr_extractor.extract_bytes(
-                pdf_path.read_bytes(),
-                source_file_id=candidate.asset_id,
-                source_pdf_path=str(pdf_path),
-                target_page_numbers=artifact.ocr_required_pages,
-                ocr_mode="section_extract",
-                recovery_policy="force_ocr",
-            )
-            has_readable_text = any(
-                bool(str(page.text or "").strip())
-                and page.native_text_status in {"extracted", "ocr"}
-                for page in recovered.pages
-            )
-            if recovered.status != "parse_failed" and has_readable_text:
-                merged = merge_business_profile_pdf_artifacts(artifact, recovered)
+            pdf_bytes = pdf_path.read_bytes()
+            merged = artifact
+            any_recovered = False
+            for chunk in chunks:
+                recovered = ocr_extractor.extract_bytes(
+                    pdf_bytes,
+                    source_file_id=candidate.asset_id,
+                    source_pdf_path=str(pdf_path),
+                    target_page_numbers=chunk,
+                    ocr_mode="section_extract",
+                    recovery_policy="force_ocr",
+                )
+                chunk_has_text = any(
+                    bool(str(page.text or "").strip())
+                    and page.native_text_status in {"extracted", "ocr"}
+                    for page in recovered.pages
+                )
+                if recovered.status != "parse_failed" and chunk_has_text:
+                    merged = merge_business_profile_pdf_artifacts(merged, recovered)
+                    any_recovered = True
+                elif not any_recovered:
+                    break
+            if any_recovered:
                 return {
                     "status": "ready",
                     "artifact": merged,
                     "page_count": merged.page_count,
                     "ocr_recovered": True,
+                    "ocr_profile": ocr_profile,
                 }
         except Exception as exc:  # noqa: BLE001 - unavailable local OCR degrades to skip
             logger.warning(
@@ -839,8 +895,17 @@ def _publish_staged_v3_outputs(
 
     dest_ns = output_root / COMMON_CORE_STORAGE_NAMESPACE
     dest_ns.mkdir(parents=True, exist_ok=True)
+    read_index = (
+        _CompanyProfileReadIndex(output_root)
+        if (output_root / READ_INDEX_FILENAME).is_file()
+        else None
+    )
     for filename, raw_bytes in validated_files:
-        _write_bytes_atomic(dest_ns / filename, raw_bytes)
+        dest_path = dest_ns / filename
+        _write_bytes_atomic(dest_path, raw_bytes)
+        if read_index is not None:
+            with contextlib.suppress(OSError, sqlite3.Error):
+                read_index.upsert_file(dest_path)
     return len(validated_files)
 
 

@@ -19,6 +19,19 @@ from utils.code_utils import convert_to_database_format
 router = APIRouter(tags=["Research"])
 
 
+def release_native_heap() -> None:
+    """Return freed allocator arenas to the OS after a profile read."""
+    import gc
+    import ctypes
+    gc.collect()
+    try:
+        ctypes.CDLL("libc.so.6").malloc_trim(0)
+    except OSError:
+        return
+
+
+
+
 @lru_cache(maxsize=4)
 def _annual_profile_reader_for_root(root: str) -> CompanyProfileReadService:
     """Retain lazy reader validation across requests for this exact local root."""
@@ -143,10 +156,41 @@ async def get_annual_company_profile_task_result(
 
 @router.get("/research/company/annual-profiles")
 async def get_annual_company_profile_catalog(
+    instrument_id: str | None = None,
+    exchange: str | None = None,
+    review_status: str | None = None,
+    fiscal_year: int | None = None,
+    latest_only: bool = False,
+    limit: int | None = None,
+    offset: int = 0,
     reader: CompanyProfileReadService = Depends(annual_profile_reader),
 ):
-    """Discover saved research content, review states and gap elements locally."""
-    return await asyncio.to_thread(reader.research_profile_catalog)
+    """List saved profile headers. Do not project workpapers on this route."""
+    try:
+        if offset < 0:
+            raise ValueError("offset must be >= 0")
+        if limit is not None and limit < 1:
+            raise ValueError("limit must be >= 1")
+        normalized_instrument = (
+            convert_to_database_format(instrument_id.strip())
+            if instrument_id is not None and instrument_id.strip()
+            else None
+        )
+        return await asyncio.to_thread(
+            reader.research_profile_index,
+            instrument_id=normalized_instrument,
+            exchange=exchange,
+            review_status=review_status,
+            fiscal_year=fiscal_year,
+            latest_only=latest_only,
+            limit=limit,
+            offset=offset,
+        )
+    except ValueError as exc:
+        raise HTTPException(status_code=422, detail=str(exc)) from exc
+    finally:
+        reader.release_retained_validation()
+        release_native_heap()
 
 
 @router.post("/research/company/annual-profiles/query")
@@ -160,6 +204,9 @@ async def query_annual_company_profiles(
         return await asyncio.to_thread(reader.research_profiles, instruments)
     except ValueError as exc:
         raise HTTPException(status_code=422, detail=str(exc)) from exc
+    finally:
+        reader.release_retained_validation()
+        release_native_heap()
 
 
 @router.get("/research/company/{instrument_id}/annual-profile")
@@ -173,6 +220,9 @@ async def get_annual_company_profile(
         raise HTTPException(status_code=404, detail=str(exc)) from exc
     except ValueError as exc:
         raise HTTPException(status_code=422, detail=str(exc)) from exc
+    finally:
+        reader.release_retained_validation()
+        release_native_heap()
 
 
 @router.post("/research/company/{instrument_id}/annual-profile/enrichment-plan")

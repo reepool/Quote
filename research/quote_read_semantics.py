@@ -12,7 +12,7 @@ import pandas as pd
 
 from utils.date_utils import DateUtils
 
-MISSING_TURNOVER_SOURCES = frozenset({"pytdx", "tencent"})
+MISSING_TURNOVER_SOURCES = frozenset({"pytdx", "pytdxdata", "tencent"})
 
 
 def finite_number(value: Any) -> bool:

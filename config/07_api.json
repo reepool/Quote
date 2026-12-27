@@ -21,6 +21,13 @@
           "queue_timeout_seconds": 120,
           "busy_status_code": 503,
           "retry_after_seconds": 30
+        },
+        "/api/v1/research/company/annual-profiles": {
+          "active_limit": 1,
+          "queue_limit": 4,
+          "queue_timeout_seconds": 30,
+          "busy_status_code": 503,
+          "retry_after_seconds": 5
         }
       }
     },

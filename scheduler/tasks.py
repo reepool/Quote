@@ -4407,6 +4407,30 @@ def _format_risk_free_rate_sync_report(result: Dict[str, Any]) -> str:
     return "\n".join(lines)
 
 
+def _unmapped_100ppi_names(warnings: List[Any]) -> List[str]:
+    """Return Chinese product names skipped because they have no formal series."""
+    names: List[str] = []
+    seen = set()
+    for item in warnings:
+        if not isinstance(item, dict) or item.get("reason") != "unmapped_100ppi_symbol_skipped":
+            continue
+        for name in item.get("names") or []:
+            text = str(name or "").strip()
+            if text and text not in seen:
+                seen.add(text)
+                names.append(text)
+    return names
+
+
+def _format_special_commodity_warning(item: Any) -> str:
+    """Render one operator warning. Unmapped 100ppi names ask for a human decision."""
+    if isinstance(item, dict) and item.get("reason") == "unmapped_100ppi_symbol_skipped":
+        names = _unmapped_100ppi_names([item])
+        listed = "、".join(names) if names else "未知"
+        return f"出现未收录品种：{listed}。已跳过该行，其他品种继续入库。请人工干预。"
+    return str(item)
+
+
 def _format_special_commodity_scheduler_report(
     result: Dict[str, Any], *, title: str = "特殊商品数据维护"
 ) -> str:
@@ -4423,6 +4447,13 @@ def _format_special_commodity_scheduler_report(
         "",
         f"状态: `{status}` ({label})",
     ]
+    unmapped_names = _unmapped_100ppi_names(warnings)
+    if unmapped_names:
+        lines.append(
+            "未收录品种: `"
+            + "、".join(unmapped_names)
+            + "`。已跳过该行，其他品种继续入库。请人工干预。"
+        )
     if result.get("run_id") is not None:
         lines.append(f"run_id: `{result.get('run_id')}`")
     elif result.get("run_ids"):
@@ -4630,7 +4661,15 @@ def _format_special_commodity_scheduler_report(
     if detailed and blockers:
         lines.extend(["", "阻断:", "```text", "\n".join(str(item) for item in blockers[:12]), "```"])
     if detailed and warnings:
-        lines.extend(["", "告警:", "```text", "\n".join(str(item) for item in warnings[:12]), "```"])
+        lines.extend(
+            [
+                "",
+                "告警:",
+                "```text",
+                "\n".join(_format_special_commodity_warning(item) for item in warnings[:12]),
+                "```",
+            ]
+        )
     notes = result.get("notes") or []
     if notes:
         lines.extend(["", "说明:", "```text", "\n".join(str(item) for item in notes[:12]), "```"])
@@ -13903,8 +13942,7 @@ class ScheduledTasks:
                 check_results.append({"check_name": "磁盘空间", "result": "充足", "status_icon": "✅"}) # TODO: 实际应根据_check_disk_space的返回值判断
             # 内存使用检查
             if check_memory_usage:
-                # _check_memory_usage 内部会记录警告，这里假设它成功则为正常
-                check_results.append({"check_name": "内存使用", "result": "正常", "status_icon": "✅"}) # TODO: 实际应根据_check_memory_usage的返回值判断
+                check_results.append(await self._check_memory_usage(memory_threshold_percent))
             # 孤儿浏览器进程清理
             if check_orphan_processes:
                 if orphan_sweep.get("error"):
@@ -14425,27 +14463,34 @@ class ScheduledTasks:
         except Exception as e:
             scheduler_logger.error(f"[Scheduler] Failed to check disk space: {e}")
 
-    async def _check_memory_usage(self, threshold_percent: int):
-        """检查内存使用情况"""
+    async def _check_memory_usage(self, threshold_percent: int) -> dict:
+        """检查整机占用和本进程 RSS，并返回报告行。"""
         try:
             import psutil
 
             memory = psutil.virtual_memory()
-            used_percent = memory.percent
-
-            if used_percent > threshold_percent:
-                warning_msg = f"内存使用率过高: {used_percent:.1f}%, 阈值 {threshold_percent}%"
-                scheduler_logger.warning(warning_msg)
+            used_percent = float(memory.percent)
+            process_rss_mb = psutil.Process().memory_info().rss / (1024 * 1024)
+            high = used_percent > threshold_percent
+            detail = (
+                f"内存使用率过高: {used_percent:.1f}%, 阈值 {threshold_percent}%, "
+                f"主进程 RSS {process_rss_mb:.0f}MB"
+                if high else
+                f"正常: 整机 {used_percent:.1f}%, 主进程 RSS {process_rss_mb:.0f}MB"
+            )
+            if high:
+                scheduler_logger.warning(detail)
                 if self.telegram_enabled:
                     try:
-                        await self.bot.send_task_notification(warning_msg, "system_health_check", "warning")
+                        await self.bot.send_task_notification(detail, "system_health_check", "warning")
                     except Exception as notify_error:
                         scheduler_logger.error(f"[Scheduler] Failed to send notification: {notify_error}")
             else:
                 scheduler_logger.debug(f"[Scheduler] Memory usage OK: {used_percent:.1f}%")
-
+            return {"check_name": "内存使用", "result": detail, "status_icon": "⚠️" if high else "✅"}
         except Exception as e:
             scheduler_logger.error(f"[Scheduler] Failed to check memory usage: {e}")
+            return {"check_name": "内存使用", "result": f"检查失败: {e}", "status_icon": "❌"}
 
     async def _check_telegram_connection(self):
         """检查Telegram连接状态并尝试修复"""

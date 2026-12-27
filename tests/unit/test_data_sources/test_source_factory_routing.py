@@ -909,3 +909,37 @@ class TestSourceFactoryRouting:
         self.csindex.get_daily_data.assert_awaited_once()
         self.baostock.get_daily_data.assert_not_awaited()
         assert self.factory.db_ops.get_trading_days.await_count == 1
+
+
+    @pytest.mark.asyncio
+    @pytest.mark.parametrize('identical,positive,expect_backup', [(True, True, True), (False, True, False), (True, False, False)])
+    async def test_csindex_adjacent_duplicate_traded_bars(self, identical, positive, expect_backup):
+        first, last = datetime(2026, 6, 15), datetime(2026, 6, 16)
+        self.factory.db_ops.get_trading_days = AsyncMock(return_value=[first.date(), last.date()])
+        def bar(time, close, source):
+            return dict(instrument_id='000300.SH', time=time, open=close-1, high=close+1, low=close-2,
+                        close=close, volume=10000 if positive else 0, amount=30000 if positive else 0, source=source)
+        self.csindex.get_daily_data.return_value = [bar(last, 105, 'csindex'), bar(first, 105 if identical else 100, 'csindex')]
+        self.baostock.get_daily_data.return_value = [bar(first, 100, 'baostock'), bar(last, 105, 'baostock')]
+        rows = await self.factory.get_daily_data('SSE', '000300.SH', '000300', first, last, instrument_type='index')
+        assert len(rows) == 2
+        assert {row['source'] for row in rows} == {'baostock' if expect_backup else 'csindex'}
+        assert self.baostock.get_daily_data.await_count == int(expect_backup)
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize('instrument,kind,api,expected', [
+    ('000688.SH', 'index', 'index_zh_hist_em', 929919200),
+    ('00700.HK', 'stock', 'stock_hk_hist_em', 9299192),
+])
+async def test_akshare_index_volume_normalizes_lots_without_rescaling_hk(monkeypatch, instrument, kind, api, expected):
+    import pandas as pd
+    from data_sources import akshare_source
+    result = pd.DataFrame([{'日期':'2026-06-16','开盘':100,'最高':105,'最低':99,'收盘':103,
+                            '成交量':9299192,'成交额':73070259098.4}])
+    monkeypatch.setattr(akshare_source.ak, api, lambda **kwargs: result.copy())
+    source = akshare_source.AkShareSource('fixture')
+    day = datetime(2026, 6, 16)
+    rows = await source.get_daily_data(instrument, instrument.split('.')[0], day, day, instrument_type=kind)
+    assert rows[0]['volume'] == expected
+    assert rows[0]['amount'] == 73070259098.4

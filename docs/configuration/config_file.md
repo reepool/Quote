@@ -990,6 +990,38 @@
 - **`host_probe_workers`** / **`host_probe_timeout_sec`**: 刷新探针线程数（默认 16）和单次 socket 超时（默认 0.7 秒）。socket 超时不是整段 refresh 的证明。
 - 以上三个探针项均可省略，省略时使用上述默认值。零可选节点时 pytdx 初始化失败，日线路由按现有 `pytdx -> baostock -> akshare` 由后续源接管。
 
+### data_sources_config.pytdxdata
+
+```json
+{
+  "pytdxdata": {
+    "enabled": true,
+    "exchanges_supported": [
+      "a_stock"
+    ],
+    "timeout_sec": 5.0,
+    "pool_min": 3,
+    "pool_max": 12,
+    "std_pool_cap": 4,
+    "mac_pool_cap": 2,
+    "ex_pool_cap": 2,
+    "max_inflight": 32,
+    "cache_dir": "data/runtime/pytdxdata",
+    "enable_disk_cache": false,
+    "retry_times": 3,
+    "retry_interval": 1.0,
+    "max_requests_per_minute": 6000,
+    "max_requests_per_hour": 300000,
+    "max_requests_per_day": 5000000
+  }
+}
+```
+
+- 基于 `pytdxdata`（纯 `asyncio` + Rust `abi3` 核心）的新一代通达信数据源，与既有 `pytdx` 并存；当前已启用并在 `routing.daily.{SSE,SZSE,BSE}.stock` 中排在 `pytdx` 之后作为第 2 备源（可将 `enabled` 改回 `false` 零代码回滚）。
+- **`cache_dir`**: 用于隔离 `PYPYTDX_DATA_CACHE_DIR`（当日节点测速与小数位缓存），禁止写默认用户主目录；开发/测试环境下应指向 `data/QuoteBak`。
+- **`enable_disk_cache`**: 默认 `false`（构造 `TdxData(cache_dir=None)` 关闭 SQLite 磁盘缓存），且当日窗口日线与健康检查前会自动失效内存 `"kline"` 缓存，避免盘中未收盘 bar 遮蔽收盘后最终数据。
+- **金融口径**：日线强制 `Adjust.NONE` 不复权，成交量原始单位已是精确股数（`×1`，绝不再乘 100），换手率恒为 `None`；XDXR 事件已从每股归一为每 10 股以复用 `TdxFactorEngine`（返回 `source="pytdxdata_xdxr"`）。
+
 ### data_sources_config.baostock
 
 ```json

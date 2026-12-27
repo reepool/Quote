@@ -70,14 +70,16 @@ Upstream tasks1–4 are existing implementation; do not duplicate that work or d
 
 ### 6.GX bounded review-effect validation and stage decision
 
-
 Observed outcome: all six once-authorized source-review chains completed, with eighteen accepted repairs independently source-checked. The frozen diagnostic gate failed: two of four proved errors were detected/handled and zero of four disclosure-state expansions narrowed, while all twenty-four controls retained core meaning (two controls had imperfect earlier own-source support, disclosed separately). Valid initial/final responses were all Grok; six Sol attempts returned503 and consumed existing recovery reservations. Preserve the original thin-operator false stop of completed_with_open_findings, continue only the four unused slots with the same original clock/plans/app and retain both operator histories. Main119/601 and old scores remain unchanged. This direction is closed without another cohort or third review; see the card result and quality.json.
+
 The user approved the combined next development slice after GW research delivery closed. Reuse the six actual original review-input drafts/sources behind GW's eight residuals, including the saved YuanDa supplemental draft rather than an unrelated unreviewed first-read root. Freeze eight challenge targets and twenty-four independently source-supported correct controls outside model inputs. Run only the original review_batch path with the repaired existing v10 guidance and unchanged source/identity checks; no new selection, extraction, enrichment, semantic rules or main-store writes. Actual models, source support, uncertainty, false restrictions and resources are separate observations, not a new overall99% or unseen20 score. Concrete supplier-call ceilings and authorization must match executable plans before sending. The card is company-profile-review-effect-and-stage-decision-card.md; if no meaningful improvement appears, close this direction rather than adding rounds.
+
 ### 6.GW research API delivery and fallible model review
 
 Reuse the existing writer and read projection to append the twenty GV guarded research profiles without changing any existing99/555 file or promoting pending readings. Preserve exact record bytes/identities, prior corrections, independent restrictions and explicit gaps; verify fresh queries/export and actual LAN detail/batch equality. The card introduces no supplier calls, model window, shared pool changes or production task enablement.
 
 Classify each residual against saved raw responses and actual members. A review pool is not evidence that a distinct high-capability model handled every request; correlated semantic errors may survive both stages. Fix only demonstrated implementation defects. Reuse source-native uncertainty and existing local restrictions instead of semantic regexes, new mandatory fields, recursive review or voting. Report supported/error/unconfirmed objects and coverage under the unchanged denominator; do not turn unknowns into errors or exclude them to claim99%. If bounded, evidenced improvements still cannot meet the frozen automatic-quality target, retain limited research use and stop expansion rather than repeatedly switching samples. See product3.2.6, acceptance4.4 and company-profile-research-api-and-model-limits-card.md.
+
 ### 6.GV saved-review repair and remaining research delivery
 
 The user authorized one combined delivery card: reconsume exact original Jinhua/Tielong opinions through the existing TaskService, send only their missing repair and own-final stages, diagnose the ownership-column input and process the thirteen undispatched reports once. An explicit saved-response policy binds the original seed/report/evidence/author/hash and preserves historical accepted/rejected corrections. A new optional v10 source frame inherits v9 selection and discloses the limits of mixed-language spacing; it does not restore cells or guess relationships. Two real continuations completed with four new physical requests; seven new revisions have independent source support. Old GU results remain failed.
@@ -732,6 +734,30 @@ LLM语义分析可直接产出结构化底稿，不强制另发source_inventory�
 
 **当前审核§230（2026-11-09）：** §229安全纠证结案接受，旧业务2/2未过结束。新[原文锚点三视图切片](company-core-source-reference-delivery-card.md)复用Evidence/原文偏移/compact evidence_catalog，让模型选择本次已发送源引用，程序还原原文，不以重抄quote/页码为正常前提。显式opt-in协议/身份、schema/producer/consumer/计量同版，旧v3按旧身份消费；源目录不带候选答案，定位和语义/主要条件覆盖分开。完整三视图正常与直接限用原入口同卡交，正常验证最多2次/一次合并返修；真实/探针/binding/生产0，不建来源平台/双writer、不恢复旧授权，每轮清理。以下为历史决策。
 
+**当前审核§221/用户批准§222（2026-11-08）：** `ec9452c2`的原条件最新覆盖、多页原文修复及正确限用工程有限通过，结束6.AP/源审纠错卡，不补非阻塞模拟。用户已新批准[一次常规真实观察](company-core-routine-observation-card.md)：仅造纸正式年报全新处理，120000/900秒/16含2恢复、官方DeepSeek，初始0/1，无旧语义/银行/十家/后继/充值。B清理/必要窄接入/冻结后直接执行；失败保部分停、成功仍独立源核，不自加S1或生产权限；每轮清理，旧成绩/失败不改。以下为历史依据。
+
+**当前审核§219（2026-11-08）：** `6d39631c`一次有编号修复/原入口三读部分接受；未修复条件可因另一已核claim.condition_ids带其ID被消主要缺口，A同入口已复现。原卡§6只合并修有据纠正→当前条件覆盖的有效依赖、必要表头/单位/续页及原多子句业务证明，不把同编号或后置表标题当语义支持，不新号/平台/预算。原两次上限不重置、零真实调用，逐轮清理，旧成绩/生产不变。以下为历史。
+
+**当前审核§217/验收§7.97（2026-11-07）：** `de8e6926`安全撤销接受、B43整卡结束。A依用户本轮发卡要求明确选定[源审纠错后的整公司交付](company-core-source-recovery-card.md)：保存原失败源候选及身份，在最终成稿/覆盖前一次公司级有据修复/精确定位，再核实际对象覆盖，不能由维度/ID末端豁免主要缺口。独立无候选源发现与修复分开，修不好的主要条件仍false；合法主营小计不当禁词、不替代公司总额。原owner/网关/writer复用，必要小协议同步，不建平台。新零调用工程生效、真实未授权，逐轮清理，原失败/质量/生产不变。以下为历史决策。
+
+**当前审核§215（2026-11-07）：** B43原入口/公共网关/单writer/三读工程接通接受，但`4aa683cf`按维度已有主张豁免未定位主要条件，A同入口反例无相关处置检查仍判完整。两次修正已用，业务方案停止；唯一[B43§9](b43-company-core-delivery-card.md#9-215裁决停止b43业务修补仅做安全纠错与清理)只撤销错误完成豁免/保有效部分/直接验证/清理，不继续逼S41 true、不新增替代协议/平台或自动第三轮/B44/付费。原质量、常规资源、历史结果及生产不变。以下均保留原决策背景，不作新执行授权。
+
+**当前发卡§211/B43（2026-11-06）：** 用户要求将复盘落实到新B卡，A采用公司级有限阶段替代页/条件已尝试循环；在原owner/正式源/网关/对象/单writer内做最小充分实现，不恢复§42或新建平台。先正常完整核心到持久三读，再直接限用/S41现实回归；empty负例/请求发出不能替代成功路径，未变证据复用。B同窗自主P0—P3，A只核主交付/直接风险；连续两次无端到端交付停止自动续卡。唯一合同[b43-company-core-delivery-card.md](b43-company-core-delivery-card.md)工程已生效、模型/探针/binding0，每轮清理，原成绩/质量/生产不变。
+
+**当前审核§210/候选§43（2026-11-06）：** §42局部补发接受，但empty负例不证明正常公司收束，按约结束当前实现方向，不自动新修补卡。保局部成果/原事实不reset；候选替代是原owner内公司级有限源审→整稿→支持/覆盖→至多一次必要扩读/补稿→终态，非页/条件已尝试循环，不建平台/双writer。须用户选择路线后才能明确实施授权，目前仅清理收尾、模型/探针/binding0，原产品/质量/常规预算及生产不变。以下为历史。
+
+**当前审核§208/卡§42（2026-11-06）：** 结束单遍选页/写核后即返回不完整的交付策略。S41实际总额问题在p16已composed后加入却未发，角色缺口未驱动新处理扩读，无资源拒发，不据此换模型或加额。原owner改为问题/有效覆盖级推进，已有答案先覆盖、已读未答先成稿、缺源才章节定向无候选读源，保原有效结果和预算/服务/无进展终态；不新建通用planner/状态机平台。§42工程零模型/探针/binding，原真实失败/成绩/生产不变，逐轮清理；以下均为历史决策。
+
+**当前审核§205/卡§40（2026-11-05）：** §39已测诊断有限通过结束，不继续日志平台。只读官方说明确认省略thinking/reasoning_effort默认思考，A选择本任务官方DeepSeek显式`thinking.type=disabled`；模式纳入处理身份、公共网关payload和准入计量，其他任务/第三方/共享默认不变。不得改reasoning为答案、不把新参数追认S38根因，不承诺供应商遵守或核心必过。零模型/探针/binding，工程后再裁真实合同，每轮清理/原成绩和生产不变；以下为历史。
+
+**当前审核§203/卡§39（2026-11-05）：** §38失败止于官方DeepSeek流式HTTP200空正文，usage2137、输出1000，finish_reason未保存。不能归因模型语义。零外呼诊断先修空正文前finish/usage提取、SSE事件摘要和截断/空正文/reasoning-only分类；不重跑真实、不切模型、不加额。工程仍不成则交A/用户裁决新路由/合同，逐轮清理，旧成绩/生产不变。
+
+**当前审核§200/卡§38待授权（2026-11-05）：** §37工程有限通过并结束，meter任务导航/正文later0，真实11条件/累计已用下先草稿后必要p13成立。未变核心三读复用，不再模拟准备；不据此承诺新模型完整性或常规资源。下一拟仅造纸一次120000/900秒/16含2恢复、官方DeepSeek/禁旧语义的新真实合同，待用户明确批准，批准前调用/探针/binding0。批准后同卡冻结执行，失败保结果即停，无银行/十家/追加窗/充值；逐轮清理，旧成绩/质量/生产不变。以下为历史决策。
+
+**当前审核§198/卡§37.5（2026-11-05）：** 接受meter/wire同源及固定核心协议；替代未完成，首个请求可发不等于旧尾额退出。仅收原导航/正文实际调用点及正确原页/非空条件/累计已用回归，复用未变三读，不造大mock/架构。真实调用/探针/binding0，旧结果/质量/常规资源不变，逐轮清理；以下均为历史。
+
+**当前审核§196/卡§37（2026-11-04）：** 显式结束§36全量未来成稿/核验尾额占用策略，保主体/字段/截断修复及清理成果。替代路径按本任务生效配置与完整实际请求同账准入，必要源独立、少数跨章草稿即时持久、按实际主张核支持/覆盖；不增加新owner/预算平台。预测尾额和经验6倍不再作为第二硬门槛，不把它们当供应商硬限或unknown结算；实际超额/unknown/必要未读照原合同保留。仅新工程授权，真实调用/探针/binding0，每轮先清后做/收尾，工程成立后另裁真实合同；以下均为历史。
+
 **2026-11-04审核§192/卡§36（当前）：** §35观察失败停止，不再当前组合付费微窗。先分程序辅助事实误提问、固定尾额阻断必要补源、模型生成/核验和接口输出约束责任；不将未发送页归罪模型。原owner一次必要本地修正/直接回归及唯一后续方案，模型请求/探针/binding0，不改共享配置/自选新模型或预算。每轮清本人无用制品、权威证据/正式源/冻结合同保护，不另建平台。原S1/S32及生产边界不变。以下为历史安排。
 
 **2026-11-04审核§189/卡§35（当前）：** §34工程有限通过，不再以静态准备压额；八目标长度只是预留估计，实际源/草稿/检查完整目标仍逐笔准入、不得限制真实主业或裁限定。导航包含在同公司账本，入口按已用余额重包首源，未计导航的阶段表不能作全公司达标。拟仅造纸一次常规额度新处理，禁旧语义/固定样例/银行/十家/后继，待用户明确新授权；当前0/1、无新外呼。输出实控/费用未知如实保风险，观察后才裁质量和资源/后续同版方案，原分数/S2/生产不变。以下为历史安排。
@@ -780,6 +806,32 @@ LLM语义分析可直接产出结构化底稿，不强制另发source_inventory�
 当时原21次累计1778073账本/126物理，383786余额重分配给22/23；该旧授权现已关闭，原合同、失败及unknown保留。
 
 ## Current execution decision
+
+2026-11-08最新依据审核§221及用户明确批准§222：工程在已验证范围收口，唯一`company-core-routine-observation-card.md`真实一次合同生效、初始0/1。A本轮不代发、B冻结后直接执行；不再重复请批/交模拟准备卡，不变质量或常规资源边界，逐轮清理。以下为历史依据，不恢复旧授权。
+
+2026-11-08最新依据审核§219：当前唯一执行源审纠错卡§6同卡合并修正，修复通道部分接受、主验收未过。不因claim编号或简化样例true放行付费；零模型/探针/可发送binding/生产/扩样，原上限不重置、每轮清理，以下为历史依据。
+
+2026-11-07最新按审核§217，B43§9安全收尾验收结束，原业务主验收不改。当前新合同为`company-core-source-recovery-card.md`，A已明确实质重整源条件纠正的业务位置与公司交付目标，不是旧次数恢复；零模型/探针/可发送binding/生产写入，工程通过后真实另裁。以下为历史依据。
+
+2026-11-07最新按审核§215，B43两次修正到限、业务主验收未通过，停止当前方案继续核心补答。仅卡§9安全纠错/保有效部分/直接验证/清理生效；真实模型、探针、可发送binding、生产写入均0。安全收尾不自动成为新完整交付就绪，不第三轮/换号或付费，恢复开发须有实质重整裁决。以下为历史依据，不再决定当前执行范围。
+
+2026-11-06最新按用户落实复盘要求/§211/验收§7.96，B43为唯一生效零调用工程卡，不再等待用户重复选择普通实现方案。主验收是正常完整核心＋正确限用及原owner持久三读，B同窗实施/A末端审核，逐轮清理；新增真实费用/权限/样本或产品变化另批。以下旧候选/停止说明不再决定当前实施范围。
+
+2026-11-06最新依据审核§210/验收§7.95，§42未通过并结束当前实现方向；无可继续的修补/模拟/付费任务，B仅保必要证据/清理。§43仅候选、未生效，待用户路线选择，任何后续真实合同另批。下文旧活动说明不再授权执行。
+
+2026-11-06最新依据审核§208/验收§7.94，§41一次真实失败结束，当前唯一§42公司核心缺口闭环工程；停止单遍策略付费，不续额/补句/换模型/启银行十家。零模型/探针/binding，每轮清理和原源/首次/并行保护按§42，下文旧活动说明不再授权执行。
+
+2026-11-05最新依据审核§205/验收§7.93，§39结束，当前唯一§40本任务显式非思考接入，零模型/探针/binding；不再默认模式付费试跑、不改共享配置/启其他公司。具体边界/清理按§40，下文旧活动说明不再授权执行。
+
+2026-11-05最新依据审核§203/验收§7.92，§38结束失败，当前唯一§39零外呼流式响应诊断；模型调用/探针/binding0，不续同路由、不启动其他公司。原S32/S1/质量/生产不变，清理按§39。
+
+2026-11-05授权§201已明确批准且仅批准§38这一次，B先清理/必要窄接入/冻结后直接执行，不再等A确认。原120000/900秒/16含2恢复、官方DeepSeek/禁旧语义/无银行十家后继追加窗充值保持，登记0/1，A未代建绑定/外呼；下文待批准为历史状态，不扩权限。
+
+2026-11-05最新依据审核§200/验收§7.91，§37工程结束，下一§38一次常规造纸真实验证待用户新授权；批准前真实调用/探针/binding0，不再离线大模拟，不借旧额/开启银行十家。具体执行和清理按§38，下文旧活动说明不再授权执行。
+
+2026-11-05最新唯一§37.5/验收§7.90，依据审核§198；§37局部接受、活动旧门槛及用例实际状态仍阻塞。同卡收口不新增§38或真实授权，保护首次/正式源/共享配置及并行，每轮清本人无用物。下文此前活动说明不再授权执行。
+
+2026-11-04最新唯一§37/验收§7.89，依据审核§196；§36结束、旧尾额策略不续，新工程替代范围和止损见当前卡。真实模型调用/探针/可发送binding0，原S1/S32/质量/S2/生产不变；下文此前活动说明不再授权执行。
 
 2026-11-04唯一§36/验收§7.87，§35一次1/1失败已停止；当前无新模型外呼授权。按Decisions首段分清应用与模型/接口责任并交唯一下步方案，逐轮清垃圾；不得恢复旧运行/自动开§37。以下为历史裁决。
 

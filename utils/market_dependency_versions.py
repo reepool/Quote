@@ -21,6 +21,7 @@ from utils.http_transport import HttpTlsConfig, urlopen_bytes
 
 DEFAULT_MARKET_DEPENDENCIES: List[Dict[str, str]] = [
     {"name": "pytdx", "distribution": "pytdx"},
+    {"name": "pytdxdata", "distribution": "pytdxdata"},
     {"name": "baostock", "distribution": "baostock"},
     {"name": "akshare", "distribution": "akshare"},
     {"name": "akshare_proxy_patch", "distribution": "akshare-proxy-patch"},

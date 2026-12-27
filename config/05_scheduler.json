@@ -1616,6 +1616,8 @@
             "cn_100ppi_lpg",
             "cn_100ppi_natural_rubber",
             "cn_100ppi_softwood_pulp",
+            "cn_100ppi_corrugated_base_paper",
+            "cn_100ppi_lithium_hydroxide",
             "cn_nbs_thermal_coal",
             "cn_coal_bspi",
             "cn_coal_bspi_cctda"

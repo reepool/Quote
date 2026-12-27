@@ -1555,3 +1555,206 @@ def test_hm3_task_entry_constructs_isolated_llm_client_registries(tmp_path, monk
         captured_clients[0].pool_coordinator_registry
         is not captured_clients[1].pool_coordinator_registry
     )
+
+
+def test_hm1_resolve_ocr_engine_profile_prefers_gpu_over_cpu(monkeypatch):
+    monkeypatch.delenv("QUOTE_PDF_ENGINE_PROFILE", raising=False)
+    monkeypatch.delenv("QUOTE_PDF_GPU_OCR_WORKER", raising=False)
+    monkeypatch.delenv("QUOTE_PDF_GPU_CANARY_APPROVED", raising=False)
+    assert batch_service._resolve_ocr_engine_profile() == "pdfium_paddleocr_cpu"
+
+    monkeypatch.setenv("QUOTE_PDF_GPU_OCR_WORKER", "/opt/gpu/bin/python ocr_worker.py")
+    monkeypatch.setenv("QUOTE_PDF_GPU_CANARY_APPROVED", "1")
+    assert batch_service._resolve_ocr_engine_profile() == "pdfium_paddleocr_gpu"
+
+    monkeypatch.setenv("QUOTE_PDF_ENGINE_PROFILE", "pdfium_paddleocr_cpu")
+    assert batch_service._resolve_ocr_engine_profile() == "pdfium_paddleocr_cpu"
+
+    monkeypatch.setenv("QUOTE_PDF_ENGINE_PROFILE", "pdfium_paddleocr_gpu")
+    assert batch_service._resolve_ocr_engine_profile() == "pdfium_paddleocr_gpu"
+
+    # Non-OCR native profile falls through to GPU worker availability check.
+    monkeypatch.setenv("QUOTE_PDF_ENGINE_PROFILE", "pdfium_native")
+    assert batch_service._resolve_ocr_engine_profile() == "pdfium_paddleocr_gpu"
+
+
+def test_hm3_publish_staged_upserts_read_index_and_find_existing_uses_index(
+    tmp_path, monkeypatch
+):
+    from research.company_profile.reads import (
+        READ_INDEX_FILENAME,
+        CompanyProfileReadService,
+    )
+
+    output_root = tmp_path / "output"
+    staged_root = tmp_path / "staged"
+    doc_ver_1 = "1" * 64
+    doc_ver_2 = "2" * 64
+
+    _persist_valid_v3_record(
+        output_root,
+        instrument_id="600519.SH",
+        document_version=doc_ver_1,
+        report_id="rep-1",
+        work_id="wk-600519-1",
+        review_status="completed",
+    )
+    reader = CompanyProfileReadService(output_root)
+    reader.ensure_index()
+    assert (output_root / READ_INDEX_FILENAME).is_file()
+
+    # Stage a second company's reviewed V3 output and publish atomically.
+    _persist_valid_v3_record(
+        staged_root,
+        instrument_id="000001.SZ",
+        document_version=doc_ver_2,
+        report_id="rep-2",
+        work_id="wk-000001-1",
+        review_status="completed_with_open_findings",
+    )
+    published = _publish_staged_v3_outputs(
+        staged_root,
+        output_root,
+        expected_instrument_id="000001.SZ",
+        expected_document_version=doc_ver_2,
+    )
+    assert published == 1
+
+    # find_existing_document_versions must use the read index with ZERO JSON file reads.
+    observed_json_reads: list[Path] = []
+    real_read_bytes = Path.read_bytes
+
+    def spy_read_bytes(self: Path) -> bytes:
+        if self.suffix == ".json":
+            observed_json_reads.append(self)
+        return real_read_bytes(self)
+
+    monkeypatch.setattr(Path, "read_bytes", spy_read_bytes)
+    existing = find_existing_document_versions(output_root)
+    assert observed_json_reads == []
+    assert existing == {
+        "600519.SH": {doc_ver_1},
+        "000001.SZ": {doc_ver_2},
+    }
+
+
+def test_layout_whitespace_bloat_falls_back_only_bloated_page_and_preserves_normal_tables(
+    monkeypatch,
+):
+    from research.company_profile.workpaper_sections import (
+        _is_layout_whitespace_bloated,
+        extract_selected_layout,
+    )
+    from research.document_processing.pdf.core import (
+        NativePage,
+        NativeResult,
+        PypdfNativeAdapter,
+    )
+
+    normal_native = "营业收入（元） 41,756,479,557.71 34,596,123,962.95 20.70%\n" * 25
+    normal_layout = ("营业收入（元）      41,756,479,557.71      34,596,123,962.95      20.70%\n") * 25
+    assert not _is_layout_whitespace_bloated(normal_layout, normal_native)
+
+    bloated_native = "六、主要会计数据和财务指标\n营业收入（元） 41,756,479,557.71 34,596,123,962.95\n" * 15
+    bloated_layout = ("六、主要会计数据和财务指标" + (" " * 1400) + "\n") * 16
+    assert _is_layout_whitespace_bloated(bloated_layout, bloated_native)
+
+    def _fake_extract(self, content, *, target_pages=(), **kwargs):
+        return NativeResult(
+            2,
+            (
+                NativePage(1, normal_layout, 0.01, ()),
+                NativePage(2, bloated_layout, 0.01, ()),
+            ),
+            (),
+            "test",
+        )
+
+    monkeypatch.setattr(PypdfNativeAdapter, "extract", _fake_extract)
+    out = extract_selected_layout(
+        b"%PDF-1.4 dummy",
+        (1, 2),
+        native_pages=(
+            {"page_number": 1, "text": normal_native},
+            {"page_number": 2, "text": bloated_native},
+        ),
+    )
+    assert out[0]["page"] == 1
+    assert out[0]["text"] == normal_layout  # Normal table layout untouched byte-for-byte.
+    assert out[0]["extraction_method"] == "shared-pdf-pypdf-layout.v1"
+    assert "layout_limitation" not in out[0]
+
+    assert out[1]["page"] == 2
+    assert out[1]["text"] == bloated_native  # Bloated page falls back to clean native text.
+    assert out[1]["extraction_method"] == "shared-native-text-fallback.v1"
+    assert "布局空格异常膨胀" in out[1]["layout_limitation"]
+
+
+def test_numeric_table_row_filters_multi_column_financial_rows_and_preserves_headings():
+    from research.company_profile.workpaper_sections import _numeric_table_row
+
+    assert _numeric_table_row(
+        "一、上年年末余额 4,573,796,639.00 16,519,038,914.74 405,138,429.06"
+    )
+    assert _numeric_table_row(
+        "（4）资产总额 88,017,918,649.84 812,815,944.34 -6,092,315.42"
+    )
+    assert _numeric_table_row("（1）毛利率 12.34% 15.67% 18.90%")
+    # Real headings must never be filtered.
+    assert not _numeric_table_row("第三节 管理层讨论与分析")
+    assert not _numeric_table_row("一、2025年营业收入与利润情况")
+    assert not _numeric_table_row("（一）主营业务分产品情况（2024-2025年）")
+    assert not _numeric_table_row("3.7 研发投入情况")
+
+
+def test_selection_section_rows_prunes_tiny_deep_bullets_only_when_oversized():
+    from research.company_profile.workpaper_llm import _selection_section_rows
+    from research.company_profile.workpaper_sections import IndexedSection
+
+    def _sec(sid: str, path: tuple[str, ...], level: int, chars: int) -> IndexedSection:
+        return IndexedSection(
+            section_id=sid,
+            section_path=path,
+            start_page=1,
+            start_offset=0,
+            end_page=1,
+            end_offset=chars,
+            characters=chars,
+            level=level,
+        )
+
+    parent = _sec("section-0001", ("第三节 管理层讨论与分析",), 0, 20_000)
+    sub = _sec("section-0002", ("第三节 管理层讨论与分析", "1、业务资格"), 3, 5_000)
+    big_deep = _sec(
+        "section-0003",
+        ("第三节 管理层讨论与分析", "1、业务资格", "（1）核心分部说明"),
+        5,
+        2_500,
+    )
+    tiny_bullets = [
+        _sec(
+            f"section-{i + 4:04d}",
+            (
+                "第三节 管理层讨论与分析",
+                "1、业务资格",
+                f"（{i + 2}）子公司持有编号为 {i:08d} 的经营证券期货业务许可证备案登记表",
+            ),
+            5,
+            80,
+        )
+        for i in range(60)
+    ]
+    index = (parent, sub, big_deep, *tiny_bullets)
+    path_ids = {s.section_path: s.section_id for s in index}
+
+    # Under budget: exact full list preserved including tiny deep bullets.
+    full = _selection_section_rows(index, path_ids, include_deep=True, max_bytes=500_000)
+    assert len(full) == len(index)
+
+    # Over budget: tiny level>=4 bullets pruned; level<=3 + substantial level>=4 preserved.
+    pruned = _selection_section_rows(index, path_ids, include_deep=True, max_bytes=1_000)
+    pruned_ids = [row[0] for row in pruned]
+    assert pruned_ids == ["section-0001", "section-0002", "section-0003"]
+    assert pruned[2][1] == "section-0002"
+
+

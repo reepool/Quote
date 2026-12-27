@@ -748,6 +748,9 @@ class AkShareSource(BaseDataSource):
 
         available_mapping = {col: new_col for col, new_col in column_mapping.items() if col in data.columns}
         data = data.rename(columns=available_mapping)
+        if instrument_type == 'index' and suffix in ('SH', 'SZ', 'BJ') and 'volume' in data.columns:
+            # index_zh_hist_em reports lots; Quote stores A-share index volume in shares.
+            data['volume'] = pd.to_numeric(data['volume'], errors='coerce') * 100
 
         akshare_logger.debug(f"[{self.name}] Columns after mapping: {list(data.columns)}")
 

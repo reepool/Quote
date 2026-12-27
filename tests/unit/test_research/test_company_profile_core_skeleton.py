@@ -279,6 +279,21 @@ def _chapter(chapters, task: ChapterTask):
     return next(item for item in chapters if item.chapter_task == task)
 
 
+def test_income_analysis_heading_activates_financial_chapter():
+    chapters = select_activated_chapters(
+        (
+            {
+                "page": 71,
+                "text": "3.7 利润表分析\n单位：人民币百万元\n营业收入 173,964",
+            },
+        )
+    )
+
+    assert _chapter(chapters, ChapterTask.EXTRACT_SEGMENT_FINANCIALS).status == (
+        "activated"
+    )
+
+
 def test_toc_does_not_activate_segment_or_quantity_against_evidence():
     pages = (
         {

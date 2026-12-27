@@ -8,16 +8,24 @@ trading, and price-sensitivity consumers unauthorized.
 
 from __future__ import annotations
 
+import contextlib
 import csv
+import errno
 import fcntl
 import hashlib
 import json
+import logging
 import os
 import re
+import sqlite3
+import stat
+import tempfile
 import threading
 from collections import Counter
 from collections.abc import Iterator, Mapping, Sequence
+from concurrent.futures import ThreadPoolExecutor
 from contextlib import contextmanager
+from datetime import datetime, timezone
 from html import escape
 from pathlib import Path
 from typing import Any
@@ -50,6 +58,8 @@ from research.company_profile.stage4_restricted_read import (
 
 PROFILE_SCHEMA_VERSION = "company_profile_common_core_profile.v1"
 EXPORT_SCHEMA_VERSION = "company_profile_common_core_export.v1"
+READ_INDEX_FILENAME = "company_profile_read_index.sqlite3"
+READ_INDEX_SCHEMA_VERSION = "1"
 COMMODITY_CONSUMER_AUTHORIZATION = {
     "dcf": False,
     "trading": False,
@@ -60,6 +70,901 @@ _RUNTIME_ADAPTER = TypeAdapter(
     CompanyProfileRuntimeRecordV3 | CompanyProfileRuntimeRecordV2 | CompanyProfileRuntimeRecord
 )
 _SAFE_NAME = re.compile(r"[^A-Za-z0-9._-]+")
+_FISCAL_YEAR_RE = re.compile(r"^\s*(\d{4})\b")
+_REVIEWED_STATUSES = frozenset({"completed", "completed_with_open_findings"})
+_EXCHANGE_ALIASES = {
+    "SH": "SH",
+    "SSE": "SH",
+    "SZ": "SZ",
+    "SZSE": "SZ",
+    "BJ": "BJ",
+    "BSE": "BJ",
+}
+_PARALLEL_PARSE_THRESHOLD = 100
+_PARALLEL_PARSE_WORKERS = 8
+_RECORD_FILE_COLUMNS = (
+    "filename",
+    "size_bytes",
+    "mtime_ns",
+    "st_ino",
+    "source_sha256",
+    "parse_status",
+    "schema_version",
+    "work_id",
+    "instrument_id",
+    "exchange",
+    "report_period",
+    "fiscal_year",
+    "document_type",
+    "document_version",
+    "review_status",
+    "is_enrichment",
+    "is_review_recovery",
+    "has_independent_release",
+    "fact_count",
+    "metric_count",
+    "non_null_metric_count",
+)
+_RECORD_FILE_COLUMN_SET = frozenset(_RECORD_FILE_COLUMNS)
+_INDEX_LOCK_GUARD = threading.Lock()
+_INDEX_THREAD_LOCKS: dict[str, threading.Lock] = {}
+logger = logging.getLogger(__name__)
+
+
+def _index_thread_lock(db_path: Path) -> threading.Lock:
+    key = str(db_path.resolve())
+    with _INDEX_LOCK_GUARD:
+        lock = _INDEX_THREAD_LOCKS.get(key)
+        if lock is None:
+            lock = threading.Lock()
+            _INDEX_THREAD_LOCKS[key] = lock
+        return lock
+
+
+def _normalize_exchange(exchange: str | None) -> str | None:
+    if exchange is None:
+        return None
+    cleaned = str(exchange).strip().upper()
+    if not cleaned:
+        return None
+    return _EXCHANGE_ALIASES.get(cleaned, cleaned)
+
+
+def _exchange_from_instrument_id(instrument_id: str | None) -> str | None:
+    if not instrument_id or "." not in instrument_id:
+        return None
+    return _normalize_exchange(instrument_id.rsplit(".", 1)[1])
+
+
+def _fiscal_year_from_report_period(report_period: str | None) -> int | None:
+    if not isinstance(report_period, str):
+        return None
+    match = _FISCAL_YEAR_RE.match(report_period)
+    return int(match.group(1)) if match else None
+
+
+def _is_readonly_sqlite_error(exc: BaseException) -> bool:
+    if isinstance(exc, PermissionError):
+        return True
+    if isinstance(exc, sqlite3.OperationalError):
+        msg = str(exc).lower()
+        return any(
+            marker in msg
+            for marker in (
+                "readonly",
+                "read-only",
+                "unable to open database file",
+                "permission denied",
+            )
+        )
+    return isinstance(exc, OSError) and exc.errno in {
+        errno.EACCES,
+        errno.EROFS,
+        errno.EPERM,
+    }
+
+
+def _is_locked_sqlite_error(exc: BaseException) -> bool:
+    if isinstance(exc, sqlite3.OperationalError):
+        msg = str(exc).lower()
+        return "locked" in msg or "busy" in msg
+    return False
+
+
+def _parse_record_file(
+    filename: str,
+    path: Path,
+    size_bytes: int,
+    mtime_ns: int,
+    st_ino: int,
+) -> tuple[Any, ...] | None:
+    try:
+        raw = path.read_bytes()
+    except FileNotFoundError:
+        return None
+    except OSError:
+        return (
+            filename,
+            size_bytes,
+            mtime_ns,
+            st_ino,
+            "",
+            "unreadable",
+            None,
+            None,
+            None,
+            None,
+            None,
+            None,
+            None,
+            None,
+            None,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+        )
+    source_sha256 = hashlib.sha256(raw).hexdigest()
+    try:
+        data = json.loads(raw)
+    except ValueError:
+        return (
+            filename,
+            size_bytes,
+            mtime_ns,
+            st_ino,
+            source_sha256,
+            "malformed",
+            None,
+            None,
+            None,
+            None,
+            None,
+            None,
+            None,
+            None,
+            None,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+        )
+    if not isinstance(data, dict):
+        return (
+            filename,
+            size_bytes,
+            mtime_ns,
+            st_ino,
+            source_sha256,
+            "malformed",
+            None,
+            None,
+            None,
+            None,
+            None,
+            None,
+            None,
+            None,
+            None,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+        )
+
+    raw_schema = data.get("schema_version")
+    schema_version = raw_schema if isinstance(raw_schema, str) else None
+    raw_work_id = data.get("work_id")
+    work_id = raw_work_id.strip() if isinstance(raw_work_id, str) and raw_work_id.strip() else None
+    report = data.get("report") if isinstance(data.get("report"), dict) else {}
+    raw_inst = report.get("instrument_id")
+    instrument_id = raw_inst.strip() if isinstance(raw_inst, str) and raw_inst.strip() else None
+    exchange = _exchange_from_instrument_id(instrument_id)
+    raw_period = report.get("report_period")
+    report_period = raw_period if isinstance(raw_period, str) else None
+    fiscal_year = _fiscal_year_from_report_period(report_period)
+    raw_doc_type = report.get("document_type")
+    document_type = raw_doc_type if isinstance(raw_doc_type, str) else None
+    raw_doc_ver = report.get("document_version")
+    document_version = raw_doc_ver if isinstance(raw_doc_ver, str) else None
+
+    execution = data.get("execution") if isinstance(data.get("execution"), dict) else {}
+    input_identity = (
+        execution.get("input_identity")
+        if isinstance(execution.get("input_identity"), dict)
+        else {}
+    )
+    proc_id = (
+        input_identity.get("processing_identity")
+        if isinstance(input_identity.get("processing_identity"), dict)
+        else {}
+    )
+    is_enrichment = 1 if proc_id.get("workpaper_enrichment") else 0
+    is_review_recovery = 1 if proc_id.get("workpaper_review_recovery") else 0
+    release = proc_id.get("independent_research_release")
+    has_independent_release = (
+        1 if isinstance(release, dict) and "previous_root_work_id" in release else 0
+    )
+
+    review_status: str | None = None
+    fact_count = 0
+    metric_count = 0
+    non_null_metric_count = 0
+    raw_paper = data.get("workpaper")
+    raw_execution = data.get("execution")
+    raw_report = data.get("report")
+    elements = raw_paper.get("elements") if isinstance(raw_paper, dict) else None
+    has_valid_v3_structure = (
+        schema_version == "company_profile_common_core_runtime.v3"
+        and data.get("storage_namespace") == COMMON_CORE_STORAGE_NAMESPACE
+        and work_id is not None
+        and isinstance(raw_report, dict)
+        and instrument_id is not None
+        and isinstance(raw_paper, dict)
+        and isinstance(raw_execution, dict)
+        and isinstance(elements, (dict, list))
+        and bool(elements)
+    )
+    if has_valid_v3_structure:
+        parse_status = "valid_header"
+        assert isinstance(raw_paper, dict)
+        review = (
+            raw_paper.get("quality_review")
+            if isinstance(raw_paper.get("quality_review"), dict)
+            else {}
+        )
+        raw_review_status = review.get("status")
+        review_status = raw_review_status if isinstance(raw_review_status, str) else None
+        if isinstance(elements, dict):
+            for element in elements.values():
+                if not isinstance(element, dict):
+                    continue
+                for fact in element.get("facts") or ():
+                    if not isinstance(fact, dict):
+                        continue
+                    fact_count += 1
+                    for metric in fact.get("metrics") or ():
+                        if not isinstance(metric, dict):
+                            continue
+                        metric_count += 1
+                        if metric.get("value") is not None:
+                            non_null_metric_count += 1
+    else:
+        parse_status = "non_v3"
+
+    return (
+        filename,
+        size_bytes,
+        mtime_ns,
+        st_ino,
+        source_sha256,
+        parse_status,
+        schema_version,
+        work_id,
+        instrument_id,
+        exchange,
+        report_period,
+        fiscal_year,
+        document_type,
+        document_version,
+        review_status,
+        is_enrichment,
+        is_review_recovery,
+        has_independent_release,
+        fact_count,
+        metric_count,
+        non_null_metric_count,
+    )
+
+
+def _create_index_schema(conn: sqlite3.Connection) -> None:
+    conn.executescript(
+        """
+        CREATE TABLE IF NOT EXISTS meta (
+            key TEXT PRIMARY KEY,
+            value TEXT NOT NULL
+        );
+
+        CREATE TABLE IF NOT EXISTS record_files (
+            filename TEXT PRIMARY KEY,
+            size_bytes INTEGER NOT NULL,
+            mtime_ns INTEGER NOT NULL,
+            st_ino INTEGER NOT NULL,
+            source_sha256 TEXT NOT NULL,
+            parse_status TEXT NOT NULL,
+            schema_version TEXT,
+            work_id TEXT,
+            instrument_id TEXT,
+            exchange TEXT,
+            report_period TEXT,
+            fiscal_year INTEGER,
+            document_type TEXT,
+            document_version TEXT,
+            review_status TEXT,
+            is_enrichment INTEGER NOT NULL DEFAULT 0,
+            is_review_recovery INTEGER NOT NULL DEFAULT 0,
+            has_independent_release INTEGER NOT NULL DEFAULT 0,
+            fact_count INTEGER NOT NULL DEFAULT 0,
+            metric_count INTEGER NOT NULL DEFAULT 0,
+            non_null_metric_count INTEGER NOT NULL DEFAULT 0
+        );
+
+        CREATE INDEX IF NOT EXISTS idx_record_files_instrument
+            ON record_files(instrument_id);
+        CREATE INDEX IF NOT EXISTS idx_record_files_work_id
+            ON record_files(work_id);
+        CREATE INDEX IF NOT EXISTS idx_record_files_review_filter
+            ON record_files(parse_status, review_status, exchange, fiscal_year, instrument_id);
+        """
+    )
+
+
+_UPSERT_SQL = (
+    f"INSERT OR REPLACE INTO record_files ({', '.join(_RECORD_FILE_COLUMNS)}) "
+    f"VALUES ({', '.join('?' for _ in _RECORD_FILE_COLUMNS)})"
+)
+
+
+class _CompanyProfileReadIndex:
+    """Derived, rebuildable per-root SQLite read index for V3/legacy JSON headers."""
+
+    def __init__(self, output_root: str | Path) -> None:
+        self.output_root = Path(output_root)
+        self.namespace_root = self.output_root / COMMON_CORE_STORAGE_NAMESPACE
+        self.db_path = self.output_root / READ_INDEX_FILENAME
+        self._lock = _index_thread_lock(self.db_path)
+
+    def _connect(self, path: Path | None = None, *, wal: bool = True) -> sqlite3.Connection:
+        target = self.db_path if path is None else path
+        conn = sqlite3.connect(str(target), timeout=5.0, isolation_level=None)
+        conn.row_factory = sqlite3.Row
+        conn.execute("PRAGMA busy_timeout=5000")
+        if wal:
+            conn.execute("PRAGMA journal_mode=WAL")
+            conn.execute("PRAGMA synchronous=NORMAL")
+        return conn
+
+    def _scan_namespace(self) -> dict[str, tuple[int, int, int]]:
+        disk_files: dict[str, tuple[int, int, int]] = {}
+        if not self.namespace_root.is_dir():
+            return disk_files
+        is_reg = stat.S_ISREG
+        try:
+            with os.scandir(self.namespace_root) as entries:
+                for entry in entries:
+                    name = entry.name
+                    if not name.endswith(".json"):
+                        continue
+                    try:
+                        st = entry.stat(follow_symlinks=True)
+                    except OSError:
+                        continue
+                    if not is_reg(st.st_mode):
+                        continue
+                    disk_files[name] = (st.st_size, st.st_mtime_ns, st.st_ino)
+        except OSError:
+            return disk_files
+        return disk_files
+
+    def _parse_batch(
+        self,
+        items: Sequence[tuple[str, tuple[int, int, int]]],
+    ) -> list[tuple[Any, ...]]:
+        if not items:
+            return []
+        ns = self.namespace_root
+        if len(items) > _PARALLEL_PARSE_THRESHOLD:
+            with ThreadPoolExecutor(max_workers=_PARALLEL_PARSE_WORKERS) as pool:
+                parsed = list(
+                    pool.map(
+                        lambda item: _parse_record_file(
+                            item[0], ns / item[0], item[1][0], item[1][1], item[1][2]
+                        ),
+                        items,
+                    )
+                )
+        else:
+            parsed = [
+                _parse_record_file(fn, ns / fn, meta[0], meta[1], meta[2])
+                for fn, meta in items
+            ]
+        return [row for row in parsed if row is not None]
+
+    def _schema_matches(self, conn: sqlite3.Connection) -> bool:
+        try:
+            row = conn.execute(
+                "SELECT value FROM meta WHERE key = 'schema_version'"
+            ).fetchone()
+            if row is None or str(row["value"]) != READ_INDEX_SCHEMA_VERSION:
+                return False
+            cols = {
+                str(col["name"])
+                for col in conn.execute("PRAGMA table_info(record_files)").fetchall()
+            }
+            return _RECORD_FILE_COLUMN_SET.issubset(cols)
+        except sqlite3.DatabaseError:
+            return False
+
+    def _remove_wal_sidecars(self) -> None:
+        for suffix in ("-wal", "-shm"):
+            sidecar = Path(f"{self.db_path}{suffix}")
+            with contextlib.suppress(OSError):
+                sidecar.unlink()
+
+    def _rebuild_atomic(
+        self, disk_files: Mapping[str, tuple[int, int, int]]
+    ) -> bool:
+        rows = self._parse_batch(list(disk_files.items()))
+        now = datetime.now(timezone.utc).isoformat()
+        fd, tmp_name = tempfile.mkstemp(
+            prefix=f".{READ_INDEX_FILENAME}.",
+            suffix=".tmp",
+            dir=self.output_root,
+        )
+        os.close(fd)
+        tmp_path = Path(tmp_name)
+        try:
+            conn = self._connect(tmp_path, wal=False)
+            try:
+                conn.execute("PRAGMA synchronous=NORMAL")
+                _create_index_schema(conn)
+                conn.execute("BEGIN")
+                conn.executemany(
+                    "INSERT OR REPLACE INTO meta(key, value) VALUES (?, ?)",
+                    (
+                        ("schema_version", READ_INDEX_SCHEMA_VERSION),
+                        ("namespace", COMMON_CORE_STORAGE_NAMESPACE),
+                        ("last_synced_at", now),
+                    ),
+                )
+                if rows:
+                    conn.executemany(_UPSERT_SQL, rows)
+                conn.execute("COMMIT")
+            except BaseException:
+                with contextlib.suppress(sqlite3.Error):
+                    conn.execute("ROLLBACK")
+                raise
+            finally:
+                conn.close()
+            self._remove_wal_sidecars()
+            os.replace(tmp_path, self.db_path)
+            with contextlib.suppress(sqlite3.Error):
+                wal_conn = self._connect(self.db_path, wal=True)
+                wal_conn.close()
+            return True
+        finally:
+            if tmp_path.exists():
+                with contextlib.suppress(OSError):
+                    tmp_path.unlink()
+
+    def sync_with_details(self, *, create_if_empty: bool = False) -> tuple[bool, tuple[str, ...]]:
+        """Incrementally synchronize SQLite index from namespace_root.
+
+        Returns ``(ok, removed_filenames)``. When ``ok`` is ``False`` (e.g.
+        read-only storage or lock contention), callers must fall back cleanly
+        to direct file scanning.
+        """
+        with self._lock:
+            namespace_exists = self.namespace_root.is_dir()
+            if not namespace_exists and not self.db_path.exists():
+                if not create_if_empty:
+                    return True, ()
+                if not self.output_root.is_dir():
+                    return True, ()
+            disk_files = self._scan_namespace()
+            if not self.db_path.exists():
+                if not namespace_exists and not create_if_empty:
+                    return True, ()
+                try:
+                    return self._rebuild_atomic(disk_files), ()
+                except (PermissionError, OSError, sqlite3.Error) as exc:
+                    if _is_readonly_sqlite_error(exc) or _is_locked_sqlite_error(exc):
+                        logger.warning(
+                            "company_profile read index unavailable at %s (%s); falling back to direct reads",
+                            self.db_path,
+                            exc,
+                        )
+                        return False, ()
+                    raise
+
+            conn: sqlite3.Connection | None = None
+            try:
+                conn = self._connect(self.db_path, wal=True)
+                if not self._schema_matches(conn):
+                    conn.close()
+                    conn = None
+                    return self._rebuild_atomic(disk_files), ()
+                cur = conn.cursor()
+                cur.row_factory = None
+                db_files = {
+                    fn: (sz, mt, ino)
+                    for fn, sz, mt, ino in cur.execute(
+                        "SELECT filename, size_bytes, mtime_ns, st_ino FROM record_files"
+                    )
+                }
+                if db_files == disk_files:
+                    return True, ()
+                removed = tuple(fn for fn in db_files if fn not in disk_files)
+                changed = [
+                    (fn, meta)
+                    for fn, meta in disk_files.items()
+                    if db_files.get(fn) != meta
+                ]
+                if not removed and not changed:
+                    return True, ()
+                parsed_rows = self._parse_batch(changed)
+                now = datetime.now(timezone.utc).isoformat()
+                conn.execute("BEGIN IMMEDIATE")
+                try:
+                    if removed:
+                        conn.executemany(
+                            "DELETE FROM record_files WHERE filename = ?",
+                            [(fn,) for fn in removed],
+                        )
+                    if parsed_rows:
+                        conn.executemany(_UPSERT_SQL, parsed_rows)
+                    conn.execute(
+                        "INSERT OR REPLACE INTO meta(key, value) VALUES ('last_synced_at', ?)",
+                        (now,),
+                    )
+                    conn.execute("COMMIT")
+                except BaseException:
+                    with contextlib.suppress(sqlite3.Error):
+                        conn.execute("ROLLBACK")
+                    raise
+                return True, removed
+            except (PermissionError, OSError, sqlite3.Error) as exc:
+                if conn is not None:
+                    with contextlib.suppress(sqlite3.Error):
+                        conn.close()
+                    conn = None
+                if _is_readonly_sqlite_error(exc) or _is_locked_sqlite_error(exc):
+                    logger.warning(
+                        "company_profile read index unavailable at %s (%s); falling back to direct reads",
+                        self.db_path,
+                        exc,
+                    )
+                    return False, ()
+                if isinstance(exc, sqlite3.DatabaseError):
+                    logger.warning(
+                        "company_profile read index corrupted at %s (%s); rebuilding atomically",
+                        self.db_path,
+                        exc,
+                    )
+                    try:
+                        return self._rebuild_atomic(disk_files), ()
+                    except (PermissionError, OSError, sqlite3.Error) as rebuild_exc:
+                        logger.warning(
+                            "company_profile read index rebuild failed at %s (%s); falling back to direct reads",
+                            self.db_path,
+                            rebuild_exc,
+                        )
+                        return False, ()
+                raise
+            finally:
+                if conn is not None:
+                    with contextlib.suppress(sqlite3.Error):
+                        conn.close()
+
+    def sync(self) -> bool:
+        ok, _ = self.sync_with_details()
+        return ok
+
+    def upsert_file(self, path: Path) -> bool:
+        """Best-effort single-file write-through update after atomic publish."""
+        target = Path(path)
+        if not target.name.endswith(".json"):
+            return False
+        try:
+            if target.parent.resolve() != self.namespace_root.resolve():
+                return False
+        except OSError:
+            return False
+        with self._lock:
+            try:
+                if not target.is_file():
+                    if not self.db_path.exists():
+                        return False
+                    conn = self._connect(self.db_path, wal=True)
+                    try:
+                        if not self._schema_matches(conn):
+                            return False
+                        conn.execute("BEGIN IMMEDIATE")
+                        conn.execute(
+                            "DELETE FROM record_files WHERE filename = ?",
+                            (target.name,),
+                        )
+                        conn.execute("COMMIT")
+                        return True
+                    finally:
+                        conn.close()
+                st = target.stat()
+                row = _parse_record_file(
+                    target.name, target, st.st_size, st.st_mtime_ns, st.st_ino
+                )
+                if row is None:
+                    return False
+                if not self.db_path.exists():
+                    return self._rebuild_atomic(self._scan_namespace())
+                conn = self._connect(self.db_path, wal=True)
+                try:
+                    if not self._schema_matches(conn):
+                        conn.close()
+                        return self._rebuild_atomic(self._scan_namespace())
+                    conn.execute("BEGIN IMMEDIATE")
+                    conn.execute(_UPSERT_SQL, row)
+                    conn.execute(
+                        "INSERT OR REPLACE INTO meta(key, value) VALUES ('last_synced_at', ?)",
+                        (datetime.now(timezone.utc).isoformat(),),
+                    )
+                    conn.execute("COMMIT")
+                    return True
+                finally:
+                    with contextlib.suppress(sqlite3.Error):
+                        conn.close()
+            except (PermissionError, OSError, sqlite3.Error) as exc:
+                logger.debug(
+                    "company_profile read index upsert skipped for %s: %s",
+                    target,
+                    exc,
+                )
+                return False
+
+    def filenames_for_instruments(self, instrument_ids: Sequence[str]) -> list[str]:
+        unique_ids = list(dict.fromkeys(str(item).strip() for item in instrument_ids if str(item).strip()))
+        if not unique_ids or not self.db_path.exists():
+            return []
+        conn = self._connect(self.db_path, wal=True)
+        try:
+            filenames: list[str] = []
+            for start in range(0, len(unique_ids), 500):
+                chunk = unique_ids[start : start + 500]
+                placeholders = ", ".join("?" for _ in chunk)
+                rows = conn.execute(
+                    f"SELECT filename FROM record_files WHERE instrument_id IN ({placeholders}) ORDER BY filename",
+                    chunk,
+                ).fetchall()
+                filenames.extend(str(row["filename"]) for row in rows)
+            return sorted(set(filenames))
+        finally:
+            conn.close()
+
+    def instrument_for_work_id(self, work_id: str) -> str | None:
+        cleaned = str(work_id).strip()
+        if not cleaned or not self.db_path.exists():
+            return None
+        conn = self._connect(self.db_path, wal=True)
+        try:
+            row = conn.execute(
+                "SELECT instrument_id FROM record_files WHERE work_id = ? AND instrument_id IS NOT NULL LIMIT 1",
+                (cleaned,),
+            ).fetchone()
+            return str(row["instrument_id"]) if row is not None else None
+        finally:
+            conn.close()
+
+    def malformed_or_unreadable_filenames(self) -> list[str]:
+        if not self.db_path.exists():
+            return []
+        conn = self._connect(self.db_path, wal=True)
+        try:
+            rows = conn.execute(
+                "SELECT filename FROM record_files WHERE parse_status IN ('malformed', 'unreadable') ORDER BY filename"
+            ).fetchall()
+            return [str(row["filename"]) for row in rows]
+        finally:
+            conn.close()
+
+    def list_profile_headers(
+        self,
+        *,
+        instrument_id: str | None = None,
+        exchange: str | None = None,
+        review_status: str | None = None,
+        fiscal_year: int | None = None,
+        latest_only: bool = False,
+        limit: int | None = None,
+        offset: int = 0,
+    ) -> tuple[int, list[dict[str, Any]]]:
+        if not self.db_path.exists():
+            return 0, []
+        scope_clauses = ["parse_status = 'valid_header'"]
+        scope_params: list[Any] = []
+        if instrument_id is not None and instrument_id.strip():
+            scope_clauses.append("instrument_id = ?")
+            scope_params.append(instrument_id.strip())
+        normalized_exchange = _normalize_exchange(exchange)
+        if normalized_exchange is not None:
+            scope_clauses.append("exchange = ?")
+            scope_params.append(normalized_exchange)
+        if fiscal_year is not None:
+            scope_clauses.append("fiscal_year = ?")
+            scope_params.append(int(fiscal_year))
+
+        review_clause = ""
+        review_params: list[Any] = []
+        if review_status is not None and review_status.strip():
+            cleaned_status = review_status.strip()
+            if cleaned_status == "not_reviewed":
+                review_clause = "review_status IS NULL"
+            else:
+                review_clause = "review_status = ?"
+                review_params.append(cleaned_status)
+
+        conn = self._connect(self.db_path, wal=True)
+        try:
+            if latest_only:
+                scope_sql = " AND ".join(scope_clauses)
+                outer_where = "rn = 1" + (f" AND {review_clause}" if review_clause else "")
+                cte = (
+                    "WITH ranked AS ("
+                    " SELECT filename, instrument_id, report_period, document_type,"
+                    "        work_id, review_status, source_sha256,"
+                    "        ROW_NUMBER() OVER ("
+                    "            PARTITION BY instrument_id"
+                    "            ORDER BY"
+                    "                COALESCE(report_period, '') DESC,"
+                    "                has_independent_release DESC,"
+                    "                CASE"
+                    "                    WHEN review_status IN ('completed', 'completed_with_open_findings') THEN 2"
+                    "                    WHEN review_status IS NOT NULL THEN 1"
+                    "                    ELSE 0"
+                    "                END DESC,"
+                    "                is_review_recovery DESC,"
+                    "                is_enrichment ASC,"
+                    "                mtime_ns DESC,"
+                    "                filename DESC"
+                    "        ) AS rn"
+                    " FROM record_files"
+                    f" WHERE {scope_sql}"
+                    ")"
+                )
+                params = [*scope_params, *review_params]
+                select_sql = (
+                    f"{cte} SELECT instrument_id, report_period, document_type,"
+                    f" work_id, review_status, source_sha256,"
+                    f" COUNT(*) OVER () AS _total_count"
+                    f" FROM ranked WHERE {outer_where} ORDER BY filename ASC"
+                )
+                query_params = list(params)
+                if limit is not None or offset > 0:
+                    select_sql += " LIMIT ? OFFSET ?"
+                    query_params.append(-1 if limit is None else int(limit))
+                    query_params.append(int(offset))
+                rows = conn.execute(select_sql, query_params).fetchall()
+                if rows:
+                    total = int(rows[0]["_total_count"])
+                elif offset > 0:
+                    if not review_clause:
+                        total = int(
+                            conn.execute(
+                                f"SELECT COUNT(DISTINCT instrument_id) AS c FROM record_files WHERE {scope_sql}",
+                                scope_params,
+                            ).fetchone()["c"]
+                        )
+                    else:
+                        total = int(
+                            conn.execute(
+                                f"{cte} SELECT COUNT(*) AS c FROM ranked WHERE {outer_where}",
+                                params,
+                            ).fetchone()["c"]
+                        )
+                else:
+                    total = 0
+            else:
+                all_clauses = list(scope_clauses)
+                all_params = list(scope_params)
+                if review_clause:
+                    all_clauses.append(review_clause)
+                    all_params.extend(review_params)
+                where_sql = " AND ".join(all_clauses)
+                total = int(
+                    conn.execute(
+                        f"SELECT COUNT(*) AS c FROM record_files WHERE {where_sql}",
+                        all_params,
+                    ).fetchone()["c"]
+                )
+                select_sql = (
+                    "SELECT instrument_id, report_period, document_type,"
+                    " work_id, review_status, source_sha256"
+                    f" FROM record_files WHERE {where_sql} ORDER BY filename ASC"
+                )
+                query_params = list(all_params)
+                if limit is not None or offset > 0:
+                    select_sql += " LIMIT ? OFFSET ?"
+                    query_params.append(-1 if limit is None else int(limit))
+                    query_params.append(int(offset))
+                rows = conn.execute(select_sql, query_params).fetchall()
+            items = [
+                {
+                    "instrument_id": row["instrument_id"],
+                    "report_period": row["report_period"],
+                    "document_type": row["document_type"],
+                    "work_id": row["work_id"],
+                    "review_status": row["review_status"],
+                    "source_sha256": row["source_sha256"],
+                }
+                for row in rows
+            ]
+            return total, items
+        finally:
+            conn.close()
+
+    def find_reviewed_document_versions(self) -> dict[str, set[str]]:
+        if not self.db_path.exists():
+            return {}
+        conn = self._connect(self.db_path, wal=True)
+        try:
+            rows = conn.execute(
+                """
+                SELECT instrument_id, document_version
+                FROM record_files
+                WHERE parse_status = 'valid_header'
+                  AND review_status IN ('completed', 'completed_with_open_findings')
+                  AND work_id IS NOT NULL AND work_id != ''
+                  AND instrument_id IS NOT NULL AND instrument_id != ''
+                  AND document_version IS NOT NULL AND document_version != ''
+                """
+            ).fetchall()
+            existing: dict[str, set[str]] = {}
+            for row in rows:
+                inst = str(row["instrument_id"]).strip().upper()
+                ver = str(row["document_version"]).strip()
+                if inst and ver:
+                    existing.setdefault(inst, set()).add(ver)
+            return existing
+        finally:
+            conn.close()
+
+    def stats(self, *, synced: bool) -> dict[str, Any]:
+        summary: dict[str, Any] = {
+            "index_path": str(self.db_path),
+            "schema_version": READ_INDEX_SCHEMA_VERSION,
+            "synced": synced,
+            "total_files": 0,
+            "valid_header_files": 0,
+            "non_v3_files": 0,
+            "malformed_files": 0,
+            "unique_instruments": 0,
+            "reviewed_instruments": 0,
+        }
+        if not synced or not self.db_path.exists():
+            return summary
+        conn = self._connect(self.db_path, wal=True)
+        try:
+            row = conn.execute(
+                """
+                SELECT
+                    COUNT(*) AS total_files,
+                    SUM(CASE WHEN parse_status = 'valid_header' THEN 1 ELSE 0 END) AS valid_header_files,
+                    SUM(CASE WHEN parse_status = 'non_v3' THEN 1 ELSE 0 END) AS non_v3_files,
+                    SUM(CASE WHEN parse_status IN ('malformed', 'unreadable') THEN 1 ELSE 0 END) AS malformed_files,
+                    COUNT(DISTINCT CASE WHEN parse_status = 'valid_header' THEN instrument_id END) AS unique_instruments,
+                    COUNT(DISTINCT CASE WHEN parse_status = 'valid_header'
+                          AND review_status IN ('completed', 'completed_with_open_findings')
+                          THEN instrument_id END) AS reviewed_instruments
+                FROM record_files
+                """
+            ).fetchone()
+            if row is not None:
+                for key in (
+                    "total_files",
+                    "valid_header_files",
+                    "non_v3_files",
+                    "malformed_files",
+                    "unique_instruments",
+                    "reviewed_instruments",
+                ):
+                    summary[key] = int(row[key] or 0)
+            return summary
+        finally:
+            conn.close()
 
 
 class CompanyProfileReadService:
@@ -87,6 +992,67 @@ class CompanyProfileReadService:
         self._validation_adapter = None
         self._validation_schema = None
         self._validated_records: dict[Path, tuple[bytes, CompanyProfileRuntimeRecord | None]] = {}
+        self._read_index_root: Path | None = None
+        self._read_index_cache: _CompanyProfileReadIndex | None = None
+
+    def _read_index(self) -> _CompanyProfileReadIndex:
+        resolved_ns = self.namespace_root.resolve()
+        if self._read_index_cache is None or self._read_index_root != resolved_ns:
+            self._read_index_cache = _CompanyProfileReadIndex(self.namespace_root.parent)
+            self._read_index_root = resolved_ns
+        return self._read_index_cache
+
+    def ensure_index(self) -> dict[str, Any]:
+        """Create or incrementally synchronize the derived per-root SQLite read index."""
+        index = self._read_index()
+        synced, removed = index.sync_with_details(create_if_empty=True)
+        if removed:
+            self._evict_removed_cached_records(removed)
+        return index.stats(synced=synced)
+
+    def find_reviewed_document_versions(self) -> dict[str, set[str]]:
+        """Return {instrument_id: {document_version, ...}} for reviewed V3 records."""
+        index = self._read_index()
+        synced, removed = index.sync_with_details()
+        if removed:
+            self._evict_removed_cached_records(removed)
+        if synced:
+            try:
+                return index.find_reviewed_document_versions()
+            except sqlite3.Error as exc:
+                logger.warning(
+                    "company_profile read index query failed (%s); falling back to direct scan",
+                    exc,
+                )
+        existing: dict[str, set[str]] = {}
+        if not self.namespace_root.is_dir():
+            return existing
+        for path in self.namespace_root.glob("*.json"):
+            if not path.is_file():
+                continue
+            try:
+                st = path.stat()
+            except OSError:
+                continue
+            row = _parse_record_file(path.name, path, st.st_size, st.st_mtime_ns, st.st_ino)
+            if row is None:
+                continue
+            parse_status = row[5]
+            work_id = row[7]
+            instrument_id = row[8]
+            document_version = row[13]
+            review_status = row[14]
+            if (
+                parse_status == "valid_header"
+                and review_status in _REVIEWED_STATUSES
+                and work_id
+                and instrument_id
+                and document_version
+            ):
+                existing.setdefault(str(instrument_id).strip().upper(), set()).add(
+                    str(document_version).strip()
+                )
+        return existing
 
     def query(
         self,
@@ -95,9 +1061,21 @@ class CompanyProfileReadService:
         processing_identity: Mapping[str, Any] | None = None,
         work_id: str | None = None,
     ) -> dict[str, Any]:
-        records, _ = self._validated_snapshot()
-        return self._query(instrument_ids, processing_identity=processing_identity,
-            work_id=work_id, records=records)
+        requested = tuple(
+            str(item).strip() for item in instrument_ids if str(item).strip()
+        )
+        if requested:
+            records, _, _ = self._validated_records_for_instruments(requested)
+        elif work_id:
+            records, _, _, _ = self._validated_records_for_work_id(work_id)
+        else:
+            records, _ = self._validated_snapshot()
+        return self._query(
+            requested,
+            processing_identity=processing_identity,
+            work_id=work_id,
+            records=records,
+        )
 
     def _query(self, instrument_ids=(), *, processing_identity=None, work_id=None, records):
         requested = tuple(
@@ -138,9 +1116,28 @@ class CompanyProfileReadService:
     ) -> dict[str, Any]:
         if export_directory is None or not str(export_directory).strip():
             raise ValueError("export directory is required")
-        records, versions = self._validated_snapshot()
+        requested = tuple(
+            str(item).strip() for item in instrument_ids if str(item).strip()
+        )
+        scoped_instruments: tuple[str, ...] | None = None
+        if requested:
+            records, versions, used_index = self._validated_records_for_instruments(
+                requested, include_malformed_versions=True
+            )
+            if used_index:
+                scoped_instruments = requested
+        elif work_id:
+            records, versions, used_index, resolved_inst = (
+                self._validated_records_for_work_id(
+                    work_id, include_malformed_versions=True
+                )
+            )
+            if used_index:
+                scoped_instruments = (resolved_inst,) if resolved_inst else ()
+        else:
+            records, versions = self._validated_snapshot()
         queried = self._query(
-            instrument_ids,
+            requested,
             processing_identity=processing_identity,
             work_id=work_id,
             records=records,
@@ -181,7 +1178,13 @@ class CompanyProfileReadService:
         if profiles or views:
             # Re-read bytes, not typed/source validation. A concurrently edited,
             # added or removed record invalidates this export's input snapshot.
-            if self._record_versions() != versions:
+            if scoped_instruments is not None:
+                current_versions = self._scoped_record_versions(scoped_instruments)
+                if current_versions is None:
+                    current_versions = self._record_versions()
+            else:
+                current_versions = self._record_versions()
+            if current_versions != versions:
                 raise ValueError("selected company-profile snapshot changed during export")
             with _exclusive_export(target):
                 written.extend(_write_profile_export(target, profiles, annual_profiles=annual_profiles))
@@ -229,7 +1232,7 @@ class CompanyProfileReadService:
         Facts keep (reading_work_id, fact_id) identity. Later readings do not
         silently replace, reconcile or approve earlier facts or gap statements.
         """
-        records, _ = self._validated_snapshot()
+        records, _, _ = self._validated_records_for_instruments((instrument_id,))
         return self._research_profile(instrument_id, records=records)
 
     def _research_profile(self, instrument_id, *, records):
@@ -248,7 +1251,7 @@ class CompanyProfileReadService:
             or any(not isinstance(item, str) or not item.strip() for item in instrument_ids)):
             raise ValueError("annual-profile batch requires 1 to 100 nonempty stock IDs")
         requested = list(dict.fromkeys(item.strip() for item in instrument_ids))
-        records, _ = self._validated_snapshot()
+        records, _, _ = self._validated_records_for_instruments(requested)
         selected = self._latest_by_instrument(records=records)
         profiles, missing = [], []
         for instrument_id in requested:
@@ -275,7 +1278,11 @@ class CompanyProfileReadService:
         from .workpaper_enrichment import WorkpaperEnrichmentPlan, matches_enrichment_read_parent
         from .workpaper_review import ReviewRecoveryLink, plan_review_follow_up, workpaper_hash
 
-        snapshot = self._validated_snapshot()[0] if records is None else records
+        snapshot = (
+            self._validated_records_for_instruments((root.report.instrument_id,))[0]
+            if records is None
+            else records
+        )
         records = {root.work_id: root}
         candidates = []
         for record in snapshot:
@@ -372,6 +1379,170 @@ class CompanyProfileReadService:
             "cross_reading_reconciliation": "not_assessed", "research_only": True,
             "production_authorization": PRODUCTION_AUTHORIZATION}
 
+    def research_profile_index(
+        self,
+        *,
+        instrument_id: str | None = None,
+        exchange: str | None = None,
+        review_status: str | None = None,
+        fiscal_year: int | None = None,
+        latest_only: bool = False,
+        limit: int | None = None,
+        offset: int = 0,
+    ) -> dict[str, Any]:
+        """List saved profiles from indexed header metadata without projecting workpapers.
+
+        Does not retain validated models on the reader. On steady state, reads
+        zero JSON files from disk.
+        """
+        if offset < 0:
+            raise ValueError("offset must be >= 0")
+        if limit is not None and limit < 1:
+            raise ValueError("limit must be >= 1")
+        index = self._read_index()
+        synced, removed = index.sync_with_details()
+        if removed:
+            self._evict_removed_cached_records(removed)
+        total: int
+        items: list[dict[str, Any]]
+        used_index = False
+        if synced:
+            try:
+                total, items = index.list_profile_headers(
+                    instrument_id=instrument_id,
+                    exchange=exchange,
+                    review_status=review_status,
+                    fiscal_year=fiscal_year,
+                    latest_only=latest_only,
+                    limit=limit,
+                    offset=offset,
+                )
+                used_index = True
+            except sqlite3.Error as exc:
+                logger.warning(
+                    "company_profile read index query failed (%s); falling back to direct scan",
+                    exc,
+                )
+        if not used_index:
+            total, items = self._direct_profile_headers(
+                instrument_id=instrument_id,
+                exchange=exchange,
+                review_status=review_status,
+                fiscal_year=fiscal_year,
+                latest_only=latest_only,
+                limit=limit,
+                offset=offset,
+            )
+        payload: dict[str, Any] = {
+            "schema_version": "company_profile_research_index.v1",
+            "state": "found" if total > 0 else "idle",
+            "total": total,
+            "profiles": items,
+            "coverage_assessment": "selected_scope_only",
+            "full_report_completeness": "not_assessed",
+            "research_only": True,
+            "production_authorization": PRODUCTION_AUTHORIZATION,
+        }
+        if limit is not None or offset > 0:
+            payload["returned"] = len(items)
+            payload["limit"] = limit
+            payload["offset"] = offset
+        return payload
+
+    def _direct_profile_headers(
+        self,
+        *,
+        instrument_id: str | None = None,
+        exchange: str | None = None,
+        review_status: str | None = None,
+        fiscal_year: int | None = None,
+        latest_only: bool = False,
+        limit: int | None = None,
+        offset: int = 0,
+    ) -> tuple[int, list[dict[str, Any]]]:
+        """Fallback direct file header scan when SQLite index cannot be written."""
+        rows: list[tuple[Any, ...]] = []
+        namespace = self.namespace_root
+        target_instrument = instrument_id.strip() if instrument_id and instrument_id.strip() else None
+        target_exchange = _normalize_exchange(exchange)
+        target_status = review_status.strip() if review_status and review_status.strip() else None
+        target_fy = int(fiscal_year) if fiscal_year is not None else None
+        if namespace.is_dir():
+            for path in sorted(namespace.glob("*.json")):
+                if not path.is_file():
+                    continue
+                try:
+                    st = path.stat()
+                except OSError:
+                    continue
+                row = _parse_record_file(path.name, path, st.st_size, st.st_mtime_ns, st.st_ino)
+                if row is None or row[5] != "valid_header":
+                    continue
+                if target_instrument is not None and row[8] != target_instrument:
+                    continue
+                if target_exchange is not None and row[9] != target_exchange:
+                    continue
+                if target_fy is not None and row[11] != target_fy:
+                    continue
+                rows.append(row)
+        if latest_only:
+            def _rank_key(row: tuple[Any, ...]) -> tuple[Any, ...]:
+                status = row[14]
+                review_rank = (
+                    2
+                    if status in _REVIEWED_STATUSES
+                    else 1
+                    if status is not None
+                    else 0
+                )
+                return (
+                    row[10] or "",
+                    row[17],
+                    review_rank,
+                    row[16],
+                    -row[15],
+                    row[2],
+                    row[0],
+                )
+
+            best_by_inst: dict[str, tuple[Any, ...]] = {}
+            for row in rows:
+                inst = str(row[8])
+                current = best_by_inst.get(inst)
+                if current is None or _rank_key(row) > _rank_key(current):
+                    best_by_inst[inst] = row
+            rows = sorted(best_by_inst.values(), key=lambda r: str(r[0]))
+        if target_status is not None:
+            if target_status == "not_reviewed":
+                rows = [r for r in rows if r[14] is None]
+            else:
+                rows = [r for r in rows if r[14] == target_status]
+        total = len(rows)
+        if offset > 0:
+            rows = rows[offset:]
+        if limit is not None:
+            rows = rows[:limit]
+        items = [
+            {
+                "instrument_id": row[8],
+                "report_period": row[10],
+                "document_type": row[12],
+                "work_id": row[7],
+                "review_status": row[14],
+                "source_sha256": row[4],
+            }
+            for row in rows
+        ]
+        return total, items
+
+    def release_retained_validation(self) -> None:
+        """Drop process-lifetime validated models after a read has finished."""
+        with self._snapshot_lock:
+            self._validated_records.clear()
+            self._validation_root = None
+            self._validation_adapter = None
+            self._validation_schema = None
+
     def research_profile_catalog(self) -> dict[str, Any]:
         """List readable workpapers without inferring accuracy or completeness.
 
@@ -425,7 +1596,7 @@ class CompanyProfileReadService:
 
         if not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9._-]{0,127}", request_id):
             raise ValueError("invalid review recovery request_id")
-        records, _ = self._validated_snapshot()
+        records, _, _ = self._validated_records_for_instruments((instrument_id,))
         current = self._research_profile(instrument_id, records=records)
         chosen = reading_work_id or current["latest_reading_work_id"]
         reading = next((item for item in current["readings"] if item["work_id"] == chosen), None)
@@ -488,7 +1659,7 @@ class CompanyProfileReadService:
         """Bind questions to a readable version, without queuing or calling."""
         from .workpaper_enrichment import enrichment_plan_from_record
 
-        records, _ = self._validated_snapshot()
+        records, _, _ = self._validated_records_for_instruments((instrument_id,))
         current = self._research_profile(instrument_id, records=records)
         from .workpaper_enrichment import EnrichmentTarget
 
@@ -580,7 +1751,11 @@ class CompanyProfileReadService:
         wanted_identity = (
             None if processing_identity is None else dict(processing_identity)
         )
-        records = self._validated_snapshot()[0] if records is None else records
+        if records is None:
+            if work_id:
+                records = self._validated_records_for_work_id(work_id)[0]
+            else:
+                records = self._validated_snapshot()[0]
         for record in records:
             if (not include_enrichments and not work_id and wanted_identity is None and any(
                 _record_processing_identity(record).get(key) for key in ("workpaper_enrichment", "workpaper_review_recovery"))):
@@ -645,6 +1820,178 @@ class CompanyProfileReadService:
                         visited.add(root.work_id)
                     latest[instrument_id] = root
         return latest
+
+    def _evict_removed_cached_records(self, removed_filenames: Sequence[str]) -> None:
+        if not removed_filenames:
+            return
+        removed_set = set(removed_filenames)
+        with self._snapshot_lock:
+            for cached_path in list(self._validated_records):
+                if cached_path.name in removed_set:
+                    self._validated_records.pop(cached_path, None)
+
+    def _validate_paths(
+        self,
+        paths: Sequence[Path],
+        *,
+        removed_filenames: Sequence[str] = (),
+    ) -> tuple[tuple[CompanyProfileRuntimeRecord, ...], dict[Path, bytes | None]]:
+        """Read and strictly Pydantic-validate ONLY the specified paths, reusing identical digests."""
+        with self._snapshot_lock:
+            root, adapter = self.namespace_root.resolve(), _RUNTIME_ADAPTER
+            schema = getattr(adapter, "validator", None)
+            if (
+                root != self._validation_root
+                or adapter is not self._validation_adapter
+                or schema is not self._validation_schema
+            ):
+                self._validated_records.clear()
+                self._validation_root, self._validation_adapter = root, adapter
+                self._validation_schema = schema
+            if removed_filenames:
+                removed_set = set(removed_filenames)
+                for cached_path in list(self._validated_records):
+                    if cached_path.name in removed_set:
+                        self._validated_records.pop(cached_path, None)
+            records: list[CompanyProfileRuntimeRecord] = []
+            versions: dict[Path, bytes | None] = {}
+            for path in paths:
+                if not path.is_file():
+                    self._validated_records.pop(path, None)
+                    continue
+                try:
+                    raw = path.read_bytes()
+                except OSError:
+                    versions[path] = None
+                    continue
+                digest = hashlib.sha256(raw).digest()
+                versions[path] = digest
+                cached = self._validated_records.get(path)
+                if cached is not None and cached[0] == digest:
+                    record = cached[1]
+                else:
+                    try:
+                        record = adapter.validate_json(raw)
+                    except ValueError:
+                        record = None  # Preserve local malformed/source-invalid isolation.
+                    self._validated_records[path] = (digest, record)
+                if record is not None:
+                    records.append(record.model_copy(deep=True))
+            return tuple(records), versions
+
+    def _validated_records_for_instruments(
+        self,
+        instrument_ids: Sequence[str],
+        *,
+        include_malformed_versions: bool = False,
+    ) -> tuple[tuple[CompanyProfileRuntimeRecord, ...], dict[Path, bytes | None], bool]:
+        index = self._read_index()
+        synced, removed = index.sync_with_details()
+        if not synced:
+            records, versions = self._validated_snapshot()
+            return records, versions, False
+        return self._validated_records_for_instruments_synced(
+            index,
+            instrument_ids,
+            removed_filenames=removed,
+            include_malformed_versions=include_malformed_versions,
+        )
+
+    def _validated_records_for_instruments_synced(
+        self,
+        index: _CompanyProfileReadIndex,
+        instrument_ids: Sequence[str],
+        *,
+        removed_filenames: Sequence[str] = (),
+        include_malformed_versions: bool = False,
+    ) -> tuple[tuple[CompanyProfileRuntimeRecord, ...], dict[Path, bytes | None], bool]:
+        try:
+            filenames = index.filenames_for_instruments(instrument_ids)
+            malformed = (
+                index.malformed_or_unreadable_filenames()
+                if include_malformed_versions
+                else []
+            )
+        except sqlite3.Error as exc:
+            logger.warning(
+                "company_profile read index lookup failed (%s); falling back to direct snapshot",
+                exc,
+            )
+            records, versions = self._validated_snapshot()
+            return records, versions, False
+        paths = [self.namespace_root / fn for fn in filenames]
+        records, versions = self._validate_paths(
+            paths, removed_filenames=removed_filenames
+        )
+        if include_malformed_versions:
+            for fn in malformed:
+                mpath = self.namespace_root / fn
+                if mpath in versions or not mpath.exists():
+                    continue
+                try:
+                    versions[mpath] = hashlib.sha256(mpath.read_bytes()).digest()
+                except OSError:
+                    versions[mpath] = None
+        return records, versions, True
+
+    def _validated_records_for_work_id(
+        self,
+        work_id: str,
+        *,
+        include_malformed_versions: bool = False,
+    ) -> tuple[tuple[CompanyProfileRuntimeRecord, ...], dict[Path, bytes | None], bool, str | None]:
+        index = self._read_index()
+        synced, removed = index.sync_with_details()
+        if not synced:
+            records, versions = self._validated_snapshot()
+            return records, versions, False, None
+        try:
+            instrument_id = index.instrument_for_work_id(work_id)
+        except sqlite3.Error as exc:
+            logger.warning(
+                "company_profile read index work_id lookup failed (%s); falling back to direct snapshot",
+                exc,
+            )
+            records, versions = self._validated_snapshot()
+            return records, versions, False, None
+        if instrument_id is None:
+            if removed:
+                self._evict_removed_cached_records(removed)
+            return (), {}, True, None
+        records, versions, used_index = self._validated_records_for_instruments_synced(
+            index,
+            (instrument_id,),
+            removed_filenames=removed,
+            include_malformed_versions=include_malformed_versions,
+        )
+        return records, versions, used_index, instrument_id
+
+    def _scoped_record_versions(
+        self, instrument_ids: Sequence[str]
+    ) -> dict[Path, bytes | None] | None:
+        index = self._read_index()
+        synced, removed = index.sync_with_details()
+        if removed:
+            self._evict_removed_cached_records(removed)
+        if not synced:
+            return None
+        try:
+            filenames = sorted(
+                set(index.filenames_for_instruments(instrument_ids))
+                | set(index.malformed_or_unreadable_filenames())
+            )
+        except sqlite3.Error:
+            return None
+        versions: dict[Path, bytes | None] = {}
+        for fn in filenames:
+            path = self.namespace_root / fn
+            if not path.is_file():
+                continue
+            try:
+                versions[path] = hashlib.sha256(path.read_bytes()).digest()
+            except OSError:
+                versions[path] = None
+        return versions
 
     def _validated_snapshot(self):
         """Read current bytes; reuse strict validation only for identical content.

@@ -3368,6 +3368,38 @@ def test_gfex_official_product_page_specs_merge_with_governed_category(monkeypat
     assert spec.field_sources["category"]["source_type"] == "governed_rule_metadata"
 
 
+def test_gfex_product_page_category_rule_classifies_lithium_hydroxide(tmp_path):
+    provider = OfficialFuturesMarketDataProvider(_research_config(tmp_path))
+    html = """
+    <html>
+      <body>
+        <table>
+          <tr><td>交易品种</td><td>氢氧化锂</td></tr>
+          <tr><td>交易单位</td><td>1吨/手</td></tr>
+          <tr><td>报价单位</td><td>元（人民币）/吨</td></tr>
+          <tr><td>最小变动价位</td><td>20元/吨</td></tr>
+          <tr><td>交易代码</td><td>LI</td></tr>
+        </table>
+      </body>
+    </html>
+    """
+
+    spec = provider._parse_gfex_product_page_html(
+        html,
+        symbol="LI",
+        source_url="http://www.gfex.com.cn/gfex/sspzli/sspz.shtml",
+        adapter_cfg={"category_rules": {"new_energy_material": ["氢氧化锂", "li"]}},
+    )
+
+    assert spec.symbol == "LI"
+    assert spec.name == "氢氧化锂"
+    assert spec.category == "new_energy_material"
+    assert spec.unit == "CNY/ton"
+    assert spec.contract_multiplier == 1
+    assert spec.tick_size == 20
+    assert spec.field_sources["category"]["source_type"] == "governed_rule_metadata"
+
+
 def test_gfex_official_product_page_specs_auto_discovers_listed_product_page(monkeypatch, tmp_path):
     config = _research_config(tmp_path)
     module_cfg = _scope_module_cfg()
@@ -5885,6 +5917,39 @@ def test_czce_three_digit_contract_month_uses_trade_date_context():
 
     for code, trade_date, expected_month in cases:
         assert infer_contract_month(code, exchange="CZCE", trade_date=trade_date) == expected_month
+
+
+def test_price_artifacts_keep_czce_three_digit_month_on_historical_trade_date(tmp_path):
+    provider = OfficialFuturesMarketDataProvider(_research_config(tmp_path))
+    series = FuturesSeries(
+        series_id="CNF.TC.CZCE.main",
+        instrument_id="CNF.TC.CZCE",
+        symbol="TC0",
+        series_type="main_continuous",
+        source_profile="exchange_official",
+        source="exchange_official",
+        unit="CNY/ton",
+    )
+    row = OfficialFuturesContractBar(
+        exchange="CZCE",
+        trade_date="2015-10-15",
+        variety="TC",
+        contract="TC511",
+        open=300.0,
+        high=310.0,
+        low=290.0,
+        close=305.0,
+        settlement=304.0,
+        volume=10.0,
+        open_interest=20.0,
+        amount=1000.0,
+        source_interface="official_czce_future_data_daily_txt",
+    )
+
+    artifacts = provider._build_storage_artifacts(series, [row], mode="direct")
+
+    assert artifacts["contracts"][0].contract_month == "2015-11"
+    assert artifacts["contracts"][0].delivery_month == "2015-11"
 
 
 def test_futures_cycle_diagnostics_marks_ten_year_window_ready(tmp_path):

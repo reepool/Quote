@@ -56,6 +56,12 @@ class DataSourceAdjustment:
         'type': 'none'
     }
 
+    # pytdxdata配置
+    PYTDXDATA = {
+        'description': '非复权原始数据（由本地引擎动态复权, vol 原始单位已是精确股数）',
+        'type': 'none'
+    }
+
 
 @dataclass
 class AdjustmentConfig:
@@ -70,6 +76,7 @@ class AdjustmentConfig:
             'yfinance': DataSourceAdjustment.YFINANCE,
             'tushare': DataSourceAdjustment.TUSHARE,
             'pytdx': DataSourceAdjustment.PYTDX,
+            'pytdxdata': DataSourceAdjustment.PYTDXDATA,
         }
         return configs.get(data_source.lower(), {})
 

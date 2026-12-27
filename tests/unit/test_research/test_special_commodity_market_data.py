@@ -30,6 +30,7 @@ from research.special_commodity_market_data import (
     CqcoalBspiPortPriceProvider,
     CompilerPublicPriceGovernanceAdapter,
     parse_bspi_period_and_value,
+    _patched_100ppi_symbol_map,
     EiaCommodityGovernanceAdapter,
     EiaCommodityProvider,
     FredCommodityProvider,
@@ -4558,6 +4559,40 @@ def test_world_bank_provider_retries_transient_workbook_failure(monkeypatch):
     assert len(result.observations) == 1
 
 
+def test_100ppi_patch_maps_lithium_hydroxide_and_skips_unknown_names():
+    import akshare.futures.futures_basis as basis
+
+    frame = pd.DataFrame(
+        [
+            ["氢氧化锂", 77000, "2706", 74760, "", "2706", 74760],
+            ["没有这个品种", 1, "1", 1, "", "1", 1],
+            ["PTA", 6700, "2612", 6500, "", "2701", 5900],
+        ]
+    )
+    seen: dict = {}
+
+    def _fake_check(df_data, day):
+        seen["names"] = df_data.iloc[:, 0].tolist()
+        seen["mapped"] = basis.chinese_to_english("氢氧化锂")
+        seen["day"] = day
+        return df_data
+
+    original = basis._check_information
+    skipped: set[str] = set()
+    try:
+        basis._check_information = _fake_check
+        with _patched_100ppi_symbol_map({"氢氧化锂": "li"}, skipped):
+            basis._check_information(frame, date(2026, 12, 7))
+    finally:
+        basis._check_information = original
+
+    assert seen["names"] == ["氢氧化锂", "PTA"]
+    assert seen["mapped"] == "LI"
+    assert skipped == {"没有这个品种"}
+    with pytest.raises(ValueError):
+        basis.chinese_to_english("氢氧化锂")
+
+
 def test_100ppi_provider_requires_series_mapping():
     cfg = config_manager.get_research_config().modules["commodity_market_data"][
         "special_commodity_market_data"
@@ -5574,6 +5609,31 @@ def test_calendar_governance_uses_only_source_observed_dates(monkeypatch, tmp_pa
     assert result["per_source"]["fred_official_api"]["weekday_inference_used"] is False
 
 
+def test_special_commodity_report_calls_out_unmapped_100ppi_names():
+    from scheduler.tasks import _format_special_commodity_scheduler_report
+
+    report = _format_special_commodity_scheduler_report(
+        {
+            "status": "warning",
+            "run_id": 2,
+            "dry_run": False,
+            "warnings": [
+                {
+                    "reason": "unmapped_100ppi_symbol_skipped",
+                    "source_profile": "100ppi_public_web",
+                    "names": ["新品种甲", "新品种乙"],
+                }
+            ],
+            "blockers": [],
+        },
+        title="国内特殊商品现货价格与基准同步",
+    )
+
+    assert "出现未收录品种：新品种甲、新品种乙" in report
+    assert "请人工干预" in report
+    assert report.count("请人工干预") == 2
+
+
 def test_special_commodity_scheduler_report_compacts_normal_success():
     from scheduler.tasks import _format_special_commodity_scheduler_report
 
@@ -6003,6 +6063,7 @@ def test_special_commodity_schedules_split_overseas_and_domestic_spot_scopes():
         "cn_100ppi_lpg",
         "cn_100ppi_natural_rubber",
         "cn_100ppi_softwood_pulp",
+        "cn_100ppi_lithium_hydroxide",
         "cn_nbs_thermal_coal",
         "cn_coal_bspi",
         "cn_coal_bspi_cctda",
@@ -6579,6 +6640,7 @@ def test_known_100ppi_expansion_scopes_use_the_existing_production_selector(tmp_
         "cn_100ppi_lpg": "CMD.CN.ENERGY.LPG.SPOT.100PPI.DAILY",
         "cn_100ppi_natural_rubber": "CMD.CN.CHEMICAL.NATURAL_RUBBER.SPOT.100PPI.DAILY",
         "cn_100ppi_softwood_pulp": "CMD.CN.FORESTRY.SOFTWOOD_PULP.SPOT.100PPI.DAILY",
+        "cn_100ppi_lithium_hydroxide": "CMD.CN.NEW_ENERGY.LITHIUM_HYDROXIDE.SPOT.100PPI.DAILY",
     }
 
     for scope_id, series_id in expected.items():
@@ -6601,6 +6663,12 @@ def test_known_100ppi_expansion_scopes_use_the_existing_production_selector(tmp_
     assert natural_rubber.metadata["source_available_from"] == "2013-01-04"
     softwood_pulp = selector.resolve(scope_id="cn_100ppi_softwood_pulp")[0]
     assert softwood_pulp.metadata["source_available_from"] == "2018-11-27"
+    lithium_hydroxide = selector.resolve(scope_id="cn_100ppi_lithium_hydroxide")[0]
+    assert lithium_hydroxide.source_symbol == "LI"
+    assert lithium_hydroxide.metadata["source_name_zh"] == "氢氧化锂"
+    assert lithium_hydroxide.metadata["expected_calendar_exchange"] == "GFEX"
+    assert lithium_hydroxide.metadata["source_available_from"] == "2026-11-26"
+    assert lithium_hydroxide.unit == "CNY/ton"
 
 
 def test_catalog_retires_candidate_once_source_symbol_is_formal_series(tmp_path):

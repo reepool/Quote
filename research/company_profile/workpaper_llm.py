@@ -181,6 +181,61 @@ DEFAULT_STANDARD_HIGH_OUTPUT_TOKENS = 60_000
 DEFAULT_LONG_TEXT_HIGH_OUTPUT_TOKENS = 120_000
 DEFAULT_LONG_TEXT_CHAR_THRESHOLD = 40_000
 DEFAULT_AGGREGATE_SECTION_SOFT_TARGET = (35_000, 55_000)
+_MAX_SELECTION_SECTIONS_UTF8_BYTES = 400_000
+_MIN_DEEP_SECTION_CHARS_WHEN_COMPACTING = 1_000
+
+
+def _selection_section_rows(
+    index: Sequence[Any],
+    path_ids: Mapping[tuple[str, ...], str],
+    *,
+    include_deep: bool,
+    max_bytes: int = _MAX_SELECTION_SECTIONS_UTF8_BYTES,
+) -> list[list[Any]]:
+    """Build compact section index rows; prune tiny deep bullet nodes only if oversized."""
+    def _build(subset: Sequence[Any]) -> list[list[Any]]:
+        kept_ids = {section.section_path: section.section_id for section in subset}
+        rows: list[list[Any]] = []
+        for section in subset:
+            parent_id = None
+            for depth in range(len(section.section_path) - 1, 0, -1):
+                candidate = kept_ids.get(section.section_path[:depth])
+                if candidate is not None:
+                    parent_id = candidate
+                    break
+            rows.append([
+                section.section_id,
+                parent_id,
+                section.section_path[-1],
+                section.characters,
+            ])
+        return rows
+
+    base_subset = [section for section in index if include_deep or section.level <= 3]
+    rows = [
+        [
+            section.section_id,
+            path_ids.get(section.section_path[:-1]),
+            section.section_path[-1],
+            section.characters,
+        ]
+        for section in base_subset
+    ]
+    if len(json.dumps(rows, ensure_ascii=False).encode("utf-8")) <= max_bytes:
+        return rows
+    for prune_level in (4, 3):
+        pruned = [
+            section
+            for section in base_subset
+            if section.level < prune_level
+            or section.characters >= _MIN_DEEP_SECTION_CHARS_WHEN_COMPACTING
+        ]
+        if not pruned:
+            continue
+        rows = _build(pruned)
+        if len(json.dumps(rows, ensure_ascii=False).encode("utf-8")) <= max_bytes:
+            return rows
+    return rows
 DEFAULT_AGGREGATE_SECTION_CAP = 80_000
 SPLIT_PHASE_A_ELEMENTS = ("business_structure", "products_services", "revenue_model", "scale_and_mix")
 SPLIT_PHASE_B_ELEMENTS = ("operations_and_inputs", "customers_channels_markets", "operating_drivers", "material_changes")
@@ -870,15 +925,7 @@ def run_workpaper(
         selection_payload = {
             "report": report.model_dump(mode="json"),
             "section_columns": ["section_id", "parent_id", "title", "characters"],
-            "sections": [
-                [
-                    section.section_id,
-                    path_ids.get(section.section_path[:-1]),
-                    section.section_path[-1],
-                    section.characters,
-                ]
-                for section in index if new_guide or section.level <= 3
-            ],
+            "sections": _selection_section_rows(index, path_ids, include_deep=new_guide),
             "max_selected_characters": limit,
             **({"target_selected_total_characters": list(DEFAULT_AGGREGATE_SECTION_SOFT_TARGET),
                 "max_selected_total_characters": agg_cap} if agg_cap is not None and not enrichment else {}),

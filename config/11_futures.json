@@ -552,7 +552,7 @@
             "ferrous": ["硅铁", "锰硅"],
             "chemical": ["pta", "精对苯二甲酸", "对二甲苯", "甲醇", "纯碱", "烧碱", "尿素", "棉纱", "短纤", "涤纶短纤", "丙烯", "聚酯切片", "瓶级聚酯切片"],
             "building_material": ["玻璃", "平板玻璃"],
-            "agriculture": ["棉花", "白糖", "白砂糖", "菜粕", "菜籽粕", "菜籽油", "花生", "花生仁", "苹果", "鲜苹果", "红枣", "干制红枣", "粳稻", "粳稻谷", "晚籼稻", "小麦", "普通小麦", "强筋小麦", "优质强筋小麦", "早籼稻", "油菜籽"]
+            "agriculture": ["棉花", "白糖", "白砂糖", "菜粕", "菜籽粕", "菜籽油", "葵花籽油", "花生", "花生仁", "苹果", "鲜苹果", "红枣", "干制红枣", "粳稻", "粳稻谷", "晚籼稻", "小麦", "普通小麦", "强筋小麦", "优质强筋小麦", "早籼稻", "油菜籽"]
           },
           "known_products": {
             "LR": {
@@ -586,6 +586,9 @@
             "PS": "http://www.gfex.com.cn/gfex/djg/sspz.shtml",
             "LC": "http://www.gfex.com.cn/gfex/tsl/sspz.shtml",
             "SI": "http://www.gfex.com.cn/gfex/gyeg/sspz.shtml"
+          },
+          "category_rules": {
+            "new_energy_material": ["氢氧化锂", "li"]
           },
           "known_products": {
             "LC": {
@@ -1691,6 +1694,25 @@
           "metadata": {"dcf_role": "pulp_paper_spot_cycle_anchor", "source_scope": "100ppi public-web softwood pulp spot reference"}
         },
         {
+          "commodity_id": "CN.FORESTRY.CORRUGATED_BASE_PAPER.SPOT",
+          "symbol": "CM",
+          "name": "生意社瓦楞原纸现货基准价",
+          "category": "forestry",
+          "commodity_type": "spot_reference",
+          "default_currency": "CNY",
+          "default_unit": "CNY/ton",
+          "active": true,
+          "metadata": {
+            "data_role": "spot_benchmark",
+            "source_scope": "100PPI public-web corrugated base paper spot benchmark"
+          }
+        },
+        {
+          "commodity_id": "CN.NEW_ENERGY.LITHIUM_HYDROXIDE.SPOT", "symbol": "LI", "name": "China Lithium Hydroxide Spot Reference",
+          "category": "new_energy_material", "commodity_type": "spot_reference", "default_currency": "CNY", "default_unit": "CNY/ton", "active": true,
+          "metadata": {"dcf_role": "lithium_hydroxide_spot_cycle_anchor", "source_scope": "100ppi public-web lithium hydroxide spot reference"}
+        },
+        {
           "commodity_id": "CN.COAL.RAW_COAL.OUTPUT.NBS",
           "symbol": "RAW_COAL_OUTPUT_YTD",
           "name": "China Above-Scale Industrial Raw Coal Output YTD",
@@ -2479,6 +2501,54 @@
           }
         },
         {
+          "series_id": "CMD.CN.FORESTRY.CORRUGATED_BASE_PAPER.SPOT.100PPI.DAILY",
+          "commodity_id": "CN.FORESTRY.CORRUGATED_BASE_PAPER.SPOT",
+          "venue": "100PPI",
+          "source_profile": "100ppi_public_web",
+          "source_symbol": "CM",
+          "frequency": "daily",
+          "quote_type": "spot_reference",
+          "currency": "CNY",
+          "unit": "CNY/ton",
+          "active": true,
+          "metadata": {
+            "akshare_function": "futures_spot_price_daily",
+            "akshare_kwargs": {
+              "symbols": [
+                "CM"
+              ]
+            },
+            "akshare_start_argument": "start_date",
+            "akshare_end_argument": "end_date",
+            "akshare_date_format": "compact",
+            "date_column": "date",
+            "value_column": "spot_price",
+            "raw_unit": "CNY/ton",
+            "source_name_zh": "瓦楞原纸",
+            "expected_calendar_exchange": "SHFE",
+            "source_available_from": "2026-12-18",
+            "region_or_spec": "100PPI corrugated base paper spot benchmark; public research references 140 g/m² ex-works average; sampling region, weights and tax basis not publicly confirmed.",
+            "source_name": "100PPI corrugated base paper spot reference",
+            "source_url": "https://www.100ppi.com/sf/"
+          }
+        },
+        {
+          "series_id": "CMD.CN.NEW_ENERGY.LITHIUM_HYDROXIDE.SPOT.100PPI.DAILY",
+          "commodity_id": "CN.NEW_ENERGY.LITHIUM_HYDROXIDE.SPOT",
+          "venue": "100PPI", "source_profile": "100ppi_public_web", "source_symbol": "LI",
+          "frequency": "daily", "quote_type": "spot_reference", "currency": "CNY", "unit": "CNY/ton", "active": true,
+          "metadata": {
+            "akshare_function": "futures_spot_price_daily", "akshare_kwargs": {"symbols": ["LI"]},
+            "akshare_start_argument": "start_date", "akshare_end_argument": "end_date", "akshare_date_format": "compact",
+            "date_column": "date", "value_column": "spot_price", "raw_unit": "CNY/ton",
+            "source_name_zh": "氢氧化锂",
+            "expected_calendar_exchange": "GFEX", "progress_log_interval_seconds": 60,
+            "source_available_from": "2026-11-26",
+            "region_or_spec": "China lithium hydroxide spot reference; grade and tax basis follow 100ppi publication. GFEX contract code LI, CNY/ton.",
+            "source_name": "100ppi lithium hydroxide spot reference", "source_url": "https://www.100ppi.com/sf/"
+          }
+        },
+        {
           "series_id": "CMD.CN.COAL.RAW_COAL.OUTPUT.NBS.YTD.MONTHLY",
           "commodity_id": "CN.COAL.RAW_COAL.OUTPUT.NBS",
           "venue": "NBS",
@@ -2870,6 +2940,26 @@
         {
           "scope_id": "cn_100ppi_softwood_pulp", "enabled": true, "venues": ["100PPI"],
           "categories": ["forestry"], "commodity_ids": ["CN.FORESTRY.SOFTWOOD_PULP.SPOT"], "frequencies": ["daily"]
+        },
+        {
+          "scope_id": "cn_100ppi_corrugated_base_paper",
+          "enabled": true,
+          "venues": [
+            "100PPI"
+          ],
+          "categories": [
+            "forestry"
+          ],
+          "commodity_ids": [
+            "CN.FORESTRY.CORRUGATED_BASE_PAPER.SPOT"
+          ],
+          "frequencies": [
+            "daily"
+          ]
+        },
+        {
+          "scope_id": "cn_100ppi_lithium_hydroxide", "enabled": true, "venues": ["100PPI"],
+          "categories": ["new_energy_material"], "commodity_ids": ["CN.NEW_ENERGY.LITHIUM_HYDROXIDE.SPOT"], "frequencies": ["daily"]
         },
         {
           "scope_id": "cn_nbs_raw_coal_output",

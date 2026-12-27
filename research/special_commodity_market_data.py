@@ -3168,6 +3168,91 @@ class WorldBankCommodityProvider:
         )
 
 
+_100PPI_HEADER_NAMES = {
+    "商品",
+    "价格",
+    "上海期货交易所",
+    "郑州商品交易所",
+    "大连商品交易所",
+    "广州期货交易所",
+    "暂无数据",
+}
+
+
+def _100ppi_row_name(value: Any) -> str:
+    """Return the Chinese product name AkShare uses to map a 100ppi row."""
+    text = str(value or "")
+    news = "".join(re.findall(r"[\u4e00-\u9fa5]", text))
+    return news or text.strip()
+
+
+def _filter_unmapped_100ppi_rows(
+    frame: Any,
+    *,
+    extra_names: Mapping[str, str],
+    resolve_known,
+    skipped: set[str],
+) -> Any:
+    """Drop product rows whose Chinese name has no symbol mapping."""
+    if frame is None or len(getattr(frame, "columns", [])) == 0:
+        return frame
+    keep: List[bool] = []
+    for raw in frame.iloc[:, 0].tolist():
+        name = _100ppi_row_name(raw)
+        if name in _100PPI_HEADER_NAMES or not name or name in extra_names:
+            keep.append(True)
+            continue
+        try:
+            resolve_known(name)
+        except ValueError:
+            skipped.add(name)
+            keep.append(False)
+            continue
+        keep.append(True)
+    return frame.loc[keep].reset_index(drop=True)
+
+
+@contextmanager
+def _patched_100ppi_symbol_map(
+    extra_names: Mapping[str, str],
+    skipped: set[str],
+) -> Generator[None, None, None]:
+    """Map configured Chinese names and skip the rest before AkShare parses a page."""
+    import akshare.futures.futures_basis as basis
+
+    original_map = basis.chinese_to_english
+    original_check = basis._check_information
+    extras = {str(name): str(symbol).upper() for name, symbol in extra_names.items() if name}
+
+    def mapped(name: str) -> str:
+        if name in extras:
+            return extras[name]
+        return original_map(name)
+
+    def check(df_data: Any, day: Any) -> Any:
+        basis.chinese_to_english = mapped
+        try:
+            return original_check(
+                _filter_unmapped_100ppi_rows(
+                    df_data,
+                    extra_names=extras,
+                    resolve_known=original_map,
+                    skipped=skipped,
+                ),
+                day,
+            )
+        finally:
+            basis.chinese_to_english = original_map
+
+    basis.chinese_to_english = mapped
+    basis._check_information = check
+    try:
+        yield
+    finally:
+        basis.chinese_to_english = original_map
+        basis._check_information = original_check
+
+
 class AkshareCommoditySpotProvider:
     """Gateable adapter for 100ppi public-web commodity spot data.
 
@@ -3192,6 +3277,12 @@ class AkshareCommoditySpotProvider:
         observations: List[CommodityObservation] = []
         start = _parse_date(start_date)
         end = _parse_date(end_date)
+        extra_names = {
+            str(item.metadata.get("source_name_zh") or "").strip(): str(item.source_symbol or "").strip().upper()
+            for item in series
+            if str(item.metadata.get("source_name_zh") or "").strip() and item.source_symbol
+        }
+        skipped_names: set[str] = set()
         for item in series:
             function_name = str(item.metadata.get("akshare_function") or "").strip()
             direct_url = str(item.metadata.get("direct_url") or "").strip()
@@ -3253,8 +3344,9 @@ class AkshareCommoditySpotProvider:
                 kwargs[start_argument] = _format_argument(start_date)
             if end_argument and end_date:
                 kwargs[end_argument] = _format_argument(end_date)
-            try:
-                payload = _call_with_progress_logging(
+
+            def _load_payload() -> Any:
+                return _call_with_progress_logging(
                     func,
                     kwargs=kwargs,
                     log_context=(
@@ -3267,6 +3359,13 @@ class AkshareCommoditySpotProvider:
                         or 60
                     ),
                 )
+
+            try:
+                if function_name in {"futures_spot_price", "futures_spot_price_daily"}:
+                    with _patched_100ppi_symbol_map(extra_names, skipped_names):
+                        payload = _load_payload()
+                else:
+                    payload = _load_payload()
             except Exception as exc:
                 warnings.append(
                     {
@@ -3389,6 +3488,20 @@ class AkshareCommoditySpotProvider:
                         "end_date": end_date,
                     }
                 )
+        if skipped_names:
+            names = sorted(skipped_names)
+            warnings.append(
+                {
+                    "reason": "unmapped_100ppi_symbol_skipped",
+                    "source_profile": self.source_profile,
+                    "names": names,
+                    "message": (
+                        "出现未收录品种："
+                        + "、".join(names)
+                        + "。已跳过该行，其他品种继续入库。请人工干预。"
+                    ),
+                }
+            )
         return CommodityProviderResult(
             observations=observations,
             warnings=warnings,

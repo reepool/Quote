@@ -322,6 +322,7 @@ class CompanyProfileResearchWriter:
             tmp.write_text(payload, encoding="utf-8")
             tmp.replace(path)
             self.paths.append(path)
+            self._upsert_read_index(path)
 
         if self.checkpoint_root is not None:
             from research.company_profile.publication import (
@@ -339,6 +340,20 @@ class CompanyProfileResearchWriter:
             )
         write()
         return path
+
+    def _upsert_read_index(self, path: Path) -> None:
+        """Opportunistically refresh an existing per-root read index after write."""
+        index_root = self.output_root.parent
+        if not (index_root / "company_profile_read_index.sqlite3").exists():
+            return
+        try:
+            import sqlite3
+
+            from research.company_profile.reads import _CompanyProfileReadIndex
+
+            _CompanyProfileReadIndex(index_root).upsert_file(path)
+        except (ImportError, OSError, ValueError, sqlite3.Error):
+            return
 
     def latest_path(self) -> Path:
         if not self.paths:

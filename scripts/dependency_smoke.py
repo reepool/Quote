@@ -47,6 +47,49 @@ def _pytdx_daily_bars() -> Any:
         close_tdx_socket(api)
 
 
+def _pytdxdata_daily_and_xdxr() -> Any:
+    import asyncio
+    from datetime import timedelta as _td
+    from data_sources.base_source import RateLimitConfig
+    from data_sources.pytdxdata_source import PytdxDataSource
+
+    cache_root = QUOTE_BAK / "dependency-smoke" / "pytdxdata"
+    if QUOTE_BAK.is_dir():
+        cache_root.mkdir(parents=True, exist_ok=True)
+    else:
+        cache_root = PROJECT_ROOT / "data" / "runtime" / "pytdxdata"
+
+    async def _run() -> List[Dict[str, Any]]:
+        from utils.date_utils import get_shanghai_time
+
+        source = PytdxDataSource(
+            "pytdxdata_smoke",
+            RateLimitConfig(),
+            config={
+                "cache_dir": str(cache_root),
+                "enable_disk_cache": False,
+                "timeout_sec": 5.0,
+                "pool_min": 2,
+                "pool_max": 6,
+            },
+        )
+        await source.initialize()
+        try:
+            end_dt = get_shanghai_time()
+            start_dt = end_dt - _td(days=20)
+            bars = await source.get_daily_data("600000.SH", "600000", start_dt, end_dt)
+            if not bars:
+                raise AssertionError("pytdxdata daily_bars returned empty for 600000.SH")
+            xdxr = await source.get_xdxr_events("600519.SH")
+            if not xdxr:
+                raise AssertionError("pytdxdata xdxr returned empty for 600519.SH")
+            return bars
+        finally:
+            await source.close()
+
+    return asyncio.run(_run())
+
+
 def _baostock_history_k() -> Any:
     import baostock as bs
 
@@ -150,6 +193,7 @@ def _install_yfinance_patch() -> Any:
 
 CASES: Dict[str, List[Tuple[str, Callable[[], Any]]]] = {
     "pytdx": [("daily_bars", _pytdx_daily_bars)],
+    "pytdxdata": [("daily_and_xdxr", _pytdxdata_daily_and_xdxr)],
     "baostock": [("history_k", _baostock_history_k)],
     "yfinance": [("download_aapl", _yfinance_download_aapl)],
     "curl_cffi": [("chrome_tls_session", _curl_cffi_chrome_session)],

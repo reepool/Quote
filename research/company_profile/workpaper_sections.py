@@ -44,17 +44,32 @@ TABLE_COLUMN_UNCERTAINTY_FRAME = (
 )
 
 
+_FINANCIAL_AMOUNT_TOKEN = re.compile(
+    r"(?:^|[\s（(])[+−\-]?\d{1,3}(?:,\d{3})+(?:\.\d+)?(?:[%％])?(?=$|[\s）)，,。；;])"
+)
+_NUMERIC_COLUMN_TOKEN = re.compile(
+    r"^[+−\-]?(?:\d{1,3}(?:,\d{3})+(?:\.\d+)?|\d+\.\d+)(?:[%％])?$"
+)
+
+
 def _numeric_table_row(title: str, *, legacy: bool = False) -> bool:
-    """Do not let decimal amounts/ratios terminate a real section.
+    """Do not let decimal amounts/ratios or multi-column financial rows terminate a real section.
 
     Multi-level headings such as 3.7 / 3.6.2 remain valid. Financial
-    continuations can start with 000.00 or 1.47 -69.51; retain that text
-    as source, not as a new heading/boundary.
+    continuations can start with 000.00 or 1.47 -69.51, or numbered statement
+    rows such as ``（4）资产总额 88,017,918,649.84 812,815,944.34 ...``; retain
+    that text as source, not as a new heading/boundary.
     """
     if not legacy and re.match(
         r"^\d+(?:\.\d+)+\s*(?:[万亿千百]?(?:元|台|吨|只|辆|人|户)|[%％])(?:[，,。；;\s]|$)", title
     ):
         return True
+    if not legacy:
+        if len(_FINANCIAL_AMOUNT_TOKEN.findall(title)) >= 2:
+            return True
+        tokens = title.split()
+        if len(tokens) >= 4 and sum(1 for tok in tokens[1:] if _NUMERIC_COLUMN_TOKEN.fullmatch(tok)) >= 3:
+            return True
     match = re.match(r"^(\d+(?:\.\d+)+)\s+(.+)$", title)
     if not match:
         return False
@@ -383,6 +398,25 @@ def build_section_packet(
     )
 
 
+_LAYOUT_BLOAT_MIN_CHARS = 6_000
+_LAYOUT_BLOAT_NATIVE_RATIO = 6.0
+_LAYOUT_BLOAT_SPACE_RATIO = 0.82
+
+
+def _is_layout_whitespace_bloated(layout_text: str, native_text: str) -> bool:
+    """Detect pypdf fixed-grid whitespace explosion (typically 14x-98x / >90% spaces).
+
+    Normal tables sit around 1.5x-3.5x with 35%-65% spaces and stay untouched.
+    """
+    n = len(layout_text)
+    if n <= _LAYOUT_BLOAT_MIN_CHARS:
+        return False
+    native_len = len(native_text.strip())
+    if native_len > 0 and (n / native_len) >= _LAYOUT_BLOAT_NATIVE_RATIO:
+        return True
+    return (layout_text.count(" ") / n) >= _LAYOUT_BLOAT_SPACE_RATIO
+
+
 def extract_selected_layout(
     content: bytes, page_numbers: Sequence[int], *, native_pages: Sequence[Mapping] | None = None,
     section_bounds: Sequence[IndexedSection] = (), preserve_note_markers: bool = False,
@@ -430,7 +464,12 @@ def extract_selected_layout(
         # decoding failure, and must not discard the following business pages.
         metadata = {}
         fatal_diagnostics = bool(page and any(d.code != "layout_note_unresolved" for d in page.diagnostics))
-        if quality not in {"usable", "low_text"} or page is None or fatal_diagnostics or lost_heading or empty_remap:
+        whitespace_bloated = (
+            native_pages is not None
+            and bool(fallback.get(number, "").strip())
+            and _is_layout_whitespace_bloated(text, fallback.get(number, ""))
+        )
+        if quality not in {"usable", "low_text"} or page is None or fatal_diagnostics or lost_heading or empty_remap or whitespace_bloated:
             if native_pages is None:
                 raise ValueError(f"selected page has unreadable native layout: {number}")
             text = fallback.get(number, "")
@@ -438,6 +477,8 @@ def extract_selected_layout(
             readable = quality in {"usable", "low_text"}
             metadata = {
                 "layout_limitation": f"物理页{number}布局未恢复；" + (
+                    "布局空格异常膨胀；" if whitespace_bloated else ""
+                ) + (
                     "选中章节的布局边界为空或顺序异常；" if empty_remap else ""
                 ) + (
                     "仅保留共享原生文本，表格列关系未核定，不猜列、金额或表头对应。" if readable

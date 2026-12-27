@@ -7,7 +7,7 @@ import httpx
 import pytest
 from fastapi import FastAPI
 
-from api.company_profile_routes import annual_profile_reader, router
+from api.company_profile_routes import annual_profile_reader, _annual_profile_reader_for_root, router
 from research.company_profile.reads import CompanyProfileReadService
 from research.company_profile.runtime import CompanyProfileRuntimeRecord
 from research.company_profile.workpaper_delivery import bind_workpaper_use_review
@@ -83,6 +83,40 @@ def test_catalog_includes_same_report_supplements_but_not_orphans_or_other_compa
 
 
 @pytest.mark.asyncio
+async def test_http_catalog_lists_headers_without_projecting_or_retaining_models(monkeypatch):
+    with TemporaryDirectory(prefix="workpaper-do-index-") as directory:
+        root = Path(directory)
+        writer, record = bootstrap(root)
+        monkeypatch.setenv("QUOTE_COMPANY_PROFILE_RESEARCH_ROOT", str(root / "output"))
+        _annual_profile_reader_for_root.cache_clear()
+
+        def explode(*_args, **_kwargs):
+            raise AssertionError("catalog must not project a workpaper")
+
+        monkeypatch.setattr(
+            "research.company_profile.workpaper_delivery.project_workpaper_delivery", explode)
+        released = {"count": 0}
+        monkeypatch.setattr(
+            "api.company_profile_routes.release_native_heap",
+            lambda: released.__setitem__("count", released["count"] + 1))
+        app = FastAPI()
+        app.include_router(router, prefix="/api/v1")
+        async with httpx.AsyncClient(
+            transport=httpx.ASGITransport(app=app), base_url="http://local-test") as client:
+            response = await client.get("/api/v1/research/company/annual-profiles?limit=1")
+        assert response.status_code == 200
+        body = response.json()
+        assert body["total"] == 1 and released["count"] == 1
+        item = body["profiles"][0]
+        assert item["instrument_id"] == "600000.SH"
+        assert item["work_id"] == record.work_id
+        assert item["report_period"] == record.report.report_period
+        assert item["source_sha256"] and "facts" not in item
+        assert annual_profile_reader()._validated_records == {}
+    _annual_profile_reader_for_root.cache_clear()
+
+
+@pytest.mark.asyncio
 async def test_catalog_http_empty_legacy_and_invalid_explicit_root(monkeypatch):
     with TemporaryDirectory(prefix="workpaper-do-api-") as directory:
         root = Path(directory)
@@ -98,9 +132,12 @@ async def test_catalog_http_empty_legacy_and_invalid_explicit_root(monkeypatch):
         async with httpx.AsyncClient(transport=httpx.ASGITransport(app=app), base_url="http://local-test") as client:
             response = await client.get("/api/v1/research/company/annual-profiles")
             assert response.status_code == 200
-            assert response.json() == annual_profile_reader().research_profile_catalog()
-            assert response.json()["total"] == 1
-            assert response.json()["profiles"][0]["base_work_id"] == record.work_id
+            body = response.json()
+            assert body == annual_profile_reader().research_profile_index()
+            assert body["total"] == 1
+            assert body["profiles"][0]["work_id"] == record.work_id
+            assert body["profiles"][0]["instrument_id"] == "600000.SH"
+            assert "600002.SH" not in {item["instrument_id"] for item in body["profiles"]}
             assert (await client.get("/api/v1/research/company/600000.SH/annual-profile")).status_code == 200
 
             empty = root / "empty"

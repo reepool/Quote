@@ -447,9 +447,9 @@ def test_factory_creates_tencent_source_and_route_order():
 
     config = json.loads((_REPO_ROOT / "config" / "03_data.json").read_text(encoding="utf-8"))
     daily = config["routing"]["daily"]
-    assert daily["SSE"]["stock"] == ["pytdx", "tencent", "baostock", "akshare"]
-    assert daily["SZSE"]["stock"] == ["pytdx", "tencent", "baostock", "akshare"]
-    assert daily["BSE"]["stock"] == ["pytdx", "tencent", "akshare"]
+    assert daily["SSE"]["stock"] == ["pytdx", "pytdxdata", "tencent", "baostock", "akshare"]
+    assert daily["SZSE"]["stock"] == ["pytdx", "pytdxdata", "tencent", "baostock", "akshare"]
+    assert daily["BSE"]["stock"] == ["pytdx", "pytdxdata", "tencent", "akshare"]
     # 其余路由不得引用 tencent
     for section in ("instrument_list", "calendar", "factor"):
         assert "tencent" not in json.dumps(config["routing"].get(section, {}))

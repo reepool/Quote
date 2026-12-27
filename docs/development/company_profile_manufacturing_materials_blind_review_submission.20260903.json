@@ -1,0 +1,2563 @@
+{
+  "artifact_type": "company_profile_industry_blind_review_submission",
+  "schema_version": "manufacturing_materials_blind_review.v1",
+  "industry_package": "manufacturing_materials",
+  "reviewer": "cursor-grok-4.6 in the same conversation that previously saw Gold/dossiers/rulings",
+  "reviewed_at": "2026-09-03T16:30:00+08:00",
+  "gold_seen_before_submission": true,
+  "independence_note": "This submission is a PDF-grounded but contaminated review. It MUST NOT close OpenSpec 8.1. A true blind pass requires a fresh context that receives only the brief, template, and four PDFs.",
+  "page_coordinate_system": "one_based_pdf_physical_page",
+  "production_authorization": "not_authorized",
+  "reports": [
+    {
+      "sample_id": "manufacturing-materials-300750-2025",
+      "report_identity": {
+        "instrument_id": "300750.SZ",
+        "report_period": "2025-12-31",
+        "content_hash": "c15272977147dee7e6935a38ea0e4fd6855370aabb106f54cfe20f7cf6048ec9",
+        "page_count": 232
+      },
+      "field_assessments": [
+        {
+          "field_id": "business_overview_source",
+          "chapter_task": "extract_business_overview",
+          "activation_status": "required",
+          "coverage_status": "observed",
+          "evidence": {
+            "page": 14,
+            "section_title": "报告期内公司从事的主要业务/主要业务",
+            "physical_anchor": {
+              "bounded_quote": "主要从事动力电池、储能电池的研发、生产、销售",
+              "footnote_refs": []
+            }
+          },
+          "source_native": {
+            "name": "主要业务",
+            "value": null,
+            "unit": null,
+            "header": "第三节 管理层讨论与分析"
+          },
+          "semantic": {
+            "object_type": "BusinessOverview",
+            "metric_type_or_relation": null,
+            "logical_slot": null,
+            "subject_scope": "unclear",
+            "subject_name": null,
+            "period": "2025",
+            "comparison_basis": null,
+            "assertion_class": "reported_fact"
+          },
+          "failure_or_empty_reason": null,
+          "reviewer_notes": "原文只称“公司”，本节未写合并/集团，主体保持 unclear。"
+        },
+        {
+          "field_id": "explicit_activity",
+          "chapter_task": "extract_business_overview",
+          "activation_status": "triggered",
+          "coverage_status": "observed",
+          "evidence": {
+            "page": 14,
+            "section_title": "主要业务",
+            "physical_anchor": {
+              "bounded_quote": "主要从事动力电池、储能电池的研发、生产、销售",
+              "footnote_refs": []
+            }
+          },
+          "source_native": {
+            "name": "动力电池/储能电池",
+            "value": null,
+            "unit": null,
+            "header": null
+          },
+          "semantic": {
+            "object_type": "Activity",
+            "metric_type_or_relation": "produces",
+            "logical_slot": null,
+            "subject_scope": "unclear",
+            "subject_name": null,
+            "period": "2025",
+            "comparison_basis": null,
+            "assertion_class": "reported_fact"
+          },
+          "failure_or_empty_reason": null,
+          "reviewer_notes": "同一句还支持 develops 与 sells；矿产资源的“投资、建设及运营”不纳入 v1 新动作。数值不得写入 Activity。"
+        },
+        {
+          "field_id": "business_regime",
+          "chapter_task": "extract_business_regime",
+          "activation_status": "required",
+          "coverage_status": "observed",
+          "evidence": {
+            "page": 27,
+            "section_title": "公司报告期内业务、产品或服务发生重大变化或调整有关情况",
+            "physical_anchor": {
+              "bounded_quote": "□适用 不适用",
+              "footnote_refs": []
+            }
+          },
+          "source_native": {
+            "name": "业务重大变化",
+            "value": null,
+            "unit": null,
+            "header": null
+          },
+          "semantic": {
+            "object_type": "BusinessEvent",
+            "metric_type_or_relation": "stable",
+            "logical_slot": null,
+            "subject_scope": "unclear",
+            "subject_name": null,
+            "period": "2025",
+            "comparison_basis": null,
+            "assertion_class": "reported_fact"
+          },
+          "failure_or_empty_reason": null,
+          "reviewer_notes": "同页合并范围变动为是，但指向财务附注，不能据此改主业 package。"
+        },
+        {
+          "field_id": "segment_dimension",
+          "chapter_task": "extract_segment_financials",
+          "activation_status": "required",
+          "coverage_status": "observed",
+          "evidence": {
+            "page": 25,
+            "section_title": "占公司营业收入或营业利润10%以上",
+            "physical_anchor": {
+              "row_label": "动力电池系统",
+              "column_header": "分产品",
+              "footnote_refs": []
+            }
+          },
+          "source_native": {
+            "name": "动力电池系统",
+            "value": null,
+            "unit": null,
+            "header": "分产品"
+          },
+          "semantic": {
+            "object_type": "Segment",
+            "metric_type_or_relation": null,
+            "logical_slot": null,
+            "subject_scope": "consolidated_group",
+            "subject_name": null,
+            "period": "2025",
+            "comparison_basis": null,
+            "assertion_class": "reported_fact"
+          },
+          "failure_or_empty_reason": null,
+          "reviewer_notes": "同表还有行业/地区维度。主体依据见营业收入核对，不是“公司”二字。"
+        },
+        {
+          "field_id": "operating_revenue",
+          "chapter_task": "extract_segment_financials",
+          "activation_status": "triggered",
+          "coverage_status": "observed",
+          "evidence": {
+            "page": 25,
+            "section_title": "占公司营业收入或营业利润10%以上",
+            "physical_anchor": {
+              "row_label": "动力电池系统",
+              "column_header": "营业收入",
+              "cell_locator": "page25/product/动力电池系统/revenue",
+              "footnote_refs": []
+            }
+          },
+          "source_native": {
+            "name": "动力电池系统",
+            "value": "316506369",
+            "unit": "千元",
+            "header": "营业收入"
+          },
+          "semantic": {
+            "object_type": "Measurement",
+            "metric_type_or_relation": "operating_revenue",
+            "logical_slot": "revenue",
+            "subject_scope": "consolidated_group",
+            "subject_name": null,
+            "period": "2025",
+            "comparison_basis": null,
+            "assertion_class": "reported_fact"
+          },
+          "failure_or_empty_reason": null,
+          "reviewer_notes": "分产品表合计应接到第24页营业收入合计423701834千元；该数与第116页合并利润表营业收入一致，并与第118页母公司营业收入265326794千元不同。"
+        },
+        {
+          "field_id": "operating_cost",
+          "chapter_task": "extract_segment_financials",
+          "activation_status": "triggered",
+          "coverage_status": "observed",
+          "evidence": {
+            "page": 25,
+            "section_title": "占公司营业收入或营业利润10%以上",
+            "physical_anchor": {
+              "row_label": "动力电池系统",
+              "column_header": "营业成本",
+              "footnote_refs": []
+            }
+          },
+          "source_native": {
+            "name": "动力电池系统",
+            "value": "241064397",
+            "unit": "千元",
+            "header": "营业成本"
+          },
+          "semantic": {
+            "object_type": "Measurement",
+            "metric_type_or_relation": "operating_cost",
+            "logical_slot": "cost",
+            "subject_scope": "consolidated_group",
+            "subject_name": null,
+            "period": "2025",
+            "comparison_basis": null,
+            "assertion_class": "reported_fact"
+          },
+          "failure_or_empty_reason": null,
+          "reviewer_notes": "与收入同行，独立 logical_slot。"
+        },
+        {
+          "field_id": "gross_margin_reported",
+          "chapter_task": "extract_segment_financials",
+          "activation_status": "triggered",
+          "coverage_status": "observed",
+          "evidence": {
+            "page": 25,
+            "section_title": "占公司营业收入或营业利润10%以上",
+            "physical_anchor": {
+              "row_label": "动力电池系统",
+              "column_header": "毛利率",
+              "footnote_refs": []
+            }
+          },
+          "source_native": {
+            "name": "动力电池系统",
+            "value": "23.84",
+            "unit": "%",
+            "header": "毛利率"
+          },
+          "semantic": {
+            "object_type": "Measurement",
+            "metric_type_or_relation": "gross_margin_reported",
+            "logical_slot": "gross_margin",
+            "subject_scope": "consolidated_group",
+            "subject_name": null,
+            "period": "2025",
+            "comparison_basis": null,
+            "assertion_class": "reported_fact"
+          },
+          "failure_or_empty_reason": null,
+          "reviewer_notes": "保留 reported 23.84% 与百分号，不改写成 0.2384。"
+        },
+        {
+          "field_id": "production_capacity",
+          "chapter_task": "extract_operating_quantities",
+          "activation_status": "triggered",
+          "coverage_status": "observed",
+          "evidence": {
+            "page": 26,
+            "section_title": "不同产品或业务的产销情况",
+            "physical_anchor": {
+              "row_label": "电池系统（GWh）",
+              "column_header": "产能",
+              "footnote_refs": []
+            }
+          },
+          "source_native": {
+            "name": "电池系统",
+            "value": "772",
+            "unit": "GWh",
+            "header": "产能"
+          },
+          "semantic": {
+            "object_type": "Measurement",
+            "metric_type_or_relation": "production_capacity",
+            "logical_slot": "capacity",
+            "subject_scope": "unclear",
+            "subject_name": null,
+            "period": "2025",
+            "comparison_basis": null,
+            "assertion_class": "reported_fact"
+          },
+          "failure_or_empty_reason": null,
+          "reviewer_notes": "第24页叙述重复772GWh，视为同一事实的第二锚点，不双记。第26页Wh/kg是性能指标，不是经营量。"
+        },
+        {
+          "field_id": "capacity_under_construction",
+          "chapter_task": "extract_operating_quantities",
+          "activation_status": "triggered",
+          "coverage_status": "observed",
+          "evidence": {
+            "page": 26,
+            "section_title": "不同产品或业务的产销情况",
+            "physical_anchor": {
+              "row_label": "电池系统（GWh）",
+              "column_header": "在建产能",
+              "footnote_refs": []
+            }
+          },
+          "source_native": {
+            "name": "电池系统",
+            "value": "321",
+            "unit": "GWh",
+            "header": "在建产能"
+          },
+          "semantic": {
+            "object_type": "Measurement",
+            "metric_type_or_relation": "capacity_under_construction",
+            "logical_slot": "capacity_under_construction",
+            "subject_scope": "unclear",
+            "subject_name": null,
+            "period": "2025",
+            "comparison_basis": null,
+            "assertion_class": "reported_fact"
+          },
+          "failure_or_empty_reason": null,
+          "reviewer_notes": "叙述称期末在建产能，不得并入当期产能772。"
+        },
+        {
+          "field_id": "capacity_utilization",
+          "chapter_task": "extract_operating_quantities",
+          "activation_status": "triggered",
+          "coverage_status": "observed",
+          "evidence": {
+            "page": 26,
+            "section_title": "不同产品或业务的产销情况",
+            "physical_anchor": {
+              "row_label": "电池系统（GWh）",
+              "column_header": "产能利用率",
+              "footnote_refs": []
+            }
+          },
+          "source_native": {
+            "name": "电池系统",
+            "value": "96.9",
+            "unit": "%",
+            "header": "产能利用率"
+          },
+          "semantic": {
+            "object_type": "Measurement",
+            "metric_type_or_relation": "capacity_utilization",
+            "logical_slot": "capacity_utilization",
+            "subject_scope": "unclear",
+            "subject_name": null,
+            "period": "2025",
+            "comparison_basis": null,
+            "assertion_class": "reported_fact"
+          },
+          "failure_or_empty_reason": null,
+          "reviewer_notes": "不得用96.9%倒算产量。"
+        },
+        {
+          "field_id": "production_volume",
+          "chapter_task": "extract_operating_quantities",
+          "activation_status": "triggered",
+          "coverage_status": "observed",
+          "evidence": {
+            "page": 27,
+            "section_title": "公司实物销售收入是否大于劳务收入",
+            "physical_anchor": {
+              "row_label": "电池系统",
+              "column_header": "生产量",
+              "footnote_refs": []
+            }
+          },
+          "source_native": {
+            "name": "电池系统",
+            "value": "748",
+            "unit": "GWh",
+            "header": "生产量"
+          },
+          "semantic": {
+            "object_type": "Measurement",
+            "metric_type_or_relation": "production_volume",
+            "logical_slot": "production_volume",
+            "subject_scope": "unclear",
+            "subject_name": null,
+            "period": "2025",
+            "comparison_basis": null,
+            "assertion_class": "reported_fact"
+          },
+          "failure_or_empty_reason": null,
+          "reviewer_notes": "产量表从第26页销售量跨到第27页生产量/库存量，必须连读。"
+        },
+        {
+          "field_id": "sales_volume",
+          "chapter_task": "extract_operating_quantities",
+          "activation_status": "triggered",
+          "coverage_status": "observed",
+          "evidence": {
+            "page": 26,
+            "section_title": "公司实物销售收入是否大于劳务收入",
+            "physical_anchor": {
+              "row_label": "电池系统",
+              "column_header": "销售量",
+              "footnote_refs": []
+            }
+          },
+          "source_native": {
+            "name": "电池系统",
+            "value": "661",
+            "unit": "GWh",
+            "header": "销售量"
+          },
+          "semantic": {
+            "object_type": "Measurement",
+            "metric_type_or_relation": "sales_volume",
+            "logical_slot": "sales_volume",
+            "subject_scope": "unclear",
+            "subject_name": null,
+            "period": "2025",
+            "comparison_basis": null,
+            "assertion_class": "reported_fact"
+          },
+          "failure_or_empty_reason": null,
+          "reviewer_notes": "第20页叙述“锂离子电池销量661GWh”与本表一致。不得用316506369千元收入冒充销量。"
+        },
+        {
+          "field_id": "inventory_volume",
+          "chapter_task": "extract_operating_quantities",
+          "activation_status": "triggered",
+          "coverage_status": "observed",
+          "evidence": {
+            "page": 27,
+            "section_title": "公司实物销售收入是否大于劳务收入",
+            "physical_anchor": {
+              "row_label": "电池系统",
+              "column_header": "库存量",
+              "footnote_refs": []
+            }
+          },
+          "source_native": {
+            "name": "电池系统",
+            "value": "186",
+            "unit": "GWh",
+            "header": "库存量"
+          },
+          "semantic": {
+            "object_type": "Measurement",
+            "metric_type_or_relation": "inventory_volume",
+            "logical_slot": "inventory_volume",
+            "subject_scope": "unclear",
+            "subject_name": null,
+            "period": "2025-12-31",
+            "comparison_basis": null,
+            "assertion_class": "reported_fact"
+          },
+          "failure_or_empty_reason": null,
+          "reviewer_notes": "实物库存量，不是资产负债表存货金额。"
+        },
+        {
+          "field_id": "processing_volume",
+          "chapter_task": "extract_operating_quantities",
+          "activation_status": "not_triggered",
+          "coverage_status": "not_applicable",
+          "evidence": {
+            "page": 24,
+            "section_title": "供应链及产能/可持续发展",
+            "physical_anchor": {
+              "bounded_quote": "废旧电池及材料综合回收量达到 21.0万吨",
+              "footnote_refs": []
+            }
+          },
+          "source_native": {
+            "name": "废旧电池及材料综合回收量",
+            "value": "21.0",
+            "unit": "万吨",
+            "header": null
+          },
+          "semantic": {
+            "object_type": "Measurement",
+            "metric_type_or_relation": null,
+            "logical_slot": null,
+            "subject_scope": "unclear",
+            "subject_name": null,
+            "period": "2025",
+            "comparison_basis": null,
+            "assertion_class": "reported_fact"
+          },
+          "failure_or_empty_reason": "报告披露的是回收量，不是涂覆/代工等加工服务量；不把回收量改写成 processing_volume。",
+          "reviewer_notes": "回收工艺可支持 processes 活动，但不触发 processing_volume 检查项。"
+        },
+        {
+          "field_id": "material_input",
+          "chapter_task": "extract_material_inputs",
+          "activation_status": "triggered",
+          "coverage_status": "observed",
+          "evidence": {
+            "page": 40,
+            "section_title": "原材料价格波动及供应风险",
+            "physical_anchor": {
+              "bounded_quote": "主要原材料包括正极材料、负极材料、隔膜和电解液",
+              "footnote_refs": []
+            }
+          },
+          "source_native": {
+            "name": "正极材料、负极材料、隔膜和电解液",
+            "value": null,
+            "unit": null,
+            "header": null
+          },
+          "semantic": {
+            "object_type": "Relationship",
+            "metric_type_or_relation": "material_input",
+            "logical_slot": null,
+            "subject_scope": "unclear",
+            "subject_name": null,
+            "period": "2025",
+            "comparison_basis": null,
+            "assertion_class": "reported_fact"
+          },
+          "failure_or_empty_reason": null,
+          "reviewer_notes": "不得由锂镍钴价格风险补采购吨数或弹性。第27页直接材料221152510千元是成本构成，不是原料名单。"
+        },
+        {
+          "field_id": "counterparty_relationship",
+          "chapter_task": "extract_counterparties_and_concentration",
+          "activation_status": "triggered",
+          "coverage_status": "observed",
+          "evidence": {
+            "page": 27,
+            "section_title": "重大销售合同",
+            "physical_anchor": {
+              "row_label": "锂电池供应",
+              "column_header": "对方当事人",
+              "bounded_quote": "客户 A(1)",
+              "footnote_refs": []
+            }
+          },
+          "source_native": {
+            "name": "客户 A(1)",
+            "value": "58159202",
+            "unit": "千元",
+            "header": "本报告期履行金额"
+          },
+          "semantic": {
+            "object_type": "Relationship",
+            "metric_type_or_relation": "customer",
+            "logical_slot": null,
+            "subject_scope": "unclear",
+            "subject_name": null,
+            "period": "2025",
+            "comparison_basis": null,
+            "assertion_class": "reported_fact"
+          },
+          "failure_or_empty_reason": null,
+          "reviewer_notes": "匿名身份完整。第28页“第一名”金额相同但未明示同一客户，不得合并。"
+        },
+        {
+          "field_id": "customer_concentration",
+          "chapter_task": "extract_counterparties_and_concentration",
+          "activation_status": "triggered",
+          "coverage_status": "observed",
+          "evidence": {
+            "page": 28,
+            "section_title": "主要销售客户和主要供应商情况",
+            "physical_anchor": {
+              "row_label": "前五名客户合计",
+              "column_header": "占年度销售总额比例",
+              "footnote_refs": []
+            }
+          },
+          "source_native": {
+            "name": "前五名客户",
+            "value": "38.96",
+            "unit": "%",
+            "header": "占年度销售总额比例"
+          },
+          "semantic": {
+            "object_type": "Measurement",
+            "metric_type_or_relation": "disclosed_share",
+            "logical_slot": "disclosed_share",
+            "subject_scope": "unclear",
+            "subject_name": null,
+            "period": "2025",
+            "comparison_basis": null,
+            "assertion_class": "reported_fact"
+          },
+          "failure_or_empty_reason": null,
+          "reviewer_notes": "合计销售额165061533千元可另记金额指标。不得因有比例就解析法定名称。"
+        },
+        {
+          "field_id": "supplier_concentration",
+          "chapter_task": "extract_counterparties_and_concentration",
+          "activation_status": "triggered",
+          "coverage_status": "observed",
+          "evidence": {
+            "page": 28,
+            "section_title": "主要销售客户和主要供应商情况",
+            "physical_anchor": {
+              "row_label": "前五名供应商合计",
+              "column_header": "占年度采购总额比例",
+              "footnote_refs": []
+            }
+          },
+          "source_native": {
+            "name": "前五名供应商",
+            "value": "10.38",
+            "unit": "%",
+            "header": "占年度采购总额比例"
+          },
+          "semantic": {
+            "object_type": "Measurement",
+            "metric_type_or_relation": "disclosed_share",
+            "logical_slot": "disclosed_share",
+            "subject_scope": "unclear",
+            "subject_name": null,
+            "period": "2025",
+            "comparison_basis": null,
+            "assertion_class": "reported_fact"
+          },
+          "failure_or_empty_reason": null,
+          "reviewer_notes": null
+        }
+      ],
+      "sample_bias_findings": [
+        "复杂电池系统样本，产销存/产能完整，不能单独定义行业合同。"
+      ],
+      "missing_field_candidates": [
+        "电芯Wh/kg等性能指标不应进入经营量。",
+        "回收量21.0万吨不是processing_volume。"
+      ],
+      "blocking_findings": []
+    },
+    {
+      "sample_id": "manufacturing-materials-603659-2025",
+      "report_identity": {
+        "instrument_id": "603659.SH",
+        "report_period": "2025-12-31",
+        "content_hash": "4e81f5539046ba1eee733100f38442a4abd5037afe3881115ba7f48678fa35b6",
+        "page_count": 203
+      },
+      "field_assessments": [
+        {
+          "field_id": "business_overview_source",
+          "chapter_task": "extract_business_overview",
+          "activation_status": "required",
+          "coverage_status": "observed",
+          "evidence": {
+            "page": 12,
+            "section_title": "报告期内公司从事的业务情况/主要业务",
+            "physical_anchor": {
+              "bounded_quote": "主要从事新能源电池材料、自动化装备的研发、生产和销售，并为客户提供新能源电池极片代工服务",
+              "footnote_refs": []
+            }
+          },
+          "source_native": {
+            "name": "主要业务",
+            "value": null,
+            "unit": null,
+            "header": null
+          },
+          "semantic": {
+            "object_type": "BusinessOverview",
+            "metric_type_or_relation": null,
+            "logical_slot": null,
+            "subject_scope": "unclear",
+            "subject_name": null,
+            "period": "2025",
+            "comparison_basis": null,
+            "assertion_class": "reported_fact"
+          },
+          "failure_or_empty_reason": null,
+          "reviewer_notes": "第12页称公司；第14页经营讨论改称集团。overview 原文本身不足以定 consolidated_group。"
+        },
+        {
+          "field_id": "explicit_activity",
+          "chapter_task": "extract_business_overview",
+          "activation_status": "triggered",
+          "coverage_status": "observed",
+          "evidence": {
+            "page": 12,
+            "section_title": "主要业务",
+            "physical_anchor": {
+              "bounded_quote": "新能源电池材料、自动化装备的研发、生产和销售，并为客户提供新能源电池极片代工服务",
+              "footnote_refs": []
+            }
+          },
+          "source_native": {
+            "name": "新能源电池材料/自动化装备/极片代工",
+            "value": null,
+            "unit": null,
+            "header": null
+          },
+          "semantic": {
+            "object_type": "Activity",
+            "metric_type_or_relation": "produces",
+            "logical_slot": null,
+            "subject_scope": "unclear",
+            "subject_name": null,
+            "period": "2025",
+            "comparison_basis": null,
+            "assertion_class": "reported_fact"
+          },
+          "failure_or_empty_reason": null,
+          "reviewer_notes": "材料/装备可标 produces/sells；极片代工标 provides_service 或 processes。装备“集成整合”不扩 v1 枚举。"
+        },
+        {
+          "field_id": "business_regime",
+          "chapter_task": "extract_business_regime",
+          "activation_status": "required",
+          "coverage_status": "observed",
+          "evidence": {
+            "page": 21,
+            "section_title": "公司报告期内业务、产品或服务发生重大变化或调整有关情况",
+            "physical_anchor": {
+              "bounded_quote": "□适用 √不适用",
+              "footnote_refs": []
+            }
+          },
+          "source_native": {
+            "name": "业务重大变化",
+            "value": null,
+            "unit": null,
+            "header": null
+          },
+          "semantic": {
+            "object_type": "BusinessEvent",
+            "metric_type_or_relation": "stable",
+            "logical_slot": null,
+            "subject_scope": "unclear",
+            "subject_name": null,
+            "period": "2025",
+            "comparison_basis": null,
+            "assertion_class": "reported_fact"
+          },
+          "failure_or_empty_reason": null,
+          "reviewer_notes": "同页合并范围有子公司增减，不构成主业切换。"
+        },
+        {
+          "field_id": "segment_dimension",
+          "chapter_task": "extract_segment_financials",
+          "activation_status": "required",
+          "coverage_status": "observed",
+          "evidence": {
+            "page": 19,
+            "section_title": "主营业务分产品情况",
+            "physical_anchor": {
+              "row_label": "合并抵消项",
+              "column_header": "分产品",
+              "footnote_refs": []
+            }
+          },
+          "source_native": {
+            "name": "合并抵消项",
+            "value": null,
+            "unit": null,
+            "header": "分产品"
+          },
+          "semantic": {
+            "object_type": "Segment",
+            "metric_type_or_relation": "consolidation_adjustment",
+            "logical_slot": null,
+            "subject_scope": "consolidated_group",
+            "subject_name": null,
+            "period": "2025",
+            "comparison_basis": null,
+            "assertion_class": "reported_fact"
+          },
+          "failure_or_empty_reason": null,
+          "reviewer_notes": "行名含合并抵消，属调整行不是产品。普通产品行另有材料与服务、装备与服务、产业投资贸易管理及其他。"
+        },
+        {
+          "field_id": "operating_revenue",
+          "chapter_task": "extract_segment_financials",
+          "activation_status": "triggered",
+          "coverage_status": "observed",
+          "evidence": {
+            "page": 19,
+            "section_title": "主营业务分产品情况",
+            "physical_anchor": {
+              "row_label": "新能源电池材料与服务",
+              "column_header": "营业收入",
+              "footnote_refs": []
+            }
+          },
+          "source_native": {
+            "name": "新能源电池材料与服务",
+            "value": "11792842608.70",
+            "unit": "元",
+            "header": "营业收入"
+          },
+          "semantic": {
+            "object_type": "Measurement",
+            "metric_type_or_relation": "operating_revenue",
+            "logical_slot": "revenue",
+            "subject_scope": "consolidated_group",
+            "subject_name": null,
+            "period": "2025",
+            "comparison_basis": null,
+            "assertion_class": "reported_fact"
+          },
+          "failure_or_empty_reason": null,
+          "reviewer_notes": "分产品合计15531813345.22元；第18页利润表营业收入15711291195.73元与第80页合并利润表一致，母公司营业收入仅6972940.94元，故该经营表按合并口径理解。第14页117.93亿元括号为内部抵消前，不得覆盖本表。"
+        },
+        {
+          "field_id": "operating_revenue",
+          "chapter_task": "extract_segment_financials",
+          "activation_status": "triggered",
+          "coverage_status": "observed",
+          "evidence": {
+            "page": 19,
+            "section_title": "主营业务分产品情况",
+            "physical_anchor": {
+              "row_label": "合并抵消项",
+              "column_header": "营业收入",
+              "footnote_refs": []
+            }
+          },
+          "source_native": {
+            "name": "合并抵消项",
+            "value": "-2098859323.96",
+            "unit": "元",
+            "header": "营业收入"
+          },
+          "semantic": {
+            "object_type": "Measurement",
+            "metric_type_or_relation": "operating_revenue",
+            "logical_slot": "revenue",
+            "subject_scope": "consolidated_group",
+            "subject_name": null,
+            "period": "2025",
+            "comparison_basis": null,
+            "assertion_class": "reported_fact"
+          },
+          "failure_or_empty_reason": null,
+          "reviewer_notes": "调整行收入，不得生成负向销售活动。"
+        },
+        {
+          "field_id": "operating_cost",
+          "chapter_task": "extract_segment_financials",
+          "activation_status": "triggered",
+          "coverage_status": "observed",
+          "evidence": {
+            "page": 19,
+            "section_title": "主营业务分产品情况",
+            "physical_anchor": {
+              "row_label": "合并抵消项",
+              "column_header": "营业成本",
+              "footnote_refs": []
+            }
+          },
+          "source_native": {
+            "name": "合并抵消项",
+            "value": "-2070706126.81",
+            "unit": "元",
+            "header": "营业成本"
+          },
+          "semantic": {
+            "object_type": "Measurement",
+            "metric_type_or_relation": "operating_cost",
+            "logical_slot": "cost",
+            "subject_scope": "consolidated_group",
+            "subject_name": null,
+            "period": "2025",
+            "comparison_basis": null,
+            "assertion_class": "reported_fact"
+          },
+          "failure_or_empty_reason": null,
+          "reviewer_notes": null
+        },
+        {
+          "field_id": "gross_margin_reported",
+          "chapter_task": "extract_segment_financials",
+          "activation_status": "triggered",
+          "coverage_status": "observed",
+          "evidence": {
+            "page": 19,
+            "section_title": "主营业务分产品情况",
+            "physical_anchor": {
+              "row_label": "合并抵消项",
+              "column_header": "毛利率（%）",
+              "footnote_refs": []
+            }
+          },
+          "source_native": {
+            "name": "合并抵消项",
+            "value": "118.30",
+            "unit": "%",
+            "header": "毛利率（%）"
+          },
+          "semantic": {
+            "object_type": "Measurement",
+            "metric_type_or_relation": "gross_margin_reported",
+            "logical_slot": "gross_margin",
+            "subject_scope": "consolidated_group",
+            "subject_name": null,
+            "period": "2025",
+            "comparison_basis": null,
+            "assertion_class": "reported_fact"
+          },
+          "failure_or_empty_reason": null,
+          "reviewer_notes": "保留 reported 118.30%，不得解释为产品经营毛利。"
+        },
+        {
+          "field_id": "production_capacity",
+          "chapter_task": "extract_operating_quantities",
+          "activation_status": "triggered",
+          "coverage_status": "observed",
+          "evidence": {
+            "page": 14,
+            "section_title": "涂覆加工",
+            "physical_anchor": {
+              "bounded_quote": "已形成 140 亿㎡涂覆隔膜加工的有效产能",
+              "footnote_refs": []
+            }
+          },
+          "source_native": {
+            "name": "涂覆隔膜加工有效产能",
+            "value": "140",
+            "unit": "亿㎡",
+            "header": null
+          },
+          "semantic": {
+            "object_type": "Measurement",
+            "metric_type_or_relation": "production_capacity",
+            "logical_slot": "capacity",
+            "subject_scope": "business_segment",
+            "subject_name": "膜材料与涂覆事业部",
+            "period": "2025",
+            "comparison_basis": null,
+            "assertion_class": "reported_fact"
+          },
+          "failure_or_empty_reason": null,
+          "reviewer_notes": "另有基膜21亿㎡/年、负极25万吨、PVDF>3万吨、陶瓷3万吨、极片线8GWh，量纲不可折叠。"
+        },
+        {
+          "field_id": "capacity_under_construction",
+          "chapter_task": "extract_operating_quantities",
+          "activation_status": "triggered",
+          "coverage_status": "observed",
+          "evidence": {
+            "page": 15,
+            "section_title": "隔膜基膜/PVDF",
+            "physical_anchor": {
+              "bounded_quote": "年产 1.5 万吨 PVDF 项目正在建设中",
+              "footnote_refs": []
+            }
+          },
+          "source_native": {
+            "name": "PVDF在建项目",
+            "value": "1.5",
+            "unit": "万吨",
+            "header": null
+          },
+          "semantic": {
+            "object_type": "Measurement",
+            "metric_type_or_relation": "capacity_under_construction",
+            "logical_slot": "capacity_under_construction",
+            "subject_scope": "unclear",
+            "subject_name": null,
+            "period": "2025",
+            "comparison_basis": null,
+            "assertion_class": "reported_fact"
+          },
+          "failure_or_empty_reason": null,
+          "reviewer_notes": "第15页还有四川卓勤建成后新增基膜年产能20亿m2，属在建/未投产，须与现有21亿㎡分开。"
+        },
+        {
+          "field_id": "capacity_utilization",
+          "chapter_task": "extract_operating_quantities",
+          "activation_status": "not_triggered",
+          "coverage_status": "not_disclosed",
+          "evidence": {
+            "page": 19,
+            "section_title": "产销量情况分析表",
+            "physical_anchor": {
+              "bounded_quote": "主要产品 单位 生产量 销售量 库存量",
+              "footnote_refs": []
+            }
+          },
+          "source_native": {
+            "name": null,
+            "value": null,
+            "unit": null,
+            "header": "产销量情况分析表"
+          },
+          "semantic": {
+            "object_type": "Measurement",
+            "metric_type_or_relation": "capacity_utilization",
+            "logical_slot": "capacity_utilization",
+            "subject_scope": "unclear",
+            "subject_name": null,
+            "period": "2025",
+            "comparison_basis": null,
+            "assertion_class": "reported_fact"
+          },
+          "failure_or_empty_reason": "标准产销表无利用率列；陶瓷材料仅叙述“产能利用率提高”，无数值。",
+          "reviewer_notes": "不得从产量/产能反推利用率。"
+        },
+        {
+          "field_id": "production_volume",
+          "chapter_task": "extract_operating_quantities",
+          "activation_status": "triggered",
+          "coverage_status": "observed",
+          "evidence": {
+            "page": 19,
+            "section_title": "产销量情况分析表",
+            "physical_anchor": {
+              "row_label": "负极材料",
+              "column_header": "生产量",
+              "footnote_refs": []
+            }
+          },
+          "source_native": {
+            "name": "负极材料",
+            "value": "151178.99",
+            "unit": "吨",
+            "header": "生产量"
+          },
+          "semantic": {
+            "object_type": "Measurement",
+            "metric_type_or_relation": "production_volume",
+            "logical_slot": "production_volume",
+            "subject_scope": "unclear",
+            "subject_name": null,
+            "period": "2025",
+            "comparison_basis": null,
+            "assertion_class": "reported_fact"
+          },
+          "failure_or_empty_reason": null,
+          "reviewer_notes": null
+        },
+        {
+          "field_id": "sales_volume",
+          "chapter_task": "extract_operating_quantities",
+          "activation_status": "triggered",
+          "coverage_status": "observed",
+          "evidence": {
+            "page": 19,
+            "section_title": "产销量情况分析表",
+            "physical_anchor": {
+              "row_label": "涂覆隔膜",
+              "column_header": "销售量",
+              "footnote_refs": []
+            }
+          },
+          "source_native": {
+            "name": "涂覆隔膜",
+            "value": "1094249.25",
+            "unit": "万㎡",
+            "header": "销售量"
+          },
+          "semantic": {
+            "object_type": "Measurement",
+            "metric_type_or_relation": "sales_volume",
+            "logical_slot": "sales_volume",
+            "subject_scope": "unclear",
+            "subject_name": null,
+            "period": "2025",
+            "comparison_basis": null,
+            "assertion_class": "reported_fact"
+          },
+          "failure_or_empty_reason": null,
+          "reviewer_notes": "与第14页109.42亿㎡加工量是不同物理锚点和单位，不自动合并。负极叙述“出货量14.30万吨”接近本表销售量143009.19吨，未明示同一不得强行等同。装备新接订单54.27亿元不是销量。"
+        },
+        {
+          "field_id": "inventory_volume",
+          "chapter_task": "extract_operating_quantities",
+          "activation_status": "triggered",
+          "coverage_status": "observed",
+          "evidence": {
+            "page": 19,
+            "section_title": "产销量情况分析表",
+            "physical_anchor": {
+              "row_label": "负极材料",
+              "column_header": "库存量",
+              "footnote_refs": [
+                "库存量为产成品数量，包含已发出至客户但尚未确认收入的发出商品"
+              ]
+            }
+          },
+          "source_native": {
+            "name": "负极材料",
+            "value": "39299.86",
+            "unit": "吨",
+            "header": "库存量"
+          },
+          "semantic": {
+            "object_type": "Measurement",
+            "metric_type_or_relation": "inventory_volume",
+            "logical_slot": "inventory_volume",
+            "subject_scope": "unclear",
+            "subject_name": null,
+            "period": "2025-12-31",
+            "comparison_basis": null,
+            "assertion_class": "reported_fact"
+          },
+          "failure_or_empty_reason": null,
+          "reviewer_notes": "脚注必须随库存量传播。表未写合并/集团，主体 unclear。"
+        },
+        {
+          "field_id": "processing_volume",
+          "chapter_task": "extract_operating_quantities",
+          "activation_status": "triggered",
+          "coverage_status": "observed",
+          "evidence": {
+            "page": 14,
+            "section_title": "涂覆加工",
+            "physical_anchor": {
+              "bounded_quote": "涂覆加工量（销量）达到109.42亿㎡",
+              "footnote_refs": []
+            }
+          },
+          "source_native": {
+            "name": "涂覆加工量（销量）",
+            "value": "109.42",
+            "unit": "亿㎡",
+            "header": null
+          },
+          "semantic": {
+            "object_type": "Measurement",
+            "metric_type_or_relation": "processing_volume",
+            "logical_slot": "processing_volume",
+            "subject_scope": "business_segment",
+            "subject_name": "膜材料与涂覆事业部",
+            "period": "2025",
+            "comparison_basis": null,
+            "assertion_class": "reported_fact"
+          },
+          "failure_or_empty_reason": null,
+          "reviewer_notes": "同一句只生成一条 processing_volume；括注“销量”留在 source-native，不双写 sales_volume。"
+        },
+        {
+          "field_id": "material_input",
+          "chapter_task": "extract_material_inputs",
+          "activation_status": "triggered",
+          "coverage_status": "observed",
+          "evidence": {
+            "page": 33,
+            "section_title": "原材料价格上涨的风险",
+            "physical_anchor": {
+              "bounded_quote": "负极材料原材料包括焦类、初级石墨、沥青等，涂覆隔膜生产所需原材料包括隔膜基膜、陶瓷材料、氧化铝和氢氧化铝等，锂电设备业务原材料钢材、机加工件等",
+              "footnote_refs": []
+            }
+          },
+          "source_native": {
+            "name": "焦类/初级石墨/沥青；隔膜基膜/陶瓷/氧化铝/氢氧化铝；钢材/机加工件",
+            "value": null,
+            "unit": null,
+            "header": null
+          },
+          "semantic": {
+            "object_type": "Relationship",
+            "metric_type_or_relation": "material_input",
+            "logical_slot": null,
+            "subject_scope": "unclear",
+            "subject_name": null,
+            "period": "2025",
+            "comparison_basis": null,
+            "assertion_class": "reported_fact"
+          },
+          "failure_or_empty_reason": null,
+          "reviewer_notes": "原料必须绑到对应业务，不得把钢材挂到负极。"
+        },
+        {
+          "field_id": "counterparty_relationship",
+          "chapter_task": "extract_counterparties_and_concentration",
+          "activation_status": "triggered",
+          "coverage_status": "not_disclosed",
+          "evidence": {
+            "page": 21,
+            "section_title": "主要销售客户及主要供应商情况",
+            "physical_anchor": {
+              "bounded_quote": "前五名客户销售额913,511万元，占年度销售总额58.14%",
+              "footnote_refs": []
+            }
+          },
+          "source_native": {
+            "name": null,
+            "value": null,
+            "unit": null,
+            "header": "前五名客户"
+          },
+          "semantic": {
+            "object_type": "Relationship",
+            "metric_type_or_relation": "customer",
+            "logical_slot": null,
+            "subject_scope": "unclear",
+            "subject_name": null,
+            "period": "2025",
+            "comparison_basis": null,
+            "assertion_class": "reported_fact"
+          },
+          "failure_or_empty_reason": "客户供应商章节完整可读，但未列具体名称。",
+          "reviewer_notes": "这是合法未披露，不是抽取失败。"
+        },
+        {
+          "field_id": "customer_concentration",
+          "chapter_task": "extract_counterparties_and_concentration",
+          "activation_status": "triggered",
+          "coverage_status": "observed",
+          "evidence": {
+            "page": 21,
+            "section_title": "主要销售客户及主要供应商情况",
+            "physical_anchor": {
+              "bounded_quote": "前五名客户销售额913,511万元，占年度销售总额58.14%",
+              "footnote_refs": []
+            }
+          },
+          "source_native": {
+            "name": "前五名客户",
+            "value": "58.14",
+            "unit": "%",
+            "header": "占年度销售总额"
+          },
+          "semantic": {
+            "object_type": "Measurement",
+            "metric_type_or_relation": "disclosed_share",
+            "logical_slot": "disclosed_share",
+            "subject_scope": "consolidated_group",
+            "subject_name": null,
+            "period": "2025",
+            "comparison_basis": null,
+            "assertion_class": "reported_fact"
+          },
+          "failure_or_empty_reason": null,
+          "reviewer_notes": "913511万元远超母公司营业收入697万元，金额只能落在合并口径；章节本身只写公司，故同时保留该核对说明。"
+        },
+        {
+          "field_id": "supplier_concentration",
+          "chapter_task": "extract_counterparties_and_concentration",
+          "activation_status": "triggered",
+          "coverage_status": "observed",
+          "evidence": {
+            "page": 21,
+            "section_title": "主要销售客户及主要供应商情况",
+            "physical_anchor": {
+              "bounded_quote": "前五名供应商采购额115,002万元，占年度采购总额13.98%",
+              "footnote_refs": []
+            }
+          },
+          "source_native": {
+            "name": "前五名供应商",
+            "value": "13.98",
+            "unit": "%",
+            "header": "占年度采购总额"
+          },
+          "semantic": {
+            "object_type": "Measurement",
+            "metric_type_or_relation": "disclosed_share",
+            "logical_slot": "disclosed_share",
+            "subject_scope": "unclear",
+            "subject_name": null,
+            "period": "2025",
+            "comparison_basis": null,
+            "assertion_class": "reported_fact"
+          },
+          "failure_or_empty_reason": null,
+          "reviewer_notes": "供应商集中度未做与母公司报表的直接数字核对，主体保持 unclear。"
+        }
+      ],
+      "sample_bias_findings": [
+        "材料+加工+装备复合体，挑战单一电池系统假设；仍属新能源电池供应链。"
+      ],
+      "missing_field_candidates": [
+        "装备新接订单金额不得当销量。",
+        "极片8GWh是产线产能不是电池产量。"
+      ],
+      "blocking_findings": []
+    },
+    {
+      "sample_id": "manufacturing-materials-920015-2025",
+      "report_identity": {
+        "instrument_id": "920015.BJ",
+        "report_period": "2025-12-31",
+        "content_hash": "4d2c1612f6f62a9024b8947d7a01b70c40f8f347c2975fa1a05b908d0770695a",
+        "page_count": 143
+      },
+      "field_assessments": [
+        {
+          "field_id": "business_overview_source",
+          "chapter_task": "extract_business_overview",
+          "activation_status": "required",
+          "coverage_status": "observed",
+          "evidence": {
+            "page": 12,
+            "section_title": "业务概要/主营业务",
+            "physical_anchor": {
+              "bounded_quote": "公司主要从事酮肟系列精细化学品的研发、生产和销售",
+              "footnote_refs": []
+            }
+          },
+          "source_native": {
+            "name": "主营业务",
+            "value": null,
+            "unit": null,
+            "header": null
+          },
+          "semantic": {
+            "object_type": "BusinessOverview",
+            "metric_type_or_relation": null,
+            "logical_slot": null,
+            "subject_scope": "unclear",
+            "subject_name": null,
+            "period": "2025",
+            "comparison_basis": null,
+            "assertion_class": "reported_fact"
+          },
+          "failure_or_empty_reason": null,
+          "reviewer_notes": "BSE 标题是业务概要。第8页母公司与合并资产负债率均为21.11%，仍不足以把“公司”直接写成 consolidated_group。"
+        },
+        {
+          "field_id": "explicit_activity",
+          "chapter_task": "extract_business_overview",
+          "activation_status": "triggered",
+          "coverage_status": "observed",
+          "evidence": {
+            "page": 12,
+            "section_title": "主营业务",
+            "physical_anchor": {
+              "bounded_quote": "主要从事酮肟系列精细化学品的研发、生产和销售",
+              "footnote_refs": []
+            }
+          },
+          "source_native": {
+            "name": "酮肟系列精细化学品",
+            "value": null,
+            "unit": null,
+            "header": null
+          },
+          "semantic": {
+            "object_type": "Activity",
+            "metric_type_or_relation": "produces",
+            "logical_slot": null,
+            "subject_scope": "unclear",
+            "subject_name": null,
+            "period": "2025",
+            "comparison_basis": null,
+            "assertion_class": "reported_fact"
+          },
+          "failure_or_empty_reason": null,
+          "reviewer_notes": "委外加工丁酮肟是采购加工服务，不扩 outsources_processing 枚举。"
+        },
+        {
+          "field_id": "business_regime",
+          "chapter_task": "extract_business_regime",
+          "activation_status": "required",
+          "coverage_status": "observed",
+          "evidence": {
+            "page": 13,
+            "section_title": "商业模式报告期内变化情况",
+            "physical_anchor": {
+              "bounded_quote": "公司在报告期内，经营模式未发生重大变化",
+              "footnote_refs": []
+            }
+          },
+          "source_native": {
+            "name": "经营模式未发生重大变化",
+            "value": null,
+            "unit": null,
+            "header": null
+          },
+          "semantic": {
+            "object_type": "BusinessEvent",
+            "metric_type_or_relation": "stable",
+            "logical_slot": null,
+            "subject_scope": "unclear",
+            "subject_name": null,
+            "period": "2025",
+            "comparison_basis": null,
+            "assertion_class": "reported_fact"
+          },
+          "failure_or_empty_reason": null,
+          "reviewer_notes": "第12页新增电子级羟胺水溶液是产品/应用扩展，不是主业切换。第24页合并范围无变化。"
+        },
+        {
+          "field_id": "segment_dimension",
+          "chapter_task": "extract_segment_financials",
+          "activation_status": "required",
+          "coverage_status": "observed",
+          "evidence": {
+            "page": 17,
+            "section_title": "按产品分类分析",
+            "physical_anchor": {
+              "row_label": "羟胺盐",
+              "column_header": "分产品",
+              "footnote_refs": []
+            }
+          },
+          "source_native": {
+            "name": "羟胺盐",
+            "value": null,
+            "unit": null,
+            "header": "分产品"
+          },
+          "semantic": {
+            "object_type": "Segment",
+            "metric_type_or_relation": null,
+            "logical_slot": null,
+            "subject_scope": "unclear",
+            "subject_name": null,
+            "period": "2025",
+            "comparison_basis": null,
+            "assertion_class": "reported_fact"
+          },
+          "failure_or_empty_reason": null,
+          "reviewer_notes": "另有硅烷交联剂、其他产品、其他业务收入及内销/外销地区维。"
+        },
+        {
+          "field_id": "operating_revenue",
+          "chapter_task": "extract_segment_financials",
+          "activation_status": "triggered",
+          "coverage_status": "observed",
+          "evidence": {
+            "page": 17,
+            "section_title": "按产品分类分析",
+            "physical_anchor": {
+              "row_label": "羟胺盐",
+              "column_header": "营业收入",
+              "footnote_refs": []
+            }
+          },
+          "source_native": {
+            "name": "羟胺盐",
+            "value": "285241030.19",
+            "unit": "元",
+            "header": "营业收入"
+          },
+          "semantic": {
+            "object_type": "Measurement",
+            "metric_type_or_relation": "operating_revenue",
+            "logical_slot": "revenue",
+            "subject_scope": "unclear",
+            "subject_name": null,
+            "period": "2025",
+            "comparison_basis": null,
+            "assertion_class": "reported_fact"
+          },
+          "failure_or_empty_reason": null,
+          "reviewer_notes": null
+        },
+        {
+          "field_id": "operating_cost",
+          "chapter_task": "extract_segment_financials",
+          "activation_status": "triggered",
+          "coverage_status": "observed",
+          "evidence": {
+            "page": 17,
+            "section_title": "按产品分类分析",
+            "physical_anchor": {
+              "row_label": "羟胺盐",
+              "column_header": "营业成本",
+              "footnote_refs": []
+            }
+          },
+          "source_native": {
+            "name": "羟胺盐",
+            "value": "159734692.43",
+            "unit": "元",
+            "header": "营业成本"
+          },
+          "semantic": {
+            "object_type": "Measurement",
+            "metric_type_or_relation": "operating_cost",
+            "logical_slot": "cost",
+            "subject_scope": "unclear",
+            "subject_name": null,
+            "period": "2025",
+            "comparison_basis": null,
+            "assertion_class": "reported_fact"
+          },
+          "failure_or_empty_reason": null,
+          "reviewer_notes": null
+        },
+        {
+          "field_id": "gross_margin_reported",
+          "chapter_task": "extract_segment_financials",
+          "activation_status": "triggered",
+          "coverage_status": "observed",
+          "evidence": {
+            "page": 17,
+            "section_title": "按产品分类分析",
+            "physical_anchor": {
+              "row_label": "羟胺盐",
+              "column_header": "毛利率%",
+              "footnote_refs": []
+            }
+          },
+          "source_native": {
+            "name": "羟胺盐",
+            "value": "44.00",
+            "unit": "%",
+            "header": "毛利率%"
+          },
+          "semantic": {
+            "object_type": "Measurement",
+            "metric_type_or_relation": "gross_margin_reported",
+            "logical_slot": "gross_margin",
+            "subject_scope": "unclear",
+            "subject_name": null,
+            "period": "2025",
+            "comparison_basis": null,
+            "assertion_class": "reported_fact"
+          },
+          "failure_or_empty_reason": null,
+          "reviewer_notes": "保留44.00%，不改成0.44。"
+        },
+        {
+          "field_id": "production_capacity",
+          "chapter_task": "extract_operating_quantities",
+          "activation_status": "triggered",
+          "coverage_status": "observed",
+          "evidence": {
+            "page": 49,
+            "section_title": "产能与开工情况",
+            "physical_anchor": {
+              "row_label": "羟胺盐",
+              "column_header": "设计产能",
+              "footnote_refs": []
+            }
+          },
+          "source_native": {
+            "name": "羟胺盐",
+            "value": "35000",
+            "unit": "吨/年",
+            "header": "设计产能"
+          },
+          "semantic": {
+            "object_type": "Measurement",
+            "metric_type_or_relation": "production_capacity",
+            "logical_slot": "capacity",
+            "subject_scope": "unclear",
+            "subject_name": null,
+            "period": "2025",
+            "comparison_basis": null,
+            "assertion_class": "reported_fact"
+          },
+          "failure_or_empty_reason": null,
+          "reviewer_notes": "同表硅烷交联剂70000吨/年、其他主营产品36000吨/年。"
+        },
+        {
+          "field_id": "capacity_under_construction",
+          "chapter_task": "extract_operating_quantities",
+          "activation_status": "triggered",
+          "coverage_status": "observed",
+          "evidence": {
+            "page": 49,
+            "section_title": "产能与开工情况",
+            "physical_anchor": {
+              "row_label": "羟胺盐",
+              "column_header": "在建产能及投资情况",
+              "cell_locator": "page49-50/羟胺盐/在建产能",
+              "footnote_refs": []
+            }
+          },
+          "source_native": {
+            "name": "羟胺盐在建产能",
+            "value": "40000",
+            "unit": "吨/年",
+            "header": "新增羟胺盐产能"
+          },
+          "semantic": {
+            "object_type": "Measurement",
+            "metric_type_or_relation": "capacity_under_construction",
+            "logical_slot": "capacity_under_construction",
+            "subject_scope": "unclear",
+            "subject_name": null,
+            "period": "2026_expected_completion",
+            "comparison_basis": null,
+            "assertion_class": "reported_fact"
+          },
+          "failure_or_empty_reason": null,
+          "reviewer_notes": "40000吨/年在第50页续表，2026年在第49页预计完工列。第13页“新增40kt/a羟胺盐装置”是另一叙述锚点，单位token不同，不与本表拼成一条。"
+        },
+        {
+          "field_id": "capacity_utilization",
+          "chapter_task": "extract_operating_quantities",
+          "activation_status": "triggered",
+          "coverage_status": "observed",
+          "evidence": {
+            "page": 49,
+            "section_title": "产能与开工情况",
+            "physical_anchor": {
+              "row_label": "羟胺盐",
+              "column_header": "产能利用率",
+              "footnote_refs": []
+            }
+          },
+          "source_native": {
+            "name": "羟胺盐",
+            "value": "99.13",
+            "unit": "%",
+            "header": "产能利用率"
+          },
+          "semantic": {
+            "object_type": "Measurement",
+            "metric_type_or_relation": "capacity_utilization",
+            "logical_slot": "capacity_utilization",
+            "subject_scope": "unclear",
+            "subject_name": null,
+            "period": "2025",
+            "comparison_basis": null,
+            "assertion_class": "reported_fact"
+          },
+          "failure_or_empty_reason": null,
+          "reviewer_notes": "不得用利用率倒算产量。"
+        },
+        {
+          "field_id": "production_volume",
+          "chapter_task": "extract_operating_quantities",
+          "activation_status": "triggered",
+          "coverage_status": "not_disclosed",
+          "evidence": {
+            "page": 49,
+            "section_title": "产能与开工情况",
+            "physical_anchor": {
+              "bounded_quote": "产能项目、设计产能、产能利用率、在建产能",
+              "footnote_refs": []
+            }
+          },
+          "source_native": {
+            "name": null,
+            "value": null,
+            "unit": null,
+            "header": "产能情况"
+          },
+          "semantic": {
+            "object_type": "Measurement",
+            "metric_type_or_relation": "production_volume",
+            "logical_slot": "production_volume",
+            "subject_scope": "unclear",
+            "subject_name": null,
+            "period": "2025",
+            "comparison_basis": null,
+            "assertion_class": "reported_fact"
+          },
+          "failure_or_empty_reason": "已读经营回顾和产能表，仅有设计产能/利用率/在建，无产品产量。",
+          "reviewer_notes": "第25页“提产量”是未来计划，不是本期产量。"
+        },
+        {
+          "field_id": "sales_volume",
+          "chapter_task": "extract_operating_quantities",
+          "activation_status": "triggered",
+          "coverage_status": "not_disclosed",
+          "evidence": {
+            "page": 17,
+            "section_title": "按产品分类分析",
+            "physical_anchor": {
+              "bounded_quote": "按产品分类分析",
+              "footnote_refs": []
+            }
+          },
+          "source_native": {
+            "name": null,
+            "value": null,
+            "unit": null,
+            "header": "收入构成"
+          },
+          "semantic": {
+            "object_type": "Measurement",
+            "metric_type_or_relation": "sales_volume",
+            "logical_slot": "sales_volume",
+            "subject_scope": "unclear",
+            "subject_name": null,
+            "period": "2025",
+            "comparison_basis": null,
+            "assertion_class": "reported_fact"
+          },
+          "failure_or_empty_reason": "收入表给出金额和毛利率，未给出实物销量。",
+          "reviewer_notes": "不得把营业收入当销量。"
+        },
+        {
+          "field_id": "inventory_volume",
+          "chapter_task": "extract_operating_quantities",
+          "activation_status": "triggered",
+          "coverage_status": "not_disclosed",
+          "evidence": {
+            "page": 49,
+            "section_title": "产能与开工情况",
+            "physical_anchor": {
+              "bounded_quote": "产能项目、设计产能、产能利用率、在建产能",
+              "footnote_refs": []
+            }
+          },
+          "source_native": {
+            "name": null,
+            "value": null,
+            "unit": null,
+            "header": "产能情况"
+          },
+          "semantic": {
+            "object_type": "Measurement",
+            "metric_type_or_relation": "inventory_volume",
+            "logical_slot": "inventory_volume",
+            "subject_scope": "unclear",
+            "subject_name": null,
+            "period": "2025",
+            "comparison_basis": null,
+            "assertion_class": "reported_fact"
+          },
+          "failure_or_empty_reason": "产能与收入章节均无实物库存量。",
+          "reviewer_notes": null
+        },
+        {
+          "field_id": "processing_volume",
+          "chapter_task": "extract_operating_quantities",
+          "activation_status": "not_triggered",
+          "coverage_status": "not_applicable",
+          "evidence": {
+            "page": 12,
+            "section_title": "采购模式",
+            "physical_anchor": {
+              "bounded_quote": "公司存在委托外部厂商加工丁酮肟的情况",
+              "footnote_refs": []
+            }
+          },
+          "source_native": {
+            "name": "丁酮肟委外加工",
+            "value": null,
+            "unit": null,
+            "header": null
+          },
+          "semantic": {
+            "object_type": "Measurement",
+            "metric_type_or_relation": null,
+            "logical_slot": null,
+            "subject_scope": "unclear",
+            "subject_name": null,
+            "period": "2025",
+            "comparison_basis": null,
+            "assertion_class": "reported_fact"
+          },
+          "failure_or_empty_reason": "这是公司采购的委托加工服务，不是本公司对外加工服务量。",
+          "reviewer_notes": "第50页确认向巨化集团子公司采购丁酮肟代加工。"
+        },
+        {
+          "field_id": "material_input",
+          "chapter_task": "extract_material_inputs",
+          "activation_status": "triggered",
+          "coverage_status": "observed",
+          "evidence": {
+            "page": 51,
+            "section_title": "主要原材料及能源采购",
+            "physical_anchor": {
+              "row_label": "乙烯基三氯硅烷",
+              "column_header": "原材料及能源名称",
+              "footnote_refs": []
+            }
+          },
+          "source_native": {
+            "name": "乙烯基三氯硅烷等",
+            "value": null,
+            "unit": null,
+            "header": "主要原材料及能源情况"
+          },
+          "semantic": {
+            "object_type": "Relationship",
+            "metric_type_or_relation": "material_input",
+            "logical_slot": null,
+            "subject_scope": "unclear",
+            "subject_name": null,
+            "period": "2025",
+            "comparison_basis": null,
+            "assertion_class": "reported_fact"
+          },
+          "failure_or_empty_reason": null,
+          "reviewer_notes": "表内蒸汽、电是能源不是原料。价格“较上年下降”是公司披露方向，不是外部行情序列。"
+        },
+        {
+          "field_id": "counterparty_relationship",
+          "chapter_task": "extract_counterparties_and_concentration",
+          "activation_status": "triggered",
+          "coverage_status": "observed",
+          "evidence": {
+            "page": 17,
+            "section_title": "主要客户情况",
+            "physical_anchor": {
+              "row_label": "2",
+              "column_header": "客户",
+              "bounded_quote": "J 公司",
+              "footnote_refs": []
+            }
+          },
+          "source_native": {
+            "name": "J 公司",
+            "value": "102138447.77",
+            "unit": "元",
+            "header": "销售金额"
+          },
+          "semantic": {
+            "object_type": "Relationship",
+            "metric_type_or_relation": "customer",
+            "logical_slot": null,
+            "subject_scope": "unclear",
+            "subject_name": null,
+            "period": "2025",
+            "comparison_basis": null,
+            "assertion_class": "reported_fact"
+          },
+          "failure_or_empty_reason": null,
+          "reviewer_notes": "第一名为浙江衢州硅宝化工有限公司同一控制下企业，具名关联方。J/K/L/M与供应商A/B/C/D是报告内匿名身份。"
+        },
+        {
+          "field_id": "customer_concentration",
+          "chapter_task": "extract_counterparties_and_concentration",
+          "activation_status": "triggered",
+          "coverage_status": "observed",
+          "evidence": {
+            "page": 18,
+            "section_title": "主要客户情况",
+            "physical_anchor": {
+              "row_label": "合计",
+              "column_header": "年度销售占比%",
+              "footnote_refs": []
+            }
+          },
+          "source_native": {
+            "name": "前五名客户合计",
+            "value": "50.27",
+            "unit": "%",
+            "header": "年度销售占比%"
+          },
+          "semantic": {
+            "object_type": "Measurement",
+            "metric_type_or_relation": "disclosed_share",
+            "logical_slot": "disclosed_share",
+            "subject_scope": "unclear",
+            "subject_name": null,
+            "period": "2025",
+            "comparison_basis": null,
+            "assertion_class": "reported_fact"
+          },
+          "failure_or_empty_reason": null,
+          "reviewer_notes": "合计销售金额518958619.32元。"
+        },
+        {
+          "field_id": "supplier_concentration",
+          "chapter_task": "extract_counterparties_and_concentration",
+          "activation_status": "triggered",
+          "coverage_status": "observed",
+          "evidence": {
+            "page": 18,
+            "section_title": "主要供应商情况",
+            "physical_anchor": {
+              "row_label": "合计",
+              "column_header": "年度采购占比%",
+              "footnote_refs": []
+            }
+          },
+          "source_native": {
+            "name": "前五名供应商合计",
+            "value": "51.40",
+            "unit": "%",
+            "header": "年度采购占比%"
+          },
+          "semantic": {
+            "object_type": "Measurement",
+            "metric_type_or_relation": "disclosed_share",
+            "logical_slot": "disclosed_share",
+            "subject_scope": "unclear",
+            "subject_name": null,
+            "period": "2025",
+            "comparison_basis": null,
+            "assertion_class": "reported_fact"
+          },
+          "failure_or_empty_reason": null,
+          "reviewer_notes": null
+        }
+      ],
+      "sample_bias_findings": [
+        "BSE精细化工，无标准产销存表，是对电池样本的必要挑战。"
+      ],
+      "missing_field_candidates": [
+        "蒸汽/电是能源输入。",
+        "40kt/a与40000吨/年不得拼成同一physical_anchor。"
+      ],
+      "blocking_findings": []
+    },
+    {
+      "sample_id": "manufacturing-materials-302132-2025-regime",
+      "report_identity": {
+        "instrument_id": "302132.SZ",
+        "report_period": "2025-12-31",
+        "content_hash": "605394bd0879f906a829a9fcd3a2dab037d8aad2554b741a7d95757a3a5e3020",
+        "page_count": 186
+      },
+      "field_assessments": [
+        {
+          "field_id": "business_overview_source",
+          "chapter_task": "extract_business_overview",
+          "activation_status": "required",
+          "coverage_status": "observed",
+          "evidence": {
+            "page": 11,
+            "section_title": "报告期内公司从事的主要业务",
+            "physical_anchor": {
+              "bounded_quote": "公司主营业务为航空产品研发、制造、销售、维修与服务保障",
+              "footnote_refs": []
+            },
+            "printed_page_label": "10"
+          },
+          "source_native": {
+            "name": "主要业务",
+            "value": null,
+            "unit": null,
+            "header": null
+          },
+          "semantic": {
+            "object_type": "BusinessOverview",
+            "metric_type_or_relation": null,
+            "logical_slot": null,
+            "subject_scope": "unclear",
+            "subject_name": null,
+            "period": "2025",
+            "comparison_basis": null,
+            "assertion_class": "reported_fact"
+          },
+          "failure_or_empty_reason": null,
+          "reviewer_notes": "PDF物理第11页，印刷页码10。"
+        },
+        {
+          "field_id": "explicit_activity",
+          "chapter_task": "extract_business_overview",
+          "activation_status": "triggered",
+          "coverage_status": "observed",
+          "evidence": {
+            "page": 11,
+            "section_title": "主要业务",
+            "physical_anchor": {
+              "bounded_quote": "航空产品研发、制造、销售、维修与服务保障",
+              "footnote_refs": []
+            },
+            "printed_page_label": "10"
+          },
+          "source_native": {
+            "name": "航空产品",
+            "value": null,
+            "unit": null,
+            "header": null
+          },
+          "semantic": {
+            "object_type": "Activity",
+            "metric_type_or_relation": "produces",
+            "logical_slot": null,
+            "subject_scope": "unclear",
+            "subject_name": null,
+            "period": "2025",
+            "comparison_basis": null,
+            "assertion_class": "reported_fact"
+          },
+          "failure_or_empty_reason": null,
+          "reviewer_notes": "维修/服务保障映射为 provides_service，不把 repairs 写入 v1 枚举。"
+        },
+        {
+          "field_id": "business_regime",
+          "chapter_task": "extract_business_regime",
+          "activation_status": "required",
+          "coverage_status": "observed",
+          "evidence": {
+            "page": 59,
+            "section_title": "合并报表范围发生变化",
+            "physical_anchor": {
+              "bounded_quote": "截至2025年1月6日，公司已完成股权过户并纳入公司合并报表范围",
+              "footnote_refs": []
+            },
+            "printed_page_label": "58"
+          },
+          "source_native": {
+            "name": "成飞100%股权过户",
+            "value": "2025-01-06",
+            "unit": null,
+            "header": null
+          },
+          "semantic": {
+            "object_type": "BusinessEvent",
+            "metric_type_or_relation": "restructuring",
+            "logical_slot": null,
+            "subject_scope": "issuer",
+            "subject_name": null,
+            "period": "2025-01-06",
+            "comparison_basis": "current_period_after_restructuring",
+            "assertion_class": "reported_fact"
+          },
+          "failure_or_empty_reason": null,
+          "reviewer_notes": "第28页（印刷27）说明原中航电测发行股份购买成飞并更名。当前航空主业不得追溯覆盖重组前期间。"
+        },
+        {
+          "field_id": "business_regime",
+          "chapter_task": "extract_business_regime",
+          "activation_status": "required",
+          "coverage_status": "observed",
+          "evidence": {
+            "page": 8,
+            "section_title": "主要会计数据和财务指标",
+            "physical_anchor": {
+              "bounded_quote": "追溯调整或重述原因 同一控制下企业合并",
+              "footnote_refs": []
+            },
+            "printed_page_label": "7"
+          },
+          "source_native": {
+            "name": "同一控制下企业合并重述依据",
+            "value": null,
+            "unit": null,
+            "header": null
+          },
+          "semantic": {
+            "object_type": "BusinessEvent",
+            "metric_type_or_relation": "same_control_restatement_basis",
+            "logical_slot": null,
+            "subject_scope": "unclear",
+            "subject_name": null,
+            "period": "2024",
+            "comparison_basis": "same_control_restated",
+            "assertion_class": "reported_fact"
+          },
+          "failure_or_empty_reason": null,
+          "reviewer_notes": "第8页只证明比较数被同一控制重述：2024营业收入调整前1779761710.30元、调整后65054925106.17元。本页不是分部收入抽取任务。调整前仍是本年报知识时点下的对照列，不是predecessor当年原年报。"
+        },
+        {
+          "field_id": "segment_dimension",
+          "chapter_task": "extract_segment_financials",
+          "activation_status": "required",
+          "coverage_status": "observed",
+          "evidence": {
+            "page": 14,
+            "section_title": "营业收入构成",
+            "physical_anchor": {
+              "row_label": "航空产品",
+              "column_header": "分产品",
+              "footnote_refs": []
+            },
+            "printed_page_label": "13"
+          },
+          "source_native": {
+            "name": "航空产品",
+            "value": null,
+            "unit": null,
+            "header": "分产品"
+          },
+          "semantic": {
+            "object_type": "Segment",
+            "metric_type_or_relation": null,
+            "logical_slot": null,
+            "subject_scope": "consolidated_group",
+            "subject_name": null,
+            "period": "2025",
+            "comparison_basis": null,
+            "assertion_class": "reported_fact"
+          },
+          "failure_or_empty_reason": null,
+          "reviewer_notes": "行业/产品金额相同仍是不同维度。第14页营业收入合计75358958001.86元与第86页合并利润表一致，母公司营业收入仅709771429.78元。"
+        },
+        {
+          "field_id": "operating_revenue",
+          "chapter_task": "extract_segment_financials",
+          "activation_status": "triggered",
+          "coverage_status": "observed",
+          "evidence": {
+            "page": 14,
+            "section_title": "营业收入构成",
+            "physical_anchor": {
+              "row_label": "营业收入合计",
+              "column_header": "2025年",
+              "footnote_refs": []
+            },
+            "printed_page_label": "13"
+          },
+          "source_native": {
+            "name": "营业收入合计",
+            "value": "75358958001.86",
+            "unit": "元",
+            "header": "2025年"
+          },
+          "semantic": {
+            "object_type": "Measurement",
+            "metric_type_or_relation": "operating_revenue",
+            "logical_slot": "revenue",
+            "subject_scope": "consolidated_group",
+            "subject_name": null,
+            "period": "2025",
+            "comparison_basis": "current_period_after_restructuring",
+            "assertion_class": "reported_fact"
+          },
+          "failure_or_empty_reason": null,
+          "reviewer_notes": "任务锚在第14页。2024年列65054925106.17元与第8页调整后比较数相同，应标 same_control_restated，不得覆盖调整前1,779,761,710.30元。"
+        },
+        {
+          "field_id": "operating_revenue",
+          "chapter_task": "extract_segment_financials",
+          "activation_status": "triggered",
+          "coverage_status": "observed",
+          "evidence": {
+            "page": 15,
+            "section_title": "占公司营业收入或营业利润10%以上",
+            "physical_anchor": {
+              "row_label": "航空产品",
+              "column_header": "营业收入",
+              "footnote_refs": []
+            },
+            "printed_page_label": "14"
+          },
+          "source_native": {
+            "name": "航空产品",
+            "value": "73551376777.21",
+            "unit": "元",
+            "header": "营业收入"
+          },
+          "semantic": {
+            "object_type": "Measurement",
+            "metric_type_or_relation": "operating_revenue",
+            "logical_slot": "revenue",
+            "subject_scope": "consolidated_group",
+            "subject_name": null,
+            "period": "2025",
+            "comparison_basis": null,
+            "assertion_class": "reported_fact"
+          },
+          "failure_or_empty_reason": null,
+          "reviewer_notes": null
+        },
+        {
+          "field_id": "operating_cost",
+          "chapter_task": "extract_segment_financials",
+          "activation_status": "triggered",
+          "coverage_status": "observed",
+          "evidence": {
+            "page": 15,
+            "section_title": "占公司营业收入或营业利润10%以上",
+            "physical_anchor": {
+              "row_label": "航空产品",
+              "column_header": "营业成本",
+              "footnote_refs": []
+            },
+            "printed_page_label": "14"
+          },
+          "source_native": {
+            "name": "航空产品",
+            "value": "67921791741.91",
+            "unit": "元",
+            "header": "营业成本"
+          },
+          "semantic": {
+            "object_type": "Measurement",
+            "metric_type_or_relation": "operating_cost",
+            "logical_slot": "cost",
+            "subject_scope": "consolidated_group",
+            "subject_name": null,
+            "period": "2025",
+            "comparison_basis": null,
+            "assertion_class": "reported_fact"
+          },
+          "failure_or_empty_reason": null,
+          "reviewer_notes": null
+        },
+        {
+          "field_id": "gross_margin_reported",
+          "chapter_task": "extract_segment_financials",
+          "activation_status": "triggered",
+          "coverage_status": "observed",
+          "evidence": {
+            "page": 15,
+            "section_title": "占公司营业收入或营业利润10%以上",
+            "physical_anchor": {
+              "row_label": "航空产品",
+              "column_header": "毛利率",
+              "footnote_refs": []
+            },
+            "printed_page_label": "14"
+          },
+          "source_native": {
+            "name": "航空产品",
+            "value": "7.65",
+            "unit": "%",
+            "header": "毛利率"
+          },
+          "semantic": {
+            "object_type": "Measurement",
+            "metric_type_or_relation": "gross_margin_reported",
+            "logical_slot": "gross_margin",
+            "subject_scope": "consolidated_group",
+            "subject_name": null,
+            "period": "2025",
+            "comparison_basis": null,
+            "assertion_class": "reported_fact"
+          },
+          "failure_or_empty_reason": null,
+          "reviewer_notes": null
+        },
+        {
+          "field_id": "production_capacity",
+          "chapter_task": "extract_operating_quantities",
+          "activation_status": "triggered",
+          "coverage_status": "not_disclosed",
+          "evidence": {
+            "page": 15,
+            "section_title": "公司实物销售收入是否大于劳务收入",
+            "physical_anchor": {
+              "bounded_quote": "因公司实物销售产品众多，无法进行分类统计",
+              "footnote_refs": []
+            },
+            "printed_page_label": "14"
+          },
+          "source_native": {
+            "name": null,
+            "value": null,
+            "unit": null,
+            "header": "实物销售"
+          },
+          "semantic": {
+            "object_type": "Measurement",
+            "metric_type_or_relation": "production_capacity",
+            "logical_slot": "capacity",
+            "subject_scope": "unclear",
+            "subject_name": null,
+            "period": "2025",
+            "comparison_basis": null,
+            "assertion_class": "reported_fact"
+          },
+          "failure_or_empty_reason": "经营章节未给出可分类产能数值。",
+          "reviewer_notes": null
+        },
+        {
+          "field_id": "capacity_under_construction",
+          "chapter_task": "extract_operating_quantities",
+          "activation_status": "triggered",
+          "coverage_status": "not_disclosed",
+          "evidence": {
+            "page": 15,
+            "section_title": "公司实物销售收入是否大于劳务收入",
+            "physical_anchor": {
+              "footnote_refs": []
+            },
+            "printed_page_label": "14"
+          },
+          "source_native": {
+            "name": null,
+            "value": null,
+            "unit": null,
+            "header": null
+          },
+          "semantic": {
+            "object_type": "Measurement",
+            "metric_type_or_relation": "capacity_under_construction",
+            "logical_slot": "capacity_under_construction",
+            "subject_scope": "unclear",
+            "subject_name": null,
+            "period": "2025",
+            "comparison_basis": null,
+            "assertion_class": "reported_fact"
+          },
+          "failure_or_empty_reason": "未见可核验的在建产能数值表。",
+          "reviewer_notes": null
+        },
+        {
+          "field_id": "capacity_utilization",
+          "chapter_task": "extract_operating_quantities",
+          "activation_status": "triggered",
+          "coverage_status": "not_disclosed",
+          "evidence": {
+            "page": 15,
+            "section_title": "公司实物销售收入是否大于劳务收入",
+            "physical_anchor": {
+              "footnote_refs": []
+            },
+            "printed_page_label": "14"
+          },
+          "source_native": {
+            "name": null,
+            "value": null,
+            "unit": null,
+            "header": null
+          },
+          "semantic": {
+            "object_type": "Measurement",
+            "metric_type_or_relation": "capacity_utilization",
+            "logical_slot": "capacity_utilization",
+            "subject_scope": "unclear",
+            "subject_name": null,
+            "period": "2025",
+            "comparison_basis": null,
+            "assertion_class": "reported_fact"
+          },
+          "failure_or_empty_reason": "未见利用率数值。",
+          "reviewer_notes": null
+        },
+        {
+          "field_id": "production_volume",
+          "chapter_task": "extract_operating_quantities",
+          "activation_status": "triggered",
+          "coverage_status": "not_applicable",
+          "evidence": {
+            "page": 15,
+            "section_title": "公司实物销售收入是否大于劳务收入",
+            "physical_anchor": {
+              "bounded_quote": "因公司实物销售产品众多，无法进行分类统计",
+              "footnote_refs": []
+            },
+            "printed_page_label": "14"
+          },
+          "source_native": {
+            "name": null,
+            "value": null,
+            "unit": null,
+            "header": null
+          },
+          "semantic": {
+            "object_type": "Measurement",
+            "metric_type_or_relation": "production_volume",
+            "logical_slot": "production_volume",
+            "subject_scope": "unclear",
+            "subject_name": null,
+            "period": "2025",
+            "comparison_basis": null,
+            "assertion_class": "reported_fact"
+          },
+          "failure_or_empty_reason": "报告明确无法分类统计实物量。",
+          "reviewer_notes": null
+        },
+        {
+          "field_id": "sales_volume",
+          "chapter_task": "extract_operating_quantities",
+          "activation_status": "triggered",
+          "coverage_status": "not_applicable",
+          "evidence": {
+            "page": 15,
+            "section_title": "公司实物销售收入是否大于劳务收入",
+            "physical_anchor": {
+              "bounded_quote": "因公司实物销售产品众多，无法进行分类统计",
+              "footnote_refs": []
+            },
+            "printed_page_label": "14"
+          },
+          "source_native": {
+            "name": null,
+            "value": null,
+            "unit": null,
+            "header": null
+          },
+          "semantic": {
+            "object_type": "Measurement",
+            "metric_type_or_relation": "sales_volume",
+            "logical_slot": "sales_volume",
+            "subject_scope": "unclear",
+            "subject_name": null,
+            "period": "2025",
+            "comparison_basis": null,
+            "assertion_class": "reported_fact"
+          },
+          "failure_or_empty_reason": "报告明确无法分类统计实物量，不能用收入倒算飞机数量。",
+          "reviewer_notes": null
+        },
+        {
+          "field_id": "inventory_volume",
+          "chapter_task": "extract_operating_quantities",
+          "activation_status": "triggered",
+          "coverage_status": "not_applicable",
+          "evidence": {
+            "page": 15,
+            "section_title": "公司实物销售收入是否大于劳务收入",
+            "physical_anchor": {
+              "bounded_quote": "因公司实物销售产品众多，无法进行分类统计",
+              "footnote_refs": []
+            },
+            "printed_page_label": "14"
+          },
+          "source_native": {
+            "name": null,
+            "value": null,
+            "unit": null,
+            "header": null
+          },
+          "semantic": {
+            "object_type": "Measurement",
+            "metric_type_or_relation": "inventory_volume",
+            "logical_slot": "inventory_volume",
+            "subject_scope": "unclear",
+            "subject_name": null,
+            "period": "2025",
+            "comparison_basis": null,
+            "assertion_class": "reported_fact"
+          },
+          "failure_or_empty_reason": "同一实物量不可分类声明覆盖库存分类统计。",
+          "reviewer_notes": null
+        },
+        {
+          "field_id": "processing_volume",
+          "chapter_task": "extract_operating_quantities",
+          "activation_status": "not_triggered",
+          "coverage_status": "not_applicable",
+          "evidence": {
+            "page": 11,
+            "section_title": "主要业务",
+            "physical_anchor": {
+              "bounded_quote": "维修与服务保障",
+              "footnote_refs": []
+            },
+            "printed_page_label": "10"
+          },
+          "source_native": {
+            "name": "维修与服务保障",
+            "value": null,
+            "unit": null,
+            "header": null
+          },
+          "semantic": {
+            "object_type": "Measurement",
+            "metric_type_or_relation": null,
+            "logical_slot": null,
+            "subject_scope": "unclear",
+            "subject_name": null,
+            "period": "2025",
+            "comparison_basis": null,
+            "assertion_class": "reported_fact"
+          },
+          "failure_or_empty_reason": "维修服务不是加工服务量指标。",
+          "reviewer_notes": null
+        },
+        {
+          "field_id": "material_input",
+          "chapter_task": "extract_material_inputs",
+          "activation_status": "triggered",
+          "coverage_status": "not_disclosed",
+          "evidence": {
+            "page": 12,
+            "section_title": "盈利和结算模式",
+            "physical_anchor": {
+              "bounded_quote": "扣除基础原材料、零部件成本和加工、装配等环节的制造费用",
+              "footnote_refs": []
+            },
+            "printed_page_label": "11"
+          },
+          "source_native": {
+            "name": "基础原材料、零部件",
+            "value": null,
+            "unit": null,
+            "header": null
+          },
+          "semantic": {
+            "object_type": "Relationship",
+            "metric_type_or_relation": "material_input",
+            "logical_slot": null,
+            "subject_scope": "unclear",
+            "subject_name": null,
+            "period": "2025",
+            "comparison_basis": null,
+            "assertion_class": "reported_fact"
+          },
+          "failure_or_empty_reason": "只出现泛称，无年报明示的原料名单。",
+          "reviewer_notes": "不得用航空常识补齐材料或型号。"
+        },
+        {
+          "field_id": "counterparty_relationship",
+          "chapter_task": "extract_counterparties_and_concentration",
+          "activation_status": "triggered",
+          "coverage_status": "not_disclosed",
+          "evidence": {
+            "page": 16,
+            "section_title": "主要销售客户和主要供应商情况",
+            "physical_anchor": {
+              "bounded_quote": "前五名客户合计销售金额（元） 72,672,513,444.91",
+              "footnote_refs": []
+            },
+            "printed_page_label": "15"
+          },
+          "source_native": {
+            "name": null,
+            "value": null,
+            "unit": null,
+            "header": "前五名客户"
+          },
+          "semantic": {
+            "object_type": "Relationship",
+            "metric_type_or_relation": "customer",
+            "logical_slot": null,
+            "subject_scope": "unclear",
+            "subject_name": null,
+            "period": "2025",
+            "comparison_basis": null,
+            "assertion_class": "reported_fact"
+          },
+          "failure_or_empty_reason": "只披露集中度，未列名称。",
+          "reviewer_notes": null
+        },
+        {
+          "field_id": "customer_concentration",
+          "chapter_task": "extract_counterparties_and_concentration",
+          "activation_status": "triggered",
+          "coverage_status": "observed",
+          "evidence": {
+            "page": 16,
+            "section_title": "主要销售客户和主要供应商情况",
+            "physical_anchor": {
+              "footnote_refs": []
+            },
+            "printed_page_label": "15"
+          },
+          "source_native": {
+            "name": "前五名客户",
+            "value": "96.44",
+            "unit": "%",
+            "header": "占年度销售总额比例"
+          },
+          "semantic": {
+            "object_type": "Measurement",
+            "metric_type_or_relation": "disclosed_share",
+            "logical_slot": "disclosed_share",
+            "subject_scope": "unclear",
+            "subject_name": null,
+            "period": "2025",
+            "comparison_basis": null,
+            "assertion_class": "reported_fact"
+          },
+          "failure_or_empty_reason": null,
+          "reviewer_notes": "合计销售72672513444.91元。"
+        },
+        {
+          "field_id": "supplier_concentration",
+          "chapter_task": "extract_counterparties_and_concentration",
+          "activation_status": "triggered",
+          "coverage_status": "observed",
+          "evidence": {
+            "page": 16,
+            "section_title": "主要销售客户和主要供应商情况",
+            "physical_anchor": {
+              "footnote_refs": []
+            },
+            "printed_page_label": "15"
+          },
+          "source_native": {
+            "name": "前五名供应商",
+            "value": "74.16",
+            "unit": "%",
+            "header": "占年度采购总额比例"
+          },
+          "semantic": {
+            "object_type": "Measurement",
+            "metric_type_or_relation": "disclosed_share",
+            "logical_slot": "disclosed_share",
+            "subject_scope": "unclear",
+            "subject_name": null,
+            "period": "2025",
+            "comparison_basis": null,
+            "assertion_class": "reported_fact"
+          },
+          "failure_or_empty_reason": null,
+          "reviewer_notes": "合计采购51613058963.17元。"
+        }
+      ],
+      "sample_bias_findings": [
+        "航空整机重组样本，验证regime和不追溯；分类实物量和具名客户在本包中不可当通用required事实。"
+      ],
+      "missing_field_candidates": [
+        "第8页调整前2024收入是本年报内对照列，不是predecessor原年报。"
+      ],
+      "blocking_findings": []
+    }
+  ],
+  "cross_report_findings": [
+    "四份均有主要业务原文和分部收支利，支持 overview + segment 作为 required inspection。",
+    "产销存不是普遍披露：锦华新材未披露，中航成飞明示无法分类统计，故产量/销量/库存只能conditional。",
+    "processing_volume仅璞泰来明确触发；宁德时代回收量和锦华新材委外加工都不是该指标。",
+    "新能源/电池样本占2/4，锦华新材是唯一非电池材料样本；航空样本不应抬升军品专用字段。",
+    "仅写“公司”的管理层讨论表，必须靠明文合并或与合并利润表核对才能标 consolidated_group。"
+  ],
+  "contract_findings": [
+    "同一物理事实不得因括注“销量”双写 processing_volume 与 sales_volume。",
+    "合并抵消项必须带调整标记，118.30%不得当产品毛利。",
+    "中航成飞第8页是同一控制重述依据，第14页才是分部/合计收入锚点。",
+    "evidence.page 必须用PDF物理页；成飞第59页印刷58、第8页印刷7、第11页印刷10。",
+    "v1动作闭集外的投资/集成/委外/维修原词不得升为新枚举。"
+  ],
+  "submission_status": "complete_but_not_blind",
+  "closes_openspec_8_1": false
+}

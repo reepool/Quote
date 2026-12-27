@@ -85,20 +85,20 @@ def test_root_and_validation_identity_are_exact(tmp_path, monkeypatch):
     expected = reader.research_profile('600000.SH')
     other_reader = CompanyProfileReadService(other)
     assert other_reader.research_profile('600000.SH') == expected
-    assert len(counter.calls) == 8  # Identical bytes in another root need their own validation.
+    assert len(counter.calls) == 4  # Identical bytes in another root need their own targeted validation (2 files/root).
     counter.calls.clear()
     reader.namespace_root = other_reader.namespace_root
     assert reader.research_profile('600000.SH') == expected
-    assert len(counter.calls) == 4
+    assert len(counter.calls) == 2
     replacement = CountingAdapter(counter.delegate)
     replacement.validator = object()
     monkeypatch.setattr(reads, '_RUNTIME_ADAPTER', replacement)
     assert reader.research_profile('600000.SH') == expected
-    assert len(replacement.calls) == 4
+    assert len(replacement.calls) == 2
     replacement.calls.clear()
     replacement.validator = object()  # Rebuilt schema on the same adapter is a new policy.
     assert reader.research_profile('600000.SH') == expected
-    assert len(replacement.calls) == 4
+    assert len(replacement.calls) == 2
 
 
 def test_returned_models_and_nested_plans_do_not_mutate_retained_records(tmp_path):
@@ -122,7 +122,7 @@ def test_concurrent_cold_reads_validate_each_content_once(tmp_path, monkeypatch)
     with ThreadPoolExecutor(max_workers=4) as pool:
         profiles = list(pool.map(reader.research_profile, ['600000.SH'] * 4))
     assert all(p == profiles[0] for p in profiles)
-    assert len(counter.calls) == 4
+    assert len(counter.calls) == 2  # Only 600000.SH's 2 files are validated; unrelated stocks stay untouched.
     profiles[0]['readings'][1]['enrichment']['targets'].clear()
     assert reader.research_profile('600000.SH') == profiles[1]
 

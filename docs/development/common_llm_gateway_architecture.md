@@ -139,6 +139,8 @@ flowchart LR
 ```dotenv
 QUOTE_LLM_SCORPIO_GROK_API_KEY=...
 QUOTE_LLM_SCORPIO_LUNA_API_KEY=...
+QUOTE_LLM_SCORPIO_DEEPSEEK_API_KEY=...
+QUOTE_LLM_SCORPIO_GEMINI_API_KEY=...
 ```
 
 `load_project_environment()` 使用 `override=False`，进程环境优先。`.env` 已被 gitignore，权限应限制为用户可读。systemd、容器、cron 和多 worker 服务不应依赖 `.bashrc`，应通过权限受控的 `EnvironmentFile`、容器 secret 或部署平台 secret store 注入环境变量。
@@ -265,7 +267,7 @@ JSON 解析失败或 schema 校验失败时，网关最多执行配置允许的�
 
 网关日志分别输出首次 `initial_queue_wait_ms`、累计 `admission_wait_ms`、`execution_elapsed_ms` 和总 `latency_ms`。历史批处理应以队列耗时判断容量压力，以执行耗时判断模型长尾，不能再把两者混为一种 provider latency。scheduler 或业务流水线仍需保留更外层的任务 deadline 和 kill switch。
 
-限额优先级为 provider resource -> profile -> business request。provider resource 是账号、模型或商业计划定义的 quota bucket；当前 Scorpio 的 Grok 与 Luna Key quota 相互独立，分别映射到 `scorpio:grok` 和 `scorpio:luna`，每个资源配置 `10 RPM`。同一模型的多个业务 profile 仍共享其对应资源。若未来多个 profile 共享同一供应商 quota，必须显式映射到同一个 provider resource。子级只能收紧，不能提高父级上限，也不能通过设置 `0` 关闭父级。
+限额优先级为 provider resource -> profile -> business request。provider resource 是账号、模型或商业计划定义的 quota bucket；当前 Scorpio 的 Grok、Luna、DeepSeek 与 Gemini Key quota 相互独立，分别映射到 `scorpio:grok`、`scorpio:luna`、`scorpio:deepseek` 和 `scorpio:gemini`，每个资源配置 `10 RPM`。同一模型的多个业务 profile 仍共享其对应资源。若未来多个 profile 共享同一供应商 quota，必须显式映射到同一个 provider resource。子级只能收紧，不能提高父级上限，也不能通过设置 `0` 关闭父级。
 
 同一 provider resource 下相同的业务 `rate_limit_scope` 只允许一个正 RPM 配置。不同阶段如传入冲突值，网关必须在发起网络请求前返回 `configuration_error`，不能拆成多个独立窗口。RPM 配置必须是精确整数，小数和布尔值均拒绝。
 
