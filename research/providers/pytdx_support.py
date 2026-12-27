@@ -7,7 +7,8 @@ from __future__ import annotations
 from typing import Any, Optional, Sequence, Tuple
 
 from pytdx.config.hosts import hq_hosts
-from pytdx.hq import TdxHq_API
+
+from data_sources.tdx_compat import CompatibleTdxHqAPI as TdxHq_API
 
 
 EXCHANGE_TO_MARKET = {
