@@ -1758,3 +1758,172 @@ def test_selection_section_rows_prunes_tiny_deep_bullets_only_when_oversized():
     assert pruned[2][1] == "section-0002"
 
 
+def test_hm1_near_zero_scanned_pdf_with_electronic_toc_triggers_ocr_skipping_native_page():
+    # Simulate 000420.SZ: 25-page scanned PDF where ONLY page 3 has native electronic TOC text.
+    page_texts = [""] * 25
+    page_texts[2] = "Annual Report 2025 Table of Contents Section 1 Section 2 Section 3 MD&A."
+    content = _pdf_bytes(page_texts)
+    extractor = BusinessProfilePdfArtifactExtractor(engine_profile="pypdf_native")
+
+    artifact = extractor.extract_bytes(content, source_file_id="near-zero-25p")
+
+    assert artifact.page_count == 25
+    assert artifact.status == "ocr_required"
+    assert artifact.recovery_state == "document_ocr_required"
+    assert artifact.diagnostics["document_zero_native_text"] is True
+    assert artifact.diagnostics["near_zero_native_text"] is True
+    assert artifact.diagnostics["native_text_page_count"] == 1
+    assert artifact.diagnostics["empty_text_page_count"] == 24
+    expected_pages = [p for p in range(1, 26) if p != 3]
+    assert artifact.ocr_required_pages == expected_pages
+    assert artifact.pages[2].ocr_required is False
+
+    # Normal PDF with >=4 native text pages (even with blank dividers) must NOT trigger.
+    mixed = [""] * 20
+    for idx in (0, 2, 5, 10):
+        mixed[idx] = f"Principal Business native content page {idx + 1} with sufficient text."
+    normal_art = extractor.extract_bytes(_pdf_bytes(mixed), source_file_id="mixed-20p")
+    assert normal_art.status == "parsed"
+    assert normal_art.diagnostics["document_zero_native_text"] is False
+    assert normal_art.diagnostics["near_zero_native_text"] is False
+
+
+def test_focused_review_retries_shard_once_when_limit_payload_omitted():
+    from research.company_profile.workpaper_review import (
+        WORKPAPER_FOCUSED_REVIEW_POLICY,
+        review_workpaper,
+        workpaper_fact_hash,
+    )
+
+    report = _report()
+    sections = index_sections(PAGES)
+    packet = build_section_packet(report, PAGES, sections, _selection(sections))
+    raw_draft = _draft(packet).model_dump(mode="json")
+    normalized = normalize_workpaper_draft(
+        raw_draft,
+        metric_format_policy=V5,
+        business_role_policy=BUSINESS_ROLE_INDEPENDENT_CORE_POLICY,
+        prompt_version=WORKPAPER_STAGE_PROMPT_VERSION,
+    )
+    validated = WorkpaperDraftResponse.model_validate(
+        normalized,
+        context=workpaper_validation_context(WORKPAPER_STAGE_PROMPT_VERSION, V5),
+    )
+    paper = bind_workpaper_draft(
+        validated,
+        report=report,
+        reading_scope=packet.reading_scope,
+        evidence=packet.evidence,
+        origin="controlled_fixture",
+    )
+    # Pick first fact that has at least one metric to exercise limit_metrics retry.
+    target_elem, target_fact = next(
+        (name, fact)
+        for name in (
+            "business_structure",
+            "products_services",
+            "revenue_model",
+            "scale_and_mix",
+            "operations_and_inputs",
+            "customers_channels_markets",
+            "operating_drivers",
+            "material_changes",
+        )
+        for fact in getattr(paper.elements, name).facts
+        if fact.metrics
+    )
+    target_hash = workpaper_fact_hash(target_fact)
+
+    class _RetryStubProvider:
+        offline_only = True
+
+        def __init__(self, *, fix_on_retry: bool):
+            self.fix_on_retry = fix_on_retry
+            self.calls: list[dict[str, object]] = []
+            self.workpaper_receipts: list[dict[str, object]] = []
+
+        def workpaper_request(self, **kwargs):
+            req_id = str(kwargs["request_id"])
+            self.calls.append({"request_id": req_id, "instructions": kwargs["instructions"]})
+            draft = kwargs["payload"]["draft"]
+            shard_fids = [
+                f["fact_id"]
+                for el in (draft.get("elements") or {}).values()
+                for f in (el.get("facts") or [])
+            ]
+            if req_id.endswith(":macro"):
+                resp = {"reviewed_fact_ids": [], "findings": []}
+            elif target_fact.fact_id in shard_fids:
+                finding = {
+                    "finding_id": "f-limit-1",
+                    "element": target_elem,
+                    "severity": "material",
+                    "issue_type": "wrong_subject",
+                    "action": "limit_metrics",
+                    "affected_fact_id": target_fact.fact_id,
+                    "evidence_ids": list(target_fact.evidence_ids),
+                    "explanation": "metric scope limited to segment",
+                }
+                if req_id.endswith(":retry-1") and self.fix_on_retry:
+                    finding["metric_limit"] = {
+                        "fact_sha256": target_hash,
+                        "metric_indices": [0],
+                        "narrative_supported": True,
+                    }
+                resp = {"reviewed_fact_ids": shard_fids, "findings": [finding]}
+            else:
+                resp = {"reviewed_fact_ids": shard_fids, "findings": []}
+            raw = json.dumps(resp, ensure_ascii=False)
+            self.workpaper_receipts.append(
+                {
+                    "request_id": req_id,
+                    "purpose": kwargs["purpose"],
+                    "contract_status": "accepted",
+                    "model": "stub-reviewer",
+                    "source_label": "stub",
+                    "response_hash": hashlib.sha256(raw.encode()).hexdigest(),
+                    "request_hash": hashlib.sha256(req_id.encode()).hexdigest(),
+                    "raw_content": raw,
+                    "response_payload": resp,
+                    "finish_reason": "stop",
+                }
+            )
+            return resp
+
+    ident = {
+        **workpaper_processing_identity(
+            real=False,
+            review=True,
+            subject_scope_limits=True,
+            business_role_review_policy=BUSINESS_ROLE_INDEPENDENT_CORE_POLICY,
+            compact_high_output=True,
+            metric_format_policy=V5,
+        ),
+        "workpaper_review_policy": WORKPAPER_FOCUSED_REVIEW_POLICY,
+        "focused_review_shard_size": 10,
+    }
+
+    # Case 1: Retry supplies missing metric_limit -> completed_with_open_findings (NOT incomplete).
+    prov_ok = _RetryStubProvider(fix_on_retry=True)
+    reviewed_ok, _ = review_workpaper(
+        paper, packet=packet, provider=prov_ok, work_id="wk-retry-ok", identity=ident
+    )
+    retry_calls = [c for c in prov_ok.calls if str(c["request_id"]).endswith(":retry-1")]
+    assert len(retry_calls) == 1
+    assert "f-limit-1(limit_metrics)" in str(retry_calls[0]["instructions"])
+    assert reviewed_ok.quality_review is not None
+    assert reviewed_ok.quality_review.status == "completed_with_open_findings"
+    assert reviewed_ok.quality_review.error is None
+    assert any(f.resolution == "metrics_limited" for f in reviewed_ok.quality_review.findings)
+
+    # Case 2: Retry STILL omits metric_limit -> existing strict quarantine + incomplete safety net holds.
+    prov_bad = _RetryStubProvider(fix_on_retry=False)
+    reviewed_bad, _ = review_workpaper(
+        paper, packet=packet, provider=prov_bad, work_id="wk-retry-bad", identity=ident
+    )
+    assert len([c for c in prov_bad.calls if str(c["request_id"]).endswith(":retry-1")]) == 1
+    assert reviewed_bad.quality_review is not None
+    assert reviewed_bad.quality_review.status == "incomplete"
+    assert any(f.resolution == "quarantined" for f in reviewed_bad.quality_review.findings)
+
+

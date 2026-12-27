@@ -24,6 +24,9 @@ BUSINESS_PROFILE_PDF_ARTIFACT_SCHEMA_VERSION = "business_profile_pdf_artifact.v2
 BUSINESS_PROFILE_PDF_EXTRACTOR_VERSION = "business_profile_pdfium_recovery.v4"
 DEFAULT_LOW_TEXT_CHARACTER_THRESHOLD = 40
 DEFAULT_ZERO_TEXT_DISCOVERY_PAGES = 40
+DEFAULT_NEAR_ZERO_MIN_PAGES = 10
+DEFAULT_NEAR_ZERO_MAX_NATIVE_PAGES = 3
+DEFAULT_NEAR_ZERO_EMPTY_PAGE_RATIO = 0.90
 DEFAULT_GLYPH_DECODING_RATIO_THRESHOLD = 0.05
 DEFAULT_GLYPH_DECODING_MIN_CHARACTERS = 3
 DEFAULT_HEADING_ALIASES: Dict[str, Sequence[str]] = {
@@ -528,13 +531,21 @@ class BusinessProfilePdfArtifactExtractor:
         native_text_page_count = sum(
             entry[0]["native_text_status"] == "extracted" for entry in page_entries
         )
+        empty_text_page_count = sum(
+            entry[0]["native_text_status"] == "empty" for entry in page_entries
+        )
         ocr_page_count = sum(
             entry[0]["extraction_method"] == "ocr" for entry in page_entries
+        )
+        near_zero_native_text = (
+            page_count >= DEFAULT_NEAR_ZERO_MIN_PAGES
+            and native_text_page_count <= DEFAULT_NEAR_ZERO_MAX_NATIVE_PAGES
+            and (empty_text_page_count / page_count) >= DEFAULT_NEAR_ZERO_EMPTY_PAGE_RATIO
         )
         document_zero_native_text = (
             page_count > 0
             and bool(page_entries)
-            and native_text_page_count == 0
+            and (native_text_page_count == 0 or near_zero_native_text)
             and ocr_page_count == 0
             and not glyph_decoding_pages
             and not extraction_error_pages
@@ -546,6 +557,7 @@ class BusinessProfilePdfArtifactExtractor:
                     entry[0]["page_number"]
                     for entry in page_entries
                     if entry[0]["page_number"] in target_pages
+                    and entry[0]["native_text_status"] != "extracted"
                 )
             else:
                 discovery_limit = min(page_count, DEFAULT_ZERO_TEXT_DISCOVERY_PAGES)
@@ -553,6 +565,7 @@ class BusinessProfilePdfArtifactExtractor:
                     entry[0]["page_number"]
                     for entry in page_entries
                     if entry[0]["page_number"] <= discovery_limit
+                    and entry[0]["native_text_status"] != "extracted"
                 )
             discovery_set = set(discovery_pages)
             for page_payload, _matches, _text in page_entries:
@@ -627,10 +640,9 @@ class BusinessProfilePdfArtifactExtractor:
             "glyph_decoding_min_characters": self.glyph_decoding_min_characters,
             "target_page_numbers": sorted(target_pages),
             "native_text_page_count": native_text_page_count,
-            "empty_text_page_count": sum(
-                item.native_text_status == "empty" for item in pages
-            ),
+            "empty_text_page_count": empty_text_page_count,
             "document_zero_native_text": document_zero_native_text,
+            "near_zero_native_text": near_zero_native_text,
             "extraction_error_pages": extraction_error_pages,
             "glyph_decoding_pages": glyph_decoding_pages,
             "heading_match_count": len(heading_index),

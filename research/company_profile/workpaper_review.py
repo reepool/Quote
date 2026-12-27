@@ -271,7 +271,7 @@ def _saved_wire_followup(record, descriptor):
         remaining = 2
     elif suffix == ":workpaper:review:macro":
         remaining = 3
-    elif match := re.fullmatch(r":workpaper:review:shard-(\d+)", suffix):
+    elif match := re.fullmatch(r":workpaper:review:shard-(\d+)(?::retry-\d+)?", suffix):
         remaining = k - int(match[1]) + 4
     else:
         raise ValueError("saved-wire missing stage is outside bounded v19 review")
@@ -1917,15 +1917,19 @@ def review_workpaper(
             if len(macros) != 1 or len(macros) + len(shards) != len(prior_review_receipts) or (facts and not shards):
                 raise ValueError("focused review continuation requires exactly one macro receipt and matching shard receipts")
             prior_macro_receipt = macros[0]
-            indexed_shards: list[tuple[int, Mapping]] = []
+            indexed_shards_map: dict[int, tuple[int, Mapping]] = {}
             for r in shards:
-                m = re.search(r":workpaper:review:shard-(\d+)$", str(r.get("request_id", "")))
+                m = re.search(r":workpaper:review:shard-(\d+)(?::retry-(\d+))?$", str(r.get("request_id", "")))
                 if m is None or int(m.group(1)) < 1:
                     raise ValueError("invalid focused review shard request_id")
-                indexed_shards.append((int(m.group(1)), r))
-            if len({idx for idx, _ in indexed_shards}) != len(indexed_shards):
-                raise ValueError("duplicate focused review shard index")
-            prior_shard_receipts = sorted(indexed_shards, key=lambda pair: pair[0])
+                idx_num = int(m.group(1))
+                retry_num = int(m.group(2) or 0)
+                existing = indexed_shards_map.get(idx_num)
+                if existing is not None and existing[0] == retry_num:
+                    raise ValueError("duplicate focused review shard index")
+                if existing is None or retry_num > existing[0]:
+                    indexed_shards_map[idx_num] = (retry_num, r)
+            prior_shard_receipts = [(idx_num, pair[1]) for idx_num, pair in sorted(indexed_shards_map.items())]
             responses_by_id = resume.get("review_responses_by_request_id")
             if not isinstance(responses_by_id, Mapping) or set(responses_by_id) != {r["request_id"] for r in prior_review_receipts}:
                 raise ValueError("focused review continuation requires review_responses_by_request_id matching retained receipts")
@@ -2021,6 +2025,7 @@ def review_workpaper(
         request_id, purpose, response_model, instructions, content, *,
         packet_override=None, section_ids_override=None, pages_override=None,
         focused_mode=None, shard_fact_ids=None, stable_source_prefix=False,
+        extra_instructions: str = "",
     ):
         nonlocal active_purpose, wire_index
         active_purpose = purpose
@@ -2140,6 +2145,8 @@ def review_workpaper(
             content = {**content, SEMANTIC_BOUNDARY_FLAG: boundary_policy}
             if enrichment:
                 instructions += "\n" + COMPLEMENTARY_READING_INSTRUCTIONS
+        if extra_instructions:
+            instructions += "\n" + extra_instructions
         active_packet = packet_override if packet_override is not None else packet
         request_payload = {"report": paper.report.model_dump(mode="json"),
                            "source_text": active_packet.model_text(), **content}
@@ -2211,14 +2218,15 @@ def review_workpaper(
                     )
                     shard_fact_id_set = {fact.fact_id for _, fact in shard_facts}
                     shard_eid_set = {item.evidence_id for item in shard_packet.evidence}
+                    shard_payload = {
+                        "draft": _shard_draft_payload(paper, shard_facts),
+                        **({"fact_hashes": {fact.fact_id: workpaper_fact_hash(fact) for _, fact in shard_facts},
+                            "metric_index_base": 0} if metric_limits_enabled or subject_limits_enabled else {}),
+                    }
                     shard_resp = request(
                         shard_id, "review_profile_workpaper", shard_response_type,
                         FOCUSED_SHARD_REVIEW_INSTRUCTIONS,
-                        {
-                            "draft": _shard_draft_payload(paper, shard_facts),
-                            **({"fact_hashes": {fact.fact_id: workpaper_fact_hash(fact) for _, fact in shard_facts},
-                                "metric_index_base": 0} if metric_limits_enabled or subject_limits_enabled else {}),
-                        },
+                        shard_payload,
                         packet_override=shard_packet,
                         section_ids_override=shard_section_ids,
                         pages_override=shard_pages,
@@ -2226,6 +2234,36 @@ def review_workpaper(
                         shard_fact_ids=shard_fact_id_set,
                         stable_source_prefix=False,
                     )
+                    missing_limit_findings = [
+                        (f.finding_id, f.action)
+                        for f in shard_resp.findings
+                        if (metric_limits_enabled and f.action == "limit_metrics" and getattr(f, "metric_limit", None) is None)
+                        or (subject_limits_enabled and f.action == "limit_subject_scope" and getattr(f, "subject_scope_limit", None) is None)
+                    ]
+                    if missing_limit_findings and not _retained_only and wire_index >= len(wire_receipts):
+                        missing_desc = ", ".join(f"{fid}({act})" for fid, act in missing_limit_findings)
+                        retry_note = (
+                            f"Your previous reply for this shard omitted the required nested limit object on: {missing_desc}. "
+                            "Re-emit the COMPLETE shard review response now: every action=limit_metrics MUST include "
+                            "metric_limit {fact_sha256, metric_indices, narrative_supported: true}; every action=limit_subject_scope "
+                            "MUST include subject_scope_limit {fact_sha256, narrative_supported: true, period_supported: true, "
+                            "evidence_supported: true}; otherwise use whole-fact action=correct, quarantine, or human_review."
+                        )
+                        try:
+                            shard_resp = request(
+                                f"{shard_id}:retry-1", "review_profile_workpaper", shard_response_type,
+                                FOCUSED_SHARD_REVIEW_INSTRUCTIONS,
+                                shard_payload,
+                                packet_override=shard_packet,
+                                section_ids_override=shard_section_ids,
+                                pages_override=shard_pages,
+                                focused_mode="shard",
+                                shard_fact_ids=shard_fact_id_set,
+                                stable_source_prefix=False,
+                                extra_instructions=retry_note,
+                            )
+                        except (SemanticProviderError, LlmError, ValueError, TypeError):
+                            pass  # Preserve original shard response for safe local quarantine fallback.
                     shard_counts = Counter(shard_resp.reviewed_fact_ids)
                     out_of_shard = sorted(
                         fid for fid, n in shard_counts.items()
