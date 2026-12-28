@@ -10,7 +10,7 @@ import httpx
 import pytest
 from pydantic import ValidationError
 
-from research.business_profile_production_operations import register_business_profile_shared_annual_report_asset
+from research.company_profile.work_infra import register_business_profile_shared_annual_report_asset
 from research.company_profile import operations, task_entry
 from research.company_profile.http_tasks import CompanyProfileHttpTaskPolicy, CompanyProfileHttpTaskRequest, CompanyProfileHttpTasks, HttpTaskError
 from research.company_profile.reads import CompanyProfileReadService
@@ -20,7 +20,7 @@ from research.storage import ResearchStorageManager
 from tests.unit.test_research.test_business_profile_pdf_artifacts import _pdf_bytes
 from tests.unit.test_research.test_company_profile_6go_member_timeout import member_config, new_plan
 from tests.unit.test_research.test_company_profile_http_tasks import AUTH, URL, policy_for, terminal, test_app
-from tests.unit.test_research.test_company_profile_operations import _OfficialAssetAccess
+from tests.unit.test_research.company_profile_test_fixtures import _OfficialAssetAccess
 from tests.unit.test_utils.test_llm_gateway import _response
 from tests.unit.test_utils.test_llm_physical_budget import _client
 from utils.config_manager import ResearchConfig, ResearchStorageConfig

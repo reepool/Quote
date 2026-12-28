@@ -10,7 +10,7 @@ import time
 import pytest
 
 from tests.unit.test_research.test_business_profile_pdf_artifacts import _pdf_bytes
-from tests.unit.test_research.test_company_profile_operations import _OfficialAssetAccess
+from tests.unit.test_research.company_profile_test_fixtures import _OfficialAssetAccess
 from tests.unit.test_research.test_company_profile_review_execution import storage_for
 from tests.unit.test_utils.test_llm_gateway import _config, _response
 from tests.unit.test_utils.test_llm_physical_budget import _budget, _client

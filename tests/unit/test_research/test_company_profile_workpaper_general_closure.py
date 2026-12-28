@@ -9,15 +9,15 @@ import time
 
 import pytest
 
-from research.business_profile_production_operations import BusinessProfileAnnouncementFrontierRepository
+from research.company_profile.work_infra import BusinessProfileAnnouncementFrontierRepository
 from research.company_profile.operations import CompanyProfileTaskService
 from research.company_profile.reads import CompanyProfileReadService
-from research.company_profile.stage5_provider import CommonGatewaySemanticProvider
+from research.company_profile.gateway_provider import CommonGatewaySemanticProvider
 from research.company_profile.workpaper import WorkpaperReviewResponse, WorkpaperRepairVerificationResponse, WorkpaperFact
 from research.company_profile.workpaper_llm import workpaper_processing_identity
 from research.company_profile.workpaper_sections import build_section_packet, index_sections
 from research.storage import ResearchStorageManager
-from tests.unit.test_research.test_business_profile_production_operations import _announcement
+from tests.unit.test_research.company_profile_test_fixtures import _announcement
 from tests.unit.test_research.test_company_profile_workpaper import PAGES, _draft, _report, _selection
 from tests.unit.test_utils.test_llm_gateway import _config, _response
 from tests.unit.test_utils.test_llm_physical_budget import _budget, _client

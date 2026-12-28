@@ -416,7 +416,7 @@ Quote 承载持续运行的自动化采集、对账、回补与量化研究 API 
 | `ARCH-14` | Stage 4 | `scheduler/tasks.py` 与 `handlers.py` 按域拆薄适配器 | `split-scheduler-domain-task-adapters`（待对齐） | `ready` |
 | `ARCH-15` | Stage 4 | `api/routes.py` 与 `api/models.py` 按域拆路由/模型 | `split-api-domain-route-adapters`（待对齐） | `ready` |
 | `ARCH-16` | Stage 3 | 6 个超 4,000 行保留型垂直域单文件拆分子包 | 待立项（按域拆批） | `planned` |
-| `ARCH-17` | Stage 0/3 | 公司画像双代架构收口与旧路线三步退场 | `retire-legacy-business-profile-architecture` | **`active`** |
+| `ARCH-17` | Stage 0/3 | 公司画像双代架构收口与旧路线三步退场（Slice 1–3 代码退场与离线验收完成，净减 ~10 万行；仅余生产静默窗口观察与归档；`work_infra.py` 4,187 行后续按需细拆） | `retire-legacy-business-profile-architecture` | **`implemented (pending cutover observation)`** |
 | `ARCH-18` | Stage 1/3 | 强类型配置 Schema、零硬编码与备份显式补全 | 待立项 | `planned` |
 | `ARCH-19` | Stage 3 | 消除架构骨架业务特判与制度差异策略化 | 待立项 | `planned` |
 | `ARCH-20` | Stage 4 | 剩余 26 个自动任务 worker 放量 + API 5 处长任务收敛 | 待立项（承接已归档 `isolate-long-tasks-from-api-event-loop`） | `planned` |

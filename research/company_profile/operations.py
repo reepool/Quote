@@ -18,10 +18,10 @@ from collections.abc import Callable, Mapping, Sequence
 from pathlib import Path
 from typing import Any
 
-from research.business_profile_async_production import (
+from research.company_profile.work_infra import (
     WORK_STAGES,
-    BusinessProfileAsyncProductionService,
     BusinessProfileWorkRepository,
+    CompanyProfileWorkQueueRunner,
     StageBudget,
     _stable_hash,
     ensure_business_profile_storage_ready,
@@ -37,54 +37,9 @@ from research.company_profile.execution import (
     default_processing_identity,
     processing_identity_from_item,
 )
-from research.company_profile.first_expansion import (
-    activate_first_expansion,
-    complete_first_expansion,
-    first_expansion_should_constrain_run,
-    load_first_expansion_mode,
-    load_first_expansion_plan,
-    mark_first_expansion_delivery,
-    official_bindings_from_shared_access,
-    persist_first_expansion_live_run,
-    record_first_expansion_plan,
-    record_first_expansion_source_review,
-    refuse_first_expansion_drift,
-    remember_first_expansion_work_ids,
-)
-from research.company_profile.legacy_retirement import (
-    persist_legacy_retirement_report,
-    record_legacy_retirement_report,
-)
-from research.company_profile.live_plan import (
-    CompanyProfileLivePlan,
-    record_company_profile_live_plan,
-)
-from research.company_profile.live_run import (
-    LIVE_RUN_SCHEMA_VERSION,
-    CompanyProfileLiveRunReport,
-    load_live_run_report,
-    persist_live_run_report,
-    record_live_run_report,
-    select_live_run_targets,
-)
-from research.company_profile.m4_next_batch import (
-    M4NextBatchOutcome,
-    M4NextBatchPlan,
-    build_m4_next_batch_plan,
-    delivered_instrument_ids,
-    drift_reason,
-    load_m4_next_batch_observation,
-    load_m4_next_batch_observation_for_source_review,
-    load_m4_next_batch_plan,
-    m4_snapshot_directory,
-    merge_outcome,
-    remaining_token_budget,
-    require_explicit_m4_plan,
-    save_m4_next_batch_observation,
-    save_m4_next_batch_plan,
-)
 from research.company_profile.models import PRODUCTION_AUTHORIZATION
 from research.company_profile.operator_closure import (
+    RETIRED_OPERATOR_ENTRIES,
     persist_operator_closure_report,
     record_operator_closure_report,
 )
@@ -95,25 +50,13 @@ from research.company_profile.publication import (
     record_publication_control,
 )
 from research.company_profile.reads import CompanyProfileReadService
-from research.company_profile.runtime import (
+from research.company_profile.record_models import (
     COMMON_CORE_STORAGE_NAMESPACE,
     COMMON_CORE_WRITER_NAME,
+)
+from research.company_profile.runtime import (
     CompanyProfileResearchWriter,
     CompanyProfileStageRuntime,
-)
-from research.company_profile.source_review import (
-    SOURCE_REVIEW_SCHEMA_VERSION,
-    FixtureGuardResult,
-    FreshnessObservation,
-    SemanticFinding,
-    StructuralCheck,
-    persist_source_review_report,
-    record_source_review_report,
-)
-from research.company_profile.stage4_restricted_read import (
-    FROZEN_CHAPTERS,
-    default_repo_root,
-    resolved_replay_dirs,
 )
 from research.company_profile.workpaper import (
     SOURCE_ACQUISITION_FLAG,
@@ -145,13 +88,7 @@ DEFAULT_OUTPUT_ROOT = "data/research/company_profile_common_core"
 DEFAULT_CHECKPOINT_ROOT = "data/checkpoints/company_profile_common_core"
 DEFAULT_MAX_ITEMS = 2
 DEFAULT_MAX_ELAPSED_SECONDS = 300.0
-LEGACY_TASK_NAMES_NOT_CONNECTED = (
-    "business_profile_daily_incremental",
-    "business_profile_backfill",
-    "business_profile_backfill_control",
-    "business_profile_semantic_repair",
-    "company_profile_shadow_sync",
-)
+LEGACY_TASK_NAMES_NOT_CONNECTED = RETIRED_OPERATOR_ENTRIES
 
 
 def published_task_catalog() -> dict[str, Any]:
@@ -262,7 +199,7 @@ class OfficialAnnualReportPageSource:
             return None
         if not asset:
             return None
-        from research.business_profile_pdf_artifacts import (
+        from research.document_processing.annual_report_pdf_artifacts import (
             ensure_archived_pdf_page_artifact,
         )
         from research.company_profile.models import ReportIdentity
@@ -480,12 +417,7 @@ class OfficialAnnualReportPageSource:
             or ""
         ).strip()
         document_version = str(asset.get("content_hash") or "").strip()
-        if first_expansion_should_constrain_run(self.repository.checkpoint_root):
-            if not report_id:
-                raise ValueError("first expansion requires an official report_id")
-            if not document_version or document_version.lower() == "unknown":
-                raise ValueError("first expansion cannot use unknown document_version")
-        elif not document_version:
+        if not document_version:
             document_version = "unknown"
         return {
             "report": ReportIdentity(
@@ -653,7 +585,7 @@ class CompanyProfileTaskService:
         token_budget: int = DEFAULT_TOTAL_TOKEN_BUDGET,
         shared_asset_access: Any | None = None,
         candidate_registry: AShareCandidateRegistry | None = None,
-        live_plan: CompanyProfileLivePlan | None = None,
+        live_plan: Any = None,
         processing_identity: Mapping[str, Any] | None = None,
         plan_directory: str | Path | None = None,
         execution_budget: LlmRunBudget | None = None,
@@ -687,15 +619,11 @@ class CompanyProfileTaskService:
             self.output_root,
             checkpoint_root=self.checkpoint_root,
         )
-        stage4_root = default_repo_root()
         self.reads = CompanyProfileReadService(
             self.output_root,
-            stage4_chapters=FROZEN_CHAPTERS,
-            stage4_root=stage4_root,
             protected_export_roots=(
                 self.output_root / COMMON_CORE_STORAGE_NAMESPACE,
                 self.checkpoint_root,
-                *resolved_replay_dirs(stage4_root),
             ),
         )
         self.control = CompanyProfileTaskControl(self.checkpoint_root)
@@ -706,9 +634,8 @@ class CompanyProfileTaskService:
             token_budget=self.token_budget,
             execution_budget=execution_budget,
         )
-        self.production = BusinessProfileAsyncProductionService(
+        self.production = CompanyProfileWorkQueueRunner(
             repository=self.repository,
-            discovery_runner=lambda **_kwargs: None,
             stage_runner=self.runtime,
             write_coordinator=get_business_profile_write_coordinator(storage),
             lease_seconds=30,
@@ -1115,7 +1042,7 @@ class CompanyProfileTaskService:
         reason: str = "operator_request",
         output_directory: str | Path | None = None,
         candidate_registry: AShareCandidateRegistry | None = None,
-        live_plan: CompanyProfileLivePlan | None = None,
+        live_plan: Any = None,
         processing_identity: Mapping[str, Any] | None = None,
         work_id: str | None = None,
         plan_directory: str | Path | None = None,
@@ -1188,11 +1115,7 @@ class CompanyProfileTaskService:
                 or (self.processing_identity.get("workpaper_extraction_resume_hash")
                     and self.processing_identity.get("workpaper_selection_only") is not True)):
                 raise ValueError("first_read requires a fresh reading identity, not a continuation")
-            if self.plan_directory is not None:
-                require_explicit_m4_plan(self.plan_directory)
             self._ensure_publication_allows_writes()
-            if first_expansion_should_constrain_run(self.checkpoint_root):
-                raise ValueError("first_read cannot bypass an active first-expansion plan")
             previous, previous_hash = self.processing_identity, self.processing_identity_hash
             self.processing_identity = {**previous, "workpaper_review_execution": "deferred"}
             self.processing_identity_hash = _stable_hash(self.processing_identity)
@@ -1292,35 +1215,8 @@ class CompanyProfileTaskService:
             finally:
                 self.processing_identity = previous
                 self.processing_identity_hash = previous_hash
-        registry = candidate_registry or self.candidate_registry
-        plan = live_plan or self.live_plan
         if normalized in {"run", "resume"}:
-            if self.plan_directory is not None:
-                require_explicit_m4_plan(self.plan_directory)
             self._ensure_publication_allows_writes()
-            if first_expansion_should_constrain_run(self.checkpoint_root):
-                if registry is None:
-                    access = self.repository.shared_asset_access
-                    registry = load_official_task_candidate_registry(
-                        as_of=cutoff,
-                        storage=self.storage,
-                        shared_asset_access=access,
-                    )
-                return await self._run_first_expansion(
-                    action=normalized,
-                    knowledge_cutoff=cutoff,
-                    registry=registry,
-                )
-        if normalized == "run" and registry is not None:
-            return await self._run_live(
-                knowledge_cutoff=cutoff,
-                instrument_ids=instruments,
-                max_items=int(max_items),
-                max_elapsed_seconds=float(max_elapsed_seconds),
-                token_budget=self.token_budget,
-                registry=registry,
-                live_plan=plan,
-            )
         if normalized == "run":
             return await self._run(
                 knowledge_cutoff=cutoff,
@@ -1328,8 +1224,10 @@ class CompanyProfileTaskService:
                 max_items=int(max_items),
                 max_elapsed_seconds=float(max_elapsed_seconds),
                 enqueue=True,
-                limit_drain_to_enqueued=(self.processing_identity.get("local_format_only") is True
-                    or self.processing_identity.get("workpaper_explicit_run") is True),
+                limit_drain_to_enqueued=(
+                    self.processing_identity.get("local_format_only") is True
+                    or self.processing_identity.get("workpaper_explicit_run") is True
+                ),
             )
         return await self._run(
             knowledge_cutoff=cutoff,
@@ -1391,415 +1289,6 @@ class CompanyProfileTaskService:
         )
         return self._payload(**result)
 
-    async def _run_live(
-        self,
-        *,
-        knowledge_cutoff: str,
-        instrument_ids: Sequence[str],
-        max_items: int,
-        max_elapsed_seconds: float,
-        token_budget: int,
-        registry: AShareCandidateRegistry,
-        live_plan: CompanyProfileLivePlan | None,
-    ) -> dict[str, Any]:
-        plan = live_plan or record_company_profile_live_plan(
-            max_companies_this_round=max_items,
-            token_budget=token_budget,
-            max_elapsed_seconds=max_elapsed_seconds,
-        )
-        selected = select_live_run_targets(
-            registry,
-            plan,
-            instrument_ids=instrument_ids,
-        )
-
-        def attach_live_run(
-            result: dict[str, Any],
-            enqueue_result: Mapping[str, Any],
-        ) -> None:
-            delivered, incomplete = self._this_round_live_outcomes(
-                selected,
-                tuple(enqueue_result.get("work_ids") or ()),
-            )
-            batch_plan = load_m4_next_batch_plan(
-                self.checkpoint_root, plan_directory=self.plan_directory
-            )
-            frozen_ids = (
-                {report.instrument_id for report in batch_plan.reports}
-                if batch_plan is not None
-                else set()
-            )
-            if batch_plan is not None and frozen_ids.intersection(selected):
-                report = self._persist_m4_batch_live_run(
-                    batch_plan=batch_plan,
-                    live_plan=plan,
-                    registry=registry,
-                    knowledge_cutoff=knowledge_cutoff,
-                )
-            else:
-                report = record_live_run_report(
-                    plan=plan,
-                    registry=registry,
-                    selected_instrument_ids=selected,
-                    delivered_instrument_ids=delivered,
-                    knowledge_cutoff=knowledge_cutoff,
-                    incomplete_supplement_ids=incomplete,
-                )
-                persist_live_run_report(report, self.checkpoint_root)
-            result["live_run"] = report.model_dump(mode="json")
-
-        return await self._run(
-            knowledge_cutoff=knowledge_cutoff,
-            instrument_ids=selected,
-            max_items=plan.budget.max_companies_this_round,
-            max_elapsed_seconds=plan.budget.max_elapsed_seconds,
-            enqueue=True,
-            limit_drain_to_enqueued=True,
-            attach_result=attach_live_run,
-        )
-
-    async def _run_first_expansion(
-        self,
-        *,
-        action: str,
-        knowledge_cutoff: str,
-        registry: AShareCandidateRegistry,
-    ) -> dict[str, Any]:
-        state = load_first_expansion_mode(self.checkpoint_root)
-        plan = load_first_expansion_plan(self.checkpoint_root)
-        if plan is None or not state.plan_id:
-            raise ValueError("active first expansion requires a matching plan snapshot")
-        if plan.plan_id != state.plan_id:
-            raise ValueError("active first expansion plan snapshot does not match")
-        if state.delivered:
-            return self._payload(
-                action=action,
-                state="idle",
-                first_expansion_idempotent=True,
-                first_expansion_plan_id=plan.plan_id,
-                knowledge_cutoff=knowledge_cutoff,
-            )
-        bindings = official_bindings_from_shared_access(
-            self.repository.shared_asset_access,
-            plan.selected_instrument_ids,
-            knowledge_cutoff=knowledge_cutoff,
-        )
-        refuse_first_expansion_drift(
-            plan,
-            knowledge_cutoff=knowledge_cutoff,
-            registry=registry,
-            official_bindings=bindings,
-        )
-
-        remembered = state.work_ids
-        enqueue = action == "run"
-        if enqueue:
-            include_work_ids = None
-        elif not remembered:
-            raise ValueError("active first expansion resume requires frozen work ids")
-        else:
-            include_work_ids = remembered
-
-        def remember_work_ids(work_ids: Sequence[str]) -> None:
-            remember_first_expansion_work_ids(
-                self.checkpoint_root,
-                work_ids=work_ids,
-            )
-
-        def attach_expansion(
-            result: dict[str, Any],
-            enqueue_result: Mapping[str, Any],
-        ) -> None:
-            delivered, incomplete = self._this_round_live_outcomes(
-                plan.selected_instrument_ids,
-                tuple(enqueue_result.get("work_ids") or remembered),
-            )
-            report = record_live_run_report(
-                plan=plan.live_plan,
-                registry=registry,
-                selected_instrument_ids=plan.selected_instrument_ids,
-                delivered_instrument_ids=delivered,
-                knowledge_cutoff=knowledge_cutoff,
-                incomplete_supplement_ids=incomplete,
-                first_expansion_plan_id=plan.plan_id,
-                frozen_report_references=plan.reports,
-            )
-            persist_first_expansion_live_run(report, self.checkpoint_root, plan)
-            result["live_run"] = report.model_dump(mode="json")
-            result["first_expansion_plan_id"] = plan.plan_id
-
-        result = await self._run(
-            knowledge_cutoff=knowledge_cutoff,
-            instrument_ids=plan.selected_instrument_ids,
-            max_items=plan.live_plan.budget.max_companies_this_round,
-            max_elapsed_seconds=plan.live_plan.budget.max_elapsed_seconds,
-            enqueue=enqueue,
-            limit_drain_to_enqueued=True,
-            include_work_ids=include_work_ids,
-            remember_work_ids=remember_work_ids if enqueue else None,
-            attach_result=attach_expansion,
-        )
-        outcomes = (result.get("live_run") or {}).get("company_outcomes") or ()
-        if outcomes and all(item.get("delivered") for item in outcomes):
-            mark_first_expansion_delivery(self.checkpoint_root)
-        return result
-
-    def freeze_m4_next_batch_plan(
-        self,
-        *,
-        knowledge_cutoff: str,
-        registry: AShareCandidateRegistry | None = None,
-        delivered_ids: set[str] | None = None,
-        readable: Callable[[Any], bool] | None = None,
-        binding_for: Callable[[str], Mapping[str, Any] | None] | None = None,
-    ) -> M4NextBatchPlan:
-        """Select and freeze this round's plan. Does not enqueue."""
-
-        active_registry = registry or self.candidate_registry
-        if active_registry is None:
-            access = self.repository.shared_asset_access
-            active_registry = load_official_task_candidate_registry(
-                as_of=knowledge_cutoff,
-                storage=self.storage,
-                shared_asset_access=access,
-            )
-        if delivered_ids is None:
-            delivered_ids = delivered_instrument_ids(
-                self.output_root,
-                self.processing_identity,
-            )
-        if readable is None:
-            readable = self._m4_report_is_locally_readable
-        if binding_for is None:
-
-            def binding_for(instrument_id: str) -> Mapping[str, Any] | None:
-                return self._m4_official_bindings(
-                    (instrument_id,),
-                    knowledge_cutoff,
-                ).get(instrument_id)
-
-        plan = build_m4_next_batch_plan(
-            active_registry.candidates,
-            knowledge_cutoff=knowledge_cutoff,
-            delivered_instrument_ids=delivered_ids,
-            readable=readable,
-            binding_for=binding_for,
-        )
-        save_m4_next_batch_plan(
-            self.checkpoint_root, plan, plan_directory=self.plan_directory
-        )
-        stored = load_m4_next_batch_plan(
-            self.checkpoint_root, plan_directory=self.plan_directory
-        )
-        if stored is None:
-            raise ValueError("m4 next batch plan was not readable after freeze")
-        return stored
-
-    def _m4_report_is_locally_readable(self, candidate: Any) -> bool:
-        if getattr(candidate, "asset_status", None) != "available":
-            return False
-        report = getattr(candidate, "latest_effective_annual_report", None)
-        content_hash = str(getattr(report, "content_hash", "") or "").strip()
-        if report is None or not content_hash:
-            return False
-        access = self.repository.shared_asset_access
-        repository = getattr(access, "repository", None)
-        getter = getattr(repository, "get_blob", None)
-        if not callable(getter):
-            return False
-        blob = getter(content_hash)
-        path_text = getattr(blob, "canonical_path", None) if blob is not None else None
-        if not path_text:
-            return False
-        path = Path(path_text)
-        return path.is_file() and path.stat().st_size > 0
-
-    def _apply_m4_next_batch_gate(
-        self,
-        *,
-        plan: M4NextBatchPlan,
-        knowledge_cutoff: str,
-        instrument_ids: Sequence[str],
-    ) -> tuple[str, ...]:
-        """Refuse drifted frozen securities and push the remaining budget."""
-
-        frozen_ids = {report.instrument_id for report in plan.reports}
-        requested = [item for item in instrument_ids if item in frozen_ids]
-        if not requested:
-            return tuple(instrument_ids)
-        bindings = self._m4_official_bindings(requested, knowledge_cutoff)
-        observation = load_m4_next_batch_observation(
-            self.checkpoint_root, plan, plan_directory=self.plan_directory
-        )
-        accepted: list[str] = []
-        for instrument_id in instrument_ids:
-            report = plan.report_for(instrument_id)
-            if report is None:
-                accepted.append(instrument_id)
-                continue
-            reason = drift_reason(
-                plan,
-                report,
-                knowledge_cutoff=knowledge_cutoff,
-                binding=bindings.get(instrument_id),
-            )
-            if reason is None:
-                accepted.append(instrument_id)
-                continue
-            observation = merge_outcome(
-                observation,
-                M4NextBatchOutcome(
-                    instrument_id=instrument_id,
-                    status="refused",
-                    tokens_consumed=0,
-                    reused_scope=False,
-                    reason=reason,
-                ),
-            )
-        save_m4_next_batch_observation(
-            self.checkpoint_root, observation, plan_directory=self.plan_directory
-        )
-        remaining = remaining_token_budget(observation)
-        self.token_budget = remaining
-        self.runtime.apply_token_budget(remaining)
-        return tuple(accepted)
-
-    def _m4_official_bindings(
-        self,
-        instrument_ids: Sequence[str],
-        knowledge_cutoff: str,
-    ) -> dict[str, dict[str, str]]:
-        access = self.repository.shared_asset_access
-        getter = getattr(access, "get_effective_asset", None)
-        if not callable(getter):
-            return {}
-        bindings: dict[str, dict[str, str]] = {}
-        for instrument_id in instrument_ids:
-            try:
-                asset = getter(instrument_id, knowledge_cutoff=knowledge_cutoff)
-            except (TypeError, ValueError):
-                continue
-            if not isinstance(asset, Mapping):
-                continue
-            bindings[instrument_id] = {
-                "asset_id": str(asset.get("asset_id") or "").strip(),
-                "report_id": str(
-                    asset.get("report_id")
-                    or asset.get("source_asset_id")
-                    or asset.get("filing_id")
-                    or asset.get("source_announcement_id")
-                    or ""
-                ).strip(),
-                "report_period": str(asset.get("report_period") or "").strip(),
-                "document_version": str(
-                    asset.get("document_version") or asset.get("content_hash") or ""
-                ).strip(),
-            }
-        return bindings
-
-    def _record_m4_next_batch_call(
-        self,
-        *,
-        plan: M4NextBatchPlan | None,
-        instrument_ids: Sequence[str],
-        before_tokens: int,
-        work_ids: Sequence[str],
-        failed: bool,
-        result_state: str,
-        delivered_ids: Sequence[str] = (),
-    ) -> None:
-        if plan is None:
-            return
-        frozen_ids = {report.instrument_id for report in plan.reports}
-        called = [item for item in instrument_ids if item in frozen_ids]
-        if not called:
-            return
-        delta = max(0, self.runtime.fresh_tokens() - before_tokens)
-        reused_instruments = set(self.runtime.reused_scopes_by_instrument())
-        for work_id in work_ids:
-            try:
-                item = self.repository.get(str(work_id))
-            except KeyError:
-                continue
-            stages = (item.get("metadata") or {}).get("stage_results") or {}
-            if any(result.get("reused_scope_ids") for result in stages.values()):
-                reused_instruments.add(str(item.get("instrument_id") or ""))
-        observation = load_m4_next_batch_observation(
-            self.checkpoint_root, plan, plan_directory=self.plan_directory
-        )
-        for index, instrument_id in enumerate(called):
-            current = observation.outcome_for(instrument_id)
-            if current is not None and current.status == "refused":
-                continue
-            observation = merge_outcome(
-                observation,
-                M4NextBatchOutcome(
-                    instrument_id=instrument_id,
-                    status=self._m4_outcome_status(
-                        failed=failed,
-                        result_state=result_state,
-                        delivered=instrument_id in delivered_ids,
-                    ),
-                    tokens_consumed=delta if index == 0 else 0,
-                    reused_scope=instrument_id in reused_instruments,
-                    reason="call_failed" if failed else None,
-                ),
-            )
-        save_m4_next_batch_observation(
-            self.checkpoint_root, observation, plan_directory=self.plan_directory
-        )
-
-    def _m4_outcome_status(
-        self,
-        *,
-        failed: bool,
-        result_state: str,
-        delivered: bool,
-    ) -> str:
-        if failed:
-            return "failed"
-        if delivered:
-            return "completed"
-        if result_state in {"paused", "failed", "incomplete", "idle"}:
-            return result_state
-        return "idle"
-
-    def _persist_m4_batch_live_run(
-        self,
-        *,
-        batch_plan: M4NextBatchPlan,
-        live_plan: CompanyProfileLivePlan,
-        registry: AShareCandidateRegistry,
-        knowledge_cutoff: str,
-    ):
-        observation = load_m4_next_batch_observation(
-            self.checkpoint_root, batch_plan, plan_directory=self.plan_directory
-        )
-        selected = tuple(
-            report.instrument_id
-            for report in batch_plan.reports
-            if observation.outcome_for(report.instrument_id) is not None
-        )
-        delivered = tuple(
-            instrument_id
-            for instrument_id in selected
-            if observation.outcome_for(instrument_id).status == "completed"
-        )
-        report = record_live_run_report(
-            plan=live_plan,
-            registry=registry,
-            selected_instrument_ids=selected,
-            delivered_instrument_ids=delivered,
-            knowledge_cutoff=knowledge_cutoff,
-        )
-        path = m4_snapshot_directory(
-            self.checkpoint_root,
-            batch_plan.plan_id,
-            plan_directory=self.plan_directory,
-        ) / (f"{LIVE_RUN_SCHEMA_VERSION}.json")
-        persist_live_run_report(report, self.checkpoint_root, destination=path)
-        return report
-
     async def _run(
         self,
         *,
@@ -1828,17 +1317,6 @@ class CompanyProfileTaskService:
             or not self.processing_identity.get("workpaper_review_policy")
         ):
             raise ValueError("workpaper batch stop requires source-review-enabled workpapers")
-        batch_plan = load_m4_next_batch_plan(
-            self.checkpoint_root, plan_directory=self.plan_directory
-        )
-        if batch_plan is not None and enqueue:
-            instrument_ids = self._apply_m4_next_batch_gate(
-                plan=batch_plan,
-                knowledge_cutoff=knowledge_cutoff,
-                instrument_ids=instrument_ids,
-            )
-        before_tokens = self.runtime.fresh_tokens()
-        batch_blocked = bool(requested_ids) and not instrument_ids
         action = action or ("run" if enqueue else "resume")
         run_id = f"{PUBLISHED_TASK_NAME}-{uuid.uuid4().hex[:12]}"
         parameters = {
@@ -1849,102 +1327,18 @@ class CompanyProfileTaskService:
             "max_elapsed_seconds": max_elapsed_seconds,
         }
         self.control.begin(action=action, run_id=run_id, parameters=parameters)
-        enqueue_result = {
+        enqueue_result: dict[str, Any] = {
             "eligible": 0,
             "inserted": 0,
             "reused": 0,
         }
         published_before = len(self.writer.paths)
-        if enqueue and batch_blocked:
-            enqueue_result = {
-                "eligible": 0,
-                "inserted": 0,
-                "reused": 0,
-                "work_ids": [],
-            }
-        elif enqueue and not (limit_drain_to_enqueued and not instrument_ids):
-            if batch_plan is not None and self.processing_identity.get(
-                "revenue_sentence_repair"
-            ) in {
-                "v41",
-                "v42",
-                "v43",
-                "v44",
-                "v45",
-                "v46",
-                "v47",
-                "v48",
-                "v49",
-                "v50",
-                "v51",
-                "v52",
-                "v53",
-                "v54",
-                "v55",
-                "v56",
-                "v57",
-                "v58",
-                "v59",
-                "v60",
-                "v61",
-            }:
-                from research.business_profile_production_operations import (
-                    register_business_profile_shared_annual_report_asset,
-                )
-
-                enqueue_result["work_ids"] = []
-                for instrument_id in instrument_ids:
-                    asset = self.repository.shared_asset_access.get_effective_asset(
-                        instrument_id, knowledge_cutoff=knowledge_cutoff
-                    )
-                    report = batch_plan.report_for(instrument_id)
-                    binding = {
-                        "asset_id": str(asset.get("asset_id") or ""),
-                        "report_id": str(
-                            asset.get("report_id")
-                            or asset.get("source_asset_id")
-                            or asset.get("filing_id")
-                            or asset.get("source_announcement_id")
-                            or ""
-                        ),
-                        "report_period": str(asset.get("report_period") or ""),
-                        "document_version": str(
-                            asset.get("document_version")
-                            or asset.get("content_hash")
-                            or ""
-                        ),
-                    }
-                    reason = (
-                        drift_reason(
-                            batch_plan,
-                            report,
-                            knowledge_cutoff=knowledge_cutoff,
-                            binding=binding,
-                        )
-                        if report is not None
-                        else "unfrozen_instrument"
-                    )
-                    if reason is not None:
-                        raise ValueError(
-                            f"Frozen annual report binding changed: {reason}"
-                        )
-                    register_business_profile_shared_annual_report_asset(
-                        storage=self.repository.storage, asset=asset
-                    )
-                    bound = self.repository.enqueue_bound_annual_report_asset(
-                        knowledge_cutoff=knowledge_cutoff,
-                        processing_identity=self.processing_identity,
-                        asset=asset,
-                    )
-                    for key in ("eligible", "inserted", "reused"):
-                        enqueue_result[key] += bound[key]
-                    enqueue_result["work_ids"].extend(bound.get("work_ids") or ())
-            else:
-                enqueue_result = self.repository.enqueue_latest_annual(
-                    knowledge_cutoff=knowledge_cutoff,
-                    processing_identity=self.processing_identity,
-                    instrument_ids=instrument_ids,
-                )
+        if enqueue and not (limit_drain_to_enqueued and not instrument_ids):
+            enqueue_result = self.repository.enqueue_latest_annual(
+                knowledge_cutoff=knowledge_cutoff,
+                processing_identity=self.processing_identity,
+                instrument_ids=instrument_ids,
+            )
         elif enqueue:
             enqueue_result = {
                 "eligible": 0,
@@ -2019,14 +1413,6 @@ class CompanyProfileTaskService:
                 enqueue=enqueue_result,
                 drain=drain,
             )
-            self._record_m4_next_batch_call(
-                plan=batch_plan,
-                instrument_ids=instrument_ids,
-                before_tokens=before_tokens,
-                work_ids=tuple(enqueue_result.get("work_ids") or ()),
-                failed=True,
-                result_state="failed",
-            )
             if attach_result is not None:
                 attach_result(failed, enqueue_result)
             self.control.finish(state="failed", result=failed)
@@ -2050,19 +1436,6 @@ class CompanyProfileTaskService:
         )
         if batch_stop_reason is not None:
             result["stop_reason"] = batch_stop_reason
-        delivered_ids, _incomplete = self._this_round_live_outcomes(
-            instrument_ids,
-            tuple(enqueue_result.get("work_ids") or ()),
-        )
-        self._record_m4_next_batch_call(
-            plan=batch_plan,
-            instrument_ids=instrument_ids,
-            before_tokens=before_tokens,
-            work_ids=tuple(enqueue_result.get("work_ids") or ()),
-            failed=False,
-            result_state=state,
-            delivered_ids=delivered_ids,
-        )
         if attach_result is not None:
             attach_result(result, enqueue_result)
         self.control.finish(state=state, result=result)
@@ -2148,45 +1521,11 @@ class CompanyProfileTaskService:
                 incomplete.append(instrument_id)
         return tuple(delivered), tuple(incomplete)
 
-    def record_source_review(
-        self,
-        *,
-        structural_checks: Sequence[StructuralCheck] = (),
-        semantic_findings: Sequence[SemanticFinding] = (),
-        fixture_guards: Sequence[FixtureGuardResult] = (),
-        freshness: Sequence[FreshnessObservation] = (),
-        tokens_used: int | None = None,
-        elapsed_seconds: float | None = None,
-        human_review_minutes: float | None = None,
-        plan_directory: str | Path | None = None,
-    ) -> dict[str, Any]:
-        """Record independent source review against the persisted live-run sample."""
-
-        directory = self.plan_directory if plan_directory is None else plan_directory
-        return record_published_source_review(
-            checkpoint_root=self.checkpoint_root,
-            structural_checks=structural_checks,
-            semantic_findings=semantic_findings,
-            fixture_guards=fixture_guards,
-            freshness=freshness,
-            tokens_used=tokens_used,
-            elapsed_seconds=elapsed_seconds,
-            human_review_minutes=human_review_minutes,
-            plan_directory=directory,
-        )
-
     def apply_publication(self, action: str) -> dict[str, Any]:
         """Switch the new-contract research publication scope."""
 
         return apply_published_publication(
             action=action,
-            checkpoint_root=self.checkpoint_root,
-        )
-
-    def record_legacy_retirement(self) -> dict[str, Any]:
-        """Record the dry-run legacy inventory after the reader cutover."""
-
-        return record_published_legacy_retirement(
             checkpoint_root=self.checkpoint_root,
         )
 
@@ -2196,72 +1535,6 @@ class CompanyProfileTaskService:
         return record_published_operator_closure(
             checkpoint_root=self.checkpoint_root,
         )
-
-    def activate_first_expansion_from_registry(
-        self,
-        *,
-        knowledge_cutoff: str,
-        candidate_registry: AShareCandidateRegistry | None = None,
-    ) -> dict[str, Any]:
-        """Persist the immutable first-expansion plan and mark the owner active."""
-
-        registry = candidate_registry or self.candidate_registry
-        if registry is None:
-            registry = load_official_task_candidate_registry(
-                as_of=_knowledge_cutoff(knowledge_cutoff),
-                storage=self.storage,
-                shared_asset_access=self.repository.shared_asset_access,
-            )
-        cutoff = _knowledge_cutoff(knowledge_cutoff)
-        plan = record_first_expansion_plan(
-            registry=registry,
-            knowledge_cutoff=cutoff,
-            official_access=self.repository.shared_asset_access,
-        )
-        state = activate_first_expansion(self.checkpoint_root, plan)
-        return {
-            "action": "first_expansion_activate",
-            "state": state.mode,
-            "plan_id": plan.plan_id,
-            "selected_instrument_ids": list(plan.selected_instrument_ids),
-            "production_authorization": PRODUCTION_AUTHORIZATION,
-            "scale_quality_claim_allowed": False,
-        }
-
-    def record_first_expansion_review(self, **kwargs: Any) -> dict[str, Any]:
-        """Record this-round source review without overwriting the v1 baseline."""
-
-        report = record_first_expansion_source_review(self.checkpoint_root, **kwargs)
-        return {
-            "action": "first_expansion_source_review",
-            "state": "recorded",
-            "source_review": report.model_dump(mode="json"),
-            "production_authorization": PRODUCTION_AUTHORIZATION,
-            "scale_quality_claim_allowed": report.scale_quality_claim_allowed,
-            "expansion_gates_met": report.expansion_gates_met,
-        }
-
-    def record_operator_closure_v2(self) -> dict[str, Any]:
-        """Write operator-closure v2 after the new source-review snapshot exists."""
-
-        publication = load_publication_control(self.checkpoint_root)
-        if publication is None:
-            raise ValueError(
-                "research publication cutover is required before operator closure"
-            )
-        report = complete_first_expansion(
-            self.checkpoint_root,
-            publication=publication,
-        )
-        return {
-            "action": "operator_closure_v2",
-            "state": "completed",
-            "operator_closure": report.model_dump(mode="json"),
-            "production_authorization": PRODUCTION_AUTHORIZATION,
-            "legacy_writer_enabled": report.legacy_writer_enabled,
-            "dcf_authorized": report.dcf_authorized,
-            "trading_authorized": report.trading_authorized,
-        }
 
     def _publication_allows_writes(self) -> bool:
         return publication_allows_new_writes(
@@ -2337,7 +1610,7 @@ async def execute_published_task(
     reason: str = "operator_request",
     output_directory: str | Path | None = None,
     candidate_registry: AShareCandidateRegistry | None = None,
-    live_plan: CompanyProfileLivePlan | None = None,
+    live_plan: Any = None,
     processing_identity: Mapping[str, Any] | None = None,
     work_id: str | None = None,
     plan_directory: str | Path | None = None,
@@ -2369,13 +1642,15 @@ async def execute_published_task(
         and bool((processing_identity or {}).get("task_route_snapshots"))
         and bool(instrument_ids) and provider is not None and execution_budget is not None
     )
-    if explicit_workpaper and first_expansion_should_constrain_run(checkpoint_root):
-        raise ValueError("explicit workpaper run cannot bypass an active first-expansion plan")
-    if local_saved and (normalized != "run" or provider is not None or execution_budget is not None
-        or page_source is None or token_budget != 0
+    if local_saved and (
+        normalized != "run"
+        or provider is not None
+        or execution_budget is not None
+        or page_source is None
+        or token_budget != 0
         or not processing_identity.get("workpaper_extraction_resume_hash")
         or processing_identity.get("workpaper_review_policy")
-        or first_expansion_should_constrain_run(checkpoint_root)):
+    ):
         raise ValueError("local saved-content execution cannot construct paid or expansion work")
     if str(action or "").strip().lower() == "run" and registry is None and not local_saved and not explicit_workpaper:
         logger.info("Company-profile entry: loading full-market registry")
@@ -2422,121 +1697,6 @@ async def execute_published_task(
         enrichment_plan=enrichment_plan,
         review_plans=review_plans,
     )
-
-
-def record_published_source_review(
-    *,
-    checkpoint_root: str | Path = DEFAULT_CHECKPOINT_ROOT,
-    structural_checks: Sequence[StructuralCheck] = (),
-    semantic_findings: Sequence[SemanticFinding] = (),
-    fixture_guards: Sequence[FixtureGuardResult] = (),
-    freshness: Sequence[FreshnessObservation] = (),
-    tokens_used: int | None = None,
-    elapsed_seconds: float | None = None,
-    human_review_minutes: float | None = None,
-    plan_directory: str | Path | None = None,
-) -> dict[str, Any]:
-    """Unique owner entry for independent source review after a live run."""
-
-    if plan_directory is not None:
-        batch_plan = require_explicit_m4_plan(plan_directory)
-    else:
-        batch_plan = load_m4_next_batch_plan(checkpoint_root)
-    if batch_plan is not None and (
-        plan_directory is not None
-        or load_m4_next_batch_plan(checkpoint_root) is not None
-    ):
-        load_m4_next_batch_observation_for_source_review(
-            checkpoint_root, plan_directory=plan_directory
-        )
-        snapshot = m4_snapshot_directory(
-            checkpoint_root,
-            batch_plan.plan_id,
-            plan_directory=plan_directory,
-        )
-        live_path = snapshot / f"{LIVE_RUN_SCHEMA_VERSION}.json"
-        if not live_path.is_file():
-            raise ValueError("m4 next-batch source review requires the merged live-run")
-        live_run = CompanyProfileLiveRunReport.model_validate_json(
-            live_path.read_text(encoding="utf-8")
-        )
-        destination = snapshot / f"{SOURCE_REVIEW_SCHEMA_VERSION}.json"
-    else:
-        live_run = load_live_run_report(checkpoint_root)
-        destination = None
-    report = record_source_review_report(
-        live_run=live_run,
-        structural_checks=structural_checks,
-        semantic_findings=semantic_findings,
-        fixture_guards=fixture_guards,
-        freshness=freshness,
-        tokens_used=tokens_used,
-        elapsed_seconds=elapsed_seconds,
-        human_review_minutes=human_review_minutes,
-    )
-    path = persist_source_review_report(
-        report,
-        checkpoint_root,
-        destination=destination,
-    )
-    control = CompanyProfileTaskControl(checkpoint_root)
-    payload = {
-        "action": "source_review",
-        "state": "recorded",
-        "source_review": report.model_dump(mode="json"),
-        "source_review_path": str(path),
-        "production_authorization": PRODUCTION_AUTHORIZATION,
-        "storage_namespace": COMMON_CORE_STORAGE_NAMESPACE,
-        "writer": COMMON_CORE_WRITER_NAME,
-    }
-    if control.path.exists():
-        current = control.read()
-        latest = dict(current.get("latest_result") or {})
-        latest["source_review"] = payload["source_review"]
-        control.finish(
-            state=str(current.get("state") or "recorded"),
-            result=latest,
-        )
-        payload["control"] = control.read()
-    return payload
-
-
-def record_published_legacy_retirement(
-    *,
-    checkpoint_root: str | Path = DEFAULT_CHECKPOINT_ROOT,
-) -> dict[str, Any]:
-    """Unique owner entry for the post-cutover legacy dry-run inventory."""
-
-    publication = load_publication_control(checkpoint_root)
-    if publication is None:
-        raise ValueError(
-            "research publication cutover is required before legacy retirement dry-run"
-        )
-    report = record_legacy_retirement_report(publication)
-    path = persist_legacy_retirement_report(report, checkpoint_root)
-    task_control = CompanyProfileTaskControl(checkpoint_root)
-    payload = {
-        "action": "legacy_retirement",
-        "state": "recorded",
-        "legacy_retirement": report.model_dump(mode="json"),
-        "legacy_retirement_path": str(path),
-        "production_authorization": PRODUCTION_AUTHORIZATION,
-        "storage_namespace": COMMON_CORE_STORAGE_NAMESPACE,
-        "writer": COMMON_CORE_WRITER_NAME,
-        "legacy_writer_enabled": False,
-        "database_deletion_authorized": False,
-        "executed": False,
-    }
-    if task_control.path.exists():
-        snapshot = task_control.read()
-        latest = dict(snapshot.get("latest_result") or {})
-        latest["legacy_retirement"] = payload["legacy_retirement"]
-        task_control.finish(
-            state=str(snapshot.get("state") or "recorded"),
-            result=latest,
-        )
-        payload["control"] = task_control.read()
-    return payload
 
 
 def record_published_operator_closure(

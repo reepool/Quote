@@ -579,7 +579,7 @@ def test_revalidated_repair_still_fails_before_final_send_for_invalid_history(fa
 
 @pytest.mark.parametrize('bad_neighbor', [False, True])
 def test_runtime_seed_review_gateway_writer_and_three_reads(bad_neighbor):
-    from research.company_profile.stage5_provider import CommonGatewaySemanticProvider
+    from research.company_profile.gateway_provider import CommonGatewaySemanticProvider
     from tests.unit.test_utils.test_llm_gateway import _config, _response
     from tests.unit.test_utils.test_llm_physical_budget import _budget, _client
     from utils.llm.testing import ScriptedTransport
@@ -664,11 +664,11 @@ def test_omission_cannot_withdraw_correct_original_or_clear_separate_error(wrong
     (False, False), (True, False), pytest.param(True, True, id='revalidated_schema_repair'),
 ])
 def test_task_service_review_publishes_original_before_review_and_corrected_afterward(resume_prior, revalidate_rejected):
-    from research.business_profile_production_operations import BusinessProfileAnnouncementFrontierRepository
+    from research.company_profile.work_infra import BusinessProfileAnnouncementFrontierRepository
     from research.company_profile.operations import CompanyProfileTaskService
-    from research.company_profile.stage5_provider import CommonGatewaySemanticProvider
+    from research.company_profile.gateway_provider import CommonGatewaySemanticProvider
     from research.storage import ResearchStorageManager
-    from tests.unit.test_research.test_business_profile_production_operations import _announcement
+    from tests.unit.test_research.company_profile_test_fixtures import _announcement
     from tests.unit.test_utils.test_llm_gateway import _config, _response
     from tests.unit.test_utils.test_llm_physical_budget import _budget, _client
     from utils.config_manager import ResearchConfig, ResearchStorageConfig

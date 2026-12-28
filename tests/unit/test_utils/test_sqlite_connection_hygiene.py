@@ -80,60 +80,20 @@ def test_allowlist_entries_exist_with_reasons() -> None:
             )
 
 
-def test_semantic_runtime_resolver_leaks_no_file_handles(tmp_path: Path) -> None:
-    """Tier-A fd regression: the converted resolver builder must not
-    accumulate handles across repeated builds (incident-fix pattern)."""
+def test_read_index_sync_leaks_no_file_handles(tmp_path: Path) -> None:
+    """Tier-A fd regression: repeated SQLite read-index queries must not
+    accumulate open file handles."""
     if sys.platform != "linux" or not os.path.isdir("/proc/self/fd"):
         pytest.skip("fd accounting requires Linux /proc")
 
-    from research.business_profile_semantic_runtime import (
-        build_business_profile_counterparty_resolver,
-    )
+    from research.company_profile.reads import CompanyProfileReadService
 
-    db_path = tmp_path / "hygiene.db"
-    with sqlite3.connect(db_path) as conn:
-        conn.execute(
-            """
-            CREATE TABLE instruments (
-                instrument_id TEXT PRIMARY KEY,
-                listed_date TEXT,
-                delisted_date TEXT,
-                type TEXT,
-                exchange TEXT
-            )
-            """
-        )
-        conn.execute(
-            """
-            CREATE TABLE company_profiles (
-                instrument_id TEXT PRIMARY KEY,
-                data_as_of TEXT,
-                profile_json TEXT
-            )
-            """
-        )
-        conn.commit()
-
-    @contextmanager
-    def get_connection() -> Iterator[sqlite3.Connection]:
-        conn = sqlite3.connect(db_path)
-        conn.row_factory = sqlite3.Row
-        try:
-            yield conn
-        finally:
-            conn.close()
-
-    storage = SimpleNamespace(
-        quotes_db_path=str(db_path),
-        get_connection=get_connection,
-        _apply_pragmas=lambda conn: None,
-    )
-
-    build_business_profile_counterparty_resolver(storage)  # warm-up
+    reader = CompanyProfileReadService(tmp_path / "profiles")
+    reader.ensure_index()  # warm-up
     baseline = len(os.listdir("/proc/self/fd"))
     for _ in range(25):
-        build_business_profile_counterparty_resolver(storage)
+        reader.research_profile_index(latest_only=True, limit=10, offset=0)
     after = len(os.listdir("/proc/self/fd"))
     assert after <= baseline + 2, (
-        f"file handles leaked across resolver builds: {baseline} -> {after}"
+        f"file handles leaked across read-index queries: {baseline} -> {after}"
     )

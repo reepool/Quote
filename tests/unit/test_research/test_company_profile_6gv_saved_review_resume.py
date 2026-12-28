@@ -112,8 +112,8 @@ async def test_disk_plan_fresh_service_nonempty_repair_final_writer_reads_asgi(t
     provider.timeout_seconds = 180
     budget.prices = {k: replace(p, context_tokens=2_000_000) for k,p in budget.prices.items()}
     storage = storage_for(tmp_path)
-    from research.business_profile_production_operations import BusinessProfileAnnouncementFrontierRepository
-    from tests.unit.test_research.test_business_profile_production_operations import _announcement
+    from research.company_profile.work_infra import BusinessProfileAnnouncementFrontierRepository
+    from tests.unit.test_research.company_profile_test_fixtures import _announcement
     symbol, exchange = seed.report.instrument_id.split('.')
     BusinessProfileAnnouncementFrontierRepository(storage).upsert_record(
         instrument={'instrument_id': seed.report.instrument_id, 'symbol': symbol,

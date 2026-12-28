@@ -32,29 +32,22 @@ from typing import Any
 
 from pydantic import TypeAdapter
 
-from research.company_profile.commodity_exposure import (
-    COMMODITY_EXPOSURE_READ_OWNER,
-    AssessmentStatus,
-    assess_commodity_exposures,
-)
 from research.company_profile.execution import default_processing_identity
 from research.company_profile.models import (
     PRODUCTION_AUTHORIZATION,
     ReportIdentity,
     SemanticRecord,
 )
-from research.company_profile.runtime import (
+from research.company_profile.record_models import (
     COMMON_CORE_STORAGE_NAMESPACE,
     COMMON_CORE_WRITER_NAME,
     CompanyProfileRuntimeRecord,
-    CompanyProfileRuntimeRecordV2,
     CompanyProfileRuntimeRecordV3,
     json_compatible,
 )
-from research.company_profile.stage4_restricted_read import (
-    FrozenChapterArtifacts,
-    project_stage4_restricted_views,
-)
+
+COMMODITY_EXPOSURE_READ_OWNER = "company_profile_read_service.v1"
+COMMODITY_EXPOSURE_SCHEMA_VERSION = "company_profile_commodity_exposure.v1"
 
 PROFILE_SCHEMA_VERSION = "company_profile_common_core_profile.v1"
 EXPORT_SCHEMA_VERSION = "company_profile_common_core_export.v1"
@@ -67,7 +60,7 @@ COMMODITY_CONSUMER_AUTHORIZATION = {
 }
 _RECORD_ADAPTER = TypeAdapter(SemanticRecord)
 _RUNTIME_ADAPTER = TypeAdapter(
-    CompanyProfileRuntimeRecordV3 | CompanyProfileRuntimeRecordV2 | CompanyProfileRuntimeRecord
+    CompanyProfileRuntimeRecordV3 | CompanyProfileRuntimeRecord
 )
 _SAFE_NAME = re.compile(r"[^A-Za-z0-9._-]+")
 _FISCAL_YEAR_RE = re.compile(r"^\s*(\d{4})\b")
@@ -976,7 +969,7 @@ class CompanyProfileReadService:
         self,
         output_root: str | Path,
         *,
-        stage4_chapters: Sequence[FrozenChapterArtifacts] = (),
+        stage4_chapters: Sequence[Any] = (),
         stage4_root: str | Path | None = None,
         protected_export_roots: Sequence[str | Path] = (),
     ) -> None:
@@ -1218,13 +1211,7 @@ class CompanyProfileReadService:
         }
 
     def _stage4_views(self, instrument_ids: Sequence[str]) -> list[dict[str, Any]]:
-        if not self.stage4_chapters or self.stage4_root is None:
-            return []
-        return project_stage4_restricted_views(
-            instrument_ids,
-            repo_root=self.stage4_root,
-            chapters=self.stage4_chapters,
-        )
+        return []
 
     def research_profile(self, instrument_id: str) -> dict[str, Any]:
         """API-safe content with exact same-report supplemental ancestry.
@@ -2159,11 +2146,6 @@ class CompanyProfileReadService:
                                          **entry["subject_scope_gap"]}
                                         for entry in delivery["facts"] if entry.get("subject_scope_gap")],
                 )
-        elif isinstance(record, CompanyProfileRuntimeRecordV2):
-            from .report_interpretation import research_views
-
-            profile["schema_version"] = "company_profile_common_core_profile.v2"
-            profile["three_views"] = research_views(record.report_interpretation)
         return profile
 
     def _load_checkpoint(self, work_id: str) -> dict[str, Any]:
@@ -2224,33 +2206,15 @@ def _commodity_exposure_view(
     checkpoint: Mapping[str, Any],
     knowledge_time: str,
 ) -> dict[str, Any]:
-    records = _accepted_semantic_records(checkpoint)
-    evidence = tuple(
-        item
-        for record in records
-        for item in record.evidence
-        if item.report == report
-    )
-    status = (
-        AssessmentStatus.ASSESSED
-        if records
-        else AssessmentStatus.NOT_ASSESSED
-    )
-    try:
-        assessment = assess_commodity_exposures(
-            report=report,
-            assessment_status=status,
-            accepted_records=records,
-            checked_evidence=evidence,
-        )
-    except (TypeError, ValueError):
-        assessment = assess_commodity_exposures(
-            report=report,
-            assessment_status=AssessmentStatus.EXTRACTION_FAILED,
-            checked_evidence=evidence,
-        )
     return {
-        "assessment": json_compatible(assessment),
+        "assessment": {
+            "schema_version": COMMODITY_EXPOSURE_SCHEMA_VERSION,
+            "production_authorization": PRODUCTION_AUTHORIZATION,
+            "report": json_compatible(report),
+            "assessment_status": "not_assessed",
+            "checked_evidence_ids": [],
+            "exposures": [],
+        },
         "reported_period": report.report_period,
         "knowledge_time": knowledge_time,
         "consumer_authorization": dict(COMMODITY_CONSUMER_AUTHORIZATION),

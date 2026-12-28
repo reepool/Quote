@@ -41,16 +41,6 @@ from datetime import date
 from pathlib import Path
 from typing import Any
 
-from research.business_profile_async_production import BusinessProfileWorkRepository
-from research.business_profile_pdf_artifacts import (
-    BusinessProfilePdfArtifact,
-    BusinessProfilePdfArtifactExtractor,
-    BusinessProfilePdfArtifactStore,
-    merge_business_profile_pdf_artifacts,
-)
-from research.business_profile_production_operations import (
-    register_business_profile_shared_annual_report_asset,
-)
 from research.company_profile import task_entry
 from research.company_profile.operations import (
     DEFAULT_OUTPUT_ROOT,
@@ -61,7 +51,17 @@ from research.company_profile.reads import (
     CompanyProfileReadService,
     _CompanyProfileReadIndex,
 )
-from research.company_profile.runtime import COMMON_CORE_STORAGE_NAMESPACE
+from research.company_profile.record_models import COMMON_CORE_STORAGE_NAMESPACE
+from research.company_profile.work_infra import (
+    BusinessProfileWorkRepository,
+    register_business_profile_shared_annual_report_asset,
+)
+from research.document_processing.annual_report_pdf_artifacts import (
+    BusinessProfilePdfArtifact,
+    BusinessProfilePdfArtifactExtractor,
+    BusinessProfilePdfArtifactStore,
+    merge_business_profile_pdf_artifacts,
+)
 from research.company_profile.task_entry import (
     CompanyProfileTaskPlan,
     logical_route_snapshot,

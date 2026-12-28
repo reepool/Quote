@@ -240,7 +240,7 @@ def test_lenient_supplements_do_not_allow_missing_required_business_elements():
 def test_gateway_withholds_only_fact_with_invalid_metric_and_preserves_raw_response(failure):
     import asyncio
     import copy
-    from research.company_profile.stage5_provider import CommonGatewaySemanticProvider
+    from research.company_profile.gateway_provider import CommonGatewaySemanticProvider
     from research.company_profile.workpaper import normalize_workpaper_draft
     from tests.unit.test_utils.test_llm_gateway import _config, _response
     from tests.unit.test_utils.test_llm_physical_budget import _budget, _client
@@ -460,7 +460,7 @@ def test_two_calls_use_sections_and_direct_structured_content_without_old_invent
 def test_workpaper_contract_passes_real_gateway_schema_with_only_transport_replaced(uncertain, container_error):
     import asyncio
 
-    from research.company_profile.stage5_provider import CommonGatewaySemanticProvider
+    from research.company_profile.gateway_provider import CommonGatewaySemanticProvider
     from tests.unit.test_utils.test_llm_gateway import _config, _response
     from tests.unit.test_utils.test_llm_physical_budget import _budget, _client
     from utils.llm.testing import ScriptedTransport

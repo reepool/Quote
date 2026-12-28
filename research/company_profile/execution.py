@@ -20,9 +20,9 @@ from .contracts import (
     SemanticProviderError,
     VerifyResponse,
 )
-from .core_assessment_projection import COMMON_CORE_MAPPING_VERSION
 from .models import PRODUCTION_AUTHORIZATION, ReportIdentity
-from .workflow import _deterministic_verify
+
+COMMON_CORE_MAPPING_VERSION = "company_profile_common_core_mapping.v1"
 
 EXECUTION_RECORD_SCHEMA = "company_profile_execution_record.v1"
 DEFAULT_TOTAL_TOKEN_BUDGET = 50_000
@@ -305,7 +305,10 @@ class TransportRetryingProvider:
 
     def verify(self, request):
         if self._budget_exhausted():
-            return _deterministic_verify(request)
+            raise SemanticProviderError(
+                ContractErrorCode.PROVIDER_UNAVAILABLE,
+                "token budget exhausted",
+            )
         return self._invoke("verify", self._inner.verify, request)
 
     def _budget_exhausted(self) -> bool:

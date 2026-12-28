@@ -895,7 +895,7 @@ def test_ingestion_run_and_payload_audit_round_trip(tmp_path):
 
     run_id = storage.start_ingestion_run(
         domain="company_profile",
-        job_name="company_profile_shadow_sync",
+        job_name="company_profile_common_core",
         market="SSE",
         source="efinance",
         mode="direct",
@@ -1018,7 +1018,7 @@ def test_upsert_company_profile_writes_normalized_snapshot(tmp_path):
 
     run_id = storage.start_ingestion_run(
         domain="company_profile",
-        job_name="company_profile_shadow_sync",
+        job_name="company_profile_common_core",
         market="SSE",
     )
     storage.upsert_company_profile(snapshot, ingestion_run_id=run_id)

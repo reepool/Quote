@@ -21,7 +21,7 @@ import pytest
 from pypdf import PdfWriter
 from pypdf.generic import DictionaryObject, NameObject, StreamObject
 
-from research.business_profile_pdf_artifacts import (
+from research.document_processing.annual_report_pdf_artifacts import (
     DEFAULT_ZERO_TEXT_DISCOVERY_PAGES,
     BusinessProfilePdfArtifactExtractor,
     BusinessProfilePdfArtifactStore,
@@ -45,7 +45,7 @@ from research.company_profile.batch_service import (
     format_batch_progress_message,
     run_company_profile_annual_batch,
 )
-from research.company_profile.core_assessment_projection import (
+from research.company_profile.record_models import (
     CompanyProfileCoreAssessment,
     CoreDimensionAssessment,
 )

@@ -142,17 +142,10 @@ def test_operator_closure_owner_does_not_delete_or_call_legacy_writer():
 
 def test_scheduler_copy_closes_leftover_entries():
     jobs = UnifiedConfigManager("config").get_scheduler_config().jobs
-    leftover = (
-        "business_profile_daily_incremental",
-        "business_profile_backfill",
-        "business_profile_backfill_control",
-        "business_profile_semantic_repair",
-        "company_profile_shadow_sync",
-    )
-    for name in leftover:
-        assert jobs[name]["description"].startswith("已冻结")
+    for name in RETIRED_OPERATOR_ENTRIES:
+        assert name not in jobs
     description = jobs["company_profile_common_core"]["description"]
-    for action in PUBLISHED_ACTIONS:
+    for action in OPERATOR_ACTIONS:
         assert action in description
 
 
@@ -188,7 +181,7 @@ def test_external_parse_layer_refuses_retired_job_ids_before_handlers():
         with pytest.raises(ValueError, match="disconnected"):
             asyncio.run(scheduler_cls.execute_job_direct(scheduler, job_id))
         assert asyncio.run(handler._execute_task_direct(chat_id=1, job_id=job_id)) is False
-        assert getattr(ScheduledTasks, job_id) is not None
+        assert not hasattr(ScheduledTasks, job_id)
 
     refuse_retired_operator_entry(PUBLISHED_TASK_NAME)
     assert looked_up == []

@@ -96,7 +96,9 @@ def load_saved_selection_input(plan: Any, root: Path) -> SavedDraftInput:
     """
     from types import SimpleNamespace
 
-    from research.business_profile_pdf_artifacts import BusinessProfilePdfArtifactStore
+    from research.document_processing.annual_report_pdf_artifacts import (
+        BusinessProfilePdfArtifactStore,
+    )
     from .workpaper_llm import NESTED_NUMBERING_PREPROCESSING_VERSION
     from .workpaper_sections import canonicalize_section_selection, index_sections
 
@@ -150,7 +152,7 @@ def load_saved_selection_input(plan: Any, root: Path) -> SavedDraftInput:
     pages = tuple(cache["pages"])
     wire, ledger = _read(saved.selection_receipt, root), _read(saved.ledger, root)
     request, raw, attempt = _wire(wire, ledger, saved.selection_sequence)
-    from .stage5_provider import report_logical_id
+    from .gateway_provider import report_logical_id
 
     logical_id = report_logical_id(dict(purpose="select_profile_sections", logical_entry_id=context["work_id"],
         logical_targets=[_sha(json.dumps(request, ensure_ascii=False, sort_keys=True).encode())]))

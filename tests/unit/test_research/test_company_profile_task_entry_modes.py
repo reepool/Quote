@@ -6,13 +6,13 @@ from types import SimpleNamespace
 
 import pytest
 
-from research.business_profile_production_operations import BusinessProfileAnnouncementFrontierRepository
+from research.company_profile.work_infra import BusinessProfileAnnouncementFrontierRepository
 from research.company_profile import operations
 from research.company_profile.operations import CompanyProfileTaskService, execute_published_task
 from research.company_profile.reads import CompanyProfileReadService
 from research.company_profile.workpaper_llm import workpaper_processing_identity
 from research.company_profile.workpaper_sections import build_section_packet, index_sections
-from tests.unit.test_research.test_business_profile_production_operations import _announcement
+from tests.unit.test_research.company_profile_test_fixtures import _announcement
 from tests.unit.test_research.test_company_profile_review_execution import storage_for
 from tests.unit.test_research.test_company_profile_review_failures import gateway
 from tests.unit.test_research.test_company_profile_workpaper import PAGES, _draft, _report, _selection

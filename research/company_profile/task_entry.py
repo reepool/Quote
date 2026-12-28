@@ -34,7 +34,7 @@ from utils.llm.rate_limit import ProfileLimiterRegistry
 from .models import PRODUCTION_AUTHORIZATION
 from .operations import execute_published_task
 from .publication import load_publication_control, publication_allows_new_writes
-from .stage5_provider import CommonGatewaySemanticProvider
+from .gateway_provider import CommonGatewaySemanticProvider
 from .workpaper_enrichment import WorkpaperEnrichmentPlan
 from .workpaper_llm import workpaper_processing_identity
 

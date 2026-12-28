@@ -87,7 +87,7 @@ def _saved_wire_followup(record, descriptor):
     from dataclasses import replace
     from urllib.parse import urlsplit
     from .reads import _record_processing_identity
-    from .stage5_provider import CommonGatewaySemanticProvider, report_logical_id
+    from .gateway_provider import CommonGatewaySemanticProvider, report_logical_id
     from utils.llm.client import LlmClient
     from utils.llm.models import LlmConfig, LlmUsage
     from utils.llm.orchestration import LlmPoolCoordinatorRegistry, ProviderCoordinatorRegistry

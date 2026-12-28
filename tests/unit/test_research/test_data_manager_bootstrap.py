@@ -196,19 +196,6 @@ def test_data_manager_research_storage_init_failure_does_not_raise(tmp_path):
     assert manager.research_storage is None
 
 
-def test_data_manager_run_company_profile_shadow_sync_returns_unavailable_without_storage(tmp_path):
-    mock_config = _build_mock_config(tmp_path, research_enabled=True)
-
-    with patch("data_manager.config_manager", mock_config):
-        manager = DataManager()
-
-    result = _run(
-        manager.run_company_profile_shadow_sync(exchanges=["SSE"], limit_per_exchange=10)
-    )
-
-    assert result["status"] == "unavailable"
-
-
 def test_data_manager_list_industry_component_sets_resolves_sw_index_alias(tmp_path):
     mock_config = _build_mock_config(tmp_path, research_enabled=True)
 
@@ -342,30 +329,6 @@ def test_data_manager_list_industry_component_sets_returns_empty_for_missing_ali
     assert result["total"] == 0
     assert result["items"] == []
     storage.list_industry_component_set_records.assert_not_called()
-
-
-def test_data_manager_run_company_profile_shadow_sync_delegates_to_service(tmp_path):
-    mock_config = _build_mock_config(tmp_path, research_enabled=True)
-
-    with patch("data_manager.config_manager", mock_config):
-        manager = DataManager()
-
-    manager.research_storage = object()
-
-    with patch("research.company_profile_sync.CompanyProfileShadowSyncService") as service_cls:
-        service_instance = Mock()
-        service_instance.sync = AsyncMock(return_value={"status": "success"})
-        service_cls.return_value = service_instance
-
-        result = _run(
-            manager.run_company_profile_shadow_sync(
-                exchanges=["SSE"],
-                limit_per_exchange=10,
-            )
-        )
-
-    assert result["status"] == "success"
-    service_cls.assert_called_once()
 
 
 def test_data_manager_run_financial_summary_shadow_sync_returns_unavailable_without_storage(tmp_path):

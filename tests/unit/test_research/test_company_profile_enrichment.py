@@ -107,9 +107,9 @@ async def test_api_reads_gap_scope_and_plans_without_models_or_raw_withheld_valu
 
 def test_original_task_service_two_supplemental_reads_keep_base_and_target_only_stock():
     from research.storage import ResearchStorageManager
-    from research.business_profile_production_operations import BusinessProfileAnnouncementFrontierRepository
+    from research.company_profile.work_infra import BusinessProfileAnnouncementFrontierRepository
     from utils.config_manager import ResearchConfig, ResearchStorageConfig
-    from tests.unit.test_research.test_business_profile_production_operations import _announcement
+    from tests.unit.test_research.company_profile_test_fixtures import _announcement
 
     with TemporaryDirectory(prefix='workpaper-dh-service-') as directory:
         root = Path(directory)

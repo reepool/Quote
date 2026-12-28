@@ -195,7 +195,7 @@ def test_v4_inherits_grouping_but_old_policy_is_unchanged():
 
 
 def test_saved_gj_movie_exact_wire_replay_restores_three_source_bound_facts():
-    from research.business_profile_pdf_artifacts import BusinessProfilePdfArtifactExtractor
+    from research.document_processing.annual_report_pdf_artifacts import BusinessProfilePdfArtifactExtractor
     from research.company_profile.runtime import CompanyProfileRuntimeRecordV3
     from research.company_profile.workpaper_review import prepare_review_recovery
 

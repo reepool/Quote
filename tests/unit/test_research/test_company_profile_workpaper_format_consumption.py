@@ -206,8 +206,8 @@ def test_local_input_disk_checkpoint_and_original_writer(tampered, already_norma
 def test_guangzhou_saved_content_original_task_service_candidate(monkeypatch):
     import socket
     from research.announcements import AnnouncementAttachment, AnnouncementRecord
-    from research.business_profile_pdf_artifacts import ensure_archived_pdf_page_artifact
-    from research.business_profile_production_operations import BusinessProfileAnnouncementFrontierRepository
+    from research.document_processing.annual_report_pdf_artifacts import ensure_archived_pdf_page_artifact
+    from research.company_profile.work_infra import BusinessProfileAnnouncementFrontierRepository
     from research.company_profile.models import ReportIdentity
     from research.company_profile.operations import CompanyProfileTaskService
     from research.company_profile.workpaper_sections import SectionSelection, extract_selected_layout, selected_pages

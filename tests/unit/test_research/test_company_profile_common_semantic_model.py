@@ -17,7 +17,6 @@ from research.company_profile import (
     ReportIdentity,
     contract_example_manifest,
     contract_schema_manifest,
-    project_research_view,
     semantic_record_json_schema,
 )
 from research.company_profile.contracts import ContractErrorCode
@@ -216,35 +215,6 @@ def _adapt_observed_gold(annotation):
             comparison_basis=semantic.get("comparison_basis"),
         )
     return _record(base)
-
-
-def test_reference_profile_matches_stable_research_projection():
-    payload, report, result = _reference_bundle()
-    view = project_research_view(
-        company_name=payload["company_name"], report=report, task_results=(result,)
-    )
-
-    actual = view.model_dump(mode="json")
-    expected = json.loads(REFERENCE_EXPECTED.read_text(encoding="utf-8"))
-
-    # The acceptance-policy projection adds non-destructive confidence and usage
-    # metadata; the frozen stage-four fixture remains a compatibility baseline.
-    def strip_policy(value):
-        if isinstance(value, dict):
-            return {
-                key: strip_policy(item)
-                for key, item in value.items()
-                if key not in {"confidence", "usage", "usage_restriction_reason"}
-            }
-        if isinstance(value, list):
-            return [strip_policy(item) for item in value]
-        return value
-
-    assert strip_policy(actual) == expected
-    assert view.production_authorization == PRODUCTION_AUTHORIZATION
-    assert len(view.operating_measurements) == 7
-    assert view.commodity_exposure.status == "not_assessed"
-    assert view.value_chain_position.status == "insufficient_evidence"
 
 
 def test_reference_profile_preserves_source_values_capacity_kind_and_empty_footnotes():
@@ -609,80 +579,3 @@ def test_processing_volume_rejects_missing_direction_and_metric_slot_mismatch():
     )
     with pytest.raises(ValidationError, match="frozen mapping"):
         _record(payload)
-
-
-def test_projection_contains_no_generated_summary_or_direction_claim():
-    payload, report, result = _reference_bundle()
-    projected = project_research_view(
-        company_name=payload["company_name"], report=report, task_results=(result,)
-    ).model_dump(mode="json")
-    serialized = json.dumps(projected, ensure_ascii=False)
-
-    assert "summary" not in projected
-    assert "technology moat" not in serialized
-    assert "profit_positive" not in serialized
-    assert "profit_negative" not in serialized
-
-
-def test_projection_excludes_blocked_records():
-    payload, report, result = _reference_bundle()
-    revenue = next(
-        item for item in result.records if item.field_id == "operating_revenue"
-    )
-    blocked = CompanyProfileTaskResult(
-        request_id="blocked",
-        records=(revenue,),
-        dispositions=(
-            Disposition(
-                target_id=revenue.record_id,
-                field_id=revenue.field_id,
-                status=DispositionStatus.BLOCKED,
-                reason_codes=(ContractErrorCode.SUBJECT_UNSUPPORTED,),
-            ),
-        ),
-        coverage=(),
-        human_review_items=(),
-        task_complete=False,
-    )
-
-    view = project_research_view(
-        company_name=payload["company_name"], report=report, task_results=(blocked,)
-    )
-
-    assert view.operating_measurements == ()
-    assert view.evidence_index == ()
-
-
-def test_projection_rejects_records_from_another_report():
-    payload, report, result = _reference_bundle()
-    revenue = next(
-        item for item in result.records if item.field_id == "operating_revenue"
-    )
-    other_report = revenue.report.model_copy(update={"report_id": "other-report"})
-    other_evidence = tuple(
-        item.model_copy(update={"report": other_report}) for item in revenue.evidence
-    )
-    other_record = revenue.model_copy(
-        update={"report": other_report, "evidence": other_evidence}
-    )
-    mixed = CompanyProfileTaskResult(
-        request_id="mixed-report",
-        records=(other_record,),
-        dispositions=(
-            Disposition(
-                target_id=other_record.record_id,
-                field_id=other_record.field_id,
-                status=DispositionStatus.ACCEPTED_FOR_REVIEW,
-            ),
-        ),
-        coverage=(),
-        human_review_items=(),
-        task_complete=True,
-    )
-
-    with pytest.raises(ValueError, match="cannot mix records"):
-        project_research_view(
-            company_name=payload["company_name"],
-            report=report,
-            task_results=(mixed,),
-        )

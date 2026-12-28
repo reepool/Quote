@@ -6,7 +6,7 @@ import pytest
 from pypdf import PdfWriter
 from pypdf.generic import DictionaryObject, NameObject, StreamObject
 
-from research.business_profile_pdf_artifacts import (
+from research.document_processing.annual_report_pdf_artifacts import (
     BUSINESS_PROFILE_PDF_ARTIFACT_SCHEMA_VERSION,
     BusinessProfilePdfArtifactExtractor,
     BusinessProfilePdfArtifactStore,

@@ -8,7 +8,6 @@ from .source_policy import (
     ResearchSourcePolicyResolver,
 )
 from .storage import ResearchStorageManager
-from .company_profile_sync import CompanyProfileShadowSyncService
 from .analyst_forecast_sync import AnalystForecastShadowSyncService
 from .financial_statements_sync import FinancialStatementsShadowSyncService
 from .financial_summary_sync import FinancialSummaryShadowSyncService
@@ -35,7 +34,6 @@ __all__ = [
     "ResearchSourcePolicyResolver",
     "ResearchStorageManager",
     "AnalystForecastShadowSyncService",
-    "CompanyProfileShadowSyncService",
     "FinancialStatementsShadowSyncService",
     "FinancialSummaryShadowSyncService",
     "IndustryShadowSyncService",

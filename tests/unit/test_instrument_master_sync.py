@@ -676,7 +676,7 @@ async def test_governance_skips_unsupported_market():
 
     result = await manager.ensure_instrument_master_fresh(
         ['HKEX'],
-        job_name='company_profile_shadow_sync',
+        job_name='industry_shadow_sync',
     )
 
     assert result['status'] == 'skipped'

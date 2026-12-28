@@ -103,17 +103,6 @@ def test_schema_repair_reserves_the_expanded_physical_payload():
     assert attempts[1]["reserved_input_tokens"] > attempts[0]["reserved_input_tokens"]
     assert [item["attempt"] for item in attempts] == [1, 2]
     assert all(item["status"] == "success" for item in attempts)
-    from research.company_profile.reading_budget import send_admission_hold
-
-    assert (
-        send_admission_hold(
-            {"synthesis_units": 1, "verification_units": 1, "recovery_units": 9},
-            attempts,
-            "verify_views",
-            14_262,
-        )
-        == 0
-    )
 
 
 def test_second_schema_repair_does_not_get_another_recovery():

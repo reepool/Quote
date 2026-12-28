@@ -174,7 +174,7 @@ def test_reviewer_can_add_a_source_backed_feature_without_making_it_mandatory(fi
 def test_gateway_fresh_features_review_repair_writer_and_three_reads():
     from research.company_profile.reads import CompanyProfileReadService
     from research.company_profile.runtime import CompanyProfileResearchWriter, CompanyProfileStageRuntime
-    from research.company_profile.stage5_provider import CommonGatewaySemanticProvider
+    from research.company_profile.gateway_provider import CommonGatewaySemanticProvider
     from tests.unit.test_utils.test_llm_gateway import _config, _response
     from tests.unit.test_utils.test_llm_physical_budget import _budget, _client
     from utils.llm.testing import ScriptedTransport

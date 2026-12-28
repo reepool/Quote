@@ -8,12 +8,12 @@ from unittest.mock import Mock
 
 import pytest
 
-from research.company_profile import reading_budget, task_entry
+from research.company_profile import task_entry
 from research.company_profile.reads import CompanyProfileReadService
 from research.company_profile.workpaper import ELEMENT_LABELS
 from tests.unit.test_research.test_business_profile_pdf_artifacts import _pdf_bytes
 from tests.unit.test_research.test_company_profile_configured_task import plan_for, save
-from tests.unit.test_research.test_company_profile_operations import (
+from tests.unit.test_research.company_profile_test_fixtures import (
     _OfficialAssetAccess,
 )
 from tests.unit.test_research.test_company_profile_review_execution import storage_for
@@ -277,49 +277,6 @@ def test_original_service_two_stages_routes_repair_final_and_fresh_delivery(tmp_
             asyncio.run(client.close())
 
 
-@pytest.mark.parametrize("output", [2500, 12000])
-@pytest.mark.parametrize("logical", ["semantic_extraction", "workpaper_review"])
-def test_report_payload_floor_thinking_fields_and_meter_equal_gateway(output, logical, monkeypatch):
-    from research.company_profile.contracts import ReportSemanticRequestV3
-    from tests.unit.test_utils.test_llm_physical_budget import _budget
-    from utils.llm.budget import DEVELOPMENT_UNPRICED_BILLING
-    config = dual_config()
-    profiles = config.concrete_profiles_for(logical)
-    monkeypatch.setattr(reading_budget, "_profiles", lambda: profiles)
-    request = ReportSemanticRequestV3(request_id="gk-report", purpose="source_inventory", report=_report(),
-        processing_identity={}, source_pages=({"page":2,"text":"公开业务。","readable":True},),
-        source_scope="full_context", max_output_tokens=output, timeout_seconds=30)
-    payloads = reading_budget._profile_payloads(request)
-    assert [p.get("max_tokens", p.get("max_completion_tokens")) for p in payloads] == [max(output,p.min_output_tokens) for p in profiles]
-    assert payloads[1]["thinking"] == {"type":"disabled"}
-    assert payloads[1]["reasoning_effort"] == "medium"
-    assert payloads[2]["stream"] is True
-    assert reading_budget.request_reservation(request) == max(
-        reading_budget.reservation_units(p, max(output, profile.min_output_tokens)) for p, profile in zip(payloads, profiles))
-    # A task-bound meter never guesses its settings from a global same-model profile.
-    profile = profiles[0]
-    meter = {"model": profile.model, "max_output_tokens_field": profile.max_output_tokens_field,
-        "stream": profile.stream, "stream_include_usage": profile.stream_include_usage, "disable_thinking": profile.disable_thinking,
-        "min_output_tokens":profile.min_output_tokens,"reasoning_effort":profile.reasoning_effort,
-        "structured_output_mode":"json_object"}
-    assert reading_budget._meter_payload(request, meter) == payloads[0]
-    messages, schema = reading_budget._request_messages(request)
-    for profile, measured in zip(profiles, payloads):
-        transport = ScriptedTransport([_response({"source_conditions":[]})])
-        budget = _budget(prices={}, max_tokens=500000, billing_mode=DEVELOPMENT_UNPRICED_BILLING,
-            run_authorization="company_profile_workpaper_development.2026-11-11")
-        client = _client(transport, budget, config)
-        try:
-            asyncio.run(client.complete(LlmRequest(profile=profile.name,
-                messages=tuple(LlmMessage(**m, is_safety_instruction=m["role"]=="system") for m in messages),
-                response_schema=schema, schema_name="company_profile_report_response", temperature=0,
-                max_output_tokens=output, timeout_seconds=30, content_is_untrusted=True)))
-            assert transport.calls[0]["payload"] == measured
-            attempt = budget.snapshot()["attempts"][0]
-            assert attempt["reserved_input_tokens"] == len(json.dumps(measured,ensure_ascii=False,separators=(",",":")).encode()) + 256
-            assert attempt["reserved_output_tokens"] == max(output,profile.min_output_tokens)
-        finally:
-            asyncio.run(client.close())
 
 
 def test_physical_floor_admission_refuses_before_transport(tmp_path):
@@ -380,7 +337,7 @@ def test_pool_failover_uses_original_shared_physical_budget_and_actual_fallback(
 
 @pytest.mark.parametrize("case", ["unknown", "disabled", "empty"])
 def test_original_provider_guard_rejects_unusable_logical_overrides(case):
-    from research.company_profile.stage5_provider import CommonGatewaySemanticProvider
+    from research.company_profile.gateway_provider import CommonGatewaySemanticProvider
     from research.company_profile.workpaper_sections import SectionSelection
     from tests.unit.test_utils.test_llm_physical_budget import _budget
     config = dual_config()
@@ -432,51 +389,6 @@ def test_physical_guard_stops_config_change_between_failover_sends(tmp_path):
         asyncio.run(client.close())
 
 
-def test_bound_meter_carries_actual_member_floor_reasoning_and_schema_mode(monkeypatch):
-    from research.company_profile.bounded_entry import _meter_profile
-    from research.company_profile.contracts import ReportSemanticRequestV3
-    from tests.unit.test_utils.test_llm_physical_budget import _budget
-    from utils.llm.budget import DEVELOPMENT_UNPRICED_BILLING
-
-    config = dual_config()
-    profile = replace(config.profiles["semantic_extraction__0"], structured_output_mode="auto",
-        supported_structured_output_modes=("json_schema", "json_object"), reasoning_effort="high",
-        max_output_tokens_field="max_completion_tokens", disable_thinking=True, stream=True)
-    config = replace(config, profiles={**config.profiles, profile.name:profile})
-    meter = _meter_profile(config, {"profile":"semantic_extraction", "pool":"shared_semantic",
-        "task_route_labels":["source:0"]})
-    assert meter["name"] == profile.name
-    assert meter["min_output_tokens"] == 32768 and meter["reasoning_effort"] == "high"
-    assert meter["structured_output_mode"] == "auto"
-    monkeypatch.setattr(reading_budget, "_profiles", Mock(side_effect=AssertionError("no global model lookup")))
-    request = ReportSemanticRequestV3(request_id="gk-bound-meter", purpose="source_inventory", report=_report(),
-        processing_identity={"meter_profile":meter}, source_pages=({"page":2,"text":"公开原文。","readable":True},),
-        source_scope="full_context", max_output_tokens=2500, timeout_seconds=30)
-    measured = reading_budget._meter_payload(request, meter)
-    messages, schema = reading_budget._request_messages(request)
-    assert measured["response_format"]["type"] == "json_schema"
-    assert measured["response_format"]["json_schema"]["schema"] == schema
-    assert measured["max_completion_tokens"] == 32768 and measured["reasoning_effort"] == "high"
-    assert measured["thinking"] == {"type":"disabled"} and measured["stream"] is True
-    budget = _budget(prices={}, max_tokens=500000, billing_mode=DEVELOPMENT_UNPRICED_BILLING,
-        run_authorization="company_profile_workpaper_development.2026-11-11")
-    transport = ScriptedTransport([_response({"source_conditions":[]})])
-    client = _client(transport, budget, config)
-    try:
-        asyncio.run(client.complete(LlmRequest(profile=profile.name,
-            messages=tuple(LlmMessage(**m,is_safety_instruction=m["role"]=="system") for m in messages),
-            response_schema=schema, schema_name="company_profile_report_response", temperature=0,
-            max_output_tokens=2500, timeout_seconds=30, content_is_untrusted=True)))
-        assert transport.calls[0]["payload"] == measured
-        assert reading_budget.request_reservation(request) == sum(budget.snapshot()["attempts"][0][key]
-            for key in ("reserved_input_tokens", "reserved_output_tokens"))
-        old = {key:meter[key] for key in ("model","max_output_tokens_field","stream","stream_include_usage","disable_thinking")}
-        old_payload = reading_budget._meter_payload(request, old)
-        assert old_payload["max_completion_tokens"] == 2500
-        assert old_payload["response_format"]["type"] == "json_object"
-        assert "reasoning_effort" not in old_payload
-    finally:
-        asyncio.run(client.close())
 
 
 def test_v4_percent_format_through_gateway_source_binding_writer_and_fresh(tmp_path):

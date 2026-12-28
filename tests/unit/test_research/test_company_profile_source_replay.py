@@ -1,9 +1,9 @@
 """Use the existing queue replay owner after a binding-only acquire failure."""
 import json
 
-from research.business_profile_async_production import BusinessProfileWorkRepository
-from tests.unit.test_research.test_business_profile_async_production import _frontier
-from tests.unit.test_research.test_business_profile_exposure_components import _storage
+from research.company_profile.work_infra import BusinessProfileWorkRepository
+from tests.unit.test_research.company_profile_test_fixtures import _frontier
+from tests.unit.test_research.company_profile_test_fixtures import _storage
 
 
 def test_explicit_force_replay_preserves_unbound_acquire_history_and_identity(tmp_path):

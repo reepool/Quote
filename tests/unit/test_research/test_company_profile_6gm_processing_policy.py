@@ -11,10 +11,10 @@ from unittest.mock import Mock
 import httpx
 import pytest
 
-from research.business_profile_async_production import (
+from research.company_profile.work_infra import (
     ensure_business_profile_storage_ready,
 )
-from research.business_profile_production_operations import (
+from research.company_profile.work_infra import (
     BusinessProfileAnnouncementFrontierRepository,
 )
 from research.company_profile import http_tasks, task_entry
@@ -41,7 +41,7 @@ from research.company_profile.workpaper_llm import (
 )
 from research.storage import ResearchStorageManager
 from tests.unit.test_research.test_business_profile_pdf_artifacts import _pdf_bytes
-from tests.unit.test_research.test_business_profile_production_operations import (
+from tests.unit.test_research.company_profile_test_fixtures import (
     _announcement,
 )
 from tests.unit.test_research.test_company_profile_6gk_dual_pool_plan import (
@@ -55,7 +55,7 @@ from tests.unit.test_research.test_company_profile_http_tasks import (
     terminal,
     test_app,
 )
-from tests.unit.test_research.test_company_profile_operations import (
+from tests.unit.test_research.company_profile_test_fixtures import (
     _OfficialAssetAccess,
 )
 from tests.unit.test_utils.test_llm_gateway import _response

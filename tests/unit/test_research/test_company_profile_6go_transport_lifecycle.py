@@ -6,7 +6,7 @@ import json
 import httpx
 import pytest
 
-from research.company_profile.stage5_provider import _run_complete
+from research.company_profile.gateway_provider import _run_complete
 from research.company_profile.task_entry import _TaskReceiptTransport
 from tests.unit.test_utils.test_llm_gateway import _config, _request, _response
 from utils.llm import LlmClient

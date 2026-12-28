@@ -14,7 +14,7 @@ from research.company_profile.workpaper_delivery import bind_workpaper_use_revie
 from research.company_profile.workpaper_llm import workpaper_processing_identity
 from research.company_profile.workpaper_review import CURRENT_DRAFT_REVIEW_POLICY, SUBJECT_REVIEW_POLICY
 from tests.unit.test_research.test_business_profile_pdf_artifacts import _pdf_bytes
-from tests.unit.test_research.test_company_profile_operations import _OfficialAssetAccess
+from tests.unit.test_research.company_profile_test_fixtures import _OfficialAssetAccess
 from tests.unit.test_research.test_company_profile_review_execution import storage_for
 from tests.unit.test_research.test_company_profile_review_failures import gateway
 from tests.unit.test_research.test_company_profile_workpaper_delivery import use_review

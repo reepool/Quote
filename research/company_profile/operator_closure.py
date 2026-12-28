@@ -40,6 +40,8 @@ RETIRED_OPERATOR_ENTRIES = (
     "business_profile_backfill_control",
     "business_profile_semantic_repair",
     "company_profile_shadow_sync",
+    "business_profile_structured_sync",
+    "business_profile_unit_rule_control",
 )
 RETIRED_OPERATOR_ENTRY_MESSAGE = (
     "is disconnected; use company_profile_common_core"

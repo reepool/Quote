@@ -178,7 +178,9 @@ def saved_case(stock):
     ("601098.SH", {"sm-01", "sm-02", "sm-03", "sm-04", "sm-05", "sm-06", "sm-07", "sm-08", "sm-09", "sm-10", "cc-01"}, 13),
 ])
 def test_sealed_real_extraction_caller_restores_only_local_unreviewed_candidates(stock, affected, grouped_metrics):
-    from research.business_profile_pdf_artifacts import BusinessProfilePdfArtifactExtractor
+    from research.document_processing.annual_report_pdf_artifacts import (
+        BusinessProfilePdfArtifactExtractor,
+    )
 
     record, checkpoint, old_paper, packet, receipts = saved_case(stock)
     pdf = Path(checkpoint["source_pdf_path"])

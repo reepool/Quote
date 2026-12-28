@@ -212,7 +212,7 @@ def test_source_review_still_withholds_wrong_body_or_scope_after_null_conversion
 @pytest.mark.parametrize("enabled", [False, True])
 def test_normal_gateway_extraction_preserves_original_receipt_with_transport_only_replaced(enabled):
     import asyncio
-    from research.company_profile.stage5_provider import CommonGatewaySemanticProvider
+    from research.company_profile.gateway_provider import CommonGatewaySemanticProvider
     from tests.unit.test_utils.test_llm_gateway import _config, _response
     from tests.unit.test_utils.test_llm_physical_budget import _budget, _client
     from utils.llm.testing import ScriptedTransport

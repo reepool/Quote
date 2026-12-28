@@ -11,10 +11,6 @@ from unittest.mock import Mock
 import pytest
 
 from research.company_profile import operations, task_entry
-from research.company_profile.first_expansion import (
-    FirstExpansionModeState,
-    _persist_mode,
-)
 from research.company_profile.http_tasks import CompanyProfileHttpTaskPolicy
 from research.company_profile.reads import CompanyProfileReadService
 from research.company_profile.workpaper import ELEMENT_LABELS
@@ -35,7 +31,7 @@ from tests.unit.test_research.test_company_profile_6go_member_timeout import (
     new_plan,
 )
 from tests.unit.test_research.test_company_profile_configured_task import plan_for, save
-from tests.unit.test_research.test_company_profile_operations import (
+from tests.unit.test_research.company_profile_test_fixtures import (
     _OfficialAssetAccess,
 )
 from tests.unit.test_research.test_company_profile_review_execution import storage_for
@@ -201,8 +197,7 @@ def test_v2_run_original_service_reviews_nonempty_draft_with_one_cumulative_budg
         asyncio.run(wire.close())
 
 
-@pytest.mark.parametrize("explicit,active", [(False, False), (True, True)])
-def test_ordinary_run_keeps_registry_and_explicit_run_cannot_bypass_expansion(tmp_path, monkeypatch, explicit, active):
+def test_ordinary_run_keeps_registry(tmp_path, monkeypatch):
     config = member_config()
     budget = _budget(deadline=time.monotonic() + 6000)
     wire = ScriptedTransport([])
@@ -212,25 +207,16 @@ def test_ordinary_run_keeps_registry_and_explicit_run_cannot_bypass_expansion(tm
     identity = workpaper_processing_identity(real=True, review=True, review_profile="workpaper_review")
     identity["task_route_snapshots"] = [task_entry.logical_route_snapshot(config, name,
         member_timeout_envelope=True) for name in ("semantic_extraction", "workpaper_review")]
-    if explicit:
-        identity["workpaper_explicit_run"] = True
     checkpoints = tmp_path / "checkpoints"
-    if active:
-        _persist_mode(FirstExpansionModeState(mode="active", plan_id="offline-existing-plan"), checkpoints)
     registry = Mock(side_effect=RuntimeError("ordinary-run-registry-port"))
     monkeypatch.setattr(operations, "load_official_task_candidate_registry", registry)
-    error = ValueError if active else RuntimeError
-    message = "cannot bypass an active first-expansion plan" if active else "ordinary-run-registry-port"
     try:
-        with pytest.raises(error, match=message):
+        with pytest.raises(RuntimeError, match="ordinary-run-registry-port"):
             asyncio.run(operations.execute_published_task(action="run", storage=None,
                 output_root=tmp_path / "output", checkpoint_root=checkpoints,
                 shared_asset_access=object(), instrument_ids=("600000.SH",), knowledge_cutoff="2026-11-21",
                 provider=provider, execution_budget=budget, processing_identity=identity))
-        if active:
-            registry.assert_not_called()
-        else:
-            registry.assert_called_once()
+        registry.assert_called_once()
         assert not wire.calls and budget.snapshot()["physical_requests"] == 0
         assert not (tmp_path / "output").exists()
     finally:

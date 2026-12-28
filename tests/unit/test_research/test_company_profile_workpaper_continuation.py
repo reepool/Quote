@@ -224,7 +224,7 @@ def test_saved_ct_continuation_reaches_only_the_first_new_stage_without_network(
         assert len(result.quality_review.findings) == (3 if code=='600104' else 2)
         assert result.quality_review.status=='incomplete'
     else:
-        from research.business_profile_pdf_artifacts import ensure_archived_pdf_page_artifact
+        from research.document_processing.annual_report_pdf_artifacts import ensure_archived_pdf_page_artifact
         from research.company_profile.models import ReportIdentity
 
         asset = json.loads((folder/'binding.json').read_text())['asset']

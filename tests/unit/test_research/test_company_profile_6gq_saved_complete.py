@@ -6,13 +6,13 @@ from pathlib import Path
 
 import pytest
 
-from research.business_profile_production_operations import register_business_profile_shared_annual_report_asset
+from research.company_profile.work_infra import register_business_profile_shared_annual_report_asset
 from research.company_profile import task_entry
 from research.company_profile.reads import CompanyProfileReadService
 from research.company_profile.saved_draft_input import load_saved_draft_input
 from research.company_profile.workpaper import SOURCE_ACQUISITION_FLAG, SOURCE_ACQUISITION_POLICY, SOURCE_FOLLOW_UP_FLAG, workpaper_elements
 from research.company_profile.workpaper_llm import run_workpaper
-from tests.unit.test_research.test_company_profile_operations import _OfficialAssetAccess
+from tests.unit.test_research.company_profile_test_fixtures import _OfficialAssetAccess
 from tests.unit.test_research.test_company_profile_review_execution import storage_for
 
 ROOT = Path(__file__).resolve().parents[3]

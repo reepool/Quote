@@ -16,15 +16,15 @@ from research.company_profile.contracts import SemanticProviderError
 from research.company_profile.models import ReportIdentity
 from research.company_profile.operations import CompanyProfileTaskService
 from research.company_profile.reads import CompanyProfileReadService
-from research.company_profile.stage5_provider import CommonGatewaySemanticProvider
+from research.company_profile.gateway_provider import CommonGatewaySemanticProvider
 from research.company_profile.workpaper import ELEMENT_LABELS, WorkpaperDraftResponse, workpaper_elements
 from research.company_profile.workpaper_llm import (
     AUTO_FORMAT_RECOVERY, EXTRACTION_INSTRUCTIONS, normalize_retained_workpaper_format,
     run_workpaper, workpaper_processing_identity,
 )
 from research.company_profile.workpaper_sections import build_section_packet, index_sections
-from research.business_profile_production_operations import BusinessProfileAnnouncementFrontierRepository
-from tests.unit.test_research.test_business_profile_production_operations import _announcement
+from research.company_profile.work_infra import BusinessProfileAnnouncementFrontierRepository
+from tests.unit.test_research.company_profile_test_fixtures import _announcement
 from tests.unit.test_research.test_business_profile_pdf_artifacts import _pdf_bytes
 from tests.unit.test_research.test_company_profile_review_execution import storage_for
 from tests.unit.test_research.test_company_profile_configured_task import plan_for, save, config_for_test

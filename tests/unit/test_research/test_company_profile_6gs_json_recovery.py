@@ -11,7 +11,7 @@ import time
 import pytest
 
 from research.company_profile.contracts import SemanticProviderError
-from research.company_profile.stage5_provider import CommonGatewaySemanticProvider
+from research.company_profile.gateway_provider import CommonGatewaySemanticProvider
 from research.company_profile.workpaper import WorkpaperDraftResponse
 from research.company_profile.workpaper_llm import (
     EXTRACTION_INSTRUCTIONS, GATEWAY_JSON_CONTRACT_FLAG, GATEWAY_JSON_OBJECT_CONTRACT,

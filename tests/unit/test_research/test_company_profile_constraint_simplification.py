@@ -228,11 +228,11 @@ def instruction_parts(payload):
 
 
 def test_original_task_first_read_saved_plan_fresh_service_review_batch(tmp_path):
-    from research.business_profile_production_operations import BusinessProfileAnnouncementFrontierRepository
+    from research.company_profile.work_infra import BusinessProfileAnnouncementFrontierRepository
     from research.company_profile.operations import CompanyProfileTaskService
     from research.company_profile.reads import CompanyProfileReadService
     from research.storage import ResearchStorageManager
-    from tests.unit.test_research.test_business_profile_production_operations import _announcement
+    from tests.unit.test_research.company_profile_test_fixtures import _announcement
     from utils.config_manager import ResearchConfig, ResearchStorageConfig
 
     pages, _, replies = v3_material()

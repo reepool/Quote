@@ -15,7 +15,7 @@ if str(ROOT_DIR) not in sys.path:
     sys.path.insert(0, str(ROOT_DIR))
 
 
-from research.business_profile_pdf_artifacts import (
+from research.document_processing.annual_report_pdf_artifacts import (
     DEFAULT_GLYPH_DECODING_MIN_CHARACTERS,
     DEFAULT_GLYPH_DECODING_RATIO_THRESHOLD,
     BusinessProfilePdfArtifactExtractor,
