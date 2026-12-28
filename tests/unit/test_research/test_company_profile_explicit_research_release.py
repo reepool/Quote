@@ -11,7 +11,7 @@ from research.company_profile.workpaper_delivery import bind_workpaper_use_revie
 from research.company_profile.workpaper_review import workpaper_hash
 
 ROOT=Path(__file__).resolve().parents[3]
-ART=ROOT/'openspec/changes/restore-company-profile-llm-led-generalization'
+ART=ROOT/'openspec/changes/archive/2026-12-28-restore-company-profile-llm-led-generalization'
 
 
 @pytest.fixture

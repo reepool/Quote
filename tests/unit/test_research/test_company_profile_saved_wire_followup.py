@@ -10,7 +10,7 @@ import tempfile
 import pytest
 
 REPO = Path(__file__).resolve().parents[3]
-ENGINEERING = REPO / 'openspec/changes/restore-company-profile-llm-led-generalization/workpaper-hosted-saved-follow-up-20261207/engineering'
+ENGINEERING = REPO / 'openspec/changes/archive/2026-12-28-restore-company-profile-llm-led-generalization/workpaper-hosted-saved-follow-up-20261207/engineering'
 sys.path.insert(0, str(ENGINEERING))
 import prepare_saved_followup as prep  # noqa: E402
 

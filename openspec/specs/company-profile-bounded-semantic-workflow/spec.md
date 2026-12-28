@@ -1,16 +1,16 @@
 # company-profile-bounded-semantic-workflow Specification
 
-> Scope notice (2026-10-16): This specification retains the archived implementation / frozen historical-policy baseline. For new company-profile work, read [current scope and precedence](../../README.md) and [LLM-led target change](../../changes/restore-company-profile-llm-led-generalization/proposal.md). Legacy no-provider completion, regex semantic completeness, fixed sample loops and old expansion instructions do not govern the new policy. Non-conflicting source, numeric, time and single-owner constraints remain valid. Target approval does not claim implementation or production activation.
+> Scope notice (2026-10-16): This specification retains the archived implementation / frozen historical-policy baseline. For new company-profile work, read [current scope and precedence](../../README.md) and [LLM-led target change](../../changes/archive/2026-12-28-restore-company-profile-llm-led-generalization/proposal.md). Legacy no-provider completion, regex semantic completeness, fixed sample loops and old expansion instructions do not govern the new policy. Non-conflicting source, numeric, time and single-owner constraints remain valid. Target approval does not claim implementation or production activation.
 
 ## Purpose
 One bounded semantic workflow for common company facts and evidence-triggered industry enhancements. Policy revised 2026-09-13; historical trial budgets are not production obligations.
 ## Requirements
 ### Requirement: Common core dimensions map to the existing task vocabulary
-The mapping version MUST be company_profile_common_core_mapping.v1. Principal business, products/services and revenue model MUST be projection/evaluation dimensions, not new ChapterTask values or request field IDs. The six implemented ChapterTask values MUST remain unchanged; unknown values MUST still be rejected before provider invocation. extract_business_overview with business_overview_source and explicit_activity owns the common narrative. extract_segment_financials with segment_dimension and operating_revenue supplements disclosed business/revenue composition. Other existing tasks activate only for supported enhancements. A single accepted passage MAY support multiple dimensions only when each dimension has substantive source support; its existence alone MUST NOT mark all three answered.
+The existing company_profile_common_core_mapping.v1 MUST remain readable. New v9 company_profile_workpaper.v1 metadata, request schema and consumers MUST be explicitly versioned together before execution. The eight workpaper elements and principal business/products/revenue dimensions are output/evaluation projections, not new ChapterTask values. Existing tasks and fact/Evidence types MUST be reused where adequate. The registered workpaper purpose MAY interpret several related selected sections and several elements in one request through the existing provider; unsupported legacy fields/tasks remain rejected. Numeric extraction tasks and existing observed fields cannot substitute for open-language understanding or declare core completeness.
 
 #### Scenario: Three core dimensions share an overview passage
 - **WHEN** a passage explicitly names the main business, its services and its fee model
-- **THEN** one overview request can supply the accepted source for all three independently evidenced dimension results
+- **THEN** one overview request can supply the accepted source for all three independently evidenced dimension results, subject to contextual verification and source-first omission checking
 - **AND** no seventh task or three duplicate model requests are introduced.
 
 #### Scenario: Revenue table supplements the core
@@ -23,40 +23,34 @@ The mapping version MUST be company_profile_common_core_mapping.v1. Principal bu
 - **THEN** the vocabulary validator rejects it before LLM access.
 
 ### Requirement: Each semantic request is bounded to one chapter task
-The workflow MUST define separate versioned `extract`, `repair`, and `verify` request and response models. Every request MUST identify one report, one active package manifest, one chapter task, its checklist, allowed object and enum values, prohibited inferences, and a continuous Evidence bundle containing required headers, units, footnotes, and continuation pages. Only applicable tasks are activated: the all-industry common core is not required to execute manufacturing quantity/material tasks. The existing chapter-task vocabulary includes `extract_business_overview`, `extract_segment_financials`, `extract_operating_quantities`, `extract_material_inputs`, `extract_counterparties_and_concentration`, and `extract_business_regime`; a task outside the implemented versioned vocabulary is rejected before provider invocation. Missing required preparation inputs MUST fail before an LLM provider is called.
+The one-ChapterTask restriction MUST remain in force for legacy typed fact-extraction requests, but MUST NOT be applied as a one-section or one-element restriction to the explicitly versioned v9 company-workpaper purpose. That purpose MAY accept a bounded pack of related source sections and return the registered eight-element projection, with report/source identity, allowed fields, prohibited inferences and actual resource limits. Requests MUST preserve complete necessary headers, units, footnotes and continuation context. A separate source-condition inventory and another synthesis call MUST NOT be mandatory before a v9 draft can be saved. Protocol, gateway schema, parser and persistence/read consumers MUST agree before use; unknown unregistered values and claims of full-report coverage from partial sources remain invalid.
 
-#### Scenario: Table row is supplied without its unit header
-- **WHEN** a numeric table extract request omits the header or footnote that owns the unit
-- **THEN** request preparation returns a typed context-incomplete failure
-- **AND** the provider is not called
+#### Scenario: Table row has no unit context
+- **WHEN** a numeric extraction request lacks the owning unit context
+- **THEN** preparation marks the missing context and uses bounded existing source recovery or leaves the value unresolved
 
-#### Scenario: One request attempts multiple chapter tasks
-- **WHEN** a request combines business overview, segment financials, and counterparties into one free-form prompt
-- **THEN** contract validation rejects the request
-- **AND** no candidate is accepted from that response
+#### Scenario: Overview references multiple chapters
+- **WHEN** the registered synthesis purpose has the relevant verified evidence from several chapters
+- **THEN** it may summarize the three views with claim-level citations without silently changing source facts or the legacy schema
 
-#### Scenario: Unknown chapter task is requested
-- **WHEN** a request uses a chapter task outside the frozen v1 set
-- **THEN** request validation returns a typed unknown-task failure
-- **AND** the provider is not called
+#### Scenario: Unregistered mixed task
+- **WHEN** a request uses an undeclared task or bypasses scope and budget controls
+- **THEN** it is rejected before provider invocation
 
 ### Requirement: Deterministic extraction precedes bounded LLM fallback
-The application workflow MUST first accept deterministic results for source structures that satisfy the active task contract and MUST invoke semantic fallback only for unresolved cells, headers, narrative meaning, subject, period, or event boundaries. Deterministic input includes already structured fixture or table candidates and, for the common-core path, official owned page excerpts that already state the active checklist field. Common-core MUST NOT treat a missing LLM provider as failure when such an owned excerpt already satisfies the field. This change MUST NOT implement PDF selection, OCR, table parsing, or page-layout recovery. A deterministic and LLM candidate for the same physical occurrence MUST be reconciled through one validator rather than published twice.
+Reliable structured source values MUST be reused without asking the model to transcribe them again. This precedence MUST NOT suppress mandatory real-LLM interpretation and coverage checking of open language under the new policy. Existing field IDs, owned excerpts and accepted candidates MUST NOT imply completeness. The existing PDF/layout/OCR owners MUST provide bounded context recovery. Missing providers MUST expose semantic unavailability. Candidates for the same physical occurrence MUST be reconciled once with numeric identity and contextual semantics preserved.
 
-#### Scenario: Standard revenue cost margin table is complete
-- **WHEN** the table parser provides complete row labels, metric headers, units, cells, and anchors
-- **THEN** the workflow creates deterministic Segment and Measurement candidates without an extract-model call
-- **AND** only unresolved semantic fields, if any, can enter repair or review
+#### Scenario: Standard revenue table is complete
+- **WHEN** the parser supplies reliable labels, columns, units, cells and anchors
+- **THEN** Segment and Measurement values can be deterministic while core business interpretation and omission checks still use the real semantic path
 
 #### Scenario: Multi-page header is ambiguous
-- **WHEN** deterministic parsing cannot bind a continued page to the owning header
-- **THEN** the bounded extract fallback receives the complete continuation Evidence and active checklist
-- **AND** it returns source-native candidates or `unclear`, not a guessed canonical value
+- **WHEN** a continuation cannot be assigned to an owning header
+- **THEN** recovery supplies complete context to bounded semantic review or leaves the candidate unclear without borrowing a value
 
-#### Scenario: Owned official excerpt already states the checklist field
-- **WHEN** common-core has selected a readable owned excerpt that already states the active checklist field and no LLM provider is configured
-- **THEN** the workflow accepts the deterministic page-grounded candidate
-- **AND** it MUST NOT record `provider-unavailable` for that field
+#### Scenario: Provider absent despite an overview record
+- **WHEN** no provider exists but deterministic overview records are present
+- **THEN** independent reliable records remain accessible but the new-policy semantic profile is not marked complete
 
 ### Requirement: Candidate responses are schema and semantic constrained
 Every candidate response MUST preserve request identity, allowed object/metric/action values, source-native data, physical Evidence, subject and period semantics, uncertainty, and prohibited-inference status. It MUST preserve `processing_direction`, `identity_class`, `row_class=consolidation_adjustment`, `activity_actor`, and `comparison_basis` when applicable; missing comparison basis on a restated comparative is a blocker, not a repairable guess. The validator MUST reject JSON-external prose, unknown enums, canonicalized source values, unrequested fields, missing required capacity/comparison semantics, and Activity/Measurement mixing.
@@ -72,7 +66,7 @@ Every candidate response MUST preserve request identity, allowed object/metric/a
 - **AND** the disclosed material fact, if otherwise supported, remains separate from commodity exposure
 
 ### Requirement: Repair is typed scoped and bounded
-A repair request MUST include the original request, original candidate or coverage result, one supported typed error, and an allowlist of writable fields. It MUST NOT expand to a different chapter, checklist field, object, or evidence range. The stage-four workflow MUST permit at most one repair attempt for a candidate before returning a deterministic unresolved result.
+A repair request MUST include the original request, original candidate or coverage result, one supported typed error, and an allowlist of writable fields. It MUST NOT silently expand to a different object or field. A missing-context repair MAY attach explicitly logged additional source context from the same report through the existing source owner, subject to the same total budget; legacy frozen stage-four repairs retain their original scope limits. The stage-four workflow MUST permit at most one repair attempt for a candidate before returning a deterministic unresolved result.
 
 #### Scenario: Capacity kind is ambiguous
 - **WHEN** an otherwise complete capacity candidate lacks a supported `capacity_kind`
@@ -85,7 +79,7 @@ A repair request MUST include the original request, original candidate or covera
 - **AND** the original candidate remains unresolved
 
 ### Requirement: Verification is independent and cannot mutate facts
-Verify MUST evaluate each candidate and each active checklist item against the original Evidence, returning `pass`, `block`, or `unclear` checks and reason codes. It MUST NOT add candidates, edit source values, choose package assignment, grant approval, perform canonical conversion, or waive a blocking check through an aggregate score.
+Verification MUST compare actual content against original source evidence and preserve the distinction between support and omission coverage. Under v9, A's independently read reference and selected-source review MAY establish the development comparison scope; a separate paid candidate-free inventory MUST NOT be required before producing every workpaper. For formally trusted results, applicable support/omission checks and valid dependency states remain required. The legacy stage-four verify protocol still returns pass/block/unclear for its candidates and active checklist without editing facts, adding candidates, granting approval, changing source values or waiving a blocking check by aggregate score. Manual references and controlled checks never establish real model success.
 
 #### Scenario: Third-party actor is not rewritten
 - **WHEN** a report describes a trader selling to the end customer while the issuer only supplies or contracts with that trader
@@ -134,7 +128,8 @@ The stage-four test suite MUST load the approved manufacturing/materials Gold an
 - **AND** no production state is read or written
 
 ### Requirement: Report usability requires complete core chapters and no frozen blocker
-For current delivery, core chapters MUST mean substantive principal business, major products/services and revenue model, not all six manufacturing tasks. Record validation errors MUST isolate affected records and dependent derivations. Missing enhanced operating, input, counterparty or event details MUST remain explicit but MUST NOT block unrelated core facts. Task execution failure MUST remain a failure for that task, while record delivery and core completeness are evaluated separately. Historical frozen six-chapter runs retain their versioned statuses.
+For new profiles after the 2026-11-12 user instruction, absence of supply-chain information MUST NOT create a core blocker or mandatory additional reading. Optional supply-chain facts still require valid source references and known errors remain excluded from reliable use. Historical frozen completeness contracts are not re-scored.
+The v9 system MUST distinguish basic workpaper delivery, selected-section information coverage, formal core completeness and production authorization. A sourced pending workpaper MAY be rendered and queried with explicit partial elements and unread scopes without running a complete-report condition checklist. Formal usable company status still requires substantive principal business, major products/services, revenue model, relevant exposures/roles and the applicable acceptance checks; known material errors or major omissions cannot be hidden as minor gaps. Reading MUST use report-local section boundaries, not isolated candidate pages or fixed page counts. Missing secondary operating/input/counterparty/event detail does not block independent facts. Legacy six-chapter statuses, old first-run results and authorization limits remain unchanged.
 
 #### Scenario: Enhanced operating quantities fail
 - **WHEN** a quantity scope fails and the common business core is evidenced
@@ -507,3 +502,31 @@ MUST NOT include credentials or full prompt/response content.
 #### Scenario: All routed sources fail
 - **WHEN** a routed Stage 5 call ends in a typed gateway error after one or more physical attempts
 - **THEN** its failed trace records the attempted source labels/models and final failover count while preserving the typed contract error
+
+### Requirement: Selected section packets retain PDF table meaning
+The company-profile consumer MUST reuse the existing shared PDF/layout/recovery owners to assemble selected-section text, not build another parser or bypass shared OCR policy. A packet MUST contain the source version, report-local section IDs/title paths and source spans, and ordered paragraph/table blocks. Tables MUST preserve title, subject, period, unit/currency, column and row headers, blank/merged-cell relationships, signs, footnotes and original per-page provenance. Continuations may be linked or merged only when owning-table/header relationships are supported; unresolved layout MUST remain explicit. Native structure SHOULD be reused, bounded layout/image recovery MAY target a genuinely affected table, and full-report OCR or plain-text nonemptiness MUST NOT be treated as table correctness.
+
+#### Scenario: A readable native page cannot be rendered as fixed-width layout
+- **WHEN** one selected page fails fixed-width extraction but the shared native owner supplies readable text
+- **THEN** the packet retains the readable source with an explicit per-page layout limitation and original coordinates, without representing its table columns as recovered
+- **AND** other valid selected business sections remain available; missing or undecodable pages remain explicit rather than being called not disclosed
+
+#### Scenario: Business headings do not have section numbers
+- **WHEN** a report uses short standalone business headings instead of numbered headings
+- **THEN** the report-local index exposes those source headings and boundaries for model selection, without stock/page whitelists or inferred business answers
+- **AND** decimal amount continuations and recurring page footers do not become business section boundaries
+
+#### Scenario: A table crosses a PDF page boundary
+- **WHEN** an income table continues onto the next physical page without repeating all headers
+- **THEN** the selected packet includes the governing header and continuation rows with their original source coordinates and correct relationships
+- **AND** slicing retains necessary table context without shifting blank cells, guessing labels or overwriting the immutable page text
+
+#### Scenario: A continuation cannot be safely reconstructed
+- **WHEN** column ownership or table identity remains ambiguous after available bounded source recovery
+- **THEN** the packet exposes the ambiguity and affected metrics remain unclear while independent narrative and other valid tables remain usable
+- **AND** no amount is borrowed from a neighboring row and no unrelated full-document OCR run is started by default
+
+#### Scenario: A new report has different physical pagination
+- **WHEN** equivalent business subsections occupy different page ranges or use different TOC labels
+- **THEN** the packet is rebuilt from that report's TOC/headings and true subsection boundaries, with physical pages used only for localization
+- **AND** a selected business introduction does not imply that a fixed number of adjacent pages covers the full operating-model section

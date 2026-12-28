@@ -1034,7 +1034,7 @@ def test_company21_core_pages_pack_inside_the_byte_cap():
     query = json.loads(
         (
             root
-            / "openspec/changes/restore-company-profile-llm-led-generalization/b1-company21-evidence/query.json"
+            / "openspec/changes/archive/2026-12-28-restore-company-profile-llm-led-generalization/b1-company21-evidence/query.json"
         ).read_text()
     )
     selected = set(
@@ -1048,7 +1048,7 @@ def test_company21_core_pages_pack_inside_the_byte_cap():
         gzip.decompress(
             (
                 root
-                / "openspec/changes/restore-company-profile-llm-led-generalization/b1-resource-evidence/iteration2/checkpoint.json.gz"
+                / "openspec/changes/archive/2026-12-28-restore-company-profile-llm-led-generalization/b1-resource-evidence/iteration2/checkpoint.json.gz"
             ).read_bytes()
         )
     )
@@ -1095,11 +1095,11 @@ def test_company19_candidates_are_verified_once_and_roles_are_included():
 
     root = Path("/home/python/Quote")
     evidence = root / (
-        "openspec/changes/restore-company-profile-llm-led-generalization/"
+        "openspec/changes/archive/2026-12-28-restore-company-profile-llm-led-generalization/"
         "b1-company19-evidence/query.json"
     )
     checkpoint = root / (
-        "openspec/changes/restore-company-profile-llm-led-generalization/"
+        "openspec/changes/archive/2026-12-28-restore-company-profile-llm-led-generalization/"
         "b1-resource-evidence/iteration2/checkpoint.json.gz"
     )
     query = json.loads(evidence.read_text())
@@ -2657,7 +2657,7 @@ def test_full_report_slices_fit_one_entry():
         gzip.decompress(
             (
                 Path("/home/python/Quote")
-                / "openspec/changes/restore-company-profile-llm-led-generalization/b1-resource-evidence/iteration2/checkpoint.json.gz"
+                / "openspec/changes/archive/2026-12-28-restore-company-profile-llm-led-generalization/b1-resource-evidence/iteration2/checkpoint.json.gz"
             ).read_bytes()
         )
     )
@@ -5407,7 +5407,7 @@ def test_saved_answers_are_sent_to_coverage_on_the_real_continuation():
     from research.company_profile.models import ReportIdentity
 
     change = Path(
-        "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization"
+        "/home/python/Quote/openspec/changes/archive/2026-12-28-restore-company-profile-llm-led-generalization"
     )
 
     def pages_from(cache: Path):
@@ -6468,7 +6468,7 @@ def _c1b_targets():
     from research.company_profile.contracts import ReportSourceCondition
 
     root = Path(
-        "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/"
+        "/home/python/Quote/openspec/changes/archive/2026-12-28-restore-company-profile-llm-led-generalization/"
         "s1-600000-c1b-result"
     )
     claims = [
@@ -6949,7 +6949,7 @@ def test_declared_output_fields_do_not_hide_actual_usage():
     assert reservation >= 2000
     budget = json.loads(
         Path(
-            "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/"
+            "/home/python/Quote/openspec/changes/archive/2026-12-28-restore-company-profile-llm-led-generalization/"
             "s1-600000-c1b-result/budget-final.json"
         ).read_text()
     )
@@ -7188,7 +7188,7 @@ def test_s35_next_source_page_is_sent_without_the_future_tail():
 
     query = json.loads(
         Path(
-            "openspec/changes/restore-company-profile-llm-led-generalization/"
+            "openspec/changes/archive/2026-12-28-restore-company-profile-llm-led-generalization/"
             "s35-600103-receipts/query.json"
         ).read_text()
     )

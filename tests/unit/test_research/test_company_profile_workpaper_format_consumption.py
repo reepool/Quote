@@ -18,7 +18,7 @@ from research.company_profile.workpaper_sections import build_section_packet, in
 from tests.unit.test_research.test_company_profile_workpaper import PAGES, _draft, _report, _selection
 from tests.unit.test_research.test_company_profile_workpaper_continuation import digest, extraction_resume
 
-CHANGE = Path(__file__).resolve().parents[3]/'openspec/changes/restore-company-profile-llm-led-generalization'
+CHANGE = Path(__file__).resolve().parents[3]/'openspec/changes/archive/2026-12-28-restore-company-profile-llm-led-generalization'
 
 
 class NoModelCalls:

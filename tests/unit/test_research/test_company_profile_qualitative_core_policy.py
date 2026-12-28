@@ -27,7 +27,7 @@ from tests.unit.test_research.test_company_profile_workpaper_review import Provi
 from tests.unit.test_utils.test_llm_gateway import _response
 
 ROOT = Path(__file__).resolve().parents[3]
-CHANGE = ROOT / "openspec/changes/restore-company-profile-llm-led-generalization"
+CHANGE = ROOT / "openspec/changes/archive/2026-12-28-restore-company-profile-llm-led-generalization"
 EVIDENCE = CHANGE / "workpaper-qualitative-core-policy-20261129"
 GA = CHANGE / "workpaper-complete-auto-prospective20-20261129"
 

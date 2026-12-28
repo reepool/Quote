@@ -23,7 +23,7 @@ from tests.unit.test_research.test_company_profile_workpaper import PAGES, _draf
 from tests.unit.test_research.test_company_profile_workpaper_review import Provider
 
 ROOT = Path(__file__).resolve().parents[3]
-GJ = ROOT / "openspec/changes/restore-company-profile-llm-led-generalization/workpaper-automatic-core-closeout-20261201"
+GJ = ROOT / "openspec/changes/archive/2026-12-28-restore-company-profile-llm-led-generalization/workpaper-automatic-core-closeout-20261201"
 
 
 @pytest.fixture(autouse=True)

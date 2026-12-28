@@ -15,7 +15,7 @@ from tests.unit.test_research.test_company_profile_workpaper_delivery import (
 )
 
 ROOT = Path(__file__).resolve().parents[3]
-RUN = ROOT/'openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129'
+RUN = ROOT/'openspec/changes/archive/2026-12-28-restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129'
 
 
 @pytest.fixture(autouse=True)

@@ -38,7 +38,7 @@ from utils.config_manager import ResearchConfig, ResearchStorageConfig
 from utils.llm.budget import LogicalRecoveryPolicy
 from utils.llm.testing import ScriptedTransport
 
-EA = Path(__file__).resolve().parents[3] / 'openspec/changes/restore-company-profile-llm-led-generalization/workpaper-s2-confirmation-result-20261119'
+EA = Path(__file__).resolve().parents[3] / 'openspec/changes/archive/2026-12-28-restore-company-profile-llm-led-generalization/workpaper-s2-confirmation-result-20261119'
 
 
 def empty_response():

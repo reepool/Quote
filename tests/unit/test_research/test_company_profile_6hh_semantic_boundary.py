@@ -31,7 +31,7 @@ from tests.unit.test_research import test_company_profile_v19_focused_review as 
 from tests.unit.test_research import test_company_profile_6gl_earning_consideration as gl
 from tests.unit.test_research.test_company_profile_configured_task import plan_for
 
-HG = Path(__file__).resolve().parents[3] / "openspec/changes/restore-company-profile-llm-led-generalization/workpaper-original-eleven-research-delivery-20261208"
+HG = Path(__file__).resolve().parents[3] / "openspec/changes/archive/2026-12-28-restore-company-profile-llm-led-generalization/workpaper-original-eleven-research-delivery-20261208"
 
 
 @pytest.fixture(scope="module")
@@ -339,6 +339,8 @@ def test_real_hg_prior_scopes_and_native_headings_reach_targeted_selection(stock
 
     index = json.loads((HG / "execution/original-evidence-index.json").read_text())
     archive = Path(index["archive"])
+    if not archive.is_file():
+        archive = HG / "execution" / archive.name
     assert hashlib.sha256(archive.read_bytes()).hexdigest() == index["sha256"]
     with tarfile.open(archive) as saved:
         seal = json.load(saved.extractfile("runtime/seal.json"))

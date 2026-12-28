@@ -726,7 +726,7 @@ def test_workpaper_overview_preserves_unknown_model_and_escapes_source_markup(wo
 
 def test_manual_reference_is_substantive_and_rendered_from_same_json():
     root = Path(__file__).resolve().parents[3]
-    path = root / "openspec/changes/restore-company-profile-llm-led-generalization/workpaper-reference-600104-2025.json"
+    path = root / "openspec/changes/archive/2026-12-28-restore-company-profile-llm-led-generalization/workpaper-reference-600104-2025.json"
     workpaper = CompanyProfileWorkpaper.model_validate_json(path.read_text())
     assert workpaper.origin == "human_reference"
     assert render_workpaper(workpaper) == path.with_suffix(".md").read_text()

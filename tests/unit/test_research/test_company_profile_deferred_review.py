@@ -244,6 +244,6 @@ def test_saved_fifteen_research_profiles_keep_hashes_and_api_shape():
     assert catalog['total'] == 15
     assert sum(item['visible_fact_count'] for item in catalog['profiles']) == 431
     assert sum(item['visible_metric_count'] for item in catalog['profiles']) == 692
-    reference = repository / 'openspec/changes/restore-company-profile-llm-led-generalization/workpaper-sf-final-recovery-20261120/api.json'
+    reference = repository / 'openspec/changes/archive/2026-12-28-restore-company-profile-llm-led-generalization/workpaper-sf-final-recovery-20261120/api.json'
     assert reader.research_profile('002352.SZ') == json.loads(reference.read_text())
     assert hashes == {path: hashlib.sha256(path.read_bytes()).hexdigest() for path in files}

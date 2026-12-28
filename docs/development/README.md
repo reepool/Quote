@@ -14,7 +14,7 @@
 
 历史 requirements、调查和回执只能作为背景，不能覆盖当前目标合同和开发总纲；代码现状不能反过来改变业务目标。
 
-公司画像每次开发/审核额外按固定顺序读取：[产品总需求](company_profile_product_and_industry_semantic_requirements.md) → [验收计划v2及唯一进度](company_profile_acceptance_program.md) → [交付路径与任务卡](company_profile_delivery_plan.md) → [A/B流程v3](ab_role_development_workflow.md) → [当前change](../../openspec/changes/restore-company-profile-llm-led-generalization/proposal.md)。旧M4轮次、closure和无LLM历史成绩不再是下一实施入口。当前先打通真实LLM三视图，再按固定样本验证和全市场分波，不逐公司枚举修补。
+公司画像开发与审核按固定顺序读取：[Phase 1 结项总结](company_profile_phase1_summary.md) → [产品总需求](company_profile_product_and_industry_semantic_requirements.md) → [验收计划v2及进度](company_profile_acceptance_program.md) → [交付路径与任务卡](company_profile_delivery_plan.md) → [A/B流程v3](ab_role_development_workflow.md)。Phase 1（全市场 2025 年报 5,275/5,275 自动化覆盖及只读索引）已于 2026-12-28 结项并归档，相关规范已合入 `openspec/specs/`；后续 Phase 2 年度增量更新开启时须新建独立 OpenSpec change。
 
 ## 2. 当前架构原则
 

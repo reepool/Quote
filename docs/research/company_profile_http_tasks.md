@@ -1,4 +1,17 @@
-# 公司画像显式研究任务 API
+# 公司画像只读索引 API 与显式研究任务 API
+
+## 当前 Phase 1 生产只读服务（2026-12-28 结项基线）
+
+当前主语料库为 `/home/python/Quote/data/research/company_profile_research_v1_20261123`（**5,278 家**已审公司、**12,070 份** V3 JSON，2025 有效 A 股年报 `5,275 / 5,275 = 100.00%` 覆盖），在 API 进程环境中设置 `QUOTE_COMPANY_PROFILE_RESEARCH_ROOT=/home/python/Quote/data/research/company_profile_research_v1_20261123` 即可提供毫秒级只读服务：
+
+- **衍生 SQLite WAL 只读索引**：`<output_root>/company_profile_read_index.sqlite3` 由 `CompanyProfileReadService` 自动维护，单公司写入（`runtime.py`）与批量写入（`batch_service.py`）均执行 write-through 同步；JSON 文件始终保持唯一事实源（索引缺失或损坏时自动从 JSON 无损重建）。
+- **目录发现与筛选分页**：`GET /api/v1/research/company/annual-profiles` 保持不传参时的原有全量返回兼容，新增可选参数：`instrument_id`、`exchange`、`review_status`、`fiscal_year`、`latest_only`（默认 `false`）、`limit`（`>= 1`）、`offset`（默认 `0`）。
+- **单股与批量查询**：`GET /api/v1/research/company/{instrument_id}/annual-profile` 与 `POST /api/v1/research/company/annual-profiles/query`（1–100 股）均直接走索引 O(1) 定位所需工作文件，不扫描全目录、不触发模型或写库。
+- 历史 39/99/139 家阶段快照说明保留在下方作为开发演进记录；总览见 [Phase 1 结项总结](../development/company_profile_phase1_summary.md)。
+
+---
+
+## 显式单股 HTTP 研究任务接口（历史设计说明）
 
 6.GR新增的完整任务使用方式：服务器新v2有限策略须在`allowed_actions`中明确列出`run`；请求仍走同一POST入口，`action="run"`、`instrument_ids`只能一股。服务器为该股开启原source-gap完整链，首稿先可读，后续源审/必要修订和至多一次模型问题补读共用同一公司预算。多股批量按稳定批次ID+股票代码逐项提交到现有队列；原串行锁保持，每股有独立task_id，重复request_id不会重新调用，一股失败不撤销其他已有稿。
 

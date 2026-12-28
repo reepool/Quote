@@ -27,7 +27,7 @@ from utils.config_manager import ResearchConfig, ResearchStorageConfig
 from utils.llm.budget import DEVELOPMENT_UNPRICED_BILLING
 from utils.llm.testing import ScriptedTransport
 
-CHANGE = Path(__file__).resolve().parents[3] / 'openspec/changes/restore-company-profile-llm-led-generalization'
+CHANGE = Path(__file__).resolve().parents[3] / 'openspec/changes/archive/2026-12-28-restore-company-profile-llm-led-generalization'
 SAVED = CHANGE / 'workpaper-twelve-explanatory-core-result-20261116'
 
 

@@ -132,7 +132,7 @@ def test_layout_failure_is_local_and_native_fallback_is_explicit(monkeypatch, fa
 
 
 def saved_source(code):
-    manifest = json.loads((ROOT / "openspec/changes/restore-company-profile-llm-led-generalization/workpaper-s2-first-result-20261118/source-manifest.json").read_text())
+    manifest = json.loads((ROOT / "openspec/changes/archive/2026-12-28-restore-company-profile-llm-led-generalization/workpaper-s2-first-result-20261118/source-manifest.json").read_text())
     item = next(row for row in manifest["companies"] if row["instrument_id"].startswith(code))
     pdf = Path(item["asset"]["archive_path"])
     cached = pdf.parent / "derived/business_profile_pdfium_recovery.v4" / (pdf.stem + "_57e1dd4f16ef40ff.json.gz")
@@ -172,7 +172,7 @@ def test_saved_shenwan_one_bad_layout_page_does_not_abort_business_source():
     bad_layout = next(p for p in result if p["page"] == 29)
     assert bad_layout["extraction_method"] == "shared-native-text-fallback.v1"
     assert "奖项" in bad_layout["text"] and "布局未恢复" in bad_layout["layout_limitation"]
-    folder = ROOT / "openspec/changes/restore-company-profile-llm-led-generalization/workpaper-s2-first-result-20261118/000166"
+    folder = ROOT / "openspec/changes/archive/2026-12-28-restore-company-profile-llm-led-generalization/workpaper-s2-first-result-20261118/000166"
     nav = json.loads((folder / "model-receipts.json").read_text())[0]["response_payload"]
     selection = SectionSelection.model_validate(nav)
     legacy = index_sections(native, legacy_numbered_only=True)
@@ -185,7 +185,7 @@ def test_saved_shenwan_one_bad_layout_page_does_not_abort_business_source():
 
 def test_saved_ping_an_footer_failure_preserves_other_selected_sources():
     pdf, native = saved_source("601318")
-    folder = ROOT / "openspec/changes/restore-company-profile-llm-led-generalization/workpaper-six-issue-regression-20261119/601318"
+    folder = ROOT / "openspec/changes/archive/2026-12-28-restore-company-profile-llm-led-generalization/workpaper-six-issue-regression-20261119/601318"
     saved = (folder / "model-receipts.json").read_bytes()
     selection = SectionSelection.model_validate(json.loads(saved)[0]["response_payload"])
     # Saved v5 IDs retain their own index. This is local engineering
@@ -268,7 +268,7 @@ def test_saved_bad_json_gets_a_specific_repair_hint_without_changing_old_failure
     from utils.llm import LlmClient
     from utils.llm.errors import LlmResponseParseError
 
-    path = ROOT / "openspec/changes/restore-company-profile-llm-led-generalization/workpaper-s2-first-result-20261118" / code / "failed-model-content/content-002.json"
+    path = ROOT / "openspec/changes/archive/2026-12-28-restore-company-profile-llm-led-generalization/workpaper-s2-first-result-20261118" / code / "failed-model-content/content-002.json"
     original = path.read_bytes()
     content = json.loads(original)["content"]
     request = {"messages": [{"role": "user", "content": "original source request"}]}

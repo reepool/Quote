@@ -26,7 +26,7 @@ from tests.unit.test_research.test_company_profile_workpaper import _report
 from tests.unit.test_utils.test_llm_gateway import _response
 
 ROOT = Path(__file__).resolve().parents[3]
-GF = ROOT / 'openspec/changes/restore-company-profile-llm-led-generalization/workpaper-independent-core-prospective20-plan-20261130'
+GF = ROOT / 'openspec/changes/archive/2026-12-28-restore-company-profile-llm-led-generalization/workpaper-independent-core-prospective20-plan-20261130'
 
 
 @pytest.fixture(scope='module', autouse=True)

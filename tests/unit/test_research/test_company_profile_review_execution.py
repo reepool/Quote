@@ -51,7 +51,7 @@ def failed_record(root, stage='final'):
 
 @pytest.mark.parametrize('code', ['002027', '002352', '601111'])
 def test_original_real_failed_seed_is_reconstructed_without_rewriting(code):
-    path = Path(__file__).resolve().parents[3] / 'openspec/changes/restore-company-profile-llm-led-generalization/workpaper-s2-confirmation-result-20261119' / code / 'runtime.json'
+    path = Path(__file__).resolve().parents[3] / 'openspec/changes/archive/2026-12-28-restore-company-profile-llm-led-generalization/workpaper-s2-confirmation-result-20261119' / code / 'runtime.json'
     if not path.is_file():
         pytest.skip('saved source draft is unavailable')
     before = path.read_bytes()

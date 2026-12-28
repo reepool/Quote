@@ -462,14 +462,15 @@ A作为规划者，每轮会话都须自省是否仍以完成开发目标为导�
 
 涉及年报解读、公司画像、产品暴露、供应链定位时，每次开发和审核必须依次读取：
 
-1. `docs/development/company_profile_product_and_industry_semantic_requirements.md`：唯一产品目标；
-2. `docs/development/company_profile_acceptance_program.md`（v2）：唯一数量、门槛、补救与进度；
-3. `docs/development/company_profile_delivery_plan.md`：当前顺序任务卡及清理条件；
-4. `docs/development/ab_role_development_workflow.md`（v3）及当前实施change。
+1. `docs/development/company_profile_phase1_summary.md`：Phase 1 结项基线与权威模块索引；
+2. `docs/development/company_profile_product_and_industry_semantic_requirements.md`：唯一产品目标；
+3. `docs/development/company_profile_acceptance_program.md`（v2）：数量、门槛、补救与各阶段验收记录；
+4. `docs/development/company_profile_delivery_plan.md`：交付路径与清理条件；
+5. `docs/development/ab_role_development_workflow.md`（v3）及对应 OpenSpec spec / 活跃 change。
 
-当前新路线唯一实施change为`restore-company-profile-llm-led-generalization`。历史逐公司规则轮次、无LLM成绩、旧closure或测试数量不能替代新路线业务验收，不能据此再派“下一对修到100%”。开放语言由真实LLM阅读、归纳和源先行漏项核验；程序负责可靠结构化内容及硬约束，禁止同field存在或正则命中冒充完整语义。旧合同/首次成绩不追改。
+Phase 1（全市场 2025 年报 5,275/5,275 自动化覆盖及衍生只读索引）已于 2026-12-28 完成，原实施 change `restore-company-profile-llm-led-generalization` 与 `index-company-profile-research-reads` 已归档，核心规范已合入 `openspec/specs/`；后续 Phase 2（年度增量更新/主业变更检测）或行业增强须新建独立 OpenSpec change。历史逐公司规则轮次、无LLM成绩、旧closure或测试数量不能替代业务验收，不能据此派发逐公司修补卡。开放语言由真实LLM阅读、归纳和源先行漏项核验；程序负责可靠结构化内容及硬约束，禁止同field存在或正则命中冒充完整语义。旧合同/首次成绩不追改。
 
-审核先核三类产品及真实执行路径，再核原文质量、资源和必要工程验证；报告当前阶段、实际/剩余数量、首次/补救结果、限制和下一张卡。数千家公司自动处理是终点，行业增强后置。新运行须具备任务卡的冻结版本与预算授权，文档批准不等于付费调用或生产启用。所有临时开发制品继续遵守§2.3的`TMPDIR=/home/python/Quote/data/QuoteBak`。
+审核先核三类产品及真实执行路径，再核原文质量、资源和必要工程验证；报告当前阶段、实际/剩余数量、首次/补救结果、限制和下一张卡。行业增强按需推进，不破坏通用自动化主链。新运行须具备明确版本与预算约束，文档批准不等于自动启用定时付费调用。所有临时开发制品继续遵守§2.3的`TMPDIR=/home/python/Quote/data/QuoteBak`。
 
 ## 11. 本仓库 Git 闭环授权
 

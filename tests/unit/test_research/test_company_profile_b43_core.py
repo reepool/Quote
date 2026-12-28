@@ -47,7 +47,7 @@ from utils.llm.orchestration import (
 from utils.llm.rate_limit import ProfileLimiterRegistry
 
 ROOT = Path("/home/python/Quote")
-CHANGE = ROOT / "openspec/changes/restore-company-profile-llm-led-generalization"
+CHANGE = ROOT / "openspec/changes/archive/2026-12-28-restore-company-profile-llm-led-generalization"
 PARSE = (
     ROOT
     / "data/filings/announcements/blobs/68/derived/business_profile_pdfium_recovery.v4"

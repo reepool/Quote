@@ -1,5 +1,19 @@
 # 公司画像首读、复核与按需精读：日常命令
 
+## Phase 1 生产语料与日常入口（2026-12-28 结项基线）
+
+当前统一研究语料库位于 `/home/python/Quote/data/research/company_profile_research_v1_20261123`（共 **5,278 家**已审公司、**12,070 份** V3 JSON，其中 2025 有效 A 股年报 `5,275 / 5,275 = 100.00%` 覆盖），配套衍生 SQLite WAL 只读索引 `company_profile_read_index.sqlite3`（写入即同步，损坏可由 JSON 无损重建）。详阅 [Phase 1 结项总结](company_profile_phase1_summary.md)。
+
+- **只读 HTTP API**（配置环境变量 `QUOTE_COMPANY_PROFILE_RESEARCH_ROOT=/home/python/Quote/data/research/company_profile_research_v1_20261123`，读取不触发 LLM）：
+  - 目录与筛选分页：`GET /api/v1/research/company/annual-profiles?exchange=SH&fiscal_year=2025&review_status=completed&latest_only=true&limit=50&offset=0`
+  - 单股详情：`GET /api/v1/research/company/600000.SH/annual-profile`
+  - 批量查询（1–100 股）：`POST /api/v1/research/company/annual-profiles/query`
+- **全市场/子集批量补跑（Telegram 手工触发，`manual_only=true`）**：
+  - 预演检查：`/run company_profile_annual_batch_sync dry_run=true`
+  - 指定子集补跑：`/run company_profile_annual_batch_sync instrument_ids=000420.SZ,300973.SZ concurrency=4`
+  - 批量续跑（自动走索引级 `skip_existing` 与 GPU 优先扫描 OCR）：`/run company_profile_annual_batch_sync limit=50 concurrency=16`
+- 下方 2026-11 至 2026-12 记录保留历史阶段的操作上下文与单公司显式计划用法参考。
+
 2026-12-08，6.HI四份已见材料的真实实效观察已结束：4旧问题被新模型实际处理、12正确含义保留、江苏/天健各有收入解释增量，但保隆因新增条目编号碰撞仍为incomplete。23物理/613050账、0补窗，新增结果仅隔离交付，**未更新当前主139家API**；旧分不回算。终态后可选`review_owner_binding_policy="unique_existing_fact_id_and_review_local_additions.v2"`仅为之后明确新v2任务解决新增target ID碰撞，旧V1/省略及旧saved-wire保持，不增加模型调用或自动采用补充事实。详[6.HI结果](../../openspec/changes/restore-company-profile-llm-led-generalization/workpaper-semantic-policy-four-validation-20261208/result.md)。
 
 2026-12-08，6.HH已将HG20份安全研究稿的48个读次沿原writer追加到现有研究目录：当前139家公司、649文件。实际LAN20详情、批量和目录全部200，完整JSON等于原安全交付；旧119家投影/601文件未变，保留缺项、局部限用和原模型审核状态，读取不触发模型，也无需重启。研究交付不改变HG98.89%/31项完整核心或正式规模验收结论。见[6.HH结果](../../openspec/changes/restore-company-profile-llm-led-generalization/workpaper-semantic-boundary-api-delivery-20261208/result.md)和[实际API回执](../../openspec/changes/restore-company-profile-llm-led-generalization/workpaper-semantic-boundary-api-delivery-20261208/a-live-api.json)。

@@ -1318,7 +1318,7 @@ def test_saved_segment_responses_reach_verification_and_keep_bad_record_ids_uncl
 
     change = (
         Path(__file__).resolve().parents[3]
-        / "openspec/changes/restore-company-profile-llm-led-generalization"
+        / "openspec/changes/archive/2026-12-28-restore-company-profile-llm-led-generalization"
     )
     saved = json.loads(
         (change / "b1-pool-observation-evidence/segment/work-checkpoint.json").read_text()
@@ -1883,7 +1883,7 @@ def test_seventh_run_quotes_relocate_on_the_sent_pages_without_a_model_call():
 
     change = (
         Path(__file__).resolve().parents[3]
-        / "openspec/changes/restore-company-profile-llm-led-generalization"
+        / "openspec/changes/archive/2026-12-28-restore-company-profile-llm-led-generalization"
     )
     saved = json.loads(
         (
@@ -1960,7 +1960,7 @@ def test_saved_seventh_body_reaches_query_export_without_counting_as_a_real_scor
 
     change = (
         Path(__file__).resolve().parents[3]
-        / "openspec/changes/restore-company-profile-llm-led-generalization"
+        / "openspec/changes/archive/2026-12-28-restore-company-profile-llm-led-generalization"
     )
     saved = json.loads(
         (change / "b1-pool-observation-evidence/resume1/work-checkpoint.json").read_text()
@@ -2188,7 +2188,7 @@ def test_saved_body_json_reloads_through_the_resume_decoder():
 
     change = (
         Path(__file__).resolve().parents[3]
-        / "openspec/changes/restore-company-profile-llm-led-generalization"
+        / "openspec/changes/archive/2026-12-28-restore-company-profile-llm-led-generalization"
     )
     saved = json.loads(
         (change / "b1-pool-observation-evidence/resume1/work-checkpoint.json").read_text()
@@ -2328,7 +2328,7 @@ def test_seventh_body_pages_reserve_at_the_send_point():
 
     change = (
         Path(__file__).resolve().parents[3]
-        / "openspec/changes/restore-company-profile-llm-led-generalization"
+        / "openspec/changes/archive/2026-12-28-restore-company-profile-llm-led-generalization"
     )
     saved = json.loads(
         (
@@ -2808,7 +2808,7 @@ def test_ninth_saved_body_and_drafts_commit_one_batch_with_real_context():
 
     change = (
         Path(__file__).resolve().parents[3]
-        / "openspec/changes/restore-company-profile-llm-led-generalization"
+        / "openspec/changes/archive/2026-12-28-restore-company-profile-llm-led-generalization"
     )
     pages_saved = json.loads(
         (

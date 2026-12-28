@@ -10,7 +10,7 @@ from research.company_profile.reads import _iter_accepted_raw
 from tests.unit.test_research.test_company_profile_v19_closure import _drive
 
 CONTRACT = Path(
-    "openspec/changes/prepare-company-profile-s1-s2-bounded-acceptance/s1-core-regression-contract.json"
+    "openspec/changes/archive/2026-12-28-prepare-company-profile-s1-s2-bounded-acceptance/s1-core-regression-contract.json"
 )
 CASES = json.loads(CONTRACT.read_text())["cases"]
 

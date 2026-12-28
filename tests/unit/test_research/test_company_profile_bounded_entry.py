@@ -579,7 +579,7 @@ def test_window1_verified_claim_reloads_and_empty_query_does_not_clear_it():
 
     query = json.loads(
         Path(
-            "openspec/changes/restore-company-profile-llm-led-generalization/b1-g2-evidence/window1-query.json"
+            "openspec/changes/archive/2026-12-28-restore-company-profile-llm-led-generalization/b1-g2-evidence/window1-query.json"
         ).read_text()
     )
     claim = next(
@@ -594,7 +594,7 @@ def test_window1_verified_claim_reloads_and_empty_query_does_not_clear_it():
     assert loaded.status == "observed"
     budget = json.loads(
         Path(
-            "openspec/changes/restore-company-profile-llm-led-generalization/b1-g2-evidence/window1-budget-final.json"
+            "openspec/changes/archive/2026-12-28-restore-company-profile-llm-led-generalization/b1-g2-evidence/window1-budget-final.json"
         ).read_text()
     )
     assert logical_recovery_count(budget["attempts"]) == 2
@@ -693,7 +693,7 @@ def test_direct_chain_entry_completes_and_keeps_a_verified_package():
     from research.company_profile.reads import CompanyProfileReadService
 
     root = Path("/home/python/Quote")
-    change = root / "openspec/changes/restore-company-profile-llm-led-generalization"
+    change = root / "openspec/changes/archive/2026-12-28-restore-company-profile-llm-led-generalization"
     source = json.loads((change / "b1-pool-direct1-binding.json").read_text())
     source["file_hashes"]["research/company_profile/direct_reading.py"] = ""
     source["file_hashes"] = {
@@ -1051,7 +1051,7 @@ def test_s17w2_disk_entry_sends_unread_role_body_and_keeps_eight_claims():
     from research.company_profile.reads import CompanyProfileReadService
 
     root = Path("/home/python/Quote")
-    change = root / "openspec/changes/restore-company-profile-llm-led-generalization"
+    change = root / "openspec/changes/archive/2026-12-28-restore-company-profile-llm-led-generalization"
     source = json.loads((change / "s1-pool-s1-600103-s17w2-binding.json").read_text())
     source["offline_protocol"] = "gap_loop_v1"
     source["max_elapsed_seconds"] = 295
@@ -1158,7 +1158,7 @@ def test_fresh_chapter_core_package_drafts_and_verifies_under_conservative_usage
     from research.company_profile.reads import CompanyProfileReadService
 
     root = Path("/home/python/Quote")
-    change = root / "openspec/changes/restore-company-profile-llm-led-generalization"
+    change = root / "openspec/changes/archive/2026-12-28-restore-company-profile-llm-led-generalization"
     source = json.loads((change / "s1-pool-s1-600103-s16-binding.json").read_text())
     for retired in (
         "accepted_navigation_query",
@@ -1257,7 +1257,7 @@ def test_saved_s19_sources_draft_in_groups_and_keep_earlier_after_timeout():
     from research.company_profile.reads import CompanyProfileReadService
 
     root = Path("/home/python/Quote")
-    change = root / "openspec/changes/restore-company-profile-llm-led-generalization"
+    change = root / "openspec/changes/archive/2026-12-28-restore-company-profile-llm-led-generalization"
     source = json.loads((change / "s1-pool-s1-600103-s16-binding.json").read_text())
     for retired in (
         "accepted_navigation_query",
@@ -1365,7 +1365,7 @@ def test_s20_disk_closeout_keeps_verified_answers_and_fills_the_total():
     from research.company_profile.reads import CompanyProfileReadService
 
     root = Path("/home/python/Quote")
-    change = root / "openspec/changes/restore-company-profile-llm-led-generalization"
+    change = root / "openspec/changes/archive/2026-12-28-restore-company-profile-llm-led-generalization"
     source = json.loads((change / "s1-pool-s1-600103-s16-binding.json").read_text())
     for retired in (
         "accepted_navigation_query",
@@ -1469,7 +1469,7 @@ def test_s21_disk_retracts_the_split_product_and_sends_total_context():
     from research.company_profile.reads import CompanyProfileReadService
 
     root = Path("/home/python/Quote")
-    change = root / "openspec/changes/restore-company-profile-llm-led-generalization"
+    change = root / "openspec/changes/archive/2026-12-28-restore-company-profile-llm-led-generalization"
     source = json.loads((change / "s1-pool-s1-600103-s16-binding.json").read_text())
     for retired in (
         "accepted_navigation_query",
@@ -1609,7 +1609,7 @@ def test_fresh_s23_chapter_package_keeps_view_status_with_completion():
     from research.company_profile.reads import CompanyProfileReadService
 
     root = Path("/home/python/Quote")
-    change = root / "openspec/changes/restore-company-profile-llm-led-generalization"
+    change = root / "openspec/changes/archive/2026-12-28-restore-company-profile-llm-led-generalization"
     source = json.loads((change / "s1-pool-s1-600103-s16-binding.json").read_text())
     for retired in (
         "accepted_navigation_query",
@@ -1755,7 +1755,7 @@ def _replay_chapter(
         root / "data/QuoteBak/s29-selected-core-offline/query.json",
     )
     sentinels = {path: path.read_bytes() for path in protected}
-    change = root / "openspec/changes/restore-company-profile-llm-led-generalization"
+    change = root / "openspec/changes/archive/2026-12-28-restore-company-profile-llm-led-generalization"
     source = json.loads((change / "s1-pool-s1-600103-s16-binding.json").read_text())
     for retired in (
         "accepted_navigation_query",
@@ -2128,7 +2128,7 @@ def _fixed_core_objects():
 
     query = json.loads(
         Path(
-            "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/s30-s32-receipts/s31/query.json"
+            "/home/python/Quote/openspec/changes/archive/2026-12-28-restore-company-profile-llm-led-generalization/s30-s32-receipts/s31/query.json"
         ).read_text()
     )
     wanted = {
@@ -2176,7 +2176,7 @@ def test_fixed_core_entry_checks_each_reviewed_object():
 
     objects = _fixed_core_objects()
     root = Path("/home/python/Quote")
-    change = root / "openspec/changes/restore-company-profile-llm-led-generalization"
+    change = root / "openspec/changes/archive/2026-12-28-restore-company-profile-llm-led-generalization"
     source = json.loads((change / "s1-pool-s1-600103-s16-binding.json").read_text())
     for retired in (
         "accepted_navigation_query",

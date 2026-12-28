@@ -268,7 +268,7 @@ def test_gehu_batches_keep_failover_synthesis_and_verify_after_one_unknown_failu
 
     change = (
         Path(__file__).resolve().parents[3]
-        / "openspec/changes/restore-company-profile-llm-led-generalization"
+        / "openspec/changes/archive/2026-12-28-restore-company-profile-llm-led-generalization"
     )
     checkpoint = json.loads(
         gzip.decompress(
@@ -1084,7 +1084,7 @@ def test_shrunk_slice_body_tail_and_recovery_share_one_ledger():
 
     change = (
         Path(__file__).resolve().parents[3]
-        / "openspec/changes/restore-company-profile-llm-led-generalization"
+        / "openspec/changes/archive/2026-12-28-restore-company-profile-llm-led-generalization"
     )
     checkpoint = json.loads(
         gzip.decompress(
@@ -1213,7 +1213,7 @@ def test_explicit_span_ceiling_uses_citation_volume_not_protocol_reply(monkeypat
     )
     change = (
         Path(__file__).resolve().parents[3]
-        / "openspec/changes/restore-company-profile-llm-led-generalization"
+        / "openspec/changes/archive/2026-12-28-restore-company-profile-llm-led-generalization"
     )
     checkpoint = json.loads(
         gzip.decompress(
@@ -1315,7 +1315,7 @@ def test_frozen_span_followup_payload_excludes_unread_record_quotes():
 
     change = (
         Path(__file__).resolve().parents[3]
-        / "openspec/changes/restore-company-profile-llm-led-generalization"
+        / "openspec/changes/archive/2026-12-28-restore-company-profile-llm-led-generalization"
     )
     checkpoint = json.loads(
         gzip.decompress(

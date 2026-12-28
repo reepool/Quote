@@ -200,7 +200,7 @@ def test_continuation_survives_runtime_checkpoint_and_original_writer_three_read
 
 @pytest.mark.parametrize('code', ['600104', '600082', '600098'])
 def test_saved_ct_continuation_reaches_only_the_first_new_stage_without_network(code):
-    base = Path(__file__).resolve().parents[3]/'openspec/changes/restore-company-profile-llm-led-generalization/workpaper-twelve-explanatory-core-result-20261116'
+    base = Path(__file__).resolve().parents[3]/'openspec/changes/archive/2026-12-28-restore-company-profile-llm-led-generalization/workpaper-twelve-explanatory-core-result-20261116'
     folder = base/code
     if not folder.exists(): pytest.skip('CT saved receipts unavailable')
     path = folder/'model-receipts.json'

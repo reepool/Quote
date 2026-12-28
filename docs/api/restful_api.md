@@ -337,24 +337,28 @@ curl -X POST "http://localhost:8000/api/v1/gaps/fill" \
 
 ### GET /api/v1/research/company/annual-profiles
 
-只读当前研究根中可用的年报画像目录，不调用模型或修改数据。返回`total`及按股票排序的`profiles`；每项包含报告身份、首读/后续工作ID、`visible_fact_count`、`visible_metric_count`、事实分级计数`fact_states`、各轮实际`origin/review_status`，以及缺项/建议补充的要素和条数。具体正文、原因、来源及模型仍由下方单股接口读取；补读计划沿既有POST接口生成。
+只读当前研究根中可用的年报画像目录，不调用模型或修改数据。底层由 `<output_root>/company_profile_read_index.sqlite3`（SQLite WAL 衍生索引，JSON 为唯一事实源，写入即同步）提供毫秒级查询。返回 `total` 及按股票排序的 `profiles`；每项包含报告身份、首读/后续工作ID、`visible_fact_count`、`visible_metric_count`、事实分级计数 `fact_states`、各轮实际 `origin/review_status`，以及缺项/建议补充的要素和条数。具体正文、原因、来源及模型仍由下方单股接口读取；补读计划沿既有 POST 接口生成。
 
-可读数量含待核/限用，不含隔离、仅源参考或重复对象的隐藏正文/指标，不能用它推算准确率或完整性。多轮审核状态不合成一个“通过”；空数据返回200、`state=idle,total=0,profiles=[]`，没有把旧版非底稿记录伪装成新画像。配置的研究根失效仍503。
+支持可选查询参数（不传参数时保持全量兼容返回）：
+- `instrument_id`：按证券代码过滤（自动兼容标准数据库格式）
+- `exchange`：按交易所过滤（如 `SH`、`SZ`、`BJ`）
+- `review_status`：按复核状态过滤（如 `completed`、`not_reviewed`）
+- `fiscal_year`：按报告财年过滤（如 `2025`）
+- `latest_only`：布尔值（默认 `false`），是否只看最新报告期
+- `limit` / `offset`：分页参数（`limit >= 1`，`offset >= 0`；非法值返回 `422`）
+
+可读数量含待核/限用，不含隔离、仅源参考或重复对象的隐藏正文/指标；空数据返回 `200`、`state=idle,total=0,profiles=[]`。配置的研究根失效返回 `503`。
 
 ```bash
-curl http://127.0.0.1:8000/api/v1/research/company/annual-profiles
+curl "http://127.0.0.1:8000/api/v1/research/company/annual-profiles?fiscal_year=2025&limit=20&offset=0"
 curl http://127.0.0.1:8000/api/v1/research/company/600104.SH/annual-profile
 ```
 
-以上假设本地API已启动且挂载当前代码；本轮不自动部署或重启服务。
-
 ### POST /api/v1/research/company/annual-profiles/query
 
-按明确股票清单一次读取多份完整年报画像，只读本地，不调用模型、下载、排队或写文件。正文`{"instrument_ids":["002027.SZ","601111.SH","601881.SH"]}`，每次1—100项，沿原证券代码转换兼容`SZSE/SSE`后缀，去重后保持请求顺序；空清单、空白ID、超过100项或多余字段返回422，不把空清单当全市场查询。
+按明确股票清单一次读取多份完整年报画像，只读本地（经只读索引 O(1) 定位目标文件），不调用模型、下载、排队或写文件。正文 `{"instrument_ids":["002027.SZ","601111.SH","601881.SH"]}`，每次 1–100 项，沿原证券代码转换兼容 `SZSE/SSE` 后缀，去重后保持请求顺序；空清单、空白ID、超过 100 项或多余字段返回 `422`，不把空清单当全市场查询。
 
-返回`requested_instrument_ids`、`delivered`、完整`profiles`、`missing_instrument_ids`及每个缺失股票的`missing[].reason=annual_report_profile_not_found`。profiles逐项与单股详情相同，保首读/精读/复核后继、实际模型、来源、information_gaps、suggested_acquisitions及局部隐藏事实；不是旧query的单次底稿投影。混合找到/缺失时`state=partial`，全找到为found、全缺失为not_found，均200。未找到只表示当前研究根无可读年报画像，不能据此判断是未生成、运行失败或报告未披露；单股接口404和目录契约不改。
-
-要读最新15家研究快照，可在独立API进程显式设置`QUOTE_COMPANY_PROFILE_RESEARCH_ROOT=/home/python/Quote/data/research/company_profile_batch_reviewed_20261121`；本次不改共享配置或重启服务。该根433可读对象/694指标含跨轮重叠、局部限用和未核内容，不代表去重经济事实、正式质量达标或生产启用。
+返回 `requested_instrument_ids`、`delivered`、完整 `profiles`、`missing_instrument_ids` 及每个缺失股票的 `missing[].reason=annual_report_profile_not_found`。`profiles` 逐项与单股详情相同，保首读/精读/复核后继、实际模型、来源、`information_gaps`、`suggested_acquisitions` 及局部隐藏事实。混合找到/缺失时 `state=partial`，全找到为 `found`、全缺失为 `not_found`，均 `200`。未找到只表示当前研究根无可读年报画像，不能据此判断未披露；单股接口 `404` 和目录契约不变。
 
 ```bash
 curl -X POST http://127.0.0.1:8000/api/v1/research/company/annual-profiles/query \
@@ -364,11 +368,9 @@ curl -X POST http://127.0.0.1:8000/api/v1/research/company/annual-profiles/query
 
 ### GET /api/v1/research/company/{instrument_id}/annual-profile
 
-读取原公司画像read owner的年报研究内容，不同于`/profile`公司档案快照。只读本地，不触发LLM、下载或生产写入；尚无年报画像返回404。默认读取根为既有`data/research/company_profile_common_core`，开发目录不会自动发布到这里；服务是否已部署以实际OpenAPI为准。
+读取原公司画像 read owner 的年报研究内容，不同于 `/profile` 公司档案快照。只读本地，经 `company_profile_read_index.sqlite3` O(1) 定位对应 JSON 读回，不触发 LLM、下载或生产写入；尚无年报画像返回 `404`。
 
-需要使用独立研究数据时，在API进程环境显式设置`QUOTE_COMPANY_PROFILE_RESEARCH_ROOT=/home/python/Quote/data/research/company_profile_audited_20261118`。这是6.DQ审后的12家公司397条可读记录、603项指标：344条独立源核、53条保真限用；海泰两条结构化毛利率增减方向错误已局部隔离，接口保留状态和原因但`fact=null`，不进入指标。原`company_profile_current_20261118`的399/609及更早`company_profile_api_preview_20261117`根仍保留，旧根未覆盖、不会自动切换；消费新数据须显式选审后根。各自原工作ID/模型/缺项和海泰incomplete审核不改，本次不是同版新首发、全报告完整或全市场准确率证明。研究根是实际读取数据，不是可清理测试库。配置路径不存在或为空时返回503，不静默改读其他数据。未设置变量仍沿原默认根，不改共享配置或自动重启服务；本次仅完成ASGI接口实物验证，不代表现网已部署。
-
-6.DS固定20家新观察的独立根为`/home/python/Quote/data/research/company_profile_s2_first_20261118`，可用相同环境变量显式选择，不覆盖上述12家审后根。该根有16家内容、473条可读记录/672指标；中信证券和中国平安基础业务描述尚不完整，浙江东日/特力A/平安银行/申万宏源未成稿、详情返回404。20家批次失败原因及名单见当前change的`workpaper-s2-first-result-20261118/result.md`；读取目录只列已有内容，不等于全部请求成功。仅9家227对象有限独立核查，不推算整组准确率，S2本批未通过、未启生产；其余保持实际模型核和限制。
+生产研究根通过 API 进程环境变量 `QUOTE_COMPANY_PROFILE_RESEARCH_ROOT=/home/python/Quote/data/research/company_profile_research_v1_20261123` 指定（截至 2026-12-28 Phase 1 结项包含 5,278 家已审公司，2025 有效 A 股年报 5,275/5,275 = 100.00% 覆盖；总览见 [Phase 1 结项总结](../development/company_profile_phase1_summary.md)）。未设置环境变量时回退至默认根 `data/research/company_profile_common_core`；配置路径不存在或为空时返回 `503`，不静默切换目录。
 
 - `facts`：分级事实，以`reading_work_id + fact_id`共同定位。隔离、仅源参考和重复对象保状态/原因但`fact=null`，待核/保真限用不冒充正式接受。
 - `information_gaps`：要素、原状态、缺项或不确定原因及所属读取批次；`suggested_acquisitions`是复核提出的补充建议，不是已经取得的事实。
@@ -438,8 +440,6 @@ review = await execute_published_task(
 `first_read`强制延后复核，仅入队并处理明确清单中的工作ID，不加载全市场候选或处理其他待办；同身份重提沿原checkpoint复用，`max_items`仍是本次处理上限。旧`run/resume`默认行为不变。`review_batch`不重新选章/抽取，若同时给instrument_ids必须与保存计划的股票集合相同；以同清单重提只接未执行项。两动作保发布停止与原源/计划约束，first_read拒绝活动first-expansion模式及补读/复核接续身份；动作本身不授予新外传、额度或生产权限。
 
 接续期间继续提供父稿，不提前公开还原出的旧错项；完成后写独立后继。年报API/annual_profiles导出保留历史阅读，旧事实显示`state=superseded, fact=null`及`superseded_by_review_work_id`，只计后继普通内容；旧缺项/建议以`active=false`标历史，当前缺项仍可见。`review_recovery`给出父work/hash，不输出独立审核原始记录。原模型状态、原稿和原单次query/export兼容读取不改；模型终核不自动解除已有source_only/withheld/duplicate限制，修改过的事实不继承旧hash上的独核通过。
-
-6.EI的十五份保存稿核对使用`/home/python/Quote/data/research/company_profile_galaxy_v7_20261120`。若要读取该批内容，在独立研究API进程显式设置`QUOTE_COMPANY_PROFILE_RESEARCH_ROOT`为此根；不改共享服务配置。该根含原十五家与银河后续阅读，跨版本内容不作为同版质量成绩；默认根不会自动切换。
 
 ### GET /api/v1/research/company/{instrument_id}/financial-indicators
 

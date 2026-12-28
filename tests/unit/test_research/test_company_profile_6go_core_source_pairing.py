@@ -19,7 +19,7 @@ from tests.unit.test_research.test_company_profile_workpaper import _draft, _rep
 from tests.unit.test_research.test_company_profile_workpaper_review import Provider
 
 ROOT = Path(__file__).resolve().parents[3]
-GM = ROOT / "openspec/changes/restore-company-profile-llm-led-generalization/workpaper-unified-research-entry-20261202/b-run-evidence"
+GM = ROOT / "openspec/changes/archive/2026-12-28-restore-company-profile-llm-led-generalization/workpaper-unified-research-entry-20261202/b-run-evidence"
 V9 = llm.CORE_SOURCE_PAIRING_SECTION_GUIDE_VERSION
 BASE_IDENTITY = gh.identity
 

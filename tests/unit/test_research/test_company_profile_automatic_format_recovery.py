@@ -327,7 +327,7 @@ def test_new_instance_resume_after_pausing_first_recovered_company(tmp_path):
 def test_actual_saved_yuantong_stop_response_automatically_recovers_without_resume(tmp_path):
     from research.company_profile.saved_draft_input import load_saved_draft_input
 
-    old=ROOT/'openspec/changes/restore-company-profile-llm-led-generalization/workpaper-saved-draft-job-20261122/b-development/local-plan.json'
+    old=ROOT/'openspec/changes/archive/2026-12-28-restore-company-profile-llm-led-generalization/workpaper-saved-draft-job-20261122/b-development/local-plan.json'
     if not old.is_file():pytest.skip('saved real source binding unavailable')
     parsed=task_entry.CompanyProfileLocalTaskPlan.model_validate_json(old.read_text())
     bound=load_saved_draft_input(parsed,ROOT)

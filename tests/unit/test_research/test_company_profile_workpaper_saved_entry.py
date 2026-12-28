@@ -34,7 +34,7 @@ from utils.llm.testing import ScriptedTransport
 from utils.llm.budget import DEVELOPMENT_UNPRICED_BILLING
 
 ROOT = Path(__file__).resolve().parents[3]
-CHANGE = ROOT / 'openspec/changes/restore-company-profile-llm-led-generalization'
+CHANGE = ROOT / 'openspec/changes/archive/2026-12-28-restore-company-profile-llm-led-generalization'
 
 
 @pytest.mark.slow

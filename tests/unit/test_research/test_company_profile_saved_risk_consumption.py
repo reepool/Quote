@@ -16,7 +16,7 @@ from research.company_profile.workpaper_review import review_workpaper
 from research.company_profile.workpaper_sections import SectionPacket
 from tests.unit.test_research.test_company_profile_workpaper_review import Provider
 
-CHANGE = Path(__file__).resolve().parents[3] / 'openspec/changes/restore-company-profile-llm-led-generalization'
+CHANGE = Path(__file__).resolve().parents[3] / 'openspec/changes/archive/2026-12-28-restore-company-profile-llm-led-generalization'
 FIRST = 'workpaper-eight-long-wait-result-20261118'
 REST = 'workpaper-dn-remaining-result-20261118'
 BANK = 'workpaper-pudong-long-review-20261118'

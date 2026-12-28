@@ -31,13 +31,13 @@
 ## 研究数据域
 
 - `docs/development/research_data_engine_execution.md`：研究数据引擎实施与现状
-- [公司画像首读与独立复核命令](development/company_profile_task_usage.md)：显式股票/来源/模型/预算文件，原job入口执行、读取与幂等记录
-- [公司画像产品总需求](development/company_profile_product_and_industry_semantic_requirements.md)：唯一产品目标；全A股公司画像、产品暴露、供应链定位；真实LLM语义与程序硬约束分工。
-- [公司画像研究预览](development/company_profile_research_preview.md)：当前十二家CT/CV/CX有源内容；[原查询/导出分级读回](../openspec/changes/restore-company-profile-llm-led-generalization/workpaper-graded-delivery-result-20261117/profiles.md)区分已核、待核、限用及隔离，仍非正式同版验收或生产发布。
-- [验收计划v2](development/company_profile_acceptance_program.md)：唯一数量、质量/成本门槛、容错/补救和实际进度；4家开发、12家新链回归、20家盲测、100家试运行，再全市场分波。
-- [交付路径与任务卡](development/company_profile_delivery_plan.md)：当前转向已有画像集中内容验收及同版12家回归；后续顺序、清理依赖和每次审核检查。
-- [当前实施change](../openspec/changes/restore-company-profile-llm-led-generalization/proposal.md)：目标delta和实施待办；文档具备不代表运行完成或生产授权。
-- [公司画像规范适用说明](../openspec/README.md)：主spec与历史逐样本要求的适用范围；旧轮次/closure不再作为下一开发入口。
+- [公司画像第一阶段结项总结](development/company_profile_phase1_summary.md)：Phase 1 全市场 2025 年报自动化画像成果（5,275/5,275 = 100.00%）、权威模块、SQLite 只读索引、已归档/未完成 OpenSpec 清单与 Phase 2 方向
+- [公司画像首读与独立复核命令](development/company_profile_task_usage.md)：只读 API、显式执行计划与单公司首读/复核/补读命令
+- [公司画像 HTTP 研究任务与只读 API](research/company_profile_http_tasks.md)：只读索引 API、目录过滤分页及受控研究任务窗口说明
+- [公司画像产品总需求](development/company_profile_product_and_industry_semantic_requirements.md)：唯一产品目标；全 A 股公司画像、产品暴露、供应链定位；真实 LLM 语义与程序硬约束分工
+- [验收计划v2](development/company_profile_acceptance_program.md)：数量、质量/成本门槛、容错/补救及 S1–S4 完整验收记录（历史冻结成绩保持不变）
+- [交付路径与任务卡](development/company_profile_delivery_plan.md)：Phase 1 各阶段开发与交付记录及清理约束
+- [公司画像规范适用说明](../openspec/README.md)：主 spec（`openspec/specs/`）与已归档历史 change 的适用边界
 - `docs/development/company_profile_industry_research_method.md`：通用链通过后的行业增强，不能阻塞基础交付。
 - `docs/development/company_profile_common_semantic_model.md`：历史实现和可复用模型参考，现行语义以产品总需求为准。
 - `docs/development/shared_pdf_processing.md`：共享 PDF 解析、选择性 OCR、CPU/GPU canary 与回滚

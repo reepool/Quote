@@ -16,7 +16,7 @@ from tests.unit.test_research.test_company_profile_operations import _OfficialAs
 from tests.unit.test_research.test_company_profile_review_execution import storage_for
 
 ROOT = Path(__file__).resolve().parents[3]
-GP = ROOT / "openspec/changes/restore-company-profile-llm-led-generalization/workpaper-source-gap-follow-up-20261203"
+GP = ROOT / "openspec/changes/archive/2026-12-28-restore-company-profile-llm-led-generalization/workpaper-source-gap-follow-up-20261203"
 
 
 @pytest.fixture(autouse=True)

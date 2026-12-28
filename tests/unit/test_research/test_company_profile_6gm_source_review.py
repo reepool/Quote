@@ -22,7 +22,7 @@ from tests.unit.test_research import test_company_profile_6gl_earning_considerat
 from tests.unit.test_research.test_company_profile_workpaper_review import Provider
 
 ROOT = Path(__file__).resolve().parents[3]
-GL = ROOT / "openspec/changes/restore-company-profile-llm-led-generalization/workpaper-dual-pool-real-effect-20261201"
+GL = ROOT / "openspec/changes/archive/2026-12-28-restore-company-profile-llm-led-generalization/workpaper-dual-pool-real-effect-20261201"
 V8 = llm.EVIDENCE_REVIEW_SECTION_GUIDE_VERSION
 BASE_IDENTITY = gh.identity
 

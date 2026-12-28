@@ -12,7 +12,7 @@ from research.company_profile.report_interpretation import direct_core_processin
 def _saved_responses():
     query = json.loads(
         Path(
-            "openspec/changes/restore-company-profile-llm-led-generalization/"
+            "openspec/changes/archive/2026-12-28-restore-company-profile-llm-led-generalization/"
             "s41-600103-receipts/query.json"
         ).read_text()
     )

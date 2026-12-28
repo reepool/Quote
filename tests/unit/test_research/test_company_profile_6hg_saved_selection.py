@@ -22,7 +22,7 @@ from utils.llm.rate_limit import ProfileLimiterRegistry
 from utils.llm.transport import TransportResponse
 
 REPO = Path('/home/python/Quote')
-HE = REPO / 'openspec/changes/restore-company-profile-llm-led-generalization/workpaper-conditional-cohort-execution-20261208/execution'
+HE = REPO / 'openspec/changes/archive/2026-12-28-restore-company-profile-llm-led-generalization/workpaper-conditional-cohort-execution-20261208/execution'
 CODE = '600787.SH'
 
 
@@ -85,7 +85,7 @@ def bound(tmp_path, original):
 
 
 def dependencies(bound):
-    path = REPO / 'openspec/changes/restore-company-profile-llm-led-generalization/workpaper-v19-prospective20-20261207/engineering/live_operator.py'
+    path = REPO / 'openspec/changes/archive/2026-12-28-restore-company-profile-llm-led-generalization/workpaper-v19-prospective20-20261207/engineering/live_operator.py'
     spec = importlib.util.spec_from_file_location('hg_existing_source_dependencies', path)
     helper = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(helper)

@@ -71,7 +71,7 @@ def test_saved_navigation_reaches_actual_extraction_source_without_reusing_answe
     from research.company_profile.workpaper_llm import run_workpaper
 
     root = Path(__file__).resolve().parents[3]
-    saved = root / 'openspec/changes/restore-company-profile-llm-led-generalization/workpaper-s2-confirmation-result-20261119/601881'
+    saved = root / 'openspec/changes/archive/2026-12-28-restore-company-profile-llm-led-generalization/workpaper-s2-confirmation-result-20261119/601881'
     if not (saved / 'runtime.json').is_file() or not (saved / 'binding.json').is_file():
         pytest.skip('saved real navigation is unavailable')
     runtime = json.loads((saved / 'runtime.json').read_text())

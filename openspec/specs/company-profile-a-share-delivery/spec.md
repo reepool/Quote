@@ -1,6 +1,6 @@
 # company-profile-a-share-delivery Specification
 
-> Scope notice (2026-10-16): This specification retains the archived implementation / frozen historical-policy baseline. For new company-profile work, read [current scope and precedence](../../README.md) and [LLM-led target change](../../changes/restore-company-profile-llm-led-generalization/proposal.md). Legacy no-provider completion, regex semantic completeness, fixed sample loops and old expansion instructions do not govern the new policy. Non-conflicting source, numeric, time and single-owner constraints remain valid. Target approval does not claim implementation or production activation.
+> Scope notice (2026-10-16): This specification retains the archived implementation / frozen historical-policy baseline. For new company-profile work, read [current scope and precedence](../../README.md) and [LLM-led target change](../../changes/archive/2026-12-28-restore-company-profile-llm-led-generalization/proposal.md). Legacy no-provider completion, regex semantic completeness, fixed sample loops and old expansion instructions do not govern the new policy. Non-conflicting source, numeric, time and single-owner constraints remain valid. Target approval does not claim implementation or production activation.
 
 ## Purpose
 Target all-A-share core profile, commodity association and task delivery contract. Approved planning revision 2026-09-13; implementation remains tracked in the corresponding change.
@@ -21,7 +21,8 @@ The system MUST discover the SSE, SZSE and BSE A-share universe at a declared da
 - **AND** available companies continue processing.
 
 ### Requirement: Core usefulness measures substantive business answers
-The system MUST assess principal business, major products/services or business lines, and revenue-generation model separately. The core MUST be complete only when all three have substantive evidence-backed answers. Disclosed important business composition MUST be retained, but absent numerical segmentation MUST NOT prevent an evidenced qualitative revenue model. Optional operational metrics and counterparties MUST expose their own gaps. Empty statuses and raw record counts MUST NOT be treated as a complete core.
+For new profiles after the 2026-11-12 user instruction, the system MUST treat supply-chain position, inputs and downstream fields as optional enrichment, not a company pass/fail prerequisite. Missing enrichment remains explicit and does not invalidate the substantive business/products/revenue profile. Existing frozen scores and their historical view requirements are unchanged.
+The system MUST distinguish the v9 eight-element workpaper's readable usefulness from formal company completeness. A structured, sourced partial workpaper may answer business structure, products/services, monetization, scale/mix, operating inputs, customers/channels/markets, drivers and changes with explicit gaps; successful JSON keys or raw fact counts do not prove useful content. Formal core completeness still requires separate substantive evidence-backed principal business, products/services and revenue model, with product/input exposure and roles evaluated under the acceptance program. Absent optional numeric segmentation must not prevent an evidenced qualitative model. Existing fact/Evidence types and the sole writer/query owner MUST serve the workpaper projection and rendering, without a parallel database or semantic rules replacing the LLM.
 
 #### Scenario: Single business has no segment amounts
 - **WHEN** the report evidences a principal service and how it earns revenue but no segment amounts
@@ -32,16 +33,15 @@ The system MUST assess principal business, major products/services or business l
 - **THEN** accepted facts remain deliverable and core completeness remains false.
 
 ### Requirement: Planned collection vetoes the revenue sentence
-The revenue gate MUST judge the complete sentence: when any clause pairs 尚未/拟/计划/预期/将 with 收取 or 形成, the sentence MUST NOT answer company revenue, even when an earlier clause states the service with the company subject. Free add-on wording keeps its clause-level scope, and the accepted source text and the answer text MUST both carry the actual collected fees before the revenue answer counts as delivered.
+Semantic review MUST distinguish actual, planned, negated and historical actions with their own subject, period and clause context. A planned collection MUST NOT be promoted to current revenue, but an independently evidenced actual fee mechanism in the same sentence MUST remain usable. A whole-sentence regex veto MUST NOT replace contextual judgment under the new policy. Source wording and relevant qualifiers MUST remain traceable; old v13-v16 frozen verdicts MUST remain historical.
 
-#### Scenario: A service clause cannot borrow a planned collection
-- **WHEN** an overview states 公司的经营模式主要为：为客户提供……服务，计划收取货物堆存费……
-- **THEN** the revenue gate refuses the sentence
-- **AND** an affirmative same-sentence collection still answers
+#### Scenario: Only planned collection is described
+- **WHEN** a service passage supports only planned future fees
+- **THEN** it does not establish current revenue generation
 
-#### Scenario: Limited acceptance conclusion for the v13 narrative rounds
-- **WHEN** the v13–v16 narrative and subject rounds are summarized
-- **THEN** the recorded conclusion is a limited acceptance: the narrative captures, the default group subject, and the fee-mechanism text are delivered and verified, and the rounds never authorized production or scale quality.
+#### Scenario: Actual and planned actions coexist
+- **WHEN** a passage reports current collected fees and a distinct proposed new fee
+- **THEN** the current source-supported mechanism remains available and the proposal stays planned rather than vetoing the entire sentence
 
 ### Requirement: Subject default is uniform across extraction and consumers
 Every active extractor, verifier, projection and evaluator MUST use consolidated_group with report_default_group_scope when no explicit narrower scope or unresolved subject conflict exists. Explicit issuer, named subsidiary and business segment evidence MUST take precedence. Direct wording and numerical reconciliation MUST retain their own basis. Original actor wording MUST remain unchanged; a default group MUST NOT transfer a third-party action to the listed company.
@@ -55,7 +55,7 @@ Every active extractor, verifier, projection and evaluator MUST use consolidated
 - **THEN** it remains issuer-scoped even when the report cover names a group.
 
 ### Requirement: Durable tasks deliver partial results continuously
-The existing queue and company-profile application owner MUST implement preview, run, status, pause and resume with bounded resource usage. Execution MUST automatically prepare Evidence, checkpoint completed scopes, isolate record-local semantic errors and resume unfinished scopes without repeating accepted identical work. Changed report or policy identity MUST create a scoped successor. Ordinary production MUST NOT use fixed research sample counts or OOS exclusion lists. Approved official structured facts MUST be reused where available before LLM fallback.
+The existing queue and company-profile application owner MUST implement preview, run, status, pause and resume with bounded resource usage. Execution MUST automatically prepare Evidence, checkpoint completed scopes, isolate record-local semantic errors and resume unfinished scopes without repeating accepted identical work. Changed report or policy identity MUST create a scoped successor. Ordinary production MUST NOT use fixed research sample counts or OOS exclusion lists. Reliable official structured facts MUST be reused where available, but mandatory new-report LLM interpretation and coverage checking MUST not be skipped. Run identity MUST include the source, processing, model and prompt versions. Resources and continuation limits MUST follow the current acceptance plan rather than legacy pair-run budgets.
 
 #### Scenario: Execution stops after two scopes
 - **WHEN** a task resumes with unchanged source and policy identity
@@ -66,7 +66,7 @@ The existing queue and company-profile application owner MUST implement preview,
 - **THEN** it is isolated with a reason while unrelated accepted records and other companies continue.
 
 ### Requirement: Basic commodity exposure is independent of price sensitivity
-The system MUST publish evidence-backed commodity identity or pending source-native mapping, business role, source record references, report/knowledge time and uncertainty through the new-contract research path. Roles MUST be derived from supported products, inputs, energy or hedge disclosures using versioned mappings. Missing market-series binding, quantities or net-profit sensitivity MUST NOT suppress an established association. Ambiguous mappings MUST remain pending. No observed association MUST NOT imply zero exposure.
+The system MUST first publish major product/service output and input exposure and evidence-supported supply-chain positioning, including non-commodity services. It MUST additionally publish evidence-backed commodity identity or pending source-native mapping, business role, source record references, report/knowledge time and uncertainty through the new-contract research path. Roles MUST be supported by contextual source evidence. Deterministic mappings and model interpretations MUST be distinguishable, retaining their versions, citations and uncertainty. Missing market-series binding, quantities or net-profit sensitivity MUST NOT suppress an established association. Ambiguous mappings MUST remain pending. No observed association MUST NOT imply zero exposure.
 
 #### Scenario: Copper input has no disclosed quantity or market series
 - **WHEN** accepted source facts identify copper as an input and the commodity mapping is unambiguous
@@ -78,7 +78,7 @@ The system MUST publish evidence-backed commodity identity or pending source-nat
 - **THEN** both are retained without invented netting or sensitivity.
 
 ### Requirement: Research release and legacy retirement have explicit scope
-The implementation MUST connect a single new-contract writer and reader for company facts and basic commodity associations, with automatic rule-based acceptance and retained review evidence. It MUST keep legacy semantic writers disabled, prove isolated persistence and recovery, and expose the exact operator entry before activation. Legacy semantic deletion MUST follow an explicit dependency-aware dry run and verified read cutover; it MUST NOT be a prerequisite for independent new-space research delivery. This planning approval MUST NOT authorize database deletion, activate configuration, or enable DCF or trading.
+The implementation MUST connect a single new-contract writer and reader for company facts and basic commodity associations, with automatic hard-constraint enforcement, contextual semantic verification and retained review evidence. Model output MUST NOT approve itself; no-provider deterministic semantics MUST NOT serve as a successful fallback for the new policy. It MUST keep legacy semantic writers disabled, prove isolated persistence and recovery, and expose the exact operator entry before activation. Legacy semantic deletion MUST follow an explicit dependency-aware dry run and verified read cutover; it MUST NOT be a prerequisite for independent new-space research delivery. This planning approval MUST NOT authorize database deletion, activate configuration, or enable DCF or trading.
 
 #### Scenario: New research task is activated
 - **WHEN** task integration, accepted-record persistence, consumer boundaries and recovery pass their implementation acceptance

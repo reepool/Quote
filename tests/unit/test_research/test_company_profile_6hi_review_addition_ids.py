@@ -26,7 +26,7 @@ from tests.unit.test_research.test_company_profile_6hg_saved_selection import bo
 from utils.llm.testing import ScriptedTransport
 from utils.llm.transport import TransportResponse
 
-CHANGE = Path(__file__).resolve().parents[3]/'openspec/changes/restore-company-profile-llm-led-generalization'
+CHANGE = Path(__file__).resolve().parents[3]/'openspec/changes/archive/2026-12-28-restore-company-profile-llm-led-generalization'
 EVIDENCE = CHANGE/'workpaper-semantic-policy-four-validation-20261208/engineering/b1/cold-addition-id'
 HG = CHANGE/'workpaper-original-eleven-research-delivery-20261208'
 

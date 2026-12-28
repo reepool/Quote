@@ -111,7 +111,7 @@ def test_ordinary_gaps_and_completed_open_findings_do_not_plan_more_calls(failur
 
 @pytest.mark.parametrize('code,mode', [('002027', 'review_saved_draft'), ('002352', 'verify_only')])
 def test_saved_real_initial_and_final_failures_are_planned_without_rewriting_history(code, mode):
-    path = Path(__file__).resolve().parents[3] / 'openspec/changes/restore-company-profile-llm-led-generalization/workpaper-s2-confirmation-result-20261119' / code / 'runtime.json'
+    path = Path(__file__).resolve().parents[3] / 'openspec/changes/archive/2026-12-28-restore-company-profile-llm-led-generalization/workpaper-s2-confirmation-result-20261119' / code / 'runtime.json'
     if not path.is_file():
         pytest.skip('saved real review failure is unavailable')
     before = path.read_bytes()

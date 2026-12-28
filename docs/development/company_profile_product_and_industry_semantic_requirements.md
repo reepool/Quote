@@ -1,11 +1,12 @@
 # 全 A 股业务画像与基础商品暴露总需求
 
 > 文档类型：requirements（唯一权威产品总需求）
-> 版本：`company_profile_product_contract.2026-11-11.chapter-workpaper.v9`（人工有源底稿先行、目录章节集中阅读、统一JSON抽取与画像呈现；历史成绩与生产权限不变）
-> 状态：v9基础底稿路径已由上汽、浦发真实开发观察验证，可交有源JSON和人读版；正式质量、S1及规模验收仍未完成，不据此宣称上线。
-> 生产仍为 `not_authorized`；`scale_quality_claim_allowed=false`。旧成绩、源合同与原制品不追溯修改。
+> 版本：`company_profile_product_contract.2026-11-11.chapter-workpaper.v9`（人工有源底稿先行、目录章节集中阅读、统一JSON抽取与画像呈现；历史成绩与生产权限边界记录保留不追改）
+> 状态：Phase 1（全市场 2025 年报自动化公司画像 `5,275 / 5,275 = 100.00%` 及衍生 SQLite 只读索引）已于 2026-12-28 交付结项并归档，详阅 [Phase 1 结项总结](company_profile_phase1_summary.md)；批量处理仍为 Telegram `manual_only=true` 手工触发（无自动定时付费调度），后续 Phase 2 年度增量更新另立 OpenSpec change。
 
 ## 0. 文档权威关系
+
+2026-12-28 **[Phase 1 全市场交付结项](company_profile_phase1_summary.md)**：全市场 2025 A 股有效年报已完成 `5,275 / 5,275（100.00%）` 自动化 LLM 精读与源核交付（研究库共 5,278 家、12,070 份 V3 JSON、206,560 主事实、234,453 指标、非空率 98.26%），衍生只读索引与过滤分页 API 已落盘同步；原 `restore-company-profile-llm-led-generalization` 与 `index-company-profile-research-reads` 规范已合入 `openspec/specs/` 并归档。以下 2026-11 至 2026-12 历史评审记录保留原貌不追溯改写。
 
 2026-12-02 [6.GM普通研究入口已交付](../../openspec/changes/restore-company-profile-llm-led-generalization/workpaper-unified-research-entry-20261202/result.md)：新v2计划/HTTP模板显式选v6/v7/v8，旧默认保持；v8定义上下文、逐句绑定和作者缺项说明已在普通HTTP真实运行。三首读/两复核完成，电影通道失败留待核稿；跨页/行业客群等有实际核修，收益主干缺口及计算/引用限制保留。三稿151对象/230指标、原查询/导出/fresh/HTTP一致，19物理/1589434保守账/unknown费用，主99/5550写。功能/研究交付完成，未通过正式质量或切主服务策略，不启新20/100。
 

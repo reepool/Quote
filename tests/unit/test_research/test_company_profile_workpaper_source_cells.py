@@ -113,7 +113,7 @@ def test_saved_ping_an_four_candidates_pass_only_local_source_binding():
     from research.company_profile.workpaper import CompanyProfileWorkpaper
 
     root = Path(__file__).resolve().parents[3]
-    path = root / "openspec/changes/restore-company-profile-llm-led-generalization/workpaper-pingan-source-validation-20261119/601318/runtime.json"
+    path = root / "openspec/changes/archive/2026-12-28-restore-company-profile-llm-led-generalization/workpaper-pingan-source-validation-20261119/601318/runtime.json"
     before = hashlib.sha256(path.read_bytes()).hexdigest()
     paper = CompanyProfileWorkpaper.model_validate(json.loads(path.read_text())["workpaper"])
     sources = {e.evidence_id: e for e in paper.evidence}

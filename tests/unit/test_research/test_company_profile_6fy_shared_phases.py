@@ -17,7 +17,7 @@ from tests.unit.test_utils.test_llm_physical_budget import _budget, _client
 from utils.llm.testing import ScriptedTransport
 
 ROOT = Path(__file__).resolve().parents[3]
-PATH = ROOT / 'openspec/changes/restore-company-profile-llm-led-generalization/workpaper-prospective20-closeout-20261128/prospective20_operator.py'
+PATH = ROOT / 'openspec/changes/archive/2026-12-28-restore-company-profile-llm-led-generalization/workpaper-prospective20-closeout-20261128/prospective20_operator.py'
 SPEC = importlib.util.spec_from_file_location('six_fy_operator_test', PATH)
 OP = importlib.util.module_from_spec(SPEC)
 SPEC.loader.exec_module(OP)
