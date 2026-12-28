@@ -1,8 +1,8 @@
 # 财务数据系统专项文档
 
-> 更新日期：2026-11-15（退市维护边界补充）
+> 更新日期：2026-12-28（API 消费口径与体检结果补充）
 > 适用范围：A 股 `SSE / SZSE / BSE` 财务报表结构化获取、字段映射、统一存储、本地核心层全量导入与后续运维。  
-> 配套工程文档：`implementation_plan.md`、`docs/development/research_data_engine_execution.md`、`config/10_research.json`
+> 配套工程文档：`docs/architecture.md`、`docs/development/research_data_engine_execution.md`、`docs/api/restful_api.md`、`config/10_research.json`
 
 ## 1. 当前结论
 
@@ -26,6 +26,7 @@
 - Manifest 现在记录每个标的的 `listed_date / delisted_date` 和报告期生命周期排除项；上市前历史期、退市后未披露期会进入 accepted source gap，不再被误判为字段映射失败。
 - Manifest 后续还必须接收财务披露公告事件：当 CNInfo 公告证明公司存在定期报告无法按期披露、停牌、退市风险警示或可能终止上市等事项时，对应报告期可标记为 `periodic_report_delayed_or_suspended`，作为“披露异常导致的正常待补”处理；该分类不能替代字段映射修复。
 - L1 写入允许受控派生 `net_income_parent`：优先使用直接字段；若只有 `净利润 + 少数股东损益`，按 `归母净利润 = 净利润 - 少数股东损益` 派生；若没有少数股东损益和少数股东权益披露，才允许以 `净利润` 作为归母净利润，并在 lineage 中标记 `net_income_total_when_no_minority_interest_disclosed`。
+- **API 消费时点口径（REQ-03.1）**：财务事实按 `(instrument_id, [statement_type,] report_period)` 单版本存储，后续重述会覆盖同一报告期旧值，不保存完整历史修订 vintage（消费侧应登记 `FUNDAMENTAL_REVISION_BIAS`）。PIT 过滤必须以 `data_available_date` 为准——只读体检脚本 `scripts/check_quote_api_data_quality.py`（2026-12-28 实测）显示 `financial_core_facts_hot` 与 `financial_facts` 的 `data_available_date` 空值率均为 `0.0000%`，而 `publish_date` 空值率分别为 `82.1808%`（`54,347 / 66,131`）与 `3.6226%`（`2,396 / 66,141`）。
 
 ## 2. 数据库与存储边界
 

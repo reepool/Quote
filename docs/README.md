@@ -26,7 +26,8 @@
 - `docs/features/quote_maintenance.md`：日线行情维护、历史回补、单标的下载和缺口处理
 - `docs/features/trading_calendar_management.md`：交易日历
 - `docs/development/instrument_master_sync.md`：证券主数据同步与治理
-- `docs/development/stock_adjustment_factor_framework.md`：复权因子当前框架
+- `docs/development/stock_adjustment_factor_framework.md`：复权因子当前框架（current）
+- `docs/development/a_share_canonical_factor_operations.md`：A 股主复权因子运维说明（runbook）
 
 ## 研究数据域
 
@@ -41,7 +42,8 @@
 - `docs/development/company_profile_industry_research_method.md`：通用链通过后的行业增强，不能阻塞基础交付。
 - `docs/development/company_profile_common_semantic_model.md`：历史实现和可复用模型参考，现行语义以产品总需求为准。
 - `docs/development/shared_pdf_processing.md`：共享 PDF 解析、选择性 OCR、CPU/GPU canary 与回滚
-- `docs/development/common_llm_gateway_architecture.md`：公共 LLM 网关
+- `docs/development/common_llm_gateway_architecture.md`：公共 LLM 网关架构与接口（current）
+- `docs/development/common_llm_gateway_usage.md`：公共 LLM 网关双池配置与使用说明（runbook）
 - `docs/development/fx_market_data_requirements.md`：外汇数据域
 - `docs/development/commodity_futures_market_data_requirements.md`：商品期货数据域
 - `docs/development/special_commodity_market_data_requirements.md`：特殊商品数据域
@@ -61,4 +63,4 @@
 - runbook 必须包含当前可执行命令；
 - 未完成 requirements 由对应 OpenSpec change 管理；
 - 已完成的需求稿、调查、回执和迁移记录在有效内容合并后删除；
-- 文档清理与合并由 `consolidate-project-documentation` change 跟踪。
+- W1 文档整理（`consolidate-project-documentation`）已于 2026-12-28 归档，后续按 `docs/development/project_development_governance.md` §8 持续维护。

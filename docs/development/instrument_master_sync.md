@@ -94,7 +94,7 @@ A 股主数据没有独立自动 cron 任务；自动触发主要来自 `daily_d
 - 日更在请求指数行情前先按生命周期状态过滤 `calculation_terminated`、`inactive`、配置跳过的 `stale_no_quote` 指数。
 - 历史指数行情保留，不删除、不 forward-fill 终止日后的数据。
 
-详细需求见 [index_master_governance.md](/home/python/Quote/docs/development/index_master_governance.md)。
+完整规范契约见 `openspec/specs/index-master-governance/spec.md` 与 `openspec/specs/a-share-official-stock-master-sources/spec.md`。
 
 ## A 股股票数据源优先级
 

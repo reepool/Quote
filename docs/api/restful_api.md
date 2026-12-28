@@ -122,7 +122,7 @@ http://localhost:8000/api/v1
 - `start_date`/`end_date` 双端包含。
 - `volume_raw` 为实际成交股数，旧 `volume` 现为其弃用兼容别名；需要原复权成交量的客户端改用 `volume_adj`。`amount` 为实际成交币种金额，复权不改变它和 `volume_raw`，`stats` 成交量也聚合原始股数。
 - `currency` 和顶层 `units` 声明价格、金额、股数、百分数及小数比例的单位（例如 A 股价格 `CNY/share`、港股金额 `HKD`）；`price_basis/volume_basis/return_basis` 声明口径。CSV 同样包含新投影列；单位表见 JSON/OpenAPI。
-- `tradestatus`：`1`=正常交易，`0`=停牌；`pre_close` 在除权日为除权调整后的参考价。
+- `tradestatus`：`1`=正常交易，`0`=停牌；`pre_close` 在除权日为除权调整后的参考价。只读体检脚本 `scripts/check_quote_api_data_quality.py`（2026-12-28 实测）显示全库 `daily_quotes.pre_close` 缺失率为 `0.0513%`（`16,362 / 31,904,931`：SSE `0.0904%`、SZSE `0.0616%`、BSE `0.0454%`、HKEX `0.0004%`）。
 - pytdx/Tencent 不提供的换手率以 `turnover=null` 返回；其历史占位 0 仅在读投影中归一，并记录缺失原因、将质量分上限设为 0.9。其他来源的真实 0 保留。质量归一及所有过滤先于统计、分页，`include_quality=false` 只隐藏质量字段，不绕过 `min_quality_score`。
 - 无论换手率是否可用，未知或非有限质量分均保守返回 `quality_score=0` 并标注缺失原因，不由响应模型补成满分。
 
@@ -516,7 +516,7 @@ curl "http://localhost:8000/api/v1/research/company/600000.SH/financial-statemen
 
 时点性（PIT）口径说明：
 - 财务事实按 `(instrument_id, [statement_type,] report_period)` 单版本存储，**后续重述会覆盖同一报告期的旧值**（不保留完整修订 vintage）。
-- `data_available_date` 记录该值对市场首次可见的时间；`publish_date` 为披露日。
+- `data_available_date` 记录该值对市场首次可见的时间；`publish_date` 为披露日。只读体检脚本 `scripts/check_quote_api_data_quality.py`（2026-12-28 实测）显示：`financial_core_facts_hot` 中 `publish_date` 空值率为 `82.1808%`（`54,347 / 66,131`）、`financial_facts` 中 `publish_date` 空值率为 `3.6226%`（`2,396 / 66,141`），而两表 `data_available_date` 空值率均为 **`0.0000%`**；消费侧做 PIT 过滤必须以 `data_available_date` 为准，不应直接依赖 `publish_date`。
 - 因此当前口径为"披露时点已知（disclosure-only）"，对"重述"不成立——量化侧应据此登记 `FUNDAMENTAL_REVISION_BIAS`。完整 vintage 留痕（REQ-03.2）为暂缓项，且历史修订无法回溯回补，只能前向积累。
 
 示例：

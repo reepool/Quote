@@ -1,7 +1,7 @@
 # 投研数据引擎实施主线与工程化推进文档
 
-> 更新日期：2026-06-02
-> 配套需求文档：[implementation_plan.md](/home/python/Quote/implementation_plan.md)
+> 更新日期：2026-12-28（补充 API 消费时点口径并清理过时路径引用）
+> 配套架构与规范：[docs/architecture.md](/home/python/Quote/docs/architecture.md)、[openspec/specs/](/home/python/Quote/openspec/specs/)
 > 配套配置：[config/10_research.json](/home/python/Quote/config/10_research.json)
 > 财务数据专项文档：[financial_data_system.md](/home/python/Quote/docs/financial_data_system.md)
 > OpenSpec 状态：active change `add-hkex-instrument-master-sync` 已进入实现阶段，用于建设港股专用主数据系统。
@@ -23,23 +23,27 @@
 > 已归档官方申万主源变更包：`openspec/changes/archive/2026-04-19-add-official-shenwan-membership-source/`
 > 已归档行业加固变更包：`openspec/changes/archive/2026-04-18-harden-research-industry-standard-rollout/`
 > 已归档基线变更包：`openspec/changes/archive/2026-04-18-implement-research-data-engine-phase1/`
-> 配套验证记录：[research_shadow_sync_validation.md](/home/python/Quote/docs/development/research_shadow_sync_validation.md)
 > 代理补丁运维说明：[proxy_patch_runtime.md](/home/python/Quote/docs/development/proxy_patch_runtime.md)
 
 ---
 
 ## 1. 文档定位
 
-这份文档不替代 `implementation_plan.md`。
+本文档与架构文档、OpenSpec 主规范和运行配置的分工如下：
 
-两者分工如下：
-
-- `implementation_plan.md`
-  - 负责回答“为什么做、做什么、边界是什么、总体架构如何设计”
+- `docs/architecture.md` 与 `openspec/specs/`
+  - 负责回答“当前系统边界、权威能力契约与总体架构如何设计”（原根目录 `implementation_plan.md` 已按 W1 退场，历史记录保留于 Git）
 - 本文档
-  - 负责回答“先做什么、后做什么、当前做到哪一步、下一步按什么主线继续推进”
+  - 负责回答“投研数据引擎各域的实施主线、当前工程口径与推进顺序”
 - `config/10_research.json`
   - 负责把当前阶段的研究域模块开关、源优先级、预算策略、技术分析参数固化为可执行默认值
+
+### 1.1 研究 API 消费时点口径与已知局限（REQ-03.1 / 07.1 / 09.1 / 09.3）
+
+- **财务单版本与可得日（REQ-03.1）**：财务事实按 `(instrument_id, [statement_type,] report_period)` 单版本保存，重述覆盖旧值（非完整修订 vintage）；`data_available_date` 覆盖 `100%`（2026-12-28 实测空值率 `0.0000%`），而 `publish_date` 在 `financial_core_facts_hot` 空值率达 `82.1808%`（`financial_facts` 为 `3.6226%`），PIT 筛选必须使用 `data_available_date`。
+- **行业当前态 vs 时点态（REQ-07.1 / 07.2）**：`industry_memberships` 仅代表当前最新申万归属（不可用于历史回测行业中性化）；历史时点查询必须调用 `GET /api/v1/research/company/{instrument_id}/industry/as-of?as_of_date=YYYY-MM-DD`（基于 `industry_classification_history` 推导 `effective_date` / `expiry_date` 区间，早于首条记录返回 `404` 不回退当前态）。
+- **估值历史 PIT 与重述 caveat（REQ-09.1）**：`valuation_service` 计算每个 `as_of_date` 估值点时严格按 `data_available_date <= as_of_date` 过滤财务事实（披露时点 PIT 成立），但因底层财务为单版本，重述发生后历史估值重算会看到最新修订值（重述 caveat 需在研究侧知情）。`pe_forward / ps_forward` 无历史预测 vintage，仅作展示用途。
+- **估值分位时点性（REQ-09.3）**：`GET /api/v1/research/company/{instrument_id}/valuation/percentile` 严格截取 `valuation_date <= as_of_date` 的过去 N 个季度本地 `valuation_history` 现场计算，不引入未来交易日窗口，但同样继承上述财务单版本重述 caveat。
 
 本文件应作为后续推进投研数据引擎时的工程主线文档。任何新增开发，原则上都要先能映射到这里的主线任务，再进入编码。
 

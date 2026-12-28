@@ -338,17 +338,17 @@ W2 标识/主数据/股票日历
 
 | 工作流 | Change | 状态 | 依赖 |
 |---|---|---|---|
-| W1 | `consolidate-project-documentation` | active（12/19） | 无 |
+| W1 | `consolidate-project-documentation` | archived（2026-12-28，19/19） | 无 |
 | W2 | `unify-instrument-master-and-identity-boundaries` | apply-ready（0/16） | W1 |
 | W3 | `unify-quote-maintenance-command-paths` | apply-ready（0/23） | W2 |
-| W4 | `extract-research-application-services` | apply-ready（0/22） | W2 |
-| W5 | `decompose-research-storage-repositories` | apply-ready（0/23） | W4（按已验收域切片可穿插） |
-| W6 | `extract-corporate-action-application-services` | apply-ready（0/20） | W2 |
-| W7 | `split-scheduler-domain-task-adapters` | apply-ready（0/25） | W3、W4、W6 |
-| W9 | `split-api-domain-route-adapters` | apply-ready（0/14） | W2、W3、W4、W6 |
-| W8 | `retire-obsolete-entry-points-and-tools` | apply-ready（0/18） | W1-W7、W9 |
+| W4 | `extract-research-application-services` | deferred（0/22，按业务变更触发纵向切片） | W2 |
+| W5 | `decompose-research-storage-repositories` | deferred（0/23，按已验收域切片穿插） | W4 |
+| W6 | `extract-corporate-action-application-services` | deferred（0/20，稳定运行期不单独硬拆） | W2 |
+| W7 | `split-scheduler-domain-task-adapters` | deferred（0/25，按应用服务迁出渐进拆分） | W3、W4、W6 |
+| W9 | `split-api-domain-route-adapters` | deferred（0/14，按应用服务迁出渐进拆分） | W2、W3、W4、W6 |
+| W8 | `retire-obsolete-entry-points-and-tools` | apply-ready（0/18，仓库卫生项可先行轻量清理） | W1-W7、W9 |
 
-Program 状态使用 planned、apply-ready、active、blocked、complete、archived。OpenSpec CLI 会把“工件已齐全但尚无 task 完成”的 change 显示为 `in-progress`；本计划将 `completedTasks=0` 且尚未进入实施的 change 记为 apply-ready，而不是 active。任一时刻原则上只允许一个直接修改同一核心文件集合的 change 处于 active。
+Program 状态使用 planned、apply-ready、active、blocked、deferred、complete、archived。OpenSpec CLI 会把“工件已齐全但尚无 task 完成”的 change 显示为 `in-progress`；本计划将 `completedTasks=0` 且尚未进入实施的 change 记为 apply-ready 或 deferred（业务优先策略下按需触发纵向切片，不空转全仓重构），而不是 active。W1 未决清理候选（`business_profile_*`/`pdf_*` 等受 ARCH-17 阻塞，`historical_backfill_roadmap.md` 受 C 类指数成分回填阻塞，`quote_api_data_*` 回执受 `open_issues_backlog.md` 引用）已登记于 `openspec/changes/archive/2026-12-28-consolidate-project-documentation/evidence/w1-disposition-matrix.md`。任一时刻原则上只允许一个直接修改同一核心文件集合的 change 处于 active。
 
 ## 10. 非目标
 

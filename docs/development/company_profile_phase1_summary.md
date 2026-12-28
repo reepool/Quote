@@ -67,36 +67,25 @@ Phase 1 严格遵循 `docs/development/project_development_governance.md` 的单
   - `validate-shareholder-exposure-supply-chain`
 - **其他子系统已归档（75 项）**：覆盖公共 LLM 双池网关、行情源接入与缺口治理、复权因子与公司行为、财务数据 L1/L2、特殊商品与期货、外汇、申万行业分类、研究数据库与 API 基线等已全部完成的功能变更。
 
-### 仍处于进行中/待实施的 OpenSpec Change（共 19 项）
+### 仍处于进行中/待实施的 OpenSpec Change（截至 2026-12-28 A/B 结项后，共 11 项）
 
-以下 19 项仍保留在 `openspec/changes/` 下，按业务域与进度分类说明：
+> 2026-12-28 追加结项：已完成全部 **9 项 A/B 类** OpenSpec 的生产验收、分支合入（`cut-financial-reconciliation-read-amplification` 阶段二 `b5896bf0` 已合入 `master`）、历史血统备份表清理（`financials.db` 释放 ~6.27 GB 可复用页）、W1 25 份过时文档退场与主规范归档（`openspec/specs/` 增至 **146/146 严格通过**）。已归档的 9 项位于 `openspec/changes/archive/2026-12-28-*/`：`align-cninfo-llm-businesses-with-dual-pool`、`backfill-financial-fact-lineage`、`accelerate-financial-readiness-queries`、`prioritize-a-share-official-stock-master-sources`、`unify-cninfo-access-modes`、`cut-financial-reconciliation-read-amplification`、`isolate-long-tasks-from-api-event-loop`、`add-quote-api-data-capability-improvements`、`consolidate-project-documentation`。
 
-#### A. 接近收口——主体代码已完成，仅剩生产观测/回放/运维验收（6 项）
-1. **`align-cninfo-llm-businesses-with-dual-pool`**（`14/15`）：主体双池接入已完成，仅余 1 项可选的 CNInfo 真实公告标题 holdout 对比评估。
-2. **`backfill-financial-fact-lineage`**（`10/12`）：财务事实血缘回填已实施，余连续两个周日自然调度验收后清理备份表及最终 `openspec validate` 审核。
-3. **`unify-cninfo-access-modes`**（`22/24`）：CNInfo 访问模式统一已落地，余生产观察后决定是否开启结构化源开关及可选的公告扫描离主循环拆分。
-4. **`prioritize-a-share-official-stock-master-sources`**（`35/38`）：A 股官方主数据优先路由基本完工，余终态官方证据审计后放开 lifecycle 写权限、切换生产默认官方优先及规范归档。
-5. **`backfill-core-index-constituent-history`**（`17/20`）：核心指数历史成分回填工具就绪，余分批配额安全执行生产回填、生产数据一致性验收及台账更新。
-6. **`isolate-long-tasks-from-api-event-loop`**（`17/21`）：长任务 worker 事件循环隔离已上线，余生产重启中断安全复核、真实对账运行期 API p95 / GIL 争用实测及是否升级进程隔离的决策记录。
+当前 `openspec/changes/` 仅余 11 项未归档变更：
 
-#### B. 进行中——已完成部分切片，仍有开发与验证待续（3 项）
-7. **`accelerate-financial-readiness-queries`**（`13/19`）：财务就绪查询加速已做前期优化，余备份库建索引压测、生产授权窗口建索引与周日对账时长 ≤2.5h 验收。
-8. **`add-quote-api-data-capability-improvements`**（`18/25`）：量化平台 13 项 API 能力改进核心代码已落地，余只读体检脚本、文档口径补齐、`003_add_lot_tick_size.sql` 幂等复核、端到端与 OpenAPI 回归校验。
-9. **`consolidate-project-documentation`**（`12/19`）：项目文档总整理已推进过半（本次 Phase 1 结项已完成公司画像域清理与 82 项归档），余主数据/公司行为/LLM/备份文档族收口、`implementation_plan.md` 处置矩阵及 `framework_refactoring_program.md` W1 状态更新。
-
-#### C. 规划就绪——尚未启动实施的专项与框架重构（10 项）
-- **数据能力与性能专项（2 项）**：
-  10. **`cut-financial-reconciliation-read-amplification`**（`0/29`）：治理 `financial_disclosure_reconciliation_sync` 读放大与 5 小时超时问题。
-  11. **`define-equity-trading-calendar-status`**（`0/7`）：明确股票/港股交易日历三态语义（明确休市 vs 日历缺项 vs 读取失败），防止休市日行情误入库。
-- **架构收敛与模块化重构（`framework_refactoring_program.md` 规划，8 项）**：
-  12. **`unify-instrument-master-and-identity-boundaries`**（`0/16`）：统一证券主数据与跨市场代码后缀边界。
-  13. **`unify-quote-maintenance-command-paths`**（`0/23`）：收敛日线行情维护与缺口检测/修复命令链。
-  14. **`decompose-research-storage-repositories`**（`0/23`）：按数据域拆分 `ResearchStorageManager` 巨型仓储。
-  15. **`extract-corporate-action-application-services`**（`0/20`）：抽离公司行为观测、裁决与复权因子重建应用服务。
-  16. **`extract-research-application-services`**（`0/22`）：将研究查询/同步编排从 `DataManager` 抽离。
-  17. **`split-api-domain-route-adapters`**（`0/14`）：将 4,800 行 `api/routes.py` 按领域拆分路由适配器。
-  18. **`split-scheduler-domain-task-adapters`**（`0/25`）：将 `ScheduledTasks` 领域任务适配器按域拆分。
-  19. **`retire-obsolete-entry-points-and-tools`**（`0/18`）：退场遗留兼容入口、一次性迁移与根级探测脚本。
+- **数据能力与回填专项（C 类，2 项）**：
+  1. **`define-equity-trading-calendar-status`**（`0/7`）：明确 A 股/港股交易日历三态语义（明确休市 vs 日历缺项 vs 读取失败），防止休市日行情误入库（P0 优先推进）。
+  2. **`backfill-core-index-constituent-history`**（`17/20`）：核心宽基指数（HS300/ZZ500/SZ50）历史成分配额安全分批生产回填、一致性校验与台账更新（P1 推进）。
+- **架构收敛与模块化重构（D 类，9 项）**：
+  3. **`retire-legacy-business-profile-architecture`**（`0/26`，ARCH-17 活跃规划）：分阶段退场遗留 `business_profile_*` 及 Phase 1 前旧模块。
+  4. **`unify-instrument-master-and-identity-boundaries`**（`0/16`，W2 `apply-ready`）：统一证券主数据与跨市场代码后缀边界。
+  5. **`unify-quote-maintenance-command-paths`**（`0/23`，W3 `apply-ready`）：收敛日线行情维护与缺口检测/修复命令链。
+  6. **`decompose-research-storage-repositories`**（`0/23`，W5 `deferred`）：按数据域拆分 `ResearchStorageManager` 巨型仓储。
+  7. **`extract-corporate-action-application-services`**（`0/20`，W6 `deferred`）：抽离公司行为观测、裁决与复权因子重建应用服务。
+  8. **`extract-research-application-services`**（`0/22`，W4 `deferred`）：将研究查询/同步编排从 `DataManager` 抽离。
+  9. **`split-api-domain-route-adapters`**（`0/14`，W9 `deferred`）：将 `api/routes.py` 按领域拆分路由适配器。
+  10. **`split-scheduler-domain-task-adapters`**（`0/25`，W7 `deferred`）：将 `ScheduledTasks` 领域任务适配器按域拆分。
+  11. **`retire-obsolete-entry-points-and-tools`**（`0/18`，W8 `apply-ready`）：退场遗留兼容入口、一次性迁移与根级探测脚本。
 
 ---
 
