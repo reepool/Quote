@@ -71,6 +71,36 @@
 - **WHEN** 进程在 PIT 刷新完成前退出并随后恢复
 - **THEN** 恢复流程 SHALL 找到全部未清除的 dirty pair 并继续刷新
 - **AND** 已成功刷新且已清除标记的 pair MUST NOT 被重复记为未完成
+- **AND** 启动恢复 SHALL 按可取消的有限大小分页处理启动水位以内的记录，每个 generation 最多尝试一次；持续失败不得阻塞后面的 pair
+- **AND** 读取启动水位和后续页面时遇到发布锁竞争 SHALL 可取消地等待，而非因短锁超时放弃剩余页面；真实队列错误不得作为锁竞争重试
+
+#### Scenario: A publisher temporarily holds the disclosure fence
+
+- **WHEN** 发布者持有 PIT 恢复锁，另一任务要提交披露状态
+- **THEN** 披露任务 SHALL 可取消地等待锁，不得绕过意图落盘后再提交的顺序
+- **AND** 真正的意图持久化错误 SHALL 按错误处理，不得当作锁竞争重试
+
+#### Scenario: External inputs change between pair publications
+
+- **WHEN** 已读取的交易日历、估值或财务输入在后续 pair 发布前变化
+- **THEN** 系统 SHALL 用新输入重新推导或保留待恢复意图
+- **AND** MUST NOT 用旧输入覆盖新 panel 行或以旧结果清除待恢复意图
+
+#### Scenario: An external SQLite writer races a queued panel commit
+
+- **WHEN** 待恢复 pair 的发布依赖配置的外部日历或估值 SQLite 数据库
+- **THEN** 发布者 MUST 在原读取连接校验版本前取得每个外部数据库的非阻塞写保留，并持有到 panel 提交和标记确认完成；与 financials 同文件的输入由 panel 写事务保护到其提交点
+- **AND** 同文件别名 MUST NOT 重复取锁；无法确认或取得保护的输入 SHALL 使本次发布失败并保留意图，且 MUST NOT 修改外部表数据
+
+#### Scenario: An ordinary PIT write encounters a lagging optional schema
+
+- **WHEN** 非队列的 `refresh_pairs` 或 `build_full` 无法查询不兼容的可选日历或估值表
+- **THEN** 系统 SHALL 保留既有降级输出：无日历时 `effective_at` 为空，无估值时继续用可用的事实锚点进行派生
+
+#### Scenario: Batching has not passed the release gate
+
+- **WHEN** 没有经授权启用 PIT 合并刷新
+- **THEN** 系统 SHALL 逐 pair 刷新新写入和已有待恢复意图，保持持久化和取消语义
 
 #### Scenario: One pair in a batch fails
 

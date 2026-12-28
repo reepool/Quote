@@ -2562,7 +2562,7 @@ def test_candidate_loop_cancellation_does_not_wait_for_200_rows(
             request_cancel()
         return {"ready": True, "missing_fields": []}
 
-    def record(**kwargs):
+    async def record(**kwargs):
         records.append(kwargs["candidate"].key)
         if len(records) == 1 and phase == "apply_candidates":
             request_cancel()
@@ -2651,8 +2651,8 @@ def test_sync_cancellation_mid_apply_keeps_committed_progress(tmp_path, monkeypa
 
     original_record = service._record_candidate_state
 
-    def record(**kwargs):
-        outcome = original_record(**kwargs)
+    async def record(**kwargs):
+        outcome = await original_record(**kwargs)
         if len(storage.states) == 2:
             asyncio.get_running_loop().call_soon(
                 asyncio.current_task().cancel, "mid-apply stop",

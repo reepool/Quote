@@ -26,14 +26,18 @@ absent (it is currently unpopulated in the wide table).
 
 from __future__ import annotations
 
+import asyncio
 import bisect
 import json
 import logging
 import sqlite3
-from contextlib import closing
+from contextlib import ExitStack, closing, nullcontext
+from dataclasses import dataclass, field
 from datetime import date, timedelta
+from pathlib import Path
 from typing import Any, Dict, Iterable, List, Optional, Sequence, Tuple
 
+from research.financial_pit_dirty import DisclosurePitDirty, Pair
 from utils.date_utils import get_shanghai_time
 from research.financial_read_projection import pit_ratio_projection
 
@@ -279,6 +283,85 @@ def _period_lag(later_period: str, earlier_period: str) -> Optional[int]:
 # ------------------------------------------------------------------ store
 
 
+def _file_identity(path: Path) -> tuple[int, int] | None:
+    try:
+        st = path.stat()
+    except FileNotFoundError:
+        return None
+    return st.st_dev, st.st_ino
+
+
+def _data_version(connection: sqlite3.Connection) -> int:
+    return connection.execute("PRAGMA data_version").fetchone()[0]
+
+
+@dataclass
+class _SourceRead:
+    connection: sqlite3.Connection | None
+    identity: tuple[int, int] | None
+    version: int | None
+
+
+@dataclass
+class _PairInputs:
+    handles: ExitStack
+    timeout: float = 30
+    strict_external: bool = False
+    sources: dict[Path, _SourceRead] = field(default_factory=dict)
+    trading_days: dict[str, list[str]] | None = None
+    valuation_series: dict[str, list[tuple[str, float]] | None] = field(default_factory=dict)
+    siblings: dict[str, dict[str, dict[str, Any]]] = field(default_factory=dict)
+
+    def open_source(self, path: str) -> sqlite3.Connection | None:
+        # Compare data_version only on the connection that read the input.
+        file = Path(path).absolute()
+        if file not in self.sources:
+            identity = _file_identity(file)
+            connection = None
+            version = None
+            if identity is not None:
+                connection = self.handles.enter_context(closing(sqlite3.connect(
+                    f"{file.as_uri()}?mode=ro", uri=True, timeout=self.timeout,
+                )))
+                version = _data_version(connection)
+            self.sources[file] = _SourceRead(connection, identity, version)
+        return self.sources[file].connection
+
+    def sources_current(self) -> bool:
+        return all(
+            _file_identity(path) == source.identity
+            and (source.connection is None or _data_version(source.connection) == source.version)
+            for path, source in self.sources.items()
+        )
+
+    def reserve_external_writers(self, reservations: ExitStack, financial_path: Path) -> None:
+        """Fence SQLite commits, not out-of-band filesystem replacement."""
+        paths = set()
+        for path in self.sources:
+            canonical = path.resolve(strict=True)
+            if canonical.stat().st_nlink != 1:
+                # SQLite WAL/journal names depend on the filename, not the
+                # inode. A hard-link alias is not a proven writer fence.
+                raise RuntimeError(f"cannot fence hard-linked PIT source: {path}")
+            if canonical != financial_path:
+                paths.add(canonical)
+        for path in sorted(paths):
+            reservation = reservations.enter_context(closing(sqlite3.connect(
+                f"{path.as_uri()}?mode=rw", uri=True, timeout=0,
+            )))
+            # No rows are written or committed on these handles. Closing the
+            # transaction releases the lock, including on partial acquisition.
+            reservation.execute("BEGIN IMMEDIATE")
+        if not self.sources_current():
+            raise RuntimeError("external inputs changed during PIT preparation")
+
+    def discard_external_cache(self) -> None:
+        self.handles.close()
+        self.sources.clear()
+        self.trading_days = None
+        self.valuation_series.clear()
+
+
 class FinancialPitPanelStore:
     """Single write owner of the ``financial_pit_panel`` table."""
 
@@ -309,8 +392,10 @@ class FinancialPitPanelStore:
         ("share_candidates_json", "TEXT"),
     )
 
-    def initialize(self) -> None:
+    def initialize(self, *, busy_timeout_ms: Optional[int] = None) -> None:
         with closing(self.connect()) as connection:
+            if busy_timeout_ms is not None:
+                connection.execute(f"PRAGMA busy_timeout={int(busy_timeout_ms)}")
             connection.executescript(FINANCIAL_PIT_PANEL_SCHEMA_SQL)
             existing = {
                 row[1]
@@ -491,7 +576,7 @@ class FinancialPitPanelStore:
         return anchors
 
     def _load_valuation_shares(
-        self, instrument_ids: Sequence[str]
+        self, instrument_ids: Sequence[str], *, inputs: _PairInputs | None = None,
     ) -> Dict[str, List[Tuple[str, float]]]:
         """Implied total shares (market_cap / close_price) per instrument.
 
@@ -507,11 +592,9 @@ class FinancialPitPanelStore:
             return shares
         ids = list(instrument_ids)
         try:
-            with closing(
-                sqlite3.connect(
-                    f"file:{self.valuation_db_path}?mode=ro", uri=True, timeout=30
-                )
-            ) as connection:
+            with self._external_read(self.valuation_db_path, inputs) as connection:
+                if connection is None:
+                    return shares
                 for start in range(0, len(ids), 500):
                     chunk = ids[start : start + 500]
                     placeholders = ",".join("?" for _ in chunk)
@@ -531,6 +614,8 @@ class FinancialPitPanelStore:
                             (str(as_of_date)[:10], float(market_cap) / float(close_price))
                         )
         except sqlite3.Error as exc:
+            if inputs is not None and inputs.strict_external and not str(exc).startswith("no such table:"):
+                raise
             logger.warning(
                 "financial_pit_panel: valuation shares unavailable (%s); "
                 "falling back to share_capital_amount facts",
@@ -538,17 +623,15 @@ class FinancialPitPanelStore:
             )
         return shares
 
-    def _load_trading_days(self) -> Dict[str, List[str]]:
+    def _load_trading_days(self, *, inputs: _PairInputs | None = None) -> Dict[str, List[str]]:
         """Trading-day lists per exchange for effective-date derivation."""
         trading: Dict[str, List[str]] = {}
         if not self.quotes_db_path:
             return trading
         try:
-            with closing(
-                sqlite3.connect(
-                    f"file:{self.quotes_db_path}?mode=ro", uri=True, timeout=30
-                )
-            ) as connection:
+            with self._external_read(self.quotes_db_path, inputs) as connection:
+                if connection is None:
+                    return trading
                 rows = connection.execute(
                     """
                     SELECT exchange, date
@@ -558,6 +641,8 @@ class FinancialPitPanelStore:
                     """
                 ).fetchall()
         except sqlite3.Error as exc:
+            if inputs is not None and inputs.strict_external and not str(exc).startswith("no such table:"):
+                raise
             logger.warning(
                 "financial_pit_panel: trading calendar unavailable (%s); "
                 "effective_at will be null",
@@ -569,6 +654,12 @@ class FinancialPitPanelStore:
             if iso_day:
                 trading.setdefault(str(exchange), []).append(iso_day)
         return trading
+
+    @staticmethod
+    def _external_read(path: str, inputs: _PairInputs | None):
+        if inputs is not None:
+            return nullcontext(inputs.open_source(path))
+        return closing(sqlite3.connect(f"{Path(path).absolute().as_uri()}?mode=ro", uri=True, timeout=30))
 
     @staticmethod
     def _next_trading_day(
@@ -997,7 +1088,9 @@ class FinancialPitPanelStore:
         """Rebuild the whole panel from source tables (idempotent per version)."""
         built_at = get_shanghai_time().isoformat()
         logger.info("financial_pit_panel: full build started (version=%s)", panel_version)
-        with closing(self.connect()) as connection:
+        with closing(self.connect()) as connection, ExitStack() as handles:
+            inputs = _PairInputs(handles)
+            source_version = _data_version(connection)
             indicator_rows = self._load_indicator_rows(connection)
             disclosure_events = self._load_disclosure_events(connection)
             logger.info(
@@ -1012,28 +1105,31 @@ class FinancialPitPanelStore:
             fact_rows = connection.execute(
                 f"SELECT {_SELECT_FACT_COLUMNS} FROM financial_facts"
             ).fetchall()
-        trading_days = self._load_trading_days()
-        instrument_ids = sorted({row["instrument_id"] for row in fact_rows})
-        logger.info(
-            "financial_pit_panel: loading valuation-implied share counts "
-            "for %d instruments", len(instrument_ids),
-        )
-        valuation_shares = self._load_valuation_shares(instrument_ids)
-        panel_rows = self._derive_all_rows(
-            fact_rows,
-            indicator_rows,
-            disclosure_events,
-            substantive_changes,
-            share_anchor_facts,
-            trading_days,
-            panel_version,
-            built_at,
-            valuation_shares,
-        )
-        with closing(self.connect()) as connection:
-            connection.execute("BEGIN")
+            trading_days = self._load_trading_days(inputs=inputs)
+            instrument_ids = sorted({row["instrument_id"] for row in fact_rows})
+            logger.info(
+                "financial_pit_panel: loading valuation-implied share counts "
+                "for %d instruments", len(instrument_ids),
+            )
+            valuation_shares = self._load_valuation_shares(instrument_ids, inputs=inputs)
+            panel_rows = self._derive_all_rows(
+                fact_rows,
+                indicator_rows,
+                disclosure_events,
+                substantive_changes,
+                share_anchor_facts,
+                trading_days,
+                panel_version,
+                built_at,
+                valuation_shares,
+            )
+            connection.execute("BEGIN IMMEDIATE")
+            if _data_version(connection) != source_version or not inputs.sources_current():
+                raise RuntimeError("financial inputs changed during full PIT build; retry the rebuild")
             connection.execute("DELETE FROM financial_pit_panel")
             self._insert_rows(connection, panel_rows)
+            if not inputs.sources_current():
+                raise RuntimeError("external inputs changed during full PIT build; retry the rebuild")
             connection.execute("COMMIT")
         stats = {
             "rows": len(panel_rows),
@@ -1061,109 +1157,194 @@ class FinancialPitPanelStore:
                 normalized.append(key)
         if not normalized:
             return {"refreshed": 0}
-        trading_days = self._load_trading_days()
-        valuation_shares = self._load_valuation_shares(
-            sorted({instrument_id for instrument_id, _ in normalized})
-        )
         refreshed = 0
-        with closing(self.connect()) as connection:
-            for instrument_id, period in normalized:
-                row = connection.execute(
-                    f"""
-                    SELECT {_SELECT_FACT_COLUMNS}
-                    FROM financial_facts
-                    WHERE instrument_id = ? AND report_period = ?
-                    """,
-                    (instrument_id, period),
-                ).fetchone()
-                if row is None:
-                    connection.execute(
-                        """
-                        DELETE FROM financial_pit_panel
-                        WHERE instrument_id = ? AND report_period = ?
-                        """,
-                        (instrument_id, period),
-                    )
-                    continue
-                item = dict(row)
-                indicator = connection.execute(
-                    f"""
-                    SELECT {', '.join(_RATIO_COLUMNS)}
-                    FROM financial_indicator_snapshots
-                    WHERE instrument_id = ? AND report_period = ?
-                    """,
-                    (instrument_id, period),
-                ).fetchone()
-                if indicator is not None:
-                    item.update(dict(indicator))
-                event = self._load_single_event(connection, instrument_id, period)
-                last_change = self._load_single_change(connection, instrument_id, period)
-                base = self.build_row(
-                    item,
-                    disclosure_event=event,
-                    last_change_at=last_change,
-                    panel_version=panel_version,
-                    built_at=built_at,
-                )
-                exchange = str(base.get("exchange") or "SSE")
-                base["effective_at"] = self._next_trading_day(
-                    trading_days.get(exchange, trading_days.get("SSE", [])),
-                    base["available_at"],
-                )
-                siblings = self._load_sibling_periods(connection, instrument_id)
-                share_entry = self._load_single_share_facts(
-                    connection, instrument_id, period
-                )
-                self._apply_derivations(
-                    base,
-                    item,
-                    siblings,
-                    share_entry,
-                    valuation_shares.get(instrument_id),
-                )
-                columns = list(base.keys())
-                placeholders = ",".join("?" for _ in columns)
-                column_list = ",".join(columns)
-                updates = ",".join(
-                    f"{name}=excluded.{name}"
-                    for name in columns
-                    if name not in ("instrument_id", "report_period")
-                )
-                connection.execute(
-                    f"""
-                    INSERT INTO financial_pit_panel ({column_list})
-                    VALUES ({placeholders})
-                    ON CONFLICT(instrument_id, report_period) DO UPDATE SET {updates}
-                    """,
-                    tuple(base.values()),
-                )
-                refreshed += 1
-            # closing() no longer auto-commits (the previous bare `with conn:`
-            # did); commit explicitly so upserts and deletes persist
+        with closing(self.connect()) as connection, ExitStack() as handles:
+            inputs = _PairInputs(handles)
+            for index, pair in enumerate(normalized):
+                if index == 0:
+                    source_version = _data_version(connection)
+                row = self._prepare_pair(connection, pair, inputs, panel_version, built_at)
+                if index == 0:
+                    # Preserve this caller's one transaction per refresh. The
+                    # first derivation ran before SQLite took the write lock;
+                    # repeat it only if a competing commit invalidated it.
+                    connection.execute("BEGIN IMMEDIATE")
+                    if _data_version(connection) != source_version or not inputs.sources_current():
+                        inputs.siblings.clear()
+                        inputs.discard_external_cache()
+                        built_at = get_shanghai_time().isoformat()
+                        row = self._prepare_pair(connection, pair, inputs, panel_version, built_at)
+                self._write_pair(connection, pair, row)
+                refreshed += row is not None
+            if not inputs.sources_current():
+                raise RuntimeError("external inputs changed during PIT refresh; retry the refresh")
             connection.commit()
         return {"refreshed": refreshed, "built_at": built_at}
 
+    async def refresh_disclosure_batch(
+        self, dirty: DisclosurePitDirty, generations: dict[Pair, int]
+    ) -> None:
+        """Share inputs but publish each pair independently under its intent fence."""
+        if dirty.db_path != Path(self.db_path).resolve():
+            raise ValueError("PIT recovery queue does not match the panel database")
+        with closing(self.connect()) as connection, ExitStack() as handles:
+            inputs = _PairInputs(handles, timeout=0, strict_external=True)
+            # Don't hold the sidecar lock through SQLite's usual 60s busy wait.
+            # FULL flushes the business WAL before the separate durable ack.
+            connection.execute("PRAGMA busy_timeout=0")
+            connection.execute("PRAGMA synchronous=FULL")
+            previous_version = None
+            for pair, generation in generations.items():
+                await asyncio.sleep(0)
+                try:
+                    version = _data_version(connection)
+                    if version != previous_version:
+                        inputs.siblings.clear()
+                    previous_version = version
+                    if not inputs.sources_current():
+                        inputs.discard_external_cache()
+                    row = self._prepare_pair(
+                        connection, pair, inputs, "v1", get_shanghai_time().isoformat(),
+                    )
+                    # Keep source reservations through both the panel commit
+                    # and the sidecar ack. Financial/same-file inputs are
+                    # protected through the panel commit by its own writer.
+                    with ExitStack() as reservations, dirty.publish(pair, generation, wait=0) as current:
+                        if not current:
+                            continue
+                        # Lock before verifying the read version. Another PIT
+                        # caller or source writer may have committed meanwhile.
+                        with connection:
+                            connection.execute("BEGIN IMMEDIATE")
+                            if _data_version(connection) != version:
+                                raise RuntimeError("financial inputs changed during PIT preparation")
+                            if row is not None:
+                                inputs.reserve_external_writers(reservations, dirty.db_path)
+                            self._write_pair(connection, pair, row)
+                except Exception as exc:
+                    logger.warning("financial_pit_panel: disclosure pair %s remains pending: %s", pair, exc)
+                    try:
+                        dirty.defer(pair, generation)
+                    except Exception:
+                        logger.exception("financial_pit_panel: could not rotate pending pair %s", pair)
+
+    def _prepare_pair(
+        self, connection: sqlite3.Connection, pair: Pair, inputs: _PairInputs,
+        panel_version: str, built_at: str,
+    ) -> dict[str, Any] | None:
+        instrument_id, period = pair
+        row = connection.execute(
+            f"""
+            SELECT {_SELECT_FACT_COLUMNS}
+            FROM financial_facts
+            WHERE instrument_id = ? AND report_period = ?
+            """,
+            (instrument_id, period),
+        ).fetchone()
+        if row is None:
+            return None
+        if inputs.trading_days is None:
+            inputs.trading_days = self._load_trading_days(inputs=inputs)
+        if instrument_id not in inputs.valuation_series:
+            inputs.valuation_series[instrument_id] = self._load_valuation_shares(
+                [instrument_id], inputs=inputs,
+            ).get(instrument_id)
+        item = dict(row)
+        indicator = connection.execute(
+            f"""
+            SELECT {', '.join(_RATIO_COLUMNS)}
+            FROM financial_indicator_snapshots
+            WHERE instrument_id = ? AND report_period = ?
+            """,
+            (instrument_id, period),
+        ).fetchone()
+        if indicator is not None:
+            item.update(dict(indicator))
+        event = self._load_single_event(connection, instrument_id, period)
+        last_change = self._load_single_change(connection, instrument_id, period)
+        base = self.build_row(
+            item,
+            disclosure_event=event,
+            last_change_at=last_change,
+            panel_version=panel_version,
+            built_at=built_at,
+        )
+        exchange = str(base.get("exchange") or "SSE")
+        base["effective_at"] = self._next_trading_day(
+            inputs.trading_days.get(exchange, inputs.trading_days.get("SSE", [])),
+            base["available_at"],
+        )
+        if instrument_id not in inputs.siblings:
+            inputs.siblings[instrument_id] = self._load_sibling_periods(
+                connection, instrument_id
+            )
+        share_entry = self._load_single_share_facts(
+            connection, instrument_id, period
+        )
+        self._apply_derivations(
+            base,
+            item,
+            inputs.siblings[instrument_id],
+            share_entry,
+            inputs.valuation_series[instrument_id],
+        )
+        return base
+
+    @staticmethod
+    def _write_pair(
+        connection: sqlite3.Connection, pair: Pair, base: dict[str, Any] | None,
+    ) -> None:
+        if base is None:
+            connection.execute(
+                "DELETE FROM financial_pit_panel WHERE instrument_id = ? AND report_period = ?",
+                pair,
+            )
+            return
+        columns = list(base.keys())
+        placeholders = ",".join("?" for _ in columns)
+        column_list = ",".join(columns)
+        updates = ",".join(
+            f"{name}=excluded.{name}"
+            for name in columns
+            if name not in ("instrument_id", "report_period")
+        )
+        connection.execute(
+            f"""
+            INSERT INTO financial_pit_panel ({column_list})
+            VALUES ({placeholders})
+            ON CONFLICT(instrument_id, report_period) DO UPDATE SET {updates}
+            """,
+            tuple(base.values()),
+        )
+
     def _load_sibling_periods(
         self, connection: sqlite3.Connection, instrument_id: str
-    ) -> Dict[str, Dict[str, Any]]:
-        siblings: Dict[str, Dict[str, Any]] = {}
-        for row in connection.execute(
-            f"SELECT {_SELECT_FACT_COLUMNS} FROM financial_facts WHERE instrument_id = ?",
+    ) -> dict[str, dict[str, Any]]:
+        """Load sibling facts with their optional exact-period indicators."""
+        fact_columns = ", ".join(
+            f"fact.{column.strip()}" for column in _SELECT_FACT_COLUMNS.split(",")
+        )
+        ratio_columns = ", ".join(f"indicator.{column}" for column in _RATIO_COLUMNS)
+        rows = connection.execute(
+            f"""
+            SELECT {fact_columns}, {ratio_columns},
+                   indicator.report_period AS indicator_period
+            FROM financial_facts AS fact
+            LEFT JOIN financial_indicator_snapshots AS indicator
+              ON indicator.instrument_id = fact.instrument_id
+             AND indicator.report_period = substr(fact.report_period, 1, 10)
+            WHERE fact.instrument_id = ?
+            ORDER BY fact.report_period
+            """,
             (instrument_id,),
-        ).fetchall():
-            key = str(row["report_period"])[:10]
+        )
+        siblings: dict[str, dict[str, Any]] = {}
+        for row in rows:
             item = dict(row)
-            indicator = connection.execute(
-                f"""
-                SELECT {', '.join(_RATIO_COLUMNS)}
-                FROM financial_indicator_snapshots
-                WHERE instrument_id = ? AND report_period = ?
-                """,
-                (instrument_id, key),
-            ).fetchone()
-            if indicator is not None:
-                item.update(dict(indicator))
-            siblings[key] = item
+            if item.pop("indicator_period") is None:
+                for column in _RATIO_COLUMNS:
+                    item.pop(column)
+            siblings[str(item["report_period"])[:10]] = item
         return siblings
 
     @staticmethod
