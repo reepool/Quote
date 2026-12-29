@@ -17,7 +17,6 @@ import functools
 import hashlib
 import json
 import logging
-import os
 import re
 import sqlite3
 import threading
@@ -944,6 +943,67 @@ class BusinessProfileWorkRepository:
             )
             claimed.append(_decode_work_row(item))
         return tuple(claimed)
+
+    def has_claimable(
+        self,
+        stage: str,
+        *,
+        processing_identity_hash: str | None = None,
+        include_work_ids: Sequence[str] | None = None,
+        exclude_work_ids: Sequence[str] = (),
+    ) -> bool:
+        """Probe queue availability without taking the SQLite writer."""
+
+        normalized_stage = _stage(stage)
+        now_text = get_shanghai_time().isoformat()
+        identity_clause = (
+            "AND processing_identity_hash = ?" if processing_identity_hash else ""
+        )
+        included = (
+            tuple(sorted({str(value) for value in include_work_ids if str(value)}))
+            if include_work_ids is not None
+            else None
+        )
+        inclusion_clause = (
+            "AND work_id IN (" + ",".join("?" for _ in included) + ")"
+            if included
+            else "AND 0"
+            if included is not None
+            else ""
+        )
+        excluded = tuple(
+            sorted({str(value) for value in exclude_work_ids if str(value)})
+        )
+        exclusion_clause = (
+            "AND work_id NOT IN (" + ",".join("?" for _ in excluded) + ")"
+            if excluded
+            else ""
+        )
+        params: list[Any] = [normalized_stage, now_text, now_text]
+        if processing_identity_hash:
+            params.append(str(processing_identity_hash))
+        if included:
+            params.extend(included)
+        params.extend(excluded)
+        with self.storage.get_connection() as conn:
+            self.storage._apply_pragmas(conn)
+            row = conn.execute(
+                f"""
+                SELECT 1 FROM business_profile_work_items
+                WHERE stage = ?
+                  AND (
+                    (status IN ('pending', 'retry_due')
+                     AND (next_attempt_at IS NULL OR next_attempt_at <= ?))
+                    OR (status = 'running' AND lease_expires_at <= ?)
+                  )
+                  {identity_clause}
+                  {inclusion_clause}
+                  {exclusion_clause}
+                LIMIT 1
+                """,
+                tuple(params),
+            ).fetchone()
+        return row is not None
 
     def renew_lease(
         self,

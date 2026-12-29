@@ -45,7 +45,7 @@ The system MUST sever all five architectural coupling bridges before deleting le
 - **THEN** `_resolve_business_profile_context` returns a schema-compatible `business_profile_context` structure (preserving `schema_version`, `status`, `profile_version`, `lineage_hash`, `data_available_cutoff`, and `executable_exposure_mappings`) without importing `research.business_profile_governance`, `api/models.py`'s `business_profile_context` response field remains intact, and DCF calculation tests pass with zero numeric drift
 
 #### Scenario: Legacy `/business-profile` endpoints degrade transparently during sunset window
-- **WHEN** a client requests `GET /api/v1/research/company/{instrument_id}/business-profile`, `/business-profile/history`, or `/research/business-profile/review-queue` before formal route removal
+- **WHEN** a client requests `GET /api/v1/research/company/{instrument_id}/business-profile`, `/business-profile/history`, or `/api/v1/research/company-profiles/review-queue` before formal route removal
 - **THEN** the endpoint responds cleanly with an explicit deprecation/empty-context payload (or documented sunset response) directing callers to `/api/v1/research/company/{instrument_id}/annual-profile`, without raising 500 `ImportError`
 
 ### Requirement: Retired legacy scheduler shells and orphaned static catalog configs SHALL be removed cleanly without altering active jobs

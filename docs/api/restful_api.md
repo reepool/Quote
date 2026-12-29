@@ -378,7 +378,7 @@ curl -X POST http://127.0.0.1:8000/api/v1/research/company/annual-profiles/query
 - `readings[].review_follow_up`：复核执行接续状态。`planned`指出下一阶段及可复用的成功请求编号/hash；`not_needed`表示审核执行已完成（可以仍有补充缺项）；`blocked`说明需先检查合同、源或历史回执。它不包含原始响应/未采纳修订正文，不代表已还原原稿、已授权或已开始调用。
 - `supplemental_reading_work_ids`提示同一要素已有补读内容，`follow_up_state=supplemented_not_fully_reassessed`不等于所有缺项已解决。没有发现缺项也不等于全文完整；`full_report_completeness`和跨轮自动消歧均为`not_assessed`。
 
-> **旧路由退场说明（ARCH-17）**：历史遗留端点 `/api/v1/research/company/{instrument_id}/business-profile`、`/business-profile/history`、`/commodity-exposures` 与 `/business-profile/review-queue` 已正式进入日落（deprecated）状态，不再写入或读取旧 `business_profile_*` 治理表；当前仅通过 `research/company_profile/legacy_context_fallback.py` 返回结构兼容的空上下文（含 `deprecation_notice` 与 `replacement_endpoint`），用于保持 DCF 响应字段 `business_profile_context` 平滑兼容。所有新调用方请统一迁移至上方 `/annual-profiles` 与 `/{instrument_id}/annual-profile` 端点。
+> **旧路由退场说明（ARCH-17）**：历史遗留端点 `/api/v1/research/company/{instrument_id}/business-profile`、`/business-profile/history`、`/commodity-exposures` 与 `/api/v1/research/company-profiles/review-queue` 已正式进入日落（deprecated）状态，不再写入或读取旧 `business_profile_*` 治理表；当前仅通过 `research/company_profile/legacy_context_fallback.py` 返回结构兼容的空上下文（含 `deprecation_notice` 与 `replacement_endpoint`），用于保持 DCF 响应字段 `business_profile_context` 平滑兼容。所有新调用方请统一迁移至上方 `/annual-profiles` 与 `/{instrument_id}/annual-profile` 端点。
 
 同报告补读追加展示，不覆盖首读、不自动将跨轮冲突结论合并成确定答案；新报告不会承接旧报告的补读链。当前仍为研究用途，生产权限不因GET或有内容而改变。
 

@@ -14027,7 +14027,6 @@ class DataManager:
             'current_job_names': [
                 'daily_data_update',
                 'hk_daily_data_update',
-                'company_profile_shadow_sync',
                 'industry_shadow_sync',
                 'industry_standard_sync',
                 'financial_summary_shadow_sync',
