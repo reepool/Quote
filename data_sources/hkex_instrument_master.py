@@ -1563,8 +1563,8 @@ class HKEXSuspensionReportProvider:
 
         profile = resolve_profile(self.profile_name)
         result = build_router(profile).parse(PdfParseRequest(content=raw_pdf, profile=profile))
-        if result.status == "failed":
-            raise RuntimeError("shared PDF parser failed")
+        if result.has_unrecovered_failure:
+            raise RuntimeError("HKEX suspension report PDF extraction incomplete")
         text = "\n".join(page.text for page in result.pages if page.text)
         snapshot = self.parse_text(text)
         snapshot.raw_snapshot_hash = _snapshot_hash_bytes(raw_pdf)

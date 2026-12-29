@@ -422,10 +422,12 @@ def extract_selected_layout(
     section_bounds: Sequence[IndexedSection] = (), preserve_note_markers: bool = False,
 ) -> tuple[dict, ...]:
     """Use the shared native PDF owner in opt-in fixed-width layout mode."""
-    from research.document_processing.pdf import PypdfNativeAdapter, detect_text_quality
+    from research.document_processing.pdf import detect_text_quality, extract_selected_native_pages
 
-    options = {"preserve_note_markers": True} if preserve_note_markers else {}
-    result = PypdfNativeAdapter(extraction_mode="layout", **options).extract(content, target_pages=page_numbers)
+    result = extract_selected_native_pages(
+        content, target_pages=page_numbers, extraction_mode="layout",
+        preserve_note_markers=preserve_note_markers,
+    )
     requested = set(page_numbers)
     if native_pages is None and set(page.page_number for page in result.pages) != requested:
         raise ValueError("native layout extraction did not return every selected page")

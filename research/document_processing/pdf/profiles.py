@@ -9,9 +9,9 @@ import shlex
 import threading
 from dataclasses import fields, replace
 from pathlib import Path
-from typing import Any, Mapping
+from typing import Any, Mapping, Sequence
 
-from .core import DEFAULT_MODE_BUDGETS, PdfProfile, PdfResourceLimits
+from .core import DEFAULT_MODE_BUDGETS, NativeResult, PdfProfile, PdfResourceLimits
 
 logger = logging.getLogger(__name__)
 _GPU_PROBE_LOCK = threading.Lock()
@@ -146,16 +146,10 @@ def resolve_profile(name: str | None = None) -> PdfProfile:
     return profile
 
 
-def build_router(profile: PdfProfile, *, allow_unapproved_gpu_canary: bool = False):
-    """Resolve adapters from a profile without vendor branches in consumers."""
-    from .adapters import IsolatedNativeAdapter, PaddleOcrAdapter
-    from .core import PdfRouter
+def _native_pool(profile: PdfProfile):
     from .native_worker import get_shared_native_worker_pool
 
-    if profile.ocr_device.startswith("gpu"):
-        if not allow_unapproved_gpu_canary:
-            _require_gpu_canary_approval(profile)
-    native_pool = get_shared_native_worker_pool(
+    return get_shared_native_worker_pool(
         max_workers=profile.native_max_concurrency,
         queue_size=profile.native_queue_size,
         queue_wait_seconds=profile.native_queue_wait_seconds,
@@ -163,6 +157,31 @@ def build_router(profile: PdfProfile, *, allow_unapproved_gpu_canary: bool = Fal
         start_method=profile.native_start_method,
         max_restarts=profile.native_worker_restart_limit,
     )
+
+
+def extract_selected_native_pages(
+    content: bytes, *, target_pages: Sequence[int], extraction_mode: str = "plain",
+    preserve_note_markers: bool = False, layout_mode_scale_weight: float = 2.0,
+) -> NativeResult:
+    """Read raw selected text and layout through the shared pypdf_native worker pool."""
+    profile = resolve_profile("pypdf_native")
+    return _native_pool(profile).extract(
+        content, "pypdf", target_pages=target_pages, extraction_mode=extraction_mode,
+        preserve_note_markers=preserve_note_markers,
+        layout_mode_scale_weight=layout_mode_scale_weight,
+        timeout_seconds=profile.limits.max_document_seconds,
+    )
+
+
+def build_router(profile: PdfProfile, *, allow_unapproved_gpu_canary: bool = False):
+    """Resolve adapters from a profile without vendor branches in consumers."""
+    from .adapters import IsolatedNativeAdapter, PaddleOcrAdapter
+    from .core import PdfRouter
+
+    if profile.ocr_device.startswith("gpu"):
+        if not allow_unapproved_gpu_canary:
+            _require_gpu_canary_approval(profile)
+    native_pool = _native_pool(profile)
     native_chain = tuple(
         IsolatedNativeAdapter(name, pool=native_pool, timeout_seconds=profile.limits.max_document_seconds)
         for name in profile.native_engines

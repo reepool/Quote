@@ -207,12 +207,13 @@ def extract_pdf_pages(
         router.ocr = _CorporateActionOcr()
         profile = replace(profile, ocr_engine="corporate_action_ocr")
     result = router.parse(PdfParseRequest(content=pdf_bytes, profile=profile))
-    # A worker may die after returning pages. Never cache a truncated announcement as complete.
-    for diagnostic in result.diagnostics:
-        if diagnostic.code.startswith("native_worker_"):
-            raise ValueError(diagnostic.code)
-    if result.status == "failed":
-        code = result.diagnostics[0].code if result.diagnostics else "pdf_parse_failed"
+    if result.has_unrecovered_failure:
+        code = next(
+            (item.code for item in result.diagnostics if item.code.startswith("native_worker_")),
+            result.diagnostics[0].code
+            if result.status == "failed" and result.diagnostics
+            else "pdf_parse_failed",
+        )
         raise ValueError(code)
     pages: list[CorporateActionPageText] = []
     for page in result.pages:

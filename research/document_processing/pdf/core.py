@@ -51,6 +51,21 @@ class PdfDiagnostic:
         return asdict(self)
 
 
+def _native_extraction_failed(diagnostic: PdfDiagnostic) -> bool:
+    return diagnostic.code.startswith("native_worker_") or diagnostic.code in {
+        "native_extraction_error",
+        "native_extraction_failure",
+        "native_adapter_missing_page",
+        "native_render_error",
+        "native_runtime_unavailable",
+        "malformed_pdf",
+        "invalid_pdf_signature",
+        "empty_pdf",
+        "encrypted_password_required",
+        "target_page_out_of_range",
+    }
+
+
 @dataclass(frozen=True)
 class PdfResourceLimits:
     max_pages: Optional[int] = None
@@ -251,6 +266,23 @@ class PdfDocumentResult:
     returned_pages: tuple[int, ...] = ()
     page_diagnostics: Mapping[int, tuple[PdfDiagnostic, ...]] = field(default_factory=dict)
 
+    @property
+    def has_unrecovered_failure(self) -> bool:
+        """Report native extraction failures or incomplete requested coverage."""
+        if self.status == "failed" or self.page_count < 1:
+            return True
+        expected = set(self.requested_pages or range(1, self.page_count + 1))
+        pages = {page.page_number: page for page in self.pages}
+        return bool(expected - pages.keys()) or any(
+            not page.selected_usable_for_semantic
+            and (
+                page.quality_status == "native_extraction_failure"
+                or any(_native_extraction_failed(item) for item in page.diagnostics)
+            )
+            for number, page in pages.items()
+            if number in expected
+        )
+
 
 class NativeAdapter(Protocol):
     name: str
@@ -424,10 +456,14 @@ class PypdfNativeAdapter:
     name = "pypdf"
     version = PDF_PARSER_VERSION
 
-    def __init__(self, *, extraction_mode: str = "plain", preserve_note_markers: bool = False) -> None:
+    def __init__(
+        self, *, extraction_mode: str = "plain", preserve_note_markers: bool = False,
+        layout_mode_scale_weight: float = 2.0,
+    ) -> None:
         if extraction_mode not in {"plain", "layout"}:
             raise ValueError("native text mode must be plain or layout")
         self.extraction_mode = extraction_mode
+        self.layout_mode_scale_weight = layout_mode_scale_weight
         self.preserve_note_markers = preserve_note_markers
         if preserve_note_markers:
             if extraction_mode != "layout":
@@ -468,7 +504,7 @@ class PypdfNativeAdapter:
                         page = reader.pages[number - 1]
                         text = (
                             page.extract_text(
-                                extraction_mode="layout", layout_mode_scale_weight=2.0
+                                extraction_mode="layout", layout_mode_scale_weight=self.layout_mode_scale_weight
                             )
                             if self.extraction_mode == "layout"
                             else page.extract_text()
@@ -490,7 +526,11 @@ class PypdfNativeAdapter:
                         if progress_callback is not None:
                             progress_callback(item)
                     except Exception as exc:
-                        item = NativePage(number, "", time.perf_counter() - page_started, (PdfDiagnostic("native_extraction_error", f"{type(exc).__name__}: {exc}", number, "error"),))
+                        diagnostic = PdfDiagnostic(
+                            "native_extraction_error", f"{type(exc).__name__}: {exc}", number,
+                            severity="error", details={"exception_type": type(exc).__name__},
+                        )
+                        item = NativePage(number, "", time.perf_counter() - page_started, (diagnostic,))
                         pages.append(item)
                         if progress_callback is not None:
                             progress_callback(item)
@@ -498,7 +538,10 @@ class PypdfNativeAdapter:
         except Exception as exc:
             message = f"{type(exc).__name__}: {exc}"
             code = "encrypted_password_required" if "password" in message.lower() else "malformed_pdf"
-            return NativeResult(0, (), (PdfDiagnostic(code, message, severity="error"),), self.version)
+            diagnostic = PdfDiagnostic(
+                code, message, severity="error", details={"exception_type": type(exc).__name__},
+            )
+            return NativeResult(0, (), (diagnostic,), self.version)
 
 
 class PdfiumNativeAdapter:
@@ -604,40 +647,72 @@ class PdfRouter:
         if not profile.enabled or profile.rollout_state == "disabled":
             return self._failed(request, "profile_disabled", "PDF profile is disabled", started)
         native = self.native_chain[0].extract(request.content, target_pages=request.target_pages)
-        if native.page_count == 0:
+        if native.page_count < 1:
             return PdfDocumentResult(PDF_PARSER_SCHEMA_VERSION, PDF_PARSER_VERSION, profile.name, request.content_hash, request.parameter_hash, 0, (), "failed", native.diagnostics, time.perf_counter() - started, requested_pages=request.requested_pages)
         limit = profile.limits.max_pages
-        pages = list(native.pages[:limit]) if limit else list(native.pages)
         results: dict[int, PdfPageResult] = {}
         explicit_targets = set(request.target_pages)
         allow_ocr = request.ocr_mode != "none" and request.recovery_policy != "native_first"
-        pending = {item.page_number for item in pages}
-        native_attempts: list[NativeResult] = [native]
+        expected = request.target_pages or range(1, native.page_count + 1)
+        pending = set(number for number in expected if number <= native.page_count)
+        if limit:
+            pending = set(sorted(pending)[:limit])
+        document_diags = list(native.diagnostics)
         for index, adapter in enumerate(self.native_chain):
             if not pending or (index and request.recovery_policy == "force_ocr"):
                 break
-            attempt = native_attempts[0] if index == 0 else adapter.extract(request.content, target_pages=tuple(sorted(pending)))
+            attempt = native if index == 0 else adapter.extract(request.content, target_pages=tuple(sorted(pending)))
             if index:
-                native_attempts.append(attempt)
+                document_diags.extend(attempt.diagnostics)
             by_page = {item.page_number: item for item in attempt.pages}
+            # Worker summaries duplicate the failure attached to unfinished
+            # pages. Preserve progress pages outside that failure's scope.
+            scoped_codes = {
+                diagnostic.code
+                for item in attempt.pages
+                for diagnostic in item.diagnostics
+            }
             for number in tuple(sorted(pending)):
                 item = by_page.get(number)
+                previous = results.get(number)
                 method = "native_text" if index == 0 else "alternate_native"
                 engine = getattr(adapter, "name", profile.native_engines[min(index, len(profile.native_engines) - 1)])
+                quality, detected = self._quality(item.text, profile) if item else ("native_extraction_failure", ())
+                diagnostics = item.diagnostics if item else ()
+                diagnostics += tuple(
+                    diagnostic
+                    for diagnostic in attempt.diagnostics
+                    if _native_extraction_failed(diagnostic)
+                    and (
+                        diagnostic.page_number == number
+                        or (
+                            diagnostic.page_number is None
+                            and diagnostic.code not in scoped_codes
+                            and quality != "usable"
+                        )
+                    )
+                    and diagnostic not in diagnostics
+                )
                 if item is None:
-                    diagnostic = PdfDiagnostic("native_adapter_missing_page", "native adapter returned no page result", number, "error", {"engine": engine})
-                    candidate = self._candidate(method, "", "native_extraction_failure", 0.0, (diagnostic,), provenance={"engine": engine, "engine_version": attempt.engine_version, "chain_index": index})
-                    previous = results.get(number)
-                    candidates = (previous.candidates if previous else ()) + (candidate,)
-                    results[number] = self._page_from_candidates(number, candidates, "native_extraction_failure", (previous.diagnostics if previous else ()) + (diagnostic,), previous.elapsed_seconds if previous else 0.0, True, previous.width_points if previous else None, previous.height_points if previous else None, cache_identity=self._cache_identity(request, number, attempt.engine_version))
-                    continue
-                quality, detected = self._quality(item.text, profile)
-                diagnostics = tuple(item.diagnostics) + tuple(detected)
+                    diagnostics += (PdfDiagnostic("native_adapter_missing_page", "native adapter returned no page result", number, "error", {"engine": engine}),)
+                    item = NativePage(
+                        number,
+                        "",
+                        previous.elapsed_seconds if previous else 0.0,
+                        width_points=previous.width_points if previous else None,
+                        height_points=previous.height_points if previous else None,
+                    )
+                if any(_native_extraction_failed(diagnostic) for diagnostic in diagnostics):
+                    quality = "native_extraction_failure"
+                else:
+                    diagnostics += tuple(detected)
                 candidate = self._candidate(method, item.text, quality, item.elapsed_seconds, diagnostics, provenance={"engine": engine, "engine_version": attempt.engine_version, "chain_index": index})
-                previous = results.get(number)
                 candidates = (previous.candidates if previous else ()) + (candidate,)
                 selected = (method, item.text) if quality == "usable" and request.recovery_policy != "force_ocr" else None
-                results[number] = self._page_from_candidates(number, candidates, quality, (previous.diagnostics if previous else ()) + diagnostics, item.elapsed_seconds, quality != "usable" or request.recovery_policy == "force_ocr", item.width_points, item.height_points, selected=selected, provenance=(candidate.provenance,), cache_identity=self._cache_identity(request, number, attempt.engine_version))
+                page_quality = quality
+                if quality != "usable" and previous and previous.quality_status == "native_extraction_failure":
+                    page_quality = "native_extraction_failure"
+                results[number] = self._page_from_candidates(number, candidates, page_quality, (previous.diagnostics if previous else ()) + diagnostics, item.elapsed_seconds, quality != "usable" or request.recovery_policy == "force_ocr", item.width_points, item.height_points, selected=selected, provenance=(candidate.provenance,), cache_identity=self._cache_identity(request, number, attempt.engine_version))
                 if quality == "usable" and request.recovery_policy != "force_ocr":
                     pending.discard(number)
             # Later adapters receive only pages failed by all preceding engines.
@@ -724,21 +799,23 @@ class PdfRouter:
                 diagnostic = PdfDiagnostic("ocr_unavailable", "configured OCR adapter is unavailable", number, "error")
                 results[number] = self._page_from_candidates(number, previous.candidates, "ocr_unavailable", previous.diagnostics + (diagnostic,), previous.elapsed_seconds, previous.ocr_required, previous.width_points, previous.height_points, cache_identity=previous.cache_identity)
         elapsed = time.perf_counter() - started
-        document_diags = list(native.diagnostics)
         if elapsed > limits.max_document_seconds and request.ocr_mode != "none":
             document_diags.append(PdfDiagnostic("document_time_budget_exceeded", "PDF processing exceeded configured document budget", severity="error", details={"elapsed_seconds": elapsed, "max_document_seconds": limits.max_document_seconds}))
         ordered_pages = tuple(results[number] for number in sorted(results))
         returned_pages = tuple(page.page_number for page in ordered_pages)
-        failed_statuses = {
+        ocr_failed_statuses = {
             "ocr_failure", "ocr_unavailable", "ocr_timeout", "ocr_empty", "ocr_low_quality", "ocr_low_confidence", "ocr_budget_exceeded",
-            "native_worker_crashed", "native_worker_timeout", "native_worker_protocol_error", "native_extraction_failure",
         }
-        native_failed = any(item.code in failed_statuses for item in native.diagnostics)
-        status = "partial" if (limit and len(pages) < native.page_count) or deferred_targets or elapsed > limits.max_document_seconds or native_failed or any(page.quality_status in failed_statuses for page in ordered_pages) else "success"
-        if not ordered_pages and native.page_count:
-            status = "failed"
         page_diagnostics = {page.page_number: page.diagnostics for page in ordered_pages}
-        return PdfDocumentResult(PDF_PARSER_SCHEMA_VERSION, PDF_PARSER_VERSION, profile.name, request.content_hash, request.parameter_hash, native.page_count, ordered_pages, status, tuple(document_diags), elapsed, {"native": native.engine_version, **dict(profile.engine_versions)}, request.requested_pages, returned_pages, page_diagnostics)
+        status = "success" if ordered_pages else "failed"
+        result = PdfDocumentResult(PDF_PARSER_SCHEMA_VERSION, PDF_PARSER_VERSION, profile.name, request.content_hash, request.parameter_hash, native.page_count, ordered_pages, status, tuple(document_diags), elapsed, {"native": native.engine_version, **dict(profile.engine_versions)}, request.requested_pages, returned_pages, page_diagnostics)
+        if ordered_pages and (
+            result.has_unrecovered_failure
+            or elapsed > limits.max_document_seconds
+            or any(page.quality_status in ocr_failed_statuses for page in ordered_pages)
+        ):
+            return replace(result, status="partial")
+        return result
 
     @staticmethod
     def _candidate(method: str, text: str, quality: str, elapsed: float, diagnostics: tuple[PdfDiagnostic, ...], confidence: Optional[float] = None, provenance: Optional[Mapping[str, Any]] = None) -> PdfCandidate:

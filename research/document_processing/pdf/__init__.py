@@ -44,6 +44,7 @@ from .evaluation import (
 from .profiles import (
     DEFAULT_PROFILES,
     build_router,
+    extract_selected_native_pages,
     profile_from_mapping,
     resolve_profile,
 )
@@ -76,6 +77,7 @@ __all__ = [
     "DEFAULT_PROFILES",
     "profile_from_mapping",
     "build_router",
+    "extract_selected_native_pages",
     "resolve_profile",
     "PdfEvaluationCase",
     "PdfAcceptanceGates",

@@ -70,6 +70,7 @@ DERIVED_ARTIFACT_DIRECTORIES = {
 }
 PARSER_DIAGNOSTIC_STAGES = {
     "document": {
+        "extraction_failure",
         "encrypted",
         "malformed",
         "unsupported",
@@ -400,15 +401,28 @@ class BusinessProfilePdfArtifactExtractor:
                 mode_budget=mode_budget,
             )
         )
-        if result.status == "failed":
-            code = result.diagnostics[0].code if result.diagnostics else "malformed_pdf"
-            failure_class = {
-                "native_runtime_unavailable": "pypdf_unavailable",
-                "encrypted_password_required": "encrypted_password_required",
-                "empty_pdf": "empty_pdf",
-                "malformed_page_tree": "malformed_page_tree",
-                "invalid_pdf_signature": "invalid_pdf_signature",
-            }.get(code, "malformed_pdf")
+        if result.has_unrecovered_failure:
+            worker_failure = next(
+                (item for item in result.diagnostics if item.code.startswith("native_worker_")),
+                None,
+            )
+            diagnostic = worker_failure or next(iter(result.diagnostics), None)
+            code = diagnostic.code if diagnostic else "malformed_pdf"
+            if worker_failure is not None:
+                failure_class = code
+            elif result.status != "failed":
+                failure_class = "pdf_extraction_incomplete"
+            else:
+                failure_class = {
+                    "native_runtime_unavailable": "pypdf_unavailable",
+                    "encrypted_password_required": "encrypted_password_required",
+                    "empty_pdf": "empty_pdf",
+                    "malformed_page_tree": "malformed_page_tree",
+                    "invalid_pdf_signature": "invalid_pdf_signature",
+                    "native_extraction_failure": "pdf_extraction_incomplete",
+                    "native_extraction_error": "pdf_extraction_incomplete",
+                    "native_adapter_missing_page": "pdf_extraction_incomplete",
+                }.get(code, "malformed_pdf")
             return self._failure_artifact(
                 source_file_id=source_file_id,
                 source_pdf_path=source_pdf_path,
@@ -416,7 +430,7 @@ class BusinessProfilePdfArtifactExtractor:
                 parameter_hash=parameter_hash,
                 failure_class=failure_class,
                 encrypted=code == "encrypted_password_required",
-                error=RuntimeError(result.diagnostics[0].message if result.diagnostics else code),
+                error=RuntimeError((diagnostic.message if diagnostic else "") or failure_class),
             )
 
         encrypted = any(item.code == "encrypted_password_required" for item in result.diagnostics)
@@ -853,7 +867,13 @@ class BusinessProfilePdfArtifactExtractor:
         *,
         detail: Optional[str],
     ) -> BusinessProfileParserDiagnostic:
-        if failure_class == "encrypted_password_required":
+        extraction_failed = (
+            failure_class.startswith("native_worker_")
+            or failure_class == "pdf_extraction_incomplete"
+        )
+        if extraction_failed:
+            outcome = "extraction_failure"
+        elif failure_class == "encrypted_password_required":
             outcome = "encrypted"
         elif failure_class in {"invalid_pdf_signature", "pypdf_unavailable"}:
             outcome = "unsupported"
@@ -862,7 +882,7 @@ class BusinessProfilePdfArtifactExtractor:
         return BusinessProfileParserDiagnostic(
             stage="document",
             outcome=outcome,
-            retryable=failure_class == "pypdf_unavailable",
+            retryable=extraction_failed or failure_class == "pypdf_unavailable",
             detail=failure_class if not detail else f"{failure_class}: {detail}",
         )
 

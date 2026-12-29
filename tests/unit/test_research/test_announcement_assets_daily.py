@@ -2570,3 +2570,42 @@ def test_daily_worker_honors_cooperative_stop_before_new_scope(tmp_path):
     assert result.status == "partial"
     assert calls == []
     assert "operator_stop_requested" in result.errors
+
+
+def test_worker_failure_on_annual_report_cover_blocks_publication_and_can_retry(
+    tmp_path, monkeypatch,
+):
+    from types import SimpleNamespace
+
+    from research.document_processing.pdf import PdfDiagnostic, PdfDocumentResult, PdfPageResult
+
+    repository, service, _ = _service_bundle(tmp_path, _focused_config(tmp_path))
+    attachment = service.register_discovered_record(
+        _record_at("cover-failure-2025", fiscal_year=2025),
+        instrument_id="600000.SH",
+    )[0]
+    incomplete = PdfDocumentResult(
+        "shared_pdf.v1", "test", "pdfium_native", "", "", 2, (), "failed",
+        (PdfDiagnostic("native_worker_timeout", "native worker timed out"),),
+        requested_pages=(1,),
+    )
+    verified = replace(
+        incomplete,
+        pages=(PdfPageResult(1, "2025年年度报告", "native_text", "usable", "", ""),),
+        status="success",
+        diagnostics=(),
+    )
+    results = iter((incomplete, verified))
+    monkeypatch.setattr(
+        "research.document_processing.pdf.build_router",
+        lambda profile: SimpleNamespace(parse=lambda request: next(results)),
+    )
+
+    with pytest.raises(RuntimeError, match="pdf_first_page_extraction_incomplete"):
+        service.acquire_attachment(attachment.attachment_id)
+    assert repository.get_latest_valid_attachment_version(attachment.attachment_id) is None
+    assert repository.get_effective_report("600000.SH", 2025) is None
+
+    effective = service.acquire_attachment(attachment.attachment_id)
+    assert effective is not None
+    assert repository.get_latest_valid_attachment_version(attachment.attachment_id) is not None

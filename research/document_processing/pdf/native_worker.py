@@ -51,6 +51,12 @@ def _native_worker_main(worker_id: int, input_queue: Any, output_queue: Any) -> 
             if operation == "extract":
                 engine = str(task.get("engine"))
                 adapter = adapters.get(engine)
+                if engine == "pypdf" and task.get("extraction_mode") == "layout":
+                    adapter = PypdfNativeAdapter(
+                        extraction_mode="layout",
+                        preserve_note_markers=task["preserve_note_markers"],
+                        layout_mode_scale_weight=task["layout_mode_scale_weight"],
+                    )
                 if adapter is None:
                     raise ValueError(f"unsupported native engine: {engine}")
 
@@ -274,10 +280,19 @@ class NativeWorkerPool:
         engine: str,
         *,
         target_pages: Sequence[int] = (),
+        extraction_mode: str = "plain",
+        preserve_note_markers: bool = False,
+        layout_mode_scale_weight: float = 2.0,
         timeout_seconds: float | None = None,
     ) -> Any:
         from .core import NativePage, NativeResult, PdfDiagnostic
 
+        if extraction_mode not in {"plain", "layout"}:
+            raise ValueError("native text mode must be plain or layout")
+        if preserve_note_markers and extraction_mode != "layout":
+            raise ValueError("structured note markers require selected layout mode")
+        if extraction_mode == "layout" and engine != "pypdf":
+            raise ValueError("native layout extraction requires pypdf")
         request_id = f"{time.time_ns()}-{threading.get_ident()}"
         try:
             messages = self._run(
@@ -286,6 +301,9 @@ class NativeWorkerPool:
                 "request_id": request_id,
                 "operation": "extract",
                 "engine": engine,
+                "extraction_mode": extraction_mode,
+                "preserve_note_markers": preserve_note_markers,
+                "layout_mode_scale_weight": layout_mode_scale_weight,
                 "content": bytes(content),
                 "pages": tuple(int(page) for page in target_pages),
             },

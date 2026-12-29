@@ -8,7 +8,7 @@ import hashlib
 import io
 import logging
 import re
-from dataclasses import asdict, dataclass, field
+from dataclasses import asdict, dataclass, field, replace
 from pathlib import Path
 from typing import Any, Callable, Dict, Iterable, List, Mapping, Optional, Sequence
 
@@ -659,6 +659,10 @@ class BrokerRiskControlParseResult:
     diagnostics: Dict[str, Any] = field(default_factory=dict)
 
 
+class _IncompleteBrokerRiskControlPdf(RuntimeError):
+    """The PDF could not be read to completion."""
+
+
 class BrokerRiskControlPdfFactParser:
     """Parse broker regulatory risk-control metrics from PDF text."""
 
@@ -1132,16 +1136,14 @@ class BrokerRiskControlPdfFactParser:
             request = PdfParseRequest(content=payload)
             result = build_router(request.profile).parse(request)
         except Exception as exc:
-            return "", {
-                "text_extraction": "failed",
-                "unparseable_pages": ["document"],
-                "error_message": str(exc),
-            }
-        if result.status == "failed":
-            return "", {
-                "text_extraction": "failed",
-                "unparseable_pages": [item.code for item in result.diagnostics],
-            }
+            raise _IncompleteBrokerRiskControlPdf(
+                f"broker risk-control PDF extraction failed: {exc}"
+            ) from exc
+        if result.has_unrecovered_failure:
+            codes = ", ".join(item.code for item in result.diagnostics)
+            raise _IncompleteBrokerRiskControlPdf(
+                f"broker risk-control PDF extraction incomplete: {codes or result.status}"
+            )
         pages = [page.text for page in result.pages]
         unparseable = [page.page_number - 1 for page in result.pages if page.quality_status in {"native_text_mapping_error", "empty"}]
         return "\n".join(pages), {
@@ -2149,8 +2151,13 @@ class BrokerRiskControlReportSyncService:
             shared_asset_lineage=shared_asset_lineage,
             shared_content=shared_content,
         )
+        manifest_rows = self.storage.get_financial_source_file_manifests(
+            instrument_id=manifest.instrument_id,
+            report_period=manifest.report_period,
+            source=manifest.source,
+        )
         if not self.force_reparse_existing and self._unchanged_manifest_exists(
-            manifest, content_hash
+            manifest, manifest_rows
         ):
             result.unchanged_reports += 1
             LOGGER.info(
@@ -2162,14 +2169,18 @@ class BrokerRiskControlReportSyncService:
                 content_hash[:12],
             )
             return
-        source_file_id = (
-            f"dryrun:{_announcement_id(record)}:{content_hash[:12]}"
-            if dry_run
-            else self.storage.upsert_financial_source_file_manifest(
-                manifest,
-                ingestion_run_id=ingestion_run_id,
-            )
+        existing_source_file_id = (
+            None if dry_run else self._parsed_source_file_id(manifest, manifest_rows)
         )
+        if dry_run:
+            source_file_id = f"dryrun:{_announcement_id(record)}:{content_hash[:12]}"
+        else:
+            source_file_id = (
+                existing_source_file_id
+                or self.storage.upsert_financial_source_file_manifest(
+                    manifest, ingestion_run_id=ingestion_run_id,
+                )
+            )
         try:
             scope_resolution = resolve_listed_broker_dealer_scope(instrument)
             listed_scope = scope_resolution.to_dict()
@@ -2199,6 +2210,19 @@ class BrokerRiskControlReportSyncService:
                 source_asset_lineage=shared_asset_lineage,
             )
         except Exception as exc:
+            reason = "parser_exception"
+            if isinstance(exc, _IncompleteBrokerRiskControlPdf):
+                reason = "pdf_extraction_incomplete"
+                if not dry_run and existing_source_file_id is None:
+                    self.storage.upsert_financial_source_file_manifest(
+                        replace(
+                            manifest,
+                            source_file_id=source_file_id,
+                            status="parse_failed",
+                            parser_diagnostics={"error": str(exc), "parse_status": reason},
+                        ),
+                        ingestion_run_id=ingestion_run_id,
+                    )
             result.parse_failures += 1
             result.errors.append(str(exc))
             result.parse_failure_details.append(
@@ -2206,7 +2230,7 @@ class BrokerRiskControlReportSyncService:
                     record,
                     instrument,
                     report_period,
-                    reason="parser_exception",
+                    reason=reason,
                     error=str(exc),
                 )
             )
@@ -2485,20 +2509,36 @@ class BrokerRiskControlReportSyncService:
         path.write_bytes(payload)
         return str(path)
 
-    def _unchanged_manifest_exists(
-        self,
+    @staticmethod
+    def _parsed_source_file_id(
         manifest: FinancialSourceFileManifest,
-        content_hash: str,
-    ) -> bool:
-        rows = self.storage.get_financial_source_file_manifests(
-            instrument_id=manifest.instrument_id,
-            report_period=manifest.report_period,
-            source=manifest.source,
+        rows: Sequence[Mapping[str, Any]],
+    ) -> str | None:
+        """Find the current parsed manifest for the same source-file identity."""
+        return next(
+            (
+                row["source_file_id"]
+                for row in rows
+                if row.get("status") == "parsed"
+                and row.get("source_mode") == manifest.source_mode
+                and row.get("exchange") == manifest.exchange
+                and row.get("report_type") == manifest.report_type
+                and row.get("filing_id") == manifest.filing_id
+                and row.get("source_url") == manifest.source_url
+                and row.get("content_hash") == manifest.content_hash
+            ),
+            None,
         )
+
+    @staticmethod
+    def _unchanged_manifest_exists(
+        manifest: FinancialSourceFileManifest,
+        rows: Sequence[Mapping[str, Any]],
+    ) -> bool:
         matching_rows = [
             row
             for row in rows
-            if row.get("content_hash") == content_hash
+            if row.get("content_hash") == manifest.content_hash
             and row.get("parser_version") == manifest.parser_version
         ]
         if manifest.source_mode != "shared_announcement_asset":

@@ -768,6 +768,8 @@ class AnnouncementAssetService:
             raise ValueError("attachment exceeds configured annual-report limit")
         self.blob_store.preflight_capacity(actual_length)
 
+        classification = _classification_from_metadata(attachment.metadata)
+        refined = refine_classification_from_pdf(classification, result.content)
         published = self.blob_store.publish_bytes(
             result.content,
             expected_hash=result.content_hash,
@@ -789,6 +791,8 @@ class AnnouncementAssetService:
                 last_verified_at=observed_at,
             )
         )
+        self._persist_attachment_classification(attachment, classification, refined)
+        classification = refined
         version = self.repository.add_attachment_version(
             OfficialAttachmentVersion(
                 version_id=stable_id("ver", attachment.attachment_id, observation_key),
@@ -807,11 +811,6 @@ class AnnouncementAssetService:
                 available_time_precision=available_time_precision,
                 metadata=diagnostics,
             )
-        )
-        classification = self._refine_attachment_classification(
-            attachment,
-            _classification_from_metadata(attachment.metadata),
-            result.content,
         )
         if not announcement.instrument_id or not classification.fiscal_year:
             reservation["status"] = "completed"
@@ -836,15 +835,23 @@ class AnnouncementAssetService:
             classification,
             Path(pdf) if isinstance(pdf, str) else pdf,
         )
+        self._persist_attachment_classification(attachment, classification, refined)
+        return refined
+
+    def _persist_attachment_classification(
+        self,
+        attachment: OfficialAnnouncementAttachment,
+        classification: AnnualReportClassification,
+        refined: AnnualReportClassification,
+    ) -> None:
         if refined == classification:
-            return classification
+            return
         metadata = dict(attachment.metadata)
         metadata["asset_classification"] = _classification_payload(refined)
         self.repository.update_attachment_metadata(
             attachment.attachment_id,
             metadata,
         )
-        return refined
 
     @contextmanager
     def _storage_reservation(

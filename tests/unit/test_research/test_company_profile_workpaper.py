@@ -750,7 +750,8 @@ def test_layout_preserves_numeric_columns_with_opt_in_shared_adapter():
 
 
 def test_low_text_chapter_heading_keeps_following_body_but_bad_decoding_fails(monkeypatch):
-    from research.document_processing.pdf.core import NativePage, NativeResult, PypdfNativeAdapter
+    from research.document_processing.pdf import NativeWorkerPool
+    from research.document_processing.pdf.core import NativePage, NativeResult
     from research.company_profile.workpaper_sections import extract_selected_layout
 
     native = NativeResult(3, (
@@ -758,7 +759,7 @@ def test_low_text_chapter_heading_keeps_following_body_but_bad_decoding_fails(mo
         NativePage(2, "公司提供存贷款和结算服务。\n单位：元\n营业收入 100.00 90.00\n", 0),
         NativePage(3, "第四节 其他\n", 0),
     ))
-    monkeypatch.setattr(PypdfNativeAdapter, "extract", lambda *a, **kw: native)
+    monkeypatch.setattr(NativeWorkerPool, "extract", lambda *a, **kw: native)
     pages = extract_selected_layout(b"fixture", (1, 2, 3))
     assert pages[0]["layout_quality"] == "low_text"
     index = index_sections(pages)
@@ -766,6 +767,6 @@ def test_low_text_chapter_heading_keeps_following_body_but_bad_decoding_fails(mo
     assert "100.00" in packet.model_text() and "单位：元" in packet.model_text()
     assert {span.page for evidence in packet.evidence for span in evidence.source_spans} == {1, 2}
     broken = NativeResult(1, (NativePage(1, "第三节 经营分析\ufffd", 0),))
-    monkeypatch.setattr(PypdfNativeAdapter, "extract", lambda *a, **kw: broken)
+    monkeypatch.setattr(NativeWorkerPool, "extract", lambda *a, **kw: broken)
     with pytest.raises(ValueError, match="unreadable"):
         extract_selected_layout(b"fixture", (1,))

@@ -26,7 +26,7 @@ from research.document_processing.pdf import (
     benchmark_native_parallelism,
 )
 from research.document_processing.pdf.adapters import IsolatedNativeAdapter, PaddleOcrAdapter
-from research.document_processing.pdf.core import NativePage, NativeResult, OcrPage
+from research.document_processing.pdf.core import NativePage, NativeResult, OcrPage, PdfDiagnostic
 from research.document_processing.pdf.native_worker import NativeWorkerPool
 from research.document_processing.pdf.evaluation import NATIVE_WORKER_WIDTHS
 from research.document_processing.pdf.profiles import GPU_CANARY_REQUIRED_CHECKS
@@ -76,6 +76,7 @@ def test_pypdf_valid_pdf_preserves_page_identity_and_hash() -> None:
 def test_invalid_and_hash_mismatch_fail_closed() -> None:
     result = PdfRouter().parse(PdfParseRequest(content=b"not a pdf"))
     assert result.status == "failed"
+    assert result.has_unrecovered_failure
     assert result.diagnostics[0].code == "invalid_pdf_signature"
     with pytest.raises(ValueError, match="content_hash"):
         PdfParseRequest(content=_blank_pdf(), expected_content_hash="0" * 64)
@@ -85,6 +86,7 @@ def test_empty_native_page_is_explicitly_not_successful_disclosure() -> None:
     result = PdfRouter().parse(PdfParseRequest(content=_blank_pdf()))
     assert result.pages[0].quality_status == "empty"
     assert result.pages[0].diagnostics[0].code == "empty_page"
+    assert not result.has_unrecovered_failure
 
 
 def test_valid_unicode_mapping_corruption_is_detected_without_replacement() -> None:
@@ -140,10 +142,11 @@ def test_native_first_does_not_create_ocr_work_and_preserves_failed_candidate():
     result = PdfRouter(native=_FakeNative(), alternate_native=None, ocr=ocr).parse(
         PdfParseRequest(content=_blank_pdf(2), profile=profile, target_pages=(2,), ocr_mode="section_extract", recovery_policy="native_first")
     )
-    assert result.pages[1].selected_method == "none"
-    assert result.pages[1].selected_text == ""
-    assert result.pages[1].selected_usable_for_semantic is False
-    assert result.pages[1].candidates[0].method == "native_text"
+    assert result.returned_pages == (2,)
+    assert result.pages[0].selected_method == "none"
+    assert result.pages[0].selected_text == ""
+    assert result.pages[0].selected_usable_for_semantic is False
+    assert result.pages[0].candidates[0].method == "native_text"
     assert not any(page.extraction_method == "ocr" for page in result.pages)
 
 
@@ -157,8 +160,8 @@ def test_requested_recovery_without_ocr_runtime_is_typed():
     result = PdfRouter(native=_FakeNative()).parse(
         PdfParseRequest(content=_blank_pdf(2), profile=profile, target_pages=(2,), ocr_mode="section_extract", recovery_policy="selective_recovery")
     )
-    assert result.pages[1].selected_method == "none"
-    assert any(item.code == "ocr_unavailable" for item in result.pages[1].diagnostics)
+    assert result.pages[0].selected_method == "none"
+    assert any(item.code == "ocr_unavailable" for item in result.pages[0].diagnostics)
 
 
 def test_page_contract_keeps_requested_order_and_reports_out_of_range():
@@ -167,6 +170,7 @@ def test_page_contract_keeps_requested_order_and_reports_out_of_range():
     assert result.requested_pages == (3, 2, 2, 1)
     assert result.returned_pages == (1, 2)
     assert any(item.code == "target_page_out_of_range" for item in result.diagnostics)
+    assert result.has_unrecovered_failure
 
 
 def test_cache_backend_reuses_successful_ocr_page():
@@ -184,9 +188,9 @@ def test_cache_backend_reuses_successful_ocr_page():
     profile = PdfProfile(name="cache", ocr_engine="paddleocr", min_text_characters=1)
     first = PdfRouter(native=_FakeNative(), ocr=_FakeOcr()).parse(PdfParseRequest(content=_blank_pdf(2), profile=profile, target_pages=(2,), ocr_mode="section_extract", recovery_policy="force_ocr", cache_backend=cache))
     second = PdfRouter(native=_FakeNative(), ocr=_FakeOcr()).parse(PdfParseRequest(content=_blank_pdf(2), profile=profile, target_pages=(2,), ocr_mode="section_extract", recovery_policy="force_ocr", cache_backend=cache))
-    assert first.pages[1].cache_status == "cache_miss"
-    assert second.pages[1].cache_status == "cache_hit"
-    assert second.pages[1].selected_method == "ocr"
+    assert first.pages[0].cache_status == "cache_miss"
+    assert second.pages[0].cache_status == "cache_hit"
+    assert second.pages[0].selected_method == "ocr"
 
 
 def test_mode_budget_caps_ocr_pages_and_page_timeout_is_typed():
@@ -198,8 +202,10 @@ def test_mode_budget_caps_ocr_pages_and_page_timeout_is_typed():
     result = PdfRouter(native=_FakeNative(), ocr=SlowOcr()).parse(
         PdfParseRequest(content=_blank_pdf(2), profile=profile, target_pages=(2,), ocr_mode="toc_probe", recovery_policy="force_ocr", mode_budget=PdfResourceLimits(max_pages=1, max_page_seconds=1, max_document_seconds=10))
     )
-    assert result.pages[1].quality_status == "ocr_timeout"
-    assert any(item.code == "ocr_timeout" for item in result.pages[1].diagnostics)
+    assert result.pages[0].quality_status == "ocr_timeout"
+    assert any(item.code == "ocr_timeout" for item in result.pages[0].diagnostics)
+    assert result.status == "partial"
+    assert not result.has_unrecovered_failure
 
 
 def test_missing_ocr_runtime_is_typed_and_profile_switch_is_config_only() -> None:
@@ -642,9 +648,18 @@ def test_native_worker_pool_extracts_and_renders_in_isolated_process() -> None:
 def test_native_worker_signal_is_typed_and_parent_survives() -> None:
     pool = NativeWorkerPool(max_workers=1, task_timeout_seconds=5.0, max_restarts=1, worker_target=_trap_native_worker)
     try:
-        result = pool.extract(_blank_pdf(), "pypdfium2", target_pages=(1,))
+        content = _blank_pdf()
+        result = pool.extract(content, "pypdfium2", target_pages=(1,))
         assert result.diagnostics[0].code == "native_worker_crashed"
         assert result.diagnostics[0].details["worker_exitcode"] < 0
+        assert result.page_count == 1
+        assert result.pages[0].diagnostics == result.diagnostics
+        routed = PdfRouter(native=_FixedNativeResult(result)).parse(
+            PdfParseRequest(content=content, target_pages=(1,))
+        )
+        assert routed.status == "partial"
+        assert routed.has_unrecovered_failure
+        assert routed.pages[0].quality_status == "native_extraction_failure"
     finally:
         pool.close()
 
@@ -692,3 +707,81 @@ class _RecordingNative(_StaticNative):
     def extract(self, content, *, target_pages=()):
         self.calls.append(tuple(target_pages))
         return super().extract(content, target_pages=target_pages)
+
+
+class _FixedNativeResult:
+    name = "fixed"
+
+    def __init__(self, result):
+        self.result = result
+
+    def extract(self, content, *, target_pages=()):
+        return self.result
+
+
+@pytest.mark.parametrize("code", ["native_worker_queue_timeout", "native_extraction_error"])
+def test_native_failure_is_not_a_blank_page_and_alternate_can_recover(code) -> None:
+    diagnostic = PdfDiagnostic(code, severity="error")
+    primary = _FixedNativeResult(NativeResult(2, (
+        NativePage(1, "", 0.01),
+        NativePage(2, "", 0.01, (diagnostic,)),
+    ), (diagnostic,)))
+    request = PdfParseRequest(content=_blank_pdf(2), profile=PdfProfile(min_text_characters=3))
+    failed = PdfRouter(native=primary).parse(request)
+    assert failed.status == "partial"
+    assert failed.has_unrecovered_failure
+    assert failed.pages[0].quality_status == "empty"
+    assert failed.pages[1].quality_status == "native_extraction_failure"
+
+    alternate = _FixedNativeResult(NativeResult(2, (NativePage(1, "", 0.01), NativePage(2, "Recovered text", 0.01))))
+    recovered = PdfRouter(native_chain=(primary, alternate)).parse(request)
+    assert recovered.status == "success"
+    assert not recovered.has_unrecovered_failure
+    assert diagnostic in recovered.diagnostics
+    assert diagnostic in recovered.pages[1].diagnostics
+
+
+def test_alternate_worker_failure_keeps_document_diagnostic_and_ocr_can_recover() -> None:
+    crash = PdfDiagnostic("native_worker_crashed", severity="error")
+    native = _FixedNativeResult(NativeResult(1, (NativePage(1, "", 0.01),)))
+    alternate = _FixedNativeResult(NativeResult(0, (), (crash,)))
+    profile = PdfProfile(ocr_engine="paddleocr", min_text_characters=3)
+    request = PdfParseRequest(content=_blank_pdf(), target_pages=(1,), profile=profile)
+    router = PdfRouter(native_chain=(native, alternate), ocr=_FakeOcr())
+    failed = router.parse(request)
+    assert failed.status == "partial"
+    assert failed.has_unrecovered_failure
+    assert crash in failed.diagnostics
+    assert crash in failed.pages[0].diagnostics
+
+    recovered = router.parse(PdfParseRequest(
+        content=request.content,
+        target_pages=(1,),
+        profile=profile,
+        ocr_mode="section_extract",
+        recovery_policy="selective_recovery",
+    ))
+    assert recovered.status == "success"
+    assert not recovered.has_unrecovered_failure
+    assert recovered.pages[0].selected_method == "ocr"
+    assert crash in recovered.diagnostics
+
+
+def test_missing_pages_and_limits_use_requested_scope() -> None:
+    failure_elsewhere = PdfDiagnostic("native_extraction_error", page_number=2, severity="error")
+    native = _FixedNativeResult(NativeResult(3, (NativePage(3, "", 0.01),), (failure_elsewhere,)))
+    router = PdfRouter(native=native)
+    content = _blank_pdf(3)
+    capped = PdfProfile(limits=PdfResourceLimits(max_pages=1))
+    selected = router.parse(PdfParseRequest(content=content, target_pages=(3,), profile=capped))
+    assert selected.status == "success"
+    assert selected.returned_pages == (3,)
+    assert not selected.has_unrecovered_failure
+
+    truncated = router.parse(PdfParseRequest(content=content, target_pages=(1, 3), profile=capped))
+    assert truncated.status == "partial"
+    assert truncated.has_unrecovered_failure
+    missing = router.parse(PdfParseRequest(content=content))
+    assert missing.status == "partial"
+    assert missing.has_unrecovered_failure
+    assert missing.pages[0].diagnostics[0].code == "native_adapter_missing_page"

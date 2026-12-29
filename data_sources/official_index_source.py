@@ -118,6 +118,8 @@ class OfficialIndexLifecycleParser:
         from research.document_processing.pdf import PdfParseRequest, build_router
         request = PdfParseRequest(content=pdf_bytes)
         result = build_router(request.profile).parse(request)
+        if result.has_unrecovered_failure:
+            raise RuntimeError("official index lifecycle PDF extraction incomplete")
         return "\n".join(page.text for page in result.pages if page.text)
 
     @classmethod

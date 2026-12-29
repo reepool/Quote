@@ -176,8 +176,7 @@ def scan_terminal_announcements(
     max_pages: int = 2,
 ) -> dict:
     """Bounded shared-announcement discovery and native PDF reading for known gaps."""
-    from io import BytesIO
-    from pypdf import PdfReader
+    from research.document_processing.pdf import extract_selected_native_pages
     from research.announcements import AnnouncementQuery, AnnouncementScope
     from research.announcements.retrieval import AnnouncementAttachmentRetriever
 
@@ -269,10 +268,25 @@ def scan_terminal_announcements(
                 )
                 continue
             try:
-                document = PdfReader(BytesIO(artifact.content))
-                body = "\n".join(
-                    page.extract_text() or "" for page in document.pages[:10]
-                )[:40000]
+                document = extract_selected_native_pages(artifact.content, target_pages=range(1, 11))
+                diagnostics = (*document.diagnostics, *(
+                    diagnostic for page in document.pages for diagnostic in page.diagnostics
+                ))
+                failure = next((
+                    diagnostic for diagnostic in diagnostics
+                    if diagnostic.severity == "error" and diagnostic.code not in {
+                        "target_page_out_of_range", "empty_pdf",
+                    }
+                ), None)
+                if failure is not None:
+                    error_type = failure.details.get("exception_type", failure.code)
+                    snapshot["errors"].append(f"terminal PDF parse failed: {error_type}")
+                    continue
+                if tuple(page.page_number for page in document.pages) != tuple(
+                    range(1, min(document.page_count, 10) + 1)
+                ):
+                    raise ValueError("terminal announcement extraction returned incomplete pages")
+                body = "\n".join(page.text for page in document.pages)[:40000]
             except Exception as exc:
                 snapshot["errors"].append(
                     f"terminal PDF parse failed: {type(exc).__name__}"

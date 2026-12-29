@@ -11,7 +11,7 @@ import pytest
 from research.company_profile.workpaper_sections import (
     SectionSelection, build_section_packet, extract_selected_layout, index_sections,
 )
-from research.document_processing.pdf import PypdfNativeAdapter
+from research.document_processing.pdf import NativeWorkerPool
 from tests.unit.test_research.test_company_profile_workpaper import _report
 
 
@@ -24,7 +24,7 @@ def material(monkeypatch):
         SimpleNamespace(page_number=1, diagnostics=(), text='第二节 经营情况\n一、收入分析\n单位：元\n营业收入 本年 上年\n业务甲 100.00 80.00\n2025年度报告 1\n'),
         SimpleNamespace(page_number=2, diagnostics=(), text='一、业务介绍\n公司为客户提供服务，收入来源按本报告说明。\n'),
     )
-    monkeypatch.setattr(PypdfNativeAdapter, 'extract', lambda *a, **kw: SimpleNamespace(pages=layout))
+    monkeypatch.setattr(NativeWorkerPool, 'extract', lambda *a, **kw: SimpleNamespace(pages=layout))
     sections = index_sections(native)
     selected = tuple(s.section_id for s in sections if s.section_path[-1] in {'一、收入分析', '一、业务介绍'})
     selection = SectionSelection(selected_section_ids=selected, rationale='收入与业务两个完整子节', stop_reason='限定范围')

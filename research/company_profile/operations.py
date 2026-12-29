@@ -384,17 +384,24 @@ class OfficialAnnualReportPageSource:
             ):
                 lease_active = False
         if project_pages:
-            from pypdf import PdfReader
+            from research.document_processing.pdf import extract_selected_native_pages
 
             try:
-                layout_reader = PdfReader(artifact.source_pdf_path)
+                result = extract_selected_native_pages(
+                    Path(artifact.source_pdf_path).read_bytes(),
+                    target_pages=tuple(page["page"] for page in project_pages),
+                    extraction_mode="layout",
+                    layout_mode_scale_weight=1.25,
+                )
+                if any(d.severity == "error" for d in result.diagnostics):
+                    raise ValueError("selected layout extraction failed")
+                layouts = {}
+                for layout_page in result.pages:
+                    if any(d.severity == "error" for d in layout_page.diagnostics):
+                        raise ValueError(f"page {layout_page.page_number} layout extraction failed")
+                    layouts[layout_page.page_number] = layout_page.text
                 for page in project_pages:
-                    page["layout_text"] = (
-                        layout_reader.pages[page["page"] - 1].extract_text(
-                            extraction_mode="layout"
-                        )
-                        or ""
-                    )
+                    page["layout_text"] = layouts[page["page"]]
             except Exception as exc:  # noqa: BLE001 - failed column recovery becomes machine_rework
                 logger.warning(
                     "company-profile project-income layout unavailable: %s", exc

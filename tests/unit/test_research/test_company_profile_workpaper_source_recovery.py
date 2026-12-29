@@ -10,7 +10,8 @@ from research.company_profile.models import ReportIdentity
 from research.company_profile.workpaper_sections import (
     SectionSelection, build_section_packet, extract_selected_layout, index_sections,
 )
-from research.document_processing.pdf.core import NativePage, NativeResult, PypdfNativeAdapter
+from research.document_processing.pdf import NativeWorkerPool
+from research.document_processing.pdf.core import NativePage, NativeResult
 
 ROOT = Path(__file__).resolve().parents[3]
 
@@ -111,7 +112,7 @@ def test_layout_failure_is_local_and_native_fallback_is_explicit(monkeypatch, fa
     normal = "第三节 经营分析\n一、主要业务\n公司提供轨道交通设备和检修服务。\n"
     layout = NativeResult(3, (NativePage(1, normal, 0), NativePage(2, "\ufffd", 0),
                               NativePage(3, "第四节 其他\n", 0)))
-    monkeypatch.setattr(PypdfNativeAdapter, "extract", lambda *a, **kw: layout)
+    monkeypatch.setattr(NativeWorkerPool, "extract", lambda *a, **kw: layout)
     source = ({"page": 1, "text": normal}, {"page": 2, "text": fallback}, {"page": 3, "text": "第四节 其他\n"})
     pages = extract_selected_layout(b"fixture", (1, 2, 3), native_pages=source)
     assert pages[1]["readable"] == (fallback != "\ufffd")
@@ -294,7 +295,7 @@ def test_local_layout_recovery_survives_runtime_writer_and_review_seed(monkeypat
     pdf.write_bytes(b"controlled source")
     bound = _report().model_copy(update={"document_version": hashlib.sha256(pdf.read_bytes()).hexdigest()})
     layout = NativeResult(4, tuple(NativePage(p["page"], "\ufffd" if p["page"] == 3 else p["text"], 0) for p in PAGES))
-    monkeypatch.setattr(PypdfNativeAdapter, "extract", lambda *a, **kw: layout)
+    monkeypatch.setattr(NativeWorkerPool, "extract", lambda *a, **kw: layout)
     writer = CompanyProfileResearchWriter(tmp_path / "output")
     runtime = CompanyProfileStageRuntime(writer=writer, provider=_Provider())
     item = {"work_id": "controlled-layout-recovery", "report": bound, "pages": PAGES,

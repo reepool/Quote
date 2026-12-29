@@ -833,6 +833,71 @@ def test_hm3_zero_text_pdf_preparse_skips_without_llm_and_no_breaker_penalty(tmp
     assert executed == ["600519.SH"]
 
 
+@pytest.mark.parametrize(
+    ("ocr_profile", "second_chunk_code", "expected_status"),
+    [
+        ("pdfium_paddleocr_gpu", "native_worker_crashed", "parse_failed"),
+        ("pdfium_paddleocr_gpu", "native_render_error", "parse_failed"),
+        ("pdfium_paddleocr_gpu", "ocr_empty", "ready"),
+        ("pdfium_paddleocr_gpu", "ocr_low_confidence", "ready"),
+        ("pdfium_paddleocr_cpu", None, "ready"),
+    ],
+)
+def test_hm3_scan_ocr_preparse_handles_later_chunk_failures(
+    tmp_path, monkeypatch, ocr_profile, second_chunk_code, expected_status
+):
+    from research.document_processing import pdf
+    from research.document_processing.pdf.core import OcrPage, PdfDiagnostic
+
+    db_dir, _ = _build_fixture_dbs(
+        tmp_path,
+        [{"instrument_id": "300773.SZ", "page_texts": [""] * 42}],
+    )
+    candidate = discover_batch_candidates(fiscal_year=2025, db_dir=db_dir)[0]
+
+    class ChunkOcr:
+        name = "paddleocr"
+
+        def __init__(self):
+            self.calls = []
+
+        def extract_pages(self, content, pages, *, request):
+            self.calls.append(tuple(pages))
+            if len(self.calls) == 1:
+                page = OcrPage("年度报告主要业务和经营情况。" * 4, confidence=0.95)
+            elif second_chunk_code == "ocr_low_confidence":
+                page = OcrPage("可能识别的文本", confidence=0.2)
+            else:
+                page = OcrPage("", diagnostics=(PdfDiagnostic(second_chunk_code, severity="error"),))
+            return dict.fromkeys(pages, page)
+
+    ocr = ChunkOcr()
+    monkeypatch.setattr(batch_service, "_resolve_ocr_engine_profile", lambda: ocr_profile)
+    monkeypatch.setattr(
+        pdf,
+        "build_router",
+        lambda profile: pdf.PdfRouter(
+            native=pdf.PdfiumNativeAdapter(),
+            ocr=ocr if profile.name == ocr_profile else None,
+        ),
+    )
+
+    parsed = _preparse_candidate_pdf(candidate)
+
+    expected_calls = [tuple(range(1, 21))]
+    if ocr_profile == "pdfium_paddleocr_gpu":
+        expected_calls.append(tuple(range(21, 41)))
+    assert ocr.calls == expected_calls
+    assert parsed["status"] == expected_status
+    assert parsed["page_count"] == 42
+    if expected_status == "parse_failed":
+        assert parsed["reason"] == "pdf_extraction_incomplete"
+        assert "artifact" not in parsed
+    else:
+        assert parsed["ocr_recovered"]
+        assert parsed["artifact"].pages[0].native_text_status == "ocr"
+
+
 def test_hm3_circuit_breaker_trips_on_max_consecutive_failures(tmp_path):
     db_dir, _ = _build_fixture_dbs(
         tmp_path,
@@ -1648,8 +1713,8 @@ def test_layout_whitespace_bloat_falls_back_only_bloated_page_and_preserves_norm
     from research.document_processing.pdf.core import (
         NativePage,
         NativeResult,
-        PypdfNativeAdapter,
     )
+    from research.document_processing.pdf import NativeWorkerPool
 
     normal_native = "营业收入（元） 41,756,479,557.71 34,596,123,962.95 20.70%\n" * 25
     normal_layout = ("营业收入（元）      41,756,479,557.71      34,596,123,962.95      20.70%\n") * 25
@@ -1659,7 +1724,7 @@ def test_layout_whitespace_bloat_falls_back_only_bloated_page_and_preserves_norm
     bloated_layout = ("六、主要会计数据和财务指标" + (" " * 1400) + "\n") * 16
     assert _is_layout_whitespace_bloated(bloated_layout, bloated_native)
 
-    def _fake_extract(self, content, *, target_pages=(), **kwargs):
+    def _fake_extract(self, content, engine, *, target_pages=(), **kwargs):
         return NativeResult(
             2,
             (
@@ -1670,7 +1735,7 @@ def test_layout_whitespace_bloat_falls_back_only_bloated_page_and_preserves_norm
             "test",
         )
 
-    monkeypatch.setattr(PypdfNativeAdapter, "extract", _fake_extract)
+    monkeypatch.setattr(NativeWorkerPool, "extract", _fake_extract)
     out = extract_selected_layout(
         b"%PDF-1.4 dummy",
         (1, 2),

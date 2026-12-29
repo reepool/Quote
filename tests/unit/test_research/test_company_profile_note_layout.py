@@ -82,3 +82,74 @@ def test_actual_v8_extraction_request_sees_inline_layout_note_warning(monkeypatc
     request=next(c for c in provider.calls if c['purpose']=='extract_profile_workpaper')
     assert '脚注排版候选无法唯一绑定'in request['payload']['source_text']
     assert request['payload']['reading_scope']['transcription_version']=='shared-pdf-layout-with-native-fallback.structured-notes.v3'
+
+
+
+def test_selected_workpaper_layout_runs_with_structured_notes_in_worker(monkeypatch):
+    from research.company_profile.workpaper_sections import extract_selected_layout
+    from research.document_processing.pdf import NativeWorkerPool, PypdfNativeAdapter
+    from tests.unit.test_research.test_business_profile_pdf_artifacts import _pdf_bytes
+
+    content = _pdf_bytes(["Unselected page", "Report revenue and its associated expenses 123.45"])
+    expected = PypdfNativeAdapter(
+        extraction_mode="layout", preserve_note_markers=True,
+    ).extract(content, target_pages=(2,))
+
+    def reject_parent_parser(*args, **kwargs):
+        pytest.fail("the parent process must not parse the document")
+
+    worker_extract = NativeWorkerPool.extract
+
+    def check_worker_result(pool, *args, **kwargs):
+        result = worker_extract(pool, *args, **kwargs)
+        assert result.engine_version.endswith(".structured-notes.v1")
+        return result
+
+    monkeypatch.setattr(PypdfNativeAdapter, "extract", reject_parent_parser)
+    monkeypatch.setattr(NativeWorkerPool, "extract", check_worker_result)
+    pages = extract_selected_layout(content, (2,), preserve_note_markers=True)
+    assert [page["page"] for page in pages] == [2]
+    assert pages[0]["text"] == expected.pages[0].text
+    assert pages[0]["extraction_method"] == "shared-pdf-pypdf-layout.structured-notes.v1"
+
+
+
+def test_official_annual_report_source_retains_selected_table_layout(monkeypatch, tmp_path):
+    from types import SimpleNamespace
+
+    from pypdf import PdfReader
+
+    from research.company_profile.operations import OfficialAnnualReportPageSource
+    from research.document_processing import annual_report_pdf_artifacts
+    from tests.unit.test_research.test_business_profile_pdf_artifacts import _pdf_bytes
+
+    path = tmp_path / "report.pdf"
+    path.write_bytes(_pdf_bytes(["Unselected native text", "Current and prior amounts 12.34 56.78"]))
+    native_text = "房地产销售收入分项列示如下"
+    artifact = SimpleNamespace(
+        source_pdf_path=path,
+        pages=[
+            SimpleNamespace(page_number=1, text="Unselected native text", native_text_status="extracted"),
+            SimpleNamespace(page_number=2, text=native_text, native_text_status="extracted"),
+        ],
+    )
+    monkeypatch.setattr(
+        annual_report_pdf_artifacts, "ensure_archived_pdf_page_artifact",
+        lambda *args, **kwargs: {"artifact": artifact},
+    )
+    report = _report()
+    asset = {
+        "source_asset_id": report.report_id, "instrument_id": report.instrument_id,
+        "report_period": report.report_period, "published_at": report.published_at,
+        "content_hash": report.document_version, "archive_path": str(path),
+    }
+    repository = SimpleNamespace(shared_asset_access=True, get_bound_source_asset=lambda item: asset)
+    source = OfficialAnnualReportPageSource(repository)
+    item = {"processing_identity": {"reading_strategy": "full_report"}}
+    pages = source(item)["pages"]
+    assert "layout_text" not in pages[0]
+    assert pages[1]["text"] == native_text
+    assert pages[1]["layout_text"] == PdfReader(path).pages[1].extract_text(extraction_mode="layout")
+
+    path.write_bytes(b"%PDF-truncated")
+    assert source(item) is None

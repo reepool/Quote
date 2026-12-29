@@ -1564,3 +1564,55 @@ def test_listed_broker_scope_gate_excludes_platform_candidates():
     assert excluded.reason == "internet_finance_platform_not_broker_dealer_subject"
     assert missing.eligible is False
     assert missing.reason == "listed_broker_dealer_scope_missing"
+
+
+def test_broker_risk_control_partial_pdf_preserves_existing_facts(monkeypatch, tmp_path):
+    from research.document_processing.pdf import PdfDiagnostic, PdfDocumentResult, PdfPageResult
+
+    storage = _build_storage_manager(tmp_path)
+    record = _announcement_record(
+        announcement_id="risk-2025",
+        title="2025年度风险控制指标相关情况报告",
+        announcement_time="2026-03-30",
+        market="沪市",
+        symbols=["600030"],
+        adjunct_url="/risk.pdf",
+        adjunct_type="PDF",
+    )
+    service = BrokerRiskControlReportSyncService(
+        storage=storage,
+        payload_fetcher=lambda record: b"%PDF-1.4",
+        source_profile=BROKER_RISK_CONTROL_SOURCE_PROFILE,
+        force_reparse_existing=True,
+        replace_existing_facts=True,
+    )
+    kwargs = {
+        "instruments": [{"instrument_id": "600030.SH", "symbol": "600030", "exchange": "SSE"}],
+        "report_periods": ["2025-12-31"],
+        "announcement_records": [record],
+    }
+    page = PdfPageResult(1, _risk_control_text(), "native_text", "usable", "", "")
+    complete = PdfDocumentResult(
+        "shared_pdf.v1", "test", "pdfium_native", "", "", 1, (page,), "success",
+    )
+    incomplete = PdfDocumentResult(
+        "shared_pdf.v1", "test", "pdfium_native", "", "", 2, (page,), "partial",
+        (PdfDiagnostic("native_worker_crashed", "worker lost the second page"),),
+    )
+    outputs = iter((complete, incomplete))
+    monkeypatch.setattr(
+        "research.document_processing.pdf.build_router",
+        lambda profile: SimpleNamespace(parse=lambda request: next(outputs)),
+    )
+    successful = service.backfill(**kwargs)
+    assert successful["facts_written"] > 0
+    facts = storage.get_financial_numeric_facts("600030.SH", include_history=True)
+    assert facts
+
+    failed = service.backfill(**kwargs)
+
+    assert failed["reports_parsed"] == 0
+    assert failed["facts_written"] == 0
+    assert failed["parse_failure_details"][0]["reason"] == "pdf_extraction_incomplete"
+    assert storage.get_financial_numeric_facts("600030.SH", include_history=True) == facts
+    assert storage.get_financial_source_file_manifests(statuses=("parsed",))

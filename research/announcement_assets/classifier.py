@@ -310,16 +310,26 @@ def refine_classification_from_pdf(
 
 
 def _pdf_first_page_is_annual_summary(pdf: bytes | Path) -> bool:
+    from research.document_processing.pdf import PdfParseRequest, build_router
+
     try:
-        from research.document_processing.pdf import PdfParseRequest, build_router
         payload = pdf if isinstance(pdf, bytes) else Path(pdf).read_bytes()
         request = PdfParseRequest(content=payload, target_pages=(1,))
         result = build_router(request.profile).parse(request)
-        if not result.pages:
+    except (OSError, RuntimeError, ValueError) as exc:
+        raise RuntimeError("pdf_first_page_extraction_incomplete") from exc
+    if result.has_unrecovered_failure:
+        structural_failure = result.page_count == 0 and result.diagnostics and all(
+            item.code in {
+                "empty_pdf", "encrypted_password_required", "invalid_pdf_signature",
+                "malformed_page_tree", "malformed_pdf",
+            }
+            for item in result.diagnostics
+        )
+        if structural_failure:
             return False
-        text = re.sub(r"\s+", "", str(result.pages[0].text or ""))
-    except (OSError, ValueError, TypeError, IndexError, KeyError):
-        return False
+        raise RuntimeError("pdf_first_page_extraction_incomplete")
+    text = re.sub(r"\s+", "", result.pages[0].text)
     return bool(re.search(r"\d{4}年年度报告摘要", text))
 
 

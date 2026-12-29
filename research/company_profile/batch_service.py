@@ -757,12 +757,18 @@ def _preparse_candidate_pdf(
                     ocr_mode="section_extract",
                     recovery_policy="force_ocr",
                 )
+                if recovered.status == "parse_failed":
+                    return {
+                        "status": "parse_failed",
+                        "reason": str(recovered.diagnostics.get("failure_class") or "parse_failed"),
+                        "page_count": artifact.page_count,
+                    }
                 chunk_has_text = any(
                     bool(str(page.text or "").strip())
                     and page.native_text_status in {"extracted", "ocr"}
                     for page in recovered.pages
                 )
-                if recovered.status != "parse_failed" and chunk_has_text:
+                if chunk_has_text:
                     merged = merge_business_profile_pdf_artifacts(merged, recovered)
                     any_recovered = True
                 elif not any_recovered:

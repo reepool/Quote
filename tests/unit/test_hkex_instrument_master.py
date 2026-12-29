@@ -213,6 +213,7 @@ def test_suspension_parse_pdf_uses_shared_profile_router(monkeypatch):
         )
 
     class _Result:
+        has_unrecovered_failure = False
         status = "success"
         page_count = 1
         pages = (_Page(),)
@@ -1598,3 +1599,24 @@ def test_eligibility_snapshot_does_not_mark_remaining_hkd_counter():
         as_of=date(2026, 8, 27),
     )
     assert snapshot.rows == []
+
+
+def test_suspension_report_cannot_publish_available_snapshot_with_missing_page(monkeypatch):
+    from types import SimpleNamespace
+
+    import pytest
+
+    from research.document_processing.pdf import PdfDocumentResult, PdfPageResult
+
+    page = PdfPageResult(
+        1, "11 Renco Holdings (2323) 20-Jan-2025 19-Jul-2026 Conduct an investigation",
+        "native_text", "usable", "", "",
+    )
+    pdf = PdfDocumentResult("shared_pdf.v1", "test", "pdfium_native", "", "", 2, (page,), "partial")
+    monkeypatch.setattr(
+        "research.document_processing.pdf.build_router",
+        lambda profile: SimpleNamespace(parse=lambda request: pdf),
+    )
+
+    with pytest.raises(RuntimeError, match="HKEX suspension report PDF extraction incomplete"):
+        HKEXSuspensionReportProvider(market="Main Board").parse_pdf(b"%PDF-1.4")

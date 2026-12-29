@@ -844,6 +844,58 @@ def test_bounded_bse_scan_reuses_existing_purpose_and_body_evidence():
     assert query.scope.max_pages == 2
 
 
+def test_terminal_pdf_reads_at_most_ten_pages_and_forty_thousand_characters(monkeypatch):
+    from types import SimpleNamespace
+
+    from instrument_master_delisting import scan_terminal_announcements
+    from research.announcements import AnnouncementAttachment, AnnouncementRecord, build_announcement_key
+    from research.announcements.retrieval import AnnouncementAttachmentRetriever
+    from tests.unit.test_research.test_business_profile_pdf_artifacts import _pdf_bytes
+
+    record = AnnouncementRecord(
+        source="cninfo", source_announcement_id="bounded",
+        announcement_key=build_announcement_key("cninfo", "bounded"),
+        title="关于股票终止上市暨摘牌的公告",
+        published_at="2026-01-01T00:00:00+08:00", exchange="BSE", symbols=("920680",),
+        attachments=(AnnouncementAttachment("https://example.com/disclosure.pdf"),),
+    )
+    service = Mock()
+    service.config.provider_configs = {}
+    service.acquire.return_value = SimpleNamespace(scan_result=SimpleNamespace(
+        records=[record], status="success", is_complete=True, errors=(), stop_reason="completed",
+    ))
+    retriever = Mock()
+    monkeypatch.setattr(AnnouncementAttachmentRetriever, "from_provider_configs", lambda _: retriever)
+    retriever.retrieve.return_value = SimpleNamespace(
+        status="success",
+        content=_pdf_bytes(["a" * 40500] + ["valid selected page"] * 9 + ["outside page limit"]),
+    )
+    check_evidence = Mock(return_value=None)
+    monkeypatch.setattr("instrument_master_delisting.announcement_terminal_evidence", check_evidence)
+    result = scan_terminal_announcements(service, "BSE", ["920680.BJ"])
+    assert result["complete"]
+    assert check_evidence.call_args.args[1] == "a" * 40000
+
+    retriever.retrieve.return_value.content = _pdf_bytes(
+        [f"page {i}" for i in range(1, 11)] + ["outside page limit"]
+    )
+    result = scan_terminal_announcements(service, "BSE", ["920680.BJ"])
+    assert result["complete"]
+    assert check_evidence.call_args.args[1] == "\n".join(f"page {i}" for i in range(1, 11))
+
+    retriever.retrieve.return_value.content = _pdf_bytes(["only page"])
+    result = scan_terminal_announcements(service, "BSE", ["920680.BJ"])
+    assert result["complete"]
+    assert check_evidence.call_args.args[1] == "only page"
+
+    check_evidence.reset_mock()
+    retriever.retrieve.return_value.content = b"%PDF-truncated"
+    result = scan_terminal_announcements(service, "BSE", ["920680.BJ"])
+    assert not result["complete"]
+    assert result["errors"][0].startswith("terminal PDF parse failed:")
+    check_evidence.assert_not_called()
+
+
 @pytest.mark.asyncio
 async def test_disabled_bse_check_neither_scans_nor_applies_plans(owner):
     loader = AsyncMock(side_effect=AssertionError("disabled BSE check must not scan"))

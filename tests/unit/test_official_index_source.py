@@ -25,7 +25,7 @@ def test_official_index_pdf_text_uses_authoritative_shared_router(monkeypatch):
     class FakeRouter:
         def parse(self, request):
             calls.append(request.profile.name)
-            return SimpleNamespace(pages=(SimpleNamespace(text="公告正文"),))
+            return SimpleNamespace(has_unrecovered_failure=False, pages=(SimpleNamespace(text="公告正文"),))
 
     monkeypatch.setattr("research.document_processing.pdf.build_router", lambda profile: FakeRouter())
     assert OfficialIndexLifecycleParser.extract_pdf_text(b"%PDF-1.4") == "公告正文"
@@ -264,3 +264,25 @@ async def test_csindex_daily_data_uses_official_date_format_and_rate_limiter():
     assert "startDate=20260610" in requested_urls[0]
     assert "endDate=20260616" in requested_urls[0]
     source.rate_limiter.acquire.assert_awaited_once()
+
+
+@pytest.mark.asyncio
+async def test_cnindex_lifecycle_ignores_incomplete_termination_pdf(monkeypatch):
+    from types import SimpleNamespace
+
+    from research.document_processing.pdf import PdfDocumentResult, PdfPageResult
+
+    text = (FIXTURE_DIR / "cnindex_alphafocus_termination.txt").read_text()
+    source = CNIndexSource("cnindex")
+    monkeypatch.setattr(source, "discover_lifecycle_announcements", AsyncMock(return_value=[
+        {"url": "fixture://termination.pdf", "date": date(2026, 4, 14)},
+    ]))
+    monkeypatch.setattr(source, "_fetch_bytes", lambda url: b"%PDF-1.4")
+    page = PdfPageResult(1, text, "native_text", "usable", "", "")
+    pdf = PdfDocumentResult("shared_pdf.v1", "test", "pdfium_native", "", "", 2, (page,), "partial")
+    monkeypatch.setattr(
+        "research.document_processing.pdf.build_router",
+        lambda profile: SimpleNamespace(parse=lambda request: pdf),
+    )
+
+    assert await source.get_lifecycle_evidence() == []

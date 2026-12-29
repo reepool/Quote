@@ -138,6 +138,7 @@ def test_artifact_page_preserves_ocr_method_confidence_and_provenance(monkeypatc
             return PdfDocumentResult(
                 "shared_pdf.v1", "test", request.profile.name,
                 request.content_hash, request.parameter_hash, 2, (page,), "success",
+                requested_pages=(2,),
             )
 
     monkeypatch.setattr("research.document_processing.pdf.build_router", lambda profile: FakeRouter())
@@ -479,3 +480,31 @@ def test_600036_mapping_corruption_is_recovered_natively_not_ocr():
     assert sum(page.native_text_status == "glyph_decoding_error" for page in artifact.pages) == 0
     assert len(artifact.heading_index) > 0
     assert not any(d.outcome == "not_disclosed" for d in artifact.parser_diagnostics)
+
+
+@pytest.mark.parametrize("page_count", [0, 2])
+def test_worker_timeout_creates_retryable_failure_artifact(monkeypatch, page_count):
+    from types import SimpleNamespace
+
+    from research.document_processing.pdf import PdfDiagnostic, PdfDocumentResult, PdfPageResult
+
+    result = PdfDocumentResult(
+        "shared_pdf.v1", "test", "pypdf_native", "", "", page_count,
+        (PdfPageResult(1, "partial heading", "native_text", "usable", "", ""),)
+        if page_count else (),
+        "partial" if page_count else "failed",
+        (PdfDiagnostic("native_worker_timeout", "native worker timed out"),),
+    )
+    monkeypatch.setattr(
+        "research.document_processing.pdf.build_router",
+        lambda profile: SimpleNamespace(parse=lambda request: result),
+    )
+
+    artifact = BusinessProfilePdfArtifactExtractor(engine_profile="pypdf_native").extract_bytes(
+        _pdf_bytes(["partial heading", "missing content"])
+    )
+
+    assert artifact.status == "parse_failed"
+    assert artifact.diagnostics["failure_class"] == "native_worker_timeout"
+    assert artifact.parser_diagnostics[0].outcome == "extraction_failure"
+    assert artifact.parser_diagnostics[0].retryable
