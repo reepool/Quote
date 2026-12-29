@@ -997,7 +997,10 @@ class AkShareSource(BaseDataSource):
                 calendar_data.append({
                     'date': trade_date,
                     'exchange': exchange.upper(),
-                    'is_trading_day': True
+                    'is_trading_day': True,
+                    'source': 'akshare_sina',
+                    'session_type': None,
+                    'reason': None,
                 })
 
             akshare_logger.debug(f"[{self.name}] Retrieved {len(calendar_data)} trading days for {exchange}")
@@ -1041,7 +1044,10 @@ class AkShareSource(BaseDataSource):
                     calendar_data.append({
                         'date': current,
                         'exchange': exchange.upper(),
-                        'is_trading_day': True
+                        'is_trading_day': True,
+                        'source': 'akshare_local_holidays',
+                        'session_type': None,
+                        'reason': 'public_holiday_heuristic',
                     })
                 current += timedelta(days=1)
 

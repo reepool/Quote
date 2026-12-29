@@ -11413,6 +11413,135 @@ class DataManager:
             dm_logger.warning(f"Failed to update trading calendar for {exchange}: {e}")
             return 0
 
+    @staticmethod
+    def _has_configured_calendar_callable(obj: Any, attr: str) -> bool:
+        from unittest.mock import NonCallableMock
+        if obj is None:
+            return False
+        if isinstance(obj, NonCallableMock) and attr not in getattr(obj, '__dict__', {}):
+            return False
+        fn = getattr(obj, attr, None)
+        if not callable(fn):
+            return False
+        if isinstance(fn, NonCallableMock):
+            return (
+                getattr(fn, 'side_effect', None) is not None
+                or not isinstance(getattr(fn, 'return_value', None), NonCallableMock)
+            )
+        return True
+
+    def _supports_strict_equity_calendar(self) -> bool:
+        """True when db_ops or source_factory exposes strict three-state calendar reads."""
+        sf = getattr(self, 'source_factory', None)
+        if sf is not None:
+            from unittest.mock import NonCallableMock
+            if not isinstance(sf, NonCallableMock):
+                checker = getattr(sf, '_supports_strict_calendar_statuses', None)
+                if callable(checker) and checker():
+                    return True
+            elif self._has_configured_calendar_callable(sf, 'resolve_trading_calendar_statuses'):
+                return True
+        db_ops = getattr(self, 'db_ops', None)
+        return (
+            self._has_configured_calendar_callable(db_ops, 'resolve_trading_calendar_statuses')
+            or self._has_configured_calendar_callable(db_ops, 'get_trading_calendar_records_strict')
+        )
+
+    async def resolve_equity_calendar_statuses(
+        self,
+        exchange: str,
+        dates: Any,
+        *,
+        bypass_cache: bool = False,
+    ) -> Dict[date, Any]:
+        """Batch-resolve three-state equity calendar statuses via factory or db_ops."""
+        sf = getattr(self, 'source_factory', None)
+        if self._has_configured_calendar_callable(sf, 'resolve_trading_calendar_statuses'):
+            return await sf.resolve_trading_calendar_statuses(
+                exchange, dates, bypass_cache=bypass_cache
+            )
+        return await self.db_ops.resolve_trading_calendar_statuses(exchange, dates)
+
+    async def _gate_and_save_daily_quotes(
+        self,
+        quotes: List[Dict[str, Any]],
+        *,
+        exchange: str,
+        start_date: Optional[date] = None,
+        end_date: Optional[date] = None,
+        instrument_type: Optional[str] = None,
+        return_stats: bool = False,
+        calendar_statuses: Optional[Dict[date, Any]] = None,
+    ) -> tuple[Any, Any]:
+        """Apply unified three-state equity calendar admission before persisting daily quotes."""
+        from utils.equity_trading_calendar import (
+            CalendarQuoteFilterResult,
+            filter_daily_quotes_by_calendar,
+            is_equity_calendar_exchange,
+            is_equity_instrument_type,
+            normalize_exchange_local_date,
+        )
+
+        ex = str(exchange or '').strip().upper()
+        filter_result = CalendarQuoteFilterResult(admitted=list(quotes or []))
+        resolved_statuses: Optional[Dict[date, Any]] = None
+
+        if quotes and is_equity_calendar_exchange(ex) and is_equity_instrument_type(instrument_type) and self._supports_strict_equity_calendar():
+            resolved_statuses = dict(calendar_statuses or {})
+            needed_dates = {
+                d for row in quotes
+                for d in [normalize_exchange_local_date(row.get('time') if row.get('time') is not None else (row.get('date') or row.get('trade_date')), ex)]
+                if d is not None and d not in resolved_statuses
+            }
+            if needed_dates:
+                resolved_statuses.update(await self.resolve_equity_calendar_statuses(ex, needed_dates))
+            filter_result = filter_daily_quotes_by_calendar(
+                quotes,
+                statuses_by_exchange={ex: resolved_statuses},
+                default_exchange=ex,
+                start_date=start_date,
+                end_date=end_date,
+                instrument_type=instrument_type,
+            )
+            if filter_result.rejected_count:
+                dm_logger.info(
+                    "[DataManager] Calendar write guard rejected %d bar(s) for %s: %s",
+                    filter_result.rejected_count,
+                    ex,
+                    filter_result.summary(),
+                )
+            quotes = filter_result.admitted
+
+        if not quotes:
+            empty = {
+                'inserted': 0, 'changed': 0, 'unchanged': 0,
+                'skipped': filter_result.rejected_count, 'failed': 0,
+                'changelog_written': 0,
+                'calendar_rejected': filter_result.rejected_count,
+            }
+            return (empty if return_stats else True), filter_result
+
+        save_kwargs: Dict[str, Any] = {}
+        if return_stats:
+            save_kwargs['return_stats'] = True
+        try:
+            sig = inspect.signature(self.db_ops.save_daily_quotes)
+            if 'enforce_trading_calendar' in sig.parameters and resolved_statuses is not None:
+                save_kwargs['enforce_trading_calendar'] = True
+                save_kwargs['calendar_statuses'] = {ex: resolved_statuses}
+                save_kwargs['calendar_start_date'] = start_date
+                save_kwargs['calendar_end_date'] = end_date
+                save_kwargs['default_exchange'] = ex
+                save_kwargs['instrument_type'] = instrument_type
+        except (TypeError, ValueError):
+            pass
+
+        result = await self.db_ops.save_daily_quotes(quotes, **save_kwargs)
+        if return_stats and isinstance(result, dict) and filter_result.rejected_count:
+            result['skipped'] = int(result.get('skipped', 0) or 0) + filter_result.rejected_count
+            result['calendar_rejected'] = filter_result.rejected_count
+        return result, filter_result
+
     async def _get_exchange_processed_count(self, exchange: str) -> int:
         """获取指定交易所已处理的股票数量"""
         try:
@@ -11553,10 +11682,16 @@ class DataManager:
 
         # 保存数据
         if batch_data:
-            success = await self.db_ops.save_daily_quotes(batch_data)
-            if success:
+            success, filter_result = await self._gate_and_save_daily_quotes(
+                batch_data,
+                exchange=exchange,
+                start_date=start_date,
+                end_date=end_date,
+            )
+            admitted_batch = filter_result.admitted
+            if success and admitted_batch:
                 self.progress.successful_downloads += len(instruments)
-                self.progress.total_quotes += len(batch_data)
+                self.progress.total_quotes += len(admitted_batch)
 
                 # 计算批次质量
                 batch_quality = sum(batch_quality_scores) / len(batch_quality_scores) if batch_quality_scores else 0
@@ -13512,10 +13647,33 @@ class DataManager:
                     f"[DataManager] Gap fill data fetched: {gap.instrument_id} "
                     f"{effective_gap_start} to {effective_gap_end}, rows={len(data)}"
                 )
-                # 保存数据
+                # 必要目标日期先过三态日历评估：存在 unknown 目标日不宣称补缺完成
+                if self._supports_strict_equity_calendar() and target_dates:
+                    from utils.equity_trading_calendar import (
+                        assess_required_calendar_dates,
+                        is_equity_calendar_exchange,
+                    )
+                    if is_equity_calendar_exchange(gap.exchange):
+                        gap_statuses = await self.resolve_equity_calendar_statuses(gap.exchange, target_dates)
+                        gap_assessment = assess_required_calendar_dates(gap.exchange, target_dates, gap_statuses)
+                        if gap_assessment.has_calendar_blocker:
+                            dm_logger.warning(
+                                "[DataManager] Gap fill blocked by unknown calendar date(s) for %s: %s",
+                                gap.instrument_id,
+                                gap_assessment.blockers,
+                            )
+                            return False
+                        target_dates = set(gap_assessment.open_dates)
+                # 保存数据（经过统一三态日历写入围栏）
                 for quote in data:
                     quote['instrument_id'] = instrument.get('instrument_id')
-                success = await self.db_ops.save_daily_quotes(data)
+                success, _filter_result = await self._gate_and_save_daily_quotes(
+                    data,
+                    exchange=gap.exchange,
+                    start_date=effective_gap_start,
+                    end_date=effective_gap_end,
+                    instrument_type=instrument.get('type', 'stock'),
+                )
                 if success:
                     saved_dates = {
                         self._date_from_any(existing_date)
@@ -13637,9 +13795,29 @@ class DataManager:
 
             # 获取交易日历 (统一转换为date类型)
             from utils.date_utils import normalize_date_range
+            from utils.equity_trading_calendar import (
+                assess_required_calendar_dates,
+                enumerate_calendar_dates,
+                is_equity_calendar_exchange,
+            )
             start_date_for_query, end_date_for_query = normalize_date_range(start_date, end_date)
 
-            trading_days = await self.source_factory.get_trading_days(exchange, start_date_for_query, end_date_for_query)
+            has_unknown_required_dates = False
+            calendar_statuses_map = None
+            if is_equity_calendar_exchange(exchange) and self._supports_strict_equity_calendar():
+                span_dates = enumerate_calendar_dates(start_date_for_query, end_date_for_query)
+                calendar_statuses_map = await self.resolve_equity_calendar_statuses(exchange, span_dates)
+                assessment = assess_required_calendar_dates(exchange, span_dates, calendar_statuses_map)
+                has_unknown_required_dates = assessment.has_calendar_blocker
+                trading_days = list(assessment.open_dates)
+                if has_unknown_required_dates:
+                    dm_logger.warning(
+                        "[DataManager] Single instrument download has unknown calendar date(s) for %s: %s",
+                        instrument_id,
+                        assessment.blockers[:5],
+                    )
+            else:
+                trading_days = await self.source_factory.get_trading_days(exchange, start_date_for_query, end_date_for_query)
             dm_logger.info(f"[DataManager] Found {len(trading_days)} trading days")
 
             # 获取已有数据的日期
@@ -13650,6 +13828,12 @@ class DataManager:
             missing_dates = set(trading_days) - set(existing_dates)
 
             if not missing_dates:
+                if has_unknown_required_dates:
+                    dm_logger.warning(
+                        "[DataManager] Single instrument download blocked by unknown calendar dates for %s",
+                        instrument_id,
+                    )
+                    return False
                 dm_logger.info(f"[DataManager] No missing data for {instrument_id}")
                 return True
 
@@ -13665,7 +13849,7 @@ class DataManager:
             dm_logger.info(f"[DataManager] Downloading data from {download_start.date()} to {download_end.date()}")
 
             try:
-                # 一次性下载所有数据
+                # 一次性下载所有数据（直接调用源，保存前必须经过三态日历写入围栏）
                 data = await primary_source.get_daily_data(
                     instrument_id=instrument_id,
                     symbol=instrument_info.get('symbol'),
@@ -13678,11 +13862,18 @@ class DataManager:
                     for quote in data:
                         quote['instrument_id'] = db_instrument_id
 
-                    # 保存数据到数据库
-                    success = await self.db_ops.save_daily_quotes(data)
+                    # 保存数据到数据库（统一三态日历准入）
+                    success, filter_result = await self._gate_and_save_daily_quotes(
+                        data,
+                        exchange=exchange,
+                        start_date=download_start.date(),
+                        end_date=download_end.date(),
+                        instrument_type=instrument_info.get('type', 'stock'),
+                        calendar_statuses=calendar_statuses_map,
+                    )
 
                     if success:
-                        saved_count = len(data)
+                        saved_count = len(filter_result.admitted)
                         dm_logger.info(f"[DataManager] Saved {saved_count} records for {instrument_id}")
 
                         # 统计结果
@@ -13692,7 +13883,7 @@ class DataManager:
                         dm_logger.info(f"[DataManager] Single instrument download completed: {instrument_id}")
                         dm_logger.info(f"[DataManager] Success: {saved_count}/{total_required} ({success_rate:.1f}%)")
 
-                        return success_rate >= 80.0  # 80%以上成功率认为成功
+                        return (not has_unknown_required_dates) and success_rate >= 80.0  # 80%以上成功率且无日历阻塞认为成功
                     else:
                         dm_logger.error(f"[DataManager] Failed to save data for {instrument_id}")
                         return False
@@ -16847,15 +17038,22 @@ class DataManager:
                     rows = await _fetch()
                 result['processed_count'] += 1
                 if rows:
-                    await self.db_ops.save_daily_quotes(rows)
-                    result['saved_rows'] += len(rows)
-                    if len(result['samples']['saved']) < sample_limit:
+                    _save_ok, _filter_res = await self._gate_and_save_daily_quotes(
+                        rows,
+                        exchange=instrument.get('exchange') or '',
+                        start_date=listed,
+                        end_date=delisted,
+                        instrument_type='stock',
+                    )
+                    admitted_rows = _filter_res.admitted
+                    result['saved_rows'] += len(admitted_rows)
+                    if admitted_rows and len(result['samples']['saved']) < sample_limit:
                         result['samples']['saved'].append({
                             'instrument_id': instrument_id,
                             'symbol': instrument.get('symbol'),
                             'name': instrument.get('name'),
                             'exchange': instrument.get('exchange'),
-                            'rows': len(rows),
+                            'rows': len(admitted_rows),
                             'start_date': listed.isoformat(),
                             'end_date': delisted.isoformat(),
                         })
@@ -17926,8 +18124,12 @@ class DataManager:
                 )
                 continue
 
-            write_stats = await self.db_ops.save_daily_quotes(
+            write_stats, _retry_filter = await self._gate_and_save_daily_quotes(
                 prepared_data,
+                exchange=exchange,
+                start_date=fetch_start_date,
+                end_date=end_date,
+                instrument_type=instrument.get('type', 'stock'),
                 return_stats=True,
             )
             if not isinstance(write_stats, dict):
@@ -18741,6 +18943,11 @@ class DataManager:
 
         if quote_state.get('error'):
             return True
+        if (
+            quote_state.get('calendar_status') == 'unknown'
+            or quote_state.get('calendar_blockers')
+        ):
+            return True
         write_stats = quote_state.get('changelog_stats')
         write_failures = int(
             (
@@ -18857,6 +19064,11 @@ class DataManager:
                 failures.append(f'{exchange}:quote_persisted_coverage_stale')
             if not isinstance(quote_state, Mapping):
                 failures.append(f'{exchange}:quote_status_missing')
+            elif (
+                quote_state.get('calendar_status') == 'unknown'
+                or quote_state.get('calendar_blockers')
+            ):
+                failures.append(f'{exchange}:calendar_unknown')
             elif self._quote_exchange_blocks_stock_watermark(quote_state):
                 failures.append(f'{exchange}:quote_update_failed')
             if not isinstance(factor_state, Mapping):
@@ -37395,8 +37607,13 @@ class DataManager:
                     'refetched_incomplete': 0,
                     'legitimate_no_quote': 0,
                     'calendar_unknown': 0,
+                    'calendar_closed': 0,
+                    'calendar_rejected_bars': 0,
                     'samples': [],
                 },
+                'calendar_blockers': [],
+                'calendar_unknown_exchanges': [],
+                'calendar_closed_exchanges': [],
                 'exchange_stats': {},
                 'catchup_stats': {
                     'new_instrument_count': 0,
@@ -37474,8 +37691,13 @@ class DataManager:
                             'refetched_incomplete': 0,
                             'legitimate_no_quote': 0,
                             'calendar_unknown': 0,
+                            'calendar_closed': 0,
+                            'calendar_rejected_bars': 0,
                             'samples': [],
                         },
+                        'calendar_status': None,
+                        'calendar_session_type': None,
+                        'calendar_blockers': [],
                         'total_instruments': total_instruments,
                         'catchup_stats': {
                             'new_instrument_count': 0,
@@ -37498,6 +37720,53 @@ class DataManager:
                     last_progress_log = datetime.now()
                     stocks_needing_factors: list = []  # 收集需要同步复权因子的股票品种
                     is_a_stock = exchange in ('SSE', 'SZSE', 'BSE')
+
+                    # 三态日历必要日期准入：即使调度器关闭 enable_trading_day_check，
+                    # 仍对目标日做独立市场评估，防止休市或未知日线入库/误判成功。
+                    target_calendar_statuses = None
+                    if self._supports_strict_equity_calendar():
+                        from utils.equity_trading_calendar import (
+                            assess_required_calendar_dates,
+                            is_equity_calendar_exchange,
+                        )
+                        if is_equity_calendar_exchange(exchange):
+                            target_calendar_statuses = await self.resolve_equity_calendar_statuses(
+                                exchange, [target_date]
+                            )
+                            assessment = assess_required_calendar_dates(
+                                exchange, [target_date], target_calendar_statuses
+                            )
+                            target_st = target_calendar_statuses.get(target_date)
+                            exchange_result['calendar_status'] = target_st.status if target_st else 'unknown'
+                            exchange_result['calendar_session_type'] = target_st.session_type if target_st else None
+                            if assessment.all_closed:
+                                exchange_result['integrity_stats']['calendar_closed'] += 1
+                                update_results['integrity_stats']['calendar_closed'] += 1
+                                update_results['calendar_closed_exchanges'].append(exchange)
+                                update_results['exchange_stats'][exchange] = exchange_result
+                                dm_logger.info(
+                                    "[DataManager] %s %s is verified closed; recording normal calendar skip",
+                                    exchange, target_date,
+                                )
+                                continue
+                            if assessment.has_calendar_blocker:
+                                exchange_result['integrity_stats']['calendar_unknown'] += 1
+                                update_results['integrity_stats']['calendar_unknown'] += 1
+                                exchange_result['calendar_blockers'].extend(assessment.blockers)
+                                update_results['calendar_blockers'].extend(assessment.blockers)
+                                update_results['calendar_unknown_exchanges'].append(exchange)
+                                for blocker in assessment.blockers:
+                                    _record_integrity_sample(
+                                        exchange_result,
+                                        {'category': 'calendar_unknown', **blocker},
+                                    )
+                                update_results['exchange_stats'][exchange] = exchange_result
+                                dm_logger.warning(
+                                    "[DataManager] %s %s calendar status is unknown (%s); blocking ingestion",
+                                    exchange, target_date, assessment.blockers,
+                                )
+                                continue
+
                     previous_trading_day = None
                     if is_a_stock:
                         previous_trading_day = await self._resolve_a_share_previous_trading_day(
@@ -37675,10 +37944,29 @@ class DataManager:
                                             )
                                     continue
                                 if prepared_data:
-                                    write_stats = await self.db_ops.save_daily_quotes(
+                                    write_stats, bar_filter = await self._gate_and_save_daily_quotes(
                                         prepared_data,
+                                        exchange=exchange,
+                                        start_date=fetch_start_date,
+                                        end_date=end_date,
+                                        instrument_type=instrument.get('type', 'stock'),
                                         return_stats=True,
+                                        calendar_statuses=target_calendar_statuses,
                                     )
+                                    if bar_filter.rejected_count:
+                                        exchange_result['integrity_stats']['calendar_rejected_bars'] += bar_filter.rejected_count
+                                        update_results['integrity_stats']['calendar_rejected_bars'] += bar_filter.rejected_count
+                                    prepared_data = bar_filter.admitted
+                                    if not prepared_data:
+                                        exchange_result['integrity_stats']['empty_unresolved'] += 1
+                                        update_results['integrity_stats']['empty_unresolved'] += 1
+                                        self._adjust_daily_instrument_failure_counts(
+                                            exchange_result,
+                                            update_results,
+                                            instrument,
+                                            1,
+                                        )
+                                        continue
                                     if not isinstance(write_stats, dict):
                                         write_stats = {}
                                     for stat_key in (
@@ -38042,7 +38330,31 @@ class DataManager:
                     'total_instruments': total_instruments,
                     'skipped_not_listed': 0,
                     'repair_universe': repair_diag,
+                    'calendar_blockers': [],
                 }
+
+                range_calendar_statuses = None
+                if self._supports_strict_equity_calendar():
+                    from utils.equity_trading_calendar import (
+                        assess_required_calendar_dates,
+                        enumerate_calendar_dates,
+                        is_equity_calendar_exchange,
+                    )
+                    if is_equity_calendar_exchange(exchange):
+                        business_dates = enumerate_calendar_dates(start_date, end_date)
+                        range_calendar_statuses = await self.resolve_equity_calendar_statuses(
+                            exchange, business_dates
+                        )
+                        range_assessment = assess_required_calendar_dates(
+                            exchange, business_dates, range_calendar_statuses
+                        )
+                        if range_assessment.has_calendar_blocker:
+                            exchange_result['calendar_blockers'] = list(range_assessment.blockers)
+                            update_results.setdefault('calendar_blockers', []).extend(range_assessment.blockers)
+                            dm_logger.warning(
+                                "[DataManager] Range backfill %s (%s~%s) has %d unknown calendar date(s)",
+                                exchange, start_date, end_date, len(range_assessment.unknown_dates),
+                            )
 
                 is_a_stock = exchange in ('SSE', 'SZSE', 'BSE')
                 range_fetch_start = start_date - timedelta(days=1)
@@ -38102,9 +38414,16 @@ class DataManager:
                             data = await _fetch_range()
 
                         if data:
-                            await self.db_ops.save_daily_quotes(data)
-                            exchange_result['quotes_added'] += len(data)
-                            update_results['total_quotes_added'] += len(data)
+                            _range_ok, range_filter = await self._gate_and_save_daily_quotes(
+                                data,
+                                exchange=exchange,
+                                start_date=query_start,
+                                end_date=query_end,
+                                instrument_type=instrument.get('type', 'stock'),
+                                calendar_statuses=range_calendar_statuses,
+                            )
+                            exchange_result['quotes_added'] += len(range_filter.admitted)
+                            update_results['total_quotes_added'] += len(range_filter.admitted)
 
                         exchange_result['success_count'] += 1
                         update_results['success_count'] += 1

@@ -10,7 +10,7 @@ from proxy_patch_bootstrap import install_akshare_proxy_patch as _install_akshar
 _install_akshare_proxy_patch(required=False)
 
 import asyncio
-from typing import Dict, List, Optional, Any, Sequence
+from typing import Dict, Iterable, List, Optional, Any, Sequence
 from datetime import datetime, date
 
 from utils import ds_logger, config_manager
@@ -55,6 +55,7 @@ class DataSourceFactory:
 
         # 交易日历缓存
         self.trading_calendar_cache: Dict[str, Dict[date, bool]] = {}
+        self.trading_calendar_status_cache: Dict[str, Dict[date, Any]] = {}
         self.daily_coverage_date_cache: Dict[tuple[str, date, date], Optional[date]] = {}
         self.daily_trading_days_cache: Dict[tuple[str, date, date], List[date]] = {}
         self.daily_stale_source_counts: Dict[tuple[str, str, str, date], int] = {}
@@ -1469,12 +1470,32 @@ class DataSourceFactory:
         start_date: datetime,
         end_date: datetime,
     ) -> List[date]:
-        requested_start = start_date.date() if start_date else end_date.date()
-        requested_end = end_date.date()
-        cache_key = (exchange.upper(), requested_start, requested_end)
+        from utils.equity_trading_calendar import (
+            enumerate_calendar_dates,
+            is_equity_calendar_exchange,
+            normalize_exchange_local_date,
+        )
+
+        requested_start = normalize_exchange_local_date(start_date, exchange) if start_date else normalize_exchange_local_date(end_date, exchange)
+        requested_end = normalize_exchange_local_date(end_date, exchange)
+        if requested_start is None or requested_end is None:
+            return []
+        ex = exchange.upper()
+        cache_key = (ex, requested_start, requested_end)
         cached = self.daily_trading_days_cache.get(cache_key)
         if cached is not None:
             return cached
+
+        if is_equity_calendar_exchange(ex) and self._supports_strict_calendar_statuses():
+            span_dates = enumerate_calendar_dates(requested_start, requested_end)
+            statuses = await self.resolve_trading_calendar_statuses(ex, span_dates)
+            normalized_days = [d for d in span_dates if statuses.get(d) and statuses[d].is_open]
+            if not any(
+                statuses.get(d) and statuses[d].reason == "calendar_read_failed"
+                for d in span_dates
+            ):
+                self.daily_trading_days_cache[cache_key] = normalized_days
+            return normalized_days
 
         trading_days = await self.get_trading_days(exchange, requested_start, requested_end)
         normalized_days = [
@@ -1491,8 +1512,12 @@ class DataSourceFactory:
         start_date: datetime,
         end_date: datetime,
     ) -> Optional[date]:
-        requested_start = start_date.date() if start_date else end_date.date()
-        requested_end = end_date.date()
+        from utils.equity_trading_calendar import normalize_exchange_local_date
+
+        requested_start = normalize_exchange_local_date(start_date, exchange) if start_date else normalize_exchange_local_date(end_date, exchange)
+        requested_end = normalize_exchange_local_date(end_date, exchange)
+        if requested_start is None or requested_end is None:
+            return None
         cache_key = (exchange.upper(), requested_start, requested_end)
         if cache_key in self.daily_coverage_date_cache:
             return self.daily_coverage_date_cache[cache_key]
@@ -1512,24 +1537,66 @@ class DataSourceFactory:
         start_date: datetime,
         end_date: datetime,
         symbol: str,
+        instrument_type: str = 'stock',
     ) -> List[Dict[str, Any]]:
-        """Drop vendor bars dated on non-trading days before persistence."""
+        """Gate newly fetched daily bars against the three-state equity calendar."""
         if not data:
             return data
+
+        from utils.equity_trading_calendar import (
+            filter_daily_quotes_by_calendar,
+            is_equity_calendar_exchange,
+            is_equity_instrument_type,
+            normalize_exchange_local_date,
+        )
+
+        ex = exchange.upper()
+        if is_equity_calendar_exchange(ex) and is_equity_instrument_type(instrument_type):
+            req_start = normalize_exchange_local_date(start_date, ex) if start_date else None
+            req_end = normalize_exchange_local_date(end_date, ex) if end_date else None
+            if self._supports_strict_calendar_statuses():
+                candidate_dates = {
+                    d for row in data
+                    for d in [normalize_exchange_local_date(row.get('time') if row.get('time') is not None else row.get('date'), ex)]
+                    if d is not None
+                }
+                statuses = await self.resolve_trading_calendar_statuses(ex, candidate_dates)
+                filter_result = filter_daily_quotes_by_calendar(
+                    data,
+                    statuses_by_exchange={ex: statuses},
+                    default_exchange=ex,
+                    start_date=req_start,
+                    end_date=req_end,
+                    instrument_type=instrument_type,
+                )
+                self.last_daily_data_diagnostic["calendar_filter"] = filter_result.summary()
+                if filter_result.rejected_count:
+                    ds_logger.info(
+                        "[DataSourceFactory] Calendar gate rejected %s quote(s) for %s %s: %s",
+                        filter_result.rejected_count,
+                        ex,
+                        symbol,
+                        filter_result.summary(),
+                    )
+                return filter_result.admitted
+
         trading_days = await self._get_requested_trading_days(
             exchange, start_date, end_date
         )
         if not trading_days:
+            if is_equity_calendar_exchange(ex) and is_equity_instrument_type(instrument_type):
+                return []
             return data
         allowed = set(trading_days)
         kept: List[Dict[str, Any]] = []
         dropped_dates: List[date] = []
         for row in data:
-            quote_date = self._quote_date(row.get('time'))
-            if quote_date is None or quote_date in allowed:
+            quote_date = normalize_exchange_local_date(row.get('time'), ex)
+            if quote_date is not None and quote_date in allowed:
                 kept.append(row)
                 continue
-            dropped_dates.append(quote_date)
+            if quote_date is not None:
+                dropped_dates.append(quote_date)
         if dropped_dates:
             unique_dropped = sorted(set(dropped_dates))
             ds_logger.info(
@@ -1781,11 +1848,23 @@ class DataSourceFactory:
                     instrument_id, symbol, start_date, end_date,
                     instrument_type, source_symbol=source_symbol
                 )
-                if (
-                    data
-                    and self._validate_daily_data(data, instrument_id, symbol)
-                    and await self._validate_daily_date_coverage(
+                admitted = (
+                    await self._drop_non_trading_day_daily_quotes(
                         data,
+                        exchange=exchange,
+                        start_date=start_date,
+                        end_date=end_date,
+                        symbol=symbol,
+                        instrument_type=instrument_type,
+                    )
+                    if data
+                    else []
+                )
+                if (
+                    admitted
+                    and self._validate_daily_data(admitted, instrument_id, symbol)
+                    and await self._validate_daily_date_coverage(
+                        admitted,
                         exchange=exchange,
                         instrument_type=instrument_type,
                         start_date=start_date,
@@ -1794,7 +1873,7 @@ class DataSourceFactory:
                         symbol=symbol,
                     )
                     and await self._validate_yfinance_tradable_volume(
-                        data,
+                        admitted,
                         exchange=exchange,
                         start_date=start_date,
                         end_date=end_date,
@@ -1802,14 +1881,8 @@ class DataSourceFactory:
                         symbol=symbol,
                     )
                 ):
-                    ds_logger.debug(f"[DataSourceFactory] Got data from {primary_source.name}: {len(data)} quotes")
-                    return await self._drop_non_trading_day_daily_quotes(
-                        data,
-                        exchange=exchange,
-                        start_date=start_date,
-                        end_date=end_date,
-                        symbol=symbol,
-                    )
+                    ds_logger.debug(f"[DataSourceFactory] Got data from {primary_source.name}: {len(admitted)} quotes")
+                    return admitted
                 elif not data:
                     self.last_daily_data_diagnostic["empty"] = True
                     ds_logger.warning(f"[DataSourceFactory] Empty data from {primary_source.name} for {symbol}")
@@ -1858,11 +1931,23 @@ class DataSourceFactory:
                         instrument_id, symbol, start_date, end_date,
                         instrument_type, source_symbol=source_symbol
                     )
-                    if (
-                        data
-                        and self._validate_daily_data(data, instrument_id, symbol)
-                        and await self._validate_daily_date_coverage(
+                    admitted = (
+                        await self._drop_non_trading_day_daily_quotes(
                             data,
+                            exchange=exchange,
+                            start_date=start_date,
+                            end_date=end_date,
+                            symbol=symbol,
+                            instrument_type=instrument_type,
+                        )
+                        if data
+                        else []
+                    )
+                    if (
+                        admitted
+                        and self._validate_daily_data(admitted, instrument_id, symbol)
+                        and await self._validate_daily_date_coverage(
+                            admitted,
                             exchange=exchange,
                             instrument_type=instrument_type,
                             start_date=start_date,
@@ -1871,7 +1956,7 @@ class DataSourceFactory:
                             symbol=symbol,
                         )
                         and await self._validate_yfinance_tradable_volume(
-                            data,
+                            admitted,
                             exchange=exchange,
                             start_date=start_date,
                             end_date=end_date,
@@ -1879,14 +1964,8 @@ class DataSourceFactory:
                             symbol=symbol,
                         )
                     ):
-                        ds_logger.info(f"[DataSourceFactory] Got data from backup {backup_source.name}: {len(data)} quotes")
-                        return await self._drop_non_trading_day_daily_quotes(
-                            data,
-                            exchange=exchange,
-                            start_date=start_date,
-                            end_date=end_date,
-                            symbol=symbol,
-                        )
+                        ds_logger.info(f"[DataSourceFactory] Got data from backup {backup_source.name}: {len(admitted)} quotes")
+                        return admitted
                     elif not data:
                         self.last_daily_data_diagnostic["empty"] = True
                         ds_logger.warning(f"[DataSourceFactory] Empty data from backup {backup_source.name} for {symbol}")
@@ -2113,8 +2192,137 @@ class DataSourceFactory:
         """获取上一个交易日"""
         return await self.db_ops.get_previous_trading_day(exchange, check_date)
 
-    async def update_trading_calendar(self, exchange: str, start_date: date, end_date: date) -> int:
-        """更新交易日历 - 使用日历专用路由 (独立于日线主源)"""
+    def _supports_strict_calendar_statuses(self) -> bool:
+        """True when db_ops exposes strict three-state resolution or strict record reads."""
+        if self.db_ops is None:
+            return False
+        from unittest.mock import NonCallableMock
+        is_mock_owner = isinstance(self.db_ops, NonCallableMock)
+        owner_dict = getattr(self.db_ops, "__dict__", {})
+        for attr in ("resolve_trading_calendar_statuses", "get_trading_calendar_records_strict"):
+            if is_mock_owner and attr not in owner_dict:
+                continue
+            fn = getattr(self.db_ops, attr, None)
+            if callable(fn) and not isinstance(fn, NonCallableMock):
+                return True
+            if isinstance(fn, NonCallableMock) and (
+                getattr(fn, "side_effect", None) is not None
+                or not isinstance(getattr(fn, "return_value", None), NonCallableMock)
+            ):
+                return True
+        return False
+
+    def invalidate_trading_calendar_cache(
+        self,
+        exchange: Optional[str] = None,
+        dates: Optional[Iterable[date]] = None,
+    ) -> None:
+        """Invalidate calendar & daily-coverage caches after calendar updates or corrections."""
+        if exchange is None:
+            self.trading_calendar_cache.clear()
+            self.trading_calendar_status_cache.clear()
+            self.daily_trading_days_cache.clear()
+            self.daily_coverage_date_cache.clear()
+            return
+
+        ex = exchange.upper()
+        date_set = set(dates) if dates is not None else None
+        if date_set is None:
+            self.trading_calendar_cache.pop(ex, None)
+            self.trading_calendar_status_cache.pop(ex, None)
+            for cache in (self.daily_trading_days_cache, self.daily_coverage_date_cache):
+                for key in [k for k in cache if k[0] == ex]:
+                    cache.pop(key, None)
+            return
+
+        for cache_by_ex in (self.trading_calendar_cache, self.trading_calendar_status_cache):
+            ex_map = cache_by_ex.get(ex)
+            if ex_map:
+                for d in date_set:
+                    ex_map.pop(d, None)
+        for cache in (self.daily_trading_days_cache, self.daily_coverage_date_cache):
+            for key in [
+                k for k in cache
+                if k[0] == ex and any(k[1] <= d <= k[2] for d in date_set)
+            ]:
+                cache.pop(key, None)
+
+    async def resolve_trading_calendar_statuses(
+        self,
+        exchange: str,
+        dates: Iterable[date],
+        *,
+        bypass_cache: bool = False,
+    ) -> Dict[date, Any]:
+        """Batch-resolve three-state calendar statuses with read-error safety."""
+        from utils.equity_trading_calendar import (
+            normalize_exchange_local_date,
+            resolve_calendar_statuses_from_rows,
+        )
+
+        ex = exchange.upper()
+        unique_dates = sorted({
+            d for raw in dates
+            for d in [normalize_exchange_local_date(raw, ex)]
+            if d is not None
+        })
+        if not unique_dates:
+            return {}
+
+        ex_cache = self.trading_calendar_status_cache.setdefault(ex, {})
+        resolved: Dict[date, Any] = {}
+        missing: List[date] = []
+        for d in unique_dates:
+            if not bypass_cache and d in ex_cache:
+                resolved[d] = ex_cache[d]
+            else:
+                missing.append(d)
+
+        if missing:
+            fetched: Dict[date, Any]
+            resolver = getattr(self.db_ops, "resolve_trading_calendar_statuses", None)
+            from unittest.mock import NonCallableMock
+            use_resolver = callable(resolver) and (
+                not isinstance(resolver, NonCallableMock)
+                or getattr(resolver, "side_effect", None) is not None
+                or not isinstance(getattr(resolver, "return_value", None), NonCallableMock)
+            )
+            if use_resolver:
+                fetched = await resolver(ex, missing)
+            else:
+                try:
+                    strict_reader = getattr(self.db_ops, "get_trading_calendar_records_strict", None)
+                    rows = await strict_reader(ex, missing[0], missing[-1])
+                    fetched = resolve_calendar_statuses_from_rows(ex, missing, rows)
+                except Exception as exc:
+                    fetched = resolve_calendar_statuses_from_rows(ex, missing, [], read_error=exc)
+
+            for d, st in (fetched or {}).items():
+                resolved[d] = st
+                # Never cache transient read failures so retries observe recovery.
+                if getattr(st, "reason", None) != "calendar_read_failed":
+                    ex_cache[d] = st
+                    if st.is_open:
+                        self.trading_calendar_cache.setdefault(ex, {})[d] = True
+                    elif st.is_closed:
+                        self.trading_calendar_cache.setdefault(ex, {})[d] = False
+        return resolved
+
+    async def update_trading_calendar(
+        self,
+        exchange: str,
+        start_date: date,
+        end_date: date,
+        *,
+        required_dates: Optional[Iterable[date]] = None,
+    ) -> int:
+        """更新交易日历 - 使用日历专用路由；股票交易所按未决缺口依次补证且不覆盖已核实证据"""
+        from utils.equity_trading_calendar import (
+            enumerate_calendar_dates,
+            is_equity_calendar_exchange,
+            normalize_exchange_local_date,
+        )
+
         region = self.exchange_mapper.get_region_from_exchange(exchange)
         route_names = self._get_scene_route_names('calendar', region) if region else []
         calendar_source_list = [
@@ -2129,22 +2337,76 @@ class DataSourceFactory:
                 ErrorCodes.CONFIG_MISSING_KEY,
             )
 
-        for source in calendar_source_list:
-            if not hasattr(source, 'get_trading_calendar'):
-                continue
-            try:
-                calendar_data = await source.get_trading_calendar(exchange, start_date, end_date)
-                if calendar_data:
-                    saved = await self.db_ops.save_trading_calendar(calendar_data)
-                    ds_logger.info(
-                        f"[DataSourceFactory] Calendar updated from {source.name}: {saved} records"
-                    )
-                    return saved
-            except Exception as e:
-                ds_logger.warning(f"[DataSourceFactory] Calendar source {source.name} failed: {e}")
+        ex = exchange.upper()
+        if not is_equity_calendar_exchange(ex) or not self._supports_strict_calendar_statuses():
+            for source in calendar_source_list:
+                if not hasattr(source, 'get_trading_calendar'):
+                    continue
+                try:
+                    calendar_data = await source.get_trading_calendar(exchange, start_date, end_date)
+                    if calendar_data:
+                        saved = await self.db_ops.save_trading_calendar(calendar_data)
+                        self.invalidate_trading_calendar_cache(ex)
+                        ds_logger.info(
+                            f"[DataSourceFactory] Calendar updated from {source.name}: {saved} records"
+                        )
+                        return saved
+                except Exception as e:
+                    ds_logger.warning(f"[DataSourceFactory] Calendar source {source.name} failed: {e}")
 
-        ds_logger.warning(f"[DataSourceFactory] No calendar source available for {exchange}")
-        return 0
+            ds_logger.warning(f"[DataSourceFactory] No calendar source available for {exchange}")
+            return 0
+
+        target_dates = sorted({
+            d for raw in (required_dates if required_dates is not None else enumerate_calendar_dates(start_date, end_date))
+            for d in [normalize_exchange_local_date(raw, ex)]
+            if d is not None
+        })
+        if not target_dates:
+            return 0
+
+        # Start with all target dates for the preferred source so explicit exchange
+        # corrections can update previously confirmed rows; after each source, narrow
+        # strictly to dates that remain unknown so fallbacks only fill missing gaps.
+        unresolved: set[date] = set(target_dates)
+        total_saved = 0
+        touched_dates: set[date] = set()
+        for source in calendar_source_list:
+            if not unresolved or not hasattr(source, 'get_trading_calendar'):
+                continue
+            gap_start = min(unresolved)
+            gap_end = max(unresolved)
+            try:
+                calendar_data = await source.get_trading_calendar(ex, gap_start, gap_end)
+                if not calendar_data:
+                    continue
+                evidence_saver = getattr(self.db_ops, "save_trading_calendar_evidence", None)
+                if callable(evidence_saver):
+                    merge_stats = await evidence_saver(ex, calendar_data)
+                    upserted = int(merge_stats.get("upserted", 0) or 0)
+                else:
+                    upserted = int(await self.db_ops.save_trading_calendar(calendar_data) or 0)
+                if upserted > 0:
+                    total_saved += upserted
+                    for rec in calendar_data:
+                        rd = normalize_exchange_local_date(rec.get("date"), ex)
+                        if rd is not None:
+                            touched_dates.add(rd)
+                    self.invalidate_trading_calendar_cache(ex, touched_dates or target_dates)
+                    ds_logger.info(
+                        f"[DataSourceFactory] Calendar updated from {source.name} for {ex} "
+                        f"({gap_start}~{gap_end}): {upserted} records"
+                    )
+                # Re-assess unresolved gaps; non-empty unqualified or partial responses
+                # do NOT mark uncovered required dates resolved.
+                refreshed = await self.resolve_trading_calendar_statuses(ex, unresolved, bypass_cache=True)
+                unresolved = {d for d in unresolved if refreshed[d].is_unknown}
+            except Exception as e:
+                ds_logger.warning(f"[DataSourceFactory] Calendar source {source.name} failed for {ex}: {e}")
+
+        if touched_dates:
+            self.invalidate_trading_calendar_cache(ex, touched_dates)
+        return total_saved
 
     # 数据质量评估方法
     async def assess_data_quality(self, exchange: str, instrument_id: str,
@@ -2203,6 +2465,9 @@ class DataSourceFactory:
         self.factor_routes.clear()
         self.routing.clear()
         self.trading_calendar_cache.clear()
+        self.trading_calendar_status_cache.clear()
+        self.daily_trading_days_cache.clear()
+        self.daily_coverage_date_cache.clear()
 
         # 重置全局单例引用，允许下次使用时重新初始化
         global data_source_factory

@@ -400,6 +400,18 @@ pg_dump -h localhost -U postgres -d quotedb -t trading_calendar > backup_calenda
 
 ## 🔄 版本更新
 
+### v2.2.0 (2026-12-28) — 股票四市场三态交易日历与日线准入 (`define-equity-trading-calendar-status`)
+- **三态逻辑语义** (`utils/equity_trading_calendar.py`)：面向 `SSE`、`SZSE`、`BSE`、`HKEX` 的股票及指数日线，保留 `trading_calendar` 物理表结构不变，逻辑层按交易所本地日期（无时区按本地业务日解析，有时区转交易所时区）解析为 `open`（含 `session_type='half_day'` 半日市）、`closed`（有证据显式休市）、`unknown`（缺行、未核实旧行/通用节假日启发式、读库失败、未决来源冲突）。
+- **证据分层与刷新保护** (`database/operations.py`、`data_sources/akshare_source.py`、`data_sources/source_factory.py`)：
+  - 新浪通用清单（`akshare_sina`）及本地节假日启发式（`akshare_local_holidays` / `holidays` / `DateUtils`）不作为确认依据，且不可覆盖已核实证据；
+  - 仅在声明完整且通过完整性校验的区间合同下才允许由开市清单补出休市，严禁对截断/空响应或历史缺口推断休市；
+  - 同级可信来源冲突以 `conflict_blocked:` 前缀持久化写入 `trading_calendar.reason`，跨任务/重启持续阻断，直到交易所官方更正（`is_correction=True` 或更高等级来源）裁定并触发受影响日期缓存失效；
+  - `DataSourceFactory.update_trading_calendar` 改为按缺口回退，主源仅部分命中或未提供合格证据时，仅对剩余未确认日期查询后续合格日历源，不增加既有 BaoStock 频次。
+- **日线准入与业务目标保留** (`data_sources/source_factory.py`、`data_manager.py`、`scheduler/tasks.py`)：
+  - `DataSourceFactory.get_daily_data` 在覆盖率与成交量校验之前执行三态过滤，被拒 bar 不计入目标覆盖、保留既有回退链路；
+  - `DataManager` 所有日线保存入口（定时日更、历史区间下载、补缺、退市回补、官方重试及绕过源工厂的 `download_single_instrument_data`）与 `DatabaseOperations.save_daily_quotes` 共享统一准入围栏；拒收 bar 不新增、不覆盖已有行、不删除旧行、不写 CDC；
+  - `scheduler/tasks.py`（`daily_data_update` / `hk_daily_data_update`）对四市场不再使用 `DateUtils.is_trading_day` 启发式回退，并在开市筛选前与 `DataManager.update_daily_data` 共享业务目标评估，区分 `calendar_closed`（正常休市）与 `calendar_unknown` / `calendar_blockers`（未知阻断，不推进 A 股运营水位；关闭预检时同样生效）；仅扩窗附带未知日期不误阻断已满足的业务目标；半日市维持既有日终采集时间。
+
 ### v2.1.0 (2025-10-11)
 - ✨ 智能交易日历选择策略
 - 🔧 优化缓存机制

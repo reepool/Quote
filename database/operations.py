@@ -11,7 +11,7 @@ import re
 from collections import defaultdict
 from decimal import Decimal, InvalidOperation
 from datetime import datetime, date, timedelta
-from typing import List, Dict, Any, Mapping, Optional, Sequence, Union
+from typing import Iterable, List, Dict, Any, Mapping, Optional, Sequence, Union
 import pandas as pd
 from sqlalchemy import (
     text, func, desc, asc, tuple_, literal, union_all, delete, update, case,
@@ -2205,15 +2205,95 @@ class DatabaseOperations:
         *,
         return_stats: bool = False,
         insert_only: bool = False,
+        enforce_trading_calendar: Optional[bool] = None,
+        calendar_statuses: Optional[Dict[str, Dict[date, Any]]] = None,
+        calendar_start_date: Optional[date] = None,
+        calendar_end_date: Optional[date] = None,
+        default_exchange: Optional[str] = None,
+        instrument_type: Optional[str] = None,
     ) -> Union[bool, Dict[str, int]]:
         """批量保存日线数据.
 
         默认返回 bool 以兼容既有调用方; return_stats=True 时返回增量写入计数。
+        当 ``enforce_trading_calendar=True``（或配置开启全局日历准入围栏）时，
+        在写入与 CDC 之前对 SSE/SZSE/BSE/HKEX 股票与指数日线执行三态日历准入，
+        拒收休市、未知、格式错误或越界行，不覆盖/不删除既有记录，也不发出变更日志。
         """
         if not quotes:
             return self._empty_write_stats() if return_stats else True
         stats = self._empty_write_stats()
         try:
+            guard_enabled = (
+                bool(enforce_trading_calendar)
+                if enforce_trading_calendar is not None
+                else bool(
+                    self.config_manager.get_nested(
+                        "data_config.enforce_equity_trading_calendar_guard", False
+                    )
+                )
+            )
+            if guard_enabled:
+                from utils.equity_trading_calendar import (
+                    filter_daily_quotes_by_calendar,
+                    infer_equity_exchange,
+                    is_equity_calendar_exchange,
+                    is_equity_instrument_type,
+                    normalize_exchange_local_date,
+                )
+
+                resolved_by_exchange: Dict[str, Dict[date, Any]] = {
+                    str(k).upper(): dict(v)
+                    for k, v in (calendar_statuses or {}).items()
+                }
+                needed_dates_by_exchange: Dict[str, set] = {}
+                for quote in quotes:
+                    if not isinstance(quote, dict):
+                        continue
+                    row_type = quote.get("instrument_type") or quote.get("type") or instrument_type
+                    if not is_equity_instrument_type(row_type):
+                        continue
+                    ex = infer_equity_exchange(
+                        exchange=quote.get("exchange") or default_exchange,
+                        instrument_id=quote.get("instrument_id"),
+                    )
+                    if not is_equity_calendar_exchange(ex):
+                        continue
+                    assert ex is not None
+                    raw_ts = quote.get("time")
+                    if raw_ts is None:
+                        raw_ts = quote.get("date")
+                    if raw_ts is None:
+                        raw_ts = quote.get("trade_date")
+                    qdate = normalize_exchange_local_date(raw_ts, ex)
+                    if qdate is None:
+                        continue
+                    if qdate not in resolved_by_exchange.get(ex, {}):
+                        needed_dates_by_exchange.setdefault(ex, set()).add(qdate)
+
+                for ex, missing_dates in needed_dates_by_exchange.items():
+                    fetched = await self.resolve_trading_calendar_statuses(ex, missing_dates)
+                    resolved_by_exchange.setdefault(ex, {}).update(fetched)
+
+                filter_result = filter_daily_quotes_by_calendar(
+                    quotes,
+                    statuses_by_exchange=resolved_by_exchange,
+                    default_exchange=default_exchange,
+                    start_date=calendar_start_date,
+                    end_date=calendar_end_date,
+                    instrument_type=instrument_type,
+                )
+                if filter_result.rejected_count:
+                    stats["skipped"] += filter_result.rejected_count
+                    stats["calendar_rejected"] = filter_result.rejected_count
+                    self.db_logger.info(
+                        "Calendar write guard rejected %d equity daily bar(s): %s",
+                        filter_result.rejected_count,
+                        filter_result.summary(),
+                    )
+                quotes = filter_result.admitted
+                if not quotes:
+                    return stats if return_stats else True
+
             emit_changelog = self._is_changelog_enabled("quotes", "daily_quotes")
             payloads_by_key: Dict[tuple, Dict[str, Any]] = {}
             for quote in quotes:
@@ -2374,12 +2454,24 @@ class DatabaseOperations:
         *,
         return_stats: bool = False,
         insert_only: bool = False,
+        enforce_trading_calendar: Optional[bool] = None,
+        calendar_statuses: Optional[Dict[str, Dict[date, Any]]] = None,
+        calendar_start_date: Optional[date] = None,
+        calendar_end_date: Optional[date] = None,
+        default_exchange: Optional[str] = None,
+        instrument_type: Optional[str] = None,
     ) -> Union[bool, Dict[str, int]]:
         """批量保存日线数据 (save_daily_data的别名)"""
         return await self.save_daily_data(
             quotes,
             return_stats=return_stats,
             insert_only=insert_only,
+            enforce_trading_calendar=enforce_trading_calendar,
+            calendar_statuses=calendar_statuses,
+            calendar_start_date=calendar_start_date,
+            calendar_end_date=calendar_end_date,
+            default_exchange=default_exchange,
+            instrument_type=instrument_type,
         )
 
     async def get_daily_data(
@@ -2956,17 +3048,161 @@ class DatabaseOperations:
     # === Trading Calendar Operations ===
 
     async def save_trading_calendar(self, calendar_data: List[Dict[str, Any]]) -> bool:
-        """保存交易日历数据（批量 upsert）"""
+        """保存交易日历数据（批量 upsert；对四个股票交易所自动保护既有已核实证据不被弱源降级）"""
+        if not calendar_data:
+            return 0
         try:
             from sqlalchemy.dialects.sqlite import insert as sqlite_insert
+            from utils.equity_trading_calendar import (
+                is_equity_calendar_exchange,
+                normalize_exchange_local_date,
+            )
 
+            equity_by_exchange: Dict[str, List[Dict[str, Any]]] = {}
+            passthrough_rows: List[Dict[str, Any]] = []
+            for entry in calendar_data:
+                ex = str(entry.get("exchange") or "").strip().upper()
+                if is_equity_calendar_exchange(ex):
+                    equity_by_exchange.setdefault(ex, []).append(entry)
+                else:
+                    passthrough_rows.append(entry)
+
+            total_saved = 0
+            for ex, entries in equity_by_exchange.items():
+                # Guard equity exchanges via evidence merge whenever incoming rows carry
+                # source provenance OR any existing verified row overlaps the batch dates.
+                has_explicit_source = any(entry.get("source") is not None for entry in entries)
+                dates = [
+                    d for entry in entries
+                    for d in [normalize_exchange_local_date(entry.get("date"), ex)]
+                    if d is not None
+                ]
+                use_evidence_merge = has_explicit_source
+                if not use_evidence_merge and dates:
+                    existing_rows = await self.get_trading_calendar_records_strict(
+                        ex, min(dates), max(dates)
+                    )
+                    if existing_rows:
+                        use_evidence_merge = True
+                if use_evidence_merge:
+                    merge_stats = await self.save_trading_calendar_evidence(ex, entries)
+                    total_saved += int(merge_stats.get("upserted", 0))
+                else:
+                    passthrough_rows.extend(entries)
+
+            if passthrough_rows:
+                async with self.get_async_session() as session:
+                    chunk_size = 500
+                    for i in range(0, len(passthrough_rows), chunk_size):
+                        chunk = passthrough_rows[i:i + chunk_size]
+                        stmt = sqlite_insert(TradingCalendarDB).values(chunk)
+                        stmt = stmt.on_conflict_do_update(
+                            index_elements=['exchange', 'date'],
+                            set_={
+                                'is_trading_day': stmt.excluded.is_trading_day,
+                                'reason': stmt.excluded.reason,
+                                'session_type': stmt.excluded.session_type,
+                                'source': stmt.excluded.source,
+                                'updated_at': get_shanghai_time(),
+                            }
+                        )
+                        await session.execute(stmt)
+                        total_saved += len(chunk)
+                    await session.commit()
+
+            self.db_logger.info(f"Successfully upserted {total_saved} calendar records")
+            return total_saved
+
+        except Exception as e:
+            self.db_logger.error(f"Failed to save trading calendar: {e}")
+            return False
+
+    async def save_trading_calendar_evidence(
+        self,
+        exchange: str,
+        calendar_data: List[Dict[str, Any]],
+        *,
+        complete_contract: Optional[Any] = None,
+    ) -> Dict[str, int]:
+        """Evidence-aware upsert for equity trading calendar rows.
+
+        Preserves existing verified rows against weak/truncated refreshes,
+        applies authoritative exchange corrections, and persists unresolved
+        same-tier conflicts in ``trading_calendar.reason`` without schema changes.
+        """
+        from sqlalchemy.dialects.sqlite import insert as sqlite_insert
+        from utils.equity_trading_calendar import (
+            expand_complete_open_day_interval,
+            infer_equity_exchange,
+            merge_calendar_evidence_records,
+            normalize_exchange_local_date,
+        )
+
+        ex = (infer_equity_exchange(exchange=exchange) or str(exchange).upper()).upper()
+        incoming = list(calendar_data or [])
+        synthesized_closed = 0
+        if complete_contract is not None:
+            expanded = expand_complete_open_day_interval(incoming, complete_contract)
+            if expanded:
+                synthesized_closed = sum(1 for row in expanded if not row.get("is_trading_day"))
+                incoming = expanded
+            else:
+                return {
+                    "upserted": 0,
+                    "preserved_existing": 0,
+                    "conflicts_marked": 0,
+                    "ignored_weak": len(incoming),
+                    "invalid_skipped": 0,
+                    "synthesized_closed": 0,
+                }
+
+        candidate_dates = sorted({
+            d for rec in incoming
+            for d in [normalize_exchange_local_date(rec.get("date"), ex)]
+            if d is not None
+        })
+        if not candidate_dates:
+            return {
+                "upserted": 0,
+                "preserved_existing": 0,
+                "conflicts_marked": 0,
+                "ignored_weak": 0,
+                "invalid_skipped": len(incoming),
+                "synthesized_closed": 0,
+            }
+
+        existing_rows = await self.get_trading_calendar_records_strict(
+            ex, candidate_dates[0], candidate_dates[-1]
+        )
+        existing_by_date: Dict[date, Dict[str, Any]] = {}
+        for row in existing_rows:
+            row_date = normalize_exchange_local_date(row.get("date"), ex)
+            if row_date is not None:
+                existing_by_date[row_date] = row
+
+        rows_to_upsert, stats = merge_calendar_evidence_records(
+            ex, existing_by_date, incoming
+        )
+        stats["synthesized_closed"] = synthesized_closed
+
+        if rows_to_upsert:
+            now = get_shanghai_time()
             async with self.get_async_session() as session:
                 chunk_size = 500
-                total_saved = 0
-
-                for i in range(0, len(calendar_data), chunk_size):
-                    chunk = calendar_data[i:i + chunk_size]
-
+                for i in range(0, len(rows_to_upsert), chunk_size):
+                    chunk = [
+                        {
+                            "exchange": row["exchange"],
+                            "date": row["date"],
+                            "is_trading_day": bool(row["is_trading_day"]),
+                            "reason": row.get("reason"),
+                            "session_type": row.get("session_type"),
+                            "source": row.get("source"),
+                            "created_at": now,
+                            "updated_at": now,
+                        }
+                        for row in rows_to_upsert[i:i + chunk_size]
+                    ]
                     stmt = sqlite_insert(TradingCalendarDB).values(chunk)
                     stmt = stmt.on_conflict_do_update(
                         index_elements=['exchange', 'date'],
@@ -2975,19 +3211,65 @@ class DatabaseOperations:
                             'reason': stmt.excluded.reason,
                             'session_type': stmt.excluded.session_type,
                             'source': stmt.excluded.source,
-                            'updated_at': get_shanghai_time(),
-                        }
+                            'updated_at': now,
+                        },
                     )
                     await session.execute(stmt)
-                    total_saved += len(chunk)
-
                 await session.commit()
-                self.db_logger.info(f"Successfully upserted {total_saved} calendar records")
-                return total_saved
 
-        except Exception as e:
-            self.db_logger.error(f"Failed to save trading calendar: {e}")
-            return False
+        return stats
+
+    async def resolve_trading_calendar_statuses(
+        self,
+        exchange: str,
+        dates: Iterable[date],
+        *,
+        legacy_provenance_verifier: Optional[Any] = None,
+    ) -> Dict[date, Any]:
+        """Batch-resolve three-state equity calendar statuses from storage.
+
+        Distinguishes missing records from DB read failures without per-bar queries.
+        """
+        from utils.equity_trading_calendar import (
+            infer_equity_exchange,
+            normalize_exchange_local_date,
+            resolve_calendar_statuses_from_rows,
+        )
+
+        ex = (infer_equity_exchange(exchange=exchange) or str(exchange).upper()).upper()
+        unique_dates = sorted({
+            d for raw in dates
+            for d in [normalize_exchange_local_date(raw, ex)]
+            if d is not None
+        })
+        if not unique_dates:
+            return {}
+
+        try:
+            rows = await self.get_trading_calendar_records_strict(
+                ex, unique_dates[0], unique_dates[-1]
+            )
+            return resolve_calendar_statuses_from_rows(
+                ex,
+                unique_dates,
+                rows,
+                legacy_provenance_verifier=legacy_provenance_verifier,
+            )
+        except Exception as exc:
+            self.db_logger.error(
+                "Strict trading calendar read failed for %s (%s..%s): %s",
+                ex,
+                unique_dates[0],
+                unique_dates[-1],
+                exc,
+            )
+            return resolve_calendar_statuses_from_rows(
+                ex,
+                unique_dates,
+                [],
+                read_error=exc,
+                legacy_provenance_verifier=legacy_provenance_verifier,
+            )
 
     async def get_trading_days(
         self,
@@ -3661,41 +3943,36 @@ class DatabaseOperations:
             self.db_logger.error(f"Failed to get existing data dates by exchange {exchange}: {e}")
             return set()
 
+    async def get_trading_calendar_records_strict(
+        self, exchange: str, start_date: date, end_date: date
+    ) -> List[Dict[str, Any]]:
+        """严格读取交易日历记录；数据库读取失败时直接抛异常，供三态解析器区分缺项与读故障。"""
+        async with self.get_async_session() as session:
+            stmt = select(TradingCalendarDB).filter(
+                TradingCalendarDB.exchange == exchange,
+                TradingCalendarDB.date >= datetime.combine(start_date, datetime.min.time()),
+                TradingCalendarDB.date <= datetime.combine(end_date, datetime.max.time()),
+            ).order_by(TradingCalendarDB.date)
+
+            records = []
+            query = (await session.execute(stmt)).scalars().all()
+            for record in query:
+                records.append({
+                    'exchange': record.exchange,
+                    'date': record.date,
+                    'is_trading_day': record.is_trading_day,
+                    'reason': record.reason,
+                    'session_type': record.session_type,
+                    'source': record.source,
+                    'created_at': record.created_at,
+                    'updated_at': record.updated_at,
+                })
+            return records
+
     async def get_trading_calendar_records(self, exchange: str, start_date: date, end_date: date) -> List[Dict[str, Any]]:
-        """获取交易日历记录
-
-        Args:
-            exchange: 交易所代码
-            start_date: 开始日期
-            end_date: 结束日期
-
-        Returns:
-            List[Dict]: 交易日历记录列表
-        """
+        """获取交易日历记录（兼容旧调用方：异常时返回空列表）"""
         try:
-            async with self.get_async_session() as session:
-                stmt = select(TradingCalendarDB).filter(
-                    TradingCalendarDB.exchange == exchange,
-                    TradingCalendarDB.date >= datetime.combine(start_date, datetime.min.time()),
-                    TradingCalendarDB.date <= datetime.combine(end_date, datetime.max.time())
-                ).order_by(TradingCalendarDB.date)
-
-                records = []
-                query = (await session.execute(stmt)).scalars().all()
-                for record in query:
-                    records.append({
-                        'exchange': record.exchange,
-                        'date': record.date,
-                        'is_trading_day': record.is_trading_day,
-                        'reason': record.reason,
-                        'session_type': record.session_type,
-                        'source': record.source,
-                        'created_at': record.created_at,
-                        'updated_at': record.updated_at
-                    })
-
-                return records
-
+            return await self.get_trading_calendar_records_strict(exchange, start_date, end_date)
         except Exception as e:
             self.db_logger.error(f"Failed to get trading calendar records for {exchange}: {e}")
             return []

@@ -5470,12 +5470,88 @@ class ScheduledTasks:
                     trading_calendar_updates[exchange] = 0
 
             # 步骤2: 交易日检查
+            from utils.equity_trading_calendar import (
+                is_equity_calendar_exchange,
+                resolve_calendar_statuses_from_rows,
+            )
+
             trading_exchanges = []
+            calendar_closed_exchanges = []
             calendar_unknown_exchanges = []
+            calendar_blockers = []
+            half_day_exchanges = []
             if enable_trading_day_check:
                 scheduler_logger.info("[Scheduler] Step 2: Checking trading days...")
 
                 for exchange in exchanges:
+                    ex_upper = str(exchange or '').strip().upper()
+                    if is_equity_calendar_exchange(ex_upper):
+                        try:
+                            statuses = None
+                            from data_manager import DataManager as _DMClass
+                            use_dm_resolver = _DMClass._has_configured_calendar_callable(
+                                data_manager, 'resolve_equity_calendar_statuses'
+                            )
+                            if use_dm_resolver:
+                                statuses = await data_manager.resolve_equity_calendar_statuses(
+                                    ex_upper, [today]
+                                )
+                            else:
+                                if _DMClass._has_configured_calendar_callable(
+                                    data_manager.db_ops,
+                                    'get_trading_calendar_records_strict',
+                                ):
+                                    calendar_rows = await data_manager.db_ops.get_trading_calendar_records_strict(
+                                        ex_upper, today, today
+                                    )
+                                else:
+                                    calendar_rows = await data_manager.db_ops.get_trading_calendar_records(
+                                        ex_upper, today, today
+                                    )
+                                statuses = resolve_calendar_statuses_from_rows(
+                                    ex_upper, [today], calendar_rows
+                                )
+                            cal_status = statuses.get(today) if isinstance(statuses, dict) else None
+                            if cal_status is None:
+                                cal_status = resolve_calendar_statuses_from_rows(
+                                    ex_upper, [today], []
+                                )[today]
+                        except Exception as e:
+                            scheduler_logger.warning(
+                                f"[Scheduler] Failed to check trading day for {ex_upper}: {e}"
+                            )
+                            cal_status = resolve_calendar_statuses_from_rows(
+                                ex_upper, [today], [], read_error=e
+                            )[today]
+
+                        if cal_status.is_open:
+                            trading_exchanges.append(exchange)
+                            if cal_status.is_half_day:
+                                half_day_exchanges.append(exchange)
+                                scheduler_logger.info(
+                                    f"[Scheduler] {ex_upper} is trading today (half_day, source={cal_status.source}; EOD timing unchanged)"
+                                )
+                            else:
+                                scheduler_logger.info(
+                                    f"[Scheduler] {ex_upper} is trading today (source={cal_status.source})"
+                                )
+                        elif cal_status.is_closed:
+                            calendar_closed_exchanges.append(exchange)
+                            scheduler_logger.info(
+                                f"[Scheduler] {ex_upper} is verified closed today (source={cal_status.source})"
+                            )
+                        else:
+                            calendar_unknown_exchanges.append(exchange)
+                            calendar_blockers.append(cal_status.to_blocker_dict())
+                            scheduler_logger.error(
+                                "[Scheduler] Calendar unknown for %s on %s: reason=%s source=%s",
+                                ex_upper,
+                                today.isoformat(),
+                                cal_status.reason,
+                                cal_status.source,
+                            )
+                        continue
+
                     try:
                         calendar_rows = await data_manager.db_ops.get_trading_calendar_records(
                             exchange, today, today
@@ -5483,8 +5559,6 @@ class ScheduledTasks:
                         if calendar_rows:
                             is_trading = bool(calendar_rows[0].get('is_trading_day'))
                         else:
-                            # An absent row is unknown, not an explicit holiday.
-                            # DateUtils is the existing deterministic fallback.
                             try:
                                 is_trading = bool(DateUtils.is_trading_day(exchange, today))
                                 scheduler_logger.info(
@@ -5493,6 +5567,14 @@ class ScheduledTasks:
                                 )
                             except Exception as fallback_error:
                                 calendar_unknown_exchanges.append(exchange)
+                                calendar_blockers.append({
+                                    'exchange': ex_upper,
+                                    'date': today.isoformat(),
+                                    'status': 'unknown',
+                                    'reason': 'calendar_fallback_failed',
+                                    'source': None,
+                                    'conflict_blocked': False,
+                                })
                                 scheduler_logger.error(
                                     f"[Scheduler] Calendar unknown for {exchange}: {fallback_error}"
                                 )
@@ -5501,16 +5583,26 @@ class ScheduledTasks:
                             trading_exchanges.append(exchange)
                             scheduler_logger.info(f"[Scheduler] {exchange} is trading today")
                         else:
+                            calendar_closed_exchanges.append(exchange)
                             scheduler_logger.info(f"[Scheduler] {exchange} is not trading today")
                     except Exception as e:
                         scheduler_logger.warning(f"[Scheduler] Failed to check trading day for {exchange}: {e}")
-                        # fallback to DateUtils
                         try:
                             if DateUtils.is_trading_day(exchange, today):
                                 trading_exchanges.append(exchange)
                                 scheduler_logger.info(f"[Scheduler] {exchange} is trading today (fallback check)")
+                            else:
+                                calendar_closed_exchanges.append(exchange)
                         except Exception as fallback_error:
                             calendar_unknown_exchanges.append(exchange)
+                            calendar_blockers.append({
+                                'exchange': ex_upper,
+                                'date': today.isoformat(),
+                                'status': 'unknown',
+                                'reason': 'calendar_fallback_failed',
+                                'source': None,
+                                'conflict_blocked': False,
+                            })
                             scheduler_logger.error(
                                 f"[Scheduler] Calendar unknown for {exchange}: {fallback_error}"
                             )
@@ -5520,6 +5612,8 @@ class ScheduledTasks:
                         'name': '每日数据更新报告',
                         'status': 'warning',
                         'calendar_unknown': calendar_unknown_exchanges,
+                        'calendar_blockers': calendar_blockers,
+                        'calendar_closed': calendar_closed_exchanges,
                         'date': today.strftime('%Y-%m-%d'),
                         'trading_calendar_updates': trading_calendar_updates,
                     }
@@ -5531,6 +5625,7 @@ class ScheduledTasks:
                         'name': '每日数据更新报告',
                         'status': 'info',
                         'non_trading_day': True,
+                        'calendar_closed': calendar_closed_exchanges,
                         'date': today.strftime('%Y-%m-%d'),
                         'trading_calendar_updates': trading_calendar_updates
                     }
@@ -5573,11 +5668,64 @@ class ScheduledTasks:
             )
 
             # 步骤5: 发送报告
+            # 合并数据更新阶段产出的日历阻断与休市结果（确保关闭预检时同样生效）
+            for ex_item in update_results.get('calendar_unknown_exchanges') or []:
+                if ex_item not in calendar_unknown_exchanges:
+                    calendar_unknown_exchanges.append(ex_item)
+            for ex_item in update_results.get('calendar_closed_exchanges') or []:
+                if ex_item not in calendar_closed_exchanges:
+                    calendar_closed_exchanges.append(ex_item)
+            existing_blocker_keys = {
+                (b.get('exchange'), b.get('date'), b.get('reason'))
+                for b in calendar_blockers
+                if isinstance(b, dict)
+            }
+            for blocker in update_results.get('calendar_blockers') or []:
+                if not isinstance(blocker, dict):
+                    continue
+                b_key = (blocker.get('exchange'), blocker.get('date'), blocker.get('reason'))
+                if b_key not in existing_blocker_keys:
+                    calendar_blockers.append(blocker)
+                    existing_blocker_keys.add(b_key)
+
             # 判断更新状态
             success_count = update_results.get('success_count', 0)
             failure_count = update_results.get('failure_count', 0)
             total_quotes_added = update_results.get('total_quotes_added', 0)
             exchange_stats = update_results.get('exchange_stats') or {}
+            for ex_name, stats in exchange_stats.items():
+                if (
+                    isinstance(stats, dict)
+                    and stats.get('calendar_session_type') == 'half_day'
+                    and ex_name not in half_day_exchanges
+                ):
+                    half_day_exchanges.append(ex_name)
+
+            all_closed_after_update = (
+                failure_count == 0
+                and success_count == 0
+                and not calendar_unknown_exchanges
+                and bool(calendar_closed_exchanges)
+                and set(calendar_closed_exchanges) >= set(trading_exchanges)
+            )
+            if all_closed_after_update:
+                report_data = {
+                    'name': '每日数据更新报告',
+                    'status': 'info',
+                    'non_trading_day': True,
+                    'calendar_closed': calendar_closed_exchanges,
+                    'date': today.strftime('%Y-%m-%d'),
+                    'trading_calendar_updates': trading_calendar_updates,
+                }
+                await self._send_task_report(
+                    report_data=report_data,
+                    report_type='daily_update_report',
+                    task_name='每日数据更新',
+                    job_config=job_config
+                )
+                scheduler_logger.info("[Scheduler] All target exchanges verified closed, task finished.")
+                return False
+
             total_instruments = sum(
                 int(stats.get('total_instruments', stats.get('total_count', 0)) or 0)
                 for stats in exchange_stats.values()
@@ -5588,6 +5736,7 @@ class ScheduledTasks:
                 and success_count == 0
                 and total_quotes_added == 0
                 and total_instruments > 0
+                and not calendar_unknown_exchanges
             )
             if no_op:
                 update_results['no_op'] = True
@@ -5608,6 +5757,9 @@ class ScheduledTasks:
                 'update_results': update_results,
                 'trading_calendar_updates': trading_calendar_updates,
                 'calendar_unknown': calendar_unknown_exchanges,
+                'calendar_blockers': calendar_blockers,
+                'calendar_closed': calendar_closed_exchanges,
+                'half_day_exchanges': half_day_exchanges,
                 'start_time': datetime.now().strftime('%H:%M:%S')
             }
 
