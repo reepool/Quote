@@ -1604,7 +1604,18 @@ def test_broker_risk_control_partial_pdf_preserves_existing_facts(monkeypatch, t
         "shared_pdf.v1", "test", "pdfium_native", "", "", 2, (page,), "partial",
         (PdfDiagnostic("native_worker_crashed", "worker lost the second page"),),
     )
-    outputs = iter((complete, incomplete, empty))
+    mapping_error = PdfDocumentResult(
+        "shared_pdf.v1", "test", "pdfium_native", "", "", 2,
+        (
+            PdfPageResult(1, "Readable cover", "native_text", "usable", "", ""),
+            PdfPageResult(
+                2, "", "none", "empty", "", "",
+                diagnostics=(PdfDiagnostic("native_text_mapping_error", "broken ToUnicode", 2),),
+            ),
+        ),
+        "success",
+    )
+    outputs = iter((complete, incomplete, empty, mapping_error))
     monkeypatch.setattr(
         "research.document_processing.pdf.build_router",
         lambda profile: SimpleNamespace(parse=lambda request: next(outputs)),
@@ -1614,7 +1625,7 @@ def test_broker_risk_control_partial_pdf_preserves_existing_facts(monkeypatch, t
     facts = storage.get_financial_numeric_facts("600030.SH", include_history=True)
     assert facts
 
-    for _ in (incomplete, empty):
+    for _ in (incomplete, empty, mapping_error):
         failed = service.backfill(**kwargs)
 
         assert failed["reports_parsed"] == 0

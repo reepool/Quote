@@ -316,7 +316,9 @@ class PaddleOcrAdapter:
             number = int(item["page_number"])
             if number in output:
                 raise _OcrWorkerError("ocr_worker_malformed_response", "worker returned duplicate page")
-            text = str(item.get("text", ""))
+            text = item.get("text")
+            if not isinstance(text, str):
+                raise _OcrWorkerError("ocr_worker_malformed_response", "worker page text must be a string")
             confidence = item.get("confidence")
             if confidence is not None:
                 confidence = float(confidence)

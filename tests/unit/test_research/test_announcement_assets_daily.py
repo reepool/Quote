@@ -2669,3 +2669,77 @@ def test_structurally_unreadable_pdf_cannot_replace_scanned_annual_report(
     )
     assert effective is not None
     assert effective.version_id == predecessor.version_id
+
+
+@pytest.mark.parametrize("first_recheck", ["transient", "dry_run"])
+def test_legacy_structurally_invalid_pdf_is_invalidated_and_can_retry(
+    tmp_path, monkeypatch, first_recheck,
+):
+    import pypdfium2
+
+    from research.announcement_assets.models import EnsureRequest
+    from research.document_processing import pdf
+
+    bad_content = b"%PDF-1.4\nlegacy invalid PDF\n%%EOF\n"
+    bad_hash = hashlib.sha256(bad_content).hexdigest()
+
+    class LegacyRetriever(_Retriever):
+        def retrieve(self, source, attachment, *, require_pdf=False):
+            result = super().retrieve(source, attachment, require_pdf=require_pdf)
+            if len(self.calls) == 1:
+                return replace(result, content=bad_content, content_hash=bad_hash, content_length=len(bad_content))
+            if len(self.calls) == 2:
+                return replace(result, status="failed", content=b"", content_hash=None, errors=("temporary_provider_failure",))
+            return replace(result, retrieved_at="2026-08-11T00:00:00+00:00")
+
+    config = _focused_config(tmp_path)
+    repository, service, retriever = _service_bundle(tmp_path, config, LegacyRetriever())
+    attachment = service.register_discovered_record(
+        _record_at("legacy-full-report"),
+        instrument_id="600000.SH",
+    )[0]
+    with monkeypatch.context() as legacy:
+        legacy.setattr(
+            "research.announcement_assets.service.refine_classification_from_pdf",
+            lambda classification, content: classification,
+        )
+        assert service.acquire_attachment(attachment.attachment_id).availability.value == "local_valid"
+
+    monkeypatch.setattr(pdf, "build_router", lambda profile: pdf.PdfRouter(native=pdf.PdfiumNativeAdapter()))
+    if first_recheck == "transient":
+        with monkeypatch.context() as busy:
+            def fail_to_open(*args, **kwargs):
+                raise RuntimeError("temporary document open failure")
+
+            busy.setattr(pypdfium2, "PdfDocument", fail_to_open)
+            with pytest.raises(RuntimeError, match="pdf_first_page_extraction_incomplete:native_extraction_error"):
+                service.acquire_attachment(attachment.attachment_id)
+    else:
+        with monkeypatch.context() as dry_run:
+            dry_run.setattr(service, "config", replace(config, dry_run=True))
+            with pytest.raises(RuntimeError, match="annual_report_asset_dry_run_blocks_acquisition"):
+                service.acquire_attachment(attachment.attachment_id)
+    assert repository.get_blob(bad_hash).integrity_status.value == "valid"
+    assert len(retriever.calls) == 1
+
+    service.acquire_attachment(attachment.attachment_id)
+    assert repository.get_blob(bad_hash).integrity_status.value == "unreadable"
+    assert repository.get_latest_valid_attachment_version(attachment.attachment_id) is None
+    assert repository.get_effective_report("600000.SH", 2025).availability.value != "local_valid"
+    causal_view = service.resolve_effective_report(
+        "600000.SH", fiscal_year=2025, knowledge_cutoff="2026-08-11T00:00:00+00:00"
+    )
+    assert causal_view is None or causal_view.availability.value != "local_valid"
+    ensured = service.ensure_annual_report(EnsureRequest(instrument_id="600000.SH", fiscal_year=2025))
+    assert ensured.disposition.value != "local_hit"
+    updater = AnnualReportDailyUpdater(service=service, repository=repository, config=config)
+    retry = {"attachment_id": attachment.attachment_id, "metadata": {
+        "instrument_id": "600000.SH", "fiscal_year": 2025, "variant": "original",
+    }}
+    assert not updater._retry_is_satisfied(retry)
+
+    acquired = service.acquire_attachment(attachment.attachment_id)
+    assert acquired.availability.value == "local_valid"
+    assert acquired.content_hash == hashlib.sha256(PDF_BYTES).hexdigest()
+    assert repository.get_blob(bad_hash).integrity_status.value == "unreadable"
+    assert updater._retry_is_satisfied(retry)

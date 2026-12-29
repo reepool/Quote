@@ -2,6 +2,7 @@ from pathlib import Path
 from io import BytesIO
 
 import pandas as pd
+import pytest
 
 from data_sources.hkex_instrument_master import (
     HKEXLifecyclePolicy,
@@ -1622,7 +1623,8 @@ def test_suspension_report_cannot_publish_available_snapshot_with_missing_page(m
         HKEXSuspensionReportProvider(market="Main Board").parse_pdf(b"%PDF-1.4")
 
 
-def test_image_only_suspension_page_preserves_listed_suspensions_and_blocks_reactivation(tmp_path):
+@pytest.mark.parametrize("with_header", [False, True])
+def test_suspension_image_page_blocks_absence_inference(tmp_path, with_header):
     import asyncio
 
     from PIL import Image, ImageDraw
@@ -1643,7 +1645,12 @@ def test_image_only_suspension_page_preserves_listed_suspensions_and_blocks_reac
     image_pdf = BytesIO()
     image.save(image_pdf, format="PDF")
     image_pdf.seek(0)
-    report.append(PdfReader(image_pdf))
+    image_page = PdfReader(image_pdf).pages[0]
+    if with_header:
+        image_page.merge_page(PdfReader(BytesIO(text_pdf_bytes(
+            "HKEX Prolonged Suspension Report - Page 2 of 2",
+        ))).pages[0])
+    report.add_page(image_page)
     report_path = tmp_path / "main-board.pdf"
     report.write(report_path)
 
@@ -1672,3 +1679,68 @@ def test_image_only_suspension_page_preserves_listed_suspensions_and_blocks_reac
         {"status": "active", "source": "hkex_securities_list"},
         policy,
     )
+
+
+def test_suspension_record_spanning_pages_confirms_both_pages():
+    from pypdf import PdfReader, PdfWriter
+
+    from tests.unit.pdf_gpu_caller_test_support import text_pdf_bytes
+
+    writer = PdfWriter()
+    for lines in (
+        ("HKEX Prolonged Suspension Report - Page 1 of 2", "11 Renco Holdings", "(2323)"),
+        ("HKEX Prolonged Suspension Report - Page 2 of 2",
+         "20-Jan-2025 19-Jul-2026 1. Conduct an investigation", "Link to HKEXnews"),
+    ):
+        writer.append(PdfReader(BytesIO(text_pdf_bytes(*lines))))
+    report = BytesIO()
+    writer.write(report)
+
+    snapshot = HKEXSuspensionReportProvider(market="Main Board").parse_pdf(report.getvalue())
+
+    assert [row["instrument_id"] for row in snapshot.rows] == ["02323.HK"]
+    assert not snapshot.diagnostics["pdf_has_unverified_pages"]
+
+
+def test_suspension_page_with_unmatched_stock_code_cannot_prove_absence():
+    from tests.unit.pdf_gpu_caller_test_support import text_pdf_bytes
+
+    snapshot = HKEXSuspensionReportProvider(market="Main Board").parse_pdf(text_pdf_bytes(
+        "11 Renco Holdings (2323)",
+        "20-Jan-2025 19-Jul-2026 1. Conduct an investigation",
+        "12 Other Holdings (1234)",
+        "Link to HKEXnews",
+    ))
+
+    assert [row["instrument_id"] for row in snapshot.rows] == ["02323.HK"]
+    assert snapshot.diagnostics["pdf_has_unverified_pages"]
+
+
+def test_suspension_table_a_total_validates_rows_despite_intro_page():
+    from pypdf import PdfReader, PdfWriter
+
+    from tests.unit.pdf_gpu_caller_test_support import text_pdf_bytes
+
+    for total, expected_unverified in ((1, False), (2, True)):
+        writer = PdfWriter()
+        writer.append(PdfReader(BytesIO(text_pdf_bytes(
+            "The Exchange publishes trading information. See Note (1).",
+        ))))
+        writer.append(PdfReader(BytesIO(text_pdf_bytes(
+            "A. Cumulative number of the Long Suspended Companies",
+            "Number of Long Suspended Companies (MB)",
+            "Resumed Note (5)",
+            f"As at the end of November 2026 {total}",
+            "B. Companies subject to the 18 month period",
+            "11 Renco Holdings",
+            "(2323)",
+            "20-Jan-2025 19-Jul-2026 1. Conduct an investigation",
+            "Link to HKEXnews",
+        ))))
+        report = BytesIO()
+        writer.write(report)
+        snapshot = HKEXSuspensionReportProvider(market="Main Board").parse_pdf(report.getvalue())
+
+        assert [row["instrument_id"] for row in snapshot.rows] == ["02323.HK"]
+        assert snapshot.diagnostics["report_period_end_totals"] == [total]
+        assert snapshot.diagnostics["pdf_has_unverified_pages"] is expected_unverified

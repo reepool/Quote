@@ -601,20 +601,26 @@ def test_pdfium_adapter_extracts_stable_requested_pages_once(monkeypatch) -> Non
     assert result.returned_pages == (1, 2)
 
 
-def test_external_worker_protocol_uses_pdfium_images_and_preserves_identity(tmp_path) -> None:
+@pytest.mark.parametrize("page_text", ["中文 OCR 文本", "", None, 123])
+def test_external_worker_protocol_uses_pdfium_images_and_preserves_identity(tmp_path, page_text) -> None:
     worker = tmp_path / "worker.py"
     worker.write_text(
         "import json,sys\n"
         "payload=json.load(sys.stdin)\n"
         "if '--probe' in sys.argv: print(json.dumps({'protocol':'quote-pdf-ocr-worker.v1','healthy':True,'cuda_available':False})); raise SystemExit(0)\n"
-        "print(json.dumps({'protocol':'quote-pdf-ocr-worker.v1','runtime':payload['runtime'],'device':'cpu','inference_config':{},'pages':[{'page_number':x['page_number'],'text':'中文 OCR 文本','confidence':0.99,'elapsed_seconds':0.01,'image_sha256':x['image_sha256'],'paddle_version':'3.3.1','paddleocr_version':'3.7.0','model':'PP-OCRv6','diagnostics':[]} for x in payload['pages']]}))\n",
+        f"page_text = {page_text!r}\n"
+        "print(json.dumps({'protocol':'quote-pdf-ocr-worker.v1','runtime':payload['runtime'],'device':'cpu','inference_config':{},'pages':[{'page_number':x['page_number'],'text':page_text,'confidence':0.99,'elapsed_seconds':0.01,'image_sha256':x['image_sha256'],'paddle_version':'3.3.1','paddleocr_version':'3.7.0','model':'PP-OCRv6','diagnostics':[]} for x in payload['pages']]}))\n",
         encoding="utf-8",
     )
     command = (sys.executable, str(worker))
     profile = PdfProfile(name="worker", ocr_engine="paddleocr", expected_script="cjk", min_text_characters=3, ocr_worker_command=command, ocr_runtime="isolated-cpu-paddle-3.3.1")
     adapter = PaddleOcrAdapter(worker_command=command)
     result = adapter.extract_pages(_blank_pdf(), [1], request=PdfParseRequest(content=_blank_pdf(), profile=profile))
-    assert result[1].text == "中文 OCR 文本"
+    if not isinstance(page_text, str):
+        assert result[1].diagnostics[0].code == "ocr_worker_malformed_response"
+        assert result[1].text == ""
+        return
+    assert result[1].text == page_text
     assert result[1].provenance["renderer"] == "pypdfium2"
     assert len(result[1].provenance["image_sha256"]) == 64
 

@@ -309,6 +309,10 @@ def refine_classification_from_pdf(
     )
 
 
+class AnnualReportPdfStructureError(RuntimeError):
+    """The PDF parser confirmed a structural problem with this content."""
+
+
 def _pdf_first_page_is_annual_summary(pdf: bytes | Path) -> bool:
     from research.document_processing.pdf import PdfParseRequest, build_router
 
@@ -321,7 +325,16 @@ def _pdf_first_page_is_annual_summary(pdf: bytes | Path) -> bool:
     if result.has_unrecovered_failure:
         diagnostic = next(iter(result.diagnostics), None)
         code = diagnostic.code if diagnostic else "unknown"
-        raise RuntimeError(f"pdf_first_page_extraction_incomplete:{code}")
+        message = f"pdf_first_page_extraction_incomplete:{code}"
+        if result.page_count == 0 and result.diagnostics and all(
+            item.code in {
+                "empty_pdf", "encrypted_password_required", "invalid_pdf_signature",
+                "malformed_page_tree", "malformed_pdf",
+            }
+            for item in result.diagnostics
+        ):
+            raise AnnualReportPdfStructureError(message)
+        raise RuntimeError(message)
     text = re.sub(r"\s+", "", result.pages[0].text)
     return bool(re.search(r"\d{4}年年度报告摘要", text))
 

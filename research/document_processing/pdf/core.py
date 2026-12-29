@@ -501,6 +501,7 @@ class PypdfNativeAdapter:
             return NativeResult(0, (), (PdfDiagnostic("invalid_pdf_signature", "input does not start with %PDF-", severity="error"),), self.version)
         try:
             from pypdf import PdfReader
+            from pypdf.errors import PdfReadError
         except ImportError as exc:
             return NativeResult(0, (), (PdfDiagnostic("native_runtime_unavailable", str(exc), severity="error"),), self.version)
         try:
@@ -561,7 +562,7 @@ class PypdfNativeAdapter:
                 return NativeResult(count, tuple(pages), tuple(document_diags), self.version)
         except Exception as exc:
             message = f"{type(exc).__name__}: {exc}"
-            code = "encrypted_password_required" if "password" in message.lower() else "malformed_pdf"
+            code = "malformed_pdf" if isinstance(exc, PdfReadError) else "native_extraction_error"
             diagnostic = PdfDiagnostic(
                 code, message, severity="error", details={"exception_type": type(exc).__name__},
             )
@@ -629,7 +630,11 @@ class PdfiumNativeAdapter:
             return NativeResult(count, tuple(pages), tuple(diagnostics), self.version)
         except Exception as exc:
             message = f"{type(exc).__name__}: {exc}"
-            code = "encrypted_password_required" if "password" in message.lower() else "malformed_pdf"
+            error_code = getattr(exc, "err_code", None) if isinstance(exc, pdfium.PdfiumError) else None
+            code = {
+                pdfium.raw.FPDF_ERR_PASSWORD: "encrypted_password_required",
+                pdfium.raw.FPDF_ERR_FORMAT: "malformed_pdf",
+            }.get(error_code, "native_extraction_error")
             return NativeResult(0, (), (PdfDiagnostic(code, message, severity="error"),), self.version)
         finally:
             if document is not None:

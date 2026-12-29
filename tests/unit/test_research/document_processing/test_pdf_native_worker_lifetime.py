@@ -7,12 +7,18 @@ import subprocess
 import sys
 import time
 from concurrent.futures import ThreadPoolExecutor
+from dataclasses import replace
 from pathlib import Path
 
 import pytest
 
 from research.company_profile.batch_service import _build_worker_subprocess_env
-from research.document_processing.pdf import build_router, extract_selected_native_pages, resolve_profile
+from research.document_processing.pdf import (
+    DEFAULT_PROFILES,
+    build_router,
+    extract_selected_native_pages,
+    resolve_profile,
+)
 from tests.unit.pdf_fixtures import blank_pdf
 
 
@@ -25,12 +31,13 @@ def _hang_during_extraction(worker_id, input_queue, output_queue):
     ctypes.PyDLL(None).sleep(300)
 
 
-def _run_parent(mode):
-    profile = resolve_profile("pypdf_native")
+def _run_parent(mode, start_method):
+    profile = replace(resolve_profile("pypdf_native"), native_start_method=start_method)
+    DEFAULT_PROFILES["pypdf_native"] = profile
     pool = build_router(profile).native.pool
     assert pool.max_workers == 1
     assert not pool._slots
-    if mode == "busy":
+    if mode in {"busy", "thread-busy"}:
         pool.worker_target = _hang_during_extraction
 
     content = blank_pdf()
@@ -41,7 +48,7 @@ def _run_parent(mode):
         )
         assert result.pages[0].page_number == 1
 
-    if mode == "thread":
+    if mode in {"thread", "thread-busy"}:
         with ThreadPoolExecutor(max_workers=1) as executor:
             executor.submit(extract).result()
     else:
@@ -74,15 +81,21 @@ def _worker_status(pid):
 
 @pytest.mark.skipif(sys.platform != "linux", reason="uses Linux process status")
 @pytest.mark.parametrize(
-    ("mode", "parent_signal"),
-    [("idle", signal.SIGTERM), ("thread", signal.SIGTERM), ("busy", signal.SIGKILL)],
+    ("mode", "parent_signal", "start_method"),
+    [
+        ("idle", signal.SIGTERM, "spawn"),
+        ("thread", signal.SIGTERM, "spawn"),
+        ("busy", signal.SIGKILL, "spawn"),
+        ("thread-busy", signal.SIGKILL, "spawn"),
+        ("thread-busy", signal.SIGKILL, "fork"),
+    ],
 )
-def test_company_parent_exit_reaps_native_worker(mode, parent_signal):
+def test_company_parent_exit_reaps_native_worker(mode, parent_signal, start_method):
     with subprocess.Popen(
         [
             sys.executable, "-m",
             "tests.unit.test_research.document_processing.test_pdf_native_worker_lifetime",
-            mode,
+            mode, start_method,
         ],
         env=_build_worker_subprocess_env(),
         stdout=subprocess.PIPE,
@@ -130,4 +143,4 @@ def test_company_parent_exit_reaps_native_worker(mode, parent_signal):
 
 
 if __name__ == "__main__":
-    _run_parent(sys.argv[1])
+    _run_parent(sys.argv[1], sys.argv[2])

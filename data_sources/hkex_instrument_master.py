@@ -1565,15 +1565,10 @@ class HKEXSuspensionReportProvider:
         result = build_router(profile).parse(PdfParseRequest(content=raw_pdf, profile=profile))
         if result.has_unrecovered_failure:
             raise RuntimeError("HKEX suspension report PDF extraction incomplete")
-        text = "\n".join(page.text for page in result.pages if page.text)
-        snapshot = self.parse_text(text)
+        snapshot = self._parse_report_pages([page.text for page in result.pages])
         snapshot.raw_snapshot_hash = _snapshot_hash_bytes(raw_pdf)
         snapshot.diagnostics["format"] = "pdf"
         snapshot.diagnostics["page_count"] = result.page_count
-        # No selected text means this page cannot prove absence of suspended stocks.
-        snapshot.diagnostics["pdf_has_unverified_pages"] = any(
-            not page.text.strip() for page in result.pages
-        )
         snapshot.diagnostics["pdf_profile"] = profile.name
         snapshot.diagnostics["market"] = self.market
         return snapshot
@@ -1581,13 +1576,22 @@ class HKEXSuspensionReportProvider:
     _DATE_RE = re.compile(r"\b\d{1,2}-[A-Za-z]{3}-\d{4}\b")
     _CODE_RE = re.compile(r"\((\d{1,5})\)")
     _HEADER_RE = re.compile(r"^\s*\d{1,3}\.?\s+\S")
+    _PAGE_NUMBER_RE = re.compile(r"\bPage \d+ of \d+$", re.IGNORECASE)
+    _TABLE_A_RE = re.compile(
+        r"^A\.\s+Cumulative number of (?:the )?Long Suspended Companies\s*$",
+        re.IGNORECASE | re.MULTILINE,
+    )
+    _PERIOD_END_RE = re.compile(
+        r"^As at the end of [A-Za-z]+ \d{4}[ \t]+(\d+)[ \t]*$",
+        re.IGNORECASE | re.MULTILINE,
+    )
 
     @classmethod
     def _is_report_row_start(cls, line: str) -> bool:
         return cls._HEADER_RE.match(line or "") is not None
 
     @classmethod
-    def _extract_report_block(cls, block: List[str]) -> Optional[Dict[str, str]]:
+    def _extract_report_block(cls, block: List[str]) -> Optional[tuple[Dict[str, str], int, int]]:
         if not block:
             return None
         date_index = None
@@ -1614,24 +1618,53 @@ class HKEXSuspensionReportProvider:
             return None
         name = re.sub(rf"\(\s*{re.escape(raw_code)}\s*\)", "", name_text)
         name = re.sub(r"^\s*\d{1,3}\.?\s+", "", name).strip(" \t^*#")
-        return {"code": code, "name": name}
+        return {"code": code, "name": name}, start, date_index
 
     def parse_text(self, raw_text: str) -> HKEXProviderSnapshot:
+        snapshot = self._parse_report_pages([raw_text or ""])
+        snapshot.diagnostics.pop("pdf_has_unverified_pages")
+        snapshot.diagnostics.pop("report_period_end_totals")
+        return snapshot
+
+    @classmethod
+    def _has_unmatched_stock_code(cls, lines: List[str]) -> bool:
+        return any(
+            cls._CODE_RE.fullmatch(line)
+            or (cls._is_report_row_start(line) and re.search(r"\(\d{1,5}\)[ \t^*#]*$", line))
+            for line in lines
+        )
+
+    def _parse_report_pages(self, pages: List[str]) -> HKEXProviderSnapshot:
+        raw_text = "\n".join(pages)
+        covered_pages: Set[int] = set()
+        unresolved_rows = False
         rows: List[Dict[str, Any]] = []
         seen: Set[str] = set()
         skipped = 0
         current_block: List[str] = []
+        block_pages: List[int] = []
         report_as_of = _parse_hkex_suspension_report_as_of(raw_text)
         report_as_of_text = report_as_of.isoformat() if report_as_of else None
 
         def flush_block() -> None:
-            nonlocal skipped
+            nonlocal skipped, unresolved_rows
             parsed = self._extract_report_block(current_block)
-            current_block.clear()
             if parsed is None:
                 skipped += 1
+                unresolved_rows |= self._has_unmatched_stock_code(current_block)
+            else:
+                _, start, end = parsed
+                covered_pages.update(block_pages[start:end + 1])
+                # A stock code outside the parsed identity and date can indicate
+                # a second record whose separator or date was lost.
+                unmatched = current_block[:start] + current_block[end + 1:]
+                unresolved_rows |= self._has_unmatched_stock_code(unmatched)
+            current_block.clear()
+            block_pages.clear()
+            if parsed is None:
                 return
-            code = parsed["code"]
+            fields, _, _ = parsed
+            code = fields["code"]
             if code in seen:
                 skipped += 1
                 return
@@ -1647,7 +1680,7 @@ class HKEXSuspensionReportProvider:
             rows.append({
                 "instrument_id": hkex_instrument_id(code),
                 "symbol": code,
-                "name": parsed["name"],
+                "name": fields["name"],
                 "exchange": "HKEX",
                 "type": "stock",
                 "status": "suspended",
@@ -1662,17 +1695,35 @@ class HKEXSuspensionReportProvider:
                 "lifecycle_evidence": evidence,
             })
 
-        for line in (raw_text or "").splitlines():
-            stripped = (line or "").strip()
-            if not stripped:
-                continue
-            if stripped.startswith("Link to HKEXnews") or stripped.startswith("Posted on "):
-                if current_block:
-                    flush_block()
-                continue
-            current_block.append(stripped)
+        for page_index, page in enumerate(pages):
+            for line in page.splitlines():
+                stripped = line.strip()
+                if not stripped:
+                    continue
+                if stripped.startswith("Link to HKEXnews") or stripped.startswith("Posted on "):
+                    if current_block:
+                        flush_block()
+                    continue
+                if self._PAGE_NUMBER_RE.search(stripped):
+                    continue
+                current_block.append(stripped)
+                block_pages.append(page_index)
         if current_block:
             flush_block()
+        period_totals = set()
+        table_text = "\n".join(line.strip() for line in raw_text.splitlines())
+        for table_a in self._TABLE_A_RE.finditer(table_text):
+            table_body = re.split(
+                r"^B\.\s+", table_text[table_a.end():], maxsplit=1, flags=re.MULTILINE
+            )[0]
+            period_totals.update(int(value) for value in self._PERIOD_END_RE.findall(table_body))
+        # The official stock count includes all listing categories for this market.
+        # It also covers reports with introductory or statistical pages without rows.
+        unverified_pages = (
+            period_totals != {len(rows)}
+            if period_totals
+            else unresolved_rows or len(covered_pages) != len(pages)
+        )
         return HKEXProviderSnapshot(
             source=self.source,
             source_url=self.source_url,
@@ -1682,6 +1733,8 @@ class HKEXSuspensionReportProvider:
             diagnostics={
                 "row_count": len(rows),
                 "skipped_count": skipped,
+                "pdf_has_unverified_pages": unverified_pages,
+                "report_period_end_totals": sorted(period_totals),
                 "format": "text",
                 "market": self.market,
             },

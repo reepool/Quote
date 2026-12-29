@@ -16,6 +16,7 @@ import signal
 import sys
 import threading
 import time
+from concurrent.futures import Future
 from dataclasses import dataclass
 from typing import Any, Mapping, Sequence
 
@@ -37,25 +38,27 @@ def _run_owned_worker(
     input_queue: Any,
     output_queue: Any,
     parent_pid: int,
-    direct_main_thread_parent: bool,
+    direct_linux_parent: bool,
 ) -> None:
     """Bind worker lifetime to its owning process before entering native code."""
-    if sys.platform == "linux" and direct_main_thread_parent:
-        # Linux links PR_SET_PDEATHSIG to the creating thread. Only use it
-        # when that thread is the process main thread and spawn/fork is direct.
+    if direct_linux_parent:
+        # Linux links PR_SET_PDEATHSIG to the thread that creates the
+        # process. The pool keeps that thread alive until its workers exit.
         import ctypes
 
         pr_set_pdeathsig = 1
-        armed = ctypes.CDLL(None).prctl(pr_set_pdeathsig, signal.SIGKILL, 0, 0, 0) == 0
+        libc = ctypes.CDLL(None, use_errno=True)
+        if libc.prctl(pr_set_pdeathsig, signal.SIGKILL, 0, 0, 0) != 0:
+            error = ctypes.get_errno()
+            raise OSError(error, os.strerror(error))
         # A parent that exited before prctl() could not deliver the signal.
         if os.getppid() != parent_pid:
             os._exit(1)
-        if armed:
-            worker_target(worker_id, input_queue, output_queue)
-            return
+        worker_target(worker_id, input_queue, output_queue)
+        return
 
-    # The multiprocessing sentinel tracks the logical owner, including under
-    # forkserver and when a transient thread in the owner started the worker.
+    # The multiprocessing sentinel tracks the logical owner under forkserver
+    # and on platforms without a kernel parent-death signal.
     parent = multiprocessing.parent_process()
 
     if not parent.is_alive():
@@ -194,6 +197,9 @@ class NativeWorkerPool:
         self._context = multiprocessing.get_context(start_method)
         self._condition = threading.Condition()
         self._slots: list[_WorkerSlot] = []
+        self._direct_linux_parent = sys.platform == "linux" and start_method in {"spawn", "fork"}
+        self._launch_requests: queue.Queue[tuple[int, Future[_WorkerSlot]] | None] = queue.Queue()
+        self._launcher: threading.Thread | None = None
         self._restart_count = 0
         self._queue_wait_total = 0.0
         self._closed = False
@@ -207,18 +213,45 @@ class NativeWorkerPool:
         return self._queue_wait_total
 
     def _start_slot(self, worker_id: int) -> _WorkerSlot:
+        if not self._direct_linux_parent:
+            return self._launch_slot(worker_id)
+        if self._launcher is None:
+            self._launcher = threading.Thread(
+                target=self._launch_workers, name="quote-pdf-native-launcher", daemon=True,
+            )
+            self._launcher.start()
+        result: Future[_WorkerSlot] = Future()
+        self._launch_requests.put((worker_id, result))
+        return result.result()
+
+    def _launch_workers(self) -> None:
+        while (request := self._launch_requests.get()) is not None:
+            worker_id, result = request
+            try:
+                slot = self._launch_slot(worker_id)
+            except BaseException as exc:
+                result.set_exception(exc)
+            else:
+                result.set_result(slot)
+
+    def _launch_slot(self, worker_id: int) -> _WorkerSlot:
         input_queue = self._context.Queue(maxsize=1)
         output_queue = self._context.Queue(maxsize=self.queue_size)
         process = self._context.Process(
             target=_run_owned_worker,
             args=(
                 self.worker_target, worker_id, input_queue, output_queue, os.getpid(),
-                self.start_method != "forkserver" and threading.current_thread() is threading.main_thread(),
+                self._direct_linux_parent,
             ),
             name=f"quote-pdf-native-{worker_id}",
             daemon=True,
         )
-        process.start()
+        try:
+            process.start()
+        except BaseException:
+            input_queue.close()
+            output_queue.close()
+            raise
         return _WorkerSlot(worker_id, input_queue, output_queue, process)
 
     def _ensure_started(self) -> None:
@@ -231,10 +264,10 @@ class NativeWorkerPool:
         wait_started = time.monotonic()
         deadline = time.monotonic() + self.queue_wait_seconds
         with self._condition:
-            self._ensure_started()
             while True:
                 if self._closed:
                     raise NativeWorkerFailure("native_worker_pool_closed", "native worker pool is closed")
+                self._ensure_started()
                 if self._slots and all(slot.disabled for slot in self._slots):
                     raise NativeWorkerFailure("native_worker_restart_exhausted", "native worker restart limit exhausted")
                 for slot in self._slots:
@@ -253,18 +286,30 @@ class NativeWorkerPool:
             self._condition.notify()
 
     def _replace(self, slot: _WorkerSlot) -> None:
+        with self._condition:
+            if self._closed:
+                return
+            try:
+                self._stop_slot(slot)
+            finally:
+                self._restart_count += 1
+                slot.disabled = True
+            if self._restart_count <= self.max_restarts:
+                index = self._slots.index(slot)
+                self._slots[index] = self._start_slot(slot.worker_id)
+
+    @staticmethod
+    def _stop_slot(slot: _WorkerSlot) -> None:
         try:
             if slot.process.is_alive():
                 slot.process.terminate()
             slot.process.join(timeout=2.0)
+            if slot.process.is_alive():
+                slot.process.kill()
+                slot.process.join(timeout=2.0)
         finally:
-            self._restart_count += 1
-            if self._restart_count > self.max_restarts:
-                slot.disabled = True
-                return
-            replacement = self._start_slot(slot.worker_id)
-            index = self._slots.index(slot)
-            self._slots[index] = replacement
+            slot.input_queue.close()
+            slot.output_queue.close()
 
     def _run(self, task: Mapping[str, Any], *, timeout_seconds: float) -> tuple[dict[str, Any], ...]:
         slot = self._acquire()
@@ -426,17 +471,20 @@ class NativeWorkerPool:
             slots = tuple(self._slots)
             self._slots.clear()
             self._condition.notify_all()
-        for slot in slots:
-            try:
-                if slot.process.is_alive():
-                    slot.input_queue.put_nowait(None)
-                slot.process.join(timeout=2.0)
-                if slot.process.is_alive():
-                    slot.process.terminate()
+        try:
+            for slot in slots:
+                try:
+                    if slot.process.is_alive():
+                        slot.input_queue.put_nowait(None)
                     slot.process.join(timeout=2.0)
-            finally:
-                slot.input_queue.close()
-                slot.output_queue.close()
+                except queue.Full:
+                    pass
+                finally:
+                    self._stop_slot(slot)
+        finally:
+            if self._launcher is not None:
+                self._launch_requests.put(None)
+                self._launcher.join()
 
 
 _POOL_LOCK = threading.Lock()

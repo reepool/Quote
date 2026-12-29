@@ -1144,6 +1144,19 @@ class BrokerRiskControlPdfFactParser:
             raise _IncompleteBrokerRiskControlPdf(
                 f"broker risk-control PDF extraction incomplete: {codes or result.status}"
             )
+        mapping_error_pages = [
+            page.page_number
+            for page in result.pages
+            if not page.text.strip()
+            and (
+                page.quality_status == "native_text_mapping_error"
+                or any(item.code == "native_text_mapping_error" for item in page.diagnostics)
+            )
+        ]
+        if mapping_error_pages:
+            raise _IncompleteBrokerRiskControlPdf(
+                f"broker risk-control PDF has unresolved text mapping on pages {mapping_error_pages}"
+            )
         pages = [page.text for page in result.pages]
         if not any(page.strip() for page in pages):
             raise _IncompleteBrokerRiskControlPdf(

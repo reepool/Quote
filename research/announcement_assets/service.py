@@ -27,6 +27,7 @@ from .classifier import (
     AnnualReportCandidate,
     AnnualReportClassification,
     AnnualReportClassifier,
+    AnnualReportPdfStructureError,
     WinnerSelection,
     refine_classification_from_pdf,
     select_effective_candidate,
@@ -293,11 +294,15 @@ class AnnouncementAssetService:
                             )
                         )
                         if attachment is not None and classification is not None:
-                            classification = self._refine_attachment_classification(
-                                attachment,
-                                classification,
-                                blob.canonical_path,
-                            )
+                            try:
+                                classification = self._refine_attachment_classification(
+                                    attachment,
+                                    classification,
+                                    blob.canonical_path,
+                                )
+                            except AnnualReportPdfStructureError:
+                                # Recheck and invalidate under the attachment lease.
+                                classification = None
                         if (
                             announcement is not None
                             and announcement.instrument_id
@@ -626,18 +631,26 @@ class AnnouncementAssetService:
                     expected_length=blob.content_length,
                 )
                 if validation.status is IntegrityStatus.VALID:
-                    classification = self._refine_attachment_classification(
-                        attachment,
-                        _classification_from_metadata(attachment.metadata),
-                        blob.canonical_path,
-                    )
-                    if announcement.instrument_id and classification.fiscal_year:
-                        return self._resolve_after_acquisition(
-                            instrument_id=announcement.instrument_id,
-                            classification=classification,
-                            preferred_version_id=reusable.version_id,
-                            knowledge_cutoff=knowledge_cutoff,
+                    try:
+                        classification = self._refine_attachment_classification(
+                            attachment,
+                            _classification_from_metadata(attachment.metadata),
+                            blob.canonical_path,
                         )
+                    except AnnualReportPdfStructureError as exc:
+                        self.repository.mark_content_hash_invalid(
+                            blob.content_hash,
+                            integrity_status=IntegrityStatus.UNREADABLE,
+                            reason=str(exc),
+                        )
+                    else:
+                        if announcement.instrument_id and classification.fiscal_year:
+                            return self._resolve_after_acquisition(
+                                instrument_id=announcement.instrument_id,
+                                classification=classification,
+                                preferred_version_id=reusable.version_id,
+                                knowledge_cutoff=knowledge_cutoff,
+                            )
                 else:
                     self.repository.update_blob_integrity(
                         blob.content_hash, validation.status
