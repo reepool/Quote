@@ -31,6 +31,7 @@ from .pytdxdata_source import PytdxDataSource
 from .tencent_source import TencentSource
 from .official_index_source import CNIndexSource, CSIndexSource
 from .a_share_official_stock_master import AShareOfficialStockMasterSource
+from .hkex_calendar_source import HKEXOfficialCalendarSource
 from utils.exchange_utils import exchange_mapper
 
 
@@ -214,6 +215,12 @@ class DataSourceFactory:
             return CSIndexSource(instance_name, rate_limit_config, config=source_config)
         elif source_name == 'exchange_official':
             return AShareOfficialStockMasterSource(
+                instance_name,
+                rate_limit_config,
+                config=source_config,
+            )
+        elif source_name == 'hkex_official':
+            return HKEXOfficialCalendarSource(
                 instance_name,
                 rate_limit_config,
                 config=source_config,

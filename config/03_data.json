@@ -532,6 +532,18 @@
       "fuzzy_search_url": "https://www.csindex.com.cn/csindex-home/indexInfo/index-fuzzy-search",
       "daily_url": "https://www.csindex.com.cn/csindex-home/perf/index-perf",
       "list_page_size": 1000
+    },
+    "hkex_official": {
+      "enabled": true,
+      "exchanges_supported": [
+        "hk_stock"
+      ],
+      "timeout_sec": 30,
+      "cache_ttl_sec": 3600,
+      "max_requests_per_minute": 30,
+      "max_requests_per_hour": 300,
+      "max_requests_per_day": 1000,
+      "calendar_url": "https://www.hkex.com.hk/News/HKEX-Calendar?sc_lang=en"
     }
   },
   "routing": {
@@ -608,6 +620,7 @@
         "akshare"
       ],
       "hk_stock": [
+        "hkex_official",
         "akshare"
       ],
       "us_stock": [
@@ -620,6 +633,7 @@
         "akshare"
       ],
       "hk_stock": [
+        "hkex_official",
         "akshare"
       ],
       "us_stock": [
