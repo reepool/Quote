@@ -13,6 +13,7 @@ from data_sources.cninfo_corporate_action_documents import (
     CorporateActionPageText,
     CninfoCorporateActionDocumentService,
     extract_html_pages,
+    extract_pdf_pages,
     page_text_cache_key,
     select_relevant_pages,
 )
@@ -1916,6 +1917,38 @@ async def test_semantic_verifier_failure_retains_extraction_for_manual_review():
     assert analysis.result["economic_primitives"][0]["fact_id"] == "cash-ratio"
     assert "semantic_verifier_deadline_exceeded" in analysis.warnings
     assert analysis.attempt_count == 3
+
+
+def test_corporate_action_pdf_uses_shared_isolated_pdfium(monkeypatch):
+    import hashlib
+
+    from research.document_processing.pdf import DEFAULT_PROFILES, PdfDiagnostic, PdfiumNativeAdapter, build_router
+    from research.document_processing.pdf.core import NativePage, NativeResult
+
+    text = "公司关于实施年度权益分派及股权登记日的公告正文"
+    crash = PdfDiagnostic("native_worker_crashed", "SIGSEGV", severity="error")
+    pool = Mock()
+    pool.extract.side_effect = [
+        NativeResult(2, (NativePage(1, "短页标题", 0.0), NativePage(2, text, 0.0))),
+        NativeResult(0, (), (crash,)),
+        NativeResult(2, (NativePage(1, text, 0.0), NativePage(2, "", 0.0, (crash,))), (crash,)),
+    ]
+    shared_pool = Mock(return_value=pool)
+    monkeypatch.setattr("research.document_processing.pdf.native_worker.get_shared_native_worker_pool", shared_pool)
+    monkeypatch.setattr(PdfiumNativeAdapter, "extract", lambda *a, **kw: pytest.fail("in-process PDFium"))
+    build_router(DEFAULT_PROFILES["pdfium_native"])
+    expected_config = shared_pool.call_args
+    content = b"%PDF-test"
+    ocr = Mock()
+    assert extract_pdf_pages(content, ocr_adapter=ocr) == (
+        CorporateActionPageText(2, text, hashlib.sha256(text.encode()).hexdigest()),
+    )
+    ocr.extract_page_text.assert_not_called()
+    for _ in range(2):
+        with pytest.raises(ValueError, match="^native_worker_crashed$"):
+            extract_pdf_pages(content)
+    assert shared_pool.call_args_list == [expected_config] * 4
+    assert [call.args for call in pool.extract.call_args_list] == [(content, "pypdfium2")] * 3
 
 
 def test_document_service_rejects_non_pdf_and_page_selection_is_bounded(tmp_path):

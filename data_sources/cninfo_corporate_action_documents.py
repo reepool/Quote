@@ -8,7 +8,7 @@ from html.parser import HTMLParser
 import os
 import re
 import tempfile
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from pathlib import Path
 from typing import Any, Callable, Iterable, Optional, Protocol
 
@@ -168,7 +168,11 @@ def extract_pdf_pages(
     ocr_adapter: Optional[CorporateActionOcrAdapter] = None,
 ) -> tuple[CorporateActionPageText, ...]:
     """Extract pages through the shared native-first PDF router."""
-    from research.document_processing.pdf import PdfParseRequest, PdfProfile, PdfResourceLimits, PdfRouter
+    from research.document_processing.pdf import (
+        DEFAULT_PROFILES,
+        PdfParseRequest,
+        build_router,
+    )
     from research.document_processing.pdf.core import OcrPage
 
     if not pdf_bytes or not pdf_bytes.startswith(b"%PDF-"):
@@ -190,14 +194,23 @@ def extract_pdf_pages(
                 output[page_number] = OcrPage(text, provenance={"adapter": type(ocr_adapter).__name__ if ocr_adapter else None})
             return output
 
-    profile = PdfProfile(
+    # Share the native pool while retaining the corporate-action text threshold.
+    profile = replace(
+        DEFAULT_PROFILES["pdfium_native"],
         name="pypdf_corporate_action",
-        ocr_engine="corporate_action_ocr" if ocr_adapter is not None else None,
-        limits=PdfResourceLimits(max_ocr_pages=None),
+        native_engines=("pypdfium2",),
+        fallback_profile=None,
+        min_text_characters=20,
     )
-    result = PdfRouter(ocr=_CorporateActionOcr() if ocr_adapter is not None else None).parse(
-        PdfParseRequest(content=pdf_bytes, profile=profile)
-    )
+    router = build_router(profile)
+    if ocr_adapter is not None:
+        router.ocr = _CorporateActionOcr()
+        profile = replace(profile, ocr_engine="corporate_action_ocr")
+    result = router.parse(PdfParseRequest(content=pdf_bytes, profile=profile))
+    # A worker may die after returning pages. Never cache a truncated announcement as complete.
+    for diagnostic in result.diagnostics:
+        if diagnostic.code.startswith("native_worker_"):
+            raise ValueError(diagnostic.code)
     if result.status == "failed":
         code = result.diagnostics[0].code if result.diagnostics else "pdf_parse_failed"
         raise ValueError(code)
