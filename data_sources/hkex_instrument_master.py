@@ -1570,6 +1570,10 @@ class HKEXSuspensionReportProvider:
         snapshot.raw_snapshot_hash = _snapshot_hash_bytes(raw_pdf)
         snapshot.diagnostics["format"] = "pdf"
         snapshot.diagnostics["page_count"] = result.page_count
+        # No selected text means this page cannot prove absence of suspended stocks.
+        snapshot.diagnostics["pdf_has_unverified_pages"] = any(
+            not page.text.strip() for page in result.pages
+        )
         snapshot.diagnostics["pdf_profile"] = profile.name
         snapshot.diagnostics["market"] = self.market
         return snapshot
@@ -1835,8 +1839,12 @@ def infer_prolonged_suspension_markets(
         if not market:
             continue
         rows = list(getattr(snapshot, "rows", None) or [])
+        diagnostics = getattr(snapshot, "diagnostics", None) or {}
+        status = "success" if rows else "empty"
+        if diagnostics.get("pdf_has_unverified_pages"):
+            status = "incomplete"
         ledger[market] = {
-            "status": "success" if rows else "empty",
+            "status": status,
             "row_count": len(rows),
         }
     return ledger

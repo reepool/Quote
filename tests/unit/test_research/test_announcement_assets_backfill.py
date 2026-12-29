@@ -38,6 +38,7 @@ from research.announcements import (
     AnnouncementScope,
     build_announcement_key,
 )
+from tests.unit.pdf_fixtures import blank_pdf
 
 
 def test_bootstrap_routes_exclude_bse_provider_without_annual_query_capabilities(
@@ -329,7 +330,7 @@ class _Retriever:
     def retrieve(self, source, attachment, *, require_pdf=False):
         attachment_id = attachment.attachment_id or "unknown"
         self.calls.append(attachment_id)
-        content = f"%PDF-1.4\n{attachment_id}\n%%EOF\n".encode()
+        content = blank_pdf(attachment_id)
         return AnnouncementRetrievalResult(
             source=source,
             attachment=attachment,
@@ -362,7 +363,7 @@ class _EquivalentRetriever(_Retriever):
     def retrieve(self, source, attachment, *, require_pdf=False):
         attachment_id = attachment.attachment_id or "unknown"
         self.calls.append(attachment_id)
-        content = b"%PDF-1.4\nequivalent cross-source report\n%%EOF\n"
+        content = blank_pdf("equivalent cross-source report")
         return AnnouncementRetrievalResult(
             source=source,
             attachment=attachment,
@@ -2574,8 +2575,8 @@ def test_bootstrap_compares_only_each_sources_latest_correction(tmp_path):
         def retrieve(self, source, attachment, *, require_pdf=False):
             attachment_id = str(attachment.attachment_id or "unknown")
             self.calls.append(attachment_id)
-            revision = b"new" if "-new" in attachment_id else b"old"
-            content = b"%PDF-1.4\n" + revision + b" revision\n%%EOF\n"
+            revision = "new" if "-new" in attachment_id else "old"
+            content = blank_pdf(f"{revision} revision")
             return AnnouncementRetrievalResult(
                 source=source,
                 attachment=attachment,
@@ -2646,7 +2647,7 @@ def test_bootstrap_compares_only_each_sources_latest_correction(tmp_path):
     assert report is not None
     assert (
         report.content_hash
-        == hashlib.sha256(b"%PDF-1.4\nnew revision\n%%EOF\n").hexdigest()
+        == hashlib.sha256(blank_pdf("new revision")).hexdigest()
     )
 
 

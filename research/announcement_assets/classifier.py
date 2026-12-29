@@ -319,16 +319,9 @@ def _pdf_first_page_is_annual_summary(pdf: bytes | Path) -> bool:
     except (OSError, RuntimeError, ValueError) as exc:
         raise RuntimeError("pdf_first_page_extraction_incomplete") from exc
     if result.has_unrecovered_failure:
-        structural_failure = result.page_count == 0 and result.diagnostics and all(
-            item.code in {
-                "empty_pdf", "encrypted_password_required", "invalid_pdf_signature",
-                "malformed_page_tree", "malformed_pdf",
-            }
-            for item in result.diagnostics
-        )
-        if structural_failure:
-            return False
-        raise RuntimeError("pdf_first_page_extraction_incomplete")
+        diagnostic = next(iter(result.diagnostics), None)
+        code = diagnostic.code if diagnostic else "unknown"
+        raise RuntimeError(f"pdf_first_page_extraction_incomplete:{code}")
     text = re.sub(r"\s+", "", result.pages[0].text)
     return bool(re.search(r"\d{4}年年度报告摘要", text))
 

@@ -7,6 +7,7 @@ from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 import pytest
+from tests.unit.pdf_fixtures import blank_pdf
 
 from research.announcement_assets import (
     AnnouncementAssetConfig,
@@ -42,7 +43,7 @@ from research.announcements import (
     build_announcement_key,
 )
 
-PDF_BYTES = b"%PDF-1.4\ndaily annual report\n%%EOF\n"
+PDF_BYTES = blank_pdf("daily annual report")
 
 
 class _CapabilityProvider:
@@ -305,7 +306,7 @@ class _OriginalThenCorrectionFailureRetriever(_Retriever):
                 status="failed",
                 errors=("correction_attachment_pending",),
             )
-        content = b"%PDF-1.4\noriginal predecessor\n%%EOF\n"
+        content = blank_pdf("original predecessor")
         return AnnouncementRetrievalResult(
             source=source,
             attachment=attachment,
@@ -1535,7 +1536,7 @@ def test_daily_primary_and_fallback_states_remain_independent(tmp_path):
 class _VariableRetriever(_Retriever):
     def retrieve(self, source, attachment, *, require_pdf=False):
         self.calls.append(attachment.attachment_id)
-        content = b"%PDF-1.4\n" + str(attachment.attachment_id).encode() + b"\n%%EOF\n"
+        content = blank_pdf(str(attachment.attachment_id))
         return AnnouncementRetrievalResult(
             source=source,
             attachment=attachment,
@@ -2609,3 +2610,62 @@ def test_worker_failure_on_annual_report_cover_blocks_publication_and_can_retry(
     effective = service.acquire_attachment(attachment.attachment_id)
     assert effective is not None
     assert repository.get_latest_valid_attachment_version(attachment.attachment_id) is not None
+
+
+@pytest.mark.parametrize(
+    ("bad_content", "code"),
+    [
+        pytest.param(b"%PDF-1.4\ninvalid body\n%%EOF\n", "malformed_pdf", id="malformed"),
+        pytest.param(blank_pdf(password="reader-password"), "encrypted_password_required", id="encrypted"),
+        pytest.param(blank_pdf(pages=0), "empty_pdf", id="zero-pages"),
+    ],
+)
+def test_structurally_unreadable_pdf_cannot_replace_scanned_annual_report(
+    tmp_path, monkeypatch, bad_content, code,
+):
+    from research.document_processing import pdf
+
+    adapter = pdf.PypdfNativeAdapter() if code == "empty_pdf" else pdf.PdfiumNativeAdapter()
+    monkeypatch.setattr(
+        pdf, "build_router", lambda profile: pdf.PdfRouter(native=adapter)
+    )
+
+    class CorrectionRetriever(_Retriever):
+        def retrieve(self, source, attachment, *, require_pdf=False):
+            result = super().retrieve(source, attachment, require_pdf=require_pdf)
+            if attachment.attachment_id == "invalid-correction":
+                return replace(
+                    result,
+                    content=bad_content,
+                    content_hash=hashlib.sha256(bad_content).hexdigest(),
+                    content_length=len(bad_content),
+                )
+            return result
+
+    repository, service, _ = _service_bundle(
+        tmp_path, _focused_config(tmp_path), CorrectionRetriever()
+    )
+    original = service.register_discovered_record(
+        _record_at("valid-scanned-original"), instrument_id="600000.SH"
+    )[0]
+    predecessor = service.acquire_attachment(original.attachment_id)
+    assert predecessor is not None
+    correction = service.register_discovered_record(
+        _record_at(
+            "invalid-correction",
+            correction=True,
+            published_at="2026-04-05T01:00:00+00:00",
+        ),
+        instrument_id="600000.SH",
+    )[0]
+
+    with pytest.raises(RuntimeError, match=f"pdf_first_page_extraction_incomplete:{code}"):
+        service.acquire_attachment(correction.attachment_id)
+
+    assert repository.get_blob(hashlib.sha256(bad_content).hexdigest()) is None
+    assert repository.get_latest_valid_attachment_version(correction.attachment_id) is None
+    effective = service.resolve_effective_report(
+        "600000.SH", fiscal_year=2025, knowledge_cutoff="2026-08-11T00:00:00+00:00"
+    )
+    assert effective is not None
+    assert effective.version_id == predecessor.version_id

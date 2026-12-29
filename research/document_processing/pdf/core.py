@@ -65,6 +65,19 @@ def _native_extraction_failed(diagnostic: PdfDiagnostic) -> bool:
         "target_page_out_of_range",
     }
 
+_OCR_RUNTIME_ERRORS = {
+    "ocr_model_unhealthy",
+    "ocr_runtime_unavailable",
+    "ocr_worker_startup_failed",
+}
+_OCR_EXECUTION_ERRORS = {
+    "ocr_failure",
+    "ocr_render_failure",
+    "ocr_worker_crashed",
+    "ocr_worker_failure",
+    "ocr_worker_malformed_response",
+}
+
 
 @dataclass(frozen=True)
 class PdfResourceLimits:
@@ -282,6 +295,17 @@ class PdfDocumentResult:
             for number, page in pages.items()
             if number in expected
         )
+
+    @property
+    def ocr_execution_failure(self) -> Optional[PdfDiagnostic]:
+        """Return the first technical OCR failure still affecting a page."""
+        for page in self.pages:
+            if page.selected_usable_for_semantic:
+                continue
+            for diagnostic in page.diagnostics:
+                if diagnostic.code in _OCR_EXECUTION_ERRORS | _OCR_RUNTIME_ERRORS | {"ocr_timeout", "ocr_document_timeout"}:
+                    return diagnostic
+        return None
 
 
 class NativeAdapter(Protocol):
@@ -772,7 +796,7 @@ class PdfRouter:
                 provenance = {"engine": getattr(self.ocr, "name", profile.ocr_engine), "mode": request.ocr_mode, **dict(item.provenance)}
                 diagnostics = previous.diagnostics + tuple(item.diagnostics) + tuple(diags)
                 diagnostic_codes = {item.code for item in item.diagnostics}
-                if diagnostic_codes & {"ocr_runtime_unavailable", "ocr_unavailable", "ocr_worker_startup_failed", "ocr_model_unhealthy"}:
+                if diagnostic_codes & _OCR_RUNTIME_ERRORS or "ocr_unavailable" in diagnostic_codes:
                     status = "ocr_unavailable"
                 elif "ocr_document_timeout" in diagnostic_codes:
                     status = "ocr_timeout"
@@ -780,7 +804,7 @@ class PdfRouter:
                     status = "ocr_timeout"
                     if "ocr_timeout" not in diagnostic_codes:
                         diagnostics += (PdfDiagnostic("ocr_timeout", "OCR page exceeded its time budget", number, "error", {"elapsed_seconds": item.elapsed_seconds, "max_page_seconds": limits.max_page_seconds}),)
-                elif "ocr_failure" in diagnostic_codes:
+                elif _OCR_EXECUTION_ERRORS & diagnostic_codes:
                     status = "ocr_failure"
                 elif item.confidence is not None and item.confidence < profile.ocr_min_confidence:
                     status = "ocr_low_confidence"

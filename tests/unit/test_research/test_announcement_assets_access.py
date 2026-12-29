@@ -37,8 +37,9 @@ from research.announcements import (
     AnnouncementScanResult,
     build_announcement_key,
 )
+from tests.unit.pdf_fixtures import blank_pdf
 
-PDF_BYTES = b"%PDF-1.4\naccess annual report\n%%EOF\n"
+PDF_BYTES = blank_pdf("access annual report")
 
 
 def _config(tmp_path: Path) -> AnnouncementAssetConfig:
@@ -273,8 +274,8 @@ def test_asset_listing_includes_current_superseded_and_metadata_only_records(
     config = _config(tmp_path)
     repository = AnnouncementAssetRepository(tmp_path / "research.db")
     repository.initialize_schema()
-    original_bytes = b"%PDF-1.4\noriginal annual report\n%%EOF\n"
-    correction_bytes = b"%PDF-1.4\ncorrected annual report\n%%EOF\n"
+    original_bytes = blank_pdf("original annual report")
+    correction_bytes = blank_pdf("corrected annual report")
     retriever = _SelectiveRetriever(
         payloads={
             "600000-2025-original": original_bytes,
@@ -372,8 +373,8 @@ def test_cutoff_effective_read_reconstructs_original_before_correction(tmp_path)
     config = _config(tmp_path)
     repository = AnnouncementAssetRepository(tmp_path / "research.db")
     repository.initialize_schema()
-    original_bytes = b"%PDF-1.4\noriginal cutoff report\n%%EOF\n"
-    correction_bytes = b"%PDF-1.4\ncorrected cutoff report\n%%EOF\n"
+    original_bytes = blank_pdf("original cutoff report")
+    correction_bytes = blank_pdf("corrected cutoff report")
     retriever = _SelectiveRetriever(
         payloads={
             "600000-2025-original": original_bytes,
@@ -1081,7 +1082,7 @@ def test_retained_predecessor_has_authorized_exact_observation_handle(tmp_path):
     store.prepare()
     correction_id = "600000-2025-correction"
     original_bytes = PDF_BYTES
-    correction_bytes = b"%PDF-1.4\ncorrected annual report\n%%EOF\n"
+    correction_bytes = blank_pdf("corrected annual report")
     retriever = _SelectiveRetriever(
         payloads={correction_id: correction_bytes},
     )

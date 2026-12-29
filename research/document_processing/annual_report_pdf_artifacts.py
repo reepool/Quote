@@ -666,6 +666,9 @@ class BusinessProfilePdfArtifactExtractor:
             "ocr_mode": ocr_mode,
             "recovery_policy": recovery_policy,
         }
+        ocr_failure = result.ocr_execution_failure
+        if ocr_failure is not None:
+            diagnostics["ocr_execution_failure"] = ocr_failure.code
         recovery_state = (
             "document_ocr_required"
             if document_zero_native_text

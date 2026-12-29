@@ -1592,14 +1592,19 @@ def test_broker_risk_control_partial_pdf_preserves_existing_facts(monkeypatch, t
         "announcement_records": [record],
     }
     page = PdfPageResult(1, _risk_control_text(), "native_text", "usable", "", "")
+    blank = PdfPageResult(2, "", "none", "empty", "", "")
     complete = PdfDocumentResult(
-        "shared_pdf.v1", "test", "pdfium_native", "", "", 1, (page,), "success",
+        "shared_pdf.v1", "test", "pdfium_native", "", "", 2, (page, blank), "success",
+    )
+    empty = PdfDocumentResult(
+        "shared_pdf.v1", "test", "pdfium_native", "", "", 1,
+        (PdfPageResult(1, "", "none", "empty", "", ""),), "success",
     )
     incomplete = PdfDocumentResult(
         "shared_pdf.v1", "test", "pdfium_native", "", "", 2, (page,), "partial",
         (PdfDiagnostic("native_worker_crashed", "worker lost the second page"),),
     )
-    outputs = iter((complete, incomplete))
+    outputs = iter((complete, incomplete, empty))
     monkeypatch.setattr(
         "research.document_processing.pdf.build_router",
         lambda profile: SimpleNamespace(parse=lambda request: next(outputs)),
@@ -1609,10 +1614,11 @@ def test_broker_risk_control_partial_pdf_preserves_existing_facts(monkeypatch, t
     facts = storage.get_financial_numeric_facts("600030.SH", include_history=True)
     assert facts
 
-    failed = service.backfill(**kwargs)
+    for _ in (incomplete, empty):
+        failed = service.backfill(**kwargs)
 
-    assert failed["reports_parsed"] == 0
-    assert failed["facts_written"] == 0
-    assert failed["parse_failure_details"][0]["reason"] == "pdf_extraction_incomplete"
-    assert storage.get_financial_numeric_facts("600030.SH", include_history=True) == facts
-    assert storage.get_financial_source_file_manifests(statuses=("parsed",))
+        assert failed["reports_parsed"] == 0
+        assert failed["facts_written"] == 0
+        assert failed["parse_failure_details"][0]["reason"] == "pdf_extraction_incomplete"
+        assert storage.get_financial_numeric_facts("600030.SH", include_history=True) == facts
+        assert storage.get_financial_source_file_manifests(statuses=("parsed",))

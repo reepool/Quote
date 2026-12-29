@@ -15839,6 +15839,7 @@ class DataManager:
             HKEXSecuritiesListProvider,
             HKEXSuspensionReportProvider,
             HKEXSupplementalAdapter,
+            infer_prolonged_suspension_markets,
         )
 
         result: Dict[str, Any] = {
@@ -15971,18 +15972,17 @@ class DataManager:
                     }
                     continue
                 result['snapshots'].append(snapshot)
+                ledger = infer_prolonged_suspension_markets([snapshot])
+                result['prolonged_suspension_markets'].update(ledger)
                 if snapshot.rows:
-                    result['prolonged_suspension_markets'][market] = {
-                        'status': 'success',
-                        'row_count': len(snapshot.rows),
-                    }
                     result['suspension_rows'].extend(snapshot.rows)
                     result['official_active_rows'].extend(snapshot.rows)
-                else:
-                    result['prolonged_suspension_markets'][market] = {
-                        'status': 'empty',
-                        'row_count': 0,
-                    }
+                if ledger[market]['status'] == 'incomplete':
+                    result['warnings'].append(
+                        f"HKEX suspension report contains unverified pages ({market}); "
+                        "treating absence of a stock as inconclusive"
+                    )
+                elif not snapshot.rows:
                     result['warnings'].append(
                         f"HKEX suspension report parsed 0 rows ({market}); "
                         "treating source as unavailable"

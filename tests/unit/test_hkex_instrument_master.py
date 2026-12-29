@@ -1620,3 +1620,55 @@ def test_suspension_report_cannot_publish_available_snapshot_with_missing_page(m
 
     with pytest.raises(RuntimeError, match="HKEX suspension report PDF extraction incomplete"):
         HKEXSuspensionReportProvider(market="Main Board").parse_pdf(b"%PDF-1.4")
+
+
+def test_image_only_suspension_page_preserves_listed_suspensions_and_blocks_reactivation(tmp_path):
+    import asyncio
+
+    from PIL import Image, ImageDraw
+    from pypdf import PdfReader, PdfWriter
+
+    from data_manager import DataManager
+    from tests.unit.pdf_gpu_caller_test_support import text_pdf_bytes
+
+    report = PdfWriter()
+    report.append(PdfReader(BytesIO(text_pdf_bytes(
+        "11 Renco Holdings",
+        "(2323)",
+        "20-Jan-2025 19-Jul-2026 1. Conduct an investigation",
+        "Link to HKEXnews",
+    ))))
+    image = Image.new("RGB", (600, 300), "white")
+    ImageDraw.Draw(image).text((20, 20), "12 Other Holdings (1234)", fill="black")
+    image_pdf = BytesIO()
+    image.save(image_pdf, format="PDF")
+    image_pdf.seek(0)
+    report.append(PdfReader(image_pdf))
+    report_path = tmp_path / "main-board.pdf"
+    report.write(report_path)
+
+    manager = DataManager.__new__(DataManager)
+    sources = asyncio.run(manager._fetch_hkex_instrument_master_sources(
+        {
+            "hkexnews_suspension_main_board_file": str(report_path),
+            "pdf_profile": "pdfium_native",
+            "trading_status_announcement_scan_enabled": False,
+        },
+        timeout_sec=None,
+    ))
+
+    assert sources["trading_status_scan"]["status"] == "disabled"
+    assert [row["instrument_id"] for row in sources["suspension_rows"]] == ["02323.HK"]
+    policy = HKEXSourceEvidencePolicy.assess(
+        snapshots=sources["snapshots"],
+        errors=sources["errors"],
+        official_active_rows=sources["official_active_rows"],
+        official_delisted_rows=sources["official_delisted_rows"],
+        prolonged_suspension_markets=sources["prolonged_suspension_markets"],
+    )
+    assert policy["prolonged_suspension_markets"]["Main Board"]["status"] == "incomplete"
+    assert should_skip_prolonged_suspension_reactivation(
+        {"status": "suspended", "source": "hkexnews_suspension_report", "market": "Main Board"},
+        {"status": "active", "source": "hkex_securities_list"},
+        policy,
+    )

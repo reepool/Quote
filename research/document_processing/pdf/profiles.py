@@ -150,7 +150,8 @@ def _native_pool(profile: PdfProfile):
     from .native_worker import get_shared_native_worker_pool
 
     return get_shared_native_worker_pool(
-        max_workers=profile.native_max_concurrency,
+        max_workers=(1 if os.environ.get("QUOTE_PDF_NATIVE_SINGLE_WORKER") == "1"
+                     else profile.native_max_concurrency),
         queue_size=profile.native_queue_size,
         queue_wait_seconds=profile.native_queue_wait_seconds,
         task_timeout_seconds=profile.limits.max_document_seconds,

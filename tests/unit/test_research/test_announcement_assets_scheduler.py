@@ -32,6 +32,7 @@ from research.announcements import (
     AnnouncementRetrievalResult,
     build_announcement_key,
 )
+from tests.unit.pdf_fixtures import blank_pdf
 
 
 def _config(
@@ -334,7 +335,7 @@ class _Retriever:
 
     def retrieve(self, source, attachment, *, require_pdf=False):
         self.calls.append(str(attachment.attachment_id))
-        content = b"%PDF-1.4\nlocal read\n%%EOF\n"
+        content = blank_pdf("local read")
         return AnnouncementRetrievalResult(
             source=source,
             attachment=attachment,

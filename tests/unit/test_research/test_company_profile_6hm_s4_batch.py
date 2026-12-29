@@ -838,8 +838,17 @@ def test_hm3_zero_text_pdf_preparse_skips_without_llm_and_no_breaker_penalty(tmp
     [
         ("pdfium_paddleocr_gpu", "native_worker_crashed", "parse_failed"),
         ("pdfium_paddleocr_gpu", "native_render_error", "parse_failed"),
+        ("pdfium_paddleocr_gpu", "ocr_worker_crashed", "parse_failed"),
+        ("pdfium_paddleocr_gpu", "ocr_timeout", "parse_failed"),
+        ("pdfium_paddleocr_gpu", "ocr_worker_malformed_response", "parse_failed"),
+        ("pdfium_paddleocr_gpu", "ocr_render_failure", "parse_failed"),
+        ("pdfium_paddleocr_gpu", "ocr_worker_startup_failed", "parse_failed"),
+        ("pdfium_paddleocr_gpu", "ocr_model_unhealthy", "parse_failed"),
+        ("pdfium_paddleocr_gpu", "ocr_runtime_unavailable", "parse_failed"),
+        ("pdfium_paddleocr_gpu", "ocr_runtime_unavailable", "ocr_required_skipped"),
         ("pdfium_paddleocr_gpu", "ocr_empty", "ready"),
         ("pdfium_paddleocr_gpu", "ocr_low_confidence", "ready"),
+        ("pdfium_paddleocr_gpu", "ocr_primary_runtime_failed", "ready"),
         ("pdfium_paddleocr_cpu", None, "ready"),
     ],
 )
@@ -863,8 +872,14 @@ def test_hm3_scan_ocr_preparse_handles_later_chunk_failures(
 
         def extract_pages(self, content, pages, *, request):
             self.calls.append(tuple(pages))
-            if len(self.calls) == 1:
-                page = OcrPage("年度报告主要业务和经营情况。" * 4, confidence=0.95)
+            if (
+                len(self.calls) == 1 and expected_status != "ocr_required_skipped"
+                or second_chunk_code == "ocr_primary_runtime_failed"
+            ):
+                diagnostic = (
+                    (PdfDiagnostic("ocr_primary_runtime_failed"),) if len(self.calls) > 1 else ()
+                )
+                page = OcrPage("年度报告主要业务和经营情况。" * 4, confidence=0.95, diagnostics=diagnostic)
             elif second_chunk_code == "ocr_low_confidence":
                 page = OcrPage("可能识别的文本", confidence=0.2)
             else:
@@ -885,14 +900,18 @@ def test_hm3_scan_ocr_preparse_handles_later_chunk_failures(
     parsed = _preparse_candidate_pdf(candidate)
 
     expected_calls = [tuple(range(1, 21))]
-    if ocr_profile == "pdfium_paddleocr_gpu":
+    if ocr_profile == "pdfium_paddleocr_gpu" and expected_status != "ocr_required_skipped":
         expected_calls.append(tuple(range(21, 41)))
     assert ocr.calls == expected_calls
     assert parsed["status"] == expected_status
     assert parsed["page_count"] == 42
     if expected_status == "parse_failed":
-        assert parsed["reason"] == "pdf_extraction_incomplete"
+        expected_reason = "pdf_extraction_incomplete" if second_chunk_code.startswith("native_") else second_chunk_code
+        assert parsed["reason"] == expected_reason
         assert "artifact" not in parsed
+    elif expected_status == "ocr_required_skipped":
+        assert parsed["reason"] == "ocr_runtime_unavailable"
+        assert parsed["ocr_required_pages"] == 40
     else:
         assert parsed["ocr_recovered"]
         assert parsed["artifact"].pages[0].native_text_status == "ocr"

@@ -8,11 +8,14 @@ write business state.
 
 from __future__ import annotations
 
+import atexit
 import multiprocessing
+import os
 import queue
+import signal
+import sys
 import threading
 import time
-import atexit
 from dataclasses import dataclass
 from typing import Any, Mapping, Sequence
 
@@ -26,6 +29,44 @@ class NativeWorkerFailure(RuntimeError):
         super().__init__(message)
         self.code = code
         self.details = dict(details or {})
+
+
+def _run_owned_worker(
+    worker_target: Any,
+    worker_id: int,
+    input_queue: Any,
+    output_queue: Any,
+    parent_pid: int,
+    direct_main_thread_parent: bool,
+) -> None:
+    """Bind worker lifetime to its owning process before entering native code."""
+    if sys.platform == "linux" and direct_main_thread_parent:
+        # Linux links PR_SET_PDEATHSIG to the creating thread. Only use it
+        # when that thread is the process main thread and spawn/fork is direct.
+        import ctypes
+
+        pr_set_pdeathsig = 1
+        armed = ctypes.CDLL(None).prctl(pr_set_pdeathsig, signal.SIGKILL, 0, 0, 0) == 0
+        # A parent that exited before prctl() could not deliver the signal.
+        if os.getppid() != parent_pid:
+            os._exit(1)
+        if armed:
+            worker_target(worker_id, input_queue, output_queue)
+            return
+
+    # The multiprocessing sentinel tracks the logical owner, including under
+    # forkserver and when a transient thread in the owner started the worker.
+    parent = multiprocessing.parent_process()
+
+    if not parent.is_alive():
+        os._exit(1)
+
+    def exit_after_parent() -> None:
+        parent.join()
+        os._exit(1)
+
+    threading.Thread(target=exit_after_parent, daemon=True).start()
+    worker_target(worker_id, input_queue, output_queue)
 
 
 def _native_worker_main(worker_id: int, input_queue: Any, output_queue: Any) -> None:
@@ -169,8 +210,11 @@ class NativeWorkerPool:
         input_queue = self._context.Queue(maxsize=1)
         output_queue = self._context.Queue(maxsize=self.queue_size)
         process = self._context.Process(
-            target=self.worker_target,
-            args=(worker_id, input_queue, output_queue),
+            target=_run_owned_worker,
+            args=(
+                self.worker_target, worker_id, input_queue, output_queue, os.getpid(),
+                self.start_method != "forkserver" and threading.current_thread() is threading.main_thread(),
+            ),
             name=f"quote-pdf-native-{worker_id}",
             daemon=True,
         )

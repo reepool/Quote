@@ -1145,6 +1145,10 @@ class BrokerRiskControlPdfFactParser:
                 f"broker risk-control PDF extraction incomplete: {codes or result.status}"
             )
         pages = [page.text for page in result.pages]
+        if not any(page.strip() for page in pages):
+            raise _IncompleteBrokerRiskControlPdf(
+                "broker risk-control PDF contains no usable text"
+            )
         unparseable = [page.page_number - 1 for page in result.pages if page.quality_status in {"native_text_mapping_error", "empty"}]
         return "\n".join(pages), {
             "text_extraction": "shared_pdf",

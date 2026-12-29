@@ -757,17 +757,33 @@ def _preparse_candidate_pdf(
                     ocr_mode="section_extract",
                     recovery_policy="force_ocr",
                 )
-                if recovered.status == "parse_failed":
-                    return {
-                        "status": "parse_failed",
-                        "reason": str(recovered.diagnostics.get("failure_class") or "parse_failed"),
-                        "page_count": artifact.page_count,
-                    }
+                ocr_execution_failure = recovered.diagnostics.get("ocr_execution_failure")
                 chunk_has_text = any(
                     bool(str(page.text or "").strip())
                     and page.native_text_status in {"extracted", "ocr"}
                     for page in recovered.pages
                 )
+                runtime_unavailable = ocr_execution_failure in {
+                    "ocr_model_unhealthy", "ocr_runtime_unavailable", "ocr_worker_startup_failed",
+                }
+                if (
+                    runtime_unavailable
+                    and recovered.status != "parse_failed"
+                    and not any_recovered
+                    and not chunk_has_text
+                ):
+                    return {
+                        "status": "ocr_required_skipped",
+                        "reason": str(ocr_execution_failure),
+                        "page_count": artifact.page_count,
+                        "ocr_required_pages": len(artifact.ocr_required_pages),
+                    }
+                if recovered.status == "parse_failed" or ocr_execution_failure:
+                    return {
+                        "status": "parse_failed",
+                        "reason": str(recovered.diagnostics.get("failure_class") or ocr_execution_failure or "parse_failed"),
+                        "page_count": artifact.page_count,
+                    }
                 if chunk_has_text:
                     merged = merge_business_profile_pdf_artifacts(merged, recovered)
                     any_recovered = True
@@ -923,6 +939,7 @@ def _build_worker_subprocess_env() -> dict[str, str]:
         if not str(env.get(key) or "").strip():
             env[key] = default_tmp
     env["PYTHONUNBUFFERED"] = "1"
+    env["QUOTE_PDF_NATIVE_SINGLE_WORKER"] = "1"
     return env
 
 
