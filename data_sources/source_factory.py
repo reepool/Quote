@@ -10,8 +10,10 @@ from proxy_patch_bootstrap import install_akshare_proxy_patch as _install_akshar
 _install_akshare_proxy_patch(required=False)
 
 import asyncio
+import urllib.error
 from typing import Dict, Iterable, List, Optional, Any, Sequence
 from datetime import datetime, date
+import requests
 
 from utils import ds_logger, config_manager
 from utils.logging_manager import LogContext
@@ -653,16 +655,80 @@ class DataSourceFactory:
 
     @staticmethod
     def _is_daily_source_unavailable_error(exc: BaseException) -> bool:
-        """Return True when a source cannot serve quotes at all."""
-        if isinstance(exc, ConnectionError):
-            return True
-        text = str(exc)
-        lowered = text.lower()
-        return (
-            '无法连接任何服务器' in text
-            or 'connection refused' in lowered
-            or 'connection reset' in lowered
+        """Return True when a source cannot serve quotes due to transport/timeout/5xx outages."""
+        visited: set[int] = set()
+        queue: List[BaseException] = [exc]
+        unavailable_markers = (
+            'connection refused',
+            'connection reset',
+            'timed out',
+            'read timeout',
+            'connect timeout',
+            'handshake operation timed out',
+            'remote end closed connection',
+            'bad gateway',
+            'service unavailable',
+            'gateway timeout',
+            'http error 502',
+            'http error 503',
+            'http error 504',
         )
+
+        while queue:
+            current = queue.pop(0)
+            obj_id = id(current)
+            if obj_id in visited:
+                continue
+            visited.add(obj_id)
+
+            if isinstance(current, urllib.error.HTTPError):
+                if getattr(current, 'code', None) in (502, 503, 504):
+                    return True
+                continue
+
+            if isinstance(
+                current,
+                (
+                    ConnectionError,
+                    TimeoutError,
+                    asyncio.TimeoutError,
+                    requests.exceptions.Timeout,
+                    requests.exceptions.ConnectionError,
+                ),
+            ):
+                return True
+
+            if isinstance(current, urllib.error.URLError):
+                reason = getattr(current, 'reason', None)
+                if isinstance(reason, BaseException):
+                    queue.append(reason)
+                elif reason is not None:
+                    reason_lower = str(reason).lower()
+                    if any(marker in reason_lower for marker in unavailable_markers):
+                        return True
+
+            status = getattr(current, 'code', None)
+            if status is None:
+                status = getattr(current, 'status', None)
+            try:
+                status_int = int(status)
+            except (TypeError, ValueError):
+                status_int = None
+            if status_int in (502, 503, 504):
+                return True
+
+            text = str(current)
+            lowered = text.lower()
+            if '无法连接任何服务器' in text or any(
+                marker in lowered for marker in unavailable_markers
+            ):
+                return True
+
+            cause = getattr(current, '__cause__', None)
+            if isinstance(cause, BaseException):
+                queue.append(cause)
+
+        return False
 
     def _daily_stale_breaker_key(
         self,
@@ -1764,6 +1830,168 @@ class DataSourceFactory:
         )
         return False
 
+    async def _maybe_record_stale_from_calendar_rejected_data(
+        self,
+        raw_data: List[Dict[str, Any]],
+        *,
+        exchange: str,
+        instrument_type: str,
+        start_date: datetime,
+        end_date: datetime,
+        source_name: str,
+        symbol: str,
+    ) -> None:
+        """Detect stale responses even when calendar gating rejects every raw bar."""
+        route_cfg = self._get_daily_route_config(exchange, instrument_type)
+        require_end_date_coverage = bool(
+            route_cfg.get(
+                "require_end_date_coverage",
+                (instrument_type or "stock").lower() == "index",
+            )
+        )
+        if not require_end_date_coverage or not end_date or not raw_data:
+            return
+
+        expected_date = await self._get_expected_daily_coverage_date(
+            exchange, start_date, end_date
+        )
+        if expected_date is None:
+            return
+
+        raw_dates = [
+            self._quote_date(
+                item.get("time") if item.get("time") is not None else item.get("date")
+            )
+            for item in raw_data
+        ]
+        raw_dates = [item for item in raw_dates if item is not None]
+        if not raw_dates:
+            return
+
+        latest_date = max(raw_dates)
+        if latest_date < expected_date:
+            ds_logger.warning(
+                "[DataSourceFactory] Stale %s data from %s for %s "
+                "(all raw bars rejected by calendar gate): latest=%s < expected_trading_day=%s; "
+                "trying fallback",
+                instrument_type,
+                source_name,
+                symbol,
+                latest_date,
+                expected_date,
+            )
+            self.last_daily_data_diagnostic["stale_source"] = True
+            self._record_daily_source_stale_result(
+                exchange=exchange,
+                instrument_type=instrument_type,
+                source_name=source_name,
+                expected_date=expected_date,
+                symbol=symbol,
+                latest_date=latest_date,
+            )
+
+    async def _evaluate_daily_source_response(
+        self,
+        data: List[Dict[str, Any]],
+        *,
+        source: BaseDataSource,
+        exchange: str,
+        instrument_id: str,
+        symbol: str,
+        start_date: datetime,
+        end_date: datetime,
+        instrument_type: str,
+        is_backup: bool,
+    ) -> Optional[List[Dict[str, Any]]]:
+        """Apply calendar gate, quality checks, coverage checks, and breaker hooks."""
+        if not data:
+            self.last_daily_data_diagnostic["empty"] = True
+            if is_backup:
+                ds_logger.warning(
+                    f"[DataSourceFactory] Empty data from backup {source.name} for {symbol}"
+                )
+            else:
+                ds_logger.warning(
+                    f"[DataSourceFactory] Empty data from {source.name} for {symbol}"
+                )
+            await self._maybe_record_daily_source_unavailable_from_fetch(
+                source=source,
+                exchange=exchange,
+                instrument_type=instrument_type,
+                start_date=start_date,
+                end_date=end_date,
+                symbol=symbol,
+            )
+            return None
+
+        admitted = await self._drop_non_trading_day_daily_quotes(
+            data,
+            exchange=exchange,
+            start_date=start_date,
+            end_date=end_date,
+            symbol=symbol,
+            instrument_type=instrument_type,
+        )
+        if not admitted:
+            await self._maybe_record_stale_from_calendar_rejected_data(
+                data,
+                exchange=exchange,
+                instrument_type=instrument_type,
+                start_date=start_date,
+                end_date=end_date,
+                source_name=source.name,
+                symbol=symbol,
+            )
+            if is_backup:
+                ds_logger.warning(
+                    f"[DataSourceFactory] Invalid data from backup {source.name}"
+                )
+            else:
+                ds_logger.warning(
+                    f"[DataSourceFactory] Validation failed from {source.name} for {symbol}"
+                )
+            return None
+
+        if (
+            self._validate_daily_data(admitted, instrument_id, symbol)
+            and await self._validate_daily_date_coverage(
+                admitted,
+                exchange=exchange,
+                instrument_type=instrument_type,
+                start_date=start_date,
+                end_date=end_date,
+                source_name=source.name,
+                symbol=symbol,
+            )
+            and await self._validate_yfinance_tradable_volume(
+                admitted,
+                exchange=exchange,
+                start_date=start_date,
+                end_date=end_date,
+                source_name=source.name,
+                symbol=symbol,
+            )
+        ):
+            if is_backup:
+                ds_logger.info(
+                    f"[DataSourceFactory] Got data from backup {source.name}: {len(admitted)} quotes"
+                )
+            else:
+                ds_logger.debug(
+                    f"[DataSourceFactory] Got data from {source.name}: {len(admitted)} quotes"
+                )
+            return admitted
+
+        if is_backup:
+            ds_logger.warning(
+                f"[DataSourceFactory] Invalid data from backup {source.name}"
+            )
+        else:
+            ds_logger.warning(
+                f"[DataSourceFactory] Validation failed from {source.name} for {symbol}"
+            )
+        return None
+
     async def get_daily_data(self, exchange: str, instrument_id: str, symbol: str,
                            start_date: datetime, end_date: datetime,
                            instrument_type: str = 'stock',
@@ -1848,54 +2076,19 @@ class DataSourceFactory:
                     instrument_id, symbol, start_date, end_date,
                     instrument_type, source_symbol=source_symbol
                 )
-                admitted = (
-                    await self._drop_non_trading_day_daily_quotes(
-                        data,
-                        exchange=exchange,
-                        start_date=start_date,
-                        end_date=end_date,
-                        symbol=symbol,
-                        instrument_type=instrument_type,
-                    )
-                    if data
-                    else []
+                evaluated = await self._evaluate_daily_source_response(
+                    data,
+                    source=primary_source,
+                    exchange=exchange,
+                    instrument_id=instrument_id,
+                    symbol=symbol,
+                    start_date=start_date,
+                    end_date=end_date,
+                    instrument_type=instrument_type,
+                    is_backup=False,
                 )
-                if (
-                    admitted
-                    and self._validate_daily_data(admitted, instrument_id, symbol)
-                    and await self._validate_daily_date_coverage(
-                        admitted,
-                        exchange=exchange,
-                        instrument_type=instrument_type,
-                        start_date=start_date,
-                        end_date=end_date,
-                        source_name=primary_source.name,
-                        symbol=symbol,
-                    )
-                    and await self._validate_yfinance_tradable_volume(
-                        admitted,
-                        exchange=exchange,
-                        start_date=start_date,
-                        end_date=end_date,
-                        source_name=primary_source.name,
-                        symbol=symbol,
-                    )
-                ):
-                    ds_logger.debug(f"[DataSourceFactory] Got data from {primary_source.name}: {len(admitted)} quotes")
-                    return admitted
-                elif not data:
-                    self.last_daily_data_diagnostic["empty"] = True
-                    ds_logger.warning(f"[DataSourceFactory] Empty data from {primary_source.name} for {symbol}")
-                    await self._maybe_record_daily_source_unavailable_from_fetch(
-                        source=primary_source,
-                        exchange=exchange,
-                        instrument_type=instrument_type,
-                        start_date=start_date,
-                        end_date=end_date,
-                        symbol=symbol,
-                    )
-                else:
-                    ds_logger.warning(f"[DataSourceFactory] Validation failed from {primary_source.name} for {symbol}")
+                if evaluated is not None:
+                    return evaluated
         except Exception as e:
             ds_logger.error(f"[DataSourceFactory] Failed to get daily data from {primary_source.name}: {e}")
             primary_exception = True
@@ -1931,54 +2124,19 @@ class DataSourceFactory:
                         instrument_id, symbol, start_date, end_date,
                         instrument_type, source_symbol=source_symbol
                     )
-                    admitted = (
-                        await self._drop_non_trading_day_daily_quotes(
-                            data,
-                            exchange=exchange,
-                            start_date=start_date,
-                            end_date=end_date,
-                            symbol=symbol,
-                            instrument_type=instrument_type,
-                        )
-                        if data
-                        else []
+                    evaluated = await self._evaluate_daily_source_response(
+                        data,
+                        source=backup_source,
+                        exchange=exchange,
+                        instrument_id=instrument_id,
+                        symbol=symbol,
+                        start_date=start_date,
+                        end_date=end_date,
+                        instrument_type=instrument_type,
+                        is_backup=True,
                     )
-                    if (
-                        admitted
-                        and self._validate_daily_data(admitted, instrument_id, symbol)
-                        and await self._validate_daily_date_coverage(
-                            admitted,
-                            exchange=exchange,
-                            instrument_type=instrument_type,
-                            start_date=start_date,
-                            end_date=end_date,
-                            source_name=backup_source.name,
-                            symbol=symbol,
-                        )
-                        and await self._validate_yfinance_tradable_volume(
-                            admitted,
-                            exchange=exchange,
-                            start_date=start_date,
-                            end_date=end_date,
-                            source_name=backup_source.name,
-                            symbol=symbol,
-                        )
-                    ):
-                        ds_logger.info(f"[DataSourceFactory] Got data from backup {backup_source.name}: {len(admitted)} quotes")
-                        return admitted
-                    elif not data:
-                        self.last_daily_data_diagnostic["empty"] = True
-                        ds_logger.warning(f"[DataSourceFactory] Empty data from backup {backup_source.name} for {symbol}")
-                        await self._maybe_record_daily_source_unavailable_from_fetch(
-                            source=backup_source,
-                            exchange=exchange,
-                            instrument_type=instrument_type,
-                            start_date=start_date,
-                            end_date=end_date,
-                            symbol=symbol,
-                        )
-                    else:
-                        ds_logger.warning(f"[DataSourceFactory] Invalid data from backup {backup_source.name}")
+                    if evaluated is not None:
+                        return evaluated
             except Exception as backup_e:
                 ds_logger.error(f"[DataSourceFactory] Backup source {backup_source.name} failed: {backup_e}")
                 await self._maybe_record_daily_transport_error(

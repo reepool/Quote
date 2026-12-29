@@ -282,3 +282,43 @@ async def test_daily_update_precheck_disabled_still_surfaces_calendar_unknown_bl
     assert report["status"] == "warning"
     assert report["calendar_unknown"] == ["HKEX"]
     assert report["calendar_blockers"][0]["reason"] == "missing_calendar_record"
+
+
+@pytest.mark.asyncio
+async def test_daily_update_step1_refreshes_calendar_with_14_day_lookback():
+    from datetime import timedelta
+
+    task = _task()
+    target = date(2026, 12, 29)
+    with patch("scheduler.tasks.data_manager") as dm, patch(
+        "scheduler.tasks.BacktestDataMaintenance"
+    ), patch(
+        "scheduler.tasks._run_backtest_stage", new=AsyncMock(return_value={})
+    ):
+        dm._update_trading_calendar = AsyncMock(return_value=22)
+        dm.resolve_equity_calendar_statuses = AsyncMock(
+            return_value={
+                target: Mock(
+                    is_open=False,
+                    is_closed=True,
+                    is_half_day=False,
+                    source="baostock",
+                )
+            }
+        )
+        dm.update_daily_data = AsyncMock()
+
+        result = await task.daily_data_update(
+            exchanges=["SSE"],
+            target_date=target,
+            wait_for_market_close=False,
+            enable_trading_day_check=True,
+            run_factor_audit=False,
+        )
+
+    assert result is False
+    dm._update_trading_calendar.assert_awaited_once_with(
+        "SSE",
+        target - timedelta(days=14),
+        target + timedelta(days=7),
+    )

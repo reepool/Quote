@@ -318,3 +318,34 @@ async def test_baostock_factor_quota_failure_allows_factory_fallback(tmp_path):
     )
 
     assert factors is None
+
+
+def test_baostock_governor_warns_only_once_when_legacy_state_is_read_only(tmp_path, caplog):
+    current_state = tmp_path / "runtime" / "usage.json"
+    legacy_state = tmp_path / "legacy" / "usage.json"
+    governor = BaostockAccessGovernor(
+        daily_request_limit=10,
+        state_path=str(current_state),
+        session_lock_path=str(tmp_path / "runtime" / "session.lock"),
+        legacy_state_path=str(legacy_state),
+    )
+
+    original_write = BaostockAccessGovernor._write_state_path
+    legacy_attempts = []
+
+    def fake_write(path: Path, payload):
+        if path == legacy_state:
+            legacy_attempts.append(payload["count"])
+            raise OSError(30, "Read-only file system", str(path))
+        return original_write(path, payload)
+
+    with patch.object(BaostockAccessGovernor, "_write_state_path", side_effect=fake_write):
+        with caplog.at_level("WARNING"):
+            assert governor.reserve_request("req_1") == 1
+            assert governor.reserve_request("req_2") == 2
+            assert governor.reserve_request("req_3") == 3
+
+    assert legacy_attempts == [1]
+    assert json.loads(current_state.read_text(encoding="utf-8"))["count"] == 3
+    warnings = [r for r in caplog.records if "legacy quota state is not writable" in r.message]
+    assert len(warnings) == 1

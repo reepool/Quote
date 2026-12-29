@@ -59,6 +59,7 @@ class BaostockAccessGovernor:
             else None
         )
         self._session_lock_handles: List[Any] = []
+        self._legacy_state_write_disabled = False
 
     @staticmethod
     def _resolve_path(value: str) -> Path:
@@ -230,14 +231,19 @@ class BaostockAccessGovernor:
     def _write_state(self, payload: Dict[str, Any]) -> None:
         self._write_state_path(self.state_path, payload)
         legacy_path = self.legacy_state_path
-        if legacy_path is None or legacy_path == self.state_path:
+        if (
+            self._legacy_state_write_disabled
+            or legacy_path is None
+            or legacy_path == self.state_path
+        ):
             return
         try:
             self._write_state_path(legacy_path, payload)
         except OSError as exc:
+            self._legacy_state_write_disabled = True
             baostock_logger.warning(
                 "BaoStock legacy quota state is not writable; "
-                "project-local state remains authoritative: %s (%s)",
+                "disabling further legacy mirror writes while project-local state remains authoritative: %s (%s)",
                 legacy_path,
                 exc,
             )

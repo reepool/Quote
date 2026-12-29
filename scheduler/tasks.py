@@ -5456,8 +5456,8 @@ class ScheduledTasks:
             scheduler_logger.info("[Scheduler] Step 1: Updating trading calendars...")
             for exchange in exchanges:
                 try:
-                    # 更新当日和未来一周的交易日历
-                    start_date = today
+                    # 更新近14天（覆盖新股/短缺口补抓及跨长假回看）和未来一周的交易日历
+                    start_date = today - timedelta(days=14)
                     end_date = today + timedelta(days=7)
 
                     scheduler_logger.info(f"[Scheduler] Updating trading calendar for {exchange} ({start_date} to {end_date})")

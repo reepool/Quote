@@ -502,6 +502,7 @@
         "index"
       ],
       "timeout_sec": 30,
+      "daily_timeout_sec": 10,
       "max_requests_per_minute": 600,
       "max_requests_per_hour": 12000,
       "max_requests_per_day": 100000,
@@ -522,6 +523,7 @@
         "index"
       ],
       "timeout_sec": 30,
+      "daily_timeout_sec": 10,
       "max_requests_per_minute": 180,
       "max_requests_per_hour": 6000,
       "max_requests_per_day": 50000,
@@ -595,7 +597,7 @@
           "stale_source_circuit_breaker_threshold": 5,
           "stale_source_circuit_breaker_probe_every": 20,
           "transport_error_circuit_breaker_threshold": 3,
-          "transport_error_circuit_breaker_probe_every": 10
+          "transport_error_circuit_breaker_probe_every": 50
         }
       }
     },
@@ -614,8 +616,8 @@
     },
     "calendar": {
       "a_stock": [
-        "akshare",
-        "baostock"
+        "baostock",
+        "akshare"
       ],
       "hk_stock": [
         "akshare"

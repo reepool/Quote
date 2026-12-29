@@ -198,6 +198,9 @@ class CNIndexSource(BaseDataSource):
             "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36",
         )
         self.timeout_sec = float(self.source_config.get("timeout_sec", 30))
+        self.daily_timeout_sec = float(
+            self.source_config.get("daily_timeout_sec") or self.timeout_sec
+        )
         self.index_list_url = self.source_config.get("index_list_url") or self.DEFAULT_INDEX_LIST_URL
         self.notice_root_url = self.source_config.get("notice_root_url") or self.DEFAULT_NOTICE_ROOT_URL
         self.daily_url = self.source_config.get("daily_url") or self.DEFAULT_DAILY_URL
@@ -212,6 +215,16 @@ class CNIndexSource(BaseDataSource):
         return urlopen_bytes(
             url,
             timeout_sec=self.timeout_sec,
+            user_agent=self.user_agent,
+            tls_config=HttpTlsConfig(source_name="cnindex"),
+        )
+
+    def _fetch_daily_bytes(self, url: str) -> bytes:
+        if getattr(self._fetch_bytes, "__func__", None) is not CNIndexSource._fetch_bytes:
+            return self._fetch_bytes(url)
+        return urlopen_bytes(
+            url,
+            timeout_sec=self.daily_timeout_sec,
             user_agent=self.user_agent,
             tls_config=HttpTlsConfig(source_name="cnindex"),
         )
@@ -427,7 +440,7 @@ class CNIndexSource(BaseDataSource):
             "&frequency=day"
         )
         await self.rate_limiter.acquire()
-        raw = await asyncio.to_thread(self._fetch_bytes, url)
+        raw = await asyncio.to_thread(self._fetch_daily_bytes, url)
         import json
 
         payload = json.loads(raw.decode("utf-8", errors="ignore"))
@@ -463,6 +476,9 @@ class CSIndexSource(BaseDataSource):
         self.supported_exchanges = ["SSE", "SZSE"]
         self.instrument_types_supported = ["index"]
         self.timeout_sec = float(self.source_config.get("timeout_sec", 30))
+        self.daily_timeout_sec = float(
+            self.source_config.get("daily_timeout_sec") or self.timeout_sec
+        )
         self.user_agent = self.source_config.get(
             "user_agent",
             "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36",
@@ -479,6 +495,16 @@ class CSIndexSource(BaseDataSource):
         return urlopen_bytes(
             url,
             timeout_sec=self.timeout_sec,
+            user_agent=self.user_agent,
+            tls_config=HttpTlsConfig(source_name="csindex"),
+        )
+
+    def _fetch_daily_bytes(self, url: str) -> bytes:
+        if getattr(self._fetch_bytes, "__func__", None) is not CSIndexSource._fetch_bytes:
+            return self._fetch_bytes(url)
+        return urlopen_bytes(
+            url,
+            timeout_sec=self.daily_timeout_sec,
             user_agent=self.user_agent,
             tls_config=HttpTlsConfig(source_name="csindex"),
         )
@@ -701,7 +727,7 @@ class CSIndexSource(BaseDataSource):
             f"&endDate={end_date.strftime('%Y%m%d')}"
         )
         await self.rate_limiter.acquire()
-        raw = await asyncio.to_thread(self._fetch_bytes, url)
+        raw = await asyncio.to_thread(self._fetch_daily_bytes, url)
         payload = json.loads(raw.decode("utf-8", errors="ignore"))
         return self.parse_daily_response(payload, instrument_id=instrument_id, source_symbol=code)
 

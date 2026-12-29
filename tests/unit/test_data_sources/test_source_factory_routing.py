@@ -926,6 +926,182 @@ class TestSourceFactoryRouting:
         assert {row['source'] for row in rows} == {'baostock' if expect_backup else 'csindex'}
         assert self.baostock.get_daily_data.await_count == int(expect_backup)
 
+    def test_unavailable_error_classifier_covers_timeouts_and_5xx_only(self):
+        import asyncio
+        import urllib.error
+        import requests
+
+        assert self.factory._is_daily_source_unavailable_error(
+            TimeoutError('The read operation timed out')
+        )
+        assert self.factory._is_daily_source_unavailable_error(
+            asyncio.TimeoutError()
+        )
+        assert self.factory._is_daily_source_unavailable_error(
+            urllib.error.URLError(TimeoutError('timed out'))
+        )
+        assert self.factory._is_daily_source_unavailable_error(
+            urllib.error.HTTPError(
+                'https://example.test', 503, 'Service Unavailable', {}, None
+            )
+        )
+        assert self.factory._is_daily_source_unavailable_error(
+            requests.exceptions.ReadTimeout('read timed out')
+        )
+        assert not self.factory._is_daily_source_unavailable_error(
+            urllib.error.HTTPError(
+                'https://example.test', 404, 'Not Found', {}, None
+            )
+        )
+        assert not self.factory._is_daily_source_unavailable_error(
+            urllib.error.HTTPError(
+                'https://example.test', 403, 'Forbidden', {}, None
+            )
+        )
+        assert not self.factory._is_daily_source_unavailable_error(
+            ValueError('malformed payload')
+        )
+
+    @pytest.mark.asyncio
+    async def test_index_daily_source_skips_after_read_timeout_threshold(self):
+        self._set_index_breaker_behavior(transport_threshold=3, transport_probe_every=0)
+        self.factory.db_ops.get_trading_days = AsyncMock(
+            return_value=[datetime(2026, 12, 29).date()]
+        )
+        self.cnindex.get_daily_data = AsyncMock(
+            side_effect=TimeoutError('The read operation timed out')
+        )
+        self.baostock.get_daily_data = AsyncMock(
+            side_effect=lambda instrument_id, *_args, **_kwargs: [
+                self._index_quote(instrument_id, datetime(2026, 12, 29), 2.0)
+            ]
+        )
+
+        for symbol in ['399001', '399002', '399003', '399004']:
+            rows = await self.factory.get_daily_data(
+                'SZSE',
+                f'{symbol}.SZ',
+                symbol,
+                datetime(2026, 12, 28),
+                datetime(2026, 12, 29),
+                instrument_type='index',
+            )
+            assert rows[0]['close'] == 2.0
+
+        assert self.cnindex.get_daily_data.await_count == 3
+        assert self.baostock.get_daily_data.await_count == 4
+        breaker_key = ('SZSE', 'index', 'cnindex_a_stock', datetime(2026, 12, 29).date())
+        assert breaker_key in self.factory.daily_transport_error_breakers
+        assert self.factory.last_daily_data_diagnostic['skipped_sources'] == [
+            'cnindex_a_stock'
+        ]
+
+    @pytest.mark.asyncio
+    async def test_stale_index_breaker_opens_when_calendar_gate_rejects_all_stale_bars(self):
+        self._set_index_breaker_behavior(stale_threshold=2, stale_probe_every=0)
+        d_prev = datetime(2026, 12, 28).date()
+        d_curr = datetime(2026, 12, 29).date()
+
+        # Strict three-state calendar: 12-28 is legacy_unverified_row (unknown),
+        # 12-29 is verified open.
+        self.factory.db_ops.get_trading_calendar_records_strict = AsyncMock(
+            return_value=[
+                {
+                    'exchange': 'SZSE',
+                    'date': d_prev,
+                    'is_trading_day': True,
+                    'session_type': None,
+                    'source': None,
+                    'reason': None,
+                },
+                {
+                    'exchange': 'SZSE',
+                    'date': d_curr,
+                    'is_trading_day': True,
+                    'session_type': 'full_day',
+                    'source': 'baostock',
+                    'reason': None,
+                },
+            ]
+        )
+        self.cnindex.get_daily_data = AsyncMock(
+            side_effect=lambda instrument_id, *_args, **_kwargs: [
+                self._index_quote(instrument_id, datetime(2026, 12, 28), 1.0)
+            ]
+        )
+        self.baostock.get_daily_data = AsyncMock(
+            side_effect=lambda instrument_id, *_args, **_kwargs: [
+                self._index_quote(instrument_id, datetime(2026, 12, 28), 1.0),
+                self._index_quote(instrument_id, datetime(2026, 12, 29), 2.0),
+            ]
+        )
+
+        for symbol in ['399001', '399002', '399003']:
+            rows = await self.factory.get_daily_data(
+                'SZSE',
+                f'{symbol}.SZ',
+                symbol,
+                datetime(2026, 12, 28),
+                datetime(2026, 12, 29),
+                instrument_type='index',
+            )
+            assert [row['time'].date() for row in rows] == [d_curr]
+            assert rows[0]['close'] == 2.0
+
+        assert self.cnindex.get_daily_data.await_count == 2
+        assert self.baostock.get_daily_data.await_count == 3
+        breaker_key = ('SZSE', 'index', 'cnindex_a_stock', d_curr)
+        assert breaker_key in self.factory.daily_stale_source_breakers
+        assert self.factory.last_daily_data_diagnostic['skipped_sources'] == [
+            'cnindex_a_stock'
+        ]
+
+    @pytest.mark.asyncio
+    async def test_calendar_rejected_future_or_closed_bar_does_not_mark_stale(self):
+        self._set_index_breaker_behavior(stale_threshold=1, stale_probe_every=0)
+        d_open = datetime(2026, 12, 29).date()
+        d_closed = datetime(2026, 12, 30).date()
+
+        self.factory.db_ops.get_trading_calendar_records_strict = AsyncMock(
+            return_value=[
+                {
+                    'exchange': 'SZSE',
+                    'date': d_open,
+                    'is_trading_day': True,
+                    'session_type': 'full_day',
+                    'source': 'baostock',
+                    'reason': None,
+                },
+                {
+                    'exchange': 'SZSE',
+                    'date': d_closed,
+                    'is_trading_day': False,
+                    'session_type': None,
+                    'source': 'baostock',
+                    'reason': 'holiday',
+                },
+            ]
+        )
+        self.cnindex.get_daily_data = AsyncMock(
+            return_value=[self._index_quote('399001.SZ', datetime(2026, 12, 30), 1.0)]
+        )
+        self.baostock.get_daily_data = AsyncMock(
+            return_value=[self._index_quote('399001.SZ', datetime(2026, 12, 29), 2.0)]
+        )
+
+        rows = await self.factory.get_daily_data(
+            'SZSE',
+            '399001.SZ',
+            '399001',
+            datetime(2026, 12, 29),
+            datetime(2026, 12, 30),
+            instrument_type='index',
+        )
+
+        assert [row['time'].date() for row in rows] == [d_open]
+        assert not self.factory.daily_stale_source_breakers
+        assert self.factory.last_daily_data_diagnostic['stale_source'] is False
+
 
 @pytest.mark.asyncio
 @pytest.mark.parametrize('instrument,kind,api,expected', [

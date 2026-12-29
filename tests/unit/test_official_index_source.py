@@ -286,3 +286,49 @@ async def test_cnindex_lifecycle_ignores_incomplete_termination_pdf(monkeypatch)
     )
 
     assert await source.get_lifecycle_evidence() == []
+
+
+@pytest.mark.asyncio
+async def test_official_index_sources_use_daily_timeout_sec_for_daily_queries(monkeypatch):
+    seen_timeouts = []
+
+    def fake_urlopen_bytes(url, *, timeout_sec, user_agent, tls_config=None):
+        seen_timeouts.append((url, timeout_sec))
+        if "cnindex" in url:
+            return (FIXTURE_DIR / "cnindex_quote_response.json").read_bytes()
+        return (FIXTURE_DIR / "csindex_daily_response.json").read_bytes()
+
+    monkeypatch.setattr(
+        "data_sources.official_index_source.urlopen_bytes",
+        fake_urlopen_bytes,
+    )
+
+    cn = CNIndexSource("cnindex_test", config={"timeout_sec": 30, "daily_timeout_sec": 10})
+    cn.rate_limiter.acquire = AsyncMock()
+    await cn.get_daily_data(
+        "980055.SZ",
+        "980055",
+        datetime(2026, 6, 10),
+        datetime(2026, 6, 16),
+        instrument_type="index",
+    )
+
+    cs = CSIndexSource("csindex_test", config={"timeout_sec": 30, "daily_timeout_sec": 10})
+    cs.rate_limiter.acquire = AsyncMock()
+    await cs.get_daily_data(
+        "000300.SH",
+        "000300",
+        datetime(2026, 6, 10),
+        datetime(2026, 6, 16),
+        instrument_type="index",
+    )
+
+    # Non-daily fetches continue using the full timeout_sec (30s).
+    cn._fetch_bytes("https://hq.cnindex.com.cn/master.xlsx")
+    cs._fetch_bytes("https://www.csindex.com.cn/master.json")
+
+    assert [timeout for _, timeout in seen_timeouts] == [10.0, 10.0, 30.0, 30.0]
+
+    # When daily_timeout_sec is omitted, it falls back to timeout_sec.
+    cn_default = CNIndexSource("cnindex_default", config={"timeout_sec": 25})
+    assert cn_default.daily_timeout_sec == 25.0
