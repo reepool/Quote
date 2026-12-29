@@ -77,7 +77,7 @@ Phase 1 严格遵循 `docs/development/project_development_governance.md` 的单
   1. **`define-equity-trading-calendar-status`**（`0/7`）：明确 A 股/港股交易日历三态语义（明确休市 vs 日历缺项 vs 读取失败），防止休市日行情误入库（P0 优先推进）。
   2. **`backfill-core-index-constituent-history`**（`17/20`）：核心宽基指数（HS300/ZZ500/SZ50）历史成分配额安全分批生产回填、一致性校验与台账更新（P1 推进）。
 - **架构收敛与模块化重构（D 类，9 项）**：
-  3. **`retire-legacy-business-profile-architecture`**（`25/26`，ARCH-17 Slice 1–3 代码清理与离线验收已完成，待生产静默窗口重启及单周期观察后归档）：已清零 46 个遗留 `research/business_profile_*.py` + `company_profile_sync.py` + 34 个退役 `research/company_profile/*.py` + 18 个旧脚本 + 6 个孤立静态目录 + 7 个退役调度壳（净减 ~10 万行生产代码），收敛至 28 个 `company_profile/` 权威模块（含 `work_infra.py`、`gateway_provider.py`、`record_models.py`、`legacy_context_fallback.py`）+ `research/document_processing/annual_report_pdf_artifacts.py`。
+  3. **`retire-legacy-business-profile-architecture`**（`24/26`，ARCH-17 Slice 1–3 代码清理与离线验收已完成，待生产静默窗口重启及单周期观察后归档）：已清零 46 个遗留 `research/business_profile_*.py` + `company_profile_sync.py` + 34 个退役 `research/company_profile/*.py` + 18 个旧脚本 + 6 个孤立静态目录 + 7 个退役调度壳（净减 ~10 万行生产代码），收敛至 28 个 `company_profile/` 权威模块（含 `work_infra.py`、`gateway_provider.py`、`record_models.py`、`legacy_context_fallback.py`）+ `research/document_processing/annual_report_pdf_artifacts.py`。
   4. **`unify-instrument-master-and-identity-boundaries`**（`0/16`，W2 `apply-ready`）：统一证券主数据与跨市场代码后缀边界。
   5. **`unify-quote-maintenance-command-paths`**（`0/23`，W3 `apply-ready`）：收敛日线行情维护与缺口检测/修复命令链。
   6. **`decompose-research-storage-repositories`**（`0/23`，W5 `deferred`）：按数据域拆分 `ResearchStorageManager` 巨型仓储。

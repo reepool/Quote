@@ -888,6 +888,8 @@ class ResearchCompanyBusinessProfileResponse(BaseModel):
     consumer_processing_status: Optional[
         ResearchBusinessProfileConsumerProcessingStatus
     ] = None
+    deprecation_notice: Optional[str] = None
+    replacement_endpoint: Optional[str] = None
 
 
 class ResearchCompanyBusinessProfileHistoryResponse(BaseModel):
@@ -896,6 +898,8 @@ class ResearchCompanyBusinessProfileHistoryResponse(BaseModel):
     status: str
     instrument_id: str
     history: Dict[str, List[Dict[str, Any]]] = Field(default_factory=dict)
+    deprecation_notice: Optional[str] = None
+    replacement_endpoint: Optional[str] = None
 
 
 class ResearchCompanyCommodityExposureResponse(BaseModel):
@@ -920,6 +924,8 @@ class ResearchCompanyCommodityExposureResponse(BaseModel):
     warnings: List[str] = Field(default_factory=list)
     profile_version: Optional[str] = None
     lineage_hash: Optional[str] = None
+    deprecation_notice: Optional[str] = None
+    replacement_endpoint: Optional[str] = None
 
 
 class ResearchBusinessProfileReviewQueueResponse(BaseModel):
@@ -932,6 +938,8 @@ class ResearchBusinessProfileReviewQueueResponse(BaseModel):
     quick_review_count: int = 0
     deep_review_count: int = 0
     rows: List[Dict[str, Any]] = Field(default_factory=list)
+    deprecation_notice: Optional[str] = None
+    replacement_endpoint: Optional[str] = None
 
 
 class ResearchFinancialSummaryResponse(BaseModel):

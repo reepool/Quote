@@ -1181,7 +1181,6 @@ class CompanyProfileReadService:
                 raise ValueError("selected company-profile snapshot changed during export")
             with _exclusive_export(target):
                 written.extend(_write_profile_export(target, profiles, annual_profiles=annual_profiles))
-                written.extend(_write_stage4_export(target, views))
                 manifest_path = target / "export_manifest.json"
                 manifest = _export_manifest(
                     profiles=profiles,
@@ -2250,26 +2249,6 @@ def _iter_accepted_raw(checkpoint: Mapping[str, Any]) -> list[Any]:
     return items
 
 
-def _accepted_semantic_records(
-    checkpoint: Mapping[str, Any],
-) -> tuple[SemanticRecord, ...]:
-    records: list[SemanticRecord] = []
-    seen: set[str] = set()
-    for raw in _iter_accepted_raw(checkpoint):
-        try:
-            if isinstance(raw, Mapping):
-                record = _RECORD_ADAPTER.validate_json(json.dumps(raw))
-            else:
-                record = _RECORD_ADAPTER.validate_python(raw)
-        except (TypeError, ValueError):
-            continue
-        if not record.record_id or record.record_id in seen:
-            continue
-        seen.add(record.record_id)
-        records.append(record)
-    return tuple(records)
-
-
 def _accepted_facts(checkpoint: Mapping[str, Any]) -> list[dict[str, Any]]:
     facts: list[dict[str, Any]] = []
     seen: set[str] = set()
@@ -2609,35 +2588,6 @@ def _write_profile_overview(path: Path, profiles: Sequence[Mapping[str, Any]]) -
     path.write_text("\n".join(lines) + "\n", encoding="utf-8")
 
 
-def _write_stage4_export(
-    target: Path,
-    views: Sequence[Mapping[str, Any]],
-) -> list[str]:
-    written: list[str] = []
-    if not views:
-        return written
-    for view in views:
-        path = target / _stage4_filename(view)
-        path.write_text(
-            json.dumps(view, ensure_ascii=False, indent=2),
-            encoding="utf-8",
-        )
-        written.append(str(path))
-    csv_path = target / "stage4_records.csv"
-    _write_stage4_csv(csv_path, views)
-    written.append(str(csv_path))
-    return written
-
-
-def _stage4_filename(view: Mapping[str, Any]) -> str:
-    instrument = _SAFE_NAME.sub("_", str(view.get("instrument_id") or "unknown"))
-    period = _SAFE_NAME.sub(
-        "_",
-        str((view.get("report") or {}).get("report_period") or "unknown"),
-    )
-    return f"{instrument}_{period}.stage4.json"
-
-
 def _export_manifest(
     *,
     profiles: Sequence[Mapping[str, Any]],
@@ -2662,137 +2612,7 @@ def _export_manifest(
             }
             for profile in profiles
         ],
-        "restricted_views": [
-            {
-                "instrument_id": view.get("instrument_id"),
-                "report": view.get("report"),
-                "core_profile_complete": view.get("core_profile_complete"),
-                "gaps": view.get("gaps"),
-                "production_authorization": view.get("production_authorization"),
-                "scale_quality_claim_allowed": view.get("scale_quality_claim_allowed"),
-                "chapters": [
-                    {
-                        "chapter_task": chapter.get("chapter_task"),
-                        "plan_version": chapter.get("plan_version"),
-                        "delivered": chapter.get("delivered"),
-                        "reason": chapter.get("reason"),
-                    }
-                    for chapter in view.get("chapters") or ()
-                ],
-                "file": _stage4_filename(view),
-            }
-            for view in views
-        ],
+        "restricted_views": [],
         "files": list(files),
         "legacy_export_used": False,
     }
-
-
-_STAGE4_CSV_FIELDS = (
-    "instrument_id",
-    "report_id",
-    "document_version",
-    "content_hash",
-    "report_period",
-    "chapter_task",
-    "plan_version",
-    "delivered",
-    "reason",
-    "row_kind",
-    "record_id",
-    "page",
-    "unit",
-    "value",
-    "bounded_quote",
-    "outcome",
-    "coverage_status",
-    "payload_json",
-)
-
-
-def _write_stage4_csv(path: Path, views: Sequence[Mapping[str, Any]]) -> None:
-    with path.open("w", encoding="utf-8", newline="") as handle:
-        writer = csv.DictWriter(handle, fieldnames=_STAGE4_CSV_FIELDS)
-        writer.writeheader()
-        for view in views:
-            report = view.get("report") or {}
-            for chapter in view.get("chapters") or ():
-                facts = list(chapter.get("facts") or ())
-                coverage = list(chapter.get("coverage") or ())
-                if not facts and not coverage:
-                    writer.writerow(
-                        _stage4_csv_row(
-                            view,
-                            report,
-                            chapter,
-                            row_kind="chapter",
-                            payload={},
-                        )
-                    )
-                for fact in facts:
-                    writer.writerow(
-                        _stage4_csv_row(
-                            view,
-                            report,
-                            chapter,
-                            row_kind="fact",
-                            payload=fact,
-                        )
-                    )
-                for item in coverage:
-                    writer.writerow(
-                        _stage4_csv_row(
-                            view,
-                            report,
-                            chapter,
-                            row_kind="coverage",
-                            payload=item,
-                        )
-                    )
-
-
-def _stage4_csv_row(
-    view: Mapping[str, Any],
-    report: Mapping[str, Any],
-    chapter: Mapping[str, Any],
-    *,
-    row_kind: str,
-    payload: Mapping[str, Any],
-) -> dict[str, Any]:
-    return {
-        "instrument_id": view.get("instrument_id"),
-        "report_id": report.get("report_id"),
-        "document_version": report.get("document_version"),
-        "content_hash": report.get("content_hash"),
-        "report_period": report.get("report_period"),
-        "chapter_task": chapter.get("chapter_task"),
-        "plan_version": chapter.get("plan_version"),
-        "delivered": chapter.get("delivered"),
-        "reason": chapter.get("reason") or "",
-        "row_kind": row_kind,
-        "record_id": payload.get("record_id") or "",
-        "page": payload.get("page") if payload else "",
-        "unit": payload.get("unit") if payload else "",
-        "value": payload.get("value") if payload else "",
-        "bounded_quote": _bounded_quote(payload),
-        "outcome": payload.get("outcome") if payload else "",
-        "coverage_status": payload.get("coverage_status") if payload else "",
-        "payload_json": (json.dumps(payload, ensure_ascii=False) if payload else ""),
-    }
-
-
-def _bounded_quote(payload: Mapping[str, Any]) -> str:
-    if not payload:
-        return ""
-    direct = payload.get("bounded_quote")
-    if direct:
-        return str(direct)
-    evidence = payload.get("evidence")
-    if isinstance(evidence, list) and evidence and isinstance(evidence[0], Mapping):
-        quote = evidence[0].get("bounded_quote")
-        if quote:
-            return str(quote)
-        anchor = evidence[0].get("anchor")
-        if isinstance(anchor, Mapping) and anchor.get("bounded_quote"):
-            return str(anchor["bounded_quote"])
-    return ""

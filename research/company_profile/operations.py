@@ -1493,34 +1493,6 @@ class CompanyProfileTaskService:
             processing_identity_hash=self.processing_identity_hash
         )
 
-    def _this_round_live_outcomes(
-        self,
-        selected: Sequence[str],
-        work_ids: Sequence[str],
-    ) -> tuple[tuple[str, ...], tuple[str, ...]]:
-        items_by_instrument: dict[str, Mapping[str, Any]] = {}
-        for work_id in work_ids:
-            try:
-                item = self.repository.get(str(work_id))
-            except KeyError:
-                continue
-            instrument_id = str(item.get("instrument_id") or "").strip()
-            if instrument_id:
-                items_by_instrument[instrument_id] = item
-        delivered: list[str] = []
-        incomplete: list[str] = []
-        for instrument_id in selected:
-            item = items_by_instrument.get(instrument_id)
-            if item is None:
-                continue
-            persist = self.writer.output_root / f"{item['work_id']}.json"
-            if str(item.get("status") or "") == "completed" and persist.is_file():
-                delivered.append(instrument_id)
-                continue
-            if _supplement_incomplete(item):
-                incomplete.append(instrument_id)
-        return tuple(delivered), tuple(incomplete)
-
     def apply_publication(self, action: str) -> dict[str, Any]:
         """Switch the new-contract research publication scope."""
 
@@ -1575,22 +1547,6 @@ class CompanyProfileTaskService:
         return payload
 
 
-def _supplement_incomplete(item: Mapping[str, Any]) -> bool:
-    error = str(item.get("last_error") or "")
-    if "pages_not_bound" in error:
-        return True
-    metadata = item.get("metadata") or {}
-    for result in dict(metadata.get("stage_results") or {}).values():
-        if not isinstance(result, Mapping):
-            continue
-        reasons = dict(
-            (result.get("quality") or {}).get("machine_rework_reasons") or {}
-        )
-        if int(reasons.get("pages_not_bound") or 0) > 0:
-            return True
-        if int(reasons.get("pdf_parse_failed") or 0) > 0:
-            return False
-    return False
 
 
 async def execute_published_task(

@@ -2657,6 +2657,8 @@ class DataManager:
             "warnings": context.get("warnings") or [],
             "profile_version": context.get("profile_version"),
             "lineage_hash": context.get("lineage_hash"),
+            "deprecation_notice": context.get("deprecation_notice"),
+            "replacement_endpoint": context.get("replacement_endpoint"),
         }
 
     async def get_research_business_profile_review_queue(
@@ -2681,7 +2683,7 @@ class DataManager:
             "deep_review_count": 0,
             "rows": [],
             "deprecation_notice": LEGACY_BUSINESS_PROFILE_SUNSET_NOTICE,
-            "replacement_endpoint": "/api/v1/research/company-profile/annual-profiles",
+            "replacement_endpoint": "/api/v1/research/company/annual-profiles",
         }
 
     async def run_industry_shadow_sync(

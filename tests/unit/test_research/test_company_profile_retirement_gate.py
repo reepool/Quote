@@ -111,6 +111,7 @@ EXTRACTED_PRIMITIVE_FILES: tuple[str, ...] = (
     "research/company_profile/work_infra.py",
     "research/company_profile/gateway_provider.py",
     "research/company_profile/record_models.py",
+    "research/company_profile/legacy_context_fallback.py",
 )
 
 
@@ -222,3 +223,46 @@ def test_live_v3_corpus_read_index_smoke() -> None:
     profile = reader.research_profile(sample_id)
     assert profile["instrument_id"] == sample_id
     assert len(profile["facts"]) > 0
+
+
+@pytest.mark.asyncio
+async def test_legacy_business_profile_response_models_preserve_deprecation_fields() -> None:
+    from unittest.mock import AsyncMock, MagicMock
+
+    from api.models import (
+        ResearchBusinessProfileReviewQueueResponse,
+        ResearchCompanyBusinessProfileHistoryResponse,
+        ResearchCompanyBusinessProfileResponse,
+        ResearchCompanyCommodityExposureResponse,
+    )
+    from data_manager import DataManager
+    from research.company_profile.legacy_context_fallback import (
+        LEGACY_BUSINESS_PROFILE_SUNSET_NOTICE,
+    )
+
+    dm = DataManager.__new__(DataManager)
+    dm._require_research_storage = MagicMock(return_value=MagicMock())
+    dm._get_dcf_industry_membership = AsyncMock(return_value=None)
+    access = MagicMock()
+    access.repository.schema_initialized.return_value = False
+    dm._get_announcement_asset_access = MagicMock(return_value=access)
+
+    profile_payload = await dm.get_research_company_business_profile("600519.SH")
+    profile_model = ResearchCompanyBusinessProfileResponse(**profile_payload).model_dump()
+    assert profile_model["deprecation_notice"] == LEGACY_BUSINESS_PROFILE_SUNSET_NOTICE
+    assert profile_model["replacement_endpoint"] == "/api/v1/research/company/600519.SH/annual-profile"
+
+    history_payload = await dm.get_research_company_business_profile_history("600519.SH")
+    history_model = ResearchCompanyBusinessProfileHistoryResponse(**history_payload).model_dump()
+    assert history_model["deprecation_notice"] == LEGACY_BUSINESS_PROFILE_SUNSET_NOTICE
+    assert history_model["replacement_endpoint"] == "/api/v1/research/company/600519.SH/annual-profile"
+
+    exposure_payload = await dm.get_research_company_commodity_exposures("600519.SH")
+    exposure_model = ResearchCompanyCommodityExposureResponse(**exposure_payload).model_dump()
+    assert exposure_model["deprecation_notice"] == LEGACY_BUSINESS_PROFILE_SUNSET_NOTICE
+    assert exposure_model["replacement_endpoint"] == "/api/v1/research/company/600519.SH/annual-profile"
+
+    queue_payload = await dm.get_research_business_profile_review_queue()
+    queue_model = ResearchBusinessProfileReviewQueueResponse(**queue_payload).model_dump()
+    assert queue_model["deprecation_notice"] == LEGACY_BUSINESS_PROFILE_SUNSET_NOTICE
+    assert queue_model["replacement_endpoint"] == "/api/v1/research/company/annual-profiles"

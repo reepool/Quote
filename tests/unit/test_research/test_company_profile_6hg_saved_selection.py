@@ -84,14 +84,107 @@ def bound(tmp_path, original):
     return dict(root=tmp_path, raw=raw, config=config, descriptor=descriptor, plan=plan)
 
 
+def _frozen_asset_for(company):
+    original = company['source']
+    return {
+        **original,
+        'path': company['source_pdf'],
+        'archive_path': company['source_pdf'],
+        'source_file_id': original['asset_id'],
+        'observation_version': original['version_id'],
+        'version_available_at': original['first_available_at'],
+        'is_correction': original['variant'] != 'original',
+    }
+
+
+class _FrozenOfficialAssets:
+    """Exact existing public-source metadata for offline HG/HH tests."""
+
+    def __init__(self, company):
+        self.asset = _frozen_asset_for(company)
+
+    def get_effective_asset(self, instrument_id, **kwargs):
+        if instrument_id != self.asset['instrument_id']:
+            return None
+        if kwargs.get('fiscal_year', 2025) not in (None, 2025):
+            return None
+        cutoff = kwargs.get('knowledge_cutoff')
+        if cutoff and max(self.asset['published_at'][:10], self.asset['first_available_at'][:10]) > str(cutoff)[:10]:
+            raise ValueError('bound source unavailable at cutoff')
+        return dict(self.asset)
+
+    def exact_observation_handle(self, request, *, authorized=False, **kwargs):
+        if not authorized or request.allow_network or request.instrument_id != self.asset['instrument_id']:
+            raise ValueError('exact source handle is local and one-stock only')
+        for key in ('source', 'source_announcement_id', 'attachment_id', 'observation_version'):
+            if getattr(request, key) != self.asset[key]:
+                raise ValueError('exact official observation pin differs')
+        if request.expected_content_hash != self.asset['content_hash']:
+            raise ValueError('exact official hash pin differs')
+        path = Path(self.asset['path'])
+        if sha(path) != self.asset['content_hash']:
+            raise ValueError('official PDF bytes changed')
+        return dict(
+            path=path,
+            content_length=path.stat().st_size,
+            content_hash=self.asset['content_hash'],
+            file_handle=path.open('rb'),
+        )
+
+
 def dependencies(bound):
-    path = REPO / 'openspec/changes/archive/2026-12-28-restore-company-profile-llm-led-generalization/workpaper-v19-prospective20-20261207/engineering/live_operator.py'
-    spec = importlib.util.spec_from_file_location('hg_existing_source_dependencies', path)
-    helper = importlib.util.module_from_spec(spec)
-    spec.loader.exec_module(helper)
+    from research.company_profile.operations import OfficialAnnualReportPageSource
+    from research.company_profile.work_infra import (
+        BusinessProfileWorkRepository,
+        register_business_profile_shared_annual_report_asset,
+    )
+    from research.document_processing.annual_report_pdf_artifacts import (
+        BusinessProfilePdfArtifactStore,
+    )
+    from research.storage import ResearchStorageManager
+    from utils.config_manager import ResearchConfig, ResearchStorageConfig
+
     raw = bound['raw']
+    runtime = {**raw['seal'], 'root': str(bound['root'])}
     company = next(row for row in raw['seal']['companies'] if row['instrument_id'] == CODE)
-    return helper.dependencies({**raw['seal'], 'root': str(bound['root'])}, company, initialize=True)
+    code = company['instrument_id']
+    base = Path(runtime['root']) / 'companies' / code
+    db = base / 'research.db'
+    config = ResearchStorageConfig(
+        db_path=str(db),
+        financials_db_path=str(db),
+        valuation_db_path=str(db),
+        interests_db_path=str(db),
+        quotes_db_path=str(base / 'quotes.db'),
+        attach_quotes_db=False,
+    )
+    storage = ResearchStorageManager(ResearchConfig(storage=config))
+    storage.initialize()
+    register_business_profile_shared_annual_report_asset(storage=storage, asset=_frozen_asset_for(company))
+    access = _FrozenOfficialAssets(company)
+    cache = runtime['native'][code]
+
+    class ReadOnlyStore(BusinessProfilePdfArtifactStore):
+        def artifact_path(self, source_pdf_path, *, source_content_hash, **kwargs):
+            if source_content_hash != company['document_version'] or str(source_pdf_path) != company['source_pdf']:
+                raise ValueError('native request outside its exact PDF')
+            path = Path(cache['artifact_path'])
+            if sha(path) != cache['artifact_sha256']:
+                raise ValueError('native cache drift')
+            return path
+
+        def write(self, *args, **kwargs):
+            raise PermissionError('fixed20 native cache is read-only')
+
+    source = OfficialAnnualReportPageSource(
+        BusinessProfileWorkRepository(
+            storage,
+            checkpoint_root=base / 'checkpoints',
+            shared_asset_access=access,
+        ),
+        artifact_store=ReadOnlyStore(),
+    )
+    return dict(storage=storage, shared_asset_access=access, page_source=source)
 
 
 class ExtractionBoundary(BaseException):
