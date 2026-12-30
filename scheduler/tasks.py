@@ -8663,6 +8663,33 @@ class ScheduledTasks:
             )
             return False
 
+    def _resolve_gap_repair_service(self):
+        """Return the authoritative GapRepairService bound to current data_manager."""
+        if hasattr(data_manager, 'gap_repair_service') and type(data_manager).__name__ == 'DataManager':
+            return data_manager.gap_repair_service
+        from quote_maintenance.gap_repair_service import GapRepairService
+
+        svc = GapRepairService(
+            db_ops=getattr(data_manager, 'db_ops', None),
+            source_factory=getattr(data_manager, 'source_factory', None),
+            data_config=getattr(data_manager, 'data_config', None),
+            config_manager=self.config,
+            progress=getattr(data_manager, 'progress', None),
+            single_gap_filler=getattr(data_manager, '_fill_single_gap', None),
+        )
+        for attr in (
+            'detect_data_gaps',
+            'load_gap_skip_set',
+            'record_gap_skip',
+            'is_gap_skipped',
+            'build_gap_skip_key',
+            'get_top_affected_stocks',
+        ):
+            fn = getattr(data_manager, attr, None)
+            if callable(fn):
+                setattr(svc, attr, fn)
+        return svc
+
     async def find_gap_and_repair(self,
                                   exchanges: Optional[List[str]] = None,
                                   start_date: Optional[date] = None,
@@ -8678,254 +8705,64 @@ class ScheduledTasks:
                                   repair_universe_limit: Optional[int] = None,
                                   force_current_master_refresh: bool = False,
                                   current_master_refresh_scopes: Optional[List[str]] = None,
+                                  dry_run: bool = False,
+                                  limit: Optional[int] = None,
+                                  instrument_types: Optional[List[str]] = None,
                                   job_config: Optional[JobConfig] = None) -> bool:
-        """检测数据缺口并修复（复合任务）"""
+        """检测数据缺口并修复（委托给权威 GapRepairService）"""
         self._active_tasks.add('find_gap_and_repair')
         try:
-            scheduler_logger.info("[Scheduler] Starting gap detect and repair task...")
+            from database.connection import db_workload_context
 
             if exchanges is None:
                 exchanges = self.config.get_nested(
                     'data_config.market_presets.a_shares',
                     default=['SSE', 'SZSE', 'BSE']
                 )
-
-            if isinstance(start_date, str):
-                start_date = date.fromisoformat(start_date)
-            elif isinstance(start_date, datetime):
-                start_date = start_date.date()
-            if start_date is None:
-                start_date = date(2024, 1, 1)
-
-            if isinstance(end_date, str):
-                end_date = date.fromisoformat(end_date)
-            elif isinstance(end_date, datetime):
-                end_date = end_date.date()
-            if end_date is None:
-                end_date = date.today()
-
-            scheduler_logger.info(f"[Scheduler] Exchanges: {exchanges}")
-            scheduler_logger.info(f"[Scheduler] Date range: {start_date} to {end_date}")
-
-            gap_result = await data_manager.detect_data_gaps(
-                exchanges,
-                start_date,
-                end_date,
-                instrument_ids=instrument_ids,
-                repair_universe_mode=repair_universe_mode,
-                override_lifecycle_filter=override_lifecycle_filter,
-                repair_universe_limit=repair_universe_limit,
-                force_current_master_refresh=force_current_master_refresh,
-                current_master_refresh_scopes=current_master_refresh_scopes,
-                include_diagnostics=True,
-            )
-            all_gaps = gap_result['gaps']
-            repair_universe = gap_result.get('repair_universe', {})
-            scheduler_logger.info(f"[Scheduler] Detected {len(all_gaps)} gaps")
-            if repair_universe.get('skipped_instrument_count') or repair_universe.get('skipped_gap_segment_count'):
-                scheduler_logger.info(
-                    "[Scheduler] Repair universe lifecycle-skipped instruments=%s gap_segments=%s reasons=%s",
-                    repair_universe.get('skipped_instrument_count', 0),
-                    repair_universe.get('skipped_gap_segment_count', 0),
-                    repair_universe.get('reason_distribution', {}),
+            max_stock_fails = int(self.config.get_nested(
+                'data_config.repair_universe_governance.max_no_data_failures_per_instrument',
+                default=3,
+            ) or 0)
+            max_index_fails = int(self.config.get_nested(
+                'data_config.repair_universe_governance.max_index_no_data_failures_per_instrument',
+                default=1,
+            ) or 0)
+            svc = self._resolve_gap_repair_service()
+            async with db_workload_context("task"):
+                report_data = await svc.run_exact_gap_repair(
+                    exchanges=exchanges,
+                    start_date=start_date,
+                    end_date=end_date,
+                    instrument_ids=instrument_ids,
+                    instrument_types=instrument_types,
+                    severity_filter=severity_filter,
+                    limit=limit,
+                    dry_run=dry_run,
+                    skip_failed_segments=skip_failed_segments,
+                    skip_ttl_days=skip_ttl_days,
+                    hkex_max_gap_segments_per_instrument=hkex_max_gap_segments_per_instrument,
+                    hkex_max_missing_days_per_instrument=hkex_max_missing_days_per_instrument,
+                    repair_universe_mode=repair_universe_mode,
+                    override_lifecycle_filter=override_lifecycle_filter,
+                    repair_universe_limit=repair_universe_limit,
+                    force_current_master_refresh=force_current_master_refresh,
+                    current_master_refresh_scopes=current_master_refresh_scopes,
+                    max_no_data_failures_per_instrument=max_stock_fails,
+                    max_index_no_data_failures_per_instrument=max_index_fails,
                 )
-
-            if severity_filter:
-                gaps_to_repair = [gap for gap in all_gaps if gap.severity in severity_filter]
-                scheduler_logger.info(f"[Scheduler] Severity filter applied: {severity_filter} -> {len(gaps_to_repair)} gaps")
-            else:
-                gaps_to_repair = all_gaps
-
-            gaps_to_repair, hkex_guard_details, hkex_guard_skipped = _apply_hkex_gap_guard(
-                gaps_to_repair,
-                hkex_max_gap_segments_per_instrument,
-                hkex_max_missing_days_per_instrument,
-            )
-            if hkex_guard_skipped:
-                scheduler_logger.warning(
-                    "[Scheduler] HKEX guard skipped %s gap segments across %s instruments",
-                    hkex_guard_skipped,
-                    len(hkex_guard_details)
-                )
-
-            skip_set = set()
-            if skip_failed_segments:
-                skip_set = await data_manager.load_gap_skip_set(ttl_days=skip_ttl_days)
-                scheduler_logger.info(
-                    "[Scheduler] Loaded %s recent failed gap segments into skip set",
-                    len(skip_set)
-                )
-
-            repaired = 0
-            failed = 0
-            skipped_known_failures = 0
-            skipped_after_no_data_failures = 0
-            no_data_failures_by_instrument: Dict[str, int] = {}
-            reportable_gaps = []
-            max_no_data_failures_per_instrument = int(
-                self.config.get_nested(
-                    'data_config.repair_universe_governance.max_no_data_failures_per_instrument',
-                    default=3,
-                ) or 0
-            )
-            max_index_no_data_failures_per_instrument = int(
-                self.config.get_nested(
-                    'data_config.repair_universe_governance.max_index_no_data_failures_per_instrument',
-                    default=1,
-                ) or 0
-            )
-            failure_details = []
-            for gap in gaps_to_repair:
-                if skip_failed_segments and data_manager.is_gap_skipped(
-                    skip_set, gap.instrument_id, gap.gap_start, gap.gap_end
-                ):
-                    skipped_known_failures += 1
-                    continue
-
-                no_data_failure_limit = max_no_data_failures_per_instrument
-                if str(getattr(gap, 'instrument_type', '') or '').lower() == 'index':
-                    no_data_failure_limit = max_index_no_data_failures_per_instrument
-                if (
-                    no_data_failure_limit > 0
-                    and no_data_failures_by_instrument.get(gap.instrument_id, 0) >= no_data_failure_limit
-                ):
-                    skipped_after_no_data_failures += 1
-                    if skip_failed_segments:
-                        await data_manager.record_gap_skip(
-                            gap.instrument_id,
-                            gap.gap_start,
-                            gap.gap_end,
-                            reason='instrument_no_data_failure_limit',
-                        )
-                        skip_set.add(data_manager.build_gap_skip_key(
-                            gap.instrument_id, gap.gap_start, gap.gap_end
-                        ))
-                    continue
-
-                reportable_gaps.append(gap)
-                try:
-                    success = await data_manager._fill_single_gap(gap)
-                    if success:
-                        repaired += 1
-                        no_data_failures_by_instrument[gap.instrument_id] = 0
-                    else:
-                        no_data_failures_by_instrument[gap.instrument_id] = (
-                            no_data_failures_by_instrument.get(gap.instrument_id, 0) + 1
-                        )
-                        if skip_failed_segments:
-                            await data_manager.record_gap_skip(
-                                gap.instrument_id, gap.gap_start, gap.gap_end, reason='no_data'
-                            )
-                            skip_set.add(data_manager.build_gap_skip_key(
-                                gap.instrument_id, gap.gap_start, gap.gap_end
-                            ))
-                        failure_details.append({
-                            'instrument_id': gap.instrument_id,
-                            'exchange': gap.exchange,
-                            'gap_start': gap.gap_start,
-                            'gap_end': gap.gap_end,
-                            'reason': 'fill_returned_false'
-                        })
-                        scheduler_logger.warning(
-                            "[Scheduler] Gap repair returned false for %s (%s) %s to %s",
-                            gap.instrument_id,
-                            gap.exchange,
-                            gap.gap_start,
-                            gap.gap_end
-                        )
-                        failed += 1
-                except Exception as gap_e:
-                    if skip_failed_segments:
-                        await data_manager.record_gap_skip(
-                            gap.instrument_id, gap.gap_start, gap.gap_end, reason='source_error'
-                        )
-                        skip_set.add(data_manager.build_gap_skip_key(
-                            gap.instrument_id, gap.gap_start, gap.gap_end
-                        ))
-                    scheduler_logger.warning(f"[Scheduler] Failed to fill gap for {gap.instrument_id}: {gap_e}")
-                    failure_details.append({
-                        'instrument_id': gap.instrument_id,
-                        'exchange': gap.exchange,
-                        'gap_start': gap.gap_start,
-                        'gap_end': gap.gap_end,
-                        'reason': str(gap_e)
-                    })
-                    failed += 1
-                await asyncio.sleep(0.5)
-
-            from collections import Counter
-            severity_distribution = dict(Counter(gap.severity for gap in reportable_gaps))
-            affected_stocks = len({gap.instrument_id for gap in reportable_gaps})
-            top_affected_stocks = data_manager.get_top_affected_stocks(reportable_gaps, limit=10)
-            repair_universe_degraded = bool(
-                repair_universe.get('warnings') or repair_universe.get('errors')
-            )
-
-            report_data = {
-                'name': '数据缺口检测与修复报告',
-                'status': 'success' if failed == 0 and not repair_universe_degraded else 'warning',
-                'total_gaps': len(reportable_gaps),
-                'affected_stocks': affected_stocks,
-                'severity_distribution': severity_distribution,
-                'top_affected_stocks': top_affected_stocks,
-                'summary': {
-                    'total_gaps': len(reportable_gaps),
-                    'affected_stocks': affected_stocks,
-                    'severity_distribution': severity_distribution,
-                    'detected_gaps': len(all_gaps),
-                    'candidate_gaps': len(gaps_to_repair),
-                    'reportable_gaps': len(reportable_gaps),
-                    'repaired_gaps': repaired,
-                    'failed_repairs': failed,
-                    'skipped_known_failures': skipped_known_failures,
-                    'skipped_after_no_data_failures': skipped_after_no_data_failures,
-                    'skipped_by_hkex_guard': hkex_guard_skipped,
-                    'lifecycle_skipped_instruments': repair_universe.get('skipped_instrument_count', 0),
-                    'lifecycle_skipped_gap_segments': repair_universe.get('skipped_gap_segment_count', 0),
-                    'lifecycle_skipped_missing_days': repair_universe.get('skipped_missing_days', 0),
-                },
-                'failure_details': failure_details[:50],
-                'skipped_instruments': hkex_guard_details[:50],
-                'repair_universe': repair_universe,
-                'repair_universe_summary': _format_repair_universe_summary(repair_universe),
-                'instrument_master_governance': gap_result.get('instrument_master_governance'),
-                'filters': {
-                    'exchanges': exchanges,
-                    'start_date': start_date.isoformat(),
-                    'end_date': end_date.isoformat(),
-                    'instrument_ids': instrument_ids or [],
-                    'severity_filter': severity_filter,
-                    'skip_failed_segments': skip_failed_segments,
-                    'skip_ttl_days': skip_ttl_days,
-                    'hkex_max_gap_segments_per_instrument': hkex_max_gap_segments_per_instrument,
-                    'hkex_max_missing_days_per_instrument': hkex_max_missing_days_per_instrument,
-                    'repair_universe_mode': repair_universe_mode,
-                    'override_lifecycle_filter': override_lifecycle_filter,
-                    'repair_universe_limit': repair_universe_limit,
-                    'force_current_master_refresh': force_current_master_refresh,
-                    'current_master_refresh_scopes': current_master_refresh_scopes,
-                }
-            }
-
             await self._send_task_report(
                 report_data=report_data,
                 report_type='gap_report',
                 task_name='数据缺口检测与修复',
                 job_config=job_config
             )
-
+            failed = int((report_data.get('summary') or {}).get('failed_repairs', 0) or 0)
             scheduler_logger.info("[Scheduler] Gap detect and repair task completed")
             return failed == 0
-
         except Exception as e:
             scheduler_logger.error(f"[Scheduler] Gap detect and repair task failed: {e}")
-            failure_report_data = {
-                'name': '数据缺口检测与修复报告',
-                'status': 'error',
-                'error_message': str(e)
-            }
             await self._send_task_report(
-                report_data=failure_report_data,
+                report_data={'name': '数据缺口检测与修复报告', 'status': 'error', 'error_message': str(e)},
                 report_type='gap_report',
                 task_name='数据缺口检测与修复',
                 job_config=job_config
@@ -8933,6 +8770,84 @@ class ScheduledTasks:
             return False
         finally:
             self._active_tasks.discard('find_gap_and_repair')
+
+    async def smart_fill_gaps(self,
+                              min_gap_days: int = 15,
+                              exchange: Optional[str] = None,
+                              batch_size: int = 50,
+                              dry_run: bool = False,
+                              job_config: Optional[JobConfig] = None) -> bool:
+        """智能大段缺口补足（委托给权威 GapRepairService）"""
+        self._active_tasks.add('smart_fill_gaps')
+        try:
+            from database.connection import db_workload_context
+
+            svc = self._resolve_gap_repair_service()
+            async with db_workload_context("task"):
+                report_data = await svc.run_smart_fill_gaps(
+                    min_gap_days=min_gap_days,
+                    exchange=exchange,
+                    batch_size=batch_size,
+                    dry_run=dry_run,
+                )
+            report_data.setdefault('name', '智能缺口补足报告')
+            await self._send_task_report(
+                report_data=report_data,
+                report_type='gap_report',
+                task_name='智能缺口补足',
+                job_config=job_config,
+            )
+            return int(report_data.get('failed', 0) or 0) == 0
+        except Exception as e:
+            scheduler_logger.error(f"[Scheduler] smart_fill_gaps failed: {e}")
+            await self._send_task_report(
+                report_data={'name': '智能缺口补足报告', 'status': 'error', 'error_message': str(e)},
+                report_type='gap_report',
+                task_name='智能缺口补足',
+                job_config=job_config,
+            )
+            return False
+        finally:
+            self._active_tasks.discard('smart_fill_gaps')
+
+    async def audit_tdx_factors(self,
+                                exchange: str = 'SSE',
+                                mode: str = 'resume',
+                                limit: int = 0,
+                                job_config: Optional[JobConfig] = None) -> bool:
+        """自研复权因子审计（委托给权威 TdxFactorAuditService）"""
+        self._active_tasks.add('audit_tdx_factors')
+        try:
+            from database.connection import db_workload_context
+            from quote_maintenance.tdx_factor_audit_service import TdxFactorAuditService
+
+            svc = (
+                data_manager.tdx_factor_audit_service
+                if hasattr(data_manager, 'tdx_factor_audit_service')
+                and type(data_manager).__name__ == 'DataManager'
+                else TdxFactorAuditService()
+            )
+            async with db_workload_context("task"):
+                report_data = await svc.run_audit(exchange=exchange, mode=mode, limit=limit)
+            report_data.setdefault('name', '自研复权因子审计报告')
+            await self._send_task_report(
+                report_data=report_data,
+                report_type='factor_audit',
+                task_name='自研复权因子审计',
+                job_config=job_config,
+            )
+            return report_data.get('status') == 'success'
+        except Exception as e:
+            scheduler_logger.error(f"[Scheduler] audit_tdx_factors failed: {e}")
+            await self._send_task_report(
+                report_data={'name': '自研复权因子审计报告', 'status': 'error', 'error_message': str(e)},
+                report_type='factor_audit',
+                task_name='自研复权因子审计',
+                job_config=job_config,
+            )
+            return False
+        finally:
+            self._active_tasks.discard('audit_tdx_factors')
 
     async def company_profile_common_core(
         self,

@@ -4,27 +4,16 @@
 from __future__ import annotations
 
 import inspect
-from datetime import date, datetime
-from typing import Any, List, Optional
+from typing import Any
+
+from research.financial_cli_helpers import json_ready, parse_exchanges
 
 
-def parse_exchanges(raw: Optional[str]) -> Optional[List[str]]:
-    """Parse comma-separated exchanges into an uppercase list."""
-    if raw is None:
-        return None
-    exchanges = [part.strip().upper() for part in raw.split(",") if part.strip()]
-    return exchanges or None
-
-
-def json_ready(value: Any) -> Any:
-    """Convert dates and nested structures into JSON-serializable values."""
-    if isinstance(value, (datetime, date)):
-        return value.isoformat()
-    if isinstance(value, dict):
-        return {str(key): json_ready(item) for key, item in value.items()}
-    if isinstance(value, (list, tuple)):
-        return [json_ready(item) for item in value]
-    return value
+__all__ = [
+    "initialize_manager_for_research_cli",
+    "json_ready",
+    "parse_exchanges",
+]
 
 
 async def initialize_manager_for_research_cli(manager: Any) -> None:

@@ -407,8 +407,8 @@ Quote 承载持续运行的自动化采集、对账、回补与量化研究 API 
 | `ARCH-02` | Stage 0 | 显式组合根、双 `initialize()` 去重与统一关闭链 | `archive/2026-12-30-optimize-cold-startup-and-runtime-bootstrap`（Stage 0B） | **`archived`** |
 | `ARCH-03` | Stage 0 | 数据源启动去阻塞（读面零联网 + 按需懒激活） | `archive/2026-12-30-optimize-cold-startup-and-runtime-bootstrap`（Stage 0B） | **`archived`** |
 | `ARCH-04` | Stage 0 | SQLite 版本短路、按库精准建表与请求热路径零 DDL | `archive/2026-12-30-optimize-cold-startup-and-runtime-bootstrap`（Stage 0B） | **`archived`** |
-| `ARCH-05` | Stage 1 | 行情维护与缺口唯一执行链 + 去 Telegram subprocess | `unify-quote-maintenance-chain-and-decouple-scripts`（Stage 1B） | `ready` |
-| `ARCH-06` | Stage 1 | 消除 8 处生产反向 import `scripts/` | `unify-quote-maintenance-chain-and-decouple-scripts`（Stage 1B，CI 白名单前置至 Stage 0A） | `ready` |
+| `ARCH-05` | Stage 1 | 行情维护与缺口唯一执行链 + 去 Telegram subprocess | `archive/2026-12-30-unify-quote-maintenance-chain-and-decouple-scripts`（Stage 1B） | **`archived`** |
+| `ARCH-06` | Stage 1 | 消除 8 处生产反向 import `scripts/` | `archive/2026-12-30-unify-quote-maintenance-chain-and-decouple-scripts`（Stage 1B，CI `scripts/` 白名单已清零为 `[]`） | **`archived`** |
 | `ARCH-07` | Stage 1 | 唯一 Canonical `InstrumentKey` 与边界编解码 | `archive/2026-12-30-unify-core-domain-primitives-and-governance-contracts`（Stage 1A） | **`archived`** |
 | `ARCH-08` | Stage 1 | 股票交易日历三态准入（已落地）+ 跨市场 `CalendarPort` 与残留启发式清理 | `archive/2026-12-29-define-equity-trading-calendar-status`（核心）；`archive/2026-12-30-unify-core-domain-primitives-and-governance-contracts`（Stage 1A 跨市场 `CalendarPort` 与残留启发式清零） | **`archived`** |
 | `ARCH-09` | Stage 1 | 窄共享原语收敛（`SqliteStoreHelper`/代理单核/限流去撞名） | `archive/2026-12-30-unify-core-domain-primitives-and-governance-contracts`（Stage 1A） | **`archived`** |

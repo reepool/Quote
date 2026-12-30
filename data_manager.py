@@ -92,69 +92,7 @@ SINA_FACTOR_SOURCE_PROFILE = "sina_hfq_factor"
 SINA_FACTOR_STATUS_SOURCE = "sina_hfq_factor"
 
 
-@dataclass
-class DownloadProgress:
-    """标准下载进度跟踪"""
-    total_instruments: int = 0
-    processed_instruments: int = 0
-    successful_downloads: int = 0
-    failed_downloads: int = 0
-    total_quotes: int = 0
-    start_time: datetime = field(default_factory=get_shanghai_time)
-    current_exchange: str = ""
-    current_batch: int = 0
-    total_batches: int = 0
-    errors: List[str] = field(default_factory=list)
-    trading_days_processed: int = 0
-    total_trading_days: int = 0
-    data_gaps_detected: int = 0
-    quality_issues: int = 0
-    batch_id: str = field(default_factory=lambda: datetime.now().strftime('%Y%m%d_%H%M%S'))
-
-    def get_progress_percentage(self) -> float:
-        """获取进度百分比"""
-        if self.total_instruments == 0:
-            return 0.0
-        return (self.processed_instruments / self.total_instruments) * 100
-
-    def get_elapsed_time(self) -> timedelta:
-        """获取已用时间"""
-        return get_shanghai_time() - self.start_time
-
-    def get_success_rate(self) -> float:
-        """获取成功率"""
-        if self.processed_instruments == 0:
-            return 0.0
-        return (self.successful_downloads / self.processed_instruments) * 100
-
-    def get_data_quality_score(self) -> float:
-        """获取数据质量评分"""
-        if self.total_quotes == 0:
-            return 0.0
-        quality_score = max(0, 100 - (self.quality_issues / self.total_quotes * 100))
-        return min(100, quality_score)
-
-    def add_error(self, error: str):
-        """添加错误信息"""
-        self.errors.append(f"[{get_shanghai_time().strftime('%H:%M:%S')}] {error}")
-        if len(self.errors) > 100:  # 限制错误记录数量
-            self.errors.pop(0)
-
-
-@dataclass
-class DataGapInfo:
-    """数据缺口信息"""
-    instrument_id: str
-    symbol: str
-    exchange: str
-    gap_start: date
-    gap_end: date
-    gap_days: int
-    gap_type: str  # 'missing_data', 'trading_suspension', 'quality_issue'
-    severity: str  # 'low', 'medium', 'high', 'critical'
-    recommendation: str
-    missing_dates: List['date'] = field(default_factory=list)  # 具体的缺失日期列表
-    instrument_type: Optional[str] = None
+from quote_maintenance.models import DataGapInfo, DownloadProgress
 
 
 class DataManager:
@@ -221,6 +159,88 @@ class DataManager:
         self._announcement_asset_scheduler_commands = None
         self._announcement_asset_scheduler_commands_signature = None
         self.invalidate_factor_cache()
+
+    def _get_quote_preparation_service(self):
+        from quote_maintenance.quote_preparation import QuotePreparationService
+        return QuotePreparationService(
+            db_ops=getattr(self, 'db_ops', None),
+            data_config=getattr(self, 'data_config', None),
+            config_manager=getattr(self, 'config', None),
+            source_factory=getattr(self, 'source_factory', None),
+            progress=getattr(self, 'progress', None),
+        )
+
+    def _get_repair_universe_governor(self):
+        from quote_maintenance.repair_universe import RepairUniverseGovernor
+        return RepairUniverseGovernor(
+            db_ops=getattr(self, 'db_ops', None),
+            data_config=getattr(self, 'data_config', None),
+            config_manager=getattr(self, 'config', None),
+            master_governance_runner=getattr(self, 'run_master_governance', None),
+            master_governance_requirements_builder=getattr(self, '_build_master_governance_requirements', None),
+            index_master_governance_config_getter=getattr(self, '_get_index_master_governance_config', None),
+        )
+
+    def _get_quote_maintenance_service(self):
+        from quote_maintenance.maintenance_service import QuoteMaintenanceService
+        inst_dict = getattr(self, '__dict__', {})
+        # Only forward methods that are either non-delegated collaborators or
+        # explicitly monkeypatched on the instance (avoids self-recursion).
+        return QuoteMaintenanceService(
+            db_ops=getattr(self, 'db_ops', None),
+            source_factory=getattr(self, 'source_factory', None),
+            data_config=getattr(self, 'data_config', None),
+            config_manager=getattr(self, 'config', None),
+            progress=getattr(self, 'progress', None),
+            preparation=self._get_quote_preparation_service(),
+            repair_universe=self._get_repair_universe_governor(),
+            download_chunk_days=int(getattr(self, 'download_chunk_days', 0) or 0),
+            master_governance_pre_step_runner=getattr(self, '_maybe_sync_instrument_master_before_daily_update', None),
+            master_governance_runner=getattr(self, 'run_master_governance', None),
+            master_governance_requirements_builder=getattr(self, '_build_master_governance_requirements', None),
+            factor_sync_runner=getattr(self, '_batch_sync_adjustment_factors', None),
+            tdx_factor_audit_runner=getattr(self, '_tdx_factor_audit', None),
+            gap_detector=inst_dict.get('detect_data_gaps'),
+            calendar_updater=inst_dict.get('_update_trading_calendar'),
+            save_progress_callback=getattr(self, '_save_progress', None),
+            unresolved_retry_runner=inst_dict.get('_retry_empty_unresolved_official_daily'),
+            daily_report_generator=inst_dict.get('_generate_daily_update_report'),
+            download_report_generator=inst_dict.get('_generate_download_report'),
+            composite_watermark_recorder=inst_dict.get('_record_a_share_quote_composite_watermark'),
+        )
+
+    def _get_gap_repair_service(self):
+        from quote_maintenance.gap_repair_service import GapRepairService
+        inst_dict = getattr(self, '__dict__', {})
+        return GapRepairService(
+            db_ops=getattr(self, 'db_ops', None),
+            source_factory=getattr(self, 'source_factory', None),
+            data_config=getattr(self, 'data_config', None),
+            config_manager=getattr(self, 'config', None),
+            preparation=self._get_quote_preparation_service(),
+            repair_universe=self._get_repair_universe_governor(),
+            progress=getattr(self, 'progress', None),
+            factor_sync_runner=getattr(self, '_batch_sync_adjustment_factors', None),
+            persist_adjustment_factor_batch=getattr(self, '_persist_adjustment_factor_batch', None),
+            single_gap_filler=inst_dict.get('_fill_single_gap'),
+        )
+
+    def _get_tdx_factor_audit_service(self):
+        from quote_maintenance.tdx_factor_audit_service import TdxFactorAuditService
+        return TdxFactorAuditService()
+
+    @property
+    def quote_maintenance_service(self):
+        return self._get_quote_maintenance_service()
+
+    @property
+    def gap_repair_service(self):
+        return self._get_gap_repair_service()
+
+    @property
+    def tdx_factor_audit_service(self):
+        return self._get_tdx_factor_audit_service()
+
 
     def _get_announcement_asset_access(self, *, initialize_schema: bool = False):
         """Return the lazy shared annual-report facade without market activity."""
@@ -5637,7 +5657,7 @@ class DataManager:
                 "reason": "research storage is not initialized",
             }
 
-        from scripts.research_financial_l1_full_import import (
+        from research.financial_l1_full_import import (
             DEFAULT_ACCEPTED_SOURCE_GAPS,
             DEFAULT_ACCEPTED_SOURCE_GAP_EXCHANGES,
             DEFAULT_EXCHANGES,
@@ -5647,10 +5667,10 @@ class DataManager:
             resolve_report_periods,
             run_full_import,
         )
-        from scripts.dev_validation.audit_financial_numeric_fact_coverage import (
+        from research.financial_coverage_audit import (
             DEFAULT_REQUIRED_CANONICAL_FACTS,
         )
-        from scripts.dev_validation.prepare_sina_ths_local_core_import_manifest import (
+        from research.financial_local_core_manifest import (
             load_financial_disclosure_events,
         )
         from research.financial_source_field_mapping import MAPPING_VERSION
@@ -5897,7 +5917,7 @@ class DataManager:
             initialize_schema=True
         )
 
-        from scripts.dev_validation.backfill_broker_risk_control_reports import (
+        from research.broker_risk_control_backfill import (
             run_broker_risk_control_backfill,
         )
 
@@ -11257,156 +11277,30 @@ class DataManager:
         self._initialized = False
         self._init_components.clear()
 
-    @log_execution("DataManager", "download_all_historical_data")
-    async def download_all_historical_data(self, exchanges: Optional[List[str]] = None,
-                                         start_date: Optional[date] = None, end_date: Optional[date] = None,
-                                         resume: bool = True,
-                                         quality_threshold: float = 0.7,
-                                         force_update_calendar: bool = True,
-                                         instrument_types: Optional[List[str]] = None) -> None:
-        """下载所有历史数据
-
-        Args:
-            exchanges: 交易所列表
-            start_date: 开始日期（如果为None，使用每个股票的上市日期）
-            end_date: 结束日期（如果为None，使用昨天）
-            resume: 是否续传
-            quality_threshold: 数据质量阈值
-            instrument_types: 品种类型列表, 如 ['stock', 'index', 'etf']
-                              为 None 时从配置 data_config.instrument_types 读取
-        """
-        if self.is_running:
+    @log_execution('DataManager', 'download_all_historical_data')
+    async def download_all_historical_data(
+        self, exchanges: Optional[List[str]] = None, start_date: Optional[date] = None,
+        end_date: Optional[date] = None, resume: bool = True,
+        quality_threshold: float = 0.7, force_update_calendar: bool = True,
+        instrument_types: Optional[List[str]] = None,
+    ) -> Dict[str, Any]:
+        if getattr(self, 'is_running', False):
             dm_logger.warning("download already in progress")
-            return
-
+            return {}
         self.is_running = True
-
-        # 从配置读取默认品种类型
-        if instrument_types is None:
-            instrument_types = self.data_config.get('instrument_types', ['stock'])
-        dm_logger.info(f"Instrument types to download: {instrument_types}")
-
-        # 处理续传逻辑
-        has_existing_progress = (self.progress.processed_instruments > 0 and
-                               self.progress.total_instruments > 0)
-
-        if resume and has_existing_progress:
-            dm_logger.info(f"Resume mode: {self.progress.processed_instruments}/{self.progress.total_instruments} instruments already processed")
-        else:
-            if has_existing_progress:
-                dm_logger.warning(f"Reset mode: Found existing progress ({self.progress.processed_instruments}/{self.progress.total_instruments} instruments)")
-            self.progress = DownloadProgress()
-
         try:
-            dm_logger.info("Starting historical data download process")
-
-            # 默认下载支持的交易所
-            if exchanges is None:
-                exchanges = ['SSE', 'SZSE', 'BSE']
-                dm_logger.info(f"Using default exchanges: {exchanges}")
-
-            # 获取所有交易品种并计算总数
-            all_instruments = {}
-            if not (resume and has_existing_progress):
-                self.progress.total_instruments = 0
-                for exchange in exchanges:
-                    instruments = await self.db_ops.get_instruments_by_exchange(exchange)
-                    # 按品种类型过滤
-                    if instrument_types:
-                        instruments = [
-                            inst for inst in instruments
-                            if inst.get('type') in instrument_types
-                        ]
-                    all_instruments[exchange] = instruments
-                    self.progress.total_instruments += len(instruments)
-            await self._save_progress()
-
-            # 设置结束日期
-            if end_date is None:
-                end_date = date.today() - timedelta(days=1)
-
-            # 预处理：更新交易日历（仅在需要时）
-            if force_update_calendar:
-                dm_logger.info("Updating trading calendar from data source...")
-                for exchange in exchanges:
-                    await self._update_trading_calendar(exchange, start_date, end_date)
-            else:
-                dm_logger.info("Using cached trading calendar (no force update)")
-
-            # 下载数据
-            for exchange in exchanges:
-                with LogContext("DataManager", "download_exchange", exchange=exchange):
-                    # 如果在续传模式，需要重新获取instruments
-                    if exchange not in all_instruments:
-                        instruments = await self.db_ops.get_instruments_by_exchange(exchange)
-                        if instrument_types:
-                            instruments = [
-                                inst for inst in instruments
-                                if inst.get('type') in instrument_types
-                            ]
-                        all_instruments[exchange] = instruments
-
-                    # 统一使用精确下载模式
-                    await self._download_exchange_precise(
-                        exchange, all_instruments[exchange], start_date, end_date, quality_threshold, resume
-                    )
-
-            # 后处理：检测数据缺口和质量问题
-            await self._post_download_analysis(exchanges, start_date, end_date)
-
-            # 生成详细的下载报告
-            dm_logger.info("[DataManager] Generating detailed download completion report...")
-            download_report = await self._generate_download_report(exchanges)
-
-            # 保存报告到文件（可选）
-            try:
-                import os
-                reports_dir = "data/reports"
-                os.makedirs(reports_dir, exist_ok=True)
-                report_file = os.path.join(reports_dir, f"download_report_{self.progress.batch_id}.json")
-
-                import json
-                # 转换datetime对象为字符串以便JSON序列化
-                def json_serializer(obj):
-                    if hasattr(obj, 'isoformat'):
-                        return obj.isoformat()
-                    elif hasattr(obj, 'total_seconds'):
-                        return {'total_seconds': obj.total_seconds(), 'hours': obj.total_seconds() // 3600, 'minutes': (obj.total_seconds() % 3600) // 60}
-                    return str(obj)
-
-                with open(report_file, 'w', encoding='utf-8') as f:
-                    json.dump(download_report, f, ensure_ascii=False, indent=2, default=json_serializer)
-
-                dm_logger.info(f"[DataManager] Download report saved to: {report_file}")
-            except Exception as e:
-                dm_logger.warning(f"[DataManager] Failed to save download report: {e}")
-
-        except Exception as e:
-            dm_logger.error(f"historical download failed: {e}")
+            return await self._get_quote_maintenance_service().download_all_historical_data(
+                exchanges=exchanges, start_date=start_date, end_date=end_date,
+                resume=resume, quality_threshold=quality_threshold,
+                force_update_calendar=force_update_calendar, instrument_types=instrument_types,
+            )
         finally:
             self.is_running = False
-            await self._save_progress()  # 确保在任务结束时保存进度
 
     async def _update_trading_calendar(self, exchange: str, start_date: date, end_date: date):
-        """更新交易日历"""
-        try:
-            dm_logger.info(f"Updating trading calendar for {exchange}")
-
-            # 计算需要更新的日期范围
-            calendar_start = start_date or date(1990, 12, 19)
-            calendar_end = end_date or date.today()
-
-            # 从数据源获取交易日历
-            updated_count = await self.source_factory.update_trading_calendar(
-                exchange, calendar_start, calendar_end
-            )
-
-            dm_logger.info(f"Updated {updated_count} trading days for {exchange}")
-            return updated_count
-
-        except Exception as e:
-            dm_logger.warning(f"Failed to update trading calendar for {exchange}: {e}")
-            return 0
+        return await self._get_quote_maintenance_service()._update_trading_calendar(
+            exchange, start_date, end_date
+        )
 
     @staticmethod
     def _has_configured_calendar_callable(obj: Any, attr: str) -> bool:
@@ -11458,84 +11352,16 @@ class DataManager:
         return await self.db_ops.resolve_trading_calendar_statuses(exchange, dates)
 
     async def _gate_and_save_daily_quotes(
-        self,
-        quotes: List[Dict[str, Any]],
-        *,
-        exchange: str,
-        start_date: Optional[date] = None,
-        end_date: Optional[date] = None,
-        instrument_type: Optional[str] = None,
-        return_stats: bool = False,
+        self, quotes: List[Dict[str, Any]], *, exchange: str,
+        start_date: Optional[date] = None, end_date: Optional[date] = None,
+        instrument_type: Optional[str] = None, return_stats: bool = False,
         calendar_statuses: Optional[Dict[date, Any]] = None,
-    ) -> tuple[Any, Any]:
-        """Apply unified three-state equity calendar admission before persisting daily quotes."""
-        from utils.equity_trading_calendar import (
-            CalendarQuoteFilterResult,
-            filter_daily_quotes_by_calendar,
-            is_equity_calendar_exchange,
-            is_equity_instrument_type,
-            normalize_exchange_local_date,
+    ):
+        return await self._get_quote_preparation_service().gate_and_save_daily_quotes(
+            quotes, exchange=exchange, start_date=start_date, end_date=end_date,
+            instrument_type=instrument_type, return_stats=return_stats,
+            calendar_statuses=calendar_statuses,
         )
-
-        ex = str(exchange or '').strip().upper()
-        filter_result = CalendarQuoteFilterResult(admitted=list(quotes or []))
-        resolved_statuses: Optional[Dict[date, Any]] = None
-
-        if quotes and is_equity_calendar_exchange(ex) and is_equity_instrument_type(instrument_type) and self._supports_strict_equity_calendar():
-            resolved_statuses = dict(calendar_statuses or {})
-            needed_dates = {
-                d for row in quotes
-                for d in [normalize_exchange_local_date(row.get('time') if row.get('time') is not None else (row.get('date') or row.get('trade_date')), ex)]
-                if d is not None and d not in resolved_statuses
-            }
-            if needed_dates:
-                resolved_statuses.update(await self.resolve_equity_calendar_statuses(ex, needed_dates))
-            filter_result = filter_daily_quotes_by_calendar(
-                quotes,
-                statuses_by_exchange={ex: resolved_statuses},
-                default_exchange=ex,
-                start_date=start_date,
-                end_date=end_date,
-                instrument_type=instrument_type,
-            )
-            if filter_result.rejected_count:
-                dm_logger.info(
-                    "[DataManager] Calendar write guard rejected %d bar(s) for %s: %s",
-                    filter_result.rejected_count,
-                    ex,
-                    filter_result.summary(),
-                )
-            quotes = filter_result.admitted
-
-        if not quotes:
-            empty = {
-                'inserted': 0, 'changed': 0, 'unchanged': 0,
-                'skipped': filter_result.rejected_count, 'failed': 0,
-                'changelog_written': 0,
-                'calendar_rejected': filter_result.rejected_count,
-            }
-            return (empty if return_stats else True), filter_result
-
-        save_kwargs: Dict[str, Any] = {}
-        if return_stats:
-            save_kwargs['return_stats'] = True
-        try:
-            sig = inspect.signature(self.db_ops.save_daily_quotes)
-            if 'enforce_trading_calendar' in sig.parameters and resolved_statuses is not None:
-                save_kwargs['enforce_trading_calendar'] = True
-                save_kwargs['calendar_statuses'] = {ex: resolved_statuses}
-                save_kwargs['calendar_start_date'] = start_date
-                save_kwargs['calendar_end_date'] = end_date
-                save_kwargs['default_exchange'] = ex
-                save_kwargs['instrument_type'] = instrument_type
-        except (TypeError, ValueError):
-            pass
-
-        result = await self.db_ops.save_daily_quotes(quotes, **save_kwargs)
-        if return_stats and isinstance(result, dict) and filter_result.rejected_count:
-            result['skipped'] = int(result.get('skipped', 0) or 0) + filter_result.rejected_count
-            result['calendar_rejected'] = filter_result.rejected_count
-        return result, filter_result
 
     async def _get_exchange_processed_count(self, exchange: str) -> int:
         """获取指定交易所已处理的股票数量"""
@@ -11553,305 +11379,31 @@ class DataManager:
             dm_logger.warning(f"Failed to get processed count for {exchange}: {e}")
             return 0
 
-    async def _download_exchange_precise(self, exchange: str, instruments: List[Dict],
-                                                start_date: date, end_date: date,
-                                                quality_threshold: float, resume: bool = False):
-        """标准精确下载（基于上市日期和交易日历）"""
-        try:
-            self.progress.current_exchange = exchange
-            dm_logger.info(f"Starting precise download for exchange: {exchange}")
+    async def _download_exchange_precise(
+        self, exchange: str, instruments: List[Dict], start_date: date,
+        end_date: date, quality_threshold: float, resume: bool = False,
+    ):
+        return await self._get_quote_maintenance_service()._download_exchange_precise(
+            exchange, instruments, start_date, end_date, quality_threshold, resume=resume
+        )
 
-            if not instruments:
-                dm_logger.warning(f"No instruments found for {exchange}")
-                return
+    async def _download_batch_precise(
+        self, instruments: List[Dict], exchange: str, start_date: date,
+        end_date: date, quality_threshold: float, resume: bool = False,
+    ):
+        return await self._get_quote_maintenance_service()._download_batch_precise(
+            instruments, exchange, start_date, end_date, quality_threshold, resume=resume
+        )
 
-            dm_logger.info(f"Found {len(instruments)} instruments for {exchange}")
-
-            # 分批处理
-            batch_size = self.data_config.get('batch_size', 50)
-            batches = [instruments[i:i + batch_size] for i in range(0, len(instruments), batch_size)]
-
-            # 不再使用基于全市场总数的粗糙批次跳过，而是传入 resume 给批次处理，进行逐个品种的精确跳过
-            start_batch = 1
-            self.progress.total_batches = len(batches)
-            
-            if resume:
-                dm_logger.info(f"Resume mode: {exchange} - will check each instrument individually")
-            else:
-                dm_logger.info(f"Fresh download mode: {exchange} - downloading all from scratch")
-
-            dm_logger.info(f"Processing {len(batches)} batches for {exchange}")
-
-            for batch_idx, batch in enumerate(batches, 1):
-
-                with LogContext("DataManager", "process_precise_batch",
-                               exchange=exchange, batch_idx=batch_idx):
-
-                    self.progress.current_batch = batch_idx
-                    dm_logger.info(f"Processing precise batch {batch_idx}/{len(batches)}")
-
-                    await self._download_batch_precise(
-                        batch, exchange, start_date, end_date, quality_threshold, resume
-                    )
-
-                    # 批次间延迟
-                    if batch_idx < len(batches):
-                        await asyncio.sleep(2.0)
-
-        except Exception as e:
-            dm_logger.error(f"Failed to download precise data: {e}")
-            self.progress.add_error(f"Exchange {exchange}: {str(e)}")
-
-    async def _download_batch_precise(self, instruments: List[Dict], exchange: str,
-                                            start_date: date, end_date: date,
-                                            quality_threshold: float, resume: bool = False):
-        """标准精确批次下载"""
-        batch_data = []
-        batch_quality_scores = []
-        skipped_in_loop = 0  # 在循环内已累加 processed_instruments 的数量
-
-        for instrument in instruments:
-            try:
-                instrument_start = None
-                
-                # ====== 精确断点续传检测 ======
-                if resume:
-                    last_update = await self.db_ops.get_latest_quote_date(
-                        instrument['instrument_id']
-                    )
-                    if last_update:
-                        if isinstance(last_update, datetime):
-                            last_update = last_update.date()
-                            
-                        if last_update >= end_date:
-                            dm_logger.debug(f"Skipping {instrument['instrument_id']}, already updated to {last_update}")
-                            self.progress.processed_instruments += 1
-                            skipped_in_loop += 1
-                            continue
-                        else:
-                            # 从最后更新日期的下一天开始下载
-                            dm_logger.debug(f"Resuming {instrument['instrument_id']} from {last_update + timedelta(days=1)}")
-                            instrument_start = last_update + timedelta(days=1)
-                
-                if instrument_start is None:
-                    # 获取品种的上市日期（指数/ETF 可能无 listed_date）
-                    listed_date = instrument.get('listed_date')
-                    instrument_start = listed_date if listed_date else start_date
-                
-                # 兜底：如果仍然无起始日期，使用配置的默认起始年份
-                if instrument_start is None:
-                    default_year = self.data_config.get('default_start_years', {}).get(exchange, 1990)
-                    instrument_start = date(default_year, 1, 1)
-
-                instrument_start_date = instrument_start
-                if isinstance(instrument_start_date, datetime):
-                    instrument_start_date = instrument_start_date.date()
-
-                if instrument_start_date and instrument_start_date > end_date:
-                    continue
-
-                # 获取交易日历 (统一转换为date类型)
-                from utils.date_utils import normalize_date_range
-                instrument_start_for_query, end_date_for_query = normalize_date_range(instrument_start, end_date)
-
-                trading_days = await self.source_factory.get_trading_days(
-                    exchange, instrument_start_for_query, end_date_for_query
-                )
-
-                if not trading_days:
-                    dm_logger.warning(f"No trading days found for {instrument['instrument_id']}")
-                    continue
-
-                # 按交易日下载
-                instrument_data = await self._download_instrument_by_trading_days(
-                    instrument, exchange, trading_days, quality_threshold,
-                    start_date, end_date
-                )
-
-                if instrument_data:
-                    batch_data.extend(instrument_data)
-                    batch_quality_scores.extend([d.get('quality_score', 1.0) for d in instrument_data])
-
-            except Exception as e:
-                dm_logger.error(f"Failed to download {instrument.get('instrument_id', 'unknown')}: {e}")
-
-        # 保存数据
-        if batch_data:
-            success, filter_result = await self._gate_and_save_daily_quotes(
-                batch_data,
-                exchange=exchange,
-                start_date=start_date,
-                end_date=end_date,
-            )
-            admitted_batch = filter_result.admitted
-            if success and admitted_batch:
-                self.progress.successful_downloads += len(instruments)
-                self.progress.total_quotes += len(admitted_batch)
-
-                # 计算批次质量
-                batch_quality = sum(batch_quality_scores) / len(batch_quality_scores) if batch_quality_scores else 0
-                if batch_quality < quality_threshold:
-                    self.progress.quality_issues += len(batch_data)
-
-                dm_logger.info(f"Saved precise batch: {len(batch_data)} quotes, quality: {batch_quality:.2f}")
-
-                # 批量同步复权因子（仅对股票类型品种）
-                stocks_needing_factors = [
-                    {
-                        'instrument_id': inst['instrument_id'],
-                        'symbol': inst['symbol'],
-                        'start_date': start_date or date(1990, 1, 1),
-                        'end_date': end_date,
-                    }
-                    for inst in instruments
-                    if inst.get('type', 'stock') == 'stock'
-                ]
-                if stocks_needing_factors:
-                    await self._batch_sync_adjustment_factors(
-                        exchange,
-                        stocks_needing_factors,
-                        skip_filter=True,
-                        sync_reason='daily',
-                    )
-            else:
-                self.progress.failed_downloads += len(instruments)
-                self.progress.add_error(f"Failed to save precise batch for {exchange}")
-
-        # 只累加未在循环内已计数的品种（避免 resume 跳过的被重复计入）
-        self.progress.processed_instruments += len(instruments) - skipped_in_loop
-        await self._save_progress()
-
-    async def _download_instrument_by_trading_days(self, instrument: Dict, exchange: str,
-                                                 trading_days: List[date],
-                                                 quality_threshold: float, # 质量阈值
-                                                 start_date: Optional[date] = None,
-                                                 end_date: Optional[date] = None) -> List[Dict]:
-        """按交易日下载单个股票的数据"""
-        all_data = []
-
-        # 检查是否为一次性下载模式
-        if self.download_chunk_days == 0:
-            # 一次性下载所有数据
-            try:
-                if not trading_days:
-                    dm_logger.warning(f"No trading days available for {instrument['instrument_id']}")
-                    return []
-
-                # 使用传入的日期范围，而不是交易日历的边界
-                # 这样确保只下载用户指定日期范围内的数据
-                if trading_days:
-                    # 过滤交易日，只保留在用户指定范围内的
-                    filtered_trading_days = []
-                    for day in trading_days:
-                        # 检查 start_date 和 end_date 是否为 None
-                        if (start_date is None or start_date <= day) and \
-                           (end_date is None or day <= end_date):
-                            filtered_trading_days.append(day)
-
-                    if not filtered_trading_days:
-                        dm_logger.info(f"No trading days in specified date range for {instrument['instrument_id']}")
-                        return []
-
-                    # 使用实际交易日的范围进行下载
-                    actual_start_date = filtered_trading_days[0]
-                    actual_end_date = filtered_trading_days[-1]
-
-                    start_date_for_download = datetime.combine(actual_start_date, datetime.min.time())
-                    end_date_for_download = datetime.combine(actual_end_date, datetime.max.time())
-
-                    source_name = instrument.get('source', 'Unknown')
-                    dm_logger.info(f"一次性下载 {instrument['instrument_id']} 数据 "
-                                  f"从 {start_date_for_download.date()} 到 {end_date_for_download.date()} "
-                                  f"通过源 [{source_name}] (共 {len(filtered_trading_days)} 个交易日)")
-
-                    # 更新trading_days为过滤后的列表，用于后续处理
-                    trading_days = filtered_trading_days
-                else:
-                    dm_logger.warning(f"No trading days available for {instrument['instrument_id']}")
-                    return []
-
-                
-                # 获取所有数据
-                all_data_response = await self.source_factory.get_daily_data(
-                    exchange,
-                    instrument['instrument_id'],
-                    instrument['symbol'],
-                    start_date_for_download,
-                    end_date_for_download,
-                    instrument.get('type', 'stock'),
-                    source_symbol=instrument.get('source_symbol', '')
-                )
-
-                if all_data_response:
-                    # 数据质量检查和标准化
-                    improved_data = await self._improve_data_quality(
-                        all_data_response, instrument, trading_days
-                    )
-                    all_data.extend(improved_data)
-                    dm_logger.info(f"成功下载 {instrument['instrument_id']} {len(improved_data)} 条记录")
-                else:
-                    dm_logger.warning(f"未获取到 {instrument['instrument_id']} 的数据")
-
-                return all_data
-
-            except Exception as e:
-                dm_logger.error(f"一次性下载 {instrument['instrument_id']} 数据失败: {e}")
-                return []
-
-        # 分段下载模式，将交易日按配置的chunk_days分组
-        chunk_groups = []
-        current_chunk = []
-
-        for trading_day in trading_days:
-            if not current_chunk or (trading_day - current_chunk[0]).days < self.download_chunk_days:
-                current_chunk.append(trading_day)
-            else:
-                chunk_groups.append(current_chunk)
-                current_chunk = [trading_day]
-
-        if current_chunk:
-            chunk_groups.append(current_chunk)
-
-        dm_logger.info(f"分段下载 {instrument['instrument_id']} 数据，"
-                      f"每段 {self.download_chunk_days} 天，共 {len(chunk_groups)} 段")
-
-        for i, trunk_days in enumerate(chunk_groups, 1):
-            try:
-                start_date = datetime.combine(trunk_days[0], datetime.min.time())
-                end_date = datetime.combine(trunk_days[-1], datetime.max.time())
-
-                dm_logger.debug(f"下载第 {i}/{len(chunk_groups)} 段 "
-                              f"{instrument['instrument_id']} 数据 "
-                              f"从 {start_date.date()} 到 {end_date.date()}")
-
-                # 获取这一段的数据
-                trunk_data = await self.source_factory.get_daily_data(
-                    exchange,
-                    instrument['instrument_id'],
-                    instrument['symbol'],
-                    start_date,
-                    end_date,
-                    instrument.get('type', 'stock'),
-                    source_symbol=instrument.get('source_symbol', '')
-                )
-
-                if trunk_data:
-                    # 数据质量检查和标准化
-                    improved_data = await self._improve_data_quality(
-                        trunk_data, instrument, trading_days
-                    )
-                    all_data.extend(improved_data)
-                    dm_logger.debug(f"第 {i} 段获取到 {len(improved_data)} 条记录")
-                else:
-                    dm_logger.warning(f"第 {i} 段未获取到数据")
-
-                # API限流延迟
-                await asyncio.sleep(0.5)
-
-            except Exception as e:
-                dm_logger.error(f"下载第 {i} 段 {instrument['instrument_id']} 数据失败: {e}")
-
-        return all_data
+    async def _download_instrument_by_trading_days(
+        self, instrument: Dict, exchange: str, trading_days: List[date],
+        quality_threshold: float, start_date: Optional[date] = None,
+        end_date: Optional[date] = None,
+    ):
+        return await self._get_quote_maintenance_service()._download_instrument_by_trading_days(
+            instrument, exchange, trading_days, quality_threshold,
+            start_date=start_date, end_date=end_date,
+        )
 
     async def _improve_data_quality(self, data: List[Dict], instrument: Dict,
                                   trading_days: List[date]) -> List[Dict]:
@@ -11901,1998 +11453,263 @@ class DataManager:
 
         return improved_data
 
-    def _calculate_derived_fields(self, quote: Dict, index: int, sorted_quotes: List[Dict], instrument: Dict):
-        """计算衍生字段"""
-        try:
-            # 1. 计算涨跌额（如果没有前收盘价，使用前一天数据）
-            if 'pre_close' not in quote or quote['pre_close'] is None or quote['pre_close'] <= 0:
-                if index > 0:
-                    quote['pre_close'] = sorted_quotes[index-1]['close']
-                else:
-                    quote['pre_close'] = quote['close']  # 第一天默认无变化
-
-            # 计算涨跌额
-            if quote['pre_close'] and quote['pre_close'] > 0:
-                quote['change'] = round(quote['close'] - quote['pre_close'], 4)
-            else:
-                quote['change'] = 0.0
-
-            # 2. 计算涨跌幅（如果BaoStock没有提供或不合理）
-            if 'pct_change' not in quote or quote['pct_change'] is None:
-                if quote['pre_close'] and quote['pre_close'] > 0:
-                    quote['pct_change'] = round((quote['change'] / quote['pre_close']) * 100, 2)
-                else:
-                    quote['pct_change'] = 0.0
-
-            # 3. 复权类型：改造后 DB 存储的是非复权原始数据
-            # 复权在 API 查询时由 AdjustmentEngine 动态计算
-            if 'adjustment_type' not in quote or quote.get('adjustment_type') is None:
-                quote['adjustment_type'] = 'none'
-
-        except Exception as e:
-            dm_logger.warning(f"Error calculating derived fields: {e}")
-            # 设置默认值
-            quote.setdefault('change', 0.0)
-            quote.setdefault('pct_change', 0.0)
+    def _calculate_derived_fields(
+        self, quote: Dict, index: int, sorted_quotes: List[Dict], instrument: Dict
+    ) -> Dict:
+        return self._get_quote_preparation_service().calculate_derived_fields(
+            quote, index, sorted_quotes, instrument
+        )
 
     def _check_data_completeness(self, quote: Dict) -> bool:
-        """检查数据完整性"""
-        try:
-            # 检查必需字段
-            required_fields = ['open', 'high', 'low', 'close', 'volume']
-            for field in required_fields:
-                if field not in quote or quote[field] is None or quote[field] <= 0:
-                    return False
-
-            # 检查价格逻辑
-            if not (quote['high'] >= quote['low'] >= 0):
-                return False
-            if not (quote['high'] >= quote['open'] >= quote['low']):
-                return False
-            if not (quote['high'] >= quote['close'] >= quote['low']):
-                return False
-
-            # 检查成交量合理性
-            if quote['volume'] < 0:
-                return False
-
-            # 检查成交额
-            if 'amount' in quote and quote['amount'] < 0:
-                return False
-
-            return True
-
-        except Exception as e:
-            dm_logger.warning(f"Error checking data completeness: {e}")
-            return False
+        return self._get_quote_preparation_service().check_data_completeness(quote)
 
   
     def _validate_quote_data(self, quote: Dict) -> bool:
-        """验证行情数据"""
-        try:
-            # 检查必需字段
-            required_fields = ['time', 'open', 'high', 'low', 'close', 'volume']
-            for field in required_fields:
-                if field not in quote or quote[field] is None:
-                    return False
-
-            # 检查价格合理性
-            prices = [float(quote.get('open', 0)), float(quote.get('high', 0)),
-                     float(quote.get('low', 0)), float(quote.get('close', 0))]
-
-            if any(p <= 0 for p in prices):
-                return False
-
-            # 检查价格逻辑
-            high, low = float(quote['high']), float(quote['low'])
-            if high < low:
-                return False
-
-            return True
-
-        except (ValueError, TypeError):
-            return False
+        return self._get_quote_preparation_service().validate_quote_data(quote)
 
     def _prepare_daily_quote_rows(
         self, data: List[Dict[str, Any]], instrument: Dict[str, Any]
     ) -> Tuple[List[Dict[str, Any]], int]:
-        """Validate and enrich current daily rows without historical state."""
-        valid_rows: List[Dict[str, Any]] = []
-        rejected = 0
-        for raw in data or []:
-            if not isinstance(raw, dict) or not self._validate_quote_data(raw):
-                rejected += 1
-                continue
-            try:
-                prices = [
-                    float(raw[field])
-                    for field in ("open", "high", "low", "close")
-                ]
-                if (
-                    not all(math.isfinite(value) and value > 0 for value in prices)
-                    or not (prices[2] <= prices[0] <= prices[1])
-                    or not (prices[2] <= prices[3] <= prices[1])
-                ):
-                    rejected += 1
-                    continue
-            except (TypeError, ValueError, OverflowError):
-                rejected += 1
-                continue
-            quote = dict(raw)
-            quote["instrument_id"] = instrument["instrument_id"]
-            quote.setdefault("batch_id", self.progress.batch_id)
-            quote["is_complete"] = bool(
-                quote.get("is_complete")
-                if "is_complete" in quote
-                else self._check_data_completeness(quote)
-            )
-            quote.setdefault("quality_score", self._calculate_quality_score(quote, instrument))
-            quote.setdefault("adjustment_type", "none")
-            valid_rows.append(quote)
-        return valid_rows, rejected
+        batch_id = getattr(getattr(self, 'progress', None), 'batch_id', None)
+        return self._get_quote_preparation_service().prepare_daily_quote_rows(
+            data, instrument, batch_id=batch_id
+        )
 
     def _calculate_quality_score(self, quote: Dict, instrument: Dict) -> float:
-        """计算数据质量评分"""
-        score = 1.0
+        return self._get_quote_preparation_service().calculate_quality_score(quote, instrument)
 
-        try:
-            # 价格一致性检查
-            prices = {
-                'open': float(quote['open']),
-                'high': float(quote['high']),
-                'low': float(quote['low']),
-                'close': float(quote['close'])
-            }
-
-            # 检查高低价关系
-            if prices['high'] < max(prices['open'], prices['close']):
-                score -= 0.1
-            if prices['low'] > min(prices['open'], prices['close']):
-                score -= 0.1
-
-            # 检查成交量
-            volume = int(quote.get('volume', 0))
-            if volume <= 0:
-                score -= 0.2
-
-            # 检查交易状态
-            tradestatus = quote.get('tradestatus', 1)
-            if tradestatus != 1:  # 非正常交易
-                score -= 0.3
-
-            # 检查数据完整性
-            if not quote.get('is_complete', True):
-                score -= 0.1
-
-        except (ValueError, TypeError, KeyError):
-            score = 0.0
-
-        return max(0.0, score)
-
-    async def _post_download_analysis(self, exchanges: List[str],
-                                    start_date: date, end_date: date):
-        """下载后分析"""
-        try:
-            dm_logger.info("Starting post-download analysis...")
-
-            # 检测数据缺口
-            gaps = await self.detect_data_gaps(exchanges, start_date, end_date)
-            self.progress.data_gaps_detected = len(gaps)
-
-            # 生成分析报告
-            await self._generate_analysis_report(gaps)
-
-            dm_logger.info(f"Post-download analysis completed. Found {len(gaps)} data gaps")
-
-        except Exception as e:
-            dm_logger.error(f"Post-download analysis failed: {e}")
+    async def _post_download_analysis(self, exchanges: List[str], start_date: date, end_date: date):
+        return await self._get_quote_maintenance_service()._post_download_analysis(
+            exchanges, start_date, end_date
+        )
 
     def _get_repair_universe_governance_config(self) -> Dict[str, Any]:
-        """Return local lifecycle-filter policy for historical repair/backfill."""
-        index_config = self._get_index_master_governance_config()
-        defaults: Dict[str, Any] = {
-            'enabled': True,
-            'default_mode': 'historical_backfill',
-            'sample_limit': 10,
-            'allow_lifecycle_filter_override': True,
-            'max_override_instruments': 50,
-            'max_override_limit': 50,
-            'current_repair_requires_tradable': True,
-            'allow_inactive_pre_lifecycle_history': True,
-            'skip_index_lifecycle_states': [
-                'calculation_terminated',
-                'inactive',
-                'stale_no_quote',
-            ],
-            'enable_local_stale_no_quote': bool(index_config.get('skip_stale_no_quote', True)),
-            'stale_no_quote_trading_days': int(
-                index_config.get('stale_no_quote_trading_days', 10) or 10
-            ),
-            'stale_governance_continue_policy': 'warn',
-            'max_degraded_lifecycle_fallbacks_before_warning': 0,
-        }
-        raw_config = self.data_config.get('repair_universe_governance')
-        if not isinstance(raw_config, dict):
-            raw_config = self.config.get_nested('data_config.repair_universe_governance', {})
-        if isinstance(raw_config, dict):
-            defaults.update(raw_config)
-        defaults['skip_index_lifecycle_states'] = {
-            str(item).lower()
-            for item in defaults.get('skip_index_lifecycle_states', [])
-            if str(item).strip()
-        }
-        return defaults
+        return self._get_repair_universe_governor().get_repair_universe_governance_config()
 
     @staticmethod
     def _normalize_repair_universe_mode(mode: Optional[str], *, dry_run: bool = False) -> str:
-        """Normalize repair-universe execution mode names."""
-        if dry_run:
-            return 'dry_run'
-        normalized = str(mode or 'historical_backfill').strip().lower()
-        aliases = {
-            'current': 'current_repair',
-            'repair': 'current_repair',
-            'historical': 'historical_backfill',
-            'backfill': 'historical_backfill',
-            'forensic': 'override',
-        }
-        normalized = aliases.get(normalized, normalized)
-        allowed = {'current_repair', 'historical_backfill', 'dry_run', 'override'}
-        if normalized not in allowed:
-            raise ValueError(f"Unsupported repair universe mode: {mode}")
-        return normalized
+        from quote_maintenance.repair_universe import RepairUniverseGovernor
+        return RepairUniverseGovernor.normalize_repair_universe_mode(mode, dry_run=dry_run)
 
     def _build_repair_universe_diagnostics(
-        self,
-        *,
-        mode: str,
-        start_date: Optional[date],
-        end_date: Optional[date],
-        override_lifecycle_filter: bool = False,
-        enabled: bool = True,
+        self, *, mode: str, start_date: Optional[date], end_date: Optional[date],
+        override_lifecycle_filter: bool = False, enabled: bool = True,
     ) -> Dict[str, Any]:
-        """Create the structured diagnostics payload used by repair jobs."""
-        return {
-            'enabled': enabled,
-            'mode': mode,
-            'start_date': start_date.isoformat() if start_date else None,
-            'end_date': end_date.isoformat() if end_date else None,
-            'override_lifecycle_filter': bool(override_lifecycle_filter),
-            'input_instrument_count': 0,
-            'eligible_instrument_count': 0,
-            'clipped_instrument_count': 0,
-            'skipped_instrument_count': 0,
-            'skipped_gap_segment_count': 0,
-            'skipped_missing_days': 0,
-            'reason_distribution': {},
-            'clip_reason_distribution': {},
-            'degraded_fallback_count': 0,
-            'degraded_fallback_samples': [],
-            'samples': [],
-            'clip_samples': [],
-            'warnings': [],
-            'errors': [],
-            'current_master_refresh': {
-                'requested': False,
-                'status': 'not_requested',
-                'scopes': [],
-                'operator_requested': False,
-            },
-        }
+        return self._get_repair_universe_governor().build_repair_universe_diagnostics(
+            mode=mode, start_date=start_date, end_date=end_date,
+            override_lifecycle_filter=override_lifecycle_filter, enabled=enabled,
+        )
 
     def _record_repair_degraded_fallback(
-        self,
-        diagnostics: Dict[str, Any],
-        instrument: Dict[str, Any],
-        window: Dict[str, Any],
+        self, diagnostics: Dict[str, Any], instrument: Dict[str, Any], window: Dict[str, Any]
     ) -> None:
-        """Record one bounded degraded lifecycle fallback sample."""
-        sample_limit = int(
-            self._get_repair_universe_governance_config().get('sample_limit', 10)
-            or 0
+        return self._get_repair_universe_governor().record_repair_degraded_fallback(
+            diagnostics, instrument, window
         )
-        samples = diagnostics.setdefault('degraded_fallback_samples', [])
-        if sample_limit <= 0 or len(samples) >= sample_limit:
-            return
-        samples.append({
-            'instrument_id': instrument.get('instrument_id'),
-            'symbol': instrument.get('symbol'),
-            'exchange': instrument.get('exchange'),
-            'type': instrument.get('type'),
-            'status': instrument.get('status'),
-            'reason': window.get('reason'),
-            'start_date': self._date_text(window.get('start_date')),
-            'end_date': self._date_text(window.get('end_date')),
-            'degraded_fallback': True,
-        })
 
     def _record_repair_universe_skip(
-        self,
-        diagnostics: Dict[str, Any],
-        *,
-        reason: str,
-        instrument: Optional[Dict[str, Any]] = None,
-        gap: Optional[DataGapInfo] = None,
-        gap_segments: int = 0,
-        missing_days: int = 0,
-        start_date: Optional[date] = None,
-        end_date: Optional[date] = None,
-        detail: Optional[str] = None,
-        evidence: Optional[Dict[str, Any]] = None,
+        self, diagnostics: Dict[str, Any], *, reason: str,
+        instrument: Optional[Dict[str, Any]] = None, gap: Optional[DataGapInfo] = None,
+        gap_segments: int = 0, missing_days: int = 0,
+        start_date: Optional[date] = None, end_date: Optional[date] = None,
+        detail: Optional[str] = None, evidence: Optional[Dict[str, Any]] = None,
     ) -> None:
-        """Append one bounded lifecycle-skip diagnostic."""
-        reason = str(reason or 'unknown')
-        distribution = Counter(diagnostics.get('reason_distribution') or {})
-        distribution[reason] += max(1, int(gap_segments or 1))
-        diagnostics['reason_distribution'] = dict(distribution)
-        if gap_segments:
-            diagnostics['skipped_gap_segment_count'] += int(gap_segments)
-        if missing_days:
-            diagnostics['skipped_missing_days'] += int(missing_days)
-
-        sample_limit = int(self._get_repair_universe_governance_config().get('sample_limit', 10) or 0)
-        if sample_limit <= 0 or len(diagnostics.get('samples') or []) >= sample_limit:
-            return
-
-        source = instrument or {}
-        sample = {
-            'instrument_id': (
-                getattr(gap, 'instrument_id', None)
-                or source.get('instrument_id')
-            ),
-            'symbol': getattr(gap, 'symbol', None) or source.get('symbol'),
-            'exchange': getattr(gap, 'exchange', None) or source.get('exchange'),
-            'type': source.get('type'),
-            'status': source.get('status'),
-            'reason': reason,
-            'start_date': start_date.isoformat() if start_date else None,
-            'end_date': end_date.isoformat() if end_date else None,
-        }
-        if gap is not None:
-            sample.update({
-                'gap_start': gap.gap_start.isoformat(),
-                'gap_end': gap.gap_end.isoformat(),
-                'gap_days': gap.gap_days,
-            })
-        if detail:
-            sample['detail'] = detail
-        if evidence:
-            sample.update({
-                'evidence_source': evidence.get('source'),
-                'evidence_confidence': evidence.get('confidence'),
-                'boundary_date': evidence.get('boundary_date'),
-                'boundary_field': evidence.get('boundary_field'),
-            })
-        diagnostics.setdefault('samples', []).append(sample)
+        return self._get_repair_universe_governor().record_repair_universe_skip(
+            diagnostics, reason=reason, instrument=instrument, gap=gap,
+            gap_segments=gap_segments, missing_days=missing_days,
+            start_date=start_date, end_date=end_date, detail=detail, evidence=evidence,
+        )
 
     def _record_repair_universe_clip(
-        self,
-        diagnostics: Dict[str, Any],
-        *,
-        reason: str,
-        instrument: Dict[str, Any],
-        start_date: Optional[date],
-        end_date: Optional[date],
-        evidence: Optional[Dict[str, Any]] = None,
+        self, diagnostics: Dict[str, Any], *, reason: str,
+        instrument: Dict[str, Any], start_date: Optional[date],
+        end_date: Optional[date], evidence: Optional[Dict[str, Any]] = None,
     ) -> None:
-        """Record lifecycle clipping separately from lifecycle skips."""
-        reason = str(reason or 'unknown')
-        distribution = Counter(diagnostics.get('clip_reason_distribution') or {})
-        distribution[reason] += 1
-        diagnostics['clip_reason_distribution'] = dict(distribution)
-
-        sample_limit = int(self._get_repair_universe_governance_config().get('sample_limit', 10) or 0)
-        if sample_limit <= 0 or len(diagnostics.get('clip_samples') or []) >= sample_limit:
-            return
-
-        sample = {
-            'instrument_id': instrument.get('instrument_id'),
-            'symbol': instrument.get('symbol'),
-            'exchange': instrument.get('exchange'),
-            'type': instrument.get('type'),
-            'status': instrument.get('status'),
-            'reason': reason,
-            'start_date': start_date.isoformat() if start_date else None,
-            'end_date': end_date.isoformat() if end_date else None,
-        }
-        if evidence:
-            sample.update({
-                'evidence_source': evidence.get('source'),
-                'evidence_confidence': evidence.get('confidence'),
-                'boundary_date': evidence.get('boundary_date'),
-                'boundary_field': evidence.get('boundary_field'),
-            })
-        diagnostics.setdefault('clip_samples', []).append(sample)
+        return self._get_repair_universe_governor().record_repair_universe_clip(
+            diagnostics, reason=reason, instrument=instrument,
+            start_date=start_date, end_date=end_date, evidence=evidence,
+        )
 
     def _validate_repair_universe_override(
-        self,
-        *,
-        override_lifecycle_filter: bool,
+        self, *, override_lifecycle_filter: bool,
         instrument_ids: Optional[List[str]] = None,
-        limit: Optional[int] = None,
-        config: Optional[Dict[str, Any]] = None,
+        limit: Optional[int] = None, config: Optional[Dict[str, Any]] = None,
     ) -> None:
-        """Reject broad lifecycle-filter overrides before quote source calls."""
-        if not override_lifecycle_filter:
-            return
-
-        config = config or self._get_repair_universe_governance_config()
-        if not config.get('allow_lifecycle_filter_override', True):
-            raise ValueError("repair universe lifecycle-filter override is disabled by config")
-
-        max_instruments = int(config.get('max_override_instruments', 50) or 50)
-        max_limit = int(config.get('max_override_limit', max_instruments) or max_instruments)
-        bounded_ids = [item for item in (instrument_ids or []) if str(item).strip()]
-        if bounded_ids:
-            if len(set(bounded_ids)) > max_instruments:
-                raise ValueError(
-                    f"repair universe override target set is too broad: "
-                    f"{len(set(bounded_ids))}>{max_instruments}"
-                )
-            return
-
-        if limit is not None and 0 < int(limit) <= max_limit:
-            return
-
-        raise ValueError(
-            "repair universe lifecycle-filter override requires explicit "
-            "instrument_ids or a small repair_universe_limit"
+        return self._get_repair_universe_governor().validate_repair_universe_override(
+            override_lifecycle_filter=override_lifecycle_filter,
+            instrument_ids=instrument_ids, limit=limit, config=config,
         )
 
     @staticmethod
     def _instrument_types_for_governance_scopes(
-        scopes: Optional[List[str]],
-        fallback: List[str],
+        scopes: Optional[List[str]], fallback: List[str]
     ) -> List[str]:
-        """Map explicit governance scopes to instrument types for refresh calls."""
-        if not scopes:
-            return fallback
-        mapped: Set[str] = set()
-        for scope in scopes:
-            normalized = str(scope or '').strip().lower()
-            if normalized == 'a_share_index':
-                mapped.add('index')
-            elif normalized in {'a_share_stock', 'hkex_instrument'}:
-                mapped.add('stock')
-        return sorted(mapped) or fallback
+        from quote_maintenance.repair_universe import RepairUniverseGovernor
+        return RepairUniverseGovernor.instrument_types_for_governance_scopes(scopes, fallback)
 
     async def _run_repair_current_master_refresh(
-        self,
-        *,
-        job_name: str,
-        exchanges: List[str],
-        instrument_types: List[str],
-        target_date: date,
-        scopes: Optional[List[str]] = None,
+        self, *, job_name: str, exchanges: List[str], instrument_types: List[str],
+        target_date: date, scopes: Optional[List[str]] = None,
     ) -> Dict[str, Any]:
-        """Run operator-requested current master refresh for repair workflows."""
-        requirements = self._build_master_governance_requirements(
-            job_name=job_name,
-            exchanges=exchanges,
-            instrument_types=instrument_types,
-            job_type='historical',
-            target_date=target_date,
-            force_refresh=True,
+        return await self._get_repair_universe_governor().run_repair_current_master_refresh(
+            job_name=job_name, exchanges=exchanges, instrument_types=instrument_types,
+            target_date=target_date, scopes=scopes,
         )
-        requested_scopes = {
-            str(scope).strip()
-            for scope in (scopes or [])
-            if str(scope).strip()
-        }
-        if requested_scopes:
-            requirements = [
-                requirement
-                for requirement in requirements
-                if requirement.scope in requested_scopes
-            ]
-        if not requirements:
-            started_at = get_shanghai_time()
-            return {
-                'status': 'skipped',
-                'action': 'skipped',
-                'reason': 'no_requested_master_governance_scope',
-                'job_name': job_name,
-                'job_type': 'historical',
-                'started_at': started_at.isoformat(),
-                'finished_at': get_shanghai_time().isoformat(),
-                'elapsed_sec': 0.0,
-                'summary': {'exchanges': [], 'active_count': 0},
-                'exchanges': {},
-                'children': [],
-                'warnings': [],
-                'errors': [],
-            }
-        result = await self.run_master_governance(requirements)
-        result['job_name'] = job_name
-        result['job_type'] = 'historical'
-        result['operator_requested_for_historical_repair'] = True
-        return result
 
     async def _load_index_lifecycle_evidence_by_instrument(
-        self,
-        exchanges: List[str],
-        states: List[str],
+        self, exchanges: List[str], states: List[str]
     ) -> Dict[str, Dict[str, Any]]:
-        """Read local index lifecycle evidence and choose terminal-boundary rows by authority."""
-        if not hasattr(self.db_ops, 'get_index_lifecycle_evidence'):
-            return {}
-        try:
-            rows = await self.db_ops.get_index_lifecycle_evidence(
-                exchanges=exchanges,
-                states=states,
-            )
-        except Exception as exc:
-            dm_logger.warning("[DataManager] Failed to load index lifecycle evidence: %s", exc)
-            return {}
-
-        evidence_by_id: Dict[str, Dict[str, Any]] = {}
-        for row in rows or []:
-            instrument_id = row.get('instrument_id')
-            if not instrument_id:
-                continue
-            normalized = self._normalize_index_lifecycle_evidence(row)
-            existing = evidence_by_id.get(instrument_id)
-            if (
-                existing is None
-                or int(normalized.get('_evidence_precedence', 0) or 0)
-                > int(existing.get('_evidence_precedence', 0) or 0)
-            ):
-                evidence_by_id[instrument_id] = normalized
-        return evidence_by_id
+        return await self._get_repair_universe_governor().load_index_lifecycle_evidence_by_instrument(
+            exchanges, states
+        )
 
     def _normalize_index_lifecycle_evidence(self, row: Dict[str, Any]) -> Dict[str, Any]:
-        """Attach repair-specific authority metadata to one index lifecycle evidence row."""
-        evidence = dict(row or {})
-        state = str(evidence.get('lifecycle_state') or '').strip().lower()
-        source = str(evidence.get('source') or '').strip().lower()
-        confidence = str(evidence.get('confidence') or '').strip().lower()
-        event_type = str(evidence.get('event_type') or '').strip().lower()
-        last_quote_date = self._date_from_any(evidence.get('last_quote_date'))
-        effective_date = self._date_from_any(evidence.get('effective_date'))
-
-        degraded = (
-            state == 'stale_no_quote'
-            or source == 'local_quote_freshness'
-            or confidence in {'quote_gap', 'local_quote_gap', 'local_stale_no_quote'}
-        )
-        official = (
-            source.startswith('cnindex')
-            or source.startswith('csindex')
-            or confidence in {'direct', 'official', 'series_inferred', 'official_master_metadata_only'}
-        )
-        inferred = (
-            'inferred' in confidence
-            or 'local_quote_boundary' in confidence
-            or 'inferred' in event_type
-            or 'inference' in source
-        )
-
-        if last_quote_date:
-            boundary_date = last_quote_date
-            boundary_field = 'last_quote_date'
-        elif effective_date:
-            boundary_date = effective_date
-            boundary_field = 'effective_date'
-        else:
-            boundary_date = None
-            boundary_field = None
-
-        precedence = 0
-        if boundary_field == 'last_quote_date' and official and not degraded and not inferred:
-            precedence = 500
-        elif boundary_field == 'last_quote_date' and official and inferred:
-            precedence = 450
-        elif boundary_field == 'last_quote_date' and not degraded:
-            precedence = 350
-        elif boundary_field == 'effective_date' and official and not degraded:
-            precedence = 300
-        elif state in {'metadata_only', 'inactive', 'calculation_terminated'}:
-            precedence = 250
-        elif boundary_field == 'last_quote_date' and degraded:
-            precedence = 100
-        elif degraded:
-            precedence = 50
-
-        if degraded:
-            boundary_reason = 'index_lifecycle_stale_no_quote_fallback'
-        elif boundary_field == 'last_quote_date':
-            boundary_reason = 'index_lifecycle_last_quote_date'
-        elif boundary_field == 'effective_date':
-            boundary_reason = 'index_lifecycle_effective_date'
-        else:
-            boundary_reason = f'index_lifecycle_{state}' if state else 'index_lifecycle_unknown'
-
-        evidence['_terminal_boundary'] = boundary_date
-        evidence['_terminal_boundary_field'] = boundary_field
-        evidence['_terminal_boundary_reason'] = boundary_reason
-        evidence['_terminal_boundary_degraded'] = degraded
-        evidence['_evidence_precedence'] = precedence
-        return evidence
+        return self._get_repair_universe_governor().normalize_index_lifecycle_evidence(row)
 
     async def _load_first_quote_dates_by_instrument(
-        self,
-        instrument_ids: List[str],
+        self, instrument_ids: List[str]
     ) -> Dict[str, date]:
-        """Return first local quote dates for a bounded instrument set."""
-        unique_ids = [item for item in dict.fromkeys(instrument_ids or []) if item]
-        if not unique_ids or not hasattr(self.db_ops, 'execute_read_query'):
-            return {}
-
-        first_dates: Dict[str, date] = {}
-        chunk_size = 500
-        for offset in range(0, len(unique_ids), chunk_size):
-            chunk = unique_ids[offset: offset + chunk_size]
-            placeholders = ", ".join(f":id_{idx}" for idx in range(len(chunk)))
-            params = {f"id_{idx}": instrument_id for idx, instrument_id in enumerate(chunk)}
-            try:
-                rows = await self.db_ops.execute_read_query(
-                    f"""
-                    SELECT instrument_id, MIN(date(time)) AS first_quote_date
-                    FROM daily_quotes
-                    WHERE instrument_id IN ({placeholders})
-                    GROUP BY instrument_id
-                    """,
-                    params,
-                )
-            except Exception as exc:
-                dm_logger.warning("[DataManager] Failed to load first quote dates: %s", exc)
-                continue
-            for row in rows or []:
-                parsed = self._date_from_any(row.get('first_quote_date'))
-                instrument_id = row.get('instrument_id')
-                if instrument_id and parsed:
-                    first_dates[instrument_id] = parsed
-        return first_dates
+        return await self._get_repair_universe_governor().load_first_quote_dates_by_instrument(
+            instrument_ids
+        )
 
     def _resolve_repair_window_for_instrument(
-        self,
-        instrument: Dict[str, Any],
-        *,
-        start_date: Optional[date],
-        end_date: date,
-        mode: str,
-        config: Dict[str, Any],
+        self, instrument: Dict[str, Any], *, start_date: Optional[date], end_date: date,
+        mode: str, config: Dict[str, Any],
         lifecycle_evidence: Optional[Dict[str, Any]] = None,
         latest_quote_date: Optional[date] = None,
         first_quote_date: Optional[date] = None,
         override_lifecycle_filter: bool = False,
     ) -> Dict[str, Any]:
-        """Return lifecycle-aware repair window for one local instrument row."""
-        requested_start = start_date
-        requested_end = end_date
-        if override_lifecycle_filter:
-            return {
-                'eligible': True,
-                'start_date': requested_start,
-                'end_date': requested_end,
-                'reason': 'override',
-                'clipped': False,
-            }
-
-        start = requested_start
-        end = requested_end
-        status = str(instrument.get('status') or '').strip().lower()
-        instrument_type = str(instrument.get('type') or '').strip().lower()
-        exchange = str(instrument.get('exchange') or '').strip().upper()
-        is_active = instrument.get('is_active')
-        trading_status = instrument.get('trading_status')
-        listed = self._date_from_any(instrument.get('listed_date'))
-        delisted = self._date_from_any(instrument.get('delisted_date'))
-
-        if start is None:
-            start = listed
-        elif listed and start < listed:
-            start = listed
-
-        if start is None:
-            return {
-                'eligible': False,
-                'reason': 'missing_lifecycle_start',
-                'start_date': None,
-                'end_date': end,
-                'clipped': False,
-            }
-
-        if listed and listed > requested_end:
-            return {
-                'eligible': False,
-                'reason': 'before_listed_date',
-                'start_date': start,
-                'end_date': end,
-                'clipped': True,
-            }
-
-        if delisted and end > delisted:
-            end = delisted
-
-        index_states = set(config.get('skip_index_lifecycle_states') or set())
-        evidence = lifecycle_evidence or {}
-        evidence_state = str(evidence.get('lifecycle_state') or '').strip().lower()
-        lifecycle_state = evidence_state or status
-        index_lifecycle_boundary = (
-            self._date_from_any(evidence.get('_terminal_boundary'))
-            or self._date_from_any(evidence.get('last_quote_date'))
-            or self._date_from_any(evidence.get('effective_date'))
-            or delisted
+        return self._get_repair_universe_governor().resolve_repair_window_for_instrument(
+            instrument, start_date=start_date, end_date=end_date, mode=mode, config=config,
+            lifecycle_evidence=lifecycle_evidence, latest_quote_date=latest_quote_date,
+            first_quote_date=first_quote_date, override_lifecycle_filter=override_lifecycle_filter,
         )
-        index_lifecycle_boundary_reason = (
-            str(evidence.get('_terminal_boundary_reason') or '').strip()
-            if evidence else ''
-        )
-        index_lifecycle_evidence_detail = {
-            'source': evidence.get('source'),
-            'confidence': evidence.get('confidence'),
-            'boundary_date': (
-                index_lifecycle_boundary.isoformat()
-                if index_lifecycle_boundary else None
-            ),
-            'boundary_field': evidence.get('_terminal_boundary_field'),
-        } if evidence else {}
-        index_lifecycle_boundary_degraded = bool(evidence.get('_terminal_boundary_degraded'))
-        has_governed_index_boundary = bool(
-            instrument_type == 'index'
-            and exchange in {'SSE', 'SZSE'}
-            and evidence
-            and index_lifecycle_boundary
-            and not index_lifecycle_boundary_degraded
-        )
-
-        if (
-            instrument_type == 'index'
-            and exchange in {'SSE', 'SZSE'}
-            and status in {'delisted', 'inactive', 'calculation_terminated'}
-            and delisted is not None
-            and latest_quote_date is not None
-            and latest_quote_date < delisted
-            and delisted - latest_quote_date <= timedelta(days=7)
-            and not has_governed_index_boundary
-        ):
-            if requested_start and requested_start > latest_quote_date:
-                return {
-                    'eligible': False,
-                    'reason': 'index_delisted_after_last_quote_fallback',
-                    'start_date': start,
-                    'end_date': latest_quote_date,
-                    'clipped': True,
-                    'degraded_fallback': True,
-                }
-            if end > latest_quote_date:
-                end = latest_quote_date
-                lifecycle_state = 'index_delisted_last_quote_fallback'
-
-        if (
-            exchange == 'HKEX'
-            and instrument_type == 'stock'
-            and status == 'active'
-            and trading_status in (None, 1, True, '1')
-            and listed is None
-        ):
-            if first_quote_date is None:
-                return {
-                    'eligible': False,
-                    'reason': 'hkex_missing_listed_date_no_local_quote',
-                    'start_date': start,
-                    'end_date': end,
-                    'clipped': False,
-                }
-            if first_quote_date > requested_end:
-                return {
-                    'eligible': False,
-                    'reason': 'hkex_before_local_first_quote',
-                    'start_date': start,
-                    'end_date': end,
-                    'clipped': True,
-                }
-            if start < first_quote_date:
-                start = first_quote_date
-                lifecycle_state = 'hkex_missing_listed_date_local_first_quote'
-
-        if instrument_type == 'index' and lifecycle_state in index_states:
-            if index_lifecycle_boundary:
-                if end > index_lifecycle_boundary:
-                    end = index_lifecycle_boundary
-                if index_lifecycle_boundary_reason:
-                    lifecycle_state = index_lifecycle_boundary_reason
-            else:
-                return {
-                    'eligible': False,
-                    'reason': f'index_lifecycle_{lifecycle_state}',
-                    'start_date': start,
-                    'end_date': end,
-                    'clipped': False,
-                    'evidence': index_lifecycle_evidence_detail,
-                }
-
-        if (
-            instrument_type == 'index'
-            and exchange in {'SSE', 'SZSE'}
-            and lifecycle_state not in index_states
-            and lifecycle_state != 'index_delisted_last_quote_fallback'
-            and not has_governed_index_boundary
-            and config.get('enable_local_stale_no_quote', True)
-        ):
-            stale_days = int(config.get('stale_no_quote_trading_days', 10) or 10)
-            if latest_quote_date is not None and requested_end > latest_quote_date + timedelta(days=stale_days):
-                if end > latest_quote_date:
-                    end = latest_quote_date
-                lifecycle_state = 'index_lifecycle_stale_no_quote_fallback'
-
-        if (
-            exchange == 'HKEX'
-            and instrument_type == 'stock'
-            and trading_status in (0, '0', False)
-            and status == 'suspended'
-        ):
-            if latest_quote_date is not None:
-                if requested_start and requested_start > latest_quote_date:
-                    return {
-                        'eligible': False,
-                        'reason': 'hkex_suspended_after_last_quote',
-                        'start_date': start,
-                        'end_date': end,
-                        'clipped': True,
-                    }
-                if end > latest_quote_date:
-                    end = latest_quote_date
-                    lifecycle_state = 'hkex_suspended'
-            else:
-                return {
-                    'eligible': False,
-                    'reason': 'hkex_suspended_no_local_quote',
-                    'start_date': start,
-                    'end_date': end,
-                    'clipped': False,
-                }
-
-        if (
-            mode in {'historical_backfill', 'dry_run'}
-            and instrument_type == 'stock'
-            and exchange in {'SSE', 'SZSE', 'BSE'}
-            and is_active in (False, 0, '0')
-            and not delisted
-            and status not in {'active', 'active_quote'}
-            and config.get('enable_a_share_stock_last_quote_fallback', True)
-            and latest_quote_date is not None
-        ):
-            if requested_start and requested_start > latest_quote_date:
-                return {
-                    'eligible': False,
-                    'reason': 'a_share_stock_after_last_quote_fallback',
-                    'start_date': start,
-                    'end_date': latest_quote_date,
-                    'clipped': True,
-                    'degraded_fallback': True,
-                }
-            if end > latest_quote_date:
-                end = latest_quote_date
-            lifecycle_state = 'a_share_stock_delisted_last_quote_fallback'
-
-        if mode == 'current_repair':
-            if is_active in (False, 0, '0'):
-                return {
-                    'eligible': False,
-                    'reason': 'inactive_master_status',
-                    'start_date': start,
-                    'end_date': end,
-                    'clipped': False,
-                }
-            if (
-                config.get('current_repair_requires_tradable', True)
-                and trading_status not in (None, 1, True, '1')
-            ):
-                return {
-                    'eligible': False,
-                    'reason': 'non_tradable_master_status',
-                    'start_date': start,
-                    'end_date': end,
-                    'clipped': False,
-                }
-
-        if mode in {'historical_backfill', 'dry_run'}:
-            inactive_without_boundary = (
-                is_active in (False, 0, '0')
-                and not delisted
-                and not index_lifecycle_boundary
-                and lifecycle_state != 'a_share_stock_delisted_last_quote_fallback'
-                and status not in {'active', 'active_quote'}
-            )
-            if inactive_without_boundary:
-                return {
-                    'eligible': False,
-                    'reason': 'inactive_without_lifecycle_boundary',
-                    'start_date': start,
-                    'end_date': end,
-                    'clipped': False,
-                }
-
-        if start > end:
-            if listed and listed > requested_end:
-                reason = 'before_listed_date'
-            elif instrument_type == 'index' and str(lifecycle_state).startswith('index_lifecycle_'):
-                reason = lifecycle_state
-            elif instrument_type == 'index' and lifecycle_state in index_states | {'stale_no_quote'}:
-                reason = index_lifecycle_boundary_reason or f'index_lifecycle_{lifecycle_state}'
-            elif lifecycle_state == 'index_delisted_last_quote_fallback':
-                reason = 'index_delisted_after_last_quote_fallback'
-            elif delisted and requested_start and requested_start > delisted:
-                reason = 'after_delisted_date'
-            else:
-                reason = 'outside_lifecycle_window'
-            return {
-                'eligible': False,
-                'reason': reason,
-                'start_date': start,
-                'end_date': end,
-                'clipped': True,
-                'evidence': index_lifecycle_evidence_detail,
-                'degraded_fallback': (
-                    bool(index_lifecycle_boundary_degraded)
-                    or reason.endswith('_fallback')
-                ),
-            }
-
-        return {
-            'eligible': True,
-            'start_date': start,
-            'end_date': end,
-            'reason': lifecycle_state if lifecycle_state else 'eligible',
-            'clipped': start != requested_start or end != requested_end,
-            'evidence': index_lifecycle_evidence_detail,
-            'degraded_fallback': (
-                bool(index_lifecycle_boundary_degraded)
-                or str(lifecycle_state).endswith('_fallback')
-            ),
-        }
 
     async def filter_repair_universe(
-        self,
-        instruments: List[Dict[str, Any]],
-        *,
-        start_date: Optional[date],
-        end_date: date,
-        mode: Optional[str] = None,
+        self, instruments: List[Dict[str, Any]], *, start_date: Optional[date],
+        end_date: date, mode: Optional[str] = None,
         instrument_ids: Optional[List[str]] = None,
-        override_lifecycle_filter: bool = False,
-        limit: Optional[int] = None,
+        override_lifecycle_filter: bool = False, limit: Optional[int] = None,
         dry_run: bool = False,
-    ) -> Tuple[List[Dict[str, Any]], Dict[str, Any]]:
-        """Filter and clip local repair/backfill instruments by lifecycle state."""
-        config = self._get_repair_universe_governance_config()
-        normalized_mode = self._normalize_repair_universe_mode(
-            mode or config.get('default_mode'),
-            dry_run=dry_run,
+    ) -> Dict[str, Any]:
+        return await self._get_repair_universe_governor().filter_repair_universe(
+            instruments, start_date=start_date, end_date=end_date, mode=mode,
+            instrument_ids=instrument_ids, override_lifecycle_filter=override_lifecycle_filter,
+            limit=limit, dry_run=dry_run,
         )
-        override_lifecycle_filter = (
-            bool(override_lifecycle_filter) or normalized_mode == 'override'
-        )
-        self._validate_repair_universe_override(
-            override_lifecycle_filter=override_lifecycle_filter,
-            instrument_ids=instrument_ids,
-            limit=limit,
-            config=config,
-        )
-
-        diagnostics = self._build_repair_universe_diagnostics(
-            mode=normalized_mode,
-            start_date=start_date,
-            end_date=end_date,
-            override_lifecycle_filter=override_lifecycle_filter,
-            enabled=bool(config.get('enabled', True)),
-        )
-        diagnostics['input_instrument_count'] = len(instruments or [])
-
-        if not config.get('enabled', True):
-            eligible = [dict(item) for item in (instruments or [])]
-            diagnostics['eligible_instrument_count'] = len(eligible)
-            return eligible, diagnostics
-
-        if instrument_ids:
-            requested_ids = {str(item).strip() for item in instrument_ids if str(item).strip()}
-            instruments = [
-                item for item in (instruments or [])
-                if item.get('instrument_id') in requested_ids
-            ]
-
-        if limit is not None and int(limit) > 0:
-            instruments = list(instruments or [])[:int(limit)]
-
-        states = list(config.get('skip_index_lifecycle_states') or [])
-        exchanges = sorted({
-            str(item.get('exchange')).upper()
-            for item in (instruments or [])
-            if item.get('exchange')
-        })
-        evidence_by_id = await self._load_index_lifecycle_evidence_by_instrument(
-            exchanges,
-            states,
-        )
-        first_quote_dates_by_id = await self._load_first_quote_dates_by_instrument([
-            item.get('instrument_id')
-            for item in instruments or []
-            if str(item.get('exchange') or '').upper() == 'HKEX'
-            and str(item.get('type') or '').lower() == 'stock'
-            and str(item.get('status') or '').lower() == 'active'
-            and item.get('trading_status') in (None, 1, True, '1')
-            and not self._date_from_any(item.get('listed_date'))
-            and item.get('instrument_id')
-        ])
-
-        eligible: List[Dict[str, Any]] = []
-        index_stale_checked = 0
-        for instrument in instruments or []:
-            latest_quote_date = None
-            instrument_type = str(instrument.get('type') or '').lower()
-            exchange = str(instrument.get('exchange') or '').upper()
-            if (
-                (
-                    instrument_type == 'index'
-                    and exchange in {'SSE', 'SZSE'}
-                    and config.get('enable_local_stale_no_quote', True)
-                )
-                or (
-                    instrument_type == 'stock'
-                    and exchange in {'SSE', 'SZSE', 'BSE'}
-                    and instrument.get('is_active') in (False, 0, '0')
-                    and not self._date_from_any(instrument.get('delisted_date'))
-                    and str(instrument.get('status') or '').lower()
-                    not in {'active', 'active_quote'}
-                    and config.get(
-                        'enable_a_share_stock_last_quote_fallback', True
-                    )
-                )
-                or (
-                    instrument_type == 'stock'
-                    and exchange == 'HKEX'
-                    and str(instrument.get('status') or '').lower() == 'suspended'
-                    and instrument.get('trading_status') in (0, '0', False)
-                )
-            ):
-                try:
-                    latest_quote_date = self._date_from_any(
-                        await self.db_ops.get_latest_quote_date(instrument.get('instrument_id'))
-                    )
-                    if instrument_type == 'index':
-                        index_stale_checked += 1
-                except Exception as exc:
-                    diagnostics['warnings'].append(
-                        f"latest quote lookup failed for {instrument.get('instrument_id')}: {exc}"
-                    )
-
-            window = self._resolve_repair_window_for_instrument(
-                instrument,
-                start_date=start_date,
-                end_date=end_date,
-                mode=normalized_mode,
-                config=config,
-                lifecycle_evidence=evidence_by_id.get(instrument.get('instrument_id')),
-                latest_quote_date=latest_quote_date,
-                first_quote_date=first_quote_dates_by_id.get(instrument.get('instrument_id')),
-                override_lifecycle_filter=override_lifecycle_filter,
-            )
-            if not window.get('eligible'):
-                diagnostics['skipped_instrument_count'] += 1
-                self._record_repair_universe_skip(
-                    diagnostics,
-                    reason=window.get('reason', 'outside_lifecycle_window'),
-                    instrument=instrument,
-                    start_date=window.get('start_date'),
-                    end_date=window.get('end_date'),
-                    evidence=window.get('evidence'),
-                )
-                if window.get('degraded_fallback'):
-                    diagnostics['degraded_fallback_count'] += 1
-                    self._record_repair_degraded_fallback(
-                        diagnostics, instrument, window
-                    )
-                continue
-
-            item = dict(instrument)
-            item['_repair_start_date'] = window.get('start_date')
-            item['_repair_end_date'] = window.get('end_date')
-            item['_repair_universe_reason'] = window.get('reason')
-            item['_repair_universe_clipped'] = bool(window.get('clipped'))
-            if window.get('clipped'):
-                diagnostics['clipped_instrument_count'] += 1
-                self._record_repair_universe_clip(
-                    diagnostics,
-                    reason=window.get('reason', 'outside_lifecycle_window'),
-                    instrument=instrument,
-                    start_date=window.get('start_date'),
-                    end_date=window.get('end_date'),
-                    evidence=window.get('evidence'),
-                )
-            if window.get('degraded_fallback'):
-                diagnostics['degraded_fallback_count'] += 1
-                self._record_repair_degraded_fallback(
-                    diagnostics, instrument, window
-                )
-            eligible.append(item)
-
-        if (
-            index_stale_checked == 0
-            and any(str(item.get('type') or '').lower() == 'index' for item in instruments or [])
-        ):
-            diagnostics['warnings'].append(
-                'index lifecycle stale-no-quote diagnostics were not evaluated for this universe'
-            )
-
-        fallback_warning_threshold = int(
-            config.get('max_degraded_lifecycle_fallbacks_before_warning', 0) or 0
-        )
-        if int(diagnostics.get('degraded_fallback_count', 0) or 0) > fallback_warning_threshold:
-            diagnostics['warnings'].append(
-                "degraded index lifecycle fallback used "
-                f"{diagnostics.get('degraded_fallback_count', 0)} times"
-            )
-
-        diagnostics['eligible_instrument_count'] = len(eligible)
-        return eligible, diagnostics
 
     async def _is_gap_lifecycle_eligible(
-        self,
-        gap: DataGapInfo,
-        instrument: Dict[str, Any],
-        *,
-        mode: str = 'historical_backfill',
-        override_lifecycle_filter: bool = False,
-    ) -> Tuple[bool, Optional[date], Optional[date], str]:
-        """Re-check one persisted gap before source routing."""
-        config = self._get_repair_universe_governance_config()
-        evidence_by_id = await self._load_index_lifecycle_evidence_by_instrument(
-            [gap.exchange],
-            list(config.get('skip_index_lifecycle_states') or []),
-        )
-        latest_quote_date = None
-        first_quote_date = None
-        if (
-            str(instrument.get('type') or '').lower() == 'index'
-            and str(instrument.get('exchange') or gap.exchange).upper() in {'SSE', 'SZSE'}
-            and config.get('enable_local_stale_no_quote', True)
-        ):
-            try:
-                latest_quote_date = self._date_from_any(
-                    await self.db_ops.get_latest_quote_date(instrument.get('instrument_id'))
-                )
-            except Exception:
-                latest_quote_date = None
-        if (
-            str(instrument.get('type') or '').lower() == 'stock'
-            and str(instrument.get('exchange') or gap.exchange).upper() == 'HKEX'
-            and str(instrument.get('status') or '').lower() == 'active'
-            and instrument.get('trading_status') in (None, 1, True, '1')
-            and not self._date_from_any(instrument.get('listed_date'))
-        ):
-            first_quote_date = (
-                await self._load_first_quote_dates_by_instrument([instrument.get('instrument_id')])
-            ).get(instrument.get('instrument_id'))
-
-        window = self._resolve_repair_window_for_instrument(
-            instrument,
-            start_date=gap.gap_start,
-            end_date=gap.gap_end,
-            mode=self._normalize_repair_universe_mode(mode),
-            config=config,
-            lifecycle_evidence=evidence_by_id.get(instrument.get('instrument_id')),
-            latest_quote_date=latest_quote_date,
-            first_quote_date=first_quote_date,
-            override_lifecycle_filter=override_lifecycle_filter,
-        )
-        return (
-            bool(window.get('eligible')),
-            window.get('start_date'),
-            window.get('end_date'),
-            str(window.get('reason') or 'outside_lifecycle_window'),
+        self, gap: DataGapInfo, instrument: Dict[str, Any], *,
+        mode: str = 'historical_backfill', override_lifecycle_filter: bool = False,
+    ):
+        return await self._get_repair_universe_governor().is_gap_lifecycle_eligible(
+            gap, instrument, mode=mode, override_lifecycle_filter=override_lifecycle_filter
         )
 
     async def detect_data_gaps(
-        self,
-        exchanges: List[str],
-        start_date: date,
-        end_date: date,
-        *,
+        self, exchanges: List[str], start_date: date, end_date: date, *,
         instrument_types: Optional[List[str]] = None,
         instrument_ids: Optional[List[str]] = None,
         repair_universe_mode: Optional[str] = None,
         override_lifecycle_filter: bool = False,
         repair_universe_limit: Optional[int] = None,
-        dry_run: bool = False,
-        force_current_master_refresh: bool = False,
+        dry_run: bool = False, force_current_master_refresh: bool = False,
         current_master_refresh_scopes: Optional[List[str]] = None,
         include_diagnostics: bool = False,
-    ) -> Union[List[DataGapInfo], Dict[str, Any]]:
-        """检测数据缺口"""
-        gaps = []
-        mode = self._normalize_repair_universe_mode(repair_universe_mode, dry_run=dry_run)
-        merged_diagnostics = self._build_repair_universe_diagnostics(
-            mode=mode,
-            start_date=start_date,
-            end_date=end_date,
-            override_lifecycle_filter=override_lifecycle_filter or mode == 'override',
+    ):
+        return await self._get_gap_repair_service().detect_data_gaps(
+            exchanges, start_date, end_date, instrument_types=instrument_types,
+            instrument_ids=instrument_ids, repair_universe_mode=repair_universe_mode,
+            override_lifecycle_filter=override_lifecycle_filter,
+            repair_universe_limit=repair_universe_limit, dry_run=dry_run,
+            force_current_master_refresh=force_current_master_refresh,
+            current_master_refresh_scopes=current_master_refresh_scopes,
+            include_diagnostics=include_diagnostics,
         )
-        governance_result: Optional[Dict[str, Any]] = None
 
-        if force_current_master_refresh:
-            refresh_types = self._instrument_types_for_governance_scopes(
-                current_master_refresh_scopes,
-                instrument_types or self.data_config.get('instrument_types', ['stock', 'index']),
-            )
-            governance_result = await self._run_repair_current_master_refresh(
-                job_name='historical_repair_universe',
-                exchanges=exchanges,
-                instrument_types=refresh_types,
-                target_date=end_date,
-                scopes=current_master_refresh_scopes,
-            )
-            scopes = current_master_refresh_scopes or [
-                child.get('scope')
-                for child in (governance_result.get('children') or [])
-                if isinstance(child, dict) and child.get('scope')
-            ]
-            merged_diagnostics['current_master_refresh'] = {
-                'requested': True,
-                'status': governance_result.get('status'),
-                'scopes': scopes,
-                'operator_requested': True,
-            }
+    async def _detect_instrument_gaps(self, instrument: Dict, start_date: date, end_date: date):
+        return await self._get_gap_repair_service()._detect_instrument_gaps(
+            instrument, start_date, end_date
+        )
 
-        for exchange in exchanges:
-            try:
-                # Repair/backfill needs local inactive rows too, so lifecycle
-                # filtering can decide and report rather than silently dropping.
-                if hasattr(self.db_ops, 'get_repair_universe_instruments'):
-                    instruments = await self.db_ops.get_repair_universe_instruments(
-                        exchange,
-                        instrument_types=instrument_types,
-                    )
-                else:
-                    instruments = await self.db_ops.get_active_instruments(
-                        exchange,
-                        instrument_types=instrument_types,
-                    )
-                filtered_instruments, diagnostics = await self.filter_repair_universe(
-                    instruments,
-                    start_date=start_date,
-                    end_date=end_date,
-                    mode=mode,
-                    instrument_ids=instrument_ids,
-                    override_lifecycle_filter=override_lifecycle_filter,
-                    limit=repair_universe_limit,
-                    dry_run=dry_run,
-                )
-                for key in ('input_instrument_count', 'eligible_instrument_count',
-                            'clipped_instrument_count', 'skipped_instrument_count',
-                            'skipped_gap_segment_count', 'skipped_missing_days',
-                            'degraded_fallback_count'):
-                    merged_diagnostics[key] += int(diagnostics.get(key, 0) or 0)
-                merged_counter = Counter(merged_diagnostics.get('reason_distribution') or {})
-                merged_counter.update(diagnostics.get('reason_distribution') or {})
-                merged_diagnostics['reason_distribution'] = dict(merged_counter)
-                merged_clip_counter = Counter(
-                    merged_diagnostics.get('clip_reason_distribution') or {}
-                )
-                merged_clip_counter.update(diagnostics.get('clip_reason_distribution') or {})
-                merged_diagnostics['clip_reason_distribution'] = dict(merged_clip_counter)
-                sample_limit = int(
-                    self._get_repair_universe_governance_config().get('sample_limit', 10) or 0
-                )
-                if sample_limit > 0:
-                    merged_diagnostics['samples'].extend(
-                        diagnostics.get('samples', [])[
-                            : max(0, sample_limit - len(merged_diagnostics.get('samples') or []))
-                        ]
-                    )
-                    merged_diagnostics['clip_samples'].extend(
-                        diagnostics.get('clip_samples', [])[
-                            : max(0, sample_limit - len(merged_diagnostics.get('clip_samples') or []))
-                        ]
-                    )
-                merged_diagnostics['warnings'].extend(diagnostics.get('warnings') or [])
-                merged_diagnostics['errors'].extend(diagnostics.get('errors') or [])
-
-                for instrument in filtered_instruments:
-                    instrument_gaps = await self._detect_instrument_gaps(
-                        instrument,
-                        instrument.get('_repair_start_date') or start_date,
-                        instrument.get('_repair_end_date') or end_date,
-                    )
-                    gaps.extend(instrument_gaps)
-
-            except Exception as e:
-                dm_logger.error(f"Failed to detect gaps for {exchange}: {e}")
-                merged_diagnostics['errors'].append(f"{exchange}: {e}")
-
-        if include_diagnostics:
-            return {
-                'gaps': gaps,
-                'repair_universe': merged_diagnostics,
-                'instrument_master_governance': governance_result,
-            }
-        return gaps
-
-    async def _detect_instrument_gaps(self, instrument: Dict,
-                                    start_date: date, end_date: date) -> List[DataGapInfo]:
-        """检测单个股票的数据缺口"""
-        gaps = []
-
-        try:
-            # 获取股票的上市日期
-            listed_date = instrument.get('listed_date')
-            if start_date is None:
-                start_date = listed_date.date() if isinstance(listed_date, datetime) else listed_date
-                dm_logger.debug(f"Start date not specified, using listed date {listed_date} to be gap statistic start date")
-            elif listed_date:
-                start_date = max(start_date, listed_date.date() if isinstance(listed_date, datetime) else listed_date)
-
-            if start_date is None:
-                # Cannot determine start date, so skip
-                return []
-
-            # 获取股票的退市日期并限制 end_date
-            delisted_date = instrument.get('delisted_date')
-            if delisted_date:
-                delisted_date_val = delisted_date.date() if isinstance(delisted_date, datetime) else delisted_date
-                if isinstance(delisted_date_val, str):
-                    try:
-                        delisted_date_val = datetime.strptime(delisted_date_val[:10], "%Y-%m-%d").date()
-                    except ValueError:
-                        pass
-                
-                if isinstance(delisted_date_val, date) and end_date > delisted_date_val:
-                    dm_logger.debug(f"End date {end_date} is after delisted date {delisted_date_val}, capping end date.")
-                    end_date = delisted_date_val
-
-            if start_date > end_date:
-                # 如果上市日期比检测截止日还晚（或退市日比开始日还早），说明这段时间内该品种没有交易
-                return []
-
-            # 获取交易日历 (统一转换为date类型)
-            from utils.date_utils import normalize_date_range
-            start_date_for_query, end_date_for_query = normalize_date_range(start_date, end_date)
-
-            trading_days = await self.source_factory.get_trading_days(
-                instrument['exchange'], start_date_for_query, end_date_for_query
-            )
-
-            # 获取已有数据的日期
-            existing_dates = await self.db_ops.get_existing_data_dates(
-                instrument['instrument_id'], start_date, end_date
-            )
-
-            # 找出缺失的交易日
-            missing_dates = set(trading_days) - set(existing_dates)
-
-            if missing_dates:
-                # 将连续的缺失日期合并为缺口，并返回对应的日期列表
-                gap_ranges_with_dates = self._merge_consecutive_dates_with_details(sorted(missing_dates))
-
-                for gap_start, gap_end, gap_missing_dates in gap_ranges_with_dates:
-                    gap_days = (gap_end - gap_start).days + 1
-
-                    gaps.append(DataGapInfo(
-                        instrument_id=instrument['instrument_id'],
-                        symbol=instrument['symbol'],
-                        exchange=instrument['exchange'],
-                        gap_start=gap_start,
-                        gap_end=gap_end,
-                        gap_days=gap_days,
-                        gap_type='missing_data',
-                        severity=self._assess_gap_severity(gap_days),
-                        recommendation=self._get_gap_recommendation(gap_days),
-                        missing_dates=gap_missing_dates,
-                        instrument_type=instrument.get('type'),
-                    ))
-
-        except Exception as e:
-            dm_logger.error(f"Failed to detect gaps for {instrument['instrument_id']}: {e}")
-
-        return gaps
-
-    def _merge_consecutive_dates_with_details(self, dates: List[date]) -> List[Tuple[date, date, List[date]]]:
-        """合并连续日期为范围，并返回对应的日期列表"""
-        if not dates:
-            return []
-
-        ranges = []
-        start = dates[0]
-        end = dates[0]
-        current_range_dates = [dates[0]]
-
-        for current in dates[1:]:
-            if (current - end).days == 1:  # 连续日期
-                end = current
-                current_range_dates.append(current)
-            else:  # 不连续，开始新范围
-                ranges.append((start, end, current_range_dates.copy()))
-                start = end = current
-                current_range_dates = [current]
-
-        ranges.append((start, end, current_range_dates))
-        return ranges
+    def _merge_consecutive_dates_with_details(self, dates: List[date]):
+        return self._get_gap_repair_service()._merge_consecutive_dates_with_details(dates)
 
     def _assess_gap_severity(self, gap_days: int) -> str:
-        """评估缺口严重程度"""
-        if gap_days <= 1:
-            return 'low'
-        elif gap_days <= 5:
-            return 'medium'
-        elif gap_days <= 20:
-            return 'high'
-        else:
-            return 'critical'
+        from quote_maintenance.gap_repair_service import GapRepairService
+        return GapRepairService.assess_gap_severity(gap_days)
 
     def _get_gap_recommendation(self, gap_days: int) -> str:
-        """获取缺口处理建议"""
-        if gap_days <= 1:
-            return 'Monitor in next update'
-        elif gap_days <= 5:
-            return 'Schedule immediate fill'
-        elif gap_days <= 20:
-            return 'Prioritize for data completion'
-        else:
-            return 'Investigate cause - possible delisting or suspension'
+        from quote_maintenance.gap_repair_service import GapRepairService
+        return GapRepairService.get_gap_recommendation(gap_days)
 
     def build_gap_skip_key(self, instrument_id: str, gap_start: date, gap_end: date) -> str:
-        """构造缺口跳表 key。"""
-        return f"{instrument_id}|{gap_start.isoformat()}|{gap_end.isoformat()}"
+        from quote_maintenance.gap_repair_service import GapRepairService
+        return GapRepairService.build_gap_skip_key(instrument_id, gap_start, gap_end)
 
-    def is_gap_skipped(self, skip_set: Set[str], instrument_id: str,
-                       gap_start: date, gap_end: date) -> bool:
-        """检查指定缺口段是否已在跳表中。"""
-        return self.build_gap_skip_key(instrument_id, gap_start, gap_end) in skip_set
+    def is_gap_skipped(self, skip_set: Set[str], instrument_id: str, gap_start: date, gap_end: date) -> bool:
+        from quote_maintenance.gap_repair_service import GapRepairService
+        return GapRepairService.is_gap_skipped(skip_set, instrument_id, gap_start, gap_end)
 
-    async def load_gap_skip_set(self, min_fail_count: int = 1,
-                                ttl_days: int = 30) -> Set[str]:
-        """加载近期失败的缺口段，用于避免重复无效修复。"""
-        cutoff = (get_shanghai_time() - timedelta(days=ttl_days)).strftime('%Y-%m-%d %H:%M:%S')
-        sql = """
-        SELECT instrument_id, gap_start, gap_end
-        FROM gap_skip_list
-        WHERE fail_count >= :min_fail_count
-          AND last_attempted > :cutoff
-        """
-        rows = await self.db_ops.execute_read_query(
-            sql,
-            {'min_fail_count': min_fail_count, 'cutoff': cutoff}
+    async def load_gap_skip_set(self, min_fail_count: int = 1, ttl_days: int = 30) -> Set[str]:
+        return await self._get_gap_repair_service().load_gap_skip_set(
+            min_fail_count=min_fail_count, ttl_days=ttl_days
         )
-        return {
-            self.build_gap_skip_key(
-                row['instrument_id'],
-                datetime.strptime(row['gap_start'], '%Y-%m-%d').date(),
-                datetime.strptime(row['gap_end'], '%Y-%m-%d').date()
-            )
-            for row in rows
-        }
 
-    async def record_gap_skip(self, instrument_id: str, gap_start: date,
-                              gap_end: date, reason: str = 'no_data') -> None:
-        """记录失败缺口段，供后续任务短期跳过。"""
-        from sqlalchemy.future import select
+    async def record_gap_skip(
+        self, instrument_id: str, gap_start: date, gap_end: date, reason: str = 'no_data'
+    ) -> None:
+        return await self._get_gap_repair_service().record_gap_skip(
+            instrument_id, gap_start, gap_end, reason=reason
+        )
 
-        start_str = gap_start.isoformat()
-        end_str = gap_end.isoformat()
-        now = get_shanghai_time()
-
-        try:
-            async with self.db_ops.get_async_session() as session:
-                stmt = select(GapSkipDB).filter(
-                    GapSkipDB.instrument_id == instrument_id,
-                    GapSkipDB.gap_start == start_str,
-                    GapSkipDB.gap_end == end_str
-                )
-                result = await session.execute(stmt)
-                existing = result.scalar_one_or_none()
-
-                if existing:
-                    existing.fail_count += 1
-                    existing.reason = reason
-                    existing.last_attempted = now
-                else:
-                    session.add(GapSkipDB(
-                        instrument_id=instrument_id,
-                        gap_start=start_str,
-                        gap_end=end_str,
-                        fail_count=1,
-                        reason=reason,
-                        last_attempted=now,
-                        created_at=now
-                    ))
-
-                await session.commit()
-        except Exception as e:
-            dm_logger.warning(
-                "[DataManager] Failed to record gap skip %s %s~%s: %s",
-                instrument_id,
-                start_str,
-                end_str,
-                e
-            )
-
-    async def _generate_analysis_report(self, gaps: List[DataGapInfo]):
-        """生成分析报告"""
-        try:
-            report_dir = os.path.join(self.data_config.get('data_dir', 'data'), 'reports')
-            report_file = os.path.join(report_dir, f"data_analysis_{self.progress.batch_id}.json")
-
-            report_data = {
-                'batch_id': self.progress.batch_id,
-                'generated_at': get_shanghai_time().isoformat(),
-                'download_progress': {
-                    'total_instruments': self.progress.total_instruments,
-                    'processed_instruments': self.progress.processed_instruments,
-                    'successful_downloads': self.progress.successful_downloads,
-                    'failed_downloads': self.progress.failed_downloads,
-                    'total_quotes': self.progress.total_quotes,
-                    'success_rate': self.progress.get_success_rate(),
-                    'quality_score': self.progress.get_data_quality_score(),
-                    'data_gaps_detected': len(gaps)
-                },
-                'data_gaps': [
-                    {
-                        'instrument_id': gap.instrument_id,
-                        'symbol': gap.symbol,
-                        'exchange': gap.exchange,
-                        'gap_start': gap.gap_start.isoformat(),
-                        'gap_end': gap.gap_end.isoformat(),
-                        'gap_days': gap.gap_days,
-                        'gap_type': gap.gap_type,
-                        'severity': gap.severity,
-                        'recommendation': gap.recommendation
-                    }
-                    for gap in gaps
-                ],
-                'gap_summary': {
-                    'total_gaps': len(gaps),
-                    'by_severity': {
-                        severity: len([g for g in gaps if g.severity == severity])
-                        for severity in ['low', 'medium', 'high', 'critical']
-                    },
-                    'by_exchange': {
-                        exchange: len([g for g in gaps if g.exchange == exchange])
-                        for exchange in set(gap.exchange for gap in gaps)
-                    }
-                }
-            }
-
-            with open(report_file, 'w', encoding='utf-8') as f:
-                json.dump(report_data, f, ensure_ascii=False, indent=2)
-
-            dm_logger.info(f"Analysis report saved to {report_file}")
-
-        except Exception as e:
-            dm_logger.error(f"Failed to generate analysis report: {e}")
+    async def _generate_analysis_report(self, gaps: List[DataGapInfo]) -> Dict[str, Any]:
+        return await self._get_gap_repair_service().generate_analysis_report(gaps)
 
     async def fill_data_gaps(
-        self,
-        exchange: str = None,
-        severity_filter: List[str] = None,
-        start_date: Optional[date] = None,
-        end_date: Optional[date] = None,
+        self, exchange: str = None, severity_filter: List[str] = None,
+        start_date: Optional[date] = None, end_date: Optional[date] = None,
         instrument_ids: Optional[List[str]] = None,
         gap_type_filter: Optional[List[str]] = None,
-        max_gap_days: Optional[int] = None,
-        dry_run: bool = False,
+        max_gap_days: Optional[int] = None, dry_run: bool = False,
         repair_universe_mode: Optional[str] = None,
         override_lifecycle_filter: bool = False,
         repair_universe_limit: Optional[int] = None,
         force_current_master_refresh: bool = False,
-    ):
-        """填补数据缺口"""
-        try:
-            dm_logger.info("Starting data gap filling process...")
-
-            if end_date is None:
-                end_date = date.today()
-
-            exchanges = [exchange] if exchange else ['SSE', 'SZSE', 'BSE']
-
-            # 获取需要填补的缺口
-            gap_result = await self.detect_data_gaps(
-                exchanges,
-                start_date,
-                end_date,
-                instrument_ids=instrument_ids,
-                repair_universe_mode=repair_universe_mode,
-                override_lifecycle_filter=override_lifecycle_filter,
-                repair_universe_limit=repair_universe_limit,
-                dry_run=dry_run,
-                force_current_master_refresh=force_current_master_refresh,
-                include_diagnostics=True,
-            )
-            gaps = gap_result['gaps']
-
-            # 过滤严重程度
-            if severity_filter:
-                gaps = [g for g in gaps if g.severity in severity_filter]
-            if gap_type_filter:
-                gaps = [g for g in gaps if g.gap_type in gap_type_filter]
-            if max_gap_days is not None:
-                gaps = [g for g in gaps if g.gap_days <= max_gap_days]
-
-            dm_logger.info(f"Found {len(gaps)} gaps to fill")
-
-            filled_count = 0
-            for gap in gaps:
-                try:
-                    if not dry_run:
-                        success = await self._fill_single_gap(gap)
-                        if success:
-                            filled_count += 1
-
-                    # API限流
-                    await asyncio.sleep(1.0)
-
-                except Exception as e:
-                    dm_logger.error(f"Failed to fill gap for {gap.instrument_id}: {e}")
-
-            return {
-                'status': 'success',
-                'dry_run': dry_run,
-                'gaps_detected': len(gap_result['gaps']),
-                'gaps_selected': len(gaps),
-                'filled_count': filled_count,
-                'repair_universe': gap_result.get('repair_universe', {}),
-                'instrument_master_governance': gap_result.get('instrument_master_governance'),
-            }
-
-        except Exception as e:
-            dm_logger.error(f"Data gap filling failed: {e}")
-            return {
-                'status': 'error',
-                'error': str(e),
-                'dry_run': dry_run,
-                'gaps_detected': 0,
-                'gaps_selected': 0,
-                'filled_count': 0,
-            }
+    ) -> Dict[str, Any]:
+        return await self._get_gap_repair_service().fill_data_gaps(
+            exchange=exchange, severity_filter=severity_filter,
+            start_date=start_date, end_date=end_date, instrument_ids=instrument_ids,
+            gap_type_filter=gap_type_filter, max_gap_days=max_gap_days, dry_run=dry_run,
+            repair_universe_mode=repair_universe_mode,
+            override_lifecycle_filter=override_lifecycle_filter,
+            repair_universe_limit=repair_universe_limit,
+            force_current_master_refresh=force_current_master_refresh,
+        )
 
     async def _fill_single_gap(self, gap: DataGapInfo) -> bool:
-        """填补单个数据缺口"""
-        try:
-            # 获取股票信息
-            instrument = await self.db_ops.get_instrument_info(instrument_id=gap.instrument_id)
-            converted_id = None
-            if not instrument:
-                try:
-                    converted_id = convert_to_database_format(gap.instrument_id)
-                except Exception:
-                    converted_id = None
+        return await self._get_gap_repair_service().fill_single_gap(gap)
 
-                if converted_id and converted_id != gap.instrument_id:
-                    instrument = await self.db_ops.get_instrument_info(instrument_id=converted_id)
+    async def get_quotes(
+        self, instrument_id: Optional[str] = None, symbol: Optional[str] = None,
+        start_date: Optional[datetime] = None, end_date: Optional[datetime] = None,
+        include_quality: bool = True, return_format: str = 'pandas',
+    ):
+        return await self._get_quote_maintenance_service().get_quotes(
+            instrument_id=instrument_id, symbol=symbol,
+            start_date=start_date, end_date=end_date,
+            include_quality=include_quality, return_format=return_format,
+        )
 
-            if not instrument and gap.symbol:
-                instrument = await self.db_ops.get_instrument_info(symbol=gap.symbol)
-            if not instrument:
-                dm_logger.warning(
-                    f"[DataManager] Gap fill skipped: instrument not found {gap.instrument_id}"
-                )
-                return False
-
-            eligible, clipped_start, clipped_end, lifecycle_reason = await self._is_gap_lifecycle_eligible(
-                gap,
-                instrument,
-                mode='historical_backfill',
-            )
-            if not eligible:
-                dm_logger.info(
-                    "[DataManager] Gap fill lifecycle-skipped: %s %s~%s reason=%s",
-                    gap.instrument_id,
-                    gap.gap_start,
-                    gap.gap_end,
-                    lifecycle_reason,
-                )
-                return False
-
-            effective_gap_start = clipped_start or gap.gap_start
-            effective_gap_end = clipped_end or gap.gap_end
-            start_date = datetime.combine(effective_gap_start, datetime.min.time())
-            end_date = datetime.combine(effective_gap_end, datetime.max.time())
-
-            # 从数据源获取缺失数据
-            source_instrument_id = gap.instrument_id
-            if converted_id and converted_id != gap.instrument_id:
-                source_instrument_id = converted_id
-            quote_symbol = gap.symbol or instrument.get('symbol')
-
-            data = await self.source_factory.get_daily_data(
-                gap.exchange,
-                source_instrument_id,
-                quote_symbol,
-                start_date,
-                end_date,
-                instrument_type=instrument.get('type', 'stock'),
-                source_symbol=instrument.get('source_symbol') or '',
-            )
-
-            if data:
-                target_dates = {
-                    missing_date
-                    for missing_date in (gap.missing_dates or [])
-                    if effective_gap_start <= missing_date <= effective_gap_end
-                }
-                if not target_dates:
-                    current_date = effective_gap_start
-                    while current_date <= effective_gap_end:
-                        target_dates.add(current_date)
-                        current_date += timedelta(days=1)
-                fetched_dates = {
-                    parsed_date
-                    for quote in data
-                    for parsed_date in [
-                        self._date_from_any(
-                            quote.get('time')
-                            or quote.get('date')
-                            or quote.get('trade_date')
-                        )
-                    ]
-                    if parsed_date is not None
-                }
-                if target_dates and not target_dates.issubset(fetched_dates):
-                    missing_after_fetch = sorted(target_dates - fetched_dates)
-                    dm_logger.warning(
-                        "[DataManager] Gap fill data did not cover requested dates: "
-                        "%s requested=%s fetched=%s still_missing=%s",
-                        gap.instrument_id,
-                        sorted(target_dates),
-                        sorted(fetched_dates),
-                        missing_after_fetch,
-                    )
-                    return False
-                dm_logger.info(
-                    f"[DataManager] Gap fill data fetched: {gap.instrument_id} "
-                    f"{effective_gap_start} to {effective_gap_end}, rows={len(data)}"
-                )
-                # 必要目标日期先过三态日历评估：存在 unknown 目标日不宣称补缺完成
-                if self._supports_strict_equity_calendar() and target_dates:
-                    from utils.equity_trading_calendar import (
-                        assess_required_calendar_dates,
-                        is_equity_calendar_exchange,
-                    )
-                    if is_equity_calendar_exchange(gap.exchange):
-                        gap_statuses = await self.resolve_equity_calendar_statuses(gap.exchange, target_dates)
-                        gap_assessment = assess_required_calendar_dates(gap.exchange, target_dates, gap_statuses)
-                        if gap_assessment.has_calendar_blocker:
-                            dm_logger.warning(
-                                "[DataManager] Gap fill blocked by unknown calendar date(s) for %s: %s",
-                                gap.instrument_id,
-                                gap_assessment.blockers,
-                            )
-                            return False
-                        target_dates = set(gap_assessment.open_dates)
-                # 保存数据（经过统一三态日历写入围栏）
-                for quote in data:
-                    quote['instrument_id'] = instrument.get('instrument_id')
-                success, _filter_result = await self._gate_and_save_daily_quotes(
-                    data,
-                    exchange=gap.exchange,
-                    start_date=effective_gap_start,
-                    end_date=effective_gap_end,
-                    instrument_type=instrument.get('type', 'stock'),
-                )
-                if success:
-                    saved_dates = {
-                        self._date_from_any(existing_date)
-                        for existing_date in await self.db_ops.get_existing_data_dates(
-                            instrument.get('instrument_id'),
-                            effective_gap_start,
-                            effective_gap_end,
-                        )
-                    }
-                    saved_dates.discard(None)
-                    if target_dates and not target_dates.issubset(saved_dates):
-                        still_missing = sorted(target_dates - saved_dates)
-                        dm_logger.warning(
-                            "[DataManager] Gap fill save did not persist requested dates: "
-                            "%s requested=%s saved=%s still_missing=%s",
-                            gap.instrument_id,
-                            sorted(target_dates),
-                            sorted(saved_dates),
-                            still_missing,
-                        )
-                        return False
-                    dm_logger.info(f"Filled gap for {gap.symbol}: {effective_gap_start} to {effective_gap_end}")
-
-                    # 同步复权因子（仅限股票, 与 update_daily_data 逻辑保持一致）
-                    if instrument.get('type', 'stock') == 'stock':
-                        try:
-                            factors = await self.source_factory.get_adjustment_factors(
-                                gap.exchange,
-                                instrument.get('instrument_id'),
-                                source_symbol,
-                                start_date,
-                                end_date,
-                            )
-                            if factors:
-                                await self._persist_adjustment_factor_batch(
-                                    gap.exchange, factors
-                                )
-                        except Exception as factor_e:
-                            dm_logger.debug(
-                                "[DataManager] Factor sync skipped during gap fill for %s: %s",
-                                gap.instrument_id, factor_e
-                            )
-
-                    return True
-                dm_logger.warning(
-                    f"[DataManager] Gap fill save failed: {gap.instrument_id} "
-                    f"{effective_gap_start} to {effective_gap_end}"
-                )
-            else:
-                dm_logger.warning(
-                    f"[DataManager] Gap fill returned no data: {gap.instrument_id} "
-                    f"{effective_gap_start} to {effective_gap_end}"
-                )
-
-            return False
-
-        except Exception as e:
-            dm_logger.error(f"Failed to fill gap for {gap.instrument_id}: {e}")
-            return False
-
-    async def get_quotes(self, instrument_id: Optional[str] = None, symbol: Optional[str] = None,
-                               start_date: Optional[datetime] = None, end_date: Optional[datetime] = None,
-                               include_quality: bool = True,
-                               return_format: str = 'pandas') -> Union[pd.DataFrame, List[Dict[str, Any]], str]:
-        """获取行情数据"""
-        try:
-            # 参数验证
-            if instrument_id:
-                instrument_id = DataValidator.validate_instrument_id(instrument_id)
-                instrument_id = convert_to_database_format(instrument_id)
-            if symbol:
-                symbol = DataValidator.validate_symbol(symbol)
-
-            start_date, end_date = DataValidator.validate_date_range(start_date, end_date)
-
-            if not (instrument_id or symbol):
-                raise ValueError("Either instrument_id or symbol must be provided")
-
-            # 从数据库获取
-            data = await self.db_ops.get_daily_quotes(
-                instrument_id=instrument_id,
-                symbol=symbol,
-                start_date=start_date,
-                end_date=end_date,
-                include_quality=include_quality
-            )
-
-            return self._format_response(data, return_format)
-
-        except Exception as e:
-            dm_logger.error(f"[DataManager] Failed to get quotes: {e}")
-            raise
-
-    async def download_single_instrument_data(self, instrument_id: str, instrument_info: dict,
-                                             start_date: date, end_date: date, resume: bool = True) -> bool:
-        """下载指定股票的历史数据"""
-        try:
-            dm_logger.info(f"[DataManager] Starting single instrument download: {instrument_id}")
-
-            # 转换为数据库格式
-            db_instrument_id = convert_to_database_format(instrument_id)
-            dm_logger.info(f"[DataManager] Converting instrument ID: {instrument_id} -> {db_instrument_id}")
-
-            # 初始化数据源工厂
-            if not hasattr(self, 'source_factory') or not self.source_factory:
-                from data_sources.source_factory import DataSourceFactory
-                self.source_factory = DataSourceFactory(self.db_ops)
-                await self.source_factory.initialize()
-
-            # 获取该股票的主要数据源
-            exchange = instrument_info.get('exchange')
-            primary_source = await self.source_factory.ensure_primary_source_ready(exchange) if hasattr(self.source_factory, 'ensure_primary_source_ready') else self.source_factory.get_primary_source(exchange)
-
-            if not primary_source:
-                dm_logger.error(f"[DataManager] No data source available for exchange: {exchange}")
-                return False
-
-            dm_logger.info(f"[DataManager] Using data source: {primary_source.name}")
-
-            # 获取交易日历 (统一转换为date类型)
-            from utils.date_utils import normalize_date_range
-            from utils.equity_trading_calendar import (
-                assess_required_calendar_dates,
-                enumerate_calendar_dates,
-                is_equity_calendar_exchange,
-            )
-            start_date_for_query, end_date_for_query = normalize_date_range(start_date, end_date)
-
-            has_unknown_required_dates = False
-            calendar_statuses_map = None
-            if is_equity_calendar_exchange(exchange) and self._supports_strict_equity_calendar():
-                span_dates = enumerate_calendar_dates(start_date_for_query, end_date_for_query)
-                calendar_statuses_map = await self.resolve_equity_calendar_statuses(exchange, span_dates)
-                assessment = assess_required_calendar_dates(exchange, span_dates, calendar_statuses_map)
-                has_unknown_required_dates = assessment.has_calendar_blocker
-                trading_days = list(assessment.open_dates)
-                if has_unknown_required_dates:
-                    dm_logger.warning(
-                        "[DataManager] Single instrument download has unknown calendar date(s) for %s: %s",
-                        instrument_id,
-                        assessment.blockers[:5],
-                    )
-            else:
-                trading_days = await self.source_factory.get_trading_days(exchange, start_date_for_query, end_date_for_query)
-            dm_logger.info(f"[DataManager] Found {len(trading_days)} trading days")
-
-            # 获取已有数据的日期
-            existing_dates = await self.db_ops.get_existing_data_dates(db_instrument_id, start_date, end_date)
-            dm_logger.info(f"[DataManager] Found {len(existing_dates)} existing data records")
-
-            # 计算需要下载的交易日
-            missing_dates = set(trading_days) - set(existing_dates)
-
-            if not missing_dates:
-                if has_unknown_required_dates:
-                    dm_logger.warning(
-                        "[DataManager] Single instrument download blocked by unknown calendar dates for %s",
-                        instrument_id,
-                    )
-                    return False
-                dm_logger.info(f"[DataManager] No missing data for {instrument_id}")
-                return True
-
-            dm_logger.info(f"[DataManager] Need to download {len(missing_dates)} trading days")
-
-            # 按时间顺序排列缺失日期
-            sorted_missing_dates = sorted(missing_dates)
-
-            # 获取下载范围并转换为datetime
-            download_start = datetime.combine(sorted_missing_dates[0], datetime.min.time())
-            download_end = datetime.combine(sorted_missing_dates[-1], datetime.max.time())
-
-            dm_logger.info(f"[DataManager] Downloading data from {download_start.date()} to {download_end.date()}")
-
-            try:
-                # 一次性下载所有数据（直接调用源，保存前必须经过三态日历写入围栏）
-                data = await primary_source.get_daily_data(
-                    instrument_id=instrument_id,
-                    symbol=instrument_info.get('symbol'),
-                    start_date=download_start,
-                    end_date=download_end
-                )
-
-                if data and len(data) > 0:
-                    # 确保数据中包含正确的instrument_id
-                    for quote in data:
-                        quote['instrument_id'] = db_instrument_id
-
-                    # 保存数据到数据库（统一三态日历准入）
-                    success, filter_result = await self._gate_and_save_daily_quotes(
-                        data,
-                        exchange=exchange,
-                        start_date=download_start.date(),
-                        end_date=download_end.date(),
-                        instrument_type=instrument_info.get('type', 'stock'),
-                        calendar_statuses=calendar_statuses_map,
-                    )
-
-                    if success:
-                        saved_count = len(filter_result.admitted)
-                        dm_logger.info(f"[DataManager] Saved {saved_count} records for {instrument_id}")
-
-                        # 统计结果
-                        total_required = len(missing_dates)
-                        success_rate = (saved_count / total_required * 100) if total_required > 0 else 0
-
-                        dm_logger.info(f"[DataManager] Single instrument download completed: {instrument_id}")
-                        dm_logger.info(f"[DataManager] Success: {saved_count}/{total_required} ({success_rate:.1f}%)")
-
-                        return (not has_unknown_required_dates) and success_rate >= 80.0  # 80%以上成功率且无日历阻塞认为成功
-                    else:
-                        dm_logger.error(f"[DataManager] Failed to save data for {instrument_id}")
-                        return False
-                else:
-                    dm_logger.warning(f"[DataManager] No data returned for {instrument_id}")
-                    return False
-
-            except Exception as e:
-                dm_logger.error(f"[DataManager] Failed to download {instrument_id}: {e}")
-                return False
-
-        except Exception as e:
-            dm_logger.error(f"[DataManager] Failed to download single instrument {instrument_id}: {e}")
-            return False
+    async def download_single_instrument_data(
+        self, instrument_id: str, instrument_info: dict,
+        start_date: date, end_date: date, resume: bool = True,
+    ) -> bool:
+        return await self._get_quote_maintenance_service().download_single_instrument_data(
+            instrument_id, instrument_info, start_date, end_date, resume=resume
+        )
 
     async def get_system_status(self) -> Dict[str, Any]:
         """获取标准系统状态"""
@@ -13931,248 +11748,15 @@ class DataManager:
             dm_logger.error(f"[DataManager] Failed to get system status: {e}")
             return {'error': str(e)}
 
-    async def _generate_download_report(self, exchanges: List[str]) -> dict:
-        """生成详细的下载报告"""
-        try:
-            dm_logger.info("[DataManager] Generating detailed download report...")
+    async def _generate_download_report(self, exchanges: List[str]) -> Dict[str, Any]:
+        return await self._get_quote_maintenance_service().generate_download_report(exchanges)
 
-            # 基础统计信息
-            report = {
-                'summary': {
-                    'batch_id': self.progress.batch_id,
-                    'total_instruments': self.progress.total_instruments,
-                    'processed_instruments': self.progress.processed_instruments,
-                    'successful_downloads': self.progress.successful_downloads,
-                    'failed_downloads': self.progress.failed_downloads,
-                    'total_quotes': self.progress.total_quotes,
-                    'data_gaps_detected': self.progress.data_gaps_detected,
-                    'quality_score': self.progress.get_data_quality_score(),
-                    'start_time': self.progress.start_time,
-                    'duration': get_shanghai_time() - self.progress.start_time
-                },
-                'exchange_stats': {},
-                'database_stats': {},
-                'performance_metrics': {},
-                'errors': self.progress.errors[-10:] if self.progress.errors else []  # 最近10个错误
-            }
-
-            # 获取各交易所的详细统计
-            for exchange in exchanges:
-                try:
-                    # 统计该交易所的数据
-                    exchange_query = """
-                    SELECT
-                        COUNT(DISTINCT i.instrument_id) as total_instruments,
-                        COUNT(dq.instrument_id) as total_quotes,
-                        MIN(dq.time) as earliest_date,
-                        MAX(dq.time) as latest_date
-                    FROM instruments i
-                    LEFT JOIN daily_quotes dq ON i.instrument_id = dq.instrument_id
-                    WHERE i.exchange = :exchange AND i.is_active = 1
-                    """
-
-                    result = await self.db_ops.execute_read_query(exchange_query, {"exchange": exchange})
-                    if result:
-                        stats = result[0]
-                        report['exchange_stats'][exchange] = {
-                            'total_instruments': stats['total_instruments'],
-                            'total_quotes': stats['total_quotes'],
-                            'earliest_date': stats['earliest_date'],
-                            'latest_date': stats['latest_date'],
-                            'coverage_ratio': (stats['total_quotes'] / (stats['total_instruments'] * 1000)) if stats['total_instruments'] > 0 else 0  # 估算覆盖率
-                        }
-                except Exception as e:
-                    dm_logger.warning(f"[DataManager] Failed to generate stats for {exchange}: {e}")
-                    report['exchange_stats'][exchange] = {'error': str(e)}
-
-            # 获取数据库统计信息
-            try:
-                db_stats = await self.db_ops.get_database_statistics()
-                report['database_stats'] = db_stats
-            except Exception as e:
-                dm_logger.warning(f"[DataManager] Failed to get database statistics: {e}")
-                report['database_stats'] = {'error': str(e)}
-
-            # 性能指标
-            if report['summary']['duration'].total_seconds() > 0:
-                duration_seconds = report['summary']['duration'].total_seconds()
-                report['performance_metrics'] = {
-                    'quotes_per_second': self.progress.total_quotes / duration_seconds if duration_seconds > 0 else 0,
-                    'instruments_per_minute': self.progress.processed_instruments / (duration_seconds / 60) if duration_seconds > 0 else 0,
-                    'average_quotes_per_instrument': self.progress.total_quotes / self.progress.processed_instruments if self.progress.processed_instruments > 0 else 0
-                }
-
-            dm_logger.info("[DataManager] Download report generated successfully")
-            return report
-
-        except Exception as e:
-            dm_logger.error(f"[DataManager] Failed to generate download report: {e}")
-            return {
-                'summary': {'error': str(e)},
-                'exchange_stats': {},
-                'database_stats': {},
-                'performance_metrics': {},
-                'errors': [str(e)]
-            }
-
-    async def _generate_daily_update_report(self, exchanges: List[str], target_date: date, update_results: dict) -> dict:
-        """生成每日更新报告"""
-        try:
-            dm_logger.info("[DataManager] Generating daily update report...")
-
-            exchange_stats = update_results.get('exchange_stats', {})
-            if not isinstance(exchange_stats, dict):
-                exchange_stats = {}
-            instrument_master_sync = update_results.get('instrument_master_sync')
-            instrument_master_governance = update_results.get('instrument_master_governance') or instrument_master_sync
-            index_master_governance = update_results.get('index_master_governance')
-            if not index_master_governance and isinstance(instrument_master_governance, dict):
-                index_master_governance = instrument_master_governance.get('index_master_governance')
-            catchup_stats = update_results.get('catchup_stats')
-            if not isinstance(catchup_stats, dict):
-                catchup_stats = {}
-            changelog_stats = update_results.get('changelog_stats')
-            if not isinstance(changelog_stats, dict):
-                changelog_stats = {}
-            factor_stats = update_results.get('factor_stats')
-            if not isinstance(factor_stats, dict):
-                factor_stats = {}
-            quote_composite_watermark = update_results.get(
-                'quote_composite_watermark'
-            )
-            integrity_stats = update_results.get('integrity_stats')
-            if not isinstance(integrity_stats, dict):
-                integrity_stats = {}
-            official_retry_stats = update_results.get('official_retry_stats')
-            if not isinstance(official_retry_stats, dict):
-                official_retry_stats = integrity_stats.get('official_retry') or {}
-
-            report = {
-                'summary': {
-                    'target_date': target_date.isoformat(),
-                    'exchanges': exchanges,
-                    'total_instruments_checked': 0,
-                    'updated_instruments': 0,
-                    'new_quotes_added': 0,
-                    'success_rate': 0,
-                    'update_time': datetime.now().strftime('%H:%M:%S')
-                },
-                'exchange_stats': {},
-                'update_results': exchange_stats,
-                'instrument_master_sync': instrument_master_sync,
-                'instrument_master_governance': instrument_master_governance,
-                'index_master_governance': index_master_governance,
-                'catchup_stats': catchup_stats,
-                'changelog_stats': changelog_stats,
-                'factor_stats': factor_stats,
-                'quote_composite_watermark': quote_composite_watermark,
-                'integrity_stats': integrity_stats,
-                'official_retry_stats': official_retry_stats,
-                'errors': []
-            }
-
-            # 统计更新结果
-            for exchange in exchanges:
-                try:
-                    # 当前 daily_data_update 将各市场结果放在 update_results['exchange_stats']；
-                    # 同时兼容旧调用直接将市场结果平铺在顶层的结构。
-                    stats = exchange_stats.get(exchange, update_results.get(exchange, {}))
-                    if stats and 'error' not in stats:
-                        # 检查是否是更新任务的结果还是每日数据更新的结果
-                        if 'updated_count' in stats:  # 每日数据更新结果
-                            updated_count = stats.get('updated_count', 0)
-                            total_count = stats.get('total_active', 0)
-                            new_quotes = stats.get('new_quotes', 0)
-                            rate = (updated_count / total_count * 100) if total_count > 0 else 0
-                            report['exchange_stats'][exchange] = {
-                                'updated_instruments': updated_count,
-                                'total_active_instruments': total_count,
-                                'new_quotes_added': new_quotes,
-                                'update_rate': rate
-                            }
-                            report['summary']['total_instruments_checked'] += total_count
-                            report['summary']['updated_instruments'] += updated_count
-                            report['summary']['new_quotes_added'] += new_quotes
-                        elif 'success_count' in stats:  # 标准下载任务结果
-                            success_count = stats.get('success_count', 0)
-                            total_count = stats.get('total_instruments', stats.get('total_count', 0))
-                            quotes_count = stats.get('quotes_added', stats.get('quotes_count', 0))
-                            report['exchange_stats'][exchange] = {
-                                'success_count': success_count,
-                                'failure_count': stats.get('failure_count', 0),
-                                'total_count': total_count,
-                                'quotes_count': quotes_count,
-                                'catchup_stats': stats.get('catchup_stats', {}),
-                                'changelog_stats': stats.get('changelog_stats', {}),
-                                'factor_stats': dict(
-                                    factor_stats.get(exchange) or {}
-                                ),
-                                'integrity_stats': dict(stats.get('integrity_stats') or {}),
-                            }
-                            report['summary']['total_instruments_checked'] += total_count
-                            report['summary']['updated_instruments'] += success_count
-                            report['summary']['new_quotes_added'] += quotes_count
-                    else:
-                        report['exchange_stats'][exchange] = {'error': str(stats.get('error', 'Unknown error'))}
-                        report['errors'].append(f"Exchange {exchange}: {stats.get('error', 'Unknown error')}")
-
-                except Exception as e:
-                    dm_logger.error(f"[DataManager] Error processing {exchange} update results: {e}")
-                    report['exchange_stats'][exchange] = {'error': str(e)}
-                    report['errors'].append(f"Exchange {exchange}: {str(e)}")
-
-            # 计算总体成功率
-            total_checked = report['summary']['total_instruments_checked']
-            total_updated = report['summary']['updated_instruments']
-            failure_count = sum(
-                int(stats.get('failure_count', 0) or 0)
-                for stats in report['exchange_stats'].values()
-                if isinstance(stats, dict) and 'error' not in stats
-            )
-            no_op = (
-                total_checked > 0
-                and total_updated == 0
-                and report['summary']['new_quotes_added'] == 0
-                and failure_count == 0
-                and not report['errors']
-            )
-            if no_op:
-                report['summary']['success_rate'] = 100.0
-                report['summary']['no_op'] = True
-                report['summary']['no_op_reason'] = 'target_date_already_covered'
-                report['summary']['summary_note'] = '目标日期已覆盖，无新增行情'
-            else:
-                report['summary']['success_rate'] = (total_updated / total_checked * 100) if total_checked > 0 else 100.0
-                report['summary']['no_op'] = False
-
-            return report
-
-        except Exception as e:
-            dm_logger.error(f"[DataManager] Failed to generate daily update report: {e}")
-            return {
-                'summary': {
-                    'target_date': target_date.isoformat(),
-                    'exchanges': exchanges,
-                    'total_instruments_checked': 0,
-                    'updated_instruments': 0,
-                    'new_quotes_added': 0,
-                    'success_rate': 0,
-                    'update_time': datetime.now().strftime('%H:%M:%S')
-                },
-                'exchange_stats': {},
-                'update_results': update_results.get('exchange_stats', {}),
-                'instrument_master_sync': update_results.get('instrument_master_sync'),
-                'instrument_master_governance': update_results.get('instrument_master_governance'),
-                'index_master_governance': update_results.get('index_master_governance'),
-                'changelog_stats': update_results.get('changelog_stats', {}),
-                'factor_stats': update_results.get('factor_stats', {}),
-                'quote_composite_watermark': update_results.get(
-                    'quote_composite_watermark'
-                ),
-                'integrity_stats': update_results.get('integrity_stats', {}),
-                'official_retry_stats': update_results.get('official_retry_stats', {}),
-                'errors': [str(e)]
-            }
+    async def _generate_daily_update_report(
+        self, exchanges: List[str], target_date: date, update_results: dict
+    ) -> Dict[str, Any]:
+        return await self._get_quote_maintenance_service().generate_daily_update_report(
+            exchanges, target_date, update_results
+        )
 
     def _get_instrument_master_sync_config(self) -> Dict[str, Any]:
         """Return current A-share instrument master sync config with conservative defaults."""
@@ -17844,92 +15428,13 @@ class DataManager:
         return result
 
     def _get_daily_update_catchup_config(self) -> Dict[str, Any]:
-        """Return bounded catch-up settings for normal daily quote updates."""
-        defaults = {
-            'enabled': True,
-            'exchanges': ['SSE', 'SZSE', 'BSE'],
-            'new_instrument_catchup_days': 10,
-            'short_gap_catchup_days': 5,
-            'sample_limit': 10,
-        }
-        raw = self.data_config.get('daily_update_catchup', {})
-        if not isinstance(raw, dict):
-            raw = {}
-        cfg = {**defaults, **raw}
-        try:
-            cfg['new_instrument_catchup_days'] = max(
-                0,
-                int(cfg.get('new_instrument_catchup_days', defaults['new_instrument_catchup_days'])),
-            )
-        except (TypeError, ValueError):
-            cfg['new_instrument_catchup_days'] = defaults['new_instrument_catchup_days']
-        try:
-            cfg['short_gap_catchup_days'] = max(
-                0,
-                int(cfg.get('short_gap_catchup_days', defaults['short_gap_catchup_days'])),
-            )
-        except (TypeError, ValueError):
-            cfg['short_gap_catchup_days'] = defaults['short_gap_catchup_days']
-        try:
-            cfg['sample_limit'] = max(0, int(cfg.get('sample_limit', defaults['sample_limit'])))
-        except (TypeError, ValueError):
-            cfg['sample_limit'] = defaults['sample_limit']
-        cfg['exchanges'] = {
-            str(exchange).strip().upper()
-            for exchange in cfg.get('exchanges', defaults['exchanges'])
-            if str(exchange).strip()
-        }
-        cfg['enabled'] = bool(cfg.get('enabled', True))
-        return cfg
+        return self._get_quote_preparation_service().get_daily_update_catchup_config()
 
     def _get_daily_update_unresolved_retry_config(self) -> Dict[str, Any]:
-        """Return end-of-run unresolved quote retry settings."""
-        defaults = {
-            'enabled': True,
-            'max_instruments': 50,
-            'sources': ['primary'],
-            'exchanges': ['SSE', 'SZSE', 'BSE'],
-            'ignore_coverage_breaker': True,
-        }
-        raw = self.data_config.get('daily_update_unresolved_retry')
-        if not isinstance(raw, dict):
-            raw = self.data_config.get('daily_update_official_retry', {})
-        if not isinstance(raw, dict):
-            raw = {}
-        cfg = {**defaults, **raw}
-        try:
-            cfg['max_instruments'] = max(
-                0,
-                int(cfg.get('max_instruments', defaults['max_instruments'])),
-            )
-        except (TypeError, ValueError):
-            cfg['max_instruments'] = defaults['max_instruments']
-        sources_raw = cfg.get('sources', defaults['sources'])
-        if isinstance(sources_raw, str):
-            sources = [sources_raw.strip()] if sources_raw.strip() else []
-        elif isinstance(sources_raw, (list, tuple)):
-            sources = [
-                str(item).strip()
-                for item in sources_raw
-                if str(item).strip()
-            ]
-        else:
-            sources = list(defaults['sources'])
-        cfg['sources'] = sources
-        cfg['exchanges'] = {
-            str(exchange).strip().upper()
-            for exchange in cfg.get('exchanges', defaults['exchanges'])
-            if str(exchange).strip()
-        }
-        cfg['enabled'] = bool(cfg.get('enabled', True))
-        cfg['ignore_coverage_breaker'] = bool(
-            cfg.get('ignore_coverage_breaker', True)
-        )
-        return cfg
+        return self._get_quote_preparation_service().get_daily_update_unresolved_retry_config()
 
     def _get_daily_update_official_retry_config(self) -> Dict[str, Any]:
-        """Compatibility alias for unresolved daily retry settings."""
-        return self._get_daily_update_unresolved_retry_config()
+        return self._get_quote_preparation_service().get_daily_update_unresolved_retry_config()
 
     @staticmethod
     def _empty_official_retry_stats() -> Dict[str, Any]:
@@ -17974,252 +15479,15 @@ class DataManager:
                 sample.update(patch)
 
     async def _retry_empty_unresolved_official_daily(
-        self,
-        *,
-        candidates: List[Dict[str, Any]],
-        update_results: Dict[str, Any],
-        retry_config: Dict[str, Any],
-        per_instrument_timeout_sec: Optional[int],
+        self, *, candidates: List[Dict[str, Any]], update_results: Dict[str, Any],
+        retry_config: Dict[str, Any], per_instrument_timeout_sec: Optional[int],
         catchup_sample_limit: int,
     ) -> Dict[str, Any]:
-        """Retry empty_unresolved quotes from configured daily sources."""
-        stats = self._empty_official_retry_stats()
-        if not candidates:
-            return stats
-
-        max_instruments = int(retry_config.get('max_instruments', 50) or 0)
-        source_names = list(retry_config.get('sources') or ['primary'])
-        stats['sources'] = list(source_names)
-        ignore_coverage_breaker = bool(
-            retry_config.get('ignore_coverage_breaker', True)
+        return await self._get_quote_maintenance_service()._retry_empty_unresolved_official_daily(
+            candidates=candidates, update_results=update_results,
+            retry_config=retry_config, per_instrument_timeout_sec=per_instrument_timeout_sec,
+            catchup_sample_limit=catchup_sample_limit,
         )
-        if max_instruments <= 0 or not source_names:
-            return stats
-
-        to_retry = candidates[:max_instruments]
-        stats['capped'] = len(candidates) > len(to_retry)
-        if stats['capped']:
-            dm_logger.warning(
-                "[DataManager] Unresolved daily retry capped from %s to %s instruments",
-                len(candidates),
-                len(to_retry),
-            )
-        dm_logger.info(
-            "[DataManager] Retrying %s empty_unresolved instrument(s) from sources=%s",
-            len(to_retry),
-            ",".join(source_names),
-        )
-
-        for item in to_retry:
-            instrument = item.get('instrument') or {}
-            exchange = str(item.get('exchange') or instrument.get('exchange') or '').upper()
-            exchange_result = (update_results.get('exchange_stats') or {}).get(exchange)
-            instrument_id = instrument.get('instrument_id')
-            symbol = instrument.get('symbol') or instrument_id
-            if not isinstance(exchange_result, dict) or 'error' in exchange_result:
-                stats['still_unresolved'] += 1
-                continue
-
-            fetch_start_date = item.get('fetch_start_date')
-            end_date = item.get('end_date')
-            stats['attempted'] += 1
-            try:
-                fetch_coro = self.source_factory.get_daily_data(
-                    exchange,
-                    instrument['instrument_id'],
-                    instrument['symbol'],
-                    datetime.combine(fetch_start_date, datetime.min.time()),
-                    datetime.combine(end_date, datetime.max.time()),
-                    instrument_type=instrument.get('type', 'stock'),
-                    source_symbol=instrument.get('source_symbol', ''),
-                    source_names=source_names,
-                    ignore_coverage_breaker=ignore_coverage_breaker,
-                )
-                if per_instrument_timeout_sec:
-                    data = await asyncio.wait_for(
-                        fetch_coro,
-                        timeout=per_instrument_timeout_sec,
-                    )
-                else:
-                    data = await fetch_coro
-            except asyncio.TimeoutError:
-                dm_logger.warning(
-                    "[DataManager] Unresolved daily retry timed out for %s (%s)",
-                    symbol,
-                    instrument_id,
-                )
-                stats['still_unresolved'] += 1
-                self._patch_integrity_sample(
-                    update_results['integrity_stats'],
-                    instrument_id,
-                    {'official_retry': 'timeout'},
-                )
-                self._patch_integrity_sample(
-                    exchange_result['integrity_stats'],
-                    instrument_id,
-                    {'official_retry': 'timeout'},
-                )
-                continue
-            except Exception as retry_error:
-                dm_logger.warning(
-                    "[DataManager] Unresolved daily retry failed for %s: %s",
-                    symbol,
-                    retry_error,
-                )
-                stats['still_unresolved'] += 1
-                self._patch_integrity_sample(
-                    update_results['integrity_stats'],
-                    instrument_id,
-                    {'official_retry': 'error'},
-                )
-                self._patch_integrity_sample(
-                    exchange_result['integrity_stats'],
-                    instrument_id,
-                    {'official_retry': 'error'},
-                )
-                continue
-
-            prepared_data, rejected_count = self._prepare_daily_quote_rows(
-                data or [], instrument
-            )
-            source_diagnostic = getattr(
-                self.source_factory,
-                'last_daily_data_diagnostic',
-                {},
-            )
-            if rejected_count:
-                exchange_result['integrity_stats']['quality_rejected'] += rejected_count
-                update_results['integrity_stats']['quality_rejected'] += rejected_count
-            if not prepared_data:
-                stats['still_unresolved'] += 1
-                retry_patch = {
-                    'official_retry': 'empty',
-                    'stale_source': bool(
-                        isinstance(source_diagnostic, dict)
-                        and source_diagnostic.get('stale_source')
-                    ),
-                    'transport_error': bool(
-                        isinstance(source_diagnostic, dict)
-                        and source_diagnostic.get('transport_error')
-                    ),
-                }
-                self._patch_integrity_sample(
-                    update_results['integrity_stats'],
-                    instrument_id,
-                    retry_patch,
-                )
-                self._patch_integrity_sample(
-                    exchange_result['integrity_stats'],
-                    instrument_id,
-                    retry_patch,
-                )
-                dm_logger.info(
-                    "[DataManager] Unresolved daily retry still empty for %s",
-                    symbol,
-                )
-                continue
-
-            write_stats, _retry_filter = await self._gate_and_save_daily_quotes(
-                prepared_data,
-                exchange=exchange,
-                start_date=fetch_start_date,
-                end_date=end_date,
-                instrument_type=instrument.get('type', 'stock'),
-                return_stats=True,
-            )
-            if not isinstance(write_stats, dict):
-                write_stats = {}
-            if int(write_stats.get('failed', 0) or 0):
-                stats['still_unresolved'] += 1
-                dm_logger.warning(
-                    "[DataManager] Unresolved daily retry persistence incomplete for %s: failed=%s",
-                    symbol,
-                    write_stats.get('failed'),
-                )
-                self._patch_integrity_sample(
-                    update_results['integrity_stats'],
-                    instrument_id,
-                    {'official_retry': 'persist_failed'},
-                )
-                self._patch_integrity_sample(
-                    exchange_result['integrity_stats'],
-                    instrument_id,
-                    {'official_retry': 'persist_failed'},
-                )
-                continue
-
-            for stat_key in (
-                'inserted', 'changed', 'unchanged',
-                'skipped', 'failed', 'changelog_written',
-            ):
-                stat_value = int(write_stats.get(stat_key, 0) or 0)
-                exchange_result['changelog_stats'][stat_key] += stat_value
-                update_results['changelog_stats'][stat_key] += stat_value
-
-            quotes_added = len(prepared_data)
-            exchange_result['quotes_added'] += quotes_added
-            update_results['total_quotes_added'] += quotes_added
-            exchange_result['success_count'] += 1
-            update_results['success_count'] += 1
-            self._adjust_daily_instrument_failure_counts(
-                exchange_result,
-                update_results,
-                instrument,
-                -1,
-            )
-            exchange_result['integrity_stats']['empty_unresolved'] = max(
-                0, exchange_result['integrity_stats']['empty_unresolved'] - 1
-            )
-            update_results['integrity_stats']['empty_unresolved'] = max(
-                0, update_results['integrity_stats']['empty_unresolved'] - 1
-            )
-            self._remove_integrity_sample(
-                update_results['integrity_stats'], instrument_id
-            )
-            self._remove_integrity_sample(
-                exchange_result['integrity_stats'], instrument_id
-            )
-
-            window = item.get('window') or {}
-            is_catchup = bool(item.get('is_catchup'))
-            if is_catchup:
-                counter_name = (
-                    'new_instrument_count'
-                    if window.get('reason') == 'new_instrument_catchup'
-                    else 'short_gap_count'
-                )
-                exchange_result['catchup_stats'][counter_name] += 1
-                update_results['catchup_stats'][counter_name] += 1
-                exchange_result['catchup_stats']['catchup_quotes_added'] += quotes_added
-                update_results['catchup_stats']['catchup_quotes_added'] += quotes_added
-                if window.get('capped'):
-                    exchange_result['catchup_stats']['capped_count'] += 1
-                    update_results['catchup_stats']['capped_count'] += 1
-
-            recovered_sample = {
-                'instrument_id': instrument_id,
-                'symbol': symbol,
-                'exchange': exchange,
-                'quotes_added': quotes_added,
-            }
-            stats['recovered'] += 1
-            stats['quotes_added'] += quotes_added
-            if catchup_sample_limit > 0 and len(stats['recovered_samples']) < catchup_sample_limit:
-                stats['recovered_samples'].append(recovered_sample)
-            dm_logger.info(
-                "[DataManager] Unresolved daily retry recovered %s: %s quotes",
-                symbol,
-                quotes_added,
-            )
-
-        dm_logger.info(
-            "[DataManager] Unresolved daily retry finished: attempted=%s recovered=%s still_unresolved=%s sources=%s",
-            stats['attempted'],
-            stats['recovered'],
-            stats['still_unresolved'],
-            ",".join(source_names),
-        )
-        return stats
 
     @staticmethod
     def _coerce_date(value: Any) -> Optional[date]:
@@ -18263,78 +15531,17 @@ class DataManager:
         return previous_trading_day
 
     def _resolve_daily_update_fetch_window(
-        self,
-        *,
-        exchange: str,
-        target_date: date,
-        latest_quote_date: Optional[datetime],
-        listed_date: Optional[Any],
-        instrument_type: str = 'stock',
-        catchup_config: Dict[str, Any],
+        self, *, exchange: str, target_date: date,
+        latest_quote_date: Optional[datetime], listed_date: Optional[Any],
+        instrument_type: str = 'stock', catchup_config: Dict[str, Any],
         previous_trading_day: Optional[date] = None,
     ) -> Dict[str, Any]:
-        """Resolve the per-instrument daily quote fetch window and catch-up reason."""
-        exchange_code = str(exchange or '').upper()
-        is_a_stock = exchange_code in ('SSE', 'SZSE', 'BSE')
-        is_stock = str(instrument_type or '').lower() == 'stock'
-        # A-share fetch window stays calendar-day based. Catch-up lag compares
-        # against the official previous trading day so weekends/holidays are
-        # not treated as a market-wide short gap.
-        normal_start = target_date - timedelta(days=1)
-        catchup_anchor = self._coerce_date(previous_trading_day)
-        if not is_a_stock:
-            normal_start = DateUtils.get_previous_trading_day(exchange_code, target_date)
-            catchup_anchor = normal_start
-
-        fetch_start = normal_start
-        reason = 'normal_daily_window'
-        capped = False
-        skipped_reason = None
-        listed = self._coerce_date(listed_date)
-        latest = self._coerce_date(latest_quote_date)
-
-        catchup_enabled = (
-            catchup_config.get('enabled', True)
-            and exchange_code in catchup_config.get('exchanges', set())
-            and is_stock
+        return self._get_quote_preparation_service().resolve_daily_update_fetch_window(
+            exchange=exchange, target_date=target_date,
+            latest_quote_date=latest_quote_date, listed_date=listed_date,
+            instrument_type=instrument_type, catchup_config=catchup_config,
+            previous_trading_day=previous_trading_day,
         )
-        if catchup_enabled and latest is None:
-            if listed and listed <= target_date:
-                lower_bound = target_date - timedelta(
-                    days=int(catchup_config.get('new_instrument_catchup_days', 10))
-                )
-                fetch_start = max(listed, lower_bound)
-                reason = 'new_instrument_catchup'
-                capped = listed < lower_bound
-            elif listed and listed > target_date:
-                skipped_reason = 'listed_after_target_date'
-            else:
-                skipped_reason = 'missing_listed_date'
-        elif (
-            catchup_enabled
-            and latest is not None
-            and catchup_anchor is not None
-            and latest < catchup_anchor
-        ):
-            lower_bound = target_date - timedelta(
-                days=int(catchup_config.get('short_gap_catchup_days', 5))
-            )
-            fetch_start = max(latest, lower_bound)
-            reason = 'short_gap_catchup'
-            capped = latest < lower_bound
-
-        if listed and fetch_start < listed:
-            fetch_start = listed
-
-        return {
-            'fetch_start_date': fetch_start,
-            'end_date': target_date,
-            'reason': reason,
-            'capped': capped,
-            'listed_date': listed,
-            'latest_quote_date': latest,
-            'skipped_reason': skipped_reason,
-        }
 
     async def _ensure_research_job_instrument_master_governance(
         self,
@@ -18507,43 +15714,16 @@ class DataManager:
             return data
 
     async def _apply_quote_filters(self, data: Any, filters: Dict[str, Any]) -> Any:
-        """Filter quotes using the same missing-value quality exposed by the API."""
-        from research.quote_read_semantics import filter_quote_frame
-
-        return filter_quote_frame(data, filters)
+        from quote_maintenance.quote_preparation import QuotePreparationService
+        return await QuotePreparationService(
+            db_ops=getattr(self, 'db_ops', None)
+        ).apply_quote_filters(data, filters)
 
     async def _generate_quote_statistics(self, data: Any) -> Dict[str, Any]:
-        """生成行情统计信息"""
-        try:
-            if data is None or (hasattr(data, 'empty') and data.empty):
-                return {}
-
-            # 转换为DataFrame
-            if not isinstance(data, pd.DataFrame):
-                data = pd.DataFrame(data)
-
-            stats = {
-                'total_records': len(data),
-                'date_range': {
-                    'start': data['time'].min() if not data.empty else None,
-                    'end': data['time'].max() if not data.empty else None
-                },
-                'price_stats': {
-                    'avg_close': data['close'].mean() if 'close' in data.columns else None,
-                    'min_close': data['close'].min() if 'close' in data.columns else None,
-                    'max_close': data['close'].max() if 'close' in data.columns else None,
-                    'avg_volume': data['volume'].mean() if 'volume' in data.columns else None,
-                    'total_volume': data['volume'].sum() if 'volume' in data.columns else 0,
-                    'total_amount': data['amount'].sum() if 'amount' in data.columns else 0.0
-                },
-                'trading_days': len(data[data['tradestatus'] == 1]) if 'tradestatus' in data.columns else len(data)
-            }
-
-            return stats
-
-        except Exception as e:
-            dm_logger.error(f"[DataManager] Failed to generate quote statistics: {e}")
-            return {}
+        from quote_maintenance.quote_preparation import QuotePreparationService
+        return await QuotePreparationService(
+            db_ops=getattr(self, 'db_ops', None)
+        ).generate_quote_statistics(data)
 
     async def _batch_sync_adjustment_factors(
         self,
@@ -18912,81 +16092,23 @@ class DataManager:
         instrument: Optional[Mapping[str, Any]],
         delta: int,
     ) -> None:
-        """Track mixed and typed daily quote failures for reports vs stock watermarks."""
-
-        typed_key = (
-            'index_failure_count'
-            if DataManager._is_index_instrument(instrument)
-            else 'stock_failure_count'
+        from quote_maintenance.quote_preparation import QuotePreparationService
+        QuotePreparationService.adjust_daily_instrument_failure_counts(
+            exchange_result, update_results, instrument, delta
         )
-        for bucket in (exchange_result, update_results):
-            bucket['failure_count'] = max(
-                0, int(bucket.get('failure_count') or 0) + delta
-            )
-            bucket[typed_key] = max(0, int(bucket.get(typed_key) or 0) + delta)
 
     @staticmethod
-    def _quote_exchange_blocks_stock_watermark(
-        quote_state: Mapping[str, Any],
-    ) -> bool:
-        """Return True when this exchange's stock quote path is not ready.
-
-        Index fetch misses stay in mixed ``failure_count`` for the daily
-        report, but they must not freeze the stock operational watermark that
-        XDXR and canonical merge wait on.
-        """
-
-        if quote_state.get('error'):
-            return True
-        if (
-            quote_state.get('calendar_status') == 'unknown'
-            or quote_state.get('calendar_blockers')
-        ):
-            return True
-        write_stats = quote_state.get('changelog_stats')
-        write_failures = int(
-            (
-                write_stats.get('failed')
-                if isinstance(write_stats, Mapping)
-                else 0
-            )
-            or 0
-        )
-        if write_failures:
-            return True
-        return int(quote_state.get('stock_failure_count') or 0) > 0
+    def _quote_exchange_blocks_stock_watermark(quote_state: Mapping[str, Any]) -> bool:
+        from quote_maintenance.quote_preparation import QuotePreparationService
+        return QuotePreparationService.quote_exchange_blocks_stock_watermark(quote_state)
 
     async def _is_latest_quote_suspended(
-        self,
-        instrument_id: str,
-        latest_quote_date: Optional[Union[date, datetime]],
+        self, instrument_id: str, latest_quote_date: Optional[Union[date, datetime]]
     ) -> bool:
-        """Return True when the latest persisted quote row shows a suspension.
-
-        Uses the instrument's own latest row as evidence so a suspended stock's
-        empty daily result can be exempted from exchange failure counting,
-        matching the coverage semantics that already exclude suspended-latest
-        instruments. Fails closed: missing date, missing row, unavailable
-        getter, or lookup errors all count as not suspended.
-        """
-
-        if latest_quote_date is None:
-            return False
-        getter = getattr(self.db_ops, 'get_daily_quote', None)
-        if not callable(getter) or not inspect.iscoroutinefunction(getter):
-            return False
-        try:
-            row = await getter(instrument_id, latest_quote_date)
-        except Exception:
-            dm_logger.warning(
-                "[DataManager] Failed to load suspension evidence for %s; "
-                "treating as not suspended",
-                instrument_id,
-            )
-            return False
-        if not isinstance(row, Mapping):
-            return False
-        return row.get('tradestatus') == 0
+        from quote_maintenance.quote_preparation import QuotePreparationService
+        return await QuotePreparationService(
+            db_ops=getattr(self, 'db_ops', None)
+        ).is_latest_quote_suspended(instrument_id, latest_quote_date)
 
     @staticmethod
     def _sum_exchange_stat(
@@ -19002,163 +16124,12 @@ class DataManager:
         return total
 
     async def _record_a_share_quote_composite_watermark(
-        self,
-        *,
-        target_date: date,
-        exchanges: Sequence[str],
+        self, *, target_date: date, exchanges: Sequence[str],
         update_results: Mapping[str, Any],
     ) -> Optional[Dict[str, Any]]:
-        """Persist the successful quote/BaoStock-Sina dependency cutoff."""
-
-        governed_exchanges = sorted(
-            {str(value).upper() for value in exchanges} & {'SSE', 'SZSE'}
+        return await self._get_quote_preparation_service().record_a_share_quote_composite_watermark(
+            target_date=target_date, exchanges=exchanges, update_results=update_results
         )
-        if not governed_exchanges:
-            return None
-        exchange_stats = update_results.get('exchange_stats') or {}
-        factor_stats = update_results.get('factor_stats') or {}
-        failures: List[str] = []
-        quote_cutoffs: Dict[str, Optional[date]] = {}
-        expected_cutoffs: Dict[str, Optional[date]] = {}
-        cutoff_loader = getattr(self.db_ops, 'get_previous_trading_day', None)
-        for exchange in governed_exchanges:
-            if callable(cutoff_loader) and inspect.iscoroutinefunction(
-                cutoff_loader
-            ):
-                expected_cutoffs[exchange] = self._date_from_any(
-                    await cutoff_loader(
-                        exchange,
-                        target_date + timedelta(days=1),
-                    )
-                )
-            else:
-                expected_cutoffs[exchange] = None
-        coverage_loader = getattr(
-            self.db_ops, 'get_latest_stock_quote_dates_by_exchange', None
-        )
-        persisted_cutoffs: Dict[str, Any] = {}
-        if callable(coverage_loader) and inspect.iscoroutinefunction(
-            coverage_loader
-        ):
-            persisted_cutoffs = await coverage_loader(
-                governed_exchanges,
-                listed_on_or_before=target_date,
-                completed_on_or_before=target_date,
-            )
-        for exchange in governed_exchanges:
-            quote_state = exchange_stats.get(exchange)
-            factor_state = factor_stats.get(exchange)
-            quote_cutoff = self._date_from_any(persisted_cutoffs.get(exchange))
-            quote_cutoffs[exchange] = quote_cutoff
-            if quote_cutoff is None:
-                failures.append(f'{exchange}:quote_cutoff_unavailable')
-            elif (
-                expected_cutoffs.get(exchange) is not None
-                and quote_cutoff < expected_cutoffs[exchange]
-            ):
-                failures.append(f'{exchange}:quote_persisted_coverage_stale')
-            if not isinstance(quote_state, Mapping):
-                failures.append(f'{exchange}:quote_status_missing')
-            elif (
-                quote_state.get('calendar_status') == 'unknown'
-                or quote_state.get('calendar_blockers')
-            ):
-                failures.append(f'{exchange}:calendar_unknown')
-            elif self._quote_exchange_blocks_stock_watermark(quote_state):
-                failures.append(f'{exchange}:quote_update_failed')
-            if not isinstance(factor_state, Mapping):
-                failures.append(f'{exchange}:factor_status_missing')
-            elif str(factor_state.get('status') or 'success') != 'success':
-                failures.append(
-                    f"{exchange}:factor_{factor_state.get('reason') or 'partial'}"
-                )
-        status = 'success' if not failures else 'partial'
-        metadata = {
-            'exchanges': governed_exchanges,
-            'requested_target_date': target_date.isoformat(),
-            'quote_cutoff_by_exchange': {
-                exchange: cutoff.isoformat() if cutoff is not None else None
-                for exchange, cutoff in quote_cutoffs.items()
-            },
-            'expected_quote_cutoff_by_exchange': {
-                exchange: cutoff.isoformat() if cutoff is not None else None
-                for exchange, cutoff in expected_cutoffs.items()
-            },
-            'failure_reasons': failures[:20],
-            'quote_failure_count': int(
-                update_results.get('failure_count') or 0
-            ),
-            'stock_failure_count': self._sum_exchange_stat(
-                exchange_stats, governed_exchanges, 'stock_failure_count'
-            ),
-            'index_failure_count': self._sum_exchange_stat(
-                exchange_stats, governed_exchanges, 'index_failure_count'
-            ),
-            'factor_stats': {
-                exchange: {
-                    key: value
-                    for key, value in dict(factor_stats.get(exchange) or {}).items()
-                    if key in {
-                        'status', 'synced', 'skipped', 'failed',
-                        'filtered_total', 'reason', 'diagnostics',
-                    }
-                }
-                for exchange in governed_exchanges
-            },
-        }
-        writer = getattr(self.db_ops, 'upsert_operational_watermark', None)
-        if not callable(writer) or not inspect.iscoroutinefunction(writer):
-            return {
-                'status': 'unavailable',
-                'reason': 'watermark_storage_unavailable',
-                'attempted_through': target_date.isoformat(),
-                'metadata': metadata,
-            }
-        per_exchange: Dict[str, Any] = {}
-        for exchange in governed_exchanges:
-            exchange_failures = [
-                reason for reason in failures
-                if reason.startswith(f'{exchange}:')
-            ]
-            per_exchange[exchange] = await writer(
-                watermark_name=(
-                    f'a_share_quote_baostock_sina:{exchange}'
-                ),
-                status='success' if not exchange_failures else 'partial',
-                attempted_through=quote_cutoffs.get(exchange) or target_date,
-                metadata={
-                    'exchange': exchange,
-                    'failure_reasons': exchange_failures,
-                    'quote_stats': dict(exchange_stats.get(exchange) or {}),
-                    'factor_stats': dict(factor_stats.get(exchange) or {}),
-                },
-            )
-        # Keep the aggregate key for operational compatibility, but a subset
-        # run must never advance a full A-share readiness watermark.
-        aggregate_status = (
-            status
-            if set(governed_exchanges) == {'SSE', 'SZSE'}
-            else 'partial'
-        )
-        available_cutoffs = [
-            cutoff for cutoff in quote_cutoffs.values() if cutoff is not None
-        ]
-        aggregate_cutoff = (
-            min(available_cutoffs)
-            if len(available_cutoffs) == len(governed_exchanges)
-            else target_date
-        )
-        aggregate = await writer(
-            watermark_name='a_share_quote_baostock_sina',
-            status=aggregate_status,
-            attempted_through=aggregate_cutoff,
-            metadata=metadata,
-        )
-        return {
-            **aggregate,
-            'status': aggregate_status,
-            'per_exchange': per_exchange,
-        }
 
     async def _canonical_predecessor_readiness(
         self,
@@ -37748,1001 +34719,56 @@ class DataManager:
             )
         return result
 
-    async def update_daily_data(self, exchanges: Optional[List[str]] = None,
-                               target_date: Optional[date] = None,
-                               per_instrument_timeout_sec: Optional[int] = None,
-                               progress_log_every: int = 200,
-                               progress_log_interval_sec: int = 300,
-                               instrument_types: Optional[List[str]] = None,
-                               run_factor_audit: bool = True,
-                               master_governance_job_name: str = 'daily_data_update') -> Optional[dict]:
-        """每日数据更新"""
-        try:
-            dm_logger.info(f"[DataManager] Starting daily data update for exchanges: {exchanges}")
-
-            if exchanges is None:
-                exchanges = ['SSE', 'SZSE', 'BSE']
-
-            if target_date is None:
-                target_date = date.today()
-                
-            if instrument_types is None:
-                instrument_types = self.data_config.get('instrument_types', ['stock', 'index'])
-
-            # 统计更新结果
-            update_results = {
-                'success_count': 0,
-                'failure_count': 0,
-                'stock_failure_count': 0,
-                'index_failure_count': 0,
-                'total_quotes_added': 0,
-                'integrity_stats': {
-                    'empty_unresolved': 0,
-                    'quality_rejected': 0,
-                    'stale_source': 0,
-                    'refetched_incomplete': 0,
-                    'legitimate_no_quote': 0,
-                    'calendar_unknown': 0,
-                    'calendar_closed': 0,
-                    'calendar_rejected_bars': 0,
-                    'samples': [],
-                },
-                'calendar_blockers': [],
-                'calendar_unknown_exchanges': [],
-                'calendar_closed_exchanges': [],
-                'exchange_stats': {},
-                'catchup_stats': {
-                    'new_instrument_count': 0,
-                    'short_gap_count': 0,
-                    'capped_count': 0,
-                    'skipped_missing_listed_date': 0,
-                    'catchup_quotes_added': 0,
-                    'samples': [],
-                },
-                'changelog_stats': {
-                    'inserted': 0,
-                    'changed': 0,
-                    'unchanged': 0,
-                    'skipped': 0,
-                    'failed': 0,
-                    'changelog_written': 0,
-                },
-                'official_retry_stats': self._empty_official_retry_stats(),
-            }
-            empty_unresolved_retries: List[Dict[str, Any]] = []
-            run_started_at = get_shanghai_time()
-            instrument_master_sync = await self._maybe_sync_instrument_master_before_daily_update(
-                exchanges,
-                target_date,
-                instrument_types=instrument_types,
-                job_name=master_governance_job_name,
-            )
-            update_results['instrument_master_sync'] = instrument_master_sync
-            update_results['instrument_master_governance'] = instrument_master_sync
-            update_results['index_master_governance'] = instrument_master_sync.get('index_master_governance')
-            from instrument_master_governance import build_master_governance_pre_step
-            from utils.sync_contracts import ExecutionResult, SyncMode
-            pre_step = build_master_governance_pre_step(instrument_master_sync)
-            update_results['pre_steps'] = {pre_step.name: pre_step.to_dict()}
-            catchup_config = self._get_daily_update_catchup_config()
-            catchup_sample_limit = int(catchup_config.get('sample_limit', 10))
-            retry_config = self._get_daily_update_unresolved_retry_config()
-
-            def _record_catchup_sample(exchange_result: Dict[str, Any], sample: Dict[str, Any]) -> None:
-                if catchup_sample_limit <= 0:
-                    return
-                global_samples = update_results['catchup_stats']['samples']
-                if len(global_samples) < catchup_sample_limit:
-                    global_samples.append(sample)
-                exchange_samples = exchange_result['catchup_stats']['samples']
-                if len(exchange_samples) < catchup_sample_limit:
-                    exchange_samples.append(sample)
-
-            def _record_integrity_sample(exchange_result: Dict[str, Any], sample: Dict[str, Any]) -> None:
-                if catchup_sample_limit <= 0:
-                    return
-                global_samples = update_results['integrity_stats']['samples']
-                if len(global_samples) < catchup_sample_limit:
-                    global_samples.append(sample)
-                exchange_samples = exchange_result['integrity_stats']['samples']
-                if len(exchange_samples) < catchup_sample_limit:
-                    exchange_samples.append(sample)
-
-            for exchange in exchanges:
-                try:
-                    dm_logger.info(f"[DataManager] Updating data for {exchange}, types: {instrument_types}")
-
-                    # 获取该交易所的活跃股票
-                    instruments = await self.db_ops.get_active_instruments(
-                        exchange,
-                        instrument_types=instrument_types,
-                        tradable_only=True,
-                    )
-                    total_instruments = len(instruments)
-                    exchange_result = {
-                        'success_count': 0,
-                        'failure_count': 0,
-                        'stock_failure_count': 0,
-                        'index_failure_count': 0,
-                        'quotes_added': 0,
-                        'integrity_stats': {
-                            'empty_unresolved': 0,
-                            'quality_rejected': 0,
-                            'stale_source': 0,
-                            'refetched_incomplete': 0,
-                            'legitimate_no_quote': 0,
-                            'calendar_unknown': 0,
-                            'calendar_closed': 0,
-                            'calendar_rejected_bars': 0,
-                            'samples': [],
-                        },
-                        'calendar_status': None,
-                        'calendar_session_type': None,
-                        'calendar_blockers': [],
-                        'total_instruments': total_instruments,
-                        'catchup_stats': {
-                            'new_instrument_count': 0,
-                            'short_gap_count': 0,
-                            'capped_count': 0,
-                            'skipped_missing_listed_date': 0,
-                            'catchup_quotes_added': 0,
-                            'samples': [],
-                        },
-                        'changelog_stats': {
-                            'inserted': 0,
-                            'changed': 0,
-                            'unchanged': 0,
-                            'skipped': 0,
-                            'failed': 0,
-                            'changelog_written': 0,
-                        },
-                    }
-
-                    last_progress_log = datetime.now()
-                    stocks_needing_factors: list = []  # 收集需要同步复权因子的股票品种
-                    is_a_stock = exchange in ('SSE', 'SZSE', 'BSE')
-
-                    # 三态日历必要日期准入：即使调度器关闭 enable_trading_day_check，
-                    # 仍对目标日做独立市场评估，防止休市或未知日线入库/误判成功。
-                    target_calendar_statuses = None
-                    if self._supports_strict_equity_calendar():
-                        from utils.equity_trading_calendar import (
-                            assess_required_calendar_dates,
-                            is_equity_calendar_exchange,
-                        )
-                        if is_equity_calendar_exchange(exchange):
-                            target_calendar_statuses = await self.resolve_equity_calendar_statuses(
-                                exchange, [target_date]
-                            )
-                            assessment = assess_required_calendar_dates(
-                                exchange, [target_date], target_calendar_statuses
-                            )
-                            target_st = target_calendar_statuses.get(target_date)
-                            exchange_result['calendar_status'] = target_st.status if target_st else 'unknown'
-                            exchange_result['calendar_session_type'] = target_st.session_type if target_st else None
-                            if assessment.all_closed:
-                                exchange_result['integrity_stats']['calendar_closed'] += 1
-                                update_results['integrity_stats']['calendar_closed'] += 1
-                                update_results['calendar_closed_exchanges'].append(exchange)
-                                update_results['exchange_stats'][exchange] = exchange_result
-                                dm_logger.info(
-                                    "[DataManager] %s %s is verified closed; recording normal calendar skip",
-                                    exchange, target_date,
-                                )
-                                continue
-                            if assessment.has_calendar_blocker:
-                                exchange_result['integrity_stats']['calendar_unknown'] += 1
-                                update_results['integrity_stats']['calendar_unknown'] += 1
-                                exchange_result['calendar_blockers'].extend(assessment.blockers)
-                                update_results['calendar_blockers'].extend(assessment.blockers)
-                                update_results['calendar_unknown_exchanges'].append(exchange)
-                                for blocker in assessment.blockers:
-                                    _record_integrity_sample(
-                                        exchange_result,
-                                        {'category': 'calendar_unknown', **blocker},
-                                    )
-                                update_results['exchange_stats'][exchange] = exchange_result
-                                dm_logger.warning(
-                                    "[DataManager] %s %s calendar status is unknown (%s); blocking ingestion",
-                                    exchange, target_date, assessment.blockers,
-                                )
-                                continue
-
-                    previous_trading_day = None
-                    if is_a_stock:
-                        previous_trading_day = await self._resolve_a_share_previous_trading_day(
-                            exchange,
-                            target_date,
-                        )
-
-                    for idx, instrument in enumerate(instruments, start=1):
-                        try:
-                            # 获取最新日期
-                            latest_date = await self.db_ops.get_latest_quote_date(
-                                instrument['instrument_id']
-                            )
-
-                            # 如果没有数据或数据不是最新的，则更新
-                            target_datetime = datetime.combine(target_date, datetime.min.time())
-                            should_update = latest_date is None or latest_date < target_datetime
-                            existing_target = None
-                            if latest_date is not None and latest_date >= target_datetime:
-                                getter = getattr(self.db_ops, 'get_daily_quote', None)
-                                if getter and inspect.iscoroutinefunction(getter):
-                                    existing_target = await getter(
-                                        instrument['instrument_id'], target_date
-                                    )
-                                if existing_target is not None:
-                                    should_update = not (
-                                        bool(existing_target.get('is_complete'))
-                                        and self._validate_quote_data(existing_target)
-                                    )
-                                    if should_update:
-                                        exchange_result['integrity_stats']['refetched_incomplete'] += 1
-                                        update_results['integrity_stats']['refetched_incomplete'] += 1
-
-                            # 从数据源获取数据
-                            # A 股抓取窗口沿用 calendar-day 锚点；短缺口比较用上一交易日。
-                            # 港股/美股改为前一交易日锚点，仅将 target_date 作为因子业务窗口。
-                            window = self._resolve_daily_update_fetch_window(
-                                exchange=exchange,
-                                target_date=target_date,
-                                latest_quote_date=latest_date,
-                                listed_date=instrument.get('listed_date'),
-                                instrument_type=instrument.get('type', 'stock'),
-                                catchup_config=catchup_config,
-                                previous_trading_day=previous_trading_day,
-                            )
-                            fetch_start_date = window['fetch_start_date']
-                            factor_start_date = fetch_start_date
-                            if not is_a_stock:
-                                factor_start_date = target_date
-
-                            end_date = target_date
-                            data = None  # 初始化，供后续复权因子收集判断
-                            is_catchup = window['reason'] in (
-                                'new_instrument_catchup',
-                                'short_gap_catchup',
-                            )
-                            if window.get('skipped_reason') == 'missing_listed_date':
-                                exchange_result['catchup_stats']['skipped_missing_listed_date'] += 1
-                                update_results['catchup_stats']['skipped_missing_listed_date'] += 1
-                            
-                            if should_update:
-                                if per_instrument_timeout_sec:
-                                    data = await asyncio.wait_for(
-                                        self.source_factory.get_daily_data(
-                                            exchange,
-                                            instrument['instrument_id'],
-                                            instrument['symbol'],
-                                            datetime.combine(fetch_start_date, datetime.min.time()),
-                                            datetime.combine(end_date, datetime.max.time()),
-                                            instrument_type=instrument.get('type', 'stock'),
-                                            source_symbol=instrument.get('source_symbol', '')
-                                        ),
-                                        timeout=per_instrument_timeout_sec
-                                    )
-                                else:
-                                    data = await self.source_factory.get_daily_data(
-                                        exchange,
-                                        instrument['instrument_id'],
-                                        instrument['symbol'],
-                                        datetime.combine(fetch_start_date, datetime.min.time()),
-                                        datetime.combine(end_date, datetime.max.time()),
-                                        instrument_type=instrument.get('type', 'stock'),
-                                        source_symbol=instrument.get('source_symbol', '')
-                                    )
-
-                                prepared_data, rejected_count = self._prepare_daily_quote_rows(
-                                    data or [], instrument
-                                )
-                                source_diagnostic = getattr(
-                                    self.source_factory,
-                                    'last_daily_data_diagnostic',
-                                    {},
-                                )
-                                if isinstance(source_diagnostic, dict) and source_diagnostic.get('stale_source'):
-                                    exchange_result['integrity_stats']['stale_source'] += 1
-                                    update_results['integrity_stats']['stale_source'] += 1
-                                if rejected_count:
-                                    exchange_result['integrity_stats']['quality_rejected'] += rejected_count
-                                    update_results['integrity_stats']['quality_rejected'] += rejected_count
-                                if not prepared_data:
-                                    master_exempt = (
-                                        instrument.get('trading_status')
-                                        not in (None, 1)
-                                    )
-                                    suspension_exempt = False
-                                    if (
-                                        not master_exempt
-                                        and is_a_stock
-                                        and instrument.get('type', 'stock') == 'stock'
-                                        and not rejected_count
-                                    ):
-                                        suspension_exempt = (
-                                            await self._is_latest_quote_suspended(
-                                                instrument['instrument_id'],
-                                                latest_date,
-                                            )
-                                        )
-                                    if master_exempt or suspension_exempt:
-                                        exchange_result['integrity_stats']['legitimate_no_quote'] += 1
-                                        update_results['integrity_stats']['legitimate_no_quote'] += 1
-                                        if suspension_exempt:
-                                            dm_logger.info(
-                                                "[DataManager] No daily quote for suspended "
-                                                "A-share stock %s; classified as "
-                                                "legitimate_no_quote",
-                                                instrument.get('instrument_id'),
-                                            )
-                                    else:
-                                        exchange_result['integrity_stats']['empty_unresolved'] += 1
-                                        update_results['integrity_stats']['empty_unresolved'] += 1
-                                        self._adjust_daily_instrument_failure_counts(
-                                            exchange_result,
-                                            update_results,
-                                            instrument,
-                                            1,
-                                        )
-                                        skipped_sources = []
-                                        probed_sources = []
-                                        if isinstance(source_diagnostic, dict):
-                                            skipped_sources = list(
-                                                source_diagnostic.get('skipped_sources') or []
-                                            )
-                                            probed_sources = list(
-                                                source_diagnostic.get('probed_sources') or []
-                                            )
-                                        _record_integrity_sample(
-                                            exchange_result,
-                                            {
-                                                'instrument_id': instrument.get('instrument_id'),
-                                                'symbol': instrument.get('symbol'),
-                                                'exchange': exchange,
-                                                'category': 'empty_unresolved',
-                                                'skipped_sources': skipped_sources,
-                                                'probed_sources': probed_sources,
-                                                'stale_source': bool(
-                                                    isinstance(source_diagnostic, dict)
-                                                    and source_diagnostic.get('stale_source')
-                                                ),
-                                                'transport_error': bool(
-                                                    isinstance(source_diagnostic, dict)
-                                                    and source_diagnostic.get('transport_error')
-                                                ),
-                                            },
-                                        )
-                                        if exchange in retry_config['exchanges']:
-                                            empty_unresolved_retries.append(
-                                                {
-                                                    'exchange': exchange,
-                                                    'instrument': instrument,
-                                                    'fetch_start_date': fetch_start_date,
-                                                    'end_date': end_date,
-                                                    'is_catchup': is_catchup,
-                                                    'window': window,
-                                                }
-                                            )
-                                    continue
-                                if prepared_data:
-                                    write_stats, bar_filter = await self._gate_and_save_daily_quotes(
-                                        prepared_data,
-                                        exchange=exchange,
-                                        start_date=fetch_start_date,
-                                        end_date=end_date,
-                                        instrument_type=instrument.get('type', 'stock'),
-                                        return_stats=True,
-                                        calendar_statuses=target_calendar_statuses,
-                                    )
-                                    if bar_filter.rejected_count:
-                                        exchange_result['integrity_stats']['calendar_rejected_bars'] += bar_filter.rejected_count
-                                        update_results['integrity_stats']['calendar_rejected_bars'] += bar_filter.rejected_count
-                                    prepared_data = bar_filter.admitted
-                                    if not prepared_data:
-                                        exchange_result['integrity_stats']['empty_unresolved'] += 1
-                                        update_results['integrity_stats']['empty_unresolved'] += 1
-                                        self._adjust_daily_instrument_failure_counts(
-                                            exchange_result,
-                                            update_results,
-                                            instrument,
-                                            1,
-                                        )
-                                        continue
-                                    if not isinstance(write_stats, dict):
-                                        write_stats = {}
-                                    for stat_key in (
-                                        'inserted', 'changed', 'unchanged',
-                                        'skipped', 'failed', 'changelog_written',
-                                    ):
-                                        stat_value = int(write_stats.get(stat_key, 0) or 0)
-                                        exchange_result['changelog_stats'][stat_key] += stat_value
-                                        update_results['changelog_stats'][stat_key] += stat_value
-                                    if int(write_stats.get('failed', 0) or 0):
-                                        raise RuntimeError(
-                                            "daily quote persistence was incomplete: "
-                                            f"failed={int(write_stats.get('failed') or 0)}"
-                                        )
-                                    exchange_result['quotes_added'] += len(prepared_data)
-                                    update_results['total_quotes_added'] += len(prepared_data)
-                                    if is_catchup:
-                                        exchange_result['catchup_stats']['catchup_quotes_added'] += len(prepared_data)
-                                        update_results['catchup_stats']['catchup_quotes_added'] += len(prepared_data)
-                                    dm_logger.debug(f"[DataManager] Updated {len(prepared_data)} records for {instrument['symbol']}")
-
-                                if is_catchup:
-                                    counter_name = (
-                                        'new_instrument_count'
-                                        if window['reason'] == 'new_instrument_catchup'
-                                        else 'short_gap_count'
-                                    )
-                                    exchange_result['catchup_stats'][counter_name] += 1
-                                    update_results['catchup_stats'][counter_name] += 1
-                                    if window.get('capped'):
-                                        exchange_result['catchup_stats']['capped_count'] += 1
-                                        update_results['catchup_stats']['capped_count'] += 1
-                                    _record_catchup_sample(
-                                        exchange_result,
-                                        {
-                                            'instrument_id': instrument.get('instrument_id'),
-                                            'symbol': instrument.get('symbol'),
-                                            'exchange': exchange,
-                                            'reason': window['reason'],
-                                            'listed_date': window['listed_date'].isoformat()
-                                            if window.get('listed_date') else None,
-                                            'latest_quote_date': window['latest_quote_date'].isoformat()
-                                            if window.get('latest_quote_date') else None,
-                                            'fetch_start_date': fetch_start_date.isoformat(),
-                                            'end_date': end_date.isoformat(),
-                                            'capped': bool(window.get('capped')),
-                                            'quotes_added': len(prepared_data),
-                                        },
-                                    )
-
-                                exchange_result['success_count'] += 1
-                                update_results['success_count'] += 1
-
-                            # 收集需要同步复权因子的股票
-                            # A 股（有 ex-dividend 精准筛选）: 无条件收集，Phase 2 会再精准过滤
-                            # 港股/美股（无精准筛选）: 仅对今天有新数据写入的品种收集，避免全量空跑
-                            if instrument.get('type', 'stock') == 'stock':
-                                if is_a_stock or (data and len(data) > 0):
-                                    stocks_needing_factors.append({
-                                        'instrument_id': instrument['instrument_id'],
-                                        'symbol': instrument['symbol'],
-                                        'start_date': factor_start_date,
-                                        'end_date': end_date,
-                                    })
-
-                            # 进度日志：按数量或时间间隔输出
-                            now = datetime.now()
-                            if (
-                                (progress_log_every and idx % progress_log_every == 0)
-                                or (progress_log_interval_sec and (now - last_progress_log).total_seconds() >= progress_log_interval_sec)
-                            ):
-                                dm_logger.info(
-                                    "[DataManager] Daily update progress %s: %s/%s (last=%s)",
-                                    exchange,
-                                    idx,
-                                    total_instruments,
-                                    instrument.get('symbol', instrument.get('instrument_id'))
-                                )
-                                last_progress_log = now
-
-                        except asyncio.TimeoutError:
-                            dm_logger.warning(
-                                "[DataManager] Daily update timed out for %s (%s)",
-                                instrument.get('symbol'),
-                                instrument.get('instrument_id')
-                            )
-                            self._adjust_daily_instrument_failure_counts(
-                                exchange_result,
-                                update_results,
-                                instrument,
-                                1,
-                            )
-                        except Exception as e:
-                            dm_logger.error(f"[DataManager] Failed to update {instrument['symbol']}: {e}")
-                            self._adjust_daily_instrument_failure_counts(
-                                exchange_result,
-                                update_results,
-                                instrument,
-                                1,
-                            )
-                            continue
-
-                    update_results['exchange_stats'][exchange] = exchange_result
-                    dm_logger.info(f"[DataManager] {exchange} update completed: {exchange_result['success_count']} success, {exchange_result['failure_count']} failed, {exchange_result['quotes_added']} quotes added")
-
-                    # Phase 2: 批量同步复权因子（日线全部完成后）
-                    if stocks_needing_factors:
-                        factor_result = await self._batch_sync_adjustment_factors(
-                            exchange, stocks_needing_factors, sync_reason='daily'
-                        )
-                        update_results.setdefault('factor_stats', {})[exchange] = factor_result
-
-                        # Phase 2.5: tdx 自研因子旁路审计（不阻塞主流程）
-                        if run_factor_audit:
-                            try:
-                                await self._tdx_factor_audit(
-                                    exchange, stocks_needing_factors, factor_result
-                                )
-                            except Exception as audit_e:
-                                dm_logger.warning(
-                                    "[DataManager] Phase 2.5 tdx audit failed for %s (non-critical): %s",
-                                    exchange, audit_e
-                                )
-
-                except Exception as e:
-                    dm_logger.error(f"[DataManager] Failed to update {exchange}: {e}")
-                    update_results['failure_count'] += 1
-                    update_results['exchange_stats'][exchange] = {'error': str(e)}
-                    continue
-
-            if retry_config.get('enabled') and empty_unresolved_retries:
-                update_results['official_retry_stats'] = (
-                    await self._retry_empty_unresolved_official_daily(
-                        candidates=empty_unresolved_retries,
-                        update_results=update_results,
-                        retry_config=retry_config,
-                        per_instrument_timeout_sec=per_instrument_timeout_sec,
-                        catchup_sample_limit=catchup_sample_limit,
-                    )
-                )
-            update_results['integrity_stats']['official_retry'] = (
-                update_results['official_retry_stats']
-            )
-
-            try:
-                update_results['quote_composite_watermark'] = (
-                    await self._record_a_share_quote_composite_watermark(
-                        target_date=target_date,
-                        exchanges=exchanges,
-                        update_results=update_results,
-                    )
-                )
-            except Exception as watermark_error:
-                dm_logger.error(
-                    "[DataManager] Failed to persist A-share quote composite "
-                    "watermark: %s",
-                    watermark_error,
-                )
-                update_results['quote_composite_watermark'] = {
-                    'status': 'failed',
-                    'reason': 'watermark_persistence_failed',
-                    'error': str(watermark_error),
-                }
-
-            # 生成并发送详细的更新报告
-            dm_logger.info("[DataManager] Generating daily update completion report...")
-            update_report = await self._generate_daily_update_report(exchanges, target_date, update_results)
-
-            # 保存报告到文件（可选）
-            try:
-                import os
-                reports_dir = "data/reports"
-                os.makedirs(reports_dir, exist_ok=True)
-                report_file = os.path.join(reports_dir, f"daily_update_report_{target_date.isoformat()}.json")
-
-                import json
-                with open(report_file, 'w', encoding='utf-8') as f:
-                    json.dump(update_report, f, ensure_ascii=False, indent=2, default=str)
-
-                dm_logger.info(f"[DataManager] Daily update report saved to: {report_file}")
-            except Exception as e:
-                dm_logger.warning(f"[DataManager] Failed to save daily update report: {e}")
-
-            run_finished_at = get_shanghai_time()
-            exec_status = (
-                'failed' if update_results['failure_count'] > 0 and update_results['success_count'] == 0
-                else ('partial' if update_results['failure_count'] > 0 else 'success')
-            )
-            execution_result = ExecutionResult(
-                job_name=master_governance_job_name,
-                mode=SyncMode.INCREMENTAL,
-                status=exec_status,
-                counts={
-                    'success_count': int(update_results['success_count']),
-                    'failure_count': int(update_results['failure_count']),
-                    'stock_failure_count': int(update_results['stock_failure_count']),
-                    'index_failure_count': int(update_results['index_failure_count']),
-                    'total_quotes_added': int(update_results['total_quotes_added']),
-                },
-                started_at=run_started_at.isoformat(),
-                finished_at=run_finished_at.isoformat(),
-                elapsed_sec=round((run_finished_at - run_started_at).total_seconds(), 3),
-                metadata={'target_date': target_date.isoformat(), 'exchanges': list(exchanges)},
-            )
-            execution_result.add_pre_step(pre_step)
-            update_results['execution_result'] = execution_result.to_dict()
-
-            dm_logger.info("[DataManager] Daily data update completed")
-            return update_results
-        
-        except Exception as e:
-            dm_logger.error(f"[DataManager] Daily data update failed: {e}")
-            return {
-                'success_count': 0,
-                'failure_count': 0,
-                'total_quotes_added': 0,
-                'exchange_results': {},
-                'error': str(e)
-            }
+    async def update_daily_data(
+        self, exchanges: Optional[List[str]] = None, target_date: Optional[date] = None,
+        per_instrument_timeout_sec: Optional[int] = None,
+        progress_log_every: int = 200, progress_log_interval_sec: int = 300,
+        instrument_types: Optional[List[str]] = None, run_factor_audit: bool = True,
+        master_governance_job_name: str = 'daily_data_update',
+    ) -> Dict[str, Any]:
+        return await self._get_quote_maintenance_service().update_daily_data(
+            exchanges=exchanges, target_date=target_date,
+            per_instrument_timeout_sec=per_instrument_timeout_sec,
+            progress_log_every=progress_log_every,
+            progress_log_interval_sec=progress_log_interval_sec,
+            instrument_types=instrument_types, run_factor_audit=run_factor_audit,
+            master_governance_job_name=master_governance_job_name,
+        )
 
     async def update_daily_data_range(
-        self,
-        exchanges: Optional[List[str]] = None,
-        start_date: Optional[date] = None,
-        end_date: Optional[date] = None,
+        self, exchanges: Optional[List[str]] = None,
+        start_date: Optional[date] = None, end_date: Optional[date] = None,
         per_instrument_timeout_sec: Optional[int] = None,
-        progress_log_every: int = 200,
-        progress_log_interval_sec: int = 300,
-        instrument_types: Optional[List[str]] = None,
-        run_factor_audit: bool = False,
+        progress_log_every: int = 200, progress_log_interval_sec: int = 300,
+        instrument_types: Optional[List[str]] = None, run_factor_audit: bool = False,
         repair_universe_mode: str = 'historical_backfill',
         override_lifecycle_filter: bool = False,
         repair_universe_limit: Optional[int] = None,
         instrument_ids: Optional[List[str]] = None,
         instrument_date_ranges: Optional[Dict[str, Dict[str, Any]]] = None,
-        sync_adjustment_factors: bool = True,
-        factor_sync_reason: str = 'daily',
+        sync_adjustment_factors: bool = True, factor_sync_reason: str = 'daily',
         force_current_master_refresh: bool = False,
         current_master_refresh_scopes: Optional[List[str]] = None,
-    ) -> dict:
-        """补充一个日期区间的日线数据。
-
-        每个交易所只获取一次活跃品种列表，每个品种只请求一次连续日期
-        范围，并在区间结束后集中同步复权因子。历史补数默认不执行
-        Phase 2.5 TDX 审计，避免重复审计拖慢任务。
-        """
-        if start_date is None or end_date is None:
-            raise ValueError("start_date and end_date are required")
-        if end_date < start_date:
-            raise ValueError(f"end_date {end_date} is earlier than start_date {start_date}")
-
-        if exchanges is None:
-            exchanges = ['SSE', 'SZSE', 'BSE']
-        if instrument_types is None:
-            instrument_types = self.data_config.get('instrument_types', ['stock', 'index'])
-
-        def _to_date(value: Any) -> Optional[date]:
-            if value is None:
-                return None
-            if isinstance(value, datetime):
-                return value.date()
-            if isinstance(value, date):
-                return value
-            try:
-                return pd.to_datetime(value).date()
-            except Exception:
-                return None
-
-        dm_logger.info(
-            "[DataManager] Starting range daily data backfill for exchanges=%s range=%s~%s",
-            exchanges, start_date, end_date
+    ) -> Dict[str, Any]:
+        return await self._get_quote_maintenance_service().update_daily_data_range(
+            exchanges=exchanges, start_date=start_date, end_date=end_date,
+            per_instrument_timeout_sec=per_instrument_timeout_sec,
+            progress_log_every=progress_log_every,
+            progress_log_interval_sec=progress_log_interval_sec,
+            instrument_types=instrument_types, run_factor_audit=run_factor_audit,
+            repair_universe_mode=repair_universe_mode,
+            override_lifecycle_filter=override_lifecycle_filter,
+            repair_universe_limit=repair_universe_limit, instrument_ids=instrument_ids,
+            instrument_date_ranges=instrument_date_ranges,
+            sync_adjustment_factors=sync_adjustment_factors,
+            factor_sync_reason=factor_sync_reason,
+            force_current_master_refresh=force_current_master_refresh,
+            current_master_refresh_scopes=current_master_refresh_scopes,
         )
 
-        update_results: dict = {
-            'operation': 'range_backfill',
-            'start_date': start_date.isoformat(),
-            'end_date': end_date.isoformat(),
-            'success_count': 0,
-            'failure_count': 0,
-            'total_quotes_added': 0,
-            'exchange_stats': {},
-            'instrument_master_sync': {
-                'status': 'skipped',
-                'reason': 'range_backfill_uses_existing_master',
-                'target_date': end_date.isoformat(),
-                'exchanges': {},
-                'warnings': [],
-                'errors': [],
-            },
-            'repair_universe': self._build_repair_universe_diagnostics(
-                mode=self._normalize_repair_universe_mode(repair_universe_mode),
-                start_date=start_date,
-                end_date=end_date,
-                override_lifecycle_filter=override_lifecycle_filter,
-            ),
-        }
-
-        if force_current_master_refresh:
-            refresh_types = self._instrument_types_for_governance_scopes(
-                current_master_refresh_scopes,
-                instrument_types or self.data_config.get('instrument_types', ['stock', 'index']),
-            )
-            governance = await self._run_repair_current_master_refresh(
-                job_name='daily_data_backfill_range',
-                exchanges=exchanges,
-                instrument_types=refresh_types,
-                target_date=end_date,
-                scopes=current_master_refresh_scopes,
-            )
-            update_results['instrument_master_sync'] = governance
-            update_results['instrument_master_governance'] = governance
-            update_results['repair_universe']['current_master_refresh'] = {
-                'requested': True,
-                'status': governance.get('status'),
-                'scopes': current_master_refresh_scopes or [
-                    child.get('scope')
-                    for child in (governance.get('children') or [])
-                    if isinstance(child, dict) and child.get('scope')
-                ],
-                'operator_requested': True,
-            }
-
-        for exchange in exchanges:
-            try:
-                dm_logger.info(
-                    "[DataManager] Range backfill updating %s, types=%s, range=%s~%s",
-                    exchange, instrument_types, start_date, end_date
-                )
-                if hasattr(self.db_ops, 'get_repair_universe_instruments'):
-                    raw_instruments = await self.db_ops.get_repair_universe_instruments(
-                        exchange,
-                        instrument_types=instrument_types,
-                    )
-                else:
-                    raw_instruments = await self.db_ops.get_active_instruments(
-                        exchange,
-                        instrument_types=instrument_types,
-                        tradable_only=True,
-                    )
-                instruments, repair_diag = await self.filter_repair_universe(
-                    raw_instruments,
-                    start_date=start_date,
-                    end_date=end_date,
-                    mode=repair_universe_mode,
-                    instrument_ids=instrument_ids,
-                    override_lifecycle_filter=override_lifecycle_filter,
-                    limit=repair_universe_limit,
-                )
-                for key in ('input_instrument_count', 'eligible_instrument_count',
-                            'clipped_instrument_count', 'skipped_instrument_count',
-                            'skipped_gap_segment_count', 'skipped_missing_days',
-                            'degraded_fallback_count'):
-                    update_results['repair_universe'][key] += int(repair_diag.get(key, 0) or 0)
-                merged_counter = Counter(update_results['repair_universe'].get('reason_distribution') or {})
-                merged_counter.update(repair_diag.get('reason_distribution') or {})
-                update_results['repair_universe']['reason_distribution'] = dict(merged_counter)
-                merged_clip_counter = Counter(
-                    update_results['repair_universe'].get('clip_reason_distribution') or {}
-                )
-                merged_clip_counter.update(repair_diag.get('clip_reason_distribution') or {})
-                update_results['repair_universe']['clip_reason_distribution'] = dict(merged_clip_counter)
-                sample_limit = int(
-                    self._get_repair_universe_governance_config().get('sample_limit', 10) or 0
-                )
-                if sample_limit > 0:
-                    update_results['repair_universe']['samples'].extend(
-                        repair_diag.get('samples', [])[
-                            : max(0, sample_limit - len(update_results['repair_universe'].get('samples') or []))
-                        ]
-                    )
-                    update_results['repair_universe']['clip_samples'].extend(
-                        repair_diag.get('clip_samples', [])[
-                            : max(0, sample_limit - len(update_results['repair_universe'].get('clip_samples') or []))
-                        ]
-                    )
-                update_results['repair_universe']['warnings'].extend(repair_diag.get('warnings') or [])
-                update_results['repair_universe']['errors'].extend(repair_diag.get('errors') or [])
-
-                total_instruments = len(instruments)
-                exchange_result = {
-                    'success_count': 0,
-                    'failure_count': 0,
-                    'quotes_added': 0,
-                    'raw_total_instruments': len(raw_instruments),
-                    'total_instruments': total_instruments,
-                    'skipped_not_listed': 0,
-                    'repair_universe': repair_diag,
-                    'calendar_blockers': [],
-                }
-
-                range_calendar_statuses = None
-                if self._supports_strict_equity_calendar():
-                    from utils.equity_trading_calendar import (
-                        assess_required_calendar_dates,
-                        enumerate_calendar_dates,
-                        is_equity_calendar_exchange,
-                    )
-                    if is_equity_calendar_exchange(exchange):
-                        business_dates = enumerate_calendar_dates(start_date, end_date)
-                        range_calendar_statuses = await self.resolve_equity_calendar_statuses(
-                            exchange, business_dates
-                        )
-                        range_assessment = assess_required_calendar_dates(
-                            exchange, business_dates, range_calendar_statuses
-                        )
-                        if range_assessment.has_calendar_blocker:
-                            exchange_result['calendar_blockers'] = list(range_assessment.blockers)
-                            update_results.setdefault('calendar_blockers', []).extend(range_assessment.blockers)
-                            dm_logger.warning(
-                                "[DataManager] Range backfill %s (%s~%s) has %d unknown calendar date(s)",
-                                exchange, start_date, end_date, len(range_assessment.unknown_dates),
-                            )
-
-                is_a_stock = exchange in ('SSE', 'SZSE', 'BSE')
-                range_fetch_start = start_date - timedelta(days=1)
-                if not is_a_stock:
-                    range_fetch_start = DateUtils.get_previous_trading_day(
-                        exchange, start_date
-                    )
-
-                last_progress_log = datetime.now()
-                stocks_needing_factors: list[dict] = []
-
-                for idx, instrument in enumerate(instruments, start=1):
-                    try:
-                        listed_date = _to_date(instrument.get('listed_date'))
-                        if listed_date and listed_date > end_date:
-                            exchange_result['skipped_not_listed'] += 1
-                            continue
-
-                        query_start = range_fetch_start
-                        repair_start = _to_date(instrument.get('_repair_start_date'))
-                        repair_end = _to_date(instrument.get('_repair_end_date')) or end_date
-                        frozen_range = (instrument_date_ranges or {}).get(
-                            instrument.get('instrument_id')
-                        ) or {}
-                        repair_start = _to_date(
-                            frozen_range.get('start_date')
-                        ) or repair_start
-                        repair_end = _to_date(
-                            frozen_range.get('end_date')
-                        ) or repair_end
-                        if listed_date and listed_date > query_start:
-                            query_start = listed_date
-                        if repair_start and repair_start > query_start:
-                            query_start = repair_start
-                        query_end = min(end_date, repair_end)
-                        if query_start > query_end:
-                            exchange_result['skipped_not_listed'] += 1
-                            continue
-
-                        async def _fetch_range() -> list:
-                            return await self.source_factory.get_daily_data(
-                                exchange,
-                                instrument['instrument_id'],
-                                instrument['symbol'],
-                                datetime.combine(query_start, datetime.min.time()),
-                                datetime.combine(query_end, datetime.max.time()),
-                                instrument_type=instrument.get('type', 'stock'),
-                                source_symbol=instrument.get('source_symbol', ''),
-                            )
-
-                        if per_instrument_timeout_sec:
-                            data = await asyncio.wait_for(
-                                _fetch_range(),
-                                timeout=per_instrument_timeout_sec,
-                            )
-                        else:
-                            data = await _fetch_range()
-
-                        if data:
-                            _range_ok, range_filter = await self._gate_and_save_daily_quotes(
-                                data,
-                                exchange=exchange,
-                                start_date=query_start,
-                                end_date=query_end,
-                                instrument_type=instrument.get('type', 'stock'),
-                                calendar_statuses=range_calendar_statuses,
-                            )
-                            exchange_result['quotes_added'] += len(range_filter.admitted)
-                            update_results['total_quotes_added'] += len(range_filter.admitted)
-
-                        exchange_result['success_count'] += 1
-                        update_results['success_count'] += 1
-
-                        if instrument.get('type', 'stock') == 'stock':
-                            if is_a_stock or (data and len(data) > 0):
-                                stocks_needing_factors.append({
-                                    'instrument_id': instrument['instrument_id'],
-                                    'symbol': instrument['symbol'],
-                                    'start_date': query_start,
-                                    'end_date': query_end,
-                                })
-
-                        now = datetime.now()
-                        if (
-                            (progress_log_every and idx % progress_log_every == 0)
-                            or (
-                                progress_log_interval_sec
-                                and (now - last_progress_log).total_seconds() >= progress_log_interval_sec
-                            )
-                        ):
-                            dm_logger.info(
-                                "[DataManager] Range backfill progress %s: %s/%s (last=%s)",
-                                exchange,
-                                idx,
-                                total_instruments,
-                                instrument.get('symbol', instrument.get('instrument_id')),
-                            )
-                            last_progress_log = now
-
-                    except asyncio.TimeoutError:
-                        dm_logger.warning(
-                            "[DataManager] Range backfill timed out for %s (%s)",
-                            instrument.get('symbol'),
-                            instrument.get('instrument_id'),
-                        )
-                        exchange_result['failure_count'] += 1
-                        update_results['failure_count'] += 1
-                    except Exception as e:
-                        dm_logger.error(
-                            "[DataManager] Range backfill failed for %s: %s",
-                            instrument.get('symbol'),
-                            e,
-                        )
-                        exchange_result['failure_count'] += 1
-                        update_results['failure_count'] += 1
-
-                update_results['exchange_stats'][exchange] = exchange_result
-                dm_logger.info(
-                    "[DataManager] Range backfill %s completed: %d success, %d failed, %d quotes added",
-                    exchange,
-                    exchange_result['success_count'],
-                    exchange_result['failure_count'],
-                    exchange_result['quotes_added'],
-                )
-
-                if sync_adjustment_factors and stocks_needing_factors:
-                    factor_result = await self._batch_sync_adjustment_factors(
-                        exchange,
-                        stocks_needing_factors,
-                        skip_filter=factor_sync_reason != 'daily',
-                        sync_reason=factor_sync_reason,
-                    )
-                    update_results.setdefault('factor_stats', {})[exchange] = factor_result
-
-                    if run_factor_audit:
-                        try:
-                            await self._tdx_factor_audit(
-                                exchange, stocks_needing_factors, factor_result
-                            )
-                        except Exception as audit_e:
-                            dm_logger.warning(
-                                "[DataManager] Phase 2.5 tdx audit failed for %s (non-critical): %s",
-                                exchange, audit_e
-                            )
-
-            except Exception as e:
-                dm_logger.error("[DataManager] Range backfill failed for %s: %s", exchange, e)
-                update_results['failure_count'] += 1
-                update_results['exchange_stats'][exchange] = {'error': str(e)}
-
-        dm_logger.info("[DataManager] Range daily data backfill completed: %s", update_results)
-        return update_results
-
     def get_top_affected_stocks(self, gaps: List[DataGapInfo], limit: int = 10) -> List[Dict[str, Any]]:
-        """
-        从缺口列表中计算并返回受影响最严重的股票。
-
-        Args:
-            gaps: DataGapInfo 对象的列表。
-            limit: 返回的股票数量。
-
-        Returns:
-            一个包含受影响最严重股票信息的字典列表。
-        """
-        from collections import defaultdict
-
-        gaps_by_stock = defaultdict(list)
-        for gap in gaps:
-            gaps_by_stock[gap.instrument_id].append(gap)
-
-        stock_scores = []
-        for stock_id, stock_gaps in gaps_by_stock.items():
-            total_missing_days = sum(g.gap_days for g in stock_gaps)
-            critical_gaps = sum(1 for g in stock_gaps if g.severity == 'critical')
-            high_gaps = sum(1 for g in stock_gaps if g.severity == 'high')
-            score = total_missing_days + (critical_gaps * 10) + (high_gaps * 5)
-            stock_scores.append({
-                'symbol': stock_gaps[0].symbol,
-                'severity_score': score,
-                'total_missing_days': total_missing_days
-            })
-        stock_scores.sort(key=lambda x: x['severity_score'], reverse=True)
-        return stock_scores[:limit]
+        from quote_maintenance.gap_repair_service import GapRepairService
+        return GapRepairService.get_top_affected_stocks(gaps, limit=limit)
 
 
 # 全局标准数据管理器实例

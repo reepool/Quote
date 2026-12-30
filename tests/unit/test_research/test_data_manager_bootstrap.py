@@ -554,7 +554,7 @@ def test_data_manager_run_financial_l1_full_import_delegates_to_python_orchestra
     manager.research_storage = object()
 
     with patch(
-        "scripts.research_financial_l1_full_import.run_full_import",
+        "research.financial_l1_full_import.run_full_import",
         new_callable=AsyncMock,
     ) as run_full_import:
         run_full_import.return_value = {"status": "success"}
@@ -601,10 +601,10 @@ def test_data_manager_reuses_incomplete_l1_log_dir_when_resume(tmp_path):
     manager.research_storage = object()
 
     with patch(
-        "scripts.research_financial_l1_full_import.DEFAULT_SCHEDULER_LOG_ROOT",
+        "research.financial_l1_full_import.DEFAULT_SCHEDULER_LOG_ROOT",
         tmp_path,
     ), patch(
-        "scripts.research_financial_l1_full_import.run_full_import",
+        "research.financial_l1_full_import.run_full_import",
         new_callable=AsyncMock,
     ) as run_full_import:
         run_full_import.return_value = {"status": "success"}
@@ -721,7 +721,7 @@ def test_data_manager_run_broker_risk_control_incremental_sync_uses_hot_tier(tmp
         "backfill": {"reports_parsed": 1, "facts_parsed": 10, "facts_written": 10},
     }
     with patch(
-        "scripts.dev_validation.backfill_broker_risk_control_reports.run_broker_risk_control_backfill",
+        "research.broker_risk_control_backfill.run_broker_risk_control_backfill",
         return_value=expected,
     ) as run_backfill:
         with patch("data_manager.asyncio.to_thread", _sync_to_thread):

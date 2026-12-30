@@ -127,9 +127,9 @@ def test_gate1_no_new_production_imports_from_non_production_roots():
     forbidden_roots = set(baseline["forbidden_external_import_roots"])
     allowlist_entries = baseline["scripts_import_allowlist"]
 
-    # Shrink-only invariant on the historical allowlist itself.
-    assert len(allowlist_entries) <= 8, (
-        f"scripts_import_allowlist must be shrink-only (<=8 entries), "
+    # Permanently locked at zero reverse imports into scripts/.
+    assert len(allowlist_entries) == 0, (
+        f"scripts_import_allowlist must remain empty (0 entries), "
         f"got {len(allowlist_entries)}"
     )
 
@@ -357,4 +357,39 @@ def test_gate_no_new_shadow_sync_jobs_and_valid_sync_mode_metadata():
     assert not missing_or_invalid, (
         "Invalid or missing canonical sync_mode metadata in config/05_scheduler.json:\n"
         + "\n".join(missing_or_invalid)
+    )
+
+
+@pytest.mark.architecture
+def test_gate_no_subprocess_script_bypass_in_task_manager_handlers():
+    """ARCH-05: Forbid subprocess script bypasses and _run_script in Telegram handlers."""
+    handlers_path = REPO_ROOT / "utils" / "task_manager" / "handlers.py"
+    source = handlers_path.read_text(encoding="utf-8")
+    tree = ast.parse(source, filename=str(handlers_path))
+
+    violations: list[str] = []
+    for node in ast.walk(tree):
+        if isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef)) and node.name == "_run_script":
+            violations.append(f"handlers.py:{node.lineno}: forbidden helper def _run_script")
+        elif isinstance(node, ast.Import):
+            for alias in node.names:
+                if alias.name == "subprocess" or alias.name.startswith("subprocess."):
+                    violations.append(f"handlers.py:{node.lineno}: forbidden import '{alias.name}'")
+        elif isinstance(node, ast.ImportFrom) and node.level == 0 and node.module:
+            if node.module == "subprocess" or node.module.startswith("subprocess."):
+                violations.append(f"handlers.py:{node.lineno}: forbidden import from '{node.module}'")
+        elif isinstance(node, ast.Attribute) and node.attr in (
+            "create_subprocess_exec",
+            "create_subprocess_shell",
+        ):
+            violations.append(f"handlers.py:{node.lineno}: forbidden call '.{node.attr}'")
+        elif isinstance(node, ast.Call) and isinstance(node.func, ast.Attribute):
+            if isinstance(node.func.value, ast.Name) and node.func.value.id == "subprocess":
+                violations.append(
+                    f"handlers.py:{node.lineno}: forbidden call 'subprocess.{node.func.attr}'"
+                )
+
+    assert not violations, (
+        "Telegram handlers must dispatch through managed scheduler/service paths "
+        "with zero subprocess script bypasses:\n" + "\n".join(violations)
     )

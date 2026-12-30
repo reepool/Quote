@@ -111,8 +111,8 @@ class FinancialMaintenanceRepairRouter:
         ] = ACCEPTED_FINANCIAL_DISCLOSURE_CLASSIFICATIONS,
         clear_source_fact_comparison: bool = True,
     ) -> Dict[str, Any]:
-        from scripts.dev_validation.live_audit_sina_ths_local_core import LiveAuditTarget
-        from scripts.dev_validation.validate_sina_ths_local_core_dryrun import (
+        from research.financial_local_core_audit import LiveAuditTarget
+        from research.financial_local_core_dryrun import (
             run_local_core_dryrun,
         )
 
@@ -453,7 +453,7 @@ class FinancialMaintenanceRepairRouter:
                 "missing_or_ambiguous": 0,
                 "errors": [],
             }
-        from scripts.dev_validation.validate_sse_official_financial_json_batches_live import (
+        from research.financial_sse_official_batches import (
             run_batches,
         )
 

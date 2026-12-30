@@ -56,7 +56,7 @@ from research.providers.cninfo_http import (
 )
 from research.providers.registry import OfficialAnnouncementProviderRegistry
 from research.storage import ResearchStorageManager
-from scripts.dev_validation.audit_financial_numeric_fact_coverage import (
+from research.financial_coverage_audit import (
     DEFAULT_REQUIRED_CANONICAL_FACTS,
 )
 from utils import dm_logger

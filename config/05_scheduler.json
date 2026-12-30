@@ -2595,6 +2595,38 @@
           "ocr_fallback_enabled": true,
           "max_runtime_seconds": 864000
         }
+      },
+      "smart_fill_gaps": {
+        "enabled": true,
+        "manual_only": true,
+        "sync_mode": "reconcile",
+        "description": "智能大段缺口补足（手工触发，委托 GapRepairService）",
+        "report": true,
+        "pre_run_notify": true,
+        "max_instances": 1,
+        "misfire_grace_time": 1800,
+        "coalesce": true,
+        "parameters": {
+          "min_gap_days": 15,
+          "batch_size": 50,
+          "dry_run": false
+        }
+      },
+      "audit_tdx_factors": {
+        "enabled": true,
+        "manual_only": true,
+        "sync_mode": "audit",
+        "description": "自研复权因子审计（手工触发，委托 TdxFactorAuditService）",
+        "report": true,
+        "pre_run_notify": true,
+        "max_instances": 1,
+        "misfire_grace_time": 1800,
+        "coalesce": true,
+        "parameters": {
+          "exchange": "SSE",
+          "mode": "resume",
+          "limit": 0
+        }
       }
     }
   }

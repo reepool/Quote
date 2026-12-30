@@ -3641,156 +3641,117 @@ class TaskManagerHandlers:
             self.task_manager.logger.error(f"[TaskManagerHandlers] 错误详情: {traceback.format_exc()}")
             return False
 
+    async def _dispatch_managed_quote_job(
+        self, chat_id: int, job_id: str, label: str, runtime_params: Dict[str, Any]
+    ) -> None:
+        """Dispatch a quote-maintenance job via the managed scheduler path (zero subprocess)."""
+        running_tasks = getattr(self.task_manager.task_scheduler, "running_tasks", {}) or {}
+        bg_tasks = self.__dict__.setdefault("_managed_quote_tasks", {})
+        existing = bg_tasks.get(job_id)
+        if running_tasks.get(job_id) or (existing is not None and not existing.done()):
+            await self.task_manager.send_message(
+                chat_id,
+                f"⚠️ *{label} 已在运行中*\n\n请使用 `/status` 查看进度或 `/stop {job_id}` 请求停止。",
+                parse_mode='markdown',
+            )
+            return
+        param_desc = ", ".join(f"`{k}={v}`" for k, v in runtime_params.items()) or "默认参数"
+        await self.task_manager.send_message(
+            chat_id,
+            f"⏳ *{label}已启动（托管调度执行）*\n\n任务: `{job_id}`\n参数: {param_desc}\n\n"
+            f"可用 `/status` 查看进度、`/stop {job_id}` 取消。",
+            parse_mode='markdown',
+        )
+
+        async def _runner() -> None:
+            try:
+                ok = await self._execute_task_direct(chat_id, job_id, runtime_params=runtime_params)
+                icon, text = ("✅", "执行完成") if ok else ("❌", "执行失败或被跳过")
+                await self.task_manager.send_message(chat_id, f"{icon} *{label} {text}*\n\n任务: `{job_id}`", parse_mode='markdown')
+            except asyncio.CancelledError:
+                await self.task_manager.send_message(chat_id, f"🛑 *{label}已取消*\n\n任务: `{job_id}`", parse_mode='markdown')
+                raise
+            except Exception as exc:
+                self.task_manager.logger.error(f"[TaskManagerHandlers] 托管任务 {job_id} 异常: {exc}")
+                await self.task_manager.send_message(chat_id, f"❌ *{label} 执行异常*\n\n错误: `{exc}`", parse_mode='markdown')
+            finally:
+                if bg_tasks.get(job_id) is asyncio.current_task():
+                    bg_tasks.pop(job_id, None)
+
+        bg_tasks[job_id] = asyncio.create_task(_runner())
+
+    @staticmethod
+    def _parse_flag_args(command_text: str) -> Tuple[List[str], Dict[str, Any]]:
+        tokens = shlex.split(str(command_text or "").strip())[1:]
+        positionals, flags, i = [], {}, 0
+        while i < len(tokens):
+            tok = tokens[i]
+            if tok.startswith("--"):
+                raw = tok[2:]
+                if "=" in raw:
+                    key, val = raw.split("=", 1)
+                    flags[key.replace("-", "_").lower()] = val
+                elif i + 1 < len(tokens) and not tokens[i + 1].startswith("--"):
+                    flags[raw.replace("-", "_").lower()], i = tokens[i + 1], i + 1
+                else:
+                    flags[raw.replace("-", "_").lower()] = True
+            else:
+                positionals.append(tok)
+            i += 1
+        return positionals, flags
+
     async def handle_smart_fill_gaps_command(self, event) -> None:
-        """处理 /smart_fill_gaps 命令，补足大段数据缺口"""
-        chat_id = event.chat_id
-        command_text = event.text if hasattr(event, 'text') else '/smart_fill_gaps'
+        """处理 /smart_fill_gaps 命令，经托管调度路径补足大段数据缺口"""
+        chat_id, command_text = event.chat_id, getattr(event, 'text', '/smart_fill_gaps')
         self.task_manager.logger.info(f"[TaskManagerHandlers] 收到命令: '{command_text}' | 聊天ID: {chat_id}")
-
-        # 解析可选参数
-        parts = command_text.strip().split()
-        extra_args = parts[1:]  # 透传给脚本的额外参数
-
-        start_message = "⏳ *智能缺口补足已启动 (Phase 1)...*\n\n后台正在扫描并补足大段数据缺口。执行完成后将发送报告。"
-        await self.task_manager.send_message(chat_id, start_message, parse_mode='markdown')
-        asyncio.create_task(self._run_script(chat_id, 'smart_fill_gaps.py', extra_args))
+        try:
+            _, flags = self._parse_flag_args(command_text)
+            params = {k: int(flags[k]) for k in ("min_gap_days", "batch_size") if k in flags}
+            if "exchange" in flags:
+                params["exchange"] = str(flags["exchange"]).upper()
+            if "dry_run" in flags:
+                params["dry_run"] = str(flags["dry_run"]).lower() not in ("false", "0", "no")
+        except ValueError as exc:
+            await self.task_manager.send_message(chat_id, f"❌ 参数格式错误: `{exc}`", parse_mode='markdown')
+            return
+        await self._dispatch_managed_quote_job(chat_id, "smart_fill_gaps", "智能缺口补足", params)
 
     async def handle_audit_factors_command(self, event) -> None:
-        """处理 /audit_factors 命令，调用自研复权因子结构化审计"""
+        """处理 /audit_factors 与 /audit_tdx_factors 命令，经托管调度路径审计复权因子"""
         chat_id = event.chat_id
-        command_text = event.text if hasattr(event, 'text') else '/audit_factors'
-        
-        # 默认使用 resume 模式
-        extra_args = ["--exchange", "SSE", "--mode", "resume"]
-        
-        parts = command_text.split()
-        if len(parts) > 1:
-            exchange = parts[1].upper()
-            if exchange in ["SSE", "SZSE", "BSE"]:
-                extra_args[1] = exchange
-            
-            if len(parts) > 2:
-                mode = parts[2].lower()
-                if mode in ["full", "resume"]:
-                    extra_args[3] = mode
-
-        start_message = f"⏳ *开始执行自研复权因子审计*\n\n交易所: `{extra_args[1]}`\n模式: `{extra_args[3]}`\n\n后台处理中，因为需要密集比对，请耐心等待几分钟..."
-        await self.task_manager.send_message(chat_id, start_message, parse_mode='markdown')
-
-        asyncio.create_task(self._run_script(chat_id, 'audit_tdx_factors.py', extra_args))
+        try:
+            positionals, flags = self._parse_flag_args(getattr(event, 'text', '/audit_factors'))
+            exchange = str(flags.get("exchange") or (positionals[0] if positionals else "SSE")).upper()
+            mode = str(flags.get("mode") or (positionals[1] if len(positionals) > 1 else "resume")).lower()
+            params = {
+                "exchange": exchange if exchange in ("SSE", "SZSE", "BSE") else "SSE",
+                "mode": mode if mode in ("full", "resume") else "resume",
+                "limit": int(flags.get("limit") or 0),
+            }
+        except ValueError as exc:
+            await self.task_manager.send_message(chat_id, f"❌ 参数格式错误: `{exc}`", parse_mode='markdown')
+            return
+        await self._dispatch_managed_quote_job(chat_id, "audit_tdx_factors", "自研复权因子审计", params)
 
     async def handle_find_gap_and_repair_command(self, event) -> None:
-        """处理 /find_gap_and_repair 命令，精确逐日检测并修复缺口"""
-        chat_id = event.chat_id
-        command_text = event.text if hasattr(event, 'text') else '/find_gap_and_repair'
+        """处理 /find_gap_and_repair 命令，经托管调度路径精确逐日检测并修复缺口"""
+        chat_id, command_text = event.chat_id, getattr(event, 'text', '/find_gap_and_repair')
         self.task_manager.logger.info(f"[TaskManagerHandlers] 收到命令: '{command_text}' | 聊天ID: {chat_id}")
-
-        parts = command_text.strip().split()
-        extra_args = parts[1:]
-
-        start_message = "⏳ *精确缺口修复已启动 (Phase 2)...*\n\n后台正在逐品种对比交易日历并修复缺口。此过程可能需要较长时间，完成后将发送报告。"
-        await self.task_manager.send_message(chat_id, start_message, parse_mode='markdown')
-        asyncio.create_task(self._run_script(chat_id, 'find_gap_and_repair.py', extra_args))
-
-    async def _run_script(self, chat_id: int, script_name: str, extra_args: list = None):
-        """通用的后台脚本运行器，捕获输出并发送报告"""
         try:
-            import sys
-            import os
-            project_root = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-            script_path = os.path.join(project_root, 'scripts', script_name)
-
-            cmd = [sys.executable, script_path]
-            if extra_args:
-                cmd.extend(extra_args)
-
-            process = await asyncio.create_subprocess_exec(
-                *cmd,
-                stdout=asyncio.subprocess.PIPE,
-                stderr=asyncio.subprocess.PIPE,
-                cwd=project_root
-            )
-            stdout, stderr = await process.communicate()
-            output = stdout.decode('utf-8', errors='replace')
-            error_output = stderr.decode('utf-8', errors='replace')
-
-            if process.returncode == 0:
-                report_text = self._extract_report(output)
-                msg = f"✅ *{script_name} 执行完成*\n\n```text\n{report_text}\n```"
-                await self.task_manager.send_message(chat_id, msg, parse_mode='markdown')
-            else:
-                # 错误输出也过滤日志噪声
-                clean_err = self._filter_log_lines(error_output[-800:])
-                msg = f"❌ *{script_name} 执行失败 (Exit: {process.returncode})*\n\n```text\n{clean_err}\n```"
-                await self.task_manager.send_message(chat_id, msg, parse_mode='markdown')
-
-        except Exception as e:
-            self.task_manager.logger.error(f"[TaskManagerHandlers] 运行 {script_name} 异常: {e}")
-            await self.task_manager.send_message(
-                chat_id, f"❌ *{script_name} 执行异常*\n\n错误: {str(e)}", parse_mode='markdown'
-            )
-
-    @staticmethod
-    def _extract_report(output: str) -> str:
-        """从脚本输出中提取报告区块
-
-        策略：
-        1. 优先查找以 '====...' 开头的报告分隔符，提取整段报告
-        2. 回退：过滤掉日志行，仅保留纯报告内容
-        3. 最终截取不超过 2000 字符
-        """
-        lines = output.strip().split('\n')
-
-        # 策略1: 查找报告分隔符（连续的 '=' 行）
-        report_start = -1
-        for i, line in enumerate(lines):
-            stripped = line.strip()
-            if stripped.startswith('=' * 10) and ('报告' in stripped or '报告' in lines[i + 1].strip() if i + 1 < len(lines) else False):
-                report_start = i
-                break
-            # 也匹配 "📊" 等 emoji 开头的报告标题行
-            if '📊' in stripped and report_start == -1:
-                # 向前找分隔符行
-                if i > 0 and lines[i - 1].strip().startswith('=' * 10):
-                    report_start = i - 1
-                else:
-                    report_start = i
-                break
-
-        if report_start >= 0:
-            report_lines = lines[report_start:]
-            # 过滤掉混入报告末尾的日志行
-            report_lines = [l for l in report_lines if not TaskManagerHandlers._is_log_line(l)]
-            return '\n'.join(report_lines)[-2000:]
-
-        # 策略2: 回退——取最后 30 行并过滤日志
-        tail_lines = lines[-30:]
-        clean_lines = [l for l in tail_lines if not TaskManagerHandlers._is_log_line(l)]
-        return '\n'.join(clean_lines)[-2000:] if clean_lines else output[-1500:]
-
-    @staticmethod
-    def _is_log_line(line: str) -> bool:
-        """判断一行是否为日志行（应被过滤）"""
-        stripped = line.strip()
-        # 匹配 [INFO], [WARNING], [ERROR], [DEBUG] 等日志前缀
-        if any(stripped.startswith(f'[{level}]') for level in ('INFO', 'WARNING', 'ERROR', 'DEBUG')):
-            return True
-        # 匹配带时间戳的日志格式: [LEVEL][2026-...
-        if len(stripped) > 7 and stripped[0] == '[' and ']' in stripped[:10]:
-            for level in ('INFO', 'WARNING', 'ERROR', 'DEBUG'):
-                if f'[{level}]' in stripped[:30]:
-                    return True
-        # 匹配 Unclosed client session 等 asyncio 噪声
-        if 'Unclosed client session' in stripped or 'client_session:' in stripped:
-            return True
-        return False
-
-    @staticmethod
-    def _filter_log_lines(text: str) -> str:
-        """过滤文本中的日志行"""
-        lines = text.split('\n')
-        clean = [l for l in lines if not TaskManagerHandlers._is_log_line(l)]
-        return '\n'.join(clean)
+            _, flags = self._parse_flag_args(command_text)
+            params: Dict[str, Any] = {k: str(flags[k]) for k in ("start_date", "end_date") if k in flags}
+            if "exchange" in flags:
+                params["exchanges"] = [str(flags["exchange"]).upper()]
+            if "dry_run" in flags:
+                params["dry_run"] = str(flags["dry_run"]).lower() not in ("false", "0", "no")
+            if "limit" in flags:
+                params["limit"] = int(flags["limit"])
+            if "type" in flags:
+                params["instrument_types"] = [str(flags["type"]).lower()]
+        except ValueError as exc:
+            await self.task_manager.send_message(chat_id, f"❌ 参数格式错误: `{exc}`", parse_mode='markdown')
+            return
+        await self._dispatch_managed_quote_job(chat_id, "find_gap_and_repair", "精确缺口检测与修复", params)
 
     def cleanup_user_state(self, chat_id: int) -> None:
         """清理用户状态"""

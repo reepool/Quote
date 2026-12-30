@@ -313,16 +313,19 @@ class TaskScheduler:
             self.running_tasks[job_id][run_id] = datetime.now()
             tracked_here = True
         try:
+            from database.connection import db_workload_context
+
             run_on_main_loop = self._resolve_run_on_main_loop(all_parameters, job_config)
             if run_on_main_loop:
                 # Documented escape hatch: job keeps main-loop execution because of
                 # a known main-loop resource dependency (recorded in job config).
-                if max_runtime_seconds:
-                    return await asyncio.wait_for(
-                        task_func(**all_parameters),
-                        timeout=max_runtime_seconds,
-                    )
-                return await task_func(**all_parameters)
+                async with db_workload_context("task"):
+                    if max_runtime_seconds:
+                        return await asyncio.wait_for(
+                            task_func(**all_parameters),
+                            timeout=max_runtime_seconds,
+                        )
+                    return await task_func(**all_parameters)
             return await self._await_task_in_worker(
                 job_id=job_id,
                 run_id=run_id,
@@ -420,8 +423,15 @@ class TaskScheduler:
                 asyncio.set_event_loop(worker_loop)
 
                 async def _starter() -> None:
+                    from database.connection import db_workload_context
+
                     worker_context.bind_current_run(state)
-                    handle = worker_loop.create_task(task_func(**all_parameters))
+
+                    async def _run_in_task_context() -> Any:
+                        async with db_workload_context("task"):
+                            return await task_func(**all_parameters)
+
+                    handle = worker_loop.create_task(_run_in_task_context())
                     state.attach_handle(handle, worker_loop)
                     if state.consume_pending_cancel():
                         handle.cancel()

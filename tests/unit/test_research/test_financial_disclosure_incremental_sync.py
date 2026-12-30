@@ -1709,7 +1709,7 @@ def test_repair_router_keeps_partial_cninfo_and_falls_back_for_missing_fact(
         lambda research_config: storage,
     )
     monkeypatch.setattr(
-        "scripts.dev_validation.validate_sina_ths_local_core_dryrun.run_local_core_dryrun",
+        "research.financial_local_core_dryrun.run_local_core_dryrun",
         _fake_fallback,
     )
 
@@ -1784,7 +1784,7 @@ def test_repair_router_falls_back_when_cninfo_data20_source_fails(
         lambda research_config: storage,
     )
     monkeypatch.setattr(
-        "scripts.dev_validation.validate_sina_ths_local_core_dryrun.run_local_core_dryrun",
+        "research.financial_local_core_dryrun.run_local_core_dryrun",
         _fake_fallback,
     )
 
