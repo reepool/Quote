@@ -48,13 +48,21 @@
 
 ### 2. 核心指数历史成分
 
-- 计划 change：`backfill-core-index-constituent-history`
+- 状态：**已完成生产回补与验收**（`backfill-core-index-constituent-history` 已于 `2026-12-30` 归档）
 - 免费来源：BaoStock `query_hs300_stocks(date)`、`query_zz500_stocks(date)`、`query_sz50_stocks(date)`。
-- 已验证：抽查 2010、2015、2020、2024 年均返回正确规模的历史成分。
-- 工作内容：按交易日或经验证的调样日回补，快照 hash 去重，生成有效区间和 `available_at`。
-- 权重限制：BaoStock 不提供历史权重；中证当前权重文件不能作为历史事实。精确权重暂记 `deferred`，等待授权源或明确的免费源。
-- BaoStock要求：所有批量任务共享 `data/runtime/baostock/api_usage.json` 和 `session.lock`，执行前读取剩余额度，分批、可恢复、单会话运行；不得把全部 40,000 次安全额度一次性占满。
-- 验收：成分快照完整性、调样边界、代码解析、重复运行和额度消耗报告均通过；无权重时 readiness 明确为 `membership_only`。
+- 写前备份：`data/PVE-Bak/QuoteBak/quotes_backup_20261230_pre_index_constituents.db`（`12,546,715,648` 字节，SHA-256 `5f2a4fa4648d6c8c86078d009736b804e4f09ef83849fd679e16bb984ea1f956`）。
+- 生产回补执行（`2026-12-30`，checkpoint `data/backfill_checkpoints/a_share_history_e11861517bb7ff9a_index_composition.json`，`plan_hash=aa632b9d3dd75a62148697e0e64876998147d4f0fa4f86fd99236ca5a816a7b3`）：
+  - 逐交易日观测合计 `15,049 / 15,049`（`not_run=0`），当日 BaoStock 配额消耗 `15,080 / 40,000`（剩余 `24,920`，满足 `5,000` 日更预留）；
+  - `000300.SH`（`2006-01-04..2026-12-29`）：5,099 交易日，落库 **71 张快照**（每张 300 只，折叠 5,023 天），有效区间 73 条至 `2026-12-30`；仅 `2007-07-23..2007-07-27` 连续 5 个交易日经两次复核确认 BaoStock 上游返回 0 条，已按规范保留为显式缺口（不跨缺口桥接）；
+  - `000905.SH`（`2007-01-15..2026-12-29`）：4,851 交易日，落库 **61 张快照**（499–500 只，折叠 4,790 天），有效区间 63 条至 `2026-12-30`，0 缺口；
+  - `000016.SH`（`2006-01-04..2026-12-29`）：5,099 交易日，落库 **58 张快照**（每张 50 只，折叠 5,041 天），有效区间 60 条至 `2026-12-30`，0 缺口；
+  - 三表总计：`index_composition_snapshots=190`、`index_composition_members=54,698`（全部 `weight IS NULL`、代码全部为规范 `^\d{6}\.(SH|SZ)$`）、`index_composition_validity_revisions=196`（0 区间重叠），三表 `PRAGMA integrity_check` 全 `ok`、外键检查 0 违规。
+- 生产 API 与幂等验收：
+  - `/api/v1/indices/000300.SH/constituents` 实测 `strict=true` 且 `known_at` 早于获取时间返回 `unavailable`，晚于获取时间返回 `success`（300 只，分页 100/100 零重叠，`readiness={"membership":"ready","weights":"deferred"}`，`weight=null`）；`strict=false` 返回 `availability_quality="local_backfill_observation"`；`000300.SH` `2007-07-23` 缺口日返回 `unavailable`；未支持指数 `000852.SH` 返回 `unavailable`。
+  - 幂等重跑：`network_requests=0`、`inserted=0`、`unchanged=0`、`validity_inserted=0`、`validity_unchanged=190`、`data_change_log` 增量 `0`。
+- 剩余边界与前向维护：
+  - 历史权重保持 `deferred`（BaoStock 不提供历史权重）；中证 1000（`000852.SH`）及 2006 年前（`000300.SH` 2005 年 / `000016.SH` 2004–2005 年）与 `000300.SH:2007-07-23..2007-07-27` 保持显式不可用/缺口；获取时间语义为 `local_backfill_observation`（不倒填公告日）。
+  - 前向维护：`config/backtest_data_rollout.json` 中 `index_composition_forward` 保持 `enabled=false`（不新增竞争 cron）；后续按月或 6 月/12 月调样后使用同一 `a_share_daily_data_historical_backfill(scopes=["index_composition"])` 补跑增量区间即可。
 
 ### 3. 沪深历史 ST、停牌、复牌和退市状态
 
