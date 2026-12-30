@@ -2581,6 +2581,7 @@
           "limit": 0,
           "exchanges": null,
           "instrument_ids": null,
+          "st_inclusion_policy": "all_active_st",
           "skip_existing": true,
           "dry_run": false,
           "progress_interval_seconds": 1800.0,

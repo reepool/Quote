@@ -150,7 +150,7 @@ python3 main.py api --host 0.0.0.0 --port 8000
 - `/run risk_free_rate_sync` - 手工执行无风险利率序列同步（中国 10Y 国债收益率，全量拉取+幂等 upsert，写入 `data/interests.db`）；也在周一至周五 `17:30` 自动运行
 - `/run a_share_stock_master_sync` - 手工执行 A 股股票主数据同步（官方源优先，回填 `lot_size=100`/`tick_size=0.01`，不下载日更行情）
 - `/run hkex_instrument_master_sync` - 手工执行港股主数据同步（`lifecycle_write`，从官方证券名单 board lot 回填 `lot_size`，`tick_size` 港股价位表暂为 null）
-- `/run company_profile_annual_batch_sync [dry_run=true] [limit=N] [concurrency=16]` - 手工触发公司画像全市场年报批量处理（`manual_only=true`，绝不自动定时调度；支持 `fiscal_year=2025`、`exchanges=SH,SZ,BJ`、`instrument_ids=000420.SZ,300973.SZ` 子集补跑、`skip_existing=true` [经 SQLite 只读索引 ~200ms 跳过已有]、GPU 优先扫描版 PDF OCR `pdfium_paddleocr_gpu`、断点续跑、每 30 分钟 / 50 家 Telegram 进度推送、`/status` 实时进度与 `/stop company_profile_annual_batch_sync` 安全停止；2025 年报 Phase 1 已实现 5,275/5,275 全覆盖）
+- `/run company_profile_annual_batch_sync [dry_run=true] [limit=N] [concurrency=16]` - 手工触发公司画像全市场年报批量处理（`manual_only=true`，绝不自动定时调度；支持 `fiscal_year=2025`、`st_inclusion_policy=all_active_st|existing_profiled_st|exclude_st` [默认 `all_active_st`，在市且有本地有效年报的 `ST`/`*ST` 与非 ST 均纳入并在进度卡片中分列统计]、`exchanges=SH,SZ,BJ`、`instrument_ids=000420.SZ,300973.SZ` 子集补跑、`skip_existing=true` [经 SQLite 只读索引 ~200ms 跳过已有]、GPU 优先扫描版 PDF OCR `pdfium_paddleocr_gpu`、断点续跑、每 30 分钟 / 50 家 Telegram 进度推送、`/status` 实时进度与 `/stop company_profile_annual_batch_sync` 安全停止；2025 年报 Phase 1 已实现非 ST 5,275/5,275 全覆盖，Phase 2 Milestone 0 默认放开在市 ST/`*ST` 补齐）
 - `/backfill <日期> [交易所...]` - 补充指定日期的缺失数据
 - `/backfill <开始日期> <结束日期> [交易所...]` - 以区间模式补充日期范围内缺失数据
 - `/industry_standard_sync [force]` - 申万官方分类日更同步；默认使用 source manifest，官方文件未变化时短路

@@ -8,7 +8,7 @@
   - 目录与筛选分页：`GET /api/v1/research/company/annual-profiles?exchange=SH&fiscal_year=2025&review_status=completed&latest_only=true&limit=50&offset=0`
   - 单股详情：`GET /api/v1/research/company/600000.SH/annual-profile`
   - 批量查询（1–100 股）：`POST /api/v1/research/company/annual-profiles/query`
-- **全市场/子集批量补跑（Telegram 手工触发，`manual_only=true`）**：
+- **全市场/子集批量补跑（Telegram 手工触发，`manual_only=true`，默认 `st_inclusion_policy=all_active_st` 纳入全部在市 ST/`*ST` 与非 ST 有效年报，可选 `existing_profiled_st`/`exclude_st`）**：
   - 预演检查：`/run company_profile_annual_batch_sync dry_run=true`
   - 指定子集补跑：`/run company_profile_annual_batch_sync instrument_ids=000420.SZ,300973.SZ concurrency=4`
   - 批量续跑（自动走索引级 `skip_existing` 与 GPU 优先扫描 OCR）：`/run company_profile_annual_batch_sync limit=50 concurrency=16`

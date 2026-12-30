@@ -36,7 +36,7 @@ import sqlite3
 import sys
 import tempfile
 import time
-from collections.abc import Awaitable, Callable, Mapping, Sequence
+from collections.abc import Awaitable, Callable, Collection, Mapping, Sequence
 from dataclasses import asdict, dataclass
 from datetime import date
 from pathlib import Path
@@ -109,6 +109,10 @@ DEFAULT_LOG_EVERY_COMPANIES = 10
 DEFAULT_LOG_INTERVAL_SECONDS = 900.0
 DEFAULT_MAX_CONSECUTIVE_FAILURES = 10
 DEFAULT_APPROVAL_REFERENCE = "telegram_batch:company_profile_annual_batch_sync"
+ST_INCLUSION_POLICIES = frozenset(
+    {"all_active_st", "existing_profiled_st", "exclude_st"}
+)
+DEFAULT_ST_INCLUSION_POLICY = "all_active_st"
 
 COMPLETE_REVIEW_STATUSES = frozenset({"completed", "completed_with_open_findings"})
 BAD_FOLLOW_UP_STATES = frozenset(
@@ -173,6 +177,7 @@ class BatchCandidate:
     integrity_status: str
     signature_status: str
     first_available_at: str
+    is_st: bool = False
 
     @property
     def document_type(self) -> str:
@@ -313,6 +318,22 @@ def _normalize_exchanges(value: Any) -> frozenset[str] | None:
     return frozenset(normalized)
 
 
+def _normalize_st_inclusion_policy(value: Any) -> str:
+    if value is None:
+        return DEFAULT_ST_INCLUSION_POLICY
+    if isinstance(value, bool):
+        raise ValueError(f"Unsupported st_inclusion_policy: {value!r}")
+    text = str(value).strip().lower()
+    if not text:
+        return DEFAULT_ST_INCLUSION_POLICY
+    if text not in ST_INCLUSION_POLICIES:
+        allowed = ", ".join(sorted(ST_INCLUSION_POLICIES))
+        raise ValueError(
+            f"Unsupported st_inclusion_policy: {value!r} (expected one of: {allowed})"
+        )
+    return text
+
+
 def resolve_default_output_root(output_root: str | Path | None = None) -> Path:
     """Resolve the authoritative company-profile research root aligned with API."""
     if output_root is not None and str(output_root).strip():
@@ -385,9 +406,24 @@ def discover_batch_candidates(
     db_dir: str | Path = "data",
     exchanges: str | Sequence[str] | None = None,
     instrument_ids: str | Sequence[str] | None = None,
+    st_inclusion_policy: str | None = DEFAULT_ST_INCLUSION_POLICY,
+    existing_profiled_instruments: Collection[str] | None = None,
+    output_root: str | Path | None = None,
     base_dir: Path | None = None,
 ) -> list[BatchCandidate]:
-    """Discover active non-ST/non-delisting A-share candidates with local-valid PDFs."""
+    """Discover active A-share candidates with local-valid annual report PDFs.
+
+    ``st_inclusion_policy`` controls how active ST / ``*ST`` stocks are handled:
+    - ``"all_active_st"`` (default): include all active ST / ``*ST`` stocks with
+      local-valid annual reports alongside non-ST active stocks.
+    - ``"existing_profiled_st"``: include ST / ``*ST`` stocks only when already
+      profiled in ``existing_profiled_instruments`` / ``output_root``.
+    - ``"exclude_st"``: exclude all ST / ``*ST`` stocks (Phase 1 compatibility).
+
+    Officially delisted, inactive, non-stock, or delisting-period (name contains
+    ``"退"``) instruments are always excluded.
+    """
+    policy = _normalize_st_inclusion_policy(st_inclusion_policy)
     resolved_db_dir = _resolve_path(db_dir, base_dir=base_dir)
     research_db = resolved_db_dir / "research.db"
     quotes_db = resolved_db_dir / "quotes.db"
@@ -400,12 +436,29 @@ def discover_batch_candidates(
     requested_ids = _coerce_str_list(instrument_ids, upper=True)
     requested_set = set(requested_ids)
 
-    active_stocks: dict[str, dict[str, str]] = {}
+    profiled_st_allowlist: set[str] = set()
+    if policy == "existing_profiled_st":
+        if existing_profiled_instruments is not None:
+            profiled_st_allowlist = {
+                str(code).strip().upper()
+                for code in existing_profiled_instruments
+                if str(code).strip()
+            }
+        else:
+            resolved_out = _resolve_path(
+                resolve_default_output_root(output_root), base_dir=base_dir
+            )
+            profiled_st_allowlist = set(
+                find_existing_document_versions(resolved_out).keys()
+            )
+
+    active_stocks: dict[str, dict[str, Any]] = {}
     with _open_readonly_sqlite(quotes_db) as qconn:
         cols = {
             str(row[1]) for row in qconn.execute("PRAGMA table_info(instruments)")
         }
         has_type = "type" in cols
+        has_status = "status" in cols
         has_is_st = "is_st" in cols
         has_delisted = "delisted_date" in cols
         select_cols = [
@@ -413,6 +466,7 @@ def discover_batch_candidates(
             "name",
             "is_active",
             "type" if has_type else "'stock' AS type",
+            "status" if has_status else "'active' AS status",
             "is_st" if has_is_st else "0 AS is_st",
             "delisted_date" if has_delisted else "NULL AS delisted_date",
         ]
@@ -429,15 +483,29 @@ def discover_batch_candidates(
             sec_type = str(row["type"] or "stock").strip().lower()
             if sec_type and sec_type != "stock":
                 continue
+            status = str(row["status"] or "").strip().lower()
+            if status == "delisted":
+                continue
             delisted_date = str(row["delisted_date"] or "").strip()
             if delisted_date:
                 continue
-            if row["is_st"]:
-                continue
             name = str(row["name"] or "").strip()
-            if "ST" in name.upper() or "退" in name:
+            if "退" in name:
                 continue
-            active_stocks[code] = {"name": name, "exchange": exchange_suffix}
+            is_st = bool(row["is_st"]) or ("ST" in name.upper())
+            if is_st:
+                if policy == "exclude_st":
+                    continue
+                if (
+                    policy == "existing_profiled_st"
+                    and code not in profiled_st_allowlist
+                ):
+                    continue
+            active_stocks[code] = {
+                "name": name,
+                "exchange": exchange_suffix,
+                "is_st": is_st,
+            }
 
     if not active_stocks:
         return []
@@ -497,6 +565,7 @@ def discover_batch_candidates(
                 first_available_at=str(
                     row["first_available_at"] or row["published_at"] or ""
                 ),
+                is_st=bool(stock["is_st"]),
             )
 
     if requested_ids:
@@ -1456,6 +1525,36 @@ def format_batch_progress_message(snapshot: Mapping[str, Any]) -> str:
         ),
         f"资源: 请求 `{req}` | 保守Token `{tokens:,}` | 恢复 `{recoveries}`",
     ]
+    st_policy = snapshot.get("st_inclusion_policy")
+    has_st_breakdown = any(
+        key in snapshot
+        for key in (
+            "non_st_candidates",
+            "st_candidates",
+            "non_st_target_count",
+            "st_target_count",
+        )
+    )
+    if has_st_breakdown:
+        non_st_cands = int(snapshot.get("non_st_candidates", 0) or 0)
+        st_cands = int(snapshot.get("st_candidates", 0) or 0)
+        non_st_target = int(snapshot.get("non_st_target_count", 0) or 0)
+        st_target = int(snapshot.get("st_target_count", 0) or 0)
+        policy_suffix = f" (`{st_policy}`)" if st_policy else ""
+        lines.append(
+            f"结构{policy_suffix}: 非ST 候选 `{non_st_cands}`/待办 `{non_st_target}` | "
+            f"`ST/*ST` 候选 `{st_cands}`/待办 `{st_target}`"
+        )
+    elif st_policy:
+        lines.append(f"ST策略: `{st_policy}`")
+    st_done_succ = int(snapshot.get("st_succeeded", 0) or 0)
+    st_done_fail = int(snapshot.get("st_failed", 0) or 0)
+    st_done_ocr = int(snapshot.get("st_ocr_skipped", 0) or 0)
+    if st_done_succ or st_done_fail or st_done_ocr:
+        lines.append(
+            f"`ST/*ST` 进度: 成功 `{st_done_succ}` | 失败 `{st_done_fail}` | "
+            f"零文本跳过 `{st_done_ocr}`"
+        )
     if phase == "dry_run":
         est_hours = snapshot.get("estimated_hours")
         est_text = f"{float(est_hours):.1f}h" if est_hours is not None else "-"
@@ -1505,6 +1604,7 @@ async def run_company_profile_annual_batch(
     limit: int | str = 0,
     exchanges: str | Sequence[str] | None = None,
     instrument_ids: str | Sequence[str] | None = None,
+    st_inclusion_policy: str | None = DEFAULT_ST_INCLUSION_POLICY,
     skip_existing: bool | str = True,
     dry_run: bool | str = False,
     progress_interval_seconds: float | str = DEFAULT_PROGRESS_INTERVAL_SECONDS,
@@ -1543,6 +1643,7 @@ async def run_company_profile_annual_batch(
         launch_stagger_seconds, DEFAULT_LAUNCH_STAGGER_SECONDS, min_value=0.0
     )
     lim = _coerce_int(limit, 0, min_value=0)
+    st_policy = _normalize_st_inclusion_policy(st_inclusion_policy)
     skip_exist = _coerce_bool(skip_existing, True)
     is_dry_run = _coerce_bool(dry_run, False)
     prog_interval = _coerce_float(
@@ -1579,35 +1680,52 @@ async def run_company_profile_annual_batch(
 
     await worker_context.yield_checkpoint(phase="discovering", completed=0, total=0)
 
+    existing_versions = (
+        await asyncio.to_thread(find_existing_document_versions, resolved_output_root)
+        if (skip_exist or st_policy == "existing_profiled_st")
+        else {}
+    )
     candidates = await asyncio.to_thread(
         discover_batch_candidates,
         fiscal_year=fy,
         db_dir=db_dir,
         exchanges=exchanges,
         instrument_ids=instrument_ids,
+        st_inclusion_policy=st_policy,
+        existing_profiled_instruments=(
+            existing_versions.keys()
+            if st_policy == "existing_profiled_st"
+            else None
+        ),
         base_dir=base_dir,
     )
-    existing_versions = (
-        await asyncio.to_thread(find_existing_document_versions, resolved_output_root)
-        if skip_exist
-        else {}
-    )
+    st_candidates = sum(1 for cand in candidates if cand.is_st)
+    non_st_candidates = len(candidates) - st_candidates
     pending: list[BatchCandidate] = []
     skipped_existing = 0
+    st_skipped_existing = 0
     for cand in candidates:
         if skip_exist and cand.content_hash in existing_versions.get(
             cand.instrument_id, set()
         ):
             skipped_existing += 1
+            if cand.is_st:
+                st_skipped_existing += 1
             continue
         pending.append(cand)
+    non_st_skipped_existing = skipped_existing - st_skipped_existing
     if lim > 0:
         pending = pending[:lim]
 
     target_count = len(pending)
+    st_target_count = sum(1 for cand in pending if cand.is_st)
+    non_st_target_count = target_count - st_target_count
     succeeded = 0
     failed = 0
     ocr_skipped = 0
+    st_succeeded = 0
+    st_failed = 0
+    st_ocr_skipped = 0
     in_flight = 0
     consecutive_failures = 0
     physical_requests = 0
@@ -1625,6 +1743,7 @@ async def run_company_profile_annual_batch(
         "limit": lim,
         "exchanges": sorted(_normalize_exchanges(exchanges) or ()),
         "instrument_ids_count": len(_coerce_str_list(instrument_ids, upper=True)),
+        "st_inclusion_policy": st_policy,
         "skip_existing": skip_exist,
         "dry_run": is_dry_run,
         "progress_interval_seconds": prog_interval,
@@ -1656,13 +1775,23 @@ async def run_company_profile_annual_batch(
             "started_at": started_at_iso,
             "updated_at": get_shanghai_time().isoformat(),
             "elapsed_seconds": round(elapsed, 2),
+            "st_inclusion_policy": st_policy,
             "total_candidates": len(candidates),
+            "non_st_candidates": non_st_candidates,
+            "st_candidates": st_candidates,
             "skipped_existing": skipped_existing,
+            "non_st_skipped_existing": non_st_skipped_existing,
+            "st_skipped_existing": st_skipped_existing,
             "target_count": target_count,
+            "non_st_target_count": non_st_target_count,
+            "st_target_count": st_target_count,
             "completed": completed,
             "succeeded": succeeded,
             "failed": failed,
             "ocr_skipped": ocr_skipped,
+            "st_succeeded": st_succeeded,
+            "st_failed": st_failed,
+            "st_ocr_skipped": st_ocr_skipped,
             "in_flight": in_flight,
             "consecutive_failures": consecutive_failures,
             "rate_cph": round(rate_cph, 2),
@@ -1693,13 +1822,21 @@ async def run_company_profile_annual_batch(
         )
         summary_text = format_batch_progress_message(snap)
         logger.info(
-            "[CompanyProfileBatch] dry_run run_id=%s fiscal_year=%d total_candidates=%d "
-            "skipped_existing=%d pending=%d est_hours=%.1f output_root=%s",
+            "[CompanyProfileBatch] dry_run run_id=%s fiscal_year=%d st_policy=%s "
+            "total_candidates=%d (non_st=%d st=%d) skipped_existing=%d (non_st=%d st=%d) "
+            "pending=%d (non_st=%d st=%d) est_hours=%.1f output_root=%s",
             batch_run_id,
             fy,
+            st_policy,
             len(candidates),
+            non_st_candidates,
+            st_candidates,
             skipped_existing,
+            non_st_skipped_existing,
+            st_skipped_existing,
             target_count,
+            non_st_target_count,
+            st_target_count,
             est_hours,
             resolved_output_root,
         )
@@ -1720,10 +1857,16 @@ async def run_company_profile_annual_batch(
         )
         summary_text = format_batch_progress_message(snap)
         logger.info(
-            "[CompanyProfileBatch] completed_empty run_id=%s total_candidates=%d skipped_existing=%d",
+            "[CompanyProfileBatch] completed_empty run_id=%s st_policy=%s "
+            "total_candidates=%d (non_st=%d st=%d) skipped_existing=%d (non_st=%d st=%d)",
             batch_run_id,
+            st_policy,
             len(candidates),
+            non_st_candidates,
+            st_candidates,
             skipped_existing,
+            non_st_skipped_existing,
+            st_skipped_existing,
         )
         if notify_on_complete:
             await _emit_progress(progress_callback, snap)
@@ -1801,14 +1944,22 @@ async def run_company_profile_annual_batch(
         )
 
     logger.info(
-        "[CompanyProfileBatch] start run_id=%s fiscal_year=%d total_candidates=%d "
-        "skipped_existing=%d target_count=%d concurrency=%d pdf_workers=%d stagger=%.1fs "
+        "[CompanyProfileBatch] start run_id=%s fiscal_year=%d st_policy=%s "
+        "total_candidates=%d (non_st=%d st=%d) skipped_existing=%d (non_st=%d st=%d) "
+        "target_count=%d (non_st=%d st=%d) concurrency=%d pdf_workers=%d stagger=%.1fs "
         "output_root=%s",
         batch_run_id,
         fy,
+        st_policy,
         len(candidates),
+        non_st_candidates,
+        st_candidates,
         skipped_existing,
+        non_st_skipped_existing,
+        st_skipped_existing,
         target_count,
+        non_st_target_count,
+        st_target_count,
         conc,
         pdf_w,
         stagger,
@@ -1832,6 +1983,7 @@ async def run_company_profile_annual_batch(
         cand: BatchCandidate,
     ) -> None:
         nonlocal succeeded, failed, ocr_skipped, in_flight
+        nonlocal st_succeeded, st_failed, st_ocr_skipped
         nonlocal consecutive_failures, physical_requests, conservative_tokens, recoveries
         nonlocal last_push_mono, last_push_completed, last_log_mono, last_log_completed
         nonlocal circuit_broken, stop_reason, phase
@@ -1857,11 +2009,17 @@ async def run_company_profile_annual_batch(
 
         if outcome.outcome == "succeeded":
             succeeded += 1
+            if cand.is_st:
+                st_succeeded += 1
             consecutive_failures = 0
         elif outcome.outcome == "ocr_required_skipped":
             ocr_skipped += 1
+            if cand.is_st:
+                st_ocr_skipped += 1
         else:
             failed += 1
+            if cand.is_st:
+                st_failed += 1
             consecutive_failures += 1
             recent_failures.append(
                 {
@@ -2059,15 +2217,20 @@ async def run_company_profile_annual_batch(
     )
     summary_text = format_batch_progress_message(final_snap)
     logger.info(
-        "[CompanyProfileBatch] finished run_id=%s status=%s completed=%d/%d "
-        "succeeded=%d failed=%d ocr_skipped=%d elapsed=%.1fs req=%d tokens=%d recoveries=%d",
+        "[CompanyProfileBatch] finished run_id=%s status=%s st_policy=%s completed=%d/%d "
+        "succeeded=%d (st=%d) failed=%d (st=%d) ocr_skipped=%d (st=%d) "
+        "elapsed=%.1fs req=%d tokens=%d recoveries=%d",
         batch_run_id,
         final_status,
+        st_policy,
         final_snap["completed"],
         target_count,
         succeeded,
+        st_succeeded,
         failed,
+        st_failed,
         ocr_skipped,
+        st_ocr_skipped,
         final_snap["elapsed_seconds"],
         physical_requests,
         conservative_tokens,

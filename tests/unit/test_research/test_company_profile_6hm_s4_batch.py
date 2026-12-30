@@ -604,29 +604,276 @@ def test_hm3_candidate_discovery_filters_st_delisted_inactive_and_exchanges(tmp_
             {"instrument_id": "600005.SH", "name": "非活跃", "is_active": 0},
             {"instrument_id": "600006.SH", "name": "缺失PDF", "write_pdf": False},
             {"instrument_id": "600007.SH", "name": "摘要非全文", "is_full_report": 0},
+            {"instrument_id": "600008.SH", "name": "状态退市", "status": "delisted"},
         ],
     )
 
+    # Default policy is all_active_st: active ST/*ST are included while delisted/inactive/退 are excluded.
     all_cands = discover_batch_candidates(fiscal_year=2025, db_dir=db_dir)
+    by_id = {c.instrument_id: c for c in all_cands}
     assert [c.instrument_id for c in all_cands] == [
+        "000001.SZ",
+        "600001.SH",
+        "600002.SH",
+        "600519.SH",
+        "830799.BJ",
+    ]
+    assert by_id["000001.SZ"].is_st is False
+    assert by_id["600001.SH"].is_st is True
+    assert by_id["600002.SH"].is_st is True
+    assert by_id["600519.SH"].is_st is False
+    assert by_id["000001.SZ"].document_type == "annual_report_correction"
+    assert by_id["000001.SZ"].to_asset_dict()["is_correction"] is True
+    assert by_id["600519.SH"].document_type == "annual_report"
+    assert by_id["600519.SH"].to_asset_dict()["is_correction"] is False
+
+    # Worker spec backward compatibility: legacy dict without is_st still deserializes cleanly.
+    legacy_payload = asdict(by_id["600519.SH"])
+    legacy_payload.pop("is_st")
+    assert BatchCandidate(**legacy_payload).is_st is False
+
+    # Phase 1 compatibility mode excludes all ST/*ST.
+    no_st = discover_batch_candidates(
+        fiscal_year=2025, db_dir=db_dir, st_inclusion_policy="exclude_st"
+    )
+    assert [c.instrument_id for c in no_st] == [
         "000001.SZ",
         "600519.SH",
         "830799.BJ",
     ]
-    assert all_cands[0].document_type == "annual_report_correction"
-    assert all_cands[0].to_asset_dict()["is_correction"] is True
-    assert all_cands[1].document_type == "annual_report"
-    assert all_cands[1].to_asset_dict()["is_correction"] is False
+
+    # existing_profiled_st only includes ST stocks present in explicit allowlist or output_root.
+    only_profiled_st = discover_batch_candidates(
+        fiscal_year=2025,
+        db_dir=db_dir,
+        st_inclusion_policy="existing_profiled_st",
+        existing_profiled_instruments={"600001.SH"},
+    )
+    assert [c.instrument_id for c in only_profiled_st] == [
+        "000001.SZ",
+        "600001.SH",
+        "600519.SH",
+        "830799.BJ",
+    ]
+    empty_profiled_st = discover_batch_candidates(
+        fiscal_year=2025,
+        db_dir=db_dir,
+        st_inclusion_policy="existing_profiled_st",
+        existing_profiled_instruments=set(),
+    )
+    assert [c.instrument_id for c in empty_profiled_st] == [
+        "000001.SZ",
+        "600519.SH",
+        "830799.BJ",
+    ]
+
+    output_root = tmp_path / "profiled_root"
+    _persist_valid_v3_record(
+        output_root,
+        instrument_id="600002.SH",
+        document_version=by_id["600002.SH"].content_hash,
+        report_id=by_id["600002.SH"].asset_id,
+        work_id="bp-work-st-existing",
+    )
+    from_output_root = discover_batch_candidates(
+        fiscal_year=2025,
+        db_dir=db_dir,
+        st_inclusion_policy="existing_profiled_st",
+        output_root=output_root,
+    )
+    assert [c.instrument_id for c in from_output_root] == [
+        "000001.SZ",
+        "600002.SH",
+        "600519.SH",
+        "830799.BJ",
+    ]
+
+    with pytest.raises(ValueError, match="Unsupported st_inclusion_policy"):
+        discover_batch_candidates(
+            fiscal_year=2025, db_dir=db_dir, st_inclusion_policy="unknown_policy"
+        )
+    with pytest.raises(ValueError, match="Unsupported st_inclusion_policy"):
+        discover_batch_candidates(
+            fiscal_year=2025, db_dir=db_dir, st_inclusion_policy=True  # type: ignore[arg-type]
+        )
 
     sh_sz = discover_batch_candidates(
         fiscal_year=2025, db_dir=db_dir, exchanges="SSE,SZ"
     )
-    assert [c.instrument_id for c in sh_sz] == ["000001.SZ", "600519.SH"]
+    assert [c.instrument_id for c in sh_sz] == [
+        "000001.SZ",
+        "600001.SH",
+        "600002.SH",
+        "600519.SH",
+    ]
 
     explicit = discover_batch_candidates(
         fiscal_year=2025, db_dir=db_dir, instrument_ids="830799.BJ,600519.SH"
     )
     assert [c.instrument_id for c in explicit] == ["830799.BJ", "600519.SH"]
+
+
+def test_m0_batch_st_inclusion_policies_breakdown_and_telegram_markdown(tmp_path):
+    db_dir, _ = _build_fixture_dbs(
+        tmp_path,
+        [
+            {"instrument_id": "600519.SH", "name": "贵州茅台"},
+            {"instrument_id": "000001.SZ", "name": "平安银行"},
+            {"instrument_id": "600001.SH", "name": "*ST测试", "is_st": 1},
+            {"instrument_id": "600002.SH", "name": "ST演示", "is_st": 1},
+        ],
+    )
+    cands = {
+        c.instrument_id: c
+        for c in discover_batch_candidates(fiscal_year=2025, db_dir=db_dir)
+    }
+    output_root = tmp_path / "output"
+    checkpoint_root = tmp_path / "checkpoints"
+
+    # Pre-profile one non-ST (600519.SH) and one *ST (600001.SH).
+    _persist_valid_v3_record(
+        output_root,
+        instrument_id="600519.SH",
+        document_version=cands["600519.SH"].content_hash,
+        report_id=cands["600519.SH"].asset_id,
+        work_id="bp-work-nonst-1",
+    )
+    _persist_valid_v3_record(
+        output_root,
+        instrument_id="600001.SH",
+        document_version=cands["600001.SH"].content_hash,
+        report_id=cands["600001.SH"].asset_id,
+        work_id="bp-work-st-1",
+    )
+
+    # 1) Default all_active_st dry_run splits non-ST vs ST counts cleanly.
+    res_all = asyncio.run(
+        run_company_profile_annual_batch(
+            fiscal_year=2025,
+            dry_run=True,
+            db_dir=db_dir,
+            output_root=output_root,
+            checkpoint_root=checkpoint_root,
+        )
+    )
+    assert res_all["st_inclusion_policy"] == "all_active_st"
+    assert res_all["parameters"]["st_inclusion_policy"] == "all_active_st"
+    assert res_all["total_candidates"] == 4
+    assert res_all["non_st_candidates"] == 2
+    assert res_all["st_candidates"] == 2
+    assert res_all["skipped_existing"] == 2
+    assert res_all["non_st_skipped_existing"] == 1
+    assert res_all["st_skipped_existing"] == 1
+    assert res_all["target_count"] == 2
+    assert res_all["non_st_target_count"] == 1
+    assert res_all["st_target_count"] == 1
+    summary = res_all["summary"]
+    assert "`ST/*ST`" in summary
+    assert "`all_active_st`" in summary
+    # Verify no bare unescaped *ST outside backticks (Telegram legacy Markdown safety).
+    outside_code = "".join(summary.split("`")[::2])
+    assert "*ST" not in outside_code
+    assert outside_code.count("*") % 2 == 0
+
+    # 2) exclude_st filters out both ST stocks.
+    res_excl = asyncio.run(
+        run_company_profile_annual_batch(
+            fiscal_year=2025,
+            st_inclusion_policy="exclude_st",
+            dry_run=True,
+            db_dir=db_dir,
+            output_root=output_root,
+            checkpoint_root=checkpoint_root,
+        )
+    )
+    assert res_excl["st_inclusion_policy"] == "exclude_st"
+    assert res_excl["total_candidates"] == 2
+    assert res_excl["non_st_candidates"] == 2
+    assert res_excl["st_candidates"] == 0
+    assert res_excl["skipped_existing"] == 1
+    assert res_excl["target_count"] == 1
+    assert res_excl["non_st_target_count"] == 1
+    assert res_excl["st_target_count"] == 0
+
+    # 3) existing_profiled_st discovers only already-profiled ST stock 600001.SH.
+    res_exist_skip = asyncio.run(
+        run_company_profile_annual_batch(
+            fiscal_year=2025,
+            st_inclusion_policy="existing_profiled_st",
+            skip_existing=True,
+            dry_run=True,
+            db_dir=db_dir,
+            output_root=output_root,
+            checkpoint_root=checkpoint_root,
+        )
+    )
+    assert res_exist_skip["total_candidates"] == 3
+    assert res_exist_skip["st_candidates"] == 1
+    assert res_exist_skip["st_skipped_existing"] == 1
+    assert res_exist_skip["st_target_count"] == 0
+    assert res_exist_skip["target_count"] == 1
+
+    res_exist_rerun = asyncio.run(
+        run_company_profile_annual_batch(
+            fiscal_year=2025,
+            st_inclusion_policy="existing_profiled_st",
+            skip_existing=False,
+            dry_run=True,
+            db_dir=db_dir,
+            output_root=output_root,
+            checkpoint_root=checkpoint_root,
+        )
+    )
+    assert res_exist_rerun["total_candidates"] == 3
+    assert res_exist_rerun["st_candidates"] == 1
+    assert res_exist_rerun["st_skipped_existing"] == 0
+    assert res_exist_rerun["st_target_count"] == 1
+    assert res_exist_rerun["target_count"] == 3
+
+    # 4) Actual mock run tracks st_succeeded / st_failed and renders ST progress line.
+    seen_codes: list[str] = []
+
+    async def _mock_exec(cand: BatchCandidate, _out: Path, _ckpt: Path):
+        seen_codes.append(cand.instrument_id)
+        if cand.is_st:
+            return CompanyBatchOutcome(
+                cand.instrument_id, cand.name, "succeeded", 0.02, physical_requests=5
+            )
+        return CompanyBatchOutcome(
+            cand.instrument_id, cand.name, "succeeded", 0.02, physical_requests=4
+        )
+
+    res_run = asyncio.run(
+        run_company_profile_annual_batch(
+            fiscal_year=2025,
+            concurrency=2,
+            launch_stagger_seconds=0.0,
+            db_dir=db_dir,
+            output_root=output_root,
+            checkpoint_root=checkpoint_root,
+            company_executor=_mock_exec,
+        )
+    )
+    assert sorted(seen_codes) == ["000001.SZ", "600002.SH"]
+    assert res_run["status"] == "success"
+    assert res_run["succeeded"] == 2
+    assert res_run["st_succeeded"] == 1
+    assert res_run["st_failed"] == 0
+    assert res_run["st_ocr_skipped"] == 0
+    assert "`ST/*ST` 进度: 成功 `1`" in res_run["summary"]
+
+    # 5) Invalid policy fails fast.
+    with pytest.raises(ValueError, match="Unsupported st_inclusion_policy"):
+        asyncio.run(
+            run_company_profile_annual_batch(
+                fiscal_year=2025,
+                st_inclusion_policy="bad_mode",
+                dry_run=True,
+                db_dir=db_dir,
+                output_root=output_root,
+                checkpoint_root=checkpoint_root,
+            )
+        )
 
 
 def test_hm3_skip_existing_idempotency_and_dry_run(tmp_path):
@@ -1112,6 +1359,7 @@ def test_hm3_scheduler_config_registration_and_thin_task_forwarding(monkeypatch)
     assert params["concurrency"] == 16
     assert params["pdf_workers"] == 4
     assert params["launch_stagger_seconds"] == 20.0
+    assert params["st_inclusion_policy"] == "all_active_st"
     assert params["skip_existing"] is True
     assert params["dry_run"] is False
     assert params["max_runtime_seconds"] == 864000
@@ -1166,13 +1414,18 @@ def test_hm3_scheduler_config_registration_and_thin_task_forwarding(monkeypatch)
 
     out = asyncio.run(
         tasks_obj.company_profile_annual_batch_sync(
-            job_config=cfg, dry_run=True, limit=50, concurrency=16
+            job_config=cfg,
+            dry_run=True,
+            limit=50,
+            concurrency=16,
+            st_inclusion_policy="exclude_st",
         )
     )
     assert out["status"] == "dry_run"
     assert called_kwargs["dry_run"] is True
     assert called_kwargs["limit"] == 50
     assert called_kwargs["concurrency"] == 16
+    assert called_kwargs["st_inclusion_policy"] == "exclude_st"
     assert called_kwargs["notify_on_complete"] is False
     tasks_obj.bot.send_task_notification.assert_awaited_once()
     tasks_obj._send_task_report.assert_awaited_once()
