@@ -235,4 +235,4 @@ CLI / API / Scheduler / Telegram / Operator Script
 
 ## 12. A/B 角色协作
 
-A/B 开发、审核及交接的唯一流程说明为 `docs/development/ab_role_development_workflow.md`（current）。该流程通过下一次 A 角审核推进回复及后续任务卡告知和启用，不追溯改变在途合同。具体业务范围、验收阈值及权限仍由用户授权和当前 OpenSpec / 任务卡确定。
+Quote 开发类任务默认采用 A/B 角色协作（主会话 A 负责规划、发卡、末端独立审核并负总责，B 负责具体开发实施；纯只读问答与分析不适用，极小改动允许豁免；B 使用的模型由用户指定，同会话首次派发前未指定时由 A 主动询问并沿用）。A/B 职责、豁免边界、自主修复、独立业务审核及交接的唯一流程说明为 `docs/development/ab_role_development_workflow.md`（current，v3.1）。具体业务范围、验收阈值及权限仍由用户授权和当前 OpenSpec / 任务卡确定；既有已冻结或在途合同不追溯改写。

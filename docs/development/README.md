@@ -14,7 +14,7 @@
 
 历史 requirements、调查和回执只能作为背景，不能覆盖当前目标合同和开发总纲；代码现状不能反过来改变业务目标。
 
-公司画像开发与审核按固定顺序读取：[Phase 1 结项总结](company_profile_phase1_summary.md) → [产品总需求](company_profile_product_and_industry_semantic_requirements.md) → [验收计划v2及进度](company_profile_acceptance_program.md) → [交付路径与任务卡](company_profile_delivery_plan.md) → [A/B流程v3](ab_role_development_workflow.md)。Phase 1（全市场 2025 年报 5,275/5,275 自动化覆盖及只读索引）已于 2026-12-28 结项并归档，相关规范已合入 `openspec/specs/`；后续 Phase 2 年度增量更新开启时须新建独立 OpenSpec change。
+公司画像开发与审核按固定顺序读取：[Phase 1 结项总结](company_profile_phase1_summary.md) → [产品总需求](company_profile_product_and_industry_semantic_requirements.md) → [验收计划v2及进度](company_profile_acceptance_program.md) → [交付路径与任务卡](company_profile_delivery_plan.md) → [A/B流程v3.1](ab_role_development_workflow.md)。Phase 1（全市场 2025 年报 5,275/5,275 自动化覆盖及只读索引）已于 2026-12-28 结项并归档，相关规范已合入 `openspec/specs/`；后续 Phase 2 年度增量更新开启时须新建独立 OpenSpec change。
 
 ## 2. 当前架构原则
 
@@ -105,6 +105,8 @@ OpenSpec CLI 位于：
 
 ### 5.1 小型修复
 
+极小改动（如单文件几行 typo、单个配置项微调、1–2 步内可完成的明确小修）可按 `ab_role_development_workflow.md` §0 豁免直接走以下闭环；其余常规修复默认仍按 §5.3 采用 A/B 分工：
+
 1. 记录 `git status --short --branch` 基线；
 2. 找到当前业务入口和最小调用链；
 3. 修复错误并运行相关测试；
@@ -124,9 +126,9 @@ OpenSpec CLI 位于：
 
 框架改造不得在同一 change 中同时重排多个无关业务域。
 
-### 5.3 A/B 分工
+### 5.3 A/B 分工（默认开发模式）
 
-采用 A 角审核、B 角开发时，以 `ab_role_development_workflow.md`（v3）为唯一流程说明。A0冻结目标、样本、合同、预算和停止条件；B在一个连续窗口内完成卡内实现、P0/P1修复、直接回归和正式复验；A在卡末独立审核。B不得自行扩批、改分母、改阈值或扩大模型权限。当前在途交付按原合同审核，不自动改变历史成绩或生产授权。
+Quote 开发类任务默认采用 A/B 协作模式（主会话 A 负责规划、冻结合同、发卡、末端独立审核并负总责，子代理或独立执行者 B 负责具体实施、自检和回归），唯一流程说明见 `ab_role_development_workflow.md`（v3.1）。B 的模型由用户指定，同会话首次派发前未指定时由 A 主动询问并沿用；纯只读问答/分析不走 A/B，极小改动允许豁免。A0 冻结目标、样本、合同、预算和停止条件；B 在一个连续窗口内完成卡内实现、P0/P1 修复、直接回归和正式复验；A 在卡末独立核对 `git diff`、业务语义与验证回执。B 不得自行扩批、改分母、改阈值或扩大模型权限。既有已冻结或在途交付按原合同审核，不自动改变历史成绩或生产授权。
 
 ## 6. 测试与验证
 
