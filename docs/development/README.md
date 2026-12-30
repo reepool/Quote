@@ -71,7 +71,7 @@ CLI / API / Scheduler / Telegram / Operator Script
 
 ### 统一开发临时目录
 
-整个项目统一使用 `/home/python/Quote/data/QuoteBak`，强制要求见 `AGENTS.md` §2.3。
+整个项目统一使用 `/home/python/Quote/data/QuoteBak`，强制要求见 `AGENTS.md` §4.2。
 每个新开发终端执行：
 
 ```bash
