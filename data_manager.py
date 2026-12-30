@@ -33467,6 +33467,43 @@ class DataManager:
                 "effective_date": analysis_result.get("effective_date"),
             })
 
+        async def _filter_reviewed_unresolved_asymmetric() -> None:
+            candidates = result.get("unresolved_asymmetric_events") or []
+            if not candidates:
+                return
+            review_loader = getattr(
+                self.db_ops, "get_corporate_action_resolution_reviews", None
+            )
+            if not callable(review_loader):
+                return
+            remaining = []
+            for item in candidates:
+                event_key = str(item.get("source_event_key") or "").strip()
+                if not event_key:
+                    continue
+                try:
+                    existing = await review_loader(
+                        source_event_key=event_key,
+                        limit=1,
+                        offset=0,
+                    )
+                    review_items = (
+                        existing.get("items")
+                        if isinstance(existing, Mapping)
+                        else []
+                    ) or []
+                    if any(
+                        str(rev.get("decision") or "").strip().lower()
+                        in {"resolved", "rejected"}
+                        for rev in review_items
+                        if isinstance(rev, Mapping)
+                    ):
+                        continue
+                except Exception:
+                    pass
+                remaining.append(item)
+            result["unresolved_asymmetric_events"] = remaining
+
         def _record_auto_promotion(
             outcome: Dict[str, Any], *, fallback_tier: str,
         ) -> None:
@@ -33813,6 +33850,7 @@ class DataManager:
                 result["counts"]["errors"],
                 result["counts"]["persisted_analyses"],
             )
+            await _filter_reviewed_unresolved_asymmetric()
             return result
 
         with TemporaryDirectory(prefix="cninfo_ca_llm_") as temporary_root:
@@ -34436,6 +34474,7 @@ class DataManager:
             result["counts"]["persisted_analyses"],
             result["targets"]["next_target_offset"],
         )
+        await _filter_reviewed_unresolved_asymmetric()
         return result
 
     async def review_cninfo_asymmetric_manual_override(

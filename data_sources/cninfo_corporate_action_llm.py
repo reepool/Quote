@@ -1468,8 +1468,10 @@ def _economic_semantic_binding_supported(
                     (value_start, value_end),
                     (unit_start, unit_end),
                 ]
+                span_min = min(start for start, _ in binding_positions)
+                span_max = max(end for _, end in binding_positions)
                 subject_nearby = any(
-                    max(subject_end, unit_end) - min(subject_start, relation_start)
+                    max(subject_end, span_max) - min(subject_start, span_min)
                     <= MAX_SEMANTIC_BINDING_CHARACTERS
                     for subject_start, subject_end in positions[subject_text]
                 )
