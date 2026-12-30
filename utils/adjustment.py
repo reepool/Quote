@@ -41,11 +41,97 @@ class AdjustmentEngine:
     # ------------------------------------------------------------------
 
     @staticmethod
+    def to_original_shareholder_return_factors(
+        factors: List[Dict],
+    ) -> List[Dict]:
+        """转换为原股东真实持仓回报口径的复权因子序列（不修改输入）。
+
+        将 ``factor_basis == 'official_reference_price'`` 的交易所非对称重整/特殊事项
+        除权参考价调整事件按 1.0 处理，并在各自连续区间内重新计算 ``cumulative_factor``，
+        避免把非向原股东分配的股权稀释计为回测虚假正收益。
+        """
+        if not factors:
+            return []
+        has_ref_price = any(
+            str(item.get("factor_basis") or "").strip().lower()
+            == "official_reference_price"
+            for item in factors
+        )
+        if not has_ref_price:
+            return [item.copy() for item in factors]
+
+        sorted_factors = sorted(
+            factors,
+            key=lambda item: AdjustmentEngine._extract_date(item["ex_date"]),
+        )
+        raw_segments = next(
+            (
+                item.get("continuity_segments")
+                for item in sorted_factors
+                if item.get("continuity_segments")
+            ),
+            None,
+        )
+        segment_bounds: List[Tuple[date, Optional[date]]] = []
+        if raw_segments:
+            seen_bounds = set()
+            for raw_seg in raw_segments:
+                if not isinstance(raw_seg, dict):
+                    continue
+                try:
+                    start = AdjustmentEngine._extract_date(
+                        raw_seg.get("start_date")
+                    )
+                    end = AdjustmentEngine._extract_date(
+                        raw_seg.get("end_date")
+                    )
+                except (TypeError, ValueError):
+                    continue
+                if end < start or (start, end) in seen_bounds:
+                    continue
+                seen_bounds.add((start, end))
+                segment_bounds.append((start, end))
+            segment_bounds.sort(key=lambda pair: pair[0])
+            if segment_bounds:
+                segment_bounds[-1] = (segment_bounds[-1][0], None)
+
+        def _segment_index(target: date) -> Optional[int]:
+            if not segment_bounds:
+                return 0
+            for idx, (start, end) in enumerate(segment_bounds):
+                if target >= start and (end is None or target <= end):
+                    return idx
+            return None
+
+        divisors_by_segment: Dict[Optional[int], float] = {}
+        converted: List[Dict] = []
+        for item in sorted_factors:
+            copy_item = item.copy()
+            ex_day = AdjustmentEngine._extract_date(item["ex_date"])
+            seg_idx = _segment_index(ex_day)
+            divisor = divisors_by_segment.get(seg_idx, 1.0)
+            basis = str(item.get("factor_basis") or "").strip().lower()
+            raw_factor = float(item.get("factor", 1.0) or 1.0)
+            if basis == "official_reference_price":
+                if raw_factor > 0:
+                    divisor *= raw_factor
+                    divisors_by_segment[seg_idx] = divisor
+                copy_item["original_factor"] = raw_factor
+                copy_item["factor"] = 1.0
+            if "cumulative_factor" in copy_item and copy_item["cumulative_factor"] is not None:
+                copy_item["cumulative_factor"] = round(
+                    float(copy_item["cumulative_factor"]) / divisor, PRECISION
+                )
+            converted.append(copy_item)
+        return converted
+
+    @staticmethod
     def forward_adjust(
         quotes: List[Dict],
         factors: List[Dict],
         price_fields: Tuple[str, ...] = DEFAULT_PRICE_FIELDS,
         volume_fields: Tuple[str, ...] = DEFAULT_VOLUME_FIELDS,
+        exclude_reference_price_adjustments: bool = False,
     ) -> List[Dict]:
         """前复权计算
 
@@ -57,6 +143,7 @@ class AdjustmentEngine:
             factors: 复权因子事件列表, 每项含 {ex_date, cumulative_factor}
             price_fields: 需要调整的价格字段
             volume_fields: 需要反向调整的成交量字段
+            exclude_reference_price_adjustments: 是否排除交易所参考价调整（回测原股东真实回报口径）
 
         Returns:
             前复权后的行情列表(新列表, 不修改原数据)
@@ -64,7 +151,12 @@ class AdjustmentEngine:
         if not quotes:
             return []
 
-        contexts = AdjustmentEngine._build_continuity_contexts(factors)
+        effective_factors = (
+            AdjustmentEngine.to_original_shareholder_return_factors(factors)
+            if exclude_reference_price_adjustments
+            else factors
+        )
+        contexts = AdjustmentEngine._build_continuity_contexts(effective_factors)
         latest_by_context: Dict[int, float] = {}
         for index, context in enumerate(contexts):
             context_quotes = [
@@ -136,6 +228,7 @@ class AdjustmentEngine:
         factors: List[Dict],
         price_fields: Tuple[str, ...] = DEFAULT_PRICE_FIELDS,
         volume_fields: Tuple[str, ...] = DEFAULT_VOLUME_FIELDS,
+        exclude_reference_price_adjustments: bool = False,
     ) -> List[Dict]:
         """后复权计算
 
@@ -147,6 +240,7 @@ class AdjustmentEngine:
             factors: 复权因子事件列表
             price_fields: 需要调整的价格字段
             volume_fields: 需要反向调整的成交量字段
+            exclude_reference_price_adjustments: 是否排除交易所参考价调整（回测原股东真实回报口径）
 
         Returns:
             后复权后的行情列表
@@ -154,7 +248,12 @@ class AdjustmentEngine:
         if not quotes:
             return []
 
-        contexts = AdjustmentEngine._build_continuity_contexts(factors)
+        effective_factors = (
+            AdjustmentEngine.to_original_shareholder_return_factors(factors)
+            if exclude_reference_price_adjustments
+            else factors
+        )
+        contexts = AdjustmentEngine._build_continuity_contexts(effective_factors)
 
         result = []
         for q in quotes:
@@ -223,6 +322,7 @@ class AdjustmentEngine:
         adjust_type: str = "qfq",
         price_fields: Tuple[str, ...] = DEFAULT_PRICE_FIELDS,
         volume_fields: Tuple[str, ...] = DEFAULT_VOLUME_FIELDS,
+        exclude_reference_price_adjustments: bool = False,
     ) -> List[Dict]:
         """统一入口: 根据 adjust_type 分发到具体的复权方法
 
@@ -232,6 +332,7 @@ class AdjustmentEngine:
             adjust_type: 'qfq'(前复权) / 'hfq'(后复权) / 'none'(不复权)
             price_fields: 价格字段
             volume_fields: 成交量字段
+            exclude_reference_price_adjustments: 是否排除交易所参考价调整（回测原股东真实回报口径）
 
         Returns:
             复权后的行情列表
@@ -240,11 +341,19 @@ class AdjustmentEngine:
 
         if adjust_type in ("qfq", "forward"):
             return AdjustmentEngine.forward_adjust(
-                quotes, factors, price_fields, volume_fields
+                quotes,
+                factors,
+                price_fields,
+                volume_fields,
+                exclude_reference_price_adjustments=exclude_reference_price_adjustments,
             )
         elif adjust_type in ("hfq", "backward"):
             return AdjustmentEngine.backward_adjust(
-                quotes, factors, price_fields, volume_fields
+                quotes,
+                factors,
+                price_fields,
+                volume_fields,
+                exclude_reference_price_adjustments=exclude_reference_price_adjustments,
             )
         elif adjust_type in ("none", ""):
             return AdjustmentEngine.no_adjust(quotes)
@@ -253,7 +362,11 @@ class AdjustmentEngine:
                 "[AdjustmentEngine] 未知复权类型 '%s', 默认使用前复权", adjust_type
             )
             return AdjustmentEngine.forward_adjust(
-                quotes, factors, price_fields, volume_fields
+                quotes,
+                factors,
+                price_fields,
+                volume_fields,
+                exclude_reference_price_adjustments=exclude_reference_price_adjustments,
             )
 
     @staticmethod

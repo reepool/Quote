@@ -1782,3 +1782,91 @@ async def test_full_market_rebuild_promotes_staging_version_only_after_gates_pas
     assert staging_reports[-1]["status"] == "validated_staging"
     assert staging_reports[-1]["candidate_promotion_eligible"] is True
     assert staging_reports[-1]["blocking_quality_gates"]["candidate_write_success"] is True
+
+
+def test_adjustment_engine_exclude_reference_price_adjustments_restores_shareholder_return():
+    from utils.adjustment import AdjustmentEngine
+
+    factors = [
+        {
+            "ex_date": datetime(2021, 5, 31),
+            "factor": 1.001325,
+            "cumulative_factor": 2.422950,
+            "factor_basis": "standard",
+        },
+        {
+            "ex_date": datetime(2026, 12, 28),
+            "factor": 1.251923076923,
+            "cumulative_factor": 3.033346482621,
+            "factor_basis": "official_reference_price",
+        },
+        {
+            "ex_date": datetime(2027, 6, 1),
+            "factor": 1.05,
+            "cumulative_factor": 3.185013806752,
+            "factor_basis": "standard",
+        },
+    ]
+    quotes = [
+        {"time": "2026-12-24", "open": 6.60, "high": 6.65, "low": 6.45, "close": 6.51, "volume": 1000},
+        {"time": "2026-12-28", "open": 5.72, "high": 5.72, "low": 5.72, "close": 5.72, "volume": 1000},
+    ]
+
+    # Default mode preserves exchange reference-price alignment (+10.00% on 12-28)
+    default_qfq = AdjustmentEngine.apply_adjustment(
+        quotes, factors[:2], adjust_type="qfq"
+    )
+    assert default_qfq[0]["close"] == pytest.approx(5.20, abs=0.01)
+    assert default_qfq[1]["close"] == pytest.approx(5.72, abs=0.01)
+
+    # Backtest original-shareholder-return mode treats official_reference_price as 1.0 (-12.14%)
+    bt_qfq = AdjustmentEngine.apply_adjustment(
+        quotes,
+        factors[:2],
+        adjust_type="qfq",
+        exclude_reference_price_adjustments=True,
+    )
+    assert bt_qfq[0]["close"] == pytest.approx(6.51, abs=0.01)
+    assert bt_qfq[1]["close"] == pytest.approx(5.72, abs=0.01)
+    assert bt_qfq[1]["close"] / bt_qfq[0]["close"] - 1 == pytest.approx(
+        5.72 / 6.51 - 1, abs=1e-4
+    )
+
+    # Subsequent standard dividends retain exact compounding while removing only the ref-price step
+    converted = AdjustmentEngine.to_original_shareholder_return_factors(factors)
+    assert converted[0]["cumulative_factor"] == pytest.approx(2.422950, abs=1e-6)
+    assert converted[1]["factor"] == 1.0
+    assert converted[1]["original_factor"] == pytest.approx(1.251923076923)
+    assert converted[1]["cumulative_factor"] == pytest.approx(2.422950, abs=1e-5)
+    assert converted[2]["cumulative_factor"] == pytest.approx(2.422950 * 1.05, abs=1e-5)
+    # Input list is never mutated
+    assert factors[1]["factor"] == pytest.approx(1.251923076923)
+
+    # Multi-segment continuity resets divisor cleanly at segment boundaries
+    segmented = [
+        {
+            "ex_date": datetime(2020, 12, 28),
+            "factor": 1.25,
+            "cumulative_factor": 1.25,
+            "factor_basis": "official_reference_price",
+            "continuity_segments": [
+                {"start_date": "2015-01-01", "end_date": "2022-12-31"},
+                {"start_date": "2023-01-01", "end_date": "2026-12-31"},
+            ],
+        },
+        {
+            "ex_date": datetime(2024, 6, 1),
+            "factor": 1.10,
+            "cumulative_factor": 1.10,
+            "factor_basis": "standard",
+            "continuity_segments": [
+                {"start_date": "2015-01-01", "end_date": "2022-12-31"},
+                {"start_date": "2023-01-01", "end_date": "2026-12-31"},
+            ],
+        },
+    ]
+    seg_converted = AdjustmentEngine.to_original_shareholder_return_factors(
+        segmented
+    )
+    assert seg_converted[0]["cumulative_factor"] == pytest.approx(1.0)
+    assert seg_converted[1]["cumulative_factor"] == pytest.approx(1.10)

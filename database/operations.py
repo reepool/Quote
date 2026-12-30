@@ -7733,6 +7733,67 @@ class DatabaseOperations:
             await session.commit()
             return saved
 
+    _OFFICIAL_REFERENCE_PRICE_FACTOR_BASIS_NOTE = (
+        "交易所非对称重整/特殊事项除权参考价调整（调整前参考价/调整后开盘参考价），"
+        "用于对齐外部行情软件K线与复牌涨跌幅基准；原股东未获配股份或现金，"
+        "量化回测如需原股东真实持仓收益率请按 1.0 处理"
+        "（可调用 AdjustmentEngine.to_original_shareholder_return_factors "
+        "或传入 exclude_reference_price_adjustments=True）。"
+    )
+
+    @staticmethod
+    async def _load_cninfo_reference_price_keys(
+        session: Any,
+        rows: List[Any],
+    ) -> set[tuple[str, date]]:
+        """Identify exact (instrument_id, ex_date) rows derived from official reference prices."""
+        candidate_instruments = sorted({
+            str(row.instrument_id)
+            for row in rows
+            if str(getattr(row, "selected_source", "") or "").strip().lower()
+            == "cninfo"
+            and str(getattr(row, "quality_status", "") or "").strip().lower()
+            in {"governed_special", "reviewed_source_override"}
+            and getattr(row, "instrument_id", None)
+        })
+        if not candidate_instruments:
+            return set()
+        matched_keys: set[tuple[str, date]] = set()
+        for offset in range(0, len(candidate_instruments), 200):
+            chunk = candidate_instruments[offset: offset + 200]
+            obs_rows = (await session.execute(
+                select(
+                    AdjustmentFactorObservationDB.instrument_id,
+                    AdjustmentFactorObservationDB.ex_date,
+                    AdjustmentFactorObservationDB.raw_payload_json,
+                ).where(
+                    AdjustmentFactorObservationDB.source == "cninfo",
+                    AdjustmentFactorObservationDB.source_profile
+                    == "cninfo_event_derived_v1",
+                    AdjustmentFactorObservationDB.instrument_id.in_(chunk),
+                    AdjustmentFactorObservationDB.raw_payload_json.like(
+                        "%official_reference_price%"
+                    ),
+                )
+            )).all()
+            for inst_id, ex_dt, raw_payload in obs_rows:
+                if not inst_id or ex_dt is None or not raw_payload:
+                    continue
+                try:
+                    payload = json.loads(raw_payload)
+                except (TypeError, ValueError):
+                    continue
+                if (
+                    isinstance(payload, dict)
+                    and str(payload.get("factor_basis") or "").strip().lower()
+                    == "official_reference_price"
+                ):
+                    ex_day = (
+                        ex_dt.date() if isinstance(ex_dt, datetime) else ex_dt
+                    )
+                    matched_keys.add((str(inst_id), ex_day))
+        return matched_keys
+
     async def get_canonical_adjustment_factors(
         self,
         instrument_id: str,
@@ -7752,16 +7813,38 @@ class DatabaseOperations:
             rows = (await session.execute(
                 stmt.order_by(AdjustmentFactorCanonicalDB.ex_date)
             )).scalars().all()
-            return [{
-                "instrument_id": row.instrument_id,
-                "ex_date": row.ex_date,
-                "factor": row.factor,
-                "cumulative_factor": row.cumulative_factor,
-                "source": row.selected_source,
-                "source_profile": row.source_profile,
-                "quality_status": row.quality_status,
-                "series_version": row.series_version,
-            } for row in rows]
+            ref_price_keys = await self._load_cninfo_reference_price_keys(
+                session, rows
+            )
+            items = []
+            for row in rows:
+                ex_day = (
+                    row.ex_date.date()
+                    if isinstance(row.ex_date, datetime)
+                    else row.ex_date
+                )
+                is_ref_price = (str(row.instrument_id), ex_day) in ref_price_keys
+                items.append({
+                    "instrument_id": row.instrument_id,
+                    "ex_date": row.ex_date,
+                    "factor": row.factor,
+                    "cumulative_factor": row.cumulative_factor,
+                    "source": row.selected_source,
+                    "source_profile": row.source_profile,
+                    "quality_status": row.quality_status,
+                    "series_version": row.series_version,
+                    "factor_basis": (
+                        "official_reference_price"
+                        if is_ref_price
+                        else "standard"
+                    ),
+                    "factor_basis_note": (
+                        self._OFFICIAL_REFERENCE_PRICE_FACTOR_BASIS_NOTE
+                        if is_ref_price
+                        else None
+                    ),
+                })
+            return items
 
     async def get_canonical_adjustment_factor_page(
         self,
@@ -7794,13 +7877,34 @@ class DatabaseOperations:
                 .order_by(AdjustmentFactorCanonicalDB.instrument_id, AdjustmentFactorCanonicalDB.ex_date)
                 .offset(offset).limit(limit)
             )).scalars().all()
-            items = [{
-                "instrument_id": row.instrument_id, "ex_date": row.ex_date,
-                "factor": row.factor, "cumulative_factor": row.cumulative_factor,
-                "series_version": row.series_version, "selected_source": row.selected_source,
-                "source_profile": row.source_profile, "quality_status": row.quality_status,
-                "evidence_count": row.evidence_count,
-            } for row in rows]
+            ref_price_keys = await self._load_cninfo_reference_price_keys(
+                session, rows
+            )
+            items = []
+            for row in rows:
+                ex_day = (
+                    row.ex_date.date()
+                    if isinstance(row.ex_date, datetime)
+                    else row.ex_date
+                )
+                is_ref_price = (str(row.instrument_id), ex_day) in ref_price_keys
+                items.append({
+                    "instrument_id": row.instrument_id, "ex_date": row.ex_date,
+                    "factor": row.factor, "cumulative_factor": row.cumulative_factor,
+                    "series_version": row.series_version, "selected_source": row.selected_source,
+                    "source_profile": row.source_profile, "quality_status": row.quality_status,
+                    "evidence_count": row.evidence_count,
+                    "factor_basis": (
+                        "official_reference_price"
+                        if is_ref_price
+                        else "standard"
+                    ),
+                    "factor_basis_note": (
+                        self._OFFICIAL_REFERENCE_PRICE_FACTOR_BASIS_NOTE
+                        if is_ref_price
+                        else None
+                    ),
+                })
             return {
                 "total": int(total or 0), "limit": limit, "offset": offset,
                 "returned": len(items), "has_more": offset + len(items) < int(total or 0),

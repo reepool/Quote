@@ -688,3 +688,101 @@ async def test_retention_does_not_replace_complete_coverage_with_partial(tmp_pat
         }
     finally:
         await manager.close_async()
+
+
+@pytest.mark.asyncio
+async def test_canonical_factor_queries_annotate_official_reference_price_basis(tmp_path):
+    from database.models import (
+        AdjustmentFactorCanonicalDB,
+        AdjustmentFactorObservationDB,
+    )
+
+    manager, operations = await _ops_for_tmp_db(tmp_path)
+    try:
+        with manager.get_session() as session:
+            session.add(InstrumentDB(
+                instrument_id="000610.SZ",
+                symbol="000610",
+                name="*ST西旅",
+                exchange="SZSE",
+                type="stock",
+                currency="CNY",
+                source="unit",
+            ))
+            session.flush()
+            session.add_all([
+                AdjustmentFactorCanonicalDB(
+                    instrument_id="000610.SZ",
+                    ex_date=datetime(2021, 5, 31),
+                    series_version="stable-v1",
+                    factor=1.001325,
+                    cumulative_factor=2.422950,
+                    selected_source="cninfo",
+                    source_profile="cninfo_event_derived_v1",
+                    quality_status="governed_special",
+                    evidence_count=3,
+                ),
+                AdjustmentFactorCanonicalDB(
+                    instrument_id="000610.SZ",
+                    ex_date=datetime(2026, 12, 28),
+                    series_version="stable-v1",
+                    factor=1.251923,
+                    cumulative_factor=3.033346,
+                    selected_source="cninfo",
+                    source_profile="cninfo_event_derived_v1",
+                    quality_status="governed_special",
+                    evidence_count=3,
+                ),
+                AdjustmentFactorObservationDB(
+                    instrument_id="000610.SZ",
+                    ex_date=datetime(2021, 5, 31),
+                    source="cninfo",
+                    source_profile="cninfo_event_derived_v1",
+                    provider_factor=1.001325,
+                    provider_cumulative_factor=2.422950,
+                    normalized_factor=1.001325,
+                    normalization_version="official_event_formula_v1",
+                    quality_status="valid",
+                    raw_payload_json=json.dumps({
+                        "factor_basis": "official_event_formula",
+                    }),
+                ),
+                AdjustmentFactorObservationDB(
+                    instrument_id="000610.SZ",
+                    ex_date=datetime(2026, 12, 28),
+                    source="cninfo",
+                    source_profile="cninfo_event_derived_v1",
+                    provider_factor=1.251923,
+                    provider_cumulative_factor=3.033346,
+                    normalized_factor=1.251923,
+                    normalization_version="official_event_formula_v1",
+                    quality_status="valid",
+                    raw_payload_json=json.dumps({
+                        "factor_basis": "official_reference_price",
+                        "pre_close": 6.51,
+                    }),
+                ),
+            ])
+            session.commit()
+
+        rows = await operations.get_canonical_adjustment_factors(
+            "000610.SZ", "stable-v1"
+        )
+        assert len(rows) == 2
+        assert rows[0]["factor_basis"] == "standard"
+        assert rows[0]["factor_basis_note"] is None
+        assert rows[1]["factor_basis"] == "official_reference_price"
+        assert "原股东" in rows[1]["factor_basis_note"]
+        assert rows[1]["factor"] == pytest.approx(1.251923)
+
+        page = await operations.get_canonical_adjustment_factor_page(
+            series_version="stable-v1",
+            instrument_id="000610.SZ",
+            limit=10,
+        )
+        assert page["total"] == 2
+        assert page["items"][0]["factor_basis"] == "standard"
+        assert page["items"][1]["factor_basis"] == "official_reference_price"
+        assert page["items"][1]["factor_basis_note"] is not None
+    finally:
+        await manager.close_async()
