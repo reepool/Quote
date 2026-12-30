@@ -7747,17 +7747,24 @@ class DatabaseOperations:
         rows: List[Any],
     ) -> set[tuple[str, date]]:
         """Identify exact (instrument_id, ex_date) rows derived from official reference prices."""
-        candidate_instruments = sorted({
-            str(row.instrument_id)
+        cninfo_rows = [
+            row
             for row in rows
             if str(getattr(row, "selected_source", "") or "").strip().lower()
             == "cninfo"
-            and str(getattr(row, "quality_status", "") or "").strip().lower()
-            in {"governed_special", "reviewed_source_override"}
             and getattr(row, "instrument_id", None)
+        ]
+        candidate_instruments = sorted({
+            str(row.instrument_id)
+            for row in cninfo_rows
         })
         if not candidate_instruments:
             return set()
+        candidate_profiles = sorted({
+            str(getattr(row, "source_profile", "") or "").strip()
+            for row in cninfo_rows
+            if str(getattr(row, "source_profile", "") or "").strip()
+        }) or ["cninfo_event_derived_v1"]
         matched_keys: set[tuple[str, date]] = set()
         for offset in range(0, len(candidate_instruments), 200):
             chunk = candidate_instruments[offset: offset + 200]
@@ -7768,8 +7775,9 @@ class DatabaseOperations:
                     AdjustmentFactorObservationDB.raw_payload_json,
                 ).where(
                     AdjustmentFactorObservationDB.source == "cninfo",
-                    AdjustmentFactorObservationDB.source_profile
-                    == "cninfo_event_derived_v1",
+                    AdjustmentFactorObservationDB.source_profile.in_(
+                        candidate_profiles
+                    ),
                     AdjustmentFactorObservationDB.instrument_id.in_(chunk),
                     AdjustmentFactorObservationDB.raw_payload_json.like(
                         "%official_reference_price%"

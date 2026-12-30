@@ -1785,7 +1785,7 @@ async def test_full_market_rebuild_promotes_staging_version_only_after_gates_pas
 
 
 def test_adjustment_engine_exclude_reference_price_adjustments_restores_shareholder_return():
-    from utils.adjustment import AdjustmentEngine
+    from utils.adjustment import AdjustmentEngine, adjust_quotes, apply_adjustment
 
     factors = [
         {
@@ -1832,6 +1832,30 @@ def test_adjustment_engine_exclude_reference_price_adjustments_restores_sharehol
         5.72 / 6.51 - 1, abs=1e-4
     )
 
+    # Backward adjustment (hfq) and module-level helpers match the same shareholder return
+    bt_hfq = apply_adjustment(
+        quotes,
+        factors[:2],
+        adjust_type="hfq",
+        exclude_reference_price_adjustments=True,
+    )
+    assert bt_hfq[1]["close"] / bt_hfq[0]["close"] - 1 == pytest.approx(
+        5.72 / 6.51 - 1, abs=1e-4
+    )
+    weekly_quotes = [
+        {"week_start": "2026-12-24", "open": 6.60, "high": 6.65, "low": 6.45, "close": 6.51, "volume": 1000},
+        {"week_start": "2026-12-28", "open": 5.72, "high": 5.72, "low": 5.72, "close": 5.72, "volume": 1000},
+    ]
+    bt_weekly = adjust_quotes(
+        weekly_quotes,
+        factors[:2],
+        adjust_type="qfq",
+        time_field="week_start",
+        exclude_reference_price_adjustments=True,
+    )
+    assert bt_weekly[0]["close"] == pytest.approx(6.51, abs=0.01)
+    assert bt_weekly[1]["close"] == pytest.approx(5.72, abs=0.01)
+
     # Subsequent standard dividends retain exact compounding while removing only the ref-price step
     converted = AdjustmentEngine.to_original_shareholder_return_factors(factors)
     assert converted[0]["cumulative_factor"] == pytest.approx(2.422950, abs=1e-6)
@@ -1839,6 +1863,16 @@ def test_adjustment_engine_exclude_reference_price_adjustments_restores_sharehol
     assert converted[1]["original_factor"] == pytest.approx(1.251923076923)
     assert converted[1]["cumulative_factor"] == pytest.approx(2.422950, abs=1e-5)
     assert converted[2]["cumulative_factor"] == pytest.approx(2.422950 * 1.05, abs=1e-5)
+    # Repeated conversion is idempotent and preserves original_factor
+    converted_twice = AdjustmentEngine.to_original_shareholder_return_factors(
+        converted
+    )
+    assert converted_twice[1]["factor"] == 1.0
+    assert converted_twice[1]["original_factor"] == pytest.approx(1.251923076923)
+    assert converted_twice[1]["cumulative_factor"] == pytest.approx(2.422950, abs=1e-5)
+    assert converted_twice[2]["cumulative_factor"] == pytest.approx(
+        2.422950 * 1.05, abs=1e-5
+    )
     # Input list is never mutated
     assert factors[1]["factor"] == pytest.approx(1.251923076923)
 

@@ -730,7 +730,7 @@ async def test_canonical_factor_queries_annotate_official_reference_price_basis(
                     cumulative_factor=3.033346,
                     selected_source="cninfo",
                     source_profile="cninfo_event_derived_v1",
-                    quality_status="governed_special",
+                    quality_status="high",
                     evidence_count=3,
                 ),
                 AdjustmentFactorObservationDB(

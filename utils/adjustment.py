@@ -116,7 +116,8 @@ class AdjustmentEngine:
                 if raw_factor > 0:
                     divisor *= raw_factor
                     divisors_by_segment[seg_idx] = divisor
-                copy_item["original_factor"] = raw_factor
+                if "original_factor" not in copy_item:
+                    copy_item["original_factor"] = raw_factor
                 copy_item["factor"] = 1.0
             if "cumulative_factor" in copy_item and copy_item["cumulative_factor"] is not None:
                 copy_item["cumulative_factor"] = round(
@@ -686,9 +687,15 @@ def apply_adjustment(
     quotes: List[Dict],
     factors: List[Dict],
     adjust_type: str = "qfq",
+    exclude_reference_price_adjustments: bool = False,
 ) -> List[Dict]:
     """模块级便捷函数, 调用 AdjustmentEngine.apply_adjustment"""
-    return AdjustmentEngine.apply_adjustment(quotes, factors, adjust_type)
+    return AdjustmentEngine.apply_adjustment(
+        quotes,
+        factors,
+        adjust_type,
+        exclude_reference_price_adjustments=exclude_reference_price_adjustments,
+    )
 
 
 def adjust_quotes(
@@ -698,6 +705,7 @@ def adjust_quotes(
     time_field: str = "time",
     price_fields: Tuple[str, ...] = DEFAULT_PRICE_FIELDS,
     volume_fields: Tuple[str, ...] = DEFAULT_VOLUME_FIELDS,
+    exclude_reference_price_adjustments: bool = False,
 ) -> List[Dict]:
     """通用复权入口 — 支持日线/周线/月线及自定义字段
 
@@ -755,7 +763,12 @@ def adjust_quotes(
             nq["time"] = nq.pop(time_field, None)
             normalized.append(nq)
         adjusted = AdjustmentEngine.apply_adjustment(
-            normalized, factors, adjust_type, price_fields, volume_fields
+            normalized,
+            factors,
+            adjust_type,
+            price_fields,
+            volume_fields,
+            exclude_reference_price_adjustments=exclude_reference_price_adjustments,
         )
         # 还原 time_field 字段名
         result = []
@@ -766,5 +779,10 @@ def adjust_quotes(
         return result
     else:
         return AdjustmentEngine.apply_adjustment(
-            quotes, factors, adjust_type, price_fields, volume_fields
+            quotes,
+            factors,
+            adjust_type,
+            price_fields,
+            volume_fields,
+            exclude_reference_price_adjustments=exclude_reference_price_adjustments,
         )

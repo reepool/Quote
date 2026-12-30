@@ -618,7 +618,7 @@ TDX XDXR 审计流程：
 对于破产重整资本公积金转增股本等**非向原股东分配**的非对称公司行动（转增股份全部用于引入重整投资人或清偿债务，原股东持股数不变、未获配现金或新股）：
 
 - **主复权表默认口径（对齐外部行情软件）**：若交易所按调整后公式下调复牌开盘参考价（如 `000610.SZ` 2026-12-28 由 `6.51` 调至 `5.20`，因子 `1.251923`；`002528.SZ` 2026-12-29 由 `4.94` 调至 `3.85`，因子 `1.283117`），`adjustment_factors_canonical` 默认保存 `调整前参考价 / 调整后开盘参考价`，以与 Wind/通达信/新浪等外部行情软件 K 线及复牌涨跌幅基准保持一致。
-- **读取注解标记**：`get_canonical_adjustment_factors`、`get_canonical_adjustment_factor_page` 及 `/api/v1/corporate-actions/adjustment-factors` 会自动为此类事件行补充只读字段：
+- **读取注解标记**：`get_canonical_adjustment_factors`、`get_canonical_adjustment_factor_page` 及 `/api/v1/corporate-actions/adjustment-factor-canonical` 会自动为此类事件行补充只读字段：
   - `factor_basis = "official_reference_price"`（普通分红送转配股为 `"standard"`）；
   - `factor_basis_note`：显式说明该因子来自交易所非对称参考价调整，原股东未获配权益。
 - **量化回测获取原股东真实持仓回报因子**：此类事件的经济实质等价于折价定向增发导致的股权稀释，原股东承受真实价格跳空（如 `000610.SZ` 实际收益率 `5.72 / 6.51 - 1 = -12.14%`，而非按 `5.20` 计算的 `+10.00%`）。回测或因子收益评估应使用：
