@@ -79,8 +79,6 @@ def test_trading_day_announcement_window_spans_long_holiday():
         "股权分置改革方案实施公告",
         "重整计划资本公积金转增股本实施公告",
         "业绩承诺补偿股份赠与完成公告",
-        "业绩承诺补偿股份回购注销完成公告",
-        "业绩补偿股份回购注销完成及业绩补偿款支付完毕公告",
         "2025年度利润分配实施公告",
         "2025年度现金红利发放公告",
     ],
@@ -121,6 +119,14 @@ def test_daily_title_trigger_accepts_implemented_corporate_actions(title):
             "华泰联合证券有限责任公司关于江西正邦科技股份有限公司"
             "重整投资人受让资本公积转增的部分限售股份上市流通的核查意见"
         ),
+        "业绩承诺补偿股份回购注销完成公告",
+        "业绩补偿股份回购注销完成及业绩补偿款支付完毕公告",
+        "中船科技股份有限公司关于回购并注销2025年度业绩补偿股份及业绩承诺期届满减值测试补偿股份实施结果暨股份变动的公告",
+        "内蒙古蒙电华能热电股份有限公司关于回购并注销业绩补偿股份实施结果暨股份变动的公告",
+        "关于法院裁定受理公司重整并指定管理人暨公司股票交易将被叠加实施退市风险警示的公告",
+        "关于申请撤销公司股票因重整而被实施退市风险警示暨继续被实施退市风险警示的公告",
+        "关于公司重整计划执行完毕的公告",
+        "西安旅游股份有限公司重整计划执行情况监督报告",
     ],
 )
 def test_daily_title_trigger_rejects_unrelated_disclosures(title):
@@ -163,6 +169,26 @@ def test_daily_title_trigger_rejects_unrelated_disclosures(title):
                 "重整投资人受让资本公积转增的部分限售股份上市流通的核查意见"
             ),
             "deterministic_exclusion:restricted_shares_listing_circulation",
+        ),
+        (
+            "中船科技股份有限公司关于回购并注销2025年度业绩补偿股份及业绩承诺期届满减值测试补偿股份实施结果暨股份变动的公告",
+            "deterministic_exclusion:performance_compensation_share_buyback_cancellation",
+        ),
+        (
+            "关于法院裁定受理公司重整并指定管理人暨公司股票交易将被叠加实施退市风险警示的公告",
+            "deterministic_exclusion:restructuring_delisting_risk_warning",
+        ),
+        (
+            "关于申请撤销公司股票因重整而被实施退市风险警示暨继续被实施退市风险警示的公告",
+            "deterministic_exclusion:restructuring_delisting_risk_warning",
+        ),
+        (
+            "关于公司重整计划执行完毕的公告",
+            "deterministic_exclusion:restructuring_execution_completion_or_supervision",
+        ),
+        (
+            "西安旅游股份有限公司重整计划执行情况监督报告",
+            "deterministic_exclusion:restructuring_execution_completion_or_supervision",
         ),
     ],
 )

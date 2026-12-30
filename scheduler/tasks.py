@@ -1544,11 +1544,24 @@ def _format_cninfo_primary_daily_report(result: Dict[str, Any]) -> str:
     elif bse_partial > 0 or str(bse.get("status") or "").lower() == "partial":
         issues.append(f"北交所 {max(bse_partial, 1)} 条实施公告解析失败")
     error_count = len(cninfo_refresh.get("errors") or [])
-    cninfo_failed = str(cninfo_refresh.get("status") or "").lower() in {
-        "failed",
-        "error",
-        "partial",
-    }
+    cninfo_status = str(cninfo_refresh.get("status") or "").lower()
+    partial_missing = _daily_count(cninfo_counters.get("partial_missing_fields"))
+    indeterminate_count = _daily_count(cninfo_counters.get("indeterminate"))
+    final_retry_failed = _daily_count(endpoint_metrics.get("final_retry_failed"))
+    universe_pending = _daily_count(
+        (cninfo_refresh.get("universe") or {}).get("pending_count")
+    )
+    cninfo_missing_fields_only = (
+        cninfo_status == "partial"
+        and partial_missing > 0
+        and error_count == 0
+        and indeterminate_count == 0
+        and final_retry_failed == 0
+        and universe_pending == 0
+    )
+    cninfo_failed = cninfo_status in {"failed", "error"} or (
+        cninfo_status == "partial" and not cninfo_missing_fields_only
+    )
     throttled = bool(
         _daily_count(throttle.get("circuit_trip_count"))
         or _daily_count(throttle.get("http_403_count"))
@@ -1606,6 +1619,8 @@ def _format_cninfo_primary_daily_report(result: Dict[str, Any]) -> str:
         notes.append("对账还有历史不一致，不是本轮采集失败")
     if bse_events > 0 and not canonical.get("merge") and not blocker:
         notes.append("北交所官方证据已入库，未改沪深生产复权表")
+    if cninfo_missing_fields_only:
+        notes.append(f"巨潮 {partial_missing} 只标的缺除权字段")
     if throttled and not (error_count or cninfo_failed):
         notes.append("巨潮被限流后已降速跑完")
 
@@ -1680,6 +1695,8 @@ def _format_cninfo_primary_daily_report(result: Dict[str, Any]) -> str:
             )
         if error_count:
             cninfo_parts.append(f"{error_count} 个错误")
+        if partial_missing:
+            cninfo_parts.append(f"缺字段 {partial_missing} 只")
         retry_targets = _daily_count(endpoint_metrics.get("final_retry_targets"))
         retry_recovered = _daily_count(endpoint_metrics.get("final_retry_recovered"))
         if retry_targets:

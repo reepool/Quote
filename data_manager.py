@@ -26967,8 +26967,31 @@ class DataManager:
                             })[:100],
                         },
                     })
-                    if not merge_eligible or not staging_version:
-                        scope_id_set = set(canonical_scope_ids)
+                    scope_id_set = set(canonical_scope_ids)
+                    unresolved_asymmetric_blocked_ids = set()
+                    for item in (
+                        (anomaly_governance.get("llm") or {}).get(
+                            "unresolved_asymmetric_events"
+                        ) or ()
+                    ):
+                        if not isinstance(item, Mapping):
+                            continue
+                        inst_id = str(item.get("instrument_id") or "").strip()
+                        if (
+                            inst_id not in scope_id_set
+                            or inst_id in promoted_instrument_ids
+                        ):
+                            continue
+                        eff_date = self._date_from_any(
+                            item.get("effective_date")
+                        )
+                        if eff_date is None or eff_date <= factor_end_date:
+                            unresolved_asymmetric_blocked_ids.add(inst_id)
+                    if (
+                        not merge_eligible
+                        or not staging_version
+                        or unresolved_asymmetric_blocked_ids
+                    ):
                         blocked_scope_ids = {
                             str(item).strip()
                             for item in (
@@ -26984,6 +27007,9 @@ class DataManager:
                                 canonical_rebuild.get("cninfo_path") or {}
                             ).get("pending_instrument_ids", [])
                             if str(item).strip() in scope_id_set
+                        )
+                        blocked_scope_ids.update(
+                            unresolved_asymmetric_blocked_ids
                         )
                         blocking_gates = (
                             canonical_candidate.get("blocking_quality_gates")
@@ -28226,6 +28252,14 @@ class DataManager:
                         WHERE state.instrument_id =
                               corporate_action_observations.instrument_id
                           AND state.source_event_key =
+                              corporate_action_observations.source_event_key
+                    )
+                    OR EXISTS (
+                        SELECT 1
+                        FROM corporate_action_resolution_reviews review
+                        WHERE review.instrument_id =
+                              corporate_action_observations.instrument_id
+                          AND review.source_event_key =
                               corporate_action_observations.source_event_key
                     )
                   )
@@ -33395,10 +33429,43 @@ class DataManager:
                     "count": 0, "min": None, "p50": None, "p95": None, "max": None,
                 },
             },
-            "errors": [], "samples": [], "discovery": discovery_result,
+            "errors": [], "samples": [], "unresolved_asymmetric_events": [],
+            "discovery": discovery_result,
             "ingestion_run_id": run_id,
         }
         latency_samples: List[int] = []
+
+        def _record_unresolved_asymmetric(
+            *,
+            instrument_id: Any,
+            source_event_key: Any,
+            analysis_result: Any,
+            promotion_outcome: Optional[Mapping[str, Any]],
+        ) -> None:
+            if (
+                isinstance(promotion_outcome, Mapping)
+                and str(promotion_outcome.get("status") or "") == "promoted"
+            ):
+                return
+            if not isinstance(analysis_result, Mapping):
+                return
+            event_type = str(analysis_result.get("event_type") or "").strip()
+            primitive_scopes = {
+                str(item.get("beneficiary_scope") or "").strip()
+                for item in (analysis_result.get("economic_primitives") or [])
+                if isinstance(item, Mapping)
+            }
+            if (
+                event_type != "restructuring_capitalization"
+                and "restructuring_recipients" not in primitive_scopes
+            ):
+                return
+            result["unresolved_asymmetric_events"].append({
+                "instrument_id": str(instrument_id or "").strip(),
+                "source_event_key": str(source_event_key or "").strip(),
+                "event_type": event_type,
+                "effective_date": analysis_result.get("effective_date"),
+            })
 
         def _record_auto_promotion(
             outcome: Dict[str, Any], *, fallback_tier: str,
@@ -33680,6 +33747,16 @@ class DataManager:
                     _record_auto_promotion(
                         promotion_outcome,
                         fallback_tier=fallback_tier,
+                    )
+                if analysis:
+                    _record_unresolved_asymmetric(
+                        instrument_id=(
+                            analysis.get("instrument_id")
+                            or summary.get("instrument_id")
+                        ),
+                        source_event_key=summary.get("source_event_key"),
+                        analysis_result=analysis.get("result") or {},
+                        promotion_outcome=promotion_outcome,
                     )
             if latency_samples:
                 ordered_latencies = sorted(latency_samples)
@@ -34027,6 +34104,14 @@ class DataManager:
                                 promotion_outcome,
                                 fallback_tier=review_tier,
                             )
+                            _record_unresolved_asymmetric(
+                                instrument_id=event.get("instrument_id"),
+                                source_event_key=event.get("source_event_key"),
+                                analysis_result=(
+                                    matching_analysis.get("result") or {}
+                                ),
+                                promotion_outcome=promotion_outcome,
+                            )
                             result["counts"]["resumed"] += 1
                             dm_logger.info(
                                 "[DataManager] CNInfo LLM event resumed from prior analysis: "
@@ -34162,6 +34247,12 @@ class DataManager:
                     _record_auto_promotion(
                         promotion_outcome,
                         fallback_tier=review_tier,
+                    )
+                    _record_unresolved_asymmetric(
+                        instrument_id=event.get("instrument_id"),
+                        source_event_key=event.get("source_event_key"),
+                        analysis_result=analysis.result,
+                        promotion_outcome=promotion_outcome,
                     )
                     dm_logger.info(
                         "[DataManager] CNInfo LLM auto-promotion evaluated: "

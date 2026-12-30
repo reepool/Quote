@@ -3948,3 +3948,122 @@ async def test_async_pipeline_real_llm_client_routes_dual_pools_with_clamped_sta
         "corporate_action_semantic_verification"
     )
     assert lineage["verifier_source_label"] != "zai:glm-5.3-flash"
+
+
+def test_v3_restructuring_recipients_scope_and_chinese_ratio_spans_validate_but_block_auto_promotion():
+    from data_sources.cninfo_corporate_action_llm import (
+        classify_auto_promotion_eligibility,
+    )
+
+    quote = (
+        "以香雪制药总股本扣除上述限售股后 658,718,543 股为基数，"
+        "按照每 10 股转增 14 股的比例实施资本公积转增股票，"
+        "上述资本公积金转增的 922,205,960 股股票不向原股东分配，"
+        "全部用于引入重整投资人以及清偿债务。"
+        "本次资本公积金转增股本的股权登记日为 2026 年 12 月 28 日，"
+        "转增股份上市日为 2026 年 12 月 29 日。"
+    )
+    page = _page(quote)
+    result = {
+        "schema_version": SCHEMA_VERSION,
+        "instrument_id": "300147.SZ",
+        "source_event_key": "ev-300147",
+        "event_match": True,
+        "analysis_status": "resolved_candidate",
+        "event_type": "restructuring_capitalization",
+        "event_stage": "implemented",
+        "effective_date": "2026-12-29",
+        "effective_date_type": "listing_date",
+        "date_basis": "转增股份上市日",
+        "economic_terms": {
+            "cash_dividend": None,
+            "bonus_shares": None,
+            "capitalization_shares": {
+                "value": 14,
+                "unit": "per_10_shares",
+                "currency": None,
+            },
+            "rights_shares": None,
+            "rights_price": None,
+        },
+        "evidence": [{
+            "evidence_id": "ev-1",
+            "announcement_id": "ann-1",
+            "section_id": "ann-1:p3",
+            "page_number": 3,
+            "exact_quote": quote,
+            "text_hash": page.text_hash,
+            "supports_fields": [
+                "effective_date", "effective_date_type", "date_basis",
+                "event_type", "event_stage", "capitalization_shares",
+            ],
+        }],
+        "date_facts": [{
+            "fact_id": "df-listing",
+            "date": "2026-12-29",
+            "date_type": "listing_date",
+            "date_basis": "转增股份上市日",
+            "evidence_ids": ["ev-1"],
+            "semantic_evidence": [{
+                "evidence_id": "ev-1",
+                "role_text": "转增股份上市日",
+                "date_text": "2026 年 12 月 29 日",
+            }],
+        }],
+        "economic_primitives": [{
+            "fact_id": "ep-cap-ratio",
+            "fact_type": "capitalization_ratio",
+            "value": 14,
+            "unit": "per_10_shares",
+            "beneficiary_scope": "restructuring_recipients",
+            "evidence_ids": ["ev-1"],
+            "semantic_evidence": [{
+                "evidence_id": "ev-1",
+                "subject_text": "香雪制药",
+                "relation_text": "按照每 10 股转增 14 股的比例实施资本公积转增股票",
+                "value_text": "14 股",
+                "unit_text": "每 10 股",
+                "basis_text": "以香雪制药总股本扣除上述限售股后 658,718,543 股为基数",
+            }],
+        }],
+        "alternative_dates": [],
+        "conflicts": [],
+        "confidence": 0.96,
+        "reason": "重整计划资本公积转增股本实施公告明确每10股转增14股，不向原股东分配。",
+    }
+    verification = _semantic_verification(result)
+    result["semantic_event_verification"] = {
+        key: verification[key]
+        for key in (
+            "schema_version", "instrument_id", "source_event_key",
+            "event_claim_hash", "event_match_supported", "event_type_supported",
+            "event_stage_supported", "unresolved_language",
+        )
+    }
+    result["semantic_verifications"] = verification["decisions"]
+    result["semantic_verifier_conflicts"] = verification["conflicts"]
+
+    status, gates, normalized = validate_analysis(
+        result,
+        instrument_id="300147.SZ",
+        source_event_key="ev-300147",
+        pages=[page],
+        source_profile="cninfo_dividend",
+        action_type="capitalization",
+    )
+    assert status == "validated_candidate"
+    assert gates["economic_primitives_in_evidence"] is True
+    assert gates["economic_terms_in_evidence"] is True
+
+    normalized["_input_context"] = {"context_complete": True}
+    normalized["_semantic_verifier"] = {"status": "success"}
+    promo = classify_auto_promotion_eligibility(
+        result=normalized,
+        gate_results=gates,
+        validation_status=status,
+        schema_version=SCHEMA_VERSION,
+        parser_version=PARSER_VERSION,
+        pages=[page],
+    )
+    assert promo["eligible"] is False
+    assert "asymmetric_restructuring_requires_operator_factor_review" in promo["reasons"]

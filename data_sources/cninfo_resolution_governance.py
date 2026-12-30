@@ -383,7 +383,9 @@ def classify_cninfo_asymmetric_passthrough(
         marker for marker in _ASYMMETRIC_BENEFICIARY_MARKERS
         if marker in normalized_text
     ]
-    if "circulating_shareholders" in primitive_scopes:
+    if "restructuring_recipients" in primitive_scopes:
+        beneficiary_markers.append("beneficiary_scope:restructuring_recipients")
+    elif "circulating_shareholders" in primitive_scopes:
         beneficiary_markers.append("beneficiary_scope:circulating_shareholders")
     elif "eligible_shareholders" in primitive_scopes:
         beneficiary_markers.append("beneficiary_scope:eligible_shareholders")

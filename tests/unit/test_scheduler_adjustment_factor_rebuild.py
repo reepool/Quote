@@ -1083,3 +1083,58 @@ def test_cninfo_daily_report_surfaces_isolated_blocked_instruments_on_partial_me
     assert "结论: ❗ *部分完成*" in report
     assert "生产复权表已定向更新，但隔离了 1 只受阻标的" in report
     assert "生产复权表: 已定向更新 975 行（隔离 1 只受阻标的未合入：000972.SZ）" in report
+
+
+def test_cninfo_daily_report_does_not_blame_recovered_throttle_for_partial_missing_fields():
+    report = _format_cninfo_primary_factor_report({
+        "status": "partial",
+        "operation": "a_share_cninfo_primary_daily_maintenance",
+        "parameters": {
+            "start_date": "2026-12-23",
+            "end_date": "2026-12-30",
+            "exchanges": ["SSE", "SZSE", "BSE"],
+            "cninfo_exchanges": ["SSE", "SZSE"],
+        },
+        "candidate_discovery": {"status": "success", "candidate_count": 152},
+        "cninfo_refresh": {
+            "status": "partial",
+            "universe": {
+                "instrument_count": 152,
+                "completed_count": 152,
+                "pending_count": 0,
+            },
+            "counters": {
+                "requested_instruments": 152,
+                "partial_missing_fields": 3,
+                "indeterminate": 0,
+                "observations_inserted": 4,
+                "observations_changed": 4,
+                "observations_unchanged": 39,
+            },
+            "endpoint_metrics": {
+                "final_retry_targets": 0,
+                "final_retry_recovered": 0,
+                "final_retry_failed": 0,
+            },
+            "adaptive_throttle": {
+                "http_403_count": 1,
+                "http_429_count": 0,
+                "short_cooldown_count": 1,
+                "circuit_trip_count": 0,
+            },
+            "errors": [],
+        },
+        "factor_rebuild": {"status": "partial"},
+        "canonical_maintenance": {
+            "status": "partial",
+            "merge": {"canonical_rows": 597},
+            "isolated_blocked_instrument_count": 1,
+            "isolated_blocked_instrument_ids": ["300147.SZ"],
+        },
+    })
+
+    assert "巨潮出现限流" not in report
+    assert "巨潮触发限流熔断" not in report
+    assert "巨潮被限流后已降速跑完" in report
+    assert "巨潮 3 只标的缺除权字段" in report
+    assert "缺字段 3 只" in report

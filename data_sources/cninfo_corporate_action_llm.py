@@ -23,13 +23,14 @@ SCHEMA_VERSION = "cninfo_corporate_action_resolution.v3"
 SEMANTIC_VERIFICATION_SCHEMA_VERSION = (
     "cninfo_corporate_action_semantic_verification.v1"
 )
-PROMPT_VERSION = "cninfo_corporate_action_resolution_prompt.v4"
+PROMPT_VERSION = "cninfo_corporate_action_resolution_prompt.v5"
 SEMANTIC_VERIFICATION_PROMPT_VERSION = (
-    "cninfo_corporate_action_semantic_verification_prompt.v1"
+    "cninfo_corporate_action_semantic_verification_prompt.v2"
 )
-PARSER_VERSION = "cninfo_corporate_action_resolution_validator.v9"
+PARSER_VERSION = "cninfo_corporate_action_resolution_validator.v10"
 REVALIDATABLE_PARSER_VERSIONS = frozenset({
     PARSER_VERSION,
+    "cninfo_corporate_action_resolution_validator.v9",
     "cninfo_corporate_action_resolution_validator.v8",
 })
 AUTO_PROMOTION_POLICY_VERSION = "cninfo_corporate_action_auto_promotion.v1"
@@ -38,7 +39,7 @@ AUTO_PROMOTION_MIN_CONFIDENCE = Decimal("0.90")
 DETERMINISTIC_ANALYSIS_DIAGNOSTIC_FIELDS = frozenset({
     "economic_primitive_validation_warnings",
 })
-MAX_EVENT_PAGES = 24
+MAX_EVENT_PAGES = 40
 MAX_EVENT_CHARACTERS = 60000
 MAX_EVENT_PROMPT_CHARACTERS = 75000
 MAX_EVENT_CANDIDATES = 25
@@ -179,6 +180,7 @@ _BENEFICIARY_SCOPES = (
     "circulating_shareholders",
     "eligible_shareholders",
     "rights_eligible_shareholders",
+    "restructuring_recipients",
     "unknown",
 )
 
@@ -1259,6 +1261,46 @@ def _evidence_decimal(value: Any) -> Optional[Decimal]:
     return _decimal(compact)
 
 
+def _split_value_and_trailing_unit(
+    unit: str,
+    value_text: str,
+    unit_text: str,
+) -> Optional[tuple[Decimal, str]]:
+    """Accept natural Chinese phrasing like value_text='14 股' with unit_text='每 10 股'."""
+    compact_value = re.sub(r"[,，\s\u00a0\u3000]", "", value_text)
+    compact_unit = re.sub(r"\s+", "", unit_text)
+    if unit in {"per_10_shares", "per_share"}:
+        match = re.fullmatch(r"(\d+(?:\.\d+)?)(股(?:份)?)", compact_value)
+        if not match:
+            return None
+        basis_pattern = (
+            r"每(?:持有)?(?:10|十)股"
+            if unit == "per_10_shares"
+            else r"每(?:(?:1|一))?股"
+        )
+        if not re.fullmatch(basis_pattern, compact_unit):
+            return None
+        parsed = _decimal(match.group(1))
+        return (parsed, match.group(2)) if parsed is not None else None
+    if unit in {"CNY_per_10_shares", "CNY_per_share"}:
+        match = re.fullmatch(
+            r"(\d+(?:\.\d+)?)(人民币元|元人民币|元)",
+            compact_value,
+        )
+        if not match:
+            return None
+        basis_pattern = (
+            r"每(?:持有)?(?:10|十)股"
+            if unit == "CNY_per_10_shares"
+            else r"每(?:(?:1|一))?股"
+        )
+        if not re.fullmatch(basis_pattern, compact_unit):
+            return None
+        parsed = _decimal(match.group(1))
+        return (parsed, match.group(2)) if parsed is not None else None
+    return None
+
+
 def _basis_matches_unit(
     unit: str,
     basis_text: Any,
@@ -1271,13 +1313,14 @@ def _basis_matches_unit(
     compact_unit = re.sub(r"\s+", "", unit_text)
     if unit in {"per_10_shares", "CNY_per_10_shares"}:
         return any(
-            re.fullmatch(r"每(?:持有)?(?:10|十)股.{0,16}", value)
+            re.search(r"每(?:持有)?(?:10|十)股", value)
             for value in unit_contexts
         )
     if unit in {"per_share", "CNY_per_share"}:
         return bool(
             any(
-                re.fullmatch(r"每(?:(?:1|一))?股", value)
+                re.search(r"每(?:(?:1|一))?股", value)
+                and not re.search(r"每(?:持有)?(?:10|十)股", value)
                 for value in unit_contexts
             )
             or re.search(r"/股$", compact_unit)
@@ -1376,24 +1419,50 @@ def _economic_semantic_binding_supported(
     if any(not items for items in positions.values()):
         return False
     value = _decimal(primitive.get("value"))
-    if value is None or _evidence_decimal(value_text) != value:
+    if value is None:
         return False
     unit = str(primitive.get("unit") or "").strip()
-    if not _unit_text_matches(unit, unit_text, basis_value, relation_text):
+    inline_unit_split = None
+    parsed_value = _evidence_decimal(value_text)
+    if parsed_value is None:
+        inline_unit_split = _split_value_and_trailing_unit(
+            unit, value_text, unit_text
+        )
+        if inline_unit_split is None or inline_unit_split[0] != value:
+            return False
+    elif parsed_value != value:
+        return False
+    if inline_unit_split is None and not _unit_text_matches(
+        unit, unit_text, basis_value, relation_text
+    ):
         return False
     for relation_start, relation_end in positions[relation_text]:
         for value_start, value_end in positions[value_text]:
-            if relation_end <= value_start:
-                relation_gap = value_start - relation_end
-            elif value_end <= relation_start:
-                relation_gap = relation_start - value_end
+            if inline_unit_split is None:
+                if relation_end <= value_start:
+                    relation_gap = value_start - relation_end
+                elif value_end <= relation_start:
+                    relation_gap = relation_start - value_end
+                else:
+                    continue
             else:
-                continue
+                if relation_end <= value_start:
+                    relation_gap = value_start - relation_end
+                elif value_end <= relation_start:
+                    relation_gap = relation_start - value_end
+                elif relation_start <= value_start and value_end <= relation_end:
+                    relation_gap = 0
+                else:
+                    continue
             if relation_gap > 160:
                 continue
             for unit_start, unit_end in positions[unit_text]:
-                if value_end > unit_start or unit_start - value_end > 24:
-                    continue
+                if inline_unit_split is None:
+                    if value_end > unit_start or unit_start - value_end > 24:
+                        continue
+                else:
+                    if unit_end > value_start or value_start - unit_end > 40:
+                        continue
                 binding_positions = [
                     (relation_start, relation_end),
                     (value_start, value_end),
@@ -2208,6 +2277,17 @@ def classify_auto_promotion_eligibility(
         reasons.append("event_match_not_confirmed")
     if str(result.get("event_stage") or "").strip() != "implemented":
         reasons.append("event_stage_not_implemented")
+    event_type = str(result.get("event_type") or "").strip()
+    primitive_scopes = {
+        str(item.get("beneficiary_scope") or "").strip()
+        for item in (result.get("economic_primitives") or [])
+        if isinstance(item, Mapping)
+    }
+    if (
+        event_type == "restructuring_capitalization"
+        or "restructuring_recipients" in primitive_scopes
+    ):
+        reasons.append("asymmetric_restructuring_requires_operator_factor_review")
 
     context = result.get("_input_context")
     if not isinstance(context, Mapping) or context.get("context_complete") is not True:
@@ -3375,9 +3455,16 @@ class CninfoCorporateActionLlmResolver:
                         "role into date_facts, including multiple roles on the same date. Give every date "
                         "fact a stable fact_id and exact role_text/date_text semantic evidence spans. "
                         "Extract only official numeric primitives into economic_primitives with the stated "
-                        "unit and beneficiary scope. For every primitive return exact subject_text, "
-                        "relation_text, value_text, unit_text, and basis_text spans copied from one cited "
-                        "quote. Use null basis_text only for absolute totals. Do not calculate or return "
+                        "unit and beneficiary scope. For every non-null field in economic_terms, emit "
+                        "the corresponding official ratio or total primitive in economic_primitives. "
+                        "For every primitive return exact subject_text, relation_text, value_text "
+                        "(pure number only, e.g. '14'), unit_text (unit immediately after the number, "
+                        "e.g. '股' or '元'), and basis_text (e.g. '每10股' or '每股' for per-share/per-10-shares "
+                        "ratios, or null for absolute totals) copied from one cited quote. When a "
+                        "restructuring capitalization states that converted shares are not distributed "
+                        "to original shareholders and are allocated to restructuring investors and/or "
+                        "creditors for debt repayment, set beneficiary_scope to 'restructuring_recipients' "
+                        "(never 'all_shareholders' or 'unknown'). Do not calculate or return "
                         "economic_derivations or semantic verification; the program performs those steps "
                         "independently."
                     ),
@@ -3439,7 +3526,11 @@ class CninfoCorporateActionLlmResolver:
                             "event type, event stage, each date role, each economic fact type, and "
                             "each beneficiary scope are semantically supported by the cited spans. "
                             "Do not calculate values, repair extraction, add facts, or use outside "
-                            "knowledge. Return exactly one decision for every assertion_id. Set "
+                            "knowledge. For restructuring capitalizations where the official text states "
+                            "that converted shares are not distributed to original shareholders and are "
+                            "allocated to restructuring investors and/or creditors for debt repayment, "
+                            "beneficiary_scope='restructuring_recipients' is supported (whereas "
+                            "'all_shareholders' is not). Return exactly one decision for every assertion_id. Set "
                             "scope_supported=true for date facts because scope is not applicable. "
                             "Copy event_claim_hash and each assertion_hash exactly from the input; "
                             "never calculate or alter those hashes."

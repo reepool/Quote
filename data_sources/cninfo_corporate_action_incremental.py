@@ -24,7 +24,7 @@ _REASON_PRIORITY = {
 }
 
 DAILY_TITLE_TRIGGER_POLICY_VERSION = (
-    "cninfo_corporate_action_daily_title_trigger_v8"
+    "cninfo_corporate_action_daily_title_trigger_v9"
 )
 # One announcement scan scope is bounded by max_pages x page_size (240 x 30
 # = 7200 records per exchange). Observed market-wide announcement volume is
@@ -125,6 +125,29 @@ _PRE_RESTRUCTURING_MARKERS = (
     "重整预案",
     "重整意向",
 )
+_RESTRUCTURING_XDXR_SIGNAL_MARKERS = (
+    "转增",
+    "送股",
+    "分红",
+    "派息",
+    "除权",
+    "除息",
+    "开盘参考价",
+    "股权登记",
+    "缩股",
+    "权益分派",
+    "利润分配",
+)
+_COMPENSATION_DISTRIBUTION_MARKERS = (
+    "赠与",
+    "赠送",
+    "转增",
+    "送股",
+    "权益分派",
+    "利润分配",
+    "除权",
+    "除息",
+)
 _CONVERTIBLE_BOND_MARKERS = (
     "可转债",
     "可转换公司债券",
@@ -215,6 +238,27 @@ def _daily_title_exclusion_reason(normalized_title: str) -> str | None:
         return "cash_asset_acquisition_consideration_payment"
     if any(marker in normalized_title for marker in _PRE_RESTRUCTURING_MARKERS):
         return "pre_restructuring_stage"
+    if (
+        "重整" in normalized_title
+        and "退市风险警示" in normalized_title
+        and not any(
+            marker in normalized_title
+            for marker in _RESTRUCTURING_XDXR_SIGNAL_MARKERS
+        )
+    ):
+        return "restructuring_delisting_risk_warning"
+    if (
+        "重整计划" in normalized_title
+        and any(
+            marker in normalized_title
+            for marker in ("执行完毕", "执行情况监督报告", "监督报告")
+        )
+        and not any(
+            marker in normalized_title
+            for marker in _RESTRUCTURING_XDXR_SIGNAL_MARKERS
+        )
+    ):
+        return "restructuring_execution_completion_or_supervision"
     if _has_convertible_bond_conversion_language(normalized_title):
         return "convertible_bond_conversion_activity"
     if (
@@ -226,6 +270,19 @@ def _daily_title_exclusion_reason(normalized_title: str) -> str | None:
         )
     ):
         return "private_placement_assistance_disclaimer"
+    if (
+        "回购" in normalized_title
+        and "注销" in normalized_title
+        and any(
+            marker in normalized_title
+            for marker in ("业绩补偿", "补偿股份", "股份补偿")
+        )
+        and not any(
+            marker in normalized_title
+            for marker in _COMPENSATION_DISTRIBUTION_MARKERS
+        )
+    ):
+        return "performance_compensation_share_buyback_cancellation"
     if (
         "注销" in normalized_title
         and any(

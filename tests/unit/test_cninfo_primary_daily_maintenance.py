@@ -2700,3 +2700,93 @@ async def test_daily_maintenance_retries_full_scope_when_canonical_gate_still_fa
         .replace_corporate_action_daily_factor_retry_instruments.await_args
     )
     assert retry_call.args[0] == ["000972.SZ", "600377.SH"]
+
+
+@pytest.mark.asyncio
+async def test_daily_maintenance_isolates_unresolved_asymmetric_restructuring_from_canonical_merge():
+    manager = _canonical_maintenance_manager([
+        {"instrument_id": "600377.SH", "symbol": "600377", "exchange": "SSE"},
+        {"instrument_id": "000610.SZ", "symbol": "000610", "exchange": "SZSE"},
+    ])
+    manager._govern_cninfo_daily_anomalies = AsyncMock(return_value={
+        "status": "success",
+        "execution_status": "success",
+        "readiness_status": "partial",
+        "candidate_event_count": 1,
+        "selected_event_count": 1,
+        "deferred_event_count": 0,
+        "unmatched_special_announcement_count": 0,
+        "instrument_ids": ["000610.SZ"],
+        "deferred_instrument_ids": [],
+        "unmatched_instrument_ids": [],
+        "deferred_special_announcements_by_instrument": {},
+        "deferred_semantic_event_keys_by_instrument": {},
+        "promoted_instrument_ids": [],
+        "llm": {
+            "status": "partial",
+            "counts": {"processed": 1, "analyzed": 1, "errors": 0},
+            "review_workload": {"remaining_manual_review": 1},
+            "auto_promotion": {"promoted": 0, "failed": 0},
+            "unresolved_asymmetric_events": [{
+                "instrument_id": "000610.SZ",
+                "source_event_key": "ev-000610",
+                "event_type": "restructuring_capitalization",
+                "effective_date": "2026-12-08",
+            }],
+        },
+    })
+    clean_initial = {
+        "status": "success",
+        "cninfo_path": {"pending_count": 0, "pending_instrument_ids": []},
+        "tdx_path": {"pending_count": 0, "pending_instrument_ids": []},
+        "reconciliation": {"status": "success", "totals": {}},
+        "source_completeness": {
+            "cninfo": {"status": "success", "incomplete_instruments": 0},
+            "tdx_reference": {"status": "success", "incomplete_instruments": 0},
+        },
+    }
+    full_canonical_rebuild = {
+        **clean_initial,
+        "candidate": {
+            "staging_series_version": "v1__staging__with_000610",
+            "incremental_merge_eligible": True,
+            "row_count": 20,
+            "blocked_segment_count": 0,
+            "blocked_instrument_ids": [],
+            "blocking_quality_gates": {"candidate_write_success": True},
+        },
+    }
+    isolated_canonical_rebuild = {
+        **clean_initial,
+        "candidate": {
+            "staging_series_version": "v1__staging__clean_only",
+            "incremental_merge_eligible": True,
+            "row_count": 10,
+            "blocked_segment_count": 0,
+            "blocked_instrument_ids": [],
+            "blocking_quality_gates": {"candidate_write_success": True},
+        },
+    }
+    manager.rebuild_cninfo_primary_adjustment_factors = AsyncMock(
+        side_effect=[
+            clean_initial,
+            full_canonical_rebuild,
+            isolated_canonical_rebuild,
+        ]
+    )
+
+    result = await manager.maintain_a_share_cninfo_primary_factors(
+        end_date="2026-12-08",
+        exchanges=["SSE", "SZSE"],
+        request_interval_seconds=0,
+    )
+
+    manager.db_ops.merge_canonical_adjustment_factor_subset.assert_awaited_once_with(
+        staging_series_version="v1__staging__clean_only",
+        target_series_version="v1",
+        expected_instrument_ids=["600377.SH"],
+    )
+    canonical = result["canonical_maintenance"]
+    assert canonical["status"] == "partial"
+    assert canonical["isolated_blocked_instrument_ids"] == ["000610.SZ"]
+    assert canonical["actionable_retry_instrument_ids"] == ["000610.SZ"]
