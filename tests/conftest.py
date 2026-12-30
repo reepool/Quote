@@ -21,7 +21,7 @@ sys.path.insert(0, str(project_root))
 # On GitHub Actions runners where the local NFS QuoteBak mount does not exist,
 # honor an explicit CI-provided TMPDIR while preserving strict fail-fast mount
 # enforcement for all local executions.
-_CI_TMP_OVERRIDE = os.environ.get("TMPDIR") if os.environ.get("GITHUB_ACTIONS") == "true" else None
+_CI_TMP_OVERRIDE = (os.environ.get("TMPDIR") or "").strip() if os.environ.get("GITHUB_ACTIONS") == "true" else ""
 if _CI_TMP_OVERRIDE:
     _PROJECT_TMP_DIR = Path(_CI_TMP_OVERRIDE)
 else:
