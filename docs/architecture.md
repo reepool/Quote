@@ -3,7 +3,7 @@
 > 文档类型：current
 >
 > 本文描述当前代码和配置中的稳定事实。框架迁移目标、依赖顺序和未完成事项以
-> [框架改造总纲](development/framework_refactoring_program.md) 为准；目标结构不等于已经完成的实现。
+> [系统架构重构需求总纲](development/system_architecture_refactoring_requirements.md) 为准；目标结构不等于已经完成的实现。
 
 ## 1. 系统定位
 
@@ -96,7 +96,7 @@ CLI (main.py)          API (api/app.py)          Scheduler (scheduler/scheduler.
 ## 7. 权威文档
 
 - 开发和长期治理：[project_development_governance.md](development/project_development_governance.md)；
-- 框架改造计划：[framework_refactoring_program.md](development/framework_refactoring_program.md)；
+- 系统架构重构需求总纲：[system_architecture_refactoring_requirements.md](development/system_architecture_refactoring_requirements.md)（唯一权威，取代历史 `framework_refactoring_program.md`）；
 - 开发入口：[development/README.md](development/README.md)；
 - API 参考：[api/restful_api.md](api/restful_api.md)；
 - 调度运行手册：[features/scheduler_system.md](features/scheduler_system.md)；

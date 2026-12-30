@@ -427,8 +427,10 @@ docs/development/project_development_governance.md
 涉及框架合理性、核心文件拆分、执行链收口、代码/功能复用、遗留路径清理或文档整理时，还必须先读取：
 
 ```text
-docs/development/framework_refactoring_program.md
+docs/development/system_architecture_refactoring_requirements.md
 ```
+
+（历史纲要 `docs/development/framework_refactoring_program.md` 仅保留作背景参考，不再作为新立项或验收依据。）
 
 强制规则：
 

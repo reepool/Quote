@@ -10,7 +10,7 @@
 2. `docs/development/project_development_governance.md`：架构、复用、单一执行链和生产稳定性总纲；
 3. 当前功能对应的 OpenSpec spec/change；
 4. 当前域的 current 文档或 runbook；
-5. 涉及框架改造时读取 `docs/development/framework_refactoring_program.md`。
+5. 涉及架构或框架重构时读取 `docs/development/system_architecture_refactoring_requirements.md`（唯一权威重构需求纲领，取代历史 `framework_refactoring_program.md`）。
 
 历史 requirements、调查和回执只能作为背景，不能覆盖当前目标合同和开发总纲；代码现状不能反过来改变业务目标。
 
@@ -40,7 +40,7 @@ CLI / API / Scheduler / Telegram / Operator Script
 - `scheduler/tasks.py`；
 - `api/routes.py`。
 
-框架改造工作流、依赖和完成状态见 `framework_refactoring_program.md`。
+架构重构需求、阶段路线图、依赖和完成状态见 `system_architecture_refactoring_requirements.md`。
 
 ## 3. 主要目录
 
@@ -160,7 +160,7 @@ OpenSpec CLI 位于：
 ## 8. 关键文档
 
 - `project_development_governance.md`：长期开发总纲；
-- `framework_refactoring_program.md`：框架改造需求和进度；
+- `system_architecture_refactoring_requirements.md`：系统架构重构唯一权威需求总纲与动态进度台账（取代历史 `framework_refactoring_program.md`）；
 - `company_profile_product_and_industry_semantic_requirements.md`：全 A 股核心骨架、主体默认政策、基础商品暴露和持续任务路线的唯一权威总需求；
 - `../../openspec/changes/archive/2026-09-17-deliver-a-share-core-profiles-and-commodity-exposure/`：已归档的全 A 股通用骨架与基础商品暴露实施；生产仍未授权；2026-09-17 首次观察未过 4.1 门槛；
 - `../../openspec/changes/archive/2026-09-17-interpret-owned-page-company-total-and-bank-income-mix/`：已验收并归档的 `owned_page_facts=v4`；重新核原文后 recall 7/7、accuracy 7/7，4.1 数字门槛此次算过；独立 Review 已通过；不是生产授权；
