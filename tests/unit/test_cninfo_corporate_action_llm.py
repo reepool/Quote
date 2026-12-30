@@ -4067,3 +4067,142 @@ def test_v3_restructuring_recipients_scope_and_chinese_ratio_spans_validate_but_
     )
     assert promo["eligible"] is False
     assert "asymmetric_restructuring_requires_operator_factor_review" in promo["reasons"]
+
+
+def test_v3_inline_unit_split_rejects_contradictory_basis_text():
+    quote = "每股收益0.1元，按照每 10 股转增 14 股的比例实施资本公积转增股票。"
+    ratio = {
+        "fact_type": "capitalization_ratio",
+        "value": 14,
+        "unit": "per_10_shares",
+        "beneficiary_scope": "restructuring_recipients",
+    }
+    bad_binding = {
+        "evidence_id": "ev-1",
+        "subject_text": "资本公积转增股票",
+        "relation_text": "按照每 10 股转增 14 股的比例实施",
+        "value_text": "14 股",
+        "unit_text": "每 10 股",
+        "basis_text": "每股",
+    }
+    assert _economic_semantic_binding_supported(
+        ratio, bad_binding, {"ev-1": quote}
+    ) is False
+
+
+@pytest.mark.asyncio
+async def test_already_reviewed_restructuring_event_is_not_blocked_or_counted_as_manual_review():
+    quote = (
+        "以香雪制药总股本扣除上述限售股后 658,718,543 股为基数，"
+        "按照每 10 股转增 14 股的比例实施资本公积转增股票，"
+        "上述资本公积金转增的 922,205,960 股股票不向原股东分配，"
+        "全部用于引入重整投资人以及清偿债务。"
+        "转增股份上市日为 2026 年 12 月 29 日。"
+    )
+    page = _page(quote)
+    obs_row = _candidate_observation_row()
+    obs_row["instrument_id"] = "300147.SZ"
+    obs_row["source_event_key"] = "ev-300147"
+    obs_row["action_type"] = "capitalization"
+
+    extraction = {
+        "schema_version": SCHEMA_VERSION,
+        "instrument_id": "300147.SZ",
+        "source_event_key": "ev-300147",
+        "event_match": True,
+        "analysis_status": "resolved_candidate",
+        "event_type": "restructuring_capitalization",
+        "event_stage": "implemented",
+        "effective_date": "2026-12-29",
+        "effective_date_type": "listing_date",
+        "date_basis": "转增股份上市日",
+        "economic_terms": {
+            "cash_dividend": None,
+            "bonus_shares": None,
+            "capitalization_shares": {
+                "value": 14,
+                "unit": "per_10_shares",
+                "currency": None,
+            },
+            "rights_shares": None,
+            "rights_price": None,
+        },
+        "evidence": [{
+            "evidence_id": "ev-1",
+            "announcement_id": "ann-1",
+            "section_id": "ann-1:p3",
+            "page_number": 3,
+            "exact_quote": quote,
+            "text_hash": page.text_hash,
+            "supports_fields": [
+                "effective_date", "effective_date_type", "date_basis",
+                "event_type", "event_stage", "capitalization_shares",
+            ],
+        }],
+        "date_facts": [{
+            "fact_id": "df-listing",
+            "date": "2026-12-29",
+            "date_type": "listing_date",
+            "date_basis": "转增股份上市日",
+            "evidence_ids": ["ev-1"],
+            "semantic_evidence": [{
+                "evidence_id": "ev-1",
+                "role_text": "转增股份上市日",
+                "date_text": "2026 年 12 月 29 日",
+            }],
+        }],
+        "economic_primitives": [{
+            "fact_id": "ep-cap-ratio",
+            "fact_type": "capitalization_ratio",
+            "value": 14,
+            "unit": "per_10_shares",
+            "beneficiary_scope": "restructuring_recipients",
+            "evidence_ids": ["ev-1"],
+            "semantic_evidence": [{
+                "evidence_id": "ev-1",
+                "subject_text": "香雪制药",
+                "relation_text": "按照每 10 股转增 14 股的比例实施资本公积转增股票",
+                "value_text": "14 股",
+                "unit_text": "每 10 股",
+                "basis_text": "以香雪制药总股本扣除上述限售股后 658,718,543 股为基数",
+            }],
+        }],
+        "alternative_dates": [],
+        "conflicts": [],
+        "confidence": 0.96,
+        "reason": "重整转增实施公告。",
+    }
+    verification = _semantic_verification(extraction)
+
+    manager = DataManager()
+    manager.db_ops = Mock()
+    manager.db_ops.execute_read_query = AsyncMock(return_value=[obs_row])
+    manager.db_ops.get_corporate_action_document_bundle = AsyncMock(
+        return_value=_stored_document_bundle(page)
+    )
+    manager.db_ops.save_corporate_action_llm_analysis = AsyncMock(
+        return_value={"analysis_id": 99, "status": "inserted"}
+    )
+    manager.db_ops.get_corporate_action_resolution_reviews = AsyncMock(
+        return_value={"items": [{"review_id": 365, "decision": "resolved"}]}
+    )
+    client = SimpleNamespace(complete=AsyncMock(side_effect=[
+        _gateway_response(extraction, suffix="extract"),
+        _gateway_response(verification, suffix="verify", latency_ms=5),
+    ]))
+
+    result = await manager.analyze_cninfo_corporate_action_candidates(
+        start_date="2026-12-01",
+        end_date="2026-12-31",
+        exchanges=["SZSE"],
+        instrument_ids=["300147.SZ"],
+        max_events=1,
+        resume=False,
+        dry_run=False,
+        auto_promote_validated=True,
+        llm_client=client,
+    )
+
+    assert result["unresolved_asymmetric_events"] == []
+    assert result["review_workload"]["remaining_manual_review"] == 0
+    assert result["status"] == "success"

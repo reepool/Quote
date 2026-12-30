@@ -33434,6 +33434,7 @@ class DataManager:
             "ingestion_run_id": run_id,
         }
         latency_samples: List[int] = []
+        manual_tier_by_event_key: Dict[str, str] = {}
 
         def _record_unresolved_asymmetric(
             *,
@@ -33498,9 +33499,22 @@ class DataManager:
                         for rev in review_items
                         if isinstance(rev, Mapping)
                     ):
+                        recorded_tier = manual_tier_by_event_key.pop(
+                            event_key, None
+                        )
+                        if recorded_tier:
+                            tiers = result["review_workload"]["tiers"]
+                            tiers[recorded_tier] = max(
+                                0, int(tiers.get(recorded_tier, 0)) - 1
+                            )
                         continue
-                except Exception:
-                    pass
+                except Exception as exc:
+                    dm_logger.warning(
+                        "[DataManager] Review lookup failed while filtering "
+                        "unresolved asymmetric event=%s (failing closed): %s",
+                        event_key,
+                        exc,
+                    )
                 remaining.append(item)
             result["unresolved_asymmetric_events"] = remaining
 
@@ -33512,11 +33526,11 @@ class DataManager:
                 promotion["eligible"] += 1
             status = str(outcome.get("status") or "skipped")
             reason = str(outcome.get("reason") or status)
+            source_event_key = str(
+                outcome.get("source_event_key") or ""
+            ).strip()
             if status == "promoted":
                 promotion["promoted"] += 1
-                source_event_key = str(
-                    outcome.get("source_event_key") or ""
-                ).strip()
                 if (
                     source_event_key
                     and source_event_key
@@ -33540,6 +33554,10 @@ class DataManager:
                     tier_counts[fallback_tier] = int(
                         tier_counts.get(fallback_tier, 0)
                     ) + 1
+                    if source_event_key:
+                        manual_tier_by_event_key[source_event_key] = (
+                            fallback_tier
+                        )
             reason_counts = promotion["reason_counts"]
             reason_counts[reason] = int(reason_counts.get(reason, 0)) + 1
             if len(promotion["samples"]) < max(0, int(sample_limit)):
@@ -33811,6 +33829,7 @@ class DataManager:
                     "p95": _latency_percentile(0.95),
                     "max": ordered_latencies[-1],
                 }
+            await _filter_reviewed_unresolved_asymmetric()
             result["review_workload"]["remaining_manual_review"] = sum(
                 int(result["review_workload"]["tiers"].get(tier, 0))
                 for tier in ("machine_rework", "quick_review", "deep_review")
@@ -33850,7 +33869,6 @@ class DataManager:
                 result["counts"]["errors"],
                 result["counts"]["persisted_analyses"],
             )
-            await _filter_reviewed_unresolved_asymmetric()
             return result
 
         with TemporaryDirectory(prefix="cninfo_ca_llm_") as temporary_root:
@@ -34427,6 +34445,7 @@ class DataManager:
                 "p95": _latency_percentile(0.95),
                 "max": ordered_latencies[-1],
             }
+        await _filter_reviewed_unresolved_asymmetric()
         result["review_workload"]["remaining_manual_review"] = sum(
             int(result["review_workload"]["tiers"].get(tier, 0))
             for tier in ("machine_rework", "quick_review", "deep_review")
@@ -34474,7 +34493,6 @@ class DataManager:
             result["counts"]["persisted_analyses"],
             result["targets"]["next_target_offset"],
         )
-        await _filter_reviewed_unresolved_asymmetric()
         return result
 
     async def review_cninfo_asymmetric_manual_override(

@@ -1436,6 +1436,14 @@ def _economic_semantic_binding_supported(
         unit, unit_text, basis_value, relation_text
     ):
         return False
+    if inline_unit_split is not None and basis_text:
+        compact_basis = re.sub(r"\s+", "", basis_text)
+        has_per_10 = bool(re.search(r"每(?:持有)?(?:10|十)股", compact_basis))
+        has_per_1 = bool(re.search(r"每(?:(?:1|一))?股", compact_basis)) and not has_per_10
+        if unit in {"per_10_shares", "CNY_per_10_shares"} and has_per_1:
+            return False
+        if unit in {"per_share", "CNY_per_share"} and has_per_10:
+            return False
     for relation_start, relation_end in positions[relation_text]:
         for value_start, value_end in positions[value_text]:
             if inline_unit_split is None:
