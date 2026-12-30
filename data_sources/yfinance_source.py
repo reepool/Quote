@@ -3,6 +3,8 @@ Yahoo Finance data source implementation with rate limiting.
 Supports A-shares, HK stocks, and US stocks.
 """
 
+import os
+from pathlib import Path
 import requests
 import asyncio
 import aiohttp
@@ -65,12 +67,24 @@ class YFinanceSource(BaseDataSource):
                 headers={'User-Agent': self.user_agent}
             )
 
-            # 尝试通过环境变量重定向缓存目录到非保护区，避免权限报错
+            # 将 yfinance 时区缓存重定向到 TMPDIR 或项目统一的 data/QuoteBak/cache/py-yfinance
             try:
-                import yfinance as yf
-                yf.set_tz_cache_location("/tmp/py-yfinance")
-            except Exception:
-                pass
+                tmp_root = (
+                    os.environ.get("TMPDIR")
+                    or os.environ.get("TMP")
+                    or os.environ.get("TEMP")
+                )
+                cache_root = (
+                    Path(tmp_root) / "cache" / "py-yfinance"
+                    if tmp_root and tmp_root.strip()
+                    else Path(__file__).resolve().parents[1] / "data" / "QuoteBak" / "cache" / "py-yfinance"
+                )
+                cache_root.mkdir(parents=True, exist_ok=True)
+                yf.set_tz_cache_location(str(cache_root))
+            except Exception as cache_err:
+                yfinance_logger.warning(
+                    f"[{self.name}] Failed to configure yfinance tz cache location: {cache_err}"
+                )
 
             # 测试连接 - 默认直连；确认被拒且回落通道可用时才锁定网关模式
             if await self._probe_direct(timeout_sec=5):

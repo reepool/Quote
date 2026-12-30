@@ -6114,7 +6114,10 @@ def test_akshare_futures_provider_normalizes_fixture(monkeypatch, tmp_path):
                         "high": 12,
                         "low": 9,
                         "close": 11,
+                        "settlement": 10.8,
                         "volume": 100,
+                        "open_interest": 500,
+                        "amount": 1080.0,
                     }
                 ]
             )
@@ -6139,6 +6142,49 @@ def test_akshare_futures_provider_normalizes_fixture(monkeypatch, tmp_path):
     assert len(bars) == 1
     assert bars[0].trade_date == "2020-01-02"
     assert bars[0].quality_flag == "ok"
+    assert bars[0].source_interface == "futures_zh_daily_sina"
+
+
+def test_akshare_futures_provider_marks_incomplete_bar_partial(monkeypatch, tmp_path):
+    config = _research_config(tmp_path)
+
+    class FakeAkshare:
+        @staticmethod
+        def futures_zh_daily_sina(symbol):
+            assert symbol == "CU0"
+            return pd.DataFrame(
+                [
+                    {
+                        "date": "2020-01-02",
+                        "open": 10,
+                        "high": 12,
+                        "low": 9,
+                        "close": 11,
+                        "volume": 100,
+                    }
+                ]
+            )
+
+    monkeypatch.setattr(
+        "research.providers.akshare_futures.load_akshare",
+        lambda mode: FakeAkshare(),
+    )
+    provider = AkshareFuturesMarketDataProvider(config)
+    series = FuturesSeries(
+        series_id="CNF.CU.SHFE.main",
+        instrument_id="CNF.CU.SHFE",
+        symbol="CU0",
+        series_type="main_continuous",
+        source_profile="akshare_futures",
+        source="akshare",
+        unit="CNY/ton",
+    )
+
+    bars = provider._fetch_daily_bars_sync(series, None, None, "direct")
+
+    assert len(bars) == 1
+    assert bars[0].trade_date == "2020-01-02"
+    assert bars[0].quality_flag == "partial"
     assert bars[0].source_interface == "futures_zh_daily_sina"
 
 

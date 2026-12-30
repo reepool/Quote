@@ -145,3 +145,46 @@ def test_send_notification_returns_true_when_client_delivers(monkeypatch):
     result = asyncio.run(bot.send_notification("hello", prefix="[t]", level="info"))
 
     assert result is True
+
+
+def test_ensure_connection_handles_disconnect_exception_and_reconnects(monkeypatch):
+    """重连前断开旧连接抛出常规 Exception 时应记录告警并继续重连。"""
+    bot = tgbot_module.TelegramBot()
+    stale_client = SimpleNamespace(disconnect=AsyncMock(side_effect=RuntimeError("disconnect boom")))
+    bot.bot_thon = stale_client
+
+    health_results = iter([False, True])
+
+    async def fake_check_health():
+        return next(health_results)
+
+    recreated = []
+
+    async def fake_create_bot_instance():
+        recreated.append(True)
+        bot.bot_thon = SimpleNamespace()
+
+    warnings = []
+    monkeypatch.setattr(bot, "check_connection_health", fake_check_health)
+    monkeypatch.setattr(bot, "create_bot_instance", fake_create_bot_instance)
+    monkeypatch.setattr(tgbot_module.tgbot_logger, "warning", lambda msg: warnings.append(msg))
+
+    result = asyncio.run(bot.ensure_connection())
+
+    assert result is True
+    assert recreated == [True]
+    stale_client.disconnect.assert_awaited_once()
+    assert any("disconnect boom" in msg for msg in warnings)
+
+
+def test_ensure_connection_does_not_swallow_cancelled_error(monkeypatch):
+    """已移除裸 except:，BaseException 子类 CancelledError 不得被静默吞没。"""
+    bot = tgbot_module.TelegramBot()
+    stale_client = SimpleNamespace(disconnect=AsyncMock(side_effect=asyncio.CancelledError()))
+    bot.bot_thon = stale_client
+
+    monkeypatch.setattr(bot, "check_connection_health", AsyncMock(return_value=False))
+    monkeypatch.setattr(bot, "create_bot_instance", AsyncMock())
+
+    with pytest.raises(asyncio.CancelledError):
+        asyncio.run(bot.ensure_connection())

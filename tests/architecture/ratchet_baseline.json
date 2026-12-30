@@ -1,0 +1,239 @@
+{
+  "baseline_commit": "b9365521",
+  "production_roots": {
+    "files": [
+      "main.py",
+      "data_manager.py"
+    ],
+    "directories": [
+      "api",
+      "config",
+      "data_sources",
+      "database",
+      "research",
+      "scheduler",
+      "utils"
+    ]
+  },
+  "controlled_monolith_max_lines": {
+    "data_manager.py": 38776,
+    "research/storage.py": 15300,
+    "scheduler/tasks.py": 14136,
+    "database/operations.py": 10239,
+    "api/routes.py": 5061
+  },
+  "new_production_file_max_lines": 1500,
+  "existing_large_file_max_lines": {
+    "data_manager.py": 38776,
+    "research/storage.py": 15300,
+    "scheduler/tasks.py": 14136,
+    "research/special_commodity_market_data.py": 10969,
+    "database/operations.py": 10239,
+    "research/futures_market_data.py": 10098,
+    "research/announcement_assets/repository.py": 5329,
+    "api/routes.py": 5061,
+    "research/providers/official_futures.py": 4499,
+    "research/professional_dcf.py": 4142,
+    "research/fx_market_data.py": 4011,
+    "utils/task_manager/handlers.py": 3798,
+    "data_sources/cninfo_corporate_action_llm.py": 3699,
+    "research/company_profile/work_infra.py": 3170,
+    "api/models.py": 2970,
+    "research/announcement_assets/daily.py": 2930,
+    "research/industry_standard_sync.py": 2864,
+    "research/broker_risk_control.py": 2748,
+    "research/company_profile/workpaper_review.py": 2724,
+    "research/company_profile/reads.py": 2679,
+    "research/announcement_assets/service.py": 2665,
+    "data_sources/source_factory.py": 2652,
+    "research/announcement_assets/backfill.py": 2436,
+    "research/financial_disclosure_incremental_sync.py": 2319,
+    "data_sources/hkex_instrument_master.py": 2293,
+    "research/company_profile/workpaper.py": 2268,
+    "research/company_profile/batch_service.py": 2263,
+    "research/financial_statements_sync.py": 2247,
+    "utils/llm/client.py": 2174,
+    "research/financial_pit_panel.py": 2020,
+    "research/valuation_service.py": 1983,
+    "research/providers/cninfo_headed_chrome.py": 1839,
+    "data_sources/akshare_source.py": 1782,
+    "utils/llm/models.py": 1758,
+    "research/company_profile/operations.py": 1743,
+    "data_sources/cninfo_factor_governance.py": 1515
+  },
+  "forbidden_external_import_roots": [
+    "scripts",
+    "tests",
+    "openspec"
+  ],
+  "scripts_import_allowlist": [
+    {
+      "file": "data_manager.py",
+      "line": 5647,
+      "module": "scripts.research_financial_l1_full_import",
+      "arch_id": "ARCH-06",
+      "target_change": "unify-quote-maintenance-chain-and-decouple-scripts",
+      "sunset_stage": "Stage 1B"
+    },
+    {
+      "file": "data_manager.py",
+      "line": 5657,
+      "module": "scripts.dev_validation.audit_financial_numeric_fact_coverage",
+      "arch_id": "ARCH-06",
+      "target_change": "unify-quote-maintenance-chain-and-decouple-scripts",
+      "sunset_stage": "Stage 1B"
+    },
+    {
+      "file": "data_manager.py",
+      "line": 5660,
+      "module": "scripts.dev_validation.prepare_sina_ths_local_core_import_manifest",
+      "arch_id": "ARCH-06",
+      "target_change": "unify-quote-maintenance-chain-and-decouple-scripts",
+      "sunset_stage": "Stage 1B"
+    },
+    {
+      "file": "data_manager.py",
+      "line": 5907,
+      "module": "scripts.dev_validation.backfill_broker_risk_control_reports",
+      "arch_id": "ARCH-06",
+      "target_change": "unify-quote-maintenance-chain-and-decouple-scripts",
+      "sunset_stage": "Stage 1B"
+    },
+    {
+      "file": "research/financial_disclosure_incremental_sync.py",
+      "line": 59,
+      "module": "scripts.dev_validation.audit_financial_numeric_fact_coverage",
+      "arch_id": "ARCH-06",
+      "target_change": "unify-quote-maintenance-chain-and-decouple-scripts",
+      "sunset_stage": "Stage 1B"
+    },
+    {
+      "file": "research/financial_statement_maintenance_repair.py",
+      "line": 114,
+      "module": "scripts.dev_validation.live_audit_sina_ths_local_core",
+      "arch_id": "ARCH-06",
+      "target_change": "unify-quote-maintenance-chain-and-decouple-scripts",
+      "sunset_stage": "Stage 1B"
+    },
+    {
+      "file": "research/financial_statement_maintenance_repair.py",
+      "line": 115,
+      "module": "scripts.dev_validation.validate_sina_ths_local_core_dryrun",
+      "arch_id": "ARCH-06",
+      "target_change": "unify-quote-maintenance-chain-and-decouple-scripts",
+      "sunset_stage": "Stage 1B"
+    },
+    {
+      "file": "research/financial_statement_maintenance_repair.py",
+      "line": 456,
+      "module": "scripts.dev_validation.validate_sse_official_financial_json_batches_live",
+      "arch_id": "ARCH-06",
+      "target_change": "unify-quote-maintenance-chain-and-decouple-scripts",
+      "sunset_stage": "Stage 1B"
+    }
+  ],
+  "layer_dependency_rules": {
+    "forbidden_targets_by_layer": {
+      "config": [
+        "api",
+        "scheduler",
+        "main",
+        "utils.task_manager"
+      ],
+      "utils": [
+        "api",
+        "scheduler",
+        "main",
+        "utils.task_manager"
+      ],
+      "database": [
+        "api",
+        "scheduler",
+        "main",
+        "utils.task_manager"
+      ],
+      "data_sources": [
+        "api",
+        "scheduler",
+        "main",
+        "utils.task_manager"
+      ],
+      "research": [
+        "api",
+        "scheduler",
+        "main",
+        "utils.task_manager"
+      ]
+    },
+    "intra_layer_exemptions": {
+      "utils": [
+        "utils/task_manager/"
+      ]
+    },
+    "allowlist": [
+      {
+        "file": "utils/task_manager/handlers.py",
+        "line": 1575,
+        "module": "scheduler.tasks",
+        "reason": "Legacy Telegram handler invokes scheduled_tasks directly pending adapter decomposition",
+        "arch_id": "ARCH-14",
+        "target_change": "decompose-scheduler-telegram-and-api-adapters",
+        "sunset_stage": "Stage 4A"
+      },
+      {
+        "file": "utils/task_manager/handlers.py",
+        "line": 2589,
+        "module": "scheduler.tasks",
+        "reason": "Legacy Telegram handler invokes scheduled_tasks directly pending adapter decomposition",
+        "arch_id": "ARCH-14",
+        "target_change": "decompose-scheduler-telegram-and-api-adapters",
+        "sunset_stage": "Stage 4A"
+      },
+      {
+        "file": "utils/task_manager/handlers.py",
+        "line": 2862,
+        "module": "scheduler.tasks",
+        "reason": "Legacy Telegram handler imports _summarize_futures_master_governance_results from scheduler.tasks",
+        "arch_id": "ARCH-14",
+        "target_change": "decompose-scheduler-telegram-and-api-adapters",
+        "sunset_stage": "Stage 4A"
+      },
+      {
+        "file": "utils/task_manager/handlers.py",
+        "line": 2922,
+        "module": "scheduler.tasks",
+        "reason": "Legacy Telegram handler imports _format_futures_market_data_scheduler_reports from scheduler.tasks",
+        "arch_id": "ARCH-14",
+        "target_change": "decompose-scheduler-telegram-and-api-adapters",
+        "sunset_stage": "Stage 4A"
+      },
+      {
+        "file": "utils/task_manager/handlers.py",
+        "line": 3551,
+        "module": "scheduler.tasks",
+        "reason": "Legacy Telegram handler invokes scheduled_tasks directly pending adapter decomposition",
+        "arch_id": "ARCH-14",
+        "target_change": "decompose-scheduler-telegram-and-api-adapters",
+        "sunset_stage": "Stage 4A"
+      },
+      {
+        "file": "utils/task_manager/handlers.py",
+        "line": 3577,
+        "module": "scheduler.tasks",
+        "reason": "Legacy Telegram handler invokes scheduled_tasks directly pending adapter decomposition",
+        "arch_id": "ARCH-14",
+        "target_change": "decompose-scheduler-telegram-and-api-adapters",
+        "sunset_stage": "Stage 4A"
+      }
+    ]
+  },
+  "exception_schema_required_fields": [
+    "file",
+    "reason",
+    "owner",
+    "target_change",
+    "max_lines",
+    "sunset_stage"
+  ],
+  "ratchet_exceptions": []
+}

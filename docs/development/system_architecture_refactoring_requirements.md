@@ -425,12 +425,12 @@ Quote 承载持续运行的自动化采集、对账、回补与量化研究 API 
 | `ARCH-20` | Stage 4 | 剩余 26 个自动任务 worker 放量 + API 5 处长任务收敛 | `complete-concurrency-security-api-contracts-and-sunset`（Stage 4B，承接 `isolate-long-tasks-from-api-event-loop`） | `ready` |
 | `ARCH-21` | Stage 4 | 有界内存缓存、热点轻量化与临时产物自动回收 | `complete-concurrency-security-api-contracts-and-sunset`（Stage 4B） | `ready` |
 | `ARCH-22` | Stage 4 | 统一认证/Scope 鉴权（灰度加固 15 个写端点）、CORS 与真实探针 | `complete-concurrency-security-api-contracts-and-sunset`（Stage 4B） | `ready` |
-| `ARCH-23` | Stage 0 | 5 项 CI 架构适应度门禁（以 `b9365521` 为棘轮基线）、修复 CI 分支与测试基线 | `establish-architecture-fitness-gates-and-repo-hygiene`（Stage 0A） | `ready` |
-| `ARCH-24` | Stage 0/4 | 仓库卫生清理与终期兼容入口退场（原 W1 已归档、索引已切至本文） | `establish-architecture-fitness-gates-and-repo-hygiene`（Stage 0A 卫生）；`complete-concurrency-security-api-contracts-and-sunset`（Stage 4B 终期退场） | `ready` |
+| `ARCH-23` | Stage 0 | 5 项 CI 架构适应度门禁（以 `b9365521` 为棘轮基线）、修复 CI 分支与测试基线 | `archive/2026-12-30-establish-architecture-fitness-gates-and-repo-hygiene`（Stage 0A） | **`archived`** |
+| `ARCH-24` | Stage 0/4 | 仓库卫生清理与终期兼容入口退场（原 W1 已归档、索引已切至本文） | `archive/2026-12-30-establish-architecture-fitness-gates-and-repo-hygiene`（Stage 0A 卫生已归档）；`complete-concurrency-security-api-contracts-and-sunset`（Stage 4B 终期退场就绪） | **`partial`** |
 | `ARCH-25` | Stage 1 | 主数据 universe 权威边界、去日更隐式刷主数据与 `SyncMode` 收敛 | `unify-core-domain-primitives-and-governance-contracts`（Stage 1A） | `ready` |
 | `ARCH-26` | Stage 3 | 复用 `pdf/native_worker` + `nodriver_session` 建原生运行时监管 + 双进程/多 worker 边界 | `harden-native-runtime-dependencies-and-storage-lifecycle`（Stage 3C） | `ready` |
 | `ARCH-27` | Stage 4 | API 错误信封收敛、单一版本号与 `POST /data/validate` 处置 | `complete-concurrency-security-api-contracts-and-sunset`（Stage 4B） | `ready` |
-| `ARCH-28` | Stage 0/3 | 依赖分层去幽灵依赖、悬空日志/监控修正与磁盘容量全生命周期治理 | `establish-architecture-fitness-gates-and-repo-hygiene`（Stage 0A 日志）；`optimize-cold-startup-and-runtime-bootstrap`（Stage 0B 监控去 sleep）；`harden-native-runtime-dependencies-and-storage-lifecycle`（Stage 3C 依赖与磁盘） | `ready` |
+| `ARCH-28` | Stage 0/3 | 依赖分层去幽灵依赖、悬空日志/监控修正与磁盘容量全生命周期治理 | `archive/2026-12-30-establish-architecture-fitness-gates-and-repo-hygiene`（Stage 0A 日志已归档）；`optimize-cold-startup-and-runtime-bootstrap`（Stage 0B 监控去 sleep）；`harden-native-runtime-dependencies-and-storage-lifecycle`（Stage 3C 依赖与磁盘） | **`partial`** |
 
 ### 9.2 移动目标例外登记表
 

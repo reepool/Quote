@@ -3893,7 +3893,7 @@ class DatabaseOperations:
             bool: 备份是否成功
         """
         try:
-            return await self.db.backup_database(backup_path)
+            return self.db.backup_database(backup_path)
         except Exception as e:
             self.db_logger.error(f"Failed to backup database: {e}")
             return False

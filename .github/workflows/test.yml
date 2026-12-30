@@ -2,11 +2,64 @@ name: Quote System Tests
 
 on:
   push:
-    branches: [ main, develop ]
+    branches: [ master ]
   pull_request:
-    branches: [ main, develop ]
+    branches: [ master ]
 
 jobs:
+  architecture-gate:
+    runs-on: ubuntu-latest
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v4
+
+    - name: Set up Python 3.11
+      uses: actions/setup-python@v4
+      with:
+        python-version: '3.11'
+
+    - name: Cache pip dependencies
+      uses: actions/cache@v3
+      with:
+        path: ~/.cache/pip
+        key: ${{ runner.os }}-pip-arch-${{ hashFiles('**/requirements*.txt') }}
+        restore-keys: |
+          ${{ runner.os }}-pip-arch-
+
+    - name: Install minimal offline gate dependencies
+      run: |
+        python -m pip install --upgrade pip
+        pip install pytest==8.3.4 pytest-asyncio==0.25.0 pandas==2.2.3 numpy==1.26.4 pydantic==2.11.0 sqlalchemy==2.0.25 aiosqlite==0.20.0 python-dateutil==2.9.0.post0 holidays==0.94 python-dotenv==1.0.1 jsonschema==4.23.0
+
+    - name: Prepare CI temporary directory
+      run: |
+        mkdir -p "${RUNNER_TEMP}/quote_bak/cache/pytest"
+
+    - name: Run architecture fitness gates
+      env:
+        TMPDIR: ${{ runner.temp }}/quote_bak
+        TMP: ${{ runner.temp }}/quote_bak
+        TEMP: ${{ runner.temp }}/quote_bak
+        SQLITE_TMPDIR: ${{ runner.temp }}/quote_bak
+        PYTEST_DEBUG_TEMPROOT: ${{ runner.temp }}/quote_bak
+        PYTHONDONTWRITEBYTECODE: "1"
+      run: |
+        # Stage 0A runs static AST fitness gates (Gates 1-4) under minimal core deps;
+        # Gate 5 (test_cold_startup_budget.py) runs via `make check-arch` locally and
+        # joins minimal CI once Stage 0B removes main.py heavy top-level imports.
+        python -m pytest -o cache_dir="${RUNNER_TEMP}/quote_bak/cache/pytest" tests/architecture/test_architecture_fitness.py -v
+
+    - name: Run golden financial invariant suite
+      env:
+        TMPDIR: ${{ runner.temp }}/quote_bak
+        TMP: ${{ runner.temp }}/quote_bak
+        TEMP: ${{ runner.temp }}/quote_bak
+        SQLITE_TMPDIR: ${{ runner.temp }}/quote_bak
+        PYTEST_DEBUG_TEMPROOT: ${{ runner.temp }}/quote_bak
+        PYTHONDONTWRITEBYTECODE: "1"
+      run: |
+        python -m pytest -o cache_dir="${RUNNER_TEMP}/quote_bak/cache/pytest" tests/golden/ -m golden -v
+
   test:
     runs-on: ubuntu-latest
     strategy:
@@ -88,7 +141,7 @@ jobs:
   e2e-test:
     runs-on: ubuntu-latest
     needs: test
-    if: github.ref == 'refs/heads/main' || github.event_name == 'pull_request'
+    if: github.ref == 'refs/heads/master' || github.event_name == 'pull_request'
 
     steps:
     - name: Checkout code
@@ -179,7 +232,7 @@ jobs:
   performance-monitoring:
     runs-on: ubuntu-latest
     needs: test
-    if: github.ref == 'refs/heads/main'
+    if: github.ref == 'refs/heads/master'
 
     steps:
     - name: Checkout code

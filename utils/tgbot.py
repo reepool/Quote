@@ -321,8 +321,10 @@ class TelegramBot:
             if self.bot_thon:
                 try:
                     await self.bot_thon.disconnect()
-                except:
-                    pass
+                except Exception as disconnect_err:
+                    tgbot_logger.warning(
+                        f"[tgbot] Failed to disconnect stale client before reconnect: {disconnect_err}"
+                    )
                 self.bot_thon = None
 
             # 重新创建连接

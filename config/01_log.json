@@ -39,7 +39,7 @@
         "enabled": true
       },
       "Scheduler": {
-        "level": "DEBUG",
+        "level": "INFO",
         "enabled": true
       },
       "Monitor": {
@@ -47,27 +47,15 @@
         "enabled": true
       },
       "TaskManager": {
-        "level": "DEBUG",
+        "level": "INFO",
         "enabled": true
       },
       "LLM": {
         "level": "INFO",
         "enabled": true
       },
-      "research.business_profile_semantic_extraction": {
-        "level": "DEBUG",
-        "enabled": true
-      },
-      "research.business_profile_semantic_runtime": {
-        "level": "DEBUG",
-        "enabled": true
-      },
-      "research.business_profile_async_production": {
-        "level": "DEBUG",
-        "enabled": true
-      },
       "TelegramBot": {
-        "level": "DEBUG",
+        "level": "INFO",
         "enabled": true
       },
       "AkShareSource": {
@@ -91,7 +79,7 @@
         "enabled": true
       },
       "Report": {
-        "level": "DEBUG",
+        "level": "INFO",
         "enabled": true
       }
     },

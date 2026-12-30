@@ -1,0 +1,314 @@
+"""Automated AST architecture fitness gates (Gates 1-4, ARCH-23).
+
+All rules are anchored against ``tests/architecture/ratchet_baseline.json``
+(HEAD=b9365521) and execute completely offline in a few seconds.
+"""
+
+from __future__ import annotations
+
+import ast
+import json
+import re
+from collections import Counter
+from functools import lru_cache
+from pathlib import Path
+from typing import Any
+
+import pytest
+
+REPO_ROOT = Path(__file__).resolve().parents[2]
+BASELINE_PATH = Path(__file__).resolve().parent / "ratchet_baseline.json"
+EXCEPTION_DOC_REF = "docs/development/system_architecture_refactoring_requirements.md §9.2"
+
+# Matches filesystem-root /tmp paths while avoiding relative subpaths like
+# "data/filings/announcements/tmp".
+_HARDCODED_TMP_PATTERN = re.compile(r"(?<![A-Za-z0-9_.-])/tmp(?:/|$|\s|['\"])")
+
+
+def _load_baseline() -> dict[str, Any]:
+    return json.loads(BASELINE_PATH.read_text(encoding="utf-8"))
+
+
+def _iter_production_files(baseline: dict[str, Any]) -> list[tuple[str, Path]]:
+    roots = baseline["production_roots"]
+    collected: list[tuple[str, Path]] = []
+    for rel_name in roots["files"]:
+        path = REPO_ROOT / rel_name
+        if path.is_file():
+            collected.append((rel_name, path))
+    for dir_name in roots["directories"]:
+        directory = REPO_ROOT / dir_name
+        if not directory.is_dir():
+            continue
+        for path in sorted(directory.rglob("*.py")):
+            if "__pycache__" in path.parts:
+                continue
+            rel_path = path.relative_to(REPO_ROOT).as_posix()
+            collected.append((rel_path, path))
+    return collected
+
+
+@lru_cache(maxsize=1)
+def _load_parsed_production_files() -> tuple[tuple[str, str, ast.Module], ...]:
+    baseline = _load_baseline()
+    parsed: list[tuple[str, str, ast.Module]] = []
+    for rel_path, path in _iter_production_files(baseline):
+        source = path.read_text(encoding="utf-8")
+        tree = ast.parse(source, filename=str(path))
+        parsed.append((rel_path, source, tree))
+    return tuple(parsed)
+
+
+def _iter_absolute_imports(tree: ast.AST) -> list[tuple[int, str]]:
+    found: list[tuple[int, str]] = []
+    for node in ast.walk(tree):
+        if isinstance(node, ast.Import):
+            for alias in node.names:
+                found.append((node.lineno, alias.name))
+        elif isinstance(node, ast.ImportFrom) and node.level == 0 and node.module:
+            found.append((node.lineno, node.module))
+    return found
+
+
+def _docstring_node_ids(tree: ast.AST) -> set[int]:
+    ids: set[int] = set()
+    for node in ast.walk(tree):
+        if isinstance(node, (ast.Module, ast.ClassDef, ast.FunctionDef, ast.AsyncFunctionDef)):
+            if node.body and isinstance(node.body[0], ast.Expr):
+                val = node.body[0].value
+                if isinstance(val, ast.Constant) and isinstance(val.value, str):
+                    ids.add(id(val))
+    return ids
+
+
+def _validate_ratchet_exceptions(
+    exceptions: list[dict[str, Any]],
+    required_fields: list[str],
+) -> tuple[dict[str, int], list[str]]:
+    errors: list[str] = []
+    overrides: dict[str, int] = {}
+    for idx, entry in enumerate(exceptions):
+        if not isinstance(entry, dict):
+            errors.append(f"ratchet_exceptions[{idx}] must be an object")
+            continue
+        missing = [
+            field
+            for field in required_fields
+            if field not in entry or entry[field] is None or entry[field] == ""
+        ]
+        if missing:
+            errors.append(
+                f"ratchet_exceptions[{idx}] missing required fields {missing} "
+                f"(must synchronize with {EXCEPTION_DOC_REF})"
+            )
+            continue
+        max_lines = entry["max_lines"]
+        if not isinstance(max_lines, int) or isinstance(max_lines, bool) or max_lines <= 0:
+            errors.append(
+                f"ratchet_exceptions[{idx}] ({entry['file']}) has invalid max_lines={max_lines!r}"
+            )
+            continue
+        target_file = str(entry["file"])
+        if target_file in overrides:
+            errors.append(f"Duplicate ratchet exception registered for {target_file}")
+            continue
+        overrides[target_file] = max_lines
+    return overrides, errors
+
+
+def _matches_forbidden_target(module: str, target: str) -> bool:
+    return module == target or module.startswith(f"{target}.")
+
+
+@pytest.mark.architecture
+def test_gate1_no_new_production_imports_from_non_production_roots():
+    """Gate 1: Block new production imports of scripts/, tests/, or openspec/."""
+    baseline = _load_baseline()
+    forbidden_roots = set(baseline["forbidden_external_import_roots"])
+    allowlist_entries = baseline["scripts_import_allowlist"]
+
+    # Shrink-only invariant on the historical allowlist itself.
+    assert len(allowlist_entries) <= 8, (
+        f"scripts_import_allowlist must be shrink-only (<=8 entries), "
+        f"got {len(allowlist_entries)}"
+    )
+
+    allowed_counts = Counter(
+        (entry["file"], entry["module"]) for entry in allowlist_entries
+    )
+    seen_counts: Counter[tuple[str, str]] = Counter()
+    violations: list[str] = []
+
+    for rel_path, _source, tree in _load_parsed_production_files():
+        for lineno, module in _iter_absolute_imports(tree):
+            top = module.split(".")[0]
+            if top not in forbidden_roots:
+                continue
+            key = (rel_path, module)
+            if top == "scripts":
+                seen_counts[key] += 1
+                if seen_counts[key] <= allowed_counts.get(key, 0):
+                    continue
+            violations.append(f"{rel_path}:{lineno}: forbidden import '{module}'")
+
+    assert not violations, (
+        "Gate 1 failed — new production imports from scripts/tests/openspec detected:\n"
+        + "\n".join(violations)
+    )
+
+
+@pytest.mark.architecture
+def test_gate2_downward_layer_dependency_direction():
+    """Gate 2: Block new reverse imports from lower layers into api/scheduler/main/task_manager."""
+    baseline = _load_baseline()
+    layer_cfg = baseline["layer_dependency_rules"]
+    forbidden_by_layer: dict[str, list[str]] = layer_cfg["forbidden_targets_by_layer"]
+    exemptions: dict[str, list[str]] = layer_cfg.get("intra_layer_exemptions", {})
+    allowlist_entries: list[dict[str, Any]] = layer_cfg.get("allowlist", [])
+
+    allowed_counts = Counter(
+        (entry["file"], entry["module"]) for entry in allowlist_entries
+    )
+    seen_counts: Counter[tuple[str, str]] = Counter()
+    violations: list[str] = []
+
+    for rel_path, _source, tree in _load_parsed_production_files():
+        layer = rel_path.split("/")[0] if "/" in rel_path else rel_path
+        targets = forbidden_by_layer.get(layer)
+        if not targets:
+            continue
+        exempt_prefixes = exemptions.get(layer, [])
+        for lineno, module in _iter_absolute_imports(tree):
+            for target in targets:
+                if not _matches_forbidden_target(module, target):
+                    continue
+                if target == "utils.task_manager" and any(
+                    rel_path.startswith(prefix) for prefix in exempt_prefixes
+                ):
+                    continue
+                key = (rel_path, module)
+                seen_counts[key] += 1
+                if seen_counts[key] <= allowed_counts.get(key, 0):
+                    continue
+                violations.append(
+                    f"[{layer}] {rel_path}:{lineno}: reverse import '{module}'"
+                )
+
+    assert not violations, (
+        "Gate 2 failed — new downward layer dependency violations detected:\n"
+        + "\n".join(violations)
+    )
+
+
+@pytest.mark.architecture
+def test_gate3_ratchet_exception_registry_schema():
+    """Gate 3a: Enforce structured §9.2 exception metadata schema."""
+    baseline = _load_baseline()
+    _, errors = _validate_ratchet_exceptions(
+        baseline.get("ratchet_exceptions", []),
+        baseline["exception_schema_required_fields"],
+    )
+    assert not errors, "Invalid ratchet_exceptions schema:\n" + "\n".join(errors)
+
+
+@pytest.mark.architecture
+def test_gate3_core_monolith_line_ratchet():
+    """Gate 3b: Enforce shrink-only line ceilings for the 5 controlled monoliths."""
+    baseline = _load_baseline()
+    exceptions, schema_errors = _validate_ratchet_exceptions(
+        baseline.get("ratchet_exceptions", []),
+        baseline["exception_schema_required_fields"],
+    )
+    assert not schema_errors, "Invalid ratchet_exceptions schema:\n" + "\n".join(schema_errors)
+
+    violations: list[str] = []
+    for rel_path, base_ceiling in baseline["controlled_monolith_max_lines"].items():
+        path = REPO_ROOT / rel_path
+        assert path.is_file(), f"Controlled monolith missing: {rel_path}"
+        current_lines = len(path.read_text(encoding="utf-8").splitlines())
+        effective_ceiling = exceptions.get(rel_path, base_ceiling)
+        if current_lines > effective_ceiling:
+            violations.append(
+                f"{rel_path}: {current_lines} lines exceeds ceiling {effective_ceiling} "
+                f"(baseline {base_ceiling}); register a temporary exception in "
+                f"{BASELINE_PATH.relative_to(REPO_ROOT).as_posix()} and {EXCEPTION_DOC_REF}"
+            )
+
+    assert not violations, (
+        "Gate 3 failed — controlled monolith line ratchet exceeded:\n"
+        + "\n".join(violations)
+    )
+
+
+@pytest.mark.architecture
+def test_gate3_new_production_file_size_limit():
+    """Gate 3c: Enforce <=1,500 lines on new files and shrink-only ceilings on existing large files."""
+    baseline = _load_baseline()
+    default_limit = int(baseline["new_production_file_max_lines"])
+    existing_large: dict[str, int] = baseline["existing_large_file_max_lines"]
+    exceptions, schema_errors = _validate_ratchet_exceptions(
+        baseline.get("ratchet_exceptions", []),
+        baseline["exception_schema_required_fields"],
+    )
+    assert not schema_errors, "Invalid ratchet_exceptions schema:\n" + "\n".join(schema_errors)
+
+    violations: list[str] = []
+    for rel_path, source, _tree in _load_parsed_production_files():
+        current_lines = len(source.splitlines())
+        if rel_path in exceptions:
+            ceiling = exceptions[rel_path]
+        elif rel_path in existing_large:
+            ceiling = existing_large[rel_path]
+        else:
+            ceiling = default_limit
+        if current_lines > ceiling:
+            kind = "existing large file ratchet" if rel_path in existing_large else "new-file ceiling"
+            violations.append(
+                f"{rel_path}: {current_lines} lines exceeds {kind} {ceiling}; "
+                f"split module or register an exception in {EXCEPTION_DOC_REF}"
+            )
+
+    assert not violations, (
+        "Gate 3 failed — production file size limit exceeded:\n"
+        + "\n".join(violations)
+    )
+
+
+@pytest.mark.architecture
+def test_gate4_no_hardcoded_tmp_paths_in_production():
+    """Gate 4a: Enforce zero executable /tmp path literals in production code."""
+    baseline = _load_baseline()
+    violations: list[str] = []
+
+    for rel_path, _source, tree in _load_parsed_production_files():
+        doc_ids = _docstring_node_ids(tree)
+        for node in ast.walk(tree):
+            if not (isinstance(node, ast.Constant) and isinstance(node.value, str)):
+                continue
+            if id(node) in doc_ids:
+                continue
+            if _HARDCODED_TMP_PATTERN.search(node.value):
+                snippet = node.value.replace("\n", "\\n")[:120]
+                violations.append(f"{rel_path}:{node.lineno}: {snippet!r}")
+
+    assert not violations, (
+        "Gate 4a failed — hardcoded /tmp path literal(s) detected in production code:\n"
+        + "\n".join(violations)
+    )
+
+
+@pytest.mark.architecture
+def test_gate4_no_bare_except_in_production():
+    """Gate 4b: Enforce zero bare except: handlers in production code."""
+    baseline = _load_baseline()
+    violations: list[str] = []
+
+    for rel_path, _source, tree in _load_parsed_production_files():
+        for node in ast.walk(tree):
+            if isinstance(node, ast.ExceptHandler) and node.type is None:
+                violations.append(f"{rel_path}:{node.lineno}: bare except:")
+
+    assert not violations, (
+        "Gate 4b failed — bare except: handler(s) detected in production code:\n"
+        + "\n".join(violations)
+    )

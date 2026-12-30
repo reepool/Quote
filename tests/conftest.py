@@ -18,9 +18,16 @@ project_root = Path(__file__).parent.parent
 sys.path.insert(0, str(project_root))
 
 # Direct pytest invocations follow the same project-wide temporary directory.
-_PROJECT_TMP_DIR = Path("/home/python/Quote/data/QuoteBak")
-if not _PROJECT_TMP_DIR.is_mount():
-    raise RuntimeError(f"Project temporary directory is not mounted: {_PROJECT_TMP_DIR}")
+# On GitHub Actions runners where the local NFS QuoteBak mount does not exist,
+# honor an explicit CI-provided TMPDIR while preserving strict fail-fast mount
+# enforcement for all local executions.
+_CI_TMP_OVERRIDE = os.environ.get("TMPDIR") if os.environ.get("GITHUB_ACTIONS") == "true" else None
+if _CI_TMP_OVERRIDE:
+    _PROJECT_TMP_DIR = Path(_CI_TMP_OVERRIDE)
+else:
+    _PROJECT_TMP_DIR = Path("/home/python/Quote/data/QuoteBak")
+    if not _PROJECT_TMP_DIR.is_mount():
+        raise RuntimeError(f"Project temporary directory is not mounted: {_PROJECT_TMP_DIR}")
 _PROJECT_TMP_DIR.mkdir(parents=True, exist_ok=True)
 for _temp_variable in ("TMPDIR", "TMP", "TEMP", "SQLITE_TMPDIR", "PYTEST_DEBUG_TEMPROOT"):
     os.environ[_temp_variable] = str(_PROJECT_TMP_DIR)

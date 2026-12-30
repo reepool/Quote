@@ -5,7 +5,10 @@
 SHELL := $(abspath $(dir $(lastword $(MAKEFILE_LIST))))/scripts/quote_dev_env.sh
 .SHELLFLAGS := /bin/sh -c
 
+PYTHON ?= $(if $(wildcard /home/python/miniconda3/envs/Quote/bin/python),/home/python/miniconda3/envs/Quote/bin/python,python)
+
 .PHONY: help install test test-unit test-integration test-performance test-e2e test-all test-quick
+.PHONY: check-arch test-golden
 .PHONY: lint format clean coverage docs setup dev
 
 # Default target
@@ -25,6 +28,8 @@ help:
 	@echo "  test-e2e    Run end-to-end tests only"
 	@echo "  test-quick  Run quick tests (development)"
 	@echo "  test-all    Run all tests with coverage"
+	@echo "  check-arch  Run offline architecture fitness gates"
+	@echo "  test-golden Run offline golden financial invariant tests"
 	@echo ""
 	@echo "Code Quality:"
 	@echo "  lint        Run linting checks"
@@ -74,6 +79,12 @@ test-quick:
 
 test-all:
 	python tests/run_tests.py all --coverage --verbose
+
+check-arch:
+	$(PYTHON) -m pytest tests/architecture/ -v
+
+test-golden:
+	$(PYTHON) -m pytest tests/golden/ -m golden -v
 
 # Code quality
 lint:

@@ -227,7 +227,7 @@ _CATALOG_V1: tuple[FinancialSourceFieldMapping, ...] = (
 )
 
 _LIVE_EVIDENCE_20260519 = (
-    "/tmp/quote_sina_ths_local_core_live_audit_candidates_20260519.json",
+    "quote_sina_ths_local_core_live_audit_candidates_20260519.json",
 )
 
 _CATALOG_V2_ADDITIONS: tuple[FinancialSourceFieldMapping, ...] = (
@@ -263,7 +263,7 @@ _CATALOG_V2_ADDITIONS: tuple[FinancialSourceFieldMapping, ...] = (
 )
 
 _LIVE_EVIDENCE_600519_2024 = (
-    "/tmp/quote_financial_full_field_clusters_600519_2024_unit_review.json",
+    "quote_financial_full_field_clusters_600519_2024_unit_review.json",
 )
 
 _CATALOG_V3_REVIEW_ROWS: tuple[tuple[str, str, str, str, str, str, str, str], ...] = (
@@ -476,7 +476,7 @@ def _clone_nonbank_catalog_to_profiles(
                     mapping_version=mapping_version,
                     evidence=(
                         *mapping.evidence,
-                        "/tmp/quote_sina_ths_local_core_live_audit_v3_coverage_20260520.json",
+                        "quote_sina_ths_local_core_live_audit_v3_coverage_20260520.json",
                     ),
                 )
             )
@@ -499,7 +499,7 @@ _CATALOG_V4 = _dedupe_mappings(
 
 
 _LIVE_EVIDENCE_V4_PROFILE_PERIOD_20260520 = (
-    "/tmp/quote_sina_ths_local_core_live_audit_v4_profile_period_20260520.json",
+    "quote_sina_ths_local_core_live_audit_v4_profile_period_20260520.json",
 )
 
 
