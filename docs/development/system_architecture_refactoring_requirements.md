@@ -21,7 +21,7 @@ Quote 已从早期单库行情下载脚本演进为覆盖 **A 股 / 港股 / 美
 
 ### 1.1 代码库体量实测基线（2026-08 vs 2026-12 `HEAD=38ceb431`）
 
-> 说明：下表为已提交基线 `HEAD=38ceb431` 可复现实测数据，不含工作区正在进行的 `ARCH-17` 未提交清理改动。
+> 说明：下表为编制基线 `HEAD=38ceb431`（2026-12-28）可复现实测数据；2026-12-29/30 期间 `ARCH-17`（旧公司画像退场，净减约 10 万行）、`ARCH-08` 核心三态交易日历与 `backfill-core-index-constituent-history` 已完工归档，8 个未实施旧框架 OpenSpec 草案已于 2026-12-30 清理（最新状态见 §6.3 与 §9.1）。
 
 | 维度 / 核心对象 | 2026-08 基线 | 2026-12 `HEAD` 实测 | 净变化 | 关键结构事实 |
 |---|---:|---:|---:|---|
@@ -297,13 +297,16 @@ Quote 承载持续运行的自动化采集、对账、回补与量化研究 API 
 4. **明确回滚触发红线（Rollback Criteria）**：
    - 若出现：① 写入数据缺失/重复/口径偏差；② 自动任务失败率异常或超时卡死；③ 启动失败或 API 可用性/P95 劣化超阈值；④ `SQLITE_BUSY` 持续报错或内存/僵尸进程异常增长——**必须在下一个调度窗口前立即回退到上一已验证提交/绑定**，保留日志与快照在隔离环境复盘，严禁在线盲改。
 
-### 6.3 与当前 10 个活跃 OpenSpec Change 的协同规则
+### 6.3 与 OpenSpec Change 的协同规则（2026-12-30 同步）
 
-截至 `HEAD=38ceb431`，此前 9 项 A/B 阶段性变更（含 W1 文档整理、`isolate-long-tasks-from-api-event-loop`、`accelerate-financial-readiness-queries`、`cut-financial-reconciliation-read-amplification` 等）已全部归档，`HEAD` 已跟踪目录仅余 **10 个活跃 OpenSpec change**（若工作区存在本地未跟踪数据回填目录如 `backfill-core-index-constituent-history`，须按配额独立避让）：
+截至 2026-12-30，`openspec/changes/` 已实现**零历史积压清空**：
 
-- **正在实施（1 项）**：`retire-legacy-business-profile-architecture`（直接对应 `ARCH-17`）——按 §6.1 #8 单写者锁，须优先完成其 Slice 1–3 收口合并并释放 `data_manager.py`/`scheduler/tasks.py` 写锁；期间其他 change 仅可并行推进不触碰重合受控核心文件的工作（如 CI 门禁与卫生清理）；
-- **日历专项（1 项）**：`define-equity-trading-calendar-status`（直接纳入 `ARCH-08` 推进）；
-- **规划就绪的旧框架变更（8 项，原 W2–W9）**：`unify-instrument-master-and-identity-boundaries`、`unify-quote-maintenance-command-paths`、`extract-research-application-services`、`decompose-research-storage-repositories`、`extract-corporate-action-application-services`、`split-scheduler-domain-task-adapters`、`split-api-domain-route-adapters`、`retire-obsolete-entry-points-and-tools`——激活前须先按本文 `ARCH-01`～`ARCH-28` 刷新范围与验收口径，并严格遵守单核心文件单写者锁。
+- **已完成归档**：
+  - 2026-12-28（`38ceb431`）：W1 文档整理、`isolate-long-tasks-from-api-event-loop`、`accelerate-financial-readiness-queries`、`cut-financial-reconciliation-read-amplification` 等 9 项 A/B 变更已归档；
+  - 2026-12-29：`retire-legacy-business-profile-architecture`（`ARCH-17`，净减约 10 万行并释放 `data_manager.py`/`scheduler/tasks.py` 写锁）与 `define-equity-trading-calendar-status`（`ARCH-08` 三态交易日历核心）已归档；
+  - 2026-12-30：`backfill-core-index-constituent-history` 已归档。
+- **已清理退役的未实施旧框架草案（8 项）**：2026 年 8 月基于旧 `framework_refactoring_program.md`（W2–W9）生成且长期为 `0%` 实施的 8 个旧 OpenSpec 目录已于 2026-12-30 直接删除（Git 历史完整留档，不污染 `archive/`），彻底消除与本总纲的口径混淆；
+- **后续立项原则**：所有新重构 OpenSpec change 一律直接绑定本文 `ARCH-01` ～ `ARCH-28` 全新立项，并严格遵守 §6.1 #8 单核心文件单写者锁与 §9.1 台账同步要求。
 
 ---
 
@@ -311,20 +314,20 @@ Quote 承载持续运行的自动化采集、对账、回补与量化研究 API 
 
 本路线图覆盖全部 **`ARCH-01` ～ `ARCH-28`**，按投入产出比、生产风险与 §6.1 #8 单写者锁顺序分阶段推进：
 
-### Stage 0：在途 `ARCH-17` 收口 + CI 硬门禁 + 冷启动快赢（立即启动，见效最快）
-- **覆盖需求**：`ARCH-17`（当前已在途，优先合并释放核心文件写锁）、`ARCH-23`（含清零 5 处 `/tmp` 与 1 处裸 `except:`）、`ARCH-01`、`ARCH-02`、`ARCH-03`、`ARCH-04`、部分 `ARCH-24`（卫生清理）、部分 `ARCH-28`（日志去噪与启动去 sleep）
-- **执行顺序（严格遵守 §6.1 #8 单写者锁）**：
-  1. **Phase 0A（立刻并行，零触碰受控巨石）**：完成当前在途的 `ARCH-17`（`retire-legacy-business-profile-architecture`）合并收口；同时可并行修复 `.github/workflows/test.yml` 监听 `master`、清零 5 处 `/tmp` 与 1 处 `utils/tgbot.py` 裸 `except:`、上线 5 项架构适应度静态门禁、修复既有单测基线红灯、清理根目录 6 个 `test_*.py` / 空 `CLAUDE.md` / 5 个历史 `.worktrees/`、下调 `01_log.json` 生产冗余 `DEBUG` 级别，并切换 `AGENTS.md` / `docs/README.md` 索引指向本文。
-  2. **Phase 0B（待 `ARCH-17` 释放 `data_manager.py`/`scheduler/tasks.py` 写锁后立即合入）**：修复 `DataManager.initialize()` 双初始化与缺失幂等保护；建立 `ApiRuntime`（只读零联网、零主数据写库）与 `main.py` 按子命令懒导入；解除 `DatabaseOperations` import 期 `auto_initialize=True`；统一 `main.py` 与 `api/app.py` 关闭链；`ResearchStorageManager` 引入 `schema_meta` 短路并按库过滤建表；消除 `api/routes.py` 请求期 `store.initialize()` 与 `scheduler/monitor.py` 阻塞启动的硬 sleep。
-- **退出门槛**：`ARCH-17` 收口无回归；`main.py --help` `<0.5s`；纯 API 冷启动 `<2s` 且不依赖外网；CI 5 项架构门禁全绿生效（零 `/tmp`、零裸 `except:`）；5 大核心文件停止净增长。
+### Stage 0：CI 硬门禁 + 冷启动快赢 + 仓库卫生止血（立即启动，见效最快）
+- **覆盖需求**：`ARCH-17`（已于 2026-12-29 完工归档，写锁已释放）、`ARCH-23`（含清零 5 处 `/tmp` 与 1 处裸 `except:`）、`ARCH-01`、`ARCH-02`、`ARCH-03`、`ARCH-04`、部分 `ARCH-24`（卫生清理）、部分 `ARCH-28`（日志去噪与启动去 sleep）
+- **执行顺序（遵守 §6.1 #8 单写者锁）**：
+  1. **Phase 0A（基础设施与门禁先行）**：修复 `.github/workflows/test.yml` 监听 `master`、清零 5 处 `/tmp` 与 1 处 `utils/tgbot.py` 裸 `except:`、上线 5 项架构适应度静态门禁、修复既有单测基线红灯、清理根目录 6 个 `test_*.py` / 空 `CLAUDE.md` / 5 个历史 `.worktrees/`、下调 `01_log.json` 生产冗余 `DEBUG` 级别，并切换 `AGENTS.md` / `docs/README.md` 索引指向本文。
+  2. **Phase 0B（冷启动改造，`ARCH-17` 写锁已释放可直接实施）**：修复 `DataManager.initialize()` 双初始化与缺失幂等保护；建立 `ApiRuntime`（只读零联网、零主数据写库）与 `main.py` 按子命令懒导入；解除 `DatabaseOperations` import 期 `auto_initialize=True`；统一 `main.py` 与 `api/app.py` 关闭链；`ResearchStorageManager` 引入 `schema_meta` 短路并按库过滤建表；消除 `api/routes.py` 请求期 `store.initialize()` 与 `scheduler/monitor.py` 阻塞启动的硬 sleep。
+- **退出门槛**：`main.py --help` `<0.5s`；纯 API 冷启动 `<2s` 且不依赖外网；CI 5 项架构门禁全绿生效（零 `/tmp`、零裸 `except:`）；5 大核心文件停止净增长。
 - **生产风险**：极低（零业务口径变更）。
 
 ### Stage 1：消除最高生产风险单链与基础边界（核心正确性收口）
-- **覆盖需求**：`ARCH-05`、`ARCH-06`、`ARCH-07`、`ARCH-08`、`ARCH-09`、`ARCH-25`、部分 `ARCH-18`（备份清单补全与高危硬编码收口）
+- **覆盖需求**：`ARCH-05`、`ARCH-06`、`ARCH-07`、`ARCH-08`（核心三态已于 2026-12-29 归档，余跨市场 `CalendarPort` 接口与启发式清理）、`ARCH-09`、`ARCH-25`、部分 `ARCH-18`（备份清单补全与高危硬编码收口）
 - **关键动作**：
   1. 抽出 `QuoteMaintenanceService` 与 `GapRepairService`，彻底移除 Telegram `create_subprocess_exec` 生产旁路，脚本退化为薄 CLI 适配。
   2. 迁出全部 8 处生产模块反向依赖 `scripts/` 的代码，CI 反向依赖白名单归零。
-  3. 升级 `utils/code_utils.py` 统一 Canonical `InstrumentKey`；确立主数据治理为权威 universe owner 并显式化日更前置主数据步骤；落地 `define-equity-trading-calendar-status` 三态日历并封杀启发式写路径。
+  3. 升级 `utils/code_utils.py` 统一 Canonical `InstrumentKey`；确立主数据治理为权威 universe owner 并显式化日更前置主数据步骤；在已归档三态股票交易日历基础上补齐跨市场 `CalendarPort` 统一接口并彻底封杀写路径启发式回退。
   4. 抽取经验证的窄原语（`SqliteStoreHelper`、单一代理安装核、消除 `RateLimiter` 撞名）；建立统一 `SyncMode` 合同；补全 `interests.db` 显式备份清单并下线旧单库备份入口。
 - **退出门槛**：缺口/日更/补数多入口写入 100% 等价；Telegram 零生产 subprocess；生产 import `scripts/` 为 0；股票写路径零启发式日历调用。
 - **生产风险**：中（严格走临时库等价测试 + 单写者窗口切换）。
@@ -404,17 +407,17 @@ Quote 承载持续运行的自动化采集、对账、回补与量化研究 API 
 | `ARCH-02` | Stage 0 | 显式组合根、双 `initialize()` 去重与统一关闭链 | 待立项（同上） | `planned` |
 | `ARCH-03` | Stage 0 | 数据源启动去阻塞（读面零联网 + 按需懒激活） | 待立项（同上） | `planned` |
 | `ARCH-04` | Stage 0 | SQLite 版本短路、按库精准建表与请求热路径零 DDL | 待立项（同上） | `planned` |
-| `ARCH-05` | Stage 1 | 行情维护与缺口唯一执行链 + 去 Telegram subprocess | `unify-quote-maintenance-command-paths`（待对齐） | `ready` |
-| `ARCH-06` | Stage 1 | 消除 8 处生产反向 import `scripts/` | 同 `ARCH-05`（CI 白名单门禁前置至 Stage 0） | `ready` |
-| `ARCH-07` | Stage 1 | 唯一 Canonical `InstrumentKey` 与边界编解码 | `unify-instrument-master-and-identity-boundaries`（待对齐） | `ready` |
-| `ARCH-08` | Stage 1 | 股票交易日历三态语义与 Fail-Closed | `define-equity-trading-calendar-status` | `ready` |
+| `ARCH-05` | Stage 1 | 行情维护与缺口唯一执行链 + 去 Telegram subprocess | 待按本文重新立项（原 W3 草案已于 2026-12-30 清理） | `planned` |
+| `ARCH-06` | Stage 1 | 消除 8 处生产反向 import `scripts/` | 同 `ARCH-05`（CI 白名单门禁前置至 Stage 0） | `planned` |
+| `ARCH-07` | Stage 1 | 唯一 Canonical `InstrumentKey` 与边界编解码 | 待按本文重新立项（原 W2 草案已于 2026-12-30 清理） | `planned` |
+| `ARCH-08` | Stage 1 | 股票交易日历三态语义与 Fail-Closed（三态核心与准入已于 2026-12-29 归档；余跨市场 `CalendarPort` 统一接口待按本文立项） | `archive/2026-12-29-define-equity-trading-calendar-status` | **`archived (2026-12-29，核心已落地)`** |
 | `ARCH-09` | Stage 1 | 窄共享原语收敛（`SqliteStoreHelper`/代理单核/限流去撞名） | 随 Stage 1/2 切片落地 | `planned` |
-| `ARCH-10` | Stage 2 | `DataManager` 按域搬空与薄门面退场 | `extract-research-application-services`（待对齐） | `ready` |
-| `ARCH-11` | Stage 2 | 公司行为与复权状态流显式化（含 CNInfo LLM 拆分） | `extract-corporate-action-application-services`（待对齐） | `ready` |
-| `ARCH-12` | Stage 2 | `ResearchStorageManager` 按库/表拆窄仓储与独立迁移 | `decompose-research-storage-repositories`（待对齐） | `ready` |
-| `ARCH-13` | Stage 2 | `database/operations.py` 按表族拆 Quote Repositories | 待立项（或并入行情/公司行为切片） | `planned` |
-| `ARCH-14` | Stage 4 | `scheduler/tasks.py` 与 `handlers.py` 按域拆薄适配器 | `split-scheduler-domain-task-adapters`（待对齐） | `ready` |
-| `ARCH-15` | Stage 4 | `api/routes.py` 与 `api/models.py` 按域拆路由/模型 | `split-api-domain-route-adapters`（待对齐） | `ready` |
+| `ARCH-10` | Stage 2 | `DataManager` 按域搬空与薄门面退场 | 待按本文重新立项（原 W4 草案已于 2026-12-30 清理） | `planned` |
+| `ARCH-11` | Stage 2 | 公司行为与复权状态流显式化（含 CNInfo LLM 拆分） | 待按本文重新立项（原 W6 草案已于 2026-12-30 清理） | `planned` |
+| `ARCH-12` | Stage 2 | `ResearchStorageManager` 按库/表拆窄仓储与独立迁移 | 待按本文重新立项（原 W5 草案已于 2026-12-30 清理） | `planned` |
+| `ARCH-13` | Stage 2 | `database/operations.py` 按表族拆 Quote Repositories | 待按本文立项（或并入行情/公司行为切片） | `planned` |
+| `ARCH-14` | Stage 4 | `scheduler/tasks.py` 与 `handlers.py` 按域拆薄适配器 | 待按本文重新立项（原 W7 草案已于 2026-12-30 清理） | `planned` |
+| `ARCH-15` | Stage 4 | `api/routes.py` 与 `api/models.py` 按域拆路由/模型 | 待按本文重新立项（原 W9 草案已于 2026-12-30 清理） | `planned` |
 | `ARCH-16` | Stage 3 | 6 个超 4,000 行保留型垂直域单文件拆分子包 | 待立项（按域拆批） | `planned` |
 | `ARCH-17` | Stage 0/3 | 公司画像双代架构收口与旧路线三步退场（Slice 1–3 代码退场、两轮审核收口与主规范同步已完成，净减 ~10 万行；`work_infra.py` 已裁剪至 ~3,139 行；已于 2026-12-29 归档，5.1 生产静默窗口重启按运维 SOP 执行） | `archive/2026-12-29-retire-legacy-business-profile-architecture` | **`archived (2026-12-29)`** |
 | `ARCH-18` | Stage 1/3 | 强类型配置 Schema、零硬编码与备份显式补全 | 待立项 | `planned` |
@@ -423,8 +426,8 @@ Quote 承载持续运行的自动化采集、对账、回补与量化研究 API 
 | `ARCH-21` | Stage 4 | 有界内存缓存、热点轻量化与临时产物自动回收 | 待立项 | `planned` |
 | `ARCH-22` | Stage 4 | 统一认证/Scope 鉴权（灰度加固写端点）、CORS 与真实探针 | 待立项 | `planned` |
 | `ARCH-23` | Stage 0 | 5 项 CI 架构适应度门禁、修复 CI 分支与测试基线 | 待立项 | `planned` |
-| `ARCH-24` | Stage 0/4 | 仓库卫生清理、索引切换与终期兼容入口退场 | `retire-obsolete-entry-points-and-tools`（待对齐；原 W1 已归档） | `ready` |
-| `ARCH-25` | Stage 1 | 主数据 universe 权威边界、去日更隐式刷主数据与 `SyncMode` 收敛 | `unify-instrument-master-and-identity-boundaries`（待对齐） | `ready` |
+| `ARCH-24` | Stage 0/4 | 仓库卫生清理、索引切换与终期兼容入口退场 | 待按本文重新立项（原 W8 草案已于 2026-12-30 清理；原 W1 已归档） | `planned` |
+| `ARCH-25` | Stage 1 | 主数据 universe 权威边界、去日更隐式刷主数据与 `SyncMode` 收敛 | 待按本文重新立项（原 W2 草案已于 2026-12-30 清理） | `planned` |
 | `ARCH-26` | Stage 3 | 外部重型原生运行时监管 + 双进程/多 worker 边界治理 | 待立项 | `planned` |
 | `ARCH-27` | Stage 4 | API 错误信封收敛、单一版本号与 `POST /data/validate` 处置 | 待立项 | `planned` |
 | `ARCH-28` | Stage 0/3 | 依赖分层去幽灵依赖、日志/监控修正与磁盘容量全生命周期治理 | 待立项 | `planned` |

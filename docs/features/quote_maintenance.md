@@ -11,8 +11,9 @@
   主数据刷新替代历史股票池。
 - 先使用最小日期、市场或标的范围验证结果，再扩大范围。所有写入结果都要
   检查成功/失败计数、交易日覆盖和报告中的生命周期裁剪原因。
-- 当前 CLI 和 Telegram 仍有兼容入口。W3
-  `unify-quote-maintenance-command-paths` 会将它们收口到一个应用服务；在此之前，
+- 当前 CLI 和 Telegram 仍有兼容入口。后续按
+  [`system_architecture_refactoring_requirements.md`](../development/system_architecture_refactoring_requirements.md)
+  中的 `ARCH-05` 统一立项收口到一个应用服务；在此之前，
   不要从入口复制或改造下载、缺口或写入循环。
 
 ## 日常维护
