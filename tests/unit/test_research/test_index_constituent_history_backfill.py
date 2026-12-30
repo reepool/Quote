@@ -127,18 +127,73 @@ def test_plan_excludes_pre_launch_dates_per_index(tmp_path):
         quota_reader=lambda: {"count": 0, "limit": 40000, "remaining": 40000},
     )
     plan = service.build_plan(
-        start_date=date(2005, 4, 7),
-        end_date=date(2005, 4, 8),
-        trading_dates=[date(2005, 4, 7), date(2005, 4, 8)],
+        start_date=date(2005, 12, 30),
+        end_date=date(2007, 1, 15),
+        trading_dates=[date(2005, 12, 30), date(2006, 1, 4), date(2007, 1, 15)],
         indexes=["000016.SH", "000300.SH", "000905.SH"],
         daily_request_reserve=5000,
     )
     assert plan.dates_for_index("000016.SH") == (
-        date(2005, 4, 7), date(2005, 4, 8)
+        date(2006, 1, 4), date(2007, 1, 15)
     )
-    assert plan.dates_for_index("000300.SH") == (date(2005, 4, 8),)
-    assert plan.dates_for_index("000905.SH") == ()
-    assert plan.query_count == 3
+    assert plan.dates_for_index("000300.SH") == (
+        date(2006, 1, 4), date(2007, 1, 15)
+    )
+    assert plan.dates_for_index("000905.SH") == (date(2007, 1, 15),)
+    assert plan.query_count == 5
+
+
+@pytest.mark.asyncio
+async def test_replay_across_distinct_plans_preserves_existing_snapshot_metadata(tmp_path):
+    members_day1 = _rows("sh", 50)
+    members_day2 = _rows("sh", 49) + [{"code": "sz.000001"}]
+    observations = {
+        date(2006, 1, 4): members_day1,
+        date(2006, 1, 5): members_day2,
+    }
+
+    async def fetch(index_id, observation_date):
+        return observations[observation_date]
+
+    db_path = tmp_path / "quotes.db"
+    # Plan 1: single-day probe (different plan.identity & sampling)
+    probe_service = CoreIndexConstituentHistoryBackfill(
+        quotes_db_path=db_path,
+        checkpoint_path=tmp_path / "probe_cp.json",
+        fetcher=fetch,
+        quota_reader=lambda: {"count": 0, "limit": 40000, "remaining": 40000},
+    )
+    probe_plan = probe_service.build_plan(
+        start_date=date(2006, 1, 4),
+        end_date=date(2006, 1, 4),
+        trading_dates=[date(2006, 1, 4)],
+        indexes=["000016.SH"],
+        daily_request_reserve=5000,
+        sampling="monthly",
+    )
+    probe_res = await probe_service.run(probe_plan, resume=False)
+    assert probe_res["status"] == "success"
+    assert probe_res["totals"]["inserted_snapshots"] == 1
+
+    # Plan 2: wider daily backfill overlapping 2006-01-04 must stay idempotent
+    full_service = CoreIndexConstituentHistoryBackfill(
+        quotes_db_path=db_path,
+        checkpoint_path=tmp_path / "full_cp.json",
+        fetcher=fetch,
+        quota_reader=lambda: {"count": 0, "limit": 40000, "remaining": 40000},
+    )
+    full_plan = full_service.build_plan(
+        start_date=date(2006, 1, 4),
+        end_date=date(2006, 1, 5),
+        trading_dates=[date(2006, 1, 4), date(2006, 1, 5)],
+        indexes=["000016.SH"],
+        daily_request_reserve=5000,
+        sampling="daily",
+    )
+    full_res = await full_service.run(full_plan, resume=True)
+    assert full_res["status"] == "success"
+    assert full_res["totals"]["unchanged_snapshots"] == 1
+    assert full_res["totals"]["inserted_snapshots"] == 1
 
 
 @pytest.mark.asyncio

@@ -17,7 +17,7 @@ from utils.date_utils import get_shanghai_time
 
 SUPPORTED_INDEXES: Dict[str, Dict[str, Any]] = {
     "000300.SH": {
-        "label": "HS300", "history_start": "2005-04-08",
+        "label": "HS300", "history_start": "2006-01-04",
         "minimum_members": 280, "maximum_members": 320,
     },
     "000905.SH": {
@@ -25,7 +25,7 @@ SUPPORTED_INDEXES: Dict[str, Dict[str, Any]] = {
         "minimum_members": 470, "maximum_members": 530,
     },
     "000016.SH": {
-        "label": "SZ50", "history_start": "2004-01-02",
+        "label": "SZ50", "history_start": "2006-01-04",
         "minimum_members": 45, "maximum_members": 55,
     },
 }
@@ -367,14 +367,20 @@ class CoreIndexConstituentHistoryBackfill:
                     }
                 else:
                     snapshot_id = self._snapshot_id(index_id, observation_date, member_hash)
-                    existing_available_at = self._existing_snapshot_available_at(
+                    existing_meta = self._existing_snapshot_metadata(
                         snapshot_id=snapshot_id,
                         index_id=index_id,
                         observation_date=observation_date,
                         member_hash=member_hash,
                     )
-                    if existing_available_at:
-                        acquired_at = existing_available_at
+                    snapshot_ingestion_run_id = plan.identity
+                    snapshot_validity_basis = f"{plan.sampling}_source_observation"
+                    if existing_meta:
+                        acquired_at = existing_meta["available_at"]
+                        if existing_meta.get("ingestion_run_id") is not None:
+                            snapshot_ingestion_run_id = existing_meta["ingestion_run_id"]
+                        if existing_meta.get("validity_basis") is not None:
+                            snapshot_validity_basis = existing_meta["validity_basis"]
                     snapshot = {
                         "snapshot_id": snapshot_id,
                         "revision_id": snapshot_id,
@@ -388,8 +394,8 @@ class CoreIndexConstituentHistoryBackfill:
                         "artifact_hash": member_hash,
                         "weight_unit": None,
                         "completeness_state": "complete",
-                        "validity_basis": f"{plan.sampling}_source_observation",
-                        "ingestion_run_id": plan.identity,
+                        "validity_basis": snapshot_validity_basis,
+                        "ingestion_run_id": snapshot_ingestion_run_id,
                     }
                     outcome = self.store.upsert_index_snapshot(snapshot=snapshot, members=members)
                     inserted += int(outcome["status"] == "inserted")
@@ -535,18 +541,19 @@ class CoreIndexConstituentHistoryBackfill:
             ).fetchone()
         return str(row["decision_available_at"]) if row is not None else None
 
-    def _existing_snapshot_available_at(
+    def _existing_snapshot_metadata(
         self,
         *,
         snapshot_id: str,
         index_id: str,
         observation_date: date,
         member_hash: str,
-    ) -> Optional[str]:
+    ) -> Optional[Dict[str, Optional[str]]]:
         with self.store.connection() as connection:
             row = connection.execute(
                 "SELECT index_instrument_id, effective_date, source_profile, "
-                "artifact_hash, available_at FROM index_composition_snapshots "
+                "artifact_hash, available_at, ingestion_run_id, validity_basis "
+                "FROM index_composition_snapshots "
                 "WHERE snapshot_id = ?",
                 (snapshot_id,),
             ).fetchone()
@@ -561,7 +568,35 @@ class CoreIndexConstituentHistoryBackfill:
         actual = {key: row[key] for key in expected}
         if actual != expected:
             raise ValueError("existing deterministic index snapshot identity conflicts")
-        return str(row["available_at"])
+        return {
+            "available_at": str(row["available_at"]),
+            "ingestion_run_id": (
+                str(row["ingestion_run_id"])
+                if row["ingestion_run_id"] is not None
+                else None
+            ),
+            "validity_basis": (
+                str(row["validity_basis"])
+                if row["validity_basis"] is not None
+                else None
+            ),
+        }
+
+    def _existing_snapshot_available_at(
+        self,
+        *,
+        snapshot_id: str,
+        index_id: str,
+        observation_date: date,
+        member_hash: str,
+    ) -> Optional[str]:
+        meta = self._existing_snapshot_metadata(
+            snapshot_id=snapshot_id,
+            index_id=index_id,
+            observation_date=observation_date,
+            member_hash=member_hash,
+        )
+        return meta["available_at"] if meta else None
 
     @staticmethod
     def _snapshot_id(index_id: str, observation_date: date, member_hash: str) -> str:
