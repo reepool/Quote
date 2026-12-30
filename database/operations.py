@@ -59,7 +59,7 @@ DAILY_FACTOR_RETRY_END = datetime(9999, 12, 31)
 class DatabaseOperations:
     """database operations with new schema support"""
 
-    def __init__(self, auto_initialize=True):
+    def __init__(self, auto_initialize=False):
         self.db = db_manager
         self.engine = None
         self.async_engine = None
@@ -67,45 +67,39 @@ class DatabaseOperations:
         self.AsyncSessionLocal = None
         self.db_logger = db_logger
         self.config_manager = config_manager
-
-        # 自动初始化
         if auto_initialize:
-            try:
-                self.db.initialize()
-                self.engine = self.db.sync_engine
-                self.async_engine = self.db.async_engine
-                self.SessionLocal = self.db.SessionLocal
-                self.AsyncSessionLocal = self.db.TaskAsyncSessionLocal
-                self.db_logger.info("DatabaseOperations initialized successfully")
-            except Exception as e:
-                self.db_logger.error(f"DatabaseOperations initialization failed: {e}")
-                raise
+            self.ensure_initialized()
 
-    async def initialize(self):
+    def ensure_initialized(self, *, read_only: bool = False):
+        """确保底层数据库连接与会话工厂已就绪（幂等惰性初始化）。"""
+        if self.SessionLocal and (read_only or getattr(self.db, "_schema_initialized", True)):
+            return
+        self.db.initialize(read_only=read_only)
+        self.engine = self.db.sync_engine
+        self.async_engine = self.db.async_engine
+        self.SessionLocal = self.db.SessionLocal
+        self.AsyncSessionLocal = self.db.TaskAsyncSessionLocal
+        self.db_logger.info("DatabaseOperations initialized successfully")
+
+    async def initialize(self, *, read_only: bool = False):
         """初始化数据库操作"""
         try:
             self.db_logger.info("Initializing DatabaseOperations...")
-
-            # 确保数据库连接正常
-            self.db.initialize()
-
-            # 更新本地引用
-            self.engine = self.db.sync_engine
-            self.async_engine = self.db.async_engine
-            self.SessionLocal = self.db.SessionLocal
-            self.AsyncSessionLocal = self.db.TaskAsyncSessionLocal
-
-            self.db_logger.info("DatabaseOperations initialized successfully")
+            self.ensure_initialized(read_only=read_only)
         except Exception as e:
             self.db_logger.error(f"Failed to initialize DatabaseOperations: {e}")
             raise
 
     def get_async_session(self):
         """Get async database session"""
+        if not self.db.TaskAsyncSessionLocal or not self.db.ApiAsyncSessionLocal:
+            self.ensure_initialized()
         return self.db.get_async_session()
 
     def get_session(self):
         """Get synchronous database session"""
+        if not self.SessionLocal:
+            self.ensure_initialized()
         return self.SessionLocal()
 
     @staticmethod
@@ -10235,5 +10229,5 @@ class DatabaseOperations:
             return 0
 
 
-# Global instance
-database_operations = DatabaseOperations()
+# Global instance (lazy: zero DB I/O or DDL on module import)
+database_operations = DatabaseOperations(auto_initialize=False)

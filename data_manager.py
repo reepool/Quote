@@ -6,12 +6,8 @@ trading calendar integration, data quality assessment, and gap detection.
 
 from __future__ import annotations
 
-# Some runtime entry points import DataManager directly instead of going through
-# main.py. Keep the proxy patch bootstrap before imports that may pull in
-# requests/akshare/efinance transitively.
-from proxy_patch_bootstrap import install_akshare_proxy_patch as _install_akshare_proxy_patch
-
-_install_akshare_proxy_patch(required=False)
+# Proxy patch bootstrap is invoked lazily during data-source initialization
+# (not at module import time) to keep cold imports side-effect free.
 
 import asyncio
 from bisect import bisect_right
@@ -46,7 +42,7 @@ from dataclasses import asdict, dataclass, field, replace
 
 import pandas as pd
 
-from utils import dm_logger, config_manager, log_execution, LogContext, TelegramBot
+from utils import dm_logger, config_manager, log_execution, LogContext
 # 直接导入代码转换工具，避免依赖问题
 from utils.code_utils import convert_to_database_format
 from database.operations import (
@@ -173,6 +169,8 @@ class DataManager:
         self.progress_file = os.path.join(self.data_config.get('data_dir', 'data'), 'download_progress.json')
         self.progress: DownloadProgress = DownloadProgress()
         self.is_running = False
+        self._initialized = False
+        self._init_components: Set[str] = set()
 
         # 使用统一的数据库操作实例（不重复初始化）
         from database import db_ops
@@ -1597,76 +1595,44 @@ class DataManager:
     async def initialize(
         self,
         *,
-        include_data_sources: bool = True,
-        load_progress: bool = True,
+        mode: str = "full_sync",
+        include_data_sources: Optional[bool] = None,
+        load_progress: Optional[bool] = None,
+        seed_master_data: Optional[bool] = None,
     ) -> None:
-        """初始化数据管理器"""
-        try:
-            dm_logger.info("Initializing DataManager components...")
+        """初始化数据管理器（幂等，按模式最小装配）。"""
+        from runtime.bootstrap import initialize_data_manager
 
-            # 确保数据目录存在
-            data_dir = self.data_config.get('data_dir', 'data')
-            os.makedirs(data_dir, exist_ok=True)
-            os.makedirs(os.path.join(data_dir, 'backups'), exist_ok=True)
-            os.makedirs(os.path.join(data_dir, 'reports'), exist_ok=True)
+        await initialize_data_manager(
+            self,
+            mode=mode,
+            include_data_sources=include_data_sources,
+            load_progress=load_progress,
+            seed_master_data=seed_master_data,
+        )
 
-            # db_ops 已经在模块级别初始化，无需重复初始化
-            if not self.db_ops.SessionLocal:
-                dm_logger.warning("db_ops not initialized, this should not happen!")
-                await self.db_ops.initialize()
-
-            self._initialize_research_storage()
-            self._initialize_futures_storage()
-            self._initialize_fx_storage()
-            self._initialize_special_commodity_storage()
-
-            if include_data_sources:
-                # 初始化数据源工厂
-                from data_sources.source_factory import get_data_source_factory
-
-                self.source_factory = await get_data_source_factory(self.db_ops)
-            else:
-                dm_logger.info(
-                    "[DataManager] Skipping data source factory initialization "
-                    "(include_data_sources=false)"
-                )
-
-            if load_progress:
-                # 加载之前的进度
-                await self._load_progress()
-            else:
-                dm_logger.info(
-                    "[DataManager] Skipping download progress load "
-                    "(load_progress=false)"
-                )
-
-            dm_logger.info("DataManager initialized successfully")
-
-        except Exception as e:
-            dm_logger.error(f"Failed to initialize DataManager: {e}")
-            raise
-
-    def _initialize_research_storage(self) -> None:
-        """初始化研究域独立存储。
-
-        该步骤是软依赖：
-        - 仅在 research_config.enabled 时执行
-        - 初始化失败只记录告警，不阻塞现有行情系统启动
-        """
+    def _initialize_research_storage(self, *, read_only: bool = False) -> None:
+        """初始化研究域独立存储（软依赖，失败仅记录告警）。"""
         if not self.research_config.enabled:
             return
-
         try:
             from research.storage import ResearchStorageManager
-            from research.company_profile.work_infra import (
-                ensure_business_profile_storage_ready,
-            )
 
             self.research_storage = ResearchStorageManager(self.research_config)
-            ensure_business_profile_storage_ready(self.research_storage)
+            if read_only:
+                from runtime.bootstrap import call_storage_initialize
+
+                call_storage_initialize(self.research_storage, read_only=True)
+            else:
+                from research.company_profile.work_infra import (
+                    ensure_business_profile_storage_ready,
+                )
+
+                ensure_business_profile_storage_ready(self.research_storage)
             dm_logger.info(
-                "[DataManager] Research storage initialized: %s",
+                "[DataManager] Research storage initialized: %s (read_only=%s)",
                 self.research_config.storage.db_path,
+                read_only,
             )
         except Exception as e:
             dm_logger.warning(
@@ -1686,7 +1652,12 @@ class DataManager:
 
         return self.research_storage
 
-    def _initialize_futures_storage(self) -> None:
+    def _initialize_futures_storage(
+        self,
+        *,
+        seed_master_data: bool = True,
+        read_only: bool = False,
+    ) -> None:
         """Initialize dedicated futures-domain storage when configured."""
         if not self.research_config.enabled:
             return
@@ -1699,27 +1670,31 @@ class DataManager:
                 FuturesStorageManager,
                 default_futures_registry,
             )
+            from runtime.bootstrap import call_storage_initialize
 
             self.futures_storage = FuturesStorageManager(self.research_config)
-            self.futures_storage.initialize()
-            registry = default_futures_registry(module_cfg)
-            self.futures_storage.upsert_categories(registry.get("categories", []))
-            self.futures_storage.upsert_instruments_and_series(
-                registry["instruments"],
-                registry["series"],
-            )
-            self.futures_storage.upsert_source_manifests(
-                registry.get("source_manifests", []),
-            )
-            calendar_cfg = (module_cfg.get("master_data") or {}).get("calendar") or {}
-            if calendar_cfg.get("seed_on_initialize", False):
-                FuturesTradingDayGovernanceService(
-                    self.futures_storage,
-                    module_cfg,
-                ).bootstrap_estimated_calendar()
+            call_storage_initialize(self.futures_storage, read_only=read_only)
+            if seed_master_data:
+                registry = default_futures_registry(module_cfg)
+                self.futures_storage.upsert_categories(registry.get("categories", []))
+                self.futures_storage.upsert_instruments_and_series(
+                    registry["instruments"],
+                    registry["series"],
+                )
+                self.futures_storage.upsert_source_manifests(
+                    registry.get("source_manifests", []),
+                )
+                calendar_cfg = (module_cfg.get("master_data") or {}).get("calendar") or {}
+                if calendar_cfg.get("seed_on_initialize", False):
+                    FuturesTradingDayGovernanceService(
+                        self.futures_storage,
+                        module_cfg,
+                    ).bootstrap_estimated_calendar()
             dm_logger.info(
-                "[DataManager] Futures storage initialized: %s",
+                "[DataManager] Futures storage initialized: %s (seed=%s, read_only=%s)",
                 self.futures_storage.db_path,
+                seed_master_data,
+                read_only,
             )
         except Exception as e:
             dm_logger.warning(
@@ -1742,7 +1717,12 @@ class DataManager:
             raise RuntimeError("futures storage is not initialized")
         return self.futures_storage
 
-    def _initialize_fx_storage(self) -> None:
+    def _initialize_fx_storage(
+        self,
+        *,
+        seed_master_data: bool = True,
+        read_only: bool = False,
+    ) -> None:
         """Initialize dedicated FX-domain storage when configured."""
         if not self.research_config.enabled:
             return
@@ -1751,13 +1731,17 @@ class DataManager:
             return
         try:
             from research.fx_market_data import FxMasterDataService, FxStorageManager
+            from runtime.bootstrap import call_storage_initialize
 
             self.fx_storage = FxStorageManager(self.research_config)
-            self.fx_storage.initialize()
-            FxMasterDataService(self.fx_storage, module_cfg).sync()
+            call_storage_initialize(self.fx_storage, read_only=read_only)
+            if seed_master_data:
+                FxMasterDataService(self.fx_storage, module_cfg).sync()
             dm_logger.info(
-                "[DataManager] FX storage initialized: %s",
+                "[DataManager] FX storage initialized: %s (seed=%s, read_only=%s)",
                 self.fx_storage.db_path,
+                seed_master_data,
+                read_only,
             )
         except Exception as e:
             dm_logger.warning(
@@ -1780,7 +1764,12 @@ class DataManager:
             raise RuntimeError("FX storage is not initialized")
         return self.fx_storage
 
-    def _initialize_special_commodity_storage(self) -> None:
+    def _initialize_special_commodity_storage(
+        self,
+        *,
+        seed_master_data: bool = True,
+        read_only: bool = False,
+    ) -> None:
         """Initialize isolated special-commodity tables in the futures-domain DB."""
         if not self.research_config.enabled:
             return
@@ -1793,16 +1782,20 @@ class DataManager:
                 SpecialCommodityMasterDataService,
                 SpecialCommodityStorageManager,
             )
+            from runtime.bootstrap import call_storage_initialize
 
             self.special_commodity_storage = SpecialCommodityStorageManager(self.research_config)
-            self.special_commodity_storage.initialize()
-            SpecialCommodityMasterDataService(
-                self.special_commodity_storage,
-                special_cfg,
-            ).sync()
+            call_storage_initialize(self.special_commodity_storage, read_only=read_only)
+            if seed_master_data:
+                SpecialCommodityMasterDataService(
+                    self.special_commodity_storage,
+                    special_cfg,
+                ).sync()
             dm_logger.info(
-                "[DataManager] Special commodity storage initialized: %s",
+                "[DataManager] Special commodity storage initialized: %s (seed=%s, read_only=%s)",
                 self.special_commodity_storage.db_path,
+                seed_master_data,
+                read_only,
             )
         except Exception as e:
             dm_logger.warning(
@@ -11261,6 +11254,8 @@ class DataManager:
                 await db.close_async()
         except Exception as e:
             dm_logger.error(f"[DataManager] Error closing database connections: {e}")
+        self._initialized = False
+        self._init_components.clear()
 
     @log_execution("DataManager", "download_all_historical_data")
     async def download_all_historical_data(self, exchanges: Optional[List[str]] = None,
@@ -13785,7 +13780,7 @@ class DataManager:
 
             # 获取该股票的主要数据源
             exchange = instrument_info.get('exchange')
-            primary_source = self.source_factory.get_primary_source(exchange)
+            primary_source = await self.source_factory.ensure_primary_source_ready(exchange) if hasattr(self.source_factory, 'ensure_primary_source_ready') else self.source_factory.get_primary_source(exchange)
 
             if not primary_source:
                 dm_logger.error(f"[DataManager] No data source available for exchange: {exchange}")
@@ -19684,7 +19679,7 @@ class DataManager:
         )
 
         # 获取 pytdx 实例
-        pytdx_source = self.source_factory._find_source_by_base_name('pytdx')
+        pytdx_source = self.source_factory._find_source_by_base_name('pytdx') or (await self.source_factory.ensure_source_ready('pytdx') if hasattr(self.source_factory, 'ensure_source_ready') else None)
         if not pytdx_source or not pytdx_source.factor_engine:
             dm_logger.warning(
                 "[DataManager] Phase 2.5: pytdx source not available, skipping audit"
@@ -20057,7 +20052,7 @@ class DataManager:
         if dry_run:
             return result
 
-        source_instance = self.source_factory._find_source_by_base_name(normalized_source)
+        source_instance = self.source_factory._find_source_by_base_name(normalized_source) or (await self.source_factory.ensure_source_ready(normalized_source) if hasattr(self.source_factory, 'ensure_source_ready') else None)
         if source_instance is None:
             result.update({
                 "status": "failed",
@@ -37424,7 +37419,7 @@ class DataManager:
             if not getattr(self, 'source_factory', None):
                 from data_sources.source_factory import get_data_source_factory
                 self.source_factory = await get_data_source_factory(self.db_ops)
-            tdx_source = self.source_factory._find_source_by_base_name('pytdx')
+            tdx_source = self.source_factory._find_source_by_base_name('pytdx') or (await self.source_factory.ensure_source_ready('pytdx') if hasattr(self.source_factory, 'ensure_source_ready') else None)
         if not tdx_source or not hasattr(tdx_source, 'get_xdxr_events'):
             return {
                 'status': 'failed',

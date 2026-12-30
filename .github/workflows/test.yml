@@ -44,10 +44,8 @@ jobs:
         PYTEST_DEBUG_TEMPROOT: ${{ runner.temp }}/quote_bak
         PYTHONDONTWRITEBYTECODE: "1"
       run: |
-        # Stage 0A runs static AST fitness gates (Gates 1-4) under minimal core deps;
-        # Gate 5 (test_cold_startup_budget.py) runs via `make check-arch` locally and
-        # joins minimal CI once Stage 0B removes main.py heavy top-level imports.
-        python -m pytest -o cache_dir="${RUNNER_TEMP}/quote_bak/cache/pytest" tests/architecture/test_architecture_fitness.py -v
+        # Stage 0B enforces all 5 architecture fitness gates (including Gate 5 hard cold-startup budget)
+        python -m pytest -o cache_dir="${RUNNER_TEMP}/quote_bak/cache/pytest" tests/architecture/ -v
 
     - name: Run golden financial invariant suite
       env:

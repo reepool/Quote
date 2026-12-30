@@ -15,13 +15,7 @@ from datetime import datetime, date, timedelta, time
 from pathlib import Path
 from typing import List, Dict, Any, Optional, Union
 
-# Some tests and operator scripts import scheduler.tasks directly. Install the
-# proxy patch before project utility imports can pull in HTTP client stacks.
-from proxy_patch_bootstrap import install_akshare_proxy_patch as _install_akshare_proxy_patch
-
-_install_akshare_proxy_patch(required=False)
-
-from utils import scheduler_logger, config_manager, TelegramBot
+from utils import scheduler_logger, config_manager
 from .job_config import JobConfig
 from .database_backup import (
     BACKUP_STATUS_FAILED,
@@ -335,7 +329,7 @@ async def _run_index_constituent_history_stage(
     owns_source = False
     source_factory = getattr(data_manager, "source_factory", None)
     if source_factory is not None:
-        source = source_factory.get_source_instance("baostock", region="a_stock")
+        source = source_factory.get_source_instance("baostock", region="a_stock") or (await source_factory.ensure_source_ready("baostock", region="a_stock") if hasattr(source_factory, "ensure_source_ready") else None)
     if source is None:
         rate_limit = RateLimitConfig(
             max_requests_per_minute=int(source_config.get("max_requests_per_minute", 300)),
@@ -4790,13 +4784,19 @@ class ScheduledTasks:
     def __init__(self):
         self.config = config_manager
 
-        # Telegram调用
         self.bot_config = self.config.get_telegram_config()
         self.telegram_enabled = self.bot_config.enabled
-        self.bot = TelegramBot() if self.telegram_enabled else None
-
-        # 任务自追踪集合：无论通过调度器还是 Telegram /run 直接调用，都会被记录
+        self._bot = None
         self._active_tasks: set = set()
+    @property
+    def bot(self):
+        if self._bot is None and self.telegram_enabled:
+            from utils import TelegramBot
+            self._bot = TelegramBot()
+        return self._bot
+    @bot.setter
+    def bot(self, value):
+        self._bot = value
 
     async def initialize(self, debug=False):
         """初始化定时任务"""

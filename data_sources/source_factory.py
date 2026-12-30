@@ -3,48 +3,58 @@ data source factory for the quote system.
 Manages different data sources and provides unified interface with support for comprehensive features.
 """
 
-# Ensure the AkShare proxy patch is installed before importing concrete data
-# sources. Some of them import requests/yfinance at module import time.
-from proxy_patch_bootstrap import install_akshare_proxy_patch as _install_akshare_proxy_patch
-
-_install_akshare_proxy_patch(required=False)
-
 import asyncio
 import urllib.error
-from typing import Dict, Iterable, List, Optional, Any, Sequence
+from typing import TYPE_CHECKING, Dict, Iterable, List, Optional, Any, Sequence
 from datetime import datetime, date
-import requests
+from weakref import WeakKeyDictionary
 
 from utils import ds_logger, config_manager
 from utils.logging_manager import LogContext
-from database.operations import DatabaseOperations
-from database.models import Instrument, DailyQuote, TradingCalendar
 from utils.exceptions import ConfigurationError, ErrorCodes
 
+if TYPE_CHECKING:
+    from database.operations import DatabaseOperations
+
 from .base_source import BaseDataSource, RateLimitConfig
-from .yfinance_source import YFinanceSource
-from .akshare_source import AkShareSource
-from .tushare_source import TushareSource
-from .baostock_source import BaostockSource
-from .tdx_source import TdxSource
-from .pytdxdata_source import PytdxDataSource
-from .tencent_source import TencentSource
-from .official_index_source import CNIndexSource, CSIndexSource
-from .a_share_official_stock_master import AShareOfficialStockMasterSource
-from .hkex_calendar_source import HKEXOfficialCalendarSource
+from .source_registry import (
+    ProviderProbeCoordinator,
+    SourceActivationState,
+    SourceSpec,
+    activate_source_on_factory,
+    instantiate_source,
+    is_requests_transport_error,
+    register_specs_on_factory,
+    resolve_source_spec,
+    sync_factor_route_instances_on_factory,
+)
 from utils.exchange_utils import exchange_mapper
 
 
 class DataSourceFactory:
     """data source factory class with comprehensive features"""
 
-    def __init__(self, db_operations: DatabaseOperations):
+    def __init__(self, db_operations: "DatabaseOperations"):
         self.config = config_manager
         self.db_ops = db_operations
         self.sources: Dict[str, BaseDataSource] = {}
 
         # 使用工具函数的映射器
         self.exchange_mapper = exchange_mapper
+
+        # 纯内存注册的源规格与按需懒激活状态（避免启动期实例化重型 provider）
+        self._source_specs: Dict[str, SourceSpec] = {}
+        self._region_source_specs: Dict[str, List[SourceSpec]] = {}
+        self._spec_by_region: Dict[str, Dict[str, SourceSpec]] = {}
+        self._factor_route_specs: Dict[str, Dict[str, Any]] = {}
+        self._activation_states: Dict[str, SourceActivationState] = {}
+        self._activation_locks_by_loop: "WeakKeyDictionary[asyncio.AbstractEventLoop, Dict[tuple[str, str], asyncio.Lock]]" = (
+            WeakKeyDictionary()
+        )
+        self.activation_failure_cooldown_sec: float = 60.0
+        self.probe_coordinator = ProviderProbeCoordinator(
+            default_cooldown_seconds=self.activation_failure_cooldown_sec
+        )
 
         # 已初始化的数据源实例索引
         self.region_sources: Dict[str, List[BaseDataSource]] = {}
@@ -69,212 +79,119 @@ class DataSourceFactory:
         self.last_daily_data_diagnostic: Dict[str, Any] = {}
         self.last_instrument_list_diagnostics: Dict[tuple[str, tuple[str, ...]], Dict[str, Any]] = {}
 
-    async def initialize(self):
-        """初始化所有数据源"""
+    async def initialize(self, *, activate_eagerly: bool = False):
+        """注册数据源配置并校验路由；默认仅纯内存注册、零联网，按需懒激活。"""
         try:
-            ds_logger.info("[DataSourceFactory] Initializing data sources...")
-
-            # 获取配置
-            data_config = self.config.get('data_sources', {})
-            sources_config = self.config.get('data_sources_config', {})
-            routing_config = self.config.get('routing', {})
-            self.routing = routing_config if isinstance(routing_config, dict) else {}
-
-            # 遍历所有数据源配置
-            for source_name, source_config in sources_config.items():
-                # 跳过非数据源区块的全局配置选项（如 health_check_timeout_sec 等数字或布尔值）
-                if not isinstance(source_config, dict):
-                    continue
-                    
-                if not source_config.get('enabled', False):
-                    ds_logger.info(f"[DataSourceFactory] Skipping disabled source: {source_name}")
-                    continue
-
-                # 获取数据源限流配置
-                rate_limit_config = self._get_rate_limit_config_for_source(source_name)
-
-                # 获取数据源支持的地区
-                supported_regions = source_config.get('exchanges_supported', [])
-                instrument_types_supported = source_config.get('instrument_types_supported', [])
-
-                # 为每个启用的地区创建数据源实例
-                for region in supported_regions:
-                    if region is None:
-                        continue
-
-                    # 检查该地区是否启用
-                    if not data_config.get(region, {}).get('enabled', False):
-                        ds_logger.info(f"[DataSourceFactory] Skipping {region} for {source_name} (region disabled)")
-                        continue
-
-                    # 为数据源命名
-                    source_instance_name = f"{source_name}_{region}"
-
-                    # 创建数据源实例
-                    try:
-                        source_instance = self._create_source_instance(
-                            source_name, source_instance_name, source_config,
-                            rate_limit_config
-                        )
-                        if source_instance is None:
-                            continue
-
-                        await source_instance.initialize()
-                        source_instance.supported_exchanges = (
-                            self.exchange_mapper.get_exchanges_from_region(region)
-                            or getattr(source_instance, 'supported_exchanges', [])
-                        )
-                        source_instance.supported_regions = [region]
-                        source_instance.instrument_types_supported = [
-                            item.lower() for item in instrument_types_supported
-                            if isinstance(item, str) and item
-                        ]
-                        self.sources[source_instance_name] = source_instance
-
-                        self.region_sources.setdefault(region, []).append(source_instance)
-                        self.source_instances_by_region.setdefault(region, {})[source_name] = source_instance
-                        ds_logger.info(
-                            f"[DataSourceFactory] Initialized {source_instance_name} for {region}: "
-                            f"exchanges={source_instance.supported_exchanges}"
-                        )
-
-                    except Exception as e:
-                        ds_logger.error(f"[DataSourceFactory] Failed to initialize {source_instance_name}: {e}")
-                        continue
-
-            # 4. 校验路由配置并初始化因子路由
+            ds_logger.info(
+                "[DataSourceFactory] Registering data sources (activate_eagerly=%s)...",
+                activate_eagerly,
+            )
+            register_specs_on_factory(self, ds_logger)
             self._validate_routing_config()
             self._init_factor_routes()
-
-            ds_logger.info(f"[DataSourceFactory] Initialized {len(self.sources)} data sources")
+            if activate_eagerly:
+                await self.activate_all_sources()
             ds_logger.info(
-                f"[DataSourceFactory] 路由摘要: "
-                f"daily={list(self.routing.get('daily', {}).keys())}, "
-                f"instrument_list={list(self.routing.get('instrument_list', {}).keys())}, "
-                f"calendar={list(self.routing.get('calendar', {}).keys())}, "
-                f"factor={list(self.factor_routes.keys())}"
+                "[DataSourceFactory] Registered %s data sources (%s active); "
+                "routes: daily=%s, instrument_list=%s, calendar=%s, factor=%s",
+                len(self._source_specs),
+                len(self.sources),
+                list(self.routing.get('daily', {}).keys()),
+                list(self.routing.get('instrument_list', {}).keys()),
+                list(self.routing.get('calendar', {}).keys()),
+                list(self.factor_routes.keys()),
             )
-
         except Exception as e:
             ds_logger.error(f"[DataSourceFactory] Failed to initialize data sources: {e}")
             raise
+
+    def _resolve_source_spec(
+        self, source_name: str, region: Optional[str] = None
+    ) -> Optional[SourceSpec]:
+        return resolve_source_spec(
+            self._source_specs, self._spec_by_region, source_name, region=region
+        )
+
+    def get_source_activation_state(self, instance_name: str) -> Optional[SourceActivationState]:
+        """返回指定实例当前的懒激活/熔断状态。"""
+        return self._activation_states.get(instance_name)
+
+    async def ensure_source_ready(
+        self, source_name: str, region: Optional[str] = None, *, force: bool = False
+    ) -> Optional[BaseDataSource]:
+        """并发安全、幂等地按需激活指定 (source_name, region) 数据源。"""
+        return await activate_source_on_factory(
+            self, source_name, region=region, force=force, logger=ds_logger
+        )
+
+    async def ensure_region_sources_ready(self, region: str) -> List[BaseDataSource]:
+        """按需激活指定 region 下所有已注册的数据源（单源失败隔离降级）。"""
+        ready: List[BaseDataSource] = []
+        seen: set[int] = set()
+        for spec in self._region_source_specs.get(region, []):
+            source = await self.ensure_source_ready(spec.source_name, region=region)
+            if source is not None and id(source) not in seen:
+                ready.append(source)
+                seen.add(id(source))
+        for source in self.region_sources.get(region, []):
+            if id(source) not in seen:
+                ready.append(source)
+                seen.add(id(source))
+        return ready
+
+    async def activate_all_sources(self) -> List[BaseDataSource]:
+        """显式预热激活全部已注册数据源（用于 activate_eagerly=True 或预热任务）。"""
+        activated: List[BaseDataSource] = []
+        for region in list(self._region_source_specs.keys()):
+            activated.extend(await self.ensure_region_sources_ready(region))
+        return activated
+
+    async def _ensure_route_sources_ready(
+        self,
+        route_names: Sequence[str],
+        *,
+        exchange: Optional[str] = None,
+        region: Optional[str] = None,
+    ) -> None:
+        if region is None and exchange:
+            region = self.exchange_mapper.get_region_from_exchange(exchange.upper())
+        for source_name in route_names:
+            await self.ensure_source_ready(source_name, region=region)
 
     def _create_source_instance(
         self, source_name: str, instance_name: str,
         source_config: dict, rate_limit_config: RateLimitConfig
     ) -> Optional[BaseDataSource]:
-        """根据数据源名称创建实例"""
-        if source_name == 'pytdx':
-            return TdxSource(
-                instance_name, rate_limit_config,
-                pool_size=source_config.get('connection_pool_size', 3),
-                connection_timeout=source_config.get('connection_timeout_sec', 10),
-                ip_refresh_hours=source_config.get('ip_refresh_interval_hours', 24),
-                batch_size=source_config.get('batch_size', 800),
-                host_probe_workers=source_config.get('host_probe_workers', 16),
-                host_probe_timeout_sec=source_config.get('host_probe_timeout_sec', 0.7),
-                host_refresh_deadline_sec=source_config.get('host_refresh_deadline_sec', 8),
-            )
-        elif source_name == 'pytdxdata':
-            return PytdxDataSource(instance_name, rate_limit_config, config=source_config)
-        elif source_name == 'baostock':
-            connection_timeout = source_config.get(
-                'connection_timeout',
-                source_config.get('connection_timeout_sec', 30.0),
-            )
-            login_timeout = source_config.get('login_timeout', connection_timeout)
-            return BaostockSource(
-                instance_name,
-                rate_limit_config,
-                connection_timeout_seconds=connection_timeout,
-                login_timeout_seconds=login_timeout,
-                daily_request_safety_limit=source_config.get(
-                    'daily_request_safety_limit',
-                    min(rate_limit_config.max_requests_per_day, 40000),
-                ),
-                usage_state_path=source_config.get(
-                    'usage_state_path',
-                    'data/runtime/baostock/api_usage.json',
-                ),
-                session_lock_path=source_config.get(
-                    'session_lock_path',
-                    'data/runtime/baostock/session.lock',
-                ),
-            )
-        elif source_name == 'akshare':
-            return AkShareSource(instance_name, rate_limit_config)
-        elif source_name == 'yfinance':
-            return YFinanceSource(instance_name, rate_limit_config)
-        elif source_name == 'tushare':
-            return TushareSource(instance_name, rate_limit_config)
-        elif source_name == 'tencent':
-            return TencentSource(instance_name, rate_limit_config, config=source_config)
-        elif source_name == 'cnindex':
-            return CNIndexSource(instance_name, rate_limit_config, config=source_config)
-        elif source_name == 'csindex':
-            return CSIndexSource(instance_name, rate_limit_config, config=source_config)
-        elif source_name == 'exchange_official':
-            return AShareOfficialStockMasterSource(
-                instance_name,
-                rate_limit_config,
-                config=source_config,
-            )
-        elif source_name == 'hkex_official':
-            return HKEXOfficialCalendarSource(
-                instance_name,
-                rate_limit_config,
-                config=source_config,
-            )
-        else:
-            ds_logger.warning(f"[DataSourceFactory] Unknown source type: {source_name}")
-            return None
+        """根据数据源名称懒加载并创建实例。"""
+        return instantiate_source(
+            source_name, instance_name, source_config, rate_limit_config, logger=ds_logger
+        )
+
+    def _sync_factor_route_instances(self, exchange: Optional[str] = None) -> None:
+        sync_factor_route_instances_on_factory(self, ds_logger, exchange=exchange)
 
     def _init_factor_routes(self):
         """初始化因子路由 — 按 exchange 而非 region"""
         factor_config = self.routing.get('factor', {})
+        self._factor_route_specs.clear()
         if not factor_config:
             ds_logger.warning("[DataSourceFactory] No routing.factor config found")
             return
-
         for exchange, cfg in factor_config.items():
-            route: Dict[str, Any] = {
-                'primary_instance': None,
-                'validator_instance': None,
-                'fallback_instance': None,
-            }
-
-            # 查找 primary/fallback 实例 (按基名称匹配)
             primary_name = cfg.get('primary')
             fallback_name = cfg.get('fallback')
             validator_name = cfg.get('validator')
-
-            if primary_name:
-                route['primary_instance'] = self._get_source_instance(primary_name, exchange=exchange)
-            if fallback_name:
-                route['fallback_instance'] = self._get_source_instance(fallback_name, exchange=exchange)
-
-            if route['primary_instance'] is None and route['fallback_instance'] is not None:
+            self._factor_route_specs[exchange] = {
+                'primary': primary_name,
+                'fallback': fallback_name,
+                'validator': validator_name,
+            }
+            self._sync_factor_route_instances(exchange)
+            if validator_name == 'tdx_xdxr' and self.factor_routes[exchange]['validator_instance'] is None:
                 ds_logger.warning(
-                    f"[DataSourceFactory] factor_route[{exchange}] primary {primary_name} unavailable; "
-                    f"promoting fallback {fallback_name} to primary"
+                    f"[DataSourceFactory] tdx_xdxr validator requested for {exchange} "
+                    f"but pytdx source not available"
                 )
-                route['primary_instance'] = route['fallback_instance']
-                route['fallback_instance'] = None
-
-            # validator: tdx_xdxr 是特殊的 — 从 pytdx source 内部获取 factor_engine
-            if validator_name == 'tdx_xdxr':
-                pytdx_source = self._get_source_instance('pytdx', exchange=exchange)
-                if pytdx_source and hasattr(pytdx_source, 'factor_engine'):
-                    route['validator_instance'] = pytdx_source.factor_engine
-                else:
-                    ds_logger.warning(
-                        f"[DataSourceFactory] tdx_xdxr validator requested for {exchange} "
-                        f"but pytdx source not available"
-                    )
-            elif validator_name:
-                route['validator_instance'] = self._get_source_instance(validator_name, exchange=exchange)
-
-            self.factor_routes[exchange] = route
             ds_logger.info(
                 f"[DataSourceFactory] factor_route[{exchange}]: "
                 f"primary={primary_name}, validator={validator_name}, fallback={fallback_name}"
@@ -396,15 +313,20 @@ class DataSourceFactory:
         region: Optional[str] = None,
         instrument_type: Optional[str] = None,
         route_label: str,
-    ) -> List[BaseDataSource]:
-        """Resolve configured route names into currently available source instances."""
-
-        resolved_sources: List[BaseDataSource] = []
+        allow_specs: bool = False,
+    ) -> List[Any]:
+        """Resolve configured route names into live instances (or specs during validation)."""
+        resolved_sources: List[Any] = []
         seen_ids = set()
         skipped_sources: List[str] = []
+        lookup_region = region or (
+            self.exchange_mapper.get_region_from_exchange(exchange.upper()) if exchange else None
+        )
 
         for source_name in route_names:
             source = self._get_source_instance(source_name, exchange=exchange, region=region)
+            if source is None and allow_specs:
+                source = self._resolve_source_spec(source_name, region=lookup_region)
             if source is None:
                 skipped_sources.append(f"{source_name}(unavailable)")
                 continue
@@ -484,8 +406,12 @@ class DataSourceFactory:
         )
 
     def get_available_sources(self) -> List[str]:
-        """获取所有可用的数据源名称"""
-        return list(self.sources.keys())
+        """获取所有可用的数据源名称（含已注册但尚未懒激活的源）"""
+        names = list(self.sources.keys())
+        for name in self._source_specs.keys():
+            if name not in self.sources:
+                names.append(name)
+        return names
 
     def get_source(self, exchange: str) -> BaseDataSource:
         """根据交易所获取数据源"""
@@ -505,6 +431,15 @@ class DataSourceFactory:
                 raise
             return None
         return source_chain[0] if source_chain else None
+
+    async def ensure_primary_source_ready(
+        self, exchange: str, instrument_type: str = 'stock', strict: bool = False
+    ) -> Optional[BaseDataSource]:
+        """按需激活并返回目标交易所的主要数据源。"""
+        region = self.exchange_mapper.get_region_from_exchange(exchange)
+        if region:
+            await self.ensure_region_sources_ready(region)
+        return self.get_primary_source(exchange, instrument_type=instrument_type, strict=strict)
 
     def get_backup_source(self, exchange: str, instrument_type: str = 'stock') -> Optional[BaseDataSource]:
         """获取第一个备用数据源"""
@@ -699,10 +634,8 @@ class DataSourceFactory:
                     ConnectionError,
                     TimeoutError,
                     asyncio.TimeoutError,
-                    requests.exceptions.Timeout,
-                    requests.exceptions.ConnectionError,
                 ),
-            ):
+            ) or is_requests_transport_error(current):
                 return True
 
             if isinstance(current, urllib.error.URLError):
@@ -1034,6 +967,7 @@ class DataSourceFactory:
                     exchange=exchange,
                     instrument_type=instrument_type,
                     route_label=f"routing.daily.{exchange}.{instrument_type}",
+                    allow_specs=True,
                 )
                 if not resolved_sources:
                     raise ConfigurationError(
@@ -1063,6 +997,7 @@ class DataSourceFactory:
                 names,
                 region=region,
                 route_label=f"routing.{scene}.{region}",
+                allow_specs=True,
             )
             if not resolved_sources:
                 raise ConfigurationError(
@@ -1089,11 +1024,22 @@ class DataSourceFactory:
                 continue
             primary_name = cfg.get('primary')
             fallback_name = cfg.get('fallback')
+            region = self.exchange_mapper.get_region_from_exchange(exchange.upper())
             primary_source = (
-                None if not primary_name else self._get_source_instance(primary_name, exchange=exchange)
+                None
+                if not primary_name
+                else (
+                    self._get_source_instance(primary_name, exchange=exchange)
+                    or self._resolve_source_spec(primary_name, region=region)
+                )
             )
             fallback_source = (
-                None if not fallback_name else self._get_source_instance(fallback_name, exchange=exchange)
+                None
+                if not fallback_name
+                else (
+                    self._get_source_instance(fallback_name, exchange=exchange)
+                    or self._resolve_source_spec(fallback_name, region=region)
+                )
             )
             if primary_name and primary_source is None:
                 ds_logger.warning(
@@ -1114,7 +1060,7 @@ class DataSourceFactory:
                 )
             validator_name = cfg.get('validator')
             if validator_name and validator_name != 'tdx_xdxr':
-                source = self._get_source_instance(validator_name, exchange=exchange)
+                source = self._get_source_instance(validator_name, exchange=exchange) or self._resolve_source_spec(validator_name, region=region)
                 if source is None:
                     ds_logger.warning(
                         "[DataSourceFactory] routing.factor.%s.validator unavailable: %s",
@@ -1165,6 +1111,7 @@ class DataSourceFactory:
 
         region = self.exchange_mapper.get_region_from_exchange(exchange)
         route_names = self._get_scene_route_names('instrument_list', region) if region else []
+        await self._ensure_route_sources_ready(route_names, exchange=exchange, region=region)
         route_label = f"routing.instrument_list.{region or exchange}"
         instrument_source_list = self._resolve_route_sources(
             route_names,
@@ -1440,7 +1387,8 @@ class DataSourceFactory:
 
     async def get_official_delisting_snapshot(self, exchange: str) -> Dict[str, Any]:
         """Read the configured official terminal source without fallback writes."""
-        source = self._get_source_instance('exchange_official', exchange=exchange)
+        region = self.exchange_mapper.get_region_from_exchange(exchange.upper())
+        source = await self.ensure_source_ready('exchange_official', region=region)
         if source is None or not callable(getattr(source, 'get_delisting_snapshot', None)):
             return {'rows': [], 'complete': False, 'errors': ['official terminal source unavailable']}
         return await source.get_delisting_snapshot(exchange)
@@ -2043,6 +1991,18 @@ class DataSourceFactory:
             "ignore_coverage_breaker": bool(ignore_coverage_breaker),
         }
 
+        route_names = self._get_daily_route_names(exchange, instrument_type)
+        if route_names:
+            target_names = route_names
+            if requested_names:
+                tokens = {self._normalize_retry_source_token(n) for n in requested_names}
+                selected = [
+                    name for idx, name in enumerate(route_names)
+                    if name.lower() in tokens or (idx == 0 and tokens & {'primary', 'official'})
+                ]
+                target_names = selected or route_names
+            await self._ensure_route_sources_ready(target_names, exchange=exchange)
+
         source_chain = self._get_daily_source_chain(exchange, instrument_type)
         if not source_chain:
             ds_logger.error(f"[DataSourceFactory] No data source configured for exchange: {exchange}")
@@ -2166,10 +2126,15 @@ class DataSourceFactory:
         exchange = exchange.upper()
 
         # ★ 直接用 exchange 查因子路由, 不经过 region 映射
+        region = self.exchange_mapper.get_region_from_exchange(exchange)
+        factor_spec = self._factor_route_specs.get(exchange) or self.routing.get('factor', {}).get(exchange, {})
         factor_cfg = self.factor_routes.get(exchange, {})
 
-        # 尝试因子主源
+        # 尝试因子主源（按需懒激活）
         primary = factor_cfg.get('primary_instance')
+        if primary is None and factor_spec.get('primary'):
+            primary = await self.ensure_source_ready(factor_spec['primary'], region=region)
+            factor_cfg = self.factor_routes.get(exchange, factor_cfg)
         if primary and hasattr(primary, 'get_adjustment_factors'):
             try:
                 factors = await primary.get_adjustment_factors(
@@ -2189,8 +2154,10 @@ class DataSourceFactory:
                     f"[DataSourceFactory] Factor primary failed for {exchange}: {e}"
                 )
 
-        # 尝试因子备用源
+        # 尝试因子备用源（仅在主源不可用、异常或返回 None 时按需懒激活）
         fallback = factor_cfg.get('fallback_instance')
+        if fallback is None and factor_spec.get('fallback'):
+            fallback = await self.ensure_source_ready(factor_spec['fallback'], region=region)
         if fallback and hasattr(fallback, 'get_adjustment_factors'):
             try:
                 factors = await fallback.get_adjustment_factors(
@@ -2237,6 +2204,9 @@ class DataSourceFactory:
 
     async def get_latest_daily_data(self, exchange: str, instrument_id: str, symbol: str) -> Dict[str, Any]:
         """获取最新日线数据"""
+        await self._ensure_route_sources_ready(
+            self._get_daily_route_names(exchange, 'stock'), exchange=exchange
+        )
         source = self.get_primary_source(exchange, strict=True)
         if not source:
             ds_logger.error(f"[DataSourceFactory] No data source for exchange: {exchange}")
@@ -2270,6 +2240,9 @@ class DataSourceFactory:
                            "batch_size": batch_size
                        }):
 
+            await self._ensure_route_sources_ready(
+                self._get_daily_route_names(exchange, 'stock'), exchange=exchange
+            )
             source = self.get_primary_source(exchange, strict=True)
             if not source:
                 ds_logger.error(f"No data source for exchange: {exchange}")
@@ -2309,6 +2282,9 @@ class DataSourceFactory:
     async def get_latest_data_batch(self, exchange: str, instruments: List[Dict[str, Any]],
                                  batch_size: int = 50) -> List[Dict[str, Any]]:
         """批量获取最新数据"""
+        await self._ensure_route_sources_ready(
+            self._get_daily_route_names(exchange, 'stock')[:1], exchange=exchange
+        )
         source = self.get_primary_source(exchange, strict=True)
         if not source:
             ds_logger.error(f"[DataSourceFactory] No data source for exchange: {exchange}")
@@ -2490,6 +2466,7 @@ class DataSourceFactory:
 
         region = self.exchange_mapper.get_region_from_exchange(exchange)
         route_names = self._get_scene_route_names('calendar', region) if region else []
+        await self._ensure_route_sources_ready(route_names, region=region)
         calendar_source_list = [
             self._get_source_instance(source_name, region=region)
             for source_name in route_names
@@ -2627,6 +2604,13 @@ class DataSourceFactory:
         self.sources.clear()
         self.region_sources.clear()
         self.source_instances_by_region.clear()
+        self._source_specs.clear()
+        self._region_source_specs.clear()
+        self._spec_by_region.clear()
+        self._factor_route_specs.clear()
+        self._activation_states.clear()
+        self._activation_locks_by_loop.clear()
+        self.probe_coordinator.reset()
         self.factor_routes.clear()
         self.routing.clear()
         self.trading_calendar_cache.clear()
@@ -2643,10 +2627,17 @@ class DataSourceFactory:
 # 全局数据源工厂实例
 data_source_factory = None
 
-async def get_data_source_factory(db_operations: DatabaseOperations) -> "DataSourceFactory":
-    """获取数据源工厂实例（单例模式）"""
+
+async def get_data_source_factory(
+    db_operations: "DatabaseOperations",
+    *,
+    activate_eagerly: bool = False,
+) -> "DataSourceFactory":
+    """获取数据源工厂实例（单例模式，默认仅纯内存注册）"""
     global data_source_factory
     if data_source_factory is None:
         data_source_factory = DataSourceFactory(db_operations)
-        await data_source_factory.initialize()
+        await data_source_factory.initialize(activate_eagerly=activate_eagerly)
+    elif activate_eagerly:
+        await data_source_factory.activate_all_sources()
     return data_source_factory

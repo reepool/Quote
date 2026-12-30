@@ -28,35 +28,33 @@ from .middleware import setup_middleware
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
-    """应用生命周期管理"""
+    """应用生命周期管理（经显式组合根 AppRuntime 幂等启停）。"""
     api_logger.info("[API] Starting Quote System API...")
     load_project_environment()
 
-    # 启动时初始化
+    from runtime.bootstrap import RuntimeMode, get_app_runtime
+
+    runtime = get_app_runtime()
+    runtime.register_annual_profile_app(app)
+
+    # 幂等初始化纯只读 ApiRuntime；若 main.py full 已初始化则复用不重复执行
     try:
-        from data_manager import data_manager
-        await data_manager.initialize()
-        api_logger.info("[API] DataManager initialized successfully")
+        await runtime.initialize(mode=RuntimeMode.API_READONLY)
+        api_logger.info("[API] AppRuntime initialized successfully")
     except Exception as e:
-        api_logger.error(f"[API] Failed to initialize DataManager: {e}")
+        api_logger.error(f"[API] Failed to initialize AppRuntime: {e}")
         # 不阻止应用启动，但记录错误
 
     initialize_annual_profile_tasks(app)
     try:
         yield
     finally:
-        # Join the real task before DataManager/storage teardown; never leave a
-        # detached stage thread sending requests after the API worker exits.
+        # AppRuntime.close() joins annual-profile tasks before DB/LLM teardown.
+        api_logger.info("[API] Shutting down Quote System API...")
         try:
-            await close_annual_profile_tasks(app)
-        finally:
-            api_logger.info("[API] Shutting down Quote System API...")
-            try:
-                from data_manager import data_manager
-                if hasattr(data_manager, 'close'):
-                    await data_manager.close()
-            except Exception as e:
-                api_logger.error(f"[API] Error during shutdown: {e}")
+            await runtime.close()
+        except Exception as e:
+            api_logger.error(f"[API] Error during shutdown: {e}")
 
 
 # 创建FastAPI应用

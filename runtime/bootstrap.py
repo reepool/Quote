@@ -1,0 +1,635 @@
+"""Explicit runtime composition root with idempotent init and symmetric shutdown."""
+
+from __future__ import annotations
+
+import asyncio
+import inspect
+import logging
+import os
+import sys
+from dataclasses import dataclass
+from enum import Enum
+from pathlib import Path
+from typing import Any, FrozenSet, Optional, Set
+
+logger = logging.getLogger("runtime.bootstrap")
+
+
+class RuntimeMode(str, Enum):
+    """Supported process assembly profiles."""
+
+    API_READONLY = "api_readonly"
+    SCHEDULER = "scheduler"
+    CLI = "cli"
+    FULL = "full"
+    WORKER = "worker"
+
+
+@dataclass(frozen=True)
+class RuntimeCapabilities:
+    """Explicit capability flags governing what a runtime initializes."""
+
+    domains: Optional[FrozenSet[str]] = None
+    include_data_sources: bool = True
+    seed_master_data: bool = True
+    load_progress: bool = True
+    read_only_storage: bool = False
+
+    @classmethod
+    def default_for_mode(cls, mode: RuntimeMode) -> "RuntimeCapabilities":
+        """Return minimal default capabilities for a runtime mode."""
+        if mode == RuntimeMode.API_READONLY:
+            return cls(
+                domains=None,
+                include_data_sources=False,
+                seed_master_data=False,
+                load_progress=False,
+                read_only_storage=True,
+            )
+        if mode == RuntimeMode.CLI:
+            return cls(
+                domains=None,
+                include_data_sources=True,
+                seed_master_data=False,
+                load_progress=True,
+                read_only_storage=False,
+            )
+        return cls(
+            domains=None,
+            include_data_sources=True,
+            seed_master_data=True,
+            load_progress=True,
+            read_only_storage=False,
+        )
+
+
+def _accepts_keyword(func: Any, keyword: str) -> bool:
+    """Return True if callable accepts the given keyword argument."""
+    try:
+        signature = inspect.signature(func)
+    except (TypeError, ValueError):
+        return False
+    for param in signature.parameters.values():
+        if param.kind == inspect.Parameter.VAR_KEYWORD:
+            return True
+        if param.name == keyword and param.kind in (
+            inspect.Parameter.POSITIONAL_OR_KEYWORD,
+            inspect.Parameter.KEYWORD_ONLY,
+        ):
+            return True
+    return False
+
+
+def call_storage_initialize(storage: Any, *, read_only: bool) -> Any:
+    """Invoke ``storage.initialize`` compatibly with optional ``read_only`` support.
+
+    When ``storage.initialize`` supports a ``read_only`` keyword argument, it is
+    forwarded verbatim. Otherwise, ``initialize()`` is only called when
+    ``read_only`` is False so read-only startup never triggers implicit DDL writes.
+    """
+    init_fn = getattr(storage, "initialize", None)
+    if not callable(init_fn):
+        return None
+    if _accepts_keyword(init_fn, "read_only"):
+        return init_fn(read_only=read_only)
+    if not read_only:
+        return init_fn()
+    logger.debug(
+        "[Runtime] Skipping %s.initialize() in read-only mode (no read_only parameter)",
+        type(storage).__name__,
+    )
+    return None
+
+
+def _get_loop_lock(owner: Any) -> asyncio.Lock:
+    """Return an asyncio.Lock bound to the currently running event loop."""
+    loop_id = id(asyncio.get_running_loop())
+    lock = getattr(owner, "_init_lock", None)
+    if lock is None or getattr(owner, "_init_lock_loop_id", None) != loop_id:
+        lock = asyncio.Lock()
+        owner._init_lock = lock
+        owner._init_lock_loop_id = loop_id
+    return lock
+
+
+def _resolve_dm_flags(
+    *,
+    mode: str,
+    include_data_sources: Optional[bool],
+    load_progress: Optional[bool],
+    seed_master_data: Optional[bool],
+) -> tuple[str, bool, bool, bool, bool]:
+    normalized_mode = str(mode or "full_sync").strip().lower()
+    if normalized_mode == "readonly_api":
+        read_only = True
+        eff_sources = False if include_data_sources is None else bool(include_data_sources)
+        eff_progress = False if load_progress is None else bool(load_progress)
+        eff_seed = False if seed_master_data is None else bool(seed_master_data)
+    elif normalized_mode == "full_sync":
+        read_only = False
+        eff_sources = True if include_data_sources is None else bool(include_data_sources)
+        eff_progress = True if load_progress is None else bool(load_progress)
+        eff_seed = True if seed_master_data is None else bool(seed_master_data)
+    else:
+        raise ValueError(f"Unsupported DataManager initialize mode: {mode!r}")
+    return normalized_mode, read_only, eff_sources, eff_progress, eff_seed
+
+
+def _call_storage_hook(hook: Any, **kwargs: Any) -> None:
+    """Call a DataManager storage initializer forwarding only accepted keywords."""
+    filtered = {k: v for k, v in kwargs.items() if _accepts_keyword(hook, k)}
+    hook(**filtered)
+
+
+async def initialize_data_manager(
+    dm: Any,
+    *,
+    mode: str = "full_sync",
+    include_data_sources: Optional[bool] = None,
+    load_progress: Optional[bool] = None,
+    seed_master_data: Optional[bool] = None,
+) -> None:
+    """Idempotent, mode-aware initializer extracted from ``DataManager.initialize``."""
+    from utils import dm_logger
+
+    norm_mode, read_only, eff_sources, eff_progress, eff_seed = _resolve_dm_flags(
+        mode=mode,
+        include_data_sources=include_data_sources,
+        load_progress=load_progress,
+        seed_master_data=seed_master_data,
+    )
+
+    lock = _get_loop_lock(dm)
+    async with lock:
+        components: Set[str] = getattr(dm, "_init_components", None)
+        if components is None:
+            components = set()
+            dm._init_components = components
+
+        need_base = "base" not in components
+        need_writable = (not read_only) and ("writable_storage" not in components)
+        need_seed = eff_seed and ("master_data_seed" not in components)
+        need_sources = eff_sources and ("data_sources" not in components)
+        need_progress = eff_progress and ("progress" not in components)
+
+        if (
+            getattr(dm, "_initialized", False)
+            and not need_base
+            and not need_writable
+            and not need_seed
+            and not need_sources
+            and not need_progress
+        ):
+            dm_logger.debug(
+                "[DataManager] Already initialized with required capabilities (mode=%s)",
+                norm_mode,
+            )
+            return
+
+        try:
+            dm_logger.info(
+                "Initializing DataManager components (mode=%s, sources=%s, seed=%s, progress=%s)...",
+                norm_mode,
+                eff_sources,
+                eff_seed,
+                eff_progress,
+            )
+
+            if not read_only and (need_base or need_writable):
+                data_dir = dm.data_config.get("data_dir", "data")
+                os.makedirs(data_dir, exist_ok=True)
+                os.makedirs(os.path.join(data_dir, "backups"), exist_ok=True)
+                os.makedirs(os.path.join(data_dir, "reports"), exist_ok=True)
+
+            if need_base or need_writable:
+                db_ops = getattr(dm, "db_ops", None)
+                if db_ops is not None:
+                    db = getattr(db_ops, "db", None)
+                    needs_db_init = not getattr(db_ops, "SessionLocal", None) or (
+                        not read_only
+                        and db is not None
+                        and not getattr(db, "_schema_initialized", True)
+                    )
+                    if needs_db_init:
+                        if _accepts_keyword(db_ops.initialize, "read_only"):
+                            await db_ops.initialize(read_only=read_only)
+                        elif read_only and db is not None:
+                            call_storage_initialize(db, read_only=True)
+                            db_ops.engine = db.sync_engine
+                            db_ops.async_engine = db.async_engine
+                            db_ops.SessionLocal = db.SessionLocal
+                            db_ops.AsyncSessionLocal = db.TaskAsyncSessionLocal
+                        else:
+                            await db_ops.initialize()
+
+            if need_base or need_writable:
+                _call_storage_hook(dm._initialize_research_storage, read_only=read_only)
+
+            if need_base or need_writable or need_seed:
+                _call_storage_hook(
+                    dm._initialize_futures_storage,
+                    seed_master_data=eff_seed,
+                    read_only=read_only,
+                )
+                _call_storage_hook(
+                    dm._initialize_fx_storage,
+                    seed_master_data=eff_seed,
+                    read_only=read_only,
+                )
+                _call_storage_hook(
+                    dm._initialize_special_commodity_storage,
+                    seed_master_data=eff_seed,
+                    read_only=read_only,
+                )
+
+            if need_sources:
+                from proxy_patch_bootstrap import install_akshare_proxy_patch
+                from data_sources.source_factory import get_data_source_factory
+
+                install_akshare_proxy_patch(required=False)
+                dm.source_factory = await get_data_source_factory(dm.db_ops)
+                components.add("data_sources")
+            elif not eff_sources:
+                dm_logger.info(
+                    "[DataManager] Skipping data source factory initialization "
+                    "(include_data_sources=false)"
+                )
+
+            if need_progress:
+                await dm._load_progress()
+                components.add("progress")
+            elif not eff_progress:
+                dm_logger.info(
+                    "[DataManager] Skipping download progress load "
+                    "(load_progress=false)"
+                )
+
+            components.add("base")
+            if not read_only:
+                components.add("writable_storage")
+            if eff_seed:
+                components.add("master_data_seed")
+            dm._initialized = True
+            dm_logger.info("DataManager initialized successfully (mode=%s)", norm_mode)
+
+        except Exception as e:
+            dm_logger.error(f"Failed to initialize DataManager: {e}")
+            raise
+
+
+def _normalize_store_path(path: Any) -> str:
+    return str(Path(path).expanduser())
+
+
+class AppRuntime:
+    """Process-scoped composition root owning lifecycle and read-only store caches."""
+
+    def __init__(self) -> None:
+        self.mode: Optional[RuntimeMode] = None
+        self.capabilities: Optional[RuntimeCapabilities] = None
+        self.initialized: bool = False
+        self._init_calls: int = 0
+        self._initialized_components: Set[str] = set()
+        self._init_lock: Optional[asyncio.Lock] = None
+        self._init_lock_loop_id: Optional[int] = None
+
+        self._data_manager: Any = None
+        self._scheduler_monitor: Any = None
+        self._task_manager_bot: Any = None
+        self._telegram_bot: Any = None
+        self._annual_profile_app: Any = None
+
+        self._backtest_quote_store: Any = None
+        self._backtest_quote_store_path: Optional[str] = None
+        self._backtest_financial_store: Any = None
+        self._backtest_financial_store_path: Optional[str] = None
+
+    def register_scheduler_monitor(self, monitor: Any) -> None:
+        self._scheduler_monitor = monitor
+
+    def register_task_manager_bot(self, bot: Any) -> None:
+        self._task_manager_bot = bot
+
+    def register_telegram_bot(self, bot: Any) -> None:
+        self._telegram_bot = bot
+
+    def register_annual_profile_app(self, app: Any) -> None:
+        self._annual_profile_app = app
+
+    def _resolve_data_manager(self, override: Any = None) -> Any:
+        if override is not None:
+            self._data_manager = override
+            return override
+        if self._data_manager is None:
+            from data_manager import data_manager
+
+            self._data_manager = data_manager
+        return self._data_manager
+
+    def _effective_read_only(self) -> bool:
+        if self.capabilities is not None:
+            return bool(self.capabilities.read_only_storage)
+        return self.mode == RuntimeMode.API_READONLY
+
+    async def initialize(
+        self,
+        mode: RuntimeMode = RuntimeMode.FULL,
+        capabilities: Optional[RuntimeCapabilities] = None,
+        *,
+        data_manager: Any = None,
+    ) -> "AppRuntime":
+        """Idempotently initialize runtime components for the requested mode.
+
+        Repeating the same or narrower mode is a no-op. Upgrading from
+        ``API_READONLY`` to ``FULL``/``SCHEDULER`` initializes only the missing
+        synchronization components.
+        """
+        lock = _get_loop_lock(self)
+        async with lock:
+            target_mode = mode if isinstance(mode, RuntimeMode) else RuntimeMode(str(mode))
+            eff_caps = capabilities or RuntimeCapabilities.default_for_mode(target_mode)
+            dm = self._resolve_data_manager(data_manager)
+
+            if eff_caps.domains == frozenset({"company_profile"}):
+                if "company_profile" in self._initialized_components and self.initialized:
+                    return self
+                if getattr(dm, "research_storage", None) is None or (
+                    "company_profile" not in self._initialized_components
+                ):
+                    dm._initialize_research_storage()
+                if getattr(dm, "research_storage", None) is None:
+                    raise RuntimeError("research storage is not initialized")
+                self._initialized_components.add("company_profile")
+                if not self.initialized:
+                    self.mode = target_mode
+                    self.capabilities = eff_caps
+                self.initialized = True
+                self._init_calls += 1
+                return self
+
+            need_base = "readonly_base" not in self._initialized_components
+            need_writable = (not eff_caps.read_only_storage) and (
+                "writable_storage" not in self._initialized_components
+            )
+            need_seed = eff_caps.seed_master_data and (
+                "master_data_seed" not in self._initialized_components
+            )
+            need_ds = eff_caps.include_data_sources and (
+                "data_sources" not in self._initialized_components
+            )
+            need_progress = eff_caps.load_progress and (
+                "progress" not in self._initialized_components
+            )
+
+            if (
+                self.initialized
+                and not need_base
+                and not need_writable
+                and not need_seed
+                and not need_ds
+                and not need_progress
+            ):
+                logger.debug(
+                    "[Runtime] Skipping duplicate initialize (current=%s, requested=%s)",
+                    self.mode,
+                    target_mode,
+                )
+                return self
+
+            from utils.llm import load_project_environment
+
+            load_project_environment()
+
+            dm_mode = (
+                "readonly_api"
+                if (eff_caps.read_only_storage and target_mode == RuntimeMode.API_READONLY)
+                else "full_sync"
+            )
+            init_fn = dm.initialize
+            if _accepts_keyword(init_fn, "mode"):
+                await init_fn(
+                    mode=dm_mode,
+                    include_data_sources=eff_caps.include_data_sources,
+                    load_progress=eff_caps.load_progress,
+                    seed_master_data=eff_caps.seed_master_data,
+                )
+            else:
+                await init_fn(
+                    include_data_sources=eff_caps.include_data_sources,
+                    load_progress=eff_caps.load_progress,
+                )
+
+            self._initialized_components.add("readonly_base")
+            if not eff_caps.read_only_storage:
+                self._initialized_components.add("writable_storage")
+            if eff_caps.seed_master_data:
+                self._initialized_components.add("master_data_seed")
+            if eff_caps.include_data_sources:
+                self._initialized_components.add("data_sources")
+            if eff_caps.load_progress:
+                self._initialized_components.add("progress")
+
+            if need_base or not self.initialized:
+                self.mode = target_mode
+                self.capabilities = eff_caps
+            elif (
+                self.mode == RuntimeMode.API_READONLY
+                and target_mode != RuntimeMode.API_READONLY
+            ):
+                self.mode = target_mode
+                self.capabilities = RuntimeCapabilities(
+                    domains=eff_caps.domains or self.capabilities.domains if self.capabilities else eff_caps.domains,
+                    include_data_sources=(
+                        "data_sources" in self._initialized_components
+                    ),
+                    seed_master_data=(
+                        "master_data_seed" in self._initialized_components
+                    ),
+                    load_progress=("progress" in self._initialized_components),
+                    read_only_storage=False,
+                )
+
+            self.initialized = True
+            self._init_calls += 1
+
+            if target_mode == RuntimeMode.API_READONLY and need_base:
+                self._preload_backtest_stores()
+
+            return self
+
+    def _preload_backtest_stores(self) -> None:
+        try:
+            self.get_backtest_quote_store()
+        except Exception as exc:
+            logger.warning("[Runtime] Backtest quote store preload skipped: %s", exc)
+        try:
+            self.get_backtest_financial_store()
+        except Exception as exc:
+            logger.warning("[Runtime] Backtest financial store preload skipped: %s", exc)
+
+    def get_backtest_quote_store(self, db_path: Optional[str] = None) -> Any:
+        """Return a cached BacktestQuoteStore initialized at most once per db_path."""
+        if db_path is None:
+            dm = self._data_manager
+            db = getattr(getattr(dm, "db_ops", None), "db", None) if dm is not None else None
+            db_path = getattr(db, "db_path", None)
+            if not db_path:
+                from utils import config_manager
+
+                db_path = config_manager.get_nested(
+                    "database_config.db_path", "data/quotes.db"
+                )
+        resolved = _normalize_store_path(db_path)
+        if (
+            self._backtest_quote_store is not None
+            and self._backtest_quote_store_path == resolved
+        ):
+            return self._backtest_quote_store
+
+        from research.backtest_data.quote_store import BacktestQuoteStore
+
+        store = BacktestQuoteStore(resolved)
+        call_storage_initialize(store, read_only=self._effective_read_only())
+        self._backtest_quote_store = store
+        self._backtest_quote_store_path = resolved
+        return store
+
+    def get_backtest_financial_store(self, db_path: Optional[str] = None) -> Any:
+        """Return a cached FinancialVintageStore initialized at most once per db_path."""
+        if db_path is None:
+            from utils import config_manager
+
+            db_path = config_manager.get_research_config().storage.financials_db_path
+        resolved = _normalize_store_path(db_path)
+        if (
+            self._backtest_financial_store is not None
+            and self._backtest_financial_store_path == resolved
+        ):
+            return self._backtest_financial_store
+
+        from research.backtest_data.financial_store import FinancialVintageStore
+
+        store = FinancialVintageStore(resolved)
+        call_storage_initialize(store, read_only=self._effective_read_only())
+        self._backtest_financial_store = store
+        self._backtest_financial_store_path = resolved
+        return store
+
+    async def close(self) -> None:
+        """Symmetrically and idempotently shut down all registered runtime resources."""
+        lock = _get_loop_lock(self)
+        async with lock:
+            has_live_resources = (
+                self.initialized
+                or bool(self._initialized_components)
+                or self._task_manager_bot is not None
+                or self._scheduler_monitor is not None
+                or self._annual_profile_app is not None
+                or self._telegram_bot is not None
+                or self._backtest_quote_store is not None
+                or self._backtest_financial_store is not None
+            )
+            if not has_live_resources:
+                return
+
+            # 1. Task manager bot
+            if self._task_manager_bot is not None:
+                try:
+                    await self._task_manager_bot.cleanup()
+                except Exception as exc:
+                    logger.warning("[Runtime] Failed to cleanup task manager bot: %s", exc)
+                finally:
+                    self._task_manager_bot = None
+
+            # 2. Scheduler monitor background tasks
+            if self._scheduler_monitor is not None:
+                try:
+                    close_fn = getattr(self._scheduler_monitor, "close", None)
+                    if callable(close_fn):
+                        result = close_fn()
+                        if inspect.isawaitable(result):
+                            await result
+                except Exception as exc:
+                    logger.warning("[Runtime] Failed to close scheduler monitor: %s", exc)
+                finally:
+                    self._scheduler_monitor = None
+
+            # 3. Annual-profile background tasks MUST join before DB/LLM teardown
+            if self._annual_profile_app is not None:
+                try:
+                    if "api.company_profile_routes" in sys.modules:
+                        from api.company_profile_routes import close_annual_profile_tasks
+
+                        await close_annual_profile_tasks(self._annual_profile_app)
+                except Exception as exc:
+                    logger.warning(
+                        "[Runtime] Failed to close annual-profile tasks: %s", exc
+                    )
+                finally:
+                    self._annual_profile_app = None
+
+            # 4. DataManager (LLM client/coordinators, source_factory, DB async engines)
+            dm = self._data_manager
+            if dm is None and "data_manager" in sys.modules:
+                dm = getattr(sys.modules["data_manager"], "data_manager", None)
+            if dm is not None:
+                try:
+                    close_fn = getattr(dm, "close", None)
+                    if callable(close_fn):
+                        await close_fn()
+                except Exception as exc:
+                    logger.warning("[Runtime] Failed to close DataManager: %s", exc)
+
+            # 5. TelegramBot connection (without eagerly importing telethon)
+            if self._telegram_bot is not None:
+                try:
+                    disconnect_fn = getattr(self._telegram_bot, "disconnect", None)
+                    if callable(disconnect_fn):
+                        await disconnect_fn()
+                except Exception as exc:
+                    logger.warning("[Runtime] Failed to disconnect TelegramBot: %s", exc)
+                finally:
+                    self._telegram_bot = None
+
+            if "utils.tgbot" in sys.modules:
+                tgbot_mod = sys.modules["utils.tgbot"]
+                tgbot_cls = getattr(tgbot_mod, "TelegramBot", None)
+                instance = getattr(tgbot_cls, "_instance", None) if tgbot_cls else None
+                if instance is not None:
+                    try:
+                        client = getattr(instance, "bot_thon", None)
+                        if client is not None and hasattr(client, "disconnect"):
+                            await client.disconnect()
+                    except Exception as exc:
+                        logger.warning(
+                            "[Runtime] Failed to disconnect Telegram singleton: %s", exc
+                        )
+                    finally:
+                        tgbot_cls._instance = None
+
+            self._data_manager = None
+            self._backtest_quote_store = None
+            self._backtest_quote_store_path = None
+            self._backtest_financial_store = None
+            self._backtest_financial_store_path = None
+            self._initialized_components.clear()
+            self.initialized = False
+            self.mode = None
+            self.capabilities = None
+
+
+_APP_RUNTIME: Optional[AppRuntime] = None
+
+
+def get_app_runtime() -> AppRuntime:
+    """Return the process-wide AppRuntime singleton."""
+    global _APP_RUNTIME
+    if _APP_RUNTIME is None:
+        _APP_RUNTIME = AppRuntime()
+    return _APP_RUNTIME
+
+
+def reset_app_runtime() -> None:
+    """Reset the process-wide AppRuntime singleton (primarily for tests)."""
+    global _APP_RUNTIME
+    _APP_RUNTIME = None

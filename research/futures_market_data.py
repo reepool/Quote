@@ -1251,12 +1251,11 @@ class FuturesStorageManager:
             module_cfg.get("change_watermark", {}) if isinstance(module_cfg, dict) else {}
         )
 
-    def initialize(self) -> None:
-        Path(self.db_path).parent.mkdir(parents=True, exist_ok=True)
-        with self.get_connection() as conn:
-            self._apply_pragmas(conn)
-            conn.executescript(self._schema_sql())
-            self._migrate_schema(conn)
+    def initialize(self, *, read_only: bool = False) -> None:
+        from research.storage_schema_meta import FUTURES_SCHEMA_VERSION, initialize_managed_store
+        def _apply(conn: sqlite3.Connection) -> None:
+            self._apply_pragmas(conn); conn.executescript(self._schema_sql()); self._migrate_schema(conn)
+        initialize_managed_store(self.db_path, FUTURES_SCHEMA_VERSION, self.get_connection, _apply, read_only=read_only)
 
     @contextmanager
     def get_connection(self) -> Generator[sqlite3.Connection, None, None]:

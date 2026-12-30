@@ -403,10 +403,10 @@ Quote 承载持续运行的自动化采集、对账、回补与量化研究 API 
 
 | 需求 ID | 阶段 | 简要主题 | 绑定 OpenSpec Change（当前/历史归档） | 当前状态 |
 |---|---|---|---|---|
-| `ARCH-01` | Stage 0 | 消除 import 副作用与按命令懒导入 | `optimize-cold-startup-and-runtime-bootstrap`（Stage 0B） | `ready` |
-| `ARCH-02` | Stage 0 | 显式组合根、双 `initialize()` 去重与统一关闭链 | `optimize-cold-startup-and-runtime-bootstrap`（Stage 0B） | `ready` |
-| `ARCH-03` | Stage 0 | 数据源启动去阻塞（读面零联网 + 按需懒激活） | `optimize-cold-startup-and-runtime-bootstrap`（Stage 0B） | `ready` |
-| `ARCH-04` | Stage 0 | SQLite 版本短路、按库精准建表与请求热路径零 DDL | `optimize-cold-startup-and-runtime-bootstrap`（Stage 0B） | `ready` |
+| `ARCH-01` | Stage 0 | 消除 import 副作用与按命令懒导入 | `archive/2026-12-30-optimize-cold-startup-and-runtime-bootstrap`（Stage 0B） | **`archived`** |
+| `ARCH-02` | Stage 0 | 显式组合根、双 `initialize()` 去重与统一关闭链 | `archive/2026-12-30-optimize-cold-startup-and-runtime-bootstrap`（Stage 0B） | **`archived`** |
+| `ARCH-03` | Stage 0 | 数据源启动去阻塞（读面零联网 + 按需懒激活） | `archive/2026-12-30-optimize-cold-startup-and-runtime-bootstrap`（Stage 0B） | **`archived`** |
+| `ARCH-04` | Stage 0 | SQLite 版本短路、按库精准建表与请求热路径零 DDL | `archive/2026-12-30-optimize-cold-startup-and-runtime-bootstrap`（Stage 0B） | **`archived`** |
 | `ARCH-05` | Stage 1 | 行情维护与缺口唯一执行链 + 去 Telegram subprocess | `unify-quote-maintenance-chain-and-decouple-scripts`（Stage 1B） | `ready` |
 | `ARCH-06` | Stage 1 | 消除 8 处生产反向 import `scripts/` | `unify-quote-maintenance-chain-and-decouple-scripts`（Stage 1B，CI 白名单前置至 Stage 0A） | `ready` |
 | `ARCH-07` | Stage 1 | 唯一 Canonical `InstrumentKey` 与边界编解码 | `unify-core-domain-primitives-and-governance-contracts`（Stage 1A） | `ready` |
@@ -430,7 +430,7 @@ Quote 承载持续运行的自动化采集、对账、回补与量化研究 API 
 | `ARCH-25` | Stage 1 | 主数据 universe 权威边界、去日更隐式刷主数据与 `SyncMode` 收敛 | `unify-core-domain-primitives-and-governance-contracts`（Stage 1A） | `ready` |
 | `ARCH-26` | Stage 3 | 复用 `pdf/native_worker` + `nodriver_session` 建原生运行时监管 + 双进程/多 worker 边界 | `harden-native-runtime-dependencies-and-storage-lifecycle`（Stage 3C） | `ready` |
 | `ARCH-27` | Stage 4 | API 错误信封收敛、单一版本号与 `POST /data/validate` 处置 | `complete-concurrency-security-api-contracts-and-sunset`（Stage 4B） | `ready` |
-| `ARCH-28` | Stage 0/3 | 依赖分层去幽灵依赖、悬空日志/监控修正与磁盘容量全生命周期治理 | `archive/2026-12-30-establish-architecture-fitness-gates-and-repo-hygiene`（Stage 0A 日志已归档）；`optimize-cold-startup-and-runtime-bootstrap`（Stage 0B 监控去 sleep）；`harden-native-runtime-dependencies-and-storage-lifecycle`（Stage 3C 依赖与磁盘） | **`partial`** |
+| `ARCH-28` | Stage 0/3 | 依赖分层去幽灵依赖、悬空日志/监控修正与磁盘容量全生命周期治理 | `archive/2026-12-30-establish-architecture-fitness-gates-and-repo-hygiene`（Stage 0A 日志已归档）；`archive/2026-12-30-optimize-cold-startup-and-runtime-bootstrap`（Stage 0B 监控去 sleep 已归档）；`harden-native-runtime-dependencies-and-storage-lifecycle`（Stage 3C 依赖与磁盘就绪） | **`partial`** |
 
 ### 9.2 移动目标例外登记表
 

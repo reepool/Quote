@@ -1,33 +1,58 @@
 """
 Main entry point for the Quote System.
 Provides command-line interface and system initialization.
+All heavy subsystem imports are deferred until after CLI subcommand parsing.
 """
 
-# akshare_proxy_patch 0.4.x must be installed before modules that import
-# requests/akshare/yfinance. Keep this before project imports.
-from proxy_patch_bootstrap import install_akshare_proxy_patch as _install_akshare_proxy_patch
-
-_install_akshare_proxy_patch(required=False)
-
-import asyncio
 import argparse
+import asyncio
 import sys
-from typing import Optional, List
 from datetime import date, datetime
+from typing import List, Optional
 
 
-from utils import (
-    scheduler_logger, dm_logger, tgbot_logger, api_logger, config_manager, get_process_manager
-)
-from utils.llm import load_project_environment
-# 直接导入代码转换工具，避免依赖问题
-from utils.code_utils import convert_to_database_format, is_valid_standard_format
+_LAZY_EXPORTS = {
+    "scheduler_logger": ("utils", "scheduler_logger"),
+    "dm_logger": ("utils", "dm_logger"),
+    "tgbot_logger": ("utils", "tgbot_logger"),
+    "api_logger": ("utils", "api_logger"),
+    "config_manager": ("utils", "config_manager"),
+    "data_manager": ("data_manager", "data_manager"),
+    "task_scheduler": ("scheduler.scheduler", "task_scheduler"),
+    "job_config_manager": ("scheduler.job_config", "job_config_manager"),
+    "api_app": ("api.app", "app"),
+    "TaskManagerBot": ("utils.task_manager.task_manager", "TaskManagerBot"),
+}
 
-from data_manager import data_manager
-from scheduler.scheduler import task_scheduler
-from scheduler.job_config import job_config_manager
-from api.app import app as api_app
-from utils.task_manager.task_manager import TaskManagerBot
+
+def __getattr__(name: str):
+    target = _LAZY_EXPORTS.get(name)
+    if target is None:
+        raise AttributeError(f"module {__name__!r} has no attribute {name!r}")
+    module_name, attr_name = target
+    import importlib
+
+    value = getattr(importlib.import_module(module_name), attr_name)
+    globals()[name] = value
+    return value
+
+
+def _get_export(name: str):
+    if name in globals():
+        return globals()[name]
+    return __getattr__(name)
+
+
+def _get_runtime():
+    from runtime.bootstrap import get_app_runtime
+
+    return get_app_runtime()
+
+
+def _install_proxy_patch_if_needed():
+    from proxy_patch_bootstrap import install_akshare_proxy_patch
+
+    install_akshare_proxy_patch(required=False)
 
 
 class QuoteSystem:
@@ -36,34 +61,50 @@ class QuoteSystem:
     def __init__(self):
         # Load the ignored local `.env` only when the application starts.
         # Existing process-injected variables remain authoritative.
+        from utils import get_process_manager
+        from utils.llm import load_project_environment
+
         load_project_environment()
-        self.config = config_manager
+        self.config = _get_export("config_manager")
         self.running = False
         self.task_manager_bot = None
         self._telegram_bot = None
+        self.scheduler_monitor = None
         self.process_manager = get_process_manager()
         self.service_name = "QuoteSystem"
 
     async def initialize(self, include_scheduler: bool = True):
         """初始化系统"""
+        scheduler_logger = _get_export("scheduler_logger")
         try:
             scheduler_logger.info("[Main] Initializing Quote System...")
+
+            _install_proxy_patch_if_needed()
 
             # 提前初始化TelegramBot（确保所有组件都能使用）
             await self._initialize_telegram_bot()
 
-            # 初始化数据管理器
-            await data_manager.initialize()
+            from runtime.bootstrap import RuntimeMode
 
-            # 初始化调度器监控器 (需要 config_manager)
-            from scheduler.monitor import SchedulerMonitor
-            self.scheduler_monitor = SchedulerMonitor(self.config)
+            runtime = _get_runtime()
+            dm = _get_export("data_manager")
+            if self._telegram_bot is not None:
+                runtime.register_telegram_bot(self._telegram_bot)
+
+            target_mode = RuntimeMode.FULL if include_scheduler else RuntimeMode.CLI
+            await runtime.initialize(mode=target_mode, data_manager=dm)
 
             if include_scheduler:
+                from scheduler.monitor import SchedulerMonitor
+
+                self.scheduler_monitor = SchedulerMonitor(self.config)
+                runtime.register_scheduler_monitor(self.scheduler_monitor)
+
                 # 初始化任务调度器
+                task_scheduler = _get_export("task_scheduler")
                 await task_scheduler.initialize()
 
-                # 初始化调度器监控
+                # 非阻塞启动调度器监控（后台任务执行等待与健康检查）
                 await self.scheduler_monitor.initialize()
 
                 # 初始化任务管理机器人
@@ -75,19 +116,38 @@ class QuoteSystem:
             scheduler_logger.error(f"[Main] Failed to initialize system: {e}")
             raise
 
-    async def initialize_lightweight(self, *, company_profile_only: bool = False):
+    async def initialize_lightweight(
+        self,
+        *,
+        company_profile_only: bool = False,
+        mode=None,
+    ):
         """轻量级初始化，只初始化数据管理器（用于不需要调度器的命令）"""
+        scheduler_logger = _get_export("scheduler_logger")
         try:
             scheduler_logger.info("[Main] Initializing Quote System (lightweight mode)...")
 
+            from runtime.bootstrap import RuntimeCapabilities, RuntimeMode
+
+            runtime = _get_runtime()
+            dm = _get_export("data_manager")
+
             if company_profile_only:
-                # The explicit research job uses local report assets and its
-                # own model plan, without unrelated market-source startup.
-                data_manager._initialize_research_storage()
-                if data_manager.research_storage is None:
-                    raise RuntimeError("research storage is not initialized")
+                caps = RuntimeCapabilities(
+                    domains=frozenset({"company_profile"}),
+                    include_data_sources=False,
+                    seed_master_data=False,
+                    load_progress=False,
+                    read_only_storage=False,
+                )
+                await runtime.initialize(mode=RuntimeMode.CLI, capabilities=caps, data_manager=dm)
             else:
-                await data_manager.initialize()
+                target_mode = mode if mode is not None else RuntimeMode.CLI
+                if isinstance(target_mode, str):
+                    target_mode = RuntimeMode(target_mode)
+                if target_mode != RuntimeMode.API_READONLY:
+                    _install_proxy_patch_if_needed()
+                await runtime.initialize(mode=target_mode, data_manager=dm)
 
             scheduler_logger.info("[Main] Quote System initialized successfully (lightweight mode)")
 
@@ -97,6 +157,7 @@ class QuoteSystem:
 
     async def start_scheduler_only(self):
         """仅启动调度器"""
+        scheduler_logger = _get_export("scheduler_logger")
         try:
             scheduler_logger.info("[Main] Starting scheduler mode...")
             self.running = True
@@ -117,6 +178,7 @@ class QuoteSystem:
 
     async def start_api_server(self, host: str = None, port: int = None):
         """启动API服务器"""
+        api_logger = _get_export("api_logger")
         try:
             # 获取API配置
             api_config = self.config.get_api_config()
@@ -129,6 +191,7 @@ class QuoteSystem:
             api_logger.info(f"[Main] API config - workers: {api_config.workers}, reload: {api_config.reload}")
 
             import uvicorn
+            api_app = _get_export("api_app")
             config = uvicorn.Config(
                 api_app,
                 host=final_host,
@@ -149,6 +212,8 @@ class QuoteSystem:
 
     async def start_full_system(self, host: str = None, port: int = None):
         """启动完整系统（调度器 + API服务）"""
+        scheduler_logger = _get_export("scheduler_logger")
+        api_logger = _get_export("api_logger")
         try:
             scheduler_logger.info("[Main] Starting full system mode (Scheduler + API Server)...")
             self.running = True
@@ -166,6 +231,7 @@ class QuoteSystem:
             api_logger.info(f"[Main] API config - workers: {api_config.workers}, reload: {api_config.reload}")
 
             import uvicorn
+            api_app = _get_export("api_app")
             config = uvicorn.Config(
                 api_app,
                 host=final_host,
@@ -215,6 +281,8 @@ class QuoteSystem:
                                       preset: Optional[str] = None, resume: bool = True,
                                       instrument_types: Optional[list] = None):
         """下载历史数据"""
+        dm_logger = _get_export("dm_logger")
+        data_manager = _get_export("data_manager")
         try:
             dm_logger.info("[Main] Starting historical data download...")
 
@@ -258,6 +326,8 @@ class QuoteSystem:
             force_update_calendar = True  # 默认强制更新（全历史下载）
 
             # 如果指定了日期范围，则不使用续传模式（重新下载指定范围）
+            dm_logger = _get_export("dm_logger")
+            data_manager = _get_export("data_manager")
             if start_date or end_date:
                 resume = False
                 dm_logger.info("[Main] Specified date range, disabling resume mode")
@@ -281,6 +351,7 @@ class QuoteSystem:
     async def _refresh_instrument_list(self, exchanges: List[str],
                                        instrument_types: Optional[list] = None):
         """刷新交易品种列表（获取最新的上市日期信息）"""
+        dm_logger = _get_export("dm_logger")
         try:
             dm_logger.info(f"[Main] Refreshing instrument list for exchanges: {exchanges}")
 
@@ -312,6 +383,8 @@ class QuoteSystem:
 
     async def update_daily_data(self, exchanges: Optional[list] = None, target_date=None):
         """更新日线数据"""
+        dm_logger = _get_export("dm_logger")
+        data_manager = _get_export("data_manager")
         try:
             if target_date:
                 dm_logger.info(f"[Main] Starting daily data BACKFILL for {target_date}...")
@@ -324,10 +397,7 @@ class QuoteSystem:
             from datetime import date
             if target_date is None:
                 target_date = date.today()
-
-            # 执行更新
             await data_manager.update_daily_data(exchanges, target_date)
-
             dm_logger.info("[Main] Daily data update completed")
 
         except Exception as e:
@@ -337,6 +407,8 @@ class QuoteSystem:
     async def download_single_instrument(self, instrument_id: str, start_date: date = None,
                                        end_date: date = None, resume: bool = False):
         """下载指定股票的历史数据"""
+        dm_logger = _get_export("dm_logger")
+        data_manager = _get_export("data_manager")
         try:
             dm_logger.info(f"[Main] Starting single instrument download: {instrument_id}")
 
@@ -420,32 +492,41 @@ class QuoteSystem:
 
     def _validate_instrument_id(self, instrument_id: str) -> bool:
         """验证股票代码格式"""
+        from utils.code_utils import is_valid_standard_format
+
         return is_valid_standard_format(instrument_id)
 
     async def _get_instrument_info(self, instrument_id: str) -> dict:
         """获取股票信息"""
+        dm_logger = _get_export("dm_logger")
         try:
+            from utils.code_utils import convert_to_database_format
+
             # 转换为数据库格式进行查询
             db_instrument_id = convert_to_database_format(instrument_id)
             dm_logger.info(f"[Main] Converting instrument ID: {instrument_id} -> {db_instrument_id}")
-            return await data_manager.db_ops.get_instrument_by_id(db_instrument_id)
+            return await _get_export("data_manager").db_ops.get_instrument_by_id(db_instrument_id)
         except Exception as e:
             dm_logger.error(f"[Main] Failed to get instrument info: {e}")
             return None
 
     async def _get_instrument_download_stats(self, instrument_id: str, start_date: date, end_date: date) -> dict:
         """获取股票下载统计信息"""
+        dm_logger = _get_export("dm_logger")
         try:
+            from utils.code_utils import convert_to_database_format
+
+            dm = _get_export("data_manager")
             # 转换为数据库格式
             db_instrument_id = convert_to_database_format(instrument_id)
 
             # 获取数据记录数
-            quote_count = await data_manager.db_ops.count_quotes_by_instrument(
+            quote_count = await dm.db_ops.count_quotes_by_instrument(
                 db_instrument_id, start_date, end_date
             )
 
             # 获取数据日期范围
-            date_range = await data_manager.db_ops.get_instrument_date_range(
+            date_range = await dm.db_ops.get_instrument_date_range(
                 db_instrument_id, start_date, end_date
             )
 
@@ -466,6 +547,7 @@ class QuoteSystem:
             target_date: 可选，指定补数据日期（仅 daily_data_update 有效）
             parameters: 可选，转发给 execute_job_direct 的任务参数
         """
+        scheduler_logger = _get_export("scheduler_logger")
         try:
             scheduler_logger.info(f"[Main] Running job: {job_id}")
 
@@ -522,6 +604,7 @@ class QuoteSystem:
                 return success
 
             else:
+                task_scheduler = _get_export("task_scheduler")
                 job_config_manager = getattr(
                     task_scheduler, "job_config_manager", None
                 )
@@ -547,15 +630,18 @@ class QuoteSystem:
             return False
         finally:
             try:
-                from data_manager import data_manager
-                if hasattr(data_manager, 'close'):
-                    await data_manager.close()
+                dm = _get_export("data_manager")
+                if hasattr(dm, 'close'):
+                    await dm.close()
                     scheduler_logger.debug("[Main] DataManager closed after run_job")
             except Exception as close_error:
                 scheduler_logger.warning(f"[Main] Failed to close DataManager after job {job_id}: {close_error}")
 
     async def show_system_status(self):
         """显示系统状态"""
+        scheduler_logger = _get_export("scheduler_logger")
+        data_manager = _get_export("data_manager")
+        task_scheduler = _get_export("task_scheduler")
         try:
             status = await data_manager.get_system_status()
 
@@ -610,6 +696,7 @@ class QuoteSystem:
 
     async def _initialize_telegram_bot(self):
         """提前初始化TelegramBot"""
+        tgbot_logger = _get_export("tgbot_logger")
         try:
             tgbot_logger.info("[Main] Initialization of TelegramBot...")
 
@@ -634,6 +721,7 @@ class QuoteSystem:
 
     async def _initialize_task_manager(self):
         """初始化任务管理机器人"""
+        scheduler_logger = _get_export("scheduler_logger")
         try:
             scheduler_logger.info("[Main] Initializing task manager bot...")
 
@@ -646,6 +734,9 @@ class QuoteSystem:
             scheduler_logger.debug("[Main] Using pre-initialized TelegramBot for task manager")
 
             # 创建任务管理机器人实例
+            TaskManagerBot = _get_export("TaskManagerBot")
+            task_scheduler = _get_export("task_scheduler")
+            job_config_manager = _get_export("job_config_manager")
             self.task_manager_bot = TaskManagerBot(
                 telegram_bot=telegram_bot,
                 task_scheduler=task_scheduler,
@@ -657,6 +748,7 @@ class QuoteSystem:
 
             # 初始化任务管理机器人
             await self.task_manager_bot.initialize()
+            _get_runtime().register_task_manager_bot(self.task_manager_bot)
 
             # 保存TelegramBot引用以便清理
             self._telegram_bot = telegram_bot
@@ -669,27 +761,25 @@ class QuoteSystem:
             self.task_manager_bot = None
 
     async def shutdown(self):
-        """关闭系统"""
+        """关闭系统（统一经 AppRuntime 对称关闭链释放全部资源）。"""
+        scheduler_logger = _get_export("scheduler_logger")
         try:
             scheduler_logger.info("[Main] Shutting down Quote System...")
 
-            # 关闭任务管理机器人
-            if self.task_manager_bot:
-                await self.task_manager_bot.cleanup()
-                self.task_manager_bot = None
+            # 关闭调度器（若已加载）
+            if "scheduler.scheduler" in sys.modules:
+                try:
+                    await _get_export("task_scheduler").shutdown()
+                except Exception as exc:
+                    scheduler_logger.warning(f"[Main] Error shutting down scheduler: {exc}")
 
-            # 关闭TelegramBot
-            if self._telegram_bot:
-                await self._telegram_bot.disconnect()
-                self._telegram_bot = None
+            # 统一经 AppRuntime 关闭监控任务、年报后台任务、DataManager、数据源与 Telegram
+            if "runtime.bootstrap" in sys.modules:
+                await _get_runtime().close()
 
-            # 关闭调度器
-            await task_scheduler.shutdown()
-
-            # 关闭数据源工厂
-            from data_sources.source_factory import data_source_factory
-            if data_source_factory:
-                await data_source_factory.close_all()
+            self.task_manager_bot = None
+            self._telegram_bot = None
+            self.scheduler_monitor = None
 
             # 清理进程管理器
             self.process_manager.cleanup(self.service_name)
@@ -701,6 +791,7 @@ class QuoteSystem:
 
     def _get_preset_exchanges(self, preset: str) -> list:
         """获取预设组合对应的交易所列表"""
+        dm_logger = _get_export("dm_logger")
         try:
             presets = self.config.get_nested('data_config.market_presets', {})
             if preset not in presets:
@@ -717,6 +808,7 @@ class QuoteSystem:
 
     async def list_market_presets(self):
         """显示所有可用的市场预设"""
+        dm_logger = _get_export("dm_logger")
         try:
             presets = self.config.get_nested('data_config.market_presets', {})
 
@@ -754,6 +846,7 @@ class QuoteSystem:
 
     async def interactive_download(self, mode: str = 'both'):
         """交互式下载模式"""
+        dm_logger = _get_export("dm_logger")
         try:
             print("\n" + "="*60)
             print("         交互式历史数据下载")
@@ -894,6 +987,8 @@ class QuoteSystem:
                               end_date: str = None, severity_filter: str = None,
                               output_file: str = None, detailed: bool = False):
         """检测数据缺口"""
+        dm_logger = _get_export("dm_logger")
+        data_manager = _get_export("data_manager")
         try:
             from datetime import datetime
 
@@ -966,6 +1061,7 @@ class QuoteSystem:
                                  start_date: date, end_date: date) -> dict:
         """生成GAP检测报告"""
         from collections import defaultdict, Counter
+        data_manager = _get_export("data_manager")
 
         # 基本统计
         total_gaps = len(gaps)
@@ -1102,6 +1198,7 @@ class QuoteSystem:
         """保存GAP报告到文件"""
         import json
         import os
+        dm_logger = _get_export("dm_logger")
 
         try:
             # 确保目录存在
@@ -1116,6 +1213,7 @@ class QuoteSystem:
 
     def _setup_signal_handlers(self):
         """设置信号处理器"""
+        scheduler_logger = _get_export("scheduler_logger")
         try:
             import signal
 
@@ -1263,7 +1361,7 @@ async def main():
         if args.command in ['full', 'scheduler', 'api']:
             # 在初始化前检查单实例
             if not system.process_manager.check_single_instance("QuoteSystem"):
-                scheduler_logger.error(f"[Main] Another instance is already running. Exiting...")
+                _get_export("scheduler_logger").error("[Main] Another instance is already running. Exiting...")
                 return
 
         # 根据命令类型选择初始化方式
@@ -1271,6 +1369,10 @@ async def main():
             # 轻量级初始化，不需要调度器
             if args.command == 'job' and args.job_id == 'company_profile_common_core' and args.execution_plan_file:
                 await system.initialize_lightweight(company_profile_only=True)
+            elif args.command == 'api':
+                from runtime.bootstrap import RuntimeMode
+
+                await system.initialize_lightweight(mode=RuntimeMode.API_READONLY)
             else:
                 await system.initialize_lightweight()
         else:
@@ -1294,48 +1396,36 @@ async def main():
             )
 
         elif args.command == 'download':
-            # 处理预设参数
             if args.list_presets:
                 await system.list_market_presets()
             else:
-                # 处理日期参数
                 from datetime import datetime
                 start_date = None
                 end_date = None
-
                 if args.start_date:
                     try:
                         start_date = datetime.strptime(args.start_date, '%Y-%m-%d').date()
                     except ValueError:
-                        print(f"错误: 开始日期格式无效，请使用 YYYY-MM-DD 格式")
+                        print("错误: 开始日期格式无效，请使用 YYYY-MM-DD 格式")
                         sys.exit(1)
-
                 if args.end_date:
                     try:
                         end_date = datetime.strptime(args.end_date, '%Y-%m-%d').date()
                     except ValueError:
-                        print(f"错误: 结束日期格式无效，请使用 YYYY-MM-DD 格式")
+                        print("错误: 结束日期格式无效，请使用 YYYY-MM-DD 格式")
                         sys.exit(1)
-
-                # 检查日期范围是否合理
                 if start_date and end_date and start_date > end_date:
                     print(f"错误: 开始日期 {start_date} 不能晚于结束日期 {end_date}")
                     sys.exit(1)
-
-                # 处理续传参数
                 resume = args.resume and not args.no_resume
-
-                # 检查是否指定了instrument_id
                 if args.instrument_id:
-                    # 下载指定股票的数据
                     if not args.start_date or not args.end_date:
                         print("错误: 使用 --instrument-id 时必须指定 --start-date 和 --end-date")
                         sys.exit(1)
                     await system.download_single_instrument(args.instrument_id, start_date, end_date, resume)
                 else:
-                    # 下载历史数据（原有的逻辑）
                     await system.download_historical_data(args.exchanges, args.years, start_date, end_date, args.preset,
-                                                        resume=resume, instrument_types=getattr(args, 'types', None))
+                                                          resume=resume, instrument_types=getattr(args, 'types', None))
 
         elif args.command == 'update':
             target_date = None
@@ -1380,37 +1470,22 @@ async def main():
             parser.print_help()
 
     except KeyboardInterrupt:
-        scheduler_logger.info("[Main] Received keyboard interrupt")
+        if "utils" in sys.modules:
+            _get_export("scheduler_logger").info("[Main] Received keyboard interrupt")
     except Exception as e:
-        scheduler_logger.error(f"[Main] System error: {e}")
+        if "utils" in sys.modules:
+            _get_export("scheduler_logger").error(f"[Main] System error: {e}")
+        else:
+            print(f"System error: {e}", file=sys.stderr)
         sys.exit(1)
     finally:
-        # 确保在程序退出时关闭所有数据源和连接
-        try:
-            # 关闭数据源连接
-            from data_sources.source_factory import data_source_factory
-            if data_source_factory:
-                await data_source_factory.close_all()
-                scheduler_logger.debug("[Main] All data sources closed on exit")
-        except Exception as e:
-            scheduler_logger.warning(f"[Main] Failed to close data sources on exit: {e}")
-
-        try:
-            # 关闭Telegram连接
-            from utils.tgbot import TelegramBot
-            # 清理singleton实例
-            if hasattr(TelegramBot, '_instance') and TelegramBot._instance:
-                try:
-                    # 尝试正常关闭连接
-                    if hasattr(TelegramBot._instance, 'bot_thon') and TelegramBot._instance.bot_thon:
-                        await TelegramBot._instance.bot_thon.disconnect()
-                        scheduler_logger.debug("[Main] Telegram connection closed on exit")
-                except Exception as e:
-                    scheduler_logger.warning(f"[Main] Failed to close Telegram connection: {e}")
-                finally:
-                    TelegramBot._instance = None
-        except Exception as e:
-            scheduler_logger.warning(f"[Main] Failed to cleanup Telegram bot: {e}")
+        # 统一复用 AppRuntime 对称关闭链释放所有已初始化资源
+        if "runtime.bootstrap" in sys.modules:
+            try:
+                await _get_runtime().close()
+            except Exception as e:
+                if "utils" in sys.modules:
+                    _get_export("scheduler_logger").warning(f"[Main] Failed to close AppRuntime on exit: {e}")
 
 
 if __name__ == "__main__":

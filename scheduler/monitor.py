@@ -8,7 +8,7 @@ from datetime import datetime, timedelta
 from typing import Dict, List, Any, Optional
 from dataclasses import dataclass, field
 
-from utils import monitor_logger, TelegramBot
+from utils import monitor_logger
 from utils.config_manager import UnifiedConfigManager, config_manager
 
 from .scheduler import task_scheduler
@@ -37,7 +37,10 @@ class SchedulerMonitor:
         self.config_manager = config_manager
         self.bot_config = self.config_manager.get_telegram_config()
         self.telegram_enabled = self.bot_config.enabled
-        self.bot = TelegramBot() if self.telegram_enabled else None
+        self._bot = None
+        self._startup_task: Optional[asyncio.Task] = None
+        self._monitor_task: Optional[asyncio.Task] = None
+        self._closed: bool = False
 
         # 从配置管理器加载监控配置
         monitor_config = self.config_manager.get_monitor_config()
@@ -46,19 +49,54 @@ class SchedulerMonitor:
         self.startup_delay = monitor_config.startup_delay
         self.min_wait_time = monitor_config.min_wait_time
 
+    @property
+    def bot(self):
+        if self._bot is None and self.telegram_enabled:
+            from utils import TelegramBot
+
+            self._bot = TelegramBot()
+        return self._bot
+
+    @bot.setter
+    def bot(self, value):
+        self._bot = value
+
     async def initialize(self):
-        """初始化监控器"""
+        """非阻塞初始化监控器：立即返回，等待与监控在可取消后台任务中运行。"""
         monitor_logger.info("[SchedulerMonitor] Initializing scheduler monitor...")
 
         self.startup_time = get_shanghai_time()
+        self._closed = False
 
-        # 智能等待系统完全启动
-        await self._wait_for_scheduler_ready()
+        if self._startup_task is None or self._startup_task.done():
+            self._startup_task = asyncio.create_task(self._startup_and_monitor())
 
-        # 检查初始状态并发送通知
-        await self._send_initial_status()
+    async def _startup_and_monitor(self):
+        """后台执行启动等待、初始状态通知并开启监控循环。"""
+        try:
+            await self._wait_for_scheduler_ready()
+            if self._closed:
+                return
+            await self._send_initial_status()
+            if self._closed:
+                return
+            await self._start_monitoring()
+        except asyncio.CancelledError:
+            monitor_logger.debug("[SchedulerMonitor] Startup task cancelled")
+            raise
 
-        await self._start_monitoring()
+    async def close(self):
+        """优雅取消并等待后台启动及监控任务。"""
+        self._closed = True
+        for attr in ("_startup_task", "_monitor_task"):
+            task = getattr(self, attr, None)
+            if task is not None and not task.done():
+                task.cancel()
+                try:
+                    await task
+                except asyncio.CancelledError:
+                    pass
+            setattr(self, attr, None)
 
     async def _wait_for_scheduler_ready(self):
         """智能等待调度器准备就绪"""
@@ -87,7 +125,8 @@ class SchedulerMonitor:
 
     async def _start_monitoring(self):
         """启动监控任务"""
-        asyncio.create_task(self._monitor_loop())
+        if self._monitor_task is None or self._monitor_task.done():
+            self._monitor_task = asyncio.create_task(self._monitor_loop())
 
     async def _send_initial_status(self):
         """发送初始状态通知"""
@@ -134,12 +173,15 @@ class SchedulerMonitor:
 
     async def _monitor_loop(self):
         """监控循环"""
-        while True:
+        while not self._closed:
             try:
                 await self._check_scheduler_health()
                 await self._check_long_running_jobs()
                 await self._cleanup_old_records()
                 await asyncio.sleep(60)  # 每分钟检查一次
+            except asyncio.CancelledError:
+                monitor_logger.debug("[SchedulerMonitor] Monitor loop cancelled")
+                raise
             except Exception as e:
                 monitor_logger.error(f"[SchedulerMonitor] Monitor loop error: {e}")
                 await asyncio.sleep(300)  # 错误时等待5分钟

@@ -58,6 +58,12 @@ from research.financial_fact_aliases import (
 )
 from research.financial_source_field_mapping import FinancialSourceFieldMapping
 from research.official_shenwan_mapping import OfficialShenwanCodeMapping
+from research.storage_schema_meta import (
+    compute_research_primary_db_scope,
+    execute_ddl_for_scope,
+    initialize_research_database,
+    scope_includes_domain,
+)
 from research.migrations.announcement_legacy_cleanup import (
     create_verified_backup_if_needed,
     migrate_reconcile_and_drop,
@@ -620,31 +626,27 @@ class ResearchStorageManager:
             self.__dict__["_db_route_state"] = state
         state.active_db_path = value
 
-    def initialize(self) -> None:
+    def initialize(self, *, read_only: bool = False) -> None:
         """Ensure database file, pragmas, and base tables exist."""
-        os.makedirs(os.path.dirname(self.db_path), exist_ok=True)
-        announcement_backup = create_verified_backup_if_needed(self.db_path)
-        with self.get_connection() as conn:
-            self._apply_pragmas(conn)
-            self._create_tables(conn)
-            self._migrate_tables(conn)
-            cleanup_result = migrate_reconcile_and_drop(
-                conn,
-                backup=announcement_backup,
-                now=get_shanghai_time().isoformat(),
-            )
-            ensure_change_log_schema(conn)
-            if self._uses_separate_financial_database():
-                self._drop_financial_tables_from_research_database(conn)
-            if self._uses_separate_valuation_database():
-                self._drop_valuation_tables_from_research_database(conn)
-            if self._uses_separate_interests_database():
-                self._drop_interests_tables_from_research_database(conn)
-
-            if self.research_config.storage.attach_quotes_db:
-                self._attach_quotes_db(conn)
-
-            conn.commit()
+        primary_scope = compute_research_primary_db_scope(
+            separate_financial=self._uses_separate_financial_database(),
+            separate_valuation=self._uses_separate_valuation_database(),
+            separate_interests=self._uses_separate_interests_database(),
+        )
+        post_init = (
+            self._attach_quotes_db if self.research_config.storage.attach_quotes_db else None
+        )
+        cleanup_result = initialize_research_database(
+            self,
+            self.db_path,
+            primary_scope,
+            read_only=read_only,
+            backup_fn=create_verified_backup_if_needed,
+            reconcile_fn=migrate_reconcile_and_drop,
+            change_log_fn=ensure_change_log_schema,
+            now_fn=lambda: get_shanghai_time().isoformat(),
+            post_init_fn=post_init,
+        )
         if cleanup_result is not None:
             db_logger.info(
                 "[ResearchStorage] Legacy announcement cleanup completed: db=%s state_rows=%s audit_rows=%s backup=%s",
@@ -654,69 +656,43 @@ class ResearchStorageManager:
                 cleanup_result["backup"]["path"],
             )
         db_logger.info(f"[ResearchStorage] Initialized research database at {self.db_path}")
-        if self.financials_db_path and self.financials_db_path != self.db_path:
-            os.makedirs(os.path.dirname(self.financials_db_path), exist_ok=True)
-            financial_announcement_backup = create_verified_backup_if_needed(
-                self.financials_db_path
-            )
-            with self.financial_database_scope():
-                with self.get_connection() as conn:
-                    self._apply_pragmas(conn)
-                    self._create_tables(conn)
-                    self._migrate_tables(conn)
-                    migrate_reconcile_and_drop(
-                        conn,
-                        backup=financial_announcement_backup,
-                        now=get_shanghai_time().isoformat(),
-                    )
-                    ensure_change_log_schema(conn)
-                    conn.commit()
-            db_logger.info(
-                "[ResearchStorage] Initialized financial database at %s",
+        for enabled, path, scope, scope_ctx, label in (
+            (
+                self._uses_separate_financial_database(),
                 self.financials_db_path,
-            )
-        if self.valuation_db_path and self.valuation_db_path != self.db_path:
-            os.makedirs(os.path.dirname(self.valuation_db_path), exist_ok=True)
-            valuation_announcement_backup = create_verified_backup_if_needed(
-                self.valuation_db_path
-            )
-            with self.valuation_database_scope():
-                with self.get_connection() as conn:
-                    self._apply_pragmas(conn)
-                    self._create_tables(conn)
-                    self._migrate_tables(conn)
-                    migrate_reconcile_and_drop(
-                        conn,
-                        backup=valuation_announcement_backup,
-                        now=get_shanghai_time().isoformat(),
-                    )
-                    ensure_change_log_schema(conn)
-                    conn.commit()
-            db_logger.info(
-                "[ResearchStorage] Initialized valuation database at %s",
+                "financials",
+                self.financial_database_scope,
+                "financial",
+            ),
+            (
+                self._uses_separate_valuation_database(),
                 self.valuation_db_path,
-            )
-        if self.interests_db_path and self.interests_db_path != self.db_path:
-            os.makedirs(os.path.dirname(self.interests_db_path), exist_ok=True)
-            interests_announcement_backup = create_verified_backup_if_needed(
-                self.interests_db_path
-            )
-            with self.interests_database_scope():
-                with self.get_connection() as conn:
-                    self._apply_pragmas(conn)
-                    self._create_tables(conn)
-                    self._migrate_tables(conn)
-                    migrate_reconcile_and_drop(
-                        conn,
-                        backup=interests_announcement_backup,
-                        now=get_shanghai_time().isoformat(),
-                    )
-                    ensure_change_log_schema(conn)
-                    conn.commit()
-            db_logger.info(
-                "[ResearchStorage] Initialized interests database at %s",
+                "valuation",
+                self.valuation_database_scope,
+                "valuation",
+            ),
+            (
+                self._uses_separate_interests_database(),
                 self.interests_db_path,
-            )
+                "interests",
+                self.interests_database_scope,
+                "interests",
+            ),
+        ):
+            if not enabled:
+                continue
+            with scope_ctx():
+                initialize_research_database(
+                    self,
+                    path,
+                    scope,
+                    read_only=read_only,
+                    backup_fn=create_verified_backup_if_needed,
+                    reconcile_fn=migrate_reconcile_and_drop,
+                    change_log_fn=ensure_change_log_schema,
+                    now_fn=lambda: get_shanghai_time().isoformat(),
+                )
+            db_logger.info("[ResearchStorage] Initialized %s database at %s", label, path)
 
     @contextmanager
     def reusable_read_connections(self) -> Generator[None, None, None]:
@@ -12723,28 +12699,152 @@ class ResearchStorageManager:
             )
 
     @classmethod
-    def _migrate_tables(cls, conn: sqlite3.Connection) -> None:
+    def _migrate_tables(cls, conn: sqlite3.Connection, db_scope: str = "all") -> None:
         """Apply lightweight additive migrations for research shadow tables."""
-        cls._ensure_column(
-            conn,
-            "shareholder_snapshots",
-            "row_hash",
-            "row_hash TEXT",
+        has_research = scope_includes_domain(db_scope, "research")
+        has_financials = scope_includes_domain(db_scope, "financials")
+        has_valuation = scope_includes_domain(db_scope, "valuation")
+        has_interests = scope_includes_domain(db_scope, "interests")
+        if has_research:
+            cls._ensure_column(
+                conn,
+                "shareholder_snapshots",
+                "row_hash",
+                "row_hash TEXT",
+            )
+            cls._ensure_column(
+                conn,
+                "shareholder_snapshots",
+                "row_version",
+                "row_version INTEGER NOT NULL DEFAULT 1",
+            )
+        if has_financials:
+            for table_name in (
+                "financial_facts",
+                "financial_core_facts_hot",
+                "financial_core_facts_history",
+                "financial_numeric_facts",
+                "financial_numeric_facts_hot",
+                "financial_numeric_facts_history",
+            ):
+                cls._ensure_column(conn, table_name, "row_hash", "row_hash TEXT")
+                cls._ensure_column(
+                    conn,
+                    table_name,
+                    "row_version",
+                    "row_version INTEGER NOT NULL DEFAULT 1",
+                )
+            for table_name in (
+                "financial_facts",
+                "financial_core_facts_hot",
+                "financial_core_facts_history",
+            ):
+                cls._ensure_column(conn, table_name, "equity_total", "equity_total REAL")
+                cls._ensure_column(
+                    conn,
+                    table_name,
+                    "minority_equity",
+                    "minority_equity REAL",
+                )
+        if has_research:
+            cls._ensure_column(
+                conn,
+                "industry_taxonomy",
+                "taxonomy_version",
+                "taxonomy_version TEXT NOT NULL DEFAULT ''",
+            )
+            cls._ensure_column(conn, "industry_taxonomy", "row_hash", "row_hash TEXT")
+            cls._ensure_column(
+                conn,
+                "industry_taxonomy",
+                "row_version",
+                "row_version INTEGER NOT NULL DEFAULT 1",
+            )
+            cls._ensure_column(
+                conn,
+                "industry_memberships",
+                "taxonomy_version",
+                "taxonomy_version TEXT NOT NULL DEFAULT ''",
+            )
+            cls._ensure_column(
+                conn,
+                "industry_memberships",
+                "mapping_status",
+                "mapping_status TEXT NOT NULL DEFAULT 'reference_only'",
+            )
+            cls._ensure_column(
+                conn,
+                "industry_memberships",
+                "effective_date",
+                "effective_date TEXT",
+            )
+            cls._ensure_column(
+                conn,
+                "industry_memberships",
+                "sw_l1_code",
+                "sw_l1_code TEXT",
+            )
+            cls._ensure_column(
+                conn,
+                "industry_memberships",
+                "sw_l1_name",
+                "sw_l1_name TEXT",
+            )
+            cls._ensure_column(
+                conn,
+                "industry_memberships",
+                "sw_l2_code",
+                "sw_l2_code TEXT",
+            )
+            cls._ensure_column(
+                conn,
+                "industry_memberships",
+                "sw_l2_name",
+                "sw_l2_name TEXT",
+            )
+            cls._ensure_column(
+                conn,
+                "industry_memberships",
+                "sw_l3_code",
+                "sw_l3_code TEXT",
+            )
+            cls._ensure_column(
+                conn,
+                "industry_memberships",
+                "sw_l3_name",
+                "sw_l3_name TEXT",
+            )
+            cls._ensure_column(
+                conn,
+                "industry_memberships",
+                "sw_l1_index_code",
+                "sw_l1_index_code TEXT",
+            )
+            cls._ensure_column(
+                conn,
+                "industry_memberships",
+                "sw_l2_index_code",
+                "sw_l2_index_code TEXT",
+            )
+            cls._ensure_column(
+                conn,
+                "industry_memberships",
+                "sw_l3_index_code",
+                "sw_l3_index_code TEXT",
+            )
+            cls._ensure_column(conn, "industry_memberships", "row_hash", "row_hash TEXT")
+            cls._ensure_column(
+                conn,
+                "industry_memberships",
+                "row_version",
+                "row_version INTEGER NOT NULL DEFAULT 1",
+            )
+        scoped_row_tables = (
+            *(("risk_free_rate_series", "risk_free_rate_observations") if has_interests else ()),
+            *(("risk_snapshots", "technical_indicator_latest") if has_research else ()),
+            *(("valuation_inputs", "valuation_history") if has_valuation else ()),
         )
-        cls._ensure_column(
-            conn,
-            "shareholder_snapshots",
-            "row_version",
-            "row_version INTEGER NOT NULL DEFAULT 1",
-        )
-        for table_name in (
-            "financial_facts",
-            "financial_core_facts_hot",
-            "financial_core_facts_history",
-            "financial_numeric_facts",
-            "financial_numeric_facts_hot",
-            "financial_numeric_facts_history",
-        ):
+        for table_name in scoped_row_tables:
             cls._ensure_column(conn, table_name, "row_hash", "row_hash TEXT")
             cls._ensure_column(
                 conn,
@@ -12752,356 +12852,242 @@ class ResearchStorageManager:
                 "row_version",
                 "row_version INTEGER NOT NULL DEFAULT 1",
             )
-        for table_name in (
-            "financial_facts",
-            "financial_core_facts_hot",
-            "financial_core_facts_history",
-        ):
-            cls._ensure_column(conn, table_name, "equity_total", "equity_total REAL")
+        if has_research:
             cls._ensure_column(
                 conn,
-                table_name,
-                "minority_equity",
-                "minority_equity REAL",
-            )
-        cls._ensure_column(
-            conn,
-            "industry_taxonomy",
-            "taxonomy_version",
-            "taxonomy_version TEXT NOT NULL DEFAULT ''",
-        )
-        cls._ensure_column(conn, "industry_taxonomy", "row_hash", "row_hash TEXT")
-        cls._ensure_column(
-            conn,
-            "industry_taxonomy",
-            "row_version",
-            "row_version INTEGER NOT NULL DEFAULT 1",
-        )
-        cls._ensure_column(
-            conn,
-            "industry_memberships",
-            "taxonomy_version",
-            "taxonomy_version TEXT NOT NULL DEFAULT ''",
-        )
-        cls._ensure_column(
-            conn,
-            "industry_memberships",
-            "mapping_status",
-            "mapping_status TEXT NOT NULL DEFAULT 'reference_only'",
-        )
-        cls._ensure_column(
-            conn,
-            "industry_memberships",
-            "effective_date",
-            "effective_date TEXT",
-        )
-        cls._ensure_column(
-            conn,
-            "industry_memberships",
-            "sw_l1_code",
-            "sw_l1_code TEXT",
-        )
-        cls._ensure_column(
-            conn,
-            "industry_memberships",
-            "sw_l1_name",
-            "sw_l1_name TEXT",
-        )
-        cls._ensure_column(
-            conn,
-            "industry_memberships",
-            "sw_l2_code",
-            "sw_l2_code TEXT",
-        )
-        cls._ensure_column(
-            conn,
-            "industry_memberships",
-            "sw_l2_name",
-            "sw_l2_name TEXT",
-        )
-        cls._ensure_column(
-            conn,
-            "industry_memberships",
-            "sw_l3_code",
-            "sw_l3_code TEXT",
-        )
-        cls._ensure_column(
-            conn,
-            "industry_memberships",
-            "sw_l3_name",
-            "sw_l3_name TEXT",
-        )
-        cls._ensure_column(
-            conn,
-            "industry_memberships",
-            "sw_l1_index_code",
-            "sw_l1_index_code TEXT",
-        )
-        cls._ensure_column(
-            conn,
-            "industry_memberships",
-            "sw_l2_index_code",
-            "sw_l2_index_code TEXT",
-        )
-        cls._ensure_column(
-            conn,
-            "industry_memberships",
-            "sw_l3_index_code",
-            "sw_l3_index_code TEXT",
-        )
-        cls._ensure_column(conn, "industry_memberships", "row_hash", "row_hash TEXT")
-        cls._ensure_column(
-            conn,
-            "industry_memberships",
-            "row_version",
-            "row_version INTEGER NOT NULL DEFAULT 1",
-        )
-        for table_name in (
-            "risk_free_rate_series",
-            "risk_free_rate_observations",
-            "risk_snapshots",
-            "technical_indicator_latest",
-            "valuation_inputs",
-            "valuation_history",
-        ):
-            cls._ensure_column(conn, table_name, "row_hash", "row_hash TEXT")
-            cls._ensure_column(
-                conn,
-                table_name,
-                "row_version",
-                "row_version INTEGER NOT NULL DEFAULT 1",
-            )
-        cls._ensure_column(
-            conn,
-            "industry_taxonomy",
-            "sw_index_code",
-            "sw_index_code TEXT",
-        )
-        cls._ensure_column(
-            conn,
-            "industry_taxonomy",
-            "aliases_json",
-            "aliases_json TEXT NOT NULL DEFAULT '{}'",
-        )
-        cls._rename_column_if_needed(
-            conn,
-            "industry_index_analysis_daily",
-            "bargain_amount",
-            "bargain_volume",
-        )
-        cls._ensure_column(conn, "financial_facts", "report_type", "report_type TEXT")
-        cls._ensure_column(
-            conn,
-            "financial_source_files",
-            "source_tier",
-            "source_tier TEXT",
-        )
-        cls._ensure_column(
-            conn,
-            "financial_source_files",
-            "supersedes_source_file_id",
-            "supersedes_source_file_id TEXT",
-        )
-        cls._ensure_column(
-            conn,
-            "financial_facts",
-            "statement_family",
-            "statement_family TEXT",
-        )
-        cls._ensure_column(
-            conn,
-            "financial_facts",
-            "data_available_date",
-            "data_available_date TEXT",
-        )
-        cls._ensure_column(
-            conn,
-            "financial_facts",
-            "source_file_id",
-            "source_file_id TEXT",
-        )
-        cls._ensure_column(conn, "financial_facts", "filing_id", "filing_id TEXT")
-        cls._ensure_column(
-            conn,
-            "financial_facts",
-            "lineage_json",
-            "lineage_json TEXT NOT NULL DEFAULT '{}'",
-        )
-        for table_name in (
-            "financial_numeric_facts",
-            "financial_numeric_facts_hot",
-            "financial_numeric_facts_history",
-        ):
-            cls._ensure_column(
-                conn,
-                table_name,
-                "canonical_fact_name",
-                "canonical_fact_name TEXT",
+                "industry_taxonomy",
+                "sw_index_code",
+                "sw_index_code TEXT",
             )
             cls._ensure_column(
                 conn,
-                table_name,
-                "canonical_statement_family",
-                "canonical_statement_family TEXT",
+                "industry_taxonomy",
+                "aliases_json",
+                "aliases_json TEXT NOT NULL DEFAULT '{}'",
+            )
+            cls._rename_column_if_needed(
+                conn,
+                "industry_index_analysis_daily",
+                "bargain_amount",
+                "bargain_volume",
+            )
+        if has_financials:
+            cls._ensure_column(conn, "financial_facts", "report_type", "report_type TEXT")
+            cls._ensure_column(
+                conn,
+                "financial_source_files",
+                "source_tier",
+                "source_tier TEXT",
             )
             cls._ensure_column(
                 conn,
-                table_name,
-                "canonical_semantic",
-                "canonical_semantic TEXT",
+                "financial_source_files",
+                "supersedes_source_file_id",
+                "supersedes_source_file_id TEXT",
             )
-            cls._ensure_column(conn, table_name, "canonical_unit", "canonical_unit TEXT")
             cls._ensure_column(
                 conn,
-                table_name,
-                "canonical_version",
-                "canonical_version TEXT",
+                "financial_facts",
+                "statement_family",
+                "statement_family TEXT",
             )
-        if cls._sqlite_object_type(conn, "financial_numeric_facts") == "table":
+            cls._ensure_column(
+                conn,
+                "financial_facts",
+                "data_available_date",
+                "data_available_date TEXT",
+            )
+            cls._ensure_column(
+                conn,
+                "financial_facts",
+                "source_file_id",
+                "source_file_id TEXT",
+            )
+            cls._ensure_column(conn, "financial_facts", "filing_id", "filing_id TEXT")
+            cls._ensure_column(
+                conn,
+                "financial_facts",
+                "lineage_json",
+                "lineage_json TEXT NOT NULL DEFAULT '{}'",
+            )
+            for table_name in (
+                "financial_numeric_facts",
+                "financial_numeric_facts_hot",
+                "financial_numeric_facts_history",
+            ):
+                cls._ensure_column(
+                    conn,
+                    table_name,
+                    "canonical_fact_name",
+                    "canonical_fact_name TEXT",
+                )
+                cls._ensure_column(
+                    conn,
+                    table_name,
+                    "canonical_statement_family",
+                    "canonical_statement_family TEXT",
+                )
+                cls._ensure_column(
+                    conn,
+                    table_name,
+                    "canonical_semantic",
+                    "canonical_semantic TEXT",
+                )
+                cls._ensure_column(conn, table_name, "canonical_unit", "canonical_unit TEXT")
+                cls._ensure_column(
+                    conn,
+                    table_name,
+                    "canonical_version",
+                    "canonical_version TEXT",
+                )
+            if cls._sqlite_object_type(conn, "financial_numeric_facts") == "table":
+                conn.execute(
+                    """
+                    CREATE INDEX IF NOT EXISTS idx_financial_numeric_facts_canonical
+                    ON financial_numeric_facts(instrument_id, report_period, canonical_fact_name)
+                    """
+                )
             conn.execute(
                 """
-                CREATE INDEX IF NOT EXISTS idx_financial_numeric_facts_canonical
-                ON financial_numeric_facts(instrument_id, report_period, canonical_fact_name)
+                CREATE INDEX IF NOT EXISTS idx_financial_numeric_facts_hot_canonical
+                ON financial_numeric_facts_hot(instrument_id, report_period, canonical_fact_name)
                 """
             )
-        conn.execute(
-            """
-            CREATE INDEX IF NOT EXISTS idx_financial_numeric_facts_hot_canonical
-            ON financial_numeric_facts_hot(instrument_id, report_period, canonical_fact_name)
-            """
-        )
-        conn.execute(
-            """
-            CREATE INDEX IF NOT EXISTS idx_financial_numeric_facts_history_canonical
-            ON financial_numeric_facts_history(instrument_id, report_period, canonical_fact_name)
-            """
-        )
-        for column_name in (
-            "pe_static",
-            "pe_ttm",
-            "pe_forward",
-            "pb_mrq",
-            "ps_static",
-            "ps_ttm",
-            "ps_forward",
-            "float_market_cap",
-        ):
-            cls._ensure_column(conn, "valuation_history", column_name, f"{column_name} REAL")
-        for table_name in (
-            "company_business_segments",
-            "company_operating_facts",
-            "company_value_chain_roles",
-            "company_commodity_exposures",
-        ):
-            cls._ensure_column(
-                conn,
-                table_name,
-                "business_regime_id",
-                "business_regime_id TEXT",
+            conn.execute(
+                """
+                CREATE INDEX IF NOT EXISTS idx_financial_numeric_facts_history_canonical
+                ON financial_numeric_facts_history(instrument_id, report_period, canonical_fact_name)
+                """
             )
-            cls._ensure_column(
-                conn,
-                table_name,
-                "knowledge_from",
-                "knowledge_from TEXT",
-            )
-            cls._ensure_column(
-                conn,
-                table_name,
-                "knowledge_to",
-                "knowledge_to TEXT",
-            )
-        for column_name in (
-            "segment_cost",
-            "cost_share",
-            "profit_share",
-            "gross_margin",
-        ):
-            cls._ensure_column(
-                conn,
+        if has_valuation:
+            for column_name in (
+                "pe_static",
+                "pe_ttm",
+                "pe_forward",
+                "pb_mrq",
+                "ps_static",
+                "ps_ttm",
+                "ps_forward",
+                "float_market_cap",
+            ):
+                cls._ensure_column(conn, "valuation_history", column_name, f"{column_name} REAL")
+        if has_research:
+            for table_name in (
                 "company_business_segments",
-                column_name,
-                f"{column_name} REAL",
-            )
-        for table_name in (
-            "company_business_segments",
-            "company_operating_facts",
-            "company_value_chain_roles",
-        ):
-            cls._ensure_column(
-                conn,
-                table_name,
-                "supersedes_record_id",
-                "supersedes_record_id TEXT",
-            )
-        cls._ensure_column(
-            conn,
-            "company_commodity_exposures",
-            "supersedes_exposure_id",
-            "supersedes_exposure_id TEXT",
-        )
-        exposure_columns = {
-            str(row["name"]): row
-            for row in conn.execute(
-                "PRAGMA table_info(company_commodity_exposures)"
-            ).fetchall()
-        }
-        lag_column = exposure_columns.get("lag_days")
-        if lag_column is not None and int(lag_column["notnull"] or 0) == 1:
-            conn.execute(
-                "ALTER TABLE company_commodity_exposures "
-                "RENAME COLUMN lag_days TO lag_days_legacy_not_null"
-            )
-            conn.execute(
-                "ALTER TABLE company_commodity_exposures ADD COLUMN lag_days INTEGER"
-            )
-            conn.execute(
-                "UPDATE company_commodity_exposures "
-                "SET lag_days = lag_days_legacy_not_null"
-            )
-        for column_name, definition in (
-            ("fact_ids_json", "fact_ids_json TEXT NOT NULL DEFAULT '[]'"),
-            ("mapping_ids_json", "mapping_ids_json TEXT NOT NULL DEFAULT '[]'"),
-            ("assumption_ids_json", "assumption_ids_json TEXT NOT NULL DEFAULT '[]'"),
-            ("direction_rule_id", "direction_rule_id TEXT"),
-            ("build_policy_version", "build_policy_version TEXT"),
-            ("build_policy_hash", "build_policy_hash TEXT"),
-            ("component_lineage_hash", "component_lineage_hash TEXT"),
-            ("legacy_compatibility_status", "legacy_compatibility_status TEXT"),
-        ):
+                "company_operating_facts",
+                "company_value_chain_roles",
+                "company_commodity_exposures",
+            ):
+                cls._ensure_column(
+                    conn,
+                    table_name,
+                    "business_regime_id",
+                    "business_regime_id TEXT",
+                )
+                cls._ensure_column(
+                    conn,
+                    table_name,
+                    "knowledge_from",
+                    "knowledge_from TEXT",
+                )
+                cls._ensure_column(
+                    conn,
+                    table_name,
+                    "knowledge_to",
+                    "knowledge_to TEXT",
+                )
+            for column_name in (
+                "segment_cost",
+                "cost_share",
+                "profit_share",
+                "gross_margin",
+            ):
+                cls._ensure_column(
+                    conn,
+                    "company_business_segments",
+                    column_name,
+                    f"{column_name} REAL",
+                )
+            for table_name in (
+                "company_business_segments",
+                "company_operating_facts",
+                "company_value_chain_roles",
+            ):
+                cls._ensure_column(
+                    conn,
+                    table_name,
+                    "supersedes_record_id",
+                    "supersedes_record_id TEXT",
+                )
             cls._ensure_column(
                 conn,
                 "company_commodity_exposures",
-                column_name,
-                definition,
+                "supersedes_exposure_id",
+                "supersedes_exposure_id TEXT",
             )
-        conn.execute(
-            """
-            CREATE VIEW IF NOT EXISTS company_commodity_exposures_legacy_compatibility AS
-            SELECT * FROM company_commodity_exposures
-            WHERE component_lineage_hash IS NULL
-               OR json_array_length(fact_ids_json) = 0
-               OR json_array_length(mapping_ids_json) = 0
-            """
-        )
-        for table_name in (
-            "company_business_segments",
-            "company_operating_facts",
-            "company_value_chain_roles",
-            "company_commodity_exposures",
-        ):
+            exposure_columns = {
+                str(row["name"]): row
+                for row in conn.execute(
+                    "PRAGMA table_info(company_commodity_exposures)"
+                ).fetchall()
+            }
+            lag_column = exposure_columns.get("lag_days")
+            if lag_column is not None and int(lag_column["notnull"] or 0) == 1:
+                conn.execute(
+                    "ALTER TABLE company_commodity_exposures "
+                    "RENAME COLUMN lag_days TO lag_days_legacy_not_null"
+                )
+                conn.execute(
+                    "ALTER TABLE company_commodity_exposures ADD COLUMN lag_days INTEGER"
+                )
+                conn.execute(
+                    "UPDATE company_commodity_exposures "
+                    "SET lag_days = lag_days_legacy_not_null"
+                )
+            for column_name, definition in (
+                ("fact_ids_json", "fact_ids_json TEXT NOT NULL DEFAULT '[]'"),
+                ("mapping_ids_json", "mapping_ids_json TEXT NOT NULL DEFAULT '[]'"),
+                ("assumption_ids_json", "assumption_ids_json TEXT NOT NULL DEFAULT '[]'"),
+                ("direction_rule_id", "direction_rule_id TEXT"),
+                ("build_policy_version", "build_policy_version TEXT"),
+                ("build_policy_hash", "build_policy_hash TEXT"),
+                ("component_lineage_hash", "component_lineage_hash TEXT"),
+                ("legacy_compatibility_status", "legacy_compatibility_status TEXT"),
+            ):
+                cls._ensure_column(
+                    conn,
+                    "company_commodity_exposures",
+                    column_name,
+                    definition,
+                )
             conn.execute(
-                f"""
-                UPDATE {table_name}
-                SET knowledge_from = data_available_date
-                WHERE knowledge_from IS NULL
-                  AND data_available_date IS NOT NULL
+                """
+                CREATE VIEW IF NOT EXISTS company_commodity_exposures_legacy_compatibility AS
+                SELECT * FROM company_commodity_exposures
+                WHERE component_lineage_hash IS NULL
+                   OR json_array_length(fact_ids_json) = 0
+                   OR json_array_length(mapping_ids_json) = 0
                 """
             )
+            for table_name in (
+                "company_business_segments",
+                "company_operating_facts",
+                "company_value_chain_roles",
+                "company_commodity_exposures",
+            ):
+                conn.execute(
+                    f"""
+                    UPDATE {table_name}
+                    SET knowledge_from = data_available_date
+                    WHERE knowledge_from IS NULL
+                      AND data_available_date IS NOT NULL
+                    """
+                )
 
     @staticmethod
-    def _create_tables(conn: sqlite3.Connection) -> None:
-        conn.executescript(
+    def _create_tables(conn: sqlite3.Connection, db_scope: str = "all") -> None:
+        execute_ddl_for_scope(
+            conn,
             """
             CREATE TABLE IF NOT EXISTS ingestion_runs (
                 id INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -15229,7 +15215,8 @@ class ResearchStorageManager:
 
             CREATE INDEX IF NOT EXISTS idx_risk_free_obs_series_date
             ON risk_free_rate_observations(series_id, observation_date);
-            """
+            """,
+            db_scope,
         )
 
 

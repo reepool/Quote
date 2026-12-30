@@ -53,20 +53,19 @@ def _normalize_optional_query(value, default=None):
 
 
 def _backtest_quotes_store() -> BacktestQuoteStore:
+    from runtime.bootstrap import get_app_runtime
     db = getattr(getattr(data_manager, "db_ops", None), "db", None)
     db_path = getattr(db, "db_path", None) or config_manager.get_nested(
         "database_config.db_path", "data/quotes.db"
     )
-    store = BacktestQuoteStore(db_path)
-    store.initialize()
-    return store
-
+    return get_app_runtime().get_backtest_quote_store(db_path)
 
 def _backtest_financial_store() -> FinancialVintageStore:
+    from runtime.bootstrap import get_app_runtime
     research_config = config_manager.get_research_config()
-    store = FinancialVintageStore(research_config.storage.financials_db_path)
-    store.initialize()
-    return store
+    return get_app_runtime().get_backtest_financial_store(
+        research_config.storage.financials_db_path
+    )
 
 
 @router.get("/backtest-data/capabilities", tags=["Backtest Data"])

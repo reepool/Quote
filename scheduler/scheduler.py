@@ -9,18 +9,12 @@ from datetime import datetime
 from typing import Dict, Any, Optional
 from builtins import TimeoutError as BuiltinTimeoutError
 
-# Scheduler can be imported by operational scripts without going through
-# main.py; install the patch before importing project utilities.
-from proxy_patch_bootstrap import install_akshare_proxy_patch as _install_akshare_proxy_patch
-
-_install_akshare_proxy_patch(required=False)
-
 from apscheduler.schedulers.asyncio import AsyncIOScheduler
 from apscheduler.triggers.cron import CronTrigger
 from apscheduler.triggers.interval import IntervalTrigger
 from apscheduler.events import EVENT_JOB_ERROR, EVENT_JOB_MISSED, EVENT_JOB_MAX_INSTANCES
 
-from utils import scheduler_logger, config_manager, TelegramBot
+from utils import scheduler_logger, config_manager
 from utils.singleton import singleton
 
 from .tasks import scheduled_tasks
@@ -64,6 +58,9 @@ class TaskScheduler:
             return
 
         try:
+            from proxy_patch_bootstrap import install_akshare_proxy_patch
+
+            install_akshare_proxy_patch(required=False)
             # Register the main loop so worker runs can marshal reports/DB access back
             from utils import worker_context
             worker_context.set_main_loop(asyncio.get_running_loop())
@@ -183,6 +180,8 @@ class TaskScheduler:
                         or 45
                     )
                     try:
+                        from utils import TelegramBot
+
                         bot = TelegramBot()
                         # 通知只是伴随信息，与报告发送一样不允许阻塞任务主体
                         await asyncio.wait_for(
@@ -552,6 +551,8 @@ class TaskScheduler:
 
     def _notify_run_stopped(self, job_id: str, run_id: str) -> None:
         try:
+            from utils import TelegramBot
+
             bot = TelegramBot()
             self._spawn_background(
                 bot.send_scheduler_notification(
@@ -566,6 +567,8 @@ class TaskScheduler:
         """Operator-visible timeout notice (the periodic report never runs when
         a run is killed at max_runtime_seconds)."""
         try:
+            from utils import TelegramBot
+
             bot = TelegramBot()
             self._spawn_background(
                 bot.send_scheduler_notification(
@@ -702,6 +705,8 @@ class TaskScheduler:
         if not lines:
             return
         try:
+            from utils import TelegramBot
+
             bot = TelegramBot()
             await bot.send_task_notification(
                 "配置化前后置任务执行结果:\n\n" + "\n".join(lines),
@@ -763,6 +768,8 @@ class TaskScheduler:
         scheduler_logger.error(f"[Scheduler] Job {job_id} failed at {scheduled_time}: {exception_message}")
 
         try:
+            from utils import TelegramBot
+
             bot = TelegramBot()
             asyncio.create_task(
                 bot.send_scheduler_notification(
@@ -790,6 +797,8 @@ class TaskScheduler:
         scheduler_logger.warning(f"[Scheduler] Job {job_id} missed at {scheduled_time}")
         
         try:
+            from utils import TelegramBot
+
             bot = TelegramBot()
             asyncio.create_task(
                 bot.send_scheduler_notification(f"定时任务 {job_id} 错过执行", level='warning')

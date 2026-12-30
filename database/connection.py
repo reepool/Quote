@@ -39,10 +39,10 @@ async def db_workload_context(workload: str):
 class DatabaseManager:
     """数据库管理器"""
 
-    def __init__(self, db_path: str = config_manager.get_nested('database_config.db_path')):
-        self.db_path = db_path 
-        # 确保数据目录存在
-        os.makedirs(os.path.dirname(self.db_path), exist_ok=True)
+    def __init__(self, db_path: str = None):
+        if db_path is None:
+            db_path = config_manager.get_nested('database_config.db_path')
+        self.db_path = db_path
         db_logger.info(f"[Database] Using database path: {db_path}")
         self.sync_engine = None
         self.async_engine = None
@@ -52,10 +52,26 @@ class DatabaseManager:
         self.AsyncSessionLocal = None
         self.ApiAsyncSessionLocal = None
         self.TaskAsyncSessionLocal = None
+        self._initialized = False
+        self._schema_initialized = False
 
-    def initialize(self):
-        """初始化数据库连接"""
+    def initialize(self, *, read_only: bool = False):
+        """初始化数据库连接（幂等；read_only=True 时跳过目录创建与 DDL/迁移）"""
+        if self._initialized:
+            if read_only or self._schema_initialized:
+                return
+            self._ensure_change_watermark_schema()
+            self._ensure_adjustment_factor_governance_schema()
+            self._ensure_corporate_action_governance_schema()
+            self._ensure_backtest_data_schema()
+            self._schema_initialized = True
+            return
+
         try:
+            if not read_only:
+                db_dir = os.path.dirname(self.db_path)
+                if db_dir:
+                    os.makedirs(db_dir, exist_ok=True)
             legacy_async_pool_config = (
                 config_manager.get_nested('database_config.async_pool', {}) or {}
             )
@@ -80,8 +96,9 @@ class DatabaseManager:
             # 注册连接层面 PRAGMA 保证每个协程获取到的连接都开启最优特性
             def set_sqlite_pragma(dbapi_connection, connection_record):
                 cursor = dbapi_connection.cursor()
-                cursor.execute("PRAGMA journal_mode=WAL")
-                cursor.execute("PRAGMA synchronous=NORMAL")
+                if not read_only:
+                    cursor.execute("PRAGMA journal_mode=WAL")
+                    cursor.execute("PRAGMA synchronous=NORMAL")
                 cursor.execute("PRAGMA cache_size=-64000")
                 cursor.execute("PRAGMA foreign_keys=ON")
                 cursor.close()
@@ -129,12 +146,18 @@ class DatabaseManager:
             )
             self.AsyncSessionLocal = self.TaskAsyncSessionLocal
 
-            self._ensure_change_watermark_schema()
-            self._ensure_adjustment_factor_governance_schema()
-            self._ensure_corporate_action_governance_schema()
-            self._ensure_backtest_data_schema()
+            self._initialized = True
+            if not read_only:
+                self._ensure_change_watermark_schema()
+                self._ensure_adjustment_factor_governance_schema()
+                self._ensure_corporate_action_governance_schema()
+                self._ensure_backtest_data_schema()
+                self._schema_initialized = True
 
-            db_logger.info("[Database] Database connection initialized successfully")
+            db_logger.info(
+                "[Database] Database connection initialized successfully (read_only=%s)",
+                read_only,
+            )
 
         except Exception as e:
             db_logger.error(f"[Database] Failed to initialize database: {e}")
@@ -587,6 +610,8 @@ class DatabaseManager:
                 self.task_async_engine.sync_engine.dispose()
             if self.api_async_engine:
                 self.api_async_engine.sync_engine.dispose()
+            self._initialized = False
+            self._schema_initialized = False
             db_logger.info("[Database] Database connections closed")
         except Exception as e:
             db_logger.error(f"[Database] Error closing database connections: {e}")
@@ -600,6 +625,8 @@ class DatabaseManager:
                 await self.task_async_engine.dispose()
             if self.api_async_engine:
                 await self.api_async_engine.dispose()
+            self._initialized = False
+            self._schema_initialized = False
             db_logger.info("[Database] Database connections closed")
         except Exception as e:
             db_logger.error(f"[Database] Error closing database connections: {e}")

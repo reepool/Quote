@@ -91,8 +91,7 @@ try:
 except ImportError:
     DataValidator = None
     QueryValidator = None
-# Telegram Bot
-from .tgbot import TelegramBot
+# Telegram Bot (lazy-exported via __getattr__ to avoid importing telethon eagerly)
 # 统一报告系统 (只导入 generate_report)
 from .report import generate_report
 # 交易日历工具（延迟导入以避免循环依赖）
@@ -208,3 +207,12 @@ __all__ = [
 # 条件导出验证器（如果可用）
 if DataValidator is not None:
     __all__.extend(["DataValidator", "QueryValidator"])
+
+
+def __getattr__(name: str):
+    if name == "TelegramBot":
+        from .tgbot import TelegramBot as _TelegramBot
+
+        globals()["TelegramBot"] = _TelegramBot
+        return _TelegramBot
+    raise AttributeError(f"module {__name__!r} has no attribute {name!r}")

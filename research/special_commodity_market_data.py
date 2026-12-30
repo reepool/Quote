@@ -673,20 +673,14 @@ class SpecialCommodityStorageManager:
             special_cfg.get("change_watermark", {}) if isinstance(special_cfg, dict) else {}
         )
 
-    def initialize(self) -> None:
-        Path(self.db_path).parent.mkdir(parents=True, exist_ok=True)
-        with self.get_connection() as conn:
-            self._apply_pragmas(conn)
-            conn.executescript(self._schema_sql())
-            for table_name in (
-                "commodity_price_observations",
-                "commodity_policy_events",
-                "commodity_source_documents",
-                "commodity_policy_candidates",
-            ):
-                ensure_row_version_column(conn, table_name)
-            self._ensure_publication_calendar_columns(conn)
-            ensure_change_log_schema(conn)
+    def initialize(self, *, read_only: bool = False) -> None:
+        from research.storage_schema_meta import SPECIAL_COMMODITY_SCHEMA_VERSION, initialize_managed_store
+        def _apply(conn: sqlite3.Connection) -> None:
+            self._apply_pragmas(conn); conn.executescript(self._schema_sql())
+            for t in ("commodity_price_observations", "commodity_policy_events", "commodity_source_documents", "commodity_policy_candidates"):
+                ensure_row_version_column(conn, t)
+            self._ensure_publication_calendar_columns(conn); ensure_change_log_schema(conn)
+        initialize_managed_store(self.db_path, SPECIAL_COMMODITY_SCHEMA_VERSION, self.get_connection, _apply, read_only=read_only)
 
     @staticmethod
     def _ensure_publication_calendar_columns(conn: sqlite3.Connection) -> None:

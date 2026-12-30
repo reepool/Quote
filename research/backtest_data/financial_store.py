@@ -178,11 +178,23 @@ class FinancialVintageStore:
         finally:
             connection.close()
 
-    def initialize(self) -> None:
-        with self.connection() as connection:
+    def initialize(self, *, read_only: bool = False) -> None:
+        from research.storage_schema_meta import (
+            FINANCIAL_VINTAGE_SCHEMA_VERSION,
+            initialize_managed_store,
+        )
+
+        def _apply(connection: sqlite3.Connection) -> None:
             connection.executescript(FINANCIAL_VINTAGE_SCHEMA_SQL)
             ensure_change_log_schema(connection)
-            connection.commit()
+
+        initialize_managed_store(
+            self.db_path,
+            FINANCIAL_VINTAGE_SCHEMA_VERSION,
+            self.connection,
+            _apply,
+            read_only=read_only,
+        )
 
     def _append_change(
         self,

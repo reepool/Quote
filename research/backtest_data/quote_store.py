@@ -293,8 +293,13 @@ class BacktestQuoteStore:
         finally:
             connection.close()
 
-    def initialize(self) -> None:
-        with self.connection() as connection:
+    def initialize(self, *, read_only: bool = False) -> None:
+        from research.storage_schema_meta import (
+            BACKTEST_QUOTES_SCHEMA_VERSION,
+            initialize_managed_store,
+        )
+
+        def _apply(connection: sqlite3.Connection) -> None:
             connection.executescript(QUOTE_BACKTEST_SCHEMA_SQL)
             interval_columns = {
                 row["name"]
@@ -312,7 +317,14 @@ class BacktestQuoteStore:
                     "instrument_id || ':' || valid_from WHERE interval_key = ''"
                 )
             ensure_change_log_schema(connection)
-            connection.commit()
+
+        initialize_managed_store(
+            self.db_path,
+            BACKTEST_QUOTES_SCHEMA_VERSION,
+            self.connection,
+            _apply,
+            read_only=read_only,
+        )
 
     def record_probe(self, *, probe_id: str, catalog_version: str, scope: Mapping[str, Any], result: Mapping[str, Any]) -> None:
         if not result.get("no_write", False):
