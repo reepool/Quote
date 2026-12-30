@@ -1,10 +1,11 @@
 # 公司画像跨年度滚动更新与生命周期治理需求说明书（Phase 2）
 
 > **文档类型**：`requirements`（Phase 2 跨年度年报更新与公司画像生命周期治理权威需求说明书）
-> **版本**：`company_profile_annual_update_requirements.v1`
+> **版本**：`company_profile_annual_update_requirements.v2`（2026-12-30 审核修订版：固化 4 项用户裁决，基于现网数据库实地核查补齐 12 项边界与数据源口径）
 > **日期**：2026-12-30
 > **前置基线**：
-> - Phase 1 全市场 2025 年报自动化公司画像交付结项（`5,275 / 5,275 = 100.00%`，语料库 `data/research/company_profile_research_v1_20261123`，12,070 份 V3 JSON，206,560 主事实，234,453 指标，`v5` 非空率 98.26%，S3 盲测准确率 99.86%、核心召回 100%）：见 [company_profile_phase1_summary.md](company_profile_phase1_summary.md)；
+> - Phase 1 全市场 2025 年报自动化公司画像交付结项（非 ST 正常在市 A 股 `5,275 / 5,275 = 100.00%`，语料库 `data/research/company_profile_research_v1_20261123`，12,070 份 V3 JSON，206,560 主事实，234,453 指标，`v5` 非空率 98.26%，S3 盲测准确率 99.86%、核心召回 100%）：见 [company_profile_phase1_summary.md](company_profile_phase1_summary.md)；
+> - 现网待补齐与已触发修订基线（2026-12-30 实测）：活跃 `ST`/`*ST` 股共 **196 家**（`*ST` 85 家、`ST` 111 家）已 100% 具备本地有效 2025 年报 PDF，其中 3 家已画像、**193 家待按 `all_active_st` 策略补齐**；另有 **2 家非 ST 股**（`920964.BJ`、`920123.BJ`）已于 2026-12-27 发布 2025 年报更正后全文版及同日伴生更正公告；`research.db` 中已有 **103 家同时具备本地有效 FY2024 与 FY2025 年报的双年标的**；
 > - ARCH-17 双代代码收口归档（2026-12-29，`e53feac3`）：收敛至 `research/company_profile/` 28 个权威模块 + `research/document_processing/annual_report_pdf_artifacts.py`；
 > - 年报 PDF 版本隔离与有效版优先读取修复（2026-12-30，`aaf1438a`）：`versioned_work_identity_hash`、发布锁与身份校验、`reads.py` 读取 `effective_annual_reports` 优先匹配当前有效 `content_hash`；
 > - 唯一产品总需求：[company_profile_product_and_industry_semantic_requirements.md](company_profile_product_and_industry_semantic_requirements.md)；
@@ -48,7 +49,7 @@ Phase 1 已解决全 A 股 2025 年报从 `0 → 5,275` 的自动化建库、高
 | **S2** | **公司出现业务变化** | **S2a**：研发/量产新产品或新服务线<br>**S2b**：开拓新区域市场（如出海）或新下游客户领域<br>**S2c**：购买新资产 / 股权并购（同一或非同一控制下企业合并，含年中部分并表）<br>**S2d**：放弃旧产品 / 退出旧市场 / 停产转型<br>**S2e**：出售旧资产 / 剥离处置子公司（终止经营/不再并表）<br>**S2f**：商业模式或供应链角色调整（如自产转代工、经销转直销）、主副业权重剧烈漂移 | ~15%–25% 存量公司 | `Mode F1`（全量结构变化精读 + 强制定向扩读变更章节 + 跨期结构对账） |
 | **S3** | **重大资产重组 / 卖壳** | **S3a**：重大资产置换 / 发行股份购买资产致主业彻底切换<br>**S3b**：借壳上市（反向收购，会计购买方与法律母公司错位）<br>**S3c**：过渡年双口径（年中交割，当年利润表混含旧壳前 N 月 + 新资产后 M 月）<br>**S3d**：跨年度分步实施的重大重组（当年置出/筹划，次年置入完成） | ~1%–3% 存量公司 | `Mode F2`（体制断代洁净重建 Clean-Slate + 新 `BusinessRegime`） |
 | **S4** | **年报发布后再次更新** | **S4a-0**：全文替代型修订版 PDF，所读核心章节正文零文本变动（仅改封面/排版/无关附注）<br>**S4a-1**：全文替代型修订版 PDF，所读章节局部变动（受影响事实 ≤30% 且核心架构未重构）<br>**S4a-2**：全文替代型修订版 PDF，大范围修订或核心财务/主营重述<br>**S4b**：仅发布《年报更正公告》/《补充公告》，**无全文替代 PDF**<br>**S4c**：同一财年多次连续修订（`v1 → v2 → v3`）<br>**S4d**：跨年追溯修订往期年报（如 2027 年发布 FY2025/FY2024 修订版）<br>**S4e**：年报被撤回无替代（`withdrawn_without_replacement`）或存在歧义冲突（`ambiguous`） | 每年 ~100–250 例（2025 已有 85 份 `correction`、23 次 `replacement`、21 份 `更正公告`、16 例 `ambiguous`） | `Mode R0`（S4a-0）<br>`Mode R1`（S4a-1 / S4b）<br>`Mode F1`（S4a-2）<br>`Mode L0`（S4e） |
-| **S5** | **退市风险、推迟或无法发布年报** | **S5a**：处于法定披露窗口内（次年 1/1–4/30），尚未发布新年报<br>**S5b**：正式公告延期披露、超过 4/30 法定截止日逾期未披露、或公告无法在法定期限内披露<br>**S5c**：公司新增 `ST`/`*ST` 风险警示，但**正常发布了**新年报<br>**S5d**：年报已发布，但审计意见为“无法表示意见 / 否定意见 / 保留意见 / 持续经营重大不确定性”<br>**S5e**：进入退市整理期或已正式终止上市（`delisted`）<br>**S5f**：逾期停牌后补发年报（迟报恢复）或撤销风险警示（摘帽恢复） | 活跃 ST 196 家、已退市 346 家；2025 `confirmed_missing` 63 家 | `Mode L0`（S5a/S5b/S5e 状态治理）<br>`Mode I1/F1/F2` + 风险覆层（S5c/S5d/S5f） |
+| **S5** | **退市风险、推迟或无法发布年报** | **S5a**：处于法定披露窗口内（次年 1/1–4/30），尚未发布新年报<br>**S5b**：正式公告延期披露、超过 4/30 法定截止日逾期未披露、或公告无法在法定期限内披露（须排除次年新上市无披露义务的 IPO 股）<br>**S5c**：公司处于 `ST`/`*ST` 风险警示状态（含历史存量 ST 及新增披星戴帽），但**正常发布了**年报<br>**S5d**：年报已发布，但审计意见为“无法表示意见 / 否定意见 / 保留意见 / 持续经营重大不确定性”<br>**S5e**：进入退市整理期或已正式终止上市（`delisted`）<br>**S5f**：逾期停牌后补发年报（迟报恢复）或撤销风险警示（摘帽恢复） | 活跃 ST/`*ST` 196 家（196/196 已有 2025 PDF，193 家待补库）、已退市 346 家（其中 10 家有 2025 PDF）；2025 `confirmed_missing` 63 家经核实均为 2026 年新上市 IPO | `Mode L0`（S5a/S5b/S5e 状态治理）<br>`Mode I1/F1/F2` + 风险覆层（S5c/S5d/S5f，含存量 ST 首次建库） |
 | **S6** | **证券池自然演进边界（补充完备）** | **S6a**：新上市 A 股（IPO 首次出现有效年报，无上年画像基线）<br>**S6b**：证券代码变更、转板上市、两家上市公司吸收合并（被合并方终止上市、存续方合并范围剧变） | 每年 ~50–150 家 | `Mode F2`（S6a 初始建库）<br>`Mode F1/F2 + L0`（S6b） |
 
 ---
@@ -96,11 +97,11 @@ erDiagram
 3. **同财年更正公告附加关联（Correction Notice Association）**：
    - 关联 `research.db:official_announcements` 中归属该 `(instrument_id, fiscal_year)`、被 `classifier.py` 标记为 `correction_notice_without_full_replacement` 的公告，记录每条公告的处置结果（`pending_assessment` / `no_profile_impact` / `applied_via_addendum`）。
 4. **当期披露状态与上市风险覆层（Freshness & Listing Risk Overlay）**：
-   - 无论公司是否已发布最新财年年报，读取层均只读关联：
-     - `research.db:effective_annual_reports`（最新有效年报裁决与 `decision_state`）；
-     - `research.db:official_asset_coverage`（最新全市场覆盖快照中的 `available` / `confirmed_missing` / `incomplete`）；
-     - `research.db:official_announcements`（延期披露 / 无法按期披露 / 终止上市风险提示公告）；
-     - `quotes.db:instruments` 与 `security_state_current_observations` / `instrument_master_lifecycle_events`（`is_active`、`is_st`、`status`、`delisted_date`、`name` 变更）。
+   - 无论公司是否已发布最新财年年报，读取层均只读联合本地权威数据表（按实际生产表覆盖校准）：
+     - `research.db:effective_annual_reports`（最新有效年报裁决与 `decision_state`，**只要存在 `local_valid` 即优先于 `official_asset_coverage.incomplete`**，防止 A+H 股等被误判缺报）；
+     - `research.db:official_asset_coverage`（覆盖快照参考，须结合 `quotes.db:instruments.listed_date` 剔除次年新上市无上年年报披露义务的 IPO 公司）；
+     - `research.db:official_announcements`（年报/修订版/更正公告；若未来扩展接入延期或无法披露临时公告则同步纳入展示）；
+     - `quotes.db:instruments` 与 `quotes.db:instrument_master_metadata`（当前权威的 `is_active`、`is_st`、`status`、`listed_date`、`delisted_date`、`name` 变更来源；`security_state_*` 当前为空表，作为未来有数据时的可选增量源）。
    - **关键不变量**：当公司处于缺报/逾期/ST/退市状态时，绝不删除历史画像，而是将历史最近有效画像作为 `profile` 正文返回，并在顶层强制注入 `freshness_and_lifecycle` 状态块明确提示时效与风险！
 
 ### 2.2 多查询口径下的确定性主画像裁决规则（PIT 无未来函数）
@@ -171,8 +172,8 @@ flowchart TD
 
 | 模式代码 | 名称 | 适用场景 | LLM 策略与核心机制 | 相对 Phase 1 成本预期 |
 |---|---|---|---|---|
-| **`Mode R0`** | **确定性物理坐标重锚定** | S4a-0（同财年修订版，所读章节正文零文本变化） | **0 LLM 调用**。程序将前序已审版本全部 `WorkpaperEvidence` 的 `quote` 在修订版 PDF 对应章节中做精确唯一匹配重定位，更新 `physical_pages` 与 `WorkpaperSpan(page, start, end)`，保持原事实/指标/审核结论与 `UseReview` 不变，标记 `generation_mode="revision_reanchored"`。只要任意一条引文无法唯一精确命中或上下文变动，**立即失败退回并升级为 `Mode R1`**。 | **0%（节省 100%）** |
-| **`Mode R1`** | **同财年有据局部增删改（Targeted Patch）** | S4a-1（同财年修订版局部修改）、S4b（仅更正公告触及核心内容） | **仅对受影响切片做局部增删改**：<br>① 未受变更段落/表格波及的既有事实：走确定性坐标重锚定（或仅更正公告时保持原版坐标）；<br>② 受变更段落/表格波及的既有事实 + 新增/修订段落原文（或更正公告“更正前后对照”）：送入 LLM 执行定向 `update / add / withdraw`，并仅对改动条目执行**局部源核 + 终核**；<br>③ 严禁模型自动解除未受影响的既有 `UseReview` 独立限用。 | **~15%–35%**（约 2–3 次轻量调用） |
+| **`Mode R0`** | **确定性物理坐标重锚定** | S4a-0（同财年修订版，所读章节正文零文本变化，且非 OCR 扫描版） | **0 LLM 调用**。程序将前序已审版本（含同报告补读链收敛后的全部有效事实）全部 `WorkpaperEvidence` 的 `quote` 在修订版 PDF 对应章节中做精确唯一匹配重定位，更新 `physical_pages` 与 `WorkpaperSpan(page, start, end)`，保持原事实/指标/审核结论与 `UseReview` 不变，标记 `generation_mode="revision_reanchored"`。匹配须严格通过 `page_text[start:end] == quote` 校验（允许仅限纯空白符差异的受控坐标重算，零文字/数字变化）；**扫描版 OCR 修订版禁止走 `R0`**；只要任意一条引文无法唯一精确命中或上下文变动，**立即失败退回并升级为 `Mode R1`**。 | **0%（节省 100%）** |
+| **`Mode R1`** | **同财年有据局部增删改（Targeted Patch）** | S4a-1（同财年修订版局部修改）、S4b（仅更正公告触及核心内容） | **仅对受影响切片做局部增删改**：<br>① 未受变更段落/表格波及的既有事实（含前序同报告补读收敛后的有效事实）：走确定性坐标重锚定（或仅更正公告时保持原版坐标）；<br>② 受变更段落/表格波及的既有事实 + 新增/修订段落原文（若有同日伴生《更正公告》可作辅助变更定位提示，但以全文 PDF Diff 为硬底线）：送入 LLM 执行定向 `update / add / withdraw`，并仅对改动条目执行**局部源核 + 终核**，产出单一收敛主快照并在 `lineage.absorbed_predecessor_work_ids` 记录前序读链；<br>③ 严禁模型自动解除未受影响的既有 `UseReview` 独立限用。 | **~15%–35%**（约 2–3 次轻量调用） |
 | **`Mode I1`** | **基线感知的跨年常规更新** | S1（业务范围无重大变化，且上年基线健康） | **“新报独立成稿 + 基线对照查漏 + 差异聚焦核验”**：<br>① **导航复用 + 新增子节扫描**：将上年验证有效的 `reading_scope.sections` 标题路径映射到新年报目录树；若标题高度同构且总字数在预算内，直接复用章节映射并额外扫描新年报新增子节标题，可省去 1 次选章调用（若目录结构大幅变化则自动退回常规 LLM 选章）；<br>② **源先行独立抽取（严禁照抄旧文）**：抽取仅读取新年报原文。输入中**不提供**上年事实正文、不提供上年数字、不提供上年审核评语；仅提供极简**《上年实体覆盖核对清单》（纯业务板块名、产品/服务名列表）**及**《上年未闭核心缺口提示》**，要求模型完全依据今年原文独立撰写全部事实、最新指标与今年引文，并在今年有披露时补齐上年缺口；<br>③ **差异加权聚焦源核**：初核阶段对全部**新数字/指标、新增事实、变动表述及高风险主体/限定词**强制全量细核；对与上年语义高度一致且引文完整命中的稳定定性事实采用更大分片合并核验（仍逐条验证今年引文真实性，绝不免审）。 | **~55%–70%**（约 5–6 次调用，显著减少选章与分片开销） |
 | **`Mode F1`** | **全量结构变化精读** | S2（新产品/新市场/并购/剥离/模式变化）、S4a-2（同财年大改） | **完整 Phase 1 流水线增强版**：全新目录树选章（显式强化“主营业务变化、重大投资与资产出售、合并范围变更、分部附注”子节权重）+ 全量抽取 + 全量聚焦源核 + 启用源审驱动的最多 1 次定向补读（针对新增业务或新并表资产的赚钱方式）。 | **~100%–110%** |
 | **`Mode F2`** | **体制断代洁净重建（Clean-Slate）** | S3（重大重组/卖壳）、S6a（新股 IPO）、上年残缺基线（`core_complete=False` 或 `incomplete`） | **彻底零历史上下文污染**：抽取与选章输入中**严禁携带任何上年实体清单、上年缺口或旧壳信息**；在 S3 重组场景下，显式开启**重组过渡年提示策略**（强制区分“报告期法定合并构成”与“重组后持续经营主业”，抓取交割/并表生效日与重述口径），全量抽取 + 全量源核 + 允许补读，并签发新 `BusinessRegime`。 | **~100%–115%** |
@@ -209,16 +210,20 @@ flowchart TD
 
 #### 第一级：确定性多源变化信号雷达（Deterministic Multi-Source Change Triage，0 LLM）
 
-在发起任何 LLM 请求前，程序只读扫描 Quote 本地既有权威数据源，输出结构化 `ChangeTriageReport`（包含每个信号的命中证据与阈值依据，完全可审计、可复现）：
+在发起任何 LLM 请求前，程序只读扫描 Quote 本地既有权威数据源，输出结构化 `ChangeTriageReport`（包含每个信号的命中证据与阈值依据，完全可审计、可复现）。
 
-| 信号维度 | Quote 本地权威数据来源（零新增外部依赖） | 触发 `Tier 2 (F1 结构变化)` 典型条件 | 触发 `Tier 3 (F2 重组断代)` 典型条件 |
+> **数据源实况与优雅降级原则（经 2026-12-30 生产库核实）**：
+> 1. `research.db:official_announcements` 当前仅覆盖定期报告类别公告（年报/半年报/摘要/修订版/更正公告），**不包含**日常重大资产重组、并购、延期或退市警示等临时公告；因此重组与业务变更识别**绝不能单点依赖临时公告表**，必须以 **新旧年报 PDF 目录/正文结构 Diff + 行业/实控人变更 + 结构化财务突变** 作为核心可靠主信号！
+> 2. **财报入库异步滞后降级（Async Lag Degradation）**：年报披露当晚官方 PDF 常早于 `financials.db` 结构化财务入库。当目标财年的财务数据尚未就绪时，分诊器**不得阻塞更新**，也不得将“财务数据缺失”视作“财务无变动”，而是标记该维度 `signal_status="unavailable"`，自动提高 PDF 收入构成表/目录 Diff 的判别权重；若 PDF 结构也无法充分确认平稳，则保守升级 `F1`。
+
+| 信号维度 | Quote 本地权威数据来源（经生产库核实） | 触发 `Tier 2 (F1 结构变化)` 典型条件 | 触发 `Tier 3 (F2 重组断代)` 典型条件 |
 |---|---|---|---|
-| **1. 证券身份与行业分类** | `quotes.db:instruments`、`instrument_master_lifecycle_events`；`research.db:industry_official_classifications`、`industry_classification_history` | • 申万二级或三级行业发生变更；<br>• 证券简称非 ST 类微调（反映业务拓展） | • **申万一级行业发生跨门类变更**；<br>• 非 ST 类证券简称大幅更名且伴随行业/实控人变更 |
-| **2. 控制权与治理结构** | `research.db:shareholder_control_changes`、`shareholder_change_manifest` | • 控股股东/实控人发生变更（但行业与主业暂未切换） | • **实控人/控股股东变更 + 伴随资产重组公告或行业/营收剧变** |
-| **3. 结构化财务突变** | `financials.db:financial_pit_panel`、`financial_core_facts_hot`、`financial_indicator_snapshots_hot`、`financial_fact_revisions` | • 营业总收入同比 `\|YoY\| >= 50%`；<br>• 总资产或商誉同比增幅 `>= 40%`（并购并表信号）；<br>• 毛利率同比变动 `>= 10` 个百分点；<br>• 出现非零“终止经营净利润”或大幅资产处置损益 | • 营业总收入同比 `>= 150%` 或 `<= -60%` 且伴随资产结构翻倍/腰斩；<br>• 财务报表发生同一控制/反向收购大额期初重述 |
-| **4. 公告与年报资产事件** | `research.db:effective_annual_reports`、`official_annual_report_decisions`、`official_asset_change_events`、`official_asset_coverage`、`official_announcements` | • 期内存在资产收购/股权出售/对外投资/新建项目/停产公告；<br>• 同财年出现 `replacement` / `correction` / `correction_notice`（路由至 `R0`/`R1`/`F1`） | • 期内存在“重大资产重组 / 发行股份购买资产 / 重大资产置换 / 借壳上市 / 反向收购 / 主营业务变更”正式实施完成公告 |
-| **5. 新旧 PDF 目录与正文结构 Diff** | 本地已解析 `BusinessProfilePdfArtifact`（`pdfium_native` / OCR 缓存） | • 核心经营章节目录树 Jaccard 相似度 `< 0.70`；<br>• 营业收入按产品/行业构成表的行项目集合重合度 `< 0.75`（出现新产品行或旧产品行消失）；<br>• 核心经营章节命中“非同一控制下企业合并 / 处置子公司 / 剥离 / 停产 / 新增业务”等高敏短语且非“不适用” | • 营业收入构成表核心行项目重合度 `< 0.35` 或第一大业务类别名称发生根本替换；<br>• 年报重要提示/管理层讨论正文明确披露“报告期内完成重大资产重组 / 主营业务由 A 变更为 B” |
-| **6. 上年基线健康度与审计意见** | `company_profile_read_index.sqlite3`、上年 V3 JSON、新年报首页/审计报告摘要 | • 上年存在核心三问未关闭 `information_gaps`（可留在 `I1` 补缺，若缺口 ≥2 项核心维度则升 `F1`） | • 无上年基线（新股 IPO）；<br>• 上年画像 `core_complete=False` 或 `review_status="incomplete"` → 直接走 `F2` 洁净重建 |
+| **1. 证券身份与行业分类** | `quotes.db:instruments`、`instrument_master_metadata`；`research.db:industry_official_classifications`、`industry_classification_history`（12,948 条历史） | • 申万二级或三级行业发生变更；<br>• 证券简称非 ST 类微调（反映业务拓展） | • **申万一级行业发生跨门类变更**；<br>• 非 ST 类证券简称大幅更名且伴随行业/实控人变更 |
+| **2. 控制权与治理结构** | `research.db:shareholder_control_changes`（5,570 条，含 `change_date`、`actual_controller_name`、`direct_controller_name`）、`shareholder_change_manifest` | • 控股股东/实控人发生变更（但行业与主业暂未切换） | • **实控人/控股股东变更 + 伴随行业变更、营收剧变或年报重组披露** |
+| **3. 结构化财务突变** | `financials.db:financial_pit_panel`（已有 FY2024/2025 全市场年报面板）、`financial_core_facts_hot`（`revenue`、`gross_profit`、`total_assets`、`intangible_assets` 等，商誉/终止经营等补充字段按需读 `facts_json` / `financial_numeric_facts_hot`）、`financial_fact_revisions` | • 营业总收入同比 `\|YoY\| >= 50%`；<br>• 总资产或商誉/无形资产同比增幅 `>= 40%`（并购并表信号）；<br>• 毛利率同比变动 `>= 10` 个百分点；<br>• 出现非零“终止经营净利润”或大幅资产处置损益（注：若为总额法改净额法等会计政策重分类，在抽取/对账阶段标注 `accounting_reclassification`） | • 营业总收入同比 `>= 150%` 或 `<= -60%` 且伴随资产结构翻倍/腰斩；<br>• 财务报表发生同一控制/反向收购大额期初重述 |
+| **4. 定期报告资产事件** | `research.db:effective_annual_reports`、`official_annual_report_decisions`、`official_asset_change_events`、`official_asset_coverage`、`official_announcements`（年报/修订版/更正公告） | • 同财年出现 `replacement` / `variant='correction'` 或独立 `correction_notice_without_full_replacement`（路由至 `R0`/`R1`/`F1`）；<br>• 若未来扩展接入临时公告库并捕获资产收购/出售公告则作为增强信号 | • 若未来扩展接入临时公告库并捕获重大资产重组/借壳实施完成公告则直接触发 `F2`（当前由维度 1/2/3/5 联合可靠兜底） |
+| **5. 新旧 PDF 目录与正文结构 Diff（核心主信号）** | 本地已解析 `BusinessProfilePdfArtifact`（`pdfium_native` / OCR 缓存） | • 核心经营章节目录树 Jaccard 相似度 `< 0.70`；<br>• 营业收入按产品/行业构成表的行项目集合重合度 `< 0.75`（出现新产品行或旧产品行消失）；<br>• 核心经营章节或“重要事项/合并范围变更”命中“非同一控制下企业合并 / 处置子公司 / 剥离 / 停产 / 新增业务”等高敏短语且非“不适用” | • 营业收入构成表核心行项目重合度 `< 0.35` 或第一大业务类别名称发生根本替换；<br>• 年报重要提示/管理层讨论/重要事项正文明确披露“报告期内完成重大资产重组 / 重大资产置换 / 借壳 / 反向收购 / 主营业务由 A 变更为 B”（且排除“不适用/筹划中未完成”） |
+| **6. 上年基线健康度与审计意见** | `company_profile_read_index.sqlite3`、上年合并投影（含同报告补读链）、新年报 PDF 首页/审计报告节 | • 上年存在核心三问未关闭 `information_gaps`（1 项留在 `I1` 补缺，≥2 项核心维度未闭升 `F1`） | • 无上年基线（新股 IPO 或存量 ST 首次建库）；<br>• 上年画像 `core_complete=False` 或 `review_status="incomplete"` → 直接走 `F2` 洁净重建 |
 
 > **关键设计约束**：
 > - **“不适用”排误守卫**：年报固定格式模板中常自带标题如“七、重大资产和股权出售 — □适用 ☑不适用”或“五、主营业务构成变化 — 不适用”。程序关键词扫描**必须检测紧随其后的“□适用 ☑不适用 / 不适用 / 无”上下文**，避免把模板占位标题误判为真实业务变更或重组！
@@ -231,7 +236,7 @@ flowchart TD
 
 #### 第三级：事实级跨期语义对账器（Cross-Period Reconciliation Engine）与 7 态生命周期模型
 
-新版本快照完成源核后，独立的 **跨期语义对账器** 将 `PriorSnapshot`（上年有效版或同年前序版）的全部有效事实与 `CurrentSnapshot` 的全部有效事实进行结构化对齐（先基于要素、对象名、板块名、指标名做程序候选归组，再经单次紧凑的**对账 LLM 调用 + 规则校验**生成结构化映射），对每一条旧事实与新事实赋予互斥的 **7 态生命周期标签**：
+新版本快照完成源核后，独立的 **跨期语义对账器** 将 `PriorSnapshot`（**必须采用 `CompanyProfileReadService` 合并投影后的最终有效事实集合**——即包含上年同报告 `workpaper_enrichment` 补读成果、自动剔除已被 `superseded` / `withheld` / `source_only` / `duplicate` 的历史无效记录，严禁只读单个首读 JSON 文件！）与 `CurrentSnapshot` 的全部有效事实进行结构化对齐（先基于要素、对象名、板块名、指标名做程序候选归组，再经单次紧凑的**对账 LLM 调用 + 规则校验**生成结构化映射），对每一条旧事实与新事实赋予互斥的 **7 态生命周期标签**：
 
 ```mermaid
 stateDiagram-v2
@@ -256,7 +261,7 @@ stateDiagram-v2
    - 处置：进入当前有效画像；继承或关联稳定跨期业务线标识 `logical_entity_key`。
 2. **`updated_metrics_or_details`（有效延续·数字或细节刷新）**
    - 定义：同一业务对象延续存在，但报告期数值、营收权重、产能产销、客户集中度、区域分布或项目进度已按新报刷新。
-   - 处置：进入当前有效画像；对账记录并列保存 `prior_value`、`current_value`、`yoy_comparable`（是否同口径可比，若存在 `same_control_restated` 或并表月份不全则标 `comparable=false` 及原因）。
+   - 处置：进入当前有效画像；对账记录并列保存 `prior_value`、`current_value`、`yoy_comparable`（是否同口径可比，若存在 `same_control_restated`、部分期间并表或**会计政策/收入确认口径变更如总额法改净额法**，则标 `comparable=false` 及 `accounting_reclassification` 等明确原因，避免误判为真实业务骤降）。
 3. **`modified_scope_or_role`（有效但性质演变）**
    - 定义：同一对象继续存在，但经济角色、商业阶段或重要性发生质变——例如：
      - 去年“在研/在建项目（`expected`）” → 今年“已量产并实现销售收入（`duration`）”；
@@ -365,28 +370,32 @@ stateDiagram-v2
 必须完整覆盖 A 股实际存在的 5 种更正/修订形态，并与上游 `research/announcement_assets`（`effective_annual_reports`、`official_annual_report_decisions`、`classifier.py`）无缝衔接：
 
 #### 5.4.1 S4a：全文替代型修订版 PDF（`修订版`/`更新后`/`更正后`）
-- **上游触发信号**：`effective_annual_reports` 中同 `(instrument_id, fiscal_year)` 的 `content_hash` 发生变化（`official_annual_report_decisions.decision_kind = 'replacement'`，`variant = 'correction'`），与已落盘画像的 `document_version` 不一致。
+- **上游触发信号**：`effective_annual_reports` 中同 `(instrument_id, fiscal_year)` 的 `content_hash` 发生变化（`official_annual_report_decisions.decision_kind = 'replacement'`，`variant = 'correction'`），与已落盘画像的 `document_version` 不一致（现网实测案例：`920964.BJ` 与 `920123.BJ` 已于 2026-12-27 触发该场景）。
+- **伴生《更正公告》联动去重与辅助定位（经现网案例核实的关键机制）**：
+  - A 股上市公司发布全文修订版时，常在同日同步发布一份 2–5 页的《年度报告更正公告》（如 `920964.BJ` 与 `920123.BJ` 均在 2026-12-27 同时发布《2025年年度报告（更正后）》和《2025年年度报告（更正公告）》）。
+  - **去重规则**：凡同 `(instrument_id, fiscal_year)` 存在 `published_at >= notice.published_at`（或同交易日/±1天伴生窗口内）的全文修订版 PDF，该更正公告自动标记为 **`companion_notice_absorbed_by_full_revision`**，绝不触发 S4b 二次补丁处理；
+  - **辅助定位**：在执行全文修订版 `Mode R0 / R1` 时，可将伴生《更正公告》正文作为**辅助变更提示（Auxiliary Diff Hint）**辅助解释更正原因，但**必须以新旧全文 PDF 直接章节文本 Diff 为唯一硬底线**（防止公告漏列实际改动的段落或数字）。
 - **确定性章节 Diff 引擎（0 LLM 前置分诊）**：
-  1. 解析新版 PDF（复用本地 `pdfium_native` + 必要 GPU OCR），调出前序有效画像的 `reading_scope.sections` 与全部 `WorkpaperEvidence` 引文；
+  1. 解析新版 PDF（复用本地 `pdfium_native` + 必要 GPU OCR），调出前序有效画像（含同报告补读链合并后的全部有效事实与已读章节并集）；
   2. 对前序已读章节在新版 PDF 中按标题路径与文本对齐做规范化文本对比（忽略纯页眉/页脚/页码数字差异，保留正文与表格全部文字及数字）：
-     - **分支 S4a-0（所读章节文本零实质变更）→ `Mode R0`**：
+     - **分支 S4a-0（所读章节文本零实质变更，且非 OCR 扫描版）→ `Mode R0`**：
        - 对全部旧 `WorkpaperEvidence` 在新版 PDF 中执行精确字符定位重锚定，核验每一条 `quote` 在新版对应章节中 100% 逐字存在且表头/周边上下文未变；
-       - 全部通过后 **0 LLM 调用**生成绑定新版 `document_version`、`asset_id`、`published_at` 的新 V3 快照，记录 `update_mode="revision_reanchored"`、`same_period_predecessor`、`revision_diff_scope="outside_reading_scope"`，保守继承原审核状态与既有 `UseReview`；
-       - 同步扫描新版中**未读章节**是否出现标题含“重大更正/会计差错更正/重述”的新增章节，若有则自动升级 `R1` 或 `F1` 检查！
+       - 全部通过后 **0 LLM 调用**生成绑定新版 `document_version`、`asset_id`、`published_at` 的单一收敛新 V3 快照，记录 `update_mode="revision_reanchored"`、`same_period_predecessor`、`absorbed_predecessor_work_ids`、`revision_diff_scope="outside_reading_scope"`，保守继承原审核状态与既有 `UseReview`；
+       - 同步扫描新版中**未读章节**是否出现标题含“重大更正/会计差错更正/重述”的新增章节（以及伴生《更正公告》是否提及核心业务/营收修订），若有则自动升级 `R1` 或 `F1` 检查！
      - **分支 S4a-1（所读章节局部变更：受影响事实 ≤30% 且业务主干未重构）→ `Mode R1`**：
        - 未受变更段落/表格影响的事实：精确重锚定至新版物理坐标；
-       - 命中变更段落/表格的事实 + 变更处新旧原文上下文 Diff：送 LLM 做**定向增/删/改**，并仅对受影响与新增事实运行**局部源核 + 终核**；
+       - 命中变更段落/表格的事实 + 变更处新旧原文上下文 Diff（+ 可选伴生《更正公告》摘录）：送 LLM 做**定向增/删/改**，并仅对受影响与新增事实运行**局部源核 + 终核**，产出单一收敛主快照；
        - 生成**同财年修订差异清单（`SameYearRevisionDiff`）**，明确列出“修订前值 → 修订后值 / 修改原因”。
-     - **分支 S4a-2（大范围修订、主营/分部重述、受影响事实 >30% 或坐标重锚定失败）→ `Mode F1`**：
+     - **分支 S4a-2（大范围修订、主营/分部重述、受影响事实 >30%、扫描版 OCR 修订或坐标重锚定失败）→ `Mode F1`**：
        - 自动升级完整重抽 + 全量源核，并与前序版做同财年版本对账。
 
 #### 5.4.2 S4b：仅发布《年报更正公告》/《补充公告》（无全文替代 PDF）
 - **现实痛点**：`research/announcement_assets/classifier.py` 将此类公告标记为 `correction_notice_without_full_replacement`，因此它不会替换 `effective_annual_reports` 的主 PDF；若忽略不处理，可能导致已公开更正的关键营收/占比/产品描述长期停留在错误版本！
 - **处理闭环**：
-  1. 扫描归属该 `(instrument_id, fiscal_year)` 且 `published_at >= current_snapshot.published_at` 的 `correction_notice_without_full_replacement` 公告附件；
-  2. 解析更正公告 PDF（通常仅 1–10 页）全部正文，执行轻量**影响初筛**（先做规则筛查：是否仅涉及“董事简历/排版/页码/标点/签字页/环保附注”等非画像域；边界不清时用 1 次低成本小载荷 LLM 判定是否触及八要素/产品暴露/核心指标）；
+  1. 扫描归属该 `(instrument_id, fiscal_year)` 且 `published_at >= current_snapshot.published_at` 的 `correction_notice_without_full_replacement` 公告附件，**首先排除已被同日/后续全文修订版吸收的 `companion_notice_absorbed_by_full_revision`（防重复处理！）**；
+  2. 解析剩余独立更正公告 PDF（通常仅 1–10 页）全部正文，执行轻量**影响初筛**（先做规则筛查：是否仅涉及“董事简历/排版/页码/标点/签字页/环保附注”等非画像域；边界不清时用 1 次低成本小载荷 LLM 判定是否触及八要素/产品暴露/核心指标）；
   3. **无实质影响**：登记 `notice_disposition="no_profile_impact"` 与摘要原因于公司关联记录，不生成新快照；
-  4. **触及画像核心内容**：进入 `Mode R1（Correction Addendum）`——以原版完整年报为主源、以该更正公告为 `addendum_sources`，仅针对更正公告明确指出的条款/表格，对受影响事实执行精准修改/新增/撤回并经源核，生成新快照（保留原版其他未更正事实的原页证据与既有 `UseReview`），并在事实级显式标注“依据《XXX更正公告》（YYYY-MM-DD）更正”。
+  4. **触及画像核心内容**：进入 `Mode R1（Correction Addendum）`——以原版完整年报为主源、以该更正公告为 `addendum_sources`（纳入 `versioned_work_identity_hash` 保证独立 `work_id`），仅针对更正公告明确指出的条款/表格，对受影响事实执行精准修改/新增/撤回并经源核，生成新快照（保留原版其他未更正事实的原页证据与既有 `UseReview`），并在事实级显式标注“依据《XXX更正公告》（YYYY-MM-DD）更正”。
 
 #### 5.4.3 S4c：同财年多次连续修订（`v1 → v2 → v3`）
 - 每次修订基于**紧邻前序已审有效版本**计算 Diff 并形成单向链式指针（`v1 ← v2 ← v3`）；
@@ -404,24 +413,29 @@ stateDiagram-v2
 
 ### 5.5 场景 5：退市风险、推迟或无法发布年报（Delisting Risk & Non-Disclosure Governance）
 
-#### 5.5.1 关键基线纠偏：ST / `*ST` 股票不再“一刀切静默忽略”
-- **现状问题**：Phase 1 `batch_service.py` 的 `discover_batch_candidates` 默认硬过滤所有 `is_st=1` 及名称含 `ST`/`退` 的股票。在跨年滚动更新中，如果某家 2025 年正常公司（已入库 2025 画像）在 2026 年被实施 `*ST` 并正常发布了 2026 年报，继续硬过滤会导致其画像永久冻结在 2025 年的“虚假健康状态”，造成严重的风控盲区！
-- **新策略（可配置 `st_inclusion_policy`）**：
-  - **`existing_profiled_st`（Phase 2 默认推荐）**：所有**已有历史画像的存量公司**，即便新增 `ST`/`*ST` 风险警示，只要仍在市交易且存在有效本地新年报，**默认必须纳入年度更新**；
-  - **`all_active_st`（可选全覆盖模式）**：全市场全部在市 ST/`*ST` 股票均纳入（在统计口径中与正常非 ST 股分列汇报，保持分母透明）；
-  - **`exclude_st`（向后兼容模式）**：仅用于显式复现 Phase 1 过滤口径。
+#### 5.5.1 关键基线纠偏：全覆盖所有在市 ST / `*ST` 公司（用户已拍板 `all_active_st`）
+- **现状问题**：Phase 1 `batch_service.py` 的 `discover_batch_candidates` 默认硬过滤所有 `is_st=1` 及名称含 `ST`/`退` 的股票。这会带来两个严重盲区：① 存量 ST/`*ST` 公司存在摘帽恢复与困境反转研究价值，且本身已有完整正式年报（2026-12-30 现网实测：全部 **196 家**活跃 ST/`*ST` 股中，**196/196 均已具备本地有效 2025 年报 PDF**，目前仅 3 家已画像、**193 家空白**）；② 正常存量公司次年披星戴帽后会被静默冻结在旧年份，丧失风控预警价值。
+- **正式批准策略（`st_inclusion_policy`）**：
+  - **`all_active_st`（Phase 2 正式默认策略 — 已获用户批准）**：**所有在市且具备本地有效年报的 A 股公司（包括全部 `ST` 与 `*ST`，不因风险警示标签排除）一律纳入全市场画像覆盖**；
+    - 实施前置动作：先修改 `batch_service.py` 候选发现逻辑，将默认过滤策略由硬剔除 ST 改为 `all_active_st`（仅排除正式已退市 `is_active=0`/`delisted_date` 非空及非股票标的；对仍处于交易中的 `ST`/`*ST` 全部纳入并在统计报表与读取视图中与非 ST 正常股分列标明），随后在手工授权下优先补齐现网 **193 家未画像 ST/`*ST` 公司的 2025 年报基线画像**；
+    - 对已退市但拥有本地 2025 PDF 的 10 家公司，默认不纳入常规活跃更新，但保留显式 `include_delisted_backfill=true` 选项按需历史补库（防幸存者偏差回测）；
+  - **`existing_profiled_st` / `exclude_st`**：仅保留为显式可选参数，用于特定子集回放或兼容历史 Phase 1 统计口径。
 
 #### 5.5.2 六类退市与披露异常子场景的状态机与处置规则
 
-> **正交叠加原则**：`freshness_status`（披露新鲜度）、`late_filing`（迟报事实）、`listing_risk_status`（ST/`*ST` 警示）、`profile_lifecycle_state`（活跃/退市整理/退市冻结）与 `audit_opinion_type`（审计意见）为**五个正交独立维度，允许自由叠加、绝不互相覆盖**。例如一家公司可同时为 `late_filing=true` + `listing_risk_status="star_st_delisting_risk"` + `audit_opinion_type="disclaimer"`，全部风险信号必须并列呈现。
+> **两项硬护栏原则**：
+> 1. **正交叠加原则**：`freshness_status`（披露新鲜度）、`late_filing`（迟报事实）、`listing_risk_status`（ST/`*ST` 警示）、`profile_lifecycle_state`（活跃/退市整理/退市冻结）与 `audit_opinion_type`（审计意见）为**五个正交独立维度，允许自由叠加、绝不互相覆盖**。例如一家公司可同时为 `late_filing=true` + `listing_risk_status="star_st_delisting_risk"` + `audit_opinion_type="disclaimer"`，全部风险信号必须并列呈现。
+> 2. **法定披露义务资格护栏（防新股与 A+H 误报，经 2026-12-30 生产库实测校验）**：
+>    - 只有满足 `listed_date <= "{target_fy}-12-31"` 的在市公司才对 `target_fy` 年报负有法定披露义务；次年（`target_fy + 1`）新上市 IPO 公司（如 2025 `confirmed_missing` 全部 63 家均为 2026 年新股）必须标为 `freshness_status="newly_listed_not_applicable"`，**严禁误判为逾期未披露**！
+>    - 当 `effective_annual_reports(fiscal_year=target_fy)` 存在 `local_valid` 有效记录时，**绝对优先于 `official_asset_coverage.status='incomplete'`**（防止建设银行、中国银行、中芯国际等 A+H 股被误判缺报）！
 
-| 子场景 | 判定依据（只读联合 `quotes.db` + `research.db`） | 画像主体策略 | 顶层 `freshness_and_lifecycle` 状态与字段 | 调度与追踪动作 |
+| 子场景 | 判定依据（只读联合 `quotes.db` + `research.db` + PDF 原文） | 画像主体策略 | 顶层 `freshness_and_lifecycle` 状态与字段 | 调度与追踪动作 |
 |---|---|---|---|---|
-| **S5a：法定窗口内待披露** | 当前日期处于目标财年法定窗口内（次年 `01-01` 至 `04-30`），且尚无目标财年有效年报，无延期/无法披露公告 | 保留上年有效画像作为当前展示 | `freshness_status="awaiting_statutory_filing"`<br>`expected_fiscal_year=Y`<br>`statutory_deadline="Y+1-04-30"` | 正常等待每日资产发现入库，不告警 |
-| **S5b：延期披露 / 逾期未披露 / 无法按期披露** | ① 已超过法定截止日（`> Y+1-04-30`）仍无目标财年有效年报（含 `official_asset_coverage.status in {confirmed_missing, incomplete}`）；或<br>② 存在“无法在法定期限内披露年报 / 延期披露年报 / 取消披露”相关公告 | **严禁删除上年画像，严禁伪造新年画像！** 继续展示最近有效历年画像，但强提示该画像已过时 | `freshness_status="stale_overdue_missing_annual_report"`（或 `unable_to_disclose_announced`）<br>`overdue_days=N`<br>`disclosure_anomaly_notices=[...]`<br>`is_stale=true` | 加入**逾期追踪队列（Watchlist）**，每日轻量巡检资产库与停牌/退市状态 |
-| **S5c：ST / `*ST` 但正常发年报** | `instruments.is_st=1` 或简称含 `ST`/`*ST`，且目标财年有效年报已入库 | 按 `Tier 1/2/3` 正常执行年度更新（特别关注主业萎缩、资金占用、持续经营能力与退市风险章节） | `freshness_status="current"`<br>`listing_risk_status="st_warning"` 或 `"star_st_delisting_risk"` | 正常更新并附带风险标签 |
-| **S5d：非标审计意见年报** | 从年报首页重要提示/审计报告摘要（或 `financials.db` 审计意见字段）识别为：`disclaimer`（无法表示意见）/ `adverse`（否定意见）/ `qualified`（保留意见）/ `unqualified_with_going_concern`（带持续经营重大不确定性段落的无保留意见） | 仍完成画像提取（对风控研究极具价值），但对整份快照附加**源头信用降级标签** | `audit_opinion_type="..."`<br>`source_reliability_warning=true`（对 `disclaimer`/`adverse` 强制加挂 `audit_disclaimer_caution`，提示表内财务数据不可盲信） | 纳入高风险抽审提示 |
-| **S5e：退市整理期 / 已终止上市** | `instruments.is_active=0`、`status='delisted'`、`delisted_date` 非空、或简称含“退”/处于退市整理期（结合 `instrument_master_lifecycle_events`） | **永久冻结全部历史画像（Freeze）**，保留供防幸存者偏差的历史研究与 `as_of` 回测；**停止未来财年更新调度** | `profile_lifecycle_state="frozen_delisted"`（或 `"delisting_period"`）<br>`delisted_date="YYYY-MM-DD"`<br>`delisting_reason=...` | 退出后续年度自动候选池；目录 API 支持 `include_delisted=false/true`（默认向后兼容历史已存在记录并标明状态） |
+| **S5a：法定窗口内待披露** | `listed_date <= Y-12-31`、`is_active=1`、当前日期处于法定窗口内（`Y+1-01-01` 至 `Y+1-04-30`）且 `effective_annual_reports(Y)` 尚无有效年报 | 保留上年有效画像作为当前展示 | `freshness_status="awaiting_statutory_filing"`<br>`expected_fiscal_year=Y`<br>`statutory_deadline="Y+1-04-30"` | 正常等待每日资产发现入库，不告警 |
+| **S5b：延期披露 / 逾期未披露 / 无法按期披露** | `listed_date <= Y-12-31`、`is_active=1`、`effective_annual_reports(Y)` 缺失，且：① 已超过法定截止日（`> Y+1-04-30`）；或 ② 捕获到延期/无法按期披露公告（若多年度连续缺报，逐年记录 `missing_fiscal_years`） | **严禁删除上年画像，严禁伪造新年画像！** 继续展示最近有效历年画像，但强提示该画像已过时 | `freshness_status="stale_overdue_missing_annual_report"`（或 `unable_to_disclose_announced`）<br>`missing_fiscal_years=[...]`、`stale_years_count=K`<br>`overdue_days=N`、`is_stale=true`<br>`disclosure_anomaly_notices=[...]` | 加入**逾期追踪队列（Watchlist）**，每日轻量巡检资产库与停牌/退市状态 |
+| **S5c：ST / `*ST` 但正常发年报** | `instruments.is_st=1` 或简称含 `ST`/`*ST`，且目标财年有效年报已入库 | 按 `all_active_st` 默认全量纳入建库/更新（特别关注主业萎缩、资金占用、持续经营能力与退市风险章节） | `freshness_status="current"`<br>`listing_risk_status="st_warning"` 或 `"star_st_delisting_risk"` | 正常建库/更新并附带风险标签 |
+| **S5d：非标审计意见年报** | **主来源为年报 PDF 原文“第一节 重要提示 / 审计报告”**（确定性模板匹配 + LLM 核对；现网 `financials.db` 无审计意见列，若未来补齐可交叉核验），分类为：`disclaimer` / `adverse` / `qualified` / `unqualified_with_going_concern` / `unqualified_with_emphasis` / `unqualified` | 仍完成画像提取（对风控研究极具价值），但对整份快照附加**源头信用降级标签**与原文页码引证 | `audit_opinion_type="..."`<br>`source_reliability_warning=true`（对 `disclaimer`/`adverse` 强制加挂 `audit_disclaimer_caution`，提示表内财务数据不可盲信） | 纳入高风险抽审提示 |
+| **S5e：退市整理期 / 已终止上市** | `instruments.is_active=0`、`status='delisted'`、`delisted_date` 非空、或简称含“退”/处于退市整理期（以 `quotes.db:instruments` + `instrument_master_metadata` 为当前权威源） | **永久冻结全部历史画像（Freeze）**，保留供防幸存者偏差的历史研究与 `as_of` 回测；**停止未来财年更新调度** | `profile_lifecycle_state="frozen_delisted"`（或 `"delisting_period"`）<br>`delisted_date="YYYY-MM-DD"`<br>`delisting_reason=...` | 退出后续年度自动候选池；目录 API 支持 `include_delisted=false/true`（默认向后兼容历史已存在记录并标明状态） |
 | **S5f：逾期补发 / 摘帽恢复** | 曾处于 S5b 后于 5 月及以后补发了有效年报入库 `effective_annual_reports`；或 `is_st` 由 `1 → 0` | 立即按 `Tier 1/2/3` 执行更新；更新后 `freshness_status` 恢复 `current`，但**永久保留** `late_filing=true`、`filed_after_deadline_days=N` 事实记录（不抹去曾逾期的历史！） | `freshness_status="current"`<br>`late_filing=true`<br>`listing_risk_status="normal"`（摘帽后保留历史风险变更轨） | 移出逾期 Watchlist，恢复常规维护 |
 
 ### 5.6 场景 6：新股 IPO 与公司合并/代码变更（完备边界）
@@ -450,6 +464,7 @@ stateDiagram-v2
      "prior_fiscal_year_document_version": "<sha256>",
      "same_period_predecessor_work_id": null,
      "same_period_predecessor_document_version": null,
+     "absorbed_predecessor_work_ids": [],
      "asset_decision_id": "dec_...",
      "skipped_intermediate_versions": []
    }
@@ -485,7 +500,7 @@ stateDiagram-v2
 4. **`audit_opinion`（审计意见与源头可靠性标签）**：
    - `opinion_type`: `unqualified` / `unqualified_with_emphasis` / `unqualified_with_going_concern` / `qualified` / `adverse` / `disclaimer` / `unknown`
    - `source_reliability_warning`: `bool`
-   - `evidence_page` / `source`: 审计意见出处（PDF 页码或财务库记录）。
+   - `evidence_page` / `excerpt` / `source`: 以年报 PDF 原文“重要提示/审计报告”页码与摘录为权威主源。
 5. **`addendum_sources`（仅 S4b 仅更正公告情形）**：
    - 列表项包含：`announcement_id`、`source_announcement_id`、`attachment_id`、`content_hash`、`title`、`published_at`、`affected_fact_ids`；
    - **唯一身份隔离（承接 `aaf1438a`）**：当 `addendum_sources` 非空时，`versioned_work_identity_hash` 必须纳入规范化的 `addendum_hashes_digest`，确保 S4b 更正补丁快照获得独立 `work_id`，绝不与无补丁原版 V3 JSON 文件名冲突或发生覆盖。
@@ -527,7 +542,8 @@ stateDiagram-v2
 3. **新增索引**：
    - `idx_record_files_pit ON record_files(instrument_id, effective_knowledge_date, fiscal_year)`（加速 PIT `as_of` 查询）；
    - `idx_evolution_pair ON evolution_files(instrument_id, evolution_kind, from_fiscal_year, to_fiscal_year)`。
-4. **公司级生命周期与新鲜度覆层**：由 `CompanyProfileReadService` 在查询时只读联合 `research.db`（`effective_annual_reports`, `official_asset_coverage`, `official_announcements`）与 `quotes.db`（`instruments`, `security_state_current_observations`）实时计算（可做有界短 TTL 或按快照版本号缓存），**避免在只读索引中复制第二份主数据状态源**。
+4. **公司级生命周期与新鲜度覆层**：由 `CompanyProfileReadService` 在查询时只读联合 `research.db`（`effective_annual_reports`, `official_asset_coverage`, `official_announcements`）与 `quotes.db`（`instruments`, `instrument_master_metadata`）实时计算（可做有界短 TTL 或按快照版本号缓存），**避免在只读索引中复制第二份主数据状态源**。
+5. **多年语料规模下的按需裁剪加载（Scale-Proof Read Bounds）**：随着历年滚动推进（未来 3–5 年单库将达 50,000+ 份 JSON / 20+ GB），`CompanyProfileReadService` 的单股与批量读取必须通过 `record_files` 索引**先按目标 `fiscal_year` 或 `effective_knowledge_date <= as_of` 精确锁定目标财年的文件子集**，仅对该财年相关 JSON 做 Pydantic 严格校验，严禁加载该公司全部历史年份 JSON，确保单股读 `< 200ms` 且内存有界。
 
 ---
 
@@ -602,8 +618,9 @@ stateDiagram-v2
 
 - `update_strategy=auto|incremental_only|full_only|revisions_only|triage_only|reconcile_only`（默认 `auto` 按分诊路由执行；`triage_only` 为纯本地 0 LLM 全市场分诊报告模式）；
 - `change_tiers=tier_1,tier_2,tier_3,tier_4,initial`（支持按变化等级分波执行，例如先只跑修订版或先跑重组股）；
-- `st_inclusion_policy=existing_profiled_st|all_active_st|exclude_st`（默认 `existing_profiled_st`）；
-- `include_correction_notices=true|false`（是否同步扫描处理 S4b 仅更正公告）；
+- `st_inclusion_policy=all_active_st|existing_profiled_st|exclude_st`（**正式默认 `all_active_st`**，全量覆盖所有在市且有本地有效年报的 ST/`*ST` 股票）；
+- `include_delisted_backfill=false|true`（默认 `false`；设为 `true` 时可显式对拥有本地有效年报的已退市标的做历史补库，用于防幸存者偏差回测）；
+- `include_correction_notices=true|false`（是否同步扫描处理 S4b 独立更正公告，自动排除伴生全文修订版的已吸收公告）；
 - `include_prior_year_revisions=true|false`（是否同步处理 S4d 往期追溯修订版）。
 
 ### 8.3 推荐年度披露季分波运维 SOP
@@ -615,9 +632,11 @@ stateDiagram-v2
 4. **Wave 3（分波全市场滚动）**：在披露高峰期（3–4 月）按周/按需手工触发增量批跑（自动跳过已按最新 `content_hash` 完审的公司，仅处理新入库或新修订公司）；
 5. **Wave 4（5 月初法定截止日清点）**：5 月 1 日后执行一次 `Mode L0` 全市场覆盖对账，正式标记全部逾期未披露/无法披露公司进入 Watchlist，冻结已退市公司，对非标审计意见生成风险清单。
 
-### 8.4 幂等性、预算与熔断约束
+### 8.4 幂等性、顺序依赖、失败解耦、预算与熔断约束
 
 - **精确幂等键**：覆盖 `(instrument_id, fiscal_year, document_version, addendum_hashes_digest, processing_identity_hash, update_mode)`；对账记录幂等键覆盖 `(from_work_id, from_workpaper_sha256, to_work_id, to_workpaper_sha256, reconciliation_policy_version)`。同一版本重复运行 0 重复调用、0 重复写入；
+- **同公司多财年串行依赖（Sequencing Guard）**：当批量任务同时覆盖同一家公司的多个财年（如回补 `FY2024 → FY2025 → FY2026`）时，不同公司间允许并发，但**同一家公司内部必须按 `fiscal_year` 升序严格串行**，确保上一财年完审落盘后再启动下一财年的分诊、更新与跨期对账；
+- **快照与跨期对账解耦容错（Decoupled Persistence）**：新财年/修订版 V3 快照完成源核并原子发布后，**绝不因随后的跨期对账调用失败或超时而回滚或删除已发布快照**；对账失败独立记录为 `reconciliation_status="failed_pending_retry"`，读取 API 立即提供新版画像并明示对账待补跑，后续通过 `update_strategy=reconcile_only` 零重抽补齐对账账本；
 - **分模式精细预算**：
   - `Mode R0` / `Mode L0`：物理 LLM 请求硬上限 `0`；
   - `Mode R1`：单公司物理请求上限 `10`、token 上限 `3,000,000`；
@@ -646,31 +665,36 @@ Phase 2 不仅须保持 Phase 1 全部质量红线，还须新增跨期更新专
 
 ### 9.2 推荐的 OpenSpec 实施切片（纵向交付，遵循 `business-first-goal`）
 
-后续启动开发时，建议新建独立 OpenSpec change（例如 `add-company-profile-annual-update-lifecycle`），严格按“先只读可观测与防误用 → 再低成本同财年修订 → 再跨年更新与对账 → 最后盲测验收与全市场接入”的 5 个纵向切片交付：
+后续启动开发时，建议新建独立 OpenSpec change（例如 `add-company-profile-annual-update-lifecycle`），严格按“先补齐 ST/`*ST` 存量覆盖 → 再只读可观测与防误用 → 再低成本同财年修订 → 再跨年更新与对账 → 最后盲测验收与全市场接入”的 6 个纵向切片交付：
 
-1. **Milestone 1（只读底座与 0 LLM 分诊闭环）**：
-   - 升级 `company_profile_read_index.sqlite3`（新增 `published_at` / `effective_knowledge_date` 等列）与 `CompanyProfileReadService`；
-   - 实现 `fiscal_year`、`as_of`（严格 PIT）、`freshness_and_lifecycle`（S5a–S5f 全部状态与 ST/退市/逾期/撤回/歧义覆层）与 `/history` 端点；
-   - 实现 0 LLM 多源变化信号雷达（`ChangeTriageEngine`）与 `batch_service` 的 `triage_only` / `st_inclusion_policy` 能力。
-2. **Milestone 2（场景 S4 同财年修订与更正公告闭环）**：
-   - 实现 PDF 章节级文本 Diff、确定性物理坐标重锚定（`Mode R0`）、有据局部增删改（`Mode R1`）、`UseReview` 保守继承与 S4b 仅更正公告补丁机制；
-   - 在生产库已有 2025 修订版与更正公告真实样本上完成端到端验收。
-3. **Milestone 3（场景 S1/S2/S3 跨年分级更新与跨期对账闭环）**：
-   - 实现 `Mode I1`（导航复用+新增子节扫描+无数字实体清单+差异加权源核）、`Mode F1`（变迁章节强化选章）、`Mode F2`（体制断代 Clean-Slate + 过渡年双口径 + `BusinessRegime`）与运行期动态升级；
-   - 实现独立 `ProfileEvolutionRecord` 跨期语义对账器、7 态模型、`unexplained_disappearance` 全本反查守卫与 `/diff` 端点。
-4. **Milestone 4（多场景固定盲测集 A/B 验收）**：
-   - 选取覆盖 S1（平稳 + 缺口补全）、S2（新产品/并购/剥离）、S3（重大重组/卖壳/过渡年）、S4（修订版 + 更正公告）、S5（新增 ST + 非标审计 + 逾期/退市）的固定真实双年评测集（如 20–30 家跨 2024→2025 或 2025→2026 真实样本）；
-   - 实测验证 `I1` vs `F1` 质量等价性与成本收益、零僵尸事实与零低估分诊，按 `ab_role_development_workflow.md`（v3）经 A 角独立核源通过。
-5. **Milestone 5（全市场运维接入、文档同步与归档）**：
-   - 接通 Telegram `/run company_profile_annual_batch_sync` 扩展参数与分波进度报告，完善运维手册与 API 文档，完成回归与 OpenSpec 归档。
+1. **Milestone 0（前置高优：ST / `*ST` 全量纳入与存量 193 家补齐）**：
+   - 将 `batch_service.py` 候选发现默认策略切换为 **`all_active_st`**（不再剔除在市 `ST`/`*ST`，仅排除正式已退市与非股票标的；在统计报表与只读目录中显式区分 ST 与非 ST，保留 `exclude_st` 兼容参数）；
+   - 在获得手工触发授权后，优先补齐现网 **193 家未画像活跃 ST/`*ST` 公司的 FY2025 基线画像**（达成全部在市且有本地有效 2025 年报的 A 股 100% 覆盖：`5,275 + 196 = 5,471` 家）。
+2. **Milestone 1（只读底座与 0 LLM 分诊闭环）**：
+   - 升级 `company_profile_read_index.sqlite3`（新增 `published_at` / `effective_knowledge_date` 等列与按财年/时点裁剪加载）与 `CompanyProfileReadService`；
+   - 实现 `fiscal_year`、`as_of`（严格 PIT）、`freshness_and_lifecycle`（S5a–S5f 全部五维正交状态、法定披露义务护栏防 IPO/A+H 误报、ST/退市/逾期/撤回/歧义覆层）与 `/history` 端点；
+   - 实现 0 LLM 多源变化信号雷达（`ChangeTriageEngine`，含财报异步滞后降级与“不适用”排误守卫）与 `batch_service` 的 `triage_only` 能力。
+3. **Milestone 2（场景 S4 同财年修订与更正公告闭环）**：
+   - 实现 PDF 章节级文本 Diff、伴生《更正公告》去重与辅助定位、确定性物理坐标重锚定（`Mode R0`，含同报告补读链收敛与扫描版禁入守卫）、有据局部增删改（`Mode R1`）、`UseReview` 保守继承与 S4b 独立更正公告补丁机制；
+   - 在生产库已有 **2025 修订版（含 12 月 27 日新到的 `920964.BJ`、`920123.BJ`）与 21 份更正公告** 真实样本上完成端到端验收。
+4. **Milestone 3（场景 S1/S2/S3 跨年分级更新与跨期对账闭环）**：
+   - 实现 `Mode I1`（导航复用+新增子节扫描+无数字实体清单+差异加权源核）、`Mode F1`（变迁章节强化选章+会计重分类识别）、`Mode F2`（体制断代 Clean-Slate + 过渡年双口径 + `BusinessRegime`）、审计意见 PDF 原文提取与运行期动态升级；
+   - 实现独立解耦的 `ProfileEvolutionRecord` 跨期语义对账器（默认随跨年/修订自动生成）、7 态模型、`unexplained_disappearance` 全本反查守卫、`reconcile_only` 补跑模式与 `/diff` 端点。
+5. **Milestone 4（多场景固定盲测集 A/B 验收）**：
+   - 利用本地已有的 **103 家 FY2024 → FY2025 双年真实标的（含 8 家活跃 ST）+ 85 份 2025 修订版 + 21 份更正公告**，冻结覆盖 S1/S2/S3/S4/S5 的固定真实评测集（20–30 家）；
+   - 实测验证 `I1` vs `F1` 质量等价性（严格优先保住 99%/95%/0 僵尸红线）与成本收益、零低估分诊与跨期对账准确率，按 `ab_role_development_workflow.md`（v3）经 A 角独立核源通过。
+6. **Milestone 5（全市场运维接入、文档同步与归档）**：
+   - 接通 Telegram `/run company_profile_annual_batch_sync` 扩展参数、同公司多财年串行编排与分波进度报告，完善运维手册与 API 文档，完成回归与 OpenSpec 归档。
 
 ---
 
-## 10. 待立项前确认的业务决策点（Open Decisions）
+## 10. 已确认的核心业务决策记录（Approved Decisions — 2026-12-30）
 
-在正式创建 Phase 2 OpenSpec change 并进入开发前，以下 4 项具体口径建议由产品/研究侧一次性拍板（本说明书已给出推荐默认值）：
+以下 4 项关键口径已获用户于 2026-12-30 正式拍板，作为后续创建 Phase 2 OpenSpec change 与实施开发的强制约束：
 
-1. **ST / `*ST` 公司纳入策略**：推荐默认采用 **`existing_profiled_st`**（所有已有历史画像的公司即便后续披星戴帽，只要发了新年报就继续更新，防僵尸过时），还是直接采用 **`all_active_st`**（连同从未入库的 196 家存量活跃 ST 股一并补齐基线）？
-2. **常规平稳公司（`Mode I1`）在成本与召回之间的默认倾向**：推荐**先以“导航复用 + 源先行独立抽取（仅附无数字实体清单）+ 差异加权源核”作为默认安全基线**，在 Milestone 4 实测证明不降质后再评估是否进一步压缩定性事实审稿分片；是否同意“质量红线（99%/95%/0 僵尸）严格优先于激进省 token”？
-3. **跨期对账记录（`ProfileEvolutionRecord`）的执行粒度**：推荐**对所有跨年与同财年修订自动生成对账账本**（每次仅 ~1 次紧凑 LLM 调用，即可永久获得全市场结构化业务变迁事件库，支撑选股与监控）；是否确认作为默认随年度更新同步产出？
-4. **验证样本时间窗口选择**：当前（2026-12-30）FY2026 年报尚未发布，而 `research.db` 中已有 **106 份本地有效 FY2024 年报（其中 103 家同时具备本地有效 FY2025 年报）+ 85 份 2025 修订版 + 21 份更正公告**。是否同意在 Milestone 4 优先使用 **FY2024 → FY2025 真实跨年样本（含真实重组/并购/ST/修订版）** 完成全流程真实双年盲测验收，从而在 FY2026 年报季到来前即完成上线就绪？
+| 决策项 | 拍板结论 | 落地约束 |
+|---|---|---|
+| **1. ST / `*ST` 公司纳入策略** | **`all_active_st`（全量纳入）** | 所有在市且存在有效年报的 A 股公司（含全部 ST 与 `*ST`，考虑摘帽与反转研究价值）一律纳入画像覆盖；**作为 Milestone 0 优先修改候选发现逻辑并补齐现网 193 家未画像 ST/`*ST` 公司的 2025 年报画像**。 |
+| **2. `Mode I1` 质量与成本取舍** | **质量红线严格优先** | 以 Phase 1 质量红线（已审准确率 ≥99%、核心召回 ≥95%、0 底线错与 0 僵尸事实）为不可放宽底线；先以“导航复用 + 源先行独立抽取（仅附无数字实体清单）+ 差异加权源核”作为默认安全基线，仅在 Milestone 4 双年 A/B 盲测证明不降质后，方可评估进一步压缩常规审稿分片。 |
+| **3. 跨期对账账本（`ProfileEvolutionRecord`）** | **默认自动生成** | 对所有跨年更新与同财年修订默认自动生成独立不可变的 `ProfileEvolutionRecord` 变更账本；与 V3 主快照解耦持久化，失败不影响主快照可用性并支持 `reconcile_only` 零重抽补跑。 |
+| **4. Milestone 4 真实盲测样本窗口** | **使用本地 FY2024 → FY2025 真实双年语料提前验收** | 直接利用生产库已有的 **103 家 FY2024→FY2025 真实双年公司 + 85 份 2025 修订版 + 21 份更正公告** 完成全流程真实盲测验收，确保在 FY2026 年报披露季到来前即完成上线就绪。 |

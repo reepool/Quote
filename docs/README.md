@@ -33,7 +33,7 @@
 
 - `docs/development/research_data_engine_execution.md`：研究数据引擎实施与现状
 - [公司画像第一阶段结项总结](development/company_profile_phase1_summary.md)：Phase 1 全市场 2025 年报自动化画像成果（5,275/5,275 = 100.00%）、权威模块、SQLite 只读索引、已归档/未完成 OpenSpec 清单与 Phase 2 方向
-- [公司画像跨年度滚动更新需求说明书（Phase 2）](development/company_profile_annual_update_requirements.md)：requirements；新一年度年报发布后的资产关联模型（底层 1:1 快照 + 上层 1:N 多关联）、6 模式分级更新策略、信息有效/失效 4 级甄别与 5 大场景（平稳/业务变化/重大重组/修订更正/退市与缺报）细化规范
+- [公司画像跨年度滚动更新需求说明书（Phase 2）](development/company_profile_annual_update_requirements.md)：requirements（v2，已拍板 `all_active_st` 全量 ST/`*ST` 覆盖、质量红线优先、默认生成跨期变更账本及 FY2024→2025 双年盲测）；含双层资产关联模型、6 模式分级更新策略、4 级信息有效/失效甄别与 5 大场景细化规范
 - [公司画像首读与独立复核命令](development/company_profile_task_usage.md)：只读 API、显式执行计划与单公司首读/复核/补读命令
 - [公司画像 HTTP 研究任务与只读 API](research/company_profile_http_tasks.md)：只读索引 API、目录过滤分页及受控研究任务窗口说明
 - [公司画像产品总需求](development/company_profile_product_and_industry_semantic_requirements.md)：唯一产品目标；全 A 股公司画像、产品暴露、供应链定位；真实 LLM 语义与程序硬约束分工
