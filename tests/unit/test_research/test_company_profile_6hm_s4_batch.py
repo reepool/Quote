@@ -1306,6 +1306,58 @@ def test_hm3_publish_staged_v3_outputs_atomic_and_rejects_unreviewed(tmp_path):
     assert not (dest_ns / "checkpoints").exists()
     assert find_existing_document_versions(output_root) == {"600519.SH": {doc_ver}}
 
+    # A retry for the same report can replace its earlier draft.
+    draft = dest_ns / "wk-draft-only.json"
+    draft.write_bytes(draft.read_bytes() + b"\n")
+    assert _publish_staged_v3_outputs(
+        staged_root,
+        output_root,
+        expected_instrument_id="600519.SH",
+        expected_document_version=doc_ver,
+    ) == 2
+    staged_draft = staged_root / COMMON_CORE_STORAGE_NAMESPACE / draft.name
+    assert draft.read_bytes() == staged_draft.read_bytes()
+
+
+@pytest.mark.parametrize(
+    ("existing_inst", "existing_version"),
+    [("600519.SH", "b" * 64), ("000001.SZ", "a" * 64)],
+)
+def test_publish_staged_checks_all_destination_identities_before_writing(
+    tmp_path, existing_inst, existing_version
+):
+    staged_root = tmp_path / "staged"
+    output_root = tmp_path / "authoritative"
+    existing = _persist_valid_v3_record(
+        output_root,
+        instrument_id=existing_inst,
+        document_version=existing_version,
+        report_id="rep-existing",
+        work_id="wk-draft",
+        review_status=None,
+    )
+    original = existing.read_bytes()
+    for work_id, status in (("wk-a-reviewed", "completed"), ("wk-draft", None)):
+        _persist_valid_v3_record(
+            staged_root,
+            instrument_id="600519.SH",
+            document_version="a" * 64,
+            report_id="rep-stage",
+            work_id=work_id,
+            review_status=status,
+        )
+
+    with pytest.raises(ValueError, match="destination record identity mismatch in wk-draft.json"):
+        _publish_staged_v3_outputs(
+            staged_root,
+            output_root,
+            expected_instrument_id="600519.SH",
+            expected_document_version="a" * 64,
+        )
+    assert existing.read_bytes() == original
+    assert not (existing.parent / "wk-a-reviewed.json").exists()
+    assert find_existing_document_versions(output_root) == {}
+
 
 def test_hm3_worker_roundtrip_and_pdf_cache_reuse(tmp_path, monkeypatch):
     db_dir, _ = _build_fixture_dbs(

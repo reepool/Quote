@@ -782,6 +782,7 @@ class BusinessProfileWorkRepository:
         *,
         knowledge_cutoff: str,
         processing_identity: Mapping[str, Any],
+        document_versions: Mapping[str, str] | None = None,
         instrument_ids: Sequence[str] = (),
         start_date: str | None = None,
         end_date: str | None = None,
@@ -817,6 +818,7 @@ class BusinessProfileWorkRepository:
             max_attempts=max_attempts,
             force=force,
             supersede_older=True,
+            document_versions=document_versions,
         )
 
     def preview_latest_annual(
@@ -860,7 +862,7 @@ class BusinessProfileWorkRepository:
         limit: int,
         lease_owner: str,
         lease_seconds: int,
-        processing_identity_hash: str | None = None,
+        processing_identity_hash: str | tuple[str, ...] | None = None,
         include_work_ids: Sequence[str] | None = None,
         exclude_work_ids: Sequence[str] = (),
     ) -> tuple[dict[str, Any], ...]:
@@ -871,9 +873,7 @@ class BusinessProfileWorkRepository:
         with self.storage.get_connection() as conn:
             self.storage._apply_pragmas(conn)
             conn.execute("BEGIN IMMEDIATE")
-            identity_clause = (
-                "AND processing_identity_hash = ?" if processing_identity_hash else ""
-            )
+            identity_clause, identity_params = _identity_filter(processing_identity_hash)
             included = (
                 tuple(sorted({str(value) for value in include_work_ids if str(value)}))
                 if include_work_ids is not None
@@ -895,8 +895,7 @@ class BusinessProfileWorkRepository:
                 else ""
             )
             params: list[Any] = [normalized_stage, now_text, now_text]
-            if processing_identity_hash:
-                params.append(str(processing_identity_hash))
+            params.extend(identity_params)
             if included:
                 params.extend(included)
             params.extend(excluded)
@@ -910,7 +909,7 @@ class BusinessProfileWorkRepository:
                      AND (next_attempt_at IS NULL OR next_attempt_at <= ?))
                     OR (status = 'running' AND lease_expires_at <= ?)
                   )
-                  {identity_clause}
+                  AND {identity_clause}
                   {inclusion_clause}
                   {exclusion_clause}
                 ORDER BY report_period DESC, updated_at, created_at, work_id
@@ -948,7 +947,7 @@ class BusinessProfileWorkRepository:
         self,
         stage: str,
         *,
-        processing_identity_hash: str | None = None,
+        processing_identity_hash: str | tuple[str, ...] | None = None,
         include_work_ids: Sequence[str] | None = None,
         exclude_work_ids: Sequence[str] = (),
     ) -> bool:
@@ -956,9 +955,7 @@ class BusinessProfileWorkRepository:
 
         normalized_stage = _stage(stage)
         now_text = get_shanghai_time().isoformat()
-        identity_clause = (
-            "AND processing_identity_hash = ?" if processing_identity_hash else ""
-        )
+        identity_clause, identity_params = _identity_filter(processing_identity_hash)
         included = (
             tuple(sorted({str(value) for value in include_work_ids if str(value)}))
             if include_work_ids is not None
@@ -980,8 +977,7 @@ class BusinessProfileWorkRepository:
             else ""
         )
         params: list[Any] = [normalized_stage, now_text, now_text]
-        if processing_identity_hash:
-            params.append(str(processing_identity_hash))
+        params.extend(identity_params)
         if included:
             params.extend(included)
         params.extend(excluded)
@@ -996,7 +992,7 @@ class BusinessProfileWorkRepository:
                      AND (next_attempt_at IS NULL OR next_attempt_at <= ?))
                     OR (status = 'running' AND lease_expires_at <= ?)
                   )
-                  {identity_clause}
+                  AND {identity_clause}
                   {inclusion_clause}
                   {exclusion_clause}
                 LIMIT 1
@@ -1352,6 +1348,10 @@ class BusinessProfileWorkRepository:
         )
         if (
             asset is None
+            or (
+                (item.get("metadata") or {}).get("document_version") is not None
+                and asset.get("content_hash") != item["metadata"]["document_version"]
+            )
             or str(asset.get("source") or "")
             != str(item.get("source") or "").strip().lower()
             or str(asset.get("source_announcement_id") or "")
@@ -1367,15 +1367,16 @@ class BusinessProfileWorkRepository:
     def health(
         self,
         *,
-        processing_identity_hash: str | None = None,
+        processing_identity_hash: str | tuple[str, ...] | None = None,
         instrument_ids: Sequence[str] = (),
     ) -> dict[str, Any]:
         now = get_shanghai_time().isoformat()
         clauses: list[str] = []
         params: list[Any] = []
-        if processing_identity_hash:
-            clauses.append("processing_identity_hash = ?")
-            params.append(str(processing_identity_hash))
+        identity_clause, identity_params = _identity_filter(processing_identity_hash)
+        if identity_clause:
+            clauses.append(identity_clause)
+            params.extend(identity_params)
         normalized_instruments = tuple(
             sorted({str(item).strip() for item in instrument_ids if str(item).strip()})
         )
@@ -1493,8 +1494,10 @@ class BusinessProfileWorkRepository:
         force: bool = False,
         supersede_older: bool,
         bound_shared_asset: Mapping[str, Any] | None = None,
+        document_versions: Mapping[str, str] | None = None,
     ) -> dict[str, Any]:
-        identity_hash = _stable_hash(processing_identity)
+        base_identity_hash = _stable_hash(processing_identity)
+        work_ids: list[str] = []
         replacement_requested = (
             str(processing_identity.get("result_policy") or "reuse").strip().lower()
             == "replace"
@@ -1512,6 +1515,16 @@ class BusinessProfileWorkRepository:
             self.storage._apply_pragmas(conn)
             conn.execute("BEGIN IMMEDIATE")
             for row in rows:
+                identity_hash = base_identity_hash
+                document_version = None
+                if document_versions is not None:
+                    instrument_id = str(row["instrument_id"])
+                    document_version = document_versions.get(instrument_id)
+                    if not document_version or not document_version.strip():
+                        raise ValueError(f"Missing planned document version for {instrument_id}")
+                    identity_hash = versioned_work_identity_hash(
+                        base_identity_hash, instrument_id, document_version
+                    )
                 work_id = (
                     "bp-work-"
                     + _stable_hash(
@@ -1523,6 +1536,7 @@ class BusinessProfileWorkRepository:
                         }
                     )[:24]
                 )
+                work_ids.append(work_id)
                 checkpoint = self.checkpoint_root / f"{work_id}.json"
                 existing = conn.execute(
                     "SELECT stage, status, lease_expires_at, metadata_json, "
@@ -1766,6 +1780,8 @@ class BusinessProfileWorkRepository:
                             force or prior_completed_identity is not None
                         ),
                     }
+                    if document_version is not None:
+                        metadata["document_version"] = document_version
                     if normalized_binding is not None:
                         metadata["bound_shared_asset"] = normalized_binding
                     if orphan_checkpoint is not None:
@@ -1813,6 +1829,7 @@ class BusinessProfileWorkRepository:
                     "lease_owner = NULL, lease_expires_at = NULL, updated_at = ? "
                     "WHERE frontier_id = ? AND policy = ? AND work_id <> ? "
                     "AND processing_identity_hash <> ? "
+                    "AND json_extract(metadata_json, '$.document_version') IS ? "
                     "AND (status IN ('pending', 'retry_due', 'machine_rework', 'terminal_failure') "
                     "OR (status = 'running' AND lease_expires_at <= ?))",
                     (
@@ -1821,6 +1838,7 @@ class BusinessProfileWorkRepository:
                         policy,
                         work_id,
                         identity_hash,
+                        document_version,
                         now,
                     ),
                 )
@@ -1873,18 +1891,7 @@ class BusinessProfileWorkRepository:
             "checkpoint_delete_failures": checkpoint_cleanup["failures"],
             "superseded": superseded,
             "identity_superseded": identity_superseded,
-            "work_ids": [
-                "bp-work-"
-                + _stable_hash(
-                    {
-                        "frontier_id": row["frontier_id"],
-                        "policy": policy,
-                        "processing_identity_hash": identity_hash,
-                        "bound_shared_asset": normalized_binding,
-                    }
-                )[:24]
-                for row in rows
-            ],
+            "work_ids": work_ids,
         }
         return result
 
@@ -1991,7 +1998,7 @@ class CompanyProfileWorkQueueRunner:
         stage: str,
         budget: StageBudget,
         *,
-        processing_identity_hash: str | None = None,
+        processing_identity_hash: str | tuple[str, ...] | None = None,
         include_work_ids: Sequence[str] | None = None,
         upstream_done: asyncio.Event | None = None,
         should_stop: Callable[[], bool] | None = None,
@@ -2924,6 +2931,30 @@ def _required_text(value: Mapping[str, Any], key: str) -> str:
     if not text:
         raise ValueError(f"business-profile operation missing {key}")
     return text
+
+
+def versioned_work_identity_hash(
+    processing_identity_hash: str, instrument_id: str, document_version: str
+) -> str:
+    """Scope queue uniqueness to one planned report without changing the model policy."""
+    return _stable_hash({
+        "processing_identity_hash": processing_identity_hash,
+        "instrument_id": instrument_id,
+        "document_version": document_version,
+    })
+
+
+def _identity_filter(
+    identity: str | tuple[str, ...] | None,
+) -> tuple[str, tuple[str, ...]]:
+    if identity is None:
+        return "1", ()
+    if isinstance(identity, str):
+        return "processing_identity_hash = ?", (identity,)
+    if not identity:
+        return "0", ()
+    placeholders = ",".join("?" for _ in identity)
+    return f"processing_identity_hash IN ({placeholders})", identity
 
 
 def _decode_work_row(row: Mapping[str, Any]) -> dict[str, Any]:

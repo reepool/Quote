@@ -26,6 +26,7 @@ from research.company_profile.work_infra import (
     _stable_hash,
     ensure_business_profile_storage_ready,
     get_business_profile_write_coordinator,
+    versioned_work_identity_hash,
 )
 from research.company_profile.candidate_registry import (
     AShareCandidateRegistry,
@@ -1344,6 +1345,7 @@ class CompanyProfileTaskService:
             enqueue_result = self.repository.enqueue_latest_annual(
                 knowledge_cutoff=knowledge_cutoff,
                 processing_identity=self.processing_identity,
+                document_versions=getattr(self.provider, "document_versions", None),
                 instrument_ids=instrument_ids,
             )
         elif enqueue:
@@ -1391,6 +1393,7 @@ class CompanyProfileTaskService:
                 batch_stop_reason = batch_stop_reason or self.runtime.review_batch_stop_reason(run_work_ids)
             return batch_stop_reason is not None or self._should_stop_run()
 
+        queue_identity = self._queue_identity()
         try:
             if include_work_ids is None or include_work_ids:
                 for stage in WORK_STAGES:
@@ -1400,7 +1403,7 @@ class CompanyProfileTaskService:
                     drain[stage] = await self.production._drain_stage(
                         stage,
                         budget,
-                        processing_identity_hash=self.processing_identity_hash,
+                        processing_identity_hash=queue_identity,
                         include_work_ids=include_work_ids,
                         should_stop=should_stop,
                     )
@@ -1495,10 +1498,17 @@ class CompanyProfileTaskService:
         publish = dict((drain or {}).get("publish") or {})
         return int(publish.get("completed") or 0) > 0
 
-    def _queue_health(self) -> dict[str, Any]:
-        return self.repository.health(
-            processing_identity_hash=self.processing_identity_hash
+    def _queue_identity(self) -> str | tuple[str, ...]:
+        versions = getattr(self.provider, "document_versions", None)
+        if versions is None:
+            return self.processing_identity_hash
+        return tuple(
+            versioned_work_identity_hash(self.processing_identity_hash, instrument_id, version)
+            for instrument_id, version in versions.items()
         )
+
+    def _queue_health(self) -> dict[str, Any]:
+        return self.repository.health(processing_identity_hash=self._queue_identity())
 
     def apply_publication(self, action: str) -> dict[str, Any]:
         """Switch the new-contract research publication scope."""

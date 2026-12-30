@@ -407,11 +407,45 @@ _UPSERT_SQL = (
 class _CompanyProfileReadIndex:
     """Derived, rebuildable per-root SQLite read index for V3/legacy JSON headers."""
 
-    def __init__(self, output_root: str | Path) -> None:
+    def __init__(self, output_root: str | Path, *, research_db: str | Path | None = None) -> None:
         self.output_root = Path(output_root)
         self.namespace_root = self.output_root / COMMON_CORE_STORAGE_NAMESPACE
         self.db_path = self.output_root / READ_INDEX_FILENAME
         self._lock = _index_thread_lock(self.db_path)
+        self.research_db = Path(research_db) if research_db is not None else None
+        parent = self.output_root.resolve().parent
+        if self.research_db is None and parent.parts[-2:] == ("data", "research"):
+            self.research_db = parent.parent / "research.db"
+
+    def effective_versions(
+        self, instrument_ids: set[str] | None = None,
+    ) -> dict[tuple[str, str], str]:
+        """Read the current PDF hashes once per selection, independently of JSON sync."""
+        if instrument_ids is not None and not instrument_ids:
+            return {}
+        if self.research_db is None or not self.research_db.is_file():
+            return {}
+        sql = """
+            SELECT instrument_id, report_period, content_hash
+            FROM effective_annual_reports
+            WHERE visibility_state = 'production' AND availability = 'local_valid'
+              AND document_family = 'annual_report' AND is_full_report = 1
+              AND content_hash <> ''
+        """
+        params: tuple[str, ...] = ()
+        if instrument_ids and len(instrument_ids) <= 900:
+            params = tuple(instrument_ids)
+            sql += " AND instrument_id IN (" + ", ".join("?" for _ in params) + ")"
+        try:
+            uri = f"{self.research_db.resolve().as_uri()}?mode=ro"
+            with contextlib.closing(sqlite3.connect(uri, uri=True)) as conn:
+                return {
+                    (stock, period): version
+                    for stock, period, version in conn.execute(sql, params)
+                }
+        except sqlite3.Error as exc:
+            logger.warning("Cannot resolve effective annual reports in %s: %s", self.research_db, exc)
+            return {}
 
     def _connect(self, path: Path | None = None, *, wal: bool = True) -> sqlite3.Connection:
         target = self.db_path if path is None else path
@@ -793,6 +827,15 @@ class _CompanyProfileReadIndex:
         conn = self._connect(self.db_path, wal=True)
         try:
             if latest_only:
+                versions = self.effective_versions(
+                    {instrument_id.strip()} if instrument_id and instrument_id.strip() else None
+                )
+                conn.create_function(
+                    "is_effective_report", 3,
+                    lambda stock, period, version: int(
+                        version is not None and versions.get((stock, period)) == version
+                    ),
+                )
                 scope_sql = " AND ".join(scope_clauses)
                 outer_where = "rn = 1" + (f" AND {review_clause}" if review_clause else "")
                 cte = (
@@ -803,6 +846,7 @@ class _CompanyProfileReadIndex:
                     "            PARTITION BY instrument_id"
                     "            ORDER BY"
                     "                COALESCE(report_period, '') DESC,"
+                    "                is_effective_report(instrument_id, report_period, document_version) DESC,"
                     "                has_independent_release DESC,"
                     "                CASE"
                     "                    WHEN review_status IN ('completed', 'completed_with_open_findings') THEN 2"
@@ -972,8 +1016,10 @@ class CompanyProfileReadService:
         stage4_chapters: Sequence[Any] = (),
         stage4_root: str | Path | None = None,
         protected_export_roots: Sequence[str | Path] = (),
+        research_db: str | Path | None = None,
     ) -> None:
         self.output_root = Path(output_root)
+        self.research_db = research_db
         self.namespace_root = self.output_root / COMMON_CORE_STORAGE_NAMESPACE
         self.stage4_chapters = tuple(stage4_chapters)
         self.stage4_root = None if stage4_root is None else Path(stage4_root)
@@ -991,7 +1037,9 @@ class CompanyProfileReadService:
     def _read_index(self) -> _CompanyProfileReadIndex:
         resolved_ns = self.namespace_root.resolve()
         if self._read_index_cache is None or self._read_index_root != resolved_ns:
-            self._read_index_cache = _CompanyProfileReadIndex(self.namespace_root.parent)
+            self._read_index_cache = _CompanyProfileReadIndex(
+                self.namespace_root.parent, research_db=self.research_db,
+            )
             self._read_index_root = resolved_ns
         return self._read_index_cache
 
@@ -1472,6 +1520,8 @@ class CompanyProfileReadService:
                     continue
                 rows.append(row)
         if latest_only:
+            versions = self._read_index().effective_versions({row[8] for row in rows})
+
             def _rank_key(row: tuple[Any, ...]) -> tuple[Any, ...]:
                 status = row[14]
                 review_rank = (
@@ -1483,6 +1533,7 @@ class CompanyProfileReadService:
                 )
                 return (
                     row[10] or "",
+                    row[13] is not None and versions.get((row[8], row[10])) == row[13],
                     row[17],
                     review_rank,
                     row[16],
@@ -1742,6 +1793,11 @@ class CompanyProfileReadService:
                 records = self._validated_records_for_work_id(work_id)[0]
             else:
                 records = self._validated_snapshot()[0]
+        versions = {}
+        if not work_id:
+            versions = self._read_index().effective_versions(
+                {record.report.instrument_id for record in records}
+            )
         for record in records:
             if (not include_enrichments and not work_id and wanted_identity is None and any(
                 _record_processing_identity(record).get(key) for key in ("workpaper_enrichment", "workpaper_review_recovery"))):
@@ -1755,7 +1811,9 @@ class CompanyProfileReadService:
                 continue
             instrument_id = record.report.instrument_id
             current = latest.get(instrument_id)
-            if current is None or _record_sort_key(record) > _record_sort_key(current):
+            if current is None or _record_sort_key(record, versions) > _record_sort_key(
+                current, versions,
+            ):
                 latest[instrument_id] = record
         if not include_enrichments and work_id is None and wanted_identity is None:
             # Only new, exact publication links opt out of legacy root ordering.
@@ -2168,10 +2226,13 @@ def _record_processing_identity(record: CompanyProfileRuntimeRecord) -> dict[str
 
 def _record_sort_key(
     record: CompanyProfileRuntimeRecord,
-) -> tuple[str, str, str, int, str]:
+    versions: Mapping[tuple[str, str], str],
+) -> tuple[str, bool, str, str, int, str]:
     current = default_processing_identity()
     return (
         str(record.report.report_period),
+        versions.get((record.report.instrument_id, record.report.report_period))
+        == record.report.document_version,
         str(record.report.published_at),
         str(record.report.document_version),
         1 if _record_processing_identity(record) == current else 0,

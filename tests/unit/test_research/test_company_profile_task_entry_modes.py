@@ -87,6 +87,82 @@ def test_public_entry_first_read_then_saved_plans_on_new_service_without_resendi
         asyncio.run(review_client.close())
 
 
+def test_first_read_isolated_by_planned_document_version(tmp_path):
+    storage = storage_for(tmp_path)
+    sections = index_sections(PAGES)
+    selection = _selection(sections)
+    versions = ("a" * 64, "b" * 64)
+    replies = []
+    for version in versions:
+        report = _report().model_copy(update={"document_version": version})
+        packet = build_section_packet(report, PAGES, sections, selection)
+        replies.extend([
+            _response(selection.model_dump(mode="json")),
+            _response(_draft(packet).model_dump(mode="json")),
+        ])
+    provider, identity, transport, client, budget = gateway(replies)
+    service = CompanyProfileTaskService(
+        storage=storage, output_root=tmp_path / "output", checkpoint_root=tmp_path / "checkpoints",
+        provider=provider, processing_identity=identity, execution_budget=budget,
+        page_source=lambda _: {"report": report, "pages": PAGES},
+    )
+    saved = {}
+    try:
+        for version in (*versions, versions[0]):
+            report = _report().model_copy(update={"document_version": version})
+            provider.document_versions = {report.instrument_id: version}
+            result = asyncio.run(service.execute(
+                "first_read", instrument_ids=[report.instrument_id], knowledge_cutoff="2026-11-21",
+                max_items=1, max_elapsed_seconds=180,
+            ))
+            assert result["state"] == "completed"
+            assert result["queue"]["completed"] == 1
+            work_id, = result["enqueue"]["work_ids"]
+            path = service.reads.namespace_root / f"{work_id}.json"
+            assert json.loads(path.read_bytes())["report"]["document_version"] == version
+            if version in saved:
+                assert result["enqueue"]["reused"] == 1
+                assert saved[version] == (path, path.read_bytes())
+            else:
+                assert result["enqueue"]["inserted"] == 1
+                saved[version] = (path, path.read_bytes())
+        assert len(transport.calls) == 4
+        assert len({path for path, _ in saved.values()}) == 2
+        assert all(path.read_bytes() == content for path, content in saved.values())
+    finally:
+        asyncio.run(client.close())
+
+
+def test_versioned_queue_is_per_stock_and_isolates_resume(tmp_path):
+    storage = storage_for(tmp_path)
+    BusinessProfileAnnouncementFrontierRepository(storage).upsert_record(
+        instrument={"instrument_id": "600001.SH", "symbol": "600001", "exchange": "SSE"},
+        record=_announcement("other-report", "公司2025年年度报告", published_at="2026-04-01T16:00:00+00:00"))
+    service = CompanyProfileTaskService(
+        storage=storage, output_root=tmp_path / "output", checkpoint_root=tmp_path / "checkpoints",
+        provider=SimpleNamespace(document_versions={"600000.SH": "a", "600001.SH": "b"}),
+    )
+    args = {"knowledge_cutoff": "2026-11-21", "processing_identity": service.processing_identity}
+    repo = service.repository
+    first = repo.enqueue_latest_annual(**args, document_versions=service.provider.document_versions)
+    first_ids = {repo.get(key)["instrument_id"]: key for key in first["work_ids"]}
+    service.provider.document_versions["600000.SH"] = "c"
+    second = repo.enqueue_latest_annual(**args, document_versions=service.provider.document_versions)
+    assert second["inserted"] == second["reused"] == 1
+    assert first_ids["600001.SH"] in second["work_ids"]
+    assert first_ids["600000.SH"] not in second["work_ids"]
+    assert repo.get(first_ids["600000.SH"])["status"] == "pending"
+    assert service._queue_health()["total"] == 2
+    claimed = repo.claim(
+        "acquire", limit=10, lease_owner="resume", lease_seconds=30,
+        processing_identity_hash=service._queue_identity(),
+    )
+    assert {item["work_id"] for item in claimed} == set(second["work_ids"])
+    legacy = repo.enqueue_latest_annual(**args)
+    assert repo.enqueue_latest_annual(**args)["work_ids"] == legacy["work_ids"]
+    assert not set(legacy["work_ids"]) & set(first["work_ids"] + second["work_ids"])
+
+
 def bare_service(tmp_path):
     service = object.__new__(CompanyProfileTaskService)
     service.execution_budget = None

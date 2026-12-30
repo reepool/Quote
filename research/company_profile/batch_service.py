@@ -25,6 +25,7 @@ from __future__ import annotations
 import argparse
 import asyncio
 import contextlib
+import fcntl
 import hashlib
 import json
 import logging
@@ -850,6 +851,7 @@ def _publish_staged_v3_outputs(
     all top-level JSON files belong to ``expected_instrument_id`` +
     ``expected_document_version`` and at least one carries a completed
     ``workpaper.quality_review.status`` in ``COMPLETE_REVIEW_STATUSES``.
+    Existing destinations must match the same report identity before any write.
     """
     staged_ns = staged_output_root / COMMON_CORE_STORAGE_NAMESPACE
     if not staged_ns.is_dir():
@@ -917,17 +919,39 @@ def _publish_staged_v3_outputs(
 
     dest_ns = output_root / COMMON_CORE_STORAGE_NAMESPACE
     dest_ns.mkdir(parents=True, exist_ok=True)
-    read_index = (
-        _CompanyProfileReadIndex(output_root)
-        if (output_root / READ_INDEX_FILENAME).is_file()
-        else None
-    )
-    for filename, raw_bytes in validated_files:
-        dest_path = dest_ns / filename
-        _write_bytes_atomic(dest_path, raw_bytes)
-        if read_index is not None:
-            with contextlib.suppress(OSError, sqlite3.Error):
-                read_index.upsert_file(dest_path)
+    # Serialize the identity checks and writes across concurrent batch publishers.
+    directory_fd = os.open(dest_ns, os.O_RDONLY | os.O_DIRECTORY)
+    try:
+        fcntl.flock(directory_fd, fcntl.LOCK_EX)
+        for filename, _ in validated_files:
+            dest_path = dest_ns / filename
+            try:
+                existing = json.loads(dest_path.read_bytes())
+            except FileNotFoundError:
+                continue
+            except ValueError as exc:
+                raise ValueError(f"invalid destination JSON in {filename}: {exc}") from exc
+            report = existing.get("report") if isinstance(existing, dict) else None
+            if (
+                not isinstance(report, dict)
+                or str(report.get("instrument_id") or "").strip().upper() != expected_inst
+                or str(report.get("document_version") or "").strip() != expected_ver
+            ):
+                raise ValueError(f"destination record identity mismatch in {filename}")
+
+        read_index = (
+            _CompanyProfileReadIndex(output_root)
+            if (output_root / READ_INDEX_FILENAME).is_file()
+            else None
+        )
+        for filename, raw_bytes in validated_files:
+            dest_path = dest_ns / filename
+            _write_bytes_atomic(dest_path, raw_bytes)
+            if read_index is not None:
+                with contextlib.suppress(OSError, sqlite3.Error):
+                    read_index.upsert_file(dest_path)
+    finally:
+        os.close(directory_fd)
     return len(validated_files)
 
 

@@ -608,6 +608,77 @@ def test_exact_semantic_equivalence_across_lineage_release_and_malformed_files(t
     assert batch["profiles"][1]["base_work_id"] == r_unrev_release.work_id
 
 
+@pytest.mark.parametrize("use_index", [True, False])
+def test_latest_reads_prefer_effective_pdf_within_report_period(tmp_path, monkeypatch, use_index):
+    data = tmp_path / "data"
+    data.mkdir()
+    output_root = data / "research" / "profiles" if use_index else tmp_path / "profiles"
+    writer = CompanyProfileResearchWriter(output_root)
+    stock = "600000.SH"
+    full_hash = "a" * 64
+    summary_hash = "f" * 64
+    full = _make_base_record(
+        writer, work_id="full", instrument_id=stock, document_version=full_hash,
+    )
+    _make_base_record(
+        writer, work_id="summary", instrument_id=stock, document_version=summary_hash,
+        review_status="completed",
+    )
+    other = "000001.SZ"
+    _make_base_record(
+        writer, work_id="older", instrument_id=other, report_period="2024-12-31",
+        document_version=full_hash, review_status="completed",
+    )
+    _make_base_record(writer, work_id="newer", instrument_id=other)
+    reader = CompanyProfileReadService(
+        output_root, research_db=None if use_index else data / "research.db",
+    )
+    if not use_index:
+        monkeypatch.setattr(_CompanyProfileReadIndex, "sync_with_details", lambda self: (False, ()))
+
+    # A standalone corpus still follows the original order. The same reader must
+    # observe changes to the effective source even when no JSON has changed.
+    assert reader.research_profile(stock)["base_work_id"] == "summary"
+    original = reader.research_profile_index(latest_only=True, instrument_id=stock)
+    assert original["profiles"][0]["work_id"] == "summary"
+    with sqlite3.connect(data / "research.db") as conn:
+        conn.execute(
+            """CREATE TABLE effective_annual_reports (
+                instrument_id TEXT, report_period TEXT, content_hash TEXT,
+                visibility_state TEXT, availability TEXT, document_family TEXT, is_full_report INT
+            )"""
+        )
+        conn.executemany(
+            "INSERT INTO effective_annual_reports VALUES (?, ?, ?, ?, ?, ?, ?)",
+            [
+                (stock, "2025-12-31", full_hash, "production", "local_valid", "annual_report", 1),
+                (other, "2024-12-31", full_hash, "production", "local_valid", "annual_report", 1),
+            ],
+        )
+    current = reader.research_profile_index(latest_only=True, instrument_id=stock)
+    assert current["profiles"][0]["work_id"] == "full"
+    with sqlite3.connect(data / "research.db") as conn:
+        conn.execute("UPDATE effective_annual_reports SET visibility_state = 'shadow'")
+    assert reader.research_profile(stock)["base_work_id"] == "summary"
+    assert reader.research_profile_index(latest_only=True, instrument_id=stock) == original
+    with sqlite3.connect(data / "research.db") as conn:
+        conn.execute("UPDATE effective_annual_reports SET visibility_state = 'production'")
+    _add_review_recovery(writer, full, work_id="full-reviewed", request_id="review")
+    profile = reader.research_profile(stock)
+    assert profile["base_work_id"] == "full"
+    assert profile["latest_reading_work_id"] == "full-reviewed"
+    batch = reader.research_profiles([stock, other])
+    assert [p["base_work_id"] for p in batch["profiles"]] == ["full", "newer"]
+    assert [p["work_id"] for p in reader.query([stock, other])["profiles"]] == ["full", "newer"]
+    assert reader.query(work_id="summary")["profiles"][0]["work_id"] == "summary"
+    assert reader.research_profile_index()["total"] == 5
+    latest = reader.research_profile_index(latest_only=True)
+    assert [p["work_id"] for p in latest["profiles"]] == ["full-reviewed", "newer"]
+    page = reader.research_profile_index(latest_only=True, review_status="completed", limit=1)
+    assert page["total"] == 1
+    assert page["profiles"] == latest["profiles"][:1]
+
+
 @pytest.mark.asyncio
 async def test_catalog_index_filters_pagination_and_http_route(tmp_path, monkeypatch):
     output_root, _, _ = _build_multi_company_corpus(tmp_path)
