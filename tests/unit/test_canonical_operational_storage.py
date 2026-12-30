@@ -744,6 +744,17 @@ async def test_canonical_factor_queries_annotate_official_reference_price_basis(
                     quality_status="high",
                     evidence_count=3,
                 ),
+                AdjustmentFactorCanonicalDB(
+                    instrument_id="000610.SZ",
+                    ex_date=datetime(2026, 12, 28),
+                    series_version="stable-v1__staging__old",
+                    factor=2.46,
+                    cumulative_factor=5.960456,
+                    selected_source="cninfo",
+                    source_profile="cninfo_event_derived_v1",
+                    quality_status="low",
+                    evidence_count=1,
+                ),
                 AdjustmentFactorObservationDB(
                     instrument_id="000610.SZ",
                     ex_date=datetime(2021, 5, 31),
@@ -815,5 +826,23 @@ async def test_canonical_factor_queries_annotate_official_reference_price_basis(
         assert page["items"][1]["factor_basis_note"] is None
         assert page["items"][2]["factor_basis"] == "official_reference_price"
         assert page["items"][2]["factor_basis_note"] is not None
+
+        # Historical staging version with stale mismatched factor (2.46 != 1.251923)
+        # must NOT be mislabeled as official_reference_price.
+        old_rows = await operations.get_canonical_adjustment_factors(
+            "000610.SZ", "stable-v1__staging__old"
+        )
+        assert len(old_rows) == 1
+        assert old_rows[0]["factor"] == pytest.approx(2.46)
+        assert old_rows[0]["factor_basis"] == "standard"
+        assert old_rows[0]["factor_basis_note"] is None
+
+        old_page = await operations.get_canonical_adjustment_factor_page(
+            series_version="stable-v1__staging__old",
+            instrument_id="000610.SZ",
+            limit=10,
+        )
+        assert old_page["items"][0]["factor_basis"] == "standard"
+        assert old_page["items"][0]["factor_basis_note"] is None
     finally:
         await manager.close_async()

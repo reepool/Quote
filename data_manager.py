@@ -25275,6 +25275,7 @@ class DataManager:
                     }
                 ),
                 "promoted_instrument_ids": [],
+                "promoted_source_event_keys": [],
                 "llm": {
                     "status": "failed",
                     "stage": "load_semantic_events",
@@ -25474,6 +25475,7 @@ class DataManager:
                 )
             ),
             "promoted_instrument_ids": [],
+            "promoted_source_event_keys": [],
         }
         if not enabled:
             disabled_deferred_instruments = sorted({
@@ -25684,6 +25686,7 @@ class DataManager:
                 deferred_semantic_event_keys
             ),
             "promoted_instrument_ids": promoted_instruments,
+            "promoted_source_event_keys": sorted(promoted_source_event_keys),
             "llm": llm_result,
         }
 
@@ -26968,6 +26971,34 @@ class DataManager:
                         },
                     })
                     scope_id_set = set(canonical_scope_ids)
+                    promoted_source_event_keys = {
+                        str(item).strip()
+                        for item in (
+                            anomaly_governance.get("promoted_source_event_keys")
+                            or []
+                        )
+                        if str(item).strip()
+                    }
+                    llm_auto_promotion = (
+                        (anomaly_governance.get("llm") or {}).get(
+                            "auto_promotion"
+                        ) or {}
+                    )
+                    promoted_source_event_keys.update(
+                        str(item).strip()
+                        for item in (
+                            llm_auto_promotion.get("promoted_source_event_keys")
+                            or []
+                        )
+                        if str(item).strip()
+                    )
+                    promoted_source_event_keys.update(
+                        str(item.get("source_event_key") or "").strip()
+                        for item in (llm_auto_promotion.get("samples") or [])
+                        if isinstance(item, Mapping)
+                        and str(item.get("status") or "") == "promoted"
+                        and str(item.get("source_event_key") or "").strip()
+                    )
                     unresolved_asymmetric_blocked_ids = set()
                     for item in (
                         (anomaly_governance.get("llm") or {}).get(
@@ -26977,10 +27008,12 @@ class DataManager:
                         if not isinstance(item, Mapping):
                             continue
                         inst_id = str(item.get("instrument_id") or "").strip()
-                        if (
-                            inst_id not in scope_id_set
-                            or inst_id in promoted_instrument_ids
-                        ):
+                        event_key = str(
+                            item.get("source_event_key") or ""
+                        ).strip()
+                        if inst_id not in scope_id_set:
+                            continue
+                        if event_key and event_key in promoted_source_event_keys:
                             continue
                         eff_date = self._date_from_any(
                             item.get("effective_date")

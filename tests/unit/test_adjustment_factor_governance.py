@@ -1904,3 +1904,141 @@ def test_adjustment_engine_exclude_reference_price_adjustments_restores_sharehol
     )
     assert seg_converted[0]["cumulative_factor"] == pytest.approx(1.0)
     assert seg_converted[1]["cumulative_factor"] == pytest.approx(1.10)
+
+
+def test_adjustment_engine_batch_return_conversion_isolates_instruments():
+    from utils.adjustment import AdjustmentEngine
+
+    batch = [
+        {
+            "instrument_id": "000610.SZ",
+            "ex_date": datetime(2026, 12, 28),
+            "factor": 1.251923076923,
+            "cumulative_factor": 3.033346482621,
+            "factor_basis": "official_reference_price",
+        },
+        {
+            "instrument_id": "002507.SZ",
+            "ex_date": datetime(2026, 12, 28),
+            "factor": 1.01,
+            "cumulative_factor": 8.250658,
+            "factor_basis": "standard",
+        },
+        {
+            "instrument_id": "600278.SH",
+            "ex_date": datetime(2026, 12, 28),
+            "factor": 1.02,
+            "cumulative_factor": 1.763267,
+            "factor_basis": "standard",
+        },
+        {
+            "instrument_id": "002528.SZ",
+            "ex_date": datetime(2026, 12, 29),
+            "factor": 1.283116883117,
+            "cumulative_factor": 8.272204570526,
+            "factor_basis": "official_reference_price",
+        },
+        {
+            "instrument_id": "301275.SZ",
+            "ex_date": datetime(2026, 12, 29),
+            "factor": 1.013123,
+            "cumulative_factor": 1.013123,
+            "factor_basis": "standard",
+        },
+    ]
+
+    converted = AdjustmentEngine.to_original_shareholder_return_factors(batch)
+    assert [row["instrument_id"] for row in converted] == [
+        "000610.SZ",
+        "002507.SZ",
+        "600278.SH",
+        "002528.SZ",
+        "301275.SZ",
+    ]
+    assert converted[0]["cumulative_factor"] == pytest.approx(2.422950, abs=1e-5)
+    assert converted[1]["cumulative_factor"] == pytest.approx(8.250658, abs=1e-6)
+    assert converted[2]["cumulative_factor"] == pytest.approx(1.763267, abs=1e-6)
+    assert converted[3]["cumulative_factor"] == pytest.approx(6.446961, abs=1e-5)
+    assert converted[4]["cumulative_factor"] == pytest.approx(1.013123, abs=1e-6)
+
+    # Mixed presence of instrument_id is rejected explicitly
+    with pytest.raises(ValueError, match="instrument_id"):
+        AdjustmentEngine.to_original_shareholder_return_factors([
+            batch[0],
+            {"ex_date": datetime(2026, 12, 28), "factor": 1.0, "cumulative_factor": 1.0},
+        ])
+
+    # Single-instrument quote adjustment rejects multi-instrument factor tables
+    quotes = [
+        {"time": "2026-12-24", "open": 6.51, "high": 6.51, "low": 6.51, "close": 6.51, "volume": 1000},
+        {"time": "2026-12-28", "open": 5.72, "high": 5.72, "low": 5.72, "close": 5.72, "volume": 1000},
+    ]
+    with pytest.raises(ValueError, match="single instrument"):
+        AdjustmentEngine.apply_adjustment(
+            quotes, batch, adjust_type="qfq", exclude_reference_price_adjustments=True
+        )
+
+
+def test_adjustment_engine_truncated_date_window_preserves_pre_window_base_factor():
+    from utils.adjustment import AdjustmentEngine
+
+    # Simulates querying factors with start_date=2026-12-23 (only the latest event is returned)
+    truncated_xilv = [
+        {
+            "instrument_id": "000610.SZ",
+            "ex_date": datetime(2026, 12, 28),
+            "factor": 1.251923076923,
+            "cumulative_factor": 3.033346482621,
+            "factor_basis": "official_reference_price",
+        }
+    ]
+    quotes = [
+        {"time": "2026-12-24", "open": 6.51, "high": 6.51, "low": 6.51, "close": 6.51, "volume": 1000},
+        {"time": "2026-12-28", "open": 5.72, "high": 5.72, "low": 5.72, "close": 5.72, "volume": 1000},
+    ]
+
+    # Default mode on truncated window matches full history (+10.00%, not +166%)
+    default_qfq = AdjustmentEngine.apply_adjustment(
+        quotes, truncated_xilv, adjust_type="qfq"
+    )
+    assert default_qfq[0]["close"] == pytest.approx(5.20, abs=0.01)
+    assert default_qfq[1]["close"] == pytest.approx(5.72, abs=0.01)
+
+    # Backtest mode on truncated window matches full history (-12.1352%, not +112.89%)
+    bt_qfq = AdjustmentEngine.apply_adjustment(
+        quotes,
+        truncated_xilv,
+        adjust_type="qfq",
+        exclude_reference_price_adjustments=True,
+    )
+    assert bt_qfq[0]["close"] == pytest.approx(6.51, abs=0.01)
+    assert bt_qfq[1]["close"] == pytest.approx(5.72, abs=0.01)
+    assert bt_qfq[1]["close"] / bt_qfq[0]["close"] - 1 == pytest.approx(
+        5.72 / 6.51 - 1, abs=1e-4
+    )
+
+    bt_hfq = AdjustmentEngine.apply_adjustment(
+        quotes,
+        truncated_xilv,
+        adjust_type="hfq",
+        exclude_reference_price_adjustments=True,
+    )
+    assert bt_hfq[1]["close"] / bt_hfq[0]["close"] - 1 == pytest.approx(
+        5.72 / 6.51 - 1, abs=1e-4
+    )
+
+    # Quotes strictly before the first event in a truncated window stay un-jumped
+    pre_event_quotes = [
+        {"time": "2026-12-23", "open": 6.40, "high": 6.40, "low": 6.40, "close": 6.40, "volume": 1000},
+        {"time": "2026-12-24", "open": 6.51, "high": 6.51, "low": 6.51, "close": 6.51, "volume": 1000},
+    ]
+    pre_qfq = AdjustmentEngine.apply_adjustment(
+        pre_event_quotes,
+        truncated_xilv,
+        adjust_type="qfq",
+        exclude_reference_price_adjustments=True,
+    )
+    assert pre_qfq[0]["factor"] == pytest.approx(1.0)
+    assert pre_qfq[1]["factor"] == pytest.approx(1.0)
+    assert pre_qfq[0]["close"] == pytest.approx(6.40)
+    assert pre_qfq[1]["close"] == pytest.approx(6.51)

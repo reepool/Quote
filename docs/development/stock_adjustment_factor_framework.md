@@ -622,8 +622,10 @@ TDX XDXR 审计流程：
   - `factor_basis = "official_reference_price"`（普通分红送转配股为 `"standard"`）；
   - `factor_basis_note`：显式说明该因子来自交易所非对称参考价调整，原股东未获配权益。
 - **量化回测获取原股东真实持仓回报因子**：此类事件的经济实质等价于折价定向增发导致的股权稀释，原股东承受真实价格跳空（如 `000610.SZ` 实际收益率 `5.72 / 6.51 - 1 = -12.14%`，而非按 `5.20` 计算的 `+10.00%`）。回测或因子收益评估应使用：
-  - `AdjustmentEngine.to_original_shareholder_return_factors(factors)` 将 `factor_basis == "official_reference_price"` 事件按 `1.0` 处理并重算各连续区间 `cumulative_factor`；或
-  - 调用 `AdjustmentEngine.apply_adjustment(..., exclude_reference_price_adjustments=True)` 直接生成原股东真实回报复权行情。
+  - `AdjustmentEngine.to_original_shareholder_return_factors(factors)` 将 `factor_basis == "official_reference_price"` 事件按 `1.0` 处理并重算各连续区间 `cumulative_factor`（支持单票输入，也支持含 `instrument_id` 的多票批量输入按标的独立分组计算）；
+  - 调用 `AdjustmentEngine.apply_adjustment(..., exclude_reference_price_adjustments=True)`（或模块级 `apply_adjustment` / `adjust_quotes`）直接生成原股东真实回报复权行情；或
+  - 通过 HTTP API `/api/v1/quotes/daily?exclude_reference_price_adjustments=true` 直接拉取原股东真实回报复权日线（默认 `false` 保持对齐外部行情软件）。
+  - 推荐传入上市起完整因子序列；若按回测日期窗口截取因子子集，只要记录保留单日 `factor` 与 `cumulative_factor`，复权引擎会自动推导首事件前的基准累积因子（`first.cumulative_factor / first.factor`），避免窗口期初跳变产生虚假收益。
 
 ## 11. 推荐模块划分
 

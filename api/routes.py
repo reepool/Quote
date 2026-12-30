@@ -4208,6 +4208,13 @@ async def get_daily_quotes(
         description="是否允许取回已退市证券的历史行情 (REQ-01.1); 默认 false 保持既有行为。"
         "按 instrument_id 精确查询本就不受 active 状态限制。",
     ),
+    exclude_reference_price_adjustments: bool = Query(
+        False,
+        description=(
+            "是否排除交易所非对称重整/特殊事项除权参考价调整（按 1.0 处理），"
+            "用于量化回测还原原股东真实持仓收益率；默认 false 对齐外部行情软件。"
+        ),
+    ),
 ):
     """获取日线行情数据
 
@@ -4237,6 +4244,12 @@ async def get_daily_quotes(
             include_delisted = getattr(include_delisted, "default", False)
             if not isinstance(include_delisted, bool):
                 include_delisted = False
+        if not isinstance(exclude_reference_price_adjustments, bool):
+            exclude_reference_price_adjustments = getattr(
+                exclude_reference_price_adjustments, "default", False
+            )
+            if not isinstance(exclude_reference_price_adjustments, bool):
+                exclude_reference_price_adjustments = False
 
         adjust = _query_default(adjust, "qfq")
         adjust_type = (adjust or "qfq").lower().strip()
@@ -4341,6 +4354,8 @@ async def get_daily_quotes(
             factor_metadata["coverage_status"] = (
                 (factor_bundle.get("instrument_status") or {}).get("coverage_status")
             )
+            if exclude_reference_price_adjustments:
+                factor_metadata["exclude_reference_price_adjustments"] = True
             if factor_metadata.get("availability_error"):
                 raise HTTPException(
                     status_code=409,
@@ -4356,8 +4371,11 @@ async def get_daily_quotes(
                     records = list(filtered_data) if not isinstance(filtered_data, list) else filtered_data
 
                 adjusted_records = AdjustmentEngine.apply_adjustment(
-                    records, factors, adjust_type,
+                    records,
+                    factors,
+                    adjust_type,
                     price_fields=("open", "high", "low", "close", "pre_close", "change"),
+                    exclude_reference_price_adjustments=exclude_reference_price_adjustments,
                 )
 
                 if isinstance(filtered_data, pd.DataFrame):

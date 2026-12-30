@@ -41,15 +41,24 @@ class AdjustmentEngine:
     # ------------------------------------------------------------------
 
     @staticmethod
-    def to_original_shareholder_return_factors(
+    def _validate_single_instrument_factors(factors: List[Dict]) -> None:
+        instrument_ids = {
+            str(item.get("instrument_id") or "").strip()
+            for item in factors
+            if isinstance(item, dict)
+            and str(item.get("instrument_id") or "").strip()
+        }
+        if len(instrument_ids) > 1:
+            sample = ", ".join(sorted(instrument_ids)[:5])
+            raise ValueError(
+                f"AdjustmentEngine expects factors for a single instrument, "
+                f"got {len(instrument_ids)} ({sample})"
+            )
+
+    @staticmethod
+    def _convert_single_instrument_return_factors(
         factors: List[Dict],
     ) -> List[Dict]:
-        """转换为原股东真实持仓回报口径的复权因子序列（不修改输入）。
-
-        将 ``factor_basis == 'official_reference_price'`` 的交易所非对称重整/特殊事项
-        除权参考价调整事件按 1.0 处理，并在各自连续区间内重新计算 ``cumulative_factor``，
-        避免把非向原股东分配的股权稀释计为回测虚假正收益。
-        """
         if not factors:
             return []
         has_ref_price = any(
@@ -127,6 +136,58 @@ class AdjustmentEngine:
         return converted
 
     @staticmethod
+    def to_original_shareholder_return_factors(
+        factors: List[Dict],
+    ) -> List[Dict]:
+        """转换为原股东真实持仓回报口径的复权因子序列（不修改输入）。
+
+        将 ``factor_basis == 'official_reference_price'`` 的交易所非对称重整/特殊事项
+        除权参考价调整事件按 1.0 处理，并在各自标的与连续区间内重新计算
+        ``cumulative_factor``，避免把非向原股东分配的股权稀释计为回测虚假正收益。
+
+        支持单只股票因子序列，也支持含 ``instrument_id`` 的多只股票批量因子列表
+        （按 ``instrument_id`` 独立分组计算，互不污染，并保留原始输入位置）。
+        """
+        if not factors:
+            return []
+        inst_keys = [
+            str(item.get("instrument_id") or "").strip()
+            for item in factors
+        ]
+        distinct_inst_ids = {key for key in inst_keys if key}
+        if distinct_inst_ids and "" in inst_keys:
+            raise ValueError(
+                "factors cannot mix items with and without instrument_id"
+            )
+        if len(distinct_inst_ids) <= 1:
+            return AdjustmentEngine._convert_single_instrument_return_factors(
+                factors
+            )
+
+        indexed_groups: Dict[str, List[Tuple[int, Dict]]] = {}
+        for idx, (inst_key, item) in enumerate(zip(inst_keys, factors)):
+            indexed_groups.setdefault(inst_key, []).append((idx, item))
+
+        output: List[Optional[Dict]] = [None] * len(factors)
+        for indexed_items in indexed_groups.values():
+            ordered_indexed = sorted(
+                indexed_items,
+                key=lambda pair: AdjustmentEngine._extract_date(
+                    pair[1]["ex_date"]
+                ),
+            )
+            converted_group = (
+                AdjustmentEngine._convert_single_instrument_return_factors(
+                    [item for _, item in ordered_indexed]
+                )
+            )
+            for (orig_idx, _), converted_item in zip(
+                ordered_indexed, converted_group
+            ):
+                output[orig_idx] = converted_item
+        return [item for item in output if item is not None]
+
+    @staticmethod
     def forward_adjust(
         quotes: List[Dict],
         factors: List[Dict],
@@ -152,6 +213,7 @@ class AdjustmentEngine:
         if not quotes:
             return []
 
+        AdjustmentEngine._validate_single_instrument_factors(factors)
         effective_factors = (
             AdjustmentEngine.to_original_shareholder_return_factors(factors)
             if exclude_reference_price_adjustments
@@ -171,6 +233,7 @@ class AdjustmentEngine:
                 AdjustmentEngine._get_latest_cum_factor(
                     context_quotes,
                     context["daily_cum"],
+                    base_cum=context.get("base_cum", 1.0),
                 )
             )
 
@@ -187,7 +250,9 @@ class AdjustmentEngine:
             else:
                 context = contexts[context_index]
                 cum_factor = AdjustmentEngine._lookup_cumulative_factor(
-                    q_date, context["daily_cum"]
+                    q_date,
+                    context["daily_cum"],
+                    base_cum=context.get("base_cum", 1.0),
                 )
                 latest_cum = latest_by_context[context_index]
             if latest_cum == 0:
@@ -249,6 +314,7 @@ class AdjustmentEngine:
         if not quotes:
             return []
 
+        AdjustmentEngine._validate_single_instrument_factors(factors)
         effective_factors = (
             AdjustmentEngine.to_original_shareholder_return_factors(factors)
             if exclude_reference_price_adjustments
@@ -267,6 +333,7 @@ class AdjustmentEngine:
                 AdjustmentEngine._lookup_cumulative_factor(
                     q_date,
                     contexts[context_index]["daily_cum"],
+                    base_cum=contexts[context_index].get("base_cum", 1.0),
                 )
                 if context_index is not None
                 else 1.0
@@ -482,6 +549,51 @@ class AdjustmentEngine:
         return cum_map
 
     @staticmethod
+    def _infer_base_cumulative_factor(factors: List[Dict]) -> float:
+        """推导首个因子事件之前的有效累积因子基准。
+
+        对于从上市日起完整的历史序列，首条记录满足 ``cumulative_factor == factor``，
+        推导结果为 ``1.0``；对于按日期窗口截取的子集，首条记录携带历史累积值，
+        ``first.cumulative_factor / first.factor`` 精确等于窗口开始前的有效累积因子，
+        避免把窗口之前多年的历史复权错误计入窗口首笔事件的区间收益。
+        """
+        if not factors:
+            return 1.0
+        sorted_factors = sorted(
+            factors,
+            key=lambda x: AdjustmentEngine._extract_date(x["ex_date"]),
+        )
+        first_date = AdjustmentEngine._extract_date(sorted_factors[0]["ex_date"])
+        first_day_factors = [
+            f
+            for f in sorted_factors
+            if AdjustmentEngine._extract_date(f["ex_date"]) == first_date
+        ]
+        cum_raw = first_day_factors[-1].get("cumulative_factor")
+        if cum_raw is None:
+            return 1.0
+        try:
+            cum_val = float(cum_raw)
+        except (TypeError, ValueError):
+            return 1.0
+        if cum_val <= 0:
+            return 1.0
+        day_factor_product = 1.0
+        for item in first_day_factors:
+            factor_raw = item.get("factor")
+            if factor_raw is None:
+                return 1.0
+            try:
+                factor_val = float(factor_raw)
+            except (TypeError, ValueError):
+                return 1.0
+            if factor_val <= 0:
+                return 1.0
+            day_factor_product *= factor_val
+        base_cum = cum_val / day_factor_product
+        return round(base_cum, PRECISION) if base_cum > 0 else 1.0
+
+    @staticmethod
     def _build_continuity_contexts(
         factors: List[Dict],
     ) -> List[Dict]:
@@ -501,6 +613,9 @@ class AdjustmentEngine:
                 "end_date": None,
                 "daily_cum": (
                     AdjustmentEngine._build_daily_cumulative_map(factors)
+                ),
+                "base_cum": (
+                    AdjustmentEngine._infer_base_cumulative_factor(factors)
                 ),
             }]
 
@@ -535,6 +650,11 @@ class AdjustmentEngine:
                         segment_factors
                     )
                 ),
+                "base_cum": (
+                    AdjustmentEngine._infer_base_cumulative_factor(
+                        segment_factors
+                    )
+                ),
             })
         if not segments:
             return [{
@@ -542,6 +662,9 @@ class AdjustmentEngine:
                 "end_date": None,
                 "daily_cum": (
                     AdjustmentEngine._build_daily_cumulative_map(factors)
+                ),
+                "base_cum": (
+                    AdjustmentEngine._infer_base_cumulative_factor(factors)
                 ),
             }]
         ordered = sorted(segments, key=lambda item: item["start_date"])
@@ -576,16 +699,19 @@ class AdjustmentEngine:
 
     @staticmethod
     def _lookup_cumulative_factor(
-        target_date: date, daily_cum: Dict[date, float]
+        target_date: date,
+        daily_cum: Dict[date, float],
+        base_cum: float = 1.0,
     ) -> float:
         """查找指定日期的有效累积因子
 
         逻辑: 如果 target_date 本身是除权日, 直接返回其因子.
         否则, 返回 target_date 之前最近一个除权事件日的因子值.
-        如果 target_date 早于所有除权事件, 返回 1.0 (未经历任何除权).
+        如果 target_date 早于所有除权事件, 返回期初基准累积因子 base_cum
+        (完整历史序列下为 1.0; 日期截断子集下为窗口首事件前的历史累积因子).
         """
         if not daily_cum:
-            return 1.0
+            return base_cum
 
         # 精确命中
         if target_date in daily_cum:
@@ -597,19 +723,21 @@ class AdjustmentEngine:
             return daily_cum[max(candidates)]
 
         # target_date 早于所有除权事件
-        return 1.0
+        return base_cum
 
     @staticmethod
     def _get_latest_cum_factor(
-        quotes: List[Dict], daily_cum: Dict[date, float]
+        quotes: List[Dict],
+        daily_cum: Dict[date, float],
+        base_cum: float = 1.0,
     ) -> float:
         """获取查询范围内最新交易日的累积因子
 
         逻辑: 找到 quotes 中最大日期, 然后向前搜索 daily_cum 中
-              最近的一个累积因子. 如果没有任何因子记录, 返回 1.0.
+              最近的一个累积因子. 如果早于所有因子记录, 返回 base_cum.
         """
         if not quotes:
-            return 1.0
+            return base_cum
 
         # 找到行情数据中的最大日期
         max_date = max(
@@ -617,7 +745,7 @@ class AdjustmentEngine:
         )
 
         if not daily_cum:
-            return 1.0
+            return base_cum
 
         # 找 <= max_date 的最近因子日期
         max_factor_date = max(daily_cum.keys())
@@ -625,12 +753,12 @@ class AdjustmentEngine:
         if max_date >= max_factor_date:
             return daily_cum[max_factor_date]
 
-        # max_date 早于所有因子日期 — 无除权事件影响
+        # max_date 早于所有因子日期 — 使用窗口期初基准累积因子
         candidates = [d for d in daily_cum.keys() if d <= max_date]
         if candidates:
             return daily_cum[max(candidates)]
 
-        return 1.0
+        return base_cum
 
     @staticmethod
     def _extract_date(dt_value) -> date:

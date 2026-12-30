@@ -7745,8 +7745,8 @@ class DatabaseOperations:
     async def _load_cninfo_reference_price_keys(
         session: Any,
         rows: List[Any],
-    ) -> set[tuple[str, date, str]]:
-        """Identify exact (instrument_id, ex_date, source_profile) CNInfo reference-price rows."""
+    ) -> Dict[tuple[str, date, str], Optional[float]]:
+        """Map exact (instrument_id, ex_date, source_profile) CNInfo reference-price rows to observed factor."""
         cninfo_rows = [
             row
             for row in rows
@@ -7759,13 +7759,13 @@ class DatabaseOperations:
             for row in cninfo_rows
         })
         if not candidate_instruments:
-            return set()
+            return {}
         candidate_profiles = sorted({
             str(getattr(row, "source_profile", "") or "").strip()
             for row in cninfo_rows
             if str(getattr(row, "source_profile", "") or "").strip()
         }) or ["cninfo_event_derived_v1"]
-        matched_keys: set[tuple[str, date, str]] = set()
+        matched_factors: Dict[tuple[str, date, str], Optional[float]] = {}
         for offset in range(0, len(candidate_instruments), 200):
             chunk = candidate_instruments[offset: offset + 200]
             obs_rows = (await session.execute(
@@ -7773,6 +7773,8 @@ class DatabaseOperations:
                     AdjustmentFactorObservationDB.instrument_id,
                     AdjustmentFactorObservationDB.ex_date,
                     AdjustmentFactorObservationDB.source_profile,
+                    AdjustmentFactorObservationDB.normalized_factor,
+                    AdjustmentFactorObservationDB.provider_factor,
                     AdjustmentFactorObservationDB.raw_payload_json,
                 ).where(
                     AdjustmentFactorObservationDB.source == "cninfo",
@@ -7785,7 +7787,14 @@ class DatabaseOperations:
                     ),
                 )
             )).all()
-            for inst_id, ex_dt, source_profile, raw_payload in obs_rows:
+            for (
+                inst_id,
+                ex_dt,
+                source_profile,
+                normalized_factor,
+                provider_factor,
+                raw_payload,
+            ) in obs_rows:
                 if not inst_id or ex_dt is None or not raw_payload:
                     continue
                 try:
@@ -7800,19 +7809,29 @@ class DatabaseOperations:
                     ex_day = (
                         ex_dt.date() if isinstance(ex_dt, datetime) else ex_dt
                     )
-                    matched_keys.add((
+                    obs_factor_raw = (
+                        normalized_factor
+                        if normalized_factor is not None
+                        else provider_factor
+                    )
+                    obs_factor = (
+                        float(obs_factor_raw)
+                        if obs_factor_raw is not None
+                        else None
+                    )
+                    matched_factors[(
                         str(inst_id),
                         ex_day,
                         str(source_profile or "").strip(),
-                    ))
-        return matched_keys
+                    )] = obs_factor
+        return matched_factors
 
     @staticmethod
     def _is_cninfo_reference_price_row(
         row: Any,
-        ref_price_keys: set[tuple[str, date, str]],
+        ref_price_factors: Dict[tuple[str, date, str], Optional[float]],
     ) -> bool:
-        if not ref_price_keys:
+        if not ref_price_factors:
             return False
         if str(getattr(row, "selected_source", "") or "").strip().lower() != "cninfo":
             return False
@@ -7822,7 +7841,24 @@ class DatabaseOperations:
             else row.ex_date
         )
         profile = str(getattr(row, "source_profile", "") or "").strip()
-        return (str(row.instrument_id), ex_day, profile) in ref_price_keys
+        key = (str(row.instrument_id), ex_day, profile)
+        if key not in ref_price_factors:
+            return False
+        obs_factor = ref_price_factors[key]
+        if obs_factor is None:
+            return False
+        row_factor = getattr(row, "factor", None)
+        if row_factor is None:
+            return False
+        try:
+            return math.isclose(
+                float(row_factor),
+                float(obs_factor),
+                rel_tol=1e-5,
+                abs_tol=1e-6,
+            )
+        except (TypeError, ValueError):
+            return False
 
     async def get_canonical_adjustment_factors(
         self,
