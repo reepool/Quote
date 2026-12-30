@@ -626,6 +626,14 @@ TDX XDXR 审计流程：
   - 调用 `AdjustmentEngine.apply_adjustment(..., exclude_reference_price_adjustments=True)`（或模块级 `apply_adjustment` / `adjust_quotes`）直接生成原股东真实回报复权行情；或
   - 通过 HTTP API `/api/v1/quotes/daily?exclude_reference_price_adjustments=true` 直接拉取原股东真实回报复权日线（默认 `false` 保持对齐外部行情软件）。
   - 推荐传入上市起完整因子序列；若按回测日期窗口截取因子子集，只要记录保留单日 `factor` 与 `cumulative_factor`，复权引擎会自动推导首事件前的基准累积因子（`first.cumulative_factor / first.factor`），避免窗口期初跳变产生虚假收益。
+- **回测收益率字段口径约束（严禁直接用 `pct_change*` 代替真实持仓收益）**：
+  - 即使开启 `exclude_reference_price_adjustments=true`，`/api/v1/quotes/daily` 返回的 `pre_close`、`change`、`pct_change`、`pct_change_pct`、`pct_change_ratio` 仍按 `research/quote_read_semantics.py` 既定数据契约保留数据源/交易所参考口径（`return_basis = "source_reference"`，对应复牌涨跌停板基准）。
+  - 历史实证（2025-12-26 → 2025-12-29）：`000430.SZ`（张家界）原股东复权收盘真实收益为 `-8.7342%`，而 `pct_change_pct` 为 `+4.9491%`；`300125.SZ`（聆达股份）原股东复权收盘真实收益为 `-5.0891%`，而 `pct_change_pct` 为 `+19.9357%`。
+  - 回测或因子收益评估**必须按时间升序基于复权后的 `close` 计算收益率**，不得直接使用 `pct_change` / `pct_change_pct` / `pct_change_ratio`：
+    ```python
+    df = df.sort_values("time")
+    df["return"] = df["close"].pct_change(fill_method=None)
+    ```
 
 ## 11. 推荐模块划分
 

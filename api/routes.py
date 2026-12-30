@@ -4213,6 +4213,8 @@ async def get_daily_quotes(
         description=(
             "是否排除交易所非对称重整/特殊事项除权参考价调整（按 1.0 处理），"
             "用于量化回测还原原股东真实持仓收益率；默认 false 对齐外部行情软件。"
+            "注意：该参数仅调整复权价格序列，pct_change / pct_change_pct / pct_change_ratio "
+            "仍保留 return_basis='source_reference'（交易所参考涨跌幅），回测请基于复权 close 计算收益。"
         ),
     ),
 ):
@@ -4227,6 +4229,8 @@ async def get_daily_quotes(
     字段与单位 (REQ-04):
     - tradestatus: 1=正常交易, 0=停牌。
     - pre_close: 除权日为除权调整后的参考价 (非昨日原始收盘)。
+    - pct_change / pct_change_pct / pct_change_ratio: 保留数据源/交易所参考涨跌幅 (return_basis='source_reference')；
+      即使开启 exclude_reference_price_adjustments=true，回测计算原股东真实收益仍须基于复权后的 close 序列。
     - volume 单位为股, amount 为成交额 (人民币元); time 字段为 Asia/Shanghai 时区。
 
     分页 (REQ-11.1):
