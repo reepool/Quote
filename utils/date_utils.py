@@ -4,11 +4,69 @@ Provides functions for date manipulation, trading calendar, etc.
 """
 
 from datetime import datetime, date, timedelta, timezone
+import math
+import re
 import pandas as pd
-from typing import List, Optional, Tuple, Union
+from typing import Any, List, Optional, Tuple, Union
 import holidays
 
 from utils import date_utils_logger
+
+_ISO_DATE_RE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
+_SLASH_DATE_RE = re.compile(r"^\d{4}/\d{2}/\d{2}$")
+_COMPACT_DATE_RE = re.compile(r"^\d{8}$")
+_CN_DATE_RE = re.compile(r"^\d{4}年\d{1,2}月\d{1,2}日$")
+
+
+def parse_strict_date(value: Any, *, field_name: str = "date") -> date:
+    """Parse an unambiguous calendar date value or raise ``ValueError``.
+
+    Supports ``date``, ``datetime`` (returning ``.date()``), ``YYYY-MM-DD``,
+    ``YYYY/MM/DD``, ``YYYYMMDD``, ``YYYY年MM月DD日``, and complete valid ISO
+    datetime strings (e.g. ``2026-06-15T10:30:00+08:00``). Ambiguous formats
+    and trailing garbage are rejected explicitly.
+    """
+    if value is None or isinstance(value, bool) or value is pd.NaT:
+        raise ValueError(f"Invalid {field_name}: {value!r}")
+    if isinstance(value, float) and math.isnan(value):
+        raise ValueError(f"Invalid {field_name}: {value!r}")
+    if isinstance(value, datetime):
+        return value.date()
+    if isinstance(value, date):
+        return value
+    if not isinstance(value, str):
+        raise ValueError(f"Invalid {field_name}: {value!r}")
+
+    text = value.strip()
+    if not text:
+        raise ValueError(f"Invalid {field_name}: {value!r}")
+
+    if _ISO_DATE_RE.match(text):
+        return date.fromisoformat(text)
+    if _SLASH_DATE_RE.match(text):
+        return datetime.strptime(text, "%Y/%m/%d").date()
+    if _COMPACT_DATE_RE.match(text):
+        return datetime.strptime(text, "%Y%m%d").date()
+    if _CN_DATE_RE.match(text):
+        return datetime.strptime(text, "%Y年%m月%d日").date()
+    if (
+        len(text) > 10
+        and text[4] == "-"
+        and text[7] == "-"
+        and text[10] in ("T", "t", " ")
+    ):
+        iso_text = text[:-1] + "+00:00" if text.endswith(("Z", "z")) else text
+        return datetime.fromisoformat(iso_text).date()
+
+    raise ValueError(f"Invalid {field_name}: {value!r}")
+
+
+def try_parse_date(value: Any) -> Optional[date]:
+    """Return ``parse_strict_date(value)`` or ``None`` when value is not a valid strict date."""
+    try:
+        return parse_strict_date(value)
+    except ValueError:
+        return None
 
 
 def ensure_date(dt: Union[date, datetime]) -> date:
@@ -280,18 +338,18 @@ class DateUtils:
     @staticmethod
     def parse_date_string(date_str: str) -> Optional[date]:
         """解析日期字符串"""
-        formats = [
-            '%Y-%m-%d',
-            '%Y/%m/%d',
-            '%Y%m%d',
+        parsed = try_parse_date(date_str)
+        if parsed is not None:
+            return parsed
+
+        legacy_formats = [
             '%d-%m-%Y',
             '%d/%m/%Y',
             '%m-%d-%Y',
             '%m/%d/%Y',
-            '%Y年%m月%d日'
         ]
 
-        for fmt in formats:
+        for fmt in legacy_formats:
             try:
                 return datetime.strptime(date_str, fmt).date()
             except ValueError:

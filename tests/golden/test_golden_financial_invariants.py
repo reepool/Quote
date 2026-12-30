@@ -572,8 +572,8 @@ class TestGoldenCodeAndExchangeNormalization:
         [
             ("000001.SZSE", "000001.SZ", "SZSE", "000001"),
             ("600000.SSE", "600000.SH", "SSE", "600000"),
-            ("830799.BSE", "830799.BSE", "BSE", "830799"),
-            ("00700.HKEX", "00700.HKEX", "HKEX", "00700"),
+            ("830799.BSE", "830799.BJ", "BSE", "830799"),
+            ("00700.HKEX", "00700.HK", "HKEX", "00700"),
         ],
     )
     def test_code_format_roundtrip(self, standard, database, exchange, symbol):
@@ -586,8 +586,12 @@ class TestGoldenCodeAndExchangeNormalization:
     def test_standard_format_validation_and_exchange_region_consistency(self):
         assert is_valid_standard_format("000001.SZSE") is True
         assert is_valid_standard_format("600000.SSE") is True
+        assert is_valid_standard_format("830799.BSE") is True
         assert is_valid_standard_format("00700.HKEX") is True
         assert is_valid_standard_format("000001.SZ") is False
+        assert is_valid_standard_format("830799.BJ") is False
+        assert is_valid_standard_format("00700.HK") is False
+        assert is_valid_standard_format("AAPL.US") is False
 
         cn_exchanges = get_exchanges_from_region("CN")
         if cn_exchanges:

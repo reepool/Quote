@@ -13,6 +13,8 @@ from functools import lru_cache
 from pathlib import Path
 from typing import Any, Mapping, Optional
 
+from utils.code_utils import try_parse_instrument_key
+
 
 DEFAULT_LISTED_BROKER_DEALER_SCOPE_PATH = (
     Path(__file__).resolve().parents[1] / "config" / "listed_broker_dealer_scope.json"
@@ -69,16 +71,17 @@ class ListedBrokerDealerScopeResolution:
 
 
 def normalize_instrument_id(raw: Any) -> str:
-    """Normalize instrument ids used by the local A-share stack."""
+    """Normalize instrument ids via canonical `InstrumentKey` for the local A-share stack."""
     text = str(raw or "").strip().upper()
     if not text:
         return ""
-    if "." in text:
-        return text
-    if len(text) == 6 and text.startswith(("0", "2", "3")):
-        return f"{text}.SZ"
-    if len(text) == 6 and text.startswith("6"):
-        return f"{text}.SH"
+    key = try_parse_instrument_key(text)
+    if key is not None:
+        return key.to_database_key()
+    if "." not in text:
+        key = try_parse_instrument_key(text, default_market="CN")
+        if key is not None:
+            return key.to_database_key()
     return text
 
 

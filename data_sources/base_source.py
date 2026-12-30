@@ -11,6 +11,7 @@ from datetime import datetime, date, timedelta
 from dataclasses import dataclass
 
 from utils import ds_logger, config_manager
+from utils.code_utils import try_parse_instrument_key
 from database.models import Instrument, DailyQuote, TradingCalendar
 
 
@@ -428,33 +429,29 @@ class BaseDataSource(ABC):
         return max(0.0, score)
 
     def _generate_instrument_id(self, symbol: str, exchange: str) -> str:
-        """生成交易品种ID，对齐现有数据库的标准后缀"""
-        suffix_map = {
-            "SSE": "SH",
-            "SZSE": "SZ",
-            "BSE": "BJ",
-            "HKEX": "HK",
-            "NASDAQ": "US",
-            "NYSE": "US"
-        }
-        suffix = suffix_map.get(exchange.upper(), exchange)
-        return f"{symbol}.{suffix}"
+        """生成交易品种ID，委托 `InstrumentKey` 对齐现有数据库的标准后缀"""
+        key = try_parse_instrument_key(str(symbol or ""), default_exchange=exchange)
+        if key is not None:
+            return key.to_database_key()
+        return f"{symbol}.{exchange}"
 
     def _normalize_symbol(self, symbol: str, exchange: str) -> str:
-        """标准化交易代码"""
-        # 读取配置文件中的交易代码规则
-        rules = config_manager.get_nested("exchange_rules.symbol_rules")
-        width = rules.get(exchange.upper())
+        """标准化交易代码（保留配置规则兜底，其余委托 `InstrumentKey`）"""
+        text = str(symbol or "")
+        # 读取配置文件中的自定义交易代码规则
+        rules = config_manager.get_nested("exchange_rules.symbol_rules") or {}
+        width = rules.get(str(exchange or "").upper())
 
-        if symbol.isdigit() and width:
+        if text.isdigit() and width:
             if isinstance(width, int):
-                return symbol.zfill(width)
+                return text.zfill(width)
             elif isinstance(width, list):
                 for w in sorted(width):
-                    if len(symbol) <= w:
-                        return symbol.zfill(w)
-                return symbol
-        return symbol
+                    if len(text) <= w:
+                        return text.zfill(w)
+                return text
+        key = try_parse_instrument_key(text, default_exchange=exchange)
+        return key.symbol if key is not None else text
 
     def _parse_instrument_data(self, raw_data: Dict[str, Any], exchange: str) -> Dict[str, Any]:
         """解析交易品种数据为标准格式"""

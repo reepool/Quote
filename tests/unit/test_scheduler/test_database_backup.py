@@ -375,3 +375,98 @@ async def test_scheduler_database_backup_propagates_failed_result(monkeypatch):
     assert result is False
     task._send_task_report.assert_awaited_once()
     assert task._send_task_report.await_args.args[0]["success"] is False
+
+
+@pytest.mark.unit
+@pytest.mark.asyncio
+async def test_production_database_backup_manifest_covers_all_seven_dbs(tmp_path):
+    import json
+
+    from scheduler import database_backup as backup_module
+
+    assert not hasattr(backup_module, "_migrate_legacy_backup_config")
+
+    raw_file = json.loads(Path("config/04_database.json").read_text(encoding="utf-8"))
+    raw = dict(raw_file["database_backup_config"])
+    configured = raw["databases"]
+    configured_pairs = [(item["name"], item["path"]) for item in configured]
+    expected_pairs = [
+        ("quotes", "data/quotes.db"),
+        ("research", "data/research.db"),
+        ("financials", "data/financials.db"),
+        ("valuation", "data/valuation.db"),
+        ("futures", "data/futures.db"),
+        ("fx", "data/fx.db"),
+        ("interests", "data/interests.db"),
+    ]
+    assert configured_pairs == expected_pairs
+    assert all(item["enabled"] is True for item in configured)
+
+    data_dir = tmp_path / "data"
+    backup_dir = tmp_path / "backups"
+    data_dir.mkdir()
+    remapped_databases = []
+    for item in configured:
+        db_path = data_dir / Path(item["path"]).name
+        _create_sqlite_db(db_path, item["name"])
+        remapped_databases.append({**item, "path": str(db_path)})
+
+    raw["backup_directory"] = str(backup_dir)
+    raw["include_globs"] = [str(data_dir / "*.db")]
+    raw["databases"] = remapped_databases
+    raw["performance"] = {**raw["performance"], "min_free_space_multiplier": 0.1}
+
+    service = DatabaseBackupService.from_config_manager(_config_manager(raw), Mock())
+    result = await service.run()
+
+    assert result.success is True
+    assert result.success_count == 7
+    assert result.failure_count == 0
+    assert result.skipped_count == 0
+    assert {item.name for item in result.results} == {name for name, _ in expected_pairs}
+    for item in result.results:
+        assert item.backup_path is not None
+        with sqlite3.connect(item.backup_path) as conn:
+            assert conn.execute("PRAGMA quick_check").fetchone()[0] == "ok"
+
+
+@pytest.mark.unit
+def test_load_database_backup_config_rejects_legacy_only_backup_config():
+    config = Mock()
+
+    def get_nested(path, default=None):
+        if path == "database_backup_config":
+            return None
+        if path == "backup_config":
+            return {"source_db_path": "data/quotes.db", "enabled": True}
+        return default
+
+    config.get_nested.side_effect = get_nested
+
+    with pytest.raises(ValueError, match="legacy backup_config is no longer supported"):
+        load_database_backup_config(config, Mock())
+
+
+@pytest.mark.unit
+def test_load_database_backup_config_ignores_legacy_when_authoritative_present(tmp_path):
+    config = Mock()
+    raw = {
+        "backup_directory": str(tmp_path / "backups"),
+        "databases": [{"name": "quotes", "path": str(tmp_path / "quotes.db")}],
+    }
+
+    def get_nested(path, default=None):
+        if path == "database_backup_config":
+            return raw
+        if path == "backup_config":
+            return {"source_db_path": "data/legacy.db"}
+        return default
+
+    config.get_nested.side_effect = get_nested
+    logger = Mock()
+
+    loaded = load_database_backup_config(config, logger)
+
+    assert [item["name"] for item in loaded.databases] == ["quotes"]
+    assert any("ignored" in w for w in loaded.warnings)
+    logger.warning.assert_called_once()

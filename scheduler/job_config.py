@@ -14,6 +14,7 @@ from apscheduler.triggers.interval import IntervalTrigger
 
 from utils import scheduler_logger
 from utils.config_manager import UnifiedConfigManager
+from utils.sync_contracts import SyncMode
 from .dependencies import (
     JobDependencyConfig,
     parse_job_dependency_config,
@@ -37,6 +38,7 @@ class JobConfig:
     dependencies: JobDependencyConfig = field(default_factory=JobDependencyConfig)
     report: bool = False  # 是否发送报告通知
     pre_run_notify: bool = True  # 任务开始前是否发送 Telegram 通知
+    sync_mode: Optional[str] = None  # 规范化 SyncMode 元数据（如 incremental/reconcile）
 
 
 class JobConfigManager:
@@ -88,6 +90,9 @@ class JobConfigManager:
                 scheduler_logger.error(f"[JobConfigManager] Invalid trigger for job {job_id}")
                 return None
 
+            raw_sync_mode = job_data.get('sync_mode')
+            sync_mode = SyncMode.parse(raw_sync_mode).value if raw_sync_mode is not None else None
+
             # 构建任务配置
             job_config = JobConfig(
                 job_id=job_id,
@@ -102,7 +107,8 @@ class JobConfigManager:
                 parameters=job_data.get('parameters', {}),
                 dependencies=parse_job_dependency_config(job_data.get('dependencies')),
                 report=job_data.get('report', False),
-                pre_run_notify=job_data.get('pre_run_notify', True)
+                pre_run_notify=job_data.get('pre_run_notify', True),
+                sync_mode=sync_mode,
             )
 
             return job_config

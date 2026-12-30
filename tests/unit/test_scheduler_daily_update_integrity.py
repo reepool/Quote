@@ -73,7 +73,7 @@ async def test_daily_update_does_not_fallback_to_date_utils_for_missing_equity_c
 
 
 @pytest.mark.asyncio
-async def test_daily_update_blocks_legacy_unverified_row_and_keeps_non_equity_fallback():
+async def test_daily_update_blocks_legacy_unverified_row_and_non_equity_missing_calendar():
     task = _task()
     # 1) Legacy NULL-source row on HKEX resolves to unknown (not open or closed)
     with patch("scheduler.tasks.data_manager") as dm:
@@ -97,24 +97,14 @@ async def test_daily_update_blocks_legacy_unverified_row_and_keeps_non_equity_fa
     assert hk_report["calendar_unknown"] == ["HKEX"]
     assert hk_report["calendar_blockers"][0]["reason"] == "legacy_unverified_row"
 
-    # 2) Non-equity NASDAQ retains existing DateUtils fallback
+    # 2) Non-equity NASDAQ missing calendar record MUST NOT fall back to DateUtils.is_trading_day
     task_us = _task()
-    update_result = {
-        "success_count": 1,
-        "failure_count": 0,
-        "total_quotes_added": 1,
-        "exchange_stats": {"NASDAQ": {"total_instruments": 1}},
-    }
     with patch("scheduler.tasks.data_manager") as dm_us, patch(
         "scheduler.tasks.DateUtils.is_trading_day", return_value=True
-    ) as is_trading_day, patch(
-        "scheduler.tasks.BacktestDataMaintenance"
-    ), patch(
-        "scheduler.tasks._run_backtest_stage", new=AsyncMock(return_value={})
-    ):
+    ) as is_trading_day:
         dm_us._update_trading_calendar = AsyncMock(return_value=0)
         dm_us.db_ops.get_trading_calendar_records = AsyncMock(return_value=[])
-        dm_us.update_daily_data = AsyncMock(return_value=update_result)
+        dm_us.update_daily_data = AsyncMock()
 
         res_us = await task_us.daily_data_update(
             exchanges=["NASDAQ"],
@@ -123,9 +113,15 @@ async def test_daily_update_blocks_legacy_unverified_row_and_keeps_non_equity_fa
             run_factor_audit=False,
         )
 
-    assert res_us is True
-    is_trading_day.assert_called_once_with("NASDAQ", date.today())
-    dm_us.update_daily_data.assert_awaited_once()
+    assert res_us is False
+    is_trading_day.assert_not_called()
+    dm_us.update_daily_data.assert_not_awaited()
+    us_report = _reported_data(task_us)
+    assert us_report["status"] == "warning"
+    assert us_report["calendar_unknown"] == ["NASDAQ"]
+    assert us_report["calendar_blockers"][0]["exchange"] == "NASDAQ"
+    assert us_report["calendar_blockers"][0]["status"] == "unknown"
+    assert us_report["calendar_blockers"][0]["reason"] == "missing_calendar_record"
 
 
 @pytest.mark.asyncio

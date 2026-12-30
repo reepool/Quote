@@ -10,6 +10,8 @@ from collections import Counter
 from datetime import date, datetime, timedelta, timezone
 from typing import Any, Dict, Iterable, List, Mapping, Optional, Sequence
 
+from utils.date_utils import try_parse_date
+
 
 _TITLE_TAG_RE = re.compile(r"<[^>]+>")
 _IMPLEMENTED_STATUS_MARKERS = ("实施", "已实施")
@@ -24,26 +26,7 @@ def _value(item: Any, key: str, default: Any = None) -> Any:
 
 def parse_date(value: Any) -> Optional[date]:
     """Parse provider date values into a local calendar date."""
-    if value in (None, ""):
-        return None
-    if isinstance(value, datetime):
-        return value.date()
-    if isinstance(value, date):
-        return value
-    text = str(value).strip()
-    if not text:
-        return None
-    try:
-        return datetime.fromisoformat(text.replace("Z", "+00:00")).date()
-    except ValueError:
-        pass
-    for candidate in (text[:10], text[:8]):
-        for pattern in ("%Y-%m-%d", "%Y%m%d"):
-            try:
-                return datetime.strptime(candidate, pattern).date()
-            except ValueError:
-                continue
-    return None
+    return try_parse_date(value)
 
 
 def _cninfo_local_date(value: Any) -> Optional[date]:

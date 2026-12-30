@@ -15,6 +15,7 @@ from pathlib import Path
 from typing import Any
 
 from research.announcements import AnnouncementAttachment, AnnouncementRecord
+from utils.sqlite_store_helper import SqliteStoreHelper
 
 from .models import (
     ACTIVE_OPERATION_STATUSES,
@@ -798,14 +799,11 @@ class AnnouncementAssetRepository:
         if shared is not None:
             yield shared
             return
-        conn = sqlite3.connect(self.db_path, timeout=self.timeout_seconds)
-        conn.row_factory = sqlite3.Row
-        conn.execute("PRAGMA foreign_keys = ON")
-        conn.execute("PRAGMA busy_timeout = 30000")
-        try:
+        helper = SqliteStoreHelper(
+            self.db_path, timeout_seconds=self.timeout_seconds, wal=False, synchronous=None
+        )
+        with helper.connection() as conn:
             yield conn
-        finally:
-            conn.close()
 
     @contextmanager
     def read_connection_scope(self) -> Generator[None, None, None]:

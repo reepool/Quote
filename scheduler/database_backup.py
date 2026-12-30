@@ -643,19 +643,19 @@ def load_database_backup_config(
     raw = config_manager.get_nested("database_backup_config", None)
     warnings: List[str] = []
     if not isinstance(raw, dict) or not raw:
-        legacy = config_manager.get_nested("backup_config", {}) or {}
-        raw = _migrate_legacy_backup_config(legacy)
+        legacy = config_manager.get_nested("backup_config", None)
         if legacy:
-            warnings.append(
-                "legacy backup_config is deprecated for production database backups; use database_backup_config"
+            raise ValueError(
+                "legacy backup_config is no longer supported; configure database_backup_config instead"
             )
-            if logger:
-                logger.warning("[DatabaseBackup] %s", warnings[-1])
+        raise ValueError(
+            "database_backup_config is required for production database backups"
+        )
     else:
-        legacy = config_manager.get_nested("backup_config", {}) or {}
+        legacy = config_manager.get_nested("backup_config", None)
         if legacy:
             warnings.append(
-                "legacy backup_config is ignored because database_backup_config is present"
+                "legacy backup_config is ignored because database_backup_config is authoritative"
             )
             if logger:
                 logger.warning("[DatabaseBackup] %s", warnings[-1])
@@ -668,51 +668,9 @@ def load_database_backup_config(
         if logger:
             logger.warning("[DatabaseBackup] %s", warnings[-1])
 
-    config = _parse_database_backup_config(raw or {}, warnings)
+    config = _parse_database_backup_config(raw, warnings)
     validate_database_backup_config(config)
     return config
-
-
-def _migrate_legacy_backup_config(legacy: Dict[str, Any]) -> Dict[str, Any]:
-    databases = []
-    for item in legacy.get("source_databases") or []:
-        if isinstance(item, dict):
-            databases.append(
-                {
-                    "name": item.get("name"),
-                    "path": item.get("path"),
-                    "filename_pattern": item.get("filename_pattern"),
-                    "max_backup_files": legacy.get("max_backup_files", 3),
-                    "enabled": True,
-                }
-            )
-    include_globs = []
-    if legacy.get("include_extra_data_dbs"):
-        include_globs.append(str(legacy.get("extra_db_glob") or "data/*.db"))
-    if not databases and legacy.get("source_db_path"):
-        path = str(legacy.get("source_db_path"))
-        databases.append(
-            {
-                "name": Path(path).stem,
-                "path": path,
-                "filename_pattern": legacy.get("filename_pattern") or "{stem}_backup_{timestamp}.db",
-            }
-        )
-    return {
-        "enabled": legacy.get("enabled", True),
-        "backup_directory": legacy.get("backup_directory", "data/PVE-Bak/QuoteBak"),
-        "default_max_backup_files": legacy.get("max_backup_files", 3),
-        "default_filename_pattern": legacy.get("filename_pattern", "{stem}_backup_{timestamp}.db"),
-        "timestamp_format": "%Y%m%d_%H%M%S",
-        "include_globs": include_globs,
-        "exclude_globs": ["data/*-wal", "data/*-shm"],
-        "skip_missing": True,
-        "continue_on_database_failure": True,
-        "notification_enabled": legacy.get("notification_enabled", True),
-        "per_database_notification": True,
-        "databases": databases,
-        "performance": {},
-    }
 
 
 def _parse_database_backup_config(

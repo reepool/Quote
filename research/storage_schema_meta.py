@@ -10,6 +10,8 @@ from datetime import datetime, timezone
 from pathlib import Path
 from typing import Callable, ContextManager, Iterable, Optional
 
+from utils.sqlite_store_helper import open_readonly_connection
+
 logger = logging.getLogger(__name__)
 
 RESEARCH_SCHEMA_VERSION = "research.v1"
@@ -260,8 +262,7 @@ def record_schema_version(
 
 
 def _open_readonly_sqlite(db_path: Path) -> sqlite3.Connection:
-    uri = f"{db_path.resolve().as_uri()}?mode=ro"
-    return sqlite3.connect(uri, uri=True)
+    return open_readonly_connection(db_path, row_factory=None)
 
 
 def is_database_schema_current_readonly(

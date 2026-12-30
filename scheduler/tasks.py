@@ -5487,6 +5487,7 @@ class ScheduledTasks:
                     trading_calendar_updates[exchange] = 0
 
             # 步骤2: 交易日检查
+            from utils.calendar_port import ExchangeCalendarRowPortAdapter
             from utils.equity_trading_calendar import (
                 is_equity_calendar_exchange,
                 resolve_calendar_statuses_from_rows,
@@ -5573,56 +5574,37 @@ class ScheduledTasks:
                         calendar_rows = await data_manager.db_ops.get_trading_calendar_records(
                             exchange, today, today
                         )
-                        if calendar_rows:
-                            is_trading = bool(calendar_rows[0].get('is_trading_day'))
-                        else:
-                            try:
-                                is_trading = bool(DateUtils.is_trading_day(exchange, today))
-                                scheduler_logger.info(
-                                    f"[Scheduler] {exchange} calendar row missing; "
-                                    f"using DateUtils fallback={is_trading}"
-                                )
-                            except Exception as fallback_error:
-                                calendar_unknown_exchanges.append(exchange)
-                                calendar_blockers.append({
-                                    'exchange': ex_upper,
-                                    'date': today.isoformat(),
-                                    'status': 'unknown',
-                                    'reason': 'calendar_fallback_failed',
-                                    'source': None,
-                                    'conflict_blocked': False,
-                                })
-                                scheduler_logger.error(
-                                    f"[Scheduler] Calendar unknown for {exchange}: {fallback_error}"
-                                )
-                                continue
-                        if is_trading:
-                            trading_exchanges.append(exchange)
-                            scheduler_logger.info(f"[Scheduler] {exchange} is trading today")
-                        else:
-                            calendar_closed_exchanges.append(exchange)
-                            scheduler_logger.info(f"[Scheduler] {exchange} is not trading today")
+                        cal_status = ExchangeCalendarRowPortAdapter(
+                            rows=calendar_rows
+                        ).get_day_status(ex_upper, today)
                     except Exception as e:
-                        scheduler_logger.warning(f"[Scheduler] Failed to check trading day for {exchange}: {e}")
-                        try:
-                            if DateUtils.is_trading_day(exchange, today):
-                                trading_exchanges.append(exchange)
-                                scheduler_logger.info(f"[Scheduler] {exchange} is trading today (fallback check)")
-                            else:
-                                calendar_closed_exchanges.append(exchange)
-                        except Exception as fallback_error:
-                            calendar_unknown_exchanges.append(exchange)
-                            calendar_blockers.append({
-                                'exchange': ex_upper,
-                                'date': today.isoformat(),
-                                'status': 'unknown',
-                                'reason': 'calendar_fallback_failed',
-                                'source': None,
-                                'conflict_blocked': False,
-                            })
-                            scheduler_logger.error(
-                                f"[Scheduler] Calendar unknown for {exchange}: {fallback_error}"
-                            )
+                        scheduler_logger.warning(
+                            f"[Scheduler] Failed to check trading day for {ex_upper}: {e}"
+                        )
+                        cal_status = ExchangeCalendarRowPortAdapter(
+                            read_error=e
+                        ).get_day_status(ex_upper, today)
+
+                    if cal_status.is_open:
+                        trading_exchanges.append(exchange)
+                        scheduler_logger.info(
+                            f"[Scheduler] {exchange} is trading today (source={cal_status.source})"
+                        )
+                    elif cal_status.is_closed:
+                        calendar_closed_exchanges.append(exchange)
+                        scheduler_logger.info(
+                            f"[Scheduler] {exchange} is not trading today (source={cal_status.source})"
+                        )
+                    else:
+                        calendar_unknown_exchanges.append(exchange)
+                        calendar_blockers.append(cal_status.to_blocker_dict())
+                        scheduler_logger.error(
+                            "[Scheduler] Calendar unknown for %s on %s: reason=%s source=%s",
+                            ex_upper,
+                            today.isoformat(),
+                            cal_status.reason,
+                            cal_status.source,
+                        )
 
                 if not trading_exchanges and calendar_unknown_exchanges:
                     report_data = {

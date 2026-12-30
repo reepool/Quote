@@ -17,6 +17,7 @@ from datetime import date, datetime, timedelta
 from typing import Any, Dict, List, Optional
 
 from utils import ds_logger
+from utils.date_utils import try_parse_date
 from utils.equity_trading_calendar import MAX_REASON_LENGTH
 from utils.http_transport import HttpTlsConfig, urlopen_bytes
 
@@ -57,13 +58,7 @@ def _clean_reason(text: Optional[str], default: str) -> str:
 
 
 def _parse_iso_date(value: Any) -> Optional[date]:
-    text = str(value or "").strip()
-    if not text:
-        return None
-    try:
-        return date.fromisoformat(text[:10])
-    except ValueError:
-        return None
+    return try_parse_date(value)
 
 
 def _expand_event_dates(

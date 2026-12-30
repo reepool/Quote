@@ -249,3 +249,85 @@ def test_akshare_patch_install_restores_curl_cffi_session_for_yfinance(monkeypat
     assert reused.ready is True
     assert curl_requests.Session is RealChromeSession
     assert isinstance(yfinance_http.new_session(), RealChromeSession)
+
+
+def test_bootstrap_and_runtime_share_single_core_and_install_once(monkeypatch):
+    import proxy_patch_bootstrap as bootstrap
+
+    install_calls = []
+
+    def fake_installer(gateway, **kwargs):
+        install_calls.append((gateway, kwargs))
+
+    cfg = {
+        "enabled": True,
+        "gateway": "127.0.0.1",
+        "auth_token": "shared-core-token",
+        "retry": 2,
+        "hook_domains": ["fund.eastmoney.com"],
+    }
+    monkeypatch.setattr(bootstrap, "_load_proxy_patch_config", lambda _name: dict(cfg))
+    monkeypatch.setattr(proxy_patch_runtime, "_load_proxy_patch_config", lambda _name: dict(cfg))
+
+    real_import_module = importlib.import_module
+
+    def fake_import_module(name, package=None):
+        if name == "akshare_proxy_patch":
+            return SimpleNamespace(install_patch=fake_installer)
+        return real_import_module(name, package)
+
+    monkeypatch.setattr(importlib, "import_module", fake_import_module)
+
+    # Save and reset shared state cleanly for this test
+    old_state = (
+        bootstrap._AKSHARE_STATE.attempted,
+        bootstrap._AKSHARE_STATE.ready,
+        bootstrap._AKSHARE_STATE.error,
+        bootstrap._AKSHARE_STATE.gateway,
+        bootstrap._AKSHARE_STATE.retry,
+        list(bootstrap._AKSHARE_STATE.hook_domains),
+    )
+    try:
+        bootstrap._AKSHARE_STATE.attempted = False
+        bootstrap._AKSHARE_STATE.ready = False
+        bootstrap._AKSHARE_STATE.error = None
+
+        assert proxy_patch_runtime.ProxyPatchState is bootstrap.ProxyPatchState
+        assert proxy_patch_runtime._AKSHARE_STATE is bootstrap._AKSHARE_STATE
+        assert proxy_patch_runtime._YFINANCE_STATE is bootstrap._YFINANCE_STATE
+        assert proxy_patch_runtime._install_patch is bootstrap._install_patch
+
+        first = bootstrap.install_akshare_proxy_patch(required=True)
+        second = proxy_patch_runtime.install_akshare_proxy_patch(required=True)
+
+        assert first is second
+        assert first.ready is True
+        assert len(install_calls) == 1
+    finally:
+        (
+            bootstrap._AKSHARE_STATE.attempted,
+            bootstrap._AKSHARE_STATE.ready,
+            bootstrap._AKSHARE_STATE.error,
+            bootstrap._AKSHARE_STATE.gateway,
+            bootstrap._AKSHARE_STATE.retry,
+            bootstrap._AKSHARE_STATE.hook_domains,
+        ) = old_state
+
+
+def test_proxy_patch_bootstrap_imports_no_heavy_or_utils_modules():
+    import subprocess
+    import sys
+
+    code = (
+        "import sys, proxy_patch_bootstrap; "
+        "banned = [m for m in ('utils', 'pandas', 'requests', 'akshare', 'yfinance', 'holidays', 'pydantic') "
+        "if m in sys.modules]; "
+        "assert not banned, f'unexpected eager imports: {banned}'"
+    )
+    result = subprocess.run(
+        [sys.executable, "-c", code],
+        capture_output=True,
+        text=True,
+        check=False,
+    )
+    assert result.returncode == 0, result.stderr or result.stdout

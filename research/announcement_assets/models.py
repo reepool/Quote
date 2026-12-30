@@ -11,6 +11,8 @@ from enum import Enum
 from typing import Any
 from urllib.parse import parse_qsl, urlencode, urlsplit, urlunsplit
 
+from utils.code_utils import try_parse_instrument_key
+
 ANNOUNCEMENT_SCHEMA_VERSION = "official_announcement.v1"
 ATTACHMENT_SCHEMA_VERSION = "official_announcement_attachment.v1"
 BLOB_SCHEMA_VERSION = "official_document_blob.v1"
@@ -700,6 +702,9 @@ def normalize_instrument_id(value: str) -> str:
     instrument_id = str(value or "").strip().upper()
     if not instrument_id:
         raise ValueError("instrument_id is required")
+    key = try_parse_instrument_key(instrument_id)
+    if key is not None:
+        return key.to_database_key()
     return instrument_id
 
 

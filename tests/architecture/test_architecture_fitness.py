@@ -312,3 +312,49 @@ def test_gate4_no_bare_except_in_production():
         "Gate 4b failed — bare except: handler(s) detected in production code:\n"
         + "\n".join(violations)
     )
+
+
+LEGACY_SHADOW_SYNC_JOBS = frozenset(
+    {
+        "industry_shadow_sync",
+        "financial_summary_shadow_sync",
+        "shareholder_shadow_sync",
+        "financial_statements_shadow_sync",
+    }
+)
+
+
+@pytest.mark.architecture
+def test_gate_no_new_shadow_sync_jobs_and_valid_sync_mode_metadata():
+    """ARCH-25: Freeze legacy *_shadow_sync IDs and enforce canonical SyncMode metadata."""
+    from utils.sync_contracts import SyncMode
+
+    scheduler_path = REPO_ROOT / "config" / "05_scheduler.json"
+    jobs = json.loads(scheduler_path.read_text(encoding="utf-8"))["scheduler_config"]["jobs"]
+
+    shadow_jobs = {job_id for job_id in jobs if job_id.endswith("_shadow_sync")}
+    unexpected_shadow_jobs = sorted(shadow_jobs - LEGACY_SHADOW_SYNC_JOBS)
+    assert not unexpected_shadow_jobs, (
+        "New *_shadow_sync job IDs are prohibited; use canonical domain names with SyncMode: "
+        f"{unexpected_shadow_jobs}"
+    )
+
+    missing_or_invalid: list[str] = []
+    for job_id in sorted(LEGACY_SHADOW_SYNC_JOBS & shadow_jobs):
+        raw_mode = jobs[job_id].get("sync_mode")
+        try:
+            SyncMode.parse(raw_mode)
+        except ValueError as exc:
+            missing_or_invalid.append(f"{job_id}: {exc}")
+
+    for job_id, job_data in sorted(jobs.items()):
+        if isinstance(job_data, dict) and job_data.get("sync_mode") is not None:
+            try:
+                SyncMode.parse(job_data["sync_mode"])
+            except ValueError as exc:
+                missing_or_invalid.append(f"{job_id}: {exc}")
+
+    assert not missing_or_invalid, (
+        "Invalid or missing canonical sync_mode metadata in config/05_scheduler.json:\n"
+        + "\n".join(missing_or_invalid)
+    )

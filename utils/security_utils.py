@@ -254,8 +254,8 @@ class SecurityHeaders:
         }
 
 
-class RateLimiter:
-    """简单的内存限流器"""
+class ApiRequestRateLimiter:
+    """简单的内存 API 请求限流器（与数据源 pacing RateLimiter 算法独立）"""
 
     def __init__(self, max_requests: int = 100, window_seconds: int = 60):
         self.max_requests = max_requests
@@ -365,6 +365,9 @@ class RateLimiter:
         return config_copy
 
 
+# 过渡别名：优先使用 ApiRequestRateLimiter（ARCH-09）
+RateLimiter = ApiRequestRateLimiter  # Transitional alias; prefer ApiRequestRateLimiter (ARCH-09)
+
 # 全局限流器实例
-api_rate_limiter = RateLimiter(max_requests=100, window_seconds=60)
-data_download_limiter = RateLimiter(max_requests=10, window_seconds=60)
+api_rate_limiter = ApiRequestRateLimiter(max_requests=100, window_seconds=60)
+data_download_limiter = ApiRequestRateLimiter(max_requests=10, window_seconds=60)

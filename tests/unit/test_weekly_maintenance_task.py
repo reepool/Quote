@@ -2,6 +2,7 @@ from unittest.mock import AsyncMock, Mock
 
 import pytest
 
+from data_manager import DataManager
 import scheduler.tasks as task_module
 from scheduler.tasks import ScheduledTasks
 
@@ -30,7 +31,6 @@ async def test_weekly_maintenance_factor_sync_config_and_order(monkeypatch):
     data_manager.db_ops = Mock()
     data_manager.db_ops.get_database_statistics = AsyncMock(return_value={})
     data_manager.db_ops.cleanup_ghost_instruments = AsyncMock(return_value=2)
-    data_manager.backup_data = AsyncMock(return_value=True)
     data_manager.sync_all_adjustment_factors = AsyncMock(
         side_effect=factor_sync_side_effect
     )
@@ -83,7 +83,7 @@ async def test_weekly_maintenance_factor_sync_config_and_order(monkeypatch):
         "optimize",
     ]
     data_manager.db_ops.cleanup_ghost_instruments.assert_not_awaited()
-    data_manager.backup_data.assert_not_awaited()
+    assert not hasattr(DataManager, "backup_data")
 
 
 @pytest.mark.unit
@@ -97,7 +97,6 @@ async def test_weekly_maintenance_does_not_report_legacy_backup_success(monkeypa
     data_manager = Mock()
     data_manager.db_ops = Mock()
     data_manager.db_ops.get_database_statistics = AsyncMock(return_value={})
-    data_manager.backup_data = AsyncMock(return_value=True)
     data_manager.sync_all_adjustment_factors = AsyncMock(return_value={})
     monkeypatch.setattr(task_module, "data_manager", data_manager)
 
@@ -124,7 +123,7 @@ async def test_weekly_maintenance_does_not_report_legacy_backup_success(monkeypa
     )
 
     assert result is True
-    data_manager.backup_data.assert_not_awaited()
+    assert not hasattr(DataManager, "backup_data")
     report_data = task._send_task_report.await_args.kwargs["report_data"]
     backup_entry = report_data["maintenance_tasks"][0]
     assert backup_entry == {"task_name": "数据库备份", "status": "独立任务执行"}

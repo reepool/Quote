@@ -57,6 +57,7 @@ from .logging_manager import (
 )
 from .process_manager import ProcessManager, get_process_manager
 from .security_utils import (
+    ApiRequestRateLimiter,
     SecurityValidator,
     InputValidator,
     SecurityHeaders,
@@ -152,6 +153,7 @@ __all__ = [
     "date_utils_logger",
 
     # 安全工具
+    "ApiRequestRateLimiter",
     "SecurityValidator",
     "InputValidator",
     "SecurityHeaders",

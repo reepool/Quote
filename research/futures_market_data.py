@@ -35,6 +35,7 @@ from research.change_watermarks import (
 )
 from utils.config_manager import ResearchConfig
 from utils.date_utils import get_shanghai_time
+from utils.sqlite_store_helper import SqliteStoreHelper, apply_sqlite_pragmas
 
 
 logger = logging.getLogger(__name__)
@@ -1259,22 +1260,12 @@ class FuturesStorageManager:
 
     @contextmanager
     def get_connection(self) -> Generator[sqlite3.Connection, None, None]:
-        conn = sqlite3.connect(self.db_path)
-        conn.row_factory = sqlite3.Row
-        try:
+        with SqliteStoreHelper(self.db_path, auto_commit=True, wal=False, synchronous=None).connection() as conn:
             yield conn
-            conn.commit()
-        except Exception:
-            conn.rollback()
-            raise
-        finally:
-            conn.close()
 
     @staticmethod
     def _apply_pragmas(conn: sqlite3.Connection) -> None:
-        conn.execute("PRAGMA journal_mode=WAL")
-        conn.execute("PRAGMA synchronous=NORMAL")
-        conn.execute("PRAGMA foreign_keys=ON")
+        apply_sqlite_pragmas(conn, wal=True, synchronous="NORMAL", foreign_keys=True, busy_timeout_ms=30000)
 
     @staticmethod
     def _schema_sql() -> str:

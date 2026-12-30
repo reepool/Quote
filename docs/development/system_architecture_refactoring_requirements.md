@@ -409,9 +409,9 @@ Quote 承载持续运行的自动化采集、对账、回补与量化研究 API 
 | `ARCH-04` | Stage 0 | SQLite 版本短路、按库精准建表与请求热路径零 DDL | `archive/2026-12-30-optimize-cold-startup-and-runtime-bootstrap`（Stage 0B） | **`archived`** |
 | `ARCH-05` | Stage 1 | 行情维护与缺口唯一执行链 + 去 Telegram subprocess | `unify-quote-maintenance-chain-and-decouple-scripts`（Stage 1B） | `ready` |
 | `ARCH-06` | Stage 1 | 消除 8 处生产反向 import `scripts/` | `unify-quote-maintenance-chain-and-decouple-scripts`（Stage 1B，CI 白名单前置至 Stage 0A） | `ready` |
-| `ARCH-07` | Stage 1 | 唯一 Canonical `InstrumentKey` 与边界编解码 | `unify-core-domain-primitives-and-governance-contracts`（Stage 1A） | `ready` |
-| `ARCH-08` | Stage 1 | 股票交易日历三态准入（已落地）+ 跨市场 `CalendarPort` 与残留启发式清理 | `archive/2026-12-29-define-equity-trading-calendar-status`（核心）；`unify-core-domain-primitives-and-governance-contracts`（余项就绪） | **`partial`** |
-| `ARCH-09` | Stage 1 | 窄共享原语收敛（`SqliteStoreHelper`/代理单核/限流去撞名） | `unify-core-domain-primitives-and-governance-contracts`（Stage 1A） | `ready` |
+| `ARCH-07` | Stage 1 | 唯一 Canonical `InstrumentKey` 与边界编解码 | `archive/2026-12-30-unify-core-domain-primitives-and-governance-contracts`（Stage 1A） | **`archived`** |
+| `ARCH-08` | Stage 1 | 股票交易日历三态准入（已落地）+ 跨市场 `CalendarPort` 与残留启发式清理 | `archive/2026-12-29-define-equity-trading-calendar-status`（核心）；`archive/2026-12-30-unify-core-domain-primitives-and-governance-contracts`（Stage 1A 跨市场 `CalendarPort` 与残留启发式清零） | **`archived`** |
+| `ARCH-09` | Stage 1 | 窄共享原语收敛（`SqliteStoreHelper`/代理单核/限流去撞名） | `archive/2026-12-30-unify-core-domain-primitives-and-governance-contracts`（Stage 1A） | **`archived`** |
 | `ARCH-10` | Stage 2 | `DataManager` 按域搬空与薄门面退场 | `extract-corporate-actions-domain-and-state-flow`（Stage 2A，48.9%）；`decompose-data-manager-into-domain-services`（Stage 2B，余项≥80%减重） | `ready` |
 | `ARCH-11` | Stage 2 | 公司行为与复权状态流显式化（含 CNInfo LLM 拆分与参考价/股东收益基线） | `extract-corporate-actions-domain-and-state-flow`（Stage 2A） | `ready` |
 | `ARCH-12` | Stage 2 | `ResearchStorageManager` 按库/表拆窄仓储与独立迁移 | `split-research-and-quote-storage-repositories`（Stage 2C） | `ready` |
@@ -420,14 +420,14 @@ Quote 承载持续运行的自动化采集、对账、回补与量化研究 API 
 | `ARCH-15` | Stage 4 | `api/routes.py` 与 `api/models.py` 按域拆路由/模型 | `decompose-scheduler-telegram-and-api-adapters`（Stage 4A） | `ready` |
 | `ARCH-16` | Stage 3 | 6 个超 4,000 行保留型垂直域单文件拆分子包（含观测 `source_factory.py`） | `modularize-oversized-vertical-domain-modules`（Stage 3A） | `ready` |
 | `ARCH-17` | Stage 3 | 公司画像双代退场（已归档，净减 ~9.8 万行）+ `work_infra.py`（3,170 行）等保留大文件拆分与 Phase 2 架构护栏 | `archive/2026-12-29-retire-legacy-business-profile-architecture`（双代退场）；`modularize-oversized-vertical-domain-modules`（余项就绪） | **`partial`** |
-| `ARCH-18` | Stage 1/3 | 强类型配置 Schema、零硬编码与备份显式补全 | `unify-core-domain-primitives-and-governance-contracts`（Stage 1A 备份）；`introduce-typed-config-and-remove-hardcoded-special-cases`（Stage 3B 全量） | `ready` |
+| `ARCH-18` | Stage 1/3 | 强类型配置 Schema、零硬编码与备份显式补全 | `archive/2026-12-30-unify-core-domain-primitives-and-governance-contracts`（Stage 1A `interests.db` 备份清单补全与旧单库备份退场已归档）；`introduce-typed-config-and-remove-hardcoded-special-cases`（Stage 3B 全量就绪） | **`partial`** |
 | `ARCH-19` | Stage 3 | 消除架构骨架业务特判与制度差异策略化 | `introduce-typed-config-and-remove-hardcoded-special-cases`（Stage 3B） | `ready` |
 | `ARCH-20` | Stage 4 | 剩余 26 个自动任务 worker 放量 + API 5 处长任务收敛 | `complete-concurrency-security-api-contracts-and-sunset`（Stage 4B，承接 `isolate-long-tasks-from-api-event-loop`） | `ready` |
 | `ARCH-21` | Stage 4 | 有界内存缓存、热点轻量化与临时产物自动回收 | `complete-concurrency-security-api-contracts-and-sunset`（Stage 4B） | `ready` |
 | `ARCH-22` | Stage 4 | 统一认证/Scope 鉴权（灰度加固 15 个写端点）、CORS 与真实探针 | `complete-concurrency-security-api-contracts-and-sunset`（Stage 4B） | `ready` |
 | `ARCH-23` | Stage 0 | 5 项 CI 架构适应度门禁（以 `b9365521` 为棘轮基线）、修复 CI 分支与测试基线 | `archive/2026-12-30-establish-architecture-fitness-gates-and-repo-hygiene`（Stage 0A） | **`archived`** |
 | `ARCH-24` | Stage 0/4 | 仓库卫生清理与终期兼容入口退场（原 W1 已归档、索引已切至本文） | `archive/2026-12-30-establish-architecture-fitness-gates-and-repo-hygiene`（Stage 0A 卫生已归档）；`complete-concurrency-security-api-contracts-and-sunset`（Stage 4B 终期退场就绪） | **`partial`** |
-| `ARCH-25` | Stage 1 | 主数据 universe 权威边界、去日更隐式刷主数据与 `SyncMode` 收敛 | `unify-core-domain-primitives-and-governance-contracts`（Stage 1A） | `ready` |
+| `ARCH-25` | Stage 1 | 主数据 universe 权威边界、去日更隐式刷主数据与 `SyncMode` 收敛 | `archive/2026-12-30-unify-core-domain-primitives-and-governance-contracts`（Stage 1A） | **`archived`** |
 | `ARCH-26` | Stage 3 | 复用 `pdf/native_worker` + `nodriver_session` 建原生运行时监管 + 双进程/多 worker 边界 | `harden-native-runtime-dependencies-and-storage-lifecycle`（Stage 3C） | `ready` |
 | `ARCH-27` | Stage 4 | API 错误信封收敛、单一版本号与 `POST /data/validate` 处置 | `complete-concurrency-security-api-contracts-and-sunset`（Stage 4B） | `ready` |
 | `ARCH-28` | Stage 0/3 | 依赖分层去幽灵依赖、悬空日志/监控修正与磁盘容量全生命周期治理 | `archive/2026-12-30-establish-architecture-fitness-gates-and-repo-hygiene`（Stage 0A 日志已归档）；`archive/2026-12-30-optimize-cold-startup-and-runtime-bootstrap`（Stage 0B 监控去 sleep 已归档）；`harden-native-runtime-dependencies-and-storage-lifecycle`（Stage 3C 依赖与磁盘就绪） | **`partial`** |

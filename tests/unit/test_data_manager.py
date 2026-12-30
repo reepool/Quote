@@ -241,15 +241,9 @@ class TestDataManager:
         assert 'last_update' in status
         assert status['total_instruments'] == 5000
 
-    @pytest.mark.asyncio
-    async def test_backup_data(self, data_manager, temp_dir):
-        """Test data backup functionality"""
-        backup_path = temp_dir / "backup.db"
-
-        with patch('data_manager.DatabaseOperations.backup_database', AsyncMock(return_value=True)):
-            result = await data_manager.backup_data(str(backup_path))
-
-        assert result is True
+    def test_backup_data_retired(self):
+        """Legacy single-DB DataManager.backup_data must stay retired (use DatabaseBackupService)."""
+        assert not hasattr(DataManager, 'backup_data')
 
     @pytest.mark.asyncio
     async def test_get_download_progress(self, data_manager):

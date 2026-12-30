@@ -38,6 +38,7 @@ from research.temporal_data_availability import (
     require_aware,
 )
 from utils.config_manager import ResearchConfig
+from utils.sqlite_store_helper import SqliteStoreHelper, apply_sqlite_pragmas
 from utils.date_utils import get_shanghai_time
 from utils.http_transport import request_get, request_post, tls_config_from_source_config
 from utils.logging_manager import ds_logger
@@ -717,22 +718,12 @@ class SpecialCommodityStorageManager:
 
     @contextmanager
     def get_connection(self) -> Generator[sqlite3.Connection, None, None]:
-        conn = sqlite3.connect(self.db_path)
-        conn.row_factory = sqlite3.Row
-        try:
+        with SqliteStoreHelper(self.db_path, auto_commit=True, wal=False, synchronous=None).connection() as conn:
             yield conn
-            conn.commit()
-        except Exception:
-            conn.rollback()
-            raise
-        finally:
-            conn.close()
 
     @staticmethod
     def _apply_pragmas(conn: sqlite3.Connection) -> None:
-        conn.execute("PRAGMA journal_mode=WAL")
-        conn.execute("PRAGMA synchronous=NORMAL")
-        conn.execute("PRAGMA foreign_keys=ON")
+        apply_sqlite_pragmas(conn, wal=True, synchronous="NORMAL", foreign_keys=True, busy_timeout_ms=30000)
 
     @staticmethod
     def _schema_sql() -> str:

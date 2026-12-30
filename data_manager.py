@@ -37810,6 +37810,7 @@ class DataManager:
                 'official_retry_stats': self._empty_official_retry_stats(),
             }
             empty_unresolved_retries: List[Dict[str, Any]] = []
+            run_started_at = get_shanghai_time()
             instrument_master_sync = await self._maybe_sync_instrument_master_before_daily_update(
                 exchanges,
                 target_date,
@@ -37819,6 +37820,10 @@ class DataManager:
             update_results['instrument_master_sync'] = instrument_master_sync
             update_results['instrument_master_governance'] = instrument_master_sync
             update_results['index_master_governance'] = instrument_master_sync.get('index_master_governance')
+            from instrument_master_governance import build_master_governance_pre_step
+            from utils.sync_contracts import ExecutionResult, SyncMode
+            pre_step = build_master_governance_pre_step(instrument_master_sync)
+            update_results['pre_steps'] = {pre_step.name: pre_step.to_dict()}
             catchup_config = self._get_daily_update_catchup_config()
             catchup_sample_limit = int(catchup_config.get('sample_limit', 10))
             retry_config = self._get_daily_update_unresolved_retry_config()
@@ -38326,6 +38331,30 @@ class DataManager:
             except Exception as e:
                 dm_logger.warning(f"[DataManager] Failed to save daily update report: {e}")
 
+            run_finished_at = get_shanghai_time()
+            exec_status = (
+                'failed' if update_results['failure_count'] > 0 and update_results['success_count'] == 0
+                else ('partial' if update_results['failure_count'] > 0 else 'success')
+            )
+            execution_result = ExecutionResult(
+                job_name=master_governance_job_name,
+                mode=SyncMode.INCREMENTAL,
+                status=exec_status,
+                counts={
+                    'success_count': int(update_results['success_count']),
+                    'failure_count': int(update_results['failure_count']),
+                    'stock_failure_count': int(update_results['stock_failure_count']),
+                    'index_failure_count': int(update_results['index_failure_count']),
+                    'total_quotes_added': int(update_results['total_quotes_added']),
+                },
+                started_at=run_started_at.isoformat(),
+                finished_at=run_finished_at.isoformat(),
+                elapsed_sec=round((run_finished_at - run_started_at).total_seconds(), 3),
+                metadata={'target_date': target_date.isoformat(), 'exchanges': list(exchanges)},
+            )
+            execution_result.add_pre_step(pre_step)
+            update_results['execution_result'] = execution_result.to_dict()
+
             dm_logger.info("[DataManager] Daily data update completed")
             return update_results
         
@@ -38683,57 +38712,6 @@ class DataManager:
 
         dm_logger.info("[DataManager] Range daily data backfill completed: %s", update_results)
         return update_results
-
-    @log_execution("DataManager", "backup_data") 
-    async def backup_data(self, backup_path: str = None, include_compression: bool = True) -> bool:
-        """备份数据库数据
-
-        Args:
-            backup_path: 备份文件路径，如果为None则自动生成
-            include_compression: 是否包含压缩备份
-
-        Returns:
-            bool: 备份是否成功
-        """
-        try:
-            dm_logger.info("[DataManager] Starting database backup...")
-
-            # 生成备份文件路径
-            if backup_path is None:
-                timestamp = datetime.now().strftime('%Y%m%d_%H%M%S')
-                backup_dir = os.path.join(self.data_config.get('data_dir', 'data'), 'backups')
-                os.makedirs(backup_dir, exist_ok=True)
-                backup_path = os.path.join(backup_dir, f"quotes_backup_{timestamp}.db")
-
-            # 执行备份
-            success = await self.db_ops.backup_database(backup_path)
-
-            if success:
-                dm_logger.info(f"[DataManager] Database backup completed: {backup_path}")
-
-                # 可选：创建压缩备份
-                if include_compression:
-                    try:
-                        import gzip
-                        import shutil
-
-                        compressed_path = backup_path + '.gz'
-                        with open(backup_path, 'rb') as f_in:
-                            with gzip.open(compressed_path, 'wb') as f_out:
-                                shutil.copyfileobj(f_in, f_out)
-
-                        dm_logger.info(f"[DataManager] Compressed backup created: {compressed_path}")
-                    except Exception as e:
-                        dm_logger.warning(f"[DataManager] Failed to create compressed backup: {e}")
-
-                return True
-            else:
-                dm_logger.error("[DataManager] Database backup failed")
-                return False
-
-        except Exception as e:
-            dm_logger.error(f"[DataManager] Backup failed: {e}")
-            return False
 
     def get_top_affected_stocks(self, gaps: List[DataGapInfo], limit: int = 10) -> List[Dict[str, Any]]:
         """

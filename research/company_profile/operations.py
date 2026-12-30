@@ -65,6 +65,7 @@ from research.company_profile.workpaper import (
     SOURCE_FOLLOW_UP_FLAG,
     SOURCE_REQUEST_CONTEXT_FLAG,
 )
+from utils.code_utils import try_parse_instrument_key
 from utils.date_utils import get_shanghai_time
 from utils.llm.budget import LlmRunBudget
 from utils.llm.errors import LlmDeadlineExceededError
@@ -121,10 +122,9 @@ def published_task_catalog() -> dict[str, Any]:
 def _normalize_instrument_ids(value: Any) -> tuple[str, ...]:
     if value is None:
         return ()
-    if isinstance(value, str):
-        parts = [part.strip() for part in value.replace(";", ",").split(",")]
-        return tuple(part for part in parts if part)
-    return tuple(str(item).strip() for item in value if str(item).strip())
+    raw = value.replace(";", ",").split(",") if isinstance(value, str) else value
+    parts = [p for item in raw if (p := str(item).strip())]
+    return tuple(k.to_database_key() if (k := try_parse_instrument_key(p)) else p for p in parts)
 
 
 def _resolve_shared_asset_access(storage: Any) -> Any | None:

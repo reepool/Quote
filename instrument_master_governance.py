@@ -12,9 +12,10 @@ import inspect
 import logging
 from dataclasses import dataclass, field
 from datetime import date, datetime
-from typing import Any, Dict, Iterable, List, Optional, Protocol, Sequence
+from typing import Any, Dict, Iterable, List, Mapping, Optional, Protocol, Sequence
 
 from utils.date_utils import get_shanghai_time
+from utils.sync_contracts import SubStepResult
 
 
 logger = logging.getLogger(__name__)
@@ -686,6 +687,91 @@ def _bounded_messages(children: Sequence[Dict[str, Any]], key: str, limit: int =
             if len(messages) >= limit:
                 return messages
     return messages
+
+
+def _safe_count(value: Any) -> int:
+    try:
+        return int(value or 0)
+    except (TypeError, ValueError):
+        return 0
+
+
+def build_master_governance_pre_step(
+    result: Mapping[str, Any],
+    *,
+    step_name: str = "instrument_master_sync",
+) -> SubStepResult:
+    """Convert a master-governance result mapping into an explicit ``SubStepResult``.
+
+    ``instrument_master_governance.py`` is the single authoritative owner for
+    structuring full-market universe pre-step status and counts so callers
+    never conflate master-data counts with main quote/research ingestion counts.
+    """
+    payload = result if isinstance(result, Mapping) else {}
+    summary = payload.get("summary")
+    summary_map = summary if isinstance(summary, Mapping) else {}
+    exchanges = payload.get("exchanges")
+    exchanges_map = exchanges if isinstance(exchanges, Mapping) else {}
+    summary_exchanges = summary_map.get("exchanges") or []
+    exchanges_checked = (
+        len(exchanges_map)
+        if exchanges_map
+        else len(summary_exchanges)
+        if isinstance(summary_exchanges, (list, tuple, set))
+        else 0
+    )
+    warnings = [str(item) for item in (payload.get("warnings") or [])]
+    errors = [str(item) for item in (payload.get("errors") or [])]
+
+    created = (
+        _safe_count(summary_map.get("created"))
+        if "created" in summary_map
+        else _safe_count(summary_map.get("added_instruments"))
+    )
+    updated = (
+        _safe_count(summary_map.get("updated"))
+        if "updated" in summary_map
+        else _safe_count(summary_map.get("master_rows_saved"))
+    )
+    delisted = (
+        _safe_count(summary_map.get("delisted"))
+        if "delisted" in summary_map
+        else _safe_count(summary_map.get("deactivated_instruments"))
+    )
+    counts: Dict[str, int] = {
+        "exchanges_checked": exchanges_checked,
+        "created": created,
+        "updated": updated,
+        "delisted": delisted,
+        "suspended": _safe_count(summary_map.get("suspended_instruments")),
+        "reactivated": _safe_count(summary_map.get("reactivated_instruments")),
+        "active_count": _safe_count(summary_map.get("active_count")),
+        "review_required": _safe_count(summary_map.get("review_required")),
+        "warnings_count": len(warnings),
+        "errors_count": len(errors),
+    }
+    details: Dict[str, Any] = {
+        "action": str(payload.get("action") or ""),
+        "exchanges": (
+            list(exchanges_map.keys())
+            if exchanges_map
+            else [str(item) for item in summary_exchanges]
+        ),
+        "started_at": payload.get("started_at"),
+        "finished_at": payload.get("finished_at"),
+        "elapsed_sec": payload.get("elapsed_sec"),
+        "summary": dict(summary_map),
+        "has_index_master_governance": bool(payload.get("index_master_governance")),
+    }
+    return SubStepResult(
+        name=step_name,
+        status=str(payload.get("status") or "unknown"),
+        reason=str(payload.get("reason") or ""),
+        counts=counts,
+        warnings=warnings,
+        errors=errors,
+        details=details,
+    )
 
 
 async def maybe_await(value: Any) -> Any:
