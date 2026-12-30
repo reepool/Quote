@@ -724,6 +724,17 @@ async def test_canonical_factor_queries_annotate_official_reference_price_basis(
                 ),
                 AdjustmentFactorCanonicalDB(
                     instrument_id="000610.SZ",
+                    ex_date=datetime(2022, 12, 20),
+                    series_version="stable-v1",
+                    factor=1.10,
+                    cumulative_factor=2.665245,
+                    selected_source="tdx",
+                    source_profile="tdx_event_derived_v1",
+                    quality_status="reviewed_source_override",
+                    evidence_count=1,
+                ),
+                AdjustmentFactorCanonicalDB(
+                    instrument_id="000610.SZ",
                     ex_date=datetime(2026, 12, 28),
                     series_version="stable-v1",
                     factor=1.251923,
@@ -749,6 +760,20 @@ async def test_canonical_factor_queries_annotate_official_reference_price_basis(
                 ),
                 AdjustmentFactorObservationDB(
                     instrument_id="000610.SZ",
+                    ex_date=datetime(2022, 12, 20),
+                    source="cninfo",
+                    source_profile="cninfo_event_derived_v1",
+                    provider_factor=1.10,
+                    provider_cumulative_factor=2.665245,
+                    normalized_factor=1.10,
+                    normalization_version="official_event_formula_v1",
+                    quality_status="valid",
+                    raw_payload_json=json.dumps({
+                        "factor_basis": "official_reference_price",
+                    }),
+                ),
+                AdjustmentFactorObservationDB(
+                    instrument_id="000610.SZ",
                     ex_date=datetime(2026, 12, 28),
                     source="cninfo",
                     source_profile="cninfo_event_derived_v1",
@@ -768,21 +793,27 @@ async def test_canonical_factor_queries_annotate_official_reference_price_basis(
         rows = await operations.get_canonical_adjustment_factors(
             "000610.SZ", "stable-v1"
         )
-        assert len(rows) == 2
+        assert len(rows) == 3
         assert rows[0]["factor_basis"] == "standard"
         assert rows[0]["factor_basis_note"] is None
-        assert rows[1]["factor_basis"] == "official_reference_price"
-        assert "原股东" in rows[1]["factor_basis_note"]
-        assert rows[1]["factor"] == pytest.approx(1.251923)
+        # Non-CNInfo canonical rows must never inherit CNInfo observation basis
+        assert rows[1]["source"] == "tdx"
+        assert rows[1]["factor_basis"] == "standard"
+        assert rows[1]["factor_basis_note"] is None
+        assert rows[2]["factor_basis"] == "official_reference_price"
+        assert "原股东" in rows[2]["factor_basis_note"]
+        assert rows[2]["factor"] == pytest.approx(1.251923)
 
         page = await operations.get_canonical_adjustment_factor_page(
             series_version="stable-v1",
             instrument_id="000610.SZ",
             limit=10,
         )
-        assert page["total"] == 2
+        assert page["total"] == 3
         assert page["items"][0]["factor_basis"] == "standard"
-        assert page["items"][1]["factor_basis"] == "official_reference_price"
-        assert page["items"][1]["factor_basis_note"] is not None
+        assert page["items"][1]["factor_basis"] == "standard"
+        assert page["items"][1]["factor_basis_note"] is None
+        assert page["items"][2]["factor_basis"] == "official_reference_price"
+        assert page["items"][2]["factor_basis_note"] is not None
     finally:
         await manager.close_async()

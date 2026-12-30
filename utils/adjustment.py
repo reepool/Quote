@@ -116,7 +116,7 @@ class AdjustmentEngine:
                 if raw_factor > 0:
                     divisor *= raw_factor
                     divisors_by_segment[seg_idx] = divisor
-                if "original_factor" not in copy_item:
+                if copy_item.get("original_factor") is None:
                     copy_item["original_factor"] = raw_factor
                 copy_item["factor"] = 1.0
             if "cumulative_factor" in copy_item and copy_item["cumulative_factor"] is not None:
@@ -723,6 +723,7 @@ def adjust_quotes(
         time_field:   时间字段名 (日线='time', 周线/月线视实现而定)
         price_fields: 需调整的价格字段名元组
         volume_fields:需反向调整的成交量字段名元组
+        exclude_reference_price_adjustments: 是否排除交易所参考价调整（回测原股东真实回报口径）
 
     Returns:
         复权后的行情列表 (新列表, 不修改原数据)
