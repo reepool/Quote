@@ -563,3 +563,55 @@ async def test_quality_failure_is_checkpointed_but_retried(tmp_path):
     second = await service.run(plan)
     assert second["network_requests"] == 1
     assert calls == [observation_date, observation_date]
+
+
+@pytest.mark.asyncio
+async def test_mid_range_quality_failure_continues_without_bridging_gap(tmp_path):
+    members = _rows("sh", 50)
+    d1, d_gap, d2 = date(2007, 7, 20), date(2007, 7, 23), date(2007, 7, 24)
+    calls = []
+
+    async def fetch(index_id, observation_date):
+        calls.append(observation_date)
+        if observation_date == d_gap:
+            return []
+        return members
+
+    db_path = tmp_path / "quotes.db"
+    service = CoreIndexConstituentHistoryBackfill(
+        quotes_db_path=db_path,
+        checkpoint_path=tmp_path / "gap_cp.json",
+        fetcher=fetch,
+        quota_reader=lambda: {"count": 0, "limit": 40000, "remaining": 40000},
+    )
+    plan = service.build_plan(
+        start_date=d1,
+        end_date=d2,
+        trading_dates=[d1, d_gap, d2],
+        indexes=["000016.SH"],
+        daily_request_reserve=5000,
+    )
+
+    first = await service.run(plan)
+    # Must continue past the gap to d2 in the same run, creating two separate snapshots
+    assert calls == [d1, d_gap, d2]
+    assert first["totals"]["inserted_snapshots"] == 2
+    assert first["totals"]["coverage_gaps"] == 1
+    assert first["status"] == "partial"
+
+    # Gap day MUST remain unavailable (validity must NOT bridge across 2007-07-23)
+    store = service.store
+    assert store.list_index_constituents("000016.SH", as_of_date="2007-07-20", strict=False)["status"] == "success"
+    assert store.list_index_constituents("000016.SH", as_of_date="2007-07-23", strict=False)["status"] == "unavailable"
+    assert store.list_index_constituents("000016.SH", as_of_date="2007-07-24", strict=False)["status"] == "success"
+
+    # Resume #1 retries gap once (attempts -> 2)
+    second = await service.run(plan)
+    assert second["network_requests"] == 1
+    assert calls == [d1, d_gap, d2, d_gap]
+
+    # Resume #2 treats twice-confirmed upstream gap as settled without wasted retries
+    third = await service.run(plan)
+    assert third["network_requests"] == 0
+    assert third["totals"]["coverage_gaps"] == 1
+    assert third["coverage_gaps"][0]["unit_id"] == "000016.SH:2007-07-23"

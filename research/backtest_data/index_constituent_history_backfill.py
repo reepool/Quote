@@ -286,6 +286,7 @@ class CoreIndexConstituentHistoryBackfill:
         completed = checkpoint.setdefault("completed_units", {})
         network_requests = inserted = unchanged = collapsed = 0
         failures: List[Dict[str, Any]] = []
+        provider_failed = False
         batch_limited = False
         quota_limited = False
         for index_id in plan.indexes:
@@ -300,6 +301,17 @@ class CoreIndexConstituentHistoryBackfill:
                 }:
                     prior_hash = unit_state.get("member_hash", prior_hash)
                     prior_snapshot_id = unit_state.get("snapshot_id", prior_snapshot_id)
+                    continue
+                if (
+                    resume
+                    and unit_state.get("status") == "quality_failure"
+                    and int(unit_state.get("attempts", 1) or 1) >= 2
+                ):
+                    # Confirmed upstream source gap (failed guardrails twice):
+                    # preserve as an explicit coverage gap, break collapse chain
+                    # so post-gap observations start a new interval, and proceed.
+                    prior_hash = None
+                    prior_snapshot_id = None
                     continue
                 if network_requests >= plan.max_queries_per_run:
                     batch_limited = True
@@ -321,15 +333,18 @@ class CoreIndexConstituentHistoryBackfill:
                         rows = await self.fetcher(index_id, observation_date)
                         members = normalize_members(index_id, rows)
                     except Exception as exc:
+                        is_quality_failure = isinstance(exc, ValueError)
+                        attempts = int(unit_state.get("attempts", 0) or 0) + 1
                         failure = {
                             "unit_id": unit_id,
                             "status": (
                                 "quality_failure"
-                                if isinstance(exc, ValueError)
+                                if is_quality_failure
                                 else "provider_failure"
                             ),
                             "reason": str(exc),
                             "failed_at": get_shanghai_time().isoformat(),
+                            "attempts": attempts,
                         }
                         failures.append(failure)
                         completed[unit_id] = failure
@@ -337,11 +352,17 @@ class CoreIndexConstituentHistoryBackfill:
                         self.checkpoints.save(checkpoint)
                         logger.warning(
                             "Index constituent history unit failed: unit_id=%s "
-                            "status=%s reason=%s",
+                            "status=%s attempts=%s reason=%s",
                             unit_id,
                             failure["status"],
+                            attempts,
                             failure["reason"],
                         )
+                        if is_quality_failure:
+                            prior_hash = None
+                            prior_snapshot_id = None
+                            continue
+                        provider_failed = True
                         break
                     acquired_at = get_shanghai_time().isoformat()
                     member_hash = semantic_hash({
@@ -415,17 +436,40 @@ class CoreIndexConstituentHistoryBackfill:
                     })
                 checkpoint["updated_at"] = get_shanghai_time().isoformat()
                 self.checkpoints.save(checkpoint)
-            if failures:
-                break
-            if batch_limited or quota_limited:
+            if provider_failed or batch_limited or quota_limited:
                 break
         validity = self._rebuild_validity(plan, checkpoint)
         checkpoint["validity"] = validity
         checkpoint["updated_at"] = get_shanghai_time().isoformat()
         self.checkpoints.save(checkpoint)
+        coverage_gaps = [
+            {
+                "unit_id": f"{index_id}:{observation_date.isoformat()}",
+                "reason": str(
+                    (completed.get(f"{index_id}:{observation_date.isoformat()}") or {}).get(
+                        "reason", "quality_failure"
+                    )
+                ),
+            }
+            for index_id in plan.indexes
+            for observation_date in plan.dates_for_index(index_id)
+            if (completed.get(f"{index_id}:{observation_date.isoformat()}") or {}).get(
+                "status"
+            ) == "quality_failure"
+        ]
+        has_incomplete_or_gap = bool(
+            failures or provider_failed or batch_limited or quota_limited or coverage_gaps
+        )
+        blockers = [item["reason"] for item in failures[:20]]
+        if not blockers and coverage_gaps:
+            blockers.append(f"source_coverage_gaps:{len(coverage_gaps)}")
+        if batch_limited:
+            blockers.append("batch_query_limit_reached")
+        if quota_limited:
+            blockers.append("insufficient_baostock_quota_headroom")
         return {
             "stage": "index_composition",
-            "status": "partial" if failures or batch_limited or quota_limited else "success",
+            "status": "partial" if has_incomplete_or_gap else "success",
             "plan_hash": plan.identity,
             "network_requests": network_requests,
             "provider_usage": ["baostock"] if network_requests else [],
@@ -434,16 +478,9 @@ class CoreIndexConstituentHistoryBackfill:
             "collapsed_observations": collapsed,
             "validity": validity,
             "failures": failures,
-            "blockers": [item["reason"] for item in failures[:20]] + (
-                ["batch_query_limit_reached"] if batch_limited else []
-            ) + (
-                ["insufficient_baostock_quota_headroom"] if quota_limited else []
-            ),
-            "membership_readiness": (
-                "ready"
-                if not failures and not batch_limited and not quota_limited
-                else "partial"
-            ),
+            "coverage_gaps": coverage_gaps,
+            "blockers": blockers,
+            "membership_readiness": "partial" if has_incomplete_or_gap else "ready",
             "weight_readiness": "deferred",
             "checkpoint_path": str(self.checkpoints.path),
             "totals": {
@@ -454,73 +491,83 @@ class CoreIndexConstituentHistoryBackfill:
                 "collapsed_observations": collapsed,
                 "validity_inserted": validity["inserted"],
                 "validity_unchanged": validity["unchanged"],
+                "coverage_gaps": len(coverage_gaps),
             },
         }
 
     def _rebuild_validity(self, plan: IndexHistoryPlan, checkpoint: Mapping[str, Any]) -> Dict[str, int]:
         inserted = unchanged = 0
         completed = checkpoint.get("completed_units") or {}
+        accepted_statuses = {"inserted", "unchanged", "unchanged_observation"}
         for index_id in plan.indexes:
-            changed: Dict[str, Dict[str, Any]] = {}
+            runs: List[List[date]] = []
+            current_run: List[date] = []
             for observation_date in plan.dates_for_index(index_id):
                 item = completed.get(f"{index_id}:{observation_date.isoformat()}") or {}
-                snapshot_id = item.get("snapshot_id")
-                if snapshot_id and item.get("status") != "unchanged_observation":
-                    changed[observation_date.isoformat()] = item
-            dates = sorted(changed)
-            observed_dates = sorted(
-                key.split(":", 1)[1]
-                for key, value in completed.items()
-                if key.startswith(f"{index_id}:")
-                and value.get("status") in {"inserted", "unchanged", "unchanged_observation"}
-            )
-            if not observed_dates:
-                continue
-            observation_frontier = observed_dates[-1]
-            for position, valid_from in enumerate(dates):
-                item = changed[valid_from]
-                if position + 1 < len(dates):
-                    valid_to = dates[position + 1]
-                    supporting_date = valid_to
+                if item.get("status") in accepted_statuses:
+                    current_run.append(observation_date)
                 else:
-                    valid_to = (
-                        date.fromisoformat(observation_frontier) + timedelta(days=1)
-                    ).isoformat()
-                    supporting_date = observation_frontier
-                supporting_item = completed.get(
-                    f"{index_id}:{supporting_date}", item
-                )
-                basis = f"{plan.sampling}_source_observation"
-                decision_available_at = self._existing_validity_decision_at(
-                    snapshot_id=item["snapshot_id"],
-                    valid_from=valid_from,
-                    valid_to=valid_to,
-                    basis=basis,
-                ) or supporting_item.get(
-                    "acquired_at", item["acquired_at"]
-                )
-                validity_id = "idxval_" + hashlib.sha256(
-                    f"{item['snapshot_id']}|{valid_from}|{valid_to}|{decision_available_at}".encode("utf-8")
-                ).hexdigest()[:24]
-                outcome = self.store.append_index_validity(
-                    snapshot_id=item["snapshot_id"],
-                    validity={
-                        "validity_revision_id": validity_id,
-                        "valid_from": valid_from,
-                        "valid_to_exclusive": valid_to,
-                        "decision_available_at": decision_available_at,
-                        "availability_quality": "local_backfill_observation",
-                        "basis": basis,
-                        "evidence": {
-                            "sampling_precision": f"{plan.sampling}_observation",
-                            "observation_frontier": supporting_date,
-                            "membership_readiness": "ready",
-                            "weight_readiness": "deferred",
+                    if current_run:
+                        runs.append(current_run)
+                        current_run = []
+            if current_run:
+                runs.append(current_run)
+
+            for run_dates in runs:
+                changed: Dict[str, Dict[str, Any]] = {}
+                for observation_date in run_dates:
+                    item = completed[f"{index_id}:{observation_date.isoformat()}"]
+                    snapshot_id = item.get("snapshot_id")
+                    if snapshot_id and item.get("status") != "unchanged_observation":
+                        changed[observation_date.isoformat()] = item
+                dates = sorted(changed)
+                if not dates:
+                    continue
+                observation_frontier = run_dates[-1].isoformat()
+                for position, valid_from in enumerate(dates):
+                    item = changed[valid_from]
+                    if position + 1 < len(dates):
+                        valid_to = dates[position + 1]
+                        supporting_date = valid_to
+                    else:
+                        valid_to = (
+                            date.fromisoformat(observation_frontier) + timedelta(days=1)
+                        ).isoformat()
+                        supporting_date = observation_frontier
+                    supporting_item = completed.get(
+                        f"{index_id}:{supporting_date}", item
+                    )
+                    basis = f"{plan.sampling}_source_observation"
+                    decision_available_at = self._existing_validity_decision_at(
+                        snapshot_id=item["snapshot_id"],
+                        valid_from=valid_from,
+                        valid_to=valid_to,
+                        basis=basis,
+                    ) or supporting_item.get(
+                        "acquired_at", item["acquired_at"]
+                    )
+                    validity_id = "idxval_" + hashlib.sha256(
+                        f"{item['snapshot_id']}|{valid_from}|{valid_to}|{decision_available_at}".encode("utf-8")
+                    ).hexdigest()[:24]
+                    outcome = self.store.append_index_validity(
+                        snapshot_id=item["snapshot_id"],
+                        validity={
+                            "validity_revision_id": validity_id,
+                            "valid_from": valid_from,
+                            "valid_to_exclusive": valid_to,
+                            "decision_available_at": decision_available_at,
+                            "availability_quality": "local_backfill_observation",
+                            "basis": basis,
+                            "evidence": {
+                                "sampling_precision": f"{plan.sampling}_observation",
+                                "observation_frontier": supporting_date,
+                                "membership_readiness": "ready",
+                                "weight_readiness": "deferred",
+                            },
                         },
-                    },
-                )
-                inserted += int(outcome["status"] == "inserted")
-                unchanged += int(outcome["status"] == "unchanged")
+                    )
+                    inserted += int(outcome["status"] == "inserted")
+                    unchanged += int(outcome["status"] == "unchanged")
         return {"inserted": inserted, "unchanged": unchanged}
 
     def _existing_validity_decision_at(
