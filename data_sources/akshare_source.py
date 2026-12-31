@@ -571,11 +571,6 @@ class AkShareSource(BaseDataSource):
         if value is None:
             return None
         try:
-            if pd.isna(value):
-                return None
-        except (TypeError, ValueError):
-            pass
-        try:
             result = float(value)
         except (TypeError, ValueError, OverflowError):
             return None
@@ -585,80 +580,42 @@ class AkShareSource(BaseDataSource):
                            previous_close: float = None) -> Dict:
         """增强报价数据，添加缺失字段以匹配Baostock格式"""
         enhanced = quote_data.copy()
-
-        # 基础交易状态字段
         enhanced['tradestatus'] = 1  # 默认正常交易
         enhanced['source'] = 'akshare'
-
         close_val = self._to_finite_float(enhanced.get('close'))
         close_val = close_val if close_val is not None else 0.0
         prev_close_val = self._to_finite_float(previous_close)
-        change_amount_val = (
-            self._to_finite_float(row_data['change_amount'])
-            if 'change_amount' in row_data
-            else None
-        )
-
-        # 前收盘价与涨跌额处理
-        has_explicit_change = 'change' in enhanced and self._to_finite_float(enhanced['change']) is not None
+        change_amount_val = self._to_finite_float(row_data.get('change_amount'))
+        explicit_change = self._to_finite_float(enhanced.get('change'))
         if prev_close_val is not None and prev_close_val > 0:
             enhanced['pre_close'] = prev_close_val
-            if has_explicit_change:
-                enhanced['change'] = float(enhanced['change'])
-            else:
-                enhanced['change'] = round(close_val - prev_close_val, 6)
+            enhanced['change'] = explicit_change if explicit_change is not None else round(close_val - prev_close_val, 6)
         elif change_amount_val is not None:
-            if has_explicit_change:
-                enhanced['change'] = float(enhanced['change'])
-            else:
-                enhanced['change'] = round(change_amount_val, 6)
+            enhanced['change'] = explicit_change if explicit_change is not None else round(change_amount_val, 6)
             derived_pre_close = round(close_val - change_amount_val, 6)
-            if close_val > 0 and derived_pre_close > 0:
-                enhanced['pre_close'] = derived_pre_close
-            else:
-                enhanced['pre_close'] = 0.0
+            enhanced['pre_close'] = derived_pre_close if close_val > 0 and derived_pre_close > 0 else 0.0
         else:
             enhanced['pre_close'] = 0.0
-            if has_explicit_change:
-                enhanced['change'] = float(enhanced['change'])
-            else:
-                enhanced['change'] = 0.0
+            enhanced['change'] = explicit_change if explicit_change is not None else 0.0
 
-        # 涨跌幅处理
-        if 'pct_change' not in enhanced:
-            change_pct_val = (
-                self._to_finite_float(row_data['change_pct'])
-                if 'change_pct' in row_data
-                else None
-            )
-            if change_pct_val is not None:
-                # AkShare可能直接提供涨跌幅
-                enhanced['pct_change'] = change_pct_val
-            elif enhanced['pre_close'] > 0:
-                # 计算涨跌幅
-                enhanced['pct_change'] = (close_val - enhanced['pre_close']) / enhanced['pre_close'] * 100
-            else:
-                enhanced['pct_change'] = 0.0
-        else:
+        if 'pct_change' in enhanced:
             enhanced['pct_change'] = float(enhanced['pct_change'])
-
-        # 换手率处理
-        if 'turnover' not in enhanced:
-            if 'turnover_rate' in row_data and pd.notna(row_data['turnover_rate']):
-                enhanced['turnover'] = float(row_data['turnover_rate'])
-            else:
-                enhanced['turnover'] = 0.0
         else:
+            pct_change = self._to_finite_float(row_data.get('change_pct'))
+            if pct_change is None and enhanced['pre_close'] > 0:
+                pct_change = (close_val - enhanced['pre_close']) / enhanced['pre_close'] * 100
+            enhanced['pct_change'] = pct_change if pct_change is not None else 0.0
+        if 'turnover' in enhanced:
             enhanced['turnover'] = float(enhanced['turnover'])
+        else:
+            source_turnover = row_data.get('turnover_rate')
+            enhanced['turnover'] = float(source_turnover) if pd.notna(source_turnover) else 0.0
 
-        # 确保数值类型的正确性
         for field in ['open', 'high', 'low', 'close', 'volume', 'amount']:
-            if field in enhanced and enhanced[field] is not None:
-                enhanced[field] = float(enhanced[field]) if field != 'volume' else int(float(enhanced[field]))
-            elif field in enhanced:
-                enhanced[field] = 0.0 if field != 'volume' else 0
-
-        # 复权信息 (非复权原始数据, 复权由本地引擎计算)
+            if field not in enhanced:
+                continue
+            numeric = 0.0 if enhanced[field] is None else float(enhanced[field])
+            enhanced[field] = int(numeric) if field == 'volume' else numeric
         enhanced['factor'] = 1.0
         enhanced['adjustment_type'] = 'none'
 
