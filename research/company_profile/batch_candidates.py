@@ -92,7 +92,9 @@ ST_INCLUSION_POLICIES = frozenset(
 
 DEFAULT_ST_INCLUSION_POLICY = "all_active_st"
 
-UPDATE_STRATEGIES = frozenset({"auto", "triage_only", "revisions_only"})
+UPDATE_STRATEGIES = frozenset(
+    {"auto", "triage_only", "revisions_only", "reconcile_only", "incremental_only", "full_only"}
+)
 
 DEFAULT_UPDATE_STRATEGY = "auto"
 

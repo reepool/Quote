@@ -778,6 +778,17 @@ async def run_company_profile_annual_batch(
             continue
         pending.append(cand)
     non_st_skipped_existing = skipped_existing - st_skipped_existing
+    if strategy in {"incremental_only", "full_only"} and pending:
+        from .cross_year_reconciler import filter_candidates_by_update_strategy
+
+        pending = await asyncio.to_thread(
+            filter_candidates_by_update_strategy,
+            pending,
+            strategy=strategy,
+            fiscal_year=fy,
+            db_dir=_resolve_path(db_dir, base_dir=base_dir),
+            output_root=resolved_output_root,
+        )
     if lim > 0:
         pending = pending[:lim]
 
@@ -875,6 +886,31 @@ async def run_company_profile_annual_batch(
         if estimated_hours is not None:
             snap["estimated_hours"] = round(estimated_hours, 2)
         return snap
+
+    if strategy == "reconcile_only":
+        from .cross_year_reconciler import run_batch_reconcile_only
+
+        rec_summary = await asyncio.to_thread(
+            run_batch_reconcile_only,
+            fiscal_year=fy,
+            output_root=resolved_output_root,
+            instrument_ids=_coerce_str_list(instrument_ids, upper=True),
+            dry_run=is_dry_run,
+        )
+        snap = _build_snapshot("dry_run" if is_dry_run else "completed", estimated_hours=0.0)
+        snap["update_strategy"] = strategy
+        snap["reconciliation_summary"] = rec_summary
+        _write_json_atomic(progress_file, snap)
+        await worker_context.yield_checkpoint(
+            phase=snap["phase"],
+            completed=int(rec_summary["reconciled_count"]),
+            total=int(rec_summary["candidate_count"]),
+            skipped=int(rec_summary["skipped_up_to_date"]),
+        )
+        summary_text = format_batch_progress_message(snap)
+        if notify_on_complete:
+            await _emit_progress(progress_callback, snap)
+        return {**snap, "status": "dry_run" if is_dry_run else "success", "summary": summary_text}
 
     if strategy == "revisions_only":
         from .revision_executor import discover_and_run_revisions_batch

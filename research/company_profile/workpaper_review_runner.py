@@ -556,7 +556,21 @@ def review_workpaper(
             else:
                 shard_size = int(identity.get("focused_review_shard_size") or DEFAULT_FOCUSED_REVIEW_SHARD_SIZE)
                 definition_eids = _definition_evidence_ids(paper)
-                shards = _partition_facts_for_focused_review(paper, shard_size=shard_size)
+                cy_cfg = identity.get("cross_year_strategy") if isinstance(identity.get("cross_year_strategy"), Mapping) else {}
+                if (
+                    identity.get("update_mode") == "I1"
+                    or cy_cfg.get("mode") == "I1"
+                    or identity.get("cross_year_diff_weighted_review")
+                ):
+                    from .cross_year_strategy import partition_facts_diff_weighted
+
+                    shards = partition_facts_diff_weighted(
+                        paper,
+                        prior_fact_texts=cy_cfg.get("prior_fact_texts"),
+                        default_shard_size=shard_size,
+                    )
+                else:
+                    shards = _partition_facts_for_focused_review(paper, shard_size=shard_size)
                 shard_responses: list[tuple[int, Any]] = []
                 for shard_idx, shard_facts in enumerate(shards, start=1):
                     shard_id = stage_id(f":workpaper:review:shard-{shard_idx:02d}")

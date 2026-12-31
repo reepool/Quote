@@ -15,7 +15,7 @@ from collections.abc import Mapping, Sequence
 from pathlib import Path
 from typing import Any, Literal
 
-from pydantic import BaseModel, ConfigDict, Field
+from pydantic import BaseModel, ConfigDict, Field, model_serializer
 
 from .logical_view import EVOLUTION_STORAGE_NAMESPACE, fiscal_year_from_period, parse_shanghai_date
 from .workpaper_schema import CompanyProfileWorkpaper, workpaper_fact_hash
@@ -66,8 +66,16 @@ class EvolutionItem(_EvoModel):
     change_summary: str = Field(min_length=1)
     effective_date: str | None = None
     comparable: bool = True
+    non_comparable_reason: str | None = None
     evidence_refs: tuple[str, ...] = ()
     full_pdf_check_result: dict[str, Any] | None = None
+
+    @model_serializer(mode="wrap")
+    def _omit_empty_m3_fields(self, handler):
+        payload = handler(self)
+        if self.non_comparable_reason is None:
+            payload.pop("non_comparable_reason", None)
+        return payload
 
 
 class ProfileEvolutionRecord(_EvoModel):
@@ -92,6 +100,20 @@ class ProfileEvolutionRecord(_EvoModel):
     skipped_intermediate_versions: tuple[str, ...] = ()
     summary: ProfileEvolutionSummary
     items: tuple[EvolutionItem, ...] = ()
+    cross_period_disappearance_alerts: tuple[dict[str, Any], ...] = ()
+    omission_enrichment_targets: tuple[dict[str, Any], ...] = ()
+    regime_transition_summary: dict[str, Any] | None = None
+
+    @model_serializer(mode="wrap")
+    def _omit_empty_cross_year_fields(self, handler):
+        payload = handler(self)
+        if not self.cross_period_disappearance_alerts:
+            payload.pop("cross_period_disappearance_alerts", None)
+        if not self.omission_enrichment_targets:
+            payload.pop("omission_enrichment_targets", None)
+        if self.regime_transition_summary is None:
+            payload.pop("regime_transition_summary", None)
+        return payload
 
 
 def workpaper_canonical_sha256(paper: CompanyProfileWorkpaper) -> str:
@@ -428,4 +450,68 @@ def load_profile_evolution_diff(
     validated = ProfileEvolutionRecord.model_validate(payload)
     result = validated.model_dump(mode="json")
     result["research_only"] = True
+    # Dynamic S4d staleness check on cross_year records (reviewed records only, works indexed & direct).
+    if validated.evolution_kind == "cross_year":
+        latest_prior_ver: str | None = None
+        if read_index is not None and used_index:
+            try:
+                _total, p_headers = read_index.list_profile_headers(
+                    instrument_id=inst,
+                    fiscal_year=validated.from_fiscal_year,
+                    latest_only=False,
+                    include_metadata=True,
+                )
+                reviewed_p = [
+                    h
+                    for h in p_headers
+                    if h.get("review_status") in {"completed", "completed_with_open_findings"}
+                    and str(h.get("document_version") or "").strip()
+                ]
+                if reviewed_p:
+                    best_p = sorted(
+                        reviewed_p,
+                        key=lambda h: (
+                            str(h.get("effective_knowledge_date") or ""),
+                            str(h.get("work_id") or ""),
+                        ),
+                    )[-1]
+                    latest_prior_ver = str(best_p["document_version"]).strip()
+            except (AttributeError, KeyError, ValueError):
+                latest_prior_ver = None
+        else:
+            from .logical_view import compute_effective_knowledge_date
+            from .record_models import COMMON_CORE_STORAGE_NAMESPACE
+
+            ns_dir = Path(output_root) / COMMON_CORE_STORAGE_NAMESPACE
+            if ns_dir.is_dir():
+                cands: list[tuple[str, str, str]] = []
+                for p in ns_dir.glob("*.json"):
+                    try:
+                        rec = json.loads(p.read_text(encoding="utf-8"))
+                    except (OSError, ValueError):
+                        continue
+                    rep = rec.get("report") if isinstance(rec, Mapping) else None
+                    if not isinstance(rep, Mapping):
+                        continue
+                    if str(rep.get("instrument_id") or "").strip().upper() != inst:
+                        continue
+                    if fiscal_year_from_period(str(rep.get("report_period") or "")) != validated.from_fiscal_year:
+                        continue
+                    qr = (rec.get("workpaper") or {}).get("quality_review") or {}
+                    if qr.get("status") not in {"completed", "completed_with_open_findings"}:
+                        continue
+                    doc_ver = str(rep.get("document_version") or "").strip()
+                    proc_add = (
+                        ((rec.get("execution") or {}).get("input_identity") or {})
+                        .get("processing_identity") or {}
+                    ).get("addendum_sources") or ()
+                    wp_add = (rec.get("workpaper") or {}).get("addendum_sources") or ()
+                    eff = compute_effective_knowledge_date(rep.get("published_at"), (*wp_add, *proc_add)) or ""
+                    if doc_ver:
+                        cands.append((eff, str(rec.get("work_id") or ""), doc_ver))
+                if cands:
+                    latest_prior_ver = sorted(cands)[-1][2]
+        if latest_prior_ver and latest_prior_ver != validated.from_document_version:
+            result["prior_baseline_revised_after_reconciliation"] = True
+            result["latest_prior_fiscal_year_document_version"] = latest_prior_ver
     return result

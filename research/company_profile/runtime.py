@@ -685,6 +685,13 @@ class CompanyProfileStageRuntime:
                 state.pages = checked_pages or state.pages
                 state.workpaper.validate_pages(state.pages)
             else:
+                # Extract S5d audit opinion BEFORE run_workpaper replaces state.pages with selected subsections.
+                if state.pages and "audit_opinion" not in state.processing_identity:
+                    from .audit_opinion import extract_audit_opinion_from_pages
+
+                    opinion = extract_audit_opinion_from_pages(state.pages)
+                    if opinion.opinion_type != "unknown":
+                        state.processing_identity["audit_opinion"] = opinion.model_dump(mode="json")
                 result = run_workpaper(
                     report=state.report,
                     pages=state.pages,
@@ -798,6 +805,19 @@ class CompanyProfileStageRuntime:
             self._verify(state)
         assert state.report is not None
         assert state.assessment is not None
+        if state.pages and "audit_opinion" not in state.processing_identity:
+            from .audit_opinion import extract_audit_opinion_from_pages
+
+            opinion = extract_audit_opinion_from_pages(
+                state.pages,
+                sections=(
+                    state.workpaper.reading_scope.sections
+                    if state.workpaper is not None and state.workpaper.reading_scope is not None
+                    else None
+                ),
+            )
+            if opinion.opinion_type != "unknown":
+                state.processing_identity["audit_opinion"] = opinion.model_dump(mode="json")
         if state.workpaper is not None:
             record: CompanyProfileRuntimeRecord = CompanyProfileRuntimeRecordV3(
                 work_id=state.work_id,

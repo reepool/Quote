@@ -862,6 +862,57 @@ def run_workpaper(
     agg_cap = int(agg_cap_raw) if agg_cap_raw is not None else None
     if agg_cap is not None and agg_cap <= 0:
         raise ValueError("max_selected_total_characters must be positive")
+    deterministic_selection_receipt: dict[str, Any] | None = None
+    cross_year_cfg = processing_identity.get("cross_year_strategy") or {}
+    cy_mode = str(cross_year_cfg.get("mode") or "") if isinstance(cross_year_cfg, Mapping) else ""
+    cy_selection_overlay = ""
+    cy_extraction_overlay = ""
+    cy_prompt_payload: dict[str, Any] = {}
+    if cy_mode in {"I1", "F1", "F2"}:
+        from .cross_year_strategy import (
+            F1_EXTRACTION_OVERLAY,
+            F1_SELECTION_OVERLAY,
+            F2_EXTRACTION_OVERLAY,
+            F2_SELECTION_OVERLAY,
+            I1_EXTRACTION_OVERLAY,
+            build_deterministic_selection_receipt,
+            plan_i1_navigation_reuse,
+        )
+
+        default_sel = {
+            "I1": "",
+            "F1": F1_SELECTION_OVERLAY,
+            "F2": F2_SELECTION_OVERLAY,
+        }[cy_mode]
+        default_ext = {
+            "I1": I1_EXTRACTION_OVERLAY,
+            "F1": F1_EXTRACTION_OVERLAY,
+            "F2": F2_EXTRACTION_OVERLAY,
+        }[cy_mode]
+        cy_selection_overlay = str(cross_year_cfg.get("selection_overlay") or default_sel)
+        cy_extraction_overlay = str(cross_year_cfg.get("extraction_overlay") or default_ext)
+        if cy_mode == "I1" and isinstance(cross_year_cfg.get("i1_prior_context"), Mapping):
+            cy_prompt_payload["i1_prior_context"] = dict(cross_year_cfg["i1_prior_context"])
+        if cy_mode == "I1" and extraction_resume is None and cross_year_cfg.get("prior_sections"):
+            nav_plan = plan_i1_navigation_reuse(
+                cross_year_cfg["prior_sections"],
+                index,
+                prior_index_titles=cross_year_cfg.get("prior_index_titles"),
+                max_section_characters=limit,
+                max_selected_total_characters=agg_cap if agg_cap is not None else limit,
+            )
+            if nav_plan.escalation_mode in {"F1", "F2"}:
+                cy_mode = nav_plan.escalation_mode
+                cy_selection_overlay = F2_SELECTION_OVERLAY if cy_mode == "F2" else F1_SELECTION_OVERLAY
+                cy_extraction_overlay = F2_EXTRACTION_OVERLAY if cy_mode == "F2" else F1_EXTRACTION_OVERLAY
+                cy_prompt_payload.pop("i1_prior_context", None)
+            elif nav_plan.reuse_accepted and nav_plan.selected_section_ids:
+                deterministic_selection_receipt = build_deterministic_selection_receipt(
+                    request_id=selection_id,
+                    selected_section_ids=nav_plan.selected_section_ids,
+                    title_coverage=nav_plan.title_coverage,
+                    appended_new_subsection_ids=nav_plan.appended_new_subsection_ids,
+                )
     timeout = float(processing_identity.get("logical_request_timeout_seconds", 300))
     retained_selection = None
     normalization = None
@@ -921,6 +972,8 @@ def run_workpaper(
         selection_id = retained_selection["request_id"]
     elif processing_identity.get("workpaper_extraction_resume_hash"):
         raise ValueError("hash-bound extraction continuation payload is missing")
+    elif deterministic_selection_receipt is not None:
+        selected = deterministic_selection_receipt["response_payload"]
     else:
         selection_payload = {
             "report": report.model_dump(mode="json"),
@@ -943,6 +996,7 @@ def run_workpaper(
             + ("\n" + SEMANTIC_BOUNDARY_INSTRUCTIONS if boundary_policy else "")
             + ("\n" + COMPLEMENTARY_READING_INSTRUCTIONS if boundary_policy and enrichment else "")
             + ("\n" + EXACT_DECIMAL_METRIC_INSTRUCTIONS if metric_format_policy == EXACT_DECIMAL_METRIC_FORMAT_POLICY else "")
+            + ("\n" + cy_selection_overlay if cy_selection_overlay else "")
         )
         selected = complete(
             request_id=selection_id, purpose="select_profile_sections",
@@ -1068,6 +1122,7 @@ def run_workpaper(
             **({BUSINESS_ROLE_REVIEW_FLAG: role_policy} if role_policy == BUSINESS_ROLE_INDEPENDENT_CORE_POLICY else {}),
             **({"workpaper_prompt_version": prompt_version} if stage_bound else {}),
             **({SEMANTIC_BOUNDARY_FLAG: boundary_policy} if boundary_policy else {}),
+            **cy_prompt_payload,
         }
         base_extraction_instructions = (
             (EVIDENCE_EXTRACTION_INSTRUCTIONS if evidence_review else COMPACT_EXTRACTION_INSTRUCTIONS
@@ -1086,6 +1141,7 @@ def run_workpaper(
             + ("\n" + SEMANTIC_BOUNDARY_INSTRUCTIONS if boundary_policy else "")
             + ("\n" + COMPLEMENTARY_READING_INSTRUCTIONS if boundary_policy and enrichment else "")
             + ("\n" + EXACT_DECIMAL_METRIC_INSTRUCTIONS if metric_format_policy == EXACT_DECIMAL_METRIC_FORMAT_POLICY else "")
+            + ("\n" + cy_extraction_overlay if cy_extraction_overlay else "")
         )
 
         def _reconsume_accepted_extraction(req_id: str, raw_extracted: Any) -> Any:
@@ -1235,6 +1291,8 @@ def run_workpaper(
                      if item.get("request_id") in tracked_ids)
     if retained_selection is not None:
         receipts = (dict(retained_selection, receipt_origin="retained_receipt"), *receipts)
+    elif deterministic_selection_receipt is not None:
+        receipts = (dict(deterministic_selection_receipt, receipt_origin="deterministic_reuse"), *receipts)
     if local_only:
         receipts = (*receipts, dict(failed_call.model_dump(mode="json", exclude_none=True),
             raw_content=raw_failure, receipt_origin="retained_accepted_binding_receipt" if accepted_binding else "retained_rejected_receipt",
