@@ -39,9 +39,29 @@ from .read_plans import (
 )
 from .read_index import (
     _CompanyProfileReadIndex,
+    _RECORD_FILE_COLUMNS,
     _REVIEWED_STATUSES,
     _normalize_exchange,
     _parse_record_file,
+)
+from .lifecycle_overlay import (
+    classify_missing_reason,
+    compute_lifecycle_overlays,
+)
+from .logical_view import (
+    apply_catalog_overlay_filters,
+    attach_profile_view_metadata,
+    build_available_fiscal_years,
+    build_profile_history_response,
+    direct_profile_headers_from_rows,
+    extract_overlay_inputs_from_headers,
+    fiscal_year_from_period,
+    is_work_id_superseded,
+    promote_independent_release,
+    record_audit_opinion_type,
+    resolve_primary_anchor,
+    validate_as_of_date,
+    validate_catalog_filters,
 )
 
 logger = logging.getLogger("research.company_profile.reads")
@@ -67,9 +87,15 @@ class CompanyProfileReadService:
         stage4_root: str | Path | None = None,
         protected_export_roots: Sequence[str | Path] = (),
         research_db: str | Path | None = None,
+        db_dir: str | Path | None = None,
+        quotes_db: str | Path | None = None,
+        financials_db: str | Path | None = None,
     ) -> None:
         self.output_root = Path(output_root)
         self.research_db = research_db
+        self.db_dir = db_dir
+        self.quotes_db = quotes_db
+        self.financials_db = financials_db
         self.namespace_root = self.output_root / COMMON_CORE_STORAGE_NAMESPACE
         self.stage4_chapters = tuple(stage4_chapters)
         self.stage4_root = None if stage4_root is None else Path(stage4_root)
@@ -249,6 +275,8 @@ class CompanyProfileReadService:
                 base_record = record
                 annual = self._research_profile_from_record(base_record, records=records) if isinstance(
                     base_record, CompanyProfileRuntimeRecordV3) else None
+                if annual is not None and isinstance(base_record, CompanyProfileRuntimeRecordV3):
+                    self._attach_view_metadata(annual, base_record, records=records)
                 if record is not None and record.work_id != profile["work_id"]:
                     # A component-limited lineage may end in a stricter whole-
                     # fact restriction. Keep its actual hash-linked successor.
@@ -310,22 +338,105 @@ class CompanyProfileReadService:
     def _stage4_views(self, instrument_ids: Sequence[str]) -> list[dict[str, Any]]:
         return []
 
-    def research_profile(self, instrument_id: str) -> dict[str, Any]:
+    def _attach_view_metadata(
+        self,
+        payload: dict[str, Any],
+        root: CompanyProfileRuntimeRecordV3,
+        *,
+        records: Sequence[Any],
+        as_of: str | None = None,
+        include_evolution: bool = False,
+        superseded: tuple[bool, str | None] | None = None,
+        overlay: Mapping[str, Any] | None = None,
+        available_fys: Sequence[int] | None = None,
+    ) -> dict[str, Any]:
+        return attach_profile_view_metadata(
+            payload, root, output_root=self.output_root, records=records,
+            read_index=self._read_index(), as_of=as_of,
+            include_evolution=include_evolution, superseded=superseded,
+            overlay=overlay, available_fys=available_fys,
+            db_dir=self.db_dir, quotes_db=self.quotes_db, research_db=self.research_db,
+        )
+
+    def research_profile(
+        self,
+        instrument_id: str,
+        *,
+        fiscal_year: int | None = None,
+        as_of: str | None = None,
+        work_id: str | None = None,
+        include_evolution: bool = False,
+    ) -> dict[str, Any]:
         """API-safe content with exact same-report supplemental ancestry.
 
         Facts keep (reading_work_id, fact_id) identity. Later readings do not
         silently replace, reconcile or approve earlier facts or gap statements.
         """
-        records, _, _ = self._validated_records_for_instruments((instrument_id,))
-        return self._research_profile(instrument_id, records=records)
+        cutoff = validate_as_of_date(as_of)
+        if work_id is not None and str(work_id).strip():
+            records, _, _, resolved_inst = self._validated_records_for_work_id(str(work_id).strip())
+            if resolved_inst is not None and resolved_inst != instrument_id:
+                records = ()
+        else:
+            records, _, _ = self._validated_records_for_instruments(
+                (instrument_id,),
+                fiscal_year=fiscal_year,
+                as_of=cutoff,
+                prune_latest_fiscal_year=(fiscal_year is None and cutoff is None),
+            )
+        return self._research_profile(
+            instrument_id, records=records, fiscal_year=fiscal_year,
+            as_of=cutoff, work_id=work_id, include_evolution=include_evolution,
+        )
 
-    def _research_profile(self, instrument_id, *, records):
-        root = self._latest_by_instrument(records=records).get(instrument_id)
+    def _research_profile(
+        self,
+        instrument_id,
+        *,
+        records,
+        fiscal_year: int | None = None,
+        as_of: str | None = None,
+        work_id: str | None = None,
+        include_evolution: bool = False,
+    ):
+        cutoff = validate_as_of_date(as_of)
+        if fiscal_year is not None or cutoff is not None or (work_id is not None and str(work_id).strip()):
+            versions = {} if cutoff is not None else self._read_index().effective_versions({instrument_id})
+            root = resolve_primary_anchor(
+                records, instrument_id=instrument_id, versions=versions,
+                record_identity_fn=_record_processing_identity,
+                research_profile_fn=None if (work_id is not None and str(work_id).strip()) else self._research_profile_from_record,
+                fiscal_year=fiscal_year, as_of=cutoff, work_id=work_id,
+            )
+            superseded = (
+                is_work_id_superseded(
+                    root, records, versions=versions,
+                    record_identity_fn=_record_processing_identity, as_of=cutoff,
+                )
+                if root is not None and work_id is not None and str(work_id).strip()
+                else None
+            )
+        else:
+            root = self._latest_by_instrument(records=records).get(instrument_id)
+            superseded = None
         if not isinstance(root, CompanyProfileRuntimeRecordV3):
+            if cutoff is not None:
+                raise FileNotFoundError("no annual-report company profile published as of requested date")
             raise FileNotFoundError("annual-report company profile not found")
-        return self._research_profile_from_record(root, records=records)
+        payload = self._research_profile_from_record(root, records=records)
+        return self._attach_view_metadata(
+            payload, root, records=records, as_of=cutoff,
+            include_evolution=include_evolution, superseded=superseded,
+        )
 
-    def research_profiles(self, instrument_ids: Sequence[str]) -> dict[str, Any]:
+    def research_profiles(
+        self,
+        instrument_ids: Sequence[str],
+        *,
+        fiscal_year: int | None = None,
+        as_of: str | None = None,
+        include_evolution: bool = False,
+    ) -> dict[str, Any]:
         """Read an explicit stock list with the single-stock graded projection.
 
         A missing local workpaper does not diagnose a failed run or absence of
@@ -334,26 +445,95 @@ class CompanyProfileReadService:
         if (isinstance(instrument_ids, (str, bytes)) or not 1 <= len(instrument_ids) <= 100
             or any(not isinstance(item, str) or not item.strip() for item in instrument_ids)):
             raise ValueError("annual-profile batch requires 1 to 100 nonempty stock IDs")
+        cutoff = validate_as_of_date(as_of)
         requested = list(dict.fromkeys(item.strip() for item in instrument_ids))
-        records, _, _ = self._validated_records_for_instruments(requested)
-        selected = self._latest_by_instrument(records=records)
-        profiles, missing = [], []
+        records, _, used_index = self._validated_records_for_instruments(
+            requested,
+            fiscal_year=fiscal_year,
+            as_of=cutoff,
+            prune_latest_fiscal_year=(fiscal_year is None and cutoff is None),
+        )
+        idx = self._read_index()
+        fys_map = (
+            idx.available_fiscal_years_for_instruments(requested, as_of=cutoff)
+            if used_index
+            else {code: build_available_fiscal_years(records, instrument_id=code, as_of=cutoff) for code in requested}
+        )
+        any_fys_map = (
+            idx.available_fiscal_years_for_instruments(requested, as_of=None)
+            if used_index and cutoff is not None
+            else fys_map
+        )
+        if fiscal_year is not None or cutoff is not None:
+            versions = {} if cutoff is not None else idx.effective_versions(set(requested))
+            selected = {}
+            for code in requested:
+                anchor = resolve_primary_anchor(
+                    records, instrument_id=code, versions=versions,
+                    record_identity_fn=_record_processing_identity,
+                    research_profile_fn=self._research_profile_from_record,
+                    fiscal_year=fiscal_year, as_of=cutoff,
+                )
+                if anchor is not None:
+                    selected[code] = anchor
+        else:
+            selected = self._latest_by_instrument(records=records)
+        prof_versions = {
+            code: (fiscal_year_from_period(rec.report.report_period), rec.report.document_version)
+            for code, rec in selected.items()
+            if isinstance(rec, CompanyProfileRuntimeRecordV3)
+        }
+        audit_opinions = {
+            code: record_audit_opinion_type(rec)
+            for code, rec in selected.items()
+            if isinstance(rec, CompanyProfileRuntimeRecordV3)
+        }
+        overlays = compute_lifecycle_overlays(
+            requested, output_root=self.output_root, as_of=cutoff,
+            profile_versions=prof_versions,
+            audit_opinions=audit_opinions,
+            db_dir=self.db_dir, quotes_db=self.quotes_db, research_db=self.research_db,
+        )
+        profiles, missing, missing_entries = [], [], []
         for instrument_id in requested:
             record = selected.get(instrument_id)
             if isinstance(record, CompanyProfileRuntimeRecordV3):
-                profiles.append(self._research_profile_from_record(record, records=records))
+                payload = self._research_profile_from_record(record, records=records)
+                self._attach_view_metadata(
+                    payload, record, records=records, as_of=cutoff,
+                    include_evolution=include_evolution,
+                    overlay=overlays.get(instrument_id.upper()),
+                    available_fys=fys_map.get(instrument_id, []),
+                )
+                profiles.append(payload)
             else:
                 missing.append(instrument_id)
+                reason = classify_missing_reason(
+                    as_of=cutoff,
+                    has_any_profile=bool(any_fys_map.get(instrument_id)),
+                    overlay=overlays.get(instrument_id.upper()),
+                )
+                missing_entries.append({"instrument_id": instrument_id, "reason": reason})
         return {
             "schema_version": "company_profile_research_batch.v1",
             "state": "partial" if profiles and missing else "found" if profiles else "not_found",
             "requested_instrument_ids": requested, "delivered": len(profiles),
             "profiles": profiles, "missing_instrument_ids": missing,
-            "missing": [{"instrument_id": instrument_id, "reason": "annual_report_profile_not_found"}
-                        for instrument_id in missing],
+            "missing": missing_entries,
             "coverage_assessment": "selected_scope_only", "full_report_completeness": "not_assessed",
             "research_only": True, "production_authorization": PRODUCTION_AUTHORIZATION,
         }
+
+    def research_profile_history(
+        self, instrument_id: str, *, as_of: str | None = None
+    ) -> dict[str, Any]:
+        """Return multi-year & same-year revision timeline (0 LLM, strictly read-only)."""
+        return build_profile_history_response(
+            instrument_id, output_root=self.output_root, namespace_root=self.namespace_root,
+            read_index=self._read_index(), evict_removed_fn=self._evict_removed_cached_records,
+            record_columns=_RECORD_FILE_COLUMNS, parse_record_file_fn=_parse_record_file,
+            as_of=as_of, db_dir=self.db_dir, quotes_db=self.quotes_db, research_db=self.research_db,
+        )
 
     def _research_profile_from_record(self, root: CompanyProfileRuntimeRecordV3, *, records=None) -> dict[str, Any]:
         """Project one selected base and its exact supplemental-reading chain."""
@@ -471,6 +651,12 @@ class CompanyProfileReadService:
         review_status: str | None = None,
         fiscal_year: int | None = None,
         latest_only: bool = False,
+        as_of: str | None = None,
+        change_tier: str | None = None,
+        freshness_status: str | None = None,
+        listing_risk_status: str | None = None,
+        audit_opinion_type: str | None = None,
+        include_delisted: bool = True,
         limit: int | None = None,
         offset: int = 0,
     ) -> dict[str, Any]:
@@ -483,6 +669,17 @@ class CompanyProfileReadService:
             raise ValueError("offset must be >= 0")
         if limit is not None and limit < 1:
             raise ValueError("limit must be >= 1")
+        cutoff = validate_catalog_filters(
+            as_of=as_of, change_tier=change_tier, freshness_status=freshness_status,
+            listing_risk_status=listing_risk_status, audit_opinion_type=audit_opinion_type,
+        )
+        needs_overlay = bool(
+            (freshness_status and freshness_status.strip())
+            or (listing_risk_status and listing_risk_status.strip())
+            or not include_delisted
+        )
+        sql_limit = None if needs_overlay else limit
+        sql_offset = 0 if needs_overlay else offset
         index = self._read_index()
         synced, removed = index.sync_with_details()
         if removed:
@@ -498,8 +695,12 @@ class CompanyProfileReadService:
                     review_status=review_status,
                     fiscal_year=fiscal_year,
                     latest_only=latest_only,
-                    limit=limit,
-                    offset=offset,
+                    as_of=cutoff,
+                    change_tier=change_tier,
+                    audit_opinion_type=audit_opinion_type,
+                    include_metadata=needs_overlay,
+                    limit=sql_limit,
+                    offset=sql_offset,
                 )
                 used_index = True
             except sqlite3.Error as exc:
@@ -514,8 +715,27 @@ class CompanyProfileReadService:
                 review_status=review_status,
                 fiscal_year=fiscal_year,
                 latest_only=latest_only,
-                limit=limit,
-                offset=offset,
+                as_of=cutoff,
+                change_tier=change_tier,
+                audit_opinion_type=audit_opinion_type,
+                include_metadata=needs_overlay,
+                limit=sql_limit,
+                offset=sql_offset,
+            )
+        if needs_overlay and items:
+            prof_versions, opinions = extract_overlay_inputs_from_headers(items)
+            overlays = compute_lifecycle_overlays(
+                [str(item["instrument_id"]) for item in items if item.get("instrument_id")],
+                output_root=self.output_root, as_of=cutoff,
+                profile_versions=prof_versions, audit_opinions=opinions,
+                db_dir=self.db_dir, quotes_db=self.quotes_db, research_db=self.research_db,
+            )
+            total, items = apply_catalog_overlay_filters(
+                items, overlays,
+                freshness_status=freshness_status,
+                listing_risk_status=listing_risk_status,
+                include_delisted=include_delisted,
+                limit=limit, offset=offset,
             )
         payload: dict[str, Any] = {
             "schema_version": "company_profile_research_index.v1",
@@ -541,18 +761,17 @@ class CompanyProfileReadService:
         review_status: str | None = None,
         fiscal_year: int | None = None,
         latest_only: bool = False,
+        as_of: str | None = None,
+        change_tier: str | None = None,
+        audit_opinion_type: str | None = None,
+        include_metadata: bool = False,
         limit: int | None = None,
         offset: int = 0,
     ) -> tuple[int, list[dict[str, Any]]]:
         """Fallback direct file header scan when SQLite index cannot be written."""
         rows: list[tuple[Any, ...]] = []
-        namespace = self.namespace_root
-        target_instrument = instrument_id.strip() if instrument_id and instrument_id.strip() else None
-        target_exchange = _normalize_exchange(exchange)
-        target_status = review_status.strip() if review_status and review_status.strip() else None
-        target_fy = int(fiscal_year) if fiscal_year is not None else None
-        if namespace.is_dir():
-            for path in sorted(namespace.glob("*.json")):
+        if self.namespace_root.is_dir():
+            for path in sorted(self.namespace_root.glob("*.json")):
                 if not path.is_file():
                     continue
                 try:
@@ -560,67 +779,30 @@ class CompanyProfileReadService:
                 except OSError:
                     continue
                 row = _parse_record_file(path.name, path, st.st_size, st.st_mtime_ns, st.st_ino)
-                if row is None or row[5] != "valid_header":
-                    continue
-                if target_instrument is not None and row[8] != target_instrument:
-                    continue
-                if target_exchange is not None and row[9] != target_exchange:
-                    continue
-                if target_fy is not None and row[11] != target_fy:
-                    continue
-                rows.append(row)
-        if latest_only:
-            versions = self._read_index().effective_versions({row[8] for row in rows})
-
-            def _rank_key(row: tuple[Any, ...]) -> tuple[Any, ...]:
-                status = row[14]
-                review_rank = (
-                    2
-                    if status in _REVIEWED_STATUSES
-                    else 1
-                    if status is not None
-                    else 0
-                )
-                return (
-                    row[10] or "",
-                    row[13] is not None and versions.get((row[8], row[10])) == row[13],
-                    row[17],
-                    review_rank,
-                    row[16],
-                    -row[15],
-                    row[2],
-                    row[0],
-                )
-
-            best_by_inst: dict[str, tuple[Any, ...]] = {}
-            for row in rows:
-                inst = str(row[8])
-                current = best_by_inst.get(inst)
-                if current is None or _rank_key(row) > _rank_key(current):
-                    best_by_inst[inst] = row
-            rows = sorted(best_by_inst.values(), key=lambda r: str(r[0]))
-        if target_status is not None:
-            if target_status == "not_reviewed":
-                rows = [r for r in rows if r[14] is None]
-            else:
-                rows = [r for r in rows if r[14] == target_status]
-        total = len(rows)
-        if offset > 0:
-            rows = rows[offset:]
-        if limit is not None:
-            rows = rows[:limit]
-        items = [
-            {
-                "instrument_id": row[8],
-                "report_period": row[10],
-                "document_type": row[12],
-                "work_id": row[7],
-                "review_status": row[14],
-                "source_sha256": row[4],
-            }
-            for row in rows
-        ]
-        return total, items
+                if row is not None:
+                    rows.append(row)
+        cutoff = validate_as_of_date(as_of)
+        versions = (
+            {}
+            if (not latest_only or cutoff is not None)
+            else self._read_index().effective_versions({r[8] for r in rows if r[5] == "valid_header"})
+        )
+        return direct_profile_headers_from_rows(
+            rows,
+            effective_versions=versions,
+            instrument_id=instrument_id,
+            exchange=exchange,
+            review_status=review_status,
+            fiscal_year=fiscal_year,
+            latest_only=latest_only,
+            as_of=cutoff,
+            change_tier=change_tier,
+            audit_opinion_type=audit_opinion_type,
+            include_metadata=include_metadata,
+            limit=limit,
+            offset=offset,
+            normalize_exchange_fn=_normalize_exchange,
+        )
 
     def release_retained_validation(self) -> None:
         """Drop process-lifetime validated models after a read has finished."""
@@ -866,53 +1048,13 @@ class CompanyProfileReadService:
             ):
                 latest[instrument_id] = record
         if not include_enrichments and work_id is None and wanted_identity is None:
-            # Only new, exact publication links opt out of legacy root ordering.
-            # Old release markers and explicit historical queries stay unchanged.
-            releases = []
-            for record in records:
-                release = _record_processing_identity(record).get("independent_research_release")
-                if (isinstance(record, CompanyProfileRuntimeRecordV3)
-                    and isinstance(release, Mapping) and "previous_root_work_id" in release):
-                    releases.append((record, release))
-            if releases:
-                from .workpaper_review import ReviewRecoveryLink, workpaper_hash
-
-                by_id = {record.work_id: record for record in records}
-                for instrument_id, root in latest.items():
-                    visited = {root.work_id}
-                    while isinstance(root, CompanyProfileRuntimeRecordV3):
-                        candidates = []
-                        for successor, release in releases:
-                            if (successor.report != root.report
-                                or successor.workpaper.use_review is None
-                                or release.get("previous_root_work_id") != root.work_id
-                                or release.get("previous_root_workpaper_sha256") != workpaper_hash(root.workpaper)):
-                                continue
-                            previous = self._research_profile_from_record(root, records=records)["readings"][-1]
-                            if (release.get("previous_reading_work_id") != previous["work_id"]
-                                or ("previous_reading_workpaper_sha256" in release
-                                    and release["previous_reading_workpaper_sha256"] != previous["workpaper_sha256"])):
-                                continue
-                            try:
-                                link = ReviewRecoveryLink.model_validate(
-                                    _record_processing_identity(successor).get("workpaper_review_recovery"))
-                            except ValueError:
-                                continue
-                            parent = by_id.get(link.base_work_id)
-                            if (not isinstance(parent, CompanyProfileRuntimeRecordV3)
-                                or parent.report != root.report or link.report != root.report
-                                or link.base_workpaper_sha256 != workpaper_hash(parent.workpaper)
-                                or successor.workpaper.quality_review is None):
-                                continue
-                            # Use the same content-bound review lineage as detail/export.
-                            lineage = self._research_profile_from_record(parent, records=records)
-                            if successor.work_id in {r["work_id"] for r in lineage["readings"]}:
-                                candidates.append(successor)
-                        if len(candidates) != 1 or candidates[0].work_id in visited:
-                            break  # Conflicting releases never pick by work_id/mtime.
-                        root = candidates[0]
-                        visited.add(root.work_id)
-                    latest[instrument_id] = root
+            for instrument_id, root in list(latest.items()):
+                latest[instrument_id] = promote_independent_release(
+                    root,
+                    records,
+                    research_profile_fn=self._research_profile_from_record,
+                    record_identity_fn=_record_processing_identity,
+                )
         return latest
 
     def _evict_removed_cached_records(self, removed_filenames: Sequence[str]) -> None:
@@ -978,6 +1120,9 @@ class CompanyProfileReadService:
         instrument_ids: Sequence[str],
         *,
         include_malformed_versions: bool = False,
+        fiscal_year: int | None = None,
+        as_of: str | None = None,
+        prune_latest_fiscal_year: bool = False,
     ) -> tuple[tuple[CompanyProfileRuntimeRecord, ...], dict[Path, bytes | None], bool]:
         index = self._read_index()
         synced, removed = index.sync_with_details()
@@ -989,6 +1134,9 @@ class CompanyProfileReadService:
             instrument_ids,
             removed_filenames=removed,
             include_malformed_versions=include_malformed_versions,
+            fiscal_year=fiscal_year,
+            as_of=as_of,
+            prune_latest_fiscal_year=prune_latest_fiscal_year,
         )
 
     def _validated_records_for_instruments_synced(
@@ -998,9 +1146,17 @@ class CompanyProfileReadService:
         *,
         removed_filenames: Sequence[str] = (),
         include_malformed_versions: bool = False,
+        fiscal_year: int | None = None,
+        as_of: str | None = None,
+        prune_latest_fiscal_year: bool = False,
     ) -> tuple[tuple[CompanyProfileRuntimeRecord, ...], dict[Path, bytes | None], bool]:
         try:
-            filenames = index.filenames_for_instruments(instrument_ids)
+            filenames = index.filenames_for_instruments(
+                instrument_ids,
+                fiscal_year=fiscal_year,
+                as_of=as_of,
+                prune_latest_fiscal_year=prune_latest_fiscal_year,
+            )
             malformed = (
                 index.malformed_or_unreadable_filenames()
                 if include_malformed_versions

@@ -64,6 +64,7 @@ from .read_index import (
     _normalize_exchange,
     _parse_record_file,
 )
+from .logical_view import parse_shanghai_date, validate_as_of_date
 from .read_plans import (
     COMMODITY_CONSUMER_AUTHORIZATION,
     COMMODITY_EXPOSURE_READ_OWNER,
@@ -181,10 +182,12 @@ __all__ = [
     "json_compatible",
     "logging",
     "os",
+    "parse_shanghai_date",
     "re",
     "sqlite3",
     "stat",
     "tempfile",
     "threading",
     "timezone",
+    "validate_as_of_date",
 ]

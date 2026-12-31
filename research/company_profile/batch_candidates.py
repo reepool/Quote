@@ -92,6 +92,10 @@ ST_INCLUSION_POLICIES = frozenset(
 
 DEFAULT_ST_INCLUSION_POLICY = "all_active_st"
 
+UPDATE_STRATEGIES = frozenset({"auto", "triage_only"})
+
+DEFAULT_UPDATE_STRATEGY = "auto"
+
 COMPLETE_REVIEW_STATUSES = frozenset({"completed", "completed_with_open_findings"})
 
 BAD_FOLLOW_UP_STATES = frozenset(
@@ -158,6 +162,7 @@ class BatchCandidate:
     signature_status: str
     first_available_at: str
     is_st: bool = False
+    is_delisted: bool = False
 
     @property
     def document_type(self) -> str:
@@ -306,6 +311,21 @@ def _normalize_st_inclusion_policy(value: Any) -> str:
         )
     return text
 
+def _normalize_update_strategy(value: Any) -> str:
+    if value is None:
+        return DEFAULT_UPDATE_STRATEGY
+    if isinstance(value, bool):
+        raise ValueError(f"Unsupported update_strategy: {value!r}")
+    text = str(value).strip().lower()
+    if not text:
+        return DEFAULT_UPDATE_STRATEGY
+    if text not in UPDATE_STRATEGIES:
+        allowed = ", ".join(sorted(UPDATE_STRATEGIES))
+        raise ValueError(
+            f"Unsupported update_strategy: {value!r} (expected one of: {allowed})"
+        )
+    return text
+
 def resolve_default_output_root(output_root: str | Path | None = None) -> Path:
     """Resolve the authoritative company-profile research root aligned with API."""
     if output_root is not None and str(output_root).strip():
@@ -373,6 +393,7 @@ def discover_batch_candidates(
     exchanges: str | Sequence[str] | None = None,
     instrument_ids: str | Sequence[str] | None = None,
     st_inclusion_policy: str | None = DEFAULT_ST_INCLUSION_POLICY,
+    include_delisted_backfill: bool = False,
     existing_profiled_instruments: Collection[str] | None = None,
     output_root: str | Path | None = None,
     base_dir: Path | None = None,
@@ -386,8 +407,9 @@ def discover_batch_candidates(
       profiled in ``existing_profiled_instruments`` / ``output_root``.
     - ``"exclude_st"``: exclude all ST / ``*ST`` stocks (Phase 1 compatibility).
 
-    Officially delisted, inactive, non-stock, or delisting-period (name contains
-    ``"退"``) instruments are always excluded.
+    Officially delisted, inactive, or delisting-period (name contains ``"退"``)
+    instruments are excluded by default; pass ``include_delisted_backfill=True``
+    to include delisted stocks that have a local-valid full annual report PDF.
     """
     policy = _normalize_st_inclusion_policy(st_inclusion_policy)
     resolved_db_dir = _resolve_path(db_dir, base_dir=base_dir)
@@ -436,7 +458,11 @@ def discover_batch_candidates(
             "is_st" if has_is_st else "0 AS is_st",
             "delisted_date" if has_delisted else "NULL AS delisted_date",
         ]
-        query = f"SELECT {', '.join(select_cols)} FROM instruments WHERE is_active = 1"
+        query = (
+            f"SELECT {', '.join(select_cols)} FROM instruments"
+            if include_delisted_backfill
+            else f"SELECT {', '.join(select_cols)} FROM instruments WHERE is_active = 1"
+        )
         for row in qconn.execute(query):
             code = str(row["instrument_id"] or "").strip().upper()
             if not _CANONICAL_A_SHARE_RE.fullmatch(code):
@@ -450,13 +476,13 @@ def discover_batch_candidates(
             if sec_type and sec_type != "stock":
                 continue
             status = str(row["status"] or "").strip().lower()
-            if status == "delisted":
-                continue
             delisted_date = str(row["delisted_date"] or "").strip()
-            if delisted_date:
-                continue
+            is_active = int(row["is_active"] if row["is_active"] is not None else 1)
             name = str(row["name"] or "").strip()
-            if "退" in name:
+            is_delisted_row = (
+                is_active == 0 or status == "delisted" or bool(delisted_date) or ("退" in name)
+            )
+            if is_delisted_row and not include_delisted_backfill:
                 continue
             is_st = bool(row["is_st"]) or ("ST" in name.upper())
             if is_st:
@@ -471,6 +497,7 @@ def discover_batch_candidates(
                 "name": name,
                 "exchange": exchange_suffix,
                 "is_st": is_st,
+                "is_delisted": is_delisted_row,
             }
 
     if not active_stocks:
@@ -532,11 +559,105 @@ def discover_batch_candidates(
                     row["first_available_at"] or row["published_at"] or ""
                 ),
                 is_st=bool(stock["is_st"]),
+                is_delisted=bool(stock.get("is_delisted", False)),
             )
 
     if requested_ids:
         return [by_code[code] for code in requested_ids if code in by_code]
     return [by_code[code] for code in sorted(by_code)]
+
+
+def discover_triage_universe(
+    *,
+    db_dir: str | Path = "data",
+    exchanges: str | Sequence[str] | None = None,
+    instrument_ids: str | Sequence[str] | None = None,
+    st_inclusion_policy: str | None = DEFAULT_ST_INCLUSION_POLICY,
+    include_delisted_backfill: bool = False,
+    existing_profiled_instruments: Collection[str] | None = None,
+    output_root: str | Path | None = None,
+    base_dir: Path | None = None,
+) -> list[str]:
+    """Return canonical A-share IDs for ``triage_only`` without dropping L0 assets.
+
+    Preserves missing-PDF, ``ambiguous``, ``withdrawn_without_replacement``, and
+    explicitly requested delisted stocks so ``ChangeTriageEngine`` accurately
+    counts ``L0`` alongside ``R0/R1/I1/F1/F2``.
+    """
+    policy = _normalize_st_inclusion_policy(st_inclusion_policy)
+    resolved_db_dir = _resolve_path(db_dir, base_dir=base_dir)
+    quotes_db = resolved_db_dir / "quotes.db"
+    if not quotes_db.is_file():
+        raise FileNotFoundError(f"quotes.db not found: {quotes_db}")
+
+    allowed_exchanges = _normalize_exchanges(exchanges)
+    requested_ids = _coerce_str_list(instrument_ids, upper=True)
+    requested_set = set(requested_ids)
+
+    profiled_st_allowlist: set[str] = set()
+    if policy == "existing_profiled_st":
+        if existing_profiled_instruments is not None:
+            profiled_st_allowlist = {
+                str(code).strip().upper()
+                for code in existing_profiled_instruments
+                if str(code).strip()
+            }
+        else:
+            resolved_out = _resolve_path(
+                resolve_default_output_root(output_root), base_dir=base_dir
+            )
+            profiled_st_allowlist = set(find_existing_document_versions(resolved_out).keys())
+
+    matched: set[str] = set()
+    with _open_readonly_sqlite(quotes_db) as qconn:
+        cols = {str(row[1]) for row in qconn.execute("PRAGMA table_info(instruments)")}
+        select_cols = [
+            "instrument_id",
+            "name",
+            "is_active",
+            "type" if "type" in cols else "'stock' AS type",
+            "status" if "status" in cols else "'active' AS status",
+            "is_st" if "is_st" in cols else "0 AS is_st",
+            "delisted_date" if "delisted_date" in cols else "NULL AS delisted_date",
+        ]
+        # Keep delisted rows when backfill is enabled OR caller supplied explicit IDs (to classify L0).
+        include_inactive = include_delisted_backfill or bool(requested_set)
+        query = (
+            f"SELECT {', '.join(select_cols)} FROM instruments"
+            if include_inactive
+            else f"SELECT {', '.join(select_cols)} FROM instruments WHERE is_active = 1"
+        )
+        for row in qconn.execute(query):
+            code = str(row["instrument_id"] or "").strip().upper()
+            if not _CANONICAL_A_SHARE_RE.fullmatch(code):
+                continue
+            if requested_set and code not in requested_set:
+                continue
+            ex_suffix = code.split(".", 1)[1]
+            if allowed_exchanges is not None and ex_suffix not in allowed_exchanges:
+                continue
+            sec_type = str(row["type"] or "stock").strip().lower()
+            if sec_type and sec_type != "stock":
+                continue
+            name = str(row["name"] or "").strip()
+            is_active = int(row["is_active"] if row["is_active"] is not None else 1)
+            status = str(row["status"] or "").strip().lower()
+            delisted_date = str(row["delisted_date"] or "").strip()
+            is_delisted_row = (
+                is_active == 0 or status == "delisted" or bool(delisted_date) or ("退" in name)
+            )
+            if is_delisted_row and not include_delisted_backfill and not requested_set:
+                continue
+            is_st = bool(row["is_st"]) or ("ST" in name.upper())
+            if is_st:
+                if policy == "exclude_st":
+                    continue
+                if policy == "existing_profiled_st" and code not in profiled_st_allowlist:
+                    continue
+            matched.add(code)
+    if requested_ids:
+        return [code for code in requested_ids if code in matched]
+    return sorted(matched)
 
 def find_existing_document_versions(output_root: Path) -> dict[str, set[str]]:
     """Return {instrument_id: {document_version, ...}} for valid persisted v3 records.

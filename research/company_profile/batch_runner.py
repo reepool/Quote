@@ -53,6 +53,7 @@ from .batch_candidates import (
     DEFAULT_PROGRESS_INTERVAL_SECONDS,
     DEFAULT_ST_INCLUSION_POLICY,
     DEFAULT_SUBPROCESS_TERMINATE_TIMEOUT_SECONDS,
+    DEFAULT_UPDATE_STRATEGY,
     MAX_CONCURRENCY,
     MAX_PDF_WORKERS,
     MIN_CONCURRENCY,
@@ -69,12 +70,14 @@ from .batch_candidates import (
     _extract_budget_metrics,
     _normalize_exchanges,
     _normalize_st_inclusion_policy,
+    _normalize_update_strategy,
     _preparse_candidate_pdf,
     _publish_staged_v3_outputs,
     _resolve_path,
     _write_json_atomic,
     build_company_task_plan,
     discover_batch_candidates,
+    discover_triage_universe,
     find_existing_document_versions,
     resolve_default_output_root,
 )
@@ -612,6 +615,10 @@ def format_batch_progress_message(snapshot: Mapping[str, Any]) -> str:
             f"预检: 有效候选 `{snapshot.get('total_candidates', 0)}` | "
             f"待处理 `{total}` | 预计耗时 `{est_text}` (0 LLM调用)"
         )
+    if snapshot.get("triage_summary"):
+        from .change_triage import format_triage_summary_lines
+
+        lines.extend(format_triage_summary_lines(snapshot))
     stop_reason = snapshot.get("stop_reason")
     if stop_reason:
         lines.append(f"原因: `{stop_reason}`")
@@ -653,6 +660,8 @@ async def run_company_profile_annual_batch(
     exchanges: str | Sequence[str] | None = None,
     instrument_ids: str | Sequence[str] | None = None,
     st_inclusion_policy: str | None = DEFAULT_ST_INCLUSION_POLICY,
+    update_strategy: str | None = DEFAULT_UPDATE_STRATEGY,
+    include_delisted_backfill: bool | str = False,
     skip_existing: bool | str = True,
     dry_run: bool | str = False,
     progress_interval_seconds: float | str = DEFAULT_PROGRESS_INTERVAL_SECONDS,
@@ -692,6 +701,8 @@ async def run_company_profile_annual_batch(
     )
     lim = _coerce_int(limit, 0, min_value=0)
     st_policy = _normalize_st_inclusion_policy(st_inclusion_policy)
+    strategy = _normalize_update_strategy(update_strategy)
+    delisted_backfill = _coerce_bool(include_delisted_backfill, False)
     skip_exist = _coerce_bool(skip_existing, True)
     is_dry_run = _coerce_bool(dry_run, False)
     prog_interval = _coerce_float(
@@ -740,6 +751,7 @@ async def run_company_profile_annual_batch(
         exchanges=exchanges,
         instrument_ids=instrument_ids,
         st_inclusion_policy=st_policy,
+        include_delisted_backfill=delisted_backfill,
         existing_profiled_instruments=(
             existing_versions.keys()
             if st_policy == "existing_profiled_st"
@@ -792,6 +804,8 @@ async def run_company_profile_annual_batch(
         "exchanges": sorted(_normalize_exchanges(exchanges) or ()),
         "instrument_ids_count": len(_coerce_str_list(instrument_ids, upper=True)),
         "st_inclusion_policy": st_policy,
+        "update_strategy": strategy,
+        "include_delisted_backfill": delisted_backfill,
         "skip_existing": skip_exist,
         "dry_run": is_dry_run,
         "progress_interval_seconds": prog_interval,
@@ -855,6 +869,54 @@ async def run_company_profile_annual_batch(
         if estimated_hours is not None:
             snap["estimated_hours"] = round(estimated_hours, 2)
         return snap
+
+    if strategy == "triage_only":
+        from .change_triage import run_batch_triage
+
+        triage_universe = await asyncio.to_thread(
+            discover_triage_universe,
+            db_dir=db_dir,
+            exchanges=exchanges,
+            instrument_ids=instrument_ids,
+            st_inclusion_policy=st_policy,
+            include_delisted_backfill=delisted_backfill,
+            existing_profiled_instruments=(
+                existing_versions.keys() if st_policy == "existing_profiled_st" else None
+            ),
+            base_dir=base_dir,
+        )
+        triage_ids = triage_universe[:lim] if lim > 0 else triage_universe
+        triage_reports, triage_summary = await asyncio.to_thread(
+            run_batch_triage,
+            triage_ids,
+            fiscal_year=fy,
+            db_dir=_resolve_path(db_dir, base_dir=base_dir),
+            output_root=resolved_output_root,
+            include_delisted_backfill=delisted_backfill,
+        )
+        by_mode = triage_summary.get("by_mode") or {}
+        logger.info(
+            "[CompanyProfileBatch] triage_only run_id=%s fiscal_year=%d total=%d "
+            "R0=%d R1=%d I1=%d F1=%d F2=%d L0=%d st=%d degraded_fin=%d negated=%d",
+            batch_run_id, fy, triage_summary["total_evaluated"],
+            by_mode.get("R0", 0), by_mode.get("R1", 0), by_mode.get("I1", 0),
+            by_mode.get("F1", 0), by_mode.get("F2", 0), by_mode.get("L0", 0),
+            triage_summary.get("st_count", 0),
+            triage_summary.get("degraded_financial_count", 0),
+            triage_summary.get("negated_boilerplate_total", 0),
+        )
+        snap = _build_snapshot("dry_run" if is_dry_run else "completed", estimated_hours=0.0)
+        snap["update_strategy"] = strategy
+        snap["triage_summary"] = triage_summary
+        snap["triage_report_count"] = len(triage_reports)
+        _write_json_atomic(progress_file, snap)
+        await worker_context.yield_checkpoint(
+            phase=snap["phase"], completed=len(triage_reports), total=len(triage_reports), skipped=skipped_existing
+        )
+        summary_text = format_batch_progress_message(snap)
+        if notify_on_complete:
+            await _emit_progress(progress_callback, snap)
+        return {**snap, "status": "dry_run" if is_dry_run else "success", "summary": summary_text}
 
     if is_dry_run:
         # Calibrated from S3 (concurrency 10 -> ~14-16 cph; concurrency 16 -> ~20-24 cph).

@@ -20,12 +20,19 @@ from pathlib import Path
 from research.company_profile.record_models import COMMON_CORE_STORAGE_NAMESPACE
 from typing import Any
 
+from .logical_view import (
+    EVOLUTION_STORAGE_NAMESPACE,
+    extract_evolution_metadata,
+    extract_record_phase2_metadata,
+    validate_as_of_date,
+)
+
 logger = logging.getLogger("research.company_profile.reads")
 
 
 READ_INDEX_FILENAME = "company_profile_read_index.sqlite3"
 
-READ_INDEX_SCHEMA_VERSION = "1"
+READ_INDEX_SCHEMA_VERSION = "2"
 
 _SAFE_NAME = re.compile(r"[^A-Za-z0-9._-]+")
 
@@ -68,9 +75,40 @@ _RECORD_FILE_COLUMNS = (
     "fact_count",
     "metric_count",
     "non_null_metric_count",
+    "published_at",
+    "effective_knowledge_date",
+    "update_mode",
+    "change_tier",
+    "regime_id",
+    "is_transition_year",
+    "audit_opinion_type",
+    "same_period_predecessor_work_id",
+    "prior_fiscal_year_work_id",
 )
 
 _RECORD_FILE_COLUMN_SET = frozenset(_RECORD_FILE_COLUMNS)
+
+_EVOLUTION_FILE_COLUMNS = (
+    "filename",
+    "size_bytes",
+    "mtime_ns",
+    "st_ino",
+    "source_sha256",
+    "parse_status",
+    "evolution_id",
+    "instrument_id",
+    "evolution_kind",
+    "from_fiscal_year",
+    "to_fiscal_year",
+    "from_work_id",
+    "to_work_id",
+    "from_document_version",
+    "to_document_version",
+    "reconciliation_policy_version",
+    "summary_json",
+)
+
+_EVOLUTION_FILE_COLUMN_SET = frozenset(_EVOLUTION_FILE_COLUMNS)
 
 _INDEX_LOCK_GUARD = threading.Lock()
 
@@ -164,6 +202,15 @@ def _parse_record_file(
             0,
             0,
             0,
+            None,
+            None,
+            None,
+            None,
+            None,
+            0,
+            None,
+            None,
+            None,
         )
     source_sha256 = hashlib.sha256(raw).hexdigest()
     try:
@@ -191,6 +238,15 @@ def _parse_record_file(
             0,
             0,
             0,
+            None,
+            None,
+            None,
+            None,
+            None,
+            0,
+            None,
+            None,
+            None,
         )
     if not isinstance(data, dict):
         return (
@@ -215,6 +271,15 @@ def _parse_record_file(
             0,
             0,
             0,
+            None,
+            None,
+            None,
+            None,
+            None,
+            0,
+            None,
+            None,
+            None,
         )
 
     raw_schema = data.get("schema_version")
@@ -297,6 +362,7 @@ def _parse_record_file(
     else:
         parse_status = "non_v3"
 
+    phase2 = extract_record_phase2_metadata(data)
     return (
         filename,
         size_bytes,
@@ -319,6 +385,60 @@ def _parse_record_file(
         fact_count,
         metric_count,
         non_null_metric_count,
+        phase2["published_at"],
+        phase2["effective_knowledge_date"],
+        phase2["update_mode"],
+        phase2["change_tier"],
+        phase2["regime_id"],
+        phase2["is_transition_year"],
+        phase2["audit_opinion_type"],
+        phase2["same_period_predecessor_work_id"],
+        phase2["prior_fiscal_year_work_id"],
+    )
+
+def _parse_evolution_file(
+    filename: str,
+    path: Path,
+    size_bytes: int,
+    mtime_ns: int,
+    st_ino: int,
+) -> tuple[Any, ...] | None:
+    try:
+        raw = path.read_bytes()
+    except FileNotFoundError:
+        return None
+    except OSError:
+        return (
+            filename, size_bytes, mtime_ns, st_ino, "", "unreadable",
+            None, None, None, None, None, None, None, None, None, None, "{}",
+        )
+    sha = hashlib.sha256(raw).hexdigest()
+    try:
+        data = json.loads(raw)
+    except ValueError:
+        return (
+            filename, size_bytes, mtime_ns, st_ino, sha, "malformed",
+            None, None, None, None, None, None, None, None, None, None, "{}",
+        )
+    meta = extract_evolution_metadata(data) if isinstance(data, dict) else None
+    if meta is None:
+        return (
+            filename, size_bytes, mtime_ns, st_ino, sha, "non_evolution",
+            None, None, None, None, None, None, None, None, None, None, "{}",
+        )
+    return (
+        filename, size_bytes, mtime_ns, st_ino, sha, "valid_evolution",
+        meta["evolution_id"],
+        meta["instrument_id"],
+        meta["evolution_kind"],
+        meta["from_fiscal_year"],
+        meta["to_fiscal_year"],
+        meta["from_work_id"],
+        meta["to_work_id"],
+        meta["from_document_version"],
+        meta["to_document_version"],
+        meta["reconciliation_policy_version"],
+        meta["summary_json"],
     )
 
 def _create_index_schema(conn: sqlite3.Connection) -> None:
@@ -350,7 +470,36 @@ def _create_index_schema(conn: sqlite3.Connection) -> None:
             has_independent_release INTEGER NOT NULL DEFAULT 0,
             fact_count INTEGER NOT NULL DEFAULT 0,
             metric_count INTEGER NOT NULL DEFAULT 0,
-            non_null_metric_count INTEGER NOT NULL DEFAULT 0
+            non_null_metric_count INTEGER NOT NULL DEFAULT 0,
+            published_at TEXT,
+            effective_knowledge_date TEXT,
+            update_mode TEXT,
+            change_tier TEXT,
+            regime_id TEXT,
+            is_transition_year INTEGER NOT NULL DEFAULT 0,
+            audit_opinion_type TEXT,
+            same_period_predecessor_work_id TEXT,
+            prior_fiscal_year_work_id TEXT
+        );
+
+        CREATE TABLE IF NOT EXISTS evolution_files (
+            filename TEXT PRIMARY KEY,
+            size_bytes INTEGER NOT NULL,
+            mtime_ns INTEGER NOT NULL,
+            st_ino INTEGER NOT NULL,
+            source_sha256 TEXT NOT NULL,
+            parse_status TEXT NOT NULL,
+            evolution_id TEXT,
+            instrument_id TEXT,
+            evolution_kind TEXT,
+            from_fiscal_year INTEGER,
+            to_fiscal_year INTEGER,
+            from_work_id TEXT,
+            to_work_id TEXT,
+            from_document_version TEXT,
+            to_document_version TEXT,
+            reconciliation_policy_version TEXT,
+            summary_json TEXT NOT NULL DEFAULT '{}'
         );
 
         CREATE INDEX IF NOT EXISTS idx_record_files_instrument
@@ -359,6 +508,10 @@ def _create_index_schema(conn: sqlite3.Connection) -> None:
             ON record_files(work_id);
         CREATE INDEX IF NOT EXISTS idx_record_files_review_filter
             ON record_files(parse_status, review_status, exchange, fiscal_year, instrument_id);
+        CREATE INDEX IF NOT EXISTS idx_record_files_pit
+            ON record_files(instrument_id, effective_knowledge_date, fiscal_year);
+        CREATE INDEX IF NOT EXISTS idx_evolution_pair
+            ON evolution_files(instrument_id, evolution_kind, from_fiscal_year, to_fiscal_year);
         """
     )
 
@@ -367,12 +520,18 @@ _UPSERT_SQL = (
     f"VALUES ({', '.join('?' for _ in _RECORD_FILE_COLUMNS)})"
 )
 
+_UPSERT_EVO_SQL = (
+    f"INSERT OR REPLACE INTO evolution_files ({', '.join(_EVOLUTION_FILE_COLUMNS)}) "
+    f"VALUES ({', '.join('?' for _ in _EVOLUTION_FILE_COLUMNS)})"
+)
+
 class _CompanyProfileReadIndex:
     """Derived, rebuildable per-root SQLite read index for V3/legacy JSON headers."""
 
     def __init__(self, output_root: str | Path, *, research_db: str | Path | None = None) -> None:
         self.output_root = Path(output_root)
         self.namespace_root = self.output_root / COMMON_CORE_STORAGE_NAMESPACE
+        self.evolution_root = self.output_root / EVOLUTION_STORAGE_NAMESPACE
         self.db_path = self.output_root / READ_INDEX_FILENAME
         self._lock = _index_thread_lock(self.db_path)
         self.research_db = Path(research_db) if research_db is not None else None
@@ -410,8 +569,22 @@ class _CompanyProfileReadIndex:
             logger.warning("Cannot resolve effective annual reports in %s: %s", self.research_db, exc)
             return {}
 
-    def _connect(self, path: Path | None = None, *, wal: bool = True) -> sqlite3.Connection:
+    def _connect(
+        self,
+        path: Path | None = None,
+        *,
+        wal: bool = True,
+        readonly: bool = False,
+    ) -> sqlite3.Connection:
         target = self.db_path if path is None else path
+        if readonly:
+            conn = sqlite3.connect(
+                f"{target.resolve().as_uri()}?mode=ro", timeout=5.0, isolation_level=None, uri=True
+            )
+            conn.row_factory = sqlite3.Row
+            conn.execute("PRAGMA busy_timeout=5000")
+            conn.execute("PRAGMA query_only=ON")
+            return conn
         conn = sqlite3.connect(str(target), timeout=5.0, isolation_level=None)
         conn.row_factory = sqlite3.Row
         conn.execute("PRAGMA busy_timeout=5000")
@@ -420,13 +593,13 @@ class _CompanyProfileReadIndex:
             conn.execute("PRAGMA synchronous=NORMAL")
         return conn
 
-    def _scan_namespace(self) -> dict[str, tuple[int, int, int]]:
+    def _scan_dir(self, directory: Path) -> dict[str, tuple[int, int, int]]:
         disk_files: dict[str, tuple[int, int, int]] = {}
-        if not self.namespace_root.is_dir():
+        if not directory.is_dir():
             return disk_files
         is_reg = stat.S_ISREG
         try:
-            with os.scandir(self.namespace_root) as entries:
+            with os.scandir(directory) as entries:
                 for entry in entries:
                     name = entry.name
                     if not name.endswith(".json"):
@@ -441,6 +614,25 @@ class _CompanyProfileReadIndex:
         except OSError:
             return disk_files
         return disk_files
+
+    def _scan_namespace(self) -> dict[str, tuple[int, int, int]]:
+        return self._scan_dir(self.namespace_root)
+
+    def _scan_evolution_namespace(self) -> dict[str, tuple[int, int, int]]:
+        return self._scan_dir(self.evolution_root)
+
+    def _parse_evolution_batch(
+        self,
+        items: Sequence[tuple[str, tuple[int, int, int]]],
+    ) -> list[tuple[Any, ...]]:
+        if not items:
+            return []
+        evo_dir = self.evolution_root
+        parsed = [
+            _parse_evolution_file(fn, evo_dir / fn, meta[0], meta[1], meta[2])
+            for fn, meta in items
+        ]
+        return [row for row in parsed if row is not None]
 
     def _parse_batch(
         self,
@@ -477,7 +669,13 @@ class _CompanyProfileReadIndex:
                 str(col["name"])
                 for col in conn.execute("PRAGMA table_info(record_files)").fetchall()
             }
-            return _RECORD_FILE_COLUMN_SET.issubset(cols)
+            if not _RECORD_FILE_COLUMN_SET.issubset(cols):
+                return False
+            evo_cols = {
+                str(col["name"])
+                for col in conn.execute("PRAGMA table_info(evolution_files)").fetchall()
+            }
+            return _EVOLUTION_FILE_COLUMN_SET.issubset(evo_cols)
         except sqlite3.DatabaseError:
             return False
 
@@ -488,9 +686,13 @@ class _CompanyProfileReadIndex:
                 sidecar.unlink()
 
     def _rebuild_atomic(
-        self, disk_files: Mapping[str, tuple[int, int, int]]
+        self,
+        disk_files: Mapping[str, tuple[int, int, int]],
+        evo_files: Mapping[str, tuple[int, int, int]] | None = None,
     ) -> bool:
         rows = self._parse_batch(list(disk_files.items()))
+        resolved_evo = self._scan_evolution_namespace() if evo_files is None else evo_files
+        evo_rows = self._parse_evolution_batch(list(resolved_evo.items()))
         now = datetime.now(timezone.utc).isoformat()
         fd, tmp_name = tempfile.mkstemp(
             prefix=f".{READ_INDEX_FILENAME}.",
@@ -515,6 +717,8 @@ class _CompanyProfileReadIndex:
                 )
                 if rows:
                     conn.executemany(_UPSERT_SQL, rows)
+                if evo_rows:
+                    conn.executemany(_UPSERT_EVO_SQL, evo_rows)
                 conn.execute("COMMIT")
             except BaseException:
                 with contextlib.suppress(sqlite3.Error):
@@ -548,11 +752,12 @@ class _CompanyProfileReadIndex:
                 if not self.output_root.is_dir():
                     return True, ()
             disk_files = self._scan_namespace()
+            evo_files = self._scan_evolution_namespace()
             if not self.db_path.exists():
                 if not namespace_exists and not create_if_empty:
                     return True, ()
                 try:
-                    return self._rebuild_atomic(disk_files), ()
+                    return self._rebuild_atomic(disk_files, evo_files), ()
                 except (PermissionError, OSError, sqlite3.Error) as exc:
                     if _is_readonly_sqlite_error(exc) or _is_locked_sqlite_error(exc):
                         logger.warning(
@@ -565,11 +770,11 @@ class _CompanyProfileReadIndex:
 
             conn: sqlite3.Connection | None = None
             try:
-                conn = self._connect(self.db_path, wal=True)
+                conn = self._connect(self.db_path, wal=False)
                 if not self._schema_matches(conn):
                     conn.close()
                     conn = None
-                    return self._rebuild_atomic(disk_files), ()
+                    return self._rebuild_atomic(disk_files, evo_files), ()
                 cur = conn.cursor()
                 cur.row_factory = None
                 db_files = {
@@ -578,7 +783,13 @@ class _CompanyProfileReadIndex:
                         "SELECT filename, size_bytes, mtime_ns, st_ino FROM record_files"
                     )
                 }
-                if db_files == disk_files:
+                db_evo_files = {
+                    fn: (sz, mt, ino)
+                    for fn, sz, mt, ino in cur.execute(
+                        "SELECT filename, size_bytes, mtime_ns, st_ino FROM evolution_files"
+                    )
+                }
+                if db_files == disk_files and db_evo_files == evo_files:
                     return True, ()
                 removed = tuple(fn for fn in db_files if fn not in disk_files)
                 changed = [
@@ -586,9 +797,16 @@ class _CompanyProfileReadIndex:
                     for fn, meta in disk_files.items()
                     if db_files.get(fn) != meta
                 ]
-                if not removed and not changed:
+                evo_removed = tuple(fn for fn in db_evo_files if fn not in evo_files)
+                evo_changed = [
+                    (fn, meta)
+                    for fn, meta in evo_files.items()
+                    if db_evo_files.get(fn) != meta
+                ]
+                if not removed and not changed and not evo_removed and not evo_changed:
                     return True, ()
                 parsed_rows = self._parse_batch(changed)
+                parsed_evo_rows = self._parse_evolution_batch(evo_changed)
                 now = datetime.now(timezone.utc).isoformat()
                 conn.execute("BEGIN IMMEDIATE")
                 try:
@@ -599,6 +817,13 @@ class _CompanyProfileReadIndex:
                         )
                     if parsed_rows:
                         conn.executemany(_UPSERT_SQL, parsed_rows)
+                    if evo_removed:
+                        conn.executemany(
+                            "DELETE FROM evolution_files WHERE filename = ?",
+                            [(fn,) for fn in evo_removed],
+                        )
+                    if parsed_evo_rows:
+                        conn.executemany(_UPSERT_EVO_SQL, parsed_evo_rows)
                     conn.execute(
                         "INSERT OR REPLACE INTO meta(key, value) VALUES ('last_synced_at', ?)",
                         (now,),
@@ -628,7 +853,7 @@ class _CompanyProfileReadIndex:
                         exc,
                     )
                     try:
-                        return self._rebuild_atomic(disk_files), ()
+                        return self._rebuild_atomic(disk_files, evo_files), ()
                     except (PermissionError, OSError, sqlite3.Error) as rebuild_exc:
                         logger.warning(
                             "company_profile read index rebuild failed at %s (%s); falling back to direct reads",
@@ -706,22 +931,173 @@ class _CompanyProfileReadIndex:
                 )
                 return False
 
-    def filenames_for_instruments(self, instrument_ids: Sequence[str]) -> list[str]:
+    def filenames_for_instruments(
+        self,
+        instrument_ids: Sequence[str],
+        *,
+        fiscal_year: int | None = None,
+        as_of: str | None = None,
+        prune_latest_fiscal_year: bool = False,
+    ) -> list[str]:
         unique_ids = list(dict.fromkeys(str(item).strip() for item in instrument_ids if str(item).strip()))
         if not unique_ids or not self.db_path.exists():
             return []
-        conn = self._connect(self.db_path, wal=True)
+        cutoff = validate_as_of_date(as_of)
+        conn = self._connect(self.db_path, wal=False, readonly=True)
         try:
             filenames: list[str] = []
             for start in range(0, len(unique_ids), 500):
                 chunk = unique_ids[start : start + 500]
                 placeholders = ", ".join("?" for _ in chunk)
-                rows = conn.execute(
-                    f"SELECT filename FROM record_files WHERE instrument_id IN ({placeholders}) ORDER BY filename",
-                    chunk,
-                ).fetchall()
+                if fiscal_year is not None and cutoff is not None:
+                    rows = conn.execute(
+                        "SELECT filename FROM record_files"
+                        f" WHERE instrument_id IN ({placeholders})"
+                        "   AND fiscal_year = ?"
+                        "   AND effective_knowledge_date IS NOT NULL"
+                        "   AND effective_knowledge_date <= ?"
+                        " ORDER BY filename",
+                        [*chunk, int(fiscal_year), cutoff],
+                    ).fetchall()
+                elif fiscal_year is not None:
+                    rows = conn.execute(
+                        "SELECT filename FROM record_files"
+                        f" WHERE instrument_id IN ({placeholders})"
+                        "   AND fiscal_year = ?"
+                        " ORDER BY filename",
+                        [*chunk, int(fiscal_year)],
+                    ).fetchall()
+                elif cutoff is not None:
+                    rows = conn.execute(
+                        "WITH target_fy AS ("
+                        "  SELECT instrument_id, MAX(fiscal_year) AS max_fy"
+                        "  FROM record_files"
+                        f"  WHERE instrument_id IN ({placeholders})"
+                        "    AND parse_status = 'valid_header'"
+                        "    AND is_enrichment = 0 AND is_review_recovery = 0"
+                        "    AND fiscal_year IS NOT NULL"
+                        "    AND effective_knowledge_date IS NOT NULL"
+                        "    AND effective_knowledge_date <= ?"
+                        "  GROUP BY instrument_id"
+                        ")"
+                        "SELECT r.filename FROM record_files r"
+                        " JOIN target_fy t ON t.instrument_id = r.instrument_id AND t.max_fy = r.fiscal_year"
+                        " WHERE r.effective_knowledge_date IS NOT NULL"
+                        "   AND r.effective_knowledge_date <= ?"
+                        " ORDER BY r.filename",
+                        [*chunk, cutoff, cutoff],
+                    ).fetchall()
+                elif prune_latest_fiscal_year:
+                    rows = conn.execute(
+                        "WITH target_fy AS ("
+                        "  SELECT instrument_id, MAX(fiscal_year) AS max_fy"
+                        "  FROM record_files"
+                        f"  WHERE instrument_id IN ({placeholders})"
+                        "    AND parse_status = 'valid_header'"
+                        "    AND is_enrichment = 0 AND is_review_recovery = 0"
+                        "    AND fiscal_year IS NOT NULL"
+                        "  GROUP BY instrument_id"
+                        ")"
+                        "SELECT r.filename FROM record_files r"
+                        " JOIN target_fy t ON t.instrument_id = r.instrument_id AND t.max_fy = r.fiscal_year"
+                        " ORDER BY r.filename",
+                        chunk,
+                    ).fetchall()
+                else:
+                    rows = conn.execute(
+                        f"SELECT filename FROM record_files WHERE instrument_id IN ({placeholders}) ORDER BY filename",
+                        chunk,
+                    ).fetchall()
                 filenames.extend(str(row["filename"]) for row in rows)
             return sorted(set(filenames))
+        finally:
+            conn.close()
+
+    def available_fiscal_years_for_instruments(
+        self,
+        instrument_ids: Sequence[str],
+        *,
+        as_of: str | None = None,
+    ) -> dict[str, list[int]]:
+        unique_ids = list(dict.fromkeys(str(item).strip() for item in instrument_ids if str(item).strip()))
+        if not unique_ids or not self.db_path.exists():
+            return {}
+        cutoff = validate_as_of_date(as_of)
+        conn = self._connect(self.db_path, wal=False, readonly=True)
+        try:
+            years: dict[str, set[int]] = {}
+            for start in range(0, len(unique_ids), 500):
+                chunk = unique_ids[start : start + 500]
+                placeholders = ", ".join("?" for _ in chunk)
+                if cutoff is not None:
+                    rows = conn.execute(
+                        "SELECT DISTINCT instrument_id, fiscal_year FROM record_files"
+                        f" WHERE instrument_id IN ({placeholders})"
+                        "   AND parse_status = 'valid_header'"
+                        "   AND fiscal_year IS NOT NULL"
+                        "   AND effective_knowledge_date IS NOT NULL"
+                        "   AND effective_knowledge_date <= ?"
+                        " ORDER BY instrument_id, fiscal_year",
+                        [*chunk, cutoff],
+                    ).fetchall()
+                else:
+                    rows = conn.execute(
+                        "SELECT DISTINCT instrument_id, fiscal_year FROM record_files"
+                        f" WHERE instrument_id IN ({placeholders})"
+                        "   AND parse_status = 'valid_header'"
+                        "   AND fiscal_year IS NOT NULL"
+                        " ORDER BY instrument_id, fiscal_year",
+                        chunk,
+                    ).fetchall()
+                for row in rows:
+                    years.setdefault(str(row["instrument_id"]), set()).add(int(row["fiscal_year"]))
+            return {inst: sorted(vals) for inst, vals in years.items()}
+        finally:
+            conn.close()
+
+    def record_headers_for_instrument(
+        self, instrument_id: str, *, as_of: str | None = None
+    ) -> list[dict[str, Any]]:
+        cleaned = str(instrument_id).strip()
+        if not cleaned or not self.db_path.exists():
+            return []
+        cutoff = validate_as_of_date(as_of)
+        conn = self._connect(self.db_path, wal=False, readonly=True)
+        try:
+            if cutoff is not None:
+                rows = conn.execute(
+                    "SELECT * FROM record_files"
+                    " WHERE instrument_id = ?"
+                    "   AND parse_status = 'valid_header'"
+                    "   AND effective_knowledge_date IS NOT NULL"
+                    "   AND effective_knowledge_date <= ?"
+                    " ORDER BY fiscal_year ASC, effective_knowledge_date ASC, filename ASC",
+                    (cleaned, cutoff),
+                ).fetchall()
+            else:
+                rows = conn.execute(
+                    "SELECT * FROM record_files"
+                    " WHERE instrument_id = ? AND parse_status = 'valid_header'"
+                    " ORDER BY fiscal_year ASC, effective_knowledge_date ASC, filename ASC",
+                    (cleaned,),
+                ).fetchall()
+            return [dict(row) for row in rows]
+        finally:
+            conn.close()
+
+    def evolution_headers_for_instrument(self, instrument_id: str) -> list[dict[str, Any]]:
+        cleaned = str(instrument_id).strip().upper()
+        if not cleaned or not self.db_path.exists():
+            return []
+        conn = self._connect(self.db_path, wal=False, readonly=True)
+        try:
+            rows = conn.execute(
+                "SELECT * FROM evolution_files"
+                " WHERE instrument_id = ? AND parse_status = 'valid_evolution'"
+                " ORDER BY to_fiscal_year ASC, from_fiscal_year ASC, filename ASC",
+                (cleaned,),
+            ).fetchall()
+            return [dict(row) for row in rows]
         finally:
             conn.close()
 
@@ -729,7 +1105,7 @@ class _CompanyProfileReadIndex:
         cleaned = str(work_id).strip()
         if not cleaned or not self.db_path.exists():
             return None
-        conn = self._connect(self.db_path, wal=True)
+        conn = self._connect(self.db_path, wal=False, readonly=True)
         try:
             row = conn.execute(
                 "SELECT instrument_id FROM record_files WHERE work_id = ? AND instrument_id IS NOT NULL LIMIT 1",
@@ -742,7 +1118,7 @@ class _CompanyProfileReadIndex:
     def malformed_or_unreadable_filenames(self) -> list[str]:
         if not self.db_path.exists():
             return []
-        conn = self._connect(self.db_path, wal=True)
+        conn = self._connect(self.db_path, wal=False, readonly=True)
         try:
             rows = conn.execute(
                 "SELECT filename FROM record_files WHERE parse_status IN ('malformed', 'unreadable') ORDER BY filename"
@@ -759,11 +1135,16 @@ class _CompanyProfileReadIndex:
         review_status: str | None = None,
         fiscal_year: int | None = None,
         latest_only: bool = False,
+        as_of: str | None = None,
+        change_tier: str | None = None,
+        audit_opinion_type: str | None = None,
+        include_metadata: bool = False,
         limit: int | None = None,
         offset: int = 0,
     ) -> tuple[int, list[dict[str, Any]]]:
         if not self.db_path.exists():
             return 0, []
+        cutoff = validate_as_of_date(as_of)
         scope_clauses = ["parse_status = 'valid_header'"]
         scope_params: list[Any] = []
         if instrument_id is not None and instrument_id.strip():
@@ -776,6 +1157,19 @@ class _CompanyProfileReadIndex:
         if fiscal_year is not None:
             scope_clauses.append("fiscal_year = ?")
             scope_params.append(int(fiscal_year))
+        if cutoff is not None:
+            scope_clauses.append("effective_knowledge_date IS NOT NULL AND effective_knowledge_date <= ?")
+            scope_params.append(cutoff)
+        if change_tier is not None and change_tier.strip():
+            scope_clauses.append("change_tier = ?")
+            scope_params.append(change_tier.strip())
+        if audit_opinion_type is not None and audit_opinion_type.strip():
+            cleaned_op = audit_opinion_type.strip()
+            if cleaned_op == "unknown":
+                scope_clauses.append("(audit_opinion_type IS NULL OR audit_opinion_type = 'unknown')")
+            else:
+                scope_clauses.append("audit_opinion_type = ?")
+                scope_params.append(cleaned_op)
 
         review_clause = ""
         review_params: list[Any] = []
@@ -787,10 +1181,19 @@ class _CompanyProfileReadIndex:
                 review_clause = "review_status = ?"
                 review_params.append(cleaned_status)
 
-        conn = self._connect(self.db_path, wal=True)
+        conn = self._connect(self.db_path, wal=False, readonly=True)
         try:
+            include_extra = include_metadata or any(
+                x is not None for x in (cutoff, change_tier, audit_opinion_type)
+            )
+            extra_cols = (
+                ", fiscal_year, document_version, published_at, effective_knowledge_date,"
+                " update_mode, change_tier, regime_id, is_transition_year, audit_opinion_type"
+                if include_extra
+                else ""
+            )
             if latest_only:
-                versions = self.effective_versions(
+                versions = {} if cutoff is not None else self.effective_versions(
                     {instrument_id.strip()} if instrument_id and instrument_id.strip() else None
                 )
                 conn.create_function(
@@ -801,25 +1204,40 @@ class _CompanyProfileReadIndex:
                 )
                 scope_sql = " AND ".join(scope_clauses)
                 outer_where = "rn = 1" + (f" AND {review_clause}" if review_clause else "")
+                order_expr = (
+                    "COALESCE(fiscal_year, 0) DESC,"
+                    " COALESCE(effective_knowledge_date, '') DESC,"
+                    " COALESCE(published_at, '') DESC,"
+                    " has_independent_release DESC,"
+                    " CASE"
+                    "     WHEN review_status IN ('completed', 'completed_with_open_findings') THEN 2"
+                    "     WHEN review_status IS NOT NULL THEN 1"
+                    "     ELSE 0"
+                    " END DESC,"
+                    " is_review_recovery DESC,"
+                    " is_enrichment ASC,"
+                    " filename DESC"
+                    if cutoff is not None
+                    else
+                    "COALESCE(report_period, '') DESC,"
+                    " is_effective_report(instrument_id, report_period, document_version) DESC,"
+                    " has_independent_release DESC,"
+                    " CASE"
+                    "     WHEN review_status IN ('completed', 'completed_with_open_findings') THEN 2"
+                    "     WHEN review_status IS NOT NULL THEN 1"
+                    "     ELSE 0"
+                    " END DESC,"
+                    " is_review_recovery DESC,"
+                    " is_enrichment ASC,"
+                    " mtime_ns DESC,"
+                    " filename DESC"
+                )
                 cte = (
                     "WITH ranked AS ("
                     " SELECT filename, instrument_id, report_period, document_type,"
-                    "        work_id, review_status, source_sha256,"
+                    f"        work_id, review_status, source_sha256{extra_cols},"
                     "        ROW_NUMBER() OVER ("
-                    "            PARTITION BY instrument_id"
-                    "            ORDER BY"
-                    "                COALESCE(report_period, '') DESC,"
-                    "                is_effective_report(instrument_id, report_period, document_version) DESC,"
-                    "                has_independent_release DESC,"
-                    "                CASE"
-                    "                    WHEN review_status IN ('completed', 'completed_with_open_findings') THEN 2"
-                    "                    WHEN review_status IS NOT NULL THEN 1"
-                    "                    ELSE 0"
-                    "                END DESC,"
-                    "                is_review_recovery DESC,"
-                    "                is_enrichment ASC,"
-                    "                mtime_ns DESC,"
-                    "                filename DESC"
+                    f"            PARTITION BY instrument_id ORDER BY {order_expr}"
                     "        ) AS rn"
                     " FROM record_files"
                     f" WHERE {scope_sql}"
@@ -828,7 +1246,7 @@ class _CompanyProfileReadIndex:
                 params = [*scope_params, *review_params]
                 select_sql = (
                     f"{cte} SELECT instrument_id, report_period, document_type,"
-                    f" work_id, review_status, source_sha256,"
+                    f" work_id, review_status, source_sha256{extra_cols},"
                     f" COUNT(*) OVER () AS _total_count"
                     f" FROM ranked WHERE {outer_where} ORDER BY filename ASC"
                 )
@@ -872,7 +1290,7 @@ class _CompanyProfileReadIndex:
                 )
                 select_sql = (
                     "SELECT instrument_id, report_period, document_type,"
-                    " work_id, review_status, source_sha256"
+                    f" work_id, review_status, source_sha256{extra_cols}"
                     f" FROM record_files WHERE {where_sql} ORDER BY filename ASC"
                 )
                 query_params = list(all_params)
@@ -881,8 +1299,9 @@ class _CompanyProfileReadIndex:
                     query_params.append(-1 if limit is None else int(limit))
                     query_params.append(int(offset))
                 rows = conn.execute(select_sql, query_params).fetchall()
-            items = [
-                {
+            items = []
+            for row in rows:
+                entry = {
                     "instrument_id": row["instrument_id"],
                     "report_period": row["report_period"],
                     "document_type": row["document_type"],
@@ -890,8 +1309,19 @@ class _CompanyProfileReadIndex:
                     "review_status": row["review_status"],
                     "source_sha256": row["source_sha256"],
                 }
-                for row in rows
-            ]
+                if include_extra:
+                    entry.update(
+                        fiscal_year=row["fiscal_year"],
+                        document_version=row["document_version"],
+                        published_at=row["published_at"],
+                        effective_knowledge_date=row["effective_knowledge_date"],
+                        update_mode=row["update_mode"],
+                        change_tier=row["change_tier"],
+                        regime_id=row["regime_id"],
+                        is_transition_year=bool(row["is_transition_year"]),
+                        audit_opinion_type=row["audit_opinion_type"],
+                    )
+                items.append(entry)
             return total, items
         finally:
             conn.close()
@@ -899,7 +1329,7 @@ class _CompanyProfileReadIndex:
     def find_reviewed_document_versions(self) -> dict[str, set[str]]:
         if not self.db_path.exists():
             return {}
-        conn = self._connect(self.db_path, wal=True)
+        conn = self._connect(self.db_path, wal=False, readonly=True)
         try:
             rows = conn.execute(
                 """
@@ -936,7 +1366,7 @@ class _CompanyProfileReadIndex:
         }
         if not synced or not self.db_path.exists():
             return summary
-        conn = self._connect(self.db_path, wal=True)
+        conn = self._connect(self.db_path, wal=False, readonly=True)
         try:
             row = conn.execute(
                 """
@@ -962,6 +1392,10 @@ class _CompanyProfileReadIndex:
                     "reviewed_instruments",
                 ):
                     summary[key] = int(row[key] or 0)
+            evo_row = conn.execute(
+                "SELECT COUNT(*) AS c FROM evolution_files WHERE parse_status = 'valid_evolution'"
+            ).fetchone()
+            summary["evolution_files"] = int(evo_row["c"] or 0) if evo_row is not None else 0
             return summary
         finally:
             conn.close()

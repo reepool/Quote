@@ -67,6 +67,9 @@ class ReviewRecoveryPlanRequest(BaseModel):
 class AnnualProfileBatchRequest(BaseModel):
     model_config = ConfigDict(extra="forbid")
     instrument_ids: list[str] = Field(min_length=1, max_length=100)
+    fiscal_year: int | None = Field(default=None, ge=1990, le=2100)
+    as_of: str | None = None
+    include_evolution: bool = False
 
 
 def initialize_annual_profile_tasks(app) -> None:
@@ -162,6 +165,12 @@ async def get_annual_company_profile_catalog(
     review_status: str | None = None,
     fiscal_year: int | None = None,
     latest_only: bool = False,
+    as_of: str | None = None,
+    change_tier: str | None = None,
+    freshness_status: str | None = None,
+    listing_risk_status: str | None = None,
+    audit_opinion_type: str | None = None,
+    include_delisted: bool = True,
     limit: int | None = None,
     offset: int = 0,
     reader: CompanyProfileReadService = Depends(annual_profile_reader),
@@ -184,6 +193,12 @@ async def get_annual_company_profile_catalog(
             review_status=review_status,
             fiscal_year=fiscal_year,
             latest_only=latest_only,
+            as_of=as_of,
+            change_tier=change_tier,
+            freshness_status=freshness_status,
+            listing_risk_status=listing_risk_status,
+            audit_opinion_type=audit_opinion_type,
+            include_delisted=include_delisted,
             limit=limit,
             offset=offset,
         )
@@ -202,7 +217,33 @@ async def query_annual_company_profiles(
     """Read saved annual profiles for a stock list; no model or task execution."""
     try:
         instruments = [convert_to_database_format(item.strip()) for item in request.instrument_ids]
-        return await asyncio.to_thread(reader.research_profiles, instruments)
+        return await asyncio.to_thread(
+            reader.research_profiles,
+            instruments,
+            fiscal_year=request.fiscal_year,
+            as_of=request.as_of,
+            include_evolution=request.include_evolution,
+        )
+    except ValueError as exc:
+        raise HTTPException(status_code=422, detail=str(exc)) from exc
+    finally:
+        reader.release_retained_validation()
+        release_native_heap()
+
+
+@router.get("/research/company/{instrument_id}/annual-profile/history")
+async def get_annual_company_profile_history(
+    instrument_id: str,
+    as_of: str | None = None,
+    reader: CompanyProfileReadService = Depends(annual_profile_reader),
+):
+    """Return multi-year & same-year revision timeline; never call models on GET."""
+    try:
+        return await asyncio.to_thread(
+            reader.research_profile_history,
+            convert_to_database_format(instrument_id),
+            as_of=as_of,
+        )
     except ValueError as exc:
         raise HTTPException(status_code=422, detail=str(exc)) from exc
     finally:
@@ -212,11 +253,23 @@ async def query_annual_company_profiles(
 
 @router.get("/research/company/{instrument_id}/annual-profile")
 async def get_annual_company_profile(
-    instrument_id: str, reader: CompanyProfileReadService = Depends(annual_profile_reader),
+    instrument_id: str,
+    fiscal_year: int | None = None,
+    as_of: str | None = None,
+    work_id: str | None = None,
+    include_evolution: bool = False,
+    reader: CompanyProfileReadService = Depends(annual_profile_reader),
 ):
     """Return research facts, known gaps and scope; never call models on GET."""
     try:
-        return await asyncio.to_thread(reader.research_profile, convert_to_database_format(instrument_id))
+        return await asyncio.to_thread(
+            reader.research_profile,
+            convert_to_database_format(instrument_id),
+            fiscal_year=fiscal_year,
+            as_of=as_of,
+            work_id=work_id,
+            include_evolution=include_evolution,
+        )
     except FileNotFoundError as exc:
         raise HTTPException(status_code=404, detail=str(exc)) from exc
     except ValueError as exc:
