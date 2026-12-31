@@ -1138,3 +1138,55 @@ def test_cninfo_daily_report_does_not_blame_recovered_throttle_for_partial_missi
     assert "巨潮被限流后已降速跑完" in report
     assert "巨潮 3 只标的缺除权字段" in report
     assert "缺字段 3 只" in report
+
+
+def test_cninfo_daily_report_shows_resolved_partial_missing_fields_cleanly():
+    report = _format_cninfo_primary_factor_report({
+        "status": "success",
+        "operation": "a_share_cninfo_primary_daily_maintenance",
+        "parameters": {
+            "start_date": "2026-12-24",
+            "end_date": "2026-12-31",
+            "exchanges": ["SSE", "SZSE", "BSE"],
+            "cninfo_exchanges": ["SSE", "SZSE"],
+        },
+        "candidate_discovery": {"status": "success", "candidate_count": 142},
+        "cninfo_refresh": {
+            "status": "success",
+            "universe": {
+                "instrument_count": 142,
+                "completed_count": 142,
+                "pending_count": 0,
+            },
+            "counters": {
+                "requested_instruments": 142,
+                "partial_missing_fields": 3,
+                "indeterminate": 0,
+                "observations_inserted": 0,
+                "observations_changed": 0,
+                "observations_unchanged": 41,
+            },
+            "resolved_partial_instruments": [
+                "002620.SZ",
+                "300147.SZ",
+                "300212.SZ",
+            ],
+            "unresolved_partial_instruments": [],
+            "endpoint_metrics": {
+                "final_retry_targets": 0,
+                "final_retry_recovered": 0,
+                "final_retry_failed": 0,
+            },
+            "adaptive_throttle": {},
+            "errors": [],
+        },
+        "factor_rebuild": {"status": "success"},
+        "canonical_maintenance": {
+            "status": "success",
+            "merge": {"canonical_rows": 558},
+        },
+    })
+
+    assert "结论: ✅ *完成*" in report
+    assert "缺字段 3 只（已审结）" in report
+    assert "巨潮 3 只标的缺除权字段" not in report

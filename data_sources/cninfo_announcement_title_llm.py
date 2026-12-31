@@ -522,12 +522,14 @@ class CninfoAnnouncementTitleClassifier:
             request_count += 1
             fallback_work: list[_ChunkWork] = []
 
-            def schedule_fallback(chunk: Sequence[Dict[str, Any]]) -> None:
+            def schedule_fallback(
+                target_events: Sequence[Dict[str, Any]],
+            ) -> None:
                 nonlocal next_chunk_index
                 nonlocal isolated_retry_request_count, isolated_retry_event_count
                 if not allow_event_fallback or len(chunk) <= 1:
                     return
-                for event in chunk:
+                for event in target_events:
                     event_key = event["source_event_key"]
                     event_chunk_counts[event_key] += 1
                     fallback_work.append(build_work(next_chunk_index, [event]))
@@ -539,6 +541,7 @@ class CninfoAnnouncementTitleClassifier:
             chunk = outcome.work.events
             failure: Optional[Exception] = outcome.error
             response = outcome.response
+            chunk_errors: Dict[str, str] = {}
             if failure is None and response is None:
                 failure = RuntimeError(
                     "title classification request completed without a response"
@@ -551,10 +554,10 @@ class CninfoAnnouncementTitleClassifier:
                         decisions=decisions,
                         applicability=applicability,
                     )
-                    errors.update(chunk_errors)
                 except Exception as exc:
                     failure = exc
 
+            retried_event_keys: set[str] = set()
             if failure is not None:
                 can_fallback = allow_event_fallback and len(chunk) > 1
                 if not tolerate_event_errors and not can_fallback:
@@ -568,6 +571,30 @@ class CninfoAnnouncementTitleClassifier:
                     for event in chunk:
                         errors[event["source_event_key"]] = error
             elif response is not None:
+                if chunk_errors and allow_event_fallback and len(chunk) > 1:
+                    retryable_error_prefixes = (
+                        "title classification event missing:",
+                        "title classification coverage mismatch",
+                    )
+                    failed_events = [
+                        event
+                        for event in chunk
+                        if str(
+                            chunk_errors.get(event["source_event_key"]) or ""
+                        ).startswith(retryable_error_prefixes)
+                    ]
+                    for event in failed_events:
+                        ek = event["source_event_key"]
+                        retried_event_keys.add(ek)
+                        decisions[ek] = {}
+                        applicability.pop(ek, None)
+                    for ek, err_msg in chunk_errors.items():
+                        if ek not in retried_event_keys:
+                            errors[ek] = err_msg
+                    if failed_events:
+                        schedule_fallback(failed_events)
+                elif chunk_errors:
+                    errors.update(chunk_errors)
                 response_lineage = {
                     "chunk_index": chunk_index,
                     "profile": self.profile,
@@ -596,6 +623,8 @@ class CninfoAnnouncementTitleClassifier:
                 }
                 for event in chunk:
                     event_key = event["source_event_key"]
+                    if event_key in retried_event_keys:
+                        continue
                     lineage[event_key].append(response_lineage)
 
             for event in chunk:

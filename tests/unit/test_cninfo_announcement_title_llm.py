@@ -315,6 +315,71 @@ async def test_title_classifier_falls_back_to_event_requests_after_shared_failur
 
 
 @pytest.mark.asyncio
+async def test_title_classifier_isolates_and_retries_single_failed_event_in_shared_chunk():
+    class PartialEventCoverageClient:
+        def __init__(self):
+            self.calls = []
+
+        async def complete(self, request):
+            payload = json.loads(request.messages[1].content)
+            self.calls.append(payload)
+            events_in_req = payload["events"]
+            if len(events_in_req) > 1:
+                # Return only the first event, omitting event-2 (triggers per-event chunk_error)
+                first = events_in_req[0]
+                return _response([{
+                    "source_event_key": first["source_event_key"],
+                    "event_applicability": "effectful",
+                    "applicability_reason": "Distribution",
+                    "classifications": [{
+                        "announcement_id": first["announcements"][0]["announcement_id"],
+                        "relevance": "relevant",
+                        "announcement_role": "implementation",
+                        "confidence": 0.99,
+                        "reason": "Implementation notice",
+                    }],
+                }])
+            only = events_in_req[0]
+            return _response([{
+                "source_event_key": only["source_event_key"],
+                "event_applicability": "effectful",
+                "applicability_reason": "Distribution",
+                "classifications": [{
+                    "announcement_id": only["announcements"][0]["announcement_id"],
+                    "relevance": "relevant",
+                    "announcement_role": "implementation",
+                    "confidence": 0.95,
+                    "reason": "Isolated retry succeeded",
+                }],
+            }])
+
+    client = PartialEventCoverageClient()
+    second_event = {
+        **_event([{"announcement_id": "announcement-2", "title": "公告二"}]),
+        "instrument_id": "300212.SZ",
+        "source_event_key": "event-2",
+    }
+    classifier = CninfoAnnouncementTitleClassifier(
+        client, max_titles_per_request=10, max_concurrency=2
+    )
+
+    result = await classifier.classify(
+        [
+            _event([{"announcement_id": "announcement-1", "title": "公告一"}]),
+            second_event,
+        ],
+        tolerate_event_errors=True,
+    )
+
+    assert result.errors_by_event == {}
+    assert result.request_count == 2
+    assert result.isolated_retry_request_count == 1
+    assert result.isolated_retry_event_count == 1
+    assert set(result.decisions_by_event["event-1"]) == {"announcement-1"}
+    assert set(result.decisions_by_event["event-2"]) == {"announcement-2"}
+
+
+@pytest.mark.asyncio
 async def test_title_classifier_does_not_treat_holder_group_as_share_class_mismatch():
     client = SimpleNamespace(complete=AsyncMock(return_value=_response([{
         "source_event_key": "event-1",

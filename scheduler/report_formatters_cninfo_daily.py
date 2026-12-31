@@ -295,7 +295,21 @@ def _format_cninfo_primary_daily_report(result: Dict[str, Any]) -> str:
         if error_count:
             cninfo_parts.append(f"{error_count} 个错误")
         if partial_missing:
-            cninfo_parts.append(f"缺字段 {partial_missing} 只")
+            resolved_partial = len(
+                cninfo_refresh.get("resolved_partial_instruments") or ()
+            )
+            unresolved_partial = cninfo_refresh.get(
+                "unresolved_partial_instruments"
+            )
+            if (
+                cninfo_status == "success"
+                and resolved_partial > 0
+                and isinstance(unresolved_partial, list)
+                and len(unresolved_partial) == 0
+            ):
+                cninfo_parts.append(f"缺字段 {partial_missing} 只（已审结）")
+            else:
+                cninfo_parts.append(f"缺字段 {partial_missing} 只")
         retry_targets = _daily_count(endpoint_metrics.get("final_retry_targets"))
         retry_recovered = _daily_count(endpoint_metrics.get("final_retry_recovered"))
         if retry_targets:

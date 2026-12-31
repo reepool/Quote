@@ -510,7 +510,10 @@ def select_daily_semantic_anomalies(
         if (
             bool(event.get("resolution_is_terminal"))
             and event_key not in changed_keys
-            and not exceptional_markers
+            and (
+                not exceptional_markers
+                or bool(event.get("has_manual_review"))
+            )
         ):
             continue
         reasons: list[str] = []
@@ -598,10 +601,32 @@ def associate_exceptional_announcements(
         except ValueError:
             return None
 
+    def _normalize_announcement_id(value: Any) -> str:
+        text = str(value or "").strip()
+        if text.lower().startswith("cninfo:"):
+            return text.split(":", 1)[1].strip()
+        return text
+
     def _match_event(
         candidates: Sequence[Mapping[str, Any]],
-        announcement_date: date,
+        announcement_date: date | None,
+        announcement_key: str = "",
     ) -> Mapping[str, Any] | None:
+        normalized_ann_id = _normalize_announcement_id(announcement_key)
+        if normalized_ann_id:
+            linked_matches = [
+                event
+                for event in candidates
+                if normalized_ann_id in {
+                    _normalize_announcement_id(item)
+                    for item in (event.get("linked_announcement_ids") or ())
+                    if str(item or "").strip()
+                }
+            ]
+            if len(linked_matches) == 1:
+                return linked_matches[0]
+        if announcement_date is None:
+            return None
         scored: list[tuple[int, int, Mapping[str, Any]]] = []
         for event in candidates:
             event_date_scores = [
@@ -659,8 +684,10 @@ def associate_exceptional_announcements(
                 _match_event(
                     events_by_instrument.get(normalized_instrument_id, ()),
                     announcement_date,
+                    announcement_key=announcement_key,
                 )
-                if normalized_instrument_id and announcement_date is not None
+                if normalized_instrument_id
+                and (announcement_date is not None or announcement_key)
                 else None
             )
             if matched_event is None:

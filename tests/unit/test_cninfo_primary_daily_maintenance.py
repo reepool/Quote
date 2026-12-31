@@ -2887,3 +2887,74 @@ async def test_canonical_merge_still_isolates_instrument_with_promoted_and_unres
     assert canonical["status"] == "partial"
     assert canonical["isolated_blocked_instrument_ids"] == ["000610.SZ"]
     assert canonical["actionable_retry_instrument_ids"] == ["000610.SZ"]
+
+
+@pytest.mark.asyncio
+async def test_daily_maintenance_treats_terminally_resolved_partial_missing_fields_as_success():
+    manager = _canonical_maintenance_manager([
+        {"instrument_id": "002620.SZ", "symbol": "002620", "exchange": "SZSE"},
+    ])
+    manager.backfill_a_share_cninfo_corporate_actions = AsyncMock(return_value={
+        "status": "partial",
+        "universe": {
+            "instrument_count": 1,
+            "completed_count": 1,
+            "pending_count": 0,
+        },
+        "counters": {
+            "requested_instruments": 1,
+            "partial_missing_fields": 1,
+            "indeterminate": 0,
+            "observations_inserted": 0,
+            "observations_changed": 0,
+            "observations_unchanged": 1,
+        },
+        "endpoint_metrics": {
+            "final_retry_targets": 0,
+            "final_retry_recovered": 0,
+            "final_retry_failed": 0,
+        },
+        "partial_instruments": ["002620.SZ"],
+        "errors": [],
+        "affected_instrument_ids": ["002620.SZ"],
+        "observed_event_keys": ["ev-002620"],
+        "persisted_event_keys": ["ev-002620"],
+        "persisted_event_keys_by_instrument": {"002620.SZ": ["ev-002620"]},
+    })
+    manager.db_ops.execute_read_query = AsyncMock(return_value=[{
+        "instrument_id": "002620.SZ",
+        "missing_total": 1,
+        "missing_unresolved": 0,
+    }])
+    clean_rebuild = {
+        "status": "success",
+        "cninfo_path": {"pending_count": 0, "pending_instrument_ids": []},
+        "tdx_path": {"pending_count": 0, "pending_instrument_ids": []},
+        "reconciliation": {"status": "success", "totals": {}},
+        "source_completeness": {
+            "cninfo": {"status": "success", "incomplete_instruments": 0},
+            "tdx_reference": {"status": "success", "incomplete_instruments": 0},
+        },
+        "candidate": {
+            "staging_series_version": "v1__staging__ok",
+            "incremental_merge_eligible": True,
+            "row_count": 10,
+            "blocked_segment_count": 0,
+            "blocked_instrument_ids": [],
+            "blocking_quality_gates": {"candidate_write_success": True},
+        },
+    }
+    manager.rebuild_cninfo_primary_adjustment_factors = AsyncMock(
+        side_effect=[clean_rebuild, clean_rebuild]
+    )
+
+    result = await manager.maintain_a_share_cninfo_primary_factors(
+        end_date="2026-12-08",
+        exchanges=["SSE", "SZSE"],
+        request_interval_seconds=0,
+    )
+
+    assert result["cninfo_refresh"]["status"] == "success"
+    assert result["cninfo_refresh"]["resolved_partial_instruments"] == ["002620.SZ"]
+    assert result["cninfo_refresh"]["unresolved_partial_instruments"] == []
+    assert result["status"] == "success"

@@ -552,6 +552,37 @@ async def test_classifier_rejects_probable_xdxr_family_divergence():
 
 
 @pytest.mark.asyncio
+async def test_classifier_accepts_known_canonical_family_refinement_for_probable_xdxr():
+    case = build_announcement_xdxr_cases({
+        "300212.SZ": [
+            _announcement(
+                "cninfo:1225741376",
+                "关于重整计划资本公积金转增股本除权事项的公告",
+                "2026-12-23",
+            )
+        ]
+    })[0]
+    assert case["action_family"] == "restructuring"
+    response = SimpleNamespace(
+        data={**_decision(case), "action_family": "distribution"},
+        model="fixture-model",
+        request_id="request-id",
+        request_hash="request-hash",
+        response_hash="response-hash",
+    )
+    client = SimpleNamespace(complete=AsyncMock(return_value=response))
+
+    decision = await CninfoAnnouncementXdxrClassifier(client).classify(
+        case,
+        [{**case["announcements"][0], "text": "公告正文"}],
+    )
+
+    assert decision["disposition"] == "probable_xdxr"
+    assert decision["action_family"] == "restructuring"
+    assert decision["llm_action_family"] == "distribution"
+
+
+@pytest.mark.asyncio
 async def test_document_loader_reuses_full_persisted_official_text():
     db_ops = SimpleNamespace(
         get_corporate_action_document_bundle=AsyncMock(return_value={

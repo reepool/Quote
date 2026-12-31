@@ -43,6 +43,9 @@ _ACTION_FAMILY_MARKERS = (
     ("capital_reduction", ("缩股", "减资", "减少注册资本")),
     ("share_cancellation", ("股份注销", "回购注销", "库存股注销")),
 )
+_KNOWN_ACTION_FAMILIES = frozenset(
+    family for family, _ in _ACTION_FAMILY_MARKERS
+) | {"capitalization"}
 
 _ROLE_MARKERS = (
     ("correction", 100, ("更正", "补充", "修订")),
@@ -665,13 +668,15 @@ class CninfoAnnouncementXdxrClassifier:
         decision_family = str(decision.get("action_family") or "").strip()
         case_family = str(case.get("action_family") or "").strip()
         if decision_family != case_family:
-            if str(decision.get("disposition") or "").strip() != "non_xdxr":
+            if (
+                str(decision.get("disposition") or "").strip() != "non_xdxr"
+                and decision_family not in _KNOWN_ACTION_FAMILIES
+            ):
                 raise ValueError("announcement XDXR action family mismatch")
-            # An excluding verdict judges the economic action from the full
-            # document text, so disagreement with the title-marker family is
-            # expected (e.g. lockup-listing titles tagged 股改). Keep the
-            # case's stable family and record the model's label instead of
-            # failing the case on every run.
+            # Keep the case's stable family and preserve the model's label when
+            # an excluding verdict or a valid canonical family refinement (e.g.
+            # restructuring -> distribution/capitalization) differs from the
+            # title-marker family.
             decision["action_family"] = case_family
             decision["llm_action_family"] = decision_family
         primary = str(decision.get("primary_announcement_key") or "").strip()
@@ -1091,6 +1096,7 @@ class CninfoAnnouncementXdxrDailyGovernanceService:
             }
             if case_keys & structured_announcement_keys:
                 case["routing_status"] = "structured_event_available"
+                case.pop("last_error", None)
             elif not retained_announcements and case.get(
                 "routing_status"
             ) not in TERMINAL_ROUTING_STATUSES:

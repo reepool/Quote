@@ -4206,3 +4206,67 @@ async def test_already_reviewed_restructuring_event_is_not_blocked_or_counted_as
     assert result["unresolved_asymmetric_events"] == []
     assert result["review_workload"]["remaining_manual_review"] == 0
     assert result["status"] == "success"
+
+
+@pytest.mark.asyncio
+async def test_reviewed_non_asymmetric_manual_outcome_does_not_inflate_remaining_manual_review():
+    from corporate_actions.resolution_candidate_helpers import CandidateRunTracker
+
+    result = {
+        "status": "success",
+        "counts": {"document_failures": 0},
+        "errors": [],
+        "auto_promotion": {
+            "eligible": 0,
+            "promoted": 0,
+            "dry_run_eligible": 0,
+            "failed": 0,
+            "skipped": 0,
+            "promoted_source_event_keys": [],
+            "reason_counts": {},
+            "samples": [],
+        },
+        "review_workload": {
+            "remaining_manual_review": 0,
+            "tiers": {
+                "auto_promoted": 0,
+                "auto_eligible": 0,
+                "machine_rework": 0,
+                "quick_review": 0,
+                "deep_review": 0,
+            },
+            "reason_codes": {},
+            "gate_signatures": {},
+        },
+        "unresolved_asymmetric_events": [],
+        "llm_metrics": {"latency_ms": {}},
+        "targets": {"next_target_offset": 1},
+    }
+    tracker = CandidateRunTracker(result, sample_limit=10)
+    # Event failed extraction as plain capitalization (not added to unresolved_asymmetric_events)
+    tracker.record_auto_promotion(
+        {
+            "source_event_key": "cdb22be3060a2ba7",
+            "status": "skipped",
+            "reason": "manual_required",
+            "eligible": False,
+        },
+        fallback_tier="deep_review",
+    )
+    assert result["review_workload"]["tiers"]["deep_review"] == 1
+    db_ops = SimpleNamespace(
+        get_corporate_action_resolution_reviews=AsyncMock(
+            return_value={"items": [{"review_id": 368, "decision": "resolved"}]}
+        )
+    )
+
+    finalized = await tracker.finalize(
+        db_ops=db_ops,
+        run_id="run-1",
+        batch=[{"source_event_key": "cdb22be3060a2ba7"}],
+        has_more=False,
+    )
+
+    assert finalized["review_workload"]["tiers"]["deep_review"] == 0
+    assert finalized["review_workload"]["remaining_manual_review"] == 0
+    assert finalized["status"] == "success"

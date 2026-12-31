@@ -430,6 +430,53 @@ def test_exceptional_terminal_event_is_reselected_for_semantic_governance():
     ]
 
 
+def test_manually_reviewed_terminal_event_skips_exceptional_reselection_unless_changed():
+    event = {
+        "instrument_id": "300212.SZ",
+        "source_event_key": "reviewed-restructuring",
+        "quality_status": "partial_missing_ex_date",
+        "resolution_is_terminal": 1,
+        "has_manual_review": 1,
+    }
+    skipped = select_daily_semantic_anomalies(
+        [event],
+        exceptional_markers_by_event={"reviewed-restructuring": ["重整"]},
+    )
+    assert skipped["candidate_count"] == 0
+
+    reselected = select_daily_semantic_anomalies(
+        [event],
+        exceptional_markers_by_event={"reviewed-restructuring": ["重整"]},
+        changed_event_keys=["reviewed-restructuring"],
+    )
+    assert reselected["source_event_keys"] == ["reviewed-restructuring"]
+
+
+def test_exceptional_association_matches_linked_announcement_id_beyond_date_distance():
+    result = associate_exceptional_announcements(
+        [{
+            "instrument_id": "300212.SZ",
+            "source_event_key": "event-300212",
+            "quality_status": "partial_missing_ex_date",
+            "announcement_date": date(2026, 12, 25),
+            "record_date": date(2026, 12, 30),
+            "linked_announcement_ids": ["1225741376"],
+        }],
+        exceptional_announcements_by_instrument={
+            "300212.SZ": [{
+                "announcement_key": "cninfo:1225741376",
+                "announcement_date": "2026-12-23",
+                "exceptional_markers": ["重整"],
+            }],
+        },
+    )
+    assert result["unmatched_announcements"] == []
+    assert result["unmatched_instrument_ids"] == []
+    assert result["announcement_keys_by_event"] == {
+        "event-300212": ["cninfo:1225741376"]
+    }
+
+
 def test_exceptional_association_reports_unmatched_instrument():
     result = associate_exceptional_announcements(
         [{

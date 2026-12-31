@@ -862,6 +862,101 @@ async def maintain_a_share_cninfo_primary_factors(
                 "error": str(exc),
             }
 
+    # If CNInfo refresh is "partial" solely due to partial_missing_fields
+    # (e.g., non-ex-right restructuring capitalizations where CNInfo never
+    # publishes ex_date) and every such instrument's missing-ex_date events
+    # are already terminally resolved in corporate_action_resolution_states,
+    # do not degrade the daily operational status to "partial".
+    cninfo_counters = cninfo_result.get("counters") or {}
+    cninfo_endpoint_metrics = cninfo_result.get("endpoint_metrics") or {}
+    cninfo_partial_ids = sorted({
+        str(item).strip()
+        for item in (cninfo_result.get("partial_instruments") or ())
+        if str(item).strip()
+    })
+    cninfo_missing_fields_only = (
+        str(cninfo_result.get("status") or "").strip().lower() == "partial"
+        and bool(cninfo_partial_ids)
+        and not (cninfo_result.get("errors") or [])
+        and int(cninfo_counters.get("indeterminate") or 0) == 0
+        and int(cninfo_endpoint_metrics.get("final_retry_failed") or 0) == 0
+        and int((cninfo_result.get("universe") or {}).get("pending_count") or 0)
+        == 0
+    )
+    if cninfo_missing_fields_only:
+        read_query = getattr(service.db_ops, "execute_read_query", None)
+        if callable(read_query):
+            try:
+                resolved_partial_ids: Set[str] = set()
+                for offset in range(0, len(cninfo_partial_ids), 200):
+                    chunk = cninfo_partial_ids[offset: offset + 200]
+                    params = {
+                        f"inst_{idx}": inst_id
+                        for idx, inst_id in enumerate(chunk)
+                    }
+                    placeholders = ", ".join(
+                        f":inst_{idx}" for idx in range(len(chunk))
+                    )
+                    rows = read_query(
+                        f"""
+                        SELECT obs.instrument_id,
+                               COUNT(*) AS missing_total,
+                               SUM(
+                                   CASE
+                                       WHEN EXISTS (
+                                           SELECT 1
+                                           FROM corporate_action_resolution_states AS st
+                                           WHERE st.instrument_id = obs.instrument_id
+                                             AND st.source_event_key = obs.source_event_key
+                                             AND st.is_terminal = 1
+                                       ) THEN 0
+                                       ELSE 1
+                                   END
+                               ) AS missing_unresolved
+                        FROM corporate_action_observations AS obs
+                        WHERE obs.source = 'cninfo'
+                          AND obs.is_current = 1
+                          AND obs.instrument_id IN ({placeholders})
+                          AND (obs.ex_date IS NULL OR obs.quality_status LIKE 'partial_%')
+                        GROUP BY obs.instrument_id
+                        """,
+                        params,
+                    )
+                    if inspect.isawaitable(rows):
+                        rows = await rows
+                    for row in rows or ():
+                        if not isinstance(row, Mapping):
+                            continue
+                        inst_id = str(row.get("instrument_id") or "").strip()
+                        missing_total = int(row.get("missing_total") or 0)
+                        missing_unresolved = int(
+                            row.get("missing_unresolved") or 0
+                        )
+                        if (
+                            inst_id
+                            and missing_total > 0
+                            and missing_unresolved == 0
+                        ):
+                            resolved_partial_ids.add(inst_id)
+                unresolved_partial_ids = sorted(
+                    set(cninfo_partial_ids) - resolved_partial_ids
+                )
+                cninfo_result["resolved_partial_instruments"] = sorted(
+                    resolved_partial_ids
+                )
+                cninfo_result["unresolved_partial_instruments"] = (
+                    unresolved_partial_ids
+                )
+                if not unresolved_partial_ids and resolved_partial_ids:
+                    cninfo_result["status"] = "success"
+            except Exception as exc:
+                logger.warning(
+                    "[CorporateActionObservationService] Failed to verify "
+                    "terminal resolution for partial_missing_fields "
+                    "instruments (failing closed): %s",
+                    exc,
+                )
+
     operational_statuses = {
         str(discovery_result.get("status")),
         str(cninfo_result.get("status")),

@@ -978,18 +978,27 @@ class CandidateRunTracker:
 
     async def filter_reviewed_unresolved_asymmetric(self, db_ops: Any) -> None:
         candidates = self.result.get("unresolved_asymmetric_events") or []
-        if not candidates:
+        candidate_keys = {
+            str(item.get("source_event_key") or "").strip()
+            for item in candidates
+            if isinstance(item, Mapping)
+            and str(item.get("source_event_key") or "").strip()
+        }
+        manual_keys = {
+            str(event_key).strip()
+            for event_key in self.manual_tier_by_event_key
+            if str(event_key).strip()
+        }
+        keys_to_check = sorted(candidate_keys | manual_keys)
+        if not keys_to_check:
             return
         review_loader = getattr(
             db_ops, "get_corporate_action_resolution_reviews", None
         )
         if not callable(review_loader):
             return
-        remaining = []
-        for item in candidates:
-            event_key = str(item.get("source_event_key") or "").strip()
-            if not event_key:
-                continue
+        reviewed_keys: set[str] = set()
+        for event_key in keys_to_check:
             try:
                 existing = await review_loader(
                     source_event_key=event_key,
@@ -1007,24 +1016,30 @@ class CandidateRunTracker:
                     for rev in review_items
                     if isinstance(rev, Mapping)
                 ):
-                    recorded_tier = self.manual_tier_by_event_key.pop(
-                        event_key, None
-                    )
-                    if recorded_tier:
-                        tiers = self.result["review_workload"]["tiers"]
-                        tiers[recorded_tier] = max(
-                            0, int(tiers.get(recorded_tier, 0)) - 1
-                        )
-                    continue
+                    reviewed_keys.add(event_key)
             except Exception as exc:
                 logger.warning(
                     "[CorporateActionResolution] Review lookup failed while filtering "
-                    "unresolved asymmetric event=%s (failing closed): %s",
+                    "reviewed manual event=%s (failing closed): %s",
                     event_key,
                     exc,
                 )
-            remaining.append(item)
-        self.result["unresolved_asymmetric_events"] = remaining
+        if not reviewed_keys:
+            return
+        for event_key in reviewed_keys:
+            recorded_tier = self.manual_tier_by_event_key.pop(event_key, None)
+            if recorded_tier:
+                tiers = self.result["review_workload"]["tiers"]
+                tiers[recorded_tier] = max(
+                    0, int(tiers.get(recorded_tier, 0)) - 1
+                )
+        if candidates:
+            self.result["unresolved_asymmetric_events"] = [
+                item
+                for item in candidates
+                if str(item.get("source_event_key") or "").strip()
+                not in reviewed_keys
+            ]
 
     def record_auto_promotion(
         self,

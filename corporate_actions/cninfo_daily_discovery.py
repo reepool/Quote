@@ -1182,7 +1182,7 @@ async def load_cninfo_daily_semantic_events(
         placeholders = ", ".join(
             f":event_key_{index}" for index in range(len(chunk))
         )
-        rows.extend(await service.db_ops.execute_read_query(
+        chunk_rows = await service.db_ops.execute_read_query(
             f"""
             SELECT instrument_id, source_event_key, quality_status,
                    announcement_date, record_date, ex_date, pay_date,
@@ -1193,7 +1193,14 @@ async def load_cninfo_daily_semantic_events(
                        WHERE state.instrument_id = observation.instrument_id
                          AND state.source_event_key = observation.source_event_key
                          AND state.is_terminal = 1
-                   ) AS resolution_is_terminal
+                   ) AS resolution_is_terminal,
+                   EXISTS (
+                       SELECT 1
+                       FROM corporate_action_resolution_reviews AS review
+                       WHERE review.instrument_id = observation.instrument_id
+                         AND review.source_event_key = observation.source_event_key
+                         AND lower(review.decision) IN ('resolved', 'rejected')
+                   ) AS has_manual_review
             FROM corporate_action_observations AS observation
             WHERE observation.source = 'cninfo'
               AND observation.is_current = 1
@@ -1202,7 +1209,38 @@ async def load_cninfo_daily_semantic_events(
                      observation.source_event_key
             """,
             params,
-        ))
+        )
+        linked_by_event: Dict[str, Set[str]] = defaultdict(set)
+        if chunk_rows:
+            try:
+                evidence_rows = await service.db_ops.execute_read_query(
+                    f"""
+                    SELECT source_event_key, announcement_id
+                    FROM corporate_action_effective_date_evidence
+                    WHERE source_event_key IN ({placeholders})
+                      AND announcement_id IS NOT NULL
+                      AND TRIM(announcement_id) != ''
+                    """,
+                    params,
+                )
+                for ev_row in evidence_rows or ():
+                    ev_key = str(ev_row.get("source_event_key") or "").strip()
+                    ann_id = str(ev_row.get("announcement_id") or "").strip()
+                    if ev_key and ann_id:
+                        linked_by_event[ev_key].add(ann_id)
+            except Exception as exc:
+                logger.warning(
+                    "[CorporateActionObservationService] Failed to load linked "
+                    "announcement evidence ids for daily semantic events: %s",
+                    exc,
+                )
+        for row in chunk_rows:
+            row_copy = dict(row)
+            ev_key = str(row_copy.get("source_event_key") or "").strip()
+            linked_ids = sorted(linked_by_event.get(ev_key, ()))
+            if linked_ids:
+                row_copy["linked_announcement_ids"] = linked_ids
+            rows.append(row_copy)
     return rows
 
 
