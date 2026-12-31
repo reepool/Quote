@@ -370,7 +370,16 @@ class TestSourceFactoryRouting:
     async def test_get_daily_data_allows_backup_for_index_short_range(self):
         start_date = datetime(2026, 4, 12)
         end_date = datetime(2026, 4, 13)
-        expected = [{'instrument_id': '000300.SH', 'time': end_date}]
+        expected = [
+            {
+                'instrument_id': '000300.SH',
+                'time': end_date,
+                'open': 3800.0,
+                'high': 3810.0,
+                'low': 3790.0,
+                'close': 3805.0,
+            }
+        ]
 
         self.factory.db_ops.get_trading_days = AsyncMock(return_value=[end_date.date()])
         self.baostock.get_daily_data.return_value = []

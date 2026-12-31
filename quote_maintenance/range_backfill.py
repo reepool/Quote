@@ -11,7 +11,7 @@ from instrument_master_governance import build_master_governance_pre_step
 from utils.date_utils import DateUtils, get_shanghai_time
 from utils.sync_contracts import ExecutionResult, SyncMode
 
-from .models import coerce_date
+from .models import coerce_date, rows_cover_date
 from .reporting import (
     empty_official_retry_stats,
     patch_integrity_sample,
@@ -160,7 +160,38 @@ class RangeBackfillMixin:
                 exchange_result["changelog_stats"][stat_key] += val
                 update_results["changelog_stats"][stat_key] += val
 
-            quotes_added = len(prepared_data)
+            if _retry_filter.rejected_count:
+                exchange_result["integrity_stats"]["calendar_rejected_bars"] += _retry_filter.rejected_count
+                update_results["integrity_stats"]["calendar_rejected_bars"] += _retry_filter.rejected_count
+            admitted_rows = list(_retry_filter.admitted)
+            if not admitted_rows or (
+                end_date is not None
+                and not rows_cover_date(
+                    admitted_rows,
+                    end_date,
+                    exchange=exchange,
+                    instrument_type=instrument.get("type", "stock"),
+                )
+            ):
+                stats["still_unresolved"] += 1
+                retry_reason = "empty" if not admitted_rows else "target_date_missing"
+                retry_patch = {
+                    "official_retry": retry_reason,
+                    "stale_source": bool(
+                        isinstance(source_diagnostic, dict) and source_diagnostic.get("stale_source")
+                    ),
+                    "transport_error": bool(
+                        isinstance(source_diagnostic, dict)
+                        and source_diagnostic.get("transport_error")
+                    ),
+                }
+                if rejected_count:
+                    retry_patch["quality_rejected"] = rejected_count
+                patch_integrity_sample(update_results["integrity_stats"], instrument_id, retry_patch)
+                patch_integrity_sample(exchange_result["integrity_stats"], instrument_id, retry_patch)
+                continue
+
+            quotes_added = len(admitted_rows)
             exchange_result["quotes_added"] += quotes_added
             update_results["total_quotes_added"] += quotes_added
             exchange_result["success_count"] += 1

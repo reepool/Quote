@@ -212,6 +212,43 @@ def coerce_date(value: Any) -> Optional[date]:
         return None
 
 
+def rows_cover_date(
+    rows: Any,
+    expected_date: Optional[date],
+    *,
+    exchange: Optional[str] = None,
+    instrument_type: str = "stock",
+) -> bool:
+    """Return True when at least one row maps to ``expected_date``."""
+    if expected_date is None or not rows:
+        return False
+    from utils.equity_trading_calendar import (
+        is_equity_calendar_exchange,
+        is_equity_instrument_type,
+        normalize_exchange_local_date,
+    )
+
+    use_exchange_local_date = (
+        bool(exchange)
+        and is_equity_calendar_exchange(str(exchange).upper())
+        and is_equity_instrument_type(instrument_type)
+    )
+    for row in rows:
+        if not isinstance(row, dict):
+            continue
+        raw_ts = row.get("time")
+        if raw_ts is None:
+            raw_ts = row.get("date") or row.get("trade_date")
+        row_date = (
+            normalize_exchange_local_date(raw_ts, str(exchange).upper())
+            if use_exchange_local_date
+            else coerce_date(raw_ts)
+        )
+        if row_date == expected_date:
+            return True
+    return False
+
+
 def normalize_instrument_id(
     raw_id: str,
     *,
@@ -248,4 +285,5 @@ __all__ = [
     "coerce_date",
     "date_text",
     "normalize_instrument_id",
+    "rows_cover_date",
 ]

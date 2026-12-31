@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 from datetime import date, datetime
+import math
 from typing import Any, Dict, Iterable, List, Optional, Sequence
 
 from utils import ds_logger
@@ -667,6 +668,27 @@ class _SourceRouterMixin:
                 return False
         return True
 
+    @staticmethod
+    def _has_valid_ohlc(quote: Dict[str, Any]) -> bool:
+        """Check that a bar has finite positive OHLC values with valid bounds."""
+        if not isinstance(quote, dict):
+            return False
+        try:
+            open_price = float(quote["open"])
+            high_price = float(quote["high"])
+            low_price = float(quote["low"])
+            close_price = float(quote["close"])
+        except (KeyError, TypeError, ValueError, OverflowError):
+            return False
+        if not all(
+            math.isfinite(val) and val > 0
+            for val in (open_price, high_price, low_price, close_price)
+        ):
+            return False
+        return (low_price <= open_price <= high_price) and (
+            low_price <= close_price <= high_price
+        )
+
     async def _validate_daily_date_coverage(
         self,
         data: List[Dict[str, Any]],
@@ -736,6 +758,18 @@ class _SourceRouterMixin:
                 expected_date=expected_date,
                 symbol=symbol,
                 latest_date=latest_date,
+            )
+            return False
+        expected_rows = [
+            item for item in data or []
+            if self._quote_date(item.get("time")) == expected_date
+        ]
+        if expected_rows and not any(self._has_valid_ohlc(item) for item in expected_rows):
+            ds_logger.warning(
+                "[DataSourceFactory] Invalid OHLC for expected_trading_day=%s from %s for %s; trying fallback",
+                expected_date,
+                source_name,
+                symbol,
             )
             return False
         self._record_daily_source_coverage_success(

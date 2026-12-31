@@ -565,6 +565,22 @@ class AkShareSource(BaseDataSource):
         akshare_logger.warning(f"[{self.name}] Invalid A-share symbol format: {symbol}")
         return None
 
+    @staticmethod
+    def _to_finite_float(value: Any) -> Optional[float]:
+        """Convert value to a finite float, returning None for missing/invalid values."""
+        if value is None:
+            return None
+        try:
+            if pd.isna(value):
+                return None
+        except (TypeError, ValueError):
+            pass
+        try:
+            result = float(value)
+        except (TypeError, ValueError, OverflowError):
+            return None
+        return result if math.isfinite(result) else None
+
     def _enhance_quote_data(self, quote_data: Dict, row_data: pd.Series,
                            previous_close: float = None) -> Dict:
         """增强报价数据，添加缺失字段以匹配Baostock格式"""
@@ -574,26 +590,53 @@ class AkShareSource(BaseDataSource):
         enhanced['tradestatus'] = 1  # 默认正常交易
         enhanced['source'] = 'akshare'
 
-        # 前收盘价处理
-        if previous_close and previous_close > 0:
-            enhanced['pre_close'] = previous_close
+        close_val = self._to_finite_float(enhanced.get('close'))
+        close_val = close_val if close_val is not None else 0.0
+        prev_close_val = self._to_finite_float(previous_close)
+        change_amount_val = (
+            self._to_finite_float(row_data['change_amount'])
+            if 'change_amount' in row_data
+            else None
+        )
+
+        # 前收盘价与涨跌额处理
+        has_explicit_change = 'change' in enhanced and self._to_finite_float(enhanced['change']) is not None
+        if prev_close_val is not None and prev_close_val > 0:
+            enhanced['pre_close'] = prev_close_val
+            if has_explicit_change:
+                enhanced['change'] = float(enhanced['change'])
+            else:
+                enhanced['change'] = round(close_val - prev_close_val, 6)
+        elif change_amount_val is not None:
+            if has_explicit_change:
+                enhanced['change'] = float(enhanced['change'])
+            else:
+                enhanced['change'] = round(change_amount_val, 6)
+            derived_pre_close = round(close_val - change_amount_val, 6)
+            if close_val > 0 and derived_pre_close > 0:
+                enhanced['pre_close'] = derived_pre_close
+            else:
+                enhanced['pre_close'] = 0.0
         else:
             enhanced['pre_close'] = 0.0
-
-        # 涨跌额计算
-        if 'change' not in enhanced and enhanced['pre_close'] > 0:
-            enhanced['change'] = enhanced['close'] - enhanced['pre_close']
-        else:
-            enhanced['change'] = 0.0
+            if has_explicit_change:
+                enhanced['change'] = float(enhanced['change'])
+            else:
+                enhanced['change'] = 0.0
 
         # 涨跌幅处理
         if 'pct_change' not in enhanced:
-            if 'change_pct' in row_data and pd.notna(row_data['change_pct']):
+            change_pct_val = (
+                self._to_finite_float(row_data['change_pct'])
+                if 'change_pct' in row_data
+                else None
+            )
+            if change_pct_val is not None:
                 # AkShare可能直接提供涨跌幅
-                enhanced['pct_change'] = float(row_data['change_pct'])
+                enhanced['pct_change'] = change_pct_val
             elif enhanced['pre_close'] > 0:
                 # 计算涨跌幅
-                enhanced['pct_change'] = (enhanced['close'] - enhanced['pre_close']) / enhanced['pre_close'] * 100
+                enhanced['pct_change'] = (close_val - enhanced['pre_close']) / enhanced['pre_close'] * 100
             else:
                 enhanced['pct_change'] = 0.0
         else:

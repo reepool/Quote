@@ -25,6 +25,7 @@ from .models import (
     QuoteUpdateCommand,
     coerce_date,
     normalize_instrument_id,
+    rows_cover_date,
 )
 from .quote_preparation import QuotePreparationService
 from .repair_universe import RepairUniverseGovernor
@@ -771,6 +772,77 @@ class QuoteMaintenanceService(HistoricalDownloadMixin, RangeBackfillMixin):
                                             "quotes_added": len(prepared_data),
                                         },
                                     )
+                                has_target_date = rows_cover_date(
+                                    prepared_data,
+                                    target_date,
+                                    exchange=exchange,
+                                    instrument_type=instrument.get("type", "stock"),
+                                )
+                                if not has_target_date:
+                                    master_exempt = instrument.get("trading_status") not in (None, 1)
+                                    suspension_exempt = False
+                                    if (
+                                        not master_exempt
+                                        and is_a_stock
+                                        and instrument.get("type", "stock") == "stock"
+                                        and not rejected_count
+                                    ):
+                                        suspension_exempt = (
+                                            await self.preparation.is_latest_quote_suspended(
+                                                instrument["instrument_id"], latest_date
+                                            )
+                                        )
+                                    if master_exempt or suspension_exempt:
+                                        exchange_result["integrity_stats"]["legitimate_no_quote"] += 1
+                                        update_results["integrity_stats"]["legitimate_no_quote"] += 1
+                                    else:
+                                        exchange_result["integrity_stats"]["empty_unresolved"] += 1
+                                        update_results["integrity_stats"]["empty_unresolved"] += 1
+                                        self.preparation.adjust_daily_instrument_failure_counts(
+                                            exchange_result, update_results, instrument, 1
+                                        )
+                                        _record_sample(
+                                            "integrity_stats",
+                                            exchange_result,
+                                            {
+                                                "instrument_id": instrument.get("instrument_id"),
+                                                "symbol": instrument.get("symbol"),
+                                                "exchange": exchange,
+                                                "category": "empty_unresolved",
+                                                "target_date_missing": True,
+                                                "quality_rejected": rejected_count,
+                                                "skipped_sources": list(
+                                                    source_diagnostic.get("skipped_sources") or []
+                                                )
+                                                if isinstance(source_diagnostic, dict)
+                                                else [],
+                                                "probed_sources": list(
+                                                    source_diagnostic.get("probed_sources") or []
+                                                )
+                                                if isinstance(source_diagnostic, dict)
+                                                else [],
+                                                "stale_source": bool(
+                                                    isinstance(source_diagnostic, dict)
+                                                    and source_diagnostic.get("stale_source")
+                                                ),
+                                                "transport_error": bool(
+                                                    isinstance(source_diagnostic, dict)
+                                                    and source_diagnostic.get("transport_error")
+                                                ),
+                                            },
+                                        )
+                                        if exchange in retry_config["exchanges"]:
+                                            empty_unresolved_retries.append(
+                                                {
+                                                    "exchange": exchange,
+                                                    "instrument": instrument,
+                                                    "fetch_start_date": fetch_start_date,
+                                                    "end_date": end_date,
+                                                    "is_catchup": is_catchup,
+                                                    "window": window,
+                                                }
+                                            )
+                                    continue
                                 exchange_result["success_count"] += 1
                                 update_results["success_count"] += 1
 

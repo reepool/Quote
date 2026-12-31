@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 from datetime import date, datetime, timedelta
+import math
 from typing import Any, Callable, Dict, List, Optional, Union
 
 import pandas as pd
@@ -525,6 +526,45 @@ class DailyQuoteRepository(QuoteRepositoryBase):
                                 "source": existing.source,
                             }
                         )
+
+                        # Protect existing valid pre_close/change from zero/missing placeholders
+                        # produced by short fetch windows when close price has not changed.
+                        incoming_pre_close = payload.get("pre_close")
+                        existing_pre_close = existing.pre_close
+                        incoming_close = payload.get("close")
+                        existing_close = existing.close
+                        if (
+                            (incoming_pre_close is None or float(incoming_pre_close) <= 0)
+                            and existing_pre_close is not None
+                            and float(existing_pre_close) > 0
+                            and incoming_close is not None
+                            and existing_close is not None
+                            and math.isclose(
+                                float(incoming_close),
+                                float(existing_close),
+                                rel_tol=0.0,
+                                abs_tol=1e-9,
+                            )
+                        ):
+                            payload["pre_close"] = existing_pre_close
+                            incoming_change = payload.get("change")
+                            if incoming_change is None or float(incoming_change) == 0.0:
+                                expected_change = round(
+                                    float(incoming_close) - float(existing_pre_close), 6
+                                )
+                                if (
+                                    existing.change is not None
+                                    and math.isclose(
+                                        float(existing.change),
+                                        expected_change,
+                                        rel_tol=0.0,
+                                        abs_tol=1e-6,
+                                    )
+                                ):
+                                    payload["change"] = existing.change
+                                else:
+                                    payload["change"] = expected_change
+                            payload["row_hash"] = daily_quote_hash(payload)
 
                         if old_hash == payload["row_hash"]:
                             if existing.row_hash is None:
