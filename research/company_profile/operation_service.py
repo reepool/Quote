@@ -1,0 +1,1057 @@
+"""CompanyProfileTaskService application owner for preview, run, status, pause, and resume."""
+
+from __future__ import annotations
+
+import logging
+import hashlib
+import json
+import time
+import uuid
+import sys
+from collections.abc import Callable, Mapping, Sequence
+from pathlib import Path
+from research.company_profile.candidate_registry import AShareCandidateRegistry
+from research.company_profile.contracts import SemanticProvider
+from research.company_profile.execution import (
+    DEFAULT_TOTAL_TOKEN_BUDGET,
+    default_processing_identity,
+)
+from research.company_profile.models import PRODUCTION_AUTHORIZATION
+from research.company_profile.reads import CompanyProfileReadService
+from research.company_profile.record_models import (
+    COMMON_CORE_STORAGE_NAMESPACE,
+    COMMON_CORE_WRITER_NAME,
+)
+from research.company_profile.runtime import (
+    CompanyProfileResearchWriter,
+    CompanyProfileStageRuntime,
+)
+from research.company_profile.work_infra import (
+    BusinessProfileWorkRepository,
+    CompanyProfileWorkQueueRunner,
+    StageBudget,
+    WORK_STAGES,
+    _stable_hash,
+    ensure_business_profile_storage_ready,
+    get_business_profile_write_coordinator,
+    versioned_work_identity_hash,
+)
+from research.company_profile.workpaper import (
+    SOURCE_ACQUISITION_FLAG,
+    SOURCE_ACQUISITION_POLICY,
+    SOURCE_FOLLOW_UP_FLAG,
+    SOURCE_REQUEST_CONTEXT_FLAG,
+)
+from typing import Any
+from utils.llm.budget import LlmRunBudget
+from utils.llm.errors import LlmDeadlineExceededError
+
+from .operation_sources import (
+    CompanyProfileTaskControl,
+    DEFAULT_CHECKPOINT_ROOT,
+    DEFAULT_MAX_ELAPSED_SECONDS,
+    DEFAULT_MAX_ITEMS,
+    DEFAULT_OUTPUT_ROOT,
+    OfficialAnnualReportPageSource,
+    PUBLISHED_ACTIONS,
+    PUBLISHED_TASK_NAME,
+    _knowledge_cutoff,
+    _normalize_instrument_ids,
+    _resolve_shared_asset_access,
+    published_task_catalog,
+)
+
+logger = logging.getLogger("research.company_profile.operations")
+
+def _facade():
+    mod = sys.modules.get('research.company_profile.operations')
+    if mod is not None:
+        return mod
+    from . import operations
+    return operations
+
+
+class CompanyProfileTaskService:
+    """Own preview/run/status/pause/resume for company_profile_common_core."""
+
+    def __init__(
+        self,
+        *,
+        storage: Any,
+        output_root: str | Path = DEFAULT_OUTPUT_ROOT,
+        checkpoint_root: str | Path = DEFAULT_CHECKPOINT_ROOT,
+        page_source: Callable[[Mapping[str, Any]], Mapping[str, Any] | None]
+        | None = None,
+        provider: SemanticProvider | None = None,
+        token_budget: int = DEFAULT_TOTAL_TOKEN_BUDGET,
+        shared_asset_access: Any | None = None,
+        candidate_registry: AShareCandidateRegistry | None = None,
+        live_plan: Any = None,
+        processing_identity: Mapping[str, Any] | None = None,
+        plan_directory: str | Path | None = None,
+        execution_budget: LlmRunBudget | None = None,
+    ) -> None:
+        self.storage = storage
+        self.execution_budget = execution_budget
+        self.output_root = Path(output_root)
+        self.checkpoint_root = Path(checkpoint_root)
+        self.provider = provider
+        self.token_budget = max(0, int(token_budget))
+        self.candidate_registry = candidate_registry
+        self.live_plan = live_plan
+        self.plan_directory = None if plan_directory is None else Path(plan_directory)
+        self.processing_identity = (
+            dict(processing_identity)
+            if processing_identity
+            else default_processing_identity()
+        )
+        self.processing_identity_hash = _stable_hash(self.processing_identity)
+        ensure_business_profile_storage_ready(storage)
+        self.repository = BusinessProfileWorkRepository(
+            storage,
+            checkpoint_root=self.checkpoint_root,
+            shared_asset_access=shared_asset_access
+            or _resolve_shared_asset_access(storage),
+        )
+        self.page_source = page_source or OfficialAnnualReportPageSource(
+            self.repository
+        )
+        self.writer = CompanyProfileResearchWriter(
+            self.output_root,
+            checkpoint_root=self.checkpoint_root,
+        )
+        self.reads = CompanyProfileReadService(
+            self.output_root,
+            protected_export_roots=(
+                self.output_root / COMMON_CORE_STORAGE_NAMESPACE,
+                self.checkpoint_root,
+            ),
+        )
+        self.control = CompanyProfileTaskControl(self.checkpoint_root)
+        self.runtime = CompanyProfileStageRuntime(
+            writer=self.writer,
+            provider=provider,
+            page_source=self.page_source,
+            token_budget=self.token_budget,
+            execution_budget=execution_budget,
+        )
+        self.production = CompanyProfileWorkQueueRunner(
+            repository=self.repository,
+            stage_runner=self.runtime,
+            write_coordinator=get_business_profile_write_coordinator(storage),
+            lease_seconds=30,
+        )
+
+    def pause(self, *, reason: str = "operator_request") -> dict[str, Any]:
+        control = self.control.request_stop(reason=reason)
+        return self._payload(
+            action="pause",
+            state=str(control.get("state") or "paused"),
+            reason=reason,
+            control=control,
+        )
+
+    async def execute_review_recovery(
+        self, plan: Mapping[str, Any], *, knowledge_cutoff: str | None = None,
+        max_elapsed_seconds: float = DEFAULT_MAX_ELAPSED_SECONDS,
+    ) -> dict[str, Any]:
+        """Execute one bounded saved plan through the original queue and writer."""
+        from .reads import _record_processing_identity
+        from .models import ReportIdentity
+        from .runtime import CompanyProfileRuntimeRecordV3
+        from .workpaper_review import (ReviewRecoveryLink, prepare_review_recovery, workpaper_hash,
+            CURRENT_DRAFT_REVIEW_POLICY, METRIC_LIMIT_POLICY, RECOVERED_REPAIR_POLICY,
+            SAVED_REVIEW_RESUME_POLICY, SAVED_WIRE_FOLLOWUP_POLICY, REVIEW_OWNER_BINDING_FLAG, REVIEW_OWNER_BINDING_POLICY)
+
+        instrument = str(plan.get("instrument_id") or "")
+        base = self.reads._latest_by_instrument(work_id=plan.get("reading_work_id"), include_enrichments=True).get(instrument)
+        if (not isinstance(base, CompanyProfileRuntimeRecordV3)
+            or base.report.model_dump(mode="json") != plan.get("report")
+            or workpaper_hash(base.workpaper) != plan.get("workpaper_sha256")):
+            raise ValueError("review recovery reading/report/hash changed")
+        source_recheck_policy = plan.get("source_recheck_policy")
+        saved_response = source_recheck_policy in {SAVED_REVIEW_RESUME_POLICY, SAVED_WIRE_FOLLOWUP_POLICY}
+        if saved_response and self.processing_identity.get(REVIEW_OWNER_BINDING_FLAG) != REVIEW_OWNER_BINDING_POLICY:
+            raise ValueError("saved response resume requires its explicit owner binding policy")
+        is_current = source_recheck_policy == CURRENT_DRAFT_REVIEW_POLICY
+        recovered = source_recheck_policy == RECOVERED_REPAIR_POLICY
+        saved_identity = _record_processing_identity(base)
+        continuing_current = source_recheck_policy is None and saved_identity.get("source_recheck_policy") == CURRENT_DRAFT_REVIEW_POLICY
+        old_link = ReviewRecoveryLink.model_validate(saved_identity["workpaper_review_recovery"]) if continuing_current or recovered else None
+        link = ReviewRecoveryLink(request_id=plan.get("request_id"), base_work_id=base.work_id,
+            base_workpaper_sha256=workpaper_hash(base.workpaper), report=base.report,
+            plan_sha256=_stable_hash(dict(plan)), prior_use_review=base.workpaper.use_review,
+            current_draft_policy=RECOVERED_REPAIR_POLICY if recovered else CURRENT_DRAFT_REVIEW_POLICY if is_current or continuing_current else None,
+            prior_quality_review=base.workpaper.quality_review if is_current or continuing_current or recovered else None,
+            current_seed_work_id=(old_link.current_seed_work_id or old_link.base_work_id) if old_link else None,
+            current_seed_workpaper_sha256=(old_link.current_seed_workpaper_sha256 or old_link.base_workpaper_sha256) if old_link else None)
+        for path in self.reads.namespace_root.glob("*.json"):
+            try:
+                prior = CompanyProfileRuntimeRecordV3.model_validate_json(path.read_text(encoding="utf-8"))
+                raw = _record_processing_identity(prior).get("workpaper_review_recovery")
+                saved = ReviewRecoveryLink.model_validate(raw) if raw else None
+            except (OSError, ValueError):
+                continue
+            if saved and prior.report.instrument_id == instrument and saved.request_id == link.request_id:
+                if saved != link:
+                    raise ValueError("review recovery request_id already names another plan")
+                return {"action": "review_recovery", "state": "already_processed", "work_id": prior.work_id,
+                    "review_status": prior.workpaper.quality_review.status if prior.workpaper.quality_review else "not_reviewed",
+                    "production_authorization": PRODUCTION_AUTHORIZATION}
+        required_policy = METRIC_LIMIT_POLICY if is_current or recovered or saved_response else source_recheck_policy
+        if required_policy is not None and self.processing_identity.get("workpaper_metric_limit_policy") != required_policy:
+            raise ValueError("explicit source recheck requires its new review processing policy")
+        current = self.reads.plan_review_recovery(instrument, request_id=link.request_id, reading_work_id=base.work_id,
+            source_recheck_policy=source_recheck_policy, saved_review_input=plan.get("saved_review_input"))
+        if current != dict(plan) or current["state"] != "planned":
+            raise ValueError("review recovery plan is stale, blocked or already superseded")
+        if (self.processing_identity.get("reading_strategy") != "chapter_workpaper_v1"
+            or not self.processing_identity.get("workpaper_review_policy") or self.provider is None
+            or self.token_budget <= 0 or not 0 < max_elapsed_seconds < float("inf")):
+            raise ValueError("review recovery requires a provider and finite budget")
+        if self.processing_identity.get("execution_mode") == "provider" and self.execution_budget is None:
+            raise ValueError("real review recovery requires an explicit execution budget")
+        if self.execution_budget is not None:
+            max_elapsed_seconds = min(max_elapsed_seconds, self.execution_budget.remaining_time())
+            if max_elapsed_seconds <= 0:
+                raise ValueError("review recovery budget is exhausted")
+        self._ensure_publication_allows_writes()
+        seed, resume, receipts = self.reads._prepare_review_recovery(base, source_recheck_policy=source_recheck_policy,
+            saved_review_input=plan.get("saved_review_input"))
+        from .workpaper_semantic_policy import (
+            SEMANTIC_BOUNDARY_FLAG, PRIOR_READING_SCOPES_FLAG, resolve_semantic_boundary_policy,
+        )
+
+        boundary_policy = resolve_semantic_boundary_policy(
+            self.processing_identity.get(SEMANTIC_BOUNDARY_FLAG), saved_identity.get(SEMANTIC_BOUNDARY_FLAG),
+            retained=resume is not None or saved_response)
+        old_identity, old_hash = self.processing_identity, self.processing_identity_hash
+        old_source, old_runtime_source = self.page_source, self.runtime.page_source
+        identity = {key: value for key, value in old_identity.items() if key not in {
+            "review_resume_hash", "workpaper_extraction_resume_hash", "workpaper_enrichment",
+            "workpaper_review_execution", "workpaper_selection_only"}}
+        digest = lambda value: hashlib.sha256(json.dumps(value, ensure_ascii=False, sort_keys=True).encode()).hexdigest()
+        identity.update(workpaper_review_recovery=link.model_dump(mode="json"),
+            review_existing_draft_hash=workpaper_hash(seed), review_seed_receipts_hash=digest(receipts))
+        if boundary_policy is not None:
+            identity[SEMANTIC_BOUNDARY_FLAG] = boundary_policy
+            if PRIOR_READING_SCOPES_FLAG in saved_identity:
+                identity[PRIOR_READING_SCOPES_FLAG] = saved_identity[PRIOR_READING_SCOPES_FLAG]
+        # A continuation replays the recorded input contract, not whichever
+        # metric acceptance policy a later operator happens to default to.
+        from .workpaper_metric_format import METRIC_FORMAT_FLAG
+
+        if source_recheck_policy is None:
+            from .workpaper import WORKPAPER_FOCUSED_REVIEW_POLICY
+            from .workpaper_review import REVIEW_POLICY, SUBJECT_LIMIT_FLAG, SUBJECT_LIMIT_POLICY
+
+            identity.pop(SUBJECT_LIMIT_FLAG, None)
+            if saved_identity.get(SUBJECT_LIMIT_FLAG) is not None:
+                identity[SUBJECT_LIMIT_FLAG] = saved_identity[SUBJECT_LIMIT_FLAG]
+            saved_review_policy = saved_identity.get("workpaper_review_policy")
+            if (saved_review_policy is None and base.workpaper.generation is not None
+                and base.workpaper.generation.local_complete_consumption is not None):
+                # Local consumption has no executing review policy. This new
+                # explicitly requested review supplies its own compatible one.
+                saved_review_policy = old_identity.get("workpaper_review_policy")
+            explicit_focused_upgrade = (
+                resume is None
+                and old_identity.get("workpaper_review_policy") == WORKPAPER_FOCUSED_REVIEW_POLICY
+                and identity.get(SUBJECT_LIMIT_FLAG) == SUBJECT_LIMIT_POLICY
+            )
+            identity["workpaper_review_policy"] = (
+                resume["review_policy_version"] if resume is not None
+                else WORKPAPER_FOCUSED_REVIEW_POLICY if explicit_focused_upgrade
+                else saved_review_policy or REVIEW_POLICY
+            )
+            saved_policy = saved_identity.get(METRIC_FORMAT_FLAG)
+            identity.pop(METRIC_FORMAT_FLAG, None)
+            if saved_policy is not None:
+                identity[METRIC_FORMAT_FLAG] = saved_policy
+        if saved_response:
+            # Bind the original source/schema policies; only the explicit ID
+            # ownership consumer changes. No initial review or follow-up read.
+            for key in ("prompt_version", "preprocessing_version", "section_guide_version",
+                "workpaper_review_policy", "workpaper_metric_limit_policy", METRIC_FORMAT_FLAG,
+                "workpaper_subject_scope_limit_policy", "workpaper_business_role_review_policy"):
+                identity.pop(key, None)
+                if key in saved_identity:
+                    identity[key] = saved_identity[key]
+            identity["source_recheck_policy"] = source_recheck_policy
+            identity["saved_review_input_binding"] = {k: v for k, v in plan["saved_review_input"].items()
+                if k != "original_seed"}
+        if is_current:
+            identity.update(source_recheck_policy=CURRENT_DRAFT_REVIEW_POLICY,
+                current_review_binding=plan["current_review_binding"])
+        elif recovered:
+            # Replay the original source/input contract. The explicit new
+            # continuation policy is carried by the recovery link and plan.
+            identity.update(source_recheck_policy=CURRENT_DRAFT_REVIEW_POLICY,
+                current_review_binding=plan["current_review_binding"])
+        elif continuing_current:
+            identity.update(source_recheck_policy=CURRENT_DRAFT_REVIEW_POLICY,
+                current_review_binding=saved_identity["current_review_binding"])
+        enrichment = _record_processing_identity(base).get("workpaper_enrichment")
+        if enrichment:
+            identity["workpaper_enrichment"] = enrichment
+        # Replay the parent's schema/context, but execution is opt-in for this
+        # invocation only. A saved FOLLOW bit never authorizes another pass.
+        for key in (SOURCE_ACQUISITION_FLAG, SOURCE_REQUEST_CONTEXT_FLAG):
+            if key in saved_identity:
+                identity[key] = saved_identity[key]
+            elif key == SOURCE_REQUEST_CONTEXT_FLAG:
+                identity.pop(key, None)
+        identity.pop(SOURCE_FOLLOW_UP_FLAG, None)  # Dispatch permission stays on this service, outside review input.
+        if resume is not None:
+            identity["review_resume_hash"] = digest(resume)
+
+        def saved_source(item):
+            loaded = old_source(item)
+            if not loaded:
+                raise ValueError("review recovery source differs from its bound report")
+            if ReportIdentity.model_validate(loaded.get("report")) != base.report:
+                if not isinstance(old_source, OfficialAnnualReportPageSource):
+                    raise ValueError("review recovery source differs from its bound report")
+                loaded = old_source.bind_saved_report_alias(loaded, item, base)
+            loaded = {key: value for key, value in loaded.items() if key != "workpaper_extraction_resume"}
+            return {**loaded, "review_seed": seed.model_dump(mode="json"), "review_resume": resume,
+                    "review_seed_receipts": receipts}
+
+        self.processing_identity, self.processing_identity_hash = identity, _stable_hash(identity)
+        self.page_source = self.runtime.page_source = saved_source
+        try:
+            result = await self._run(knowledge_cutoff=_knowledge_cutoff(knowledge_cutoff),
+                instrument_ids=(instrument,), max_items=1, max_elapsed_seconds=float(max_elapsed_seconds),
+                enqueue=True, limit_drain_to_enqueued=True)
+            return {**result, "action": "review_recovery", "recovery_plan": dict(plan)}
+        finally:
+            self.processing_identity, self.processing_identity_hash = old_identity, old_hash
+            self.page_source, self.runtime.page_source = old_source, old_runtime_source
+
+    async def execute_review_batch(
+        self, plans: Sequence[Mapping[str, Any]], *, knowledge_cutoff: str | None = None,
+        max_elapsed_seconds: float = DEFAULT_MAX_ELAPSED_SECONDS,
+    ) -> dict[str, Any]:
+        """Consume a bounded saved work list; never extract or mint retry IDs.
+
+        Persisted per-plan successors are the restart checkpoint. Reusing the
+        same list skips processed requests, even if their old review failed.
+        This pause concerns only the review list, not other first-read tasks.
+        """
+        from .workpaper_review import consecutive_review_failure
+
+        seconds = float(max_elapsed_seconds)
+        if not plans or not 0 < seconds < float("inf"):
+            raise ValueError("review batch requires explicit plans and finite time")
+        saved = [json.loads(json.dumps(dict(plan))) for plan in plans]
+        instruments = [plan.get("instrument_id") for plan in saved]
+        request_ids = [plan.get("request_id") for plan in saved]
+        if (any(not isinstance(value, str) or not value for value in [*instruments, *request_ids])
+            or len(set(instruments)) != len(saved) or len(set(request_ids)) != len(saved)):
+            raise ValueError("review batch requires one distinct bound request per stock")
+        if self.processing_identity.get(SOURCE_FOLLOW_UP_FLAG) is True and len(saved) != 1:
+            raise ValueError("source follow-up requires one bound stock")
+        if self.execution_budget is not None:
+            seconds = min(seconds, self.execution_budget.remaining_time())
+        if seconds <= 0:
+            raise ValueError("review batch budget is exhausted")
+        cutoff = _knowledge_cutoff(knowledge_cutoff)
+        deadline = time.monotonic() + seconds
+        self.control.begin(action="review_batch", run_id="review-batch-" + uuid.uuid4().hex[:12],
+            parameters={"request_ids": request_ids, "instrument_ids": instruments,
+                        "knowledge_cutoff": cutoff, "max_elapsed_seconds": seconds})
+        items, reviews, stop_reason = [], [], None
+        for plan in saved:
+            row = {key: plan[key] for key in ("instrument_id", "request_id")}
+            if stop_reason is None and (time.monotonic() >= deadline or self._should_stop_run()):
+                stop_reason = "review_batch_time_budget_or_stop_requested"
+            if stop_reason is not None:
+                items.append({**row, "state": "deferred", "reason": stop_reason})
+                continue
+            if plan.get("state") != "planned":
+                items.append({**row, "state": "skipped", "reason": "plan_not_executable",
+                              "plan_state": plan.get("state")})
+                continue
+            try:
+                result = await self.execute_review_recovery(plan, knowledge_cutoff=cutoff,
+                    max_elapsed_seconds=max(0.0, deadline - time.monotonic()))
+            except (ValueError, FileNotFoundError) as exc:
+                # Contract/source inspection is not a reviewer outage or a retry.
+                items.append({**row, "state": "blocked", "reason": "review_plan_or_source_invalid",
+                              "error_type": type(exc).__name__})
+                continue
+            work_ids = result.get("enqueue", {}).get("work_ids") or ()
+            work_id = result.get("work_id") or (work_ids[0] if len(work_ids) == 1 else None)
+            record = self.reads._latest_by_instrument(work_id=work_id, include_enrichments=True).get(
+                row["instrument_id"]) if work_id else None
+            paper = getattr(record, "workpaper", None)
+            review = paper.quality_review if paper is not None else None
+            items.append({**row, "state": result["state"], "work_id": work_id,
+                          "review_status": review.status if review is not None else "not_reviewed"})
+            if self.processing_identity.get(SOURCE_FOLLOW_UP_FLAG) is True:
+                items[-1]["source_gap_follow_up"] = await self._source_gap_follow_up(
+                    record, knowledge_cutoff=cutoff, deadline=deadline)
+            if result["state"] != "already_processed":
+                # Reused/skipped requests are neither new failures nor evidence
+                # of a healthy channel; count adjacency among new reviews only.
+                reviews.append((row["instrument_id"], review))
+                stop_reason = consecutive_review_failure(tuple(reviews[-2:]))
+            if result["state"] in {"paused", "failed"}:
+                stop_reason = stop_reason or "review_task_" + result["state"]
+        result = {"action": "review_batch", "state": "paused" if stop_reason else "completed",
+                  "items": items, "stop_reason": stop_reason,
+                  "remaining_request_ids": [item["request_id"] for item in items if item["state"] == "deferred"],
+                  "research_only": True, "production_authorization": PRODUCTION_AUTHORIZATION}
+        if self.processing_identity.get(SOURCE_FOLLOW_UP_FLAG) is True:
+            for item in items:
+                follow = item.get("source_gap_follow_up", {})
+                if result["state"] == "paused":
+                    continue
+                if follow.get("state") in {"paused", "failed", "incomplete"}:
+                    result["state"] = follow["state"]
+                elif result["state"] == "completed" and follow.get("review_status") in {"incomplete", "failed", "not_reviewed"}:
+                    result["state"] = "incomplete"
+                elif result["state"] == "completed" and item.get("review_status") in {"incomplete", "failed", "not_reviewed"}:
+                    result["state"] = "incomplete"
+        self.control.finish(state=result["state"], result=result)
+        return result
+
+    async def _source_gap_follow_up(self, record, *, knowledge_cutoff: str, deadline: float) -> dict[str, Any]:
+        """Consume saved reviewer questions once through the existing enrich owner."""
+        from .reads import _record_processing_identity
+        from .runtime import CompanyProfileRuntimeRecordV3
+        from .workpaper import WORKPAPER_FOCUSED_REVIEW_POLICY
+        from .workpaper_enrichment import EnrichmentTarget
+        from .workpaper_review import initial_review_calls_valid, workpaper_hash
+
+        if not isinstance(record, CompanyProfileRuntimeRecordV3):
+            return {"state": "incomplete", "reason": "reviewed_record_not_saved"}
+        quality = record.workpaper.quality_review
+        if (quality is None or quality.source_acquisition_policy != SOURCE_ACQUISITION_POLICY
+            or _record_processing_identity(record).get(SOURCE_ACQUISITION_FLAG) != SOURCE_ACQUISITION_POLICY
+            or not initial_review_calls_valid(record.workpaper)):
+            return {"state": "not_needed", "reason": "no_valid_source_review"}
+        core_only = quality.policy_version == WORKPAPER_FOCUSED_REVIEW_POLICY
+        requests, seen = [], set()
+        for value in quality.source_requests:
+            raw = value.model_dump(mode="json") if hasattr(value, "model_dump") else value
+            if (not isinstance(raw, Mapping) or not isinstance(raw.get("request_id"), str)
+                or not raw["request_id"] or raw.get("priority") not in {"core", "supplementary"}
+                or not isinstance(raw.get("reason"), str) or not raw["reason"].strip()):
+                continue
+            if core_only and raw["priority"] != "core":
+                continue
+            try:
+                target = EnrichmentTarget.model_validate({key: raw.get(key) for key in ("element", "question")})
+            except ValueError:
+                continue
+            binding = (target.element, target.question)
+            if binding not in seen:
+                requests.append(dict(raw))
+                seen.add(binding)
+        requests.sort(key=lambda request: request["priority"] != "core")
+        requests = requests[:6]
+        if not requests:
+            return {"state": "not_needed", "reason": (
+                "no_core_source_requests" if core_only else "no_valid_source_requests")}
+        parent_hash = workpaper_hash(record.workpaper)
+        request_id = "source-gap-" + _stable_hash({"work_id": record.work_id, "workpaper_sha256": parent_hash})
+        try:
+            planned = self.reads.plan_enrichment(record.report.instrument_id, request_id=request_id,
+                base_work_id=record.work_id,
+                targets=[{key: request[key] for key in ("element", "question")} for request in requests])
+            plan = planned["enrichment_plan"]
+            # Persisted children and the original queue identity are the only
+            # checkpoints. Even a failed saved child consumes this single pass.
+            current = self.reads.research_profile(record.report.instrument_id)
+            prior = next((reading for reading in reversed(current["readings"])
+                if reading["enrichment"] == plan and not reading.get("superseded_by_review_work_id")), None)
+            if prior is not None:
+                return {"state": "already_processed", "work_id": prior["work_id"], "enrichment_plan": plan,
+                    "review_status": prior["review_status"]}
+            if time.monotonic() >= deadline or self._should_stop_run():
+                return {"state": "paused", "reason": "source_follow_up_time_budget_or_stop_requested"}
+            if self.execution_budget is not None:
+                self.execution_budget.remaining()
+                if self.execution_budget.max_requests - self.execution_budget.snapshot()["physical_requests"] < 3:
+                    return {"state": "incomplete", "reason": "source_follow_up_requires_three_physical_requests"}
+            result = await self.execute("enrich", knowledge_cutoff=knowledge_cutoff,
+                instrument_ids=(record.report.instrument_id,), enrichment_plan=plan,
+                max_items=1, max_elapsed_seconds=deadline - time.monotonic())
+            work_ids = result.get("enqueue", {}).get("work_ids") or ()
+            child = self.reads._latest_by_instrument(work_id=work_ids[0], include_enrichments=True).get(
+                record.report.instrument_id) if len(work_ids) == 1 else None
+            review = child.workpaper.quality_review if child is not None else None
+            state = result["state"]
+            if state == "completed" and (review is None or review.status in {"failed", "incomplete"}):
+                state = "incomplete"
+            return {"state": state, "enrichment_plan": plan,
+                "work_id": child.work_id if child is not None else None,
+                "review_status": review.status if review else "not_reviewed"}
+        except Exception as exc:
+            logger.exception("Source follow-up retained parent work_id=%s", record.work_id)
+            return {"state": "incomplete" if isinstance(exc, (TimeoutError, LlmDeadlineExceededError)) else "failed",
+                "reason": "source_follow_up_failed_parent_retained", "error_type": type(exc).__name__}
+
+    async def _run_source_gap_follow_up(self, *, instrument_ids: tuple[str, ...], knowledge_cutoff: str,
+                                      max_elapsed_seconds: float) -> dict[str, Any]:
+        """Save a readable first draft, then use the disk reader's original review plan."""
+        from .workpaper_review import workpaper_hash
+
+        if len(instrument_ids) != 1:
+            raise ValueError("source follow-up run requires one explicit stock")
+        deadline = time.monotonic() + max_elapsed_seconds
+        first = await self.execute("first_read", instrument_ids=instrument_ids,
+            knowledge_cutoff=knowledge_cutoff, max_items=1, max_elapsed_seconds=max_elapsed_seconds)
+        result = {**first, "action": "run", "first_read": first}
+        work_ids = first.get("enqueue", {}).get("work_ids") or ()
+        record = self.reads._latest_by_instrument(work_id=work_ids[0], include_enrichments=True).get(
+            instrument_ids[0]) if len(work_ids) == 1 else None
+        if first["state"] in {"paused", "failed"}:
+            result.update(state=first["state"], stop_reason="first_read_" + first["state"])
+        elif record is None or not any(row["fact"] is not None and row["reading_work_id"] == record.work_id
+            for row in self.reads.research_profile(instrument_ids[0])["facts"]):
+            result.update(state="incomplete", stop_reason="first_draft_not_readable")
+        elif first["state"] != "completed" or time.monotonic() >= deadline or self._should_stop_run():
+            result.update(state="paused", stop_reason="review_time_budget_or_stop_requested")
+        else:
+            try:
+                request_id = "source-review-" + _stable_hash({"work_id": record.work_id,
+                    "workpaper_sha256": workpaper_hash(record.workpaper)})
+                plan = self.reads.plan_review_recovery(instrument_ids[0], request_id=request_id,
+                    reading_work_id=record.work_id)
+                result["review_plan"] = plan
+                batch = await self.execute_review_batch((plan,), knowledge_cutoff=knowledge_cutoff,
+                    max_elapsed_seconds=deadline - time.monotonic())
+                result.update(state=batch["state"], review_batch=batch)
+            except Exception as exc:
+                logger.exception("Source-review continuation retained first draft work_id=%s", record.work_id)
+                result.update(state="incomplete", stop_reason="review_failed_first_draft_retained", error_type=type(exc).__name__)
+        self.control.finish(state=result["state"], result=result)
+        result["control"] = self.control.read()
+        return result
+
+    async def execute(
+        self,
+        action: str,
+        *,
+        knowledge_cutoff: str | None = None,
+        instrument_ids: Sequence[str] | str | None = None,
+        max_items: int = DEFAULT_MAX_ITEMS,
+        token_budget: int | None = None,
+        max_elapsed_seconds: float = DEFAULT_MAX_ELAPSED_SECONDS,
+        reason: str = "operator_request",
+        output_directory: str | Path | None = None,
+        candidate_registry: AShareCandidateRegistry | None = None,
+        live_plan: Any = None,
+        processing_identity: Mapping[str, Any] | None = None,
+        work_id: str | None = None,
+        plan_directory: str | Path | None = None,
+        enrichment_plan: Mapping[str, Any] | None = None,
+        review_plans: Sequence[Mapping[str, Any]] | None = None,
+    ) -> dict[str, Any]:
+        normalized = str(action or "").strip().lower()
+        if normalized in {"first_read", "review_batch"} and not 0 < max_elapsed_seconds < float("inf"):
+            raise ValueError(f"{normalized} requires a finite positive time budget")
+        if self.execution_budget is not None and normalized in {"run", "resume", "enrich", "first_read", "review_batch"}:
+            max_elapsed_seconds = min(
+                max_elapsed_seconds, self.execution_budget.remaining_time()
+            )
+        if processing_identity:
+            self.processing_identity = dict(processing_identity)
+            self.processing_identity_hash = _stable_hash(self.processing_identity)
+        if plan_directory is not None:
+            self.plan_directory = Path(plan_directory)
+        if normalized not in PUBLISHED_ACTIONS:
+            raise ValueError(
+                "unsupported company-profile task action "
+                f"{action!r}; published actions: {', '.join(PUBLISHED_ACTIONS)}"
+            )
+        cutoff = _knowledge_cutoff(knowledge_cutoff)
+        instruments = _normalize_instrument_ids(instrument_ids)
+        if token_budget is not None:
+            self.token_budget = max(0, int(token_budget))
+        if normalized == "preview":
+            return self._preview(knowledge_cutoff=cutoff, instrument_ids=instruments)
+        if normalized == "status":
+            return self._status()
+        if normalized == "pause":
+            return self.pause(reason=reason)
+        if normalized == "query":
+            return self._query(
+                instrument_ids=instruments,
+                processing_identity=processing_identity,
+                work_id=work_id,
+            )
+        if normalized == "export":
+            return self._export(
+                instrument_ids=instruments,
+                output_directory=output_directory,
+                processing_identity=processing_identity,
+                work_id=work_id,
+            )
+        if normalized == "review_batch":
+            if not review_plans:
+                raise ValueError("review batch requires explicit saved plans")
+            if instruments and set(instruments) != {plan.get("instrument_id") for plan in review_plans}:
+                raise ValueError("review batch stock scope differs from saved plans")
+            self._ensure_publication_allows_writes()
+            return await self.execute_review_batch(review_plans, knowledge_cutoff=cutoff,
+                max_elapsed_seconds=float(max_elapsed_seconds))
+        if normalized == "run" and self.processing_identity.get(SOURCE_FOLLOW_UP_FLAG) is True:
+            return await self._run_source_gap_follow_up(instrument_ids=instruments,
+                knowledge_cutoff=cutoff, max_elapsed_seconds=float(max_elapsed_seconds))
+        if normalized == "first_read":
+            if (not instruments or int(max_items) <= 0
+                or self.processing_identity.get("reading_strategy") != "chapter_workpaper_v1"
+                or not self.processing_identity.get("workpaper_review_policy") or self.provider is None
+                or self.token_budget <= 0 or max_elapsed_seconds <= 0):
+                raise ValueError("first_read requires explicit stocks, a workpaper review provider and finite budget")
+            if self.processing_identity.get("execution_mode") == "provider" and self.execution_budget is None:
+                raise ValueError("real first_read requires an explicit execution budget")
+            if (self.processing_identity.get("workpaper_review_execution") not in {None, "deferred"}
+                or any(key in self.processing_identity for key in (
+                    "workpaper_enrichment", "workpaper_review_recovery", "review_existing_draft_hash",
+                    "review_resume_hash"))
+                or (self.processing_identity.get("workpaper_extraction_resume_hash")
+                    and self.processing_identity.get("workpaper_selection_only") is not True)):
+                raise ValueError("first_read requires a fresh reading identity, not a continuation")
+            self._ensure_publication_allows_writes()
+            previous, previous_hash = self.processing_identity, self.processing_identity_hash
+            self.processing_identity = {**previous, "workpaper_review_execution": "deferred"}
+            self.processing_identity_hash = _stable_hash(self.processing_identity)
+            try:
+                return await self._run(knowledge_cutoff=cutoff, instrument_ids=tuple(dict.fromkeys(instruments)),
+                    max_items=int(max_items), max_elapsed_seconds=float(max_elapsed_seconds), enqueue=True,
+                    limit_drain_to_enqueued=True, action="first_read")
+            finally:
+                self.processing_identity, self.processing_identity_hash = previous, previous_hash
+        if normalized == "enrich":
+            from .workpaper_enrichment import WorkpaperEnrichmentPlan
+            from .workpaper_review import workpaper_hash
+
+            plan = WorkpaperEnrichmentPlan.model_validate(enrichment_plan)
+            if instruments != (plan.report.instrument_id,):
+                raise ValueError("enrichment requires exactly its one bound stock")
+            if (self.processing_identity.get("reading_strategy") != "chapter_workpaper_v1"
+                or not self.processing_identity.get("workpaper_review_policy") or self.provider is None
+                or self.token_budget <= 0 or not 0 < max_elapsed_seconds < float("inf")):
+                raise ValueError("enrichment requires an explicit workpaper review provider and finite budget")
+            if self.processing_identity.get("execution_mode") == "provider" and self.execution_budget is None:
+                raise ValueError("real enrichment requires an explicit execution budget")
+            current = self.reads.research_profile(plan.report.instrument_id)
+            prior = next((r["enrichment"] for r in current["readings"]
+                          if r["enrichment"] and r["enrichment"]["request_id"] == plan.request_id), None)
+            if prior is not None and prior != plan.model_dump(mode="json"):
+                raise ValueError("enrichment request_id already names a different reading")
+            if plan.base_work_id not in {r["work_id"] for r in current["readings"]}:
+                raise ValueError("enrichment base is outside the current same-report lineage")
+            base = self.reads._latest_by_instrument(work_id=plan.base_work_id, include_enrichments=True)[plan.report.instrument_id]
+            if base.report != plan.report or workpaper_hash(base.workpaper) != plan.base_workpaper_sha256:
+                raise ValueError("enrichment base report or content hash changed")
+            self._ensure_publication_allows_writes()
+            previous = self.processing_identity
+            previous_hash = self.processing_identity_hash
+            from .workpaper_llm import ENRICHMENT_UNREAD_RECOVERY
+
+            self.processing_identity = {**{key: value for key, value in previous.items() if key not in {
+                "workpaper_extraction_resume_hash", "workpaper_selection_only"}},
+                "workpaper_enrichment": plan.model_dump(mode="json"),
+                "enrichment_unread_recovery": ENRICHMENT_UNREAD_RECOVERY}
+            from .reads import _record_processing_identity
+
+            for key in (SOURCE_ACQUISITION_FLAG, SOURCE_REQUEST_CONTEXT_FLAG, SOURCE_FOLLOW_UP_FLAG):
+                self.processing_identity.pop(key, None)
+            parent_identity = _record_processing_identity(base)
+            from .workpaper_semantic_policy import (
+                SEMANTIC_BOUNDARY_FLAG, PRIOR_READING_SCOPES_FLAG, resolve_semantic_boundary_policy,
+            )
+
+            boundary_policy = resolve_semantic_boundary_policy(
+                previous.get(SEMANTIC_BOUNDARY_FLAG), parent_identity.get(SEMANTIC_BOUNDARY_FLAG))
+            if boundary_policy is not None:
+                self.processing_identity[SEMANTIC_BOUNDARY_FLAG] = boundary_policy
+                self.processing_identity[PRIOR_READING_SCOPES_FLAG] = [
+                    {key: reading[key] for key in ("work_id", "workpaper_sha256", "reading_scope")}
+                    for reading in current["readings"] if not reading.get("superseded_by_review_work_id")]
+            parent_policy = parent_identity.get(SOURCE_ACQUISITION_FLAG)
+            if parent_policy == SOURCE_ACQUISITION_POLICY:
+                self.processing_identity[SOURCE_ACQUISITION_FLAG] = parent_policy
+                self.processing_identity[SOURCE_FOLLOW_UP_FLAG] = False
+                self.processing_identity.pop(SOURCE_REQUEST_CONTEXT_FLAG, None)
+                quality = base.workpaper.quality_review
+                requests = ([request.model_dump(mode="json") for request in quality.source_requests]
+                    if quality is not None and quality.source_acquisition_policy == parent_policy else [])
+                origin = base
+                matched = [request for target in plan.targets for request in requests
+                    if (request["element"], request["question"]) == (target.element, target.question)]
+                saved_context = parent_identity.get(SOURCE_REQUEST_CONTEXT_FLAG)
+                if not matched and parent_identity.get("workpaper_enrichment") and isinstance(saved_context, Mapping):
+                    origin_id = saved_context.get("parent_work_id")
+                    if isinstance(origin_id, str) and origin_id in {r["work_id"] for r in current["readings"]}:
+                        candidate = self.reads._latest_by_instrument(work_id=origin_id, include_enrichments=True).get(
+                            plan.report.instrument_id)
+                        origin_quality = candidate.workpaper.quality_review if candidate is not None else None
+                        if (candidate is not None and candidate.report == plan.report
+                            and workpaper_hash(candidate.workpaper) == saved_context.get("parent_workpaper_sha256")
+                            and candidate.report.model_dump(mode="json") == saved_context.get("report")
+                            and origin_quality is not None and origin_quality.source_acquisition_policy == parent_policy
+                            and _record_processing_identity(candidate).get(SOURCE_ACQUISITION_FLAG) == parent_policy
+                            and isinstance(saved_context.get("requests"), (list, tuple))):
+                            origin = candidate
+                            requests = [request.model_dump(mode="json") for request in origin_quality.source_requests
+                                if request.model_dump(mode="json") in saved_context["requests"]]
+                            matched = [request for target in plan.targets for request in requests
+                                if (request["element"], request["question"]) == (target.element, target.question)]
+                if matched:
+                    self.processing_identity[SOURCE_REQUEST_CONTEXT_FLAG] = {
+                        "parent_work_id": origin.work_id, "parent_workpaper_sha256": workpaper_hash(origin.workpaper),
+                        "report": plan.report.model_dump(mode="json"), "requests": matched}
+            self.processing_identity_hash = _stable_hash(self.processing_identity)
+            try:
+                result = await self._run(knowledge_cutoff=cutoff, instrument_ids=instruments,
+                    max_items=1, max_elapsed_seconds=float(max_elapsed_seconds), enqueue=True,
+                    limit_drain_to_enqueued=True)
+                return {**result, "action": "enrich", "enrichment_plan": plan.model_dump(mode="json")}
+            finally:
+                self.processing_identity = previous
+                self.processing_identity_hash = previous_hash
+        if normalized in {"run", "resume"}:
+            self._ensure_publication_allows_writes()
+        if normalized == "run":
+            return await self._run(
+                knowledge_cutoff=cutoff,
+                instrument_ids=instruments,
+                max_items=int(max_items),
+                max_elapsed_seconds=float(max_elapsed_seconds),
+                enqueue=True,
+                limit_drain_to_enqueued=(
+                    self.processing_identity.get("local_format_only") is True
+                    or self.processing_identity.get("workpaper_explicit_run") is True
+                ),
+            )
+        return await self._run(
+            knowledge_cutoff=cutoff,
+            instrument_ids=instruments,
+            max_items=int(max_items),
+            max_elapsed_seconds=float(max_elapsed_seconds),
+            enqueue=False,
+        )
+
+    def _preview(
+        self,
+        *,
+        knowledge_cutoff: str,
+        instrument_ids: Sequence[str],
+    ) -> dict[str, Any]:
+        preview = self.repository.preview_latest_annual(
+            knowledge_cutoff=knowledge_cutoff,
+            instrument_ids=instrument_ids,
+        )
+        return self._payload(
+            action="preview",
+            state="idle",
+            **preview,
+        )
+
+    def _status(self) -> dict[str, Any]:
+        return self._payload(
+            action="status",
+            state=str(self.control.read().get("state") or "idle"),
+        )
+
+    def _query(
+        self,
+        *,
+        instrument_ids: Sequence[str],
+        processing_identity: Mapping[str, Any] | None = None,
+        work_id: str | None = None,
+    ) -> dict[str, Any]:
+        result = self.reads.query(
+            instrument_ids,
+            processing_identity=processing_identity,
+            work_id=work_id,
+        )
+        return self._payload(**result)
+
+    def _export(
+        self,
+        *,
+        instrument_ids: Sequence[str],
+        output_directory: str | Path | None,
+        processing_identity: Mapping[str, Any] | None = None,
+        work_id: str | None = None,
+    ) -> dict[str, Any]:
+        result = self.reads.export(
+            instrument_ids,
+            export_directory=output_directory,
+            processing_identity=processing_identity,
+            work_id=work_id,
+        )
+        return self._payload(**result)
+
+    async def _run(
+        self,
+        *,
+        knowledge_cutoff: str,
+        instrument_ids: Sequence[str],
+        max_items: int,
+        max_elapsed_seconds: float,
+        enqueue: bool,
+        limit_drain_to_enqueued: bool = False,
+        include_work_ids: Sequence[str] | None = None,
+        remember_work_ids: Callable[[Sequence[str]], None] | None = None,
+        attach_result: Callable[[dict[str, Any], Mapping[str, Any]], None]
+        | None = None,
+        action: str | None = None,
+    ) -> dict[str, Any]:
+        requested_ids = tuple(instrument_ids)
+        from .workpaper_review import BATCH_STOP_POLICY
+
+        batch_stop_policy = self.processing_identity.get("workpaper_batch_stop_policy")
+        if batch_stop_policy not in {None, BATCH_STOP_POLICY}:
+            raise ValueError("unknown workpaper batch stop policy")
+        if batch_stop_policy and (not enqueue or not requested_ids):
+            raise ValueError("workpaper batch stop requires an explicit bounded run, not an unscoped resume")
+        if batch_stop_policy and (
+            self.processing_identity.get("reading_strategy") != "chapter_workpaper_v1"
+            or not self.processing_identity.get("workpaper_review_policy")
+        ):
+            raise ValueError("workpaper batch stop requires source-review-enabled workpapers")
+        action = action or ("run" if enqueue else "resume")
+        run_id = f"{PUBLISHED_TASK_NAME}-{uuid.uuid4().hex[:12]}"
+        parameters = {
+            "knowledge_cutoff": knowledge_cutoff,
+            "instrument_ids": list(instrument_ids),
+            "max_items": max_items,
+            "token_budget": self.token_budget,
+            "max_elapsed_seconds": max_elapsed_seconds,
+        }
+        self.control.begin(action=action, run_id=run_id, parameters=parameters)
+        enqueue_result: dict[str, Any] = {
+            "eligible": 0,
+            "inserted": 0,
+            "reused": 0,
+        }
+        published_before = len(self.writer.paths)
+        if enqueue and not (limit_drain_to_enqueued and not instrument_ids):
+            enqueue_result = self.repository.enqueue_latest_annual(
+                knowledge_cutoff=knowledge_cutoff,
+                processing_identity=self.processing_identity,
+                document_versions=getattr(self.provider, "document_versions", None),
+                instrument_ids=instrument_ids,
+            )
+        elif enqueue:
+            enqueue_result = {
+                "eligible": 0,
+                "inserted": 0,
+                "reused": 0,
+                "work_ids": [],
+            }
+        if remember_work_ids is not None:
+            persisted = tuple(
+                str(item)
+                for item in enqueue_result.get("work_ids") or ()
+                if str(item).strip()
+            )
+            if persisted:
+                remember_work_ids(persisted)
+        budget = StageBudget(
+            max_items=max(1, int(max_items)),
+            max_concurrency=1,
+            max_elapsed_seconds=max(1.0, float(max_elapsed_seconds)),
+        )
+        drain: dict[str, Any] = {}
+        stopped = False
+        if include_work_ids is not None:
+            include_work_ids = tuple(
+                str(item) for item in include_work_ids if str(item).strip()
+            )
+        else:
+            include_work_ids = (
+                tuple(str(item) for item in enqueue_result.get("work_ids") or ())
+                if limit_drain_to_enqueued
+                else None
+            )
+        batch_stop_reason = None
+        run_work_ids = tuple(include_work_ids if include_work_ids is not None
+                             else enqueue_result.get("work_ids") or ())
+        if batch_stop_policy:
+            include_work_ids = run_work_ids
+            self.runtime.begin_review_batch()
+
+        def should_stop() -> bool:
+            nonlocal batch_stop_reason
+            if batch_stop_policy == BATCH_STOP_POLICY:
+                batch_stop_reason = batch_stop_reason or self.runtime.review_batch_stop_reason(run_work_ids)
+            return batch_stop_reason is not None or self._should_stop_run()
+
+        queue_identity = self._queue_identity()
+        try:
+            if include_work_ids is None or include_work_ids:
+                for stage in WORK_STAGES:
+                    if should_stop():
+                        stopped = True
+                        break
+                    drain[stage] = await self.production._drain_stage(
+                        stage,
+                        budget,
+                        processing_identity_hash=queue_identity,
+                        include_work_ids=include_work_ids,
+                        should_stop=should_stop,
+                    )
+                    if (
+                        should_stop()
+                        or drain[stage].get("stop_requested")
+                        or drain[stage].get("status") == "stopped"
+                    ):
+                        stopped = True
+                        break
+        except Exception:
+            logger.exception("company-profile task %s failed run_id=%s", action, run_id)
+            failed = self._payload(
+                action=action,
+                state="failed",
+                knowledge_cutoff=knowledge_cutoff,
+                enqueue=enqueue_result,
+                drain=drain,
+            )
+            if attach_result is not None:
+                attach_result(failed, enqueue_result)
+            self.control.finish(state="failed", result=failed)
+            raise
+        health = self._queue_health()
+        state = self._delivery_state(
+            stopped=stopped,
+            enqueue_result=enqueue_result,
+            health=health,
+            drain=drain,
+            published_this_round=len(self.writer.paths) > published_before,
+            selected_work_ids=include_work_ids,
+        )
+        result = self._payload(
+            action=action,
+            state=state,
+            knowledge_cutoff=knowledge_cutoff,
+            enqueue=enqueue_result,
+            drain=drain,
+            queue=health,
+        )
+        if batch_stop_reason is not None:
+            result["stop_reason"] = batch_stop_reason
+        if attach_result is not None:
+            attach_result(result, enqueue_result)
+        self.control.finish(state=state, result=result)
+        result["control"] = self.control.read()
+        return result
+
+    def _delivery_state(
+        self,
+        *,
+        stopped: bool,
+        enqueue_result: Mapping[str, Any],
+        health: Mapping[str, Any],
+        drain: Mapping[str, Any] | None = None,
+        published_this_round: bool = False,
+        selected_work_ids: Sequence[str] | None = None,
+    ) -> str:
+        del health
+        if stopped:
+            return "paused"
+        if published_this_round or self._delivered_this_round(drain):
+            return "completed"
+        work_ids = tuple(
+            str(item)
+            for item in enqueue_result.get("work_ids") or selected_work_ids or ()
+            if str(item).strip()
+        )
+        if work_ids:
+            statuses = self._selected_work_statuses(work_ids)
+            if statuses and all(status == "completed" for status in statuses):
+                return "completed"
+            return "incomplete"
+        inserted = int(enqueue_result.get("inserted") or 0)
+        reused = int(enqueue_result.get("reused") or 0)
+        if inserted == 0 and reused == 0:
+            return "idle"
+        return "incomplete"
+
+    def _selected_work_statuses(self, work_ids: Sequence[str]) -> list[str]:
+        statuses: list[str] = []
+        for work_id in work_ids:
+            try:
+                item = self.repository.get(work_id)
+            except KeyError:
+                statuses.append("missing")
+                continue
+            statuses.append(str(item.get("status") or "missing"))
+        return statuses
+
+    def _delivered_this_round(self, drain: Mapping[str, Any] | None) -> bool:
+        publish = dict((drain or {}).get("publish") or {})
+        return int(publish.get("completed") or 0) > 0
+
+    def _queue_identity(self) -> str | tuple[str, ...]:
+        versions = getattr(self.provider, "document_versions", None)
+        if versions is None:
+            return self.processing_identity_hash
+        return tuple(
+            versioned_work_identity_hash(self.processing_identity_hash, instrument_id, version)
+            for instrument_id, version in versions.items()
+        )
+
+    def _queue_health(self) -> dict[str, Any]:
+        return self.repository.health(processing_identity_hash=self._queue_identity())
+
+    def apply_publication(self, action: str) -> dict[str, Any]:
+        """Switch the new-contract research publication scope."""
+
+        return _facade().apply_published_publication(
+            action=action,
+            checkpoint_root=self.checkpoint_root,
+        )
+
+    def record_operator_closure(self) -> dict[str, Any]:
+        """Record leftover-entry closure and the M4 backlog after cutover."""
+
+        return _facade().record_published_operator_closure(
+            checkpoint_root=self.checkpoint_root,
+        )
+
+    def _publication_allows_writes(self) -> bool:
+        return _facade().publication_allows_new_writes(
+            _facade().load_publication_control(self.checkpoint_root)
+        )
+
+    def _should_stop_run(self) -> bool:
+        if self.execution_budget is not None:
+            try:
+                self.execution_budget.remaining_time()
+            except LlmDeadlineExceededError:
+                return True
+        return self.control.stop_requested() or not self._publication_allows_writes()
+
+    def _ensure_publication_allows_writes(self) -> None:
+        if not self._publication_allows_writes():
+            control = _facade().load_publication_control(self.checkpoint_root)
+            state = control.state if control is not None else "unknown"
+            raise ValueError(
+                f"research publication is {state}; new official writes are stopped"
+            )
+
+    def _payload(self, *, action: str, state: str, **extra: Any) -> dict[str, Any]:
+        payload = {
+            "action": action,
+            "state": state,
+            "task": published_task_catalog(),
+            "control": self.control.read(),
+            "queue": self._queue_health(),
+            "production_authorization": PRODUCTION_AUTHORIZATION,
+            "storage_namespace": COMMON_CORE_STORAGE_NAMESPACE,
+            "writer": COMMON_CORE_WRITER_NAME,
+        }
+        publication = _facade().load_publication_control(self.checkpoint_root)
+        if publication is not None:
+            payload["publication"] = publication.model_dump(mode="json")
+        payload.update(extra)
+        return payload

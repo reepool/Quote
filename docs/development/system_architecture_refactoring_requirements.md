@@ -418,8 +418,8 @@ Quote 承载持续运行的自动化采集、对账、回补与量化研究 API 
 | `ARCH-13` | Stage 2 | `database/operations.py`（10,239 行）按表族拆 Quote Repositories | `archive/2026-12-31-split-research-and-quote-storage-repositories`（Stage 2C：`database/operations.py` `10,233 -> 797` 行，净减 92.2%，5 大表族窄 Quote 仓储 + 双异步池隔离，§9.2 历史补记已核销） | **`archived`** |
 | `ARCH-14` | Stage 4 | `scheduler/tasks.py` 与 `handlers.py` 按域拆薄适配器 | `decompose-scheduler-telegram-and-api-adapters`（Stage 4A） | `ready` |
 | `ARCH-15` | Stage 4 | `api/routes.py` 与 `api/models.py` 按域拆路由/模型 | `decompose-scheduler-telegram-and-api-adapters`（Stage 4A） | `ready` |
-| `ARCH-16` | Stage 3 | 6 个超 4,000 行保留型垂直域单文件拆分子包（含观测 `source_factory.py`） | `modularize-oversized-vertical-domain-modules`（Stage 3A） | `ready` |
-| `ARCH-17` | Stage 3 | 公司画像双代退场（已归档，净减 ~9.8 万行）+ `work_infra.py`（3,170 行）等保留大文件拆分与 Phase 2 架构护栏 | `archive/2026-12-29-retire-legacy-business-profile-architecture`（双代退场）；`modularize-oversized-vertical-domain-modules`（余项就绪） | **`partial`** |
+| `ARCH-16` | Stage 3 | 6 个超 4,000 行保留型垂直域单文件拆分子包（含观测 `source_factory.py`） | `archive/2026-12-31-modularize-oversized-vertical-domain-modules`（Stage 3A：全部 6 个 >4,000L 单文件 + `source_factory.py` 拆分为 ≤1,306L 子包并移出白名单） | **`archived`** |
+| `ARCH-17` | Stage 3 | 公司画像双代退场（已归档，净减 ~9.8 万行）+ `work_infra.py`（3,170 行）等保留大文件拆分与 Phase 2 架构护栏 | `archive/2026-12-29-retire-legacy-business-profile-architecture`（双代退场）；`archive/2026-12-31-modularize-oversized-vertical-domain-modules`（Stage 3A：6 个 >1,500L 保留模块全部拆至 ≤1,306L + Phase 2 防回流 AST 门禁锁定） | **`archived`** |
 | `ARCH-18` | Stage 1/3 | 强类型配置 Schema、零硬编码与备份显式补全 | `archive/2026-12-30-unify-core-domain-primitives-and-governance-contracts`（Stage 1A `interests.db` 备份清单补全与旧单库备份退场已归档）；`introduce-typed-config-and-remove-hardcoded-special-cases`（Stage 3B 全量就绪） | **`partial`** |
 | `ARCH-19` | Stage 3 | 消除架构骨架业务特判与制度差异策略化 | `introduce-typed-config-and-remove-hardcoded-special-cases`（Stage 3B） | `ready` |
 | `ARCH-20` | Stage 4 | 剩余 26 个自动任务 worker 放量 + API 5 处长任务收敛 | `complete-concurrency-security-api-contracts-and-sunset`（Stage 4B，承接 `isolate-long-tasks-from-api-event-loop`） | `ready` |

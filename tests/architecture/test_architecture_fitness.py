@@ -484,3 +484,55 @@ def test_gate_data_manager_thin_facade_no_business_loops():
     assert not violations, (
         "Gate ARCH-10 failed — DataManager thin-facade violation(s):\n" + "\n".join(violations)
     )
+
+
+_COMPANY_PROFILE_MONOLITH_IMPORT_ALLOWLIST: dict[str, Counter[str]] = {
+    "data_manager.py": Counter({"research.company_profile.work_infra": 1}),
+    "scheduler/tasks.py": Counter(
+        {
+            "research.company_profile.operations": 1,
+            "research.company_profile.task_entry": 1,
+            "research.company_profile.batch_service": 1,
+        }
+    ),
+    "api/routes.py": Counter(),
+}
+
+
+@pytest.mark.architecture
+def test_gate_company_profile_phase2_no_monolith_backflow():
+    """ARCH-17: Enforce Phase 2 company-profile isolation and <=1,500L module cap."""
+    violations: list[str] = []
+
+    # 1. All research/company_profile/*.py modules must stay <= 1,500 lines and have
+    # zero legacy business_profile_* module filenames.
+    cp_dir = REPO_ROOT / "research" / "company_profile"
+    assert cp_dir.is_dir(), "research/company_profile directory missing"
+    for path in sorted(cp_dir.rglob("*.py")):
+        if "__pycache__" in path.parts:
+            continue
+        rel = path.relative_to(REPO_ROOT).as_posix()
+        if path.name.startswith("business_profile"):
+            violations.append(f"Legacy business_profile module forbidden: {rel}")
+        line_count = len(path.read_text(encoding="utf-8").splitlines())
+        if line_count > 1500:
+            violations.append(f"{rel}: {line_count}L exceeds 1500L ARCH-17 module cap")
+
+    # 2. Prohibit new company_profile business imports backflowing into core monoliths.
+    for rel_path, allowed in _COMPANY_PROFILE_MONOLITH_IMPORT_ALLOWLIST.items():
+        path = REPO_ROOT / rel_path
+        tree = ast.parse(path.read_text(encoding="utf-8"), filename=str(path))
+        seen: Counter[str] = Counter()
+        for lineno, module in _iter_absolute_imports(tree):
+            if module == "research.company_profile" or module.startswith("research.company_profile."):
+                seen[module] += 1
+                if seen[module] > allowed.get(module, 0):
+                    violations.append(
+                        f"{rel_path}:{lineno}: unauthorized company_profile backflow import '{module}' "
+                        "(Phase 2 capabilities must live in research/company_profile/ and api/company_profile_routes.py)"
+                    )
+
+    assert not violations, (
+        "Gate ARCH-17 failed — company-profile Phase 2 guardrail violation(s):\n"
+        + "\n".join(violations)
+    )
