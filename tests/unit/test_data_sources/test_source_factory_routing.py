@@ -997,6 +997,52 @@ class TestSourceFactoryRouting:
         ]
 
     @pytest.mark.asyncio
+    async def test_index_daily_source_skips_after_dns_gaierror_threshold(self):
+        import socket
+        import urllib.error
+
+        dns_error = urllib.error.URLError(
+            socket.gaierror(-5, 'No address associated with hostname')
+        )
+        assert self.factory._is_daily_source_unavailable_error(dns_error) is True
+        assert self.factory._is_daily_source_unavailable_error(
+            socket.gaierror(-2, 'Name or service not known')
+        ) is True
+
+        self._set_index_breaker_behavior(transport_threshold=3, transport_probe_every=0)
+        self.factory.db_ops.get_trading_days = AsyncMock(
+            return_value=[datetime(2026, 12, 29).date()]
+        )
+        self.cnindex.get_daily_data = AsyncMock(side_effect=dns_error)
+        self.baostock.get_daily_data = AsyncMock(
+            side_effect=lambda instrument_id, *_args, **_kwargs: [
+                self._index_quote(instrument_id, datetime(2026, 12, 29), 2.0)
+            ]
+        )
+
+        for idx, symbol in enumerate(['399001', '399002', '399003', '399004'], start=1):
+            rows = await self.factory.get_daily_data(
+                'SZSE',
+                f'{symbol}.SZ',
+                symbol,
+                datetime(2026, 12, 28),
+                datetime(2026, 12, 29),
+                instrument_type='index',
+            )
+            assert rows[0]['close'] == 2.0
+            if idx <= 3:
+                assert self.factory.last_daily_data_diagnostic['transport_error'] is True
+                assert self.factory.last_daily_data_diagnostic['source_unavailable'] is True
+
+        assert self.cnindex.get_daily_data.await_count == 3
+        assert self.baostock.get_daily_data.await_count == 4
+        breaker_key = ('SZSE', 'index', 'cnindex_a_stock', datetime(2026, 12, 29).date())
+        assert breaker_key in self.factory.daily_transport_error_breakers
+        assert self.factory.last_daily_data_diagnostic['skipped_sources'] == [
+            'cnindex_a_stock'
+        ]
+
+    @pytest.mark.asyncio
     async def test_stale_index_breaker_opens_when_calendar_gate_rejects_all_stale_bars(self):
         self._set_index_breaker_behavior(stale_threshold=2, stale_probe_every=0)
         d_prev = datetime(2026, 12, 28).date()

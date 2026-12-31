@@ -629,7 +629,13 @@ class InstrumentMasterService(MasterServiceBase):
             'warnings': [], 'errors': [],
         }
         source_factory = await self._ensure_source_factory()
-        pytdx_source = source_factory._get_source_instance('pytdx', region='a_stock') if hasattr(source_factory, '_get_source_instance') else None
+        pytdx_source = None
+        if hasattr(source_factory, '_get_source_instance'):
+            pytdx_source = source_factory._get_source_instance('pytdx', region='a_stock')
+        elif hasattr(source_factory, 'get_source_instance'):
+            pytdx_source = source_factory.get_source_instance('pytdx', region='a_stock')
+        if pytdx_source is None and hasattr(source_factory, 'ensure_source_ready'):
+            pytdx_source = await source_factory.ensure_source_ready('pytdx', region='a_stock')
         if pytdx_source is None:
             result['warnings'].append('pytdx source unavailable')
             return result

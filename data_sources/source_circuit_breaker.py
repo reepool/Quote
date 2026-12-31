@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import asyncio
+import socket
 import urllib.error
 from datetime import date, datetime
 from typing import Any, Dict, List, Optional, Sequence
@@ -104,6 +105,11 @@ class _SourceCircuitBreakerMixin:
             'connect timeout',
             'handshake operation timed out',
             'remote end closed connection',
+            'no address associated with hostname',
+            'name or service not known',
+            'temporary failure in name resolution',
+            'nodename nor servname provided',
+            'getaddrinfo failed',
             'bad gateway',
             'service unavailable',
             'gateway timeout',
@@ -130,6 +136,7 @@ class _SourceCircuitBreakerMixin:
                     ConnectionError,
                     TimeoutError,
                     asyncio.TimeoutError,
+                    socket.gaierror,
                 ),
             ) or is_requests_transport_error(current):
                 return True

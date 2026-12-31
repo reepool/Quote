@@ -540,6 +540,32 @@ async def test_pytdx_validator_reports_discrepancies_without_master_write():
 
 
 @pytest.mark.asyncio
+async def test_pytdx_validator_lazy_activates_pytdx_when_not_cached():
+    cfg = _build_config_manager()
+    cfg.get.side_effect = cfg.get_nested.side_effect
+    with patch('data_manager.config_manager', cfg):
+        manager = DataManager()
+    pytdx = Mock()
+    pytdx.get_instrument_list = AsyncMock(return_value=[
+        {'instrument_id': '600000.SH'},
+    ])
+    manager.source_factory = Mock()
+    manager.source_factory._get_source_instance.return_value = None
+    manager.source_factory.ensure_source_ready = AsyncMock(return_value=pytdx)
+    manager.source_factory.get_instrument_list = AsyncMock()
+
+    result = await manager._validate_instrument_master_with_pytdx(
+        'SSE',
+        {'600000.SH'},
+    )
+
+    assert result['status'] == 'success'
+    assert result['count'] == 1
+    manager.source_factory.ensure_source_ready.assert_awaited_once_with('pytdx', region='a_stock')
+    manager.source_factory.get_instrument_list.assert_not_called()
+
+
+@pytest.mark.asyncio
 async def test_daily_update_skips_master_sync_for_historical_backfill():
     manager = _manager()
     manager.db_ops = Mock()

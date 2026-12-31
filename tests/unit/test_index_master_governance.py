@@ -754,3 +754,43 @@ async def test_index_governance_handles_duplicate_quote_variants_without_warning
     assert result['summary']['handled_ambiguous_master_duplicate_groups'] == 2
     assert result['summary']['ambiguous_master_duplicate_groups_skipped'] == 0
     assert not any('unhandled ambiguous' in warning for warning in result['warnings'])
+
+
+@pytest.mark.asyncio
+async def test_index_governance_lazy_activates_cnindex_and_csindex():
+    class LazySourceFactory:
+        def __init__(self):
+            self._ready = {}
+            self._available = {
+                'cnindex': FakeCNIndexSource(),
+                'csindex': FakeCSIndexSource(),
+            }
+            self.ensure_calls = []
+
+        def get_source_instance(self, base_name, *, exchange=None, region=None):
+            return self._ready.get(base_name)
+
+        async def ensure_source_ready(self, base_name, region=None, *, force=False):
+            self.ensure_calls.append((base_name, region))
+            source = self._available.get(base_name)
+            if source is not None:
+                self._ready[base_name] = source
+            return source
+
+    cfg = _build_config_manager()
+    cfg.get.side_effect = cfg.get_nested.side_effect
+    with patch('data_manager.config_manager', cfg):
+        manager = DataManager()
+    manager.data_config['index_master_governance']['exchanges'] = ['SSE', 'SZSE']
+    manager.data_config['index_master_governance']['official_sources'] = ['cnindex', 'csindex']
+    manager.db_ops = FakeIndexDbOps()
+    factory = LazySourceFactory()
+    manager.source_factory = factory
+
+    result = await manager.sync_index_master(['SSE', 'SZSE'], target_date=date(2026, 6, 18))
+
+    assert ('cnindex', 'a_stock') in factory.ensure_calls
+    assert ('csindex', 'a_stock') in factory.ensure_calls
+    assert not any('source unavailable' in warning for warning in result['warnings'])
+    assert result['summary']['source_usage'].get('cnindex', 0) > 0
+    assert result['summary']['source_usage'].get('csindex', 0) > 0

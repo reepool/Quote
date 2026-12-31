@@ -179,7 +179,7 @@ class CNIndexSource(BaseDataSource):
     )
     DEFAULT_NOTICE_ROOT_URL = "https://www.cnindex.com.cn/zh_information/notices_news/?act_menu=2"
     DEFAULT_DAILY_URL = (
-        "https://hq.cnindex.com.cn/market/market/getIndexDailyDataWithDataFormat"
+        "https://www.cnindex.com.cn/market/market/getIndexDailyDataWithDataFormat"
     )
 
     def __init__(

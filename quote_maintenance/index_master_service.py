@@ -412,13 +412,18 @@ class IndexMasterService(MasterServiceBase):
 
         source_factory = await self._ensure_source_factory()
 
-        def _source(base_name: str) -> Any:
+        async def _source(base_name: str) -> Any:
+            source = None
             if hasattr(source_factory, 'get_source_instance'):
-                return source_factory.get_source_instance(base_name, region='a_stock')
-            return source_factory._get_source_instance(base_name, region='a_stock')
+                source = source_factory.get_source_instance(base_name, region='a_stock')
+            elif hasattr(source_factory, '_get_source_instance'):
+                source = source_factory._get_source_instance(base_name, region='a_stock')
+            if source is None and hasattr(source_factory, 'ensure_source_ready'):
+                source = await source_factory.ensure_source_ready(base_name, region='a_stock')
+            return source
 
-        cnindex_source = _source('cnindex')
-        csindex_source = _source('csindex')
+        cnindex_source = await _source('cnindex')
+        csindex_source = await _source('csindex') if 'SSE' in sync_exchanges else None
         if cnindex_source is None:
             result['warnings'].append('cnindex source unavailable for index governance')
         if 'SSE' in sync_exchanges and csindex_source is None:

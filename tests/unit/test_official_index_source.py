@@ -324,7 +324,7 @@ async def test_official_index_sources_use_daily_timeout_sec_for_daily_queries(mo
     )
 
     # Non-daily fetches continue using the full timeout_sec (30s).
-    cn._fetch_bytes("https://hq.cnindex.com.cn/master.xlsx")
+    cn._fetch_bytes("https://www.cnindex.com.cn/master.xlsx")
     cs._fetch_bytes("https://www.csindex.com.cn/master.json")
 
     assert [timeout for _, timeout in seen_timeouts] == [10.0, 10.0, 30.0, 30.0]
@@ -332,3 +332,21 @@ async def test_official_index_sources_use_daily_timeout_sec_for_daily_queries(mo
     # When daily_timeout_sec is omitted, it falls back to timeout_sec.
     cn_default = CNIndexSource("cnindex_default", config={"timeout_sec": 25})
     assert cn_default.daily_timeout_sec == 25.0
+
+
+def test_cnindex_daily_url_uses_www_domain_in_code_and_configs():
+    expected = "https://www.cnindex.com.cn/market/market/getIndexDailyDataWithDataFormat"
+    assert CNIndexSource.DEFAULT_DAILY_URL == expected
+
+    repo_root = Path(__file__).resolve().parents[2]
+    for rel_path in (
+        "config/03_data.json",
+        "config/config-template.json.example",
+    ):
+        payload = json.loads((repo_root / rel_path).read_text(encoding="utf-8"))
+        assert payload["data_sources_config"]["cnindex"]["daily_url"] == expected
+
+    local_example = repo_root / "config/config.json.example"
+    if local_example.exists():
+        payload = json.loads(local_example.read_text(encoding="utf-8"))
+        assert payload["data_sources_config"]["cnindex"]["daily_url"] == expected
