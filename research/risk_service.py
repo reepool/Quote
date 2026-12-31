@@ -13,6 +13,7 @@ from typing import Any, Dict, Optional
 import pandas as pd
 
 from .providers.base import RiskSnapshot
+from .return_alignment import prepare_common_return_frame
 
 
 def _default_risk_benchmark() -> str:
@@ -214,19 +215,15 @@ class ResearchRiskService:
     ) -> Optional[float]:
         if benchmark_quotes is None or benchmark_quotes.empty:
             return None
+        if (
+            "time" not in quotes.columns
+            or "close" not in quotes.columns
+            or "time" not in benchmark_quotes.columns
+            or "close" not in benchmark_quotes.columns
+        ):
+            return None
 
-        stock = quotes[["time", "close"]].copy()
-        benchmark = benchmark_quotes[["time", "close"]].copy()
-        stock["time"] = pd.to_datetime(stock["time"])
-        benchmark["time"] = pd.to_datetime(benchmark["time"])
-        stock["ret"] = pd.to_numeric(stock["close"], errors="coerce").pct_change()
-        benchmark["ret"] = pd.to_numeric(benchmark["close"], errors="coerce").pct_change()
-        merged = stock.merge(
-            benchmark[["time", "ret"]],
-            on="time",
-            how="inner",
-            suffixes=("_stock", "_benchmark"),
-        ).dropna()
+        merged = prepare_common_return_frame(quotes, benchmark_quotes)
         if len(merged) < window:
             return None
 

@@ -83,6 +83,12 @@ class ResearchTechnicalAnalysisService:
         trend_score = self._calculate_trend_score(latest) if has_key_indicators else None
         signal = self._classify_signal(trend_score) if trend_score is not None else "insufficient_data"
 
+        applied = str(applied_adjustment or "none").strip().lower()
+        return_basis = (
+            "raw_close_to_close"
+            if applied in {"none", "raw", "unadjusted"}
+            else "adjusted_close_to_close"
+        )
         return {
             "instrument_id": instrument.get("instrument_id"),
             "symbol": instrument.get("symbol"),
@@ -98,7 +104,7 @@ class ResearchTechnicalAnalysisService:
             "close": self._clean_numeric(latest.get("close")),
             "pct_change_1d": self._compute_period_return(indicators["close"], 1),
             "pct_change_ratio": self._compute_period_return(indicators["close"], 1),
-            "return_basis": "adjusted_close_to_close",
+            "return_basis": return_basis,
             "units": {"pct_change_1d": "ratio", "pct_change_ratio": "ratio", "pct_change_20d": "ratio"},
             "pct_change_20d": self._compute_period_return(indicators["close"], 20),
             "sma20": self._clean_numeric(latest.get("sma_short")),

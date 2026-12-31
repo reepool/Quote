@@ -166,6 +166,29 @@ def test_index_known_at_filters_snapshot_and_later_validity_independently(store)
         )
 
 
+def test_index_latest_known_validity_revision_is_applied_before_date_bounds(store):
+    store.upsert_index_snapshot(snapshot=_snapshot(), members=_members(), validity=_validity())
+    store.append_index_validity(
+        snapshot_id="snap-1",
+        validity={
+            **_validity(available_at=T2),
+            "validity_revision_id": "validity-revoked",
+            "valid_to_exclusive": "2026-02-01",
+        },
+    )
+
+    before = store.list_index_constituents(
+        "000300.SH", as_of_date="2026-01-31", known_at=T2
+    )
+    after = store.list_index_constituents(
+        "000300.SH", as_of_date="2026-02-01", known_at=T2
+    )
+    assert before["status"] == "success"
+    assert before["validity"]["validity_revision_id"] == "validity-revoked"
+    assert after["status"] == "unavailable"
+    assert after["reason"] == "validity_evidence_missing"
+
+
 def test_strict_index_read_requires_knowledge_cutoff(store):
     store.upsert_index_snapshot(
         snapshot=_snapshot(), members=_members(), validity=_validity()
@@ -403,6 +426,38 @@ def test_canonical_actions_are_changed_only_and_point_in_time(store):
     assert after["items"][0]["projection_revision_id"] == "ca-r2"
 
 
+def test_canonical_ready_filter_applies_after_latest_revision_selection(store):
+    base = {
+        "canonical_event_id": "ca-ready-order",
+        "instrument_id": "000001.SZ",
+        "action_type": "cash_dividend",
+        "effective_date": "2026-01-20",
+        "cash_dividend_per_share": 0.1,
+        "factor_effect": True,
+        "backtest_ready": True,
+        "lifecycle_applicability": "listed",
+        "coverage_state": "complete",
+        "quality_state": "accepted",
+        "source_lineage": {"observation_ids": [1]},
+        "decision_available_at": T1,
+    }
+    store.append_canonical_action({**base, "projection_revision_id": "ready-r1"})
+    store.append_canonical_action(
+        {
+            **base,
+            "projection_revision_id": "ready-r2",
+            "backtest_ready": False,
+            "quality_state": "pending",
+            "decision_available_at": T2,
+        }
+    )
+
+    latest = store.list_canonical_actions(instrument_id="000001.SZ")
+    ready = store.list_canonical_actions(instrument_id="000001.SZ", ready_only=True)
+    assert latest["items"][0]["projection_revision_id"] == "ready-r2"
+    assert ready["total"] == 0
+
+
 def test_canonical_action_batch_is_atomic(store):
     base = {
         "canonical_event_id": "ca-batch",
@@ -485,3 +540,38 @@ def test_naive_knowledge_timestamps_are_rejected(store):
         store.list_index_constituents(
             "000300.SH", as_of_date="2026-01-01", known_at="2026-01-01T09:00:00"
         )
+
+
+def test_expired_security_interval_falls_back_to_new_event(store):
+    store.append_security_interval(
+        {
+            "instrument_id": "000001.SZ",
+            "interval_key": "expired-state",
+            "interval_revision_id": "expired-r1",
+            "state": "normal",
+            "valid_from": "2026-01-01",
+            "valid_to_exclusive": "2026-02-01",
+            "decision_available_at": T1,
+            "confidence": "official",
+            "status": "confirmed",
+        }
+    )
+    store.append_security_event(
+        {
+            "event_id": "new-state-event",
+            "instrument_id": "000001.SZ",
+            "event_type": "st_started",
+            "new_state": "st",
+            "effective_date": "2026-02-01",
+            "available_at": T2,
+            "source": "exchange",
+            "source_profile": "exchange.v1",
+            "quality": "official",
+        }
+    )
+
+    result = store.resolve_security_state(
+        "000001.SZ", effective_date="2026-02-15", known_at=T2
+    )
+    assert result["status"] == "success"
+    assert result["state"] == "st"

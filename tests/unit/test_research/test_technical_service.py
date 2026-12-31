@@ -51,6 +51,7 @@ def test_technical_service_builds_bullish_summary():
     assert summary["williams_r"] is not None
     assert summary["quote_summary"]["data_points"] == 90
     assert summary["quote_summary"]["applied_adjustment"] == "qfq"
+    assert summary["return_basis"] == "adjusted_close_to_close"
 
 
 def test_technical_service_reports_insufficient_data():
@@ -73,6 +74,7 @@ def test_technical_service_reports_insufficient_data():
     assert summary["missing_reason"] == "not_enough_quote_history"
     assert summary["signal"] == "insufficient_data"
     assert summary["trend_score"] is None
+    assert summary["return_basis"] == "raw_close_to_close"
 
 
 def test_technical_service_builds_indicator_series():

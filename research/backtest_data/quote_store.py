@@ -581,8 +581,8 @@ class BacktestQuoteStore:
             snapshot = None
             validity = None
             for candidate in snapshot_rows:
-                validity_where = ["snapshot_id = ?", "valid_from <= ?", "(valid_to_exclusive IS NULL OR valid_to_exclusive > ?)"]
-                validity_params: list[Any] = [candidate["snapshot_id"], as_of, as_of]
+                validity_where = ["snapshot_id = ?"]
+                validity_params: list[Any] = [candidate["snapshot_id"]]
                 if cutoff:
                     validity_where.append("decision_available_at IS NOT NULL AND decision_available_at <= ?")
                     validity_params.append(cutoff)
@@ -595,9 +595,17 @@ class BacktestQuoteStore:
                     "SELECT 1 FROM index_composition_validity_revisions WHERE snapshot_id = ? LIMIT 1",
                     (candidate["snapshot_id"],),
                 ).fetchone()
-                if candidate_validity is not None or (not strict and has_validity is None):
+                validity_applies = bool(
+                    candidate_validity is not None
+                    and str(candidate_validity["valid_from"]) <= as_of
+                    and (
+                        candidate_validity["valid_to_exclusive"] is None
+                        or str(candidate_validity["valid_to_exclusive"]) > as_of
+                    )
+                )
+                if validity_applies or (not strict and has_validity is None):
                     snapshot = dict(candidate)
-                    validity = candidate_validity
+                    validity = dict(candidate_validity) if candidate_validity else None
                     break
             if snapshot is None:
                 return {"status": "unavailable", "reason": "validity_evidence_missing", "items": [], "total": 0}
@@ -860,12 +868,13 @@ class BacktestQuoteStore:
                 "  ORDER BY decision_available_at DESC, interval_revision_id DESC"
                 " ) AS revision_rank"
                 " FROM security_state_interval_revisions"
-                " WHERE instrument_id = ? AND valid_from <= ?"
-                " AND (valid_to_exclusive IS NULL OR valid_to_exclusive > ?)"
+                " WHERE instrument_id = ?"
                 " AND decision_available_at IS NOT NULL AND decision_available_at <= ?"
                 ") SELECT * FROM ranked WHERE revision_rank = 1"
+                " AND valid_from <= ?"
+                " AND (valid_to_exclusive IS NULL OR valid_to_exclusive > ?)"
                 " ORDER BY valid_from DESC, decision_available_at DESC",
-                (instrument_id, effective, effective, cutoff),
+                (instrument_id, cutoff, effective, effective),
             ).fetchall()
             event = connection.execute(
                 "SELECT * FROM security_state_events WHERE instrument_id = ? AND effective_date <= ? AND available_at IS NOT NULL AND available_at <= ? ORDER BY effective_date DESC, available_at DESC LIMIT 1",
@@ -1056,25 +1065,14 @@ class BacktestQuoteStore:
         if limit < 1 or limit > 5000:
             raise ValueError("limit must be between 1 and 5000")
         cutoff = _aware_iso(known_at, field_name="known_at") if known_at else None
-        clauses = []
-        params: list[Any] = []
+        revision_clauses = []
+        revision_params: list[Any] = []
         if instrument_id:
-            clauses.append("instrument_id = ?")
-            params.append(instrument_id)
-        if start_date:
-            clauses.append("effective_date >= ?")
-            params.append(_date_text(start_date, field_name="start_date", required=True))
-        if end_date:
-            clauses.append("effective_date <= ?")
-            params.append(_date_text(end_date, field_name="end_date", required=True))
-        if action_type:
-            clauses.append("action_type = ?")
-            params.append(action_type)
-        if ready_only:
-            clauses.append("backtest_ready = 1")
+            revision_clauses.append("instrument_id = ?")
+            revision_params.append(instrument_id)
         if cutoff:
-            clauses.append("decision_available_at IS NOT NULL AND decision_available_at <= ?")
-            params.append(cutoff)
+            revision_clauses.append("decision_available_at IS NOT NULL AND decision_available_at <= ?")
+            revision_params.append(cutoff)
         changed_event_ids: Optional[list[str]] = None
         if change_cursor:
             after_sequence = _decode_cursor(
@@ -1095,23 +1093,38 @@ class BacktestQuoteStore:
             )
             if not changed_event_ids:
                 return {"status": "success", "known_at": cutoff, "items": [], "total": 0, "limit": limit, "offset": max(int(offset), 0), "database_id": self.database_id, "change_cursor": change_cursor}
-            clauses.append(
+            revision_clauses.append(
                 "canonical_event_id IN (" + ",".join("?" for _ in changed_event_ids) + ")"
             )
-            params.extend(changed_event_ids)
-        where = " AND ".join(clauses) if clauses else "1=1"
+            revision_params.extend(changed_event_ids)
+
+        clauses = []
+        params: list[Any] = []
+        if start_date:
+            clauses.append("effective_date >= ?")
+            params.append(_date_text(start_date, field_name="start_date", required=True))
+        if end_date:
+            clauses.append("effective_date <= ?")
+            params.append(_date_text(end_date, field_name="end_date", required=True))
+        if action_type:
+            clauses.append("action_type = ?")
+            params.append(action_type)
+        if ready_only:
+            clauses.append("backtest_ready = 1")
+        revision_where = " AND ".join(revision_clauses) if revision_clauses else "1=1"
+        post_where = " AND ".join(clauses) if clauses else "1=1"
         with self.connection() as connection:
             base = (
                 "FROM (SELECT *, ROW_NUMBER() OVER ("
                 "PARTITION BY canonical_event_id ORDER BY decision_available_at DESC, "
                 "created_at DESC, projection_revision_id DESC) AS revision_rank "
-                f"FROM canonical_corporate_action_revisions WHERE {where}) "
-                "WHERE revision_rank = 1"
+                f"FROM canonical_corporate_action_revisions WHERE {revision_where}) "
+                f"WHERE revision_rank = 1 AND {post_where}"
             )
-            count = int(connection.execute("SELECT COUNT(*) AS count " + base, params).fetchone()["count"])
+            count = int(connection.execute("SELECT COUNT(*) AS count " + base, [*revision_params, *params]).fetchone()["count"])
             rows = connection.execute(
                 "SELECT * " + base + " ORDER BY instrument_id, effective_date, canonical_event_id, decision_available_at DESC LIMIT ? OFFSET ?",
-                [*params, limit, max(int(offset), 0)],
+                [*revision_params, *params, limit, max(int(offset), 0)],
             ).fetchall()
         return {
             "status": "success",

@@ -447,16 +447,21 @@ def test_five_dimensional_lifecycle_overlay_and_pit_masking(tmp_path):
     assert st_ov["freshness_status"] == "stale_overdue_missing_annual_report"
     assert st_ov["is_stale"] is True
     assert st_ov["overdue_days"] == 15
-    assert st_ov["listing_risk_status"] == "star_st_delisting_risk"
+    assert st_ov["listing_risk_status"] == "unknown"
     assert st_ov["audit_opinion_type"] == "disclaimer"
     assert st_ov["source_reliability_warning"] is True
+
+    current_st = compute_lifecycle_overlays(
+        ["600103.SH"], quotes_db=quotes_db, research_db=research_db
+    )["600103.SH"]
+    assert current_st["listing_risk_status"] == "star_st_delisting_risk"
 
     # Future delisting masked under as_of="2026-05-15".
     del_pit = overlays["600104.SH"]
     assert del_pit["profile_lifecycle_state"] == "active"
     assert del_pit["delisted_date"] is None
-    assert del_pit["listing_risk_status"] == "normal"
-    assert del_pit["listing_risk_basis"] == "current_master_snapshot_unversioned"
+    assert del_pit["listing_risk_status"] == "unknown"
+    assert del_pit["listing_risk_basis"] == "historical_evidence_unavailable"
 
     # Without future masking (2026-08-01), delisting is visible.
     del_now = compute_lifecycle_overlays(

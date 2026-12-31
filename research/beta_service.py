@@ -13,6 +13,7 @@ from typing import Any, Dict, List, Optional
 import pandas as pd
 
 from .providers.base import BetaResult
+from .return_alignment import prepare_common_return_frame, prepare_return_frame
 
 
 DEFAULT_BETA_PARAMETERS: Dict[str, Any] = {
@@ -126,9 +127,16 @@ class ResearchBetaService:
                 },
             )
 
-        stock = self._prepare_return_frame(stock_quotes, "stock")
-        benchmark_frame = self._prepare_return_frame(benchmark_quotes, "benchmark")
-        if stock.empty:
+        stock_returns = prepare_return_frame(stock_quotes, "stock")
+        benchmark_returns = prepare_return_frame(benchmark_quotes, "benchmark")
+        merged = prepare_common_return_frame(stock_quotes, benchmark_quotes)
+        if merged.empty:
+            if stock_returns.empty:
+                missing_reason = "stock_returns_not_available"
+            elif benchmark_returns.empty:
+                missing_reason = "benchmark_returns_not_available"
+            else:
+                missing_reason = "aligned_returns_not_available"
             return self._unavailable(
                 instrument=instrument,
                 benchmark=benchmark,
@@ -137,30 +145,14 @@ class ResearchBetaService:
                 stock_adjustment=stock_adjustment,
                 benchmark_adjustment=benchmark_adjustment,
                 parameter_hash=parameter_hash,
-                missing_reason="stock_returns_not_available",
+                missing_reason=missing_reason,
                 details={
                     "stock_quote_rows": int(len(stock_quotes)),
                     "benchmark_quote_rows": int(len(benchmark_quotes)),
+                    "stock_return_count": int(len(stock_returns)),
+                    "benchmark_return_count": int(len(benchmark_returns)),
                 },
             )
-        if benchmark_frame.empty:
-            return self._unavailable(
-                instrument=instrument,
-                benchmark=benchmark,
-                window_days=window_days,
-                min_observations=min_observations,
-                stock_adjustment=stock_adjustment,
-                benchmark_adjustment=benchmark_adjustment,
-                parameter_hash=parameter_hash,
-                missing_reason="benchmark_returns_not_available",
-                details={
-                    "stock_quote_rows": int(len(stock_quotes)),
-                    "benchmark_quote_rows": int(len(benchmark_quotes)),
-                    "stock_return_count": int(len(stock)),
-                },
-            )
-
-        merged = stock.merge(benchmark_frame, on="time", how="inner").dropna()
         if len(merged) < min_observations:
             return self._unavailable(
                 instrument=instrument,
@@ -175,8 +167,8 @@ class ResearchBetaService:
                 details={
                     "stock_quote_rows": int(len(stock_quotes)),
                     "benchmark_quote_rows": int(len(benchmark_quotes)),
-                    "stock_return_count": int(len(stock)),
-                    "benchmark_return_count": int(len(benchmark_frame)),
+                    "stock_return_count": int(len(stock_returns)),
+                    "benchmark_return_count": int(len(benchmark_returns)),
                     "aligned_observation_count": int(len(merged)),
                 },
             )
@@ -299,8 +291,8 @@ class ResearchBetaService:
             details_json={
                 "stock_quote_rows": int(len(stock_quotes)),
                 "benchmark_quote_rows": int(len(benchmark_quotes)),
-                "stock_return_count": int(len(stock)),
-                "benchmark_return_count": int(len(benchmark_frame)),
+                "stock_return_count": int(len(stock_returns)),
+                "benchmark_return_count": int(len(benchmark_returns)),
                 "aligned_observation_count": int(len(merged)),
                 "benchmark_selection_rule": benchmark.get("selection_rule"),
                 "p_value_method": "normal_approximation",
@@ -311,24 +303,6 @@ class ResearchBetaService:
         ratio = float(self.parameters.get("min_observation_ratio", 0.8))
         floor = int(self.parameters.get("min_observations_floor", 40))
         return min(int(window_days), max(int(math.ceil(window_days * ratio)), floor))
-
-    @staticmethod
-    def _prepare_return_frame(quotes: pd.DataFrame, suffix: str) -> pd.DataFrame:
-        if quotes is None or quotes.empty:
-            return pd.DataFrame(columns=["time", f"ret_{suffix}"])
-        frame = quotes.copy()
-        if "time" not in frame.columns:
-            return pd.DataFrame(columns=["time", f"ret_{suffix}"])
-        price_column = "close"
-        if price_column not in frame.columns and "close_index" in frame.columns:
-            price_column = "close_index"
-        if price_column not in frame.columns:
-            return pd.DataFrame(columns=["time", f"ret_{suffix}"])
-        frame["time"] = pd.to_datetime(frame["time"])
-        frame[price_column] = pd.to_numeric(frame[price_column], errors="coerce")
-        frame = frame.dropna(subset=["time", price_column]).sort_values("time")
-        frame[f"ret_{suffix}"] = frame[price_column].pct_change()
-        return frame[["time", f"ret_{suffix}"]].dropna()
 
     @staticmethod
     def _standard_error_beta(

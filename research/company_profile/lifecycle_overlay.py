@@ -452,6 +452,7 @@ def _compute_single_overlay(
     name = ""
     is_st = False
     listing_risk_basis = "current_master_snapshot"
+    historical_master_unavailable = False
 
     if master is not None:
         name = str(master.get("name") or "")
@@ -459,10 +460,11 @@ def _compute_single_overlay(
         raw_delisted = master.get("delisted_date")
         raw_is_active = int(master.get("is_active", 1))
         raw_status = str(master.get("status") or "").lower()
+        historical_master_unavailable = as_of is not None and as_of < today_iso
         is_st = bool(master.get("is_st")) or ("ST" in name.upper())
 
-        if as_of is not None and as_of < today_iso:
-            listing_risk_basis = "current_master_snapshot_unversioned"
+        if historical_master_unavailable:
+            listing_risk_basis = "historical_evidence_unavailable"
 
         if raw_delisted and as_of is not None and raw_delisted > as_of:
             # Future delisting must NEVER leak into a historical PIT view.
@@ -471,22 +473,33 @@ def _compute_single_overlay(
             is_delisting_period = False
         else:
             delisted_date = raw_delisted
-            if raw_delisted or raw_status == "delisted":
+            if raw_delisted and (as_of is None or raw_delisted <= as_of):
                 is_delisted_now = True
-            elif raw_is_active == 0 and as_of is None:
+            elif not historical_master_unavailable and raw_status == "delisted":
+                is_delisted_now = True
+            elif not historical_master_unavailable and raw_is_active == 0 and as_of is None:
                 is_delisted_now = True
             if not is_delisted_now and "退" in name:
                 # If a stock currently says "退" but has a future delisted_date, PIT masked above.
                 is_delisting_period = True
+        if historical_master_unavailable and not is_delisted_now:
+            # Current ST/退牌/name/status fields are not historical evidence.
+            is_st = False
+            is_delisting_period = False
     else:
         listing_risk_basis = "master_unavailable"
 
     if is_delisted_now:
         profile_lifecycle_state = "frozen_delisted"
         listing_risk_status = "delisted"
+        if delisted_date:
+            listing_risk_basis = "delisted_date"
     elif is_delisting_period:
         profile_lifecycle_state = "delisting_period"
         listing_risk_status = "delisting_period"
+    elif historical_master_unavailable:
+        profile_lifecycle_state = "active"
+        listing_risk_status = "unknown"
     else:
         profile_lifecycle_state = "active"
         if master is None:

@@ -1,4 +1,5 @@
 import pandas as pd
+import pytest
 
 from research.risk_service import ResearchRiskService
 
@@ -42,4 +43,16 @@ def test_risk_service_builds_snapshot_from_quotes_and_financials():
     assert snapshot.beta_60d is not None
     assert snapshot.risk_level in {"low", "medium", "high"}
     assert snapshot.negative_event_count_30d == 1
+
+
+def test_risk_beta_uses_common_price_endpoints_when_stock_has_missing_days():
+    service = ResearchRiskService({"beta_window": 60})
+    dates = pd.date_range("2026-01-01", periods=82, freq="D")
+    benchmark_close = [100.0]
+    for index in range(1, len(dates)):
+        benchmark_close.append(benchmark_close[-1] * (1 + (0.001 if index % 3 else -0.002)))
+    benchmark = pd.DataFrame({"time": dates, "close": benchmark_close})
+    stock = benchmark.drop(index=[index for index in range(1, len(dates), 4)]).reset_index(drop=True)
+
+    assert service._beta(stock, benchmark, 60) == pytest.approx(1.0, abs=1e-10)
 

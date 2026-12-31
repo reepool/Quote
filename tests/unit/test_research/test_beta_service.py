@@ -1,4 +1,5 @@
 import pandas as pd
+import pytest
 
 from research.beta_service import ResearchBetaService
 
@@ -124,6 +125,30 @@ def test_beta_service_reports_zero_benchmark_variance():
 
     assert result.status == "unavailable"
     assert result.missing_reason == "benchmark_return_variance_not_available"
+
+
+def test_beta_uses_common_price_endpoints_when_stock_has_missing_days():
+    service = ResearchBetaService({"min_observation_ratio": 0.8, "min_observations_floor": 40})
+    dates = pd.date_range("2026-01-01", periods=81, freq="D")
+    benchmark_close = [100.0]
+    for index in range(1, len(dates)):
+        benchmark_close.append(benchmark_close[-1] * (1 + (0.001 if index % 3 else -0.002)))
+    benchmark = pd.DataFrame({"time": dates, "close": benchmark_close})
+    stock = benchmark.drop(index=[index for index in range(1, len(dates), 4)]).reset_index(drop=True)
+
+    result = service.build_result(
+        stock_quotes=stock,
+        benchmark_quotes=benchmark,
+        instrument={"instrument_id": "600000.SH", "symbol": "600000", "exchange": "SSE"},
+        benchmark={"benchmark_family": "market_default", "benchmark_instrument_id": "000300.SH"},
+        window_days=60,
+    )
+
+    assert result.status == "success"
+    assert result.beta == pytest.approx(1.0, abs=1e-10)
+    assert result.details_json["stock_return_count"] == 60
+    assert result.details_json["benchmark_return_count"] == 80
+    assert result.details_json["aligned_observation_count"] == 60
 
 
 def test_beta_service_reports_missing_benchmark_quotes():
