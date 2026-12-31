@@ -35,7 +35,8 @@ Quote 是一个**本地优先、模块化单体**的 Python 量化研究系统�
 | `docs/README.md` | 当前文档唯一总索引 |
 | `docs/development/README.md` | 开发入口、环境说明与日常命令 |
 | `docs/development/project_development_governance.md` | 架构分层、单一执行链、复用准入、兼容生命周期与生产稳定性总纲 |
-| `docs/development/system_architecture_refactoring_requirements.md` | 唯一权威框架重构需求纲领（`ARCH-*` 路线图与治理台账；取代历史 `framework_refactoring_program.md`） |
+| `docs/development/system_architecture_refactoring_requirements.md` | 唯一权威架构重构需求总纲与治理台账（`ARCH-01`～`ARCH-28` 已全部归档，持续作为架构演进与红线依据） |
+| `docs/operations/` | 运维运行手册（单/双进程部署拓扑、30 项自动任务 worker 隔离写冲突矩阵与兼容门面退场审计） |
 | `docs/development/ab_role_development_workflow.md` | A/B 协作、任务卡、自主修复、主线判断与独立审核唯一流程（v3.1） |
 | `openspec/README.md` | OpenSpec 当前主规范与历史归档边界 |
 
@@ -89,10 +90,21 @@ Quote 是一个**本地优先、模块化单体**的 Python 量化研究系统�
 硬性约束：
 
 1. **多入口、单实现、单写入 owner**：允许 CLI、API、Scheduler、Telegram 等多入口，但同一业务动作只能有一个权威应用服务和一个写入 owner；禁止在入口、脚本或兼容门面中复制业务循环。
-2. **受控大文件禁增领域逻辑**：`data_manager.py`、`research/storage.py`、`scheduler/tasks.py`、`api/routes.py` 不得继续新增大段领域逻辑（仅允许 bug 修复、薄转发、迁移删除或经登记例外）。
+2. **薄门面禁回流与五层落位棘轮**：
+   - `data_manager.py`、`research/storage.py`、`database/operations.py`、`scheduler/tasks.py`、`api/routes.py`、`api/models.py`、`utils/task_manager/handlers.py` 7 个收敛薄门面/组装入口严禁新增或回流业务逻辑（仅允许 bug 修复、薄转发、迁移删除或经登记例外）。
+   - 新增功能按五层落位：路由→`api/routers/`，模型→`api/schemas/`，调度任务→`scheduler/adapters/`，Telegram 命令→`utils/task_manager/handler_modules/`，领域逻辑与存储→所属业务 service/repository 子包。
+   - 新生产文件硬上限 **≤1,500 行**（目标 ≤800 行）；未经用户明确批准，严禁抬高 `tests/architecture/ratchet_baseline.json` 上限或新增白名单豁免。
 3. **共享抽象准入门槛**：新增共享抽象必须至少有**两个当前真实调用方**，并在同一变更中删除重复实现。
 4. **兼容与退场纪律**：兼容入口只能单向转发，必须登记替代入口和删除条件；已完成 OpenSpec change 及时归档，已替代的代码、脚本和文档及时删除，不建立长期 `legacy/` 垃圾区。
 5. **生产稳定与冲突处理**：框架改造须映射到改造纲领对应 `ARCH-*` 项并声明生产不变量，不得影响日常数据采集、维护、查询及金融时间语义；若局部需求与治理总纲冲突，先澄清权威路径和 owner，不得另建平行系统。
+6. **强类型配置与零特判红线**：
+   - 新增配置项必须在 `config/schemas/` 定义并通过 `python main.py config-check`；环境变量统一采用 `QUOTE_<DOMAIN>_<KEY>`。
+   - 严禁新增硬编码 `data/*.db`、`/tmp`、默认交易所列表或股票代码特判；严禁在 `main.py`、`api/app.py`、`api/middleware.py`、`scheduler/scheduler.py` 中新增业务名或路径字符串特判分支。
+7. **读面纯净、并发隔离与有界资源红线**：
+   - 顶层 `import` 与只读 API 路径不得触发外网请求、建库/DDL 或重型依赖导入。
+   - 新增写入/审核/触发 POST 端点必须声明 `require_scopes(...)` 鉴权并输出标准错误信封 `quote_api_error.v1`（年报资产路由保留 `annual_report_error.v1`）。
+   - 新增自动调度任务默认 `run_on_main_loop: false` 并接入 `worker_context.yield_checkpoint`。
+   - 新增进程内缓存必须使用 `BoundedTTLCache`；新增浏览器/Xvfb/PDF/OCR 原生子进程必须经 `NativeRuntimeSupervisor` 托管。
 
 ### 3.2 公司画像专项入口
 
@@ -211,6 +223,7 @@ SQLITE_TMPDIR=/home/python/Quote/data/QuoteBak
 ### 7.3 Review 分级与最终交付报告
 
 - 提交前运行与改动范围匹配的测试、最小业务验证和必要检查，并对未提交改动执行独立 Review（A 核查 `git diff` 或运行当前环境可用的 Review 工具）；如属按 OpenSpec 规划进行的开发，须先完成 §2.5 规定的双轮审核与必要修正。
+- 凡改动生产代码、配置或目录结构的任务，提交前**必须运行 `pytest tests/architecture/`（17 项适应度门禁）与 `python main.py config-check`**，全绿方可提交。
 - Review 发现按三级处理，禁止为了“零建议”扩大任务范围：
   - **A 类（阻塞）**：导致结果错误、行为回归、契约破坏、关键现实边界错误、安全问题或缺少必要验收测试 → **必须修复并复验**；
   - **B 类（非阻塞建议）**：纯风格、通用化、推测性边界或非必要重构 → **仅记录，不扩范围**；
@@ -225,7 +238,7 @@ SQLITE_TMPDIR=/home/python/Quote/data/QuoteBak
 
 1. **业务闭环**：明确验收条件是否均已满足，核心端到端路径是否可运行？
 2. **金融语义**：是否存在未来函数、数据泄露或幸存者偏差？交易日、复权、可得日与代码格式口径是否一致？
-3. **架构红线**：是否保持单一权威执行链与写入 owner、未向四大受控大文件新增违规领域逻辑、保持既有接口/数据兼容（或已明示变化）？
+3. **架构红线**：是否保持单一权威执行链与写入 owner、未向 7 个薄门面回流业务逻辑、符合五层落位与 ≤1,500 行棘轮、满足强类型配置/鉴权/worker 隔离/有界资源红线，且通过 `pytest tests/architecture/` 与 `python main.py config-check`（并保持既有接口/数据兼容或已明示变化）？
 4. **反过度工程**：是否未为“理论完整性”或未来设想建设当前不需要的框架/治理基础设施？
 5. **环境与清理**：是否全程遵守 `QuoteBak` 临时目录、联网审批边界及开发产物先清后做/收尾清理？
 6. **验收与 Git 闭环**：A/B 模式下 A 是否已完成独立审核，按 OpenSpec 规划开发的是否已完成双轮审核与必要修正，且仅提交推送了可隔离的本任务改动、完整保护既有工作区？
