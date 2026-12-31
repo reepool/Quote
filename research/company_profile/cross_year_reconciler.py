@@ -61,8 +61,11 @@ _STOP_KEYWORDS = frozenset(
 )
 
 
+_EDGE_CHARS = frozenset("年月日期份占为的等及和与")
+
+
 def _extract_keywords(text: str) -> list[str]:
-    """Extract distinctive Chinese/Latin entity keywords (stripping stopword prefixes/suffixes)."""
+    """Extract distinctive Chinese/Latin entity keywords (stripping stopword/time/function affixes)."""
     kws: list[str] = []
     # Sort stopwords longest-first so prefixes like "报告期内"/"本公司"/"公司" strip cleanly.
     sorted_stops = sorted(_STOP_KEYWORDS, key=len, reverse=True)
@@ -80,6 +83,12 @@ def _extract_keywords(text: str) -> list[str]:
                     tok = tok[: -len(sw)]
                     changed = True
                     break
+            if not changed and len(tok) >= 3 and tok[0] in _EDGE_CHARS and not tok.startswith("占有"):
+                tok = tok[1:]
+                changed = True
+            if not changed and len(tok) >= 3 and tok[-1] in _EDGE_CHARS:
+                tok = tok[:-1]
+                changed = True
         if tok in _STOP_KEYWORDS or tok.isdigit() or len(tok) < 2:
             continue
         if tok not in kws:
@@ -188,6 +197,8 @@ def run_unexplained_disappearance_guard(
         kw_set = set(keywords)
         # First check whether the fact merged/renamed into an existing current fact.
         best_merge: tuple[float, str] | None = None
+        covering_fact_ids: list[str] = []
+        covered_kws: list[str] = []
         for cur_fid, cur_elem, _cf, cur_kws in cur_kw_index:
             if cur_elem != elem_name and elem_name in _CORE_ELEMENTS and cur_elem not in _CORE_ELEMENTS:
                 continue
@@ -196,6 +207,24 @@ def run_unexplained_disappearance_guard(
             combined = max(score, overlap * 0.85)
             if (score >= 0.40 or overlap >= 0.55) and (best_merge is None or combined > best_merge[0]):
                 best_merge = (combined, cur_fid)
+
+        # Fallback: 1-to-N / N-to-1 coverage across current core facts (e.g. revenue_model <-> scale_and_mix).
+        if best_merge is None and keywords:
+            core_cur = [
+                (cur_fid, cf)
+                for cur_fid, cur_elem, cf, _ck in cur_kw_index
+                if elem_name not in _CORE_ELEMENTS or cur_elem in _CORE_ELEMENTS
+            ]
+            for kw in keywords:
+                for cur_fid, cf in core_cur:
+                    if kw in (cf.text or ""):
+                        if kw not in covered_kws:
+                            covered_kws.append(kw)
+                        if cur_fid not in covering_fact_ids:
+                            covering_fact_ids.append(cur_fid)
+            n_kw, n_cov = len(keywords), len(covered_kws)
+            if n_cov > 0 and ((n_cov / n_kw) >= 0.60 or n_cov >= 2 or (n_kw == 1 and n_cov == 1)):
+                best_merge = (n_cov / n_kw, covering_fact_ids[0])
 
         hit_pages: list[int] = []
         hit_excerpt: str | None = None
@@ -228,6 +257,9 @@ def run_unexplained_disappearance_guard(
                 "keywords": keywords,
                 "hit_pages": hit_pages[:10],
             }
+            if covering_fact_ids:
+                detail["covering_fact_ids"] = covering_fact_ids[:10]
+                detail["covered_keywords"] = covered_kws
             checks.append(detail)
         elif hit_pages:
             # Substantive hit in full PDF with no current merge -> extraction omission, NOT disappearance!

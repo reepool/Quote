@@ -47,7 +47,6 @@ from .models import (
 )
 from .record_models import (
     COMMON_CORE_MAPPING_VERSION,
-    COMMON_CORE_RUNTIME_SCHEMA,
     COMMON_CORE_STORAGE_NAMESPACE,
     COMMON_CORE_WRITER_NAME,
     ActivatedChapter,
@@ -146,6 +145,7 @@ class _WorkState:
     reused_scope_ids: list[str] = field(default_factory=list)
     predecessor_lineage: list[dict[str, Any]] = field(default_factory=list)
     processing_identity: dict[str, Any] = field(default_factory=dict)
+    audit_opinion: dict[str, Any] | None = None
     model_attempts: list[CompanyProfileModelAttempt] = field(default_factory=list)
     transport_retries: int = 0
     tokens_used: int = 0
@@ -454,6 +454,8 @@ class CompanyProfileStageRuntime:
         if item.get("accepted_records"):
             state.accepted_records = tuple(item["accepted_records"])
         state.processing_identity = processing_identity_from_item(item)
+        if state.audit_opinion and "audit_opinion" not in state.processing_identity:
+            state.processing_identity["audit_opinion"] = dict(state.audit_opinion)
         enrichment = state.processing_identity.get("workpaper_enrichment")
         if enrichment and state.report is not None:
             from .workpaper_enrichment import WorkpaperEnrichmentPlan
@@ -691,7 +693,10 @@ class CompanyProfileStageRuntime:
 
                     opinion = extract_audit_opinion_from_pages(state.pages)
                     if opinion.opinion_type != "unknown":
-                        state.processing_identity["audit_opinion"] = opinion.model_dump(mode="json")
+                        state.audit_opinion = opinion.model_dump(mode="json")
+                        state.processing_identity["audit_opinion"] = dict(state.audit_opinion)
+                elif isinstance(state.processing_identity.get("audit_opinion"), Mapping):
+                    state.audit_opinion = dict(state.processing_identity["audit_opinion"])
                 result = run_workpaper(
                     report=state.report,
                     pages=state.pages,
@@ -805,7 +810,9 @@ class CompanyProfileStageRuntime:
             self._verify(state)
         assert state.report is not None
         assert state.assessment is not None
-        if state.pages and "audit_opinion" not in state.processing_identity:
+        if state.audit_opinion and "audit_opinion" not in state.processing_identity:
+            state.processing_identity["audit_opinion"] = dict(state.audit_opinion)
+        elif state.pages and "audit_opinion" not in state.processing_identity:
             from .audit_opinion import extract_audit_opinion_from_pages
 
             opinion = extract_audit_opinion_from_pages(
@@ -817,7 +824,8 @@ class CompanyProfileStageRuntime:
                 ),
             )
             if opinion.opinion_type != "unknown":
-                state.processing_identity["audit_opinion"] = opinion.model_dump(mode="json")
+                state.audit_opinion = opinion.model_dump(mode="json")
+                state.processing_identity["audit_opinion"] = dict(state.audit_opinion)
         if state.workpaper is not None:
             record: CompanyProfileRuntimeRecord = CompanyProfileRuntimeRecordV3(
                 work_id=state.work_id,
@@ -1026,6 +1034,10 @@ class CompanyProfileStageRuntime:
                     execution.get("scope_token_allocations") or {}
                 ).items()
             }
+        if isinstance(payload.get("audit_opinion"), Mapping):
+            state.audit_opinion = dict(payload["audit_opinion"])
+        elif isinstance(state.processing_identity.get("audit_opinion"), Mapping):
+            state.audit_opinion = dict(state.processing_identity["audit_opinion"])
 
     def _persist_work(self, state: _WorkState) -> None:
         path = self._work_checkpoint_path(state.work_id)
@@ -1085,6 +1097,11 @@ class CompanyProfileStageRuntime:
                     for chapter, result in state.completed_scopes.items()
                 ],
                 "execution": json_compatible(self._execution_for(state)),
+                **(
+                    {"audit_opinion": dict(state.audit_opinion)}
+                    if state.audit_opinion
+                    else {}
+                ),
             },
         )
 

@@ -948,3 +948,85 @@ def test_m4a2_audit_opinion_cross_page_ic_and_prior_year_elimination():
     ]
     res_top_elim = extract_audit_opinion_from_pages(pages_top_elim)
     assert res_top_elim.opinion_type == "unqualified"
+
+
+def test_wave1_fix_runtime_audit_opinion_and_reconciler_cross_bucket(tmp_path):
+    """Wave 1 follow-up regressions: runtime audit_opinion survives _bind & 1-to-N reconciler merge."""
+    from types import SimpleNamespace
+    from unittest.mock import patch
+
+    from research.company_profile.cross_year_reconciler import _extract_keywords
+
+    # 1. Runtime persists audit_opinion extracted from page 1 even after _bind runs for verify/publish
+    #    and run_workpaper returns trimmed pages excluding page 1.
+    pages = (
+        {"page": 1, "text": "第一节 重要提示\n信永中和会计师事务所出具了保留意见的审计报告。\n"},
+        *PAGES[1:],
+    )
+    out = tmp_path / "rt_out"
+    writer = CompanyProfileResearchWriter(out)
+    base_rec = _make_record(
+        writer,
+        work_id="w-seed-for-trim",
+        document_version="ver_w1_fix",
+        pages=PAGES,
+        with_review=False,
+    )
+    ev_pages = {s.page for e in base_rec.workpaper.evidence for s in e.source_spans}
+    assert 1 not in ev_pages
+    trimmed_pages = tuple(p for p in PAGES if int(p.get("page", 0)) in ev_pages)
+    report = base_rec.report
+    proc = dict(workpaper_processing_identity(real=False))
+    item = {"work_id": "w-audit-cross-stage", "report": report, "pages": pages, "processing_identity": proc}
+
+    fake_res = SimpleNamespace(
+        workpaper=base_rec.workpaper,
+        packet=None,
+        pages=trimmed_pages,
+        receipts=(),
+    )
+    rt = CompanyProfileStageRuntime(writer=writer, provider=_Provider())
+    with patch("research.company_profile.runtime.run_workpaper", return_value=fake_res):
+        for stage in ("acquire", "parse", "semantic", "verify", "publish"):
+            assert rt.run_stage(stage, item)["status"] == "success"
+
+    saved = json.loads((writer.output_root / "w-audit-cross-stage.json").read_text(encoding="utf-8"))
+    saved_op = saved["execution"]["input_identity"]["processing_identity"].get("audit_opinion")
+    assert saved_op is not None
+    assert saved_op["opinion_type"] == "qualified"
+    assert saved_op["source_reliability_warning"] is True
+
+    # 2. _extract_keywords strips leading single-char time/function affix ("年").
+    kws = _extract_keywords("2024年板材、2024年螺纹钢和2024年线材营业收入")
+    assert "板材" in kws
+    assert "螺纹钢" in kws
+    assert "线材" in kws
+    assert not any(k.startswith("年") for k in kws)
+
+    # 3. Cross-bucket merge (revenue_model -> scale_and_mix) & 1-to-3 split -> merged_or_renamed;
+    #    true omission (keyword in full PDF but absent from current facts) -> extraction_omission_detected!
+    prior_rm = _make_fact("RM-F05", "2024年板材营业收入100亿元，占总收入35%。", ("ev1",))
+    prior_ps = _make_fact("PS-N01", "三大核心品类：冷轧板卷、高强螺纹钢、高速线材。", ("ev1",))
+    prior_omit = _make_fact("BS-MISS", "特高压变压器绝缘套管", ("ev1",))
+    cur_facts = {
+        "SF-F005": (
+            "scale_and_mix",
+            _make_fact("SF-F005", "板材收入95亿元。", ("ev2",)),
+        ),
+        "PS-N002": ("products_services", _make_fact("PS-N002", "冷轧板卷用于家电外壳、汽车车身冲压及精密结构件。", ("ev2",))),
+        "PS-N003": ("products_services", _make_fact("PS-N003", "高强螺纹钢用于华南桥梁建设、高铁轨枕及地铁隧道。", ("ev2",))),
+        "PS-N004": ("products_services", _make_fact("PS-N004", "高速线材用于弹簧拉丝、标准紧固件及焊条制造。", ("ev2",))),
+    }
+    full_pages = [{"page": 12, "text": "报告期内公司继续供应特高压变压器绝缘套管产品，冷轧板卷、高强螺纹钢、高速线材正常销售。"}]
+    checks, omissions, alerts = run_unexplained_disappearance_guard(
+        [("revenue_model", prior_rm), ("products_services", prior_ps), ("business_structure", prior_omit)],
+        full_pages,
+        current_facts=cur_facts,
+    )
+    by_id = {c["fact_id"]: c for c in checks}
+    assert by_id["RM-F05"]["verdict"] == "merged_or_renamed"
+    assert by_id["PS-N01"]["verdict"] == "merged_or_renamed"
+    assert set(by_id["PS-N01"].get("covering_fact_ids") or ()) == {"PS-N002", "PS-N003", "PS-N004"}
+    assert by_id["BS-MISS"]["verdict"] == "extraction_omission_detected"
+    assert len(omissions) == 1 and omissions[0]["prior_fact_id"] == "BS-MISS"
+    assert alerts == []
