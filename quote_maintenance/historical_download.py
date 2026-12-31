@@ -431,6 +431,8 @@ class HistoricalDownloadMixin:
         self._sync_collaborators()
         try:
             exchange = instrument_info.get("exchange")
+            instrument_type = (instrument_info.get("type") or "stock").lower()
+            source_symbol = instrument_info.get("source_symbol") or ""
             db_instrument_id, _ = normalize_instrument_id(instrument_id, exchange=exchange)
 
             if not self.source_factory:
@@ -440,14 +442,19 @@ class HistoricalDownloadMixin:
                 await self.source_factory.initialize()
                 self.preparation.source_factory = self.source_factory
 
-            primary_source = (
-                await self.source_factory.ensure_primary_source_ready(exchange)
-                if hasattr(self.source_factory, "ensure_primary_source_ready")
-                else self.source_factory.get_primary_source(exchange)
+            use_routed_daily = (
+                instrument_type != "stock" and hasattr(self.source_factory, "get_daily_data")
             )
-            if not primary_source:
-                qm_logger.error("No data source available for exchange: %s", exchange)
-                return False
+            primary_source = None
+            if not use_routed_daily:
+                primary_source = (
+                    await self.source_factory.ensure_primary_source_ready(exchange)
+                    if hasattr(self.source_factory, "ensure_primary_source_ready")
+                    else self.source_factory.get_primary_source(exchange)
+                )
+                if not primary_source:
+                    qm_logger.error("No data source available for exchange: %s", exchange)
+                    return False
 
             from utils.equity_trading_calendar import (
                 assess_required_calendar_dates,
@@ -477,12 +484,23 @@ class HistoricalDownloadMixin:
             sorted_missing = sorted(missing_dates)
             download_start = datetime.combine(sorted_missing[0], datetime.min.time())
             download_end = datetime.combine(sorted_missing[-1], datetime.max.time())
-            data = await primary_source.get_daily_data(
-                instrument_id=instrument_id,
-                symbol=instrument_info.get("symbol"),
-                start_date=download_start,
-                end_date=download_end,
-            )
+            if use_routed_daily:
+                data = await self.source_factory.get_daily_data(
+                    exchange,
+                    db_instrument_id,
+                    instrument_info.get("symbol"),
+                    download_start,
+                    download_end,
+                    instrument_type=instrument_type,
+                    source_symbol=source_symbol,
+                )
+            else:
+                data = await primary_source.get_daily_data(
+                    instrument_id=db_instrument_id,
+                    symbol=instrument_info.get("symbol"),
+                    start_date=download_start,
+                    end_date=download_end,
+                )
             if not data:
                 return False
 
@@ -493,7 +511,7 @@ class HistoricalDownloadMixin:
                 exchange=exchange,
                 start_date=download_start.date(),
                 end_date=download_end.date(),
-                instrument_type=instrument_info.get("type", "stock"),
+                instrument_type=instrument_type,
                 calendar_statuses=calendar_statuses_map,
             )
             if not success:

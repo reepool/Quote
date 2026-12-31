@@ -155,6 +155,116 @@ class TestRuntimeLazySourceWiring:
         source_factory.ensure_primary_source_ready.assert_awaited_once_with("SSE")
         source_factory.get_primary_source.assert_not_called()
 
+    def test_validate_instrument_id_accepts_standard_and_database_formats(self):
+        from main import QuoteSystem
+
+        qs = object.__new__(QuoteSystem)
+        for valid_id in ("399289.SZ", "399289.SZSE", "000001.SZ", "600000.SH", "600000.SSE"):
+            assert qs._validate_instrument_id(valid_id) is True, valid_id
+        for invalid_id in ("", "399289", "399289.FOO", "000001..SZ", "bad code.SZ"):
+            assert qs._validate_instrument_id(invalid_id) is False, invalid_id
+
+    @pytest.mark.asyncio
+    async def test_download_single_stock_passes_normalized_db_instrument_id_to_primary(self):
+        from datetime import datetime
+
+        target_day = date(2026, 6, 16)
+        primary_source = _FakeManagedSource("pytdx_a_stock")
+        primary_source.get_daily_data = AsyncMock(
+            return_value=[
+                {
+                    "instrument_id": "000001.SZ",
+                    "time": datetime(2026, 6, 16),
+                    "open": 10.0,
+                    "high": 10.5,
+                    "low": 9.8,
+                    "close": 10.2,
+                    "volume": 1000,
+                    "source": "pytdx",
+                }
+            ]
+        )
+        source_factory = Mock()
+        source_factory.ensure_primary_source_ready = AsyncMock(return_value=primary_source)
+        source_factory.get_trading_days = AsyncMock(return_value=[target_day])
+
+        db_ops = Mock()
+        db_ops.get_existing_data_dates = AsyncMock(return_value=set())
+        db_ops.save_daily_quotes = AsyncMock(return_value=True)
+        dm = _make_bare_data_manager(source_factory, db_ops)
+
+        ok = await dm.download_single_instrument_data(
+            "000001.SZSE",
+            {"exchange": "SZSE", "symbol": "000001", "type": "stock"},
+            target_day,
+            target_day,
+        )
+
+        assert ok is True
+        source_factory.ensure_primary_source_ready.assert_awaited_once_with("SZSE")
+        primary_source.get_daily_data.assert_awaited_once()
+        assert primary_source.get_daily_data.await_args.kwargs["instrument_id"] == "000001.SZ"
+        assert primary_source.get_daily_data.await_args.kwargs["symbol"] == "000001"
+        saved_quotes = db_ops.save_daily_quotes.await_args.args[0]
+        assert saved_quotes[0]["instrument_id"] == "000001.SZ"
+
+    @pytest.mark.asyncio
+    @pytest.mark.parametrize("raw_id", ["399289.SZSE", "399289.SZ"])
+    async def test_download_single_index_uses_routed_source_factory_get_daily_data(self, raw_id):
+        from datetime import datetime
+
+        target_day = date(2026, 6, 16)
+        source_factory = Mock()
+        source_factory.ensure_primary_source_ready = AsyncMock()
+        source_factory.get_primary_source = Mock()
+        source_factory.get_trading_days = AsyncMock(return_value=[target_day])
+        source_factory.get_daily_data = AsyncMock(
+            return_value=[
+                {
+                    "instrument_id": "399289.SZ",
+                    "time": datetime(2026, 6, 16),
+                    "open": 100.0,
+                    "high": 101.0,
+                    "low": 99.0,
+                    "close": 100.5,
+                    "volume": 5000,
+                    "source": "cnindex",
+                }
+            ]
+        )
+
+        db_ops = Mock()
+        db_ops.get_existing_data_dates = AsyncMock(return_value=set())
+        db_ops.save_daily_quotes = AsyncMock(return_value=True)
+        dm = _make_bare_data_manager(source_factory, db_ops)
+
+        ok = await dm.download_single_instrument_data(
+            raw_id,
+            {
+                "exchange": "SZSE",
+                "symbol": "399289",
+                "type": "index",
+                "source_symbol": "399289",
+            },
+            target_day,
+            target_day,
+        )
+
+        assert ok is True
+        source_factory.ensure_primary_source_ready.assert_not_awaited()
+        source_factory.get_primary_source.assert_not_called()
+        source_factory.get_daily_data.assert_awaited_once_with(
+            "SZSE",
+            "399289.SZ",
+            "399289",
+            datetime(2026, 6, 16, 0, 0),
+            datetime(2026, 6, 16, 23, 59, 59, 999999),
+            instrument_type="index",
+            source_symbol="399289",
+        )
+        saved_quotes = db_ops.save_daily_quotes.await_args.args[0]
+        assert saved_quotes[0]["instrument_id"] == "399289.SZ"
+
     @pytest.mark.asyncio
     async def test_tdx_factor_audit_lazily_activates_pytdx_when_missing(self):
         from data_sources.tdx_factor_engine import TdxFactorEngine

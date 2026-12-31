@@ -446,7 +446,12 @@ class QuoteSystem:
                     gaps = await data_manager.detect_data_gaps(
                         [instrument_info.get('exchange')], start_date, end_date
                     )
-                    instrument_gaps = [gap for gap in gaps if gap.instrument_id == instrument_id]
+                    from utils.code_utils import convert_to_database_format
+
+                    db_instrument_id = convert_to_database_format(instrument_id)
+                    instrument_gaps = [
+                        gap for gap in gaps if gap.instrument_id in {instrument_id, db_instrument_id}
+                    ]
 
                     if instrument_gaps:
                         print(f"   数据缺口: {len(instrument_gaps)} 个")
@@ -478,9 +483,9 @@ class QuoteSystem:
 
     def _validate_instrument_id(self, instrument_id: str) -> bool:
         """验证股票代码格式"""
-        from utils.code_utils import is_valid_standard_format
+        from utils.code_utils import is_valid_database_format, is_valid_standard_format
 
-        return is_valid_standard_format(instrument_id)
+        return is_valid_standard_format(instrument_id) or is_valid_database_format(instrument_id)
 
     async def _get_instrument_info(self, instrument_id: str) -> dict:
         """获取股票信息"""
