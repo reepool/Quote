@@ -19,7 +19,7 @@ jobs:
         python-version: '3.11'
 
     - name: Cache pip dependencies
-      uses: actions/cache@v3
+      uses: actions/cache@v4
       with:
         path: ~/.cache/pip
         key: ${{ runner.os }}-pip-arch-${{ hashFiles('**/requirements*.txt') }}
@@ -64,9 +64,6 @@ jobs:
       matrix:
         python-version: [3.11, 3.12]
 
-    services:
-      # Add services if needed (e.g., Redis for caching)
-
     steps:
     - name: Checkout code
       uses: actions/checkout@v4
@@ -77,7 +74,7 @@ jobs:
         python-version: ${{ matrix.python-version }}
 
     - name: Cache pip dependencies
-      uses: actions/cache@v3
+      uses: actions/cache@v4
       with:
         path: ~/.cache/pip
         key: ${{ runner.os }}-pip-${{ hashFiles('**/requirements*.txt') }}
@@ -92,7 +89,12 @@ jobs:
 
     - name: Set up test environment
       run: |
-        python tests/run_tests.py prepare
+        quote_tmp="${RUNNER_TEMP}/quote_bak"
+        mkdir -p "$quote_tmp"
+        for name in TMPDIR TMP TEMP SQLITE_TMPDIR PYTEST_DEBUG_TEMPROOT; do
+          echo "$name=$quote_tmp" >> "$GITHUB_ENV"
+        done
+        TMPDIR="$quote_tmp" python tests/run_tests.py prepare
 
     - name: Run linting
       run: |
@@ -120,21 +122,21 @@ jobs:
 
     - name: Upload coverage to Codecov
       if: matrix.python-version == '3.11'
-      uses: codecov/codecov-action@v3
+      uses: codecov/codecov-action@v4
       with:
-        file: ./coverage.xml
+        files: ${{ runner.temp }}/quote_bak/tests/coverage/coverage.xml
         flags: unittests
         name: codecov-umbrella
 
     - name: Upload test reports
-      uses: actions/upload-artifact@v3
+      uses: actions/upload-artifact@v4
       if: always()
       with:
         name: test-reports-${{ matrix.python-version }}
         path: |
-          tests/reports/
-          htmlcov/
-          coverage.xml
+          ${{ runner.temp }}/quote_bak/tests/reports/
+          ${{ runner.temp }}/quote_bak/tests/coverage/html/
+          ${{ runner.temp }}/quote_bak/tests/coverage/coverage.xml
 
   e2e-test:
     runs-on: ubuntu-latest
@@ -158,18 +160,23 @@ jobs:
 
     - name: Set up test environment
       run: |
-        python tests/run_tests.py prepare
+        quote_tmp="${RUNNER_TEMP}/quote_bak"
+        mkdir -p "$quote_tmp"
+        for name in TMPDIR TMP TEMP SQLITE_TMPDIR PYTEST_DEBUG_TEMPROOT; do
+          echo "$name=$quote_tmp" >> "$GITHUB_ENV"
+        done
+        TMPDIR="$quote_tmp" python tests/run_tests.py prepare
 
     - name: Run end-to-end tests
       run: |
         python tests/run_tests.py e2e
 
     - name: Upload e2e test reports
-      uses: actions/upload-artifact@v3
+      uses: actions/upload-artifact@v4
       if: always()
       with:
         name: e2e-test-reports
-        path: tests/reports/
+        path: ${{ runner.temp }}/quote_bak/tests/reports/
 
   security-scan:
     runs-on: ubuntu-latest
@@ -189,7 +196,7 @@ jobs:
         bandit -r . -f json -o bandit-report.json
 
     - name: Upload security report
-      uses: actions/upload-artifact@v3
+      uses: actions/upload-artifact@v4
       if: always()
       with:
         name: security-reports
@@ -222,7 +229,7 @@ jobs:
         twine check dist/*
 
     - name: Upload build artifacts
-      uses: actions/upload-artifact@v3
+      uses: actions/upload-artifact@v4
       with:
         name: dist-packages
         path: dist/
@@ -247,6 +254,15 @@ jobs:
         pip install -r requirements.txt
         pip install -r tests/requirements_test.txt
 
+    - name: Set up test environment
+      run: |
+        quote_tmp="${RUNNER_TEMP}/quote_bak"
+        mkdir -p "$quote_tmp"
+        for name in TMPDIR TMP TEMP SQLITE_TMPDIR PYTEST_DEBUG_TEMPROOT; do
+          echo "$name=$quote_tmp" >> "$GITHUB_ENV"
+        done
+        TMPDIR="$quote_tmp" python tests/run_tests.py prepare
+
     - name: Run performance benchmarks
       run: |
         python tests/run_tests.py performance --verbose
@@ -257,7 +273,7 @@ jobs:
         # This would integrate with a performance monitoring system
 
     - name: Upload benchmark results
-      uses: actions/upload-artifact@v3
+      uses: actions/upload-artifact@v4
       with:
         name: benchmark-results
-        path: tests/reports/performance_benchmark.json
+        path: ${{ runner.temp }}/quote_bak/tests/reports/performance_benchmark.json

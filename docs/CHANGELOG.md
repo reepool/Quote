@@ -433,10 +433,8 @@
 - [ ] 微服务架构迁移
 
 ### 贡献指南
-如需贡献代码或报告问题，请参考项目根目录的 [CONTRIBUTING.md](CONTRIBUTING.md) 文件。
+贡献代码可参考[开发指南](development/README.md)，问题可在仓库的 [Issues](https://github.com/reepool/Quote/issues) 提交。
 
-### 许可证
-本项目采用 [MIT 许可证](LICENSE)。
 
 ---
 

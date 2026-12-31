@@ -10,6 +10,7 @@ PYTHON ?= $(if $(wildcard /home/python/miniconda3/envs/Quote/bin/python),/home/p
 .PHONY: help install test test-unit test-integration test-performance test-e2e test-all test-quick
 .PHONY: check-arch test-golden
 .PHONY: lint format clean coverage docs setup dev
+.PHONY: db-init db-backup
 
 # Default target
 help:
@@ -132,11 +133,11 @@ setup-test:
 # Database operations
 db-init:
 	@echo "Initializing database..."
-	python main.py init
+	$(PYTHON) -c "from database.connection import db_manager; db_manager.initialize(); db_manager.create_tables()"
 
 db-backup:
 	@echo "Creating database backup..."
-	python main.py backup
+	$(PYTHON) main.py job --job-id database_backup
 
 db-restore:
 	@echo "Restoring database from backup..."

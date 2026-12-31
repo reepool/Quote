@@ -7,11 +7,18 @@ Provides convenient test execution with various options
 import os
 import sys
 import argparse
+import shlex
 import subprocess
 import time
 from pathlib import Path
 
-TEST_OUTPUT_ROOT = Path("/home/python/Quote/data/QuoteBak/tests")
+PROJECT_ROOT = Path(__file__).resolve().parent.parent
+TEMP_ROOT = (
+    Path(os.environ["TMPDIR"])
+    if os.environ.get("GITHUB_ACTIONS") == "true"
+    else Path("/home/python/Quote/data/QuoteBak")
+)
+TEST_OUTPUT_ROOT = TEMP_ROOT / "tests"
 TEST_REPORT_DIR = TEST_OUTPUT_ROOT / "reports"
 COVERAGE_DIR = TEST_OUTPUT_ROOT / "coverage"
 
@@ -30,6 +37,19 @@ def run_command(cmd, cwd=None):
         return True, result.stdout, result.stderr
     except subprocess.CalledProcessError as e:
         return False, e.stdout, e.stderr
+
+
+def run_pytest(args):
+    """Use the same temporary root for pytest, reports, and coverage."""
+    COVERAGE_DIR.mkdir(parents=True, exist_ok=True)
+    os.environ["COVERAGE_FILE"] = str(COVERAGE_DIR / ".coverage")
+    os.environ["PYTEST_DEBUG_TEMPROOT"] = str(TEMP_ROOT)
+    cmd = [
+        sys.executable, "-m", "pytest",
+        "-o", f"cache_dir={TEMP_ROOT / 'cache' / 'pytest'}",
+        *args,
+    ]
+    return run_command(shlex.join(cmd))
 
 
 def install_test_dependencies():
@@ -75,7 +95,7 @@ def run_unit_tests(coverage=True, verbose=False):
     """Run unit tests"""
     print("Running unit tests...")
 
-    cmd = ["python", "-m", "pytest", "tests/unit/"]
+    cmd = ["tests/unit/"]
 
     if verbose:
         cmd.append("-v")
@@ -95,7 +115,7 @@ def run_unit_tests(coverage=True, verbose=False):
         "-x"  # Stop on first failure
     ])
 
-    success, stdout, stderr = run_command(" ".join(cmd))
+    success, stdout, stderr = run_pytest(cmd)
 
     if success:
         print("✓ Unit tests passed")
@@ -109,7 +129,7 @@ def run_integration_tests(verbose=False):
     """Run integration tests"""
     print("Running integration tests...")
 
-    cmd = ["python", "-m", "pytest", "tests/integration/"]
+    cmd = ["tests/integration/"]
 
     if verbose:
         cmd.append("-v")
@@ -120,7 +140,7 @@ def run_integration_tests(verbose=False):
         "-x"
     ])
 
-    success, stdout, stderr = run_command(" ".join(cmd))
+    success, stdout, stderr = run_pytest(cmd)
 
     if success:
         print("✓ Integration tests passed")
@@ -134,7 +154,7 @@ def run_performance_tests(verbose=False):
     """Run performance tests"""
     print("Running performance tests...")
 
-    cmd = ["python", "-m", "pytest", "tests/performance/"]
+    cmd = ["tests/performance/"]
 
     if verbose:
         cmd.append("-v")
@@ -146,7 +166,7 @@ def run_performance_tests(verbose=False):
         "--self-contained-html"
     ])
 
-    success, stdout, stderr = run_command(" ".join(cmd))
+    success, stdout, stderr = run_pytest(cmd)
 
     if success:
         print("✓ Performance tests completed")
@@ -160,7 +180,7 @@ def run_e2e_tests(verbose=False):
     """Run end-to-end tests"""
     print("Running end-to-end tests...")
 
-    cmd = ["python", "-m", "pytest", "tests/e2e/"]
+    cmd = ["tests/e2e/"]
 
     if verbose:
         cmd.append("-v")
@@ -171,7 +191,7 @@ def run_e2e_tests(verbose=False):
         "-x"
     ])
 
-    success, stdout, stderr = run_command(" ".join(cmd))
+    success, stdout, stderr = run_pytest(cmd)
 
     if success:
         print("✓ End-to-end tests passed")
@@ -210,14 +230,13 @@ def run_quick_tests():
     print("Running quick tests...")
 
     cmd = [
-        "python", "-m", "pytest",
         "tests/unit/",
         "-v",
         "--tb=short",
         "-x"
     ]
 
-    success, stdout, stderr = run_command(" ".join(cmd))
+    success, stdout, stderr = run_pytest(cmd)
 
     if success:
         print("✓ Quick tests passed")
@@ -295,9 +314,7 @@ def main():
     args = parser.parse_args()
 
     # Change to project root
-    script_dir = Path(__file__).parent
-    project_root = script_dir.parent
-    os.chdir(project_root)
+    os.chdir(PROJECT_ROOT)
 
     start_time = time.time()
 

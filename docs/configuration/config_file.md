@@ -1775,11 +1775,16 @@
   "database_backup_config": {
     "enabled": true,
     "backup_directory": "data/PVE-Bak/QuoteBak",
-    "default_max_backup_files": 3,
+    "default_max_backup_files": 2,
     "default_filename_pattern": "{stem}_backup_{timestamp}.db",
     "timestamp_format": "%Y%m%d_%H%M%S",
-    "include_globs": ["data/*.db"],
-    "exclude_globs": ["data/*-wal", "data/*-shm"],
+    "include_globs": [
+      "data/*.db"
+    ],
+    "exclude_globs": [
+      "data/*-wal",
+      "data/*-shm"
+    ],
     "skip_missing": true,
     "continue_on_database_failure": true,
     "notification_enabled": true,
@@ -1791,30 +1796,32 @@
       "chunk_sleep_seconds": 0.05,
       "busy_timeout_seconds": 30,
       "min_free_space_multiplier": 1.5,
-      "max_database_seconds": 7200,
-      "max_total_seconds": 21600,
+      "require_backup_mount": false,
+      "expected_mount_paths": [],
+      "max_database_seconds": 25200,
+      "max_total_seconds": 36000,
       "progress_stall_seconds": 900,
       "progress_log_interval_seconds": 30,
       "validation_mode": "quick_check_small_open_large",
-      "quick_check_max_bytes": 5368709120,
+      "quick_check_max_bytes": 2147483648,
       "validation_timeout_seconds": 900
     },
     "databases": [
-      {"name": "quotes", "path": "data/quotes.db", "filename_pattern": "quotes_backup_{timestamp}.db", "max_backup_files": 3},
-      {"name": "research", "path": "data/research.db", "filename_pattern": "research_backup_{timestamp}.db", "max_backup_files": 3},
-      {"name": "financials", "path": "data/financials.db", "filename_pattern": "financials_backup_{timestamp}.db", "max_backup_files": 3},
-      {"name": "valuation", "path": "data/valuation.db", "filename_pattern": "valuation_backup_{timestamp}.db", "max_backup_files": 3},
-      {"name": "futures", "path": "data/futures.db", "filename_pattern": "futures_backup_{timestamp}.db", "max_backup_files": 3},
-      {"name": "fx", "path": "data/fx.db", "filename_pattern": "fx_backup_{timestamp}.db", "max_backup_files": 3}
-    ],
+      {"name": "quotes", "path": "data/quotes.db", "enabled": true, "filename_pattern": "quotes_backup_{timestamp}.db", "max_backup_files": 2},
+      {"name": "research", "path": "data/research.db", "enabled": true, "filename_pattern": "research_backup_{timestamp}.db", "max_backup_files": 2},
+      {"name": "financials", "path": "data/financials.db", "enabled": true, "filename_pattern": "financials_backup_{timestamp}.db", "max_backup_files": 2},
+      {"name": "valuation", "path": "data/valuation.db", "enabled": true, "filename_pattern": "valuation_backup_{timestamp}.db", "max_backup_files": 2},
+      {"name": "futures", "path": "data/futures.db", "enabled": true, "filename_pattern": "futures_backup_{timestamp}.db", "max_backup_files": 2},
+      {"name": "fx", "path": "data/fx.db", "enabled": true, "filename_pattern": "fx_backup_{timestamp}.db", "max_backup_files": 2},
+      {"name": "interests", "path": "data/interests.db", "enabled": true, "filename_pattern": "interests_backup_{timestamp}.db", "max_backup_files": 2}
+    ]
   }
 }
-  ...
 ```
 
 - **`enabled`**: `bool` (默认: `True`) —— *决定是否开启某子项/数据源/子系统的记录与服务开关*
 - **`backup_directory`**: `str` (默认: `data/PVE-Bak/QuoteBak`) —— *NAS 备份输出路径；`data/PVE-Bak` 必须是 NAS 子挂载，不能退化为本地空目录*
-- **`default_max_backup_files`**: `int` (默认: `3`) —— *每个数据库默认最多保留的备份文件数*
+- **`default_max_backup_files`**: `int` (默认: `2`) —— *每个数据库默认最多保留的备份文件数*
 - **`default_filename_pattern`**: `str` (默认: `{stem}_backup_{timestamp}.db`) —— *未单独配置时的命名模板，支持 `{name}`、`{stem}`、`{timestamp}`*
 - **`include_globs`**: `List[str]` —— *自动发现新增 SQLite 数据库的 glob 范围*
 - **`exclude_globs`**: `List[str]` —— *自动发现时排除 WAL/SHM 等非主库文件*
@@ -1823,7 +1830,9 @@
 - **`notification_enabled`**: `bool` (默认: `True`) —— *是否发送数据库备份通知*
 - **`per_database_notification`**: `bool` (默认: `True`) —— *每个数据库完成后是否单独通知*
 - **`performance`**: `Object` —— *SQLite online backup 的分批、sleep、busy timeout、空间倍率、每库/整轮超时、进度停滞检测和大库校验策略*
-- **`databases`**: `List[dict]` —— *生产备份数据库显式清单；当前默认覆盖 `quotes/research/financials/valuation/futures/fx`*
+- **`databases`**: `List[dict]` —— *生产备份数据库显式清单；当前默认覆盖 `quotes/research/financials/valuation/futures/fx/interests`*
+
+默认串行备份。单库复制上限 `25200` 秒（7 小时），整轮上限 `36000` 秒（10 小时）。`quick_check_max_bytes=2147483648`（2 GiB），`validation_timeout_seconds=900`。
 
 `performance.validation_mode` 支持：
 
@@ -1831,7 +1840,7 @@
 - `quick_check`：所有库都执行 `PRAGMA quick_check`，受 `validation_timeout_seconds` 限制；不建议在周备份窗口对几十 GB NAS 文件使用。
 - `open_only`：所有库只验证文件存在、非空且 SQLite 可打开。
 
-旧 `backup_config` 和 `database_config.backup_enabled` 仅作为迁移兼容输入，不再是生产周度备份工作流的权威配置。
+生产备份读取 `database_backup_config`。同存的旧 `backup_config` 及 `database_config.backup_enabled` 只触发弃用告警。
 ## cache_config
 
 ```json

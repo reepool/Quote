@@ -16,39 +16,126 @@
 - **每日数据更新**：自动更新股票日线数据
 - **系统健康检查**：检查数据源/数据库/资源状态，异常时告警
 - **交易日历更新**：定期更新交易日历
-- **数据维护**：每周数据备份和清理
+- **数据维护**：每周数据维护和清理
 - **月度缺口检查**：按范围检测并修复缺口
 - **数据缺口检测与修复**：检测缺口并触发自动补齐
 - **研究域股东维护**：每日公告驱动增量检查、周六 changed-only 周期复核，以及手工全量刷新入口
 - **数据库备份**：定期备份数据库文件
 
-### 2.1 生产错峰时间表
+### 2.1 自动调度时间表
 
-当前自动启用任务按业务域和写库压力错峰安排如下。轻量监控任务允许与其他任务重叠；长任务和同源研究域任务尽量保持独立窗口。
+当前配置有 30 个自动调度任务。表中时间为 `Asia/Shanghai`，取自 [config/05_scheduler.json](../../config/05_scheduler.json) 的 `trigger` 配置。每小时任务使用固定间隔触发。
 
-| 任务 | 业务类型 | 当前时间 | 运行窗口/说明 |
-|---|---|---|---|
-| `system_health_check` | 监控 | 每小时 | 轻量检查，允许与其他任务并行 |
-| `trading_calendar_update` | 交易日历 | 每月 1 日 `01:00` | 月初轻量更新，早于月度修复 |
-| `weekly_data_maintenance` | 周维护 | 周日 `02:00` | 预留 5 小时，避开周日白天修复 |
-| `database_backup` | 备份 | 周一 `01:15` | 独立于周末批处理窗口，按近期实际耗时预留至 `06:30` |
-| `shareholder_incremental_sync` | 股东增量 | 每日 `06:30` | 公告驱动，定期报告分类流 + 权益变动窄扫描，预留 2 小时，早于申万任务 |
-| `special_commodity_overseas_daily_price_sync` | 海外特殊商品日频价格 | 周二至周六 `08:00` | LME 六种3M代理行情及 EIA/FRED WTI、Brent，动态回看10个自然日 |
-| `special_commodity_industrial_indicator_sync` | 大宗商品非价格产业指标聚合 | 周一至周五 `16:30` | 单任务按 scope 独立调度 CBCFI 运价、CCTDA 环渤海港口库存和 NBS 原煤累计产量；三个 scope 均已完成生产与调度幂等验收 |
-| `special_commodity_domestic_spot_price_sync` | 国内特殊商品现货价格与基准 | 周一至周五 `22:30` | 100ppi PTA、甲醇、乙二醇、PVC、聚丙烯、苯乙烯、尿素、烧碱、纯碱、玻璃、沥青、液化石油气、天然橡胶、软木浆、氢氧化锂现货、NBS 动力煤旬价及 CCTDA 周频 BSPI，动态回看10个自然日；BSPI 按发布日发现并保留晚发周报，缺口只看本地新鲜度；与国内期货任务共库但不共用治理语义 |
-| `special_commodity_international_monthly_price_sync` | 国际特殊商品月频价格基准 | 每月10日、20日 `08:40` | FRED/IMF 与 World Bank 独立月均基准，动态回看6个月以吸收发布延迟和历史修订 |
-| `special_commodity_policy_governance_sync` | 特殊商品政策目录发现与事件治理 | 每月15日 `09:10` | NDRC 官方目录发现、正文/附件版本存证和政策候选治理；自动保存证据和候选，并在任务末尾对账正式事件；人工一键批准并提升或拒绝 |
-| `special_commodity_series_catalog_sync` | 扩品治理 | 仅手工 | 同步候选和上线状态，不自动加入任何生产日更 scope |
-| `cache_warm_up` | 缓存 | 每日 `08:20` | LME 日更完成后执行轻量预热 |
-| `industry_index_analysis_sync` | 申万指数指标 | 周一至周五 `10:45` | 与申万分类同源，后移到分类窗口之后 |
-| `market_dependency_version_check` | 依赖检查 | 每日 `12:00` | 轻量网络检查 |
-| `monthly_data_integrity_check` | 月度完整性 | 每月 2 日 `11:00` | 避开 1 日交易日历和周日凌晨维护高峰 |
-| `shareholder_reconciliation_sync` | 股东周期复核 | 周六 `12:30` | 预留 5 小时，避开备份和申万任务 |
-| `find_gap_and_repair` | 缺口修复 | 周日 `15:00` | 周维护完成后执行，预留 4 小时 |
-| `hk_daily_data_update` | 港股行情 | 周一至周五 `17:30` | 港股收盘后执行，前置 HKEX 主数据 `lifecycle_write` 治理 |
-| `risk_free_rate_sync` | 无风险利率 | 周一至周五 `17:30` | 中国 10Y 国债到期收益率日更，akshare 全量拉取 + 幂等 upsert，写入 `data/interests.db`；单一参考序列，无主数据/交易日治理依赖 |
-| `industry_standard_sync` | 申万分类 | 每日 `19:15` | 收盘后强制刷新 A 股主数据，再维护申万分类/归属基础层 |
-| `daily_data_update` | A 股行情 | 周一至周五 `20:00` | 强制刷新 A 股主数据，再读取 tradable universe 做行情日更 |
+| 任务 ID | 触发时间 | 用途 |
+|---|---|---|
+| `system_health_check` | 每小时 | 系统健康检查 |
+| `annual_report_asset_daily_update` | 每日 `00:15` | 公告资产年报元数据发现与有效附件日更 |
+| `trading_calendar_update` | 每月1 日 `01:00` | 交易日历更新 |
+| `database_backup` | 周一 `01:15` | 统一数据库备份任务 |
+| `weekly_data_maintenance` | 周日 `02:00` | 每周数据维护 |
+| `a_share_cninfo_corporate_action_daily_sync` | 周二至周六 `03:30` | 每日 CnInfo 分红配股送转事件更新 |
+| `valuation_history_rebuild` | 周二至周六 `04:45` | 研究域估值历史日更重建（行情日更后，只重算最近交易窗口；valuation 模块仍由 readiness 单独控制） |
+| `valuation_history_weekly_reconcile` | 周六 `05:45` | 研究域估值历史周度回补校验（重算最近约一季度交易窗口，修复日更遗漏） |
+| `shareholder_incremental_sync` | 每日 `06:30` | 研究域股东摘要每日增量检查 |
+| `a_share_tdx_corporate_action_weekly_full_refresh` | 周日 `07:15` | 每周 TDX 分红配股送转参考全量刷新 |
+| `special_commodity_overseas_daily_price_sync` | 周二至周六 `08:00` | 海外特殊商品日频价格同步（LME 六种3M代理行情及 EIA主源/FRED备源 WTI/Brent 现货） |
+| `cache_warm_up` | 每日 `08:20` | 缓存预热 |
+| `special_commodity_international_monthly_price_sync` | 每月10、20 日 `08:40` | 国际特殊商品月频价格基准同步（FRED/IMF 铜铝与 World Bank 金属、化肥、农产品月均价；治理观测月份与来源修订） |
+| `special_commodity_policy_governance_sync` | 每月15 日 `09:10` | 特殊商品政策目录发现、版本存证、候选审核与正式事件对账治理 |
+| `financial_disclosure_reconciliation_sync` | 周日 `09:30` | 财务本地核心层周度有界对账 |
+| `fx_rate_sync` | 周一至周五 `10:45` | 外汇日频汇率同步（10:45 自动运行，覆盖第一阶段 RMB core，写入 data/fx.db） |
+| `industry_index_analysis_sync` | 周一至周五 `10:45` | 研究域申万行业指数分析日频指标同步（独立于股票行业归属） |
+| `monthly_data_integrity_check` | 每月2 日 `11:00` | 月度数据完整性检查和缺口修复 |
+| `market_dependency_version_check` | 每日 `12:00` | 行情数据依赖版本检查 |
+| `shareholder_reconciliation_sync` | 周六 `12:30` | 研究域股东摘要周期复核与补足 |
+| `find_gap_and_repair` | 周日 `15:00` | 数据缺口检测与修复 |
+| `special_commodity_industrial_indicator_sync` | 周一至周五 `16:30` | 大宗商品非价格产业指标聚合同步（产量、库存、运费、进口量和仓单按 scope 独立治理窗口） |
+| `hk_daily_data_update` | 周一至周五 `17:30` | 港股每日数据更新（16:00 HKT 收盘后，前置 HKEX 主数据 lifecycle_write 治理） |
+| `risk_free_rate_sync` | 周一至周五 `17:30` | 无风险利率序列日更（中国10Y国债到期收益率，akshare 全量拉取+幂等 upsert，17:30 mon-fri，写入 research 存储） |
+| `industry_standard_sync` | 每日 `19:15` | 研究域申万官方分类文件每日同步（source manifest + taxonomy + classification history + memberships） |
+| `daily_data_update` | 周一至周五 `20:00` | 每日数据更新任务（沪深A股） |
+| `futures_market_data_sync` | 周一至周五 `21:30` | 商品期货行情日线与连续序列同步（当前上线 GFEX、DCE、SHFE、INE、CZCE；写入 data/futures.db；交易日治理和主数据治理作为前置） |
+| `financial_disclosure_incremental_sync` | 每日 `21:45` | 财务公告驱动增量检查 |
+| `special_commodity_domestic_spot_price_sync` | 周一至周五 `22:30` | 国内特殊商品现货价格与基准同步（100ppi 化工现货、国家统计局动力煤旬价、秦皇岛煤炭网周频 BSPI 主口径及 CCTDA 转载对照；独立于国内期货连续合约日更） |
+| `valuation_input_sync` | 周一至周五 `23:00` | 研究域估值输入股本/市值日更同步 |
+
+### 2.2 其余配置任务
+
+以下 59 个任务当前没有自动触发。启用状态与 `manual_only` 分别由各自的配置决定。
+
+#### 已启用，仅手工（36 个）
+
+| 任务 ID | 用途 |
+|---|---|
+| `a_share_canonical_adjustment_factor_promotion` | A股三源主复权因子显式晋级、生产激活与回滚（默认仅预演） |
+| `a_share_canonical_adjustment_factor_selection` | A股CNInfo、TDX与现有复合因子三源路径选择及隔离候选构造（仅手工触发，默认 dry-run，不自动晋级） |
+| `a_share_canonical_adjustment_factor_storage_maintenance` | A股主复权因子决策迁移、摘要刷新与存储保留维护（仅手工触发，默认预演） |
+| `a_share_canonical_corporate_action_history_backfill` | A股公司行为 canonical 历史投影（仅复用本地证据，手工触发，默认 dry-run） |
+| `a_share_cninfo_adjustment_factor_rebuild` | A股CNInfo与TDX独立复权因子重建及多源基准（候选构造显式启用，仅手工触发） |
+| `a_share_cninfo_corporate_action_backfill` | A股巨潮官方分红与配股结构化历史回补（隔离观测层，仅手工触发，默认 dry-run） |
+| `a_share_cninfo_corporate_action_llm_resolution` | A股巨潮公司行动公告正文结构化解析（高置信结果自动进入受治理 resolved 层） |
+| `a_share_cninfo_corporate_action_resolution_governance` | A股CNInfo公司行动缺失生效日期的全市场库存、公告发现、LLM解析及可选因子重建闭环治理 |
+| `a_share_cninfo_corporate_action_resolution_reset` | A股CNInfo公司行动非resolved开发派生数据重置（默认仅预演，写入需显式确认） |
+| `a_share_cninfo_special_action_discovery` | A股巨潮股改、重整转增等缺失生效日期事件的官方公告候选发现（仅沪深、候选证据不直接参与因子） |
+| `a_share_corporate_action_validation` | A股分红派息与复权因子多源只读验证（仅手工触发） |
+| `a_share_daily_data_historical_backfill` | A股行情、交易日历与分红派息历史全量回补（仅手工触发，默认 dry-run） |
+| `a_share_stock_master_sync` | A股股票主数据同步（仅手工触发，官方源优先，不下载日更行情） |
+| `audit_tdx_factors` | 自研复权因子审计（手工触发，委托 TdxFactorAuditService） |
+| `broker_risk_control_incremental_sync` | 券商风控指标财务后置增量维护 |
+| `company_profile_annual_batch_sync` | 公司画像全市场年报批量处理（仅手工 /run 触发，支持断点续跑、dry_run、进度推送与 /stop） |
+| `company_profile_common_core` | 公司画像通用骨架 Stage 5 任务：preview&#124;run&#124;status&#124;pause&#124;resume&#124;query&#124;export，入口只转发到 research.company_profile.operations |
+| `financial_l1_full_import` | 财务 L1 本地核心层全量导入/补处理 |
+| `futures_master_discovery_governance` | 商品期货主数据发现治理（按交易所 adapter 发现未知交易品种，写入 futures_master_discoveries，并按配置执行高置信 promotion） |
+| `futures_master_governance` | 商品期货主数据治理（按单交易所执行官方日行情合约发现，写入 data/futures.db instruments/series/contracts） |
+| `futures_official_calendar_backfill` | 商品期货官方交易日历历史回填（从官方日行情接口验证交易/休市；只写 data/futures.db 日历，不写行情） |
+| `fx_calendar_governance` | 外汇发布日历治理（区分预期不发布日和来源缺口；日更依赖链写入最近窗口） |
+| `fx_derivation_sync` | 外汇交叉汇率和反向汇率派生同步（只读本地 data/fx.db 基础序列） |
+| `fx_master_sync` | 外汇主数据同步（货币、货币对、序列、来源清单和派生规则，写入 data/fx.db） |
+| `fx_quality_check` | 外汇质量检查与 readiness 快照（缺失、过期、异常跳变、来源冲突、派生缺口） |
+| `fx_rate_backfill` | 外汇历史汇率回补（manual_only，需要显式 start_date/end_date，默认 dry_run） |
+| `hkex_instrument_master_sync` | 港股主数据同步（仅手工触发，lifecycle_write 写入官方生命周期变更） |
+| `index_master_governance_sync` | A股指数主数据治理（仅手工触发，不下载日更行情） |
+| `shareholder_shadow_sync` | 研究域股东摘要影子同步 |
+| `smart_fill_gaps` | 智能大段缺口补足（手工触发，委托 GapRepairService） |
+| `special_commodity_calendar_governance` | 特殊商品观测日/发布日治理（按日频、月频和事件生效期口径，不使用期货交易日历） |
+| `special_commodity_observation_backfill` | 特殊商品价格与产业指标历史观测回补（manual_only，需要显式 start_date/end_date，默认 dry_run） |
+| `special_commodity_policy_candidate_review` | 特殊商品政策候选人工审核；批准后仍需运行政策事件任务完成统一校验和提升 |
+| `special_commodity_series_catalog_sync` | 特殊商品扩品候选目录同步；只维护候选和上线状态，不自动加入生产日更 |
+| `valuation_history_12q_rebuild` | 研究域估值历史过去12个季度窗口重建（默认补足缺失，可手动覆写） |
+| `valuation_input_full_backfill` | 研究域估值输入股本/市值全量历史回填（仅手动启动） |
+
+#### 已禁用，仅手工（4 个）
+
+| 任务 ID | 用途 |
+|---|---|
+| `a_share_adjustment_factor_rebuild` | 已废弃：AkShare时代的A股复权因子重建入口，请使用CNInfo重建、三源选择和晋级任务 |
+| `annual_report_asset_latest_backfill` | 公告资产最新一期年报历史回补（仅手工，独立于消费者） |
+| `futures_market_data_backfill` | 商品期货行情历史回补（默认禁用，需显式日期范围，写入 data/futures.db） |
+| `valuation_history_full_rebuild` | 兼容旧命令的别名；请改用 valuation_history_12q_rebuild，避免误解为无限历史全量重建 |
+
+#### 已禁用，保留触发器配置（19 个）
+
+| 任务 ID | 用途 |
+|---|---|
+| `a_share_cninfo_corporate_action_llm_incremental` | A股巨潮新增公司行动缺失日期闭环治理（默认关闭，高置信自动晋级） |
+| `analyst_forecast_sync` | 研究域分析师预期影子同步 |
+| `financial_statements_catchup_sync` | 研究域财务报表日度增量 catch-up |
+| `financial_statements_reconciliation_sync` | 研究域财务报表周度对账与修复 |
+| `financial_statements_shadow_sync` | 研究域财务报表影子同步 |
+| `financial_summary_shadow_sync` | 研究域财务摘要影子同步 |
+| `futures_cycle_diagnostics_refresh` | 商品期货周期分位与景气诊断刷新（只读 data/futures.db 本地行情） |
+| `futures_spread_recompute` | 商品期货价差重算（只读 data/futures.db 本地行情） |
+| `futures_trading_day_governance` | 商品期货交易日治理前置任务（维护交易所日历、公告证据、人工复核状态和目标交易日集合） |
+| `industry_index_analysis_backfill` | 研究域申万行业指数分析历史回补（手动启用；独立于股票行业归属） |
+| `industry_official_mapping_refresh` | 研究域申万官方历史分类映射审计缓存刷新（非 current membership 前置） |
+| `industry_shadow_sync` | 研究域行业归属影子同步 |
+| `industry_standard_gap_fill` | 研究域申万标准行业缺口检测与定向修复 |
+| `industry_standard_rebuild_official` | 研究域申万官方分类文件全量重建（清理 strict Shenwan slice 后重载） |
+| `research_report_sync` | 研究域研报元数据影子同步 |
+| `risk_snapshot_rebuild` | 研究域风险快照重建 |
+| `sentiment_event_sync` | 研究域事件舆情影子同步 |
+| `technical_snapshot_refresh` | 研究域技术指标最新快照刷新 |
+| `us_daily_data_update` | 美股每日数据更新（16:00 ET 收盘，次日 06:00 CST 更新） |
 
 ### 3. 任务监控
 - **状态监控**：实时查看任务执行状态
@@ -195,7 +282,7 @@ async def trading_calendar_update(self,
 ### 3. 每周数据维护 (weekly_data_maintenance)
 
 #### 功能描述
-执行定期的数据维护任务，包括备份、清理和优化。
+执行日志清理、复权因子同步、完整性检查和数据库优化。生产数据库备份由独立的 `database_backup` 任务执行。
 
 #### 配置示例
 ```json
@@ -232,12 +319,13 @@ async def trading_calendar_update(self,
 ```
 
 #### 维护任务
-1. **数据库备份**：自动备份数据库
-2. **日志清理**：清理过期日志文件
-3. **幽灵/僵尸标的清理**：已废弃并默认跳过。标的生命周期必须由 A 股/HKEX 等交易所专用主数据治理写入，周维护不再用“最后行情日期超过阈值”的通用规则直接停用主数据
-4. **复权因子周度同步**：按 `factor_sync_exchanges` 和 `routing.factor.<exchange>.maintenance_sync_enabled` 执行周度因子同步；港股因子默认放在该阶段执行
-5. **数据完整性检查**：验证维护写入后的最终数据一致性
-6. **数据库优化**：在维护写入完成后执行 VACUUM 和 ANALYZE
+`backup_database` 是配置兼容字段。当前适配器即使收到 `true` 也将生产备份交由 `database_backup`。
+
+1. **日志清理**：清理过期日志文件
+2. **幽灵/僵尸标的清理**：已废弃并默认跳过。标的生命周期必须由 A 股/HKEX 等交易所专用主数据治理写入，周维护不再用“最后行情日期超过阈值”的通用规则直接停用主数据
+3. **复权因子周度同步**：按 `factor_sync_exchanges` 和 `routing.factor.<exchange>.maintenance_sync_enabled` 执行周度因子同步；港股因子默认放在该阶段执行
+4. **数据完整性检查**：验证维护写入后的最终数据一致性
+5. **数据库优化**：在维护写入完成后执行 VACUUM 和 ANALYZE
 
 #### 核心方法
 ```python
@@ -681,7 +769,7 @@ async def weekly_data_maintenance(self,
 
 #### 行为
 - 备份范围由 `config/04_database.json` 的 `database_backup_config.databases` 决定，当前覆盖全部 7 个核心 SQLite 库：`quotes / research / financials / valuation / futures / fx / interests`。
-- 当前配置下每个数据库 `max_backup_files: 2`、`quick_check_max_bytes: 2GB`（代码默认上限 `5GB`），可按数据库覆盖。
+- 当前配置下每库最多保留两份，单库备份上限 `25200` 秒，整轮上限 `36000` 秒。`quick_check_max_bytes` 为 2 GiB。
 - 备份使用 SQLite online backup，并通过 page chunk、sleep、busy timeout、每库最长耗时、进度停滞检测和默认串行执行控制长时间备份对日常任务的影响。
 - 备份完成后的校验默认对小库执行 `PRAGMA quick_check`；超过 `quick_check_max_bytes` 的大库只做 SQLite open-only 校验，避免在 NAS 上全量扫描大文件导致调度进程长时间无响应。
 - 每个数据库完成后发送 Telegram 通知，整轮结束后发送汇总通知。
@@ -800,76 +888,11 @@ async def weekly_data_maintenance(self,
 
 ## 🔧 核心类和方法
 
-### Scheduler 类
-
-```python
-class QuoteScheduler:
-    """调度器核心类"""
-
-    def __init__(self):
-        self.scheduler = AsyncIOScheduler()
-        self.job_manager = JobManager()
-        self.monitor = SchedulerMonitor()
-
-    async def start(self):
-        """启动调度器"""
-        await self._load_jobs()
-        self.scheduler.start()
-
-    async def stop(self):
-        """停止调度器"""
-        self.scheduler.shutdown(wait=True)
-
-    async def add_job(self, func, trigger, **kwargs):
-        """添加任务"""
-        job = self.scheduler.add_job(func, trigger, **kwargs)
-        return job
-
-    async def remove_job(self, job_id: str):
-        """移除任务"""
-        self.scheduler.remove_job(job_id)
-```
-
-### JobManager 类
-
-```python
-class JobManager:
-    """任务管理器"""
-
-    async def load_jobs_from_config(self):
-        """从配置文件加载任务"""
-
-    async def save_job_to_config(self, job_id: str, job_config: dict):
-        """保存任务配置"""
-
-    async def get_job_status(self, job_id: str):
-        """获取任务状态"""
-
-    async def pause_job(self, job_id: str):
-        """暂停任务"""
-
-    async def resume_job(self, job_id: str):
-        """恢复任务"""
-```
-
-### SchedulerMonitor 类
-
-```python
-class SchedulerMonitor:
-    """调度器监控"""
-
-    async def get_scheduler_status(self):
-        """获取调度器状态"""
-
-    async def get_job_executions(self, job_id: str, limit: int = 100):
-        """获取任务执行记录"""
-
-    async def get_job_statistics(self, job_id: str):
-        """获取任务统计信息"""
-
-    async def check_job_health(self, job_id: str):
-        """检查任务健康状态"""
-```
+| 类 | 当前入口 |
+|---|---|
+| [`TaskScheduler`](../../scheduler/scheduler.py) | `get_all_jobs_status()`、`get_job_status(job_id)` 查询运行状态，`pause_job(job_id)`、`resume_job(job_id)` 控制本进程中的调度任务。 |
+| [`JobConfigManager`](../../scheduler/job_config.py) | `load_job_configs()` 加载配置，`get_all_job_configs()` 包含可以手工运行的任务。 |
+| [`SchedulerMonitor`](../../scheduler/monitor.py) | `get_execution_stats()` 查询监控统计，`get_recent_executions(limit=50)` 查询最近记录。 |
 
 ## 📊 任务执行流程
 
@@ -900,7 +923,7 @@ graph TD
 
 自 2026-11 起，调度任务默认在独立 worker 线程 + 独立事件循环上执行（openspec change `isolate-long-tasks-from-api-event-loop`，对应改造纲要 FR-18），长同步任务不再饿死 API 与 Telegram bot：
 
-- **执行位置**由任务配置 `parameters.run_on_main_loop` 决定：`false` 进入 worker；全局默认 `scheduler_config.worker_isolation.default_run_on_main_loop=true`（未审计任务维持主循环，逐链路审计后逐个 opt-in，当前为财务/股东周度对账两个任务）。
+- **执行位置**由任务配置 `parameters.run_on_main_loop` 决定：`false` 进入 worker；全局默认 `scheduler_config.worker_isolation.default_run_on_main_loop=true`。当前 30 个自动任务均显式设置了 `run_on_main_loop=false`。
 - **停止与超时**：`/stop` 命令与 `max_runtime_seconds` 在任务下一个 await 检查点生效（默认 30s 上限）；取消无法落地的卡死任务在 grace 后记录孤儿告警，主循环不受影响。
 - **可观测**：心跳日志（默认 300s）、bot `/status` 运行详情、API `GET /api/v1/system/worker-runs`。
 - 操作手册见 `docs/worker_task_isolation_usage.md`。
@@ -909,19 +932,13 @@ graph TD
 
 ### 任务状态监控
 ```python
-async def get_all_jobs_status():
-    """获取所有任务状态"""
-    jobs = []
-    for job in scheduler.get_jobs():
-        status = {
-            'id': job.id,
-            'name': job.name,
-            'next_run_time': job.next_run_time,
-            'trigger': str(job.trigger),
-            'max_instances': job.max_instances
-        }
-        jobs.append(status)
-    return jobs
+# 在运行调度器的应用进程中读取
+from scheduler.scheduler import task_scheduler
+
+status = task_scheduler.get_all_jobs_status()
+if "error" in status:
+    raise RuntimeError(status["error"])
+print(status["scheduler_running"], status["total_jobs"], status["jobs"])
 ```
 
 ### 执行日志记录
@@ -1009,15 +1026,20 @@ python main.py job --job-id daily_data_update
 ```
 
 ### 调度器管理
-```bash
-# 列出所有任务
-python -c "from scheduler.scheduler import task_scheduler; import asyncio; asyncio.run(task_scheduler.list_jobs())"
 
-# 暂停任务
-python -c "from scheduler.scheduler import task_scheduler; import asyncio; asyncio.run(task_scheduler.pause_job('daily_data_update'))"
+连接到运行中的 Telegram 任务管理器后，使用 `/status` 查看任务和下次触发时间，使用 `/detail <任务 ID>` 打开具体任务。需要持续停用或重新启用某项调度时，使用详情页的禁用或启用按钮，或修改 `config/05_scheduler.json` 中相应的 `enabled` 后在同一机器人发送 `/reload_config`。
 
-# 恢复任务
-python -c "from scheduler.scheduler import task_scheduler; import asyncio; asyncio.run(task_scheduler.resume_job('daily_data_update'))"
+以下代码适用于持有运行中 `TaskScheduler` 实例的应用进程。暂停和恢复作用于该实例中的 APScheduler 任务，仅影响后续触发。另启 Python 进程会得到新的调度器实例。
+
+```python
+from scheduler.scheduler import task_scheduler
+
+status = task_scheduler.get_all_jobs_status()
+async def pause_daily_update():
+    return await task_scheduler.pause_job("daily_data_update")
+
+async def resume_daily_update():
+    return await task_scheduler.resume_job("daily_data_update")
 ```
 
 ## 📝 最佳实践

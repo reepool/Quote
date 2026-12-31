@@ -1,7 +1,6 @@
 # Quote System
 
 [![Python](https://img.shields.io/badge/Python-3.10+-blue.svg)](https://python.org)
-[![License](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 [![Build Status](https://img.shields.io/badge/Build-Passing-brightgreen.svg)]())
 [![Code Size](https://img.shields.io/badge/Code-25K+-lines-yellow.svg)]())
 [![Files](https://img.shields.io/badge/Files-77+-purple.svg)]())
@@ -42,7 +41,7 @@
 ### 📈 完整的生态系统
 - **RESTful API** - 完整的 HTTP API 服务，支持多种数据格式
 - **实时监控** - 系统健康检查和性能监控
-- **智能调度** - 完全配置化的任务调度系统，支持8种内置任务
+- **智能调度** - 完全配置化的任务调度系统，配置包含 89 个任务，其中 30 个自动调度
 - **数据分析** - 内置数据统计和分析功能
 - **数据缺口检测与智能填补** - 自动识别和报告缺失数据点，支持单日、范围及多维度缺口修复与重试
 - **自动备份** - 定时数据库备份和清理，支持Telegram通知
@@ -91,8 +90,8 @@ python3 main.py download --preset a_shares
 python3 main.py download --preset hk_stocks
 python3 main.py download --preset us_stocks
 
-# 指定单个股票下载
-python3 main.py download --instrument-id 000001.SZ
+# 下载单只股票时必须同时提供起止日期
+python3 main.py download --instrument-id 000001.SZ --start-date 2024-01-01 --end-date 2024-12-31
 
 # 续传模式（中断后继续下载，默认启用）
 python3 main.py download --exchanges SSE SZSE --resume
@@ -223,7 +222,7 @@ python3 main.py update --target-date 2026-03-27 --exchanges SSE SZSE
 
 ### 调度系统
 
-系统内置了丰富的定时任务，支持完全配置化管理：
+当前配置包含 89 个任务，其中 30 个自动调度。完整时间表和其余 59 个任务 ID 见[调度系统文档](docs/features/scheduler_system.md)。
 
 #### 核心调度任务
 
@@ -239,25 +238,25 @@ python3 main.py update --target-date 2026-03-27 --exchanges SSE SZSE
 
 3. **每周数据维护** (`weekly_data_maintenance`)
    - **执行时间**: 每周日 02:00
-   - **功能**: 数据库优化、日志清理、备份验证
-   - **包含**: 数据库备份、日志清理、数据库优化、数据完整性验证
+   - **功能**: 数据库优化、日志清理、数据完整性验证
+   - **复权因子**: 按各市场维护同步配置执行
 
 4. **月度数据完整性检查** (`monthly_data_integrity_check`)
-   - **执行时间**: 每月1日 03:00
+   - **执行时间**: 每月 2 日 11:00
    - **功能**: 检查上月数据缺口并自动修复
    - **特点**: 智能缺口检测、优先级修复、详细报告
 
 5. **数据库备份** (`database_backup`) ⭐ **重要功能**
-   - **执行时间**: 每周六 06:00
+   - **执行时间**: 每周一 01:15
    - **功能**: 自动备份数据库文件
    - **特点**: 支持Telegram通知、自动清理过期备份
 
-7. **缓存预热** (`cache_warm_up`)
-   - **执行时间**: 每日 08:00
+6. **缓存预热** (`cache_warm_up`)
+   - **执行时间**: 每日 08:20
    - **功能**: 预加载热门数据到缓存
    - **包含**: 热门股票、市场指数预热
 
-8. **交易日历更新** (`trading_calendar_update`)
+7. **交易日历更新** (`trading_calendar_update`)
    - **执行时间**: 每月1日 01:00
    - **功能**: 更新各交易所交易日历
    - **特点**: 支持节假日验证
@@ -426,19 +425,7 @@ python3 main.py gap --exchanges SZSE --output gap_report.json --detailed
 ### 备份系统
 
 #### 自动备份配置
-```json
-{
-  "backup_config": {
-    "enabled": true,
-    "source_db_path": "data/quotes.db",
-    "backup_directory": "data/PVE-Bak/QuoteBak",
-    "retention_days": 30,
-    "notification_enabled": true,
-    "filename_pattern": "quotes_backup_{timestamp}.db",
-    "max_backup_files": 10
-  }
-}
-```
+每周一 01:15 在 `data/PVE-Bak/QuoteBak` 创建 SQLite 在线备份，当前配置覆盖七个数据库，每库最多保留两份。目标路径、数据库清单和校验策略见[数据库备份工作流](docs/DATABASE_BACKUP_IMPLEMENTATION.md)。
 
 #### 手动备份
 ```bash
@@ -454,7 +441,8 @@ Quote/
 ├── data_manager.py            # 数据管理核心
 ├── config/
 │   ├── config.json            # 主配置文件
-│   └── config-template.json   # 配置模板
+│   ├── config-template.json.example  # 配置参考模板
+│   └── 00_sys.json … 13_llm.json    # 运行时分文件配置
 ├── requirements.txt           # 依赖列表
 ├── data_sources/              # 数据源模块
 │   ├── base_source.py         # 数据源基类
@@ -694,10 +682,6 @@ black .
 isort .
 ```
 
-## 📄 许可证
-
-本项目采用 MIT 许可证 - 查看 [LICENSE](LICENSE) 文件了解详情。
-
 ## 🙏 致谢
 
 - [BaoStock](http://baostock.com) - 提供免费的中国股市历史数据
@@ -707,9 +691,9 @@ isort .
 
 ## 📞 联系方式
 
-- 项目主页：[GitHub Repository](https://github.com/your-username/Quote)
-- 问题反馈：[Issues](https://github.com/your-username/Quote/issues)
-- 功能建议：[Discussions](https://github.com/your-username/Quote/discussions)
+- 项目主页：[GitHub Repository](https://github.com/reepool/Quote)
+- 问题反馈：[Issues](https://github.com/reepool/Quote/issues)
+- 功能建议：[Discussions](https://github.com/reepool/Quote/discussions)
 
 ---
 

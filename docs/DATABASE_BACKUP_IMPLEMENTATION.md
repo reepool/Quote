@@ -8,7 +8,7 @@
 
 - 统一备份入口，避免独立任务和周维护任务各自执行不同备份逻辑。
 - 通过配置声明需要备份的数据库、目标目录、命名规则和保留数量。
-- 默认覆盖当前 `data/*.db` 中的生产 SQLite 数据库：`quotes / research / financials / valuation / futures / fx`。
+- 默认覆盖当前 `data/*.db` 中的生产 SQLite 数据库：`quotes / research / financials / valuation / futures / fx / interests`。
 - 每个数据库默认最多保留 2 个备份文件。
 - 使用 SQLite online backup，降低直接复制活跃 SQLite 文件导致不一致备份的风险。
 - 每个数据库完成后发送 Telegram 通知，整轮结束后发送汇总报告。
@@ -25,8 +25,13 @@
     "default_max_backup_files": 2,
     "default_filename_pattern": "{stem}_backup_{timestamp}.db",
     "timestamp_format": "%Y%m%d_%H%M%S",
-    "include_globs": ["data/*.db"],
-    "exclude_globs": ["data/*-wal", "data/*-shm"],
+    "include_globs": [
+      "data/*.db"
+    ],
+    "exclude_globs": [
+      "data/*-wal",
+      "data/*-shm"
+    ],
     "skip_missing": true,
     "continue_on_database_failure": true,
     "notification_enabled": true,
@@ -38,6 +43,8 @@
       "chunk_sleep_seconds": 0.05,
       "busy_timeout_seconds": 30,
       "min_free_space_multiplier": 1.5,
+      "require_backup_mount": false,
+      "expected_mount_paths": [],
       "max_database_seconds": 25200,
       "max_total_seconds": 36000,
       "progress_stall_seconds": 900,
@@ -47,12 +54,13 @@
       "validation_timeout_seconds": 900
     },
     "databases": [
-      {"name": "quotes", "path": "data/quotes.db", "filename_pattern": "quotes_backup_{timestamp}.db", "max_backup_files": 2},
-      {"name": "research", "path": "data/research.db", "filename_pattern": "research_backup_{timestamp}.db", "max_backup_files": 2},
-      {"name": "financials", "path": "data/financials.db", "filename_pattern": "financials_backup_{timestamp}.db", "max_backup_files": 2},
-      {"name": "valuation", "path": "data/valuation.db", "filename_pattern": "valuation_backup_{timestamp}.db", "max_backup_files": 2},
-      {"name": "futures", "path": "data/futures.db", "filename_pattern": "futures_backup_{timestamp}.db", "max_backup_files": 2},
-      {"name": "fx", "path": "data/fx.db", "filename_pattern": "fx_backup_{timestamp}.db", "max_backup_files": 2}
+      {"name": "quotes", "path": "data/quotes.db", "enabled": true, "filename_pattern": "quotes_backup_{timestamp}.db", "max_backup_files": 2},
+      {"name": "research", "path": "data/research.db", "enabled": true, "filename_pattern": "research_backup_{timestamp}.db", "max_backup_files": 2},
+      {"name": "financials", "path": "data/financials.db", "enabled": true, "filename_pattern": "financials_backup_{timestamp}.db", "max_backup_files": 2},
+      {"name": "valuation", "path": "data/valuation.db", "enabled": true, "filename_pattern": "valuation_backup_{timestamp}.db", "max_backup_files": 2},
+      {"name": "futures", "path": "data/futures.db", "enabled": true, "filename_pattern": "futures_backup_{timestamp}.db", "max_backup_files": 2},
+      {"name": "fx", "path": "data/fx.db", "enabled": true, "filename_pattern": "fx_backup_{timestamp}.db", "max_backup_files": 2},
+      {"name": "interests", "path": "data/interests.db", "enabled": true, "filename_pattern": "interests_backup_{timestamp}.db", "max_backup_files": 2}
     ]
   }
 }
@@ -99,7 +107,7 @@
 
 ## 兼容说明
 
-旧 `backup_config` 仍可被读取为迁移输入，但会记录 deprecation warning。新开发和生产配置必须使用 `database_backup_config`。
+生产备份要求 `database_backup_config`。同时存在旧 `backup_config` 时，工作流记录弃用告警。只有旧配置时，工作流拒绝启动。
 
 ## 大库校验策略
 
@@ -108,7 +116,7 @@
 为避免同类问题，默认策略为：
 
 - `validation_mode=quick_check_small_open_large`：小库执行完整 `quick_check`，大库只做 SQLite open-only 校验。
-- `quick_check_max_bytes=2147483648`：超过 2GB 的备份文件不在周任务里做 NAS 全量扫描。2026-10-19 周备份中 research（4.8GB）的 quick_check 因 NAS 冷缓存随机读仅约 3MB/s，900 秒内无法完成而超时失败；按该校验预算 2GB 是安全上界，research/valuation/quotes/financials 均走 open-only，完整一致性巡检移出备份窗口单独执行。
+- `quick_check_max_bytes=2147483648`：超过 2 GiB（2,147,483,648 字节）的备份文件不在周任务里做 NAS 全量扫描。2026-10-19 周备份中 research（4.8GB）的 quick_check 因 NAS 冷缓存随机读仅约 3MB/s，900 秒内无法完成而超时失败；按该校验预算 2 GiB 是当前阈值，research/valuation/quotes/financials 均走 open-only，完整一致性巡检移出备份窗口单独执行。
 - `validation_timeout_seconds=900`：需要执行 quick_check 时最多等待 15 分钟，超时后该库失败并按 `continue_on_database_failure` 继续后续库。
 - `max_database_seconds=25200`、`progress_stall_seconds=900`：备份复制阶段如果单库耗时过长或进度长期不变，将主动失败，不再无限等待。`financials.db` 约 67GB，备份目标为 NFS 挂载，实测整库拷贝吞吐在 2.7–7.4 MB/s 波动（2026-07-04 无上限时实跑 5.2 小时），单库上限按慢速日预留 7 小时；整轮预算 `max_total_seconds=36000`（10 小时）覆盖 financials 拉长后的最坏情况。
 

@@ -380,7 +380,12 @@ curl -X POST "http://localhost:8000/api/v1/gaps/fill" \
 - `review_status`：按复核状态过滤（如 `completed`、`not_reviewed`）
 - `fiscal_year`：按报告财年过滤（如 `2025`）
 - `latest_only`：布尔值（默认 `false`），是否只看最新报告期
+- `as_of`：历史观察日，格式 `YYYY-MM-DD`
+- `change_tier`、`freshness_status`、`listing_risk_status`、`audit_opinion_type`：按演进、时效、上市风险和审计结论筛选
+- `include_delisted`：布尔值（默认 `true`），是否纳入退市证券
 - `limit` / `offset`：分页参数（`limit >= 1`，`offset >= 0`；非法值返回 `422`）
+
+历史 `as_of` 的上市风险缺少当时证据时返回 `listing_risk_status=unknown`，当前 ST 标志、证券简称和当前状态不回填历史。已知且不晚于 `as_of` 的退市日期仍可判定 `delisted`。
 
 可读数量含待核/限用，不含隔离、仅源参考或重复对象的隐藏正文/指标；空数据返回 `200`、`state=idle,total=0,profiles=[]`。配置的研究根失效返回 `503`。
 
@@ -403,9 +408,11 @@ curl -X POST http://127.0.0.1:8000/api/v1/research/company/annual-profiles/query
 
 ### GET /api/v1/research/company/{instrument_id}/annual-profile
 
-读取原公司画像 read owner 的年报研究内容，不同于 `/profile` 公司档案快照。只读本地，经 `company_profile_read_index.sqlite3` O(1) 定位对应 JSON 读回，不触发 LLM、下载或生产写入；尚无年报画像返回 `404`。
+读取年报画像服务保存的研究内容，不同于 `/profile` 公司档案快照。只读本地，经 `company_profile_read_index.sqlite3` O(1) 定位对应 JSON 读回，不触发 LLM、下载或生产写入；尚无年报画像返回 `404`。
 
 生产研究根通过 API 进程环境变量 `QUOTE_COMPANY_PROFILE_RESEARCH_ROOT=/home/python/Quote/data/research/company_profile_research_v1_20261123` 指定（截至 2026-12-28 Phase 1 结项包含 5,278 家已审公司，2025 有效 A 股年报 5,275/5,275 = 100.00% 覆盖；总览见 [Phase 1 结项总结](../development/company_profile_phase1_summary.md)）。未设置环境变量时回退至默认根 `data/research/company_profile_common_core`；配置路径不存在或为空时返回 `503`，不静默切换目录。
+
+查询可传 `fiscal_year`（财年）、`as_of`（历史观察日）、`work_id`（读取工作 ID）和 `include_evolution`（默认 `false`）。
 
 - `facts`：分级事实，以`reading_work_id + fact_id`共同定位。隔离、仅源参考和重复对象保状态/原因但`fact=null`，待核/保真限用不冒充正式接受。
 - `information_gaps`：要素、原状态、缺项或不确定原因及所属读取批次；`suggested_acquisitions`是复核提出的补充建议，不是已经取得的事实。
@@ -613,7 +620,7 @@ curl "http://localhost:8000/api/v1/research/company/600000.SH/valuation/relative
 
 ### GET /api/v1/research/company/{instrument_id}/technical/summary
 
-读取技术摘要，`adjust=qfq|hfq|none` 默认 qfq。`pct_change_1d` 继续表示小数收益率，新增同值 `pct_change_ratio`，`units` 声明比例单位；`return_basis=adjusted_close_to_close` 表示相邻复权收盘价收益。复权因子来源、技术计算版本及 provenance 保持原合同。
+读取技术摘要，`adjust=qfq|hfq|none` 默认 qfq。`pct_change_1d` 继续表示小数收益率，新增同值 `pct_change_ratio`，`units` 声明比例单位；`return_basis` 以实际使用的价格为准。原始收盘价收益标记为 `raw_close_to_close`，复权收盘价收益标记为 `adjusted_close_to_close`。
 
 ### GET /api/v1/research/financials/pit/cross-section
 
@@ -819,6 +826,7 @@ curl "http://localhost:8000/api/v1/research/financial-statements/readiness"
 当前计算口径：
 - 股票收益率默认使用本地 `qfq` 前复权 close。
 - 指数基准默认使用不复权 price-index close。
+- 先对齐股票与基准的共同价格日期，再分别用相邻共同日期的收盘价计算收益率，使每对收益率对应相同的区间。
 - 申万二级行业 Beta 只使用 authoritative `industry_memberships` 映射出的行业指数，不使用 reference-only 行业字段。
 - 若基准行情缺失、样本不足、基准收益方差为 0 或行业映射缺失，结果返回 `status=unavailable` 和结构化 `missing_reason`。
 
@@ -1040,13 +1048,195 @@ curl "http://localhost:8000/api/v1/calendar/trading/previous?exchange=SSE&date=2
 
 ---
 
+## 补充端点索引
+
+以下端点按应用 `api.app.app.openapi()` 导出的操作补齐。类型、枚举、数值边界和响应模型的完整定义见服务的 `/openapi.json` 或 `/docs`。路径变量放在 URL 中，查询参数放在问号后，JSON 请求体按表中模型提交。生产可用性取决于部署版本和运行配置。
+
+### 系统与交易品种
+
+| 方法与完整路径 | 参数与请求体 | 用途 |
+|---|---|---|
+| `GET /api/v1/instruments/hkex/master/manual-review` | **查询** `limit` integer，默认 100 | 查询已保存的港股主数据人工复核证据 |
+| `POST /api/v1/instruments/hkex/master/manual-review` | **请求体** `application/json`（必填） `HKEXManualReviewRequest`（`instrument_id`（必填） string；`action`（必填） string；`effective_date` date；`reason` string，默认 ""；`evidence_url` string，默认 ""；`reviewed_by` string，默认 ""；`run_audit_after` boolean，默认 false） | 追加港股上市状态人工复核结论 |
+| `GET /api/v1/instruments/hkex/master/review-required` | **查询** `limit` integer，默认 20 | 运行港股主数据只审计流程并返回待复核样本 |
+| `GET /api/v1/system/worker-runs` | — | 查看调度 worker 当前任务的 run_id、阶段、进度与耗时 |
+
+### 回测时点数据
+
+| 方法与完整路径 | 参数与请求体 | 用途 |
+|---|---|---|
+| `GET /api/v1/backtest-data/capabilities` | **查询** `market` string；`start_date` date；`end_date` date；`strict_pit` boolean，默认 true | 查询回测数据目录、路由选择及指定市场和区间的本地就绪状态 |
+| `GET /api/v1/corporate-actions/canonical` | **查询** `instrument_id` string；`start_date` date；`end_date` date；`action_type` string；`ready_only` boolean，默认 false；`known_at` string；`limit` integer，默认 100；`offset` integer，默认 0；`cursor` string | 读取标准公司行动，支持知识截止时点及增量游标 |
+| `GET /api/v1/indices/{instrument_id}/constituents` | **路径** `instrument_id`（必填） string<br>**查询** `as_of_date`（必填） date；`known_at` string；`strict` boolean，默认 true；`limit` integer，默认 1000；`offset` integer，默认 0 | 按生效日和知识截止时间查询指数成分 |
+| `GET /api/v1/instruments/{instrument_id}/market-state` | **路径** `instrument_id`（必填） string<br>**查询** `effective_date`（必填） date；`known_at`（必填） string；`strict` boolean，默认 true | 按生效日和知识截止时间解析证券市场状态 |
+| `GET /api/v1/instruments/{instrument_id}/price-limits` | **路径** `instrument_id`（必填） string<br>**查询** `trade_date`（必填） date；`known_at`（必填） string；`strict` boolean，默认 true | 按交易日和知识截止时间解析涨跌停规则 |
+| `GET /api/v1/research/company/{instrument_id}/financial-facts/as-of` | **路径** `instrument_id`（必填） string<br>**查询** `known_at`（必填） string；`report_period` date；`fact_name` string；`period_semantic` string；`strict` boolean，默认 true；`availability_policy` string，默认 "strict"；`limit` integer，默认 1000；`offset` integer，默认 0 | 按知识截止时间读取可见的财务事实及修订 |
+
+历史查询应传入带时区的 `known_at`，例如 `2026-02-02T16:00:00+08:00`。指数成分查询默认 `strict=true`，缺少该参数时返回 `status=unavailable`。
+
+指数快照的有效期和证券停牌区间均先取截止时点可见的最新修订，再判断生效日是否落在区间内。起始日计入，截止日不计入。公司行动同样先选每个事件的最新可见修订，再按生效日期、类型和 `ready_only` 筛选。若已撤销回测资格，`ready_only=true` 不会返回曾经合格的旧版。
+
+### 公司行动与复权因子
+
+| 方法与完整路径 | 参数与请求体 | 用途 |
+|---|---|---|
+| `GET /api/v1/corporate-actions/adjustment-factor-canonical` | **查询** `instrument_id` string；`series_version` string；`start_date` date；`end_date` date；`limit` integer，默认 100；`offset` integer，默认 0 | 按序列版本读取标准复权因子 |
+| `GET /api/v1/corporate-actions/adjustment-factor-decisions` | **查询** `series_version` string；`instrument_id` string；`confidence` string；`limit` integer，默认 100；`offset` integer，默认 0 | 查询复权因子选择或回退决策 |
+| `GET /api/v1/corporate-actions/adjustment-factor-observations` | **查询** `instrument_id` string；`source` string；`source_profile` string；`start_date` date；`end_date` date；`limit` integer，默认 100；`offset` integer，默认 0 | 分页读取复权因子源观测 |
+| `GET /api/v1/corporate-actions/adjustment-factor-quality` | **查询** `series_version` string | 查询标准复权因子质量与覆盖状态 |
+| `GET /api/v1/corporate-actions/document-artifacts` | **查询** `announcement_id` string；`content_hash` string；`source_event_key` string；`limit` integer，默认 100；`offset` integer，默认 0 | 查询官方文档存证与页级提取记录 |
+| `GET /api/v1/corporate-actions/effective-date-evidence` | **查询** `instrument_id` string；`source_event_key` string；`source_profile` string；`evidence_source` string；`resolution_status` string；`limit` integer，默认 100；`offset` integer，默认 0 | 读取候选和已解析的生效日证据 |
+| `GET /api/v1/corporate-actions/llm-analyses` | **查询** `instrument_id` string；`source_event_key` string；`validation_status` string；`limit` integer，默认 100；`offset` integer，默认 0 | 读取公司行动模型分析候选及确定性校验结果 |
+| `GET /api/v1/corporate-actions/official-coverage` | **查询** `instrument_id` string；`source_profile` string；`coverage_status` string；`limit` integer，默认 100；`offset` integer，默认 0 | 查询证券级巨潮公司行动历史完整性 |
+| `GET /api/v1/corporate-actions/official-observations` | **查询** `instrument_id` string；`source` string，默认 "cninfo"；`source_profile` string；`action_type` string；`quality_status` string；`include_inactive` boolean，默认 false；`start_date` date；`end_date` date；`limit` integer，默认 100；`offset` integer，默认 0 | 分页读取官方公司行动源观测及解析状态 |
+| `GET /api/v1/corporate-actions/resolution-review-queue` | **查询** `instrument_id` string；`validation_status` string；`review_tier` string；`failed_gate` string；`gate_signature` string；`source_profile` string；`action_type` string；`event_type` string；`reviewed_state` string；`include_machine_rework` boolean，默认 false；`limit` integer，默认 100；`offset` integer，默认 0 | 查询待审核公司行动及对应的最新证据卡片 |
+| `GET /api/v1/corporate-actions/resolution-reviews` | **查询** `source_event_key` string；`decision` string；`limit` integer，默认 100；`offset` integer，默认 0 | 读取公司行动人工审核记录 |
+| `POST /api/v1/corporate-actions/resolution-reviews` | **请求体** `application/json`（必填） 必填 `instrument_id`、`source_event_key`、`analysis_id`、`decision`、`reviewer`。按决策可附 `evidence_key`、`notes`、`acknowledge_archived_context` 等。详见 [审核服务](../../corporate_actions/review_service.py) | 按已保存证据审核一条公司行动候选 |
+| `POST /api/v1/corporate-actions/resolution-reviews/asymmetric-override` | **请求体** `application/json`（必填） 提交 `instrument_id`、`source_event_key`、`reviewer`、`effective_date`、`date_basis` 及相应官方证据。可按覆盖类型提供 `announcement_id`、`notes`、`factor_effect`、`factor_reference`、`approval_classification`、`operator_attestation`。详见 [覆盖校验](../../corporate_actions/asymmetric_review.py) | 用已保存证据提交巨潮非对称事项人工覆盖 |
+| `POST /api/v1/corporate-actions/resolution-reviews/batch` | **请求体** `application/json`（必填） 必填 `items`（1–100 条单项审核对象），可选顶层 `reviewer` 作为默认审核人 | 批量审核 1–100 条快速复核候选并逐条返回结果 |
+| `GET /api/v1/corporate-actions/resolution-states` | **查询** `instrument_id` string；`source_event_key` string；`resolution_state` string；`is_terminal` boolean；`factor_blocking` boolean；`next_action` string；`current_only` boolean，默认 true；`limit` integer，默认 100；`offset` integer，默认 0 | 读取巨潮公司行动事件的治理与解析状态 |
+| `GET /api/v1/corporate-actions/resolved-terms` | **查询** `instrument_id` string；`source_event_key` string；`active_only` boolean，默认 true；`limit` integer，默认 100；`offset` integer，默认 0 | 读取对运营有效的公司行动已解析条款 |
+| `GET /api/v1/corporate-actions/xdxr` | **查询** `instrument_id` string；`start_date` date；`end_date` date；`validation_result` string；`limit` integer，默认 100；`offset` integer，默认 0 | 分页读取通达信除权除息审计事件 |
+
+### 共享年报资产
+
+| 方法与完整路径 | 参数与请求体 | 用途 |
+|---|---|---|
+| `DELETE /api/v1/research/annual-report-asset-requests/{asset_request_id}` | **路径** `asset_request_id`（必填） string | 撤销当前凭据主体的年报资产请求 |
+| `GET /api/v1/research/annual-report-asset-requests/{asset_request_id}` | **路径** `asset_request_id`（必填） string | 读取当前凭据主体可见的年报资产请求状态 |
+| `GET /api/v1/research/annual-report-assets/readiness` | **查询** `operator` boolean，默认 false | 查询共享年报资产的运行就绪状态 |
+| `GET /api/v1/research/annual-report-assets/{asset_id}/content` | **路径** `asset_id`（必填） string | 流式读取已落地的指定年报资产内容 |
+| `GET /api/v1/research/company/{instrument_id}/annual-reports` | **路径** `instrument_id`（必填） string<br>**查询** `fiscal_year` integer；`source` string；`source_announcement_id` string；`filing_id` string；`integrity` unchecked、valid、missing、unreadable、not_pdf、size_mismatch、hash_mismatch、quarantined；`acquisition_status` metadata_only、success、failed、adopted、candidate_verified、candidate_rejected、candidate_verification_failed；`effective_state` current、provisional、ambiguous、blocked、withdrawn、superseded、historical；`asset_availability` local_valid、metadata_only、missing、ambiguous、corrupt、superseded、blocked；`availability` local_valid、metadata_only、missing、ambiguous、corrupt、superseded、blocked；`limit` integer，默认 100；`offset` integer，默认 0 | 按证券列出已知年报披露及资产元数据 |
+| `GET /api/v1/research/company/{instrument_id}/annual-reports/effective` | **路径** `instrument_id`（必填） string<br>**查询** `fiscal_year` integer；`knowledge_cutoff` string | 按财年查询指定知识截止时点的有效年报 |
+| `POST /api/v1/research/company/{instrument_id}/annual-reports/ensure` | **路径** `instrument_id`（必填） string<br>**请求头** `Idempotency-Key`<br>**请求体** `application/json`（必填） `AnnualReportEnsureRequestModel`（`fiscal_year` integer；`source` string；`source_announcement_id` string；`filing_id` string；`attachment_id` string；`expected_content_hash` string；`observation_version` string；`allow_network` boolean，默认 false；`integrity_level` metadata、size、hash，默认 "hash"；`wait_seconds` number；`consumer` null；`knowledge_cutoff` string） | 取得已有共享年报资产或创建受控资产请求，允许时可联网补齐 |
+
+### 公司研究、画像与技术指标
+
+| 方法与完整路径 | 参数与请求体 | 用途 |
+|---|---|---|
+| `GET /api/v1/research/company-profiles/review-queue` | **查询** `instrument_id` string；`record_type` string；`limit` integer，默认 200 | 旧画像复核队列兼容入口，返回旧结构及迁移通知 |
+| `GET /api/v1/research/company/annual-profile-tasks` | **请求头** `authorization` string | 查看已安装的年报画像任务窗口和运行状态 |
+| `POST /api/v1/research/company/annual-profile-tasks` | **请求头** `authorization` string<br>**请求体** `application/json`（必填） `CompanyProfileHttpTaskRequest`（`schema_version` company_profile_http_task_request.v1，默认 "company_profile_http_task_request.v1"；`request_id`（必填） string；`action`（必填） first_read、review_batch、enrich、run；`instrument_ids`（必填） string[]；`targets` EnrichmentTarget[]） | 在已配置并获授权的有限任务窗口中提交一次画像任务，受理返回 202 |
+| `GET /api/v1/research/company/annual-profile-tasks/{task_id}` | **路径** `task_id`（必填） string<br>**请求头** `authorization` string | 读取指定画像任务的状态 |
+| `GET /api/v1/research/company/annual-profile-tasks/{task_id}/result` | **路径** `task_id`（必填） string<br>**请求头** `authorization` string | 读取指定画像任务已生成的结果 |
+| `GET /api/v1/research/company/{instrument_id}/analyst-coverage` | **路径** `instrument_id`（必填） string<br>**查询** `include_details` boolean，默认 true | 获取研究域分析师覆盖与一致预期。 |
+| `GET /api/v1/research/company/{instrument_id}/annual-profile/diff` | **路径** `instrument_id`（必填） string<br>**查询** `from_fiscal_year` integer；`to_fiscal_year` integer；`from_work_id` string；`to_work_id` string | 只读查询持久化的跨年或同年修订差异账本 |
+| `GET /api/v1/research/company/{instrument_id}/annual-profile/history` | **路径** `instrument_id`（必填） string<br>**查询** `as_of` string | 只读查询已保存的跨财年及同财年修订时间轴 |
+| `GET /api/v1/research/company/{instrument_id}/business-profile` | **路径** `instrument_id`（必填） string<br>**查询** `as_of_date` date；`include_candidates` boolean，默认 false | 旧业务画像兼容入口，返回旧结构及迁移通知 |
+| `GET /api/v1/research/company/{instrument_id}/business-profile/history` | **路径** `instrument_id`（必填） string<br>**查询** `limit` integer，默认 5000 | 旧业务画像历史兼容入口，返回旧结构及迁移通知 |
+| `GET /api/v1/research/company/{instrument_id}/commodity-exposures` | **路径** `instrument_id`（必填） string<br>**查询** `as_of_date` date；`include_candidates` boolean，默认 false | 旧公司商品暴露兼容入口，返回旧结构及迁移通知 |
+| `GET /api/v1/research/company/{instrument_id}/events` | **路径** `instrument_id`（必填） string<br>**查询** `start_date` date；`end_date` date；`event_types` string[]；`limit` integer，默认 50；`include_details` boolean，默认 true | 获取研究域事件/情绪列表。 |
+| `GET /api/v1/research/company/{instrument_id}/futures-exposure` | **路径** `instrument_id`（必填） string | 查询公司级商品期货暴露映射。 |
+| `GET /api/v1/research/company/{instrument_id}/industry` | **路径** `instrument_id`（必填） string<br>**查询** `include_snapshot` boolean，默认 true | 获取研究域行业归属快照。 |
+| `GET /api/v1/research/company/{instrument_id}/overview` | **路径** `instrument_id`（必填） string<br>**查询** `include_profile_snapshot` boolean，默认 false；`include_industry_snapshot` boolean，默认 false；`include_financial_snapshot` boolean，默认 false | 获取研究域公司概览。 |
+| `GET /api/v1/research/company/{instrument_id}/profile` | **路径** `instrument_id`（必填） string<br>**查询** `include_snapshot` boolean，默认 true；`as_of_date` date | 获取研究域公司档案快照。 |
+| `GET /api/v1/research/company/{instrument_id}/research-reports` | **路径** `instrument_id`（必填） string<br>**查询** `start_date` date；`end_date` date；`limit` integer，默认 20；`include_details` boolean，默认 true | 获取研究域研报元数据。 |
+| `GET /api/v1/research/company/{instrument_id}/risk` | **路径** `instrument_id`（必填） string<br>**查询** `include_details` boolean，默认 true | 获取研究域风险快照。 |
+| `GET /api/v1/research/company/{instrument_id}/technical/indicators` | **路径** `instrument_id`（必填） string<br>**查询** `adjust` string，默认 "qfq"；`start_date` date-time；`end_date` date-time；`limit` integer，默认 120 | 获取研究域技术指标时间序列。 |
+| `GET /api/v1/research/technical/readiness` | — | 读取技术指标最新快照缓存 rollout readiness。 |
+
+### 财务时点数据与行业切片
+
+| 方法与完整路径 | 参数与请求体 | 用途 |
+|---|---|---|
+| `GET /api/v1/research/financials/pit/changes` | **查询** `cursor` integer；`limit` integer，默认 2000 | 追加型变更流：sequence_id 单调游标，重放幂等。 |
+| `GET /api/v1/research/financials/pit/coverage` | **查询** `report_period` string | 覆盖自检：实际/应有（生命周期推导）/缺口 + 质量分布 + 完整期标记。 |
+| `GET /api/v1/research/financials/pit/panel` | **查询** `report_period` string；`instrument_id` string；`available_at_lte` string；`limit` integer，默认 2000；`offset` integer，默认 0 | 面板原始行分页访问，供客户端整缓存后离线装配（双源拼接依赖此端点）。 |
+| `GET /api/v1/research/industries/as-of` | **查询** `as_of`（必填） string；`taxonomy_system` string；`exchange` string；`limit` integer，默认 2000；`offset` integer，默认 0 | 批量时点行业归属：每票 as_of 当日生效分类；当日无生效分类不返回。 |
+
+### 行业研究
+
+| 方法与完整路径 | 参数与请求体 | 用途 |
+|---|---|---|
+| `GET /api/v1/research/industry/component-sets` | **查询** `taxonomy_system` string；`taxonomy_version` string；`industry_code` string；`sw_index_code` string；`max_age_days` integer；`include_symbols` boolean，默认 true；`limit` integer，默认 100；`offset` integer，默认 0 | 读取研究域标准行业成分集缓存。 |
+| `GET /api/v1/research/industry/index-analysis` | **查询** `taxonomy_system` string；`taxonomy_version` string；`sw_index_code` string；`index_type` string；`trade_date` date；`start_date` date；`end_date` date；`include_payload` boolean，默认 true；`limit` integer，默认 100；`offset` integer，默认 0 | 读取申万行业指数分析日度数据。 |
+| `GET /api/v1/research/industry/index-analysis/{sw_index_code}/latest` | **路径** `sw_index_code`（必填） string<br>**查询** `taxonomy_system` string；`taxonomy_version` string；`include_payload` boolean，默认 true | 读取单个申万指数代码的最新行业指数分析数据。 |
+| `GET /api/v1/research/industry/official-mapping-backlog` | **查询** `taxonomy_system` string；`taxonomy_version` string；`source` string；`source_mode` string；`max_age_days` integer；`include_mapping` boolean，默认 true；`override_candidate_ready_only` boolean，默认 false；`limit` integer，默认 100；`offset` integer，默认 0 | 列出 strict Shenwan 未映射 official code backlog。 |
+| `GET /api/v1/research/industry/official-mapping-override-candidates` | **查询** `taxonomy_system` string；`taxonomy_version` string；`source` string；`source_mode` string；`max_age_days` integer；`include_mapping` boolean，默认 true；`limit` integer，默认 100；`offset` integer，默认 0 | 导出已达到人工核验阈值的 official-code override 候选集合。 |
+| `GET /api/v1/research/industry/official-mapping-override-review` | **查询** `taxonomy_system` string；`taxonomy_version` string；`source` string；`source_mode` string；`max_age_days` integer；`include_mapping` boolean，默认 true；`attention_only` boolean，默认 false；`review_status` string[] | 聚合 official override 的配置、候选与生效状态。 |
+| `GET /api/v1/research/industry/official-mappings` | **查询** `taxonomy_system` string；`taxonomy_version` string；`mapping_status` string；`source` string；`source_mode` string；`max_age_days` integer；`include_mapping` boolean，默认 true；`limit` integer，默认 100；`offset` integer，默认 0 | 列出 official Shenwan six-digit code 映射缓存。 |
+| `GET /api/v1/research/industry/official-mappings/{official_industry_code}` | **路径** `official_industry_code`（必填） string<br>**查询** `taxonomy_system` string；`taxonomy_version` string；`include_mapping` boolean，默认 true | 读取单条 official Shenwan six-digit code 映射缓存。 |
+| `GET /api/v1/research/industry/standard-readiness` | **查询** `taxonomy_system` string；`taxonomy_version` string | 读取 strict Shenwan 标准层与相对估值 rollout readiness。 |
+| `GET /api/v1/research/industry/taxonomy` | **查询** `taxonomy_system` string；`taxonomy_version` string；`industry_level` integer；`parent_code` string；`industry_code` string；`sw_index_code` string；`active_only` boolean，默认 true；`limit` integer，默认 100；`offset` integer，默认 0 | 读取研究域标准行业 taxonomy。 |
+| `GET /api/v1/research/industry/taxonomy/{industry_code}/index-analysis/latest` | **路径** `industry_code`（必填） string<br>**查询** `taxonomy_system` string；`taxonomy_version` string；`include_payload` boolean，默认 true | 通过 taxonomy 节点显式 index alias 读取最新申万指数分析 benchmark。 |
+
+### 特殊商品与政策
+
+| 方法与完整路径 | 参数与请求体 | 用途 |
+|---|---|---|
+| `POST /api/v1/research/commodities/calendar-governance` | **查询** `scope_id` string；`series_ids` string；`start_date`（必填） string；`end_date`（必填） string；`dry_run` boolean，默认 false；`async_run` boolean，默认 false | 执行特殊商品观测日/发布期治理。 |
+| `GET /api/v1/research/commodities/diagnostics` | **查询** `target_currency` string；`max_fx_lag_days` integer | 读取特殊商品本地诊断和可选 FX 依赖状态。 |
+| `GET /api/v1/research/commodities/dictionary` | — | 读取特殊商品数据字典和序列元数据。 |
+| `GET /api/v1/research/commodities/indicators` | **查询** `category` string；`series_id` string；`start_date` string；`end_date` string | 读取本地产业指标，当前无已治理序列时返回空集合。 |
+| `GET /api/v1/research/commodities/observations` | **查询** `series_id`（必填） string；`start_date` string；`end_date` string | 读取特殊商品本地观测值。 |
+| `GET /api/v1/research/commodities/policy-candidates` | **查询** `review_status` string | 读取本地政策解析候选，不触发远程发现。 |
+| `POST /api/v1/research/commodities/policy-candidates/review` | **查询** `candidate_ref`（必填） string；`decision`（必填） string；`reviewer` string，默认 "api_operator"；`notes` string，默认 ""；`promote` boolean，默认 true | 使用短审核码完成候选审核，可一步批准并正式提升。 |
+| `POST /api/v1/research/commodities/policy-candidates/{candidate_id}/review` | **路径** `candidate_id`（必填） string<br>**查询** `decision`（必填） string；`reviewer` string，默认 "api_operator"；`notes` string，默认 "" | 审核政策候选；批准不会绕过正式政策事件 validator。 |
+| `POST /api/v1/research/commodities/policy-discovery` | **查询** `adapter_id` string，默认 "ndrc"；`start_date` string；`end_date` string；`dry_run` boolean，默认 true；`async_run` boolean，默认 false | 执行官方政策目录发现，默认 dry-run。 |
+| `GET /api/v1/research/commodities/policy-events` | **查询** `commodity_id` string | 读取特殊商品政策/长协事件。 |
+| `POST /api/v1/research/commodities/price-sync` | **查询** `scope_id` string；`venues` string；`categories` string；`commodity_ids` string；`series_ids` string；`frequencies` string；`start_date` string；`end_date` string；`dry_run` boolean，默认 false；`async_run` boolean，默认 false | 执行特殊商品价格同步。 |
+| `GET /api/v1/research/commodities/series` | **查询** `active_only` boolean，默认 true | 读取特殊商品序列元数据。 |
+| `GET /api/v1/research/commodities/series-candidates` | **查询** `rollout_state` string；`category` string | 读取扩品候选及上线状态，不触发远程探测。 |
+| `POST /api/v1/research/commodities/series-catalog-sync` | **查询** `dry_run` boolean，默认 true；`async_run` boolean，默认 false | 同步配置化扩品候选目录，默认 dry-run。 |
+| `GET /api/v1/research/commodities/source-documents` | **查询** `source_profile` string | 读取本地官方文档证据，不触发远程发现。 |
+
+### 期货研究
+
+| 方法与完整路径 | 参数与请求体 | 用途 |
+|---|---|---|
+| `GET /api/v1/research/futures/calendar` | **查询** `exchange` string；`instrument_id` string；`start_date` date；`end_date` date；`trading_only` boolean，默认 false | 查询本地商品期货交易日历。 |
+| `GET /api/v1/research/futures/calendar/evidence` | **查询** `exchange` string；`parse_status` string；`review_status` string，默认 "review_required"；`limit` integer，默认 100 | 查询商品期货交易日历公告证据和人工复核项。 |
+| `POST /api/v1/research/futures/calendar/official-backfill` | **查询** `scope_id` string；`exchange` string；`categories` string；`instrument_ids` string；`series_ids` string；`series_types` string；`start_date` date；`end_date` date；`dry_run` boolean，默认 false；`max_days` integer；`async_run` boolean，默认 false | 执行官方商品期货交易日历回填，不下载行情价格。 |
+| `GET /api/v1/research/futures/contracts` | **查询** `instrument_id` string；`exchange` string；`contract_month` string；`active_only` boolean，默认 true | 查询真实期货合约主数据。 |
+| `GET /api/v1/research/futures/contracts/{contract_id}/prices` | **路径** `contract_id`（必填） string<br>**查询** `start_date` date；`end_date` date；`limit` integer | 查询真实期货合约日 K，不替换为连续序列。 |
+| `GET /api/v1/research/futures/dictionary` | — | 查询商品期货本地数据字典，不触发远程同步。 |
+| `GET /api/v1/research/futures/instruments` | **查询** `active_only` boolean，默认 true | 查询本地商品期货标的和连续序列注册表。 |
+| `GET /api/v1/research/futures/instruments/{instrument_id}` | **路径** `instrument_id`（必填） string | 查询单个商品期货根品种的主数据、序列和合约。 |
+| `GET /api/v1/research/futures/prices` | **查询** `instrument_id`（必填） string；`series_type` string；`source_profile` string；`start_date` date；`end_date` date；`limit` integer；`include_lineage` boolean，默认 false | 按商品根品种查询默认研究日 K，默认主力连续，不触发远程同步。 |
+| `GET /api/v1/research/futures/readiness` | **查询** `scope_id` string；`exchange` string；`categories` string；`instrument_ids` string；`series_ids` string；`series_types` string | 读取商品期货行情数据域 readiness。 |
+| `GET /api/v1/research/futures/series` | **查询** `instrument_id` string；`series_type` string；`source_profile` string；`active_only` boolean，默认 true | 查询商品期货研究序列清单。 |
+| `GET /api/v1/research/futures/source-manifests` | **查询** `enabled_only` boolean，默认 false | 查询商品期货来源 manifest。 |
+| `GET /api/v1/research/futures/spreads` | **查询** `active_only` boolean，默认 true | 查询商品期货价差定义。 |
+| `GET /api/v1/research/futures/spreads/{spread_id}/values` | **路径** `spread_id`（必填） string<br>**查询** `start_date` date；`end_date` date；`limit` integer | 查询商品期货价差时序。 |
+| `GET /api/v1/research/futures/target-dates` | **查询** `exchange` string；`instrument_id` string；`start_date` date；`end_date` date；`purpose` string，默认 "api"；`dry_run` boolean，默认 true | 解析商品期货 governed target trading dates，不触发 provider 请求。 |
+| `GET /api/v1/research/futures/trading-day-governance` | **查询** `exchange` string；`start_date` date；`end_date` date | 查询商品期货交易日治理准备度。 |
+| `GET /api/v1/research/futures/{series_id}/cycle-diagnostics` | **路径** `series_id`（必填） string<br>**查询** `as_of_date` date | 查询本地商品期货周期诊断。 |
+| `GET /api/v1/research/futures/{series_id}/mapping` | **路径** `series_id`（必填） string<br>**查询** `start_date` date；`end_date` date；`limit` integer | 查询连续期货序列对应真实合约的映射。 |
+| `GET /api/v1/research/futures/{series_id}/prices` | **路径** `series_id`（必填） string<br>**查询** `start_date` date；`end_date` date；`limit` integer | 查询本地商品期货价格序列，不触发远程同步。 |
+
+### 外汇研究
+
+| 方法与完整路径 | 参数与请求体 | 用途 |
+|---|---|---|
+| `GET /api/v1/research/fx/convert` | **查询** `from_currency`（必填） string；`to_currency`（必填） string；`date` string；`amount` number，默认 1.0；`max_lag_days` integer | 使用本地外汇数据进行币种换算。 |
+| `GET /api/v1/research/fx/dictionary` | — | 读取外汇数据字典、来源和派生规则。 |
+| `GET /api/v1/research/fx/index-observations` | **查询** `series_id`（必填） string；`start_date` string；`end_date` string；`limit` integer | 读取本地外汇指数观测值。 |
+| `GET /api/v1/research/fx/indices` | **查询** `index_id` string | 读取外汇指数元数据。 |
+| `GET /api/v1/research/fx/rates` | **查询** `series_id`（必填） string；`start_date` string；`end_date` string；`limit` integer | 读取本地外汇观测值。 |
+| `GET /api/v1/research/fx/readiness` | **查询** `as_of_date` string | 读取外汇数据域 readiness。 |
+| `GET /api/v1/research/fx/series` | **查询** `active_only` boolean，默认 true | 读取外汇序列元数据。 |
+
+### 研究数据就绪与任务
+
+| 方法与完整路径 | 参数与请求体 | 用途 |
+|---|---|---|
+| `GET /api/v1/research/metadata/readiness` | — | 读取研究元数据 rollout readiness。 |
+| `GET /api/v1/research/tasks/runs/{run_id}` | **路径** `run_id`（必填） string | Query status of a managed research sync run by ``run_id``. |
+| `POST /api/v1/research/tasks/runs/{run_id}/cancel` | **路径** `run_id`（必填） string | Request cancellation of a managed research sync run by ``run_id``. |
+
+`/api/v1/research/company/annual-profile-tasks` 及其状态、结果接口使用部署设置的专用 Bearer 凭据。未配置凭据时任务接口返回 `503`，凭据无效返回 `401`。共享年报 `ensure` 请求须在 `fiscal_year` 和 `source` 加精确披露 ID 两种选择方式中选一种。
+
+回测财务事实先以 `known_at` 确定每份披露文件最新可见的解析修订及当时有效的更正关系，再按报告期、事实、上下文、单位、维度和期间语义选取最新可见事实修订。严格模式排除无法裁决的冲突及未知期间语义，分页在修订选择后执行。
+
 ## 当前未实现（文档中曾出现）
 
-以下接口在当前代码中不存在，已从本文档移除：
+以下接口在当前代码中不存在，列在这里供迁移旧客户端时核对。
 - `GET /api/v1/status`
 - `GET /api/v1/quotes/{instrument_id}`
 - `GET /api/v1/quotes/batch`
 - `GET /api/v1/indicators/{instrument_id}`
+## 特殊商品审核与候选验收示例
+
 ### 审核特殊商品政策候选
 
 ```http

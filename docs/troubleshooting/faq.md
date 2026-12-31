@@ -32,24 +32,7 @@ Database connection failed: FATAL: database "quotedb" does not exist
 ```
 
 **解决方案：**
-1. **SQLite（默认）**：
-   - 确保数据目录存在：`mkdir -p data`
-   - 检查文件权限
-
-2. **PostgreSQL**：
-   ```bash
-   # 创建数据库
-   createdb -U postgres quotedb
-
-   # 修改配置文件
-   vim config/config.json
-   # 修改 database_config.url
-   ```
-
-3. **MySQL**：
-   ```sql
-   CREATE DATABASE quotedb CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
-   ```
+检查 `config/04_database.json` 的 SQLite 路径及其父目录权限。可用 `python main.py status` 查看运行状态，或对正在运行的 API 请求 `GET /health/ready` 查看数据库只读探测结果。
 
 ### Q3: 配置文件格式错误
 **问题描述：**
@@ -58,14 +41,7 @@ Config file error: Expecting ',' delimiter: line 15 column 9
 ```
 
 **解决方案：**
-1. 使用 JSON 验证工具检查格式
-2. 检查是否有遗漏的逗号
-3. 确保字符串使用双引号
-4. 备份配置文件后重新生成：
-   ```bash
-   cp config/config.json config/config.json.backup
-   cp config/config.example.json config/config.json
-   ```
+按报错定位 `config/00_sys.json` 至 `config/13_llm.json` 的相应分文件，用 `python -m json.tool config/05_scheduler.json` 检查 JSON 语法，再运行 `python main.py config-check` 校验合并配置。字段和分文件索引见[配置参数文档](../configuration/config_file.md)。旧版单文件示例为 [config.json.example](../../config/config.json.example)，参考模板为 [config-template.json.example](../../config/config-template.json.example)，Telegram 分文件模板为 [02_tg.json.example](../../config/02_tg.json.example)。
 
 ## 📊 数据下载问题
 
@@ -75,13 +51,12 @@ Config file error: Expecting ',' delimiter: line 15 column 9
 
 **可能原因和解决方案：**
 
-1. **特定数据源限流设置过严（针对 AkShare/BaoStock 分别配置）**：
+1. **特定数据源限流设置过严（在 `config/03_data.json` 按数据源配置）**：
    ```json
-   // config/config.json
    {
      "data_sources_config": {
        "baostock": {
-         "max_requests_per_minute": 120,  // 原先太低可以调高
+         "max_requests_per_minute": 120,
          "max_requests_per_hour": 3000
        }
      }
@@ -92,8 +67,8 @@ Config file error: Expecting ',' delimiter: line 15 column 9
    ```json
    {
      "data_config": {
-       "batch_size": 100,  // 增加到100
-       "download_chunk_days": 0  // 启用一次性下载
+       "batch_size": 100,
+       "download_chunk_days": 0
      }
    }
    ```
@@ -263,7 +238,7 @@ uvicorn.error: [Errno 48] Address already in use
 
 2. **查看任务配置**：
    ```bash
-   grep -A 10 "daily_data_update" config/config.json
+   rg -A 10 '"daily_data_update"' config/05_scheduler.json
    ```
 
 3. **手动执行任务**：
@@ -465,34 +440,20 @@ python main.py status
 # 检查系统状态摘要
 curl "http://localhost:8000/api/v1/system/status"
 
-# 检查任务状态
-python -c "
-from scheduler.scheduler import task_scheduler
-import asyncio
-print(asyncio.run(task_scheduler.get_jobs_status()))
-"
+# 查看当前服务的存活和只读依赖状态
+curl "http://localhost:8000/health/ready"
 ```
 
-### 测试配置
-```bash
-# 验证配置文件
-python -c "
-import json
-with open('config/config.json') as f:
-    config = json.load(f)
-    print('配置文件格式正确')
-"
+在正在运行的 Telegram 任务管理器发送 `/status` 可查看调度器任务状态。
 
-# 测试数据库连接
-python -c "
-from database.operations import DatabaseOperations
-import asyncio
-async def test():
-    db = DatabaseOperations()
-    await db.initialize()
-    print('数据库连接成功')
-asyncio.run(test())
-"
+### 测试配置
+
+```bash
+# 检查指定分文件的 JSON 语法
+python -m json.tool config/05_scheduler.json
+
+# 验证合并后的系统配置与类型
+python main.py config-check
 ```
 
 ## 📞 获取帮助
@@ -526,9 +487,9 @@ python main.py --help
 4. 问题复现步骤
 
 ### 社区支持
-- GitHub Issues：[提交问题](https://github.com/your-username/Quote/issues)
-- GitHub Discussions：[功能讨论](https://github.com/your-username/Quote/discussions)
-- 文档：[在线文档](docs/README.md)
+- GitHub Issues：[提交问题](https://github.com/reepool/Quote/issues)
+- GitHub Discussions：[功能讨论](https://github.com/reepool/Quote/discussions)
+- 文档：[项目文档索引](../README.md)
 
 ---
 

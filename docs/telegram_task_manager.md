@@ -157,8 +157,23 @@ python3 main.py api --host 0.0.0.0 --port 8000
 - `/industry_standard_rebuild [force] [drop_source_files]` - 申万官方分类全量重建；清理 strict Shenwan 行业标准层后重载
 - `/industry_index_analysis_sync [limit=N]` - 申万行业指数分析日频指标同步；只写 `industry_index_analysis_daily`
 - `/industry_index_analysis_backfill start=YYYY-MM-DD end=YYYY-MM-DD [limit=N] [chunk=month|day|quarter|year|none]` - 申万行业指数分析历史回补；只写 `industry_index_analysis_daily`
-- `/enable <task_id>` - 启用指定任务（开发中）
-- `/disable <task_id>` - 禁用指定任务（开发中）
+#### 期货治理、复权核对与缺口补足
+
+| 命令 | 用途 |
+|---|---|
+| `/futures_calendar_backfill exchange=SHFE start=YYYY-MM-DD end=YYYY-MM-DD [dry_run 或 write] [max_days=N]` | 回补选定范围的官方期货交易日历。必须给定起止日期，默认 dry run，`write` 显式写入。 |
+| `/futures_master_governance exchange=GFEX [start=YYYY-MM-DD] [end=YYYY-MM-DD] [dry_run 或 write] [max_days=N]` | 运行指定交易所的品种、合约主数据治理。默认 dry run，`write` 显式写入。 |
+| `/futures_master_discovery_governance exchange=GFEX [start=YYYY-MM-DD] [end=YYYY-MM-DD] [dry_run 或 write] [max_days=N]` | 执行选定范围的官方历史主数据发现与治理。默认 dry run，`write` 显式写入。 |
+| `/audit_factors [交易所] [resume 或 full] [limit=N]` | 执行 `audit_tdx_factors` 托管任务。支持 `SSE`、`SZSE`、`BSE`，默认 `SSE resume`，也可用 `exchange=`、`mode=` 传参。 |
+| `/audit_tdx_factors [交易所] [resume 或 full] [limit=N]` | 与 `/audit_factors` 共用处理器，触发同一复权核对任务。 |
+| `/hkex_review pending [limit]`、`/hkex_review list [limit]` | 前者运行只审计模式并列出待复核样本，后者读取历史人工复核记录。 |
+| `/smart_fill_gaps [exchange=SZSE] [min_gap_days=N] [batch_size=N] [dry_run=true]` | 通过托管任务补足长段行情缺口。发送 `dry_run=true` 可先查看计划。 |
+
+期货治理命令还支持用 `scope=<范围 ID>`、`categories=`、`instrument_ids=`、`series_ids=` 缩小执行范围。
+
+追加港股人工复核证据的格式为 `/hkex_review <证券代码> <active 或 suspended 或 delisted> [YYYY-MM-DD] [原因] [evidence=官方证据URL]`。例如 `/hkex_review 00005.HK suspended 2026-05-30 已核对停牌公告`。
+
+发送 `/detail <task_id>` 后可通过详情页的按钮启用或禁用任务。
 
 ### 使用示例
 
@@ -308,7 +323,7 @@ restart_system - 重启系统服务
 
 ### 3. 每周数据维护 (weekly_data_maintenance)
 - **执行时间**: 每周日 02:00
-- **功能**: 维护前数据库备份、日志清理、周度复权因子同步、完整性验证、数据库优化。通用幽灵/僵尸标的自动停用已废弃，生命周期由交易所主数据治理任务写入
+- **功能**: 日志清理、周度复权因子同步、完整性验证、数据库优化。通用幽灵/僵尸标的自动停用已废弃，生命周期由交易所主数据治理任务写入
 - **港股因子**: `routing.factor.HKEX.maintenance_sync_enabled=true` 时由本任务周度同步，日更仍由 `routing.factor.HKEX.daily_sync_enabled=false` 控制为跳过
 
 ### 4. 行情依赖版本检查 (market_dependency_version_check)
@@ -317,16 +332,16 @@ restart_system - 重启系统服务
 - **特点**: 只发送 Telegram 升级提醒，不自动安装或升级依赖
 
 ### 5. 月度数据完整性检查 (monthly_data_integrity_check)
-- **执行时间**: 每月1日 03:00
+- **执行时间**: 每月 2 日 11:00
 - **功能**: 检查上月数据缺口并自动修复
 
 ### 6. 数据库备份 (database_backup)
 - **执行时间**: 每周一 01:15
 - **功能**: 通过统一数据库备份工作流备份 `data/*.db` 下的生产 SQLite 数据库
-- **特点**: 配置化数据库清单、默认每库保留 3 个备份、SQLite online backup、每库完成通知、整轮汇总通知、大库 open-only 校验避免 NAS quick_check 长时间阻塞
+- **特点**: 配置化数据库清单、每库最多保留两份备份、SQLite online backup、每库完成通知、整轮汇总通知、大库 open-only 校验避免 NAS quick_check 长时间阻塞
 
 ### 7. 缓存预热 (cache_warm_up)
-- **执行时间**: 每日 08:00
+- **执行时间**: 每日 08:20
 - **功能**: 预加载热门数据到缓存
 
 ### 9. 交易日历更新 (trading_calendar_update)
