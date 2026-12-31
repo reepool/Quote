@@ -1,8 +1,8 @@
 # RESTful API 接口文档（与当前代码一致）
 
-本文档以 `api/app.py` 与 `api/routes.py` 为准，描述当前可用接口、路径与参数要求。
+本文档以 `api/app.py`、`api/routers/`、`api/schemas/` 及薄装配入口 `api/routes.py` 为准，描述当前可用接口、路径与参数要求。
 
-API info 版本为 `1.2.0`，URL 前缀仍为 `/api/v1`。本版调整了复权行情的 `volume` 兼容别名、单期财务默认视图和利率默认分页，迁移方式见各节。
+API info 版本由 `api/errors.py` 中单一常量 `APP_VERSION = "1.2.0"` 提供（`/`, `/health`, `/health/live`, `/health/ready` 统一返回），URL 前缀仍为 `/api/v1`。本版调整了复权行情的 `volume` 兼容别名、单期财务默认视图和利率默认分页，迁移方式见各节。
 
 2026-11-09 消费方反馈的逐项处理结果见[回复文档](../后端数据问题与改造需求_20261109_回复.md)。本文描述已实现的代码合同，服务实际发布状态以部署记录及运行中的 `/openapi.json` 为准；本次开发未部署或重启服务。
 
@@ -32,15 +32,50 @@ http://localhost:8000/api/v1
 
 例如 coverage 的 `?limit=3` 即使没有日期，也先报未知字段 422；仅缺日期时仍为 `400 missing_date_range`。daily 的 `adjust=bad` 为 422，technical/summary 原有手工校验的非法 adjust 仍为 400。财务 `include_snapshot=false` 为未知字段，`include_local_core=false` 合法。其他接口及年报错误格式沿用各自合同。
 
+### 统一错误信封（`ARCH-27`）
+- **非年报路由**：统一返回 `quote_api_error.v1` 错误信封（由 `api/errors.py` 的 `build_standard_error_payload()` 构造），包含 `schema_version`（`"quote_api_error.v1"`）、`error_code`（规范枚举 `ApiErrorCode` 或既有业务码）、`message`、`detail`（完整保留兼容结构）、`timestamp`（UTC ISO-8601）和 `details`；中间件（如限流 429、并发保护 503、未捕获 500/404/403/422）额外兼容保留顶层 `error` 字段。
+- **年报资产路由**：保持独立 `annual_report_error.v1` 合同（由 `api/route_profiles.py` 声明式绑定，含 `schema_version/error_code/message/retryable/details`）。
+
+### 写/审核/触发 POST 端点统一鉴权（`ARCH-22`）
+以下 **17 个**写/审/触 POST 端点均通过 `api/security.py` 的 `require_scopes(...)` 统一鉴权，**只读 GET 端点不受影响**：
+- **15 个核心写/审/触 POST 端点**：`POST /api/v1/data/update`、`POST /api/v1/data/download/historical`、`POST /api/v1/gaps/fill`、`POST /api/v1/research/valuation/dcf/assumptions/refresh`（`write`）；`POST /api/v1/instruments/hkex/master/manual-review`、`POST /api/v1/corporate-actions/resolution-reviews`、`POST /api/v1/corporate-actions/resolution-reviews/asymmetric-override`、`POST /api/v1/corporate-actions/resolution-reviews/batch`、`POST /api/v1/research/commodities/policy-candidates/review`、`POST /api/v1/research/commodities/policy-candidates/{candidate_id}/review`（`review`）；`POST /api/v1/research/commodities/series-catalog-sync`、`POST /api/v1/research/commodities/policy-discovery`、`POST /api/v1/research/commodities/price-sync`、`POST /api/v1/research/commodities/calendar-governance`、`POST /api/v1/research/futures/calendar/official-backfill`（`sync`）。
+- **新增纳管 2 个端点**：`POST /api/v1/data/validate`（`write`）和 `POST /api/v1/research/tasks/runs/{run_id}/cancel`（`sync`）。
+- **控制模式**：由 `config/07_api.json` 的 `api_config.auth.enforcement_mode` 控制（支持环境变量 `QUOTE_API_AUTH_ENFORCEMENT_MODE` 覆盖），默认为 `audit_log`（灰度观测、记录审计日志不阻断），切换为 `enforce` 后未认证/越权返回 `401`/`403`（非法取值 fail-closed 为 `enforce`）。
+- **凭证方式**：支持 `Authorization: Bearer <token>`、`X-API-Key`、`X-Quote-Task-Token`，以及在 `allow_trusted_identity_headers=true` 时接受受信任身份头。令牌严格通过环境变量（默认 `QUOTE_API_AUTH_TOKENS`、`QUOTE_COMPANY_PROFILE_TASK_TOKEN` 及 `official_announcement_assets.permissions.principals` 中配置的 `token_env`）注入。
+
+### 长耗时同步路由的异步托管模式
+以下 5 个长耗时同步 POST 路由支持传入 query 参数 `async_run=true` 提交至托管 worker 运行（立即返回 `run_id` 与状态快照），避免阻塞 HTTP 连接：
+- `POST /api/v1/research/commodities/series-catalog-sync`
+- `POST /api/v1/research/commodities/policy-discovery`
+- `POST /api/v1/research/commodities/price-sync`
+- `POST /api/v1/research/commodities/calendar-governance`
+- `POST /api/v1/research/futures/calendar/official-backfill`
+
+配套运行态接口：
+- `GET /api/v1/research/tasks/runs/{run_id}`：查询托管任务状态、阶段与结果（不存在返回 404）。
+- `POST /api/v1/research/tasks/runs/{run_id}/cancel`：请求取消运行中的托管任务（需 `sync` scope）。
+
 ---
 
 ## 健康检查与系统状态
 
 ### GET /
-应用根路径。
+应用根路径，返回 `message`、`version`（`APP_VERSION = "1.2.0"`）、`docs`、`status`。
 
 ### GET /health
-应用根路径健康检查（不带 `/api/v1` 前缀）。
+应用根路径健康检查（不带 `/api/v1` 前缀），返回 `status`、`timestamp`、`version`（`APP_VERSION = "1.2.0"`）。
+
+### GET /health/live
+进程存活探针（Liveness probe），确认 FastAPI 进程可响应；返回 HTTP `200`（`{"status": "alive", "version": "1.2.0", "timestamp": ...}`）。
+
+### GET /health/ready
+就绪探针（Readiness probe），执行真实依赖校验：
+- `database_quotes`：以 SQLite `mode=ro` 只读打开 `quotes.db` 并执行 `SELECT 1`。
+- `database_research`：以 SQLite `mode=ro` 只读打开 `research.db` 并执行 `SELECT 1`。
+- `quotebak_storage`：验证 `TMPDIR` / `data/QuoteBak` 目录存在且可创建临时文件并写入。
+- `scheduler`：纯只读 `API_READONLY` 模式下标记为 `skipped_readonly_api`（`required: false`）；`FULL` / `SCHEDULER` 模式下检查调度器运行状态。
+
+全部必需项正常返回 HTTP `200`（`status: "ready"`, `version: "1.2.0"`）；任一必需项异常返回 HTTP `503`（`status: "degraded"`），并在 `checks` 中逐项指明降级原因。
 
 ### GET /api/v1/health
 返回系统状态（与 `SystemStatusResponse` 结构一致）。
@@ -990,7 +1025,7 @@ curl "http://localhost:8000/api/v1/calendar/trading/previous?exchange=SSE&date=2
 数据来源：`instruments_count`/`quotes_count`/`trading_days_count`/`instruments_by_exchange`/`instruments_by_type` 与 `/api/v1/system/status` 共用同一底层聚合（`get_database_statistics()`）；`instruments_by_industry`、`quotes_date_range`、`trading_calendar_range` 为补充查询。`data_quality_summary`/`gap_summary` 当前为占位默认值（未接入缺口聚合），如需真实缺口统计请使用 `/api/v1/gaps/report`。
 
 ### POST /api/v1/data/validate
-启动数据质量验证并返回基本验证结果（`DataValidationResponse`）。
+启动数据质量验证并返回实测验证结果（`DataValidationResponse`，需 `require_scopes("write")` 鉴权）。当前实现已对目标交易所与日期范围内的日线行情执行真实 `DataValidator.validate_quote_data()` 校验（不再返回全零占位结果）。
 
 **请求体**：
 ```json
@@ -1028,7 +1063,6 @@ POST /api/v1/research/commodities/policy-candidates/review?candidate_ref=93acac0
 
 ### 验收特殊商品扩品候选
 
-```http
-```
+`POST /api/v1/research/commodities/series-catalog-sync`（详见上文鉴权与 `async_run=true` 托管模式说明）。
 
 候选验收复用生产 provider 和治理 adapter，但不会直接创建正式序列或加入日更。短窗口 write 可一次完成 metadata/short gate；全量 gate 必须以前一次短窗口 write 成功为前置。

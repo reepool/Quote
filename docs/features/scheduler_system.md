@@ -57,14 +57,19 @@
 
 ## 🏗️ 系统架构
 
-### 核心组件
+### 核心组件与当前代码拆分
+```text
+scheduler/
+├── scheduler.py          # APScheduler 主调度器、worker 隔离执行与托管运行态登记
+├── tasks.py              # 薄聚合兼容门面（委托至 scheduler/adapters/*）
+├── adapters/             # 按业务域拆分的薄适配器（行情、主数据、财务、公司行动、研究、运维等）
+├── report_projector.py   # 统一报告投影（结构化结果 → Telegram / 日志报告）
+└── database_backup.py    # 统一 SQLite 在线备份工作流（7 库）
 ```
-SchedulerCore
-├── TaskManager      # 任务管理器
-├── JobConfig        # 任务配置
-├── Monitor          # 监控组件
-└── ErrorHandler    # 错误处理器
-```
+
+### 配置规模、生命周期分类与 Worker 隔离
+- **任务清单与分类**：`config/05_scheduler.json` 当前管理 **89 个**配置任务，按 `category` 划分为 `prod_daily`（30 个）、`prod_weekly`（19 个）、`manual_ops`（40 个），另在 `retired_jobs` 中声明式登记 **7 个**已退役任务（`business_profile_daily_incremental`、`business_profile_backfill`、`business_profile_backfill_control`、`business_profile_semantic_repair`、`company_profile_shadow_sync`、`business_profile_structured_sync`、`business_profile_unit_rule_control`）。
+- **Worker 隔离与可协作取消**：当前全部 **30 个**启用自动任务均已设置 `parameters.run_on_main_loop: false`（独立 worker 线程/事件循环执行，避免阻塞主调度循环与心跳），并在关键阶段补齐 `worker_context.yield_checkpoint(...)` 检查点（详见 [worker_isolation_write_conflict_matrix.md](../operations/worker_isolation_write_conflict_matrix.md)）。
 
 ### 数据流
 ```
@@ -661,11 +666,13 @@ async def weekly_data_maintenance(self,
 ### 7. 系统健康检查 (system_health_check)
 
 #### 功能描述
-定期检查系统健康状态，包括数据源、数据库、磁盘与内存使用情况。
+定期检查系统健康状态，包括数据源、数据库、磁盘与内存使用情况，以及**孤儿浏览器进程清理**和**存储与 WAL 生命周期巡检**。
 
 #### 说明
 - 当检测到 `baostock_a_stock` 异常时，会尝试自动重连修复
-- 修复结果会通过 Telegram 通知，并写入健康检查报告
+- 调用 `utils/process_hygiene.py`（`sweep_orphan_browser_artifacts`）清理孤儿浏览器进程与残留 profile 目录（报告项：`孤儿浏览器进程`）
+- 调用 `utils/storage_lifecycle.py`（`run_storage_lifecycle_check`）执行非阻塞 `PRAGMA wal_checkpoint(PASSIVE)`、WAL/freelist 阈值检查、磁盘余量巡检与临时产物过期清理（报告项：`存储与WAL生命周期`，阈值来自 `sys_config.storage_lifecycle`）
+- 修复结果与告警会通过 Telegram 通知，并写入健康检查报告
 
 ### 8. 数据库备份 (database_backup)
 
@@ -673,10 +680,10 @@ async def weekly_data_maintenance(self,
 按计划执行统一数据库备份工作流。`database_backup` 是唯一生产周度数据库备份入口；`weekly_data_maintenance` 不再执行旧的单库备份逻辑。
 
 #### 行为
-- 备份范围由 `database_backup_config.databases` 与 `include_globs` 决定，当前默认覆盖 `quotes / research / financials / valuation / futures / fx`。
-- 每个数据库默认最多保留 3 个备份文件，可按数据库覆盖。
+- 备份范围由 `config/04_database.json` 的 `database_backup_config.databases` 决定，当前覆盖全部 7 个核心 SQLite 库：`quotes / research / financials / valuation / futures / fx / interests`。
+- 当前配置下每个数据库 `max_backup_files: 2`、`quick_check_max_bytes: 2GB`（代码默认上限 `5GB`），可按数据库覆盖。
 - 备份使用 SQLite online backup，并通过 page chunk、sleep、busy timeout、每库最长耗时、进度停滞检测和默认串行执行控制长时间备份对日常任务的影响。
-- 备份完成后的校验默认对小库执行 `PRAGMA quick_check`；超过 5GB 的大库只做 SQLite open-only 校验，避免在 NAS 上全量扫描大文件导致调度进程长时间无响应。
+- 备份完成后的校验默认对小库执行 `PRAGMA quick_check`；超过 `quick_check_max_bytes` 的大库只做 SQLite open-only 校验，避免在 NAS 上全量扫描大文件导致调度进程长时间无响应。
 - 每个数据库完成后发送 Telegram 通知，整轮结束后发送汇总通知。
 
 #### 存储前提

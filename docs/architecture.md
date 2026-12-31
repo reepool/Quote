@@ -2,102 +2,130 @@
 
 > 文档类型：current
 >
-> 本文描述当前代码和配置中的稳定事实。框架迁移目标、依赖顺序和未完成事项以
-> [系统架构重构需求总纲](development/system_architecture_refactoring_requirements.md) 为准；目标结构不等于已经完成的实现。
+> 本文描述 `HEAD = 3a97d6e6`（`ARCH-01` ～ `ARCH-28` 已全部实施并归档）代码与配置中的稳定事实。架构演进规则与历史重构台账以 [系统架构重构需求总纲](development/system_architecture_refactoring_requirements.md) 为准。
 
 ## 1. 系统定位
 
-Quote 是本地优先的量化研究模块化单体，负责行情、证券主数据、财务、估值、行业、股东、公司行为、期货、外汇、特殊商品和研究报告等数据的采集、维护、查询与分析。
+Quote 是本地优先的**五层模块化单体** Python 量化研究系统，负责 A 股 / 港股 / 美股行情、证券主数据、权威交易日历、公司行为与复权、财务 PIT、估值与 DCF、行业、股东、公告与年报资产、全 A 股 LLM 公司画像、商品期货、外汇及特殊商品等数据的采集、维护、查询与分析。
 
-系统主要通过 Python 3.10+ 运行，使用 FastAPI 提供 API，APScheduler 执行配置化任务，SQLite 按数据域隔离存储。数据源、网络请求、调度和本地数据库均属于运行时依赖。当前仍有少量历史生产路径反向依赖 `scripts/dev_validation`，该依赖已登记为 W3/W8 的清理目标；在清理完成前不得新增此类依赖。
+系统运行于 Python 3.10+，使用 FastAPI 提供 API，APScheduler 执行配置化任务，SQLite 按数据域物理隔离存储。生产代码对 `scripts/` 的反向 import 已清零（CI Gate-1 `[]`）；支持单进程 `full` 与双进程（只读 `api` + 独立 `scheduler`）两种部署拓扑，详见 [部署拓扑手册](operations/deployment_topology_runbook.md)。
 
-## 2. 当前入口
+## 2. 五层架构总览
 
 ```text
-CLI (main.py)          API (api/app.py)          Scheduler (scheduler/scheduler.py)
-       |                       |                              |
-       +-----------------------+------------------------------+
-                               v
-                   当前应用/兼容门面与域服务
-                               |
-              +----------------+----------------+
-              v                                 v
-       数据库/Repository                    Provider/HTTP
+Layer 1: Adapters      main.py (CLI) | api/ (FastAPI) | scheduler/ | Telegram | scripts/
+                                  |            |             |            |
+                                  +------------+-------------+------------+
+                                               v
+Layer 2: Composition Root          runtime/bootstrap.py (AppRuntime)
+                                               |
+                                               v
+Layer 3: Domain & Read Services    quote_maintenance/ | corporate_actions/ | research/
+                                               |
+                              +----------------+----------------+
+                              v                                 v
+Layer 4: Repos & Providers    database/repositories/    data_sources/
+                              research/repositories/    research/providers/
+                              |
+                              v
+Layer 5: Shared Primitives    config/schemas/ | code_utils | calendar | sqlite/cache/llm/runtime
 ```
 
-当前入口包括：
+依赖方向严格自上而下；同一业务动作允许多个入口，但必须汇聚到一个权威应用服务和一个写入 owner。
 
-- `main.py`：命令行解析、轻量初始化、API/调度器/完整系统启动，以及历史下载、更新、缺口和任务命令；
-- `api/app.py`：FastAPI 应用生命周期、中间件和路由装配；
-- `api/routes.py`、`api/announcement_asset_routes.py`：当前 API 路由入口；前者仍是混合路由文件，后者承载共享公告资产端点；
-- `scheduler/scheduler.py`：APScheduler 初始化、配置解析、job 注册、依赖执行和运行状态；
-- `scheduler/tasks.py`：当前任务适配和部分历史业务编排，处于按域拆分前的兼容阶段；
-- `utils/task_manager/`：Telegram 运维入口和人工任务触发；
-- `scripts/`：人工 operator、回填、迁移和开发验证工具，不能被生产模块反向 import。
+## 3. 各层权威模块
 
-同一业务动作可以有多个入口，但必须汇聚到一个权威应用服务和一个写入 owner。兼容门面只能做参数归一化和委托，不能新增业务循环。
+### Layer 1：Adapters（外部适配入口）
 
-## 3. 当前核心模块
+| 模块 | 当前职责 |
+|---|---|
+| `main.py`（1,491 行） | 按子命令懒导入的 CLI 入口与 `config-check` 配置校验命令 |
+| `api/app.py`（326 行） | FastAPI 应用装配、生命周期与中间件；路由按域拆分至 `api/routers/`、`api/schemas/`、`api/security.py`、`api/errors.py`、`api/announcement_asset_routes.py`、`api/company_profile_routes.py`；`api/routes.py`（125 行）仅作薄兼容路由装配门面 |
+| `scheduler/scheduler.py` | APScheduler 初始化、依赖 DAG、worker 隔离执行与优雅停机；任务适配拆分至 `scheduler/adapters/`，报告投影位于 `scheduler/report_projector.py`；`scheduler/tasks.py`（299 行）仅作薄兼容门面 |
+| `utils/task_manager/handler_modules/` | Telegram 运维命令处理器模块化集合，经托管任务或权威服务派发 |
+| `scripts/` | 人工 operator、回填、迁移与开发验证工具；生产模块对其反向依赖为 `0`（Gate-1 `[]`） |
 
-| 模块 | 当前职责 | 迁移状态 |
-|---|---|---|
-| `data_manager.py` | 行情下载/更新、缺口维护、主数据和部分研究/公司行为编排 | 受控收敛；新业务不得继续堆入，按 W2-W6 迁移 |
-| `database/operations.py` | `quotes.db` 的主数据、行情、交易日历和写入协调 | W3 先登记 quote-storage owner，再决定拆分边界 |
-| `research/storage.py` | 研究数据库连接、事务、scope、建表/迁移和跨域存储门面 | W5 按数据库/表 owner 拆 repository |
-| `research/` | 研究查询、同步、财务、估值、行业、股东、公司画像和市场数据服务 | 已有域服务逐步成为应用服务 owner |
-| `scheduler/tasks.py` | 配置任务的参数适配、执行和报告衔接 | W7 按域拆 task adapter；模块级函数也纳入迁移 |
-| `api/routes.py` | HTTP 参数处理、响应映射及部分历史业务调用 | W9 按路由族拆分，最终只保留装配/兼容职责 |
-| `data_sources/`、`research/providers/` | 外部来源协议、请求和源数据解析 | 保持 source-specific，不在入口复制 provider 逻辑 |
+`config/05_scheduler.json` 中 **30/30** 个已启用自动任务均已显式配置 `parameters.run_on_main_loop: false`，在独立 worker 事件循环上运行（详见 [worker 隔离写冲突矩阵](operations/worker_isolation_write_conflict_matrix.md)）。
+
+### Layer 2：Composition Root（组合根）
+
+- `runtime/bootstrap.py`（`AppRuntime`）：统一管理 `API_READONLY`（只读零联网、零主数据写库）、`FULL`、`SCHEDULER`、`CLI` 四种运行模式，提供幂等初始化与对称 `close()` 清理链、多 worker 拓扑防护与双进程支持。
+
+### Layer 3：Domain & Read Services（领域与应用服务）
+
+| 模块 | 当前职责 |
+|---|---|
+| `quote_maintenance/` | 日线行情下载/更新、区间回补、缺口检测与修复、主数据与已退市行情回补的权威执行链 |
+| `corporate_actions/` | 显式 5 阶段状态机（`state_machine.py`）、CNINFO/TDX 公司行为治理、复权因子校验与晋升服务 |
+| `research/` | 统一研究读面 `ResearchQueryService`（`research/query_service.py`）与回测读面 `BacktestQueryService`（`research/backtest_query_service.py`）；垂直域含 `company_profile/`、`futures/`、`fx/`、`special_commodity/`、`dcf/`、财务与估值、行业、股东及公告资产服务 |
+
+其中 **公司画像 Phase 1**（全市场 2025 年报 5,275/5,275 自动化覆盖及只读 SQLite 索引）已结项归档；Phase 2 年度滚动更新按独立 OpenSpec change 推进，严禁向顶层兼容门面回流业务逻辑。
+
+### Layer 4：Repositories & Providers（存储与上游协议）
+
+| 模块 | 当前职责 |
+|---|---|
+| `database/repositories/` | `quotes.db` 域分窄 repository 集合；`database/operations.py`（797 行）为受 CI 棘轮保护的薄兼容门面 |
+| `research/repositories/` | 4 个独立 DB schema owner（`schemas/{financials,interests,research,valuation}_schema.py`）+ 11 个窄 repository 类（`research/repositories/__init__.py` 懒导出）；`research/storage.py`（1,681 行）为受 CI 棘轮保护的薄兼容门面 |
+| `data_manager.py`（4,042 行） | 受 CI 棘轮保护的顶层薄兼容门面，仅保留委托转发，禁止新增领域逻辑 |
+| `data_sources/` | 懒激活行情、主数据、公司行为与交易日历上游源适配器 |
+| `research/providers/` | 财务、估值、行业、股东、公告、期货、外汇等上游协议与源数据解析 |
+
+### Layer 5：Shared Primitives（共享基础设施原语）
+
+- `config/schemas/`：基于 Pydantic v2 的类型化配置 `AppSettings` 与 `QUOTE_<DOMAIN>_<KEY>` 环境变量映射；
+- `utils/code_utils.py`：`InstrumentKey` 证券标识归一化原语；
+- `utils/calendar_port.py`、`utils/equity_trading_calendar.py`：跨市场日历端口与股票三态交易日历；
+- `utils/sqlite_store_helper.py`：共享 SQLite 连接与 WAL 策略辅助；
+- `utils/bounded_cache.py`：有界内存缓存原语；
+- `utils/native_runtime_supervisor.py`：原生子进程（PDF/浏览器）生命周期监管；
+- `utils/storage_lifecycle.py`：存储目录/数据库生命周期与健康检查集成；
+- `utils/worker_context.py`：worker 事件循环协作取消、检查点（`yield_checkpoint`）与心跳；
+- `utils/llm/`：统一公共 LLM 双池路由网关与预算/配额控制。
 
 ## 4. 数据存储边界
 
-生产数据按现有配置和代码使用的数据库文件隔离。常见存储包括：
+生产数据按数据域物理隔离为 7 个 SQLite 数据库（均采用 WAL 模式，绝不合并）：
 
-- `data/quotes.db`：证券主数据、行情、交易日历和行情维护状态；
-- `data/research.db`：研究域通用记录、行业、股东、报告和画像相关研究数据；
-- `data/financials.db`：财务事实、来源清单、映射和可得日信息；
-- `data/valuation.db`：估值输入、历史和模型相关记录；
-- `data/interests.db`：无风险利率序列和观测值；
-- `data/futures.db`：商品期货主数据、交易日历、行情和连续序列；
-- `data/fx.db`：外汇主数据、发布日历和汇率序列。
+- `data/quotes.db`：证券主数据、行情、交易日历、公司行为、复权因子与行情维护状态；
+- `data/research.db`：行业分类/指数分析、年报资产元数据、研究记录与画像相关元数据；
+- `data/financials.db`：财务事实、披露来源清单、映射、可得日与股东数据；
+- `data/valuation.db`：估值输入与历史估值序列；
+- `data/interests.db`：无风险利率序列与观测值；
+- `data/futures.db`：商品期货主数据、交易日历、行情、连续序列及特殊商品数据；
+- `data/fx.db`：外汇主数据、发布日历与汇率序列。
 
-数据库路径、表名、canonical key、连接 scope、WAL/超时和事务语义属于兼容约束。框架重构不得合并数据库、改变目录或在迁移期引入第二个写入实现。
+数据库路径、表名、canonical key、连接 scope、双池/NullPool workload 隔离、WAL/超时和事务语义属于长期兼容约束。
 
-本节的可复核代码和配置来源见 [W1 当前运行时证据](../openspec/changes/consolidate-project-documentation/evidence/current-runtime-evidence.md)。
-
-## 5. 业务执行链
-
-行情维护的目标单链为：
+## 5. 业务执行链与运行约束
 
 ```text
 入口参数
-  -> canonical instrument/universe
-  -> 权威交易日历
-  -> source routing 与限流
+  -> canonical InstrumentKey / universe
+  -> 权威交易日历 (CalendarPort / 三态准入)
+  -> source routing 与自适应限流
   -> 规范化与保存验证
-  -> 单一写入 owner
-  -> 结构化结果/报告
+  -> 单一写入 owner (Repository)
+  -> 结构化结果 / 报告
 ```
 
-研究和公司行为按各自应用服务、repository 和 provider port 组合。Provider 只负责来源协议和解析；应用服务负责跨阶段编排；repository 负责所属数据库/表的持久化。
+核心运行与治理约束：
 
-公司画像当前仍在开发和验收过程中。画像写入、发布和回放链路保持现有 owner；W4 的画像切片必须等相关 change 完成归档、生产验收通过且无同域工作区改动后再启动。
+- API、CLI、Scheduler、Telegram 与 operator 工具维持既有公共契约；
+- 保留既有活跃调度 `job_id`、触发时间、DAG 依赖与启用状态集合；
+- 严格遵守交易日三态准入、财务 PIT 可得日、退市生命周期与复权/回测时点语义；
+- 写入路径重构和回归使用临时数据库或冻结 fixture，不在生产库上试验；
+- 新增共享抽象须满足至少两个当前真实调用方并在同一变更中删除重复实现；
+- CI 静态适应度门禁持续守卫零生产反向依赖（`scripts/`）、核心门面行数棘轮、零违例 `/tmp` 路径与零裸 `except:`。
 
-## 6. 运行与验证约束
+## 6. 权威文档
 
-- API、CLI、Scheduler、Telegram 和 operator 工具必须保持现有公共契约，除非有独立变更；
-- 调度 job id、启用状态、触发器、依赖、并发和通知配置不得因重构改变；
-- 行情、财务和公司行为必须保持交易日、实际可得日、生命周期和复权语义；
-- 重构前后使用临时数据库、冻结 fixture 和 no-write 解析验证，不在生产数据库试验；
-- 生产切换前确认受影响 job 空闲且只有一个 writer，首次自然运行后核对 watermark、业务 key、报告和错误；
-- 新增共享抽象必须有至少两个当前真实调用方，并在同一 change 中删除重复实现；
-- 旧门面新增代码必须登记移动目标例外、替代 owner 和最晚清理工作流。
-
-## 7. 权威文档
-
-- 开发和长期治理：[project_development_governance.md](development/project_development_governance.md)；
-- 系统架构重构需求总纲：[system_architecture_refactoring_requirements.md](development/system_architecture_refactoring_requirements.md)（唯一权威，取代历史 `framework_refactoring_program.md`）；
-- 开发入口：[development/README.md](development/README.md)；
-- API 参考：[api/restful_api.md](api/restful_api.md)；
-- 调度运行手册：[features/scheduler_system.md](features/scheduler_system.md)；
-- 完整文档索引：[README.md](README.md)。
+- 开发和长期治理：[project_development_governance.md](development/project_development_governance.md)
+- 系统架构重构需求总纲：[system_architecture_refactoring_requirements.md](development/system_architecture_refactoring_requirements.md)（`ARCH-01` ～ `ARCH-28` 唯一权威）
+- 开发入口：[development/README.md](development/README.md)
+- 部署拓扑手册：[operations/deployment_topology_runbook.md](operations/deployment_topology_runbook.md)
+- Worker 隔离写冲突矩阵：[operations/worker_isolation_write_conflict_matrix.md](operations/worker_isolation_write_conflict_matrix.md)
+- 兼容门面与退场审计：[operations/stage4b_sunset_audit.md](operations/stage4b_sunset_audit.md)
+- API 参考：[api/restful_api.md](api/restful_api.md)
+- 调度运行手册：[features/scheduler_system.md](features/scheduler_system.md)
+- 完整文档索引：[README.md](README.md)

@@ -10,7 +10,7 @@
 2. `docs/development/project_development_governance.md`：架构、复用、单一执行链和生产稳定性总纲；
 3. 当前功能对应的 OpenSpec spec/change；
 4. 当前域的 current 文档或 runbook；
-5. 涉及架构或框架重构时读取 `docs/development/system_architecture_refactoring_requirements.md`（唯一权威重构需求纲领，取代历史 `framework_refactoring_program.md`）。
+5. 涉及架构或框架重构时读取 `docs/development/system_architecture_refactoring_requirements.md`（唯一权威重构需求纲领；原历史旧纲领已清理，详见 Git 历史）。
 
 历史 requirements、调查和回执只能作为背景，不能覆盖当前目标合同和开发总纲；代码现状不能反过来改变业务目标。
 
@@ -33,26 +33,29 @@ CLI / API / Scheduler / Telegram / Operator Script
 
 允许多个外部入口，但同一业务动作只能有一个权威实现和一个写入 owner。
 
-以下文件处于受控收敛阶段，不得继续新增大段业务逻辑：
+以下门面文件受 CI 行数棘轮保护，不得继续新增大段业务逻辑：
 
-- `data_manager.py`；
-- `research/storage.py`；
-- `scheduler/tasks.py`；
-- `api/routes.py`。
+- `scheduler/tasks.py`、`api/routes.py`、`database/operations.py`：已完成拆分，现为薄兼容门面；
+- `data_manager.py`、`research/storage.py`：仍作为薄兼容门面保留，仅允许必要转发与缺陷修复。
 
 架构重构需求、阶段路线图、依赖和完成状态见 `system_architecture_refactoring_requirements.md`。
 
 ## 3. 主要目录
 
-| 目录 | 当前职责 |
+| 目录 / 文件 | 当前职责 |
 |---|---|
-| `api/` | FastAPI 应用、路由、模型和中间件 |
-| `data_sources/` | 行情、主数据、公司行为等上游 provider |
-| `database/` | `quotes.db` 的异步 SQLAlchemy 模型和操作 |
-| `research/` | 财务、估值、行业、股东、公告、期货、外汇、商品和研究服务 |
-| `scheduler/` | APScheduler、job 配置适配、依赖和任务报告 |
+| `runtime/` | 组合根 `bootstrap.py`（`AppRuntime` 运行模式、生命周期与双进程拓扑防护） |
+| `api/` | FastAPI 应用、按域拆分的 `routers/`、`schemas/`、鉴权/错误契约与中间件 |
+| `quote_maintenance/` | 行情维护、主数据同步、缺口检测与回补权威服务 |
+| `corporate_actions/` | 显式 5 阶段公司行为状态机、复权因子治理与晋升服务 |
+| `data_sources/` | 懒激活行情、主数据、公司行为与交易日历上游 provider |
+| `database/` | `quotes.db` 异步 SQLAlchemy 模型、`repositories/` 与薄门面 `operations.py` |
+| `research/` | 读服务、财务、估值、行业、股东、公告、画像、期货、外汇、商品、`repositories/` 与 `providers/` |
+| `scheduler/` | APScheduler、按域拆分的 `adapters/`、`report_projector.py`、依赖 DAG 与任务报告 |
+| `utils/` | 共享原语（`InstrumentKey`、日历、SQLite/缓存、LLM 网关、原生监管、worker 上下文与 Telegram 处理模块） |
 | `scripts/` | 明确的 operator、回填、迁移和开发验证入口 |
-| `config/` | 分文件生产配置 |
+| `config/` | 分文件生产配置及 Pydantic v2 `schemas/` |
+| `requirements/`、`pyproject.toml` | 分层依赖清单（`core`/`dev`/`ocr`/`browser`）与项目工具配置 |
 | `tests/` | 单元、契约和受控集成测试 |
 | `openspec/` | 当前规范、change 和归档 |
 | `docs/` | current 文档、runbook 和开发治理（运维拓扑、worker 隔离矩阵与退场审计见 `docs/operations/`） |
@@ -162,7 +165,7 @@ Quote 开发类任务默认采用 A/B 协作模式（主会话 A 负责规划、
 ## 8. 关键文档
 
 - `project_development_governance.md`：长期开发总纲；
-- `system_architecture_refactoring_requirements.md`：系统架构重构唯一权威需求总纲与动态进度台账（取代历史 `framework_refactoring_program.md`）；
+- `system_architecture_refactoring_requirements.md`：系统架构重构唯一权威需求总纲与动态进度台账（原历史旧纲领已清理，详见 Git 历史）；
 - `company_profile_product_and_industry_semantic_requirements.md`：全 A 股核心骨架、主体默认政策、基础商品暴露和持续任务路线的唯一权威总需求；
 - `../../openspec/changes/archive/2026-09-17-deliver-a-share-core-profiles-and-commodity-exposure/`：已归档的全 A 股通用骨架与基础商品暴露实施；生产仍未授权；2026-09-17 首次观察未过 4.1 门槛；
 - `../../openspec/changes/archive/2026-09-17-interpret-owned-page-company-total-and-bank-income-mix/`：已验收并归档的 `owned_page_facts=v4`；重新核原文后 recall 7/7、accuracy 7/7，4.1 数字门槛此次算过；独立 Review 已通过；不是生产授权；

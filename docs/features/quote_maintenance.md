@@ -11,10 +11,7 @@
   主数据刷新替代历史股票池。
 - 先使用最小日期、市场或标的范围验证结果，再扩大范围。所有写入结果都要
   检查成功/失败计数、交易日覆盖和报告中的生命周期裁剪原因。
-- 当前 CLI 和 Telegram 仍有兼容入口。后续按
-  [`system_architecture_refactoring_requirements.md`](../development/system_architecture_refactoring_requirements.md)
-  中的 `ARCH-05` 统一立项收口到一个应用服务；在此之前，
-  不要从入口复制或改造下载、缺口或写入循环。
+- 行情维护、主数据同步、区间回补与缺口修复的权威执行链位于 `quote_maintenance/`（对应 [`system_architecture_refactoring_requirements.md`](../development/system_architecture_refactoring_requirements.md) 中已完成的 `ARCH-05`）。CLI、Scheduler 与 Telegram 均汇聚到该权威链，不要从入口复制或改造下载、缺口或写入循环。
 
 ## 日常维护
 
@@ -57,9 +54,7 @@ python main.py update --exchanges SSE SZSE BSE --target-date 2026-03-27
 python main.py gap --exchanges SSE SZSE --start-date 2026-01-01 --end-date 2026-03-31 --detailed
 ```
 
-`/find_gap_and_repair` 和 `/smart_fill_gaps` 当前仍会启动历史脚本子进程。它们不是
-新增生产流程的模板；若必须使用，先将参数限制到单个市场或小样本，并保留报告。
-这两个兼容路径的替代和退出由 W3 管理。
+Telegram `/find_gap_and_repair` 和 `/smart_fill_gaps` 现已通过托管调度路径派发至权威链（不再直接拉起脚本子进程）。人工排查时仍建议先将参数限制到单个市场或小样本，并保留报告。
 
 ## 全量和单标的下载
 
@@ -105,4 +100,4 @@ python main.py download --instrument-id 000001.SZ --start-date 2024-01-01 --end-
 - [调度系统](scheduler_system.md)
 - [Telegram 运维入口](../telegram_task_manager.md)
 - [证券主数据同步与治理](../development/instrument_master_sync.md)
-- [框架改造总纲](../development/framework_refactoring_program.md)
+- [系统架构重构需求总纲](../development/system_architecture_refactoring_requirements.md)

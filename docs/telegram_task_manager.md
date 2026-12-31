@@ -29,7 +29,7 @@ Quote System 提供了功能完整的 Telegram 机器人任务管理界面，允
 ## 🔧 配置设置
 
 ### Telegram 配置
-在 `config/config.json` 中配置 Telegram 机器人：
+在 `config/02_tg.json`（模板见 `config/02_tg.json.example`）中配置 Telegram 机器人。**密钥字段**（`api_id`、`api_hash`、`bot_token`）及授权列表应严格通过 `.env` / 规范环境变量 `QUOTE_TELEGRAM_*`（如 `QUOTE_TELEGRAM_API_ID`、`QUOTE_TELEGRAM_API_HASH`、`QUOTE_TELEGRAM_BOT_TOKEN`、`QUOTE_TELEGRAM_CHAT_IDS`）注入，禁止将明文密钥提交至版本控制：
 
 ```json
 {
@@ -463,15 +463,27 @@ restart_system - 重启系统服务
 ## 🛠️ 技术实现
 
 ### 架构组件
-```
+```text
 utils/task_manager/
-├── task_manager.py      # 主控制器类
-├── handlers.py         # 消息处理器
-├── models.py           # 数据模型
-├── formatters.py      # 消息格式化器
-├── keyboards.py        # 键盘布局
+├── task_manager.py              # 主控制器类
+├── handlers.py                  # 薄聚合兼容门面（委托至 handler_modules/*）
+├── handler_modules/             # 7 个命令域模块
+│   ├── core.py                  # 公共上下文与辅助逻辑
+│   ├── status_handlers.py       # 状态/详情/进度查询命令
+│   ├── job_handlers.py          # /run、/stop 等任务控制命令
+│   ├── maintenance_handlers.py  # /backfill、/backfill_factors、行业/维护命令
+│   ├── system_handlers.py       # /reload_config、/restart_system 等系统命令
+│   ├── futures_market_handlers.py      # 期货/特殊商品行情命令
+│   └── futures_governance_handlers.py  # 期货/特殊商品治理命令
+├── models.py                    # 数据模型
+├── formatters.py                # 消息格式化器
+├── keyboards.py                 # 键盘布局
 └── __init__.py
 ```
+
+分层与安全边界：
+- **零 `utils -> scheduler` 跨层导入**：命令处理器通过运行时注入/协议访问调度器与任务服务，避免模块层循环依赖。
+- **零生产 `create_subprocess_exec` 脚本旁路**：`handler_modules/` 内所有任务、回补与治理命令统一经调度器/应用服务执行，不再派生独立脚本子进程（仅 `task_manager.py` 的受控固定 `systemctl restart` 服务重启入口保留系统命令执行）。
 
 ### 核心类
 - **TaskManagerBot**: 主控制器，管理Telegram连接和消息处理
@@ -512,13 +524,13 @@ status = DateUtils.get_task_status_display(next_run_time, "running")
 ## 📝 开发指南
 
 ### 添加新命令
-1. 在 `handlers.py` 中添加新的命令处理方法
+1. 在 `utils/task_manager/handler_modules/` 对应的命令域模块中添加新的命令处理方法（必要时经 `handlers.py` 门面导出）
 2. 在 `__init__.py` 中注册新命令
 3. 更新帮助文档和示例
 
 ### 扩展任务管理功能
 1. 修改 `models.py` 添加新的数据模型
-2. 在 `handlers.py` 中实现相应的处理逻辑
+2. 在 `utils/task_manager/handler_modules/` 对应域模块中实现相应的处理逻辑
 3. 更新 `formatters.py` 添加新的消息格式
 
 ### 自定义时间显示

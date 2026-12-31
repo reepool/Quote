@@ -18,11 +18,13 @@
 
 ## 2. 哪些任务已启用
 
-| 任务 | 状态 | 说明 |
+`config/05_scheduler.json` 中 **全部 30/30 个已启用自动任务**（`enabled: true` 且 `manual_only: false`）均已显式配置 `parameters.run_on_main_loop: false` 并迁入独立 worker 事件循环。完整 30 任务 × 7 SQLite 库写冲突矩阵、分批放量与单任务回滚 SOP 见 [worker_isolation_write_conflict_matrix.md](operations/worker_isolation_write_conflict_matrix.md)。
+
+| 范围 | 状态 | 说明 |
 |---|---|---|
-| `financial_disclosure_reconciliation_sync` | ✅ worker 隔离 | 财务周度对账（77GB 库扫描的肇因任务） |
-| `shareholder_reconciliation_sync` | ✅ worker 隔离 | 股东周度复核 |
-| 其余全部任务 | 主循环（现状不变） | 逐链路审计后逐个启用（见 §7） |
+| Stage 4A 首批（财务/股东增量与周度对账，4 项） | ✅ worker 隔离 | 含 `financial_disclosure_reconciliation_sync`、`shareholder_reconciliation_sync` 等 |
+| Stage 4B 放量（其余全部已启用自动任务，26 项） | ✅ worker 隔离 | 含运维/备份/日历/利率、研究/估值/垂直市场及核心股票行情与公司行为 |
+| 未显式配置的手工任务 | 默认主循环（可按需单任务 opt-in） | 跟随全局安全默认值 `scheduler_config.worker_isolation.default_run_on_main_loop: true`（兼作单任务回退开关） |
 
 判断依据：`config/05_scheduler.json` 中任务的 `parameters.run_on_main_loop`。未配置时跟随全局默认 `scheduler_config.worker_isolation.default_run_on_main_loop`（当前 `true` = 主循环）。
 
@@ -101,18 +103,18 @@ curl -m 3 http://127.0.0.1:8000/openapi.json
 
 ## 7. 如何给新任务启用隔离
 
-按仓库治理协议（`framework_refactoring_program.md` FR-18），启用前完成该任务**调用链审计**并满足两条硬性检查：
+按 [`system_architecture_refactoring_requirements.md`](development/system_architecture_refactoring_requirements.md)（`ARCH-20`）及 [worker 隔离写冲突矩阵](operations/worker_isolation_write_conflict_matrix.md)，为尚未隔离的手工任务或新增自动任务启用隔离前，完成该任务**调用链审计**并满足两条硬性检查：
 
-1. 任务体及其调用链**不得直接调用 `self.bot.send_*`**（报告统一走 `_send_task_report` 的 marshalling；现存 17 处直接调用分布在 health_check、hkex 等任务体内，须先改道）；
+1. 任务体及其调用链**不得绕过线程安全投递直接操作 Telegram 主循环**（通知统一经 `scheduler/adapters/` 或 `monitor.py` 的线程安全 marshalling 路径发送）；
 2. 长同步段接入 `worker_context.yield_checkpoint`（禁止手写 `sleep(0)`+上报对）。
 
-然后在 `05_scheduler.json` 该任务 `parameters` 中加 `"run_on_main_loop": false`，重启生效，并在该 change 的 design 附录 A 登记审计结论。
+然后在 `config/05_scheduler.json` 该任务 `parameters` 中加 `"run_on_main_loop": false`，重启生效，并在 [worker_isolation_write_conflict_matrix.md](operations/worker_isolation_write_conflict_matrix.md) 中同步登记审计结论与写锁影响。
 
 ## 8. 已知边界
 
 - `shareholder_reconciliation_sync` 的取消粒度为交易所/源批次，provider 单批次内部可能超 30 秒；
-- `api/routes.py` 有 5 处直连 `data_manager.run_*` 的入口（special commodity 系列、futures calendar backfill），不经调度包装器、不受本能力约束，收敛由后续 change `converge-api-triggered-long-tasks` 承接；
-- GIL 下极端纯 CPU 任务仍可能与主循环争用时间片（当前实测主循环调度间隙毫秒级，p95 达标；生产 p95 随首次回放采集，不达标按 design §7 升级进程隔离）。
+- `api/` 下已无直连 `data_manager.run_*` 的长任务入口（原有直连已收敛）；
+- GIL 下极端纯 CPU 任务仍可能与主循环争用时间片（当前实测主循环调度间隙毫秒级，p95 达标；若出现持续竞争则升级进程隔离）。
 
 ## 9. 问题排查
 

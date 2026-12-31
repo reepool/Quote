@@ -105,7 +105,7 @@ CLI / API / Scheduler / Telegram / Operator Script
 
 ## 5. 核心文件增长约束
 
-以下文件当前是兼容门面或集中实现，在完成框架改造前不得继续承载新的大段业务逻辑：
+以下兼容门面文件受 CI 行数棘轮保护，不得重新承载大段业务逻辑（其中 `scheduler/tasks.py`、`api/routes.py`、`database/operations.py` 已完成拆分收敛为薄门面；`data_manager.py` 与 `research/storage.py` 维持薄兼容门面）：
 
 - `data_manager.py`；
 - `research/storage.py`；
@@ -193,9 +193,9 @@ CLI / API / Scheduler / Telegram / Operator Script
 
 ## 9. OpenSpec 与框架改造
 
-框架改造以 `docs/development/framework_refactoring_program.md` 为总需求和进度索引。每个 change 必须：
+框架改造以 `docs/development/system_architecture_refactoring_requirements.md` 为唯一权威总需求和进度台账（生产代码对 `scripts/` 反向依赖已清零，Gate-1 `[]`）。每个 change 必须：
 
-- 绑定一个 program requirement ID；
+- 绑定一个 `ARCH-*` 需求编号（`ARCH-01`～`ARCH-28`，追加制永不重排）；
 - 只处理一个稳定业务或架构边界；
 - 列出生产不变量、依赖 change 和非目标；
 - 形成可运行的纵向切片，而不是只新增抽象；
@@ -229,7 +229,7 @@ CLI / API / Scheduler / Telegram / Operator Script
 - 必要兼容有明确删除条件；
 - 相关测试、代表性验证和金融语义检查通过；
 - current 文档已更新，历史文档已删除或从当前索引移除；
-- OpenSpec tasks、program 状态、提交和推送形成闭环。
+- OpenSpec tasks、总纲台账状态、提交和推送形成闭环。
 
 满足以上条件后结束，不继续为了抽象完整性扩大范围。
 

@@ -1,6 +1,6 @@
 # SQLite 底层架构与调优指南
 
-本文档全面记录了本项目当前使用的数据库架构、表结构设计理念，以及针对海量（量化行情级别）数据的 SQLite 性能并发调优机制。本技术说明与当前项目代码严格同步（截止 **2026年7月22日**）。
+本文档全面记录了本项目当前使用的数据库架构、表结构设计理念，以及针对海量（量化行情级别）数据的 SQLite 性能并发调优机制。本技术说明与当前项目代码严格同步（截止 **2026年12月31日**）。
 
 ---
 
@@ -17,11 +17,19 @@
      `data/QuoteBak`，不要把 NAS 内容复制进本地数据卷。
 2. **连接池设计**：
     - **同步操作引擎**: 使用 `StaticPool` 单开连接防冲突，主要用于少量初始化建库和少量同步读写兼容路径。
-    - **任务异步引擎**: `task_async_pool` 使用 `aiosqlite + SQLAlchemy AsyncAdaptedQueuePool`，专供调度器、数据维护、历史回补、Telegram 任务收尾等后台任务使用。当前生产配置为 `pool_size=8, max_overflow=0`，形成 8 条任务侧专用异步 DB 通道。
-    - **API 异步引擎**: `api_async_pool` 使用独立的 `aiosqlite + SQLAlchemy AsyncAdaptedQueuePool`，专供 FastAPI 外部请求使用。当前生产配置为 `pool_size=2, max_overflow=6`，由 API admission control 控制进入后端的并发请求。
+    - **任务异步引擎**: `task_async_engine` 使用 `aiosqlite + NullPool`（worker-safe：每次借出创建绑定当前事件循环的新连接，避免 worker 隔离线程/独立事件循环下复用主循环连接造成跨事件循环污染），专供调度器、数据维护、历史回补、Telegram 任务收尾等后台任务使用。
+    - **API 异步引擎**: `api_async_engine` 使用独立的 `aiosqlite + SQLAlchemy AsyncAdaptedQueuePool`，专供 FastAPI 外部请求使用（生产默认 `pool_size=2, max_overflow=6`），由 API admission control 控制进入后端的并发请求。
     - **异步池实现要求**: 异步 SQLAlchemy 引擎不得使用同步 `QueuePool`。同步池在连接不足时会阻塞事件循环，导致持有连接的协程无法运行并释放连接，最终形成连接池自锁。
-    - **路由机制**: `api.middleware.RateLimitMiddleware` 在已准入请求进入路由前设置 `db_workload_context("api")`；`DatabaseOperations.get_async_session()` 通过 `DatabaseManager.get_async_session()` 根据上下文选择 API pool 或 task pool。非 API 执行路径默认使用 `task` pool；管理 API 触发的数据生产任务通过路由层 helper 显式切回 `task` pool。
-3. **高并发 WAL 机制（ Write-Ahead Logging ）**：
+    - **路由机制**: `api.middleware.RateLimitMiddleware` 在已准入请求进入路由前设置 `db_workload_context("api")`；`DatabaseManager.get_async_session()` 根据上下文选择 API pool 或 task 引擎。非 API 执行路径默认使用 `task_async_engine`；管理 API 触发的数据生产任务通过路由层 helper 显式切回 `task` 路径。
+
+3. **仓储拆分与按库隔离 Schema Owner**：
+    - `database/operations.py` 现为薄聚合兼容门面，实际实现已拆分为 `database/repositories/` 下的 **5 大表族窄仓储**（`InstrumentRepository`、`DailyQuoteRepository`、`CalendarRepository`、`CorporateActionQuoteRepository`、`WatermarkRepository`）。
+    - `research/storage.py` 现为薄聚合路由与兼容门面，实际实现已拆分为 `research/repositories/` 下的 **4 库独立 Schema Owner**（`research/repositories/schemas/`：`research_schema.py`、`financials_schema.py`、`valuation_schema.py`、`interests_schema.py`）以及 **11 个窄仓储导出**（`FinancialReadRepository`、`FinancialStatementStorageRepository`、`FinancialTierRepository`、`FinancialWriteRepository`、`IndustryMappingRepository`、`IndustryRepository`、`IngestionWatermarkRepository`、`InterestsRepository`、`ResearchCoreRepository`、`ShareholderRepository`、`ValuationRepository`），并接入 `schema_meta` 版本短路与按库隔离建表（避免启动/初始化重复执行无关 DDL）。
+
+4. **统一在线备份与 WAL 生命周期治理**：
+    - 统一在线备份（`config/04_database.json` 的 `database_backup_config.databases`）覆盖全部 **7 个核心 SQLite 库**：`quotes.db`、`research.db`、`financials.db`、`valuation.db`、`futures.db`、`fx.db`、`interests.db`。
+    - 日常 `system_health_check` 已集成 `utils/storage_lifecycle.py`，执行非阻塞 `PRAGMA wal_checkpoint(PASSIVE)`、WAL/freelist 阈值告警、磁盘余量巡检及过期临时产物清理（阈值由 `sys_config.storage_lifecycle` 配置）；**严禁对在线大库执行阻塞式 `VACUUM`**。
+5. **高并发 WAL 机制（ Write-Ahead Logging ）**：
     - 在每一次发起的读/写 Engine 会话启动生命周期（`event.listen` "connect"）时，系统自动挂载以下 PRAGMA 配置：
       ```sql
       PRAGMA journal_mode=WAL; -- 放弃旧的表级排他锁，允许 1 个写者和外围并发 N 个跨协程读者。
@@ -29,13 +37,13 @@
       PRAGMA cache_size=-64000; -- 在所有连接通道共享一个 64MB 的 LRU 热数据内存高速缓存。
       ```
 
-4. **读写冲突边界**：
+6. **读写冲突边界**：
     - API/task 双池隔离解决的是连接池耗尽和任务饥饿问题，不改变 SQLite 的底层并发模型。
     - WAL 模式支持一个写者与多个读者并发；API 主要读、任务主要写时，正常短事务不会形成数据库死锁。
     - 长写事务、`VACUUM`、`ANALYZE`、大批量 DDL/索引维护仍可能造成文件级锁等待，因此写密集维护任务必须继续通过调度器 `max_instances`、任务级互斥和批量提交粒度控制。
     - 外部 API 请求必须经过 admission control 有界排队；即便 API pool 被占满，task pool 仍保留给后台任务完成状态写入、报告收尾和数据维护。
 
-5. **其他数据库的访问模式**：`data/research.db`、`data/financials.db`、`data/valuation.db`、`data/futures.db`、`data/fx.db` 和 `data/interests.db` 当前通过 `ResearchStorageManager`、`FuturesStorageManager`、`FxStorageManager` 等 storage 层使用同步 `sqlite3`，业务层通过 `asyncio.to_thread()` 将阻塞 I/O 移出事件循环。它们目前没有与 `quotes.db` 相同的高并发 ORM 异步会话需求，因此暂不统一改造为异步连接池。只有在出现可量化的线程池耗尽、读写等待或 API 延迟问题时，才针对具体库评估异步化，避免一次性引入多套连接生命周期和事务语义。
+7. **其他数据库的访问模式**：`data/research.db`、`data/financials.db`、`data/valuation.db`、`data/futures.db`、`data/fx.db` 和 `data/interests.db` 当前通过 `ResearchStorageManager`、`FuturesStorageManager`、`FxStorageManager` 等 storage 层使用同步 `sqlite3`，业务层通过 `asyncio.to_thread()` 将阻塞 I/O 移出事件循环。它们目前没有与 `quotes.db` 相同的高并发 ORM 异步会话需求，因此暂不统一改造为异步连接池。只有在出现可量化的线程池耗尽、读写等待或 API 延迟问题时，才针对具体库评估异步化，避免一次性引入多套连接生命周期和事务语义。
 
 ### 其他数据库异步化评估
 

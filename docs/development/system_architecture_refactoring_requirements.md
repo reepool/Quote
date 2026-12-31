@@ -7,8 +7,8 @@
 > **适用对象**：项目负责人、人工开发者及所有参与 Quote 仓库开发的 AI 代理
 >
 > **权威效力与替代关系**：
-> - 自本文发布之日起，本文取代历史文档 [`framework_refactoring_program.md`](framework_refactoring_program.md)（2026-08-18）及 [`framework_audit_and_improvement_plan.md`](framework_audit_and_improvement_plan.md)（2026-08-17），成为后续 Quote 系统架构重构的**唯一权威需求总纲**。
-> - 历史文档保留于仓库作为背景参考与历史基线，不追溯改写，不再作为新立项或验收依据。
+> - 自本文发布之日起，本文取代原历史文档 `framework_refactoring_program.md`（2026-08-18）及 `framework_audit_and_improvement_plan.md`（2026-08-17），成为 Quote 系统架构重构的**唯一权威需求总纲**。
+> - 上述两份原历史文档已从工作区清理退役，完整内容保留于 Git 历史供溯源参考，不再作为新立项或验收依据。
 > - 本文与长期治理规则 [`project_development_governance.md`](project_development_governance.md) 协同生效；所有后续系统重构类 OpenSpec change 必须绑定本文需求编号（`ARCH-01` ～ `ARCH-28`，已发布编号采用追加制永不重排），并遵循本文定义的生产不变量、实施方法、动态台账与验收标准。
 
 ---
@@ -304,7 +304,7 @@ Quote 承载持续运行的自动化采集、对账、回补与量化研究 API 
 截至 2026-12-30（`HEAD=b9365521`），`openspec/changes/` 已实现**零历史积压清空**：
 
 - **已完成归档（12/28–12/30 共 94 项）**：含 W1 文档整理、`isolate-long-tasks-from-api-event-loop`、`accelerate-financial-readiness-queries`、`cut-financial-reconciliation-read-amplification`、`retire-legacy-business-profile-architecture`（`ARCH-17` 双代退场，释放 `data_manager.py`/`scheduler/tasks.py` 写锁）、`define-equity-trading-calendar-status`（`ARCH-08` 三态核心）与 `backfill-core-index-constituent-history`；
-- **已清理退役的旧框架草案（8 项）**：2026 年 8 月基于旧 `framework_refactoring_program.md`（W2–W9）生成且长期为 `0%` 实施的 8 个旧 OpenSpec 目录已于 `b9365521` 删除，彻底消除口径混淆；
+- **已清理退役的旧框架草案（8 项）**：2026 年 8 月基于原历史 `framework_refactoring_program.md`（已退役，见 Git 历史）生成且长期为 `0%` 实施的 8 个旧 OpenSpec 目录已于 `b9365521` 删除，彻底消除口径混淆；
 - **与公司画像 Phase 2 的协同顺序**：[`company_profile_annual_update_requirements.md`](company_profile_annual_update_requirements.md)（v2）已定稿。建议**优先在 Phase 2 编码大规模启动前落地 Stage 0（尤其是 `ARCH-23` CI 适应度门禁与 `ARCH-01`～`04` 冷启动优化）**；Phase 2 开发过程中严禁再向 `data_manager.py` / `scheduler/tasks.py` / `api/routes.py` 写入公司画像业务逻辑，并须配合 `ARCH-17` 后续拆窄 `work_infra.py` 与 `reads.py`；
 - **已立项就绪的新总纲重构 OpenSpec（12 项，覆盖 `ARCH-01` ～ `ARCH-28`）**：按 Stage 0A→4B 依赖顺序与 §6.1 #8 单核心文件单写者锁分解为 12 个独立可回滚 change（详见 §9.1），实施时必须按前置依赖严格串行推进、禁止并行争夺同一受控核心文件写锁，每完成一项即归档并同步更新 §9.1/§9.2 动态台账。
 

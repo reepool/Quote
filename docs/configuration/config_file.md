@@ -3,6 +3,21 @@
 这份配置速查百科依据系统最新迭代标准全量提取。展示了系统的每一根执行筋骨和行为配置，可供你在修改 `config.json` 或者 `0x_*.json` 单体模块注入的时候仔细校准对照。
 
 系统会自动在初始化阶段为各种为空或未标注的情况装载最安全预设妥协。
+
+## 强类型 Schema、环境变量规范与现行新增配置段
+
+- **Pydantic v2 强类型配置 Schema（`config/schemas/`）**：全系统配置由 `config/schemas/` 下的 `AppSettings` 统一校验与类型化暴露（分域模型位于 `system.py`、`api.py`、`scheduler.py`、`data_sources.py`、`research.py`、`policies.py`、`env_compat.py`）。日常与部署前可执行一键校验命令：
+  ```bash
+  python main.py config-check
+  python main.py config-check --json
+  ```
+- **统一环境变量规范（`QUOTE_<DOMAIN>_<KEY>`）**：配置覆盖优先级为「规范环境变量 `QUOTE_<DOMAIN>_<KEY>` → 历史兼容别名 → JSON 配置文件 → Schema 默认值」。`config/schemas/env_compat.py` 兼容 **28 个**历史环境变量别名（`LEGACY_ENV_ALIASES`，如 `API_HOST`、`DATABASE_PATH`、`TELEGRAM_BOT_TOKEN`、`TUSHARE_TOKEN`、`FRED_API_KEY`、`EIA_API_KEY` 等），命中时每进程仅输出一次结构化弃用警告。所有密钥均严格通过 `.env` / 环境变量注入，不写入受跟踪的 JSON 配置文件。
+- **现行新增关键配置段与独立策略文件**：
+  - `config/00_sys.json`（`sys_config`）：新增 `native_runtime`（`browser_max_concurrency`、`pdf_native_max_concurrency`、`gpu_ocr_max_concurrency`、超时与优雅终止阈值）与 `storage_lifecycle`（`min_free_space_gb`、`min_free_space_pct`、`wal_warn_mb`、`freelist_warn_ratio`、TTL 与 `enable_auto_prune`）。
+  - `config/07_api.json`（`api_config`）：新增 `auth`（`enforcement_mode` 默认 `audit_log`、`allow_trusted_identity_headers`）、`rate_limit.max_tracked_keys`（默认 `10000`，防止内存无界增长）及非通配符 `cors_origins`（当前默认为本地 `http://localhost:3000`、`http://127.0.0.1:3000`、`http://localhost:8000`、`http://127.0.0.1:8000`）。
+  - `config/05_scheduler.json`（`scheduler_config`）：各任务新增 `category`（`prod_daily` / `prod_weekly` / `manual_ops` / `retired`）与 `lifecycle_state`（`active` / `manual_only` / `retired`，缺省时由 `manual_only` 确定性推导），并新增声明式 `retired_jobs` 登记退役任务与替代说明。
+  - **独立策略配置文件**：`config/market_benchmarks.json`（默认风险基准、A 股宽基与行业/板块基准定义）与 `config/corporate_action_rules.json`（公司行动规则版本、审核人、冻结决策及校验 manifest hash）。
+
 ---
 
 ## sys_config
@@ -299,31 +314,14 @@
 ```json
 {
   "Report": {
-    "level": "DEBUG",
+    "level": "INFO",
     "enabled": true
   }
 }
 ```
 
-- **`level`**: `str` (默认: `DEBUG`) —— *控制日志的输出等级，可选 DEBUG/INFO/WARNING/ERROR*
+- **`level`**: `str` (默认: `INFO`) —— *控制日志的输出等级，可选 DEBUG/INFO/WARNING/ERROR*
 - **`enabled`**: `bool` (默认: `True`) —— *决定是否开启某子项/数据源/子系统的记录与服务开关*
-### logging_config.performance_monitoring
-
-```json
-{
-  "performance_monitoring": {
-    "enabled": true,
-    "slow_operation_threshold_seconds": 2.0,
-    "log_memory_usage": true
-  }
-}
-  ...
-```
-
-- **`enabled`**: `bool` (默认: `True`) —— *决定是否开启某子项/数据源/子系统的记录与服务开关*
-- **`slow_operation_threshold_seconds`**: `float` (默认: `2.0`) —— *慢操作告警的延迟阈值（单位：秒）*
-- **`log_memory_usage`**: `bool` (默认: `True`) —— *是否连带打印当前机器内存的耗散详情*
-- **`collect_metrics`**: `bool` (默认: `True`) —— *是否持续统计日志埋点的 QPS 指标*
 ## telegram_config
 
 ```json
