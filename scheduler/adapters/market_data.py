@@ -16,6 +16,7 @@ from scheduler.report_formatters_market import (
     _format_risk_free_rate_sync_report,
     _format_special_commodity_scheduler_report,
 )
+from utils import worker_context
 from utils.date_utils import get_shanghai_time
 
 
@@ -298,6 +299,7 @@ class MarketDataAdapterMixin:
         """外汇汇率日更任务。"""
         self._active_tasks.add('fx_rate_sync')
         try:
+            await worker_context.yield_checkpoint(phase="fx_rate_sync_start", completed=0, total=1)
             result = await _domain_task_target("fx_and_commodity_orchestration_service", "run_fx_rate_sync")(
                 scope_id=scope_id,
                 scope_ids=scope_ids,
@@ -307,6 +309,7 @@ class MarketDataAdapterMixin:
                 dry_run=dry_run,
             )
             success = result.get("status") == "success"
+            await worker_context.yield_checkpoint(phase="fx_rate_sync_done", completed=1, total=1)
             await self._send_task_report(
                 report_data={
                     'name': '外汇汇率数据维护报告',
@@ -353,8 +356,10 @@ class MarketDataAdapterMixin:
         """
         self._active_tasks.add('risk_free_rate_sync')
         try:
+            await worker_context.yield_checkpoint(phase="risk_free_rate_sync_start", completed=0, total=1)
             result = await _domain_task_target("industry_orchestration_service", "sync_risk_free_rate")(data_as_of=data_as_of)
             success = result.get("status") in ("ok", "empty")
+            await worker_context.yield_checkpoint(phase="risk_free_rate_sync_done", completed=1, total=1)
             get_scheduler_logger().info(f"[Scheduler] risk_free_rate_sync: {result}")
             await self._send_task_report(
                 report_data={
@@ -545,6 +550,7 @@ class MarketDataAdapterMixin:
                 window_mode,
                 dry_run,
             )
+            await worker_context.yield_checkpoint(phase=f"{_task_id}_start", completed=0, total=1)
             result = await _domain_task_target("fx_and_commodity_orchestration_service", "run_special_commodity_price_sync")(
                 scope_id=scope_id,
                 scope_ids=scope_ids,
@@ -557,6 +563,7 @@ class MarketDataAdapterMixin:
                 end_date=end_date,
                 dry_run=dry_run,
             )
+            await worker_context.yield_checkpoint(phase=f"{_task_id}_done", completed=1, total=1)
             success = result.get("status") == "success"
             await self._send_task_report(
                 report_data={
@@ -707,8 +714,13 @@ class MarketDataAdapterMixin:
                 as_of_date = get_shanghai_time().date()
                 results: List[Dict[str, Any]] = []
                 skipped_scopes: List[Dict[str, Any]] = []
-                for scope_run in scope_runs:
+                for scope_idx, scope_run in enumerate(scope_runs):
                     configured_scope = str(scope_run.get('scope_id') or '').strip()
+                    await worker_context.yield_checkpoint(
+                        phase="special_commodity_industrial_scope",
+                        completed=scope_idx,
+                        total=len(scope_runs),
+                    )
                     if not configured_scope:
                         raise ValueError('industrial indicator scope_run requires scope_id')
                     if not _special_commodity_scope_run_due(
@@ -996,12 +1008,14 @@ class MarketDataAdapterMixin:
         task_id = 'special_commodity_policy_governance_sync'
         self._active_tasks.add(task_id)
         try:
+            await worker_context.yield_checkpoint(phase="special_commodity_policy_start", completed=0, total=1)
             result = await _domain_task_target("fx_and_commodity_orchestration_service", "run_special_commodity_policy_discovery")(
                 adapter_id=adapter_id,
                 start_date=start_date,
                 end_date=end_date,
                 dry_run=dry_run,
             )
+            await worker_context.yield_checkpoint(phase="special_commodity_policy_done", completed=1, total=1)
             success = result.get("status") in {"success", "warning"}
             await self._send_task_report(
                 report_data={

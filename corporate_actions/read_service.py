@@ -27,8 +27,10 @@ from corporate_actions.policies import (
     resolve_factor_read_dataset_policy,
 )
 from corporate_actions.state_machine import CorporateActionStateMachine
+from utils.bounded_cache import BoundedTTLCache
 
 logger = logging.getLogger("quote_system.corporate_actions.read_service")
+DEFAULT_FACTOR_CACHE_MAX_ENTRIES = 1024
 
 
 class FactorActivationUnavailableError(RuntimeError):
@@ -87,11 +89,23 @@ class CorporateActionReadService:
         policy = FactorCachePolicy(ttl_seconds=ttl_seconds, max_entries=max_entries)
         self.cache_policy = policy
         self._FACTOR_CACHE_TTL: float = policy.ttl_seconds
-        self._max_entries: Optional[int] = policy.max_entries
+        effective_max_entries = (
+            policy.max_entries
+            if policy.max_entries is not None
+            else DEFAULT_FACTOR_CACHE_MAX_ENTRIES
+        )
+        self._max_entries: Optional[int] = (
+            policy.max_entries if factor_cache is not None else effective_max_entries
+        )
         # Allow sharing the caller's dict reference so legacy DataManager
         # unit tests reading/mutating ``dm._factor_cache`` stay consistent.
-        self._factor_cache: Dict[str, Tuple[float, Dict[str, Any]]] = (
-            factor_cache if factor_cache is not None else {}
+        self._factor_cache: Any = (
+            factor_cache
+            if factor_cache is not None
+            else BoundedTTLCache(
+                max_entries=effective_max_entries,
+                ttl_seconds=policy.ttl_seconds,
+            )
         )
         self._factor_activation_signature: Any = None
         self._factor_activation: Any = None
@@ -122,8 +136,15 @@ class CorporateActionReadService:
         timestamp: float,
         bundle: Dict[str, Any],
     ) -> None:
-        """Insert a cache entry and enforce optional insertion-order cap."""
+        """Insert a cache entry and enforce optional bounded capacity."""
         if self._max_entries == 0:
+            return
+        if isinstance(self._factor_cache, BoundedTTLCache):
+            self._factor_cache.set(
+                cache_key,
+                (timestamp, bundle),
+                ttl_seconds=self._FACTOR_CACHE_TTL,
+            )
             return
         if cache_key in self._factor_cache:
             self._factor_cache.pop(cache_key, None)

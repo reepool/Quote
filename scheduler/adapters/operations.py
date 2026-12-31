@@ -29,6 +29,7 @@ from scheduler.database_backup import (
 )
 from scheduler.job_config import JobConfig
 from scheduler.report_formatters_market import _format_database_backup_notification
+from utils import worker_context
 
 
 class OperationsTasksAdapterMixin:
@@ -77,6 +78,7 @@ class OperationsTasksAdapterMixin:
                 return True  # 返回 True 表示非异常跳过
 
             get_scheduler_logger().info("[Scheduler] Starting system health check...")
+            await worker_context.yield_checkpoint(phase="health_check_status", completed=0, total=4)
             start_time = datetime.now()
             try:
                 status = await get_asyncio().wait_for(
@@ -111,7 +113,12 @@ class OperationsTasksAdapterMixin:
             if check_data_sources and unhealthy_sources:
                 get_scheduler_logger().warning(f"[Scheduler] 侦测到异常数据源 {unhealthy_sources}, 尝试自动修复")
                 new_unhealthy_sources = []
-                for src_name in unhealthy_sources:
+                for src_idx, src_name in enumerate(unhealthy_sources):
+                    await worker_context.yield_checkpoint(
+                        phase="health_check_repair_source",
+                        completed=src_idx,
+                        total=len(unhealthy_sources),
+                    )
                     repair_res = "失败"
                     try:
                         source = get_data_manager().source_factory.sources.get(src_name)
@@ -152,6 +159,7 @@ class OperationsTasksAdapterMixin:
                     database_unhealthy = True
 
             # 检查磁盘空间
+            await worker_context.yield_checkpoint(phase="health_check_resources", completed=1, total=4)
             if check_disk_space:
                 await self._check_disk_space(disk_space_threshold_mb)
 
@@ -160,11 +168,13 @@ class OperationsTasksAdapterMixin:
                 await self._check_memory_usage(memory_threshold_percent)
 
             # 清理孤儿浏览器进程与残留 profile 目录
+            await worker_context.yield_checkpoint(phase="health_check_orphans", completed=2, total=4)
             orphan_sweep: Dict[str, Any] = {}
             if check_orphan_processes:
                 orphan_sweep = await self._check_orphan_browser_processes()
 
             # 检查Telegram连接状态
+            await worker_context.yield_checkpoint(phase="health_check_telegram", completed=3, total=4)
             if check_telegram:
                 telegram_result = await self._check_telegram_connection()
             else:
@@ -917,6 +927,11 @@ class OperationsTasksAdapterMixin:
         service = DatabaseBackupService.from_config_manager(self.config, get_scheduler_logger())
 
         async def notify_database_result(result: DatabaseBackupResult) -> None:
+            await worker_context.yield_checkpoint(
+                phase="database_backup_db_done",
+                db_name=result.name,
+                status=result.status,
+            )
             if not service.config.notification_enabled or not service.config.per_database_notification:
                 return
             if not self.telegram_enabled or not self.bot:
@@ -934,9 +949,11 @@ class OperationsTasksAdapterMixin:
                     notify_err,
                 )
 
+        await worker_context.yield_checkpoint(phase="database_backup_start", completed=0, total=1)
         run_result: DatabaseBackupRunResult = await service.run(
             on_database_result=notify_database_result
         )
+        await worker_context.yield_checkpoint(phase="database_backup_done", completed=1, total=1)
         report_data = run_result.to_report_data()
         if run_result.preflight_error:
             report_data["error_message"] = run_result.preflight_error

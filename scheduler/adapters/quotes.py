@@ -24,6 +24,7 @@ from scheduler.report_formatters_market import (
     _attach_instrument_master_governance_report,
     _format_repair_universe_summary,
 )
+from utils import worker_context
 from utils.date_utils import get_shanghai_time
 
 
@@ -42,6 +43,7 @@ class QuoteTasksAdapterMixin:
         """港股每日数据更新任务（委托至 daily_data_update）"""
         if exchanges is None:
             exchanges = ['HKEX']
+        await worker_context.yield_checkpoint(phase="hk_daily_data_update_start", exchanges=len(exchanges))
         return await self.daily_data_update(
             exchanges=exchanges,
             wait_for_market_close=wait_for_market_close,
@@ -118,7 +120,10 @@ class QuoteTasksAdapterMixin:
 
             # 步骤1: 更新每个交易所的交易日历
             get_scheduler_logger().info("[Scheduler] Step 1: Updating trading calendars...")
-            for exchange in exchanges:
+            for ex_idx, exchange in enumerate(exchanges):
+                await worker_context.yield_checkpoint(
+                    phase="daily_calendar_update", completed=ex_idx, total=len(exchanges)
+                )
                 try:
                     # 更新近14天（覆盖新股/短缺口补抓及跨长假回看）和未来一周的交易日历
                     start_date = today - timedelta(days=14)
@@ -289,6 +294,9 @@ class QuoteTasksAdapterMixin:
 
             # 步骤4: 执行数据更新
             get_scheduler_logger().info("[Scheduler] Step 4: Executing data update...")
+            await worker_context.yield_checkpoint(
+                phase="daily_quote_update_start", completed=0, total=len(trading_exchanges)
+            )
             update_results = await get_data_manager().update_daily_data(
                 exchanges=trading_exchanges,
                 target_date=today,
@@ -311,6 +319,11 @@ class QuoteTasksAdapterMixin:
                 end_date=today.isoformat(),
                 dry_run=False,
                 max_rows=stage_policy.max_rows,
+            )
+            await worker_context.yield_checkpoint(
+                phase="daily_quote_update_done",
+                completed=len(trading_exchanges),
+                total=len(trading_exchanges),
             )
 
             # 步骤5: 发送报告
@@ -611,6 +624,7 @@ class QuoteTasksAdapterMixin:
             get_scheduler_logger().info("[Scheduler] Starting weekly data maintenance...")
 
             # 清理过期缓存
+            await worker_context.yield_checkpoint(phase="weekly_cache_cleanup", completed=0, total=5)
             await get_cache_manager().quote_cache.clear_expired_data()
             await get_cache_manager().general_cache._cleanup_expired()
 
@@ -625,6 +639,7 @@ class QuoteTasksAdapterMixin:
                 )
 
             # 清理旧日志
+            await worker_context.yield_checkpoint(phase="weekly_log_cleanup", completed=1, total=5)
             if cleanup_old_logs:
                 await self._cleanup_old_logs(log_retention_days)
 
@@ -635,6 +650,7 @@ class QuoteTasksAdapterMixin:
                 )
 
             # 周度复权因子同步（兜底校验，防止每日精准筛选遗漏）
+            await worker_context.yield_checkpoint(phase="weekly_factor_sync", completed=2, total=5)
             factor_sync_status = '成功'
             factor_sync_result = {}
             if sync_adjustment_factors:
@@ -652,10 +668,12 @@ class QuoteTasksAdapterMixin:
                 get_scheduler_logger().info("[Scheduler] Weekly factor sync skipped by config")
 
             # 数据完整性验证应覆盖本轮清理与因子同步后的最终状态
+            await worker_context.yield_checkpoint(phase="weekly_integrity_check", completed=3, total=5)
             if validate_data_integrity:
                 await self._validate_data_integrity()
 
             # 数据库优化放在维护写入之后，避免先优化再大量写入导致收益被抵消
+            await worker_context.yield_checkpoint(phase="weekly_db_optimize", completed=4, total=5)
             if optimize_database:
                 await self._optimize_database()
 
@@ -785,7 +803,12 @@ class QuoteTasksAdapterMixin:
 
                     if filtered_gaps:
                         # 使用现有的缺口填补系统
-                        for gap in filtered_gaps:
+                        for gap_idx, gap in enumerate(filtered_gaps):
+                            await worker_context.yield_checkpoint(
+                                phase="monthly_gap_fill",
+                                completed=gap_idx,
+                                total=len(filtered_gaps),
+                            )
                             try:
                                 await get_data_manager()._fill_single_gap(gap)
                                 # API限流控制
@@ -932,6 +955,9 @@ class QuoteTasksAdapterMixin:
                 default=1,
             ) or 0)
             svc = self._resolve_gap_repair_service()
+            await worker_context.yield_checkpoint(
+                phase="gap_repair_start", completed=0, total=len(exchanges)
+            )
             async with db_workload_context("task"):
                 report_data = await svc.run_exact_gap_repair(
                     exchanges=exchanges,
@@ -954,6 +980,9 @@ class QuoteTasksAdapterMixin:
                     max_no_data_failures_per_instrument=max_stock_fails,
                     max_index_no_data_failures_per_instrument=max_index_fails,
                 )
+            await worker_context.yield_checkpoint(
+                phase="gap_repair_done", completed=len(exchanges), total=len(exchanges)
+            )
             await self._send_task_report(
                 report_data=report_data,
                 report_type='gap_report',

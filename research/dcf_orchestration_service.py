@@ -17,6 +17,7 @@ from pathlib import Path
 from typing import Any, Callable, Dict, List, Mapping, Optional
 
 from research.dcf_context_assembler import DcfContextAssembler
+from utils.bounded_cache import BoundedTTLCache
 from utils.code_utils import convert_to_database_format
 from utils.date_utils import get_shanghai_time
 
@@ -32,14 +33,36 @@ class DcfOrchestrationService:
         research_config: Any = None,
         context_assembler: Optional[DcfContextAssembler] = None,
         dcf_run_cache: Optional[Dict[str, Dict[str, Any]]] = None,
+        max_entries: Optional[int] = None,
+        ttl_seconds: Optional[float] = None,
         hooks: Optional[Mapping[str, Callable[..., Any]]] = None,
     ) -> None:
         self.db_ops = db_ops
         self._research_storage_provider = research_storage_provider
         self.research_config = research_config
         self._hooks: Dict[str, Callable[..., Any]] = dict(hooks or {})
-        self._dcf_run_cache: Dict[str, Dict[str, Any]] = (
-            dcf_run_cache if dcf_run_cache is not None else {}
+        modules = getattr(research_config, "modules", None)
+        valuation_cfg = (
+            modules.get("valuation", {}) if isinstance(modules, Mapping) else {}
+        )
+        init_cache_cfg = self._dcf_cache_config(valuation_cfg)
+        resolved_max_entries = (
+            int(max_entries)
+            if max_entries is not None
+            else int(init_cache_cfg.get("max_entries", 128) or 128)
+        )
+        resolved_ttl_seconds = (
+            float(ttl_seconds)
+            if ttl_seconds is not None
+            else float((init_cache_cfg.get("ttl_hours", 24) or 24) * 3600)
+        )
+        self._dcf_run_cache: Any = (
+            dcf_run_cache
+            if dcf_run_cache is not None
+            else BoundedTTLCache(
+                max_entries=max(0, resolved_max_entries),
+                ttl_seconds=max(0.0, resolved_ttl_seconds),
+            )
         )
         self.context_assembler = (
             context_assembler
@@ -846,7 +869,7 @@ class DcfOrchestrationService:
         }
         result["cache_info"] = deepcopy(cache_result["cache_info"])
         summary_fn = self._hook("_dcf_run_cache_summary", self._dcf_run_cache_summary)
-        self._dcf_run_cache[cache_key] = {
+        entry = {
             "created_at": now.isoformat(),
             "cached_at": now.isoformat(),
             "expires_at": expires_at_dt.isoformat(),
@@ -857,6 +880,14 @@ class DcfOrchestrationService:
             "summary": summary_fn(cache_result),
             "result": cache_result,
         }
+        if isinstance(self._dcf_run_cache, BoundedTTLCache):
+            self._dcf_run_cache.set(
+                cache_key,
+                entry,
+                ttl_seconds=float(ttl_hours * 3600),
+            )
+        else:
+            self._dcf_run_cache[cache_key] = entry
         trim_fn = self._hook("_trim_dcf_run_cache", self._trim_dcf_run_cache)
         trim_fn(cache_cfg)
 
@@ -876,6 +907,15 @@ class DcfOrchestrationService:
 
     def _trim_dcf_run_cache(self, cache_cfg: Dict[str, Any]) -> None:
         max_entries = int(cache_cfg.get("max_entries", 128) or 128)
+        if len(self._dcf_run_cache) <= max_entries:
+            return
+        if isinstance(self._dcf_run_cache, BoundedTTLCache):
+            snapshot = self._dcf_run_cache.items()
+            while len(snapshot) > max_entries:
+                oldest_key, _ = min(snapshot, key=lambda pair: pair[1]["created_at"])
+                self._dcf_run_cache.pop(oldest_key, None)
+                snapshot = [pair for pair in snapshot if pair[0] != oldest_key]
+            return
         while len(self._dcf_run_cache) > max_entries:
             oldest_key = min(
                 self._dcf_run_cache,

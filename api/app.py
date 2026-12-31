@@ -3,14 +3,17 @@ FastAPI application for the quote system.
 Main application entry point for the API server.
 """
 
+import contextlib
 import os
-import uvicorn
+import sqlite3
+import tempfile
 from contextlib import asynccontextmanager
+from datetime import datetime
+from pathlib import Path
+from typing import Any, Dict, Tuple
+
+import uvicorn
 from fastapi import FastAPI, HTTPException, Request
-from fastapi.exception_handlers import (
-    http_exception_handler,
-    request_validation_exception_handler,
-)
 from fastapi.exceptions import RequestValidationError
 from fastapi.responses import JSONResponse
 from fastapi.middleware.httpsredirect import HTTPSRedirectMiddleware
@@ -18,6 +21,7 @@ from fastapi.middleware.httpsredirect import HTTPSRedirectMiddleware
 from utils import api_logger, config_manager
 from utils.llm import load_project_environment
 
+from .errors import APP_VERSION, ApiErrorCode, build_standard_error_payload
 from .routes import router
 from .announcement_asset_routes import router as announcement_asset_router
 from .company_profile_routes import (
@@ -69,7 +73,7 @@ async def lifespan(app: FastAPI):
 app = FastAPI(
     title="Quote System API",
     description="A comprehensive stock quote data management system API",
-    version="1.2.0",
+    version=APP_VERSION,
     docs_url="/docs",
     redoc_url="/redoc",
     openapi_url="/openapi.json",
@@ -87,7 +91,11 @@ async def annual_report_http_exception_handler(
     exc: HTTPException,
 ):
     if not _uses_annual_report_error_profile(request):
-        return await http_exception_handler(request, exc)
+        return JSONResponse(
+            status_code=exc.status_code,
+            content=build_standard_error_payload(exc.status_code, exc.detail),
+            headers=exc.headers,
+        )
     policy = resolve_route_policy(request)
     schema_version = policy.error_schema_version
     detail = exc.detail
@@ -119,9 +127,6 @@ async def annual_report_validation_exception_handler(
     request: Request,
     exc: RequestValidationError,
 ):
-    if not _uses_annual_report_error_profile(request):
-        return await request_validation_exception_handler(request, exc)
-    policy = resolve_route_policy(request)
     errors = [
         {
             "location": [str(item) for item in error.get("loc", ())],
@@ -130,6 +135,17 @@ async def annual_report_validation_exception_handler(
         }
         for error in exc.errors()
     ]
+    if not _uses_annual_report_error_profile(request):
+        return JSONResponse(
+            status_code=422,
+            content=build_standard_error_payload(
+                422,
+                exc.errors(),
+                error_code=ApiErrorCode.VALIDATION_ERROR,
+                details={"errors": errors},
+            ),
+        )
+    policy = resolve_route_policy(request)
     return JSONResponse(
         status_code=422,
         content={
@@ -163,12 +179,81 @@ app.include_router(announcement_asset_router, prefix="/api/v1")
 app.include_router(company_profile_router, prefix="/api/v1")
 
 
+def _check_sqlite_readable(domain: str) -> Dict[str, Any]:
+    try:
+        db_path = Path(config_manager.get_database_path(domain))
+    except Exception as exc:
+        return {"status": "degraded", "required": True, "error": f"path_error: {exc}"}
+    if not db_path.exists():
+        return {"status": "degraded", "required": True, "path": str(db_path), "error": "missing"}
+    try:
+        uri = f"file:{db_path.resolve()}?mode=ro"
+        with contextlib.closing(sqlite3.connect(uri, uri=True, timeout=2.0)) as conn:
+            conn.execute("SELECT 1").fetchone()
+        return {"status": "ok", "required": True, "path": str(db_path)}
+    except Exception as exc:
+        return {"status": "degraded", "required": True, "path": str(db_path), "error": str(exc)}
+
+
+def _check_quotebak_writable() -> Dict[str, Any]:
+    raw_dir = os.environ.get("TMPDIR") or os.path.join("data", "QuoteBak")
+    target_dir = Path(raw_dir)
+    if not target_dir.exists() or not target_dir.is_dir():
+        return {"status": "degraded", "required": True, "path": str(target_dir), "error": "missing_directory"}
+    try:
+        with tempfile.TemporaryFile(dir=str(target_dir)) as probe:
+            probe.write(b"ok")
+            probe.flush()
+        return {"status": "ok", "required": True, "path": str(target_dir)}
+    except Exception as exc:
+        return {"status": "degraded", "required": True, "path": str(target_dir), "error": str(exc)}
+
+
+def _check_scheduler_liveness() -> Dict[str, Any]:
+    try:
+        from runtime.bootstrap import RuntimeMode, get_app_runtime
+
+        runtime = get_app_runtime()
+        mode = getattr(runtime, "mode", None)
+        if mode is None or mode == RuntimeMode.API_READONLY:
+            return {"status": "skipped_readonly_api", "required": False}
+        if mode in {RuntimeMode.FULL, RuntimeMode.SCHEDULER}:
+            monitor = getattr(runtime, "_scheduler_monitor", None)
+            if monitor is not None:
+                is_running = bool(getattr(monitor, "is_running", getattr(monitor, "running", True)))
+                return {
+                    "status": "ok" if is_running else "degraded",
+                    "required": True,
+                    "mode": mode.value,
+                }
+            return {"status": "ok", "required": True, "mode": mode.value}
+        return {"status": "skipped_readonly_api", "required": False, "mode": mode.value}
+    except Exception as exc:
+        return {"status": "degraded", "required": False, "error": str(exc)}
+
+
+def _evaluate_readiness() -> Tuple[bool, Dict[str, Any]]:
+    """Run real readiness probes for core DBs, QuoteBak mount, and scheduler."""
+    checks: Dict[str, Any] = {
+        "database_quotes": _check_sqlite_readable("quotes"),
+        "database_research": _check_sqlite_readable("research"),
+        "quotebak_storage": _check_quotebak_writable(),
+        "scheduler": _check_scheduler_liveness(),
+    }
+    ready = all(
+        entry.get("status") == "ok"
+        for entry in checks.values()
+        if entry.get("required", True)
+    )
+    return ready, checks
+
+
 @app.get("/")
 async def root():
     """根路径"""
     return {
         "message": "Quote System API",
-        "version": "1.0.0",
+        "version": APP_VERSION,
         "docs": "/docs",
         "status": "running"
     }
@@ -177,12 +262,36 @@ async def root():
 @app.get("/health")
 async def health_check():
     """健康检查端点"""
-    from datetime import datetime
     return {
         "status": "healthy",
         "timestamp": datetime.now().isoformat(),
-        "version": "1.0.0"
+        "version": APP_VERSION
     }
+
+
+@app.get("/health/live")
+async def health_live():
+    """Liveness probe — confirms the API process responds."""
+    return {
+        "status": "alive",
+        "version": APP_VERSION,
+        "timestamp": datetime.now().isoformat(),
+    }
+
+
+@app.get("/health/ready")
+async def health_ready():
+    """Readiness probe checking core SQLite DBs, QuoteBak mount, and scheduler."""
+    ready, checks = _evaluate_readiness()
+    return JSONResponse(
+        status_code=200 if ready else 503,
+        content={
+            "status": "ready" if ready else "degraded",
+            "version": APP_VERSION,
+            "timestamp": datetime.now().isoformat(),
+            "checks": checks,
+        },
+    )
 
 
 if __name__ == "__main__":

@@ -4,12 +4,14 @@ from datetime import date
 from fastapi import (
     APIRouter,
     Body,
+    Depends,
     HTTPException,
     Query,
 )
 from typing import Any, Dict, Optional
 from utils.code_utils import convert_to_database_format
 from ..data_query_contract import DataQueryRoute
+from ..security import require_scopes
 from ..schemas import AdjustmentFactorPageResponse, AdjustmentFactorQualityResponse, XdxrAuditPageResponse
 from .common import (
     _ca_read_service,
@@ -506,6 +508,7 @@ async def get_corporate_action_resolved_terms(
 @router.post(
     "/corporate-actions/resolution-reviews",
     tags=["Corporate Actions"],
+    dependencies=[Depends(require_scopes("review"))],
 )
 async def review_corporate_action_resolution(payload: Dict[str, Any] = Body(...)):
     """Explicitly review one validated candidate; never edits the raw CNInfo row."""
@@ -518,6 +521,7 @@ async def review_corporate_action_resolution(payload: Dict[str, Any] = Body(...)
 @router.post(
     "/corporate-actions/resolution-reviews/asymmetric-override",
     tags=["Corporate Actions"],
+    dependencies=[Depends(require_scopes("review"))],
 )
 async def review_corporate_action_asymmetric_override(
     payload: Dict[str, Any] = Body(...),
@@ -532,6 +536,7 @@ async def review_corporate_action_asymmetric_override(
 @router.post(
     "/corporate-actions/resolution-reviews/batch",
     tags=["Corporate Actions"],
+    dependencies=[Depends(require_scopes("review"))],
 )
 async def review_corporate_action_resolutions_batch(
     payload: Dict[str, Any] = Body(...),

@@ -17,6 +17,7 @@ from starlette.middleware.cors import CORSMiddleware
 
 from database.connection import db_workload_context
 from utils import access_logger, api_logger, config_manager
+from utils.bounded_cache import BoundedTTLCache
 from .route_profiles import RouteErrorProfile, RoutePolicyMeta, resolve_route_policy
 
 
@@ -338,9 +339,13 @@ class RateLimitMiddleware(BaseHTTPMiddleware):
         path_limits: dict | None = None,
         concurrency_limits: dict | None = None,
         protected_paths: dict | None = None,
+        max_tracked_keys: int = 10000,
+        window_seconds: float = 60.0,
     ):
         super().__init__(app)
         self.requests_per_minute = requests_per_minute
+        self.window_seconds = max(float(window_seconds), 1.0)
+        self.max_tracked_keys = max(int(max_tracked_keys), 1)
         self.path_limits = {
             str(path): int(limit)
             for path, limit in (path_limits or {}).items()
@@ -355,7 +360,10 @@ class RateLimitMiddleware(BaseHTTPMiddleware):
             protected_paths,
             self.concurrency_limits,
         )
-        self.request_counts = {}
+        self.request_counts = BoundedTTLCache(
+            max_entries=self.max_tracked_keys,
+            ttl_seconds=self.window_seconds * 2.0,
+        )
         self.active_counts = defaultdict(int)
         self.queue_counts = defaultdict(int)
         self.semaphores = {
@@ -469,26 +477,21 @@ class RateLimitMiddleware(BaseHTTPMiddleware):
         rate_key, requests_per_minute = self._rate_limit_for_path(request_path)
         request_count_key = (client_ip, rate_key)
 
-        # 清理过期的记录
-        self.request_counts = {
-            key: timestamps
-            for key, timestamps in self.request_counts.items()
-            if timestamps and current_time - timestamps[-1] < 60
-        }
-
-        # 检查限流
-        if request_count_key not in self.request_counts:
-            self.request_counts[request_count_key] = []
-
-        # 移除1分钟前的请求记录
-        minute_ago = current_time - 60
-        self.request_counts[request_count_key] = [
-            timestamp for timestamp in self.request_counts[request_count_key]
-            if timestamp > minute_ago
+        # 移除过期窗口外的请求记录，避免重建整个缓存字典
+        window_start = current_time - self.window_seconds
+        recent_timestamps = [
+            timestamp
+            for timestamp in (self.request_counts.get(request_count_key) or [])
+            if timestamp > window_start
         ]
 
         # 检查是否超过限制
-        if len(self.request_counts[request_count_key]) >= requests_per_minute:
+        if len(recent_timestamps) >= requests_per_minute:
+            self.request_counts.set(
+                request_count_key,
+                recent_timestamps,
+                ttl_seconds=self.window_seconds * 2.0,
+            )
             api_logger.warning(
                 "[API] Rate limit exceeded for IP: %s path=%s limit=%s",
                 client_ip,
@@ -525,7 +528,12 @@ class RateLimitMiddleware(BaseHTTPMiddleware):
             )
 
         # 记录当前请求
-        self.request_counts[request_count_key].append(current_time)
+        recent_timestamps.append(current_time)
+        self.request_counts.set(
+            request_count_key,
+            recent_timestamps,
+            ttl_seconds=self.window_seconds * 2.0,
+        )
 
         concurrency_key = self._matched_path_key(request_path, self.protected_paths)
         protected_config = (
@@ -655,17 +663,37 @@ class SecurityHeadersMiddleware(BaseHTTPMiddleware):
         return response
 
 
+def _resolve_cors_origins(settings) -> list[str]:
+    """Resolve CORS allowlist from env override or settings, stripping '*' in production."""
+    env_raw = os.environ.get("QUOTE_API_CORS_ORIGINS", "")
+    if env_raw.strip():
+        cors_origins = [
+            origin.strip() for origin in env_raw.split(",") if origin.strip()
+        ]
+    else:
+        cors_origins = [
+            str(origin).strip()
+            for origin in (settings.api.cors_origins or [])
+            if str(origin).strip()
+        ]
+
+    if "*" in cors_origins:
+        if settings.data.env == "production":
+            api_logger.warning(
+                "[CORS] Stripping wildcard origin '*' in production environment"
+            )
+            cors_origins = [origin for origin in cors_origins if origin != "*"]
+        else:
+            api_logger.warning(
+                "[CORS] Using wildcard origin is not recommended for production"
+            )
+    return cors_origins
+
+
 def setup_cors(app):
     """设置CORS"""
     settings = config_manager.get_settings()
-    cors_origins = list(settings.api.cors_origins)
-
-    # 安全检查：确保不是通配符
-    if "*" in cors_origins and len(cors_origins) == 1:
-        api_logger.warning("[CORS] Using wildcard origin is not recommended for production")
-        # 在生产环境中应该使用具体的域名
-        if settings.data.env == 'production':
-            cors_origins = []  # 生产环境禁用通配符
+    cors_origins = _resolve_cors_origins(settings)
 
     app.add_middleware(
         CORSMiddleware,
@@ -682,6 +710,9 @@ def setup_middleware(app):
     rate_limit_settings = api_settings.rate_limit
     resource_settings = api_settings.resource_protection
     requests_per_minute = int(rate_limit_settings.requests_per_minute)
+    max_tracked_keys = int(
+        getattr(rate_limit_settings, "max_tracked_keys", 10000) or 10000
+    )
     path_limits = dict(rate_limit_settings.path_limits)
     concurrency_limits = dict(getattr(rate_limit_settings, 'concurrency_limits', None) or {})
     protected_paths = (
@@ -704,6 +735,7 @@ def setup_middleware(app):
         path_limits=path_limits,
         concurrency_limits=concurrency_limits,
         protected_paths=protected_paths,
+        max_tracked_keys=max_tracked_keys,
     )
     app.add_middleware(ErrorHandlingMiddleware)
     app.add_middleware(LoggingMiddleware)

@@ -5,8 +5,13 @@
     "workers": 1,
     "reload": false,
     "report_send_timeout_seconds": 45,
+    "auth": {
+      "enforcement_mode": "audit_log",
+      "allow_trusted_identity_headers": true
+    },
     "rate_limit": {
       "requests_per_minute": 100,
+      "max_tracked_keys": 10000,
       "path_limits": {
         "/api/v1/quotes/daily": 30
       }
@@ -32,7 +37,10 @@
       }
     },
     "cors_origins": [
-      "*"
+      "http://localhost:3000",
+      "http://127.0.0.1:3000",
+      "http://localhost:8000",
+      "http://127.0.0.1:8000"
     ]
   }
 }

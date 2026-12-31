@@ -72,6 +72,9 @@ for _legacy_name, _canonical_name in LEGACY_ENV_ALIASES.items():
 
 # Canonical QUOTE_* variables already in active use without a legacy rename
 CANONICAL_DIRECT_ENV_VARS: FrozenSet[str] = frozenset({
+    "QUOTE_API_AUTH_ENFORCEMENT_MODE",
+    "QUOTE_API_AUTH_TOKENS",
+    "QUOTE_API_CORS_ORIGINS",
     "QUOTE_COMPANY_PROFILE_RESEARCH_ROOT",
     "QUOTE_COMPANY_PROFILE_TASK_POLICY",
     "QUOTE_COMPANY_PROFILE_TASK_TOKEN",
@@ -93,6 +96,7 @@ CANONICAL_DIRECT_ENV_VARS: FrozenSet[str] = frozenset({
 
 # Environment variables carrying credentials/secrets (never persisted to tracked JSON)
 SECRET_ENV_VARS: FrozenSet[str] = frozenset({
+    "QUOTE_API_AUTH_TOKENS",
     "QUOTE_TELEGRAM_API_ID",
     "QUOTE_TELEGRAM_API_HASH",
     "QUOTE_TELEGRAM_BOT_TOKEN",
@@ -254,6 +258,7 @@ ENV_BINDINGS: Tuple[EnvBinding, ...] = (
     EnvBinding("QUOTE_API_WORKERS", "api_config", ("workers",), parse_env_int),
     EnvBinding("QUOTE_API_RELOAD", "api_config", ("reload",), parse_env_bool),
     EnvBinding("QUOTE_API_CORS_ORIGINS", "api_config", ("cors_origins",), parse_env_csv_list),
+    EnvBinding("QUOTE_API_AUTH_ENFORCEMENT_MODE", "api_config", ("auth", "enforcement_mode"), _str_parser),
     # Cache
     EnvBinding("QUOTE_CACHE_ENABLED", "cache_config", ("enabled",), parse_env_bool),
     EnvBinding("QUOTE_CACHE_MAX_MEMORY_MB", "cache_config", ("max_memory_mb",), parse_env_int),

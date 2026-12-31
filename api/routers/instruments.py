@@ -1,9 +1,10 @@
 """Instrument lookup and HKEX master review API routes."""
 
 from datetime import date
-from fastapi import APIRouter, HTTPException, Query
+from fastapi import APIRouter, Depends, HTTPException, Query
 from typing import List, Optional
 from ..data_query_contract import DataQueryRoute
+from ..security import require_scopes
 from ..schemas import (
     HKEXManualReviewListResponse,
     HKEXManualReviewRequest,
@@ -132,6 +133,7 @@ async def list_hkex_manual_review_evidence(
     "/instruments/hkex/master/manual-review",
     response_model=HKEXManualReviewResponse,
     tags=["Instruments"],
+    dependencies=[Depends(require_scopes("review"))],
 )
 async def append_hkex_manual_review_evidence(request: HKEXManualReviewRequest):
     """Append one HKEX manual lifecycle review conclusion."""

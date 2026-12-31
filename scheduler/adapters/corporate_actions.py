@@ -27,6 +27,7 @@ from scheduler.report_formatters_corporate_actions import (
     _format_a_share_corporate_action_validation_report,
 )
 from scheduler.report_formatters_market import _attach_instrument_master_governance_report
+from utils import worker_context
 from utils.a_share_historical_backfill import coerce_date, normalize_string_list
 from utils.date_utils import get_shanghai_time
 
@@ -522,6 +523,9 @@ class CorporateActionsAdapterMixin:
                 field_name="start_date",
             )
             started_at = time_module.monotonic()
+            await worker_context.yield_checkpoint(
+                phase="tdx_weekly_backfill_start", completed=0, total=2
+            )
             async with TdxXdxrClient() as xdxr_client:
                 result = await _ca_task_target("corporate_action_observation_service", "backfill_tdx_xdxr_history")(
                     exchanges=exchanges,
@@ -535,6 +539,9 @@ class CorporateActionsAdapterMixin:
                     xdxr_client=xdxr_client,
                 )
             totals = result.get("totals") or {}
+            await worker_context.yield_checkpoint(
+                phase="tdx_weekly_backfill_done", completed=1, total=2
+            )
             if totals.get("processed_instruments", 0):
                 result.setdefault("backtest_stages", {})[
                     "canonical_corporate_actions"

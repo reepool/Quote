@@ -642,3 +642,166 @@ def test_gate_framework_skeletons_zero_business_special_cases():
     assert not violations, (
         "Framework skeleton purity violation(s) detected:\n" + "\n".join(violations)
     )
+
+
+_DYNAMIC_SQL_IDENT_CLAUSE_RE = re.compile(
+    r"\b(?:FROM|INTO|UPDATE|TABLE(?:\s+IF\s+(?:NOT\s+)?EXISTS)?|JOIN|ATTACH\s+DATABASE\s+\?\s+AS)\s+[\"'\[]?\{([^}]+)\}"
+    r"|\bPRAGMA\s+\w+\s*\(\s*['\"]?\{([^}]+)\}",
+    re.IGNORECASE,
+)
+_DYNAMIC_SQL_RAW_VAR_RE = re.compile(r"\b(?:request\.|params\.|query_params|user_input)\b")
+_DYNAMIC_SQL_UPPER_CONST_RE = re.compile(r"^[A-Z][A-Z0-9_]*$")
+
+# Audited pre-existing internal dynamic SQL identifier sites (ARCH-22, Stage 4B).
+# Each entry maps rel_path -> (frozen allowed expressions, explicit safety justification).
+# Adding any NEW unguarded identifier interpolation or raw request variable fails immediately.
+_DYNAMIC_SQL_AUDITED_SITES: dict[str, tuple[frozenset[str], str]] = {
+    "database/connection.py": (
+        frozenset({"index_name", "table_name"}),
+        "Internal SQLite schema migration loops over additive_columns dict and sqlite index_list rows (quote-escaped).",
+    ),
+    "research/announcement_assets/schema_store.py": (
+        frozenset({"table"}),
+        "Internal DDL migration helpers iterating OBSOLETE_TABLES / OBSOLETE_COLUMNS module constants.",
+    ),
+    "research/backtest_data/corporate_action_projection.py": (
+        frozenset({"table"}),
+        "Internal _fetch_optional checks sqlite_master table existence; callers pass static table names.",
+    ),
+    "research/backtest_data/probes.py": (
+        frozenset({"table"}),
+        "Read-only schema probe validates table.replace('_', '').isalnum() and sqlite_master existence.",
+    ),
+    "research/backtest_data/quote_store.py": (
+        frozenset({"table"}),
+        "Readiness count loops over a closed local 4-table tuple literal.",
+    ),
+    "research/change_watermarks.py": (
+        frozenset({"table_name"}),
+        "ensure_row_version_column validates table_name.replace('_', '').isalnum() before PRAGMA/ALTER.",
+    ),
+    "research/financial_available_date_backfill.py": (
+        frozenset({"table_name"}),
+        "Backfill loop filters table_name from closed CORE_FACT_TABLES constant intersected with sqlite_master.",
+    ),
+    "research/industry_standard_operations.py": (
+        frozenset({"table"}),
+        "Row-count helper iterates closed INDUSTRY_STANDARD_TABLES constant.",
+    ),
+    "research/migrations/announcement_legacy_cleanup.py": (
+        frozenset({"table_name"}),
+        "Legacy cleanup helper iterates closed (LEGACY_STATE_TABLE, LEGACY_AUDIT_TABLE) tuple.",
+    ),
+    "research/repositories/financial_tier_repository.py": (
+        frozenset({"source_table", "table_name", "target_table"}),
+        "Tier repository validates all table names via _assert_financial_table_name() against closed sets.",
+    ),
+    "research/repositories/financial_write_repository.py": (
+        frozenset(
+            {
+                "table_name",
+                ".format():_INDICATOR_UPSERT_SQL_TEMPLATE.format(table_name=table_name)",
+            }
+        ),
+        "Write repository maps tier literal or asserts table_name via _assert_financial_table_name() against closed sets.",
+    ),
+    "research/repositories/industry_repository.py": (
+        frozenset({"table"}),
+        "Delete helper iterates a closed local list of industry table literals.",
+    ),
+    "research/repositories/research_core_repository.py": (
+        frozenset({"table_name"}),
+        "Metadata summary helpers validate table_name against explicit allowed_tables sets.",
+    ),
+    "research/repositories/schemas/common.py": (
+        frozenset({"table_name"}),
+        "Internal DDL schema migration helpers called exclusively with internal table literal names.",
+    ),
+    "research/repositories/schemas/research_schema.py": (
+        frozenset({"table_name"}),
+        "Schema migration loops over closed _BITEMPORAL_TABLES module constant.",
+    ),
+    "research/storage.py": (
+        frozenset({"self.quotes_db_alias", "table_name"}),
+        "Domain table drops iterate closed table-name sets; ATTACH alias uses internal quotes_db_alias.",
+    ),
+}
+
+
+def _extract_dynamic_sql_template(source: str, arg: ast.expr) -> tuple[str | None, str | None]:
+    """Return (kind, reconstructed_template) if arg is dynamic SQL string formatting."""
+    if isinstance(arg, ast.JoinedStr):
+        parts: list[str] = []
+        for value in arg.values:
+            if isinstance(value, ast.Constant) and isinstance(value.value, str):
+                parts.append(value.value)
+            elif isinstance(value, ast.FormattedValue):
+                expr_src = (ast.get_source_segment(source, value.value) or "").strip()
+                parts.append("{" + expr_src + "}")
+        return "f-string", "".join(parts)
+    if isinstance(arg, ast.BinOp) and isinstance(arg.op, ast.Mod):
+        return "%-format", (ast.get_source_segment(source, arg) or "").strip()
+    if (
+        isinstance(arg, ast.Call)
+        and isinstance(arg.func, ast.Attribute)
+        and arg.func.attr == "format"
+    ):
+        return ".format()", (ast.get_source_segment(source, arg) or "").strip()
+    return None, None
+
+
+@pytest.mark.architecture
+def test_gate_dynamic_sql_identifiers_whitelisted():
+    """Stage 4B Gate (ARCH-22): Enforce whitelisted/safe dynamic SQL identifiers in production."""
+    for rel_path, (allowed_exprs, justification) in _DYNAMIC_SQL_AUDITED_SITES.items():
+        assert allowed_exprs, f"Empty audited SQL expression set for {rel_path}"
+        assert justification.strip(), f"Missing justification for audited SQL file {rel_path}"
+
+    violations: list[str] = []
+    for rel_path, source, tree in _load_parsed_production_files():
+        audited_entry = _DYNAMIC_SQL_AUDITED_SITES.get(rel_path)
+        allowed_exprs = audited_entry[0] if audited_entry else frozenset()
+
+        for node in ast.walk(tree):
+            if not (isinstance(node, ast.Call) and node.args):
+                continue
+            is_sql_call = (
+                isinstance(node.func, ast.Attribute)
+                and node.func.attr in ("execute", "executemany", "text")
+            ) or (isinstance(node.func, ast.Name) and node.func.id == "text")
+            if not is_sql_call:
+                continue
+
+            kind, tmpl = _extract_dynamic_sql_template(source, node.args[0])
+            if kind is None or tmpl is None:
+                continue
+
+            if _DYNAMIC_SQL_RAW_VAR_RE.search(tmpl):
+                snippet = tmpl.replace("\n", " ")[:140]
+                violations.append(
+                    f"{rel_path}:{node.lineno}: raw external/request variable in dynamic SQL: {snippet!r}"
+                )
+                continue
+
+            if kind in ("%-format", ".format()"):
+                key = f"{kind}:{tmpl}"
+                if key not in allowed_exprs:
+                    violations.append(
+                        f"{rel_path}:{node.lineno}: unaudited {kind} dynamic SQL: {tmpl[:140]!r}"
+                    )
+                continue
+
+            for match in _DYNAMIC_SQL_IDENT_CLAUSE_RE.finditer(tmpl):
+                expr = (match.group(1) or match.group(2)).strip()
+                if expr.startswith("_quote_ident(") and expr.endswith(")"):
+                    continue
+                if _DYNAMIC_SQL_UPPER_CONST_RE.fullmatch(expr):
+                    continue
+                if expr not in allowed_exprs:
+                    violations.append(
+                        f"{rel_path}:{node.lineno}: unguarded dynamic SQL identifier {{{expr}}}"
+                    )
+
+    assert not violations, (
+        "Stage 4B dynamic SQL whitelist gate failed (ARCH-22):\n" + "\n".join(violations)
+    )

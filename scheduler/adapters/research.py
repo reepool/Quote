@@ -16,6 +16,7 @@ from scheduler.report_formatters_research import (
     _format_industry_index_analysis_scheduler_report,
     _format_industry_standard_scheduler_report,
 )
+from utils import worker_context
 
 
 class ResearchTasksAdapterMixin:
@@ -106,6 +107,7 @@ class ResearchTasksAdapterMixin:
         self._active_tasks.add('industry_standard_sync')
         try:
             get_scheduler_logger().info("[Scheduler] Starting industry standard sync...")
+            await worker_context.yield_checkpoint(phase="industry_standard_sync_start", completed=0, total=1)
 
             result = await _domain_task_target("industry_orchestration_service", "run_industry_standard_sync")(
                 exchanges=exchanges,
@@ -114,6 +116,7 @@ class ResearchTasksAdapterMixin:
                 allow_paid_proxy=allow_paid_proxy,
                 force_component_refresh=force_component_refresh,
             )
+            await worker_context.yield_checkpoint(phase="industry_standard_sync_done", completed=1, total=1)
 
             status = result.get('status', 'failed')
             success = status in {'success', 'degraded'}
@@ -289,11 +292,13 @@ class ResearchTasksAdapterMixin:
         self._active_tasks.add('industry_index_analysis_sync')
         try:
             get_scheduler_logger().info("[Scheduler] Starting industry index-analysis sync...")
+            await worker_context.yield_checkpoint(phase="industry_index_analysis_sync_start", completed=0, total=1)
 
             result = await _domain_task_target("industry_orchestration_service", "run_industry_index_analysis_sync")(
                 index_types=index_types,
                 limit_per_type=limit_per_type,
             )
+            await worker_context.yield_checkpoint(phase="industry_index_analysis_sync_done", completed=1, total=1)
 
             status = result.get('status', 'failed')
             success = status == 'success'

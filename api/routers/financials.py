@@ -1,7 +1,7 @@
 """Financial statements, PIT panel, shareholders, valuation, and DCF API routes."""
 
 from datetime import date
-from fastapi import APIRouter, HTTPException, Query
+from fastapi import APIRouter, Depends, HTTPException, Query
 from fastapi.responses import FileResponse
 from typing import (
     Any,
@@ -10,6 +10,7 @@ from typing import (
     Union,
 )
 from ..data_query_contract import DataQueryRoute, invalid_query
+from ..security import require_scopes
 from ..schemas import (
     FinancialPitCrossSectionResponse,
     ResearchDcfValuationResponse,
@@ -719,6 +720,7 @@ async def get_research_dcf_assumptions(
     "/research/valuation/dcf/assumptions/refresh",
     response_model=Dict[str, Any],
     tags=["Research"],
+    dependencies=[Depends(require_scopes("write"))],
 )
 async def refresh_research_dcf_assumptions(
     source_profile: str = Query("manual_config", description="假设源 profile"),

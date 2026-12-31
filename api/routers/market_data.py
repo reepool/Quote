@@ -1,5 +1,7 @@
 """Data management, gap detection/repair, trading calendar, stats, and validation routes."""
 
+import math
+import time
 from datetime import date, datetime, timedelta
 from fastapi import (
     APIRouter,
@@ -16,7 +18,9 @@ from typing import (
     Optional,
 )
 from utils.date_utils import get_shanghai_time
+from utils.validation import DataValidator
 from ..data_query_contract import DataQueryRoute
+from ..security import require_scopes
 from ..schemas import (
     BatchDownloadRequest,
     DataGapFillRequest,
@@ -35,7 +39,12 @@ from .common import _run_data_task_workload, get_data_manager
 
 router = APIRouter(route_class=DataQueryRoute)
 
-@router.post("/data/update", response_model=TaskStartResponse, tags=["Data Management"])
+@router.post(
+    "/data/update",
+    response_model=TaskStartResponse,
+    tags=["Data Management"],
+    dependencies=[Depends(require_scopes("write"))],
+)
 async def update_data(request: QuoteQueryRequest, background_tasks: BackgroundTasks):
     """数据更新"""
     try:
@@ -58,7 +67,12 @@ async def update_data(request: QuoteQueryRequest, background_tasks: BackgroundTa
         raise HTTPException(status_code=500, detail=f"Failed to start data update: {str(e)}")
 
 
-@router.post("/data/download/historical", response_model=TaskStartResponse, tags=["Data Management"])
+@router.post(
+    "/data/download/historical",
+    response_model=TaskStartResponse,
+    tags=["Data Management"],
+    dependencies=[Depends(require_scopes("write"))],
+)
 async def download_historical_data(request: BatchDownloadRequest, background_tasks: BackgroundTasks):
     """历史数据下载"""
     try:
@@ -179,7 +193,12 @@ async def get_data_gaps(
         raise HTTPException(status_code=500, detail=f"Failed to get data gaps: {str(e)}")
 
 
-@router.post("/gaps/fill", response_model=TaskStartResponse, tags=["Data Gaps"])
+@router.post(
+    "/gaps/fill",
+    response_model=TaskStartResponse,
+    tags=["Data Gaps"],
+    dependencies=[Depends(require_scopes("write"))],
+)
 async def fill_data_gaps(request: DataGapFillRequest, background_tasks: BackgroundTasks):
     """填补数据缺口"""
     try:
@@ -399,21 +418,179 @@ async def get_data_statistics():
         raise HTTPException(status_code=500, detail=f"Failed to get statistics: {str(e)}")
 
 
-@router.post("/data/validate", response_model=DataValidationResponse, tags=["Data Validation"])
+def _quote_rows_from_result(raw_quotes: Any) -> List[Dict[str, Any]]:
+    if raw_quotes is None:
+        return []
+    if isinstance(raw_quotes, list):
+        return [row for row in raw_quotes if isinstance(row, dict)]
+    to_dict = getattr(raw_quotes, "to_dict", None)
+    if callable(to_dict):
+        return [row for row in to_dict("records") if isinstance(row, dict)]
+    return []
+
+
+def _validate_instrument_quotes(
+    instrument_id: str,
+    rows: List[Dict[str, Any]],
+    validation_type: str,
+    strict_mode: bool,
+) -> Dict[str, Any]:
+    errors: List[str] = []
+    warnings: List[str] = []
+    check_completeness = validation_type in {"completeness", "all"}
+    check_quality = validation_type in {"quality", "all"}
+    check_consistency = validation_type in {"consistency", "all"}
+
+    if not rows:
+        return {
+            "instrument_id": instrument_id,
+            "rows_checked": 0,
+            "passed": False,
+            "errors": ["missing_data"],
+            "warnings": [],
+            "quality_score": 0.0,
+        }
+
+    valid_rows = 0
+    seen_dates: set[str] = set()
+    prev_close: Optional[float] = None
+    ordered_rows = sorted(rows, key=lambda item: str(item.get("time") or item.get("date") or ""))
+
+    for row in ordered_rows:
+        row_ok = True
+        raw_time = row.get("time") if row.get("time") is not None else row.get("date")
+        date_key = str(raw_time)[:10] if raw_time is not None else ""
+        if check_consistency and date_key:
+            if date_key in seen_dates:
+                errors.append(f"duplicate_date:{date_key}")
+                row_ok = False
+            seen_dates.add(date_key)
+
+        if check_completeness:
+            missing = [f for f in ("open", "high", "low", "close") if row.get(f) is None]
+            if raw_time is None:
+                missing.insert(0, "time")
+            if missing:
+                errors.append(f"missing_fields:{date_key or 'unknown'}:{','.join(missing)}")
+                row_ok = False
+                continue
+
+        if check_quality or check_consistency:
+            candidate = dict(row)
+            candidate.setdefault("instrument_id", instrument_id)
+            if "time" not in candidate and raw_time is not None:
+                candidate["time"] = raw_time
+            try:
+                validated = DataValidator.validate_quote_data(candidate)
+            except (ValueError, TypeError) as exc:
+                errors.append(f"invalid_quote:{date_key or 'unknown'}:{exc}")
+                row_ok = False
+                continue
+            if validated is None:
+                errors.append(f"price_consistency:{date_key or 'unknown'}")
+                row_ok = False
+                continue
+
+            if check_quality:
+                volume_val = validated.get("volume")
+                if volume_val is not None and volume_val < 0:
+                    errors.append(f"negative_volume:{date_key or 'unknown'}")
+                    row_ok = False
+                close_val = float(validated["close"])
+                if not math.isfinite(close_val):
+                    errors.append(f"non_finite_close:{date_key or 'unknown'}")
+                    row_ok = False
+                elif prev_close and prev_close > 0:
+                    jump = abs(close_val - prev_close) / prev_close
+                    if jump > 0.5:
+                        warnings.append(f"outlier_jump:{date_key or 'unknown'}:{jump:.2%}")
+                prev_close = close_val
+
+        if row_ok:
+            valid_rows += 1
+
+    base_score = valid_rows / len(ordered_rows)
+    if warnings:
+        base_score = max(0.0, base_score - min(0.2, 0.05 * len(warnings)))
+    passed = (len(errors) == 0) and (not strict_mode or len(warnings) == 0)
+    return {
+        "instrument_id": instrument_id,
+        "rows_checked": len(ordered_rows),
+        "passed": passed,
+        "errors": errors,
+        "warnings": warnings,
+        "quality_score": round(base_score, 4),
+    }
+
+
+@router.post(
+    "/data/validate",
+    response_model=DataValidationResponse,
+    tags=["Data Validation"],
+    dependencies=[Depends(require_scopes("write"))],
+)
 async def validate_data(request: DataValidationRequest):
-    """验证数据质量"""
+    """验证行情数据完整性、质量与一致性（基于 DataValidator 实测校验）。"""
+    started = time.perf_counter()
     try:
-        # 这里应该实现数据验证逻辑
-        # 简化实现，返回基本结果
+        db_ops = get_data_manager().db_ops
+        exchange_val = (
+            request.exchange.value
+            if hasattr(request.exchange, "value")
+            else request.exchange
+        )
+        if request.instrument_ids:
+            target_ids = list(dict.fromkeys(str(i).strip() for i in request.instrument_ids if str(i).strip()))
+        else:
+            instruments = await db_ops.get_instruments_with_filters(
+                exchange=exchange_val,
+                is_active=True,
+                limit=50,
+            )
+            target_ids = [
+                str(inst["instrument_id"])
+                for inst in (instruments or [])
+                if isinstance(inst, dict) and inst.get("instrument_id")
+            ]
+
+        start_dt = datetime.combine(request.start_date, datetime.min.time())
+        end_dt = datetime.combine(request.end_date, datetime.max.time())
+        details: List[Dict[str, Any]] = []
+        quality_scores: Dict[str, float] = {}
+        passed_count = 0
+        failed_count = 0
+
+        for instrument_id in target_ids:
+            raw_quotes = await db_ops.get_daily_quotes(
+                instrument_id=instrument_id,
+                start_date=start_dt,
+                end_date=end_dt,
+                return_format="dict",
+            )
+            rows = _quote_rows_from_result(raw_quotes)
+            result = _validate_instrument_quotes(
+                instrument_id=instrument_id,
+                rows=rows,
+                validation_type=request.validation_type,
+                strict_mode=request.strict_mode,
+            )
+            details.append(result)
+            quality_scores[instrument_id] = result["quality_score"]
+            if result["passed"]:
+                passed_count += 1
+            else:
+                failed_count += 1
+
+        elapsed = round(time.perf_counter() - started, 6)
         return DataValidationResponse(
             validation_type=request.validation_type,
-            total_instruments_checked=0,
-            passed_validations=0,
-            failed_validations=0,
-            validation_details=[],
-            quality_scores={},
-            processing_time=0.0,
-            validation_timestamp=get_shanghai_time()
+            total_instruments_checked=len(target_ids),
+            passed_validations=passed_count,
+            failed_validations=failed_count,
+            validation_details=details,
+            quality_scores=quality_scores,
+            processing_time=elapsed,
+            validation_timestamp=get_shanghai_time(),
         )
 
     except Exception as e:

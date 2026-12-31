@@ -1,17 +1,252 @@
 """Special commodity and futures research API routes."""
 
-from datetime import date
-from fastapi import APIRouter, HTTPException, Query
+import asyncio
+import inspect
+import json
+import sys
+import uuid
+from datetime import date, datetime, timezone
+from fastapi import APIRouter, Depends, HTTPException, Query
 from typing import (
     Any,
+    Callable,
     Dict,
     List,
     Optional,
+    Set,
 )
+from database.connection import db_workload_context
 from ..data_query_contract import DataQueryRoute
+from ..security import require_scopes
 from .common import _query_default, _research_service_target, _run_data_task_workload
 
 router = APIRouter(route_class=DataQueryRoute)
+
+_MAX_COMPLETED_SYNC_RUNS = 200
+_ACTIVE_SYNC_STATES = frozenset({"queued", "running"})
+
+
+def _utc_now_iso() -> str:
+    return datetime.now(timezone.utc).isoformat()
+
+
+def _get_scheduler_instance() -> Any:
+    """Return initialized TaskScheduler singleton if already imported, without cold-import cost."""
+    sched_mod = sys.modules.get("scheduler.scheduler")
+    if sched_mod is None:
+        return None
+    cls = getattr(sched_mod, "TaskScheduler", None)
+    if cls is None:
+        return None
+    return getattr(cls, "_instance", None)
+
+
+class _ManagedSyncRunRegistry:
+    """Bounded in-process registry for deduplicated, cancellable API sync runs."""
+
+    def __init__(self, max_completed: int = _MAX_COMPLETED_SYNC_RUNS) -> None:
+        self._max_completed = max(10, int(max_completed))
+        self._runs: Dict[str, Dict[str, Any]] = {}
+        self._active_by_key: Dict[str, str] = {}
+        self._tasks: Dict[str, asyncio.Task[Any]] = {}
+        self._bg_refs: Set[asyncio.Task[Any]] = set()
+
+    def _prune_completed(self) -> None:
+        completed = [
+            (run_id, rec.get("finished_at") or rec.get("created_at") or "")
+            for run_id, rec in self._runs.items()
+            if rec.get("state") not in _ACTIVE_SYNC_STATES
+        ]
+        if len(completed) <= self._max_completed:
+            return
+        completed.sort(key=lambda pair: pair[1])
+        excess = len(completed) - self._max_completed
+        for run_id, _ in completed[:excess]:
+            self._runs.pop(run_id, None)
+
+    def _snapshot(self, record: Dict[str, Any]) -> Dict[str, Any]:
+        return {
+            "run_id": record["run_id"],
+            "job_name": record["job_name"],
+            "state": record["state"],
+            "cancel_requested": bool(record.get("cancel_requested", False)),
+            "created_at": record["created_at"],
+            "started_at": record.get("started_at"),
+            "finished_at": record.get("finished_at"),
+            "result": record.get("result"),
+            "error": record.get("error"),
+            "backend": record.get("backend", "managed_api_runner"),
+        }
+
+    def get_run(self, run_id: str) -> Optional[Dict[str, Any]]:
+        record = self._runs.get(run_id)
+        if record is None:
+            return None
+        return self._snapshot(record)
+
+    async def submit(
+        self,
+        job_name: str,
+        target: Callable[..., Any],
+        kwargs: Dict[str, Any],
+    ) -> Dict[str, Any]:
+        dedup_key = f"{job_name}:{json.dumps(kwargs, sort_keys=True, default=str)}"
+        existing_id = self._active_by_key.get(dedup_key)
+        if existing_id is not None:
+            existing = self._runs.get(existing_id)
+            if existing is not None and existing.get("state") in _ACTIVE_SYNC_STATES:
+                snap = self._snapshot(existing)
+                snap["status"] = "duplicate"
+                snap["deduplicated"] = True
+                return snap
+            self._active_by_key.pop(dedup_key, None)
+
+        run_id = uuid.uuid4().hex[:12]
+        record: Dict[str, Any] = {
+            "run_id": run_id,
+            "job_name": job_name,
+            "dedup_key": dedup_key,
+            "state": "queued",
+            "cancel_requested": False,
+            "created_at": _utc_now_iso(),
+            "started_at": None,
+            "finished_at": None,
+            "result": None,
+            "error": None,
+            "backend": "managed_api_runner",
+        }
+        self._runs[run_id] = record
+        self._active_by_key[dedup_key] = run_id
+
+        async def _runner() -> None:
+            record["state"] = "running"
+            record["started_at"] = _utc_now_iso()
+            try:
+                result = await _invoke_research_sync_callable(target, kwargs)
+                if record.get("cancel_requested"):
+                    record["state"] = "cancelled"
+                else:
+                    record["state"] = "succeeded"
+                    record["result"] = result
+            except asyncio.CancelledError:
+                record["state"] = "cancelled"
+                raise
+            except Exception as exc:
+                record["state"] = "failed"
+                record["error"] = str(exc)
+            finally:
+                record["finished_at"] = _utc_now_iso()
+                if self._active_by_key.get(dedup_key) == run_id:
+                    self._active_by_key.pop(dedup_key, None)
+                self._tasks.pop(run_id, None)
+                self._prune_completed()
+
+        task = asyncio.create_task(_runner())
+        self._tasks[run_id] = task
+        self._bg_refs.add(task)
+        task.add_done_callback(self._bg_refs.discard)
+
+        snap = self._snapshot(record)
+        snap["status"] = "accepted"
+        snap["deduplicated"] = False
+        return snap
+
+    def cancel(self, run_id: str) -> Optional[Dict[str, Any]]:
+        record = self._runs.get(run_id)
+        if record is None:
+            return None
+        if record["state"] in _ACTIVE_SYNC_STATES:
+            record["cancel_requested"] = True
+            task = self._tasks.get(run_id)
+            if task is not None and not task.done():
+                task.cancel()
+            record["state"] = "cancelled"
+            record["finished_at"] = _utc_now_iso()
+            dedup_key = record.get("dedup_key")
+            if dedup_key and self._active_by_key.get(dedup_key) == run_id:
+                self._active_by_key.pop(dedup_key, None)
+        snap = self._snapshot(record)
+        snap["status"] = snap["state"]
+        return snap
+
+
+_SYNC_RUN_REGISTRY = _ManagedSyncRunRegistry()
+
+
+async def _invoke_research_sync_callable(
+    target: Callable[..., Any],
+    kwargs: Dict[str, Any],
+) -> Any:
+    """Execute async targets directly and sync targets via worker thread."""
+    if inspect.iscoroutinefunction(target):
+        return await _run_data_task_workload(target, **kwargs)
+    async with db_workload_context("task"):
+        result = await asyncio.to_thread(target, **kwargs)
+        if inspect.isawaitable(result):
+            return await result
+        return result
+
+
+async def _execute_research_sync_target(
+    job_name: str,
+    target: Callable[..., Any],
+    kwargs: Dict[str, Any],
+    *,
+    async_run: bool = False,
+) -> Dict[str, Any]:
+    """Run sync route directly (off-loop for sync fns) or via managed async runner."""
+    if not async_run:
+        return await _invoke_research_sync_callable(target, kwargs)
+
+    scheduler = _get_scheduler_instance()
+    submit_hook = getattr(scheduler, "submit_managed_job", None) if scheduler is not None else None
+    if callable(submit_hook):
+        submitted = submit_hook(job_name=job_name, target=target, parameters=kwargs)
+        if inspect.isawaitable(submitted):
+            submitted = await submitted
+        if isinstance(submitted, dict):
+            return submitted
+
+    return await _SYNC_RUN_REGISTRY.submit(job_name, target, kwargs)
+
+
+@router.get(
+    "/research/tasks/runs/{run_id}",
+    response_model=Dict[str, Any],
+    tags=["Research"],
+)
+async def get_research_sync_task_run(run_id: str):
+    """Query status of a managed research sync run by ``run_id``."""
+    scheduler = _get_scheduler_instance()
+    get_hook = getattr(scheduler, "get_managed_run", None) if scheduler is not None else None
+    if callable(get_hook):
+        external = get_hook(run_id)
+        if external is not None:
+            return external
+    snapshot = _SYNC_RUN_REGISTRY.get_run(run_id)
+    if snapshot is None:
+        raise HTTPException(status_code=404, detail=f"Research sync run not found: {run_id}")
+    return snapshot
+
+
+@router.post(
+    "/research/tasks/runs/{run_id}/cancel",
+    response_model=Dict[str, Any],
+    tags=["Research"],
+    dependencies=[Depends(require_scopes("sync"))],
+)
+async def cancel_research_sync_task_run(run_id: str):
+    """Request cancellation of a managed research sync run by ``run_id``."""
+    scheduler = _get_scheduler_instance()
+    cancel_hook = getattr(scheduler, "cancel_managed_job", None) if scheduler is not None else None
+    if callable(cancel_hook):
+        external = cancel_hook(run_id)
+        if external is not None:
+            return external
+    snapshot = _SYNC_RUN_REGISTRY.cancel(run_id)
+    if snapshot is None:
+        raise HTTPException(status_code=404, detail=f"Research sync run not found: {run_id}")
+    return snapshot
 
 @router.get(
     "/research/commodities/dictionary",
@@ -148,6 +383,7 @@ async def get_research_special_commodity_policy_candidates(
     "/research/commodities/policy-candidates/review",
     response_model=Dict[str, Any],
     tags=["Research"],
+    dependencies=[Depends(require_scopes("review"))],
 )
 async def review_research_special_commodity_policy_candidate_by_ref(
     candidate_ref: str = Query(..., description="报告中的8位 review_code、完整ID或文号"),
@@ -177,6 +413,7 @@ async def review_research_special_commodity_policy_candidate_by_ref(
     "/research/commodities/policy-candidates/{candidate_id}/review",
     response_model=Dict[str, Any],
     tags=["Research"],
+    dependencies=[Depends(require_scopes("review"))],
 )
 async def review_research_special_commodity_policy_candidate(
     candidate_id: str,
@@ -270,14 +507,26 @@ async def get_research_special_commodity_series_candidates(
     "/research/commodities/series-catalog-sync",
     response_model=Dict[str, Any],
     tags=["Research"],
+    dependencies=[Depends(require_scopes("sync"))],
 )
 async def run_research_special_commodity_series_catalog_sync(
     dry_run: bool = Query(True, description="默认只演练"),
+    async_run: bool = Query(
+        False,
+        description="Submit to managed scheduler background worker for deduplication and /stop cancellation",
+    ),
 ):
     """同步配置化扩品候选目录，默认 dry-run。"""
     try:
-        return await _research_service_target("fx_and_commodity_orchestration_service", "run_special_commodity_series_catalog_sync")(
-            dry_run=bool(_query_default(dry_run)),
+        target = _research_service_target(
+            "fx_and_commodity_orchestration_service",
+            "run_special_commodity_series_catalog_sync",
+        )
+        return await _execute_research_sync_target(
+            "commodity_series_catalog_sync",
+            target,
+            {"dry_run": bool(_query_default(dry_run))},
+            async_run=bool(_query_default(async_run, False)),
         )
     except RuntimeError as e:
         raise HTTPException(status_code=503, detail=str(e))
@@ -289,20 +538,34 @@ async def run_research_special_commodity_series_catalog_sync(
     "/research/commodities/policy-discovery",
     response_model=Dict[str, Any],
     tags=["Research"],
+    dependencies=[Depends(require_scopes("sync"))],
 )
 async def run_research_special_commodity_policy_discovery(
     adapter_id: str = Query("ndrc", description="政策目录 adapter"),
     start_date: Optional[str] = Query(None, description="发布日期开始 YYYY-MM-DD"),
     end_date: Optional[str] = Query(None, description="发布日期结束 YYYY-MM-DD"),
     dry_run: bool = Query(True, description="默认只演练"),
+    async_run: bool = Query(
+        False,
+        description="Submit to managed scheduler background worker for deduplication and /stop cancellation",
+    ),
 ):
     """执行官方政策目录发现，默认 dry-run。"""
     try:
-        return await _research_service_target("fx_and_commodity_orchestration_service", "run_special_commodity_policy_discovery")(
-            adapter_id=str(_query_default(adapter_id) or "ndrc"),
-            start_date=_query_default(start_date),
-            end_date=_query_default(end_date),
-            dry_run=bool(_query_default(dry_run)),
+        target = _research_service_target(
+            "fx_and_commodity_orchestration_service",
+            "run_special_commodity_policy_discovery",
+        )
+        return await _execute_research_sync_target(
+            "commodity_policy_discovery",
+            target,
+            {
+                "adapter_id": str(_query_default(adapter_id) or "ndrc"),
+                "start_date": _query_default(start_date),
+                "end_date": _query_default(end_date),
+                "dry_run": bool(_query_default(dry_run)),
+            },
+            async_run=bool(_query_default(async_run, False)),
         )
     except RuntimeError as e:
         raise HTTPException(status_code=503, detail=str(e))
@@ -314,6 +577,7 @@ async def run_research_special_commodity_policy_discovery(
     "/research/commodities/price-sync",
     response_model=Dict[str, Any],
     tags=["Research"],
+    dependencies=[Depends(require_scopes("sync"))],
 )
 async def run_research_special_commodity_price_sync(
     scope_id: Optional[str] = Query(None, description="特殊商品下载范围 ID"),
@@ -325,6 +589,10 @@ async def run_research_special_commodity_price_sync(
     start_date: Optional[str] = Query(None, description="开始日期 YYYY-MM-DD"),
     end_date: Optional[str] = Query(None, description="结束日期 YYYY-MM-DD"),
     dry_run: bool = Query(False, description="是否只演练不落库"),
+    async_run: bool = Query(
+        False,
+        description="Submit to managed scheduler background worker for deduplication and /stop cancellation",
+    ),
 ):
     """执行特殊商品价格同步。"""
     def _csv(value: Optional[str]) -> Optional[List[str]]:
@@ -334,17 +602,25 @@ async def run_research_special_commodity_price_sync(
         return items or None
 
     try:
-        return await _run_data_task_workload(
-            _research_service_target("fx_and_commodity_orchestration_service", "run_special_commodity_price_sync"),
-            scope_id=_query_default(scope_id),
-            venues=_csv(_query_default(venues)),
-            categories=_csv(_query_default(categories)),
-            commodity_ids=_csv(_query_default(commodity_ids)),
-            series_ids=_csv(_query_default(series_ids)),
-            frequencies=_csv(_query_default(frequencies)),
-            start_date=_query_default(start_date),
-            end_date=_query_default(end_date),
-            dry_run=dry_run,
+        target = _research_service_target(
+            "fx_and_commodity_orchestration_service",
+            "run_special_commodity_price_sync",
+        )
+        return await _execute_research_sync_target(
+            "commodity_price_sync",
+            target,
+            {
+                "scope_id": _query_default(scope_id),
+                "venues": _csv(_query_default(venues)),
+                "categories": _csv(_query_default(categories)),
+                "commodity_ids": _csv(_query_default(commodity_ids)),
+                "series_ids": _csv(_query_default(series_ids)),
+                "frequencies": _csv(_query_default(frequencies)),
+                "start_date": _query_default(start_date),
+                "end_date": _query_default(end_date),
+                "dry_run": dry_run,
+            },
+            async_run=bool(_query_default(async_run, False)),
         )
     except RuntimeError as e:
         raise HTTPException(status_code=503, detail=str(e))
@@ -359,6 +635,7 @@ async def run_research_special_commodity_price_sync(
     "/research/commodities/calendar-governance",
     response_model=Dict[str, Any],
     tags=["Research"],
+    dependencies=[Depends(require_scopes("sync"))],
 )
 async def run_research_special_commodity_calendar_governance(
     scope_id: Optional[str] = Query(None, description="特殊商品下载范围 ID"),
@@ -366,6 +643,10 @@ async def run_research_special_commodity_calendar_governance(
     start_date: str = Query(..., description="开始日期 YYYY-MM-DD"),
     end_date: str = Query(..., description="结束日期 YYYY-MM-DD"),
     dry_run: bool = Query(False, description="是否只演练不落库"),
+    async_run: bool = Query(
+        False,
+        description="Submit to managed scheduler background worker for deduplication and /stop cancellation",
+    ),
 ):
     """执行特殊商品观测日/发布期治理。"""
     def _csv(value: Optional[str]) -> Optional[List[str]]:
@@ -375,13 +656,21 @@ async def run_research_special_commodity_calendar_governance(
         return items or None
 
     try:
-        return await _run_data_task_workload(
-            _research_service_target("fx_and_commodity_orchestration_service", "run_special_commodity_calendar_governance"),
-            scope_id=_query_default(scope_id),
-            series_ids=_csv(_query_default(series_ids)),
-            start_date=_query_default(start_date),
-            end_date=_query_default(end_date),
-            dry_run=dry_run,
+        target = _research_service_target(
+            "fx_and_commodity_orchestration_service",
+            "run_special_commodity_calendar_governance",
+        )
+        return await _execute_research_sync_target(
+            "commodity_calendar_governance",
+            target,
+            {
+                "scope_id": _query_default(scope_id),
+                "series_ids": _csv(_query_default(series_ids)),
+                "start_date": _query_default(start_date),
+                "end_date": _query_default(end_date),
+                "dry_run": dry_run,
+            },
+            async_run=bool(_query_default(async_run, False)),
         )
     except RuntimeError as e:
         raise HTTPException(status_code=503, detail=str(e))
@@ -706,6 +995,7 @@ async def get_research_futures_trading_day_governance(
     "/research/futures/calendar/official-backfill",
     response_model=Dict[str, Any],
     tags=["Research"],
+    dependencies=[Depends(require_scopes("sync"))],
 )
 async def run_research_futures_official_calendar_backfill(
     scope_id: Optional[str] = Query(None, description="期货下载范围 ID"),
@@ -718,6 +1008,10 @@ async def run_research_futures_official_calendar_backfill(
     end_date: Optional[date] = Query(None, description="结束日期"),
     dry_run: bool = Query(False, description="是否只演练不落库"),
     max_days: Optional[int] = Query(None, ge=1, description="最多探测自然日数量"),
+    async_run: bool = Query(
+        False,
+        description="Submit to managed scheduler background worker for deduplication and /stop cancellation",
+    ),
 ):
     """执行官方商品期货交易日历回填，不下载行情价格。"""
     try:
@@ -731,18 +1025,26 @@ async def run_research_futures_official_calendar_backfill(
             items = [item.strip() for item in str(value).split(",") if item.strip()]
             return items or None
 
-        return await _run_data_task_workload(
-            _research_service_target("futures_orchestration_service", "run_futures_official_calendar_backfill"),
-            scope_id=_query_default(scope_id),
-            exchanges=[exchange_value] if exchange_value else None,
-            categories=_csv(_query_default(categories)),
-            instrument_ids=_csv(_query_default(instrument_ids)),
-            series_ids=_csv(_query_default(series_ids)),
-            series_types=_csv(_query_default(series_types)),
-            start_date=start_value.isoformat() if start_value else None,
-            end_date=end_value.isoformat() if end_value else None,
-            dry_run=dry_run,
-            max_days=max_days_value,
+        target = _research_service_target(
+            "futures_orchestration_service",
+            "run_futures_official_calendar_backfill",
+        )
+        return await _execute_research_sync_target(
+            "futures_official_calendar_backfill",
+            target,
+            {
+                "scope_id": _query_default(scope_id),
+                "exchanges": [exchange_value] if exchange_value else None,
+                "categories": _csv(_query_default(categories)),
+                "instrument_ids": _csv(_query_default(instrument_ids)),
+                "series_ids": _csv(_query_default(series_ids)),
+                "series_types": _csv(_query_default(series_types)),
+                "start_date": start_value.isoformat() if start_value else None,
+                "end_date": end_value.isoformat() if end_value else None,
+                "dry_run": dry_run,
+                "max_days": max_days_value,
+            },
+            async_run=bool(_query_default(async_run, False)),
         )
     except RuntimeError as e:
         raise HTTPException(status_code=503, detail=str(e))

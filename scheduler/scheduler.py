@@ -5,6 +5,7 @@ Uses APScheduler to manage and execute scheduled tasks.
 
 import asyncio
 import threading
+import uuid
 from datetime import datetime
 from typing import Dict, Any, Mapping, Optional
 from builtins import TimeoutError as BuiltinTimeoutError
@@ -23,6 +24,8 @@ from .dependencies import SchedulerDependencyExecutor
 
 
 _SCHEDULER_ALREADY_TRACKED_PARAM = "_scheduler_already_tracked"
+_MAX_COMPLETED_MANAGED_RUNS = 500
+_MANAGED_TERMINAL_STATES = frozenset({"succeeded", "failed", "cancelled"})
 _JOB_CONTROL_ACTIONS = frozenset(
     {"preview", "status", "pause", "stop", "query", "export"}
 )
@@ -109,6 +112,10 @@ class TaskScheduler:
         # keeps weak references; unreferenced tasks can be garbage-collected
         # mid-execution).
         self._background_tasks: set = set()
+        # Managed job submission ledger (run_id -> metadata dict), bounded for
+        # completed entries to prevent unbounded memory growth.
+        self._managed_runs: Dict[str, Dict[str, Any]] = {}
+        self._managed_run_tasks: Dict[str, asyncio.Task] = {}
         self.enabled = self.config.get_settings().scheduler.enabled
         # 创建 JobConfigManager 实例，由 TaskScheduler 统一管理
         self.job_config_manager = JobConfigManager(self.config)
@@ -669,36 +676,244 @@ class TaskScheduler:
                 snapshots.append(state.snapshot())
         return snapshots
 
-    async def _shutdown_worker_runs(self) -> None:
-        """Cancel all active worker runs and wait within the configured grace."""
+    def _find_active_run_id(self, job_id: str) -> Optional[str]:
+        """Return an active run_id for job_id across managed, worker, or running trackers."""
+        for run_id, record in self._managed_runs.items():
+            if record.get("job_id") == job_id and record.get("status") in {"queued", "running"}:
+                return run_id
+        for run_id, state in self._worker_runs.get(job_id, {}).items():
+            if not getattr(state, "finished", False):
+                return run_id
+        running_info = self.running_tasks.get(job_id, {})
+        if running_info:
+            return next(iter(running_info))
+        return None
+
+    def _prune_managed_runs(self) -> None:
+        """Keep at most _MAX_COMPLETED_MANAGED_RUNS completed entries."""
+        completed_ids = [
+            rid
+            for rid, rec in self._managed_runs.items()
+            if rec.get("status") in _MANAGED_TERMINAL_STATES
+        ]
+        overflow = len(completed_ids) - _MAX_COMPLETED_MANAGED_RUNS
+        if overflow > 0:
+            for rid in completed_ids[:overflow]:
+                self._managed_runs.pop(rid, None)
+
+    async def submit_managed_job(
+        self,
+        job_id: str,
+        parameters: Optional[Dict[str, Any]] = None,
+        *,
+        source: str = "api",
+        deduplicate: bool = True,
+        include_dependencies: bool = True,
+        operator_principal: Optional[str] = None,
+    ) -> Dict[str, Any]:
+        """Queue a job as a tracked background task with optional deduplication."""
+        jcm = getattr(self, "job_config_manager", None)
+        job_config = jcm.get_job_config(job_id) if jcm is not None else None
+        _refuse_if_retired(job_id, jcm, job_config)
+
+        if deduplicate:
+            existing_run_id = self._find_active_run_id(job_id)
+            if existing_run_id is not None:
+                return {
+                    "accepted": False,
+                    "status": "already_running",
+                    "job_id": job_id,
+                    "run_id": existing_run_id,
+                }
+
+        run_id = f"{datetime.now().strftime('%Y%m%d_%H%M%S_%f')}_{uuid.uuid4().hex[:8]}"
+        submitted_params = dict(parameters or {})
+        record: Dict[str, Any] = {
+            "run_id": run_id,
+            "job_id": job_id,
+            "source": source,
+            "status": "queued",
+            "cancel_requested": False,
+            "success": None,
+            "error": None,
+            "created_at": datetime.now().isoformat(),
+            "started_at": None,
+            "finished_at": None,
+        }
+        self._managed_runs[run_id] = record
+
+        async def _runner() -> None:
+            record["status"] = "running"
+            record["started_at"] = datetime.now().isoformat()
+            try:
+                ok = await self.execute_job_direct(
+                    job_id,
+                    parameters=submitted_params,
+                    include_dependencies=include_dependencies,
+                    operator_principal=operator_principal,
+                )
+                if record.get("cancel_requested"):
+                    record["status"] = "cancelled"
+                    record["success"] = False
+                else:
+                    record["status"] = "succeeded" if ok else "failed"
+                    record["success"] = bool(ok)
+            except asyncio.CancelledError:
+                record["status"] = "cancelled"
+                record["success"] = False
+                raise
+            except Exception as exc:
+                record["status"] = "failed"
+                record["success"] = False
+                record["error"] = str(exc)
+            finally:
+                record["finished_at"] = datetime.now().isoformat()
+                self._managed_run_tasks.pop(run_id, None)
+                self._prune_managed_runs()
+
+        task = self._spawn_background(_runner())
+        self._managed_run_tasks[run_id] = task
+        return {
+            "accepted": True,
+            "status": "queued",
+            "job_id": job_id,
+            "run_id": run_id,
+            "source": source,
+        }
+
+    def get_managed_run(self, run_id: str) -> Optional[Dict[str, Any]]:
+        """Return a snapshot copy of a managed run record, or None if unknown."""
+        record = self._managed_runs.get(run_id)
+        if record is None:
+            return None
+        snapshot = dict(record)
+        if snapshot.get("status") in {"queued", "running"}:
+            worker_states = [
+                state.snapshot()
+                for state in self._worker_runs.get(snapshot["job_id"], {}).values()
+                if not getattr(state, "finished", False)
+            ]
+            if worker_states:
+                snapshot["worker_runs"] = worker_states
+        return snapshot
+
+    def cancel_managed_run(self, run_id: str) -> Dict[str, Any]:
+        """Request cooperative cancellation for a managed background run."""
+        record = self._managed_runs.get(run_id)
+        if record is None:
+            return {
+                "found": False,
+                "cancelled": False,
+                "run_id": run_id,
+                "status": "not_found",
+            }
+        job_id = record["job_id"]
+        if record.get("status") in _MANAGED_TERMINAL_STATES:
+            return {
+                "found": True,
+                "cancelled": False,
+                "run_id": run_id,
+                "job_id": job_id,
+                "status": record["status"],
+            }
+        record["cancel_requested"] = True
+        task = self._managed_run_tasks.get(run_id)
+        if task is not None and not task.done():
+            task.cancel()
+        else:
+            record["status"] = "cancelled"
+            record["success"] = False
+            record["finished_at"] = datetime.now().isoformat()
+            self._prune_managed_runs()
+            return {
+                "found": True,
+                "cancelled": True,
+                "run_id": run_id,
+                "job_id": job_id,
+                "status": "cancelled",
+            }
+        return {
+            "found": True,
+            "cancelled": True,
+            "run_id": run_id,
+            "job_id": job_id,
+            "status": "cancelling",
+        }
+
+    async def shutdown_worker_runs(
+        self,
+        grace_seconds: Optional[float] = None,
+    ) -> Dict[str, Any]:
+        """Cancel all active worker runs and managed tasks within the grace window."""
         states = [
             state
             for runs in self._worker_runs.values()
             for state in runs.values()
             if not state.finished
         ]
-        if not states:
-            return
+        active_tasks = [
+            task for task in self._managed_run_tasks.values() if not task.done()
+        ]
+        if not states and not active_tasks:
+            return {
+                "cancelled_workers": 0,
+                "cancelled_tasks": 0,
+                "timed_out": False,
+                "surviving": [],
+            }
         scheduler_logger.warning(
-            "[Scheduler] Shutdown: cancelling %s active worker run(s): %s",
+            "[Scheduler] Shutdown: cancelling %s active worker run(s) and %s managed task(s): %s",
             len(states),
+            len(active_tasks),
             [(s.job_id, s.run_id) for s in states],
         )
         for state in states:
             state.request_cancel()
-        grace = self._worker_shutdown_grace_seconds()
+        for task in active_tasks:
+            task.cancel()
+        grace = (
+            self._worker_shutdown_grace_seconds()
+            if grace_seconds is None
+            else float(grace_seconds)
+        )
         deadline = asyncio.get_running_loop().time() + grace
-        while any(not state.finished for state in states):
+        timed_out = False
+        while any(not state.finished for state in states) or any(
+            not task.done() for task in active_tasks
+        ):
             if asyncio.get_running_loop().time() >= deadline:
-                surviving = [s for s in states if not s.finished]
-                scheduler_logger.error(
-                    "[Scheduler] Shutdown grace %ss exceeded; orphaned worker run(s): %s",
-                    grace,
-                    [(s.job_id, s.run_id) for s in surviving],
-                )
-                return
-            await asyncio.sleep(0.2)
-        scheduler_logger.info("[Scheduler] All worker runs finished within grace")
+                timed_out = True
+                break
+            await asyncio.sleep(0.05)
+        done_tasks = [task for task in active_tasks if task.done()]
+        if done_tasks:
+            await asyncio.gather(*done_tasks, return_exceptions=True)
+        surviving = [
+            {"job_id": s.job_id, "run_id": s.run_id}
+            for s in states
+            if not s.finished
+        ]
+        if timed_out:
+            scheduler_logger.error(
+                "[Scheduler] Shutdown grace %ss exceeded; orphaned worker run(s): %s",
+                grace,
+                [(s["job_id"], s["run_id"]) for s in surviving],
+            )
+        else:
+            scheduler_logger.info("[Scheduler] All worker runs finished within grace")
+        return {
+            "cancelled_workers": len(states),
+            "cancelled_tasks": len(active_tasks),
+            "timed_out": timed_out,
+            "surviving": surviving,
+        }
+
+    async def _shutdown_worker_runs(
+        self,
+        grace_seconds: Optional[float] = None,
+    ) -> Dict[str, Any]:
+        """Backward-compatible wrapper around shutdown_worker_runs."""
+        return await self.shutdown_worker_runs(grace_seconds=grace_seconds)
 
     def _log_dependency_results(
         self,
@@ -1101,12 +1316,18 @@ class TaskScheduler:
             scheduler_logger.error(f"[Scheduler] 错误堆栈: {traceback.format_exc()}")
             raise
 
-    async def shutdown(self):
+    async def shutdown(self, grace_seconds: Optional[float] = None) -> Dict[str, Any]:
         """关闭调度器"""
+        summary: Dict[str, Any] = {
+            "cancelled_workers": 0,
+            "cancelled_tasks": 0,
+            "timed_out": False,
+            "surviving": [],
+        }
         try:
-            # Cancel active worker runs with a bounded wait before APScheduler
-            # shutdown(wait=True), which would otherwise block on them.
-            await self._shutdown_worker_runs()
+            # Cancel active worker runs and managed tasks with a bounded wait
+            # before APScheduler shutdown(wait=True), which would otherwise block.
+            summary = await self.shutdown_worker_runs(grace_seconds=grace_seconds)
             if self.scheduler.running:
                 scheduler_logger.info("[Scheduler] Shutting down task scheduler (will wait for jobs to complete)...")
                 loop = asyncio.get_running_loop()
@@ -1115,6 +1336,12 @@ class TaskScheduler:
                 scheduler_logger.info("[Scheduler] Task scheduler shutdown completed")
         except Exception as e:
             scheduler_logger.error(f"[Scheduler] Error during shutdown: {e}")
+            summary["error"] = str(e)
+        return summary
+
+    async def stop(self, grace_seconds: Optional[float] = None) -> Dict[str, Any]:
+        """Gracefully stop active worker runs, managed tasks, and APScheduler."""
+        return await self.shutdown(grace_seconds=grace_seconds)
 
 
 # 全局调度器实例
