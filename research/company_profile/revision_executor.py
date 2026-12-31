@@ -638,11 +638,12 @@ def execute_mode_r1_targeted_patch(
                     cur_ids.append(fid)
         payload["quality_review"]["checked_fact_hashes"] = cur_hashes
         payload["quality_review"]["checked_fact_ids"] = cur_ids
-        # Remove stale findings targeting modified/withdrawn facts while preserving untouched findings.
+        # Remove stale findings targeting modified/withdrawn facts or dropped un-reanchorable evidence IDs.
         payload["quality_review"]["findings"] = [
             f
             for f in (payload["quality_review"].get("findings") or ())
             if f.get("affected_fact_id") not in modified_fids
+            and set(f.get("evidence_ids") or ()) <= set(ev_by_id)
         ]
         # Remap review call section_ids / physical_pages when replacement PDF shifts page numbers.
         old_ev_by_id = {e.evidence_id: e for e in old_paper.evidence}

@@ -667,6 +667,16 @@ class CompanyProfileStageRuntime:
                 "local-only format consumption cannot send model review requests"
             )
         if state.workpaper is None:
+            # Extract S5d audit opinion from full pages BEFORE either seed_material or run_workpaper trims state.pages.
+            if state.pages and "audit_opinion" not in state.processing_identity:
+                from .audit_opinion import extract_audit_opinion_from_pages
+
+                opinion = extract_audit_opinion_from_pages(state.pages)
+                if opinion.opinion_type != "unknown":
+                    state.audit_opinion = opinion.model_dump(mode="json")
+                    state.processing_identity["audit_opinion"] = dict(state.audit_opinion)
+            elif isinstance(state.processing_identity.get("audit_opinion"), Mapping):
+                state.audit_opinion = dict(state.processing_identity["audit_opinion"])
             if state.review_seed is not None:
                 from .workpaper_review import seed_material
 
@@ -687,16 +697,6 @@ class CompanyProfileStageRuntime:
                 state.pages = checked_pages or state.pages
                 state.workpaper.validate_pages(state.pages)
             else:
-                # Extract S5d audit opinion BEFORE run_workpaper replaces state.pages with selected subsections.
-                if state.pages and "audit_opinion" not in state.processing_identity:
-                    from .audit_opinion import extract_audit_opinion_from_pages
-
-                    opinion = extract_audit_opinion_from_pages(state.pages)
-                    if opinion.opinion_type != "unknown":
-                        state.audit_opinion = opinion.model_dump(mode="json")
-                        state.processing_identity["audit_opinion"] = dict(state.audit_opinion)
-                elif isinstance(state.processing_identity.get("audit_opinion"), Mapping):
-                    state.audit_opinion = dict(state.processing_identity["audit_opinion"])
                 result = run_workpaper(
                     report=state.report,
                     pages=state.pages,
