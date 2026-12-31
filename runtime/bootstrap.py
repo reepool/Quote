@@ -89,6 +89,121 @@ _DOMAIN_STORAGE_INITIALIZERS: dict[str, tuple[str, str]] = {
     "company_profile": ("research_storage", "_initialize_research_storage"),
 }
 
+DEPLOYMENT_TOPOLOGY_RUNBOOK = "docs/operations/deployment_topology_runbook.md"
+
+
+def _parse_positive_int(raw: Any, source: str) -> int:
+    from utils.exceptions import ConfigurationError
+
+    if isinstance(raw, bool):
+        raise ConfigurationError(
+            f"Invalid workers value from {source}: expected positive integer, got bool {raw!r}. "
+            f"See {DEPLOYMENT_TOPOLOGY_RUNBOOK}.",
+            error_code="CONFIG_INVALID_TOPOLOGY",
+            context={"source": source, "value": raw, "runbook": DEPLOYMENT_TOPOLOGY_RUNBOOK},
+        )
+    try:
+        value = int(raw)
+    except (TypeError, ValueError) as exc:
+        raise ConfigurationError(
+            f"Invalid workers value from {source}: expected positive integer, got {raw!r}. "
+            f"See {DEPLOYMENT_TOPOLOGY_RUNBOOK}.",
+            error_code="CONFIG_INVALID_TOPOLOGY",
+            context={"source": source, "value": raw, "runbook": DEPLOYMENT_TOPOLOGY_RUNBOOK},
+        ) from exc
+    if value < 1:
+        raise ConfigurationError(
+            f"Invalid workers value from {source}: must be >= 1, got {value}. "
+            f"See {DEPLOYMENT_TOPOLOGY_RUNBOOK}.",
+            error_code="CONFIG_INVALID_TOPOLOGY",
+            context={"source": source, "value": value, "runbook": DEPLOYMENT_TOPOLOGY_RUNBOOK},
+        )
+    return value
+
+
+def validate_deployment_topology(
+    mode: RuntimeMode | str,
+    *,
+    workers: Optional[int] = None,
+    settings: Any = None,
+) -> dict[str, Any]:
+    """Validate deployment topology invariants and fail fast on unsafe multi-worker modes.
+
+    Official topologies:
+    - Single-process ``full`` (``workers == 1``)
+    - Dual-process split: stateless read-only ``api`` / ``api_readonly`` (``workers >= 1``)
+      plus single-worker ``scheduler`` (``workers == 1``)
+    """
+    from utils.exceptions import ConfigurationError
+
+    if isinstance(mode, RuntimeMode):
+        target_mode = mode
+    else:
+        raw_mode = str(mode or "").strip().lower()
+        if raw_mode == "api":
+            target_mode = RuntimeMode.API_READONLY
+        else:
+            try:
+                target_mode = RuntimeMode(raw_mode)
+            except ValueError as exc:
+                raise ConfigurationError(
+                    f"Unsupported deployment mode {mode!r}. "
+                    f"See {DEPLOYMENT_TOPOLOGY_RUNBOOK}.",
+                    error_code="CONFIG_INVALID_TOPOLOGY",
+                    context={"mode": mode, "runbook": DEPLOYMENT_TOPOLOGY_RUNBOOK},
+                ) from exc
+
+    if workers is not None:
+        effective_workers = _parse_positive_int(workers, "argument 'workers'")
+    elif settings is not None:
+        effective_workers = _parse_positive_int(settings.api.workers, "settings.api.workers")
+    else:
+        env_canonical = os.environ.get("QUOTE_API_WORKERS")
+        env_legacy = os.environ.get("API_WORKERS")
+        if env_canonical is not None and env_canonical.strip() != "":
+            effective_workers = _parse_positive_int(env_canonical.strip(), "QUOTE_API_WORKERS")
+        elif env_legacy is not None and env_legacy.strip() != "":
+            effective_workers = _parse_positive_int(env_legacy.strip(), "API_WORKERS")
+        else:
+            from utils import config_manager
+
+            effective_workers = _parse_positive_int(
+                config_manager.get_settings().api.workers,
+                "config_manager.get_settings().api.workers",
+            )
+
+    if target_mode in {RuntimeMode.FULL, RuntimeMode.SCHEDULER} and effective_workers > 1:
+        raise ConfigurationError(
+            f"Refusing to start mode '{target_mode.value}' with workers={effective_workers} (> 1): "
+            "running multiple workers in full/scheduler mode causes duplicate scheduler execution "
+            "and split in-memory state (locks, caches, monitor state, job registries). "
+            "Use the official dual-process split topology instead: stateless read-only "
+            "`python main.py api` (workers > 1 allowed) + single-worker "
+            "`python main.py scheduler` (workers=1). "
+            f"See {DEPLOYMENT_TOPOLOGY_RUNBOOK}.",
+            error_code="CONFIG_INVALID_TOPOLOGY",
+            context={
+                "mode": target_mode.value,
+                "workers": effective_workers,
+                "runbook": DEPLOYMENT_TOPOLOGY_RUNBOOK,
+            },
+        )
+
+    topology_map = {
+        RuntimeMode.FULL: "single_process_full",
+        RuntimeMode.API_READONLY: "dual_process_api",
+        RuntimeMode.SCHEDULER: "dual_process_scheduler",
+        RuntimeMode.CLI: "cli",
+        RuntimeMode.WORKER: "worker",
+    }
+    return {
+        "mode": target_mode.value,
+        "workers": effective_workers,
+        "topology": topology_map[target_mode],
+        "multi_worker_allowed": target_mode == RuntimeMode.API_READONLY,
+        "runbook": DEPLOYMENT_TOPOLOGY_RUNBOOK,
+    }
+
 
 def validate_startup_config(config_dir: str | Path = "config") -> Any:
     """Run fail-fast typed config validation when ``config.schemas`` is available."""
@@ -589,6 +704,8 @@ class AppRuntime:
             from utils.llm import load_project_environment
 
             load_project_environment()
+            if target_mode in {RuntimeMode.FULL, RuntimeMode.SCHEDULER}:
+                validate_deployment_topology(target_mode)
             if not self.initialized and os.environ.get("QUOTE_CONFIG_CHECK", "1").strip().lower() not in {
                 "0",
                 "false",

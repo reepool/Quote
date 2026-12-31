@@ -23,6 +23,12 @@ from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 from typing import Any, Mapping, Sequence
 
+from utils.native_runtime_supervisor import (
+    NativeResourcePool,
+    NativeRuntimeTimeoutError,
+    get_native_runtime_supervisor,
+)
+
 from .core import OcrPage, PdfDiagnostic, PdfParseRequest
 from .native_worker import NativeWorkerFailure, NativeWorkerPool
 
@@ -150,7 +156,7 @@ class PaddleOcrAdapter:
             started = time.perf_counter()
             cache_dir = self.model_cache_dir or os.environ.get("PADDLE_PDX_CACHE_HOME")
             if not cache_dir:
-                cache_dir = os.path.join(tempfile.gettempdir(), "quote_paddlex")
+                cache_dir = str(get_native_runtime_supervisor().quote_bak_dir() / "paddlex")
                 # Keep local development usable, but make an unconfigured
                 # production cache explicit in provenance and logs.
                 logger.warning("PADDLE_PDX_CACHE_HOME is not configured; using temporary OCR cache %s", cache_dir)
@@ -288,10 +294,28 @@ class PaddleOcrAdapter:
                 for number, image in sorted(images.items())
             ],
         }
+        active_device = str(device or self.device)
+        pool = (
+            NativeResourcePool.GPU_OCR
+            if active_device.startswith("gpu")
+            else NativeResourcePool.PDF_NATIVE
+        )
+        supervisor = get_native_runtime_supervisor()
         try:
-            completed = subprocess.run(
-                [*command, "--ocr"], input=json.dumps(payload), capture_output=True, text=True, timeout=timeout, check=False
+            completed_bytes = supervisor.run_subprocess_supervised(
+                [*command, "--ocr"],
+                pool=pool,
+                timeout_seconds=timeout,
+                input_bytes=json.dumps(payload).encode("utf-8"),
             )
+            completed = subprocess.CompletedProcess(
+                completed_bytes.args,
+                completed_bytes.returncode,
+                (completed_bytes.stdout or b"").decode("utf-8", errors="replace"),
+                (completed_bytes.stderr or b"").decode("utf-8", errors="replace"),
+            )
+        except NativeRuntimeTimeoutError as exc:
+            raise _OcrWorkerError("ocr_timeout", str(exc)) from exc
         except subprocess.TimeoutExpired as exc:
             raise _OcrWorkerError("ocr_timeout", f"worker exceeded original timeout: {exc}") from exc
         except OSError as exc:
@@ -417,6 +441,9 @@ class PaddleOcrAdapter:
             process.join(timeout=0.5 if terminate else 5.0)
             if process.is_alive():
                 process.terminate()
+                process.join(timeout=2.0)
+            if process.is_alive():
+                process.kill()
                 process.join(timeout=2.0)
             state["queue"].close()
 

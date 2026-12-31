@@ -1,0 +1,5 @@
+# Quote System Optional OCR / PDF Layout Runtime Dependencies
+# Install alongside core: pip install -r requirements/core.txt -r requirements/ocr.txt
+paddlepaddle==3.3.1
+paddleocr==3.7.0
+pdf-inspector==1.17.0

@@ -65,15 +65,6 @@ from .security_utils import (
     api_rate_limiter,
     data_download_limiter
 )
-# 性能监控模块（存在循环依赖问题，暂时注释掉）
-# from .performance_utils import (
-#     PerformanceMonitor,
-#     ResourceMonitor,
-#     performance_monitor,
-#     resource_monitor,
-#     MemoryProfiler,
-#     PerformanceOptimizer
-# )
 from .exchange_utils import exchange_mapper, get_region_from_exchange, get_exchanges_from_region
 from .date_utils import DateUtils, get_shanghai_time
 from .cache import cache_manager
@@ -160,14 +151,6 @@ __all__ = [
     "RateLimiter",
     "api_rate_limiter",
     "data_download_limiter",
-
-    # 性能工具（暂时注释掉）
-    # "PerformanceMonitor",
-    # "ResourceMonitor",
-    # "performance_monitor",
-    # "resource_monitor",
-    # "MemoryProfiler",
-    # "PerformanceOptimizer",
 
     # 业务工具
     "exchange_mapper",

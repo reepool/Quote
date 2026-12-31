@@ -1,0 +1,4 @@
+# Quote System Optional Headed/Headless Browser Runtime Dependencies
+# Install alongside core: pip install -r requirements/core.txt -r requirements/browser.txt
+nodriver==0.50.3
+pyvirtualdisplay==3.0

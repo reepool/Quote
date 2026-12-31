@@ -12,10 +12,16 @@ the returned dir and must reclaim it on close via reclaim_nodriver_user_data_dir
 from __future__ import annotations
 
 import asyncio
+import contextlib
 import logging
 import shutil
-import tempfile
-from typing import Any, Optional, Tuple
+from typing import Any, AsyncIterator, Optional, Tuple
+
+from utils.native_runtime_supervisor import (
+    NativeResourcePool,
+    NativeRuntimeSupervisor,
+    get_native_runtime_supervisor,
+)
 
 logger = logging.getLogger(__name__)
 
@@ -70,6 +76,7 @@ async def start_nodriver_with_reclaim(
     user_data_dir_prefix: str = "uc_nodriver_",
     start_logger: Optional[logging.Logger] = None,
     log_prefix: str = "[NodriverSession]",
+    supervisor: Optional[NativeRuntimeSupervisor] = None,
     **start_kwargs: Any,
 ) -> Tuple[Any, str]:
     """Start nodriver with per-attempt leak reclamation.
@@ -83,10 +90,13 @@ async def start_nodriver_with_reclaim(
     except Exception as exc:  # pragma: no cover - optional dependency path
         raise RuntimeError("nodriver is required for headed browser sessions") from exc
     log = start_logger or logger
+    active_supervisor = supervisor or get_native_runtime_supervisor()
     total_attempts = 1 + max(0, int(retry_attempts))
     start_error: Optional[BaseException] = None
     for attempt in range(1, total_attempts + 1):
-        user_data_dir = tempfile.mkdtemp(prefix=user_data_dir_prefix)
+        user_data_dir = active_supervisor.create_temp_profile_dir(
+            prefix=user_data_dir_prefix
+        )
         try:
             browser = await asyncio.wait_for(
                 uc.start(user_data_dir=user_data_dir, **start_kwargs),
@@ -112,3 +122,56 @@ async def start_nodriver_with_reclaim(
     if start_error is None:  # pragma: no cover - loop always records the failure
         start_error = RuntimeError("nodriver start failed without error")
     raise start_error
+
+
+@contextlib.asynccontextmanager
+async def managed_nodriver_session(
+    *,
+    start_timeout_seconds: float,
+    retry_attempts: int = 2,
+    retry_backoff_seconds: float = 2.0,
+    user_data_dir_prefix: str = "uc_nodriver_",
+    acquire_timeout_seconds: Optional[float] = None,
+    start_logger: Optional[logging.Logger] = None,
+    log_prefix: str = "[NodriverSession]",
+    supervisor: Optional[NativeRuntimeSupervisor] = None,
+    **start_kwargs: Any,
+) -> AsyncIterator[Tuple[Any, str]]:
+    """Acquire a supervised browser slot, start nodriver, and always reclaim on exit."""
+    active_supervisor = supervisor or get_native_runtime_supervisor()
+    async with active_supervisor.acquire_slot_async(
+        NativeResourcePool.BROWSER,
+        timeout=acquire_timeout_seconds,
+    ):
+        browser, user_data_dir = await start_nodriver_with_reclaim(
+            start_timeout_seconds=start_timeout_seconds,
+            retry_attempts=retry_attempts,
+            retry_backoff_seconds=retry_backoff_seconds,
+            user_data_dir_prefix=user_data_dir_prefix,
+            start_logger=start_logger,
+            log_prefix=log_prefix,
+            supervisor=active_supervisor,
+            **start_kwargs,
+        )
+        try:
+            yield browser, user_data_dir
+        finally:
+            try:
+                stop = getattr(browser, "stop", None)
+                if callable(stop):
+                    maybe = stop()
+                    if asyncio.iscoroutine(maybe) or asyncio.isfuture(maybe):
+                        await maybe
+                else:
+                    close = getattr(browser, "close", None)
+                    if callable(close):
+                        maybe = close()
+                        if asyncio.iscoroutine(maybe) or asyncio.isfuture(maybe):
+                            await maybe
+            except Exception:
+                (start_logger or logger).debug(
+                    "%s browser stop failed during managed cleanup",
+                    log_prefix,
+                    exc_info=True,
+                )
+            reclaim_nodriver_user_data_dir(user_data_dir)

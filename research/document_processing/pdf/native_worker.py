@@ -9,6 +9,7 @@ write business state.
 from __future__ import annotations
 
 import atexit
+import contextlib
 import multiprocessing
 import os
 import queue
@@ -19,6 +20,12 @@ import time
 from concurrent.futures import Future
 from dataclasses import dataclass
 from typing import Any, Mapping, Sequence
+
+from utils.native_runtime_supervisor import (
+    NativeResourcePool,
+    NativeRuntimeTimeoutError,
+    get_native_runtime_supervisor,
+)
 
 NATIVE_WORKER_PROTOCOL = "quote-pdf-native-worker.v1"
 
@@ -182,6 +189,7 @@ class NativeWorkerPool:
         start_method: str = "spawn",
         max_restarts: int = 3,
         worker_target: Any = None,
+        supervisor: Any = None,
     ) -> None:
         if max_workers < 1 or queue_size < 1 or max_restarts < 0:
             raise ValueError("native worker pool limits must be positive")
@@ -193,6 +201,8 @@ class NativeWorkerPool:
         self.task_timeout_seconds = float(task_timeout_seconds)
         self.start_method = start_method
         self.max_restarts = int(max_restarts)
+        self._custom_worker_target = worker_target is not None
+        self._supervisor = supervisor
         self.worker_target = worker_target or _native_worker_main
         self._context = multiprocessing.get_context(start_method)
         self._condition = threading.Condition()
@@ -312,6 +322,21 @@ class NativeWorkerPool:
             slot.output_queue.close()
 
     def _run(self, task: Mapping[str, Any], *, timeout_seconds: float) -> tuple[dict[str, Any], ...]:
+        slot_ctx = (
+            contextlib.nullcontext()
+            if self._custom_worker_target
+            else (self._supervisor or get_native_runtime_supervisor()).acquire_slot(
+                NativeResourcePool.PDF_NATIVE,
+                timeout=self.queue_wait_seconds,
+            )
+        )
+        try:
+            with slot_ctx:
+                return self._run_with_pool_slot(task, timeout_seconds=timeout_seconds)
+        except NativeRuntimeTimeoutError as exc:
+            raise NativeWorkerFailure("native_worker_queue_timeout", str(exc)) from exc
+
+    def _run_with_pool_slot(self, task: Mapping[str, Any], *, timeout_seconds: float) -> tuple[dict[str, Any], ...]:
         slot = self._acquire()
         request_id = str(task["request_id"])
         messages: list[dict[str, Any]] = []

@@ -28,6 +28,10 @@ from research.providers.official_futures_pkg.html_helpers import (
     _looks_like_transient_challenge_shell,
     _looks_like_waf_challenge,
 )
+from utils.native_runtime_supervisor import (
+    NativeResourcePool,
+    get_native_runtime_supervisor,
+)
 from utils.proxy_patch_runtime import AkshareProxyLease, acquire_akshare_proxy_lease
 
 
@@ -119,6 +123,8 @@ class DceOfficialBrowserClient:
         self._browser: Any = None
         self._page: Any = None
         self._display: Any = None
+        self._supervisor = get_native_runtime_supervisor()
+        self._browser_slot_cm: Any = None
         self._active_user_data_dir: Optional[str] = None
         self._proxy_forwarder: Optional[DceBrowserProxyForwarder] = None
         self._pending_proxy_lease: Optional[AkshareProxyLease] = None
@@ -220,7 +226,12 @@ class DceOfficialBrowserClient:
             raise OfficialFuturesSourceUnavailable(
                 "DCE official browser client requires optional dependency nodriver"
             ) from exc
-        self._start_virtual_display_if_needed()
+        self._acquire_browser_slot()
+        try:
+            self._start_virtual_display_if_needed()
+        except BaseException:
+            self._release_browser_slot()
+            raise
         kwargs: Dict[str, Any] = {
             "headless": self.headless,
             "browser_args": list(self.browser_args),
@@ -879,11 +890,12 @@ class DceOfficialBrowserClient:
         self._browser = None
         self._page = None
         if self._display is not None:
-            try:
-                self._display.stop()
-            except Exception:
-                logger.debug("[OfficialFutures] DCE virtual display stop failed", exc_info=True)
+            self._supervisor.stop_virtual_display(
+                self._display,
+                log_prefix="[OfficialFutures] DCE",
+            )
         self._display = None
+        self._release_browser_slot()
         if self._proxy_forwarder is not None:
             self._proxy_forwarder.stop()
         self._proxy_forwarder = None
@@ -900,6 +912,19 @@ class DceOfficialBrowserClient:
                     user_data_dir,
                 )
 
+    def _acquire_browser_slot(self) -> None:
+        if self._browser_slot_cm is not None:
+            return
+        slot_cm = self._supervisor.acquire_slot(NativeResourcePool.BROWSER)
+        slot_cm.__enter__()
+        self._browser_slot_cm = slot_cm
+
+    def _release_browser_slot(self) -> None:
+        slot_cm = self._browser_slot_cm
+        self._browser_slot_cm = None
+        if slot_cm is not None:
+            slot_cm.__exit__(None, None, None)
+
     def _start_virtual_display_if_needed(self) -> None:
         if self._display is not None:
             return
@@ -909,15 +934,6 @@ class DceOfficialBrowserClient:
         if not use_display:
             return
         try:
-            from pyvirtualdisplay import Display
-        except Exception as exc:  # pragma: no cover - optional dependency path
-            raise OfficialFuturesSourceUnavailable(
-                "DCE official browser client needs pyvirtualdisplay when no DISPLAY is available"
-            ) from exc
-        old_displayfd = os.environ.get("PYVIRTUALDISPLAY_DISPLAYFD")
-        if self.xvfb_disable_displayfd:
-            os.environ["PYVIRTUALDISPLAY_DISPLAYFD"] = "0"
-        try:
             logger.info(
                 "[OfficialFutures] DCE virtual display start size=%s retries=%s "
                 "disable_displayfd=%s extra_args=%s",
@@ -926,17 +942,22 @@ class DceOfficialBrowserClient:
                 self.xvfb_disable_displayfd,
                 self.xvfb_extra_args,
             )
-            self._display = Display(
+            self._display = self._supervisor.start_virtual_display(
                 visible=False,
                 size=self.display_size,
                 retries=self.xvfb_retries,
                 extra_args=self.xvfb_extra_args,
+                disable_displayfd=self.xvfb_disable_displayfd,
+                log_prefix="[OfficialFutures] DCE",
             )
-            self._display.start()
             logger.info(
                 "[OfficialFutures] DCE virtual display started display=%s",
                 getattr(self._display, "new_display_var", os.environ.get("DISPLAY")),
             )
+        except ImportError as exc:  # pragma: no cover - optional dependency path
+            raise OfficialFuturesSourceUnavailable(
+                "DCE official browser client needs pyvirtualdisplay when no DISPLAY is available"
+            ) from exc
         except Exception as exc:
             logger.warning(
                 "[OfficialFutures] DCE virtual display start failed size=%s retries=%s "
@@ -948,8 +969,3 @@ class DceOfficialBrowserClient:
             )
             self._display = None
             raise
-        finally:
-            if old_displayfd is None:
-                os.environ.pop("PYVIRTUALDISPLAY_DISPLAYFD", None)
-            else:
-                os.environ["PYVIRTUALDISPLAY_DISPLAYFD"] = old_displayfd

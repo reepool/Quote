@@ -428,9 +428,9 @@ Quote 承载持续运行的自动化采集、对账、回补与量化研究 API 
 | `ARCH-23` | Stage 0 | 5 项 CI 架构适应度门禁（以 `b9365521` 为棘轮基线）、修复 CI 分支与测试基线 | `archive/2026-12-30-establish-architecture-fitness-gates-and-repo-hygiene`（Stage 0A） | **`archived`** |
 | `ARCH-24` | Stage 0/4 | 仓库卫生清理与终期兼容入口退场（原 W1 已归档、索引已切至本文） | `archive/2026-12-30-establish-architecture-fitness-gates-and-repo-hygiene`（Stage 0A 卫生已归档）；`complete-concurrency-security-api-contracts-and-sunset`（Stage 4B 终期退场就绪） | **`partial`** |
 | `ARCH-25` | Stage 1 | 主数据 universe 权威边界、去日更隐式刷主数据与 `SyncMode` 收敛 | `archive/2026-12-30-unify-core-domain-primitives-and-governance-contracts`（Stage 1A） | **`archived`** |
-| `ARCH-26` | Stage 3 | 复用 `pdf/native_worker` + `nodriver_session` 建原生运行时监管 + 双进程/多 worker 边界 | `harden-native-runtime-dependencies-and-storage-lifecycle`（Stage 3C） | `ready` |
+| `ARCH-26` | Stage 3 | 复用 `pdf/native_worker` + `nodriver_session` 建原生运行时监管 + 双进程/多 worker 边界 | `archive/2026-12-31-harden-native-runtime-dependencies-and-storage-lifecycle`（Stage 3C：`utils/native_runtime_supervisor.py` 统一监管 + `validate_deployment_topology` 多 worker 强校验 + 双进程角色锁分离 + `docs/operations/deployment_topology_runbook.md`） | **`archived`** |
 | `ARCH-27` | Stage 4 | API 错误信封收敛、单一版本号与 `POST /data/validate` 处置 | `complete-concurrency-security-api-contracts-and-sunset`（Stage 4B） | `ready` |
-| `ARCH-28` | Stage 0/3 | 依赖分层去幽灵依赖、悬空日志/监控修正与磁盘容量全生命周期治理 | `archive/2026-12-30-establish-architecture-fitness-gates-and-repo-hygiene`（Stage 0A 日志已归档）；`archive/2026-12-30-optimize-cold-startup-and-runtime-bootstrap`（Stage 0B 监控去 sleep 已归档）；`harden-native-runtime-dependencies-and-storage-lifecycle`（Stage 3C 依赖与磁盘就绪） | **`partial`** |
+| `ARCH-28` | Stage 0/3 | 依赖分层去幽灵依赖、悬空日志/监控修正与磁盘容量全生命周期治理 | `archive/2026-12-30-establish-architecture-fitness-gates-and-repo-hygiene`（Stage 0A 日志）；`archive/2026-12-30-optimize-cold-startup-and-runtime-bootstrap`（Stage 0B 监控去 sleep）；`archive/2026-12-31-harden-native-runtime-dependencies-and-storage-lifecycle`（Stage 3C：`requirements/*.txt` + `pyproject.toml` 分层去幽灵依赖 + 退役 `performance_utils`/`performance_monitoring` + `utils/storage_lifecycle.py` 非阻塞 WAL/磁盘/TTL 治理） | **`archived`** |
 
 ### 9.2 移动目标例外登记表
 

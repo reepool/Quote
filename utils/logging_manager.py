@@ -189,9 +189,6 @@ class LoggingManager:
             # 配置模块特定的日志级别
             self._configure_module_loggers(logging_config.modules)
 
-            # 配置性能监控
-            self._configure_performance_monitoring(logging_config.performance_monitoring)
-
             return logging_config
 
         except Exception as e:
@@ -216,20 +213,6 @@ class LoggingManager:
                 logger = self.get_logger(module_name)
                 level = self._safe_get_config(module_config, 'level', 'INFO')
                 logger.setLevel(getattr(logging, level.upper()))
-
-    def _configure_performance_monitoring(self, perf_config: Any):
-        """配置性能监控"""
-        enabled = self._safe_get_config(perf_config, 'enabled', True)
-
-        # 可以在这里根据配置启用/禁用性能监控功能
-        if not enabled:
-            # 禁用性能监控的相关功能
-            pass
-
-        # 设置慢操作阈值 - 字段名在dataclass中是 slow_operation_threshold
-        threshold = self._safe_get_config(perf_config, 'slow_operation_threshold', 1.0)
-        # 可以将这个值存储起来供装饰器使用
-        self._slow_operation_threshold = threshold
 
     def _clear_handlers(self, logger: logging.Logger):
         """清除现有处理器"""
@@ -701,7 +684,6 @@ def initialize_logging(use_config_file: bool = True):
             print(f"  - Log level: {getattr(logging_config, 'level', 'INFO')}")
             print(f"  - File logging: {getattr(logging_config.file_config, 'enabled', True) if hasattr(logging_config.file_config, 'enabled') else logging_config.file_config.get('enabled', True) if isinstance(logging_config.file_config, dict) else True}")
             print(f"  - Console logging: {getattr(logging_config.console_config, 'enabled', True) if hasattr(logging_config.console_config, 'enabled') else logging_config.console_config.get('enabled', True) if isinstance(logging_config.console_config, dict) else True}")
-            print(f"  - Performance monitoring: {getattr(logging_config.performance_monitoring, 'enabled', True) if hasattr(logging_config.performance_monitoring, 'enabled') else logging_config.performance_monitoring.get('enabled', True) if isinstance(logging_config.performance_monitoring, dict) else True}")
         else:
             # 使用默认配置初始化
             logging_manager.configure()

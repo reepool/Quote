@@ -71,12 +71,6 @@ class ConsoleLoggingConfig:
     colored: bool = True
 
 @dataclass
-class PerformanceConfig:
-    """性能监控配置"""
-    enabled: bool = True
-    slow_operation_threshold: float = 1.0
-
-@dataclass
 class LoggingConfig:
     """完整日志配置"""
     level: str = "INFO"
@@ -85,7 +79,6 @@ class LoggingConfig:
     file_config: FileLoggingConfig = field(default_factory=FileLoggingConfig)
     console_config: ConsoleLoggingConfig = field(default_factory=ConsoleLoggingConfig)
     modules: Dict[str, LoggingModuleConfig] = field(default_factory=dict)
-    performance_monitoring: PerformanceConfig = field(default_factory=PerformanceConfig)
 
 @dataclass
 class DatabaseConfig:
@@ -491,13 +484,6 @@ class UnifiedConfigManager:
                     colored=console_data.get('colored', True)
                 )
 
-                # 解析性能监控配置
-                perf_data = logging_data.get('performance_monitoring', {})
-                perf_config = PerformanceConfig(
-                    enabled=perf_data.get('enabled', True),
-                    slow_operation_threshold=perf_data.get('slow_operation_threshold', 1.0)
-                )
-
                 # 解析模块配置
                 modules_data = logging_data.get('modules', {})
                 modules = {}
@@ -512,7 +498,6 @@ class UnifiedConfigManager:
                     file_config=file_config,
                     console_config=console_config,
                     modules=modules,
-                    performance_monitoring=perf_config
                 )
             except Exception as e:
                 config_logger.error(f"Failed to parse logging config: {e}")

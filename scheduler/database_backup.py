@@ -16,6 +16,8 @@ from pathlib import Path
 from typing import Any, Awaitable, Callable, Dict, Iterable, List, Optional
 from contextlib import closing
 
+from utils.storage_lifecycle import check_disk_headroom
+
 
 BACKUP_STATUS_SUCCESS = "success"
 BACKUP_STATUS_FAILED = "failed"
@@ -483,12 +485,20 @@ class DatabaseBackupService:
                 )
 
     def _validate_free_space(self, backup_directory: Path, total_source_size: int) -> None:
-        usage = shutil.disk_usage(backup_directory)
         required = int(total_source_size * self.config.performance.min_free_space_multiplier)
-        if usage.free < required:
+        report = check_disk_headroom(
+            backup_directory,
+            min_free_gb=required / (1024 ** 3),
+            min_free_pct=0.0,
+        )
+        if report.free_bytes < required:
             raise RuntimeError(
-                f"insufficient backup target space: required={required} available={usage.free}"
+                f"insufficient backup target space: required={required} available={report.free_bytes}"
             )
+        advisory = check_disk_headroom(backup_directory)
+        if not advisory.ok:
+            for alert in advisory.alerts:
+                self.logger.warning("[DatabaseBackup] %s", alert)
 
     def _backup_sqlite_sync(self, source: DatabaseBackupSource, backup_path: Path) -> None:
         backup_path.parent.mkdir(parents=True, exist_ok=True)

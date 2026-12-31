@@ -1,0 +1,48 @@
+# Quote System Core Runtime Dependencies
+# Install with: pip install -r requirements/core.txt
+# Optional roles: requirements/ocr.txt, requirements/browser.txt, requirements/dev.txt
+
+# Core Framework
+fastapi==0.115.0
+uvicorn[standard]==0.34.0
+
+# Database
+sqlalchemy==2.0.25
+aiosqlite==0.20.0
+
+# Data Processing
+pandas==2.2.3
+numpy==1.26.4
+openpyxl==3.1.5
+pypdf>=4.0.0
+pypdfium2==5.13.0
+
+# API and Serialization
+pydantic==2.11.0
+jsonschema==4.23.0
+python-multipart==0.0.9
+
+# Task Scheduling
+apscheduler==3.10.4
+
+# Data Sources
+yfinance==1.9.0
+akshare==1.21.3
+akshare-proxy-patch==0.5.0
+aiohttp>=3.11.13
+urllib3>=2.0,<3.0
+baostock
+pytdxdata==1.0.1
+telethon
+curl_cffi==0.18.0
+
+# Date and Time
+python-dateutil==2.9.0.post0
+holidays==0.94
+
+# Configuration and Logging
+python-dotenv==1.0.1
+
+# Async and System Support
+anyio>=4.5.0,<5.0.0
+psutil==6.1.0

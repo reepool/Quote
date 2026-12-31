@@ -390,17 +390,29 @@ class BusinessProfilePdfArtifactExtractor:
                 parameter_hash=parameter_hash,
                 failure_class="unsupported_engine_profile",
             )
-        result = build_router(profile).parse(
-            PdfParseRequest(
-                content=content_bytes,
-                profile=profile,
-                target_pages=tuple(sorted(target_pages)),
-                ocr_mode=ocr_mode,
-                recovery_policy=recovery_policy,
-                cache_backend=cache_backend,
-                mode_budget=mode_budget,
+        from utils.native_runtime_supervisor import NativeRuntimeTimeoutError
+
+        try:
+            result = build_router(profile).parse(
+                PdfParseRequest(
+                    content=content_bytes,
+                    profile=profile,
+                    target_pages=tuple(sorted(target_pages)),
+                    ocr_mode=ocr_mode,
+                    recovery_policy=recovery_policy,
+                    cache_backend=cache_backend,
+                    mode_budget=mode_budget,
+                )
             )
-        )
+        except NativeRuntimeTimeoutError as exc:
+            return self._failure_artifact(
+                source_file_id=source_file_id,
+                source_pdf_path=source_pdf_path,
+                source_content_hash=content_hash,
+                parameter_hash=parameter_hash,
+                failure_class="ocr_timeout" if ocr_mode != "none" else "native_worker_queue_timeout",
+                error=exc,
+            )
         if result.has_unrecovered_failure:
             worker_failure = next(
                 (item for item in result.diagnostics if item.code.startswith("native_worker_")),

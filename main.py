@@ -193,6 +193,8 @@ class QuoteSystem:
         except Exception as e:
             api_logger.error(f"[Main] API server error: {e}")
             raise
+        finally:
+            self.process_manager.cleanup(self.service_name)
 
     async def start_full_system(self, host: str = None, port: int = None):
         """启动完整系统（调度器 + API服务）"""
@@ -1349,10 +1351,13 @@ async def main():
         # 创建系统实例
         system = QuoteSystem()
 
-        # 对于需要单实例检查的命令，先检查进程状态
+        # 对于需要单实例检查的命令，先校验部署拓扑再按角色获取锁
         if args.command in ['full', 'scheduler', 'api']:
-            # 在初始化前检查单实例
-            if not system.process_manager.check_single_instance("QuoteSystem"):
+            from runtime.bootstrap import validate_deployment_topology
+            validate_deployment_topology(args.command)
+            role_name = {"full": "QuoteSystem", "scheduler": "scheduler", "api": "api_server"}[args.command]
+            system.service_name = role_name
+            if not system.process_manager.check_single_instance(role_name):
                 _get_export("scheduler_logger").error("[Main] Another instance is already running. Exiting...")
                 return
 

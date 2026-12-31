@@ -1,0 +1,72 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "quote-system"
+version = "1.0.0"
+description = "Local-first modular monolith quantitative research system for A-share and HK markets"
+requires-python = ">=3.10"
+dependencies = [
+    "fastapi==0.115.0",
+    "uvicorn[standard]==0.34.0",
+    "sqlalchemy==2.0.25",
+    "aiosqlite==0.20.0",
+    "pandas==2.2.3",
+    "numpy==1.26.4",
+    "openpyxl==3.1.5",
+    "pypdf>=4.0.0",
+    "pypdfium2==5.13.0",
+    "pydantic==2.11.0",
+    "jsonschema==4.23.0",
+    "python-multipart==0.0.9",
+    "apscheduler==3.10.4",
+    "yfinance==1.9.0",
+    "akshare==1.21.3",
+    "akshare-proxy-patch==0.5.0",
+    "aiohttp>=3.11.13",
+    "urllib3>=2.0,<3.0",
+    "baostock",
+    "pytdxdata==1.0.1",
+    "telethon",
+    "curl_cffi==0.18.0",
+    "python-dateutil==2.9.0.post0",
+    "holidays==0.94",
+    "python-dotenv==1.0.1",
+    "anyio>=4.5.0,<5.0.0",
+    "psutil==6.1.0",
+]
+
+[project.optional-dependencies]
+ocr = [
+    "paddlepaddle==3.3.1",
+    "paddleocr==3.7.0",
+    "pdf-inspector==1.17.0",
+]
+browser = [
+    "nodriver==0.50.3",
+    "pyvirtualdisplay==3.0",
+]
+dev = [
+    "pytest==8.3.4",
+    "pytest-asyncio==0.25.0",
+    "httpx==0.28.1",
+    "mypy==1.13.0",
+    "black==24.10.0",
+    "flake8==7.1.1",
+    "isort==5.13.2",
+]
+all = [
+    "paddlepaddle==3.3.1",
+    "paddleocr==3.7.0",
+    "pdf-inspector==1.17.0",
+    "nodriver==0.50.3",
+    "pyvirtualdisplay==3.0",
+    "pytest==8.3.4",
+    "pytest-asyncio==0.25.0",
+    "httpx==0.28.1",
+    "mypy==1.13.0",
+    "black==24.10.0",
+    "flake8==7.1.1",
+    "isort==5.13.2",
+]

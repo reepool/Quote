@@ -19,7 +19,6 @@ import json
 import logging
 import os
 import shutil
-import tempfile
 import threading
 import time
 from typing import Any, Callable, Mapping, MutableMapping, Optional
@@ -27,10 +26,8 @@ from urllib.parse import parse_qsl, urlencode, urlparse, urlunparse
 
 import requests
 
-from research.providers.nodriver_session import (
-    reclaim_nodriver_user_data_dir,
-    start_nodriver_with_reclaim,
-)
+from research.providers.nodriver_session import reclaim_nodriver_user_data_dir, start_nodriver_with_reclaim
+from utils.native_runtime_supervisor import NativeResourcePool, get_native_runtime_supervisor
 from utils.proxy_patch_runtime import request_with_akshare_proxy
 
 
@@ -697,7 +694,7 @@ class _NodriverPageSession:
         self._download_path = None
         started = time.monotonic()
         try:
-            download_dir = tempfile.mkdtemp(prefix="cninfo-headed-static-")
+            download_dir = get_native_runtime_supervisor().create_temp_profile_dir(prefix="cninfo-headed-static-")
             self._download_dir = download_dir
             extra = await self._open_static_document_tab(url, timeout=timeout)
             await self._wait_static_document(timeout)
@@ -1392,6 +1389,8 @@ class CninfoHeadedChromeAccess:
         self._environ = environ
         self._display_factory = display_factory
         self._display: Any = None
+        self._supervisor = get_native_runtime_supervisor()
+        self._browser_slot_cm: Any = None
         self._started_display = False
         self._display_ready = False
         self._prefer_proxy = False
@@ -1444,12 +1443,16 @@ class CninfoHeadedChromeAccess:
                 if callable(closer):
                     closer()
             if self._started_display and self._display is not None:
-                stopper = getattr(self._display, "stop", None)
-                if callable(stopper):
-                    stopper()
+                self._supervisor.stop_virtual_display(self._display, log_prefix="[CninfoHeadedChrome]")
             self._display = None
             self._started_display = False
             self._display_ready = False
+            self._release_browser_slot()
+
+    def _release_browser_slot(self) -> None:
+        if self._browser_slot_cm is not None:
+            slot_cm, self._browser_slot_cm = self._browser_slot_cm, None
+            slot_cm.__exit__(None, None, None)
 
     def _request_locked(self, method: str, url: str, **kwargs: Any) -> CninfoAccessResponse:
         if self._prefer_proxy:
@@ -1611,10 +1614,18 @@ class CninfoHeadedChromeAccess:
             return
         if self._chrome_unusable:
             raise _ChromeUnusable("headed Chrome is unusable on this instance")
-        self._ensure_display()
-        if self._page is None:
-            self._page = self._make_page_session()
-        self._start_homepage_with_restart()
+        if self._injected_page_session is None and self._browser_slot_cm is None:
+            slot_cm = self._supervisor.acquire_slot(NativeResourcePool.BROWSER)
+            slot_cm.__enter__()
+            self._browser_slot_cm = slot_cm
+        try:
+            self._ensure_display()
+            if self._page is None:
+                self._page = self._make_page_session()
+            self._start_homepage_with_restart()
+        except Exception:
+            self._release_browser_slot()
+            raise
 
     def _start_homepage_with_restart(self) -> None:
         last_error: Optional[BaseException] = None
@@ -1666,23 +1677,12 @@ class CninfoHeadedChromeAccess:
         self._started_display = self._display is not None
 
     def _start_real_xvfb(self) -> Any:
-        old_displayfd = os.environ.get("PYVIRTUALDISPLAY_DISPLAYFD")
-        os.environ["PYVIRTUALDISPLAY_DISPLAYFD"] = "0"
         try:
-            from pyvirtualdisplay import Display
-        except Exception as exc:
-            raise _ChromeUnusable(
-                "CNInfo headed Chrome needs pyvirtualdisplay when DISPLAY is unset"
-            ) from exc
-        try:
-            display = Display(visible=False, size=(1920, 1080))
-            display.start()
-            return display
-        finally:
-            if old_displayfd is None:
-                os.environ.pop("PYVIRTUALDISPLAY_DISPLAYFD", None)
-            else:
-                os.environ["PYVIRTUALDISPLAY_DISPLAYFD"] = old_displayfd
+            return self._supervisor.start_virtual_display(
+                visible=False, size=(1920, 1080), disable_displayfd=True, log_prefix="[CninfoHeadedChrome]"
+            )
+        except ImportError as exc:
+            raise _ChromeUnusable("CNInfo headed Chrome needs pyvirtualdisplay when DISPLAY is unset") from exc
 
     def _in_page_request(self, method: str, url: str, **kwargs: Any) -> Optional[dict[str, Any]]:
         fetch_kwargs = self._fetch_kwargs(url, **kwargs)

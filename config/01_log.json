@@ -82,12 +82,6 @@
         "level": "INFO",
         "enabled": true
       }
-    },
-    "performance_monitoring": {
-      "enabled": true,
-      "slow_operation_threshold_seconds": 2.0,
-      "log_memory_usage": true,
-      "collect_metrics": true
     }
   }
 }
