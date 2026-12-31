@@ -12,7 +12,7 @@ from fastapi.responses import FileResponse, JSONResponse, StreamingResponse
 import pandas as pd
 import io
 
-from data_manager import data_manager
+from data_manager import DataManager, data_manager
 from database.connection import db_workload_context
 from utils.code_utils import convert_to_database_format
 from utils.validation import QueryValidator, DataValidator
@@ -490,29 +490,30 @@ async def get_instrument_by_symbol(symbol: str):
         raise HTTPException(status_code=500, detail=f"Failed to get instrument: {str(e)}")
 
 
-def _resolve_adjustment_factor_series_version(
-    requested: Optional[str],
-) -> str:
-    """Resolve the active canonical version and fail on invalid activation."""
+def _ca_read_service():
+    from corporate_actions import CorporateActionReadService
+    if isinstance(data_manager, DataManager) and hasattr(type(data_manager), "corporate_action_read_service"):
+        return data_manager.corporate_action_read_service
+    return CorporateActionReadService(getattr(data_manager, "db_ops", None))
 
+def _ca_review_target(method_name: str):
+    inst = getattr(data_manager, "__dict__", {})
+    if isinstance(data_manager, DataManager) and hasattr(type(data_manager), "corporate_action_review_service") and method_name not in inst:
+        return getattr(data_manager.corporate_action_review_service, method_name)
+    return getattr(data_manager, method_name)
+
+def _resolve_adjustment_factor_series_version(requested: Optional[str]) -> str:
+    """Resolve the active canonical version and fail on invalid activation."""
     explicit = _normalize_optional_query(requested)
     if explicit:
         return str(explicit)
-    governance, activation = (
-        data_manager._effective_adjustment_factor_governance()
-    )
-    if not explicit and activation.get("error"):
-        raise HTTPException(
-            status_code=503,
-            detail=(
-                "canonical factor activation is invalid: "
-                + str(activation["error"])
-            ),
-        )
-    return str(
-        governance.get("canonical_series_version")
-        or "a_share_cninfo_primary_v1"
-    )
+    if isinstance(data_manager, DataManager) and hasattr(type(data_manager), "corporate_action_read_service") and "_effective_adjustment_factor_governance" not in getattr(data_manager, "__dict__", {}):
+        governance, activation = _ca_read_service().effective_adjustment_factor_governance()
+    else:
+        governance, activation = data_manager._effective_adjustment_factor_governance()
+    if activation.get("error"):
+        raise HTTPException(status_code=503, detail="canonical factor activation is invalid: " + str(activation["error"]))
+    return str(governance.get("canonical_series_version") or "a_share_cninfo_primary_v1")
 
 
 @router.get(
@@ -3597,7 +3598,7 @@ async def get_xdxr_audit_events(
         str(validation_result).strip() if validation_result else None
     )
 
-    page = await data_manager.db_ops.get_tdx_audit_factors(
+    page = await _ca_read_service().get_tdx_audit_factors(
         instrument_id=normalized_instrument_id,
         start_date=start_date,
         end_date=end_date,
@@ -3637,7 +3638,7 @@ async def get_adjustment_factor_observations(
         convert_to_database_format(str(instrument_id).strip())
         if _normalize_optional_query(instrument_id) else None
     )
-    page = await data_manager.db_ops.get_adjustment_factor_observations(
+    page = await _ca_read_service().get_adjustment_factor_observations(
         instrument_id=normalized_id,
         source=_normalize_optional_query(source),
         source_profile=_normalize_optional_query(source_profile),
@@ -3689,7 +3690,7 @@ async def get_official_corporate_action_observations(
             status_code=400,
             detail="end_date must be greater than or equal to start_date",
         )
-    page = await data_manager.db_ops.get_corporate_action_observations(
+    page = await _ca_read_service().get_corporate_action_observations(
         instrument_id=normalized_id,
         source=_normalize_optional_query(source),
         source_profile=_normalize_optional_query(source_profile),
@@ -3735,7 +3736,7 @@ async def get_official_corporate_action_coverage(
         convert_to_database_format(str(instrument_id).strip())
         if _normalize_optional_query(instrument_id) else None
     )
-    page = await data_manager.db_ops.get_corporate_action_instrument_status_page(
+    page = await _ca_read_service().get_corporate_action_instrument_status_page(
         instrument_id=normalized_id,
         source_profile=_normalize_optional_query(source_profile),
         coverage_status=_normalize_optional_query(coverage_status),
@@ -3773,7 +3774,7 @@ async def get_corporate_action_effective_date_evidence(
         convert_to_database_format(str(instrument_id).strip())
         if _normalize_optional_query(instrument_id) else None
     )
-    page = await data_manager.db_ops.get_corporate_action_effective_date_evidence(
+    page = await _ca_read_service().get_corporate_action_effective_date_evidence(
         instrument_id=normalized_id,
         source_event_key=_normalize_optional_query(source_event_key),
         source_profile=_normalize_optional_query(source_profile),
@@ -3819,7 +3820,7 @@ async def get_corporate_action_resolution_states(
     )
     normalized_state = _normalize_optional_query(resolution_state)
     normalized_action = _normalize_optional_query(next_action)
-    page = await data_manager.db_ops.get_corporate_action_resolution_states(
+    page = await _ca_read_service().get_corporate_action_resolution_states(
         instrument_id=normalized_id,
         source_event_key=_normalize_optional_query(source_event_key),
         resolution_state=normalized_state,
@@ -3859,7 +3860,7 @@ async def get_corporate_action_document_artifacts(
     offset: int = Query(0, ge=0),
 ):
     """Query immutable official documents and page-level extraction lineage."""
-    page = await data_manager.db_ops.get_corporate_action_document_bundle(
+    page = await _ca_read_service().get_corporate_action_document_bundle(
         announcement_id=_normalize_optional_query(announcement_id),
         content_hash=_normalize_optional_query(content_hash),
         source_event_key=_normalize_optional_query(source_event_key),
@@ -3895,7 +3896,7 @@ async def get_corporate_action_llm_analyses(
         convert_to_database_format(str(instrument_id).strip())
         if _normalize_optional_query(instrument_id) else None
     )
-    page = await data_manager.db_ops.get_corporate_action_llm_analyses(
+    page = await _ca_read_service().get_corporate_action_llm_analyses(
         instrument_id=normalized_id,
         source_event_key=_normalize_optional_query(source_event_key),
         validation_status=_normalize_optional_query(validation_status),
@@ -3943,7 +3944,7 @@ async def get_corporate_action_resolution_review_queue(
         normalized_tier == "machine_rework"
     )
     try:
-        page = await data_manager.db_ops.get_corporate_action_review_queue(
+        page = await _ca_read_service().get_corporate_action_review_queue(
             instrument_id=normalized_id,
             validation_status=_normalize_optional_query(validation_status),
             review_tier=normalized_tier,
@@ -3990,7 +3991,7 @@ async def get_corporate_action_resolution_reviews(
     offset: int = Query(0, ge=0),
 ):
     """Query governed human or system review lineage without changing state."""
-    page = await data_manager.db_ops.get_corporate_action_resolution_reviews(
+    page = await _ca_read_service().get_corporate_action_resolution_reviews(
         source_event_key=_normalize_optional_query(source_event_key),
         decision=_normalize_optional_query(decision),
         limit=int(_query_default(limit, 100)),
@@ -4024,7 +4025,7 @@ async def get_corporate_action_resolved_terms(
         convert_to_database_format(str(instrument_id).strip())
         if _normalize_optional_query(instrument_id) else None
     )
-    page = await data_manager.db_ops.get_corporate_action_resolved_terms_page(
+    page = await _ca_read_service().get_corporate_action_resolved_terms_page(
         instrument_id=normalized_id,
         source_event_key=_normalize_optional_query(source_event_key),
         active_only=bool(_query_default(active_only, True)),
@@ -4050,7 +4051,7 @@ async def get_corporate_action_resolved_terms(
 async def review_corporate_action_resolution(payload: Dict[str, Any] = Body(...)):
     """Explicitly review one validated candidate; never edits the raw CNInfo row."""
     try:
-        return await data_manager.review_cninfo_corporate_action_resolution(dict(payload))
+        return await _ca_review_target("review_cninfo_corporate_action_resolution")(dict(payload))
     except ValueError as exc:
         raise HTTPException(status_code=400, detail=str(exc)) from exc
 
@@ -4064,9 +4065,7 @@ async def review_corporate_action_asymmetric_override(
 ):
     """Apply an explicit CNInfo asymmetric correction from persisted data."""
     try:
-        return await data_manager.review_cninfo_asymmetric_manual_override(
-            dict(payload)
-        )
+        return await _ca_review_target("review_cninfo_asymmetric_manual_override")(dict(payload))
     except ValueError as exc:
         raise HTTPException(status_code=400, detail=str(exc)) from exc
 
@@ -4080,9 +4079,7 @@ async def review_corporate_action_resolutions_batch(
 ):
     """Review up to 100 quick-review candidates with per-item results."""
     try:
-        return await data_manager.review_cninfo_corporate_action_resolutions_batch(
-            dict(payload)
-        )
+        return await _ca_review_target("review_cninfo_corporate_action_resolutions_batch")(dict(payload))
     except ValueError as exc:
         raise HTTPException(status_code=400, detail=str(exc)) from exc
 
@@ -4106,7 +4103,7 @@ async def get_canonical_adjustment_factors(
         if _normalize_optional_query(instrument_id) else None
     )
     version = _resolve_adjustment_factor_series_version(series_version)
-    page = await data_manager.db_ops.get_canonical_adjustment_factor_page(
+    page = await _ca_read_service().get_canonical_adjustment_factor_page(
         series_version=version,
         instrument_id=normalized_id,
         start_date=_normalize_optional_query(start_date),
@@ -4137,7 +4134,7 @@ async def get_adjustment_factor_quality(
 ):
     """Query canonical series quality and promotion eligibility."""
     version = _resolve_adjustment_factor_series_version(series_version)
-    report = await data_manager.db_ops.get_adjustment_factor_series_quality(
+    report = await _ca_read_service().get_adjustment_factor_series_quality(
         version
     )
     if report is None:
@@ -4170,7 +4167,7 @@ async def get_adjustment_factor_decisions(
         if _normalize_optional_query(instrument_id)
         else None
     )
-    page = await data_manager.db_ops.get_adjustment_factor_decision_page(
+    page = await _ca_read_service().get_adjustment_factor_decision_page(
         series_version=version,
         instrument_id=normalized_id,
         confidence=_normalize_optional_query(confidence),
@@ -4331,10 +4328,10 @@ async def get_daily_quotes(
         }
         if needs_adjust:
             # 从缓存或 DB 加载复权因子
-            if hasattr(data_manager, "get_cached_adjustment_factor_bundle"):
-                factor_bundle = await data_manager.get_cached_adjustment_factor_bundle(
-                    actual_instrument_id
-                )
+            if isinstance(data_manager, DataManager) and hasattr(type(data_manager), "corporate_action_read_service") and "get_cached_adjustment_factor_bundle" not in getattr(data_manager, "__dict__", {}):
+                factor_bundle = await _ca_read_service().get_cached_adjustment_factor_bundle(actual_instrument_id)
+            elif hasattr(data_manager, "get_cached_adjustment_factor_bundle"):
+                factor_bundle = await data_manager.get_cached_adjustment_factor_bundle(actual_instrument_id)
             else:
                 factor_bundle = {
                     "factors": await data_manager.get_cached_adjustment_factors(

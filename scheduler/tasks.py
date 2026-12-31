@@ -25,7 +25,7 @@ from .database_backup import (
     DatabaseBackupRunResult,
     DatabaseBackupService,
 )
-from data_manager import data_manager
+from data_manager import DataManager, data_manager
 from instrument_master_governance import MasterGovernanceRequirement
 from utils.date_utils import DateUtils, get_shanghai_time
 from utils.cache import cache_manager
@@ -694,6 +694,13 @@ def _format_a_share_historical_backfill_report(result: Dict[str, Any]) -> str:
         + extras
     )
 
+
+def _ca_task_target(service_prop: str, method_name: str):
+    """Route directly to corporate_actions/ services while honoring test overrides."""
+    inst = getattr(data_manager, "__dict__", {})
+    if isinstance(data_manager, DataManager) and hasattr(type(data_manager), service_prop) and method_name not in inst:
+        return getattr(getattr(data_manager, service_prop), method_name)
+    return getattr(data_manager, method_name)
 
 def _format_a_share_corporate_action_validation_report(
     result: Dict[str, Any],
@@ -6393,7 +6400,7 @@ class ScheduledTasks:
                         corporate_totals['chunks_resumed'] += 1
                         corporate_totals['chunks_completed'] += 1
                         continue
-                    chunk_result = await data_manager.backfill_tdx_xdxr_history(
+                    chunk_result = await _ca_task_target("corporate_action_observation_service", "backfill_tdx_xdxr_history")(
                         exchanges=[exchange],
                         start_date=parameters['start_date'],
                         end_date=parameters['end_date'],
@@ -6501,7 +6508,7 @@ class ScheduledTasks:
             elif corporate_selected:
                 completeness_ids = sorted(set(candidate_universe_ids))
                 pending_summary = (
-                    await data_manager.get_tdx_xdxr_pending_factor_summary(
+                    await _ca_task_target("corporate_action_read_service", "get_tdx_xdxr_pending_factor_summary")(
                         start_date=parameters['start_date'],
                         end_date=parameters['end_date'],
                         instrument_ids=completeness_ids,
@@ -6542,7 +6549,7 @@ class ScheduledTasks:
                             for instrument_id in pending_ids
                             if instrument_id in frozen_by_id
                         }) or parameters['exchanges']
-                        redrive_result = await data_manager.backfill_tdx_xdxr_history(
+                        redrive_result = await _ca_task_target("corporate_action_observation_service", "backfill_tdx_xdxr_history")(
                             exchanges=repair_exchanges,
                             start_date=parameters['start_date'],
                             end_date=parameters['end_date'],
@@ -6555,7 +6562,7 @@ class ScheduledTasks:
                             dry_run=False,
                         )
                         pending_summary = (
-                            await data_manager.get_tdx_xdxr_pending_factor_summary(
+                            await _ca_task_target("corporate_action_read_service", "get_tdx_xdxr_pending_factor_summary")(
                                 start_date=parameters['start_date'],
                                 end_date=parameters['end_date'],
                                 instrument_ids=completeness_ids,
@@ -6599,7 +6606,7 @@ class ScheduledTasks:
                             'redrive_result': redrive_result,
                         }
 
-                reconciliation = await data_manager.reconcile_tdx_xdxr_history(
+                reconciliation = await _ca_task_target("corporate_action_observation_service", "reconcile_tdx_xdxr_history")(
                     start_date=parameters['start_date'],
                     end_date=parameters['end_date'],
                     instrument_ids=completeness_ids,
@@ -6872,7 +6879,7 @@ class ScheduledTasks:
                 else str(scan_official_announcements).strip().lower()
                 in {'1', 'true', 'yes', 'y', 'on'}
             )
-            result = await data_manager.validate_a_share_corporate_actions(
+            result = await _ca_task_target("corporate_action_observation_service", "validate_a_share_corporate_actions")(
                 start_date=normalized_start,
                 end_date=normalized_end,
                 exchanges=normalized_exchanges,
@@ -6956,7 +6963,7 @@ class ScheduledTasks:
         task_id = "a_share_cninfo_corporate_action_backfill"
         self._active_tasks.add(task_id)
         try:
-            result = await data_manager.backfill_a_share_cninfo_corporate_actions(
+            result = await _ca_task_target("corporate_action_observation_service", "backfill_a_share_cninfo_corporate_actions")(
                 start_date=start_date,
                 end_date=end_date,
                 exchanges=exchanges,
@@ -7132,7 +7139,7 @@ class ScheduledTasks:
         task_id = "a_share_cninfo_special_action_discovery"
         self._active_tasks.add(task_id)
         try:
-            result = await data_manager.discover_cninfo_special_action_effective_dates(
+            result = await _ca_task_target("corporate_action_observation_service", "discover_cninfo_special_action_effective_dates")(
                 start_date=start_date,
                 end_date=end_date,
                 exchanges=exchanges,
@@ -7269,7 +7276,7 @@ class ScheduledTasks:
                 key: value for key, value in pipeline_overrides.items()
                 if value is not None
             })
-            result = await data_manager.analyze_cninfo_corporate_action_candidates(
+            result = await _ca_task_target("corporate_action_resolution_service", "analyze_cninfo_corporate_action_candidates")(
                 start_date=start_date,
                 end_date=end_date,
                 exchanges=exchanges,
@@ -7489,7 +7496,7 @@ class ScheduledTasks:
                 key: value for key, value in pipeline_overrides.items()
                 if value is not None
             })
-            result = await data_manager.govern_cninfo_corporate_action_resolutions(
+            result = await _ca_task_target("corporate_action_resolution_service", "govern_cninfo_corporate_action_resolutions")(
                 start_date=start_date,
                 end_date=end_date,
                 exchanges=exchanges,
@@ -7584,7 +7591,7 @@ class ScheduledTasks:
         task_id = "a_share_cninfo_corporate_action_resolution_reset"
         self._active_tasks.add(task_id)
         try:
-            result = await data_manager.reset_cninfo_corporate_action_resolution_governance(
+            result = await _ca_task_target("corporate_action_resolution_service", "reset_cninfo_corporate_action_resolution_governance")(
                 start_date=start_date,
                 end_date=end_date,
                 exchanges=exchanges,
@@ -7642,7 +7649,7 @@ class ScheduledTasks:
         task_id = "a_share_cninfo_adjustment_factor_rebuild"
         self._active_tasks.add(task_id)
         try:
-            result = await data_manager.rebuild_cninfo_primary_adjustment_factors(
+            result = await _ca_task_target("adjustment_factor_service", "rebuild_cninfo_primary_adjustment_factors")(
                 start_date=start_date,
                 end_date=end_date,
                 exchanges=exchanges,
@@ -7726,7 +7733,7 @@ class ScheduledTasks:
         }
         try:
             selection_result = (
-                await data_manager.rebuild_cninfo_primary_adjustment_factors(
+                await _ca_task_target("adjustment_factor_service", "rebuild_cninfo_primary_adjustment_factors")(
                     start_date=start_date,
                     end_date=end_date,
                     exchanges=exchanges,
@@ -7819,16 +7826,9 @@ class ScheduledTasks:
         task_id = "a_share_canonical_adjustment_factor_promotion"
         self._active_tasks.add(task_id)
         try:
-            result = (
-                await data_manager
-                .promote_a_share_canonical_adjustment_factor_candidate(
-                    staging_series_version=staging_series_version,
-                    target_series_version=target_series_version,
-                    action=action,
-                    activate_reads=bool(activate_reads),
-                    dry_run=bool(dry_run),
-                    confirm=bool(confirm),
-                )
+            result = await _ca_task_target("canonical_promotion_service", "promote_a_share_canonical_adjustment_factor_candidate")(
+                staging_series_version=staging_series_version, target_series_version=target_series_version,
+                action=action, activate_reads=bool(activate_reads), dry_run=bool(dry_run), confirm=bool(confirm),
             )
             if not dry_run:
                 result.setdefault("backtest_stages", {})[
@@ -7910,19 +7910,10 @@ class ScheduledTasks:
         task_id = "a_share_canonical_adjustment_factor_storage_maintenance"
         self._active_tasks.add(task_id)
         try:
-            result = (
-                await data_manager
-                .maintain_a_share_canonical_adjustment_factor_storage(
-                    operation=operation,
-                    series_versions=series_versions,
-                    keep_recent_staging=int(keep_recent_staging),
-                    keep_recent_benchmarks=int(keep_recent_benchmarks),
-                    endpoint_status_retention_days=int(
-                        endpoint_status_retention_days
-                    ),
-                    dry_run=bool(dry_run),
-                    confirm=bool(confirm),
-                )
+            result = await _ca_task_target("canonical_promotion_service", "maintain_a_share_canonical_adjustment_factor_storage")(
+                operation=operation, series_versions=series_versions, keep_recent_staging=int(keep_recent_staging),
+                keep_recent_benchmarks=int(keep_recent_benchmarks), endpoint_status_retention_days=int(endpoint_status_retention_days),
+                dry_run=bool(dry_run), confirm=bool(confirm),
             )
             if self.telegram_enabled:
                 await self._send_task_report(
@@ -8020,7 +8011,7 @@ class ScheduledTasks:
         task_id = "a_share_cninfo_corporate_action_daily_sync"
         self._active_tasks.add(task_id)
         try:
-            result = await data_manager.maintain_a_share_cninfo_primary_factors(
+            result = await _ca_task_target("corporate_action_observation_service", "maintain_a_share_cninfo_primary_factors")(
                 start_date=start_date,
                 end_date=end_date,
                 exchanges=exchanges,
@@ -8170,7 +8161,7 @@ class ScheduledTasks:
             )
             started_at = time_module.monotonic()
             async with TdxXdxrClient() as xdxr_client:
-                result = await data_manager.backfill_tdx_xdxr_history(
+                result = await _ca_task_target("corporate_action_observation_service", "backfill_tdx_xdxr_history")(
                     exchanges=exchanges,
                     start_date=normalized_start,
                     end_date=normalized_end,
@@ -8438,7 +8429,7 @@ class ScheduledTasks:
             factor_sync_result = {}
             if sync_adjustment_factors:
                 try:
-                    factor_sync_result = await data_manager.sync_all_adjustment_factors(
+                    factor_sync_result = await _ca_task_target("adjustment_factor_service", "sync_all_adjustment_factors")(
                         exchanges=factor_sync_exchanges,
                         days_back=factor_sync_days_back,
                     )

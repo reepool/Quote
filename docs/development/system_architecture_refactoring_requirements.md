@@ -412,8 +412,8 @@ Quote 承载持续运行的自动化采集、对账、回补与量化研究 API 
 | `ARCH-07` | Stage 1 | 唯一 Canonical `InstrumentKey` 与边界编解码 | `archive/2026-12-30-unify-core-domain-primitives-and-governance-contracts`（Stage 1A） | **`archived`** |
 | `ARCH-08` | Stage 1 | 股票交易日历三态准入（已落地）+ 跨市场 `CalendarPort` 与残留启发式清理 | `archive/2026-12-29-define-equity-trading-calendar-status`（核心）；`archive/2026-12-30-unify-core-domain-primitives-and-governance-contracts`（Stage 1A 跨市场 `CalendarPort` 与残留启发式清零） | **`archived`** |
 | `ARCH-09` | Stage 1 | 窄共享原语收敛（`SqliteStoreHelper`/代理单核/限流去撞名） | `archive/2026-12-30-unify-core-domain-primitives-and-governance-contracts`（Stage 1A） | **`archived`** |
-| `ARCH-10` | Stage 2 | `DataManager` 按域搬空与薄门面退场 | `extract-corporate-actions-domain-and-state-flow`（Stage 2A，48.9%）；`decompose-data-manager-into-domain-services`（Stage 2B，余项≥80%减重） | `ready` |
-| `ARCH-11` | Stage 2 | 公司行为与复权状态流显式化（含 CNInfo LLM 拆分与参考价/股东收益基线） | `extract-corporate-actions-domain-and-state-flow`（Stage 2A） | `ready` |
+| `ARCH-10` | Stage 2 | `DataManager` 按域搬空与薄门面退场 | `archive/2026-12-31-extract-corporate-actions-domain-and-state-flow`（Stage 2A 已归档，`data_manager.py` `34,775 -> 15,866` 行，净减 18,909 行 / 较基线 `38,776` 累计减重 59.1%）；`decompose-data-manager-into-domain-services`（Stage 2B，余项≥80%减重） | **`partial`** |
+| `ARCH-11` | Stage 2 | 公司行为与复权状态流显式化（含 CNInfo LLM 拆分与参考价/股东收益基线） | `archive/2026-12-31-extract-corporate-actions-domain-and-state-flow`（Stage 2A：`corporate_actions/` 28 模块 + `cninfo_corporate_action_llm.py` `3,699 -> 265` 行拆分） | **`archived`** |
 | `ARCH-12` | Stage 2 | `ResearchStorageManager` 按库/表拆窄仓储与独立迁移 | `split-research-and-quote-storage-repositories`（Stage 2C） | `ready` |
 | `ARCH-13` | Stage 2 | `database/operations.py`（10,239 行）按表族拆 Quote Repositories | `split-research-and-quote-storage-repositories`（Stage 2C） | `ready` |
 | `ARCH-14` | Stage 4 | `scheduler/tasks.py` 与 `handlers.py` 按域拆薄适配器 | `decompose-scheduler-telegram-and-api-adapters`（Stage 4A） | `ready` |
