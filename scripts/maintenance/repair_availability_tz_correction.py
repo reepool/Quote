@@ -101,8 +101,8 @@ def main() -> int:
                     from datetime import date as _date, timedelta
 
                     delta = (
-                        date.fromisoformat(evidence_date)
-                        - date.fromisoformat(row["data_available_date"])
+                        _date.fromisoformat(evidence_date)
+                        - _date.fromisoformat(row["data_available_date"])
                     )
                     if delta:
                         new_publish = (

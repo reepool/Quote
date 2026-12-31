@@ -55,9 +55,9 @@ async def main(
     owns_dm = service is None
     if service is None:
         from data_manager import data_manager
-        from utils.logging_manager import setup_logging
+        from utils.logging_manager import initialize_logging
 
-        setup_logging(True)
+        initialize_logging(True)
         logging.getLogger().setLevel(logging.INFO)
         await data_manager.initialize()
         service = data_manager.tdx_factor_audit_service

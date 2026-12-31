@@ -360,7 +360,12 @@ class FinancialOrchestrationService:
             root=DEFAULT_SCHEDULER_LOG_ROOT,
             now=get_shanghai_time(),
         )
-        resolved_db_path = db_path or config_manager.get_database_path("financials")
+        if db_path:
+            resolved_db_path = db_path
+        else:
+            from utils.config_manager import config_manager
+
+            resolved_db_path = config_manager.get_database_path("financials")
         return await run_full_import(
             log_dir=target_log_dir,
             db_path=Path(resolved_db_path),

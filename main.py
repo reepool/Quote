@@ -1461,7 +1461,11 @@ async def main():
                 value = getattr(args, key, None)
                 if value is not None:
                     job_parameters[key] = value
-            await system.run_job(args.job_id, parameters=job_parameters or None)
+            job_success = await system.run_job(
+                args.job_id, parameters=job_parameters or None
+            )
+            if job_success is False:
+                sys.exit(1)
 
         elif args.command == 'interactive':
             await system.interactive_download(args.mode)

@@ -538,13 +538,13 @@ class OperationsTasksAdapterMixin:
                 get_scheduler_logger().info("[Scheduler] Cache disabled, skipping warm up")
                 return False
 
+            warmed_count = 0
             # 预热热门股票缓存
             if warm_popular_stocks:
                 popular_instruments = await get_data_manager().db_ops.get_instruments_list(
                     limit=popular_stocks_count, is_active=True
                 )
 
-                warmed_count = 0
                 for instrument in popular_instruments[:popular_stocks_count]:
                     instrument_id = instrument['instrument_id']
 

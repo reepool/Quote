@@ -17,7 +17,7 @@ if str(ROOT_DIR) not in sys.path:
 
 
 from scripts.research_cli_support import json_ready  # noqa: E402
-from scripts.dev_validation.audit_sina_ths_financial_mapping import (  # noqa: E402
+from research.financial_sina_ths_mapping_rules import (  # noqa: E402
     _apply_machine_review_statuses,
 )
 
