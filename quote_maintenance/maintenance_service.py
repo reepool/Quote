@@ -739,39 +739,6 @@ class QuoteMaintenanceService(HistoricalDownloadMixin, RangeBackfillMixin):
                                     )
                                 exchange_result["quotes_added"] += len(prepared_data)
                                 update_results["total_quotes_added"] += len(prepared_data)
-                                if is_catchup:
-                                    exchange_result["catchup_stats"]["catchup_quotes_added"] += len(prepared_data)
-                                    update_results["catchup_stats"]["catchup_quotes_added"] += len(prepared_data)
-                                    counter_name = (
-                                        "new_instrument_count"
-                                        if window["reason"] == "new_instrument_catchup"
-                                        else "short_gap_count"
-                                    )
-                                    exchange_result["catchup_stats"][counter_name] += 1
-                                    update_results["catchup_stats"][counter_name] += 1
-                                    if window.get("capped"):
-                                        exchange_result["catchup_stats"]["capped_count"] += 1
-                                        update_results["catchup_stats"]["capped_count"] += 1
-                                    _record_sample(
-                                        "catchup_stats",
-                                        exchange_result,
-                                        {
-                                            "instrument_id": instrument.get("instrument_id"),
-                                            "symbol": instrument.get("symbol"),
-                                            "exchange": exchange,
-                                            "reason": window["reason"],
-                                            "listed_date": window["listed_date"].isoformat()
-                                            if window.get("listed_date")
-                                            else None,
-                                            "latest_quote_date": window["latest_quote_date"].isoformat()
-                                            if window.get("latest_quote_date")
-                                            else None,
-                                            "fetch_start_date": fetch_start_date.isoformat(),
-                                            "end_date": end_date.isoformat(),
-                                            "capped": bool(window.get("capped")),
-                                            "quotes_added": len(prepared_data),
-                                        },
-                                    )
                                 has_target_date = rows_cover_date(
                                     prepared_data,
                                     target_date,
@@ -843,6 +810,39 @@ class QuoteMaintenanceService(HistoricalDownloadMixin, RangeBackfillMixin):
                                                 }
                                             )
                                     continue
+                                if is_catchup:
+                                    exchange_result["catchup_stats"]["catchup_quotes_added"] += len(prepared_data)
+                                    update_results["catchup_stats"]["catchup_quotes_added"] += len(prepared_data)
+                                    counter_name = (
+                                        "new_instrument_count"
+                                        if window["reason"] == "new_instrument_catchup"
+                                        else "short_gap_count"
+                                    )
+                                    exchange_result["catchup_stats"][counter_name] += 1
+                                    update_results["catchup_stats"][counter_name] += 1
+                                    if window.get("capped"):
+                                        exchange_result["catchup_stats"]["capped_count"] += 1
+                                        update_results["catchup_stats"]["capped_count"] += 1
+                                    _record_sample(
+                                        "catchup_stats",
+                                        exchange_result,
+                                        {
+                                            "instrument_id": instrument.get("instrument_id"),
+                                            "symbol": instrument.get("symbol"),
+                                            "exchange": exchange,
+                                            "reason": window["reason"],
+                                            "listed_date": window["listed_date"].isoformat()
+                                            if window.get("listed_date")
+                                            else None,
+                                            "latest_quote_date": window["latest_quote_date"].isoformat()
+                                            if window.get("latest_quote_date")
+                                            else None,
+                                            "fetch_start_date": fetch_start_date.isoformat(),
+                                            "end_date": end_date.isoformat(),
+                                            "capped": bool(window.get("capped")),
+                                            "quotes_added": len(prepared_data),
+                                        },
+                                    )
                                 exchange_result["success_count"] += 1
                                 update_results["success_count"] += 1
 

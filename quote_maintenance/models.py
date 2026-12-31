@@ -220,7 +220,8 @@ def rows_cover_date(
     instrument_type: str = "stock",
 ) -> bool:
     """Return True when at least one row maps to ``expected_date``."""
-    if expected_date is None or not rows:
+    target_day = coerce_date(expected_date)
+    if target_day is None or not rows:
         return False
     from utils.equity_trading_calendar import (
         is_equity_calendar_exchange,
@@ -244,7 +245,7 @@ def rows_cover_date(
             if use_exchange_local_date
             else coerce_date(raw_ts)
         )
-        if row_date == expected_date:
+        if row_date == target_day:
             return True
     return False
 

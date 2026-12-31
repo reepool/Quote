@@ -292,3 +292,81 @@ async def test_retry_calendar_rejected_to_empty_stays_unresolved():
     assert hkex["integrity_stats"]["calendar_rejected_bars"] == 1
     sample = hkex["integrity_stats"]["samples"][0]
     assert sample["official_retry"] == "empty"
+
+
+@pytest.mark.unit
+def test_rows_cover_date_normalizes_datetime_and_string_expected_date():
+    from quote_maintenance.models import rows_cover_date
+
+    rows = [_valid_bar("03415.HK", TARGET_DATE, 74.1)]
+    assert rows_cover_date(
+        rows, datetime(2026, 12, 31, 15, 0), exchange="HKEX", instrument_type="stock"
+    ) is True
+    assert rows_cover_date(
+        rows, "2026-12-31", exchange="HKEX", instrument_type="stock"
+    ) is True
+    assert rows_cover_date(
+        rows, datetime(2026, 12, 30, 15, 0), exchange="HKEX", instrument_type="stock"
+    ) is False
+
+
+@pytest.mark.unit
+@pytest.mark.asyncio
+async def test_short_gap_catchup_not_double_counted_on_retry_recovery_or_failure():
+    inst = _instrument("03415.HK", "HKEX")
+    prev_bar = _valid_bar("03415.HK", PREV_DATE, 74.0)
+    dirty_target_bar = {
+        **_valid_bar("03415.HK", TARGET_DATE, 74.1),
+        "open": 0.0,
+    }
+    valid_target_bar = _valid_bar("03415.HK", TARGET_DATE, 74.1)
+
+    # Case 1: retry recovers -> short_gap_count must be exactly 1 (not 2)
+    service_rec, _ = _build_service(inst, [prev_bar, dirty_target_bar])
+    service_rec._unresolved_retry_runner = None
+    service_rec.db_ops.get_latest_quote_date = AsyncMock(return_value=datetime(2026, 12, 20))
+    service_rec.data_config["daily_update_catchup"] = {
+        "enabled": True,
+        "exchanges": ["HKEX"],
+        "short_gap_max_days": 30,
+    }
+    service_rec.source_factory.get_daily_data = AsyncMock(
+        side_effect=[
+            [prev_bar, dirty_target_bar],
+            [prev_bar, valid_target_bar],
+        ]
+    )
+
+    result_rec = await service_rec.update_daily_data(
+        exchanges=["HKEX"],
+        target_date=TARGET_DATE,
+        run_factor_audit=False,
+    )
+    hkex_rec = result_rec["exchange_stats"]["HKEX"]
+    assert result_rec["official_retry_stats"]["recovered"] == 1
+    assert hkex_rec["success_count"] == 1
+    assert hkex_rec["failure_count"] == 0
+    assert hkex_rec["catchup_stats"]["short_gap_count"] == 1
+    assert result_rec["catchup_stats"]["short_gap_count"] == 1
+
+    # Case 2: retry still misses target_date -> short_gap_count must be 0
+    service_miss, _ = _build_service(inst, [prev_bar, dirty_target_bar])
+    service_miss._unresolved_retry_runner = None
+    service_miss.db_ops.get_latest_quote_date = AsyncMock(return_value=datetime(2026, 12, 20))
+    service_miss.data_config["daily_update_catchup"] = {
+        "enabled": True,
+        "exchanges": ["HKEX"],
+        "short_gap_max_days": 30,
+    }
+
+    result_miss = await service_miss.update_daily_data(
+        exchanges=["HKEX"],
+        target_date=TARGET_DATE,
+        run_factor_audit=False,
+    )
+    hkex_miss = result_miss["exchange_stats"]["HKEX"]
+    assert result_miss["official_retry_stats"]["still_unresolved"] == 1
+    assert hkex_miss["success_count"] == 0
+    assert hkex_miss["failure_count"] == 1
+    assert hkex_miss["catchup_stats"]["short_gap_count"] == 0
+    assert result_miss["catchup_stats"]["short_gap_count"] == 0
