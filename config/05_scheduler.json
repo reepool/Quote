@@ -29,7 +29,8 @@
           "minute": 30,
           "second": 0
         },
-        "parameters": {}
+        "parameters": {},
+        "category": "prod_daily"
       },
       "daily_data_update": {
         "enabled": true,
@@ -63,7 +64,8 @@
             "stock",
             "index"
           ]
-        }
+        },
+        "category": "prod_daily"
       },
       "annual_report_asset_latest_backfill": {
         "enabled": false,
@@ -74,7 +76,8 @@
         "max_instances": 1,
         "misfire_grace_time": 3600,
         "coalesce": true,
-        "parameters": {}
+        "parameters": {},
+        "category": "manual_ops"
       },
       "annual_report_asset_daily_update": {
         "enabled": true,
@@ -99,7 +102,8 @@
           "catch_up_max_days": 14,
           "minimum_runs_per_calendar_day": 1,
           "universe_refresh_cadence": "before_each_daily_run.v1"
-        }
+        },
+        "category": "prod_daily"
       },
       "a_share_cninfo_corporate_action_daily_sync": {
         "enabled": true,
@@ -120,7 +124,11 @@
         "parameters": {
           "start_date": null,
           "end_date": null,
-          "exchanges": ["SSE", "SZSE", "BSE"],
+          "exchanges": [
+            "SSE",
+            "SZSE",
+            "BSE"
+          ],
           "instrument_ids": [],
           "rolling_days": 7,
           "announcement_schedule_mode": "trading_day",
@@ -159,7 +167,8 @@
           "announcement_xdxr_max_cases": 20,
           "announcement_xdxr_max_announcements_per_case": 5,
           "max_runtime_seconds": 21600
-        }
+        },
+        "category": "prod_daily"
       },
       "a_share_tdx_corporate_action_weekly_full_refresh": {
         "enabled": true,
@@ -180,10 +189,15 @@
         "parameters": {
           "start_date": "1990-12-19",
           "end_date": null,
-          "exchanges": ["SSE", "SZSE", "BSE"],
+          "exchanges": [
+            "SSE",
+            "SZSE",
+            "BSE"
+          ],
           "per_instrument_timeout_sec": 60,
           "max_runtime_seconds": 21600
-        }
+        },
+        "category": "prod_weekly"
       },
       "hk_daily_data_update": {
         "enabled": true,
@@ -210,7 +224,8 @@
           "per_instrument_timeout_sec": 420,
           "progress_log_every": 200,
           "progress_log_interval_sec": 300
-        }
+        },
+        "category": "prod_daily"
       },
       "hkex_instrument_master_sync": {
         "enabled": true,
@@ -225,7 +240,8 @@
           "mode": "lifecycle_write",
           "timeout_sec": 120,
           "max_runtime_seconds": 600
-        }
+        },
+        "category": "manual_ops"
       },
       "a_share_stock_master_sync": {
         "enabled": true,
@@ -244,7 +260,8 @@
           ],
           "timeout_sec": 180,
           "max_runtime_seconds": 600
-        }
+        },
+        "category": "manual_ops"
       },
       "a_share_daily_data_historical_backfill": {
         "enabled": true,
@@ -274,7 +291,11 @@
           "scan_sources": false,
           "resume": true,
           "chunk_size": 100,
-          "index_instrument_ids": ["000300.SH", "000905.SH", "000016.SH"],
+          "index_instrument_ids": [
+            "000300.SH",
+            "000905.SH",
+            "000016.SH"
+          ],
           "index_sampling": "daily",
           "index_max_queries_per_run": 4000,
           "index_daily_request_reserve": 5000,
@@ -284,7 +305,8 @@
           "repair_pending_factor_quotes": false,
           "per_instrument_timeout_sec": 60,
           "max_runtime_seconds": 86400
-        }
+        },
+        "category": "manual_ops"
       },
       "a_share_adjustment_factor_rebuild": {
         "enabled": false,
@@ -298,7 +320,11 @@
         "parameters": {
           "start_date": "1990-12-19",
           "end_date": null,
-          "exchanges": ["SSE", "SZSE", "BSE"],
+          "exchanges": [
+            "SSE",
+            "SZSE",
+            "BSE"
+          ],
           "instrument_ids": [],
           "source": "akshare",
           "dry_run": true,
@@ -308,7 +334,8 @@
           "checkpoint_id": null,
           "build_canonical": true,
           "max_runtime_seconds": 86400
-        }
+        },
+        "category": "manual_ops"
       },
       "a_share_cninfo_corporate_action_backfill": {
         "enabled": true,
@@ -322,9 +349,16 @@
         "parameters": {
           "start_date": "1990-12-19",
           "end_date": null,
-          "exchanges": ["SSE", "SZSE", "BSE"],
+          "exchanges": [
+            "SSE",
+            "SZSE",
+            "BSE"
+          ],
           "instrument_ids": [],
-          "scopes": ["dividends", "allotments"],
+          "scopes": [
+            "dividends",
+            "allotments"
+          ],
           "dry_run": true,
           "resume": true,
           "chunk_size": 50,
@@ -333,7 +367,8 @@
           "active_only": false,
           "checkpoint_id": null,
           "max_runtime_seconds": 86400
-        }
+        },
+        "category": "manual_ops"
       },
       "a_share_canonical_corporate_action_history_backfill": {
         "enabled": true,
@@ -352,7 +387,8 @@
           "instrument_ids": [],
           "source_event_keys": [],
           "max_runtime_seconds": 86400
-        }
+        },
+        "category": "manual_ops"
       },
       "a_share_cninfo_adjustment_factor_rebuild": {
         "enabled": true,
@@ -366,7 +402,11 @@
         "parameters": {
           "start_date": "1990-12-19",
           "end_date": null,
-          "exchanges": ["SSE", "SZSE", "BSE"],
+          "exchanges": [
+            "SSE",
+            "SZSE",
+            "BSE"
+          ],
           "instrument_ids": [],
           "dry_run": true,
           "build_canonical": false,
@@ -375,7 +415,8 @@
           "max_session_shift": 3,
           "sample_limit": 20,
           "max_runtime_seconds": 86400
-        }
+        },
+        "category": "manual_ops"
       },
       "a_share_canonical_adjustment_factor_selection": {
         "enabled": true,
@@ -389,7 +430,10 @@
         "parameters": {
           "start_date": "1990-12-19",
           "end_date": null,
-          "exchanges": ["SSE", "SZSE"],
+          "exchanges": [
+            "SSE",
+            "SZSE"
+          ],
           "instrument_ids": [],
           "dry_run": true,
           "build_canonical": true,
@@ -399,7 +443,8 @@
           "max_session_shift": 3,
           "sample_limit": 20,
           "max_runtime_seconds": 86400
-        }
+        },
+        "category": "manual_ops"
       },
       "a_share_canonical_adjustment_factor_promotion": {
         "enabled": true,
@@ -418,7 +463,8 @@
           "dry_run": true,
           "confirm": false,
           "max_runtime_seconds": 3600
-        }
+        },
+        "category": "manual_ops"
       },
       "a_share_canonical_adjustment_factor_storage_maintenance": {
         "enabled": true,
@@ -438,7 +484,8 @@
           "dry_run": true,
           "confirm": false,
           "max_runtime_seconds": 3600
-        }
+        },
+        "category": "manual_ops"
       },
       "a_share_cninfo_special_action_discovery": {
         "enabled": true,
@@ -452,7 +499,10 @@
         "parameters": {
           "start_date": "1990-12-19",
           "end_date": null,
-          "exchanges": ["SSE", "SZSE"],
+          "exchanges": [
+            "SSE",
+            "SZSE"
+          ],
           "instrument_ids": [],
           "dry_run": true,
           "max_events": 500,
@@ -471,7 +521,8 @@
           "title_max_concurrency": 50,
           "sample_limit": 20,
           "max_runtime_seconds": 86400
-        }
+        },
+        "category": "manual_ops"
       },
       "a_share_cninfo_corporate_action_llm_resolution": {
         "enabled": true,
@@ -485,7 +536,10 @@
         "parameters": {
           "start_date": "1990-12-19",
           "end_date": null,
-          "exchanges": ["SSE", "SZSE"],
+          "exchanges": [
+            "SSE",
+            "SZSE"
+          ],
           "instrument_ids": [],
           "source_event_keys": [],
           "max_events": 100,
@@ -515,7 +569,8 @@
           },
           "sample_limit": 20,
           "max_runtime_seconds": 86400
-        }
+        },
+        "category": "manual_ops"
       },
       "a_share_cninfo_corporate_action_resolution_governance": {
         "enabled": true,
@@ -529,10 +584,17 @@
         "parameters": {
           "start_date": "1990-12-19",
           "end_date": null,
-          "exchanges": ["SSE", "SZSE"],
+          "exchanges": [
+            "SSE",
+            "SZSE"
+          ],
           "instrument_ids": [],
           "source_event_keys": [],
-          "scopes": ["inventory", "discovery", "resolution"],
+          "scopes": [
+            "inventory",
+            "discovery",
+            "resolution"
+          ],
           "max_events": 100,
           "target_offset": 0,
           "profile": "semantic_extraction",
@@ -572,7 +634,8 @@
           },
           "sample_limit": 20,
           "max_runtime_seconds": 86400
-        }
+        },
+        "category": "manual_ops"
       },
       "a_share_cninfo_corporate_action_resolution_reset": {
         "enabled": true,
@@ -586,14 +649,18 @@
         "parameters": {
           "start_date": "1990-12-19",
           "end_date": null,
-          "exchanges": ["SSE", "SZSE"],
+          "exchanges": [
+            "SSE",
+            "SZSE"
+          ],
           "instrument_ids": [],
           "source_event_keys": [],
           "include_unanchored": false,
           "dry_run": true,
           "confirm_reset": false,
           "max_runtime_seconds": 3600
-        }
+        },
+        "category": "manual_ops"
       },
       "a_share_cninfo_corporate_action_llm_incremental": {
         "enabled": false,
@@ -612,7 +679,10 @@
         "coalesce": true,
         "parameters": {
           "lookback_days": 14,
-          "exchanges": ["SSE", "SZSE"],
+          "exchanges": [
+            "SSE",
+            "SZSE"
+          ],
           "max_events": 100,
           "profile": "semantic_extraction",
           "verifier_profile": "corporate_action_semantic_verification",
@@ -650,7 +720,8 @@
           },
           "sample_limit": 20,
           "max_runtime_seconds": 7200
-        }
+        },
+        "category": "prod_daily"
       },
       "a_share_corporate_action_validation": {
         "enabled": true,
@@ -664,8 +735,15 @@
         "parameters": {
           "start_date": null,
           "end_date": null,
-          "exchanges": ["SSE", "SZSE", "BSE"],
-          "reference_sources": ["baostock", "akshare"],
+          "exchanges": [
+            "SSE",
+            "SZSE",
+            "BSE"
+          ],
+          "reference_sources": [
+            "baostock",
+            "akshare"
+          ],
           "scan_official_announcements": true,
           "official_sample_limit": 50,
           "official_lookback_years": 3,
@@ -675,7 +753,8 @@
           "per_source_timeout_sec": 60,
           "sample_limit": 20,
           "max_runtime_seconds": 86400
-        }
+        },
+        "category": "manual_ops"
       },
       "index_master_governance_sync": {
         "enabled": true,
@@ -693,7 +772,8 @@
           ],
           "timeout_sec": 120,
           "max_runtime_seconds": 600
-        }
+        },
+        "category": "manual_ops"
       },
       "us_daily_data_update": {
         "enabled": false,
@@ -721,7 +801,8 @@
           "per_instrument_timeout_sec": 420,
           "progress_log_every": 500,
           "progress_log_interval_sec": 300
-        }
+        },
+        "category": "prod_daily"
       },
       "system_health_check": {
         "enabled": true,
@@ -752,7 +833,8 @@
           "memory_threshold_percent": 85,
           "health_check_timeout_sec": 30,
           "max_runtime_seconds": 120
-        }
+        },
+        "category": "prod_daily"
       },
       "market_dependency_version_check": {
         "enabled": true,
@@ -811,7 +893,8 @@
             "yfinance"
           ],
           "max_runtime_seconds": 120
-        }
+        },
+        "category": "prod_daily"
       },
       "weekly_data_maintenance": {
         "enabled": true,
@@ -846,7 +929,8 @@
           "validate_data_integrity": true,
           "optimize_database": true,
           "max_runtime_seconds": 18000
-        }
+        },
+        "category": "prod_weekly"
       },
       "monthly_data_integrity_check": {
         "enabled": true,
@@ -873,7 +957,8 @@
           "override_lifecycle_filter": false,
           "force_current_master_refresh": false,
           "days_to_check": 45
-        }
+        },
+        "category": "prod_weekly"
       },
       "find_gap_and_repair": {
         "enabled": true,
@@ -909,7 +994,8 @@
           "current_master_refresh_scopes": [
             "hkex_instrument"
           ]
-        }
+        },
+        "category": "prod_weekly"
       },
       "cache_warm_up": {
         "enabled": true,
@@ -935,7 +1021,8 @@
           "warm_market_indices": true,
           "preload_recent_data": true,
           "recent_data_days": 7
-        }
+        },
+        "category": "prod_daily"
       },
       "trading_calendar_update": {
         "enabled": true,
@@ -961,7 +1048,8 @@
           "update_future_months": 3,
           "force_update": false,
           "validate_holidays": true
-        }
+        },
+        "category": "prod_weekly"
       },
       "database_backup": {
         "enabled": true,
@@ -982,7 +1070,8 @@
         "max_instances": 1,
         "misfire_grace_time": 1800,
         "coalesce": true,
-        "parameters": {}
+        "parameters": {},
+        "category": "prod_weekly"
       },
       "company_profile_common_core": {
         "enabled": true,
@@ -1002,7 +1091,8 @@
           "max_elapsed_seconds": 300,
           "reason": "operator_request",
           "max_runtime_seconds": 3600
-        }
+        },
+        "category": "manual_ops"
       },
       "industry_official_mapping_refresh": {
         "enabled": false,
@@ -1028,7 +1118,8 @@
           "budget_mode": "availability_first",
           "allow_paid_proxy": true,
           "max_runtime_seconds": 7200
-        }
+        },
+        "category": "prod_weekly"
       },
       "industry_standard_sync": {
         "enabled": true,
@@ -1055,7 +1146,8 @@
           "allow_paid_proxy": true,
           "force_component_refresh": false,
           "max_runtime_seconds": 7200
-        }
+        },
+        "category": "prod_daily"
       },
       "industry_standard_rebuild_official": {
         "enabled": false,
@@ -1084,7 +1176,8 @@
           "drop_source_files": false,
           "force_refresh": true,
           "max_runtime_seconds": 7200
-        }
+        },
+        "category": "prod_weekly"
       },
       "industry_index_analysis_sync": {
         "enabled": true,
@@ -1110,7 +1203,8 @@
             "风格指数"
           ],
           "max_runtime_seconds": 3600
-        }
+        },
+        "category": "prod_daily"
       },
       "industry_index_analysis_backfill": {
         "enabled": false,
@@ -1139,7 +1233,8 @@
           ],
           "max_runtime_seconds": 7200,
           "note": "Historical backfill can be large; keep disabled by default and run explicit date ranges via ops script or Telegram command."
-        }
+        },
+        "category": "prod_weekly"
       },
       "fx_master_sync": {
         "enabled": true,
@@ -1152,7 +1247,8 @@
         "coalesce": true,
         "parameters": {
           "max_runtime_seconds": 600
-        }
+        },
+        "category": "manual_ops"
       },
       "fx_calendar_governance": {
         "enabled": true,
@@ -1172,7 +1268,8 @@
           "dry_run": false,
           "note": "Validated first-phase FX rollout governs CFETS onshore RMB fixing, CNH aggregated-public spot, and FRED trade-weighted dollar calendars.",
           "max_runtime_seconds": 600
-        }
+        },
+        "category": "manual_ops"
       },
       "fx_rate_sync": {
         "enabled": true,
@@ -1261,7 +1358,8 @@
               ]
             }
           ]
-        }
+        },
+        "category": "prod_daily"
       },
       "fx_rate_backfill": {
         "enabled": true,
@@ -1334,7 +1432,8 @@
               ]
             }
           ]
-        }
+        },
+        "category": "manual_ops"
       },
       "fx_derivation_sync": {
         "enabled": true,
@@ -1348,7 +1447,8 @@
         "parameters": {
           "dry_run": false,
           "max_runtime_seconds": 1800
-        }
+        },
+        "category": "manual_ops"
       },
       "fx_quality_check": {
         "enabled": true,
@@ -1365,7 +1465,8 @@
         "coalesce": true,
         "parameters": {
           "max_runtime_seconds": 600
-        }
+        },
+        "category": "manual_ops"
       },
       "special_commodity_overseas_daily_price_sync": {
         "enabled": true,
@@ -1392,7 +1493,8 @@
           "dry_run": false,
           "max_runtime_seconds": 3600,
           "note": "Overseas daily scopes only. Domestic 100ppi spot series run in special_commodity_domestic_spot_price_sync."
-        }
+        },
+        "category": "prod_daily"
       },
       "special_commodity_domestic_spot_price_sync": {
         "enabled": true,
@@ -1436,7 +1538,8 @@
           "dry_run": false,
           "max_runtime_seconds": 3600,
           "note": "Governed domestic public-web spot and benchmark scopes only. The 10-day lookback is the discovery window for 100ppi, NBS, CQCOAL, and CCTDA publication dates. Research-primary BSPI is the CQCOAL compiler series; CCTDA is reprint comparison only. BSPI keeps newly published weekly reports whose period ended before that window, and warns from local latest-period freshness only. CCTDA comparison lag or listing failure must not by itself mark the aggregated job stale or blocked. Do not add these series to futures_market_data_sync because their source-observed date governance differs from exchange futures governance."
-        }
+        },
+        "category": "prod_daily"
       },
       "special_commodity_industrial_indicator_sync": {
         "enabled": true,
@@ -1487,7 +1590,8 @@
           "dry_run": false,
           "max_runtime_seconds": 1800,
           "note": "One domain task aggregates industrial indicators. Each scope declares its own due dates and observation window; disabled scopes are reported as skipped without network requests."
-        }
+        },
+        "category": "prod_daily"
       },
       "special_commodity_international_monthly_price_sync": {
         "enabled": true,
@@ -1519,7 +1623,8 @@
           "dry_run": false,
           "max_runtime_seconds": 1800,
           "note": "FRED/IMF and World Bank Pink Sheet are independently identified monthly benchmarks. World Bank fertilizer and agriculture series remain separate from domestic spot series; no source or regional benchmark silently overwrites or averages another."
-        }
+        },
+        "category": "prod_weekly"
       },
       "special_commodity_observation_backfill": {
         "enabled": true,
@@ -1534,7 +1639,8 @@
           "scope_id": "fred_energy_oil",
           "dry_run": true,
           "max_runtime_seconds": 7200
-        }
+        },
+        "category": "manual_ops"
       },
       "special_commodity_calendar_governance": {
         "enabled": true,
@@ -1549,7 +1655,8 @@
           "scope_id": "fred_energy_oil",
           "dry_run": true,
           "max_runtime_seconds": 1800
-        }
+        },
+        "category": "manual_ops"
       },
       "special_commodity_policy_governance_sync": {
         "enabled": true,
@@ -1571,7 +1678,8 @@
           "adapter_id": "ndrc",
           "dry_run": false,
           "max_runtime_seconds": 1800
-        }
+        },
+        "category": "prod_weekly"
       },
       "special_commodity_policy_candidate_review": {
         "enabled": true,
@@ -1589,7 +1697,8 @@
           "notes": "",
           "promote": true,
           "max_runtime_seconds": 300
-        }
+        },
+        "category": "manual_ops"
       },
       "special_commodity_series_catalog_sync": {
         "enabled": true,
@@ -1603,7 +1712,8 @@
         "parameters": {
           "dry_run": true,
           "max_runtime_seconds": 600
-        }
+        },
+        "category": "manual_ops"
       },
       "futures_trading_day_governance": {
         "enabled": false,
@@ -1626,7 +1736,8 @@
           ],
           "dry_run": false,
           "max_runtime_seconds": 1800
-        }
+        },
+        "category": "prod_daily"
       },
       "futures_official_calendar_backfill": {
         "enabled": true,
@@ -1653,7 +1764,8 @@
           "dry_run": true,
           "max_days": 10,
           "max_runtime_seconds": 14400
-        }
+        },
+        "category": "manual_ops"
       },
       "futures_master_governance": {
         "enabled": true,
@@ -1683,7 +1795,8 @@
           "dry_run": true,
           "max_days": 10,
           "max_runtime_seconds": 14400
-        }
+        },
+        "category": "manual_ops"
       },
       "futures_master_discovery_governance": {
         "enabled": true,
@@ -1713,7 +1826,8 @@
           "dry_run": true,
           "max_days": 10,
           "max_runtime_seconds": 14400
-        }
+        },
+        "category": "manual_ops"
       },
       "futures_market_data_sync": {
         "enabled": true,
@@ -1751,7 +1865,8 @@
           "requires_master_data_governance": true,
           "master_governance_max_days": 10,
           "max_runtime_seconds": 7200
-        }
+        },
+        "category": "prod_daily"
       },
       "futures_market_data_backfill": {
         "enabled": false,
@@ -1780,7 +1895,8 @@
           "master_governance_max_days": null,
           "max_runtime_seconds": 14400,
           "note": "Historical backfill must be run with explicit start_date/end_date and bounded series_ids."
-        }
+        },
+        "category": "manual_ops"
       },
       "futures_cycle_diagnostics_refresh": {
         "enabled": false,
@@ -1806,7 +1922,8 @@
             "domestic_all"
           ],
           "max_runtime_seconds": 3600
-        }
+        },
+        "category": "prod_daily"
       },
       "futures_spread_recompute": {
         "enabled": false,
@@ -1829,7 +1946,8 @@
         "coalesce": true,
         "parameters": {
           "max_runtime_seconds": 3600
-        }
+        },
+        "category": "prod_daily"
       },
       "industry_standard_gap_fill": {
         "enabled": false,
@@ -1856,7 +1974,8 @@
           "budget_mode": "availability_first",
           "allow_paid_proxy": true,
           "max_runtime_seconds": 7200
-        }
+        },
+        "category": "prod_weekly"
       },
       "industry_shadow_sync": {
         "enabled": false,
@@ -1884,7 +2003,8 @@
           "budget_mode": "availability_first",
           "allow_paid_proxy": true,
           "max_runtime_seconds": 3600
-        }
+        },
+        "category": "prod_weekly"
       },
       "financial_summary_shadow_sync": {
         "enabled": false,
@@ -1912,7 +2032,8 @@
           "budget_mode": "availability_first",
           "allow_paid_proxy": true,
           "max_runtime_seconds": 7200
-        }
+        },
+        "category": "prod_weekly"
       },
       "shareholder_shadow_sync": {
         "enabled": true,
@@ -1942,7 +2063,8 @@
           "allow_paid_proxy": true,
           "write_policy": "refresh_all",
           "max_runtime_seconds": 18000
-        }
+        },
+        "category": "manual_ops"
       },
       "shareholder_reconciliation_sync": {
         "enabled": true,
@@ -1971,7 +2093,8 @@
           "allow_paid_proxy": true,
           "write_policy": "changed_only",
           "max_runtime_seconds": 18000
-        }
+        },
+        "category": "prod_weekly"
       },
       "shareholder_incremental_sync": {
         "enabled": true,
@@ -2004,7 +2127,8 @@
           "allow_paid_proxy": true,
           "dry_run": false,
           "max_runtime_seconds": 7200
-        }
+        },
+        "category": "prod_daily"
       },
       "financial_l1_full_import": {
         "enabled": true,
@@ -2042,7 +2166,8 @@
           "financial_disclosure_events_path": null,
           "manifest_only": false,
           "max_runtime_seconds": 18000
-        }
+        },
+        "category": "manual_ops"
       },
       "financial_disclosure_incremental_sync": {
         "enabled": true,
@@ -2102,7 +2227,8 @@
               ]
             }
           ]
-        }
+        },
+        "category": "prod_daily"
       },
       "broker_risk_control_incremental_sync": {
         "enabled": true,
@@ -2137,7 +2263,8 @@
           "dry_run": false,
           "scan_only": false,
           "max_runtime_seconds": 7200
-        }
+        },
+        "category": "manual_ops"
       },
       "financial_disclosure_reconciliation_sync": {
         "enabled": true,
@@ -2174,7 +2301,8 @@
           "request_timeout_seconds": 20.0,
           "dry_run": false,
           "max_runtime_seconds": 18000
-        }
+        },
+        "category": "prod_weekly"
       },
       "financial_statements_shadow_sync": {
         "enabled": false,
@@ -2202,7 +2330,8 @@
           "budget_mode": "availability_first",
           "allow_paid_proxy": true,
           "max_runtime_seconds": 10800
-        }
+        },
+        "category": "prod_weekly"
       },
       "financial_statements_catchup_sync": {
         "enabled": false,
@@ -2231,7 +2360,8 @@
           "sync_mode": "catchup",
           "force_full": false,
           "max_runtime_seconds": 7200
-        }
+        },
+        "category": "prod_daily"
       },
       "financial_statements_reconciliation_sync": {
         "enabled": false,
@@ -2260,7 +2390,8 @@
           "sync_mode": "catchup",
           "force_full": true,
           "max_runtime_seconds": 10800
-        }
+        },
+        "category": "prod_weekly"
       },
       "valuation_history_rebuild": {
         "enabled": true,
@@ -2289,7 +2420,8 @@
           "write_policy": "missing_only",
           "progress_log_every": 200,
           "max_runtime_seconds": 7200
-        }
+        },
+        "category": "prod_daily"
       },
       "valuation_history_weekly_reconcile": {
         "enabled": true,
@@ -2318,7 +2450,8 @@
           "write_policy": "missing_only",
           "progress_log_every": 200,
           "max_runtime_seconds": 14400
-        }
+        },
+        "category": "prod_weekly"
       },
       "valuation_history_12q_rebuild": {
         "enabled": true,
@@ -2348,7 +2481,8 @@
           "write_policy": "missing_only",
           "progress_log_every": 200,
           "max_runtime_seconds": 28800
-        }
+        },
+        "category": "manual_ops"
       },
       "valuation_history_full_rebuild": {
         "enabled": false,
@@ -2378,7 +2512,8 @@
           "write_policy": "missing_only",
           "progress_log_every": 200,
           "max_runtime_seconds": 28800
-        }
+        },
+        "category": "manual_ops"
       },
       "valuation_input_sync": {
         "enabled": true,
@@ -2406,7 +2541,8 @@
           "source_mode": "direct",
           "sync_mode": "incremental",
           "max_runtime_seconds": 7200
-        }
+        },
+        "category": "prod_daily"
       },
       "valuation_input_full_backfill": {
         "enabled": true,
@@ -2436,7 +2572,8 @@
           "start_date": "1990-01-01",
           "end_date": null,
           "max_runtime_seconds": 172800
-        }
+        },
+        "category": "manual_ops"
       },
       "technical_snapshot_refresh": {
         "enabled": false,
@@ -2463,7 +2600,8 @@
           "adjustment": "qfq",
           "period": "1d",
           "max_runtime_seconds": 10800
-        }
+        },
+        "category": "prod_daily"
       },
       "analyst_forecast_sync": {
         "enabled": false,
@@ -2489,7 +2627,8 @@
           "limit_per_exchange": 200,
           "budget_mode": "availability_first",
           "allow_paid_proxy": true
-        }
+        },
+        "category": "prod_daily"
       },
       "research_report_sync": {
         "enabled": false,
@@ -2515,7 +2654,8 @@
           "limit_per_exchange": 100,
           "budget_mode": "availability_first",
           "allow_paid_proxy": true
-        }
+        },
+        "category": "prod_daily"
       },
       "sentiment_event_sync": {
         "enabled": false,
@@ -2541,7 +2681,8 @@
           "limit_per_exchange": 100,
           "budget_mode": "availability_first",
           "allow_paid_proxy": true
-        }
+        },
+        "category": "prod_daily"
       },
       "risk_snapshot_rebuild": {
         "enabled": false,
@@ -2565,7 +2706,8 @@
             "BSE"
           ],
           "limit_per_exchange": 200
-        }
+        },
+        "category": "prod_daily"
       },
       "company_profile_annual_batch_sync": {
         "enabled": true,
@@ -2594,7 +2736,8 @@
           "max_consecutive_failures": 10,
           "ocr_fallback_enabled": true,
           "max_runtime_seconds": 864000
-        }
+        },
+        "category": "manual_ops"
       },
       "smart_fill_gaps": {
         "enabled": true,
@@ -2610,7 +2753,8 @@
           "min_gap_days": 15,
           "batch_size": 50,
           "dry_run": false
-        }
+        },
+        "category": "manual_ops"
       },
       "audit_tdx_factors": {
         "enabled": true,
@@ -2626,7 +2770,8 @@
           "exchange": "SSE",
           "mode": "resume",
           "limit": 0
-        }
+        },
+        "category": "manual_ops"
       }
     },
     "retired_jobs": {

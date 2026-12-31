@@ -6,7 +6,7 @@ Uses APScheduler to manage and execute scheduled tasks.
 import asyncio
 import threading
 from datetime import datetime
-from typing import Dict, Any, Optional
+from typing import Dict, Any, Mapping, Optional
 from builtins import TimeoutError as BuiltinTimeoutError
 
 from apscheduler.schedulers.asyncio import AsyncIOScheduler
@@ -34,10 +34,15 @@ def _load_retired_jobs_policy(job_config_manager: Any = None) -> Dict[str, Dict[
     get_settings = getattr(cfg_mgr, "get_settings", None)
     if callable(get_settings):
         retired = get_settings().scheduler.retired_jobs
-        return {
-            str(k).strip(): v.model_dump()
-            for k, v in retired.items()
-        }
+        if isinstance(retired, Mapping):
+            return {
+                str(k).strip(): (
+                    v.model_dump()
+                    if hasattr(v, "model_dump")
+                    else (dict(v) if isinstance(v, Mapping) else {})
+                )
+                for k, v in retired.items()
+            }
     getter = getattr(cfg_mgr, "get_nested", None)
     if callable(getter):
         raw = getter("scheduler_config.retired_jobs", {}) or {}
@@ -94,6 +99,8 @@ class TaskScheduler:
     def __init__(self):
         self.config = config_manager
         self.scheduler = AsyncIOScheduler()
+        # Expose task executor for DI consumers (avoids utils -> scheduler imports)
+        self.scheduled_tasks = scheduled_tasks
         self.jobs: Dict[str, Any] = {}
         self.running_tasks: Dict[str, Dict[str, datetime]] = {}
         # Active worker-loop runs: job_id -> run_id -> WorkerRunState

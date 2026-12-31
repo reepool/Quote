@@ -7,6 +7,7 @@ from typing import Any, Dict, Literal, Optional
 from pydantic import BaseModel, ConfigDict, Field, model_validator
 
 JobLifecycleState = Literal["active", "manual_only", "retired"]
+JobCategory = Literal["prod_daily", "prod_weekly", "manual_ops", "retired"]
 
 
 class _DomainModel(BaseModel):
@@ -43,6 +44,7 @@ class JobConfig(_DomainModel):
     enabled: bool = True
     manual_only: bool = False
     lifecycle_state: JobLifecycleState = "active"
+    category: Optional[JobCategory] = None
     description: str = ""
     operator_note: Optional[str] = None
     report: bool = False
@@ -126,6 +128,7 @@ class SchedulerSettings(_DomainModel):
 
 
 __all__ = [
+    "JobCategory",
     "JobConfig",
     "JobLifecycleState",
     "JobTriggerConfig",

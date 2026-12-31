@@ -560,6 +560,8 @@ class AppRuntime:
         self._backtest_quote_store_path: Optional[str] = None
         self._backtest_financial_store: Any = None
         self._backtest_financial_store_path: Optional[str] = None
+        self._backtest_query_service: Any = None
+        self._backtest_query_service_key: Optional[tuple[Optional[str], Optional[str]]] = None
 
     @property
     def read_services(self) -> FrozenSet[str]:
@@ -827,6 +829,32 @@ class AppRuntime:
         self._backtest_financial_store_path = resolved
         return store
 
+    def get_backtest_query_service(
+        self,
+        quote_db_path: Optional[str] = None,
+        financial_db_path: Optional[str] = None,
+    ) -> Any:
+        """Return a cached BacktestQueryService wired lazily to runtime stores."""
+        key = (
+            _normalize_store_path(quote_db_path) if quote_db_path is not None else None,
+            _normalize_store_path(financial_db_path) if financial_db_path is not None else None,
+        )
+        if (
+            self._backtest_query_service is not None
+            and self._backtest_query_service_key == key
+        ):
+            return self._backtest_query_service
+
+        from research.backtest_query_service import BacktestQueryService
+
+        service = BacktestQueryService(
+            quote_store_factory=lambda: self.get_backtest_quote_store(quote_db_path),
+            financial_store_factory=lambda: self.get_backtest_financial_store(financial_db_path),
+        )
+        self._backtest_query_service = service
+        self._backtest_query_service_key = key
+        return service
+
     async def close(self) -> None:
         """Symmetrically and idempotently shut down all registered runtime resources."""
         lock = _get_loop_lock(self)
@@ -840,6 +868,7 @@ class AppRuntime:
                 or self._telegram_bot is not None
                 or self._backtest_quote_store is not None
                 or self._backtest_financial_store is not None
+                or self._backtest_query_service is not None
                 or bool(self._services)
             )
             if not has_live_resources:
@@ -926,6 +955,8 @@ class AppRuntime:
             self._backtest_quote_store_path = None
             self._backtest_financial_store = None
             self._backtest_financial_store_path = None
+            self._backtest_query_service = None
+            self._backtest_query_service_key = None
             self._initialized_components.clear()
             self.initialized = False
             self.mode = None
