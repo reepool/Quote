@@ -7,7 +7,7 @@ import re
 from .models import Evidence, ReportIdentity, TextAnchor
 from collections.abc import Mapping, Sequence
 from decimal import Decimal, InvalidOperation, ROUND_HALF_UP
-from pydantic import BaseModel, ConfigDict, Field, ValidationInfo, model_validator
+from pydantic import BaseModel, ConfigDict, Field, ValidationInfo, model_serializer, model_validator
 from typing import Any, Literal
 
 
@@ -357,11 +357,24 @@ class WorkpaperEvidence(_Model):
     physical_pages: tuple[int, ...] = Field(min_length=1)
     source_spans: tuple[WorkpaperSpan, ...] = Field(min_length=1)
     table_context: str | None = None
+    evidence_source_kind: Literal["primary_report", "correction_addendum"] | None = None
+    addendum_announcement_id: str | None = None
+
+    @model_serializer(mode="wrap")
+    def preserve_legacy_shape(self, handler):
+        payload = handler(self)
+        if self.evidence_source_kind is None:
+            payload.pop("evidence_source_kind", None)
+        if self.addendum_announcement_id is None:
+            payload.pop("addendum_announcement_id", None)
+        return payload
 
     @model_validator(mode="after")
     def pages_match(self):
         if set(self.physical_pages) != {span.page for span in self.source_spans}:
             raise ValueError("evidence pages and source spans disagree")
+        if self.evidence_source_kind == "correction_addendum" and not (self.addendum_announcement_id or "").strip():
+            raise ValueError("correction_addendum evidence requires addendum_announcement_id")
         return self
 
     def native_evidence(self, report: ReportIdentity) -> tuple[Evidence, ...]:

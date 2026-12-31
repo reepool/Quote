@@ -51,12 +51,16 @@ def _record_processing_identity(record: CompanyProfileRuntimeRecord) -> dict[str
 def _record_sort_key(
     record: CompanyProfileRuntimeRecord,
     versions: Mapping[tuple[str, str], str],
-) -> tuple[str, bool, str, str, int, str]:
+) -> tuple[Any, ...]:
+    from .logical_view import record_effective_knowledge_date, record_has_addendum_sources
+
     current = default_processing_identity()
     return (
         str(record.report.report_period),
         versions.get((record.report.instrument_id, record.report.report_period))
         == record.report.document_version,
+        record_effective_knowledge_date(record) or "",
+        1 if record_has_addendum_sources(record) else 0,
         str(record.report.published_at),
         str(record.report.document_version),
         1 if _record_processing_identity(record) == current else 0,

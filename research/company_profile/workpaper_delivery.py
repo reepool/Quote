@@ -56,7 +56,12 @@ def project_workpaper_delivery(paper: CompanyProfileWorkpaper) -> dict:
     """A checked ID is not enough: retain actual call and current-content binding."""
     review = paper.quality_review
     sections = {s.section_id for s in paper.reading_scope.sections}
-    pages = {s.page for e in paper.evidence for s in e.source_spans}
+    pages = {
+        s.page
+        for e in paper.evidence
+        if getattr(e, "evidence_source_kind", None) != "correction_addendum"
+        for s in e.source_spans
+    }
 
     def valid_call(purpose):
         return bool(review and paper.origin == "llm_generated" and any(

@@ -662,6 +662,8 @@ async def run_company_profile_annual_batch(
     st_inclusion_policy: str | None = DEFAULT_ST_INCLUSION_POLICY,
     update_strategy: str | None = DEFAULT_UPDATE_STRATEGY,
     include_delisted_backfill: bool | str = False,
+    include_correction_notices: bool | str = True,
+    include_prior_year_revisions: bool | str = False,
     skip_existing: bool | str = True,
     dry_run: bool | str = False,
     progress_interval_seconds: float | str = DEFAULT_PROGRESS_INTERVAL_SECONDS,
@@ -703,6 +705,8 @@ async def run_company_profile_annual_batch(
     st_policy = _normalize_st_inclusion_policy(st_inclusion_policy)
     strategy = _normalize_update_strategy(update_strategy)
     delisted_backfill = _coerce_bool(include_delisted_backfill, False)
+    with_correction_notices = _coerce_bool(include_correction_notices, True)
+    with_prior_year_revisions = _coerce_bool(include_prior_year_revisions, False)
     skip_exist = _coerce_bool(skip_existing, True)
     is_dry_run = _coerce_bool(dry_run, False)
     prog_interval = _coerce_float(
@@ -806,6 +810,8 @@ async def run_company_profile_annual_batch(
         "st_inclusion_policy": st_policy,
         "update_strategy": strategy,
         "include_delisted_backfill": delisted_backfill,
+        "include_correction_notices": with_correction_notices,
+        "include_prior_year_revisions": with_prior_year_revisions,
         "skip_existing": skip_exist,
         "dry_run": is_dry_run,
         "progress_interval_seconds": prog_interval,
@@ -869,6 +875,34 @@ async def run_company_profile_annual_batch(
         if estimated_hours is not None:
             snap["estimated_hours"] = round(estimated_hours, 2)
         return snap
+
+    if strategy == "revisions_only":
+        from .revision_executor import discover_and_run_revisions_batch
+
+        rev_summary = await asyncio.to_thread(
+            discover_and_run_revisions_batch,
+            fiscal_year=fy,
+            db_dir=_resolve_path(db_dir, base_dir=base_dir),
+            output_root=resolved_output_root,
+            instrument_ids=_coerce_str_list(instrument_ids, upper=True),
+            include_correction_notices=with_correction_notices,
+            include_prior_year_revisions=with_prior_year_revisions,
+            dry_run=is_dry_run,
+        )
+        snap = _build_snapshot("dry_run" if is_dry_run else "completed", estimated_hours=0.0)
+        snap["update_strategy"] = strategy
+        snap["revisions_summary"] = rev_summary
+        _write_json_atomic(progress_file, snap)
+        await worker_context.yield_checkpoint(
+            phase=snap["phase"],
+            completed=int(rev_summary["pending_full_revision_count"]),
+            total=int(rev_summary["pending_full_revision_count"]),
+            skipped=int(rev_summary["skipped_current"]),
+        )
+        summary_text = format_batch_progress_message(snap)
+        if notify_on_complete:
+            await _emit_progress(progress_callback, snap)
+        return {**snap, "status": "dry_run" if is_dry_run else "success", "summary": summary_text}
 
     if strategy == "triage_only":
         from .change_triage import run_batch_triage

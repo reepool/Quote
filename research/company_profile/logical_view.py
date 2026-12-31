@@ -280,8 +280,15 @@ def _safe_str(value: Any) -> str | None:
 def record_effective_knowledge_date(record: Any) -> str | None:
     """Compute strict PIT ``effective_knowledge_date`` for a validated runtime record."""
     published_at = getattr(getattr(record, "report", None), "published_at", None)
-    addenda = getattr(record, "addendum_sources", None)
-    if addenda is None and hasattr(record, "execution"):
+    addenda: Any = getattr(record, "addendum_sources", None)
+    if not addenda:
+        wp_addenda = getattr(getattr(record, "workpaper", None), "addendum_sources", None)
+        if wp_addenda:
+            addenda = [
+                item.model_dump(mode="json") if hasattr(item, "model_dump") else item
+                for item in wp_addenda
+            ]
+    if not addenda and hasattr(record, "execution"):
         identity = getattr(record.execution, "input_identity", None)
         proc = getattr(identity, "processing_identity", None) or {}
         if isinstance(proc, Mapping):
@@ -292,8 +299,9 @@ def record_effective_knowledge_date(record: Any) -> str | None:
 
 
 def record_has_addendum_sources(record: Any) -> bool:
-    addenda = getattr(record, "addendum_sources", None)
-    if addenda:
+    if getattr(record, "addendum_sources", None):
+        return True
+    if getattr(getattr(record, "workpaper", None), "addendum_sources", None):
         return True
     if hasattr(record, "execution"):
         identity = getattr(record.execution, "input_identity", None)
@@ -1160,6 +1168,7 @@ def direct_profile_headers_from_rows(
             return (
                 row[10] or "",
                 row[13] is not None and versions.get((row[8], row[10])) == row[13],
+                str(row[22] or ""),
                 row[17], review_rank, row[16], -row[15], row[2], row[0],
             )
 

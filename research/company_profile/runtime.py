@@ -235,6 +235,56 @@ class CompanyProfileResearchWriter:
         except (ImportError, OSError, ValueError, sqlite3.Error):
             return
 
+    def persist_evolution(self, record: Any) -> Path:
+        """Atomically persist one immutable ``company_profile_evolution.v1`` ledger JSON."""
+        from .evolution import EVOLUTION_SCHEMA_VERSION, EVOLUTION_STORAGE_NAMESPACE
+
+        if getattr(record, "schema_version", None) != EVOLUTION_SCHEMA_VERSION:
+            raise ValueError("evolution writer schema_version mismatch")
+        evolution_id = str(getattr(record, "evolution_id", "") or "").strip()
+        if not evolution_id or "/" in evolution_id or "\\" in evolution_id:
+            raise ValueError("evolution writer requires a safe non-empty evolution_id")
+        evo_dir = self.output_root.parent / EVOLUTION_STORAGE_NAMESPACE
+        evo_dir.mkdir(parents=True, exist_ok=True)
+        path = evo_dir / f"{evolution_id}.json"
+        payload = record.model_dump_json(indent=2)
+
+        def write() -> None:
+            if path.is_file():
+                existing = path.read_text(encoding="utf-8")
+                if existing == payload:
+                    self._upsert_evolution_index(path)
+                    return
+                raise ValueError(f"immutable evolution record conflict for {evolution_id}")
+            tmp = path.with_suffix(".tmp")
+            tmp.write_text(payload, encoding="utf-8")
+            tmp.replace(path)
+            self._upsert_evolution_index(path)
+
+        if self.checkpoint_root is not None:
+            from research.company_profile.publication import commit_research_profile_write
+
+            if not commit_research_profile_write(self.checkpoint_root, write):
+                raise PublicationWritesStopped("research publication has stopped new writes")
+            return path
+        if not self.allows_new_writes():
+            raise PublicationWritesStopped("research publication has stopped new writes")
+        write()
+        return path
+
+    def _upsert_evolution_index(self, path: Path) -> None:
+        index_root = self.output_root.parent
+        if not (index_root / "company_profile_read_index.sqlite3").exists():
+            return
+        try:
+            import sqlite3
+
+            from research.company_profile.reads import _CompanyProfileReadIndex
+
+            _CompanyProfileReadIndex(index_root).upsert_evolution_file(path)
+        except (ImportError, OSError, ValueError, sqlite3.Error):
+            return
+
     def latest_path(self) -> Path:
         if not self.paths:
             raise FileNotFoundError("runtime writer has not persisted a record")

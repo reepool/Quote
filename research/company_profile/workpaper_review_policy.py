@@ -430,7 +430,12 @@ def initial_review_calls_valid(paper: CompanyProfileWorkpaper, *, require_reques
     if review is None or paper.origin != "llm_generated":
         return False
     sections = {s.section_id for s in paper.reading_scope.sections}
-    pages = {s.page for e in paper.evidence for s in e.source_spans}
+    pages = {
+        s.page
+        for e in paper.evidence
+        if getattr(e, "evidence_source_kind", None) != "correction_addendum"
+        for s in e.source_spans
+    }
     if not sections or not pages:
         return False
 
@@ -478,7 +483,12 @@ def initial_review_calls_valid(paper: CompanyProfileWorkpaper, *, require_reques
             if entry is None:
                 continue
             checked_fact = entry[1]
-        fact_pages = {span.page for eid in checked_fact.evidence_ids if eid in sources for span in sources[eid].source_spans}
+        fact_pages = {
+            span.page
+            for eid in checked_fact.evidence_ids
+            if eid in sources and getattr(sources[eid], "evidence_source_kind", None) != "correction_addendum"
+            for span in sources[eid].source_spans
+        }
         if not fact_pages <= shard_pages:
             return False
     return True

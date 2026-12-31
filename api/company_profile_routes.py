@@ -251,6 +251,34 @@ async def get_annual_company_profile_history(
         release_native_heap()
 
 
+@router.get("/research/company/{instrument_id}/annual-profile/diff")
+async def get_annual_company_profile_diff(
+    instrument_id: str,
+    from_fiscal_year: int | None = None,
+    to_fiscal_year: int | None = None,
+    from_work_id: str | None = None,
+    to_work_id: str | None = None,
+    reader: CompanyProfileReadService = Depends(annual_profile_reader),
+):
+    """Return immutable evolution diff ledger (0 LLM, strictly read-only)."""
+    try:
+        return await asyncio.to_thread(
+            reader.research_profile_diff,
+            convert_to_database_format(instrument_id),
+            from_fiscal_year=from_fiscal_year,
+            to_fiscal_year=to_fiscal_year,
+            from_work_id=from_work_id,
+            to_work_id=to_work_id,
+        )
+    except FileNotFoundError as exc:
+        raise HTTPException(status_code=404, detail=str(exc)) from exc
+    except ValueError as exc:
+        raise HTTPException(status_code=422, detail=str(exc)) from exc
+    finally:
+        reader.release_retained_validation()
+        release_native_heap()
+
+
 @router.get("/research/company/{instrument_id}/annual-profile")
 async def get_annual_company_profile(
     instrument_id: str,

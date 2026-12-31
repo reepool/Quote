@@ -42,7 +42,7 @@ The system SHALL serve single-stock and stock-list reads (`research_profile`, `r
 - **THEN** the index resolves the owning `instrument_id` (and fiscal year) for that `work_id` and loads the relevant files for that instrument so lineage and recovery validation remain exact
 
 ### Requirement: Indexed catalog and header listing with backwards-compatible filtering and pagination
-The system SHALL serve `research_profile_index()`, `research_profile_catalog()`, and `GET /research/company/annual-profiles` directly from SQLite index metadata without reading or re-hashing full JSON bodies on every request, while supporting optional PIT (`as_of`), change-tier, lifecycle/freshness, audit-opinion, delisted-inclusion, and pagination filters.
+The system SHALL serve `research_profile_index()`, `research_profile_catalog()`, and `GET /research/company/annual-profiles` directly from SQLite index metadata without reading or re-hashing full JSON bodies on every request, while supporting optional PIT (`as_of`), change-tier, lifecycle/freshness, audit-opinion, delisted-inclusion, and pagination filters, and deterministically ranking S4b addendum successors with later `effective_knowledge_date` ahead of unpatched same-`document_version` bases on non-`as_of` `latest_only` queries.
 
 #### Scenario: Unfiltered default index preserves exact legacy contract
 - **WHEN** `GET /research/company/annual-profiles` or `reader.research_profile_index()` is called with no filter or pagination parameters
@@ -50,7 +50,7 @@ The system SHALL serve `research_profile_index()`, `research_profile_catalog()`,
 
 #### Scenario: Filtered and paginated catalog queries across full market
 - **WHEN** `GET /research/company/annual-profiles` or `reader.research_profile_index(...)` is called with any combination of `instrument_id`, `exchange` (`SH`/`SZ`/`BJ`), `review_status`, `fiscal_year`, `latest_only`, `as_of`, `change_tier`, `freshness_status`, `listing_risk_status`, `audit_opinion_type`, `include_delisted`, `limit`, and `offset`
-- **THEN** the service returns the matching total count and requested slice in sub-second latency without reading full V3 JSON bodies from disk, and strictly excludes records with `effective_knowledge_date > as_of` when `as_of` is supplied
+- **THEN** the service returns the matching total count and requested slice in sub-second latency without reading full V3 JSON bodies from disk, strictly excludes records with `effective_knowledge_date > as_of` when `as_of` is supplied, and ranks same-`document_version` S4b addendum successors ahead of unpatched originals by `effective_knowledge_date DESC` without relying on `mtime` or `work_id` order
 
 ### Requirement: Scale performance and memory bounds on full-market corpus
 The system SHALL meet interactive latency and bounded-memory targets against the full-market A-share corpus (5,000+ companies / 10,000+ V3 JSON files / ~4.4 GB) without triggering LLM calls or writing to production databases.
@@ -60,9 +60,9 @@ The system SHALL meet interactive latency and bounded-memory targets against the
 - **THEN** warm `research_profile(instrument_id)` and filtered/paginated `research_profile_index(...)` complete in under 200 ms each, 20-stock `research_profiles(...)` completes in under 2 seconds, peak incremental RSS stays bounded without retaining all 10,000+ Pydantic models in memory, and zero network/LLM calls or `data/research.db` writes occur
 
 ### Requirement: Write-through compatibility with batch publisher and existing-version lookup
-The system SHALL keep the read index synchronized with newly published V3 files and allow `batch_service.find_existing_document_versions()` to reuse the fast indexed lookup without creating a second indexing service.
+The system SHALL keep the read index synchronized with newly published V3 files and `company_profile_evolution.v1` files and allow `batch_service.find_existing_document_versions()` to reuse the fast indexed lookup without creating a second indexing service.
 
-#### Scenario: Batch publish updates read index immediately
-- **WHEN** `batch_service._publish_staged_v3_outputs` or `CompanyProfileResearchWriter` atomically publishes a V3 JSON file into `output_root`
-- **THEN** subsequent reads and `find_existing_document_versions(output_root)` immediately observe the newly published reviewed V3 record without requiring a full-directory JSON rescan
+#### Scenario: Batch publish and evolution writer update read index immediately
+- **WHEN** `batch_service._publish_staged_v3_outputs`, `CompanyProfileResearchWriter.persist`, or `CompanyProfileResearchWriter.persist_evolution` atomically publishes a V3 JSON or evolution JSON file into `output_root`
+- **THEN** subsequent reads, `/diff` queries, and `find_existing_document_versions(output_root)` immediately observe the newly published record without requiring a full-directory JSON rescan
 

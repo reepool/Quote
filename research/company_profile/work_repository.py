@@ -1218,14 +1218,22 @@ class BusinessProfileWorkRepository:
         return {"deleted": deleted, "failures": failures}
 
 def versioned_work_identity_hash(
-    processing_identity_hash: str, instrument_id: str, document_version: str
+    processing_identity_hash: str,
+    instrument_id: str,
+    document_version: str,
+    *,
+    addendum_hashes: Sequence[str] = (),
 ) -> str:
     """Scope queue uniqueness to one planned report without changing the model policy."""
-    return _stable_hash({
+    normalized_addenda = sorted({str(h).strip() for h in addendum_hashes if str(h).strip()})
+    payload: dict[str, Any] = {
         "processing_identity_hash": processing_identity_hash,
         "instrument_id": instrument_id,
         "document_version": document_version,
-    })
+    }
+    if normalized_addenda:
+        payload["addendum_hashes_digest"] = _stable_hash(normalized_addenda)
+    return _stable_hash(payload)
 
 def _identity_filter(
     identity: str | tuple[str, ...] | None,

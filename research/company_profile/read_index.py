@@ -931,6 +931,57 @@ class _CompanyProfileReadIndex:
                 )
                 return False
 
+    def upsert_evolution_file(self, path: Path) -> bool:
+        """Best-effort single-file write-through update for ``evolution_files``."""
+        target = Path(path)
+        if not target.name.endswith(".json"):
+            return False
+        try:
+            if target.parent.resolve() != self.evolution_root.resolve():
+                return False
+        except OSError:
+            return False
+        with self._lock:
+            try:
+                if not target.is_file():
+                    if not self.db_path.exists():
+                        return False
+                    conn = self._connect(self.db_path, wal=True)
+                    try:
+                        if not self._schema_matches(conn):
+                            return False
+                        conn.execute("BEGIN IMMEDIATE")
+                        conn.execute("DELETE FROM evolution_files WHERE filename = ?", (target.name,))
+                        conn.execute("COMMIT")
+                        return True
+                    finally:
+                        conn.close()
+                st = target.stat()
+                row = _parse_evolution_file(target.name, target, st.st_size, st.st_mtime_ns, st.st_ino)
+                if row is None:
+                    return False
+                if not self.db_path.exists():
+                    return self._rebuild_atomic(self._scan_namespace(), self._scan_evolution_namespace())
+                conn = self._connect(self.db_path, wal=True)
+                try:
+                    if not self._schema_matches(conn):
+                        conn.close()
+                        return self._rebuild_atomic(self._scan_namespace(), self._scan_evolution_namespace())
+                    conn.execute("BEGIN IMMEDIATE")
+                    conn.execute(_UPSERT_EVO_SQL, row)
+                    conn.execute(
+                        "INSERT OR REPLACE INTO meta(key, value) VALUES ('last_synced_at', ?)",
+                        (datetime.now(timezone.utc).isoformat(),),
+                    )
+                    conn.execute("COMMIT")
+                    return True
+                finally:
+                    with contextlib.suppress(sqlite3.Error):
+                        conn.close()
+            except (PermissionError, OSError, sqlite3.Error) as exc:
+                logger.debug("company_profile evolution index upsert skipped for %s: %s", target, exc)
+                return False
+
     def filenames_for_instruments(
         self,
         instrument_ids: Sequence[str],
@@ -1221,6 +1272,7 @@ class _CompanyProfileReadIndex:
                     else
                     "COALESCE(report_period, '') DESC,"
                     " is_effective_report(instrument_id, report_period, document_version) DESC,"
+                    " COALESCE(effective_knowledge_date, '') DESC,"
                     " has_independent_release DESC,"
                     " CASE"
                     "     WHEN review_status IN ('completed', 'completed_with_open_findings') THEN 2"

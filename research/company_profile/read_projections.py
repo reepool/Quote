@@ -535,6 +535,28 @@ class CompanyProfileReadService:
             as_of=as_of, db_dir=self.db_dir, quotes_db=self.quotes_db, research_db=self.research_db,
         )
 
+    def research_profile_diff(
+        self,
+        instrument_id: str,
+        *,
+        from_fiscal_year: int | None = None,
+        to_fiscal_year: int | None = None,
+        from_work_id: str | None = None,
+        to_work_id: str | None = None,
+    ) -> dict[str, Any]:
+        """Return immutable ``company_profile_evolution.v1`` diff (0 LLM, strictly read-only)."""
+        from .evolution import load_profile_evolution_diff
+
+        return load_profile_evolution_diff(
+            self.output_root,
+            instrument_id,
+            from_fiscal_year=from_fiscal_year,
+            to_fiscal_year=to_fiscal_year,
+            from_work_id=from_work_id,
+            to_work_id=to_work_id,
+            read_index=self._read_index(),
+        )
+
     def _research_profile_from_record(self, root: CompanyProfileRuntimeRecordV3, *, records=None) -> dict[str, Any]:
         """Project one selected base and its exact supplemental-reading chain."""
         from .workpaper import workpaper_elements

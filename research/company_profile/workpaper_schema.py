@@ -543,6 +543,18 @@ class WorkpaperUseReview(_Model):
             payload.pop("gap_decisions", None)
         return payload
 
+class WorkpaperAddendumSource(_Model):
+    """Metadata binding one standalone S4b correction notice PDF to a primary V3 snapshot."""
+
+    announcement_id: str = Field(min_length=1)
+    source_announcement_id: str | None = None
+    attachment_id: str | None = None
+    content_hash: str = Field(min_length=1)
+    title: str = Field(min_length=1)
+    published_at: str = Field(min_length=1)
+    affected_fact_ids: tuple[str, ...] = ()
+
+
 class CompanyProfileWorkpaper(_Model):
     schema_version: Literal["company_profile_workpaper.v1"] = WORKPAPER_SCHEMA
     origin: Literal["human_reference", "llm_generated", "controlled_fixture"]
@@ -557,6 +569,7 @@ class CompanyProfileWorkpaper(_Model):
     standardization_notes: tuple[str, ...] = ()
     company_features: WorkpaperElement | None = None
     use_review: WorkpaperUseReview | None = None
+    addendum_sources: tuple[WorkpaperAddendumSource, ...] | None = None
 
     @model_validator(mode="before")
     @classmethod
@@ -585,6 +598,8 @@ class CompanyProfileWorkpaper(_Model):
             payload.pop(FEATURE_ELEMENT, None)
         if self.use_review is None:
             payload.pop("use_review", None)
+        if not self.addendum_sources:
+            payload.pop("addendum_sources", None)
         return payload
 
     @model_validator(mode="after")
@@ -592,15 +607,25 @@ class CompanyProfileWorkpaper(_Model):
         sources = {item.evidence_id: item for item in self.evidence}
         if len(sources) != len(self.evidence):
             raise ValueError("duplicate evidence identity")
-        if any(item.document_version != self.report.document_version for item in self.evidence):
-            raise ValueError("evidence document version mismatch")
+        addendum_hashes = {src.content_hash for src in (self.addendum_sources or ())}
+        for item in self.evidence:
+            if item.evidence_source_kind == "correction_addendum":
+                if not addendum_hashes or item.document_version not in addendum_hashes:
+                    raise ValueError("correction_addendum evidence document version not in addendum_sources")
+            elif item.document_version != self.report.document_version:
+                raise ValueError("evidence document version mismatch")
         if self.generation is not None:
             selected_ids = {item.section_id for item in self.reading_scope.sections}
-            source_pages = {span.page for item in self.evidence for span in item.source_spans}
+            primary_source_pages = {
+                span.page
+                for item in self.evidence
+                if item.evidence_source_kind != "correction_addendum"
+                for span in item.source_spans
+            }
             for call in extraction_calls(self.generation):
                 if set(call.section_ids) != selected_ids:
                     raise ValueError("model extraction attribution does not match selected sections")
-                if set(call.physical_pages) != source_pages:
+                if set(call.physical_pages) != primary_source_pages:
                     raise ValueError("model extraction attribution does not match supplied pages")
         if self.quality_review is not None:
             sources_set = set(sources)
@@ -682,13 +707,33 @@ class CompanyProfileWorkpaper(_Model):
                             raise ValueError("gap support requires independent source check and valid model verification")
         return self
 
-    def validate_pages(self, pages: Sequence[Mapping]) -> None:
+    def validate_pages(
+        self,
+        pages: Sequence[Mapping],
+        *,
+        addendum_pages: Mapping[str, Sequence[Mapping]] | None = None,
+    ) -> None:
         """Check immutable source coordinates, not semantic truth or completeness."""
         by_page = {
             int(page.get("page", page.get("page_number"))): str(page["text"])
             for page in pages
         }
+        addendum_by_hash: dict[str, dict[int, str]] = {}
+        if addendum_pages:
+            for doc_hash, doc_pages in addendum_pages.items():
+                addendum_by_hash[str(doc_hash)] = {
+                    int(page.get("page", page.get("page_number"))): str(page["text"])
+                    for page in doc_pages
+                }
         for item in self.evidence:
+            if item.evidence_source_kind == "correction_addendum":
+                target_pages = addendum_by_hash.get(item.document_version)
+                if target_pages is None:
+                    raise ValueError(
+                        f"missing addendum_pages for correction_addendum evidence: {item.evidence_id}"
+                    )
+            else:
+                target_pages = by_page
             for span in item.source_spans:
-                if by_page.get(span.page, "")[span.start:span.end] != span.quote:
+                if target_pages.get(span.page, "")[span.start:span.end] != span.quote:
                     raise ValueError(f"source span does not match supplied page: {item.evidence_id}")
