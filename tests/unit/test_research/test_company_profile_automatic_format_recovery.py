@@ -79,7 +79,9 @@ def test_live_raw_recovery_strictness_and_no_paid_format_retry(damage):
         raw = raw.replace('"100.00"', 'NaN' if damage == 'nan' else '1e999', 1)
     response = _response(None, choices=[{'message': {'content': raw}, 'finish_reason': 'length' if damage == 'length' else 'stop'}])
     provider, transport, client = _provider([_response(selected.model_dump(mode='json')), response, response])
-    identity = workpaper_processing_identity(real=False)
+    # This fixture replays the historical local-recovery contract, which did
+    # not advertise the newer gateway JSON-object envelope.
+    identity = workpaper_processing_identity(real=False, gateway_json_object=False)
     if damage == 'legacy': identity['workpaper_format_recovery'] = 'validation_feedback.v2.syntax-diagnosis'
     try:
         if damage not in (None, 'number_source'):
@@ -161,6 +163,9 @@ def test_disk_job_mixed_batch_review_failure_and_pause_resume_without_reextract(
             document_version=digest,report_period=item['report_period'],published_at=item['metadata']['published_at']),
             pages=({'page':1,'text':text,'readable':True},),source_pdf_path=str(pdf))
     config = config_for_test(monkeypatch)
+    historical_identity = task_entry.workpaper_processing_identity
+    monkeypatch.setattr(task_entry, 'workpaper_processing_identity',
+        lambda **kwargs: historical_identity(gateway_json_object=False, **kwargs))
     sequence=[]
     class Transport(ScriptedTransport):
         async def send(self,url,headers,payload,timeout_seconds):
@@ -247,6 +252,7 @@ def test_automatic_recovery_inline_run_keeps_rejected_extraction_and_reviews(tmp
     provider,identity,transport,client,budget=gateway([_response(selected.model_dump(mode='json')),
         _response(None,choices=[{'message':{'content':raw},'finish_reason':'stop'}]),
         _response(dict(reviewed_fact_ids=['main','revenue'],findings=[]))])
+    identity.pop('workpaper_gateway_json_contract', None)
     writer=CompanyProfileResearchWriter(tmp_path/'output')
     runtime=CompanyProfileStageRuntime(writer=writer,provider=provider,execution_budget=budget)
     item=dict(work_id='inline-auto',report=_report(),pages=PAGES,processing_identity=identity)
@@ -277,6 +283,7 @@ def test_new_instance_resume_after_pausing_first_recovered_company(tmp_path):
         _response(selected.model_dump(mode='json')),_response(None,choices=[{'message':{'content':raw},'finish_reason':'stop'}]),
         _response(selected.model_dump(mode='json')),_response(draft)])
     identity['workpaper_review_execution']='deferred'
+    identity.pop('workpaper_gateway_json_contract', None)
     def source(item):
         return dict(report=_report().model_copy(update={'instrument_id':item['instrument_id']}),pages=PAGES)
     arguments=dict(storage=storage,output_root=tmp_path/'output',checkpoint_root=tmp_path/'checkpoints',
@@ -324,38 +331,60 @@ def test_new_instance_resume_after_pausing_first_recovered_company(tmp_path):
         asyncio.run(client.close())
 
 
-def test_actual_saved_yuantong_stop_response_automatically_recovers_without_resume(tmp_path):
-    from research.company_profile.saved_draft_input import load_saved_draft_input
+def test_actual_saved_yuantong_stop_response_automatically_recovers_without_resume():
+    """Replay retained response bodies with scripted transport and the original PDF."""
+    from research.document_processing.annual_report_pdf_artifacts import BusinessProfilePdfArtifactExtractor
 
-    old=ROOT/'openspec/changes/archive/2026-12-28-restore-company-profile-llm-led-generalization/workpaper-saved-draft-job-20261122/b-development/local-plan.json'
-    if not old.is_file():pytest.skip('saved real source binding unavailable')
-    parsed=task_entry.CompanyProfileLocalTaskPlan.model_validate_json(old.read_text())
-    bound=load_saved_draft_input(parsed,ROOT)
-    references=[parsed.saved_draft.selection_receipt,parsed.saved_draft.failed_receipt]
-    wires=[json.loads(reference.path.read_text()) for reference in references]
-    before={str(reference.path):hashlib.sha256(reference.path.read_bytes()).hexdigest() for reference in references}
-    responses=[dict(status_code=200,data=wire['response']) for wire in wires]
+    # The original checkpoint and envelopes were retired. The release retained
+    # both raw replies. The request hash comes from saved-real-response-replay.json
+    # (Git blob 41f361d6ab8a76f610b781ce96111f0910a6a363).
+    original_packet_sha256 = 'bbd9b9c8ada541b703a3a99dddbe8f70471a7f8f7fbd5504c47e818f36abe0ea'
+    record = (ROOT / 'data/research/company_profile_saved_draft_release_20261122'
+              / 'company_profile_common_core.v1/bp-work-f5e16b21c76fb7851c247c21.json')
+    raw = record.read_bytes()
+    digest = hashlib.sha256(raw).hexdigest()
+    assert digest == '9d5705c559ee8810fe1eb50cf7c8a77916e2c707a1f6fc547e09f0fc94833b40'
+    saved = json.loads(raw)
+    report = ReportIdentity.model_validate(saved['report'])
+    version = report.document_version
+    pdf = ROOT / 'data/filings/announcements/blobs' / version[:2] / f'{version}.pdf'
+    assert hashlib.sha256(pdf.read_bytes()).hexdigest() == version
+    before = {str(record): digest, str(pdf): version}
+    artifact = BusinessProfilePdfArtifactExtractor(engine_profile='pdfium_native').extract_file(
+        pdf, source_file_id=report.report_id)
+    pages = tuple({'page': page.page_number, 'text': page.text,
+                   'readable': page.native_text_status == 'extracted'} for page in artifact.pages)
+    receipts = saved['workpaper_receipts']
+    responses = []
+    for receipt in receipts:
+        content = receipt['raw_content']
+        assert hashlib.sha256(content.encode()).hexdigest() == receipt['response_hash']
+        usage = receipt['usage']
+        responses.append(dict(status_code=200, data=_response(
+            None, model=receipt['model'],
+            choices=[{'message': {'content': content}, 'finish_reason': receipt['finish_reason']}],
+            usage={'prompt_tokens': usage['input_tokens'], 'completion_tokens': usage['output_tokens'],
+                   'total_tokens': usage['total_tokens']},
+        )))
     transport=ScriptedTransport(responses)
     budget=_budget(deadline=time.monotonic()+600,max_tokens=1000000,
         billing_mode='development_unpriced',run_authorization='company_profile_workpaper_development.2026-11-11')
     client=_client(transport,budget,_config(model='deepseek-flash',max_retries=1,max_schema_repair_attempts=1))
     provider=CommonGatewaySemanticProvider(client=client,profile='test',max_output_tokens=12000,timeout_seconds=120,
-        execution_authorization=dict(status='authorized',document_version=bound.report.document_version,approval_reference='offline saved content replay only'))
-    identity=workpaper_processing_identity(real=True)
+        execution_authorization=dict(status='authorized',document_version=report.document_version,approval_reference='offline saved content replay only'))
+    identity=workpaper_processing_identity(real=True, gateway_json_object=False)
+    identity.update({k:saved['execution']['input_identity']['processing_identity'][k] for k in (
+        'prompt_version','section_guide_version','preprocessing_version')})
     try:
-        result=run_workpaper(report=bound.report,pages=bound.pages,processing_identity=identity,provider=provider,
-            work_id='offline-yuantong-auto',source_pdf_path=bound.source_pdf_path)
+        result=run_workpaper(report=report,pages=pages,processing_identity=identity,provider=provider,
+            work_id='offline-yuantong-auto',source_pdf_path=str(pdf))
         assert len(transport.calls)==2 and identity['workpaper_format_recovery']==AUTO_FORMAT_RECOVERY
         assert 'workpaper_extraction_resume_hash' not in identity
-        original_sent=next(json.loads(message['content']) for message in wires[-1]['request']['messages']
-            if message['role']=='user' and message['content'].startswith('{'))
         replay_sent=json.loads(transport.calls[1]['payload']['messages'][-1]['content'])
-        original_packet={key:original_sent[key] for key in ('reading_scope','source_text')}
         replay_packet={key:replay_sent[key] for key in ('reading_scope','source_text')}
-        assert replay_packet==original_packet
         packet_hash=lambda value:hashlib.sha256(json.dumps(value,ensure_ascii=False,sort_keys=True).encode()).hexdigest()
-        assert packet_hash(replay_packet)==packet_hash(original_packet)
-        expected=normalize_retained_workpaper_format(bound.resume['failed_response']['content'])[0]
+        assert packet_hash(replay_packet)==original_packet_sha256
+        expected=normalize_retained_workpaper_format(receipts[1]['raw_content'])[0]
         originals={f['fact_id']:f for e in [*expected['elements'].values(),expected['company_features']] for f in e['facts']}
         originals.update({f['fact_id']:f for group in (expected.get('supply_chain') or {}).values()
                           if isinstance(group,dict) for f in group.get('facts',[])})
@@ -368,15 +397,15 @@ def test_actual_saved_yuantong_stop_response_automatically_recovers_without_resu
         generation=result.workpaper.generation
         assert generation.extraction.contract_status=='rejected'
         assert generation.extraction.model=='deepseek-flash'
-        assert generation.extraction.usage.total_tokens==wires[-1]['response']['usage']['total_tokens']
+        assert generation.extraction.usage.total_tokens==receipts[1]['usage']['total_tokens']
         assert generation.local_format_normalization.normalized_object_sha256=='74107510f2f77f179080b6e6255913092ec075b8faa8db18e8eb4236e451bcf7'
-        assert result.receipts[-1]['raw_content']==bound.resume['failed_response']['content']
+        assert result.receipts[-1]['raw_content']==receipts[1]['raw_content']
         assert all(hashlib.sha256(Path(path).read_bytes()).hexdigest()==digest for path,digest in before.items())
         if target:=os.environ.get('QUOTE_AUTOMATIC_RECOVERY_EVIDENCE_DIR'):
             proof=dict(kind='offline saved real response transport replay; no new real model success',
-                source_refs_sha256=before,source_pdf_sha256=bound.report.document_version,
+                source_refs_sha256=before,source_pdf_sha256=report.document_version,
                 actual_replay_and_old002_source_text_and_reading_scope_equal=True,
-                original_sent_source_packet_sha256=packet_hash(original_packet),replay_sent_source_packet_sha256=packet_hash(replay_packet),
+                original_sent_source_packet_sha256=original_packet_sha256,replay_sent_source_packet_sha256=packet_hash(replay_packet),
                 physical_sequence=[r['purpose'] for r in result.receipts],normalization=generation.local_format_normalization.model_dump(mode='json'),
                 raw_author_facts=30,retained_typed_source_facts=28,isolated=['F15','F19'],all_retained_content_preserved=True,
                 controlled_replay_generation=generation.model_dump(mode='json'),source_artifacts_unchanged=True,new_real_model_requests=0)
