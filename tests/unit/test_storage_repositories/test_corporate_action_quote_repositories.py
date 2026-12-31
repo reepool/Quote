@@ -166,8 +166,13 @@ def _staged_report(
 
 
 def test_repository_files_line_limits_and_ast_import_hygiene():
-    assert not (REPOS_DIR / "__init__.py").exists()
-    assert not (REPOS_DIR / "common.py").exists()
+    # Package-level lazy loading is checked in test_quote_core_repositories.
+    from database.repositories import CorporateActionQuoteRepository as exported_repo
+
+    from database.repositories.common import QuoteRepositoryBase
+
+    assert exported_repo is CorporateActionQuoteRepository
+    assert issubclass(exported_repo, QuoteRepositoryBase)
 
     for filename, max_lines in REPO_FILES.items():
         path = REPOS_DIR / filename

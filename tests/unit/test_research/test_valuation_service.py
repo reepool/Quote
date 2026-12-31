@@ -1080,6 +1080,7 @@ def test_valuation_service_dcf_cyclical_uses_futures_cycle_for_margin_normalizat
                 "selected_series_id": "CNF.J.DCE.main",
                 "mapping_scope": "industry",
                 "mapping_scope_id": "煤炭",
+                "economic_role": "revenue",
                 "commodity_price_assumption": 1932.0,
                 "cycle_index_level": 0.92,
                 "diagnostic": {

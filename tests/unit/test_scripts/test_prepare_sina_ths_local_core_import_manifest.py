@@ -28,6 +28,7 @@ class _FakeStorage:
                 "industry_code": "490101",
             },
             "600030.SH": {
+                "instrument_id": "600030.SH",
                 "sw_l1_name": "非银金融",
                 "sw_l2_name": "证券Ⅱ",
                 "sw_l3_name": "证券Ⅲ",

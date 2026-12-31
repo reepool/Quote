@@ -336,6 +336,7 @@ def test_parse_targets_resolves_profile_from_storage_when_omitted():
     storage = _FakeProfileStorage(
         memberships={
             "600030.SH": {
+                "instrument_id": "600030.SH",
                 "taxonomy_system": "sw",
                 "taxonomy_version": "sw_2021",
                 "industry_code": "490101",

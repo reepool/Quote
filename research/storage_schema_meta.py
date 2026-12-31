@@ -10,6 +10,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 from typing import Callable, ContextManager, Iterable, Optional
 
+from research.migrations.announcement_legacy_cleanup import LEGACY_AUDIT_TABLE, LEGACY_STATE_TABLE
 from utils.sqlite_store_helper import open_readonly_connection
 
 logger = logging.getLogger(__name__)
@@ -359,8 +360,8 @@ def _readonly_needs_migration(db_path: str | Path, target_version: str) -> bool:
                 return True
             legacy = conn.execute(
                 "SELECT 1 FROM sqlite_master WHERE type = 'table' "
-                "AND name IN ('cninfo_announcement_scan_state', 'cninfo_announcement_audit') "
-                "LIMIT 1"
+                "AND name IN (?, ?) LIMIT 1",
+                (LEGACY_STATE_TABLE, LEGACY_AUDIT_TABLE),
             ).fetchone()
             return legacy is not None
     except sqlite3.Error:
