@@ -54,14 +54,17 @@ from research.backtest_data.index_constituent_history_backfill import (
 )
 from research.backtest_data.rollout import BacktestRolloutPolicy
 
-
 def _quote_database_path() -> str:
     db = getattr(getattr(data_manager, "db_ops", None), "db", None)
     return str(
         getattr(db, "db_path", None)
         or config_manager.get_nested("database_config.db_path", "data/quotes.db")
     )
-
+def _domain_task_target(service_prop: str, method_name: str):
+    inst = getattr(data_manager, "__dict__", {})
+    if isinstance(data_manager, DataManager) and hasattr(type(data_manager), service_prop) and method_name not in inst:
+        return getattr(getattr(data_manager, service_prop), method_name)
+    return getattr(data_manager, method_name)
 
 def _annual_report_asset_report_data(
     job_name: str,
@@ -177,7 +180,6 @@ def _annual_report_asset_report_data(
         "timestamp": datetime.now().strftime("%Y-%m-%d %H:%M:%S"),
     }
 
-
 def _annual_report_asset_reason_text(reason: str) -> str:
     if "max_pages_exhausted" in reason:
         return "公告分页尚未扫描完，已保存下一页位置，后续日更继续。"
@@ -186,7 +188,6 @@ def _annual_report_asset_reason_text(reason: str) -> str:
     if "universe" in reason:
         return f"股票主数据刷新不完整：{reason}"
     return reason
-
 
 def _disabled_backtest_stage(name: str) -> Dict[str, Any]:
     return {
@@ -197,7 +198,6 @@ def _disabled_backtest_stage(name: str) -> Dict[str, Any]:
         "network_requests": 0,
         "blockers": ["rollout_disabled"],
     }
-
 
 async def _run_index_constituent_history_stage(
     *,
@@ -4875,7 +4875,7 @@ class ScheduledTasks:
         """Run the manual-only latest-effective annual-report bootstrap."""
         return await self._run_annual_report_asset_job(
             job_name="annual_report_asset_latest_backfill",
-            runner=lambda: data_manager.run_annual_report_asset_latest_backfill(
+            runner=lambda: _domain_task_target("announcement_asset_orchestration_service", "run_annual_report_asset_latest_backfill")(
                 as_of=as_of,
                 bounds=bounds,
                 trigger_kind=trigger_kind or "manual",
@@ -4921,7 +4921,7 @@ class ScheduledTasks:
         )
         return await self._run_annual_report_asset_job(
             job_name="annual_report_asset_daily_update",
-            runner=lambda: data_manager.run_annual_report_asset_daily_update(
+            runner=lambda: _domain_task_target("announcement_asset_orchestration_service", "run_annual_report_asset_daily_update")(
                 run_cutoff=run_cutoff,
                 bounds=bounds,
                 trigger_kind=effective_trigger,
@@ -4947,7 +4947,7 @@ class ScheduledTasks:
             normalized_mode = str(mode or "audit_only").strip().lower()
             if normalized_mode not in {"audit_only", "safe_write", "lifecycle_write"}:
                 raise ValueError(f"unsupported HKEX instrument master sync mode: {normalized_mode}")
-            result = await data_manager.run_master_governance([
+            result = await _domain_task_target("instrument_master_service", "run_master_governance")([
                 MasterGovernanceRequirement(
                     scope="hkex_instrument",
                     exchanges=["HKEX"],
@@ -5045,7 +5045,7 @@ class ScheduledTasks:
                 normalized_exchanges,
                 timeout_sec,
             )
-            result = await data_manager.run_master_governance([
+            result = await _domain_task_target("instrument_master_service", "run_master_governance")([
                 MasterGovernanceRequirement(
                     scope="a_share_stock",
                     exchanges=normalized_exchanges,
@@ -5161,7 +5161,7 @@ class ScheduledTasks:
                 target_date,
                 timeout_sec,
             )
-            result = await data_manager.run_master_governance([
+            result = await _domain_task_target("instrument_master_service", "run_master_governance")([
                 MasterGovernanceRequirement(
                     scope="a_share_index",
                     exchanges=exchanges,
@@ -6078,12 +6078,12 @@ class ScheduledTasks:
                             'symbol': instrument['symbol'],
                             'exchange': exchange,
                             'start_date': (
-                                data_manager._date_from_any(
+                                _domain_task_target("instrument_master_service", "_date_from_any")(
                                     instrument.get('_repair_start_date')
                                 ) or parameters['start_date']
                             ).isoformat(),
                             'end_date': (
-                                data_manager._date_from_any(
+                                _domain_task_target("instrument_master_service", "_date_from_any")(
                                     instrument.get('_repair_end_date')
                                 ) or parameters['end_date']
                             ).isoformat(),
@@ -6527,7 +6527,7 @@ class ScheduledTasks:
                             },
                         }
                     else:
-                        quote_repair = await data_manager.run_delisted_a_share_quote_backfill(
+                        quote_repair = await _domain_task_target("delisted_quote_backfill_service", "run_delisted_a_share_quote_backfill")(
                             exchanges=parameters['exchanges'],
                             instrument_ids=pending_ids,
                             dry_run=False,
@@ -8345,7 +8345,7 @@ class ScheduledTasks:
                 delisted_year_end,
                 limit,
             )
-            result = await data_manager.run_delisted_a_share_quote_backfill(
+            result = await _domain_task_target("delisted_quote_backfill_service", "run_delisted_a_share_quote_backfill")(
                 exchanges=exchanges,
                 delisted_year_start=delisted_year_start,
                 delisted_year_end=delisted_year_end,
@@ -8972,7 +8972,7 @@ class ScheduledTasks:
         try:
             scheduler_logger.info("[Scheduler] Starting industry shadow sync...")
 
-            result = await data_manager.run_industry_shadow_sync(
+            result = await _domain_task_target("industry_orchestration_service", "run_industry_shadow_sync")(
                 exchanges=exchanges,
                 limit_per_exchange=limit_per_exchange,
                 budget_mode=budget_mode,
@@ -9043,7 +9043,7 @@ class ScheduledTasks:
         try:
             scheduler_logger.info("[Scheduler] Starting industry standard sync...")
 
-            result = await data_manager.run_industry_standard_sync(
+            result = await _domain_task_target("industry_orchestration_service", "run_industry_standard_sync")(
                 exchanges=exchanges,
                 limit_per_exchange=limit_per_exchange,
                 budget_mode=budget_mode,
@@ -9127,7 +9127,7 @@ class ScheduledTasks:
         try:
             scheduler_logger.info("[Scheduler] Starting official Shenwan industry rebuild...")
 
-            result = await data_manager.rebuild_official_industry_standard(
+            result = await _domain_task_target("industry_orchestration_service", "rebuild_official_industry_standard")(
                 exchanges=exchanges,
                 limit_per_exchange=limit_per_exchange,
                 budget_mode=budget_mode,
@@ -9224,7 +9224,7 @@ class ScheduledTasks:
         try:
             scheduler_logger.info("[Scheduler] Starting industry index-analysis sync...")
 
-            result = await data_manager.run_industry_index_analysis_sync(
+            result = await _domain_task_target("industry_orchestration_service", "run_industry_index_analysis_sync")(
                 index_types=index_types,
                 limit_per_type=limit_per_type,
             )
@@ -9311,7 +9311,7 @@ class ScheduledTasks:
                 start_date,
                 end_date,
             )
-            result = await data_manager.run_industry_index_analysis_backfill(
+            result = await _domain_task_target("industry_orchestration_service", "run_industry_index_analysis_backfill")(
                 start_date=start_date,
                 end_date=end_date,
                 index_types=index_types,
@@ -9421,7 +9421,7 @@ class ScheduledTasks:
                         calendar_end_date,
                         dry_run,
                     )
-                    calendar_backfill_result = await data_manager.run_futures_official_calendar_backfill(
+                    calendar_backfill_result = await _domain_task_target("futures_orchestration_service", "run_futures_official_calendar_backfill")(
                         scope_id=scope_id,
                         scope_ids=scope_ids,
                         exchanges=exchanges,
@@ -9529,7 +9529,7 @@ class ScheduledTasks:
                         calendar_start_date,
                         calendar_end_date,
                     )
-                governance_result = await data_manager.run_futures_trading_day_governance(
+                governance_result = await _domain_task_target("futures_orchestration_service", "run_futures_trading_day_governance")(
                     scope_id=effective_scope_id,
                     scope_ids=effective_scope_ids,
                     exchanges=effective_exchanges,
@@ -9600,7 +9600,7 @@ class ScheduledTasks:
                             if not dates:
                                 continue
                             master_results.append(
-                                await data_manager.run_futures_master_governance(
+                                await _domain_task_target("futures_orchestration_service", "run_futures_master_governance")(
                                     exchanges=[exchange],
                                     categories=categories,
                                     instrument_ids=instrument_ids,
@@ -9615,7 +9615,7 @@ class ScheduledTasks:
                             )
                     else:
                         master_results.append(
-                            await data_manager.run_futures_master_governance(
+                            await _domain_task_target("futures_orchestration_service", "run_futures_master_governance")(
                                 scope_id=effective_scope_id,
                                 scope_ids=effective_scope_ids,
                                 exchanges=effective_exchanges,
@@ -9690,7 +9690,7 @@ class ScheduledTasks:
                         effective_scope_id = None
                         effective_scope_ids = None
                         effective_exchanges = runnable_master_exchanges
-            result = await data_manager.run_futures_market_data_sync(
+            result = await _domain_task_target("futures_orchestration_service", "run_futures_market_data_sync")(
                 scope_id=effective_scope_id,
                 scope_ids=effective_scope_ids,
                 exchanges=effective_exchanges,
@@ -9862,7 +9862,7 @@ class ScheduledTasks:
         """外汇主数据治理任务。"""
         self._active_tasks.add('fx_master_sync')
         try:
-            result = await data_manager.run_fx_master_sync()
+            result = await _domain_task_target("fx_and_commodity_orchestration_service", "run_fx_master_sync")()
             success = result.get("status") == "success"
             await self._send_task_report(
                 report_data={
@@ -9908,7 +9908,7 @@ class ScheduledTasks:
         """外汇发布日历治理任务。"""
         self._active_tasks.add('fx_calendar_governance')
         try:
-            result = await data_manager.run_fx_calendar_governance(
+            result = await _domain_task_target("fx_and_commodity_orchestration_service", "run_fx_calendar_governance")(
                 source_profiles=source_profiles,
                 start_date=start_date,
                 end_date=end_date,
@@ -9961,7 +9961,7 @@ class ScheduledTasks:
         """外汇汇率日更任务。"""
         self._active_tasks.add('fx_rate_sync')
         try:
-            result = await data_manager.run_fx_rate_sync(
+            result = await _domain_task_target("fx_and_commodity_orchestration_service", "run_fx_rate_sync")(
                 scope_id=scope_id,
                 scope_ids=scope_ids,
                 series_ids=series_ids,
@@ -10015,7 +10015,7 @@ class ScheduledTasks:
         """
         self._active_tasks.add('risk_free_rate_sync')
         try:
-            result = await data_manager.sync_risk_free_rate(data_as_of=data_as_of)
+            result = await _domain_task_target("industry_orchestration_service", "sync_risk_free_rate")(data_as_of=data_as_of)
             success = result.get("status") in ("ok", "empty")
             scheduler_logger.info(f"[Scheduler] risk_free_rate_sync: {result}")
             await self._send_task_report(
@@ -10111,7 +10111,7 @@ class ScheduledTasks:
                 window_mode,
                 dry_run,
             )
-            result = await data_manager.run_special_commodity_price_sync(
+            result = await _domain_task_target("fx_and_commodity_orchestration_service", "run_special_commodity_price_sync")(
                 scope_id=scope_id,
                 scope_ids=scope_ids,
                 venues=venues,
@@ -10308,7 +10308,7 @@ class ScheduledTasks:
                         dry_run,
                     )
                     try:
-                        result = await data_manager.run_special_commodity_price_sync(
+                        result = await _domain_task_target("fx_and_commodity_orchestration_service", "run_special_commodity_price_sync")(
                             scope_id=configured_scope,
                             start_date=scope_start,
                             end_date=scope_end,
@@ -10351,7 +10351,7 @@ class ScheduledTasks:
                     lookback_days=lookback_days,
                     window_mode=window_mode,
                 )
-                combined = await data_manager.run_special_commodity_price_sync(
+                combined = await _domain_task_target("fx_and_commodity_orchestration_service", "run_special_commodity_price_sync")(
                     scope_id=scope_id,
                     scope_ids=scope_ids,
                     venues=venues,
@@ -10502,7 +10502,7 @@ class ScheduledTasks:
         """特殊商品观测/发布日历治理任务。"""
         self._active_tasks.add('special_commodity_calendar_governance')
         try:
-            result = await data_manager.run_special_commodity_calendar_governance(
+            result = await _domain_task_target("fx_and_commodity_orchestration_service", "run_special_commodity_calendar_governance")(
                 scope_id=scope_id,
                 series_ids=series_ids,
                 start_date=start_date,
@@ -10555,7 +10555,7 @@ class ScheduledTasks:
         task_id = 'special_commodity_policy_governance_sync'
         self._active_tasks.add(task_id)
         try:
-            result = await data_manager.run_special_commodity_policy_discovery(
+            result = await _domain_task_target("fx_and_commodity_orchestration_service", "run_special_commodity_policy_discovery")(
                 adapter_id=adapter_id,
                 start_date=start_date,
                 end_date=end_date,
@@ -10608,7 +10608,7 @@ class ScheduledTasks:
         task_id = "special_commodity_policy_candidate_review"
         self._active_tasks.add(task_id)
         try:
-            result = await data_manager.review_special_commodity_policy_candidate(
+            result = await _domain_task_target("fx_and_commodity_orchestration_service", "review_special_commodity_policy_candidate")(
                 candidate_ref=candidate_ref,
                 decision=decision,
                 reviewer=reviewer,
@@ -10645,7 +10645,7 @@ class ScheduledTasks:
         task_id = 'special_commodity_series_catalog_sync'
         self._active_tasks.add(task_id)
         try:
-            result = await data_manager.run_special_commodity_series_catalog_sync(dry_run=dry_run)
+            result = await _domain_task_target("fx_and_commodity_orchestration_service", "run_special_commodity_series_catalog_sync")(dry_run=dry_run)
             success = result.get("status") in {"success", "warning"}
             await self._send_task_report(
                 report_data={
@@ -10677,7 +10677,7 @@ class ScheduledTasks:
         """外汇派生汇率同步任务。"""
         self._active_tasks.add('fx_derivation_sync')
         try:
-            result = await data_manager.run_fx_derivation_sync(
+            result = await _domain_task_target("fx_and_commodity_orchestration_service", "run_fx_derivation_sync")(
                 start_date=start_date,
                 end_date=end_date,
                 dry_run=dry_run,
@@ -10724,7 +10724,7 @@ class ScheduledTasks:
         """外汇数据质量检查任务。"""
         self._active_tasks.add('fx_quality_check')
         try:
-            result = await data_manager.run_fx_quality_check(as_of_date=as_of_date)
+            result = await _domain_task_target("fx_and_commodity_orchestration_service", "run_fx_quality_check")(as_of_date=as_of_date)
             success = result.get("status") in {"success", "warning"}
             await self._send_task_report(
                 report_data={
@@ -10817,7 +10817,7 @@ class ScheduledTasks:
         """商品期货交易日治理前置任务。"""
         self._active_tasks.add('futures_trading_day_governance')
         try:
-            result = await data_manager.run_futures_trading_day_governance(
+            result = await _domain_task_target("futures_orchestration_service", "run_futures_trading_day_governance")(
                 scope_id=scope_id,
                 scope_ids=scope_ids,
                 exchanges=exchanges,
@@ -10893,7 +10893,7 @@ class ScheduledTasks:
         """商品期货官方交易日历回填任务；不下载行情价格。"""
         self._active_tasks.add('futures_official_calendar_backfill')
         try:
-            result = await data_manager.run_futures_official_calendar_backfill(
+            result = await _domain_task_target("futures_orchestration_service", "run_futures_official_calendar_backfill")(
                 scope_id=scope_id,
                 scope_ids=scope_ids,
                 exchanges=exchanges,
@@ -10970,7 +10970,7 @@ class ScheduledTasks:
         """商品期货主数据治理任务；按交易所执行官方日行情合约发现。"""
         self._active_tasks.add('futures_master_governance')
         try:
-            result = await data_manager.run_futures_master_governance(
+            result = await _domain_task_target("futures_orchestration_service", "run_futures_master_governance")(
                 scope_id=scope_id,
                 scope_ids=scope_ids,
                 exchanges=exchanges,
@@ -11048,7 +11048,7 @@ class ScheduledTasks:
         """商品期货主数据发现治理任务；按交易所 adapter 发现未知品种。"""
         self._active_tasks.add('futures_master_discovery_governance')
         try:
-            result = await data_manager.run_futures_master_discovery_governance(
+            result = await _domain_task_target("futures_orchestration_service", "run_futures_master_discovery_governance")(
                 scope_id=scope_id,
                 scope_ids=scope_ids,
                 exchanges=exchanges,
@@ -11122,7 +11122,7 @@ class ScheduledTasks:
         """商品期货周期诊断刷新任务。"""
         self._active_tasks.add('futures_cycle_diagnostics_refresh')
         try:
-            result = await data_manager.refresh_futures_cycle_diagnostics(
+            result = await _domain_task_target("futures_orchestration_service", "refresh_futures_cycle_diagnostics")(
                 scope_id=scope_id,
                 scope_ids=scope_ids,
                 exchanges=exchanges,
@@ -11160,7 +11160,7 @@ class ScheduledTasks:
         """商品期货价差重算任务。"""
         self._active_tasks.add('futures_spread_recompute')
         try:
-            result = await data_manager.recompute_futures_spreads()
+            result = await _domain_task_target("futures_orchestration_service", "recompute_futures_spreads")()
             success = result.get('status') == 'success'
             await self._send_task_report(
                 report_data={
@@ -11200,7 +11200,7 @@ class ScheduledTasks:
         try:
             scheduler_logger.info("[Scheduler] Starting industry standard gap fill...")
 
-            result = await data_manager.run_industry_standard_gap_fill_sync(
+            result = await _domain_task_target("industry_orchestration_service", "run_industry_standard_gap_fill_sync")(
                 exchanges=exchanges,
                 missing_limit_per_exchange=missing_limit_per_exchange,
                 budget_mode=budget_mode,
@@ -11316,7 +11316,7 @@ class ScheduledTasks:
         try:
             scheduler_logger.info("[Scheduler] Starting industry official mapping refresh...")
 
-            result = await data_manager.run_industry_official_mapping_refresh(
+            result = await _domain_task_target("industry_orchestration_service", "run_industry_official_mapping_refresh")(
                 exchanges=exchanges,
                 budget_mode=budget_mode,
                 allow_paid_proxy=allow_paid_proxy,
@@ -11394,7 +11394,7 @@ class ScheduledTasks:
         try:
             scheduler_logger.info("[Scheduler] Starting financial summary shadow sync...")
 
-            result = await data_manager.run_financial_summary_shadow_sync(
+            result = await _domain_task_target("financial_orchestration_service", "run_financial_summary_shadow_sync")(
                 exchanges=exchanges,
                 limit_per_exchange=limit_per_exchange,
                 budget_mode=budget_mode,
@@ -11465,7 +11465,7 @@ class ScheduledTasks:
         try:
             scheduler_logger.info("[Scheduler] Starting shareholder shadow sync...")
 
-            result = await data_manager.run_shareholder_shadow_sync(
+            result = await _domain_task_target("financial_orchestration_service", "run_shareholder_shadow_sync")(
                 exchanges=exchanges,
                 limit_per_exchange=limit_per_exchange,
                 budget_mode=budget_mode,
@@ -11473,7 +11473,7 @@ class ScheduledTasks:
                 write_policy=write_policy,
             )
             try:
-                readiness = await data_manager.get_research_shareholder_readiness()
+                readiness = await _domain_task_target("financial_read_service", "get_research_shareholder_readiness")()
             except Exception as readiness_error:
                 scheduler_logger.warning(
                     "[Scheduler] Failed to load shareholder readiness for report: %s",
@@ -11547,7 +11547,7 @@ class ScheduledTasks:
         try:
             scheduler_logger.info("[Scheduler] Starting shareholder reconciliation sync...")
 
-            result = await data_manager.run_shareholder_shadow_sync(
+            result = await _domain_task_target("financial_orchestration_service", "run_shareholder_shadow_sync")(
                 exchanges=exchanges,
                 limit_per_exchange=limit_per_exchange,
                 budget_mode=budget_mode,
@@ -11555,7 +11555,7 @@ class ScheduledTasks:
                 write_policy=write_policy,
             )
             try:
-                readiness = await data_manager.get_research_shareholder_readiness()
+                readiness = await _domain_task_target("financial_read_service", "get_research_shareholder_readiness")()
             except Exception as readiness_error:
                 scheduler_logger.warning(
                     "[Scheduler] Failed to load shareholder readiness for reconciliation report: %s",
@@ -11635,7 +11635,7 @@ class ScheduledTasks:
         try:
             scheduler_logger.info("[Scheduler] Starting shareholder incremental sync...")
 
-            result = await data_manager.run_shareholder_incremental_sync(
+            result = await _domain_task_target("financial_orchestration_service", "run_shareholder_incremental_sync")(
                 exchanges=exchanges,
                 lookback_days=lookback_days,
                 overlap_days=overlap_days,
@@ -11648,7 +11648,7 @@ class ScheduledTasks:
                 dry_run=dry_run,
             )
             try:
-                readiness = await data_manager.get_research_shareholder_readiness()
+                readiness = await _domain_task_target("financial_read_service", "get_research_shareholder_readiness")()
             except Exception as readiness_error:
                 scheduler_logger.warning(
                     "[Scheduler] Failed to load shareholder readiness for incremental report: %s",
@@ -11721,7 +11721,7 @@ class ScheduledTasks:
         try:
             scheduler_logger.info("[Scheduler] Starting financial statements shadow sync...")
 
-            result = await data_manager.run_financial_statements_shadow_sync(
+            result = await _domain_task_target("financial_orchestration_service", "run_financial_statements_shadow_sync")(
                 exchanges=exchanges,
                 limit_per_exchange=limit_per_exchange,
                 budget_mode=budget_mode,
@@ -11805,7 +11805,7 @@ class ScheduledTasks:
         self._active_tasks.add(task_name)
         try:
             scheduler_logger.info("[Scheduler] Starting financial L1 full import...")
-            result = await data_manager.run_financial_l1_full_import(
+            result = await _domain_task_target("financial_orchestration_service", "run_financial_l1_full_import")(
                 exchanges=exchanges,
                 report_periods=report_periods,
                 period_window=period_window,
@@ -11891,7 +11891,7 @@ class ScheduledTasks:
     ) -> Dict[str, Any]:
         """Execute broker regulatory incremental sync and return the raw result."""
         scheduler_logger.info("[Scheduler] Starting broker risk-control incremental sync...")
-        return await data_manager.run_broker_risk_control_incremental_sync(
+        return await _domain_task_target("financial_orchestration_service", "run_broker_risk_control_incremental_sync")(
             exchanges=exchanges,
             lookback_days=lookback_days,
             overlap_days=overlap_days,
@@ -12024,7 +12024,7 @@ class ScheduledTasks:
         self._active_tasks.add(task_name)
         try:
             scheduler_logger.info("[Scheduler] Starting financial disclosure incremental sync...")
-            result = await data_manager.run_financial_disclosure_incremental_sync(
+            result = await _domain_task_target("financial_orchestration_service", "run_financial_disclosure_incremental_sync")(
                 exchanges=exchanges,
                 lookback_days=lookback_days,
                 overlap_days=overlap_days,
@@ -12127,7 +12127,7 @@ class ScheduledTasks:
         self._active_tasks.add(task_name)
         try:
             scheduler_logger.info("[Scheduler] Starting financial disclosure reconciliation sync...")
-            result = await data_manager.run_financial_disclosure_reconciliation_sync(
+            result = await _domain_task_target("financial_orchestration_service", "run_financial_disclosure_reconciliation_sync")(
                 exchanges=exchanges,
                 report_periods=report_periods,
                 period_window=period_window,
@@ -12217,7 +12217,7 @@ class ScheduledTasks:
         self._active_tasks.add(task_name)
         try:
             scheduler_logger.info("[Scheduler] Starting financial statements catch-up sync...")
-            result = await data_manager.run_financial_statements_shadow_sync(
+            result = await _domain_task_target("financial_orchestration_service", "run_financial_statements_shadow_sync")(
                 exchanges=exchanges,
                 limit_per_exchange=limit_per_exchange,
                 budget_mode=budget_mode,
@@ -12284,7 +12284,7 @@ class ScheduledTasks:
         self._active_tasks.add(task_name)
         try:
             scheduler_logger.info("[Scheduler] Starting financial statements reconciliation sync...")
-            result = await data_manager.run_financial_statements_shadow_sync(
+            result = await _domain_task_target("financial_orchestration_service", "run_financial_statements_shadow_sync")(
                 exchanges=exchanges,
                 limit_per_exchange=limit_per_exchange,
                 budget_mode=budget_mode,
@@ -12353,7 +12353,7 @@ class ScheduledTasks:
         try:
             scheduler_logger.info("[Scheduler] Starting valuation history rebuild...")
 
-            result = await data_manager.run_valuation_history_rebuild(
+            result = await _domain_task_target("financial_orchestration_service", "run_valuation_history_rebuild")(
                 exchanges=exchanges,
                 limit_per_exchange=limit_per_exchange,
                 allow_disabled_module=True,
@@ -12505,7 +12505,7 @@ class ScheduledTasks:
                 end_date,
             )
 
-            result = await data_manager.run_valuation_input_sync(
+            result = await _domain_task_target("financial_orchestration_service", "run_valuation_input_sync")(
                 exchanges=exchanges,
                 limit_per_exchange=limit_per_exchange,
                 source=source,
@@ -12597,7 +12597,7 @@ class ScheduledTasks:
                 end_date,
             )
 
-            result = await data_manager.run_valuation_input_sync(
+            result = await _domain_task_target("financial_orchestration_service", "run_valuation_input_sync")(
                 exchanges=exchanges,
                 limit_per_exchange=limit_per_exchange,
                 source=source,
@@ -12679,7 +12679,7 @@ class ScheduledTasks:
         try:
             scheduler_logger.info("[Scheduler] Starting technical snapshot refresh...")
 
-            result = await data_manager.run_technical_snapshot_refresh(
+            result = await _domain_task_target("financial_orchestration_service", "run_technical_snapshot_refresh")(
                 exchanges=exchanges,
                 limit_per_exchange=limit_per_exchange,
                 adjustment=adjustment,
@@ -12746,7 +12746,7 @@ class ScheduledTasks:
         try:
             scheduler_logger.info("[Scheduler] Starting analyst forecast shadow sync...")
 
-            result = await data_manager.run_analyst_forecast_shadow_sync(
+            result = await _domain_task_target("financial_orchestration_service", "run_analyst_forecast_shadow_sync")(
                 exchanges=exchanges,
                 limit_per_exchange=limit_per_exchange,
                 budget_mode=budget_mode,
@@ -12813,7 +12813,7 @@ class ScheduledTasks:
         try:
             scheduler_logger.info("[Scheduler] Starting research report shadow sync...")
 
-            result = await data_manager.run_research_report_shadow_sync(
+            result = await _domain_task_target("financial_orchestration_service", "run_research_report_shadow_sync")(
                 exchanges=exchanges,
                 limit_per_exchange=limit_per_exchange,
                 budget_mode=budget_mode,
@@ -12880,7 +12880,7 @@ class ScheduledTasks:
         try:
             scheduler_logger.info("[Scheduler] Starting sentiment event shadow sync...")
 
-            result = await data_manager.run_sentiment_event_shadow_sync(
+            result = await _domain_task_target("financial_orchestration_service", "run_sentiment_event_shadow_sync")(
                 exchanges=exchanges,
                 limit_per_exchange=limit_per_exchange,
                 budget_mode=budget_mode,
@@ -12945,7 +12945,7 @@ class ScheduledTasks:
         try:
             scheduler_logger.info("[Scheduler] Starting risk snapshot rebuild...")
 
-            result = await data_manager.run_risk_snapshot_rebuild(
+            result = await _domain_task_target("financial_orchestration_service", "run_risk_snapshot_rebuild")(
                 exchanges=exchanges,
                 limit_per_exchange=limit_per_exchange,
             )

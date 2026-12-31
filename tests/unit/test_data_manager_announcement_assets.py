@@ -366,8 +366,13 @@ def test_scheduler_command_plane_registers_shared_asset_runners(tmp_path):
         LATEST_BACKFILL_JOB,
         DAILY_UPDATE_JOB,
     }
+    from research.announcement_asset_orchestration import (
+        AnnouncementAssetOrchestrationService,
+    )
+
     assert all(
-        runner == manager._run_announcement_asset_operation
+        getattr(runner, "__func__", None)
+        is AnnouncementAssetOrchestrationService._run_announcement_asset_operation
         for runner in commands.runners.values()
     )
     assert commands.acquisition_service is access.service.acquisition_service

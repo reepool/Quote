@@ -31,7 +31,6 @@ from utils import config_manager
 
 router = APIRouter(route_class=DataQueryRoute)
 
-
 async def _run_data_task_workload(func: Callable, *args, **kwargs):
     """Run API-triggered data-production work on the task DB workload."""
     async with db_workload_context("task"):
@@ -40,17 +39,14 @@ async def _run_data_task_workload(func: Callable, *args, **kwargs):
             return await result
         return result
 
-
 def _query_default(value, default=None):
     """Normalize FastAPI Param defaults when route functions are unit-called."""
     return default if isinstance(value, Param) else value
-
 
 def _normalize_optional_query(value, default=None):
     if isinstance(value, Param):
         return default
     return value
-
 
 def _backtest_quotes_store() -> BacktestQuoteStore:
     from runtime.bootstrap import get_app_runtime
@@ -66,7 +62,6 @@ def _backtest_financial_store() -> FinancialVintageStore:
     return get_app_runtime().get_backtest_financial_store(
         research_config.storage.financials_db_path
     )
-
 
 @router.get("/backtest-data/capabilities", tags=["Backtest Data"])
 async def get_backtest_data_capabilities(
@@ -321,7 +316,7 @@ async def get_industries_as_of(
     """批量时点行业归属：每票 as_of 当日生效分类；当日无生效分类不返回。"""
     try:
         as_of_iso = as_of if "-" in as_of else f"{as_of[:4]}-{as_of[4:6]}-{as_of[6:8]}"
-        result = await data_manager.get_research_industry_memberships_as_of(
+        result = await _research_service_target("financial_read_service", "get_research_industry_memberships_as_of")(
             as_of_iso,
             taxonomy_system=taxonomy_system,
             exchange=exchange,
@@ -501,6 +496,11 @@ def _ca_review_target(method_name: str):
     if isinstance(data_manager, DataManager) and hasattr(type(data_manager), "corporate_action_review_service") and method_name not in inst:
         return getattr(data_manager.corporate_action_review_service, method_name)
     return getattr(data_manager, method_name)
+def _research_service_target(service_prop: str, method_name: str):
+    inst = getattr(data_manager, "__dict__", {})
+    if isinstance(data_manager, DataManager) and hasattr(type(data_manager), service_prop) and method_name not in inst:
+        return getattr(getattr(data_manager, service_prop), method_name)
+    return getattr(data_manager, method_name)
 
 def _resolve_adjustment_factor_series_version(requested: Optional[str]) -> str:
     """Resolve the active canonical version and fail on invalid activation."""
@@ -526,7 +526,7 @@ async def get_hkex_master_review_required(
 ):
     """Run an audit-only HKEX master sync and return review-required samples."""
     try:
-        result = await data_manager.sync_hkex_instrument_master(mode="audit_only")
+        result = await _research_service_target("hkex_master_service", "sync_hkex_instrument_master")(mode="audit_only")
         hkex = (result.get("exchanges") or {}).get("HKEX", {})
         samples = hkex.get("review_required_samples", [])[:limit]
         return HKEXReviewRequiredResponse(
@@ -554,7 +554,7 @@ async def list_hkex_manual_review_evidence(
 ):
     """List stored HKEX manual lifecycle review evidence."""
     try:
-        payload = await data_manager.get_hkex_manual_review_evidence(limit=limit)
+        payload = await _research_service_target("hkex_master_service", "get_hkex_manual_review_evidence")(limit=limit)
         return HKEXManualReviewListResponse(**payload)
     except ValueError as e:
         raise HTTPException(status_code=400, detail=str(e))
@@ -573,7 +573,7 @@ async def list_hkex_manual_review_evidence(
 async def append_hkex_manual_review_evidence(request: HKEXManualReviewRequest):
     """Append one HKEX manual lifecycle review conclusion."""
     try:
-        payload = await data_manager.append_hkex_manual_review_evidence(
+        payload = await _research_service_target("hkex_master_service", "append_hkex_manual_review_evidence")(
             instrument_id=request.instrument_id,
             action=request.action,
             effective_date=request.effective_date,
@@ -582,7 +582,7 @@ async def append_hkex_manual_review_evidence(request: HKEXManualReviewRequest):
             reviewed_by=request.reviewed_by,
         )
         if request.run_audit_after:
-            payload["audit"] = await data_manager.sync_hkex_instrument_master(mode="audit_only")
+            payload["audit"] = await _research_service_target("hkex_master_service", "sync_hkex_instrument_master")(mode="audit_only")
         return HKEXManualReviewResponse(**payload)
     except ValueError as e:
         raise HTTPException(status_code=400, detail=str(e))
@@ -607,7 +607,7 @@ async def get_research_company_overview(
 ):
     """获取研究域公司概览。"""
     try:
-        overview = await data_manager.get_research_company_overview(
+        overview = await _research_service_target("company_and_analytics_read_service", "get_research_company_overview")(
             instrument_id,
             include_profile_snapshot=include_profile_snapshot,
             include_industry_snapshot=include_industry_snapshot,
@@ -639,7 +639,7 @@ async def get_research_company_industry(
 ):
     """获取研究域行业归属快照。"""
     try:
-        industry = await data_manager.get_research_industry(
+        industry = await _research_service_target("industry_read_service", "get_research_industry")(
             instrument_id,
             include_snapshot=include_snapshot,
         )
@@ -675,7 +675,7 @@ async def get_research_company_industry_as_of(
     该日之前无已知分类时返回 404。此端点不影响既有 /research/company/{id}/industry 当前态查询。
     """
     try:
-        industry = await data_manager.get_research_industry_as_of(
+        industry = await _research_service_target("industry_read_service", "get_research_industry_as_of")(
             instrument_id,
             as_of_date.isoformat(),
             taxonomy_system=taxonomy_system,
@@ -706,7 +706,7 @@ async def get_research_company_industry_as_of(
 async def list_research_risk_free_rate_series():
     """列出无风险利率序列定义 (REQ-13)。"""
     try:
-        series = await data_manager.list_research_risk_free_rate_series()
+        series = await _research_service_target("industry_read_service", "list_research_risk_free_rate_series")()
         return RiskFreeRateSeriesListResponse(total=len(series), series=series)
     except RuntimeError as e:
         raise HTTPException(status_code=503, detail=str(e))
@@ -734,7 +734,7 @@ async def get_research_risk_free_rate(
 ):
     """按日期过滤后分页，默认返回最新100条。抓取时间未知的历史明确标记。"""
     try:
-        payload = await data_manager.get_research_risk_free_rate(
+        payload = await _research_service_target("industry_read_service", "get_research_risk_free_rate")(
             series_id,
             start_date=start_date.isoformat() if isinstance(start_date, date) else None,
             end_date=end_date.isoformat() if isinstance(end_date, date) else None,
@@ -765,7 +765,7 @@ async def get_research_industry_standard_readiness(
 ):
     """读取 strict Shenwan 标准层与相对估值 rollout readiness。"""
     try:
-        payload = await data_manager.get_research_industry_standard_readiness(
+        payload = await _research_service_target("industry_read_service", "get_research_industry_standard_readiness")(
             taxonomy_system=taxonomy_system,
             taxonomy_version=taxonomy_version,
         )
@@ -799,7 +799,7 @@ async def list_research_industry_taxonomy(
 ):
     """读取研究域标准行业 taxonomy。"""
     try:
-        payload = await data_manager.list_research_industry_taxonomy(
+        payload = await _research_service_target("industry_read_service", "list_research_industry_taxonomy")(
             taxonomy_system=taxonomy_system,
             taxonomy_version=taxonomy_version,
             industry_level=industry_level,
@@ -839,7 +839,7 @@ async def list_research_industry_component_sets(
 ):
     """读取研究域标准行业成分集缓存。"""
     try:
-        payload = await data_manager.list_research_industry_component_sets(
+        payload = await _research_service_target("industry_read_service", "list_research_industry_component_sets")(
             taxonomy_system=taxonomy_system,
             taxonomy_version=taxonomy_version,
             industry_code=industry_code,
@@ -880,7 +880,7 @@ async def list_research_industry_index_analysis(
 ):
     """读取申万行业指数分析日度数据。"""
     try:
-        payload = await data_manager.list_research_industry_index_analysis(
+        payload = await _research_service_target("industry_read_service", "list_research_industry_index_analysis")(
             taxonomy_system=taxonomy_system,
             taxonomy_version=taxonomy_version,
             sw_index_code=sw_index_code,
@@ -917,7 +917,7 @@ async def get_research_industry_index_analysis_latest(
 ):
     """读取单个申万指数代码的最新行业指数分析数据。"""
     try:
-        payload = await data_manager.get_research_industry_index_analysis_latest(
+        payload = await _research_service_target("industry_read_service", "get_research_industry_index_analysis_latest")(
             sw_index_code,
             taxonomy_system=taxonomy_system,
             taxonomy_version=taxonomy_version,
@@ -953,7 +953,7 @@ async def get_research_industry_index_analysis_latest_by_taxonomy(
 ):
     """通过 taxonomy 节点显式 index alias 读取最新申万指数分析 benchmark。"""
     try:
-        payload = await data_manager.get_research_industry_index_analysis_latest_by_taxonomy(
+        payload = await _research_service_target("industry_read_service", "get_research_industry_index_analysis_latest_by_taxonomy")(
             industry_code,
             taxonomy_system=taxonomy_system,
             taxonomy_version=taxonomy_version,
@@ -997,7 +997,7 @@ async def list_research_official_industry_mappings(
 ):
     """列出 official Shenwan six-digit code 映射缓存。"""
     try:
-        payload = await data_manager.list_research_official_industry_code_mappings(
+        payload = await _research_service_target("industry_read_service", "list_research_official_industry_code_mappings")(
             taxonomy_system=taxonomy_system,
             taxonomy_version=taxonomy_version,
             mapping_status=mapping_status,
@@ -1033,7 +1033,7 @@ async def get_research_official_industry_mapping(
 ):
     """读取单条 official Shenwan six-digit code 映射缓存。"""
     try:
-        mapping = await data_manager.get_research_official_industry_code_mapping(
+        mapping = await _research_service_target("industry_read_service", "get_research_official_industry_code_mapping")(
             official_industry_code,
             taxonomy_system=taxonomy_system,
             taxonomy_version=taxonomy_version,
@@ -1074,7 +1074,7 @@ async def list_research_official_industry_mapping_backlog(
 ):
     """列出 strict Shenwan 未映射 official code backlog。"""
     try:
-        payload = await data_manager.list_research_unmapped_official_industry_code_backlog(
+        payload = await _research_service_target("industry_read_service", "list_research_unmapped_official_industry_code_backlog")(
             taxonomy_system=taxonomy_system,
             taxonomy_version=taxonomy_version,
             source=source,
@@ -1114,7 +1114,7 @@ async def list_research_official_mapping_override_candidates(
 ):
     """导出已达到人工核验阈值的 official-code override 候选集合。"""
     try:
-        payload = await data_manager.list_research_official_mapping_override_candidates(
+        payload = await _research_service_target("industry_read_service", "list_research_official_mapping_override_candidates")(
             taxonomy_system=taxonomy_system,
             taxonomy_version=taxonomy_version,
             source=source,
@@ -1156,7 +1156,7 @@ async def get_research_official_mapping_override_review(
 ):
     """聚合 official override 的配置、候选与生效状态。"""
     try:
-        payload = await data_manager.get_research_official_mapping_override_review(
+        payload = await _research_service_target("industry_read_service", "get_research_official_mapping_override_review")(
             taxonomy_system=taxonomy_system,
             taxonomy_version=taxonomy_version,
             source=source,
@@ -1191,7 +1191,7 @@ async def get_research_company_profile(
     """获取研究域公司档案快照。"""
     try:
         target_date = _normalize_optional_query(as_of_date)
-        profile = await data_manager.get_research_company_profile(
+        profile = await _research_service_target("company_and_analytics_read_service", "get_research_company_profile")(
             instrument_id,
             include_snapshot=include_snapshot,
             as_of_date=(
@@ -1233,7 +1233,7 @@ async def get_research_company_business_profile(
     try:
         include_candidates = bool(_query_default(include_candidates, False))
         target_date = _normalize_optional_query(as_of_date)
-        payload = await data_manager.get_research_company_business_profile(
+        payload = await _research_service_target("company_and_analytics_read_service", "get_research_company_business_profile")(
             instrument_id,
             as_of_date=(
                 target_date.isoformat()
@@ -1263,7 +1263,7 @@ async def get_research_company_business_profile_history(
 ):
     """读取本地公司业务画像全版本历史。"""
     try:
-        payload = await data_manager.get_research_company_business_profile_history(
+        payload = await _research_service_target("company_and_analytics_read_service", "get_research_company_business_profile_history")(
             instrument_id,
             limit=limit,
         )
@@ -1291,7 +1291,7 @@ async def get_research_company_commodity_exposures(
     try:
         include_candidates = bool(_query_default(include_candidates, False))
         target_date = _normalize_optional_query(as_of_date)
-        payload = await data_manager.get_research_company_commodity_exposures(
+        payload = await _research_service_target("company_and_analytics_read_service", "get_research_company_commodity_exposures")(
             instrument_id,
             as_of_date=(
                 target_date.isoformat()
@@ -1322,7 +1322,7 @@ async def get_research_business_profile_review_queue(
 ):
     """读取候选事实和分层异常，不触发同步、模型调用或审批。"""
     try:
-        payload = await data_manager.get_research_business_profile_review_queue(
+        payload = await _research_service_target("company_and_analytics_read_service", "get_research_business_profile_review_queue")(
             instrument_id=_normalize_optional_query(instrument_id),
             record_type=_normalize_optional_query(record_type),
             limit=limit,
@@ -1351,7 +1351,7 @@ async def get_research_financial_summary(
 ):
     """获取研究域财务摘要快照。"""
     try:
-        summary = await data_manager.get_research_financial_summary(
+        summary = await _research_service_target("financial_read_service", "get_research_financial_summary")(
             instrument_id,
             include_snapshot=include_snapshot,
         )
@@ -1381,7 +1381,7 @@ async def get_research_shareholders(
 ):
     """获取研究域股东摘要快照。"""
     try:
-        snapshot = await data_manager.get_research_shareholders(
+        snapshot = await _research_service_target("financial_read_service", "get_research_shareholders")(
             instrument_id,
             include_snapshot=include_snapshot,
         )
@@ -1408,7 +1408,7 @@ async def get_research_shareholders(
 async def get_research_shareholder_readiness():
     """读取股东域 rollout readiness。"""
     try:
-        payload = await data_manager.get_research_shareholder_readiness()
+        payload = await _research_service_target("financial_read_service", "get_research_shareholder_readiness")()
         return ResearchShareholderReadinessResponse(**payload)
     except RuntimeError as e:
         raise HTTPException(status_code=503, detail=str(e))
@@ -1429,7 +1429,7 @@ async def get_research_shareholder_readiness():
 async def get_research_metadata_readiness():
     """读取研究元数据 rollout readiness。"""
     try:
-        payload = await data_manager.get_research_metadata_readiness()
+        payload = await _research_service_target("financial_read_service", "get_research_metadata_readiness")()
         return ResearchMetadataReadinessResponse(**payload)
     except RuntimeError as e:
         raise HTTPException(status_code=503, detail=str(e))
@@ -1450,7 +1450,7 @@ async def get_research_metadata_readiness():
 async def get_research_technical_cache_readiness():
     """读取技术指标最新快照缓存 rollout readiness。"""
     try:
-        payload = await data_manager.get_research_technical_cache_readiness()
+        payload = await _research_service_target("financial_read_service", "get_research_technical_cache_readiness")()
         return ResearchTechnicalCacheReadinessResponse(**payload)
     except RuntimeError as e:
         raise HTTPException(status_code=503, detail=str(e))
@@ -1550,7 +1550,7 @@ async def get_research_financial_statements(
             manager_kwargs["include_industry_facts"] = include_industry_facts
         if allow_remote_extension:
             manager_kwargs["allow_remote_extension"] = allow_remote_extension
-        bundle = await data_manager.get_research_financial_statements(
+        bundle = await _research_service_target("financial_read_service", "get_research_financial_statements")(
             instrument_id,
             **manager_kwargs,
         )
@@ -1665,7 +1665,7 @@ async def get_research_financial_statements_history(
             manager_kwargs["include_industry_facts"] = include_industry_facts
         if allow_remote_extension:
             manager_kwargs["allow_remote_extension"] = allow_remote_extension
-        payload = await data_manager.get_research_financial_statements_history(
+        payload = await _research_service_target("financial_read_service", "get_research_financial_statements_history")(
             instrument_id,
             **manager_kwargs,
         )
@@ -1699,7 +1699,7 @@ async def get_research_valuation_history(
 ):
     """获取研究域估值历史。"""
     try:
-        history = await data_manager.get_research_valuation_history(
+        history = await _research_service_target("dcf_orchestration_service", "get_research_valuation_history")(
             instrument_id,
             start_date=start_date,
             end_date=end_date,
@@ -1729,7 +1729,7 @@ async def get_research_valuation_history(
 async def get_research_financial_statements_readiness():
     """读取财务报表仓库 rollout readiness。"""
     try:
-        payload = await data_manager.get_research_financial_statements_readiness()
+        payload = await _research_service_target("financial_read_service", "get_research_financial_statements_readiness")()
         return ResearchFinancialStatementsReadinessResponse(**payload)
     except RuntimeError as e:
         raise HTTPException(status_code=503, detail=str(e))
@@ -1750,7 +1750,7 @@ async def get_research_financial_statements_readiness():
 async def get_research_valuation_readiness():
     """读取估值域 rollout readiness。"""
     try:
-        payload = await data_manager.get_research_valuation_readiness()
+        payload = await _research_service_target("financial_read_service", "get_research_valuation_readiness")()
         return ResearchValuationReadinessResponse(**payload)
     except RuntimeError as e:
         raise HTTPException(status_code=503, detail=str(e))
@@ -1776,7 +1776,7 @@ async def get_research_relative_valuation(
     """获取研究域相对估值。"""
     try:
         policy = {key: value for key, value in (("max_pe", _query_default(max_pe)), ("max_pb", _query_default(max_pb))) if value is not None}
-        valuation = await data_manager.get_research_relative_valuation(instrument_id, **policy)
+        valuation = await _research_service_target("dcf_orchestration_service", "get_research_relative_valuation")(instrument_id, **policy)
         if not valuation:
             raise HTTPException(status_code=404, detail="Research relative valuation not found")
 
@@ -1812,7 +1812,7 @@ async def get_research_valuation_percentile(
     """获取研究域单品种估值历史分位。"""
     try:
         metric_list = [item.strip() for item in metrics.split(",") if item.strip()]
-        valuation = await data_manager.get_research_valuation_percentile(
+        valuation = await _research_service_target("dcf_orchestration_service", "get_research_valuation_percentile")(
             instrument_id,
             as_of_date=as_of_date,
             quarters=quarters,
@@ -1873,7 +1873,7 @@ async def get_research_dcf_valuation(
     """获取研究域 DCF 估值。"""
     try:
         valuation_date_value = _query_default(valuation_date)
-        dcf_result = await data_manager.get_research_dcf_valuation(
+        dcf_result = await _research_service_target("dcf_orchestration_service", "get_research_dcf_valuation")(
             instrument_id,
             growth_rate=_query_default(growth_rate),
             discount_rate=_query_default(discount_rate),
@@ -1917,7 +1917,7 @@ async def get_research_dcf_valuation(
 async def get_research_dcf_model_profiles():
     """获取专业 DCF 模型 profile 注册表。"""
     try:
-        return await data_manager.get_research_dcf_model_profiles()
+        return await _research_service_target("dcf_orchestration_service", "get_research_dcf_model_profiles")()
     except RuntimeError as e:
         raise HTTPException(status_code=503, detail=str(e))
     except Exception as e:
@@ -1938,7 +1938,7 @@ async def get_research_dcf_assumptions(
 ):
     """获取专业 DCF 本地假设参数。"""
     try:
-        return await data_manager.get_research_dcf_assumptions(
+        return await _research_service_target("dcf_orchestration_service", "get_research_dcf_assumptions")(
             market=_query_default(market, "SSE"),
             currency=_query_default(currency, "CNY"),
         )
@@ -1963,7 +1963,7 @@ async def refresh_research_dcf_assumptions(
 ):
     """显式刷新专业 DCF 假设参数。"""
     try:
-        return await data_manager.refresh_research_dcf_assumptions(
+        return await _research_service_target("dcf_orchestration_service", "refresh_research_dcf_assumptions")(
             source_profile=_query_default(source_profile, "manual_config"),
             timeout_seconds=_query_default(timeout_seconds),
             dry_run=_query_default(dry_run, True),
@@ -1984,7 +1984,7 @@ async def refresh_research_dcf_assumptions(
 async def download_research_dcf_workbook(artifact_id: str):
     """下载专业 DCF xlsx 底稿。"""
     try:
-        artifact_path = await data_manager.get_research_dcf_workbook_artifact(artifact_id)
+        artifact_path = await _research_service_target("dcf_orchestration_service", "get_research_dcf_workbook_artifact")(artifact_id)
         if not artifact_path:
             raise HTTPException(status_code=404, detail="Research DCF workbook artifact not found")
         return FileResponse(
@@ -2013,7 +2013,7 @@ async def download_research_dcf_workbook(artifact_id: str):
 async def get_research_dcf_readiness(instrument_id: str):
     """获取专业 DCF profile readiness。"""
     try:
-        result = await data_manager.get_research_dcf_readiness(instrument_id)
+        result = await _research_service_target("dcf_orchestration_service", "get_research_dcf_readiness")(instrument_id)
         if not result:
             raise HTTPException(status_code=404, detail="Research DCF readiness not found")
         return result
@@ -2039,7 +2039,7 @@ async def get_research_dcf_input_gaps(
 ):
     """获取专业 DCF 输入缺口。"""
     try:
-        result = await data_manager.get_research_dcf_input_gaps(
+        result = await _research_service_target("dcf_orchestration_service", "get_research_dcf_input_gaps")(
             instrument_id,
             model_profile=_query_default(model_profile, "nonfinancial_fcff.v1"),
         )
@@ -2067,7 +2067,7 @@ async def get_research_fx_readiness(
 ):
     """读取外汇数据域 readiness。"""
     try:
-        return await data_manager.get_research_fx_readiness(
+        return await _research_service_target("fx_and_commodity_orchestration_service", "get_research_fx_readiness")(
             as_of_date=_query_default(as_of_date),
         )
     except RuntimeError as e:
@@ -2087,7 +2087,7 @@ async def get_research_fx_readiness(
 async def get_research_fx_dictionary():
     """读取外汇数据字典、来源和派生规则。"""
     try:
-        return await data_manager.get_research_fx_dictionary()
+        return await _research_service_target("fx_and_commodity_orchestration_service", "get_research_fx_dictionary")()
     except RuntimeError as e:
         raise HTTPException(status_code=503, detail=str(e))
     except Exception as e:
@@ -2107,7 +2107,7 @@ async def get_research_fx_series(
 ):
     """读取外汇序列元数据。"""
     try:
-        return await data_manager.get_research_fx_series(
+        return await _research_service_target("fx_and_commodity_orchestration_service", "get_research_fx_series")(
             active_only=bool(_query_default(active_only, True)),
         )
     except RuntimeError as e:
@@ -2132,7 +2132,7 @@ async def get_research_fx_rates(
 ):
     """读取本地外汇观测值。"""
     try:
-        return await data_manager.get_research_fx_rates(
+        return await _research_service_target("fx_and_commodity_orchestration_service", "get_research_fx_rates")(
             series_id=str(_query_default(series_id)),
             start_date=_query_default(start_date),
             end_date=_query_default(end_date),
@@ -2161,7 +2161,7 @@ async def convert_research_fx_rate(
 ):
     """使用本地外汇数据进行币种换算。"""
     try:
-        return await data_manager.convert_research_fx_rate(
+        return await _research_service_target("fx_and_commodity_orchestration_service", "convert_research_fx_rate")(
             from_currency=str(_query_default(from_currency)),
             to_currency=str(_query_default(to_currency)),
             amount=float(_query_default(amount, 1.0)),
@@ -2187,7 +2187,7 @@ async def get_research_fx_indices(
 ):
     """读取外汇指数元数据。"""
     try:
-        return await data_manager.get_research_fx_indices(
+        return await _research_service_target("fx_and_commodity_orchestration_service", "get_research_fx_indices")(
             index_id=_query_default(index_id),
         )
     except RuntimeError as e:
@@ -2212,7 +2212,7 @@ async def get_research_fx_index_observations(
 ):
     """读取本地外汇指数观测值。"""
     try:
-        return await data_manager.get_research_fx_index_observations(
+        return await _research_service_target("fx_and_commodity_orchestration_service", "get_research_fx_index_observations")(
             series_id=str(_query_default(series_id)),
             start_date=_query_default(start_date),
             end_date=_query_default(end_date),
@@ -2235,7 +2235,7 @@ async def get_research_fx_index_observations(
 async def get_research_special_commodity_dictionary():
     """读取特殊商品数据字典和序列元数据。"""
     try:
-        return await data_manager.get_special_commodity_dictionary()
+        return await _research_service_target("fx_and_commodity_orchestration_service", "get_special_commodity_dictionary")()
     except RuntimeError as e:
         raise HTTPException(status_code=503, detail=str(e))
     except Exception as e:
@@ -2255,7 +2255,7 @@ async def get_research_special_commodity_series(
 ):
     """读取特殊商品序列元数据。"""
     try:
-        return await data_manager.get_special_commodity_series(
+        return await _research_service_target("fx_and_commodity_orchestration_service", "get_special_commodity_series")(
             active_only=bool(_query_default(active_only, True)),
         )
     except RuntimeError as e:
@@ -2279,7 +2279,7 @@ async def get_research_special_commodity_observations(
 ):
     """读取特殊商品本地观测值。"""
     try:
-        return await data_manager.get_special_commodity_observations(
+        return await _research_service_target("fx_and_commodity_orchestration_service", "get_special_commodity_observations")(
             series_id=str(_query_default(series_id)),
             start_date=_query_default(start_date),
             end_date=_query_default(end_date),
@@ -2304,7 +2304,7 @@ async def get_research_special_commodity_diagnostics(
 ):
     """读取特殊商品本地诊断和可选 FX 依赖状态。"""
     try:
-        return await data_manager.get_special_commodity_diagnostics(
+        return await _research_service_target("fx_and_commodity_orchestration_service", "get_special_commodity_diagnostics")(
             target_currency=_query_default(target_currency),
             max_fx_lag_days=_query_default(max_fx_lag_days),
         )
@@ -2327,7 +2327,7 @@ async def get_research_special_commodity_policy_events(
 ):
     """读取特殊商品政策/长协事件。"""
     try:
-        return await data_manager.get_special_commodity_policy_events(
+        return await _research_service_target("fx_and_commodity_orchestration_service", "get_special_commodity_policy_events")(
             commodity_id=_query_default(commodity_id),
         )
     except RuntimeError as e:
@@ -2349,7 +2349,7 @@ async def get_research_special_commodity_policy_candidates(
 ):
     """读取本地政策解析候选，不触发远程发现。"""
     try:
-        return await data_manager.get_special_commodity_policy_candidates(
+        return await _research_service_target("fx_and_commodity_orchestration_service", "get_special_commodity_policy_candidates")(
             review_status=_query_default(review_status),
         )
     except RuntimeError as e:
@@ -2371,7 +2371,7 @@ async def review_research_special_commodity_policy_candidate(
 ):
     """审核政策候选；批准不会绕过正式政策事件 validator。"""
     try:
-        return await data_manager.review_special_commodity_policy_candidate(
+        return await _research_service_target("fx_and_commodity_orchestration_service", "review_special_commodity_policy_candidate")(
             candidate_ref=candidate_id,
             decision=str(_query_default(decision) or ""),
             reviewer=str(_query_default(reviewer) or "api_operator"),
@@ -2400,7 +2400,7 @@ async def review_research_special_commodity_policy_candidate_by_ref(
 ):
     """使用短审核码完成候选审核，可一步批准并正式提升。"""
     try:
-        return await data_manager.review_special_commodity_policy_candidate(
+        return await _research_service_target("fx_and_commodity_orchestration_service", "review_special_commodity_policy_candidate")(
             candidate_ref=str(_query_default(candidate_ref) or ""),
             decision=str(_query_default(decision) or ""),
             reviewer=str(_query_default(reviewer) or "api_operator"),
@@ -2425,7 +2425,7 @@ async def get_research_special_commodity_source_documents(
 ):
     """读取本地官方文档证据，不触发远程发现。"""
     try:
-        return await data_manager.get_special_commodity_source_documents(
+        return await _research_service_target("fx_and_commodity_orchestration_service", "get_special_commodity_source_documents")(
             source_profile=_query_default(source_profile),
         )
     except RuntimeError as e:
@@ -2447,7 +2447,7 @@ async def get_research_special_commodity_indicators(
 ):
     """读取本地产业指标，当前无已治理序列时返回空集合。"""
     try:
-        return await data_manager.get_special_commodity_indicators(
+        return await _research_service_target("fx_and_commodity_orchestration_service", "get_special_commodity_indicators")(
             category=_query_default(category),
             series_id=_query_default(series_id),
             start_date=_query_default(start_date),
@@ -2470,7 +2470,7 @@ async def get_research_special_commodity_series_candidates(
 ):
     """读取扩品候选及上线状态，不触发远程探测。"""
     try:
-        return await data_manager.get_special_commodity_series_candidates(
+        return await _research_service_target("fx_and_commodity_orchestration_service", "get_special_commodity_series_candidates")(
             rollout_state=_query_default(rollout_state),
             category=_query_default(category),
         )
@@ -2490,7 +2490,7 @@ async def run_research_special_commodity_series_catalog_sync(
 ):
     """同步配置化扩品候选目录，默认 dry-run。"""
     try:
-        return await data_manager.run_special_commodity_series_catalog_sync(
+        return await _research_service_target("fx_and_commodity_orchestration_service", "run_special_commodity_series_catalog_sync")(
             dry_run=bool(_query_default(dry_run)),
         )
     except RuntimeError as e:
@@ -2512,7 +2512,7 @@ async def run_research_special_commodity_policy_discovery(
 ):
     """执行官方政策目录发现，默认 dry-run。"""
     try:
-        return await data_manager.run_special_commodity_policy_discovery(
+        return await _research_service_target("fx_and_commodity_orchestration_service", "run_special_commodity_policy_discovery")(
             adapter_id=str(_query_default(adapter_id) or "ndrc"),
             start_date=_query_default(start_date),
             end_date=_query_default(end_date),
@@ -2549,7 +2549,7 @@ async def run_research_special_commodity_price_sync(
 
     try:
         return await _run_data_task_workload(
-            data_manager.run_special_commodity_price_sync,
+            _research_service_target("fx_and_commodity_orchestration_service", "run_special_commodity_price_sync"),
             scope_id=_query_default(scope_id),
             venues=_csv(_query_default(venues)),
             categories=_csv(_query_default(categories)),
@@ -2590,7 +2590,7 @@ async def run_research_special_commodity_calendar_governance(
 
     try:
         return await _run_data_task_workload(
-            data_manager.run_special_commodity_calendar_governance,
+            _research_service_target("fx_and_commodity_orchestration_service", "run_special_commodity_calendar_governance"),
             scope_id=_query_default(scope_id),
             series_ids=_csv(_query_default(series_ids)),
             start_date=_query_default(start_date),
@@ -2646,7 +2646,7 @@ async def get_research_futures_readiness(
         series_types_value = _csv(_query_default(series_types))
         if series_types_value:
             kwargs["series_types"] = series_types_value
-        return await data_manager.get_research_futures_readiness(**kwargs)
+        return await _research_service_target("futures_orchestration_service", "get_research_futures_readiness")(**kwargs)
     except RuntimeError as e:
         raise HTTPException(status_code=503, detail=str(e))
     except Exception as e:
@@ -2666,7 +2666,7 @@ async def get_research_futures_instruments(
 ):
     """查询本地商品期货标的和连续序列注册表。"""
     try:
-        return await data_manager.get_research_futures_instruments(
+        return await _research_service_target("futures_orchestration_service", "get_research_futures_instruments")(
             active_only=_query_default(active_only, True),
         )
     except RuntimeError as e:
@@ -2686,7 +2686,7 @@ async def get_research_futures_instruments(
 async def get_research_futures_dictionary():
     """查询商品期货本地数据字典，不触发远程同步。"""
     try:
-        return await data_manager.get_research_futures_dictionary()
+        return await _research_service_target("futures_orchestration_service", "get_research_futures_dictionary")()
     except RuntimeError as e:
         raise HTTPException(status_code=503, detail=str(e))
     except Exception as e:
@@ -2704,7 +2704,7 @@ async def get_research_futures_dictionary():
 async def get_research_futures_instrument_detail(instrument_id: str):
     """查询单个商品期货根品种的主数据、序列和合约。"""
     try:
-        result = await data_manager.get_research_futures_instrument_detail(instrument_id)
+        result = await _research_service_target("futures_orchestration_service", "get_research_futures_instrument_detail")(instrument_id)
         if result.get("status") == "not_found":
             raise HTTPException(status_code=404, detail="Research futures instrument not found")
         return result
@@ -2732,7 +2732,7 @@ async def get_research_futures_contracts(
 ):
     """查询真实期货合约主数据。"""
     try:
-        return await data_manager.get_research_futures_contracts(
+        return await _research_service_target("futures_orchestration_service", "get_research_futures_contracts")(
             instrument_id=_query_default(instrument_id),
             exchange=_query_default(exchange),
             contract_month=_query_default(contract_month),
@@ -2762,7 +2762,7 @@ async def get_research_futures_contract_prices(
     try:
         start_value = _query_default(start_date)
         end_value = _query_default(end_date)
-        result = await data_manager.get_research_futures_contract_prices(
+        result = await _research_service_target("futures_orchestration_service", "get_research_futures_contract_prices")(
             contract_id,
             start_date=start_value.isoformat() if start_value else None,
             end_date=end_value.isoformat() if end_value else None,
@@ -2795,7 +2795,7 @@ async def get_research_futures_series(
 ):
     """查询商品期货研究序列清单。"""
     try:
-        return await data_manager.get_research_futures_series(
+        return await _research_service_target("futures_orchestration_service", "get_research_futures_series")(
             instrument_id=_query_default(instrument_id),
             series_type=_query_default(series_type),
             source_profile=_query_default(source_profile),
@@ -2828,7 +2828,7 @@ async def get_research_futures_default_prices(
     try:
         start_value = _query_default(start_date)
         end_value = _query_default(end_date)
-        result = await data_manager.get_research_futures_default_prices(
+        result = await _research_service_target("futures_orchestration_service", "get_research_futures_default_prices")(
             instrument_id=instrument_id,
             series_type=_query_default(series_type),
             source_profile=_query_default(source_profile),
@@ -2867,7 +2867,7 @@ async def get_research_futures_calendar(
     try:
         start_value = _query_default(start_date)
         end_value = _query_default(end_date)
-        result = await data_manager.get_research_futures_calendar(
+        result = await _research_service_target("futures_orchestration_service", "get_research_futures_calendar")(
             exchange=_query_default(exchange),
             instrument_id=_query_default(instrument_id),
             start_date=start_value.isoformat() if start_value else None,
@@ -2902,7 +2902,7 @@ async def get_research_futures_trading_day_governance(
     try:
         start_value = _query_default(start_date)
         end_value = _query_default(end_date)
-        return await data_manager.get_research_futures_trading_day_governance(
+        return await _research_service_target("futures_orchestration_service", "get_research_futures_trading_day_governance")(
             exchange=_query_default(exchange),
             start_date=start_value.isoformat() if start_value else None,
             end_date=end_value.isoformat() if end_value else None,
@@ -2946,7 +2946,7 @@ async def run_research_futures_official_calendar_backfill(
             return items or None
 
         return await _run_data_task_workload(
-            data_manager.run_futures_official_calendar_backfill,
+            _research_service_target("futures_orchestration_service", "run_futures_official_calendar_backfill"),
             scope_id=_query_default(scope_id),
             exchanges=[exchange_value] if exchange_value else None,
             categories=_csv(_query_default(categories)),
@@ -2980,7 +2980,7 @@ async def get_research_futures_calendar_evidence(
 ):
     """查询商品期货交易日历公告证据和人工复核项。"""
     try:
-        return await data_manager.get_research_futures_calendar_evidence(
+        return await _research_service_target("futures_orchestration_service", "get_research_futures_calendar_evidence")(
             exchange=_query_default(exchange),
             parse_status=_query_default(parse_status),
             review_status=_query_default(review_status),
@@ -3012,7 +3012,7 @@ async def get_research_futures_target_dates(
     try:
         start_value = _query_default(start_date)
         end_value = _query_default(end_date)
-        return await data_manager.get_research_futures_target_dates(
+        return await _research_service_target("futures_orchestration_service", "get_research_futures_target_dates")(
             exchange=_query_default(exchange),
             instrument_id=_query_default(instrument_id),
             start_date=start_value.isoformat() if start_value else None,
@@ -3039,7 +3039,7 @@ async def get_research_futures_source_manifests(
 ):
     """查询商品期货来源 manifest。"""
     try:
-        return await data_manager.get_research_futures_source_manifests(
+        return await _research_service_target("futures_orchestration_service", "get_research_futures_source_manifests")(
             enabled_only=_query_default(enabled_only, False),
         )
     except RuntimeError as e:
@@ -3066,7 +3066,7 @@ async def get_research_futures_mapping(
     try:
         start_value = _query_default(start_date)
         end_value = _query_default(end_date)
-        result = await data_manager.get_research_futures_mapping(
+        result = await _research_service_target("futures_orchestration_service", "get_research_futures_mapping")(
             series_id,
             start_date=start_value.isoformat() if start_value else None,
             end_date=end_value.isoformat() if end_value else None,
@@ -3101,7 +3101,7 @@ async def get_research_futures_prices(
     try:
         start_value = _query_default(start_date)
         end_value = _query_default(end_date)
-        result = await data_manager.get_research_futures_prices(
+        result = await _research_service_target("futures_orchestration_service", "get_research_futures_prices")(
             series_id,
             start_date=start_value.isoformat() if start_value else None,
             end_date=end_value.isoformat() if end_value else None,
@@ -3133,7 +3133,7 @@ async def get_research_futures_cycle_diagnostics(
     """查询本地商品期货周期诊断。"""
     try:
         as_of_value = _query_default(as_of_date)
-        result = await data_manager.get_research_futures_cycle_diagnostics(
+        result = await _research_service_target("futures_orchestration_service", "get_research_futures_cycle_diagnostics")(
             series_id,
             as_of_date=as_of_value.isoformat() if as_of_value else None,
         )
@@ -3161,7 +3161,7 @@ async def get_research_futures_spreads(
 ):
     """查询商品期货价差定义。"""
     try:
-        return await data_manager.get_research_futures_spreads(
+        return await _research_service_target("futures_orchestration_service", "get_research_futures_spreads")(
             active_only=_query_default(active_only, True),
         )
     except RuntimeError as e:
@@ -3188,7 +3188,7 @@ async def get_research_futures_spread_values(
     try:
         start_value = _query_default(start_date)
         end_value = _query_default(end_date)
-        return await data_manager.get_research_futures_spread_values(
+        return await _research_service_target("futures_orchestration_service", "get_research_futures_spread_values")(
             spread_id,
             start_date=start_value.isoformat() if start_value else None,
             end_date=end_value.isoformat() if end_value else None,
@@ -3211,7 +3211,7 @@ async def get_research_futures_spread_values(
 async def get_research_company_futures_exposure(instrument_id: str):
     """查询公司级商品期货暴露映射。"""
     try:
-        return await data_manager.get_research_company_futures_exposure(instrument_id)
+        return await _research_service_target("futures_orchestration_service", "get_research_company_futures_exposure")(instrument_id)
     except RuntimeError as e:
         raise HTTPException(status_code=503, detail=str(e))
     except Exception as e:
@@ -3232,7 +3232,7 @@ async def get_research_analyst_coverage(
 ):
     """获取研究域分析师覆盖与一致预期。"""
     try:
-        coverage = await data_manager.get_research_analyst_coverage(
+        coverage = await _research_service_target("company_and_analytics_read_service", "get_research_analyst_coverage")(
             instrument_id,
             include_details=include_details,
         )
@@ -3265,7 +3265,7 @@ async def get_research_reports(
 ):
     """获取研究域研报元数据。"""
     try:
-        reports = await data_manager.get_research_reports(
+        reports = await _research_service_target("company_and_analytics_read_service", "get_research_reports")(
             instrument_id,
             start_date=start_date,
             end_date=end_date,
@@ -3302,7 +3302,7 @@ async def get_research_sentiment_events(
 ):
     """获取研究域事件/情绪列表。"""
     try:
-        events = await data_manager.get_research_sentiment_events(
+        events = await _research_service_target("company_and_analytics_read_service", "get_research_sentiment_events")(
             instrument_id,
             start_date=start_date,
             end_date=end_date,
@@ -3347,7 +3347,7 @@ async def get_research_beta(
 ):
     """按需实时计算研究域 Beta。"""
     try:
-        result = await data_manager.get_research_beta(
+        result = await _research_service_target("company_and_analytics_read_service", "get_research_beta")(
             instrument_id,
             benchmark_family=benchmark_family,
             benchmark_instrument_id=benchmark_instrument_id,
@@ -3383,7 +3383,7 @@ async def get_research_risk(
 ):
     """获取研究域风险快照。"""
     try:
-        snapshot = await data_manager.get_research_risk(
+        snapshot = await _research_service_target("company_and_analytics_read_service", "get_research_risk")(
             instrument_id,
             include_details=include_details,
         )
@@ -3413,7 +3413,7 @@ async def get_research_technical_summary(
 ):
     """获取研究域技术分析摘要。"""
     try:
-        summary = await data_manager.get_research_technical_summary(
+        summary = await _research_service_target("company_and_analytics_read_service", "get_research_technical_summary")(
             instrument_id,
             adjust=adjust,
         )
@@ -3448,7 +3448,7 @@ async def get_research_technical_indicators(
 ):
     """获取研究域技术指标时间序列。"""
     try:
-        indicators = await data_manager.get_research_technical_indicators(
+        indicators = await _research_service_target("company_and_analytics_read_service", "get_research_technical_indicators")(
             instrument_id,
             adjust=adjust,
             start_date=start_date,

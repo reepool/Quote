@@ -281,8 +281,45 @@ def _normalize_store_path(path: Any) -> str:
     return str(Path(path).expanduser())
 
 
+READ_SERVICE_NAMES: FrozenSet[str] = frozenset(
+    {
+        "corporate_action_read_service",
+        "industry_read_service",
+        "financial_read_service",
+        "company_and_analytics_read_service",
+        "research_query_service",
+    }
+)
+
+WRITE_SERVICE_NAMES: FrozenSet[str] = frozenset(
+    {
+        "adjustment_factor_service",
+        "canonical_promotion_service",
+        "corporate_action_review_service",
+        "corporate_action_resolution_service",
+        "corporate_action_observation_service",
+        "dcf_context_assembler",
+        "dcf_orchestration_service",
+        "announcement_asset_orchestration_service",
+        "industry_orchestration_service",
+        "financial_orchestration_service",
+        "futures_orchestration_service",
+        "fx_and_commodity_orchestration_service",
+        "instrument_master_service",
+        "index_master_service",
+        "hkex_master_service",
+        "delisted_quote_backfill_service",
+        "quote_maintenance_service",
+        "gap_repair_service",
+        "tdx_factor_audit_service",
+    }
+)
+
+ALL_SERVICE_NAMES: FrozenSet[str] = READ_SERVICE_NAMES | WRITE_SERVICE_NAMES
+
+
 class AppRuntime:
-    """Process-scoped composition root owning lifecycle and read-only store caches."""
+    """Process-scoped composition root owning lifecycle, service registry, and store caches."""
 
     def __init__(self) -> None:
         self.mode: Optional[RuntimeMode] = None
@@ -298,11 +335,59 @@ class AppRuntime:
         self._task_manager_bot: Any = None
         self._telegram_bot: Any = None
         self._annual_profile_app: Any = None
+        self._services: dict[str, Any] = {}
 
         self._backtest_quote_store: Any = None
         self._backtest_quote_store_path: Optional[str] = None
         self._backtest_financial_store: Any = None
         self._backtest_financial_store_path: Optional[str] = None
+
+    @property
+    def read_services(self) -> FrozenSet[str]:
+        """Return the immutable set of read-only domain service names."""
+        return READ_SERVICE_NAMES
+
+    def registered_service_names(self) -> tuple[str, ...]:
+        """Return service names allowed for the current runtime mode (sorted)."""
+        if self._effective_read_only():
+            return tuple(sorted(READ_SERVICE_NAMES))
+        return tuple(sorted(ALL_SERVICE_NAMES))
+
+    def _build_service(self, name: str) -> Any:
+        dm = self._resolve_data_manager()
+        if name == "research_query_service":
+            from research.query_service import ResearchQueryService
+
+            storage = getattr(dm, "research_storage", None)
+            if storage is None:
+                require_fn = getattr(dm, "_require_research_storage", None)
+                if callable(require_fn):
+                    storage = require_fn()
+            return ResearchQueryService(
+                storage,
+                db_ops=getattr(dm, "db_ops", None),
+                research_config=getattr(dm, "research_config", None),
+                data_config=getattr(dm, "data_config", None),
+                industry_read_service=self.get_service("industry_read_service"),
+                financial_read_service=self.get_service("financial_read_service"),
+                company_and_analytics_read_service=self.get_service(
+                    "company_and_analytics_read_service"
+                ),
+            )
+        return getattr(dm, name)
+
+    def get_service(self, name: str) -> Any:
+        """Lazily resolve and cache a domain service respecting runtime mode boundaries."""
+        if name not in ALL_SERVICE_NAMES:
+            raise KeyError(f"Unknown runtime service: {name!r}")
+        if self._effective_read_only() and name not in READ_SERVICE_NAMES:
+            mode_label = self.mode.value if self.mode is not None else "read_only"
+            raise RuntimeError(
+                f"Service {name!r} is disabled in {mode_label} mode (read-only)"
+            )
+        if name not in self._services:
+            self._services[name] = self._build_service(name)
+        return self._services[name]
 
     def register_scheduler_monitor(self, monitor: Any) -> None:
         self._scheduler_monitor = monitor
@@ -528,6 +613,7 @@ class AppRuntime:
                 or self._telegram_bot is not None
                 or self._backtest_quote_store is not None
                 or self._backtest_financial_store is not None
+                or bool(self._services)
             )
             if not has_live_resources:
                 return
@@ -608,6 +694,7 @@ class AppRuntime:
                         tgbot_cls._instance = None
 
             self._data_manager = None
+            self._services.clear()
             self._backtest_quote_store = None
             self._backtest_quote_store_path = None
             self._backtest_financial_store = None

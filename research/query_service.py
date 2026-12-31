@@ -6,16 +6,100 @@ from __future__ import annotations
 
 import inspect
 from datetime import datetime
-from typing import Any, Dict, List, Optional
+from typing import TYPE_CHECKING, Any, Callable, Dict, List, Optional
 
-from .storage import ResearchStorageManager
+if TYPE_CHECKING:
+    from .storage import ResearchStorageManager
 
 
 class ResearchQueryService:
-    """Build stable read models from normalized research storage."""
+    """Build stable read models and lazily aggregate domain ReadServices."""
 
-    def __init__(self, storage: ResearchStorageManager):
+    def __init__(
+        self,
+        storage: "ResearchStorageManager",
+        *,
+        db_ops: Any = None,
+        research_config: Any = None,
+        data_config: Optional[Dict[str, Any]] = None,
+        industry_read_service: Any = None,
+        financial_read_service: Any = None,
+        company_and_analytics_read_service: Any = None,
+        adjustment_factor_reader: Optional[Callable[[str], Any]] = None,
+    ):
         self.storage = storage
+        self.db_ops = db_ops
+        self.research_config = research_config
+        self.data_config: Dict[str, Any] = dict(data_config) if data_config is not None else {}
+        self._industry_read_service = industry_read_service
+        self._financial_read_service = financial_read_service
+        self._company_and_analytics_read_service = company_and_analytics_read_service
+        self._adjustment_factor_reader = adjustment_factor_reader
+
+    @property
+    def industry_read_service(self) -> Any:
+        """Lazily return the domain IndustryReadService bound to this storage."""
+        if self._industry_read_service is None:
+            from .industry_read_service import IndustryReadService
+
+            self._industry_read_service = IndustryReadService(
+                self.db_ops,
+                research_storage_provider=lambda: self.storage,
+                research_config=self.research_config,
+            )
+        return self._industry_read_service
+
+    @property
+    def financial_read_service(self) -> Any:
+        """Lazily return the domain FinancialReadService bound to this storage."""
+        if self._financial_read_service is None:
+            from .financial_read_service import FinancialReadService
+
+            self._financial_read_service = FinancialReadService(
+                self.db_ops,
+                research_storage_provider=lambda: self.storage,
+                research_config=self.research_config,
+            )
+        return self._financial_read_service
+
+    @property
+    def company_and_analytics_read_service(self) -> Any:
+        """Lazily return the domain CompanyAndAnalyticsReadService bound to this storage."""
+        if self._company_and_analytics_read_service is None:
+            from .company_and_analytics_read_service import CompanyAndAnalyticsReadService
+
+            self._company_and_analytics_read_service = CompanyAndAnalyticsReadService(
+                self.db_ops,
+                research_storage_provider=lambda: self.storage,
+                research_config=self.research_config,
+                data_config=self.data_config,
+                adjustment_factor_reader=self._adjustment_factor_reader,
+            )
+        return self._company_and_analytics_read_service
+
+    @property
+    def read_services(self) -> Dict[str, Any]:
+        """Return lazily resolved domain ReadServices keyed by short domain name."""
+        return {
+            "industry": self.industry_read_service,
+            "financial": self.financial_read_service,
+            "company_and_analytics": self.company_and_analytics_read_service,
+        }
+
+    def get_read_service(self, name: str) -> Any:
+        """Return a registered read service by short or canonical name."""
+        mapping = {
+            "industry": "industry_read_service",
+            "industry_read_service": "industry_read_service",
+            "financial": "financial_read_service",
+            "financial_read_service": "financial_read_service",
+            "company_and_analytics": "company_and_analytics_read_service",
+            "company_and_analytics_read_service": "company_and_analytics_read_service",
+        }
+        attr = mapping.get(name)
+        if attr is None:
+            raise KeyError(f"Unknown research read service: {name!r}")
+        return getattr(self, attr)
 
     def get_company_profile(
         self,

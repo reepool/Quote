@@ -393,3 +393,94 @@ def test_gate_no_subprocess_script_bypass_in_task_manager_handlers():
         "Telegram handlers must dispatch through managed scheduler/service paths "
         "with zero subprocess script bypasses:\n" + "\n".join(violations)
     )
+
+
+_DATA_MANAGER_BASELINE_LINES_B9365521 = 38776
+_DATA_MANAGER_FACADE_GLUE_ALLOWLIST = frozenset(
+    {
+        # Lifecycle & storage initialization glue
+        "__init__",
+        "close",
+        "get_system_status",
+        "_initialize_futures_storage",
+        "_initialize_fx_storage",
+        "_initialize_special_commodity_storage",
+        # Service factory & override-wiring glue
+        "_dm_overrides",
+        "_sync_announcement_state_in",
+        "_sync_announcement_state_out",
+        "industry_read_service",
+        "financial_read_service",
+        "company_and_analytics_read_service",
+        "corporate_action_resolution_service",
+        "corporate_action_observation_service",
+        "_build_official_announcement_acquisition_service",
+        "_min_member_llm_requests_per_minute",
+        # Retained compact quote helpers (non-domain-orchestration)
+        "_improve_data_quality",
+        "_patch_integrity_sample",
+        "_sum_exchange_stat",
+    }
+)
+
+
+@pytest.mark.architecture
+def test_gate_data_manager_thin_facade_no_business_loops():
+    """ARCH-10: Keep DataManager as a slim forwarding facade (>=80% smaller, no business loops)."""
+    dm_path = REPO_ROOT / "data_manager.py"
+    source = dm_path.read_text(encoding="utf-8")
+    current_lines = len(source.splitlines())
+    reduction_pct = (1.0 - current_lines / _DATA_MANAGER_BASELINE_LINES_B9365521) * 100.0
+    assert current_lines <= 5500, (
+        f"data_manager.py has {current_lines} lines (must stay <= 5500 as thin facade)"
+    )
+    assert reduction_pct >= 80.0, (
+        f"data_manager.py reduced {reduction_pct:.2f}% from b9365521 "
+        f"({_DATA_MANAGER_BASELINE_LINES_B9365521} lines); must stay >= 80%"
+    )
+
+    tree = ast.parse(source, filename=str(dm_path))
+    dm_cls = next(
+        node for node in tree.body if isinstance(node, ast.ClassDef) and node.name == "DataManager"
+    )
+    violations: list[str] = []
+    method_nodes: dict[str, ast.FunctionDef | ast.AsyncFunctionDef] = {}
+    for node in dm_cls.body:
+        if not isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef)):
+            continue
+        method_nodes[node.name] = node
+        if node.name in _DATA_MANAGER_FACADE_GLUE_ALLOWLIST:
+            continue
+        length = (node.end_lineno or node.lineno) - node.lineno + 1
+        has_loop = any(
+            isinstance(sub, (ast.For, ast.AsyncFor, ast.While)) for sub in ast.walk(node)
+        )
+        if length > 30:
+            violations.append(f"DataManager.{node.name}: {length}L exceeds 30L thin-facade cap")
+        if has_loop:
+            violations.append(f"DataManager.{node.name}: contains forbidden for/while business loop")
+
+    sunset_registry: dict[str, tuple[str, ...]] = {}
+    for node in tree.body:
+        if (
+            isinstance(node, ast.AnnAssign)
+            and isinstance(node.target, ast.Name)
+            and node.target.id == "COMPAT_SUNSET_REGISTRY"
+        ):
+            sunset_registry = ast.literal_eval(node.value)
+    assert sunset_registry, "COMPAT_SUNSET_REGISTRY must be defined in data_manager.py"
+    for svc_name, methods in sunset_registry.items():
+        for mname in methods:
+            mnode = method_nodes.get(mname)
+            if mnode is None:
+                violations.append(f"COMPAT_SUNSET_REGISTRY[{svc_name}] missing method {mname}")
+                continue
+            mlen = (mnode.end_lineno or mnode.lineno) - mnode.lineno + 1
+            if mlen > 15:
+                violations.append(
+                    f"COMPAT_SUNSET_REGISTRY[{svc_name}].{mname}: {mlen}L exceeds 15L forwarder cap"
+                )
+
+    assert not violations, (
+        "Gate ARCH-10 failed — DataManager thin-facade violation(s):\n" + "\n".join(violations)
+    )
