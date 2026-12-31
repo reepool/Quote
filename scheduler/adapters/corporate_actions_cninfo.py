@@ -33,6 +33,7 @@ from scheduler.report_formatters_corporate_actions import (
     _format_cninfo_special_action_discovery_report,
 )
 from scheduler.report_formatters_market import _attach_instrument_master_governance_report
+from utils import worker_context
 from utils.a_share_historical_backfill import coerce_date, normalize_string_list
 from utils.date_utils import get_shanghai_time
 
@@ -789,6 +790,11 @@ class CorporateActionsCninfoAdapterMixin:
         task_id = "a_share_cninfo_corporate_action_daily_sync"
         self._active_tasks.add(task_id)
         try:
+            await worker_context.yield_checkpoint(
+                phase="cninfo_ca_daily_sync_start",
+                completed=0,
+                total=3,
+            )
             result = await _ca_task_target("corporate_action_observation_service", "maintain_a_share_cninfo_primary_factors")(
                 start_date=start_date,
                 end_date=end_date,
@@ -859,6 +865,11 @@ class CorporateActionsCninfoAdapterMixin:
                     announcement_xdxr_max_announcements_per_case
                 ),
             )
+            await worker_context.yield_checkpoint(
+                phase="cninfo_ca_daily_sync_canonical",
+                completed=1,
+                total=3,
+            )
             result.setdefault("backtest_stages", {})[
                 "canonical_corporate_actions"
             ] = await get_run_backtest_stage(
@@ -867,6 +878,11 @@ class CorporateActionsCninfoAdapterMixin:
                     get_quote_database_path()
                 ).project,
                 instrument_ids=instrument_ids,
+            )
+            await worker_context.yield_checkpoint(
+                phase="cninfo_ca_daily_sync_report",
+                completed=2,
+                total=3,
             )
             if self.telegram_enabled:
                 await self._send_task_report(
@@ -880,6 +896,11 @@ class CorporateActionsCninfoAdapterMixin:
                     task_name=task_id,
                     job_config=job_config,
                 )
+            await worker_context.yield_checkpoint(
+                phase="cninfo_ca_daily_sync_done",
+                completed=3,
+                total=3,
+            )
             return result
         except Exception as exc:
             get_scheduler_logger().exception(

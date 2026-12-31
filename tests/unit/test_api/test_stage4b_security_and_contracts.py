@@ -461,3 +461,146 @@ def test_sync_route_delegates_to_scheduler_managed_hook_when_present(client):
         cancel = client.post("/api/v1/research/tasks/runs/sched_42/cancel")
         assert cancel.status_code == 200
         assert cancel.json()["state"] == "cancelled"
+
+
+@pytest.mark.unit
+@pytest.mark.parametrize(
+    "exc,expected_status,expected_code,expected_legacy_error",
+    [
+        (ValueError("bad value"), 422, "VALIDATION_ERROR", "Validation Error"),
+        (PermissionError("denied"), 403, "PERMISSION_ERROR", "Permission Denied"),
+        (FileNotFoundError("missing"), 404, "NOT_FOUND", "Not Found"),
+        (RuntimeError("boom"), 500, "INTERNAL_ERROR", "Internal Server Error"),
+    ],
+)
+def test_error_handling_middleware_emits_standard_envelope(
+    exc, expected_status, expected_code, expected_legacy_error
+):
+    from api.middleware import ErrorHandlingMiddleware
+
+    mw = ErrorHandlingMiddleware(app=lambda scope, receive, send: None)
+    req = SimpleNamespace(url=SimpleNamespace(path="/api/v1/instruments"))
+
+    async def _call_next(_request):
+        raise exc
+
+    resp = asyncio.run(mw.dispatch(req, _call_next))
+    assert resp.status_code == expected_status
+    body = json.loads(resp.body)
+    assert body["schema_version"] == STANDARD_ERROR_SCHEMA_VERSION
+    assert body["error_code"] == expected_code
+    assert body["error"] == expected_legacy_error
+    assert body["message"] == body["detail"]
+    assert body["details"]["message"] == body["message"]
+    assert "timestamp" in body
+    if expected_status == 500:
+        assert body["message"] == "An unexpected error occurred"
+    else:
+        assert body["message"] == str(exc)
+
+
+@pytest.mark.unit
+def test_rate_limit_middleware_standard_and_annual_report_envelopes():
+    from fastapi.responses import JSONResponse
+
+    from api.middleware import RateLimitMiddleware
+
+    async def _ok(_request):
+        return JSONResponse({"ok": True})
+
+    def _req(path: str, host: str = "127.0.0.1"):
+        return SimpleNamespace(
+            client=SimpleNamespace(host=host),
+            url=SimpleNamespace(path=path),
+        )
+
+    async def _run():
+        mw = RateLimitMiddleware(
+            app=lambda scope, receive, send: None,
+            requests_per_minute=1,
+            protected_paths={
+                "/api/v1/quotes/daily": {
+                    "active_limit": 1,
+                    "queue_limit": 1,
+                    "queue_timeout_seconds": 0.01,
+                    "busy_status_code": 503,
+                    "retry_after_seconds": 5,
+                },
+                "/api/v1/research/company": {
+                    "active_limit": 1,
+                    "queue_limit": 0,
+                    "queue_timeout_seconds": 0.0,
+                    "busy_status_code": 503,
+                    "retry_after_seconds": 7,
+                },
+            },
+        )
+
+        # Non-annual-report 429 uses quote_api_error.v1 + legacy "error"
+        std_req = _req("/api/v1/instruments", host="10.0.0.1")
+        assert (await mw.dispatch(std_req, _ok)).status_code == 200
+        std_429 = await mw.dispatch(std_req, _ok)
+        assert std_429.status_code == 429
+        std_429_body = json.loads(std_429.body)
+        assert std_429_body["schema_version"] == STANDARD_ERROR_SCHEMA_VERSION
+        assert std_429_body["error_code"] == "RATE_LIMIT_EXCEEDED"
+        assert std_429_body["error"] == "Rate Limit Exceeded"
+        assert std_429_body["message"] == std_429_body["detail"]
+        assert std_429_body["details"]["limit"] == 1
+        assert "timestamp" in std_429_body
+
+        # Non-annual-report 503 (queue full & timeout) uses quote_api_error.v1 + legacy "error"
+        q_key = "/api/v1/quotes/daily"
+        await mw.semaphores[q_key].acquire()
+        mw.active_counts[q_key] = 1
+        mw.queue_counts[q_key] = 1
+        try:
+            std_503_full = await mw.dispatch(_req(q_key, host="10.0.0.2"), _ok)
+            mw.queue_counts[q_key] = 0
+            std_503_timeout = await mw.dispatch(_req(q_key, host="10.0.0.3"), _ok)
+        finally:
+            mw.active_counts[q_key] = 0
+            mw.queue_counts[q_key] = 0
+            mw.semaphores[q_key].release()
+
+        for resp, expected_code in (
+            (std_503_full, "ADMISSION_QUEUE_FULL"),
+            (std_503_timeout, "ADMISSION_QUEUE_TIMEOUT"),
+        ):
+            assert resp.status_code == 503
+            body = json.loads(resp.body)
+            assert body["schema_version"] == STANDARD_ERROR_SCHEMA_VERSION
+            assert body["error_code"] == expected_code
+            assert body["error"] == "Service Busy"
+            assert body["message"] == body["detail"]
+            assert body["details"]["path"] == q_key
+            assert "timestamp" in body
+
+        # Annual-report 429 & 503 keep annual_report_error.v1 untouched
+        ar_path = "/api/v1/research/company/600000.SH/annual-reports/ensure"
+        ar_req_429 = _req(ar_path, host="10.0.0.4")
+        assert (await mw.dispatch(ar_req_429, _ok)).status_code == 200
+        ar_429 = await mw.dispatch(ar_req_429, _ok)
+        assert ar_429.status_code == 429
+        ar_429_body = json.loads(ar_429.body)
+        assert ar_429_body["schema_version"] == "annual_report_error.v1"
+        assert ar_429_body["error_code"] == "rate_limit_exceeded"
+        assert ar_429_body["retryable"] is True
+        assert "detail" not in ar_429_body
+
+        ar_key = "/api/v1/research/company"
+        await mw.semaphores[ar_key].acquire()
+        mw.active_counts[ar_key] = 1
+        try:
+            ar_503 = await mw.dispatch(_req(ar_path, host="10.0.0.5"), _ok)
+        finally:
+            mw.active_counts[ar_key] = 0
+            mw.semaphores[ar_key].release()
+        assert ar_503.status_code == 503
+        ar_503_body = json.loads(ar_503.body)
+        assert ar_503_body["schema_version"] == "annual_report_error.v1"
+        assert ar_503_body["error_code"] == "ADMISSION_QUEUE_FULL"
+        assert ar_503_body["retryable"] is True
+        assert "detail" not in ar_503_body
+
+    asyncio.run(_run())

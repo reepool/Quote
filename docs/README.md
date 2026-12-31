@@ -53,6 +53,9 @@
 ## 运维与问题
 
 - `docs/DATABASE_BACKUP_IMPLEMENTATION.md`：数据库备份 runbook
+- `docs/operations/deployment_topology_runbook.md`：单进程 `full` 与双进程（只读 `api` + 独立 `scheduler`）部署拓扑、PID/锁管理与升级回滚手册
+- `docs/operations/worker_isolation_write_conflict_matrix.md`：30 项自动调度任务 × 7 SQLite 库写冲突矩阵与 worker 放量/回退手册
+- `docs/operations/stage4b_sunset_audit.md`：Stage 4B 兼容门面 AST 调用审计与 `scripts/dev_validation/` 退场清理清单
 - `docs/troubleshooting/faq.md`：故障排查
 - `docs/development/open_issues_backlog.md`：尚未解决的数据能力和源端问题
 - `docs/CHANGELOG.md`：版本变更记录

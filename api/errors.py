@@ -84,6 +84,8 @@ def build_standard_error_payload(
     *,
     error_code: Optional[ApiErrorCode | str] = None,
     details: Optional[Mapping[str, Any]] = None,
+    legacy_error: Optional[str] = None,
+    timestamp: Optional[Any] = None,
 ) -> Dict[str, Any]:
     """Build a ``quote_api_error.v1`` envelope while preserving ``detail``."""
     resolved_code = _resolve_code_string(status_code, error_code, detail)
@@ -95,14 +97,19 @@ def build_standard_error_payload(
     if isinstance(details, Mapping):
         resolved_details.update(dict(details))
 
-    return {
+    payload: Dict[str, Any] = {
         "schema_version": STANDARD_ERROR_SCHEMA_VERSION,
         "error_code": resolved_code,
         "message": resolved_message,
         "detail": detail,
-        "timestamp": datetime.now(timezone.utc).isoformat(),
+        "timestamp": (
+            datetime.now(timezone.utc).isoformat() if timestamp is None else timestamp
+        ),
         "details": resolved_details,
     }
+    if legacy_error is not None:
+        payload["error"] = legacy_error
+    return payload
 
 
 __all__ = [

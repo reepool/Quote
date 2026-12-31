@@ -298,7 +298,9 @@ async def test_rate_limit_and_busy_responses_follow_route_error_profile():
     assert (await mw.dispatch(bp_req, ok_next)).status_code == 200
     bp_429 = await mw.dispatch(bp_req, ok_next)
     assert bp_429.status_code == 429
-    assert "schema_version" not in json.loads(bp_429.body)
+    bp_429_body = json.loads(bp_429.body)
+    assert bp_429_body["schema_version"] == "quote_api_error.v1"
+    assert bp_429_body["error_code"] == "RATE_LIMIT_EXCEEDED"
 
     # 503 busy response on annual-report route uses annual_report_error.v1
     mw_busy = RateLimitMiddleware(

@@ -17,6 +17,7 @@ from scheduler.adapters.base import (
     get_scheduler_logger,
 )
 from scheduler.job_config import JobConfig
+from utils import worker_context
 from utils.date_utils import get_shanghai_time
 
 
@@ -47,6 +48,11 @@ class MarketDataFuturesAdapterMixin:
         self._active_tasks.add('futures_market_data_sync')
         official_provider = None
         try:
+            await worker_context.yield_checkpoint(
+                phase="futures_sync_start",
+                completed=0,
+                total=4,
+            )
             master_results: List[Dict[str, Any]] = []
             blocked_calendar_exchanges: List[str] = []
             blocked_master_exchanges: List[str] = []
@@ -61,6 +67,11 @@ class MarketDataFuturesAdapterMixin:
                     get_data_manager().research_config
                 )
             if requires_trading_day_governance:
+                await worker_context.yield_checkpoint(
+                    phase="futures_sync_calendar_governance",
+                    completed=1,
+                    total=4,
+                )
                 calendar_start_date = start_date or end_date
                 calendar_end_date = end_date or start_date
                 if requires_trading_calendar_backfill:
@@ -248,9 +259,15 @@ class MarketDataFuturesAdapterMixin:
                         if str(exchange).strip()
                     }
                     if exchange_dates:
-                        for exchange, dates in sorted(exchange_dates.items()):
+                        for ex_idx, (exchange, dates) in enumerate(sorted(exchange_dates.items())):
                             if not dates:
                                 continue
+                            await worker_context.yield_checkpoint(
+                                phase="futures_sync_master_governance",
+                                exchange=exchange,
+                                completed=ex_idx,
+                                total=len(exchange_dates),
+                            )
                             master_results.append(
                                 await _domain_task_target("futures_orchestration_service", "run_futures_master_governance")(
                                     exchanges=[exchange],
@@ -342,6 +359,11 @@ class MarketDataFuturesAdapterMixin:
                         effective_scope_id = None
                         effective_scope_ids = None
                         effective_exchanges = runnable_master_exchanges
+            await worker_context.yield_checkpoint(
+                phase="futures_sync_market_data",
+                completed=3,
+                total=4,
+            )
             result = await _domain_task_target("futures_orchestration_service", "run_futures_market_data_sync")(
                 scope_id=effective_scope_id,
                 scope_ids=effective_scope_ids,
@@ -452,6 +474,11 @@ class MarketDataFuturesAdapterMixin:
                 (result.get("totals") or {}).get("failed", 0),
             )
             for index, content in enumerate(reports, start=1):
+                await worker_context.yield_checkpoint(
+                    phase="futures_sync_report",
+                    completed=index - 1,
+                    total=len(reports),
+                )
                 await self._send_task_report(
                     report_data={
                         'name': '商品期货行情数据维护报告',
@@ -475,6 +502,11 @@ class MarketDataFuturesAdapterMixin:
                     ),
                     job_config=job_config,
                 )
+            await worker_context.yield_checkpoint(
+                phase="futures_sync_done",
+                completed=4,
+                total=4,
+            )
             return success
         except Exception as e:
             get_scheduler_logger().error(f"[Scheduler] Futures market-data sync failed: {e}")

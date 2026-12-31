@@ -16,6 +16,7 @@ from scheduler.adapters.base import (
 )
 from scheduler.job_config import JobConfig
 from scheduler.report_formatters_research import _annual_report_asset_report_data
+from utils import worker_context
 
 
 class ResearchCompanyAdapterMixin:
@@ -127,17 +128,37 @@ class ResearchCompanyAdapterMixin:
             if effective_trigger != "cron"
             else "service:annual-report-asset-scheduler"
         )
-        return await self._run_annual_report_asset_job(
-            job_name="annual_report_asset_daily_update",
-            runner=lambda: _domain_task_target("announcement_asset_orchestration_service", "run_annual_report_asset_daily_update")(
+        await worker_context.yield_checkpoint(
+            phase="annual_report_asset_daily_update_start",
+            completed=0,
+            total=2,
+        )
+
+        async def _run_daily_update() -> Dict[str, Any]:
+            await worker_context.yield_checkpoint(
+                phase="annual_report_asset_daily_update_execute",
+                completed=1,
+                total=2,
+            )
+            return await _domain_task_target("announcement_asset_orchestration_service", "run_annual_report_asset_daily_update")(
                 run_cutoff=run_cutoff,
                 bounds=bounds,
                 trigger_kind=effective_trigger,
                 expected_schedule=expected_schedule,
                 **({"principal_id": principal_id} if principal_id is not None else {}),
-            ),
+            )
+
+        ok = await self._run_annual_report_asset_job(
+            job_name="annual_report_asset_daily_update",
+            runner=_run_daily_update,
             job_config=job_config,
         )
+        await worker_context.yield_checkpoint(
+            phase="annual_report_asset_daily_update_done",
+            completed=2,
+            total=2,
+        )
+        return ok
 
 
     async def company_profile_common_core(

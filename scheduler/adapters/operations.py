@@ -50,6 +50,43 @@ class OperationsTasksAdapterMixin:
             return {"error": str(exc)}
 
 
+    async def _check_storage_lifecycle(self) -> Dict[str, Any]:
+        """执行磁盘余量、SQLite WAL 健康度及临时产物 TTL 治理，返回检查摘要。"""
+        def _run() -> Dict[str, Any]:
+            from utils.storage_lifecycle import run_storage_lifecycle_check
+
+            settings = get_config_manager().get_settings()
+            data_root = Path(settings.data.data_dir)
+            db_settings = settings.database
+            configured_db_paths = (
+                db_settings.quotes_db_path,
+                db_settings.research_db_path,
+                db_settings.financials_db_path,
+                db_settings.valuation_db_path,
+                db_settings.interests_db_path,
+                db_settings.futures_db_path,
+                db_settings.fx_db_path,
+            )
+            existing_db_paths = [
+                Path(p) for p in configured_db_paths if p and Path(p).exists()
+            ]
+            lifecycle_settings = settings.system.storage_lifecycle
+            dry_run = not bool(getattr(lifecycle_settings, "enable_auto_prune", True))
+            report = run_storage_lifecycle_check(
+                data_root,
+                existing_db_paths,
+                dry_run=dry_run,
+                settings=lifecycle_settings,
+            )
+            return report.to_dict()
+
+        try:
+            return await get_asyncio().to_thread(_run)
+        except Exception as exc:
+            get_scheduler_logger().warning(f"[Scheduler] 存储与WAL生命周期检查失败: {exc}")
+            return {"error": str(exc)}
+
+
     async def system_health_check(self,
                                 check_data_sources: bool = True,
                                 check_database: bool = True,
@@ -60,6 +97,7 @@ class OperationsTasksAdapterMixin:
                                 disk_space_threshold_mb: int = 1000,
                                 memory_threshold_percent: int = 85,
                                 health_check_timeout_sec: int = 30,
+                                check_storage_lifecycle: bool = True,
                                 job_config: Optional[JobConfig] = None) -> bool:
         """系统健康检查任务"""
         try:
@@ -78,7 +116,7 @@ class OperationsTasksAdapterMixin:
                 return True  # 返回 True 表示非异常跳过
 
             get_scheduler_logger().info("[Scheduler] Starting system health check...")
-            await worker_context.yield_checkpoint(phase="health_check_status", completed=0, total=4)
+            await worker_context.yield_checkpoint(phase="health_check_status", completed=0, total=5)
             start_time = datetime.now()
             try:
                 status = await get_asyncio().wait_for(
@@ -159,7 +197,7 @@ class OperationsTasksAdapterMixin:
                     database_unhealthy = True
 
             # 检查磁盘空间
-            await worker_context.yield_checkpoint(phase="health_check_resources", completed=1, total=4)
+            await worker_context.yield_checkpoint(phase="health_check_resources", completed=1, total=5)
             if check_disk_space:
                 await self._check_disk_space(disk_space_threshold_mb)
 
@@ -168,13 +206,19 @@ class OperationsTasksAdapterMixin:
                 await self._check_memory_usage(memory_threshold_percent)
 
             # 清理孤儿浏览器进程与残留 profile 目录
-            await worker_context.yield_checkpoint(phase="health_check_orphans", completed=2, total=4)
+            await worker_context.yield_checkpoint(phase="health_check_orphans", completed=2, total=5)
             orphan_sweep: Dict[str, Any] = {}
             if check_orphan_processes:
                 orphan_sweep = await self._check_orphan_browser_processes()
 
+            # 存储与 WAL 生命周期治理
+            await worker_context.yield_checkpoint(phase="health_check_storage_lifecycle", completed=3, total=5)
+            storage_lifecycle_summary: Dict[str, Any] = {}
+            if check_storage_lifecycle:
+                storage_lifecycle_summary = await self._check_storage_lifecycle()
+
             # 检查Telegram连接状态
-            await worker_context.yield_checkpoint(phase="health_check_telegram", completed=3, total=4)
+            await worker_context.yield_checkpoint(phase="health_check_telegram", completed=4, total=5)
             if check_telegram:
                 telegram_result = await self._check_telegram_connection()
             else:
@@ -238,6 +282,42 @@ class OperationsTasksAdapterMixin:
                         "check_name": "孤儿浏览器进程",
                         "result": result_text,
                         "status_icon": "✅"
+                    })
+            # 存储与 WAL 生命周期检查
+            if check_storage_lifecycle:
+                if storage_lifecycle_summary.get("error"):
+                    check_results.append({
+                        "check_name": "存储与WAL生命周期",
+                        "result": f"检查失败: {storage_lifecycle_summary['error']}",
+                        "status_icon": "❌"
+                    })
+                else:
+                    wal_reports = storage_lifecycle_summary.get("wal_reports") or []
+                    checked_db_count = len(wal_reports)
+                    lifecycle_alerts = storage_lifecycle_summary.get("alerts") or []
+                    alerts_count = len(lifecycle_alerts)
+                    cleanup_summary = storage_lifecycle_summary.get("cleanup") or {}
+                    pruned_count = int(cleanup_summary.get("deleted_count") or 0)
+                    lifecycle_ok = (
+                        bool(storage_lifecycle_summary.get("ok", not lifecycle_alerts))
+                        and alerts_count == 0
+                    )
+                    if lifecycle_ok:
+                        lifecycle_result_text = (
+                            f"正常(已检DB {checked_db_count} 个, 告警 0 条, "
+                            f"清理临时产物 {pruned_count} 个)"
+                        )
+                        lifecycle_icon = "✅"
+                    else:
+                        lifecycle_result_text = (
+                            f"存在告警(已检DB {checked_db_count} 个, 告警 {alerts_count} 条, "
+                            f"清理临时产物 {pruned_count} 个)"
+                        )
+                        lifecycle_icon = "⚠️"
+                    check_results.append({
+                        "check_name": "存储与WAL生命周期",
+                        "result": lifecycle_result_text,
+                        "status_icon": lifecycle_icon
                     })
             # Telegram连接检查
             if check_telegram:

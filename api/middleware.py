@@ -18,6 +18,7 @@ from starlette.middleware.cors import CORSMiddleware
 from database.connection import db_workload_context
 from utils import access_logger, api_logger, config_manager
 from utils.bounded_cache import BoundedTTLCache
+from .errors import ApiErrorCode, build_standard_error_payload
 from .route_profiles import RouteErrorProfile, RoutePolicyMeta, resolve_route_policy
 
 
@@ -282,50 +283,58 @@ class ErrorHandlingMiddleware(BaseHTTPMiddleware):
 
         except ValueError as e:
             api_logger.warning(f"[API] Validation error: {str(e)}")
+            message = str(e)
             return JSONResponse(
                 status_code=422,
-                content={
-                    "error": "Validation Error",
-                    "error_code": "VALIDATION_ERROR",
-                    "timestamp": time.time(),
-                    "details": {"message": str(e)}
-                }
+                content=build_standard_error_payload(
+                    422,
+                    message,
+                    error_code=ApiErrorCode.VALIDATION_ERROR,
+                    details={"message": message},
+                    legacy_error="Validation Error",
+                ),
             )
 
         except PermissionError as e:
             api_logger.warning(f"[API] Permission error: {str(e)}")
+            message = str(e)
             return JSONResponse(
                 status_code=403,
-                content={
-                    "error": "Permission Denied",
-                    "error_code": "PERMISSION_ERROR",
-                    "timestamp": time.time(),
-                    "details": {"message": str(e)}
-                }
+                content=build_standard_error_payload(
+                    403,
+                    message,
+                    error_code="PERMISSION_ERROR",
+                    details={"message": message},
+                    legacy_error="Permission Denied",
+                ),
             )
 
         except FileNotFoundError as e:
             api_logger.warning(f"[API] Not found error: {str(e)}")
+            message = str(e)
             return JSONResponse(
                 status_code=404,
-                content={
-                    "error": "Not Found",
-                    "error_code": "NOT_FOUND",
-                    "timestamp": time.time(),
-                    "details": {"message": str(e)}
-                }
+                content=build_standard_error_payload(
+                    404,
+                    message,
+                    error_code=ApiErrorCode.NOT_FOUND,
+                    details={"message": message},
+                    legacy_error="Not Found",
+                ),
             )
 
         except Exception as e:
             api_logger.error(f"[API] Unexpected error: {str(e)}", exc_info=True)
+            message = "An unexpected error occurred"
             return JSONResponse(
                 status_code=500,
-                content={
-                    "error": "Internal Server Error",
-                    "error_code": "INTERNAL_ERROR",
-                    "timestamp": time.time(),
-                    "details": {"message": "An unexpected error occurred"}
-                }
+                content=build_standard_error_payload(
+                    500,
+                    message,
+                    error_code=ApiErrorCode.INTERNAL_ERROR,
+                    details={"message": message},
+                    legacy_error="Internal Server Error",
+                ),
             )
 
 
@@ -452,20 +461,26 @@ class RateLimitMiddleware(BaseHTTPMiddleware):
                 },
                 headers={"Retry-After": retry_after},
             )
+        busy_status_code = int(config.get("busy_status_code", 503) or 503)
+        busy_message = (
+            "This endpoint is temporarily busy. Please wait or retry later."
+        )
         return JSONResponse(
-            status_code=int(config.get("busy_status_code", 503) or 503),
-            content={
-                "error": "Service Busy",
-                "error_code": reason,
-                "timestamp": current_time,
-                "details": {
-                    "message": "This endpoint is temporarily busy. Please wait or retry later.",
+            status_code=busy_status_code,
+            content=build_standard_error_payload(
+                busy_status_code,
+                busy_message,
+                error_code=reason,
+                details={
+                    "message": busy_message,
                     "path": request_path,
                     "active_limit": config.get("active_limit"),
                     "queue_limit": config.get("queue_limit"),
                     "queue_timeout_seconds": config.get("queue_timeout_seconds"),
                 },
-            },
+                legacy_error="Service Busy",
+                timestamp=current_time,
+            ),
             headers={"Retry-After": retry_after},
         )
 
@@ -513,18 +528,23 @@ class RateLimitMiddleware(BaseHTTPMiddleware):
                     },
                     headers={"Retry-After": "60"},
                 )
+            limit_message = (
+                f"Too many requests. Limit is {requests_per_minute} requests per minute."
+            )
             return JSONResponse(
                 status_code=429,
-                content={
-                    "error": "Rate Limit Exceeded",
-                    "error_code": "RATE_LIMIT_EXCEEDED",
-                    "timestamp": current_time,
-                    "details": {
-                        "message": f"Too many requests. Limit is {requests_per_minute} requests per minute.",
+                content=build_standard_error_payload(
+                    429,
+                    limit_message,
+                    error_code="RATE_LIMIT_EXCEEDED",
+                    details={
+                        "message": limit_message,
                         "limit": requests_per_minute,
-                        "window": "60 seconds"
-                    }
-                }
+                        "window": "60 seconds",
+                    },
+                    legacy_error="Rate Limit Exceeded",
+                    timestamp=current_time,
+                ),
             )
 
         # 记录当前请求

@@ -55,7 +55,7 @@ CLI / API / Scheduler / Telegram / Operator Script
 | `config/` | 分文件生产配置 |
 | `tests/` | 单元、契约和受控集成测试 |
 | `openspec/` | 当前规范、change 和归档 |
-| `docs/` | current 文档、runbook 和开发治理 |
+| `docs/` | current 文档、runbook 和开发治理（运维拓扑、worker 隔离矩阵与退场审计见 `docs/operations/`） |
 
 生产模块不得 import `scripts/`、`tests/` 或 OpenSpec evidence。
 

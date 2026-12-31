@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import ast
 import asyncio
 import json
 import sqlite3
@@ -9,11 +10,14 @@ import threading
 import time
 from dataclasses import dataclass, field
 from pathlib import Path
+from types import SimpleNamespace
 
 import pytest
 
 import scheduler.tasks as task_module
+from scheduler.adapters import operations as operations_adapter
 from scheduler.scheduler import _MAX_COMPLETED_MANAGED_RUNS, TaskScheduler
+from utils import storage_lifecycle as storage_lifecycle_module
 from utils import worker_context
 
 _SCHEDULER_CONFIG_PATH = Path(__file__).resolve().parents[3] / "config" / "05_scheduler.json"
@@ -345,3 +349,165 @@ def test_managed_runs_completed_history_is_bounded(isolated_scheduler):
     assert len(isolated_scheduler._managed_runs) == _MAX_COMPLETED_MANAGED_RUNS
     assert "run_0" not in isolated_scheduler._managed_runs
     assert f"run_{_MAX_COMPLETED_MANAGED_RUNS + 24}" in isolated_scheduler._managed_runs
+
+
+@pytest.mark.asyncio
+async def test_system_health_check_runs_storage_lifecycle_governance(monkeypatch, tmp_path: Path):
+    """system_health_check invokes run_storage_lifecycle_check and reports alerts safely."""
+    quotes_db = tmp_path / "quotes.db"
+    research_db = tmp_path / "research.db"
+    quotes_db.write_bytes(b"")
+    research_db.write_bytes(b"")
+    missing_db = tmp_path / "missing.db"
+
+    fake_lifecycle_settings = SimpleNamespace(enable_auto_prune=True)
+    fake_settings = SimpleNamespace(
+        data=SimpleNamespace(data_dir=str(tmp_path)),
+        database=SimpleNamespace(
+            quotes_db_path=str(quotes_db),
+            research_db_path=str(research_db),
+            financials_db_path=str(missing_db),
+            valuation_db_path=str(missing_db),
+            interests_db_path=str(missing_db),
+            futures_db_path=str(missing_db),
+            fx_db_path=str(missing_db),
+        ),
+        system=SimpleNamespace(storage_lifecycle=fake_lifecycle_settings),
+    )
+
+    class _FakeConfigManager:
+        def get_settings(self):
+            return fake_settings
+
+    captured_calls = []
+
+    class _FakeReport:
+        def to_dict(self):
+            return {
+                "ok": False,
+                "alerts": ["Low disk free space at test volume"],
+                "wal_reports": [
+                    {"db_path": str(quotes_db)},
+                    {"db_path": str(research_db)},
+                ],
+                "cleanup": {"deleted_count": 3},
+            }
+
+    def _fake_run_storage_lifecycle_check(data_root, db_paths, *, dry_run=False, settings=None):
+        captured_calls.append(
+            {
+                "data_root": Path(data_root),
+                "db_paths": [Path(p) for p in db_paths],
+                "dry_run": dry_run,
+                "settings": settings,
+            }
+        )
+        return _FakeReport()
+
+    class _FakeDataManager:
+        async def get_system_status(self):
+            return {"data_sources": {}, "database": True}
+
+    monkeypatch.setattr(operations_adapter, "get_config_manager", lambda: _FakeConfigManager())
+    monkeypatch.setattr(operations_adapter, "get_data_manager", lambda: _FakeDataManager())
+    monkeypatch.setattr(
+        storage_lifecycle_module,
+        "run_storage_lifecycle_check",
+        _fake_run_storage_lifecycle_check,
+    )
+
+    class _Harness(operations_adapter.OperationsTasksAdapterMixin):
+        def __init__(self):
+            self._active_tasks = set()
+            self.telegram_enabled = False
+            self.bot = None
+            self.reports = []
+
+        async def _send_task_report(self, report_data, report_type, task_name, job_config=None):
+            self.reports.append((report_type, task_name, report_data))
+
+    harness = _Harness()
+    result = await harness.system_health_check(
+        check_data_sources=False,
+        check_database=False,
+        check_disk_space=False,
+        check_memory_usage=False,
+        check_telegram=False,
+        check_orphan_processes=False,
+        check_storage_lifecycle=True,
+    )
+    assert result is True
+    assert len(captured_calls) == 1
+    assert captured_calls[0]["data_root"] == tmp_path
+    assert captured_calls[0]["db_paths"] == [quotes_db, research_db]
+    assert captured_calls[0]["dry_run"] is False
+    assert captured_calls[0]["settings"] is fake_lifecycle_settings
+
+    assert len(harness.reports) == 1
+    report_data = harness.reports[0][2]
+    lifecycle_rows = [
+        item for item in report_data["check_results"] if item["check_name"] == "存储与WAL生命周期"
+    ]
+    assert len(lifecycle_rows) == 1
+    assert lifecycle_rows[0]["status_icon"] == "⚠️"
+    assert "2" in lifecycle_rows[0]["result"]
+    assert "1" in lifecycle_rows[0]["result"]
+    assert "3" in lifecycle_rows[0]["result"]
+
+
+def test_all_nine_automatic_job_adapters_have_yield_checkpoints():
+    """All 9 adapter files hosting the 30 enabled automatic jobs contain yield_checkpoint."""
+    adapters_dir = Path(__file__).resolve().parents[3] / "scheduler" / "adapters"
+    required_adapters = (
+        "quotes.py",
+        "corporate_actions.py",
+        "corporate_actions_cninfo.py",
+        "market_data.py",
+        "market_data_futures.py",
+        "financials_disclosure.py",
+        "research.py",
+        "research_company.py",
+        "operations.py",
+    )
+    required_methods = {
+        "corporate_actions_cninfo.py": ("a_share_cninfo_corporate_action_daily_sync",),
+        "market_data_futures.py": ("futures_market_data_sync",),
+        "financials_disclosure.py": (
+            "valuation_history_rebuild",
+            "valuation_history_weekly_reconcile",
+            "valuation_input_sync",
+        ),
+        "research_company.py": ("annual_report_asset_daily_update",),
+        "operations.py": ("system_health_check",),
+    }
+
+    def _has_yield_checkpoint_call(node: ast.AST) -> bool:
+        for child in ast.walk(node):
+            if isinstance(child, ast.Call):
+                func = child.func
+                if isinstance(func, ast.Attribute) and func.attr == "yield_checkpoint":
+                    return True
+                if isinstance(func, ast.Name) and func.id == "yield_checkpoint":
+                    return True
+        return False
+
+    missing_files = []
+    missing_methods = []
+    for filename in required_adapters:
+        path = adapters_dir / filename
+        tree = ast.parse(path.read_text(encoding="utf-8"), filename=str(path))
+        if not _has_yield_checkpoint_call(tree):
+            missing_files.append(filename)
+        if filename in required_methods:
+            defs = {
+                node.name: node
+                for node in ast.walk(tree)
+                if isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef))
+            }
+            for method_name in required_methods[filename]:
+                method_node = defs.get(method_name)
+                if method_node is None or not _has_yield_checkpoint_call(method_node):
+                    missing_methods.append(f"{filename}:{method_name}")
+
+    assert not missing_files, f"adapters missing yield_checkpoint: {missing_files}"
+    assert not missing_methods, f"adapter methods missing yield_checkpoint: {missing_methods}"

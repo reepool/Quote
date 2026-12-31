@@ -27,9 +27,6 @@ coverage==7.6.4
 pytest-html==4.1.1
 pytest-json-report==1.5.0
 
-# Async testing utilities
-asyncio-throttle==1.0.2
-
 # Data testing utilities
 pandas==2.2.3
 numpy==1.26.4

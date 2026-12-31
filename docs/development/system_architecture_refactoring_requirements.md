@@ -399,6 +399,8 @@ Quote 承载持续运行的自动化采集、对账、回补与量化研究 API 
 
 ### 9.1 重构需求进度与 OpenSpec 绑定矩阵
 
+> 注：本表 `archived` 仅表示离线代码实现、CI 架构适应度门禁与 OpenSpec 归档均已完成；生产环境静默窗口切换、`audit_log -> enforce` 一周灰度观测以及连续两个完整周生产调度周期验收，均按 §6.2 与 `docs/operations/` 运维手册执行。
+
 状态枚举：`planned`（已规划未建 change）、`ready`（change 就绪未开工）、`active`（正在实施）、`partial`（核心切片已归档，仍有明确余项待续）、`blocked`（阻塞）、`completed`（全部代码与观测验收完成）、`archived`（全范围已归档关闭）。
 
 | 需求 ID | 阶段 | 简要主题 | 绑定 OpenSpec Change（当前/历史归档） | 当前状态 |

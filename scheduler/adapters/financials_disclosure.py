@@ -23,6 +23,7 @@ from scheduler.report_formatters_research import (
     _format_valuation_history_scheduler_report,
     _format_valuation_input_scheduler_report,
 )
+from utils import worker_context
 
 
 class FinancialsDisclosureAdapterMixin:
@@ -378,6 +379,11 @@ class FinancialsDisclosureAdapterMixin:
         """研究域 valuation history 重建任务。"""
         self._active_tasks.add('valuation_history_rebuild')
         try:
+            await worker_context.yield_checkpoint(
+                phase="valuation_history_rebuild_start",
+                completed=0,
+                total=2,
+            )
             get_scheduler_logger().info("[Scheduler] Starting valuation history rebuild...")
 
             result = await _domain_task_target("financial_orchestration_service", "run_valuation_history_rebuild")(
@@ -390,6 +396,11 @@ class FinancialsDisclosureAdapterMixin:
                 progress_log_every=progress_log_every,
             )
 
+            await worker_context.yield_checkpoint(
+                phase="valuation_history_rebuild_report",
+                completed=1,
+                total=2,
+            )
             status = result.get('status', 'failed')
             success = status in {'success', 'degraded'}
             report_data = {
@@ -420,6 +431,11 @@ class FinancialsDisclosureAdapterMixin:
                 report_type='maintenance_report',
                 task_name='估值历史重建',
                 job_config=job_config,
+            )
+            await worker_context.yield_checkpoint(
+                phase="valuation_history_rebuild_done",
+                completed=2,
+                total=2,
             )
             return success
         except Exception as e:
@@ -453,7 +469,12 @@ class FinancialsDisclosureAdapterMixin:
         job_config: Optional[JobConfig] = None,
     ) -> bool:
         """研究域 valuation history 周度回补校验任务。"""
-        return await self.valuation_history_rebuild(
+        await worker_context.yield_checkpoint(
+            phase="valuation_history_weekly_reconcile_start",
+            completed=0,
+            total=1,
+        )
+        ok = await self.valuation_history_rebuild(
             exchanges=exchanges,
             limit_per_exchange=limit_per_exchange,
             quote_limit_days=quote_limit_days,
@@ -462,6 +483,12 @@ class FinancialsDisclosureAdapterMixin:
             progress_log_every=progress_log_every,
             job_config=job_config,
         )
+        await worker_context.yield_checkpoint(
+            phase="valuation_history_weekly_reconcile_done",
+            completed=1,
+            total=1,
+        )
+        return ok
 
 
     async def valuation_history_12q_rebuild(
@@ -523,6 +550,11 @@ class FinancialsDisclosureAdapterMixin:
         task_name = 'valuation_input_sync'
         self._active_tasks.add(task_name)
         try:
+            await worker_context.yield_checkpoint(
+                phase="valuation_input_sync_start",
+                completed=0,
+                total=2,
+            )
             get_scheduler_logger().info(
                 "[Scheduler] Starting valuation input sync: exchanges=%s "
                 "limit_per_exchange=%s source=%s source_mode=%s sync_mode=%s "
@@ -546,6 +578,11 @@ class FinancialsDisclosureAdapterMixin:
                 end_date=end_date,
             )
 
+            await worker_context.yield_checkpoint(
+                phase="valuation_input_sync_report",
+                completed=1,
+                total=2,
+            )
             status = result.get('status', 'failed')
             success = status in {'success', 'degraded'}
             duration = _format_seconds_for_report(result.get('elapsed_seconds'))
@@ -581,6 +618,11 @@ class FinancialsDisclosureAdapterMixin:
                 report_type='maintenance_report',
                 task_name='估值输入同步',
                 job_config=job_config,
+            )
+            await worker_context.yield_checkpoint(
+                phase="valuation_input_sync_done",
+                completed=2,
+                total=2,
             )
             return success
         except Exception as e:
