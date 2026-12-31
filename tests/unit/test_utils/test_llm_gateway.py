@@ -700,6 +700,86 @@ async def test_stream_transport_classifies_read_connection_reset():
 
 
 @pytest.mark.asyncio
+async def test_transport_caps_tcp_connect_timeout_for_post_and_stream():
+    from utils.llm.transport import DEFAULT_CONNECT_TIMEOUT_SECONDS
+
+    observed: list[httpx.Timeout] = []
+
+    class JsonResponse:
+        status_code = 200
+        headers = {"x-request-id": "req-timeout-1"}
+
+        def json(self):
+            return {"choices": [{"message": {"content": "ok"}}]}
+
+    class StreamResponse:
+        status_code = 200
+        headers = {"x-request-id": "req-timeout-2"}
+
+        async def aiter_lines(self):
+            yield 'data: {"choices":[{"delta":{"content":"ok"},"finish_reason":"stop"}]}'
+            yield ""
+            yield "data: [DONE]"
+            yield ""
+
+        async def aread(self):
+            return b""
+
+    class StreamContext:
+        async def __aenter__(self):
+            return StreamResponse()
+
+        async def __aexit__(self, exc_type, exc, traceback):
+            return None
+
+    class Client:
+        async def post(self, *args, **kwargs):
+            observed.append(kwargs["timeout"])
+            return JsonResponse()
+
+        def stream(self, *args, **kwargs):
+            observed.append(kwargs["timeout"])
+            return StreamContext()
+
+        async def aclose(self):
+            return None
+
+    transport = HttpxOpenAICompatibleTransport(client=Client())
+    await transport.send("https://provider.example/v1/chat/completions", {}, {}, 600.0)
+    await transport.send(
+        "https://provider.example/v1/chat/completions", {}, {"stream": True}, 900.0
+    )
+    await transport.send("https://provider.example/v1/chat/completions", {}, {}, 5.0)
+
+    assert len(observed) == 3
+    assert observed[0] == httpx.Timeout(
+        600.0, connect=DEFAULT_CONNECT_TIMEOUT_SECONDS
+    )
+    assert observed[0].connect == DEFAULT_CONNECT_TIMEOUT_SECONDS == 20.0
+    assert observed[0].read == 600.0
+    assert observed[0].write == 600.0
+    assert observed[0].pool == 600.0
+
+    assert observed[1] == httpx.Timeout(
+        900.0, connect=DEFAULT_CONNECT_TIMEOUT_SECONDS
+    )
+    assert observed[1].connect == 20.0
+    assert observed[1].read == 900.0
+
+    assert observed[2] == httpx.Timeout(5.0, connect=5.0)
+
+    custom = HttpxOpenAICompatibleTransport(
+        client=Client(), connect_timeout_seconds=12.5
+    )
+    await custom.send("https://provider.example/v1/chat/completions", {}, {}, 300.0)
+    assert observed[3] == httpx.Timeout(300.0, connect=12.5)
+
+    for bad in (0, -5, float("inf"), float("nan"), True):
+        with pytest.raises(ValueError, match="connect_timeout_seconds"):
+            HttpxOpenAICompatibleTransport(connect_timeout_seconds=bad)
+
+
+@pytest.mark.asyncio
 async def test_client_attempt_failure_exposes_transport_diagnostics():
     request = httpx.Request("POST", "https://provider.example/v1/chat/completions")
 

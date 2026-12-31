@@ -8,6 +8,7 @@ import hashlib
 import inspect
 import json
 import logging
+import math
 import socket
 import ssl
 import time
@@ -19,6 +20,7 @@ from .errors import LlmError, LlmResponseParseError, LlmTransientTransportError
 
 
 llm_logger = logging.getLogger("LLM")
+DEFAULT_CONNECT_TIMEOUT_SECONDS = 20.0
 _ACTIVE_STREAM_SUMMARY_SINK: contextvars.ContextVar[
     list[dict[str, Any]] | None
 ] = contextvars.ContextVar("llm_active_stream_summary_sink", default=None)
@@ -158,6 +160,7 @@ class HttpxOpenAICompatibleTransport:
         client: Any = None,
         max_connections: int = 100,
         max_keepalive_connections: int = 20,
+        connect_timeout_seconds: float = DEFAULT_CONNECT_TIMEOUT_SECONDS,
     ) -> None:
         if int(max_connections) < 1:
             raise ValueError("HTTP max_connections must be positive")
@@ -169,11 +172,28 @@ class HttpxOpenAICompatibleTransport:
                 "HTTP max_keepalive_connections must be positive and no greater "
                 "than max_connections"
             )
+        if (
+            isinstance(connect_timeout_seconds, bool)
+            or not isinstance(connect_timeout_seconds, (int, float))
+            or not math.isfinite(float(connect_timeout_seconds))
+            or float(connect_timeout_seconds) <= 0
+        ):
+            raise ValueError("HTTP connect_timeout_seconds must be finite and positive")
         self._client = client
         self._owns_client = client is None
         self._max_connections = int(max_connections)
         self._max_keepalive_connections = int(max_keepalive_connections)
+        self._connect_timeout_seconds = float(connect_timeout_seconds)
         self._closed = False
+
+    def _request_timeout(self, timeout_seconds: float) -> Any:
+        import httpx
+
+        total = float(timeout_seconds)
+        return httpx.Timeout(
+            total,
+            connect=min(total, self._connect_timeout_seconds),
+        )
 
     async def _get_client(self) -> Any:
         if self._closed:
@@ -207,7 +227,7 @@ class HttpxOpenAICompatibleTransport:
                 url,
                 headers=dict(headers),
                 json=dict(payload),
-                timeout=timeout_seconds,
+                timeout=self._request_timeout(timeout_seconds),
             )
         except httpx.TimeoutException as exc:
             raise _transport_failure(
@@ -297,7 +317,7 @@ class HttpxOpenAICompatibleTransport:
                 url,
                 headers=dict(headers),
                 json=dict(payload),
-                timeout=timeout_seconds,
+                timeout=self._request_timeout(timeout_seconds),
             ) as response:
                 response_headers = {
                     str(key).lower(): str(value) for key, value in response.headers.items()

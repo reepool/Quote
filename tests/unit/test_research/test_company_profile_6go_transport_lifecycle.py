@@ -17,7 +17,10 @@ from utils.llm.orchestration import (
 )
 from utils.llm.rate_limit import ProfileLimiterRegistry
 from utils.llm.testing import ScriptedTransport
-from utils.llm.transport import HttpxOpenAICompatibleTransport
+from utils.llm.transport import (
+    DEFAULT_CONNECT_TIMEOUT_SECONDS,
+    HttpxOpenAICompatibleTransport,
+)
 
 SECRET = "offline-lifecycle-credential"
 
@@ -144,7 +147,14 @@ def test_each_rpc_releases_on_its_own_loop_and_final_close_is_safe(
         assert SECRET not in raw and "Authorization" not in raw and "headers" not in receipt
         assert receipt["host"] == "provider.example"
         assert receipt["request"] == sent["json"]
-        assert receipt["physical_timeout_seconds"] == sent["timeout"]
+        assert isinstance(sent["timeout"], httpx.Timeout)
+        assert sent["timeout"].read == receipt["physical_timeout_seconds"]
+        assert sent["timeout"].write == receipt["physical_timeout_seconds"]
+        assert sent["timeout"].pool == receipt["physical_timeout_seconds"]
+        assert sent["timeout"].connect == min(
+            receipt["physical_timeout_seconds"],
+            DEFAULT_CONNECT_TIMEOUT_SECONDS,
+        )
     if not first_fails:
         # The same actual gateway/HTTP transport without a wrapper is the wire
         # reference: adding lifecycle forwarding changes neither body nor hash.
