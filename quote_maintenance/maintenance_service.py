@@ -341,7 +341,7 @@ class QuoteMaintenanceService(HistoricalDownloadMixin, RangeBackfillMixin):
         return_format: str = "pandas",
     ) -> Any:
         """Query persisted daily quotes with canonical ID normalization."""
-        from utils.data_validator import DataValidator
+        from utils.validation import DataValidator
 
         if instrument_id:
             instrument_id = DataValidator.validate_instrument_id(instrument_id)
