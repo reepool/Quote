@@ -414,8 +414,8 @@ Quote 承载持续运行的自动化采集、对账、回补与量化研究 API 
 | `ARCH-09` | Stage 1 | 窄共享原语收敛（`SqliteStoreHelper`/代理单核/限流去撞名） | `archive/2026-12-30-unify-core-domain-primitives-and-governance-contracts`（Stage 1A） | **`archived`** |
 | `ARCH-10` | Stage 2 | `DataManager` 按域搬空与薄门面退场 | `archive/2026-12-31-extract-corporate-actions-domain-and-state-flow`（Stage 2A）；`archive/2026-12-31-decompose-data-manager-into-domain-services`（Stage 2B，`data_manager.py` 较 `b9365521` `38,776 -> 4,042` 行，净减 89.6%，薄门面 AST 防回流门禁锁定） | **`archived`** |
 | `ARCH-11` | Stage 2 | 公司行为与复权状态流显式化（含 CNInfo LLM 拆分与参考价/股东收益基线） | `archive/2026-12-31-extract-corporate-actions-domain-and-state-flow`（Stage 2A：`corporate_actions/` 28 模块 + `cninfo_corporate_action_llm.py` `3,699 -> 265` 行拆分） | **`archived`** |
-| `ARCH-12` | Stage 2 | `ResearchStorageManager` 按库/表拆窄仓储与独立迁移 | `split-research-and-quote-storage-repositories`（Stage 2C） | `ready` |
-| `ARCH-13` | Stage 2 | `database/operations.py`（10,239 行）按表族拆 Quote Repositories | `split-research-and-quote-storage-repositories`（Stage 2C） | `ready` |
+| `ARCH-12` | Stage 2 | `ResearchStorageManager` 按库/表拆窄仓储与独立迁移 | `archive/2026-12-31-split-research-and-quote-storage-repositories`（Stage 2C：`research/storage.py` `15,287 -> 1,681` 行，净减 89.0%，4 库独立 Schema Owner + 11 窄仓储 + 三重门禁空表清理工具） | **`archived`** |
+| `ARCH-13` | Stage 2 | `database/operations.py`（10,239 行）按表族拆 Quote Repositories | `archive/2026-12-31-split-research-and-quote-storage-repositories`（Stage 2C：`database/operations.py` `10,233 -> 797` 行，净减 92.2%，5 大表族窄 Quote 仓储 + 双异步池隔离，§9.2 历史补记已核销） | **`archived`** |
 | `ARCH-14` | Stage 4 | `scheduler/tasks.py` 与 `handlers.py` 按域拆薄适配器 | `decompose-scheduler-telegram-and-api-adapters`（Stage 4A） | `ready` |
 | `ARCH-15` | Stage 4 | `api/routes.py` 与 `api/models.py` 按域拆路由/模型 | `decompose-scheduler-telegram-and-api-adapters`（Stage 4A） | `ready` |
 | `ARCH-16` | Stage 3 | 6 个超 4,000 行保留型垂直域单文件拆分子包（含观测 `source_factory.py`） | `modularize-oversized-vertical-domain-modules`（Stage 3A） | `ready` |
@@ -438,5 +438,5 @@ Quote 承载持续运行的自动化采集、对账、回补与量化研究 API 
 
 | 登记日期 | 受控核心文件 | 例外业务原因 | 预估净增行数 | 替代 Owner 与目标 Change | 最晚清理阶段 | 复核状态 |
 |---|---|---|---:|---|---|---|
-| 2026-12-29/30（历史补记） | `database/operations.py` | Stage 0 CI 棘轮上线前落地已归档三态日历准入（`f660d84f`）及官方参考价/股东收益复权模式（`13e0d6bb`/`13e1d833`） | +441 | `CalendarRepository` / `CorporateActionQuoteRepository`（`ARCH-13`） | Stage 2 | 已并入 `b9365521` 基准水位，后续严禁无登记增长 |
+| 2026-12-29/30（历史补记） | `database/operations.py` | Stage 0 CI 棘轮上线前落地已归档三态日历准入（`f660d84f`）及官方参考价/股东收益复权模式（`13e0d6bb`/`13e1d833`） | +441 | `CalendarRepository` / `CorporateActionQuoteRepository`（`ARCH-13`） | Stage 2 | **已核销**（Stage 2C 拆出 `database/repositories/`，`database/operations.py` 降至 797 行） |
 | — | *当前无新批准未核销例外* | — | 0 | — | — | — |

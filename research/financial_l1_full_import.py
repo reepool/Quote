@@ -6,6 +6,7 @@ import inspect
 import logging
 import sqlite3
 import time
+from contextlib import closing
 from pathlib import Path
 from typing import Any, Dict, List, Optional, Sequence
 
@@ -113,7 +114,7 @@ def target_has_required_facts(
     if not required:
         return True
     placeholders = ",".join("?" for _ in required)
-    with sqlite3.connect(db_path) as conn:
+    with closing(sqlite3.connect(db_path)) as conn:
         available = {
             str(row[0])
             for row in conn.execute(

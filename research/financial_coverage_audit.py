@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import json
 import sqlite3
+from contextlib import closing
 from pathlib import Path
 from typing import Any, Dict, List, Optional
 
@@ -185,7 +186,7 @@ def _load_numeric_rows(
     )
     instrument_placeholders = ",".join("?" for _ in instrument_ids)
     period_placeholders = ",".join("?" for _ in report_periods)
-    with sqlite3.connect(f"file:{db_path}?mode=ro", uri=True) as conn:
+    with closing(sqlite3.connect(f"file:{db_path}?mode=ro", uri=True)) as conn:
         conn.row_factory = sqlite3.Row
         return conn.execute(
             f"""
@@ -216,7 +217,7 @@ def _load_core_fact_warnings(
     instrument_placeholders = ",".join("?" for _ in instrument_ids)
     period_placeholders = ",".join("?" for _ in report_periods)
     try:
-        with sqlite3.connect(f"file:{db_path}?mode=ro", uri=True) as conn:
+        with closing(sqlite3.connect(f"file:{db_path}?mode=ro", uri=True)) as conn:
             conn.row_factory = sqlite3.Row
             rows = conn.execute(
                 f"""

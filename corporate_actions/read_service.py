@@ -35,6 +35,21 @@ class FactorActivationUnavailableError(RuntimeError):
     """Raised when no explicit series version is given and activation is invalid."""
 
 
+def _resolve_narrow_repo(db_ops: Any, attr_name: str, explicit: Any = None) -> Any:
+    """Resolve an optional narrow Quote repository, avoiding Mock auto-children."""
+    if explicit is not None:
+        return explicit
+    if db_ops is None:
+        return None
+    if attr_name in getattr(db_ops, "__dict__", ()) or isinstance(
+        getattr(type(db_ops), attr_name, None), property
+    ):
+        candidate = getattr(db_ops, attr_name, None)
+        if candidate is not None:
+            return candidate
+    return db_ops
+
+
 class CorporateActionReadService:
     """Single read-only facade for adjustment factors and corporate-action queries."""
 
@@ -42,6 +57,8 @@ class CorporateActionReadService:
         self,
         db_ops: Any = None,
         *,
+        corporate_action_repo: Any = None,
+        daily_quote_repo: Any = None,
         data_config: Optional[Mapping[str, Any]] = None,
         factor_cache: Optional[Dict[str, Tuple[float, Dict[str, Any]]]] = None,
         ttl_seconds: float = 3600.0,
@@ -56,6 +73,14 @@ class CorporateActionReadService:
         ] = None,
     ) -> None:
         self.db_ops = db_ops
+        self._explicit_corporate_action_repo = corporate_action_repo
+        self._explicit_daily_quote_repo = daily_quote_repo
+        self.corporate_action_repo = _resolve_narrow_repo(
+            db_ops, "corporate_action_repo", corporate_action_repo
+        )
+        self.daily_quote_repo = _resolve_narrow_repo(
+            db_ops, "daily_quote_repo", daily_quote_repo
+        )
         self.data_config: Mapping[str, Any] = (
             data_config if data_config is not None else {}
         )
@@ -270,16 +295,19 @@ class CorporateActionReadService:
         )
         route = routing["route"]
 
+        ca_repo = _resolve_narrow_repo(
+            self.db_ops, "corporate_action_repo", self._explicit_corporate_action_repo
+        )
         if route == "activation_error":
             availability_error = routing["availability_error"]
         elif route == "non_a_share_composite":
             # The promoted CNInfo series covers SSE/SZSE A shares only. Other
             # markets keep their independently maintained composite factors.
-            factors = await self.db_ops.get_adjustment_factors(instrument_id)
+            factors = await ca_repo.get_adjustment_factors(instrument_id)
             actual_dataset = "baostock_sina_composite"
         elif route == "a_share_canonical":
             status_loader = getattr(
-                self.db_ops,
+                ca_repo,
                 "get_adjustment_factor_series_status_light",
                 None,
             )
@@ -289,7 +317,7 @@ class CorporateActionReadService:
                 series_status = await status_loader(series_version)
             else:
                 series_status = (
-                    await self.db_ops.get_adjustment_factor_series_status(
+                    await ca_repo.get_adjustment_factor_series_status(
                         series_version
                     )
                 )
@@ -299,7 +327,7 @@ class CorporateActionReadService:
                 and series_status.get("promotion_eligible")
             ):
                 instrument_status = (
-                    await self.db_ops.get_adjustment_factor_instrument_status(
+                    await ca_repo.get_adjustment_factor_instrument_status(
                         instrument_id, series_version
                     )
                 )
@@ -309,7 +337,7 @@ class CorporateActionReadService:
                     else None
                 )
                 if coverage_status == "complete_with_events":
-                    factors = await self.db_ops.get_canonical_adjustment_factors(
+                    factors = await ca_repo.get_canonical_adjustment_factors(
                         instrument_id, series_version
                     )
                     if not factors:
@@ -319,7 +347,7 @@ class CorporateActionReadService:
                         )
                     else:
                         decision_loader = getattr(
-                            self.db_ops,
+                            ca_repo,
                             "get_adjustment_factor_decisions",
                             None,
                         )
@@ -384,12 +412,12 @@ class CorporateActionReadService:
                 and allow_legacy_fallback
                 and not activation_error
             ):
-                factors = await self.db_ops.get_adjustment_factors(instrument_id)
+                factors = await ca_repo.get_adjustment_factors(instrument_id)
                 actual_dataset = "legacy"
                 fallback_used = True
                 availability_error = None
         else:
-            factors = await self.db_ops.get_adjustment_factors(instrument_id)
+            factors = await ca_repo.get_adjustment_factors(instrument_id)
             actual_dataset = requested_dataset
 
         bundle = AdjustmentFactorBundle(
@@ -465,8 +493,11 @@ class CorporateActionReadService:
                     "end_date": end_date.isoformat(),
                 }
             )
+            quote_repo = _resolve_narrow_repo(
+                self.db_ops, "daily_quote_repo", self._explicit_daily_quote_repo
+            )
             rows.extend(
-                await self.db_ops.execute_read_query(
+                await quote_repo.execute_read_query(
                     f"""
                     SELECT instrument_id, date(ex_date) AS ex_date,
                            fenhong, songzhuangu, peigu, peigujia
@@ -511,8 +542,13 @@ class CorporateActionReadService:
         }
 
     # ------------------------------------------------------------------
-    # Read-only db_ops forwarding helpers for API routes (Wave 2 direct)
+    # Read-only repository forwarding helpers for API routes (Wave 2)
     # ------------------------------------------------------------------
+
+    def _ca_repo(self) -> Any:
+        return _resolve_narrow_repo(
+            self.db_ops, "corporate_action_repo", self._explicit_corporate_action_repo
+        )
 
     async def get_adjustment_factors(
         self,
@@ -520,8 +556,8 @@ class CorporateActionReadService:
         start_date: Any = None,
         end_date: Any = None,
     ) -> List[Dict[str, Any]]:
-        """Read legacy/composite adjustment factors directly from db_ops."""
-        return await self.db_ops.get_adjustment_factors(
+        """Read legacy/composite adjustment factors."""
+        return await self._ca_repo().get_adjustment_factors(
             instrument_id, start_date, end_date
         )
 
@@ -530,101 +566,101 @@ class CorporateActionReadService:
         instrument_id: str,
         series_version: str,
     ) -> List[Dict[str, Any]]:
-        """Read versioned canonical adjustment factors from db_ops."""
-        return await self.db_ops.get_canonical_adjustment_factors(
+        """Read versioned canonical adjustment factors."""
+        return await self._ca_repo().get_canonical_adjustment_factors(
             instrument_id, series_version
         )
 
     async def get_tdx_audit_factors(self, **kwargs: Any) -> Dict[str, Any]:
-        """Forward paginated TDX audit-factor read query to db_ops."""
-        return await self.db_ops.get_tdx_audit_factors(**kwargs)
+        """Forward paginated TDX audit-factor read query."""
+        return await self._ca_repo().get_tdx_audit_factors(**kwargs)
 
     async def get_adjustment_factor_observations(
         self, **kwargs: Any
     ) -> Dict[str, Any]:
-        """Forward adjustment-factor observations read query to db_ops."""
-        return await self.db_ops.get_adjustment_factor_observations(**kwargs)
+        """Forward adjustment-factor observations read query."""
+        return await self._ca_repo().get_adjustment_factor_observations(**kwargs)
 
     async def get_corporate_action_observations(
         self, **kwargs: Any
     ) -> Dict[str, Any]:
-        """Forward corporate-action observations read query to db_ops."""
-        return await self.db_ops.get_corporate_action_observations(**kwargs)
+        """Forward corporate-action observations read query."""
+        return await self._ca_repo().get_corporate_action_observations(**kwargs)
 
     async def get_corporate_action_instrument_status_page(
         self, **kwargs: Any
     ) -> Dict[str, Any]:
-        """Forward corporate-action instrument status read query to db_ops."""
-        return await self.db_ops.get_corporate_action_instrument_status_page(
+        """Forward corporate-action instrument status read query."""
+        return await self._ca_repo().get_corporate_action_instrument_status_page(
             **kwargs
         )
 
     async def get_corporate_action_effective_date_evidence(
         self, **kwargs: Any
     ) -> Dict[str, Any]:
-        """Forward effective-date evidence read query to db_ops."""
-        return await self.db_ops.get_corporate_action_effective_date_evidence(
+        """Forward effective-date evidence read query."""
+        return await self._ca_repo().get_corporate_action_effective_date_evidence(
             **kwargs
         )
 
     async def get_corporate_action_resolution_states(
         self, **kwargs: Any
     ) -> Dict[str, Any]:
-        """Forward resolution-states read query to db_ops."""
-        return await self.db_ops.get_corporate_action_resolution_states(
+        """Forward resolution-states read query."""
+        return await self._ca_repo().get_corporate_action_resolution_states(
             **kwargs
         )
 
     async def get_corporate_action_document_bundle(
         self, **kwargs: Any
     ) -> Dict[str, Any]:
-        """Forward document-artifact bundle read query to db_ops."""
-        return await self.db_ops.get_corporate_action_document_bundle(**kwargs)
+        """Forward document-artifact bundle read query."""
+        return await self._ca_repo().get_corporate_action_document_bundle(**kwargs)
 
     async def get_corporate_action_llm_analyses(
         self, **kwargs: Any
     ) -> Dict[str, Any]:
-        """Forward LLM analyses read query to db_ops."""
-        return await self.db_ops.get_corporate_action_llm_analyses(**kwargs)
+        """Forward LLM analyses read query."""
+        return await self._ca_repo().get_corporate_action_llm_analyses(**kwargs)
 
     async def get_corporate_action_review_queue(
         self, **kwargs: Any
     ) -> Dict[str, Any]:
-        """Forward review-queue read query to db_ops."""
-        return await self.db_ops.get_corporate_action_review_queue(**kwargs)
+        """Forward review-queue read query."""
+        return await self._ca_repo().get_corporate_action_review_queue(**kwargs)
 
     async def get_corporate_action_resolution_reviews(
         self, **kwargs: Any
     ) -> Dict[str, Any]:
-        """Forward resolution-reviews read query to db_ops."""
-        return await self.db_ops.get_corporate_action_resolution_reviews(
+        """Forward resolution-reviews read query."""
+        return await self._ca_repo().get_corporate_action_resolution_reviews(
             **kwargs
         )
 
     async def get_corporate_action_resolved_terms_page(
         self, **kwargs: Any
     ) -> Dict[str, Any]:
-        """Forward resolved-terms read query to db_ops."""
-        return await self.db_ops.get_corporate_action_resolved_terms_page(
+        """Forward resolved-terms read query."""
+        return await self._ca_repo().get_corporate_action_resolved_terms_page(
             **kwargs
         )
 
     async def get_canonical_adjustment_factor_page(
         self, **kwargs: Any
     ) -> Dict[str, Any]:
-        """Forward canonical adjustment-factor page read query to db_ops."""
-        return await self.db_ops.get_canonical_adjustment_factor_page(**kwargs)
+        """Forward canonical adjustment-factor page read query."""
+        return await self._ca_repo().get_canonical_adjustment_factor_page(**kwargs)
 
     async def get_adjustment_factor_series_quality(
         self, series_version: str
     ) -> Optional[Dict[str, Any]]:
-        """Forward canonical series quality query to db_ops."""
-        return await self.db_ops.get_adjustment_factor_series_quality(
+        """Forward canonical series quality query."""
+        return await self._ca_repo().get_adjustment_factor_series_quality(
             series_version
         )
 
     async def get_adjustment_factor_decision_page(
         self, **kwargs: Any
     ) -> Dict[str, Any]:
-        """Forward canonical source-selection decision page query to db_ops."""
-        return await self.db_ops.get_adjustment_factor_decision_page(**kwargs)
+        """Forward canonical source-selection decision page query."""
+        return await self._ca_repo().get_adjustment_factor_decision_page(**kwargs)

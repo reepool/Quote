@@ -66,6 +66,21 @@ class _PolicyHostAdapter:
         return await handler(*args, **kwargs)
 
 
+def _resolve_narrow_repo(db_ops: Any, attr_name: str, explicit: Any = None) -> Any:
+    """Resolve an optional narrow Quote repository, avoiding Mock auto-children."""
+    if explicit is not None:
+        return explicit
+    if db_ops is None:
+        return None
+    if attr_name in getattr(db_ops, "__dict__", ()) or isinstance(
+        getattr(type(db_ops), attr_name, None), property
+    ):
+        candidate = getattr(db_ops, attr_name, None)
+        if candidate is not None:
+            return candidate
+    return db_ops
+
+
 class InstrumentMasterService(MasterServiceBase):
     """Manage A-share stock master governance, sync, and cross-market orchestration."""
 
@@ -85,8 +100,11 @@ class InstrumentMasterService(MasterServiceBase):
 
     def __init__(
         self,
-        db_ops: Any,
+        db_ops: Any = None,
         *,
+        instrument_repo: Any = None,
+        calendar_repo: Any = None,
+        daily_quote_repo: Any = None,
         source_factory: Any = None,
         source_factory_provider: Optional[Callable[[], Any]] = None,
         config: Any = None,
@@ -106,6 +124,12 @@ class InstrumentMasterService(MasterServiceBase):
             research_config=research_config,
             hooks=hooks,
         )
+        self._explicit_instrument_repo = instrument_repo
+        self._explicit_calendar_repo = calendar_repo
+        self._explicit_daily_quote_repo = daily_quote_repo
+        self.instrument_repo = _resolve_narrow_repo(db_ops, "instrument_repo", instrument_repo)
+        self.calendar_repo = _resolve_narrow_repo(db_ops, "calendar_repo", calendar_repo)
+        self.daily_quote_repo = _resolve_narrow_repo(db_ops, "daily_quote_repo", daily_quote_repo)
         self._research_storage_provider = research_storage_provider
         self._policy_host = policy_host
         self._delisted_backfill_service = delisted_backfill_service
@@ -765,7 +789,11 @@ class InstrumentMasterService(MasterServiceBase):
                 source_usage = self._summarize_instrument_source_usage(instruments)
                 metadata_rows_saved = 0
                 discrepancy_rows_saved = 0
-                metadata_saver = getattr(self.db_ops, 'save_instrument_master_metadata_batch', None)
+                metadata_saver = getattr(
+                    _resolve_narrow_repo(self.db_ops, "instrument_repo", self._explicit_instrument_repo),
+                    'save_instrument_master_metadata_batch',
+                    None,
+                )
                 if instruments and callable(metadata_saver) and not audit_only:
                     maybe_saved = metadata_saver(self._build_a_share_stock_metadata_rows(instruments, source_diagnostics=source_diagnostics))
                     if inspect.isawaitable(maybe_saved):
@@ -779,7 +807,11 @@ class InstrumentMasterService(MasterServiceBase):
                 discrepancy_rows = self._build_a_share_stock_discrepancy_rows(
                     exchange=exchange, before=before, instruments=instruments or [], source_diagnostics=source_diagnostics,
                 )
-                discrepancy_saver = getattr(self.db_ops, 'save_instrument_master_discrepancies', None)
+                discrepancy_saver = getattr(
+                    _resolve_narrow_repo(self.db_ops, "instrument_repo", self._explicit_instrument_repo),
+                    'save_instrument_master_discrepancies',
+                    None,
+                )
                 if discrepancy_rows and callable(discrepancy_saver):
                     maybe_saved = discrepancy_saver(discrepancy_rows, exchange=exchange, run_id=f"a_share_stock_master:{started_at.isoformat()}")
                     if inspect.isawaitable(maybe_saved):
@@ -954,7 +986,11 @@ class InstrumentMasterService(MasterServiceBase):
 
     async def _resolve_a_share_previous_trading_day(self, exchange: str, target_date: date) -> Optional[date]:
         """Load the official previous trading day for A-share daily catch-up."""
-        getter = getattr(self.db_ops, 'get_previous_trading_day', None)
+        getter = getattr(
+            _resolve_narrow_repo(self.db_ops, "calendar_repo", self._explicit_calendar_repo),
+            'get_previous_trading_day',
+            None,
+        )
         if not inspect.iscoroutinefunction(getter):
             return None
         try:

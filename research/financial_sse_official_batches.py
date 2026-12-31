@@ -10,6 +10,7 @@ import asyncio
 import json
 import sqlite3
 import time
+from contextlib import closing
 from pathlib import Path
 from typing import Any, Dict, Iterable, List, Optional
 
@@ -166,7 +167,7 @@ def _load_instrument_ids_from_quotes_db(
         params.append(int(limit))
 
     try:
-        with sqlite3.connect(f"file:{quotes_db_path}?mode=ro", uri=True) as conn:
+        with closing(sqlite3.connect(f"file:{quotes_db_path}?mode=ro", uri=True)) as conn:
             rows = conn.execute(sql, params).fetchall()
     except sqlite3.Error:
         return []

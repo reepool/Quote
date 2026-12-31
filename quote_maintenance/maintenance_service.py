@@ -40,13 +40,32 @@ from .reporting import (
 qm_logger = logging.getLogger("quote_maintenance.service")
 
 
+def _resolve_narrow_repo(db_ops: Any, attr_name: str, explicit: Any = None) -> Any:
+    """Resolve an optional narrow Quote repository, avoiding Mock auto-children."""
+    if explicit is not None:
+        return explicit
+    if db_ops is None:
+        return None
+    if attr_name in getattr(db_ops, "__dict__", ()) or isinstance(
+        getattr(type(db_ops), attr_name, None), property
+    ):
+        candidate = getattr(db_ops, attr_name, None)
+        if candidate is not None:
+            return candidate
+    return db_ops
+
+
 class QuoteMaintenanceService(HistoricalDownloadMixin, RangeBackfillMixin):
     """Single authoritative application service for quote ingestion and updates."""
 
     def __init__(
         self,
-        db_ops: Any,
+        db_ops: Any = None,
         *,
+        daily_quote_repo: Any = None,
+        instrument_repo: Any = None,
+        calendar_repo: Any = None,
+        watermark_repo: Any = None,
         source_factory: Any = None,
         data_config: Optional[Dict[str, Any]] = None,
         config_manager: Any = None,
@@ -71,6 +90,14 @@ class QuoteMaintenanceService(HistoricalDownloadMixin, RangeBackfillMixin):
         persist_reports: bool = True,
     ) -> None:
         self.db_ops = db_ops
+        self._explicit_daily_quote_repo = daily_quote_repo
+        self._explicit_instrument_repo = instrument_repo
+        self._explicit_calendar_repo = calendar_repo
+        self._explicit_watermark_repo = watermark_repo
+        self.daily_quote_repo = _resolve_narrow_repo(db_ops, "daily_quote_repo", daily_quote_repo)
+        self.instrument_repo = _resolve_narrow_repo(db_ops, "instrument_repo", instrument_repo)
+        self.calendar_repo = _resolve_narrow_repo(db_ops, "calendar_repo", calendar_repo)
+        self.watermark_repo = _resolve_narrow_repo(db_ops, "watermark_repo", watermark_repo)
         self.source_factory = source_factory
         self.data_config: Dict[str, Any] = data_config if data_config is not None else {}
         self.config = config_manager
@@ -109,6 +136,18 @@ class QuoteMaintenanceService(HistoricalDownloadMixin, RangeBackfillMixin):
 
     def _sync_collaborators(self) -> None:
         """Keep shared references aligned when callers replace ``source_factory`` or ``progress``."""
+        self.daily_quote_repo = _resolve_narrow_repo(
+            self.db_ops, "daily_quote_repo", self._explicit_daily_quote_repo
+        )
+        self.instrument_repo = _resolve_narrow_repo(
+            self.db_ops, "instrument_repo", self._explicit_instrument_repo
+        )
+        self.calendar_repo = _resolve_narrow_repo(
+            self.db_ops, "calendar_repo", self._explicit_calendar_repo
+        )
+        self.watermark_repo = _resolve_narrow_repo(
+            self.db_ops, "watermark_repo", self._explicit_watermark_repo
+        )
         self.preparation.db_ops = self.db_ops
         self.preparation.source_factory = self.source_factory
         self.preparation.data_config = self.data_config
@@ -312,7 +351,7 @@ class QuoteMaintenanceService(HistoricalDownloadMixin, RangeBackfillMixin):
         start_date, end_date = DataValidator.validate_date_range(start_date, end_date)
         if not (instrument_id or symbol):
             raise ValueError("Either instrument_id or symbol must be provided")
-        data = await self.db_ops.get_daily_quotes(
+        data = await self.daily_quote_repo.get_daily_quotes(
             instrument_id=instrument_id,
             symbol=symbol,
             start_date=start_date,
@@ -413,7 +452,7 @@ class QuoteMaintenanceService(HistoricalDownloadMixin, RangeBackfillMixin):
 
             for exchange in exchanges:
                 try:
-                    instruments = await self.db_ops.get_active_instruments(
+                    instruments = await self.instrument_repo.get_active_instruments(
                         exchange,
                         instrument_types=instrument_types,
                         tradable_only=True,
@@ -515,13 +554,13 @@ class QuoteMaintenanceService(HistoricalDownloadMixin, RangeBackfillMixin):
 
                     for idx, instrument in enumerate(instruments, start=1):
                         try:
-                            latest_date = await self.db_ops.get_latest_quote_date(
+                            latest_date = await self.daily_quote_repo.get_latest_quote_date(
                                 instrument["instrument_id"]
                             )
                             target_datetime = datetime.combine(target_date, datetime.min.time())
                             should_update = latest_date is None or latest_date < target_datetime
                             if latest_date is not None and latest_date >= target_datetime:
-                                getter = getattr(self.db_ops, "get_daily_quote", None)
+                                getter = getattr(self.daily_quote_repo, "get_daily_quote", None)
                                 if getter and inspect.iscoroutinefunction(getter):
                                     existing_target = await getter(
                                         instrument["instrument_id"], target_date

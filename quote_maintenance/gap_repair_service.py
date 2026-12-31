@@ -37,13 +37,32 @@ from .reporting import generate_analysis_report
 qm_logger = logging.getLogger("quote_maintenance.gap_repair")
 
 
+def _resolve_narrow_repo(db_ops: Any, attr_name: str, explicit: Any = None) -> Any:
+    """Resolve an optional narrow Quote repository, avoiding Mock auto-children."""
+    if explicit is not None:
+        return explicit
+    if db_ops is None:
+        return None
+    if attr_name in getattr(db_ops, "__dict__", ()) or isinstance(
+        getattr(type(db_ops), attr_name, None), property
+    ):
+        candidate = getattr(db_ops, attr_name, None)
+        if candidate is not None:
+            return candidate
+    return db_ops
+
+
 class GapRepairService(GapDetectionMixin):
     """Single authoritative owner for quote gap detection, skip lists, and repairs."""
 
     def __init__(
         self,
-        db_ops: Any,
+        db_ops: Any = None,
         *,
+        daily_quote_repo: Any = None,
+        instrument_repo: Any = None,
+        calendar_repo: Any = None,
+        corporate_action_repo: Any = None,
         source_factory: Any = None,
         data_config: Optional[Dict[str, Any]] = None,
         config_manager: Any = None,
@@ -56,6 +75,16 @@ class GapRepairService(GapDetectionMixin):
         sleep_sec: Optional[float] = None,
     ) -> None:
         self.db_ops = db_ops
+        self._explicit_daily_quote_repo = daily_quote_repo
+        self._explicit_instrument_repo = instrument_repo
+        self._explicit_calendar_repo = calendar_repo
+        self._explicit_corporate_action_repo = corporate_action_repo
+        self.daily_quote_repo = _resolve_narrow_repo(db_ops, "daily_quote_repo", daily_quote_repo)
+        self.instrument_repo = _resolve_narrow_repo(db_ops, "instrument_repo", instrument_repo)
+        self.calendar_repo = _resolve_narrow_repo(db_ops, "calendar_repo", calendar_repo)
+        self.corporate_action_repo = _resolve_narrow_repo(
+            db_ops, "corporate_action_repo", corporate_action_repo
+        )
         self.source_factory = source_factory
         self.data_config: Dict[str, Any] = data_config if data_config is not None else {}
         self.config = config_manager
@@ -78,6 +107,18 @@ class GapRepairService(GapDetectionMixin):
         self._sleep_sec = sleep_sec
 
     def _sync_collaborators(self) -> None:
+        self.daily_quote_repo = _resolve_narrow_repo(
+            self.db_ops, "daily_quote_repo", self._explicit_daily_quote_repo
+        )
+        self.instrument_repo = _resolve_narrow_repo(
+            self.db_ops, "instrument_repo", self._explicit_instrument_repo
+        )
+        self.calendar_repo = _resolve_narrow_repo(
+            self.db_ops, "calendar_repo", self._explicit_calendar_repo
+        )
+        self.corporate_action_repo = _resolve_narrow_repo(
+            self.db_ops, "corporate_action_repo", self._explicit_corporate_action_repo
+        )
         self.preparation.db_ops = self.db_ops
         self.preparation.source_factory = self.source_factory
         self.preparation.data_config = self.data_config
@@ -188,8 +229,8 @@ class GapRepairService(GapDetectionMixin):
             return
         if self._persist_adjustment_factor_batch is not None:
             await self._persist_adjustment_factor_batch(exchange, factors)
-        elif hasattr(self.db_ops, "save_adjustment_factors"):
-            await self.db_ops.save_adjustment_factors(factors)
+        elif hasattr(self.corporate_action_repo, "save_adjustment_factors"):
+            await self.corporate_action_repo.save_adjustment_factors(factors)
 
     async def fill_single_gap(self, gap: DataGapInfo) -> bool:
         """Fill one ``DataGapInfo`` segment through the unified calendar write guard."""
@@ -197,14 +238,14 @@ class GapRepairService(GapDetectionMixin):
             return bool(await self._single_gap_filler(gap))
         self._sync_collaborators()
         try:
-            instrument = await self.db_ops.get_instrument_info(instrument_id=gap.instrument_id)
+            instrument = await self.instrument_repo.get_instrument_info(instrument_id=gap.instrument_id)
             converted_id = None
             if not instrument:
                 converted_id, _ = normalize_instrument_id(gap.instrument_id, exchange=gap.exchange)
                 if converted_id and converted_id != gap.instrument_id:
-                    instrument = await self.db_ops.get_instrument_info(instrument_id=converted_id)
+                    instrument = await self.instrument_repo.get_instrument_info(instrument_id=converted_id)
             if not instrument and gap.symbol:
-                instrument = await self.db_ops.get_instrument_info(symbol=gap.symbol)
+                instrument = await self.instrument_repo.get_instrument_info(symbol=gap.symbol)
             if not instrument:
                 return False
 
@@ -294,7 +335,7 @@ class GapRepairService(GapDetectionMixin):
 
             saved_dates = {
                 coerce_date(d)
-                for d in await self.db_ops.get_existing_data_dates(
+                for d in await self.daily_quote_repo.get_existing_data_dates(
                     instrument.get("instrument_id"), eff_start, eff_end
                 )
             }

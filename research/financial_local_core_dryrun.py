@@ -7,6 +7,7 @@ import sqlite3
 import tempfile
 import time
 from collections import Counter
+from contextlib import closing
 from copy import deepcopy
 from pathlib import Path
 from typing import Any, Dict, List, Optional, Sequence, Tuple
@@ -507,7 +508,7 @@ def _mapping_catalog_counts(
 def _source_manifest_counts(db_path: Path) -> Dict[str, int]:
     if not db_path.exists():
         return {}
-    with sqlite3.connect(db_path) as conn:
+    with closing(sqlite3.connect(db_path)) as conn:
         rows = conn.execute(
             """
             SELECT source || ':' || source_mode || ':' || parser_version AS source_key,
