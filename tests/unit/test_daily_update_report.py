@@ -16,6 +16,9 @@ def _build_config_manager() -> Mock:
         'telegram_config.enabled': False,
         'data_config': {'data_dir': 'data', 'download_chunk_days': 7},
     }.get(key, default)
+    config.get.return_value = {'data_dir': 'data', 'download_chunk_days': 7}
+    config.get_research_config.return_value = {}
+    config.get_settings.return_value.telegram.enabled = False
     return config
 
 
@@ -1156,7 +1159,7 @@ async def test_update_daily_data_fetches_new_instrument_from_listed_date():
         }
     ])
     manager.db_ops.get_latest_quote_date = AsyncMock(return_value=None)
-    manager.db_ops.save_daily_quotes = AsyncMock(return_value=True)
+    manager.db_ops.save_daily_quotes = AsyncMock(return_value={"inserted": 2, "changed": 0, "unchanged": 0, "failed": 0})
     manager.source_factory = Mock()
     manager.source_factory.get_daily_data = AsyncMock(return_value=[
         {
@@ -1170,6 +1173,10 @@ async def test_update_daily_data_fetches_new_instrument_from_listed_date():
             'amount': 1,
             'tradestatus': 1,
             'factor': 1,
+        }, {
+            'instrument_id': '920083.BJ', 'time': datetime(2026, 6, 15),
+            'open': 1, 'high': 1, 'low': 1, 'close': 1, 'volume': 1,
+            'amount': 1, 'tradestatus': 1, 'factor': 1,
         }
     ])
 
@@ -1190,7 +1197,7 @@ async def test_update_daily_data_fetches_new_instrument_from_listed_date():
         job_name='daily_data_update',
     )
     assert result['catchup_stats']['new_instrument_count'] == 1
-    assert result['catchup_stats']['catchup_quotes_added'] == 1
+    assert result['catchup_stats']['catchup_quotes_added'] == 2
 
 
 @pytest.mark.asyncio
@@ -1628,6 +1635,7 @@ async def test_update_daily_data_keeps_valid_target_quote_idempotent():
     manager._maybe_sync_instrument_master_before_daily_update = AsyncMock(
         return_value={'status': 'success', 'action': 'synced'}
     )
+    manager._batch_sync_adjustment_factors = AsyncMock(return_value={'synced': 0})
     manager._generate_daily_update_report = AsyncMock(return_value={})
     manager.db_ops = Mock()
     manager.db_ops.get_active_instruments = AsyncMock(return_value=[{
@@ -1698,16 +1706,9 @@ async def test_update_daily_data_preserves_results_when_watermark_write_fails():
     })
     manager.source_factory = Mock()
     manager.source_factory.get_daily_data = AsyncMock(return_value=[{
-        'instrument_id': '920083.BJ',
-        'time': datetime(2026, 6, 12),
-        'open': 1,
-        'high': 1,
-        'low': 1,
-        'close': 1,
-        'volume': 1,
-        'amount': 1,
-        'tradestatus': 1,
-        'factor': 1,
+        'instrument_id': '920083.BJ', 'time': datetime(2026, 6, 15),
+        'open': 1, 'high': 1, 'low': 1, 'close': 1, 'volume': 1,
+        'amount': 1, 'tradestatus': 1, 'factor': 1,
     }])
 
     with patch('builtins.open', mock_open()):

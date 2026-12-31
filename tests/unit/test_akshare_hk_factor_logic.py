@@ -1,4 +1,5 @@
 from datetime import date, datetime
+from types import SimpleNamespace
 from unittest.mock import AsyncMock, patch
 
 import pandas as pd
@@ -264,7 +265,10 @@ class TestAkshareHkDirectQfqFactorFetch:
             "diagnostic_hfq_check_enabled": False,
         }
 
-        with patch("data_sources.akshare_source.config_manager.get_nested", return_value=cfg):
+        settings = SimpleNamespace(data_sources=SimpleNamespace(
+            get_provider=lambda name: SimpleNamespace(hk_adjustment_factors=cfg)
+        ))
+        with patch("data_sources.akshare_source.config_manager.get_settings", return_value=settings):
             with patch("data_sources.akshare_source.asyncio.to_thread", new=AsyncMock(side_effect=Exception("network error"))):
                 events = await source._get_hk_adjustment_factors(
                     instrument_id="00700.HK",

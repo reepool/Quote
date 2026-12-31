@@ -20,7 +20,7 @@ class InstrumentFactory:
     def create_instrument(code: str = None, name: str = None, market: str = "SZSE") -> Dict[str, Any]:
         """Create a single instrument record"""
         if code is None:
-            code = f"{random.randint(000001, 999999):06d}.{market}"
+            code = f"{random.randint(1, 999999):06d}.{market}"
 
         if name is None:
             name = fake.company()

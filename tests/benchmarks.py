@@ -2,11 +2,12 @@
 Benchmark configuration and utilities for Quote System performance tests
 """
 
+import asyncio
 import pytest
 import time
 import psutil
 import os
-from datetime import datetime, timedelta
+from datetime import date, datetime, timedelta
 from typing import Dict, Any, List, Callable
 from unittest.mock import Mock, AsyncMock
 import pandas as pd
@@ -140,19 +141,17 @@ class TestSystemBenchmarks:
         """Benchmark database operations"""
         mock_db = MockDatabaseManager()
 
-        def insert_batch_100():
-            # Simulate inserting 100 records
-            mock_db.configure_query_result(
-                [{"id": i} for i in range(100)],
-                "execute"
-            )
-            return mock_db.execute_many(
+        mock_db.execute_many.return_value = Mock(rowcount=100)
+
+        async def insert_batch_100():
+            result = await mock_db.execute_many(
                 "INSERT INTO test_table VALUES (?)",
                 [(i,) for i in range(100)]
             )
+            assert result.rowcount == 100
 
         result = benchmark_runner.run_benchmark(
-            insert_batch_100,
+            lambda: asyncio.run(insert_batch_100()),
             "database_insert_batch_100",
             iterations=10,
             warmup_iterations=2
@@ -230,12 +229,10 @@ class TestSystemBenchmarks:
 
     def test_concurrent_operations_performance(self, benchmark_runner):
         """Benchmark concurrent operations"""
-        import asyncio
+        mock_source = MockDataSource()
+        mock_source.get_daily_data = AsyncMock(wraps=mock_source.get_daily_data)
 
         async def concurrent_data_fetch():
-            # Simulate concurrent data fetching
-            mock_source = MockDataSource()
-
             tasks = []
             for i in range(10):
                 task = mock_source.get_daily_data(
@@ -246,19 +243,11 @@ class TestSystemBenchmarks:
                 tasks.append(task)
 
             results = await asyncio.gather(*tasks, return_exceptions=True)
-            successful_results = [r for r in results if not isinstance(r, Exception)]
-            return len(successful_results)
-
-        def run_concurrent_test():
-            loop = asyncio.new_event_loop()
-            asyncio.set_event_loop(loop)
-            try:
-                return loop.run_until_complete(concurrent_data_fetch())
-            finally:
-                loop.close()
+            successful_results = [r for r in results if isinstance(r, pd.DataFrame) and not r.empty]
+            assert len(successful_results) == len(tasks), results
 
         result = benchmark_runner.run_benchmark(
-            run_concurrent_test,
+            lambda: asyncio.run(concurrent_data_fetch()),
             "concurrent_data_fetch_10_sources",
             iterations=5,
             warmup_iterations=1
@@ -283,11 +272,14 @@ class TestSystemBenchmarks:
         }
         api_client.configure_response("get", "/instruments", large_response)
 
-        def fetch_large_api_response():
-            return api_client.session.get("/instruments")
+        async def fetch_large_api_response():
+            response = await api_client.session.get("/instruments")
+            assert response.status_code == 200
+            payload = await response.json()
+            assert len(payload["data"]) == 1000
 
         result = benchmark_runner.run_benchmark(
-            fetch_large_api_response,
+            lambda: asyncio.run(fetch_large_api_response()),
             "api_response_large_data",
             iterations=20,
             warmup_iterations=5
@@ -341,21 +333,21 @@ class TestSystemBenchmarks:
 
         cache = MockCacheManager()
 
-        def cache_operations():
+        async def cache_operations():
             # Set cache values
             for i in range(1000):
-                cache.set(f"key_{i}", f"value_{i}")
+                await cache.set(f"key_{i}", f"value_{i}")
 
             # Get cache values
             hits = 0
             for i in range(1000):
-                if cache.get(f"key_{i}") == f"value_{i}":
+                if await cache.get(f"key_{i}") == f"value_{i}":
                     hits += 1
 
-            return hits
+            assert hits == 1000
 
         result = benchmark_runner.run_benchmark(
-            cache_operations,
+            lambda: asyncio.run(cache_operations()),
             "cache_operations_1000_items",
             iterations=10,
             warmup_iterations=2

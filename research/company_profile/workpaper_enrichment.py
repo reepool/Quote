@@ -144,7 +144,7 @@ def apply_source_request_outcomes(records, facts, gaps, suggestions, superseded)
             and context.get("report") == record.report.model_dump(mode="json")
             and parent.work_id not in superseded)
         parent_review = parent.workpaper.quality_review if valid_parent else None
-        requests = {q.request_id: q for q in getattr(parent_review, "source_requests", ())}
+        questions_by_id = {q.request_id: q for q in getattr(parent_review, "source_requests", ())}
         requested = {q.get("request_id"): q for q in context.get("requests", ())
                      if isinstance(q, dict)} if valid_parent else {}
         supported = {entry["fact_id"] for entry in facts if entry["reading_work_id"] == record.work_id
@@ -152,7 +152,7 @@ def apply_source_request_outcomes(records, facts, gaps, suggestions, superseded)
             and entry["review_basis"] in {"model_source_check", "independent_source_check"}}
         current_judgments = {item.request_id for item in validated_source_request_outcomes(paper)}
         for outcome in outcomes:
-            question = requests.get(outcome.request_id)
+            question = questions_by_id.get(outcome.request_id)
             matching = [gap for gap in gaps if valid_parent and gap["reading_work_id"] == parent.work_id
                         and gap.get("source_request_id") == outcome.request_id]
             valid = (valid_parent and question is not None and len(matching) == 1

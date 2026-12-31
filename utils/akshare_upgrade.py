@@ -10,11 +10,12 @@ from __future__ import annotations
 
 import json
 import re
-import urllib.request
 from pathlib import Path
 from typing import Any, Dict, List, Optional
 
 import logging
+
+from utils.http_transport import request_post
 
 logger = logging.getLogger("akshare_upgrade")
 
@@ -159,25 +160,26 @@ def send_upgrade_notification(message: str, *, level: str = "info") -> bool:
         sent = False
         for chat_id in chat_ids:
             url = f"https://api.telegram.org/bot{token}/sendMessage"
-            payload = json.dumps(
-                {
-                    "chat_id": chat_id,
-                    "text": f"{prefix} [依赖升级] {message}",
-                    "parse_mode": "Markdown",
-                }
-            ).encode("utf-8")
-            request = urllib.request.Request(
-                url,
-                data=payload,
-                headers={"Content-Type": "application/json"},
-                method="POST",
-            )
             try:
-                with urllib.request.urlopen(request, timeout=20) as response:
-                    sent = sent or response.status == 200
+                response = request_post(
+                    url,
+                    json={
+                        "chat_id": chat_id,
+                        "text": f"{prefix} [依赖升级] {message}",
+                        "parse_mode": "Markdown",
+                    },
+                    timeout=20,
+                )
+                if response.status_code == 200:
+                    sent = True
+                else:
+                    logger.warning(
+                        "[akshare-upgrade] telegram send failed status=%d",
+                        response.status_code,
+                    )
             except Exception as exc:
-                logger.warning("[akshare-upgrade] telegram send failed chat=%s error=%s", chat_id, exc)
+                logger.warning("[akshare-upgrade] telegram send failed error=%s", type(exc).__name__)
         return sent
     except Exception as exc:
-        logger.warning("[akshare-upgrade] telegram notify unavailable: %s", exc)
+        logger.warning("[akshare-upgrade] telegram notify unavailable: %s", type(exc).__name__)
         return False

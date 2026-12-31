@@ -35,7 +35,7 @@ class TestFactorBackfillLogic:
         self.manager.db_ops.execute_read_query = AsyncMock(
             return_value=[{'instrument_id': '00001.HK'}]
         )
-        self.manager.db_ops.save_adjustment_factors = AsyncMock(return_value=3)
+        self.manager.db_ops.save_adjustment_factors = AsyncMock(return_value=1)
         self.manager.source_factory.get_adjustment_factors = AsyncMock(
             return_value=[
                 {
@@ -61,7 +61,7 @@ class TestFactorBackfillLogic:
         assert result['totals']['stocks_total'] == 2
         assert result['totals']['skipped_existing'] == 1
         assert result['totals']['synced_instruments'] == 1
-        assert result['totals']['saved_records'] == 3
+        assert result['totals']['saved_records'] == 1
         self.manager.source_factory.get_adjustment_factors.assert_awaited_once_with(
             'HKEX',
             '00002.HK',

@@ -42,6 +42,9 @@ def _build_config_manager() -> Mock:
         'data_config.repair_universe_governance': data_config['repair_universe_governance'],
         'data_config.index_master_governance': data_config['index_master_governance'],
     }.get(key, default)
+    config.get.return_value = data_config
+    config.get_research_config.return_value = {}
+    config.get_settings.return_value.telegram.enabled = False
     return config
 
 
@@ -344,9 +347,9 @@ class FakeRepairDbOps:
                 return row
         return None
 
-    async def save_daily_quotes(self, rows):
+    async def save_daily_quotes(self, rows, **kwargs):
         self.saved_quotes.extend(rows)
-        return True
+        return {"inserted": len(rows), "changed": 0, "unchanged": 0, "failed": 0}
 
 
 @pytest.mark.asyncio
@@ -870,6 +873,11 @@ async def test_gap_fill_historical_repair_emits_changelog_for_changed_row(tmp_pa
     db_manager, ops = await _ops_for_tmp_db(tmp_path)
     try:
         _seed_stock_instrument(db_manager)
+        stats = await ops.save_trading_calendar_evidence("SZSE", [
+            {"date": date(2026, 6, 10), "is_trading_day": True,
+             "session_type": "full_day", "source": "baostock"},
+        ])
+        assert stats["upserted"] == 1
         await ops.save_daily_quotes([_quote(close=10.5, batch_id="initial")], return_stats=True)
         before = await ops.get_change_watermark(domain="quotes", dataset="daily_quotes")
 

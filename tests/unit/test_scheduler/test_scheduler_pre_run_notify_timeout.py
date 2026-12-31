@@ -12,6 +12,7 @@ from unittest.mock import Mock
 import pytest
 
 import scheduler.scheduler as scheduler_module
+import utils
 from scheduler.scheduler import TaskScheduler
 
 
@@ -55,6 +56,11 @@ class _StubConfigManager:
         assert path == "api_config.report_send_timeout_seconds"
         return self._notify_timeout_seconds
 
+    def get_settings(self):
+        return type("Settings", (), {"api": type("Api", (), {
+            "report_send_timeout_seconds": self._notify_timeout_seconds,
+        })()})()
+
 
 @pytest.fixture
 def isolated_scheduler(monkeypatch):
@@ -97,7 +103,7 @@ def _run_parameterized_task(scheduler, job_config):
 def test_hanging_pre_run_notify_times_out_and_task_proceeds(
     isolated_scheduler, monkeypatch
 ):
-    monkeypatch.setattr(scheduler_module, "TelegramBot", HangingTelegramBot)
+    monkeypatch.setattr(utils, "TelegramBot", HangingTelegramBot)
     job_config = FakeJobConfig(job_id="probe_pre_run_notify", pre_run_notify=True)
 
     started = time.monotonic()
@@ -110,7 +116,7 @@ def test_hanging_pre_run_notify_times_out_and_task_proceeds(
 
 
 def test_failing_pre_run_notify_does_not_block_task(isolated_scheduler, monkeypatch):
-    monkeypatch.setattr(scheduler_module, "TelegramBot", FailingTelegramBot)
+    monkeypatch.setattr(utils, "TelegramBot", FailingTelegramBot)
     job_config = FakeJobConfig(job_id="probe_pre_run_notify", pre_run_notify=True)
 
     result, ran = _run_parameterized_task(isolated_scheduler, job_config)
@@ -121,7 +127,7 @@ def test_failing_pre_run_notify_does_not_block_task(isolated_scheduler, monkeypa
 
 def test_successful_pre_run_notify_still_runs_task(isolated_scheduler, monkeypatch):
     fast_bot = FastTelegramBot()
-    monkeypatch.setattr(scheduler_module, "TelegramBot", lambda: fast_bot)
+    monkeypatch.setattr(utils, "TelegramBot", lambda: fast_bot)
     job_config = FakeJobConfig(
         job_id="probe_pre_run_notify", pre_run_notify=True, description="快速任务"
     )
@@ -135,7 +141,7 @@ def test_successful_pre_run_notify_still_runs_task(isolated_scheduler, monkeypat
 
 def test_pre_run_notify_disabled_skips_notification(isolated_scheduler, monkeypatch):
     monkeypatch.setattr(
-        scheduler_module,
+        utils,
         "TelegramBot",
         lambda: pytest.fail("TelegramBot 不应在 pre_run_notify 关闭时被构造"),
     )

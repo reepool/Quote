@@ -6,6 +6,7 @@ Provides in-memory caching with TTL support.
 import time
 import asyncio
 import json
+from collections import OrderedDict
 from typing import Any, Dict, Optional, Callable, TypeVar
 from functools import wraps
 from datetime import datetime, timedelta
@@ -21,7 +22,7 @@ T = TypeVar('T')
 class CacheEntry:
     """缓存条目"""
     value: Any
-    created_at: float = field(default_factory=time.time)
+    created_at: float = field(default_factory=lambda: time.time())
     ttl: Optional[float] = None  # 生存时间（秒）
 
     def is_expired(self) -> bool:
@@ -48,7 +49,9 @@ class SimpleCache:
         """
         self.max_size = max_size
         self.default_ttl = default_ttl
-        self._cache: Dict[str, CacheEntry] = {}
+        self._cache: OrderedDict[str, CacheEntry] = OrderedDict()
+        self._hits = 0
+        self._misses = 0
         self._lock = asyncio.Lock()
 
     async def get(self, key: str, default: Optional[T] = None) -> Optional[T]:
@@ -56,12 +59,16 @@ class SimpleCache:
         async with self._lock:
             entry = self._cache.get(key)
             if entry is None:
+                self._misses += 1
                 return default
 
             if entry.is_expired():
                 del self._cache[key]
+                self._misses += 1
                 return default
 
+            self._hits += 1
+            self._cache.move_to_end(key)
             cache_logger.debug(f"[Cache] Hit: {key}")
             return entry.value
 
@@ -79,6 +86,7 @@ class SimpleCache:
                 ttl=ttl or self.default_ttl
             )
             self._cache[key] = entry
+            self._cache.move_to_end(key)
             cache_logger.debug(f"[Cache] Set: {key}")
             return True
 
@@ -125,9 +133,9 @@ class SimpleCache:
             }
 
     def _calculate_hit_rate(self) -> float:
-        """计算命中率（需要扩展hit计数）"""
-        # 简化版本，实际使用时需要增加hit计数
-        return 0.0
+        """返回所有读取中成功命中的比例。"""
+        reads = self._hits + self._misses
+        return self._hits / reads if reads else 0.0
 
     async def _cleanup_expired(self):
         """清理过期条目"""
@@ -142,8 +150,7 @@ class SimpleCache:
         if not self._cache:
             return
 
-        oldest_key = min(self._cache.keys(), key=lambda k: self._cache[k].created_at)
-        del self._cache[oldest_key]
+        oldest_key, _ = self._cache.popitem(last=False)
         cache_logger.debug(f"[Cache] Evicted oldest entry: {oldest_key}")
 
 

@@ -10,6 +10,17 @@ import data_manager as data_manager_module
 from data_manager import DataManager
 
 
+class _RoutingConfig:
+    """Minimal current config contract used by AdjustmentFactorService."""
+
+    def __init__(self, values=None, default=True):
+        self.values = values or {}
+        self.default = default
+
+    def get_nested(self, path, default=None):
+        return self.values.get(path, self.default if default is None else default)
+
+
 @pytest.mark.unit
 class TestDailyFactorSyncPolicy:
     def test_factor_target_dates_expand_range(self):
@@ -178,12 +189,7 @@ class TestDailyFactorSyncPolicy:
     @pytest.mark.asyncio
     async def test_daily_factor_sync_respects_disabled_exchange_policy(self):
         manager = DataManager()
-        manager.config = Mock()
-        manager.config.get_nested = Mock(
-            side_effect=lambda path, default=None: (
-                False if path == 'routing.factor.HKEX.daily_sync_enabled' else default
-            )
-        )
+        manager.config = _RoutingConfig({'routing.factor.HKEX.daily_sync_enabled': False})
         manager.source_factory = Mock()
         manager.source_factory.get_adjustment_factors = AsyncMock(return_value=[])
         manager.db_ops = Mock()
@@ -209,12 +215,7 @@ class TestDailyFactorSyncPolicy:
     @pytest.mark.asyncio
     async def test_maintenance_factor_sync_ignores_daily_policy(self):
         manager = DataManager()
-        manager.config = Mock()
-        manager.config.get_nested = Mock(
-            side_effect=lambda path, default=None: (
-                False if path == 'routing.factor.HKEX.daily_sync_enabled' else default
-            )
-        )
+        manager.config = _RoutingConfig({'routing.factor.HKEX.daily_sync_enabled': False})
         manager.source_factory = Mock()
         manager.source_factory.get_adjustment_factors = AsyncMock(return_value=[{
             'instrument_id': '00001.HK',
@@ -245,8 +246,7 @@ class TestDailyFactorSyncPolicy:
     @pytest.mark.asyncio
     async def test_factor_sync_reports_failed_when_persistence_is_incomplete(self):
         manager = DataManager()
-        manager.config = Mock()
-        manager.config.get_nested = Mock(return_value=True)
+        manager.config = _RoutingConfig(default=True)
         manager.source_factory = Mock()
         manager.source_factory.get_adjustment_factors = AsyncMock(return_value=[{
             'instrument_id': '00001.HK',
@@ -278,8 +278,7 @@ class TestDailyFactorSyncPolicy:
     @pytest.mark.asyncio
     async def test_known_ex_dividend_with_empty_factor_result_is_partial(self):
         manager = DataManager()
-        manager.config = Mock()
-        manager.config.get_nested = Mock(return_value=True)
+        manager.config = _RoutingConfig(default=True)
         manager._query_ex_dividend_symbols = AsyncMock(return_value={
             "000001": {date(2026, 7, 31)},
         })
@@ -306,8 +305,7 @@ class TestDailyFactorSyncPolicy:
     @pytest.mark.asyncio
     async def test_invalid_factor_window_fails_before_discovery(self):
         manager = DataManager()
-        manager.config = Mock()
-        manager.config.get_nested = Mock(return_value=True)
+        manager.config = _RoutingConfig(default=True)
         manager._query_ex_dividend_symbols = AsyncMock(return_value={})
         manager.source_factory = Mock()
         manager.source_factory.get_adjustment_factors = AsyncMock()
@@ -335,8 +333,7 @@ class TestDailyFactorSyncPolicy:
     @pytest.mark.asyncio
     async def test_union_window_excludes_seven_out_of_window_events(self):
         manager = DataManager()
-        manager.config = Mock()
-        manager.config.get_nested = Mock(return_value=True)
+        manager.config = _RoutingConfig(default=True)
         false_failure_symbols = [
             "000063", "000990", "000993", "300182",
             "300376", "300788", "300789",
@@ -396,8 +393,7 @@ class TestDailyFactorSyncPolicy:
     @pytest.mark.asyncio
     async def test_in_window_factor_without_event_coverage_is_partial(self):
         manager = DataManager()
-        manager.config = Mock()
-        manager.config.get_nested = Mock(return_value=True)
+        manager.config = _RoutingConfig(default=True)
         manager._query_ex_dividend_symbols = AsyncMock(return_value={
             "000001": {date(2026, 7, 31)},
         })
@@ -431,12 +427,7 @@ class TestDailyFactorSyncPolicy:
     @pytest.mark.asyncio
     async def test_weekly_sync_respects_maintenance_policy(self):
         manager = DataManager()
-        manager.config = Mock()
-        manager.config.get_nested = Mock(
-            side_effect=lambda path, default=None: (
-                False if path == 'routing.factor.HKEX.maintenance_sync_enabled' else True
-            )
-        )
+        manager.config = _RoutingConfig({'routing.factor.HKEX.maintenance_sync_enabled': False})
         manager.db_ops = Mock()
         manager.db_ops.get_instruments_list = AsyncMock(return_value=[{
             'instrument_id': '00001.HK',
@@ -453,8 +444,7 @@ class TestDailyFactorSyncPolicy:
     @pytest.mark.asyncio
     async def test_weekly_sync_uses_existing_instruments_list_api(self):
         manager = DataManager()
-        manager.config = Mock()
-        manager.config.get_nested = Mock(return_value=True)
+        manager.config = _RoutingConfig(default=True)
         manager.db_ops = Mock()
         manager.db_ops.get_instruments_list = AsyncMock(return_value=[{
             'instrument_id': '00001.HK',

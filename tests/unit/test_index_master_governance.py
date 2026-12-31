@@ -41,6 +41,8 @@ def _build_config_manager() -> Mock:
             },
         },
     }.get(key, default)
+    config.get.return_value = config.get_nested("data_config", {})
+    config.get_settings.return_value.telegram.enabled = False
     return config
 
 

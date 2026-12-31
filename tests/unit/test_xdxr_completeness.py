@@ -12,6 +12,9 @@ def _manager_with_rows(*, pending=None, tdx=None, reference=None):
         'telegram_config.enabled': False,
         'data_config': {'data_dir': 'data'},
     }.get(key, default)
+    config.get.return_value = {'data_dir': 'data'}
+    config.get_research_config.return_value = {}
+    config.get_settings.return_value.telegram.enabled = False
     with patch('data_manager.config_manager', config):
         manager = DataManager()
 
