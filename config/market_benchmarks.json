@@ -1,0 +1,114 @@
+{
+  "schema_version": "market_benchmarks.v1",
+  "description": "Declarative market benchmark index registry replacing hardcoded index codes in production modules.",
+  "default_risk_benchmark": "000300.SH",
+  "default_a_share_market_indices": [
+    "000001.SH",
+    "399001.SZ",
+    "399006.SZ"
+  ],
+  "benchmarks": {
+    "000300.SH": {
+      "instrument_id": "000300.SH",
+      "label": "HS300",
+      "name": "沪深300",
+      "exchange": "SSE",
+      "market": "a_stock",
+      "baostock_constituent_query": "query_hs300_stocks",
+      "history_start": "2006-01-04",
+      "minimum_members": 280,
+      "maximum_members": 320
+    },
+    "000905.SH": {
+      "instrument_id": "000905.SH",
+      "label": "ZZ500",
+      "name": "中证500",
+      "exchange": "SSE",
+      "market": "a_stock",
+      "baostock_constituent_query": "query_zz500_stocks",
+      "history_start": "2007-01-15",
+      "minimum_members": 470,
+      "maximum_members": 530
+    },
+    "000016.SH": {
+      "instrument_id": "000016.SH",
+      "label": "SZ50",
+      "name": "上证50",
+      "exchange": "SSE",
+      "market": "a_stock",
+      "baostock_constituent_query": "query_sz50_stocks",
+      "history_start": "2006-01-04",
+      "minimum_members": 45,
+      "maximum_members": 55
+    },
+    "000001.SH": {
+      "instrument_id": "000001.SH",
+      "label": "SHCOMP",
+      "name": "上证指数",
+      "exchange": "SSE",
+      "market": "a_stock",
+      "history_start": "1990-12-19"
+    },
+    "399001.SZ": {
+      "instrument_id": "399001.SZ",
+      "label": "SZCOMP",
+      "name": "深证成指",
+      "exchange": "SZSE",
+      "market": "a_stock",
+      "history_start": "1991-04-03"
+    },
+    "399006.SZ": {
+      "instrument_id": "399006.SZ",
+      "label": "CHINEXT",
+      "name": "创业板指",
+      "exchange": "SZSE",
+      "market": "a_stock",
+      "history_start": "2010-06-01"
+    },
+    "000688.SH": {
+      "instrument_id": "000688.SH",
+      "label": "STAR50",
+      "name": "科创50",
+      "exchange": "SSE",
+      "market": "a_stock",
+      "history_start": "2019-12-31"
+    },
+    "000852.SH": {
+      "instrument_id": "000852.SH",
+      "label": "ZZ1000",
+      "name": "中证1000",
+      "exchange": "SSE",
+      "market": "a_stock",
+      "history_start": "2014-10-17"
+    },
+    "899050.BJ": {
+      "instrument_id": "899050.BJ",
+      "label": "BSE50",
+      "name": "北证50",
+      "exchange": "BSE",
+      "market": "a_stock",
+      "history_start": "2022-04-29"
+    },
+    "HSI.HK": {
+      "instrument_id": "HSI.HK",
+      "label": "HSI",
+      "name": "恒生指数",
+      "exchange": "HKEX",
+      "market": "hk_stock"
+    },
+    "HSCEI.HK": {
+      "instrument_id": "HSCEI.HK",
+      "label": "HSCEI",
+      "name": "恒生中国企业指数",
+      "exchange": "HKEX",
+      "market": "hk_stock"
+    },
+    "HSTECH.HK": {
+      "instrument_id": "HSTECH.HK",
+      "label": "HSTECH",
+      "name": "恒生科技指数",
+      "exchange": "HKEX",
+      "market": "hk_stock"
+    }
+  }
+}

@@ -414,11 +414,15 @@ class BaostockSource(BaseDataSource):
     # BaoStock type 字段映射: 1=股票, 2=指数, 4=可转债, 5=ETF/基金
     # 注意: BaoStock query_history_k_data_plus 不支持 ETF 日线数据查询
     BAOSTOCK_TYPE_MAP: Dict[str, str] = {'1': 'stock', '2': 'index', '5': 'etf'}
-    HISTORICAL_INDEX_QUERIES = {
-        "000300.SH": "query_hs300_stocks",
-        "000905.SH": "query_zz500_stocks",
-        "000016.SH": "query_sz50_stocks",
-    }
+
+    @staticmethod
+    def _load_historical_index_queries() -> Dict[str, str]:
+        from utils.config_manager import config_manager
+
+        benchmarks = config_manager.get_settings().policies.market_benchmarks
+        return benchmarks.baostock_constituent_queries() if benchmarks is not None else {}
+
+    HISTORICAL_INDEX_QUERIES: Dict[str, str] = {}
 
     def get_quota_snapshot(self) -> Dict[str, Any]:
         """Expose read-only governed quota state for dry-run planning."""
@@ -430,7 +434,8 @@ class BaostockSource(BaseDataSource):
         observation_date: date,
     ) -> List[Dict[str, Any]]:
         """Fetch one date-specific core-index membership observation."""
-        method_name = self.HISTORICAL_INDEX_QUERIES.get(str(index_instrument_id).upper())
+        queries = self.HISTORICAL_INDEX_QUERIES or self._load_historical_index_queries()
+        method_name = queries.get(str(index_instrument_id).upper())
         if method_name is None:
             raise ValueError(f"unsupported BaoStock historical index: {index_instrument_id}")
         await self.rate_limiter.acquire()

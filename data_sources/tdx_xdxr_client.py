@@ -16,8 +16,19 @@ from .tdx_source import _parse_instrument_id, close_tdx_socket
 # These HQ endpoints are already in the legacy pool. Qualification below is
 # XDXR-only; neither pool changes the other's health or selected hosts.
 XDXR_HOSTS = (('101.35.121.35', 7709), ('101.33.225.16', 7709))
-PROBE_SYMBOLS = {'SSE': '600519.SH', 'SZSE': '000001.SZ', 'BSE': '920122.BJ'}
 EXCHANGE_BY_MARKET = {1: 'SSE', 0: 'SZSE', 2: 'BSE'}
+
+
+def _load_xdxr_probe_symbols() -> dict[str, str]:
+    from utils.config_manager import config_manager
+
+    provider = config_manager.get_settings().data_sources.get_provider('pytdx')
+    if provider and provider.xdxr_probe_symbols:
+        return {str(k).upper(): str(v) for k, v in provider.xdxr_probe_symbols.items()}
+    return {}
+
+
+PROBE_SYMBOLS: dict[str, str] = _load_xdxr_probe_symbols()
 
 
 class StrictXdXrInfo(GetXdXrInfo):
@@ -88,7 +99,8 @@ class TdxXdxrClient:
 
     def _fetch(self, instrument_id, *, require_event=False):
         market, code = _parse_instrument_id(instrument_id)
-        probe = PROBE_SYMBOLS[EXCHANGE_BY_MARKET[market]]
+        probe_map = _load_xdxr_probe_symbols() or PROBE_SYMBOLS
+        probe = probe_map[EXCHANGE_BY_MARKET[market]]
         _, probe_code = _parse_instrument_id(probe)
         with self._lock:
             if self._closed:
@@ -121,7 +133,8 @@ class TdxXdxrClient:
             raise ConnectionError(f'{EXCHANGE_BY_MARKET[market]} XDXR unavailable: {"; ".join(errors)}')
 
     async def prepare_exchange(self, exchange):
-        await asyncio.to_thread(self._fetch, PROBE_SYMBOLS[exchange], require_event=True)
+        probe_map = _load_xdxr_probe_symbols() or PROBE_SYMBOLS
+        await asyncio.to_thread(self._fetch, probe_map[exchange], require_event=True)
 
     async def get_xdxr_events(self, instrument_id):
         _, events = await asyncio.to_thread(self._fetch, instrument_id)

@@ -28,6 +28,65 @@ _JOB_CONTROL_ACTIONS = frozenset(
 )
 
 
+def _load_retired_jobs_policy(job_config_manager: Any = None) -> Dict[str, Dict[str, Any]]:
+    """Load declarative retired-job entries from scheduler config."""
+    cfg_mgr = getattr(job_config_manager, "config_manager", None) or config_manager
+    get_settings = getattr(cfg_mgr, "get_settings", None)
+    if callable(get_settings):
+        retired = get_settings().scheduler.retired_jobs
+        return {
+            str(k).strip(): v.model_dump()
+            for k, v in retired.items()
+        }
+    getter = getattr(cfg_mgr, "get_nested", None)
+    if callable(getter):
+        raw = getter("scheduler_config.retired_jobs", {}) or {}
+        if isinstance(raw, dict):
+            return {
+                str(k).strip(): dict(v) if isinstance(v, dict) else {}
+                for k, v in raw.items()
+            }
+    return {}
+
+
+def _resolve_job_lifecycle_state(
+    job_id: str,
+    job_config: Any = None,
+    retired_jobs: Optional[Dict[str, Dict[str, Any]]] = None,
+) -> str:
+    """Resolve effective lifecycle state: ``active`` | ``manual_only`` | ``retired``."""
+    normalized = str(job_id or "").strip()
+    catalog = retired_jobs if retired_jobs is not None else {}
+    if normalized in catalog:
+        return "retired"
+    declared = getattr(job_config, "lifecycle_state", None)
+    if declared in {"active", "manual_only", "retired"}:
+        return str(declared)
+    if job_config is not None and getattr(job_config, "manual_only", False):
+        return "manual_only"
+    return "active"
+
+
+def _refuse_if_retired(
+    job_id: str,
+    job_config_manager: Any = None,
+    job_config: Any = None,
+) -> None:
+    """Raise ``ValueError`` with declarative migration guidance for retired jobs."""
+    normalized = str(job_id or "").strip()
+    retired_jobs = _load_retired_jobs_policy(job_config_manager)
+    lifecycle_state = _resolve_job_lifecycle_state(normalized, job_config, retired_jobs)
+    if lifecycle_state != "retired":
+        return
+    entry = retired_jobs.get(normalized, {})
+    replacement = str(entry.get("replacement") or "").strip()
+    reason = str(
+        entry.get("reason")
+        or (f"is disconnected; use {replacement}" if replacement else "is retired")
+    ).strip()
+    raise ValueError(f"retired operator entry {normalized!r} {reason}")
+
+
 @singleton
 class TaskScheduler:
     """任务调度器"""
@@ -43,7 +102,7 @@ class TaskScheduler:
         # keeps weak references; unreferenced tasks can be garbage-collected
         # mid-execution).
         self._background_tasks: set = set()
-        self.enabled = self.config.get_nested('scheduler_config.enabled', True)
+        self.enabled = self.config.get_settings().scheduler.enabled
         # 创建 JobConfigManager 实例，由 TaskScheduler 统一管理
         self.job_config_manager = JobConfigManager(self.config)
         
@@ -102,17 +161,16 @@ class TaskScheduler:
         """从配置文件设置定时任务"""
         try:
             scheduled_jobs = 0
+            retired_jobs = _load_retired_jobs_policy(self.job_config_manager)
 
             for job_id, job_config in self.job_configs.items():
                 try:
-                    from research.company_profile.operator_closure import (
-                        is_retired_operator_entry,
+                    lifecycle_state = _resolve_job_lifecycle_state(
+                        job_id, job_config, retired_jobs
                     )
-
-                    # 只调度已启用的任务
-                    if is_retired_operator_entry(job_id):
+                    if lifecycle_state == "retired":
                         scheduler_logger.info(
-                            "[Scheduler] Job '%s' is a retired company-profile entry, "
+                            "[Scheduler] Job '%s' has lifecycle_state=retired, "
                             "skipping scheduling.",
                             job_id,
                         )
@@ -120,7 +178,7 @@ class TaskScheduler:
                     if not job_config.enabled:
                         scheduler_logger.info(f"[Scheduler] Job '{job_id}' is disabled, skipping scheduling.")
                         continue
-                    if getattr(job_config, 'manual_only', False):
+                    if lifecycle_state == "manual_only":
                         scheduler_logger.info(
                             f"[Scheduler] Job '{job_id}' is manual-only, skipping automatic scheduling."
                         )
@@ -173,11 +231,7 @@ class TaskScheduler:
                 # ★ 任务启动前 Telegram 通知
                 if job_config and getattr(job_config, 'pre_run_notify', False):
                     notify_timeout_seconds = int(
-                        config_manager.get_nested(
-                            'api_config.report_send_timeout_seconds',
-                            45,
-                        )
-                        or 45
+                        config_manager.get_settings().api.report_send_timeout_seconds
                     )
                     try:
                         from utils import TelegramBot
@@ -359,28 +413,17 @@ class TaskScheduler:
             if job_level is not None:
                 return bool(job_level)
         return bool(
-            self.config.get_nested(
-                "scheduler_config.worker_isolation.default_run_on_main_loop",
-                False,
-            )
+            self.config.get_settings().scheduler.worker_isolation.default_run_on_main_loop
         )
 
     def _worker_heartbeat_interval_seconds(self) -> int:
         return int(
-            self.config.get_nested(
-                "scheduler_config.worker_isolation.heartbeat_seconds",
-                300,
-            )
-            or 300
+            self.config.get_settings().scheduler.worker_isolation.heartbeat_seconds
         )
 
     def _worker_shutdown_grace_seconds(self) -> float:
         return float(
-            self.config.get_nested(
-                "scheduler_config.worker_isolation.shutdown_grace_seconds",
-                30,
-            )
-            or 30
+            self.config.get_settings().scheduler.worker_isolation.shutdown_grace_seconds
         )
 
     async def _await_task_in_worker(
@@ -862,13 +905,12 @@ class TaskScheduler:
         operator_principal: Optional[str] = None,
     ) -> bool:
         """Execute a configured job immediately, including manual-only jobs."""
-        from research.company_profile.operator_closure import (
-            refuse_retired_operator_entry,
-        )
-
-        refuse_retired_operator_entry(job_id)
+        jcm = getattr(self, "job_config_manager", None)
+        _refuse_if_retired(job_id, jcm)
+        job_config = self.job_config_manager.get_job_config(job_id)
+        if job_config is not None:
+            _refuse_if_retired(job_id, jcm, job_config)
         try:
-            job_config = self.job_config_manager.get_job_config(job_id)
             if job_config is None:
                 scheduler_logger.warning("[Scheduler] Job config not found for direct execution: %s", job_id)
                 return False

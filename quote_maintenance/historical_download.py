@@ -98,7 +98,9 @@ class HistoricalDownloadMixin:
         try:
             qm_logger.info("Starting historical data download process")
             if exchanges is None:
-                exchanges = ["SSE", "SZSE", "BSE"]
+                from utils.config_manager import config_manager
+
+                exchanges = list(config_manager.get_exchange_rules().a_share_exchanges)
                 qm_logger.info("Using default exchanges: %s", exchanges)
 
             all_instruments: Dict[str, List[Dict[str, Any]]] = {}

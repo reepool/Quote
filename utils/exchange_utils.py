@@ -106,8 +106,9 @@ class ExchangeMapper:
             import logging
             mapper_logger = logging.getLogger("ExchangeMapper")
 
-            symbol_rules = config_manager.get_nested("exchange_rules.symbol_rules")
-            start_rules = config_manager.get_nested("exchange_rules.symbol_start_with")
+            rules = config_manager.get_exchange_rules()
+            symbol_rules = rules.symbol_rules
+            start_rules = rules.symbol_start_with
 
             for exchange, prefixes in start_rules.items():
                 allowed_len = symbol_rules.get(exchange)

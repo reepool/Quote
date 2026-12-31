@@ -168,9 +168,13 @@ class CorporateActionQuoteRepository(QuoteRepositoryBase):
         }
 
     def _is_changelog_enabled(self, domain: str, dataset: str) -> bool:
-        cfg = self.config_manager.get_nested("database_config.change_watermark", {}) or {}
-        if not isinstance(cfg, dict):
-            cfg = {}
+        get_settings = getattr(self.config_manager, "get_settings", None)
+        if callable(get_settings):
+            cfg = get_settings().database.change_watermark.model_dump()
+        else:
+            cfg = self.config_manager.get_nested("database_config.change_watermark", {}) or {}
+            if not isinstance(cfg, dict):
+                cfg = {}
         if cfg.get("enabled", True) is False:
             return False
         domains = cfg.get("domains") or {}

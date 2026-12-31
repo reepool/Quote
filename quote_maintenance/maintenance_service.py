@@ -375,7 +375,9 @@ class QuoteMaintenanceService(HistoricalDownloadMixin, RangeBackfillMixin):
         self._sync_collaborators()
         try:
             if exchanges is None:
-                exchanges = ["SSE", "SZSE", "BSE"]
+                from utils.config_manager import config_manager
+
+                exchanges = list(config_manager.get_exchange_rules().a_share_exchanges)
             if target_date is None:
                 target_date = date.today()
             if instrument_types is None:
@@ -498,7 +500,9 @@ class QuoteMaintenanceService(HistoricalDownloadMixin, RangeBackfillMixin):
                     }
                     last_progress_log = datetime.now()
                     stocks_needing_factors: List[Dict[str, Any]] = []
-                    is_a_stock = exchange in ("SSE", "SZSE", "BSE")
+                    from utils.config_manager import config_manager
+
+                    is_a_stock = exchange in config_manager.get_exchange_rules().a_share_exchanges
 
                     target_calendar_statuses = None
                     if self.preparation.supports_strict_equity_calendar():

@@ -439,7 +439,7 @@ class BaseDataSource(ABC):
         """标准化交易代码（保留配置规则兜底，其余委托 `InstrumentKey`）"""
         text = str(symbol or "")
         # 读取配置文件中的自定义交易代码规则
-        rules = config_manager.get_nested("exchange_rules.symbol_rules") or {}
+        rules = config_manager.get_exchange_rules().symbol_rules or {}
         width = rules.get(str(exchange or "").upper())
 
         if text.isdigit() and width:

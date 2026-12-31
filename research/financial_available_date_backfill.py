@@ -423,8 +423,8 @@ def build_parser() -> argparse.ArgumentParser:
     )
     parser.add_argument(
         "--db-path",
-        default="data/financials.db",
-        help="Path to financials.db.",
+        default=None,
+        help="Path to financials.db (defaults to configured database.financials_db_path).",
     )
     parser.add_argument(
         "--write-enabled",
@@ -440,9 +440,12 @@ def build_parser() -> argparse.ArgumentParser:
 
 
 def main(argv: Optional[Iterable[str]] = None) -> int:
+    from utils.config_manager import config_manager
+
     args = build_parser().parse_args(list(argv) if argv is not None else None)
+    resolved_db_path = args.db_path or config_manager.get_database_path("financials")
     report = backfill_financial_available_dates(
-        Path(args.db_path),
+        Path(resolved_db_path),
         write_enabled=bool(args.write_enabled),
         limit=args.limit,
     )

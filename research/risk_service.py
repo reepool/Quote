@@ -15,8 +15,15 @@ import pandas as pd
 from .providers.base import RiskSnapshot
 
 
+def _default_risk_benchmark() -> str:
+    from utils.config_manager import config_manager
+
+    benchmarks = config_manager.get_settings().policies.market_benchmarks
+    return benchmarks.default_risk_benchmark if benchmarks is not None else ""
+
+
 DEFAULT_RISK_PARAMETERS: Dict[str, Any] = {
-    "benchmark_instrument_id": "000300.SH",
+    "benchmark_instrument_id": _default_risk_benchmark(),
     "volatility_window_short": 20,
     "volatility_window_long": 60,
     "beta_window": 60,

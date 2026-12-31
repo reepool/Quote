@@ -313,40 +313,42 @@ class ResearchStorageManager:
 
     def __init__(self, research_config: Optional[ResearchConfig] = None):
         self.research_config = research_config or config_manager.get_research_config()
+        db_settings = config_manager.get_settings().database
+        default_research = db_settings.research_db_path
+        default_financials = db_settings.financials_db_path
+        default_valuation = db_settings.valuation_db_path
+        default_interests = db_settings.interests_db_path
         self.db_path = self.research_config.storage.db_path
         self.financials_db_path = self.research_config.storage.financials_db_path
         self.valuation_db_path = self.research_config.storage.valuation_db_path
         if (
-            os.path.normpath(self.financials_db_path)
-            == os.path.normpath("data/financials.db")
-            and os.path.normpath(self.db_path) != os.path.normpath("data/research.db")
+            os.path.normpath(self.financials_db_path) == os.path.normpath(default_financials)
+            and os.path.normpath(self.db_path) != os.path.normpath(default_research)
         ):
             self.financials_db_path = os.path.join(
                 os.path.dirname(self.db_path),
-                "financials.db",
+                os.path.basename(default_financials),
             )
             self.research_config.storage.financials_db_path = self.financials_db_path
         if (
-            os.path.normpath(self.valuation_db_path)
-            == os.path.normpath("data/valuation.db")
-            and os.path.normpath(self.db_path) != os.path.normpath("data/research.db")
+            os.path.normpath(self.valuation_db_path) == os.path.normpath(default_valuation)
+            and os.path.normpath(self.db_path) != os.path.normpath(default_research)
         ):
             self.valuation_db_path = os.path.join(
                 os.path.dirname(self.db_path),
-                "valuation.db",
+                os.path.basename(default_valuation),
             )
             self.research_config.storage.valuation_db_path = self.valuation_db_path
         self.interests_db_path = getattr(
-            self.research_config.storage, "interests_db_path", "data/interests.db"
+            self.research_config.storage, "interests_db_path", default_interests
         )
         if (
-            os.path.normpath(self.interests_db_path)
-            == os.path.normpath("data/interests.db")
-            and os.path.normpath(self.db_path) != os.path.normpath("data/research.db")
+            os.path.normpath(self.interests_db_path) == os.path.normpath(default_interests)
+            and os.path.normpath(self.db_path) != os.path.normpath(default_research)
         ):
             self.interests_db_path = os.path.join(
                 os.path.dirname(self.db_path),
-                "interests.db",
+                os.path.basename(default_interests),
             )
             if hasattr(self.research_config.storage, "interests_db_path"):
                 self.research_config.storage.interests_db_path = self.interests_db_path
@@ -362,9 +364,7 @@ class ResearchStorageManager:
         # Narrow readiness row fetch (accelerate-financial-readiness-queries);
         # enabled only after the frozen-sample dual-run equivalence gate.
         self.financial_readiness_narrow_rows = bool(
-            config_manager.get_nested(
-                "database_config.financial_readiness_narrow_rows", False
-            )
+            db_settings.financial_readiness_narrow_rows
         )
         self._repo_cache: Dict[str, Any] = {}
         self.financial_statements = FinancialStatementStorageRepository(self)

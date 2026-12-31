@@ -536,3 +536,109 @@ def test_gate_company_profile_phase2_no_monolith_backflow():
         "Gate ARCH-17 failed — company-profile Phase 2 guardrail violation(s):\n"
         + "\n".join(violations)
     )
+
+
+_HARDCODED_DB_PATH_PATTERN = re.compile(r"(?:^|[/\\'\"\s])data/[A-Za-z0-9_./-]*\.db\b")
+_DB_SCHEMA_DEFAULT_FILES = frozenset({"config/schemas/data_sources.py"})
+_STOCK_CODE_LITERAL_PATTERN = re.compile(r"\b[036]\d{5}\.(?:SH|SZ|BJ)\b")
+# Explicitly registered non-logic example/evaluation/audit literals pending domain config migration.
+_STOCK_CODE_ALLOWED_FILES = frozenset(
+    {
+        "config/schemas/policies.py",
+        "main.py",
+        "research/company_profile/operator_closure.py",
+        "research/document_processing/pdf/evaluation.py",
+        "research/financial_l1_full_import.py",
+        "research/financial_local_core_audit.py",
+        "research/financial_local_core_dryrun.py",
+        "research/financial_sse_official_batches.py",
+    }
+)
+
+
+@pytest.mark.architecture
+def test_gate_no_hardcoded_db_paths_in_production():
+    """Stage 3B Gate: Zero executable data/*.db path literals outside schema defaults."""
+    violations: list[str] = []
+    for rel_path, _source, tree in _load_parsed_production_files():
+        if rel_path in _DB_SCHEMA_DEFAULT_FILES:
+            continue
+        doc_ids = _docstring_node_ids(tree)
+        for node in ast.walk(tree):
+            if not (isinstance(node, ast.Constant) and isinstance(node.value, str)):
+                continue
+            if id(node) in doc_ids:
+                continue
+            if _HARDCODED_DB_PATH_PATTERN.search(node.value):
+                snippet = node.value.replace("\n", "\\n")[:120]
+                violations.append(f"{rel_path}:{node.lineno}: {snippet!r}")
+
+    assert not violations, (
+        "Hardcoded data/*.db path literal(s) detected in production code "
+        "(use config_manager.get_database_path(<domain>) or AppSettings.database):\n"
+        + "\n".join(violations)
+    )
+
+
+@pytest.mark.architecture
+def test_gate_no_stock_code_special_cases_in_production():
+    """Stage 3B Gate: Zero hardcoded stock code special-case literals in core production modules."""
+    violations: list[str] = []
+    for rel_path, _source, tree in _load_parsed_production_files():
+        if rel_path in _STOCK_CODE_ALLOWED_FILES:
+            continue
+        doc_ids = _docstring_node_ids(tree)
+        for node in ast.walk(tree):
+            if not (isinstance(node, ast.Constant) and isinstance(node.value, str)):
+                continue
+            if id(node) in doc_ids:
+                continue
+            match = _STOCK_CODE_LITERAL_PATTERN.search(node.value)
+            if match:
+                snippet = node.value.replace("\n", "\\n")[:120]
+                violations.append(f"{rel_path}:{node.lineno}: {match.group(0)} in {snippet!r}")
+
+    assert not violations, (
+        "Hardcoded stock-code special-case literal(s) detected in production code "
+        "(move rules/benchmarks/probes to config/*.json):\n"
+        + "\n".join(violations)
+    )
+
+
+@pytest.mark.architecture
+def test_gate_framework_skeletons_zero_business_special_cases():
+    """Stage 3B Gate: Framework skeletons contain zero company-profile/business path special cases."""
+    violations: list[str] = []
+
+    main_path = REPO_ROOT / "main.py"
+    main_tree = ast.parse(main_path.read_text(encoding="utf-8"), filename="main.py")
+    for node in ast.walk(main_tree):
+        if isinstance(node, ast.arg) and node.arg == "company_profile_only":
+            violations.append(f"main.py:{node.lineno}: forbidden arg 'company_profile_only'")
+        elif isinstance(node, ast.Name) and node.id == "company_profile_only":
+            violations.append(f"main.py:{node.lineno}: forbidden name 'company_profile_only'")
+        elif isinstance(node, ast.keyword) and node.arg == "company_profile_only":
+            violations.append(f"main.py:{node.lineno}: forbidden keyword 'company_profile_only'")
+        elif isinstance(node, ast.Constant) and node.value == "company_profile_only":
+            violations.append(f"main.py:{node.lineno}: forbidden literal 'company_profile_only'")
+
+    for rel_path in ("api/app.py", "api/middleware.py"):
+        path = REPO_ROOT / rel_path
+        tree = ast.parse(path.read_text(encoding="utf-8"), filename=rel_path)
+        for node in ast.walk(tree):
+            if isinstance(node, ast.Constant) and isinstance(node.value, str):
+                val = node.value
+                if val in {"annual-report", "business-profile"} or any(
+                    frag in val for frag in ("/annual-report", "/business-profile", "/commodity-exposures")
+                ):
+                    violations.append(f"{rel_path}:{node.lineno}: forbidden business path literal {val!r}")
+
+    sched_path = REPO_ROOT / "scheduler" / "scheduler.py"
+    sched_tree = ast.parse(sched_path.read_text(encoding="utf-8"), filename="scheduler/scheduler.py")
+    for lineno, module in _iter_absolute_imports(sched_tree):
+        if "research.company_profile" in module or "operator_closure" in module:
+            violations.append(f"scheduler/scheduler.py:{lineno}: forbidden import '{module}'")
+
+    assert not violations, (
+        "Framework skeleton purity violation(s) detected:\n" + "\n".join(violations)
+    )

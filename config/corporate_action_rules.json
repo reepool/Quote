@@ -1,0 +1,39 @@
+{
+  "schema_version": "corporate_action_rules.v1",
+  "policy_version": "cninfo_non_xdxr_operator_decision_v1",
+  "reviewer": "operator_cninfo_non_xdxr_20260808",
+  "expected_decision_count": 3,
+  "expected_manifest_hash": "7e6b0be1c25b72c0e783fc6a1e865e4b1836ed7349f28170033287adad4848fc",
+  "frozen_decisions": [
+    {
+      "announcement_key": "cninfo:1225459113",
+      "source_announcement_id": "1225459113",
+      "instrument_id": "000652.SZ",
+      "expected_title": "关于控股子公司泰达环保实施市场化债转股的进展公告",
+      "decision": "non_xdxr",
+      "decision_basis": "subsidiary_market_debt_to_equity_no_listed_share_capital_change",
+      "reviewer": "operator_cninfo_non_xdxr_20260808",
+      "approved_at": "2026-08-08"
+    },
+    {
+      "announcement_key": "cninfo:1225461628",
+      "source_announcement_id": "1225461628",
+      "instrument_id": "603169.SH",
+      "expected_title": "兰石重装关于收到业绩补偿款暨业绩承诺履行完毕的公告",
+      "decision": "non_xdxr",
+      "decision_basis": "cash_performance_compensation_no_listed_share_capital_change",
+      "reviewer": "operator_cninfo_non_xdxr_20260808",
+      "approved_at": "2026-08-08"
+    },
+    {
+      "announcement_key": "cninfo:1225682148",
+      "source_announcement_id": "1225682148",
+      "instrument_id": "000034.SZ",
+      "expected_title": "关于关联共同投资进展暨实施业绩补偿的公告",
+      "decision": "non_xdxr",
+      "decision_basis": "unlisted_target_equity_compensation_no_listed_share_capital_change",
+      "reviewer": "operator_cninfo_non_xdxr_20260808",
+      "approved_at": "2026-11-21"
+    }
+  ]
+}

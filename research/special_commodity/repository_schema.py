@@ -18,10 +18,16 @@ class SpecialCommoditySchemaMixin:
     """Schema lifecycle and WAL-safe connection helpers for special commodity storage."""
 
     def __init__(self, research_config: ResearchConfig, db_path: Optional[str] = None):
+        from utils.config_manager import config_manager
+
         module_cfg = research_config.modules.get("commodity_market_data", {})
         special_cfg = module_cfg.get("special_commodity_market_data", {}) if isinstance(module_cfg, dict) else {}
         storage_cfg = special_cfg.get("storage", {}) if isinstance(special_cfg, dict) else {}
-        self.db_path = db_path or storage_cfg.get("database") or "data/futures.db"
+        self.db_path = (
+            db_path
+            or storage_cfg.get("database")
+            or config_manager.get_database_path("futures")
+        )
         self.change_watermark_config = (
             special_cfg.get("change_watermark", {}) if isinstance(special_cfg, dict) else {}
         )

@@ -37,6 +37,9 @@ class WatermarkRepository(QuoteRepositoryBase):
 
     def _change_watermark_config(self) -> Dict[str, Any]:
         """Return sanitized change watermark config with conservative defaults."""
+        get_settings = getattr(self.config_manager, "get_settings", None)
+        if callable(get_settings):
+            return get_settings().database.change_watermark.model_dump()
         cfg = self.config_manager.get_nested("database_config.change_watermark", {}) or {}
         return cfg if isinstance(cfg, dict) else {}
 

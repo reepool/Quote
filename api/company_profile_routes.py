@@ -15,8 +15,9 @@ from research.company_profile.http_tasks import (
 )
 from research.company_profile.workpaper_enrichment import EnrichmentTarget
 from utils.code_utils import convert_to_database_format
+from .route_profiles import QuoteAPIRoute
 
-router = APIRouter(tags=["Research"])
+router = APIRouter(tags=["Research"], route_class=QuoteAPIRoute)
 
 
 def release_native_heap() -> None:

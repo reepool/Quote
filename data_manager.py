@@ -118,8 +118,8 @@ class DataManager:
     def __init__(self):
         self.config = config_manager
         self.research_config = self.config.get_research_config()
-        self.telegram_enabled = self.config.get_nested('telegram_config.enabled', False)
-        self.data_config = self.config.get_nested('data_config', {})
+        self.telegram_enabled = self.config.get_settings().telegram.enabled
+        self.data_config = self.config.get("data_config", {}) or {}
         self.download_chunk_days = self.data_config.get('download_chunk_days', 7)
         self.progress_file = os.path.join(self.data_config.get('data_dir', 'data'), 'download_progress.json')
         self.progress: DownloadProgress = DownloadProgress()
@@ -161,8 +161,8 @@ class DataManager:
     def refresh_runtime_config(self) -> None:
         """Refresh config references cached on the long-lived DataManager."""
         self.research_config = self.config.get_research_config()
-        self.telegram_enabled = self.config.get_nested('telegram_config.enabled', False)
-        self.data_config = self.config.get_nested('data_config', {})
+        self.telegram_enabled = self.config.get_settings().telegram.enabled
+        self.data_config = self.config.get("data_config", {}) or {}
         self.download_chunk_days = self.data_config.get('download_chunk_days', 7)
         self.progress_file = os.path.join(
             self.data_config.get('data_dir', 'data'),
@@ -1842,7 +1842,7 @@ class DataManager:
     async def run_financial_l1_full_import(
         self, *, exchanges: Optional[List[str]]=None, report_periods: Optional[List[str]]=None,
         period_window: str='latest', rolling_quarters: int=10, baseline_report_period: str='2024Q1',
-        latest_report_period: Optional[str]=None, db_path: str='data/financials.db',
+        latest_report_period: Optional[str]=None, db_path: Optional[str]=None,
         log_dir: Optional[str]=None, limit_per_exchange: Optional[int]=None, batch_size: int=20,
         resume: bool=False, request_interval_seconds: float=0.2, request_timeout_seconds: float=20.0,
         financial_disclosure_events_path: Optional[str]=None, manifest_only: bool=False,

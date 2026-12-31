@@ -24,6 +24,14 @@ from .company_profile_routes import (
     router as company_profile_router, initialize_annual_profile_tasks, close_annual_profile_tasks,
 )
 from .middleware import setup_middleware
+from .route_profiles import (
+    ANNUAL_REPORT_AUTH_POLICY,
+    ANNUAL_REPORT_OPERATOR_READINESS_POLICY,
+    ANNUAL_REPORT_PUBLIC_POLICY,
+    RouteErrorProfile,
+    apply_router_policy_map,
+    resolve_route_policy,
+)
 
 
 @asynccontextmanager
@@ -69,9 +77,8 @@ app = FastAPI(
 )
 
 
-def _is_annual_report_asset_request(request: Request) -> bool:
-    path = str(request.url.path)
-    return "annual-report" in path or path.endswith("/business-profile")
+def _uses_annual_report_error_profile(request: Request) -> bool:
+    return resolve_route_policy(request).error_profile == RouteErrorProfile.ANNUAL_REPORT_V1
 
 
 @app.exception_handler(HTTPException)
@@ -79,14 +86,14 @@ async def annual_report_http_exception_handler(
     request: Request,
     exc: HTTPException,
 ):
-    if not _is_annual_report_asset_request(request):
+    if not _uses_annual_report_error_profile(request):
         return await http_exception_handler(request, exc)
+    policy = resolve_route_policy(request)
+    schema_version = policy.error_schema_version
     detail = exc.detail
-    if isinstance(detail, dict) and detail.get("schema_version") == (
-        "annual_report_error.v1"
-    ):
+    if isinstance(detail, dict) and detail.get("schema_version") == schema_version:
         payload = {
-            "schema_version": "annual_report_error.v1",
+            "schema_version": schema_version,
             "error_code": str(detail.get("error_code") or "request_failed"),
             "message": str(detail.get("message") or "request failed"),
             "retryable": bool(detail.get("retryable", False)),
@@ -94,7 +101,7 @@ async def annual_report_http_exception_handler(
         }
     else:
         payload = {
-            "schema_version": "annual_report_error.v1",
+            "schema_version": schema_version,
             "error_code": "request_failed",
             "message": str(detail),
             "retryable": False,
@@ -112,8 +119,9 @@ async def annual_report_validation_exception_handler(
     request: Request,
     exc: RequestValidationError,
 ):
-    if not _is_annual_report_asset_request(request):
+    if not _uses_annual_report_error_profile(request):
         return await request_validation_exception_handler(request, exc)
+    policy = resolve_route_policy(request)
     errors = [
         {
             "location": [str(item) for item in error.get("loc", ())],
@@ -125,7 +133,7 @@ async def annual_report_validation_exception_handler(
     return JSONResponse(
         status_code=422,
         content={
-            "schema_version": "annual_report_error.v1",
+            "schema_version": policy.error_schema_version,
             "error_code": "invalid_request",
             "message": "request validation failed",
             "retryable": False,
@@ -135,6 +143,19 @@ async def annual_report_validation_exception_handler(
 
 # 设置中间件
 setup_middleware(app)
+
+# 声明式绑定路由器错误与鉴权策略元数据（避免路径字符串猜测）
+apply_router_policy_map(
+    announcement_asset_router,
+    default_policy=ANNUAL_REPORT_PUBLIC_POLICY,
+    endpoint_policies={
+        "ensure_shared_annual_report": ANNUAL_REPORT_AUTH_POLICY,
+        "get_shared_annual_report_asset_request": ANNUAL_REPORT_AUTH_POLICY,
+        "cancel_shared_annual_report_asset_request": ANNUAL_REPORT_AUTH_POLICY,
+        "get_shared_annual_report_readiness": ANNUAL_REPORT_OPERATOR_READINESS_POLICY,
+        "stream_shared_annual_report_content": ANNUAL_REPORT_AUTH_POLICY,
+    },
+)
 
 # 添加路由
 app.include_router(router, prefix="/api/v1")
@@ -165,12 +186,12 @@ async def health_check():
 
 
 if __name__ == "__main__":
-    # 获取API配置
-    api_config = config_manager.get_nested('api_config', {})
-    host = api_config.get('host', '0.0.0.0')
-    port = api_config.get('port', 8000)
-    workers = api_config.get('workers', 1)
-    reload = api_config.get('reload', False)
+    # 获取API配置（强类型 AppSettings）
+    api_settings = config_manager.get_settings().api
+    host = api_settings.host
+    port = api_settings.port
+    workers = api_settings.workers
+    reload = api_settings.reload
 
     api_logger.info(f"[API] Starting server on {host}:{port}")
 

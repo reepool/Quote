@@ -41,7 +41,7 @@ class DatabaseManager:
 
     def __init__(self, db_path: str = None):
         if db_path is None:
-            db_path = config_manager.get_nested('database_config.db_path')
+            db_path = config_manager.get_database_path('quotes')
         self.db_path = db_path
         db_logger.info(f"[Database] Using database path: {db_path}")
         self.sync_engine = None
@@ -72,16 +72,17 @@ class DatabaseManager:
                 db_dir = os.path.dirname(self.db_path)
                 if db_dir:
                     os.makedirs(db_dir, exist_ok=True)
+            db_settings = config_manager.get_settings().database
             legacy_async_pool_config = (
                 config_manager.get_nested('database_config.async_pool', {}) or {}
             )
             task_async_pool_config = (
-                config_manager.get_nested('database_config.task_async_pool', {})
+                db_settings.task_async_pool.model_dump()
                 or legacy_async_pool_config
                 or {}
             )
             api_async_pool_config = (
-                config_manager.get_nested('database_config.api_async_pool', {})
+                db_settings.api_async_pool.model_dump()
                 or legacy_async_pool_config
                 or {}
             )

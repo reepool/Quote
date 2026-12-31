@@ -386,10 +386,12 @@ class GapRepairService(GapDetectionMixin):
         try:
             if end_date is None:
                 end_date = date.today()
+            from utils.config_manager import config_manager
+
             resolved_exchanges = (
                 list(exchanges)
                 if exchanges
-                else ([exchange] if exchange else ["SSE", "SZSE", "BSE"])
+                else ([exchange] if exchange else list(config_manager.get_exchange_rules().a_share_exchanges))
             )
             gap_result = await self.detect_data_gaps(
                 resolved_exchanges,
@@ -657,8 +659,13 @@ class GapRepairService(GapDetectionMixin):
         self._sync_collaborators()
         started_at = get_shanghai_time()
 
+        from utils.config_manager import config_manager
+
         resolved_exchanges = list(exchanges) if exchanges else list(
-            self._get_nested_config("data_config.market_presets.a_shares", ["SSE", "SZSE", "BSE"])
+            self._get_nested_config(
+                "data_config.market_presets.a_shares",
+                config_manager.get_exchange_rules().a_share_exchanges,
+            )
         )
         resolved_start = coerce_date(start_date) or date(2024, 1, 1)
         resolved_end = coerce_date(end_date) or date.today()

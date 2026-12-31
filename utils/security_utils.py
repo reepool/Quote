@@ -327,8 +327,10 @@ class ApiRequestRateLimiter:
         secure_config['api_config'] = api_config
 
         # 数据库配置
+        from config.schemas.data_sources import DatabaseSettings
+
         database_config = {
-            'db_path': os.getenv('DATABASE_PATH', 'data/quotes.db')
+            'db_path': os.getenv('DATABASE_PATH', DatabaseSettings().quotes_db_path)
         }
         secure_config['database_config'] = database_config
 

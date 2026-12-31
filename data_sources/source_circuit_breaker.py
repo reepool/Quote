@@ -605,9 +605,13 @@ class _SourceCircuitBreakerMixin:
     async def health_check_all(self) -> Dict[str, bool]:
         """检查所有数据源健康状态"""
         health_status = {}
-        timeout_seconds = self.config.get_nested(
-            'data_sources_config.health_check_timeout_sec', 10
-        )
+        get_settings = getattr(self.config, "get_settings", None)
+        if callable(get_settings):
+            timeout_seconds = get_settings().data_sources.health_check_timeout_sec
+        else:
+            timeout_seconds = self.config.get_nested(
+                'data_sources_config.health_check_timeout_sec', 10
+            )
 
         async def check_source(name: str, source: BaseDataSource) -> tuple[str, bool]:
             try:

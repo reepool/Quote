@@ -337,7 +337,13 @@ class DailyQuoteRepository(QuoteRepositoryBase):
                 bool(enforce_trading_calendar)
                 if enforce_trading_calendar is not None
                 else bool(
-                    self.config_manager.get_nested(
+                    getattr(
+                        self.config_manager.get_settings().data,
+                        "enforce_equity_trading_calendar_guard",
+                        False,
+                    )
+                    if callable(getattr(self.config_manager, "get_settings", None))
+                    else self.config_manager.get_nested(
                         "data_config.enforce_equity_trading_calendar_guard", False
                     )
                 )

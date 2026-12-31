@@ -296,7 +296,7 @@ class FinancialDisclosureIncrementalSyncService:
         financial_db_path = Path(
             db_path
             or getattr(self.research_config.storage, "financials_db_path", None)
-            or "data/financials.db"
+            or config_manager.get_database_path("financials")
         )
 
         job_name = (

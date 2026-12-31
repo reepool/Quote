@@ -23,12 +23,26 @@ from .base_source import BaseDataSource, RateLimitConfig
 from .adjustment_config import AdjustmentConfig
 from utils import yfinance_logger
 
+def _load_yfinance_probe_symbols() -> tuple[str, str, str]:
+    from utils.config_manager import config_manager
+
+    provider = config_manager.get_settings().data_sources.get_provider("yfinance")
+    symbols = list(provider.probe_symbols) if provider and provider.probe_symbols else []
+    us_sym = next((s for s in symbols if "." not in s), "")
+    hk_sym = next((s for s in symbols if s.upper().endswith(".HK")), "")
+    cn_sym = next((s for s in symbols if s.upper().endswith((".SS", ".SZ", ".SH"))), "")
+    return us_sym, hk_sym, cn_sym
+
+
+_YF_US_PROBE, _YF_HK_PROBE, _YF_CN_PROBE = _load_yfinance_probe_symbols()
+
+
 class YFinanceConstants:
     """Yahoo Finance 数据源的常量"""
-    # 测试连接和健康检查使用的股票代码
-    TEST_SYMBOL_US = "AAPL"
-    TEST_SYMBOL_HK = "00700.HK"
-    TEST_SYMBOL_CN = "000001.SS"
+    # 测试连接和健康检查使用的股票代码（由 config/03_data.json probe_symbols 驱动）
+    TEST_SYMBOL_US = _YF_US_PROBE
+    TEST_SYMBOL_HK = _YF_HK_PROBE
+    TEST_SYMBOL_CN = _YF_CN_PROBE
     # 默认的用户代理
     DEFAULT_USER_AGENT = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36"
 
@@ -120,7 +134,8 @@ class YFinanceSource(BaseDataSource):
 
     async def _probe_direct(self, *, timeout_sec: int = 10) -> bool:
         """直连探测 Yahoo chart API（不走任何代理）。"""
-        url = f"https://query1.finance.yahoo.com/v8/finance/chart/{YFinanceConstants.TEST_SYMBOL_US}"
+        us_sym, _, _ = _load_yfinance_probe_symbols()
+        url = f"https://query1.finance.yahoo.com/v8/finance/chart/{us_sym or YFinanceConstants.TEST_SYMBOL_US}"
         try:
             async with self.aio_session.get(url, timeout=timeout_sec) as response:
                 if response.status == 200:
@@ -142,7 +157,8 @@ class YFinanceSource(BaseDataSource):
         """
         from yfinance import _http
 
-        url = f"https://query1.finance.yahoo.com/v8/finance/chart/{YFinanceConstants.TEST_SYMBOL_US}"
+        us_sym, _, _ = _load_yfinance_probe_symbols()
+        url = f"https://query1.finance.yahoo.com/v8/finance/chart/{us_sym or YFinanceConstants.TEST_SYMBOL_US}"
         with _http.new_session() as session:
             response = session.get(url, timeout=timeout_sec)
             return response.status_code == 200
@@ -484,15 +500,16 @@ class YFinanceSource(BaseDataSource):
         """获取测试用的交易代码"""
         name_lower = self.name.lower()
 
+        us_sym, hk_sym, cn_sym = _load_yfinance_probe_symbols()
         # 美股测试代码
         if any(keyword in name_lower for keyword in ['us_stock', 'nasdaq', 'nyse']):
-            return YFinanceConstants.TEST_SYMBOL_US
+            return us_sym or YFinanceConstants.TEST_SYMBOL_US
         # 港股测试代码
         elif any(keyword in name_lower for keyword in ['hk_stock', 'hongkong']):
-            return YFinanceConstants.TEST_SYMBOL_HK
+            return hk_sym or YFinanceConstants.TEST_SYMBOL_HK
         # A股测试代码
         elif any(keyword in name_lower for keyword in ['a_stock', 'cn_stock', 'china']):
-            return YFinanceConstants.TEST_SYMBOL_CN
+            return cn_sym or YFinanceConstants.TEST_SYMBOL_CN
         return None
 
     def _build_sparse_factor_events(

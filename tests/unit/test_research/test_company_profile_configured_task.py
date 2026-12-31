@@ -65,12 +65,13 @@ def test_explicit_job_uses_its_own_runtime_without_scheduler_notifications(monke
 
 def test_company_profile_initialization_only_uses_existing_research_owner(monkeypatch):
     import main
+    from runtime.bootstrap import RuntimeCapabilities
 
     manager=SimpleNamespace(research_storage=object(),_initialize_research_storage=Mock(),
         initialize=AsyncMock(side_effect=AssertionError('must not start unrelated data sources')))
     monkeypatch.setattr(main,'data_manager',manager)
     system=main.QuoteSystem.__new__(main.QuoteSystem)
-    asyncio.run(system.initialize_lightweight(company_profile_only=True))
+    asyncio.run(system.initialize_lightweight(capabilities=RuntimeCapabilities.for_domains(("company_profile",))))
     manager._initialize_research_storage.assert_called_once_with()
     manager.initialize.assert_not_awaited()
 

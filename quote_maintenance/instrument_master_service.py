@@ -25,6 +25,7 @@ from instrument_master_governance import (
     PolicyRegistry,
     SUPPORTED_MODES_BY_SCOPE,
 )
+from utils.config_manager import config_manager
 from utils.date_utils import get_shanghai_time
 
 from .delisted_quote_backfill_service import DelistedQuoteBackfillService
@@ -158,10 +159,13 @@ class InstrumentMasterService(MasterServiceBase):
 
     def _get_instrument_master_sync_config(self) -> Dict[str, Any]:
         """Return current A-share instrument master sync config with conservative defaults."""
+        from utils.config_manager import config_manager
+
+        a_share = list(config_manager.get_exchange_rules().a_share_exchanges)
         defaults = {
             'enabled': True, 'run_before_daily_update': True, 'skip_for_backfill': True,
             'continue_on_failure': True, 'timeout_sec': 180, 'freshness_threshold_hours': 48,
-            'pytdx_validation_enabled': False, 'exchanges': ['SSE', 'SZSE', 'BSE'],
+            'pytdx_validation_enabled': False, 'exchanges': a_share,
             'bse_delisting_check_enabled': True, 'bse_delisting_scan_days': 730,
             'bse_delisting_scan_max_pages': 30,
         }
@@ -183,7 +187,7 @@ class InstrumentMasterService(MasterServiceBase):
             'timeout_sec': sync_config.get('timeout_sec', 180),
             'freshness_threshold_hours': sync_config.get('freshness_threshold_hours', 48),
             'pytdx_validation_enabled': sync_config.get('pytdx_validation_enabled', False),
-            'supported_exchanges': sync_config.get('exchanges', ['SSE', 'SZSE', 'BSE']),
+            'supported_exchanges': sync_config.get('exchanges', list(config_manager.get_exchange_rules().a_share_exchanges)),
             'force_refresh_job_names': ['daily_data_update', 'industry_standard_sync'],
             'current_job_names': [
                 'daily_data_update', 'hk_daily_data_update', 'industry_shadow_sync',
@@ -307,7 +311,8 @@ class InstrumentMasterService(MasterServiceBase):
         force_refresh_job_names = self._hook("_get_instrument_master_force_refresh_job_names", self._get_instrument_master_force_refresh_job_names)()
         default_force = job_name in force_refresh_job_names and not historical_job
         requirements = []
-        a_share_exchanges = [ex for ex in resolved_exchanges if ex in ('SSE', 'SZSE', 'BSE')]
+        a_share_allowed = set(config_manager.get_exchange_rules().a_share_exchanges)
+        a_share_exchanges = [ex for ex in resolved_exchanges if ex in a_share_allowed]
         if a_share_exchanges and ('stock' in requested_types or not requested_types):
             requirements.append(MasterGovernanceRequirement(
                 scope='a_share_stock', exchanges=a_share_exchanges, instrument_types=['stock'],
@@ -397,7 +402,7 @@ class InstrumentMasterService(MasterServiceBase):
         if research_markets:
             return list(research_markets)
         config = self._hook("_get_instrument_master_governance_config", self._get_instrument_master_governance_config)()
-        return list(config.get('supported_exchanges') or ['SSE', 'SZSE', 'BSE'])
+        return list(config.get('supported_exchanges') or config_manager.get_exchange_rules().a_share_exchanges)
 
     def _parse_master_updated_at(self, value: Optional[Any]) -> Optional[datetime]:
         return parse_master_updated_at(value)
@@ -709,7 +714,8 @@ class InstrumentMasterService(MasterServiceBase):
     ) -> Dict[str, Any]:
         """Refresh A-share stock master data and return structured diagnostics."""
         config = self._hook("_get_instrument_master_sync_config", self._get_instrument_master_sync_config)()
-        sync_exchanges = [ex for ex in (exchanges or config.get('exchanges') or ['SSE', 'SZSE', 'BSE']) if ex in ('SSE', 'SZSE', 'BSE')]
+        a_share = list(config_manager.get_exchange_rules().a_share_exchanges)
+        sync_exchanges = [ex for ex in (exchanges or config.get('exchanges') or a_share) if ex in a_share]
         include_pytdx = config.get('pytdx_validation_enabled', True) if include_pytdx_validation is None else include_pytdx_validation
         effective_timeout = timeout_sec if timeout_sec is not None else config.get('timeout_sec')
         freshness_hours = freshness_threshold_hours if freshness_threshold_hours is not None else config.get('freshness_threshold_hours')

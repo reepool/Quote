@@ -301,11 +301,23 @@ class TencentSource(BaseDataSource):
                        self.name, code, snapshot["close"], volume)
         return snapshot
 
+    def _get_probe_symbols(self) -> list[str]:
+        from utils.config_manager import config_manager
+
+        provider = config_manager.get_settings().data_sources.get_provider("tencent")
+        return list(provider.probe_symbols) if provider and provider.probe_symbols else []
+
     async def health_check(self) -> bool:
         try:
+            probe_symbols = self._get_probe_symbols()
+            if not probe_symbols:
+                ds_logger.error("[%s] health check: 未配置 probe_symbols", self.name)
+                return False
+            probe_id = probe_symbols[0]
+            probe_code = probe_id.split(".", 1)[0]
             probe_end = datetime.now()
             bars = await self.get_daily_data(
-                "600000.SH", "600000", probe_end - timedelta(days=10), probe_end
+                probe_id, probe_code, probe_end - timedelta(days=10), probe_end
             )
             if not bars:
                 ds_logger.error("[%s] health check: 探针票无日线返回", self.name)

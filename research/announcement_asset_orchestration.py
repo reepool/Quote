@@ -499,9 +499,18 @@ class AnnouncementAssetOrchestrationService:
             OfficialListedSecurityCensusProducer,
         )
 
-        source_config = dict(
-            self.config.get_nested("data_sources_config.exchange_official", {}) or {}
-        )
+        if hasattr(self.config, "get_settings"):
+            exchange_official = self.config.get_settings().data_sources.get_provider(
+                "exchange_official"
+            )
+            source_config = (
+                exchange_official.model_dump() if exchange_official is not None else {}
+            )
+        else:
+            source_config = dict(
+                self.config.get_nested("data_sources_config.exchange_official", {})
+                or {}
+            )
         owned_source = source is None
         if source is None:
             source = AShareOfficialStockMasterSource(

@@ -15,20 +15,14 @@ from research.backtest_data.quote_store import BacktestQuoteStore, semantic_hash
 from utils.date_utils import get_shanghai_time
 
 
-SUPPORTED_INDEXES: Dict[str, Dict[str, Any]] = {
-    "000300.SH": {
-        "label": "HS300", "history_start": "2006-01-04",
-        "minimum_members": 280, "maximum_members": 320,
-    },
-    "000905.SH": {
-        "label": "ZZ500", "history_start": "2007-01-15",
-        "minimum_members": 470, "maximum_members": 530,
-    },
-    "000016.SH": {
-        "label": "SZ50", "history_start": "2006-01-04",
-        "minimum_members": 45, "maximum_members": 55,
-    },
-}
+def _load_supported_indexes() -> Dict[str, Dict[str, Any]]:
+    from utils.config_manager import config_manager
+
+    benchmarks = config_manager.get_settings().policies.market_benchmarks
+    return benchmarks.supported_constituent_indexes() if benchmarks is not None else {}
+
+
+SUPPORTED_INDEXES: Dict[str, Dict[str, Any]] = _load_supported_indexes()
 SOURCE_PROFILE = "baostock_historical_index_membership.v1"
 logger = logging.getLogger(__name__)
 

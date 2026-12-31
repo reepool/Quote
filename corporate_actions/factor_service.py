@@ -453,10 +453,13 @@ class AdjustmentFactorService:
         normalized_end = coerce_date(end_date, field_name="end_date")
         if normalized_end < normalized_start:
             raise ValueError("end_date must not be earlier than start_date")
+        from utils.config_manager import config_manager
+
+        a_share = list(config_manager.get_exchange_rules().a_share_exchanges)
         normalized_exchanges = [
             item.upper() for item in normalize_string_list(exchanges)
-        ] or ["SSE", "SZSE", "BSE"]
-        unsupported = sorted(set(normalized_exchanges) - {"SSE", "SZSE", "BSE"})
+        ] or list(a_share)
+        unsupported = sorted(set(normalized_exchanges) - set(a_share))
         if unsupported:
             raise ValueError(f"unsupported A-share exchanges: {unsupported}")
         normalized_ids = set(normalize_string_list(instrument_ids))
@@ -842,9 +845,11 @@ class AdjustmentFactorService:
             canonical_summary["conflict_count"] / canonical_summary["row_count"]
             if canonical_summary["row_count"] else 0.0
         )
+        from utils.config_manager import config_manager
+
         full_market_parameters = (
             not normalized_ids
-            and set(normalized_exchanges) == {"SSE", "SZSE", "BSE"}
+            and set(normalized_exchanges) == set(config_manager.get_exchange_rules().a_share_exchanges)
             and normalized_start <= date(1990, 12, 19)
         )
         latest_trading_dates: Dict[str, Optional[date]] = {}

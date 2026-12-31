@@ -10,6 +10,17 @@ from typing import Any, Optional, Dict, List, TypeVar, TYPE_CHECKING
 from dataclasses import dataclass, field
 from pathlib import Path
 
+from config.schemas import (
+    AppSettings,
+    ConfigValidationError,
+    DatabaseSettings,
+    ExchangeRulesSettings,
+    build_app_settings,
+    load_config_directory_payloads,
+)
+
+_DB_DEFAULTS = DatabaseSettings()
+
 if TYPE_CHECKING:
     from utils.llm import LlmConfig
 
@@ -79,7 +90,7 @@ class LoggingConfig:
 @dataclass
 class DatabaseConfig:
     """数据库配置"""
-    db_path: str = "data/quotes.db"
+    db_path: str = _DB_DEFAULTS.quotes_db_path
     backup_enabled: bool = True
     backup_interval_days: int = 7
 
@@ -162,14 +173,14 @@ class ReportConfig:
 @dataclass
 class ResearchStorageConfig:
     """研究域存储配置"""
-    db_path: str = "data/research.db"
+    db_path: str = _DB_DEFAULTS.research_db_path
     shadow_mode: bool = True
     attach_quotes_db: bool = True
-    quotes_db_path: str = "data/quotes.db"
+    quotes_db_path: str = _DB_DEFAULTS.quotes_db_path
     quotes_db_alias: str = "quotes"
-    financials_db_path: str = "data/financials.db"
-    valuation_db_path: str = "data/valuation.db"
-    interests_db_path: str = "data/interests.db"
+    financials_db_path: str = _DB_DEFAULTS.financials_db_path
+    valuation_db_path: str = _DB_DEFAULTS.valuation_db_path
+    interests_db_path: str = _DB_DEFAULTS.interests_db_path
     filings_archive_root: str = "data/filings/financial_statements"
 
 
@@ -200,7 +211,7 @@ DEFAULT_FINANCIAL_STATEMENTS_MODULE_CONFIG: Dict[str, Any] = {
         "rolling_min_quarters": 8,
     },
     "storage": {
-        "target_db_path": "data/financials.db",
+        "target_db_path": _DB_DEFAULTS.financials_db_path,
         "archive_root": "data/filings/financial_statements",
         "hot_quarter_window": 12,
         "hot_anchor_policy": {
@@ -298,8 +309,11 @@ class UnifiedConfigManager:
     def __init__(self, config_dir: str = "config"):
         self._config_dir = Path(config_dir)
         self._config_data: Dict[str, Any] = {}
+        self._policy_payloads: Dict[str, Any] = {}
         self._config_warnings: List[str] = []
         self._config_path = self._config_dir / "config.json"
+        self._settings: Optional[AppSettings] = None
+        self._settings_dirty: bool = True
 
         # 类型化配置缓存
         self._typed_cache: Dict[str, Any] = {}
@@ -308,62 +322,77 @@ class UnifiedConfigManager:
         self._load_config()
 
     def _load_config(self) -> None:
-        """加载配置文件"""
-        merged_config = {}
+        """加载并校验配置文件（单一真源，不再执行 futures_config/fx_config 镜像桥合并）。"""
         try:
             config_logger.info(f"Loading configuration from directory: {self._config_dir}")
-
-            if not self._config_dir.is_dir():
-                raise ConfigurationError(
-                    f"Configuration path is not a directory: {self._config_dir}",
-                    ErrorCodes.CONFIG_FILE_NOT_FOUND
-                )
-
-            # 按文件名排序加载，确保加载顺序一致
-            config_files = sorted(self._config_dir.glob('*.json'))
-            if not config_files:
-                raise ConfigurationError(
-                    f"No configuration files (.json) found in: {self._config_dir}",
-                    ErrorCodes.CONFIG_FILE_NOT_FOUND
-                )
-
-            llm_owner: Optional[Path] = None
-            for config_file in config_files:
-                # 跳过旧的模板文件和合并后的文件，以防万一
-                if config_file.name in ["config-template.json", "config.merged.json"]:
-                    continue
-                try:
-                    with open(config_file, 'r', encoding='utf-8') as f:
-                        data = json.load(f)
-                        if "llm" in data:
-                            if llm_owner is not None:
-                                raise ConfigurationError(
-                                    "Top-level llm configuration has multiple owners: "
-                                    f"{llm_owner.name}, {config_file.name}",
-                                    ErrorCodes.CONFIG_INVALID_FORMAT,
-                                )
-                            llm_owner = config_file
-                        merged_config.update(data)
-                    config_logger.debug(f"Loaded and merged: {config_file.name}")
-                except json.JSONDecodeError as e:
-                    raise ConfigurationError(
-                        f"Invalid JSON in configuration file {config_file.name}: {e}",
-                        ErrorCodes.CONFIG_INVALID_FORMAT
-                    ) from e
-
+            merged_config, policy_payloads, config_files = load_config_directory_payloads(
+                self._config_dir
+            )
             self._config_warnings = []
-            self._apply_independent_futures_config(merged_config)
-            self._apply_independent_fx_config(merged_config)
             self._config_data = merged_config
-            config_logger.info(f"Configuration loaded and merged from {len(config_files)} files.")
-            # 清除类型化缓存
+            self._policy_payloads = policy_payloads
             self._typed_cache.clear()
+            self._settings_dirty = True
 
+            # Build and cache typed AppSettings without polluting merged_config
+            try:
+                self._settings = build_app_settings(
+                    self._config_data,
+                    policy_payloads=self._policy_payloads,
+                )
+                self._settings_dirty = False
+            except ConfigValidationError as exc:
+                self._settings = None
+                self._config_warnings.append(str(exc))
+                config_logger.warning(
+                    "Typed AppSettings validation failed during load (call validate_settings() for fail-fast): %s",
+                    exc,
+                )
+
+            config_logger.info(f"Configuration loaded from {len(config_files)} files.")
+
+        except ConfigValidationError as e:
+            error_code = (
+                ErrorCodes.CONFIG_FILE_NOT_FOUND
+                if e.errors and e.errors[0].get("type") == "missing"
+                else ErrorCodes.CONFIG_INVALID_FORMAT
+            )
+            raise ConfigurationError(str(e), error_code) from e
         except Exception as e:
             raise ConfigurationError(
                 f"Failed to load configuration: {e}",
                 ErrorCodes.CONFIG_LOAD_ERROR
             ) from e
+
+    def get_settings(self) -> AppSettings:
+        """Return the strongly-typed immutable ``AppSettings`` snapshot."""
+        if self._settings is None or self._settings_dirty:
+            self._settings = build_app_settings(
+                self._config_data,
+                policy_payloads=self._policy_payloads,
+            )
+            self._settings_dirty = False
+        return self._settings
+
+    def validate_settings(self, strict: bool = True) -> AppSettings:
+        """Validate current configuration into ``AppSettings`` (fail-fast when ``strict=True``)."""
+        if strict:
+            self._settings = build_app_settings(
+                self._config_data,
+                policy_payloads=self._policy_payloads,
+            )
+            self._settings_dirty = False
+            return self._settings
+        try:
+            return self.get_settings()
+        except ConfigValidationError as exc:
+            self._config_warnings.append(str(exc))
+            config_logger.warning("Non-strict settings validation fallback: %s", exc)
+            return AppSettings()
+
+    def get_database_path(self, domain: str) -> str:
+        """Return the configured SQLite database path for one of the 7 production domains."""
+        return self.get_settings().database.get_path(domain)
 
     def reload_config(self) -> None:
         """重新加载配置"""
@@ -402,6 +431,7 @@ class UnifiedConfigManager:
     def set(self, key: str, value: Any) -> None:
         """设置配置值"""
         self._config_data[key] = value
+        self._settings_dirty = True
         # 清除相关缓存
         if key in self._typed_cache:
             del self._typed_cache[key]
@@ -417,6 +447,8 @@ class UnifiedConfigManager:
             current = current[key]
 
         current[keys[-1]] = value
+        self._settings_dirty = True
+        self._typed_cache.clear()
 
     def __contains__(self, key: str) -> bool:
         """支持 'in' 操作符"""
@@ -494,7 +526,7 @@ class UnifiedConfigManager:
             try:
                 db_data = self.get_nested('database_config', {})
                 self._typed_cache['database_config'] = DatabaseConfig(
-                    db_path=db_data.get('db_path', 'data/quotes.db'),
+                    db_path=db_data.get('db_path', _DB_DEFAULTS.quotes_db_path),
                     backup_enabled=db_data.get('backup_enabled', True),
                     backup_interval_days=db_data.get('backup_interval_days', 7)
                 )
@@ -533,19 +565,17 @@ class UnifiedConfigManager:
 
         return self._typed_cache['telegram_config']
 
-    def get_exchange_rules(self) -> ExchangeRules:
-        """获取交易所规则配置（类型安全）"""
+    def get_exchange_rules(self) -> ExchangeRulesSettings:
+        """获取交易所规则强类型配置（兼容既有 .exchange_mapping/.symbol_rules/.symbol_start_with 属性）。"""
         if 'exchange_rules' not in self._typed_cache:
             try:
-                rules_data = self.get_nested('exchange_rules', {})
-                self._typed_cache['exchange_rules'] = ExchangeRules(
-                    exchange_mapping=rules_data.get('exchange_mapping', {}),
-                    symbol_rules=rules_data.get('symbol_rules', {}),
-                    symbol_start_with=rules_data.get('symbol_start_with', {})
-                )
-            except Exception as e:
+                self._typed_cache['exchange_rules'] = self.get_settings().exchange_rules
+            except ConfigValidationError as e:
                 config_logger.error(f"Failed to parse exchange rules: {e}")
-                self._typed_cache['exchange_rules'] = ExchangeRules()
+                rules_data = self.get_nested('exchange_rules', {})
+                self._typed_cache['exchange_rules'] = ExchangeRulesSettings.model_validate(
+                    rules_data if isinstance(rules_data, dict) else {}
+                )
 
         return self._typed_cache['exchange_rules']
 
@@ -679,24 +709,32 @@ class UnifiedConfigManager:
                 modules_data = self._build_research_modules_config(
                     research_data.get('modules', {})
                 )
+                # Read-through projection from canonical top-level futures/fx configs
+                # (keeps legacy callers working without mutating merged _config_data).
+                futures_cfg = self._config_data.get("futures_config")
+                if isinstance(futures_cfg, dict):
+                    modules_data["commodity_market_data"] = deepcopy(futures_cfg)
+                fx_cfg = self._config_data.get("fx_config")
+                if isinstance(fx_cfg, dict):
+                    modules_data["fx_market_data"] = deepcopy(fx_cfg)
 
                 storage = ResearchStorageConfig(
-                    db_path=storage_data.get('db_path', 'data/research.db'),
+                    db_path=storage_data.get('db_path', _DB_DEFAULTS.research_db_path),
                     shadow_mode=storage_data.get('shadow_mode', True),
                     attach_quotes_db=storage_data.get('attach_quotes_db', True),
-                    quotes_db_path=storage_data.get('quotes_db_path', 'data/quotes.db'),
+                    quotes_db_path=storage_data.get('quotes_db_path', _DB_DEFAULTS.quotes_db_path),
                     quotes_db_alias=storage_data.get('quotes_db_alias', 'quotes'),
                     financials_db_path=storage_data.get(
                         'financials_db_path',
-                        'data/financials.db',
+                        _DB_DEFAULTS.financials_db_path,
                     ),
                     valuation_db_path=storage_data.get(
                         'valuation_db_path',
-                        'data/valuation.db',
+                        _DB_DEFAULTS.valuation_db_path,
                     ),
                     interests_db_path=storage_data.get(
                         'interests_db_path',
-                        'data/interests.db',
+                        _DB_DEFAULTS.interests_db_path,
                     ),
                     filings_archive_root=storage_data.get(
                         'filings_archive_root',
@@ -752,104 +790,6 @@ class UnifiedConfigManager:
             )
         return modules
 
-    def _apply_independent_futures_config(self, config_data: Dict[str, Any]) -> None:
-        """Mirror standalone futures_config into the legacy research module path.
-
-        Existing callers read research_config.modules["commodity_market_data"].
-        Keep that API stable while allowing the futures domain to live in its own
-        config file. The standalone futures_config wins when duplicated.
-        """
-        futures_cfg = config_data.get("futures_config")
-        if not isinstance(futures_cfg, dict):
-            return
-        research_data = config_data.setdefault("research_config", {})
-        if not isinstance(research_data, dict):
-            self._config_warnings.append("research_config is not a dict; futures_config was not merged")
-            config_logger.warning("research_config is not a dict; futures_config was not merged")
-            return
-        modules = research_data.setdefault("modules", {})
-        if not isinstance(modules, dict):
-            self._config_warnings.append("research_config.modules is not a dict; futures_config was not merged")
-            config_logger.warning("research_config.modules is not a dict; futures_config was not merged")
-            return
-        legacy_cfg = modules.get("commodity_market_data")
-        if isinstance(legacy_cfg, dict) and legacy_cfg:
-            duplicate_paths = self._find_duplicate_config_paths(legacy_cfg, futures_cfg)
-            warning = (
-                "futures_config duplicates research_config.modules.commodity_market_data; "
-                "futures_config values take precedence"
-            )
-            if duplicate_paths:
-                warning = f"{warning}: {', '.join(duplicate_paths[:12])}"
-                if len(duplicate_paths) > 12:
-                    warning = f"{warning}, ..."
-            self._config_warnings.append(warning)
-            config_logger.warning(warning)
-            modules["commodity_market_data"] = self._deep_merge_dict(legacy_cfg, futures_cfg)
-            return
-        modules["commodity_market_data"] = deepcopy(futures_cfg)
-
-    def _apply_independent_fx_config(self, config_data: Dict[str, Any]) -> None:
-        """Mirror standalone fx_config into the research module path.
-
-        FX is a research data domain with its own config file and storage, but
-        runtime callers should use research_config.modules["fx_market_data"] just
-        like futures callers use the commodity-market module bridge.
-        """
-        fx_cfg = config_data.get("fx_config")
-        if not isinstance(fx_cfg, dict):
-            return
-        research_data = config_data.setdefault("research_config", {})
-        if not isinstance(research_data, dict):
-            self._config_warnings.append("research_config is not a dict; fx_config was not merged")
-            config_logger.warning("research_config is not a dict; fx_config was not merged")
-            return
-        modules = research_data.setdefault("modules", {})
-        if not isinstance(modules, dict):
-            self._config_warnings.append("research_config.modules is not a dict; fx_config was not merged")
-            config_logger.warning("research_config.modules is not a dict; fx_config was not merged")
-            return
-        legacy_cfg = modules.get("fx_market_data")
-        if isinstance(legacy_cfg, dict) and legacy_cfg:
-            duplicate_paths = self._find_duplicate_config_paths(legacy_cfg, fx_cfg)
-            warning = (
-                "fx_config duplicates research_config.modules.fx_market_data; "
-                "fx_config values take precedence"
-            )
-            if duplicate_paths:
-                warning = f"{warning}: {', '.join(duplicate_paths[:12])}"
-                if len(duplicate_paths) > 12:
-                    warning = f"{warning}, ..."
-            self._config_warnings.append(warning)
-            config_logger.warning(warning)
-            modules["fx_market_data"] = self._deep_merge_dict(legacy_cfg, fx_cfg)
-            return
-        modules["fx_market_data"] = deepcopy(fx_cfg)
-
-    @classmethod
-    def _find_duplicate_config_paths(
-        cls,
-        left: Dict[str, Any],
-        right: Dict[str, Any],
-        *,
-        prefix: str = "",
-    ) -> List[str]:
-        duplicates: List[str] = []
-        for key, value in right.items():
-            if key not in left:
-                continue
-            path = f"{prefix}.{key}" if prefix else str(key)
-            duplicates.append(path)
-            if isinstance(value, dict) and isinstance(left.get(key), dict):
-                duplicates.extend(
-                    cls._find_duplicate_config_paths(
-                        left[key],
-                        value,
-                        prefix=path,
-                    )
-                )
-        return duplicates
-
     @classmethod
     def _deep_merge_dict(
         cls,
@@ -879,7 +819,7 @@ class UnifiedConfigManager:
 
     def get_data_dir(self) -> str:
         """获取数据目录"""
-        return self.get_nested('data_config.data_dir', 'data')
+        return self.get_settings().data.data_dir
 
     def save_config(self, file_path: Optional[str] = None) -> None:
         """保存配置到文件"""
@@ -909,11 +849,13 @@ class UnifiedConfigManager:
     def update_from_dict(self, config_dict: Dict[str, Any]) -> None:
         """从字典更新配置"""
         self._config_data.update(config_dict)
+        self._settings_dirty = True
         self._typed_cache.clear()  # 清除缓存
         config_logger.info("Configuration updated from dict")
 
     def clear_cache(self) -> None:
         """清除类型化配置缓存"""
+        self._settings_dirty = True
         self._typed_cache.clear()
         config_logger.debug("Configuration cache cleared")
 

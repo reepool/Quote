@@ -5,6 +5,8 @@ from __future__ import annotations
 from datetime import date, timedelta
 from typing import Any, Dict, Optional
 
+from utils.config_manager import config_manager
+
 from .models import coerce_date
 
 
@@ -214,7 +216,7 @@ def resolve_repair_window(
     if (
         mode in {"historical_backfill", "dry_run"}
         and instrument_type == "stock"
-        and exchange in {"SSE", "SZSE", "BSE"}
+        and exchange in set(config_manager.get_exchange_rules().a_share_exchanges)
         and is_active in (False, 0, "0")
         and not delisted
         and status not in {"active", "active_quote"}

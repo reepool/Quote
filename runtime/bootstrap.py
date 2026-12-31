@@ -10,7 +10,7 @@ import sys
 from dataclasses import dataclass
 from enum import Enum
 from pathlib import Path
-from typing import Any, FrozenSet, Optional, Set
+from typing import Any, FrozenSet, Iterable, Optional, Set
 
 logger = logging.getLogger("runtime.bootstrap")
 
@@ -61,6 +61,110 @@ class RuntimeCapabilities:
             load_progress=True,
             read_only_storage=False,
         )
+
+    @classmethod
+    def for_domains(
+        cls,
+        domains: Iterable[str],
+        *,
+        include_data_sources: bool = False,
+        seed_master_data: bool = False,
+        load_progress: bool = False,
+        read_only_storage: bool = False,
+    ) -> "RuntimeCapabilities":
+        """Build declarative capabilities restricted to the given domain names."""
+        normalized = frozenset(
+            item.strip() for item in (str(d) for d in domains) if item.strip()
+        )
+        return cls(
+            domains=normalized,
+            include_data_sources=include_data_sources,
+            seed_master_data=seed_master_data,
+            load_progress=load_progress,
+            read_only_storage=read_only_storage,
+        )
+
+
+_DOMAIN_STORAGE_INITIALIZERS: dict[str, tuple[str, str]] = {
+    "company_profile": ("research_storage", "_initialize_research_storage"),
+}
+
+
+def validate_startup_config(config_dir: str | Path = "config") -> Any:
+    """Run fail-fast typed config validation when ``config.schemas`` is available."""
+    import importlib.util
+
+    if importlib.util.find_spec("config.schemas") is None:
+        logger.debug("[Runtime] config.schemas not available; skipping typed config check")
+        return None
+    from config import schemas as config_schemas
+
+    validator = getattr(config_schemas, "validate_config_directory", None)
+    if not callable(validator):
+        logger.debug("[Runtime] config.schemas.validate_config_directory missing; skipping")
+        return None
+    return validator(config_dir)
+
+
+def run_config_check(config_dir: str = "config", as_json: bool = False) -> int:
+    """Lazily validate configuration directory via ``config.schemas`` and return exit code."""
+    import importlib.util
+    import json
+
+    if importlib.util.find_spec("config.schemas") is None:
+        payload = {
+            "ok": False,
+            "config_dir": config_dir,
+            "error": "config.schemas module is not available",
+            "errors": ["config.schemas.validate_config_directory is not installed"],
+        }
+        print(
+            json.dumps(payload, ensure_ascii=False, indent=2)
+            if as_json
+            else f"配置校验失败: {payload['error']}",
+            file=sys.stdout if as_json else sys.stderr,
+        )
+        return 1
+    from config.schemas import validate_config_directory
+
+    try:
+        result = validate_config_directory(config_dir)
+    except Exception as exc:
+        payload = {"ok": False, "config_dir": config_dir, "error": str(exc), "errors": [str(exc)]}
+        print(
+            json.dumps(payload, ensure_ascii=False, indent=2)
+            if as_json
+            else f"配置校验失败: {exc}",
+            file=sys.stdout if as_json else sys.stderr,
+        )
+        return 1
+    if hasattr(result, "model_dump"):
+        dumped = result.model_dump(mode="json")
+        ok = bool(dumped.get("ok", dumped.get("valid", not dumped.get("errors"))))
+        data = {
+            "ok": ok,
+            "config_dir": config_dir,
+            "sections": sorted(dumped.keys()),
+            "scheduler_jobs": len((dumped.get("scheduler") or {}).get("jobs") or {}),
+            "retired_jobs": len((dumped.get("scheduler") or {}).get("retired_jobs") or {}),
+            "policies": sorted(
+                k for k, v in (dumped.get("policies") or {}).items() if v is not None
+            ),
+            "errors": list(dumped.get("errors") or []),
+        }
+    elif isinstance(result, dict):
+        data = dict(result)
+        ok = bool(data.get("ok", data.get("valid", not data.get("errors"))))
+    else:
+        ok = True
+        data = {"ok": True, "config_dir": config_dir, "result": str(result)}
+    if as_json:
+        print(json.dumps(data, ensure_ascii=False, indent=2))
+    elif ok:
+        print(f"配置校验通过: {config_dir}")
+    else:
+        print(f"配置校验失败: {config_dir} -> {data.get('errors', data)}", file=sys.stderr)
+    return 0 if ok else 1
 
 
 def _accepts_keyword(func: Any, keyword: str) -> bool:
@@ -435,16 +539,17 @@ class AppRuntime:
             eff_caps = capabilities or RuntimeCapabilities.default_for_mode(target_mode)
             dm = self._resolve_data_manager(data_manager)
 
-            if eff_caps.domains == frozenset({"company_profile"}):
-                if "company_profile" in self._initialized_components and self.initialized:
+            if eff_caps.domains and eff_caps.domains <= frozenset(_DOMAIN_STORAGE_INITIALIZERS):
+                pending_domains = sorted(eff_caps.domains - self._initialized_components)
+                if not pending_domains and self.initialized:
                     return self
-                if getattr(dm, "research_storage", None) is None or (
-                    "company_profile" not in self._initialized_components
-                ):
-                    dm._initialize_research_storage()
-                if getattr(dm, "research_storage", None) is None:
-                    raise RuntimeError("research storage is not initialized")
-                self._initialized_components.add("company_profile")
+                for domain in sorted(eff_caps.domains):
+                    attr_name, init_method = _DOMAIN_STORAGE_INITIALIZERS[domain]
+                    if getattr(dm, attr_name, None) is None or domain not in self._initialized_components:
+                        getattr(dm, init_method)()
+                    if getattr(dm, attr_name, None) is None:
+                        raise RuntimeError(f"{domain} storage ({attr_name}) is not initialized")
+                    self._initialized_components.add(domain)
                 if not self.initialized:
                     self.mode = target_mode
                     self.capabilities = eff_caps
@@ -484,6 +589,13 @@ class AppRuntime:
             from utils.llm import load_project_environment
 
             load_project_environment()
+            if not self.initialized and os.environ.get("QUOTE_CONFIG_CHECK", "1").strip().lower() not in {
+                "0",
+                "false",
+                "no",
+                "off",
+            }:
+                validate_startup_config()
 
             dm_mode = (
                 "readonly_api"
@@ -561,9 +673,7 @@ class AppRuntime:
             if not db_path:
                 from utils import config_manager
 
-                db_path = config_manager.get_nested(
-                    "database_config.db_path", "data/quotes.db"
-                )
+                db_path = config_manager.get_database_path("quotes")
         resolved = _normalize_store_path(db_path)
         if (
             self._backtest_quote_store is not None

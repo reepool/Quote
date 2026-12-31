@@ -2628,6 +2628,50 @@
           "limit": 0
         }
       }
+    },
+    "retired_jobs": {
+      "business_profile_daily_incremental": {
+        "lifecycle_state": "retired",
+        "replacement": "company_profile_common_core",
+        "reason": "is disconnected; use company_profile_common_core",
+        "notice": "当前入口只有 `company_profile_common_core`。"
+      },
+      "business_profile_backfill": {
+        "lifecycle_state": "retired",
+        "replacement": "company_profile_common_core",
+        "reason": "is disconnected; use company_profile_common_core",
+        "notice": "当前入口只有 `company_profile_common_core`。"
+      },
+      "business_profile_backfill_control": {
+        "lifecycle_state": "retired",
+        "replacement": "company_profile_common_core",
+        "reason": "is disconnected; use company_profile_common_core",
+        "notice": "当前入口只有 `company_profile_common_core`。"
+      },
+      "business_profile_semantic_repair": {
+        "lifecycle_state": "retired",
+        "replacement": "company_profile_common_core",
+        "reason": "is disconnected; use company_profile_common_core",
+        "notice": "当前入口只有 `company_profile_common_core`。"
+      },
+      "company_profile_shadow_sync": {
+        "lifecycle_state": "retired",
+        "replacement": "company_profile_common_core",
+        "reason": "is disconnected; use company_profile_common_core",
+        "notice": "当前入口只有 `company_profile_common_core`。"
+      },
+      "business_profile_structured_sync": {
+        "lifecycle_state": "retired",
+        "replacement": "company_profile_common_core",
+        "reason": "is disconnected; use company_profile_common_core",
+        "notice": "当前入口只有 `company_profile_common_core`。"
+      },
+      "business_profile_unit_rule_control": {
+        "lifecycle_state": "retired",
+        "replacement": "company_profile_common_core",
+        "reason": "is disconnected; use company_profile_common_core",
+        "notice": "当前入口只有 `company_profile_common_core`。"
+      }
     }
   }
 }

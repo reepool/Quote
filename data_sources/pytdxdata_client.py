@@ -30,11 +30,27 @@ pytdxdata_logger = logging.getLogger("pytdxdata_source")
 DEFAULT_CACHE_DIR = "data/runtime/pytdxdata"
 DEFAULT_ALLOWED_EXCHANGES: frozenset[str] = frozenset({"SSE", "SZSE", "BSE"})
 
+def _load_health_probe_symbols() -> tuple[tuple[str, int, str], ...]:
+    from utils.config_manager import config_manager
+
+    provider = config_manager.get_settings().data_sources.get_provider("pytdxdata")
+    items: list[tuple[str, int, str]] = []
+    for raw in (provider.probe_symbols if provider else ()):
+        parts = str(raw).strip().upper().split(".", 1)
+        if len(parts) != 2:
+            continue
+        code, suffix = parts
+        if suffix == "SH":
+            items.append((f"sh{code}", 1, code))
+        elif suffix == "SZ":
+            items.append((f"sz{code}", 0, code))
+        elif suffix == "BJ":
+            items.append((f"bj{code}", 2, code))
+    return tuple(items)
+
+
 # 流动性探针标的: (pytdxdata symbol, market_int, code)
-HEALTH_PROBE_SYMBOLS: tuple[tuple[str, int, str], ...] = (
-    ("sh600000", 1, "600000"),
-    ("sz000001", 0, "000001"),
-)
+HEALTH_PROBE_SYMBOLS: tuple[tuple[str, int, str], ...] = _load_health_probe_symbols()
 
 # Quote 交易所后缀 -> 规范交易所名
 SUFFIX_TO_EXCHANGE: dict[str, str] = {
@@ -534,7 +550,7 @@ class PytdxDataRuntime:
 
         from pytdxdata.models import Adjust, KlinePeriod
 
-        for psym, market, code in HEALTH_PROBE_SYMBOLS:
+        for psym, market, code in (_load_health_probe_symbols() or HEALTH_PROBE_SYMBOLS):
             try:
                 await self.invalidate_cache("kline", market=market, code=code)
                 bars = await self._client.get_bars(

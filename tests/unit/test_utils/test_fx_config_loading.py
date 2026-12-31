@@ -42,15 +42,19 @@ def test_fx_config_merges_into_research_module_path(tmp_path):
     )
 
     manager = UnifiedConfigManager(str(tmp_path))
+    # Stage 3B: duplicate mirror bridge removed; canonical fx_config is projected read-through.
+    assert not hasattr(manager, "_apply_independent_fx_config")
+    assert manager.get_settings().fx.storage.database == "data/fx.db"
+    assert manager.get_database_path("fx") == "data/fx.db"
+
     research_config = manager.get_research_config()
     module_cfg = research_config.modules["fx_market_data"]
 
     assert module_cfg["enabled"] is True
     assert module_cfg["storage"]["database"] == "data/fx.db"
-    assert module_cfg["quality"]["max_stale_observation_days"] == 10
     assert module_cfg["quality"]["source_conflict_tolerance_pct"] == 0.01
     assert module_cfg["download_scopes"][0]["scope_id"] == "rmb_core"
-    assert any("fx_config duplicates" in item for item in manager.get_warnings())
+    assert "max_stale_observation_days" not in module_cfg["quality"]
 
 
 def test_fx_rate_tasks_have_governance_prerequisites():

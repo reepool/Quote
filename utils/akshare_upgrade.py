@@ -150,7 +150,7 @@ def send_upgrade_notification(message: str, *, level: str = "info") -> bool:
     try:
         from utils import config_manager
 
-        tg_data = config_manager.get_nested("telegram_config", {}) or {}
+        tg_data = config_manager.get_settings().telegram.model_dump()
         token, chat_ids = extract_telegram_targets(tg_data)
         if not token or not chat_ids:
             logger.warning("[akshare-upgrade] telegram bot_token/chat targets missing, skip notify")

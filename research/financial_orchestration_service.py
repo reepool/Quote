@@ -302,7 +302,7 @@ class FinancialOrchestrationService:
         rolling_quarters: int = 10,
         baseline_report_period: str = "2024Q1",
         latest_report_period: Optional[str] = None,
-        db_path: str = "data/financials.db",
+        db_path: Optional[str] = None,
         log_dir: Optional[str] = None,
         limit_per_exchange: Optional[int] = None,
         batch_size: int = 20,
@@ -360,9 +360,10 @@ class FinancialOrchestrationService:
             root=DEFAULT_SCHEDULER_LOG_ROOT,
             now=get_shanghai_time(),
         )
+        resolved_db_path = db_path or config_manager.get_database_path("financials")
         return await run_full_import(
             log_dir=target_log_dir,
-            db_path=Path(db_path),
+            db_path=Path(resolved_db_path),
             report_periods=resolved_periods,
             exchanges=exchanges or list(DEFAULT_EXCHANGES),
             limit_per_exchange=limit_per_exchange,

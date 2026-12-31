@@ -160,8 +160,10 @@ class AkShareSource(BaseDataSource):
 
             # 安全加载配置（A 股路径）
             try:
-                start_rules = config_manager.get_nested("exchange_rules.symbol_start_with")
-                supported_regions = config_manager.get_nested("data_sources_config.akshare.exchanges_supported")
+                settings = config_manager.get_settings()
+                start_rules = settings.exchange_rules.symbol_start_with
+                akshare_cfg = settings.data_sources.get_provider("akshare")
+                supported_regions = akshare_cfg.exchanges_supported if akshare_cfg else []
             except Exception as config_error:
                 akshare_logger.error(f"[{self.name}] Failed to load config: {config_error}")
                 return []
@@ -1108,10 +1110,8 @@ class AkShareSource(BaseDataSource):
 
     def _get_hk_factor_config(self) -> Dict[str, Any]:
         """读取港股因子算法配置，缺失项使用安全默认值。"""
-        configured = config_manager.get_nested(
-            "data_sources_config.akshare.hk_adjustment_factors",
-            {},
-        )
+        akshare_cfg = config_manager.get_settings().data_sources.get_provider("akshare")
+        configured = getattr(akshare_cfg, "hk_adjustment_factors", {}) if akshare_cfg else {}
         if not isinstance(configured, dict):
             configured = {}
 
@@ -1125,10 +1125,8 @@ class AkShareSource(BaseDataSource):
 
     def _get_a_share_factor_config(self) -> Dict[str, Any]:
         """读取 A 股新浪因子请求配置，缺失项使用安全默认值。"""
-        configured = config_manager.get_nested(
-            "data_sources_config.akshare.a_share_adjustment_factors",
-            {},
-        )
+        akshare_cfg = config_manager.get_settings().data_sources.get_provider("akshare")
+        configured = getattr(akshare_cfg, "a_share_adjustment_factors", {}) if akshare_cfg else {}
         if not isinstance(configured, dict):
             configured = {}
 

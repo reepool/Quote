@@ -309,6 +309,15 @@
       "exchanges_supported": [
         "a_stock"
       ],
+      "probe_symbols": [
+        "600000.SH",
+        "000001.SZ"
+      ],
+      "xdxr_probe_symbols": {
+        "SSE": "600519.SH",
+        "SZSE": "000001.SZ",
+        "BSE": "920122.BJ"
+      },
       "connection_pool_size": 3,
       "connection_timeout_sec": 10,
       "ip_refresh_interval_hours": 24,
@@ -323,6 +332,10 @@
       "enabled": true,
       "exchanges_supported": [
         "a_stock"
+      ],
+      "probe_symbols": [
+        "600000.SH",
+        "000001.SZ"
       ],
       "timeout_sec": 5.0,
       "pool_min": 3,
@@ -343,6 +356,9 @@
       "enabled": true,
       "exchanges_supported": [
         "a_stock"
+      ],
+      "probe_symbols": [
+        "600000.SH"
       ],
       "connection_timeout_sec": 10,
       "retry_times": 3,
@@ -464,6 +480,11 @@
     },
     "yfinance": {
       "enabled": true,
+      "probe_symbols": [
+        "AAPL",
+        "00700.HK",
+        "000001.SS"
+      ],
       "proxy_patch": {
         "enabled": true,
         "gateway": "101.201.173.125",

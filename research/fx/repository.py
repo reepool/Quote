@@ -42,9 +42,16 @@ class FxStorageManager:
     """SQLite-backed storage for FX-domain research data."""
 
     def __init__(self, research_config: ResearchConfig, db_path: Optional[str] = None):
+        from utils.config_manager import config_manager
+
         module_cfg = research_config.modules.get("fx_market_data", {})
         storage_cfg = module_cfg.get("storage", {}) if isinstance(module_cfg, dict) else {}
-        self.db_path = db_path or storage_cfg.get("database") or storage_cfg.get("db_path") or "data/fx.db"
+        self.db_path = (
+            db_path
+            or storage_cfg.get("database")
+            or storage_cfg.get("db_path")
+            or config_manager.get_database_path("fx")
+        )
         self.change_watermark_config = (
             module_cfg.get("change_watermark", {}) if isinstance(module_cfg, dict) else {}
         )

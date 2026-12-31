@@ -12,6 +12,7 @@ from collections import Counter
 from datetime import date, timedelta
 from typing import Any, Callable, Dict, List, Optional, Set, Tuple
 
+from utils.config_manager import config_manager
 from utils.date_utils import get_shanghai_time
 
 from .models import DataGapInfo, coerce_date, date_text
@@ -725,7 +726,7 @@ class RepairUniverseGovernor:
                 )
                 or (
                     instrument_type == "stock"
-                    and exchange in {"SSE", "SZSE", "BSE"}
+                    and exchange in set(config_manager.get_exchange_rules().a_share_exchanges)
                     and instrument.get("is_active") in (False, 0, "0")
                     and not coerce_date(instrument.get("delisted_date"))
                     and str(instrument.get("status") or "").lower() not in {"active", "active_quote"}

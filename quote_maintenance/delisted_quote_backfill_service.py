@@ -13,6 +13,7 @@ from collections import Counter
 from datetime import date, datetime
 from typing import Any, Callable, Dict, List, Mapping, Optional, Union
 
+from utils.config_manager import config_manager
 from utils.date_utils import get_shanghai_time
 
 from .master_service_common import MasterServiceBase, date_from_any, date_text
@@ -139,7 +140,7 @@ class DelistedQuoteBackfillService(MasterServiceBase):
             'dry_run': bool(dry_run),
             'started_at': started_at.isoformat(),
             'filters': {
-                'exchanges': exchanges or ['SSE', 'SZSE', 'BSE'],
+                'exchanges': exchanges or list(config_manager.get_exchange_rules().a_share_exchanges),
                 'delisted_year_start': delisted_year_start,
                 'delisted_year_end': delisted_year_end,
                 'delisted_start_date': self._date_text(delisted_start_date),

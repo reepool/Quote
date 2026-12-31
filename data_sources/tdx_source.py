@@ -71,7 +71,15 @@ DEFAULT_HQ_HOSTS: list[dict[str, Any]] = [
 ]
 
 KLINE_TYPE_DAILY = 9
-DAILY_PROBE_SYMBOLS: tuple[tuple[int, str], ...] = ((1, "600000"), (0, "000001"))
+def _load_daily_probe_symbols() -> tuple[tuple[int, str], ...]:
+    from utils.config_manager import config_manager
+
+    p = config_manager.get_settings().data_sources.get_provider("pytdx")
+    m = {"SH": 1, "SZ": 0, "BJ": 2}
+    return tuple((m[s], c) for r in (p.probe_symbols if p else ()) for c, s in [str(r).strip().upper().split(".", 1)] if s in m)
+
+
+DAILY_PROBE_SYMBOLS: tuple[tuple[int, str], ...] = _load_daily_probe_symbols()
 UNREACHABLE_LATENCY_MS = 9999.0
 NO_SELECTABLE_HOST_ERROR = "pytdx 无法连接任何服务器"
 _PROBE_STATUS_ORDER = (
@@ -229,7 +237,7 @@ def first_parseable_daily_bars(api: TdxHq_API) -> list | None:
     Empty or unparseable on the first symbol tries the second. A transport
     failure does not continue on this socket.
     """
-    for market, code in DAILY_PROBE_SYMBOLS:
+    for market, code in (_load_daily_probe_symbols() or DAILY_PROBE_SYMBOLS):
         try:
             bars = api.get_security_bars(KLINE_TYPE_DAILY, market, code, 0, 1)
         except Exception:
@@ -678,7 +686,7 @@ class TdxIPManager:
                     latency_ms=UNREACHABLE_LATENCY_MS, status="unreachable",
                 )
 
-            for market, code in DAILY_PROBE_SYMBOLS:
+            for market, code in (_load_daily_probe_symbols() or DAILY_PROBE_SYMBOLS):
                 if tracker.stopped or time.monotonic() >= deadline:
                     return IPEntry(
                         ip=ip, port=port, name=name,

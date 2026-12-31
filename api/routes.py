@@ -19,6 +19,7 @@ from utils.validation import QueryValidator, DataValidator
 from utils.date_utils import DateUtils, get_shanghai_time
 from .models import *
 from .data_query_contract import DataQueryRoute, invalid_query
+from .route_profiles import (BUSINESS_PROFILE_CANDIDATE_POLICY, BUSINESS_PROFILE_HISTORY_POLICY, COMMODITY_EXPOSURES_CANDIDATE_POLICY, with_route_policy)
 from research.backtest_data.catalog import load_default_catalog
 from research.backtest_data.quote_store import BacktestQuoteStore
 from research.backtest_data.financial_store import FinancialVintageStore
@@ -51,9 +52,7 @@ def _normalize_optional_query(value, default=None):
 def _backtest_quotes_store() -> BacktestQuoteStore:
     from runtime.bootstrap import get_app_runtime
     db = getattr(getattr(data_manager, "db_ops", None), "db", None)
-    db_path = getattr(db, "db_path", None) or config_manager.get_nested(
-        "database_config.db_path", "data/quotes.db"
-    )
+    db_path = getattr(db, "db_path", None) or config_manager.get_database_path("quotes")
     return get_app_runtime().get_backtest_quote_store(db_path)
 
 def _backtest_financial_store() -> FinancialVintageStore:
@@ -197,9 +196,7 @@ async def get_financial_facts_as_of(
 def _pit_panel_store() -> FinancialPitPanelStore:
     """Build the PIT panel store (API entry forwards only; module owns writes)."""
     research_config = config_manager.get_research_config()
-    quotes_db_path = config_manager.get_nested(
-        "database_config.db_path", "data/quotes.db"
-    )
+    quotes_db_path = config_manager.get_database_path("quotes")
     store = FinancialPitPanelStore(
         research_config.storage.financials_db_path,
         quotes_db_path=quotes_db_path,
@@ -1215,11 +1212,8 @@ async def get_research_company_profile(
         )
 
 
-@router.get(
-    "/research/company/{instrument_id}/business-profile",
-    response_model=ResearchCompanyBusinessProfileResponse,
-    tags=["Research"],
-)
+@router.get("/research/company/{instrument_id}/business-profile", response_model=ResearchCompanyBusinessProfileResponse, tags=["Research"])
+@with_route_policy(BUSINESS_PROFILE_CANDIDATE_POLICY)
 async def get_research_company_business_profile(
     instrument_id: str,
     as_of_date: Optional[date] = Query(None, description="估值日/数据可得日截止"),
@@ -1252,11 +1246,8 @@ async def get_research_company_business_profile(
         )
 
 
-@router.get(
-    "/research/company/{instrument_id}/business-profile/history",
-    response_model=ResearchCompanyBusinessProfileHistoryResponse,
-    tags=["Research"],
-)
+@router.get("/research/company/{instrument_id}/business-profile/history", response_model=ResearchCompanyBusinessProfileHistoryResponse, tags=["Research"])
+@with_route_policy(BUSINESS_PROFILE_HISTORY_POLICY)
 async def get_research_company_business_profile_history(
     instrument_id: str,
     limit: int = Query(5000, ge=1, le=10000),
@@ -1277,11 +1268,8 @@ async def get_research_company_business_profile_history(
         )
 
 
-@router.get(
-    "/research/company/{instrument_id}/commodity-exposures",
-    response_model=ResearchCompanyCommodityExposureResponse,
-    tags=["Research"],
-)
+@router.get("/research/company/{instrument_id}/commodity-exposures", response_model=ResearchCompanyCommodityExposureResponse, tags=["Research"])
+@with_route_policy(COMMODITY_EXPOSURES_CANDIDATE_POLICY)
 async def get_research_company_commodity_exposures(
     instrument_id: str,
     as_of_date: Optional[date] = Query(None, description="估值日/数据可得日截止"),

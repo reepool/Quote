@@ -4,61 +4,33 @@ from __future__ import annotations
 
 from hashlib import sha256
 import json
+from pathlib import Path
 from typing import Any, Dict, Mapping, Sequence
 import unicodedata
 
+from config.schemas.policies import CorporateActionRulesPolicy
 
-POLICY_VERSION = "cninfo_non_xdxr_operator_decision_v1"
-REVIEWER = "operator_cninfo_non_xdxr_20260808"
-EXPECTED_DECISION_COUNT = 3
-EXPECTED_MANIFEST_HASH = (
-    "7e6b0be1c25b72c0e783fc6a1e865e4b"
-    "1836ed7349f28170033287adad4848fc"
+
+_RULES_CONFIG_PATH = (
+    Path(__file__).resolve().parents[1] / "config" / "corporate_action_rules.json"
 )
 
-FROZEN_DECISIONS: tuple[Dict[str, str], ...] = (
-    {
-        "announcement_key": "cninfo:1225459113",
-        "source_announcement_id": "1225459113",
-        "instrument_id": "000652.SZ",
-        "expected_title": (
-            "关于控股子公司泰达环保实施市场化债转股的进展公告"
-        ),
-        "decision": "non_xdxr",
-        "decision_basis": (
-            "subsidiary_market_debt_to_equity_no_listed_share_capital_change"
-        ),
-        "reviewer": REVIEWER,
-        "approved_at": "2026-08-08",
-    },
-    {
-        "announcement_key": "cninfo:1225461628",
-        "source_announcement_id": "1225461628",
-        "instrument_id": "603169.SH",
-        "expected_title": (
-            "兰石重装关于收到业绩补偿款暨业绩承诺履行完毕的公告"
-        ),
-        "decision": "non_xdxr",
-        "decision_basis": (
-            "cash_performance_compensation_no_listed_share_capital_change"
-        ),
-        "reviewer": REVIEWER,
-        "approved_at": "2026-08-08",
-    },
-    {
-        "announcement_key": "cninfo:1225682148",
-        "source_announcement_id": "1225682148",
-        "instrument_id": "000034.SZ",
-        "expected_title": (
-            "关于关联共同投资进展暨实施业绩补偿的公告"
-        ),
-        "decision": "non_xdxr",
-        "decision_basis": (
-            "unlisted_target_equity_compensation_no_listed_share_capital_change"
-        ),
-        "reviewer": REVIEWER,
-        "approved_at": "2026-11-21",
-    },
+
+def _load_corporate_action_rules(
+    config_path: Path = _RULES_CONFIG_PATH,
+) -> CorporateActionRulesPolicy:
+    """Load and validate frozen CNInfo non-XDXR operator decisions from JSON."""
+    payload = json.loads(config_path.read_text(encoding="utf-8"))
+    return CorporateActionRulesPolicy.model_validate(payload)
+
+
+_LOADED_RULES = _load_corporate_action_rules()
+POLICY_VERSION: str = _LOADED_RULES.policy_version
+REVIEWER: str = _LOADED_RULES.reviewer
+EXPECTED_DECISION_COUNT: int = _LOADED_RULES.expected_decision_count
+EXPECTED_MANIFEST_HASH: str = _LOADED_RULES.expected_manifest_hash
+FROZEN_DECISIONS: tuple[Dict[str, str], ...] = tuple(
+    item.model_dump() for item in _LOADED_RULES.frozen_decisions
 )
 
 

@@ -234,7 +234,9 @@ class RangeBackfillMixin:
             raise ValueError(f"end_date {end_date} is earlier than start_date {start_date}")
 
         if exchanges is None:
-            exchanges = ["SSE", "SZSE", "BSE"]
+            from utils.config_manager import config_manager
+
+            exchanges = list(config_manager.get_exchange_rules().a_share_exchanges)
         if instrument_types is None:
             instrument_types = self.data_config.get("instrument_types", ["stock", "index"])
 
@@ -352,7 +354,9 @@ class RangeBackfillMixin:
                                 range_assessment.blockers
                             )
 
-                is_a_stock = exchange in ("SSE", "SZSE", "BSE")
+                from utils.config_manager import config_manager
+
+                is_a_stock = exchange in config_manager.get_exchange_rules().a_share_exchanges
                 range_fetch_start = (
                     start_date - timedelta(days=1)
                     if is_a_stock

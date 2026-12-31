@@ -47,7 +47,8 @@ class TushareSource(BaseDataSource):
             tushare_logger.info("Initializing Tushare data source")
 
             # 从配置获取token
-            self.token = config_manager.get_nested('data_sources_config.tushare.token', None)
+            tushare_cfg = config_manager.get_settings().data_sources.get_provider('tushare')
+            self.token = (tushare_cfg.token if tushare_cfg else None) or None
             if not self.token:
                 # 尝试从环境变量获取
                 import os

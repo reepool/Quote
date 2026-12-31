@@ -147,6 +147,28 @@ class AdjustmentFactorSyncService:
         self._target_dates_builder = target_dates_builder
         self._source_factory_provider = source_factory_provider
 
+    def _get_factor_routing_flag(
+        self, exchange: str, flag_name: str, default: bool = True
+    ) -> bool:
+        if hasattr(self.config, "get_settings"):
+            return bool(
+                self.config.get_settings()
+                .routing.factor.get(exchange, {})
+                .get(flag_name, default)
+            )
+        return bool(
+            self.config.get_nested(
+                f"routing.factor.{exchange}.{flag_name}", default
+            )
+        )
+
+    def _get_exchange_rules(self) -> Any:
+        if hasattr(self.config, "get_exchange_rules"):
+            return self.config.get_exchange_rules()
+        from config.schemas.data_sources import ExchangeRulesSettings
+
+        return ExchangeRulesSettings()
+
     def _invalidate_factor_cache(
         self, instrument_id: Optional[str] = None
     ) -> None:
@@ -301,9 +323,8 @@ class AdjustmentFactorSyncService:
             if len(values) < 10:
                 values.append(sample)
 
-        daily_sync_enabled = self.config.get_nested(
-            f"routing.factor.{exchange}.daily_sync_enabled",
-            True,
+        daily_sync_enabled = self._get_factor_routing_flag(
+            exchange, "daily_sync_enabled", True
         )
         if sync_reason == "daily" and not daily_sync_enabled:
             logger.info(
@@ -320,7 +341,7 @@ class AdjustmentFactorSyncService:
         if not skip_filter:
             # 港股/美股暂不支持精准除权除息查询 (stock_fhps_em 仅限 A 股)
             # 自动切换为全量同步模式
-            if exchange not in ("SSE", "SZSE", "BSE"):
+            if exchange not in self._get_exchange_rules().a_share_exchanges:
                 logger.info(
                     "[AdjustmentFactorSync] Phase 2: exchange=%s not A-stock, "
                     "skipping ex-dividend filter, using full sync",
@@ -891,9 +912,10 @@ class AdjustmentFactorSyncService:
     ) -> Dict[str, Any]:
         """Weekly full adjustment-factor sync across active equity markets."""
         if exchanges is None:
-            exchanges = ["SSE", "SZSE", "BSE"]
+            rules = self._get_exchange_rules()
+            exchanges = list(rules.a_share_exchanges)
             if self.config.get_nested("data_sources.hk_stock.enabled", False):
-                exchanges.append("HKEX")
+                exchanges.extend(rules.hkex_exchanges)
 
         end_date = date.today()
         start_date = end_date - timedelta(days=days_back)
@@ -915,9 +937,8 @@ class AdjustmentFactorSyncService:
 
         for exchange in exchanges:
             try:
-                maintenance_sync_enabled = self.config.get_nested(
-                    f"routing.factor.{exchange}.maintenance_sync_enabled",
-                    True,
+                maintenance_sync_enabled = self._get_factor_routing_flag(
+                    exchange, "maintenance_sync_enabled", True
                 )
                 if not maintenance_sync_enabled:
                     logger.info(
@@ -988,11 +1009,12 @@ class AdjustmentFactorSyncService:
             raise ValueError(f"Unsupported factor backfill mode: {mode}")
 
         if exchanges is None:
-            exchanges = ["SSE", "SZSE", "BSE"]
+            rules = self._get_exchange_rules()
+            exchanges = list(rules.a_share_exchanges)
             if self.config.get_nested("data_sources.hk_stock.enabled", False):
-                exchanges.append("HKEX")
+                exchanges.extend(rules.hkex_exchanges)
             if self.config.get_nested("data_sources.us_stock.enabled", False):
-                exchanges.extend(["NASDAQ", "NYSE"])
+                exchanges.extend(rules.us_exchanges)
 
         exchanges = [exchange.upper() for exchange in exchanges]
         exchanges = list(dict.fromkeys(exchanges))

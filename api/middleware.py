@@ -17,6 +17,7 @@ from starlette.middleware.cors import CORSMiddleware
 
 from database.connection import db_workload_context
 from utils import access_logger, api_logger, config_manager
+from .route_profiles import RouteErrorProfile, RoutePolicyMeta, resolve_route_policy
 
 
 def normalize_repeated_slashes(path: str) -> str:
@@ -39,24 +40,20 @@ class PathNormalizationMiddleware(BaseHTTPMiddleware):
 
 
 class AnnualReportTrustedIdentityMiddleware(BaseHTTPMiddleware):
-    """Fail closed for protected announcement-asset routes before request parsing."""
+    """Fail closed for protected routes declared with trusted-identity policy."""
 
     @staticmethod
-    def _is_protected(path: str, method: str) -> bool:
-        if method.upper() == "OPTIONS":
-            return False
-        if "/annual-report-asset-requests/" in path:
-            return True
-        if method.upper() == "POST" and path.endswith("/annual-reports/ensure"):
-            return True
-        return "/annual-report-assets/" in path and path.endswith("/content")
-
-    @staticmethod
-    def _error(status_code: int, error_code: str, message: str) -> JSONResponse:
+    def _error(
+        status_code: int,
+        error_code: str,
+        message: str,
+        *,
+        schema_version: str = "annual_report_error.v1",
+    ) -> JSONResponse:
         return JSONResponse(
             status_code=status_code,
             content={
-                "schema_version": "annual_report_error.v1",
+                "schema_version": schema_version,
                 "error_code": error_code,
                 "message": message,
                 "retryable": False,
@@ -65,32 +62,13 @@ class AnnualReportTrustedIdentityMiddleware(BaseHTTPMiddleware):
         )
 
     async def dispatch(self, request: Request, call_next: Callable) -> Response:
-        path = request.scope.get("path", "")
-        operator_readiness = (
-            path.endswith("/annual-report-assets/readiness")
-            and "operator" in request.query_params
-            and request.query_params.get("operator", "").strip().lower()
-            not in {"", "0", "false", "no", "off"}
+        policy = resolve_route_policy(request)
+        requires_auth, requires_diagnostic = policy.evaluate_auth(
+            request.method, request.query_params
         )
-        candidate_diagnostic = (
-            request.method.upper() == "GET"
-            and path.endswith(("/business-profile", "/commodity-exposures"))
-            and request.query_params.get("include_candidates", "")
-            .strip()
-            .lower()
-            in {"1", "true", "yes", "on"}
-        )
-        history_diagnostic = (
-            request.method.upper() == "GET"
-            and path.endswith("/business-profile/history")
-        )
-        if (
-            not self._is_protected(path, request.method)
-            and not operator_readiness
-            and not candidate_diagnostic
-            and not history_diagnostic
-        ):
+        if not requires_auth:
             return await call_next(request)
+        schema_version = policy.error_schema_version
         research_config = config_manager.get_research_config()
         modules = getattr(research_config, "modules", {}) or {}
         module = modules.get("official_announcement_assets", {}) or {}
@@ -100,6 +78,7 @@ class AnnualReportTrustedIdentityMiddleware(BaseHTTPMiddleware):
                 503,
                 "authorization_boundary_unavailable",
                 "trusted identity boundary is not configured",
+                schema_version=schema_version,
             )
 
         configured_principals = permissions.get("principals")
@@ -108,6 +87,7 @@ class AnnualReportTrustedIdentityMiddleware(BaseHTTPMiddleware):
                 503,
                 "authorization_boundary_unavailable",
                 "trusted identity principals are not configured",
+                schema_version=schema_version,
             )
         bindings: list[tuple[str, str, frozenset[str]]] = []
         principal_names: set[str] = set()
@@ -118,6 +98,7 @@ class AnnualReportTrustedIdentityMiddleware(BaseHTTPMiddleware):
                     503,
                     "authorization_boundary_unavailable",
                     "trusted identity principal configuration is invalid",
+                    schema_version=schema_version,
                 )
             principal = str(item.get("principal") or "").strip()
             token_env = str(item.get("token_env") or "").strip()
@@ -135,6 +116,7 @@ class AnnualReportTrustedIdentityMiddleware(BaseHTTPMiddleware):
                     503,
                     "authorization_boundary_unavailable",
                     "trusted identity principal configuration is invalid",
+                    schema_version=schema_version,
                 )
             scopes = frozenset(
                 str(scope).strip() for scope in scopes_raw if str(scope).strip()
@@ -145,6 +127,7 @@ class AnnualReportTrustedIdentityMiddleware(BaseHTTPMiddleware):
                     503,
                     "authorization_boundary_unavailable",
                     "trusted identity credential is not configured",
+                    schema_version=schema_version,
                 )
             bindings.append((expected, principal, scopes))
             principal_names.add(principal)
@@ -154,6 +137,7 @@ class AnnualReportTrustedIdentityMiddleware(BaseHTTPMiddleware):
                 503,
                 "authorization_boundary_unavailable",
                 "trusted identity credentials are ambiguous",
+                schema_version=schema_version,
             )
 
         authorization = request.headers.get("authorization", "")
@@ -172,6 +156,7 @@ class AnnualReportTrustedIdentityMiddleware(BaseHTTPMiddleware):
                 401,
                 "authentication_required",
                 "authentication is required",
+                schema_version=schema_version,
             )
         principal, scopes = matches[0]
         asserted_principal = request.headers.get(
@@ -182,6 +167,7 @@ class AnnualReportTrustedIdentityMiddleware(BaseHTTPMiddleware):
                 403,
                 "principal_mismatch",
                 "asserted principal does not match the authenticated identity",
+                schema_version=schema_version,
             )
         request.state.annual_report_principal = principal
         request.state.annual_report_permissions = scopes
@@ -214,15 +200,17 @@ class AnnualReportTrustedIdentityMiddleware(BaseHTTPMiddleware):
                 503,
                 "authorization_boundary_unavailable",
                 "trusted identity permission names are invalid",
+                schema_version=schema_version,
             )
         request.state.annual_report_permission_names = permission_names
-        if candidate_diagnostic or history_diagnostic:
-            diagnostic_scope = permission_names["business_profile_diagnostic"]
-            if diagnostic_scope not in scopes:
+        if requires_diagnostic and policy.required_permission:
+            required_scope = permission_names[policy.required_permission]
+            if required_scope not in scopes:
                 return self._error(
                     403,
                     "permission_denied",
-                    "business-profile diagnostic permission is missing",
+                    policy.diagnostic_denied_message,
+                    schema_version=schema_version,
                 )
         return await call_next(request)
 
@@ -432,15 +420,19 @@ class RateLimitMiddleware(BaseHTTPMiddleware):
         reason: str,
         config: dict,
         current_time: float,
+        policy: RoutePolicyMeta | None = None,
     ) -> JSONResponse:
         retry_after = str(config.get("retry_after_seconds", 5))
-        if "annual-report" in request_path:
+        if (
+            policy is not None
+            and policy.rate_limit_error_profile == RouteErrorProfile.ANNUAL_REPORT_V1
+        ):
             return JSONResponse(
                 status_code=int(config.get("busy_status_code", 503) or 503),
                 content={
-                    "schema_version": "annual_report_error.v1",
+                    "schema_version": policy.error_schema_version,
                     "error_code": reason,
-                    "message": "annual-report endpoint is temporarily busy",
+                    "message": policy.busy_message,
                     "retryable": True,
                     "details": {
                         "active_limit": config.get("active_limit"),
@@ -472,6 +464,7 @@ class RateLimitMiddleware(BaseHTTPMiddleware):
     async def dispatch(self, request: Request, call_next: Callable) -> Response:
         client_ip = request.client.host if request.client else "unknown"
         request_path = normalize_repeated_slashes(request.url.path)
+        policy = resolve_route_policy(request, path=request_path)
         current_time = time.time()
         rate_key, requests_per_minute = self._rate_limit_for_path(request_path)
         request_count_key = (client_ip, rate_key)
@@ -502,13 +495,13 @@ class RateLimitMiddleware(BaseHTTPMiddleware):
                 request_path,
                 requests_per_minute,
             )
-            if "annual-report" in request_path:
+            if policy.rate_limit_error_profile == RouteErrorProfile.ANNUAL_REPORT_V1:
                 return JSONResponse(
                     status_code=429,
                     content={
-                        "schema_version": "annual_report_error.v1",
+                        "schema_version": policy.error_schema_version,
                         "error_code": "rate_limit_exceeded",
-                        "message": "annual-report request rate limit exceeded",
+                        "message": policy.rate_limit_message,
                         "retryable": True,
                         "details": {
                             "limit": requests_per_minute,
@@ -562,6 +555,7 @@ class RateLimitMiddleware(BaseHTTPMiddleware):
                         reason="ADMISSION_QUEUE_FULL",
                         config=protected_config,
                         current_time=current_time,
+                        policy=policy,
                     )
 
                 self.queue_counts[concurrency_key] += 1
@@ -600,6 +594,7 @@ class RateLimitMiddleware(BaseHTTPMiddleware):
                         reason="ADMISSION_QUEUE_TIMEOUT",
                         config=protected_config,
                         current_time=current_time,
+                        policy=policy,
                     )
                 finally:
                     self.queue_counts[concurrency_key] = max(
@@ -626,6 +621,7 @@ class RateLimitMiddleware(BaseHTTPMiddleware):
                     reason="ADMISSION_UNAVAILABLE",
                     config=protected_config,
                     current_time=current_time,
+                    policy=policy,
                 )
 
         try:
@@ -661,14 +657,14 @@ class SecurityHeadersMiddleware(BaseHTTPMiddleware):
 
 def setup_cors(app):
     """设置CORS"""
-    api_config = config_manager.get_nested('api_config', {})
-    cors_origins = api_config.get('cors_origins', ["http://localhost:3000", "http://localhost:8080"])
+    settings = config_manager.get_settings()
+    cors_origins = list(settings.api.cors_origins)
 
     # 安全检查：确保不是通配符
     if "*" in cors_origins and len(cors_origins) == 1:
         api_logger.warning("[CORS] Using wildcard origin is not recommended for production")
         # 在生产环境中应该使用具体的域名
-        if config_manager.get_nested('data_config.env', 'development') == 'production':
+        if settings.data.env == 'production':
             cors_origins = []  # 生产环境禁用通配符
 
     app.add_middleware(
@@ -682,17 +678,18 @@ def setup_cors(app):
 
 def setup_middleware(app):
     """设置所有中间件"""
-    api_config = config_manager.get_nested('api_config', {})
-    rate_limit_config = api_config.get('rate_limit', {}) if isinstance(api_config, dict) else {}
-    resource_config = (
-        api_config.get('resource_protection', {}) if isinstance(api_config, dict) else {}
-    )
-    requests_per_minute = int(rate_limit_config.get('requests_per_minute', 100))
-    path_limits = rate_limit_config.get('path_limits', {}) or {}
-    concurrency_limits = rate_limit_config.get('concurrency_limits', {}) or {}
+    api_settings = config_manager.get_settings().api
+    rate_limit_settings = api_settings.rate_limit
+    resource_settings = api_settings.resource_protection
+    requests_per_minute = int(rate_limit_settings.requests_per_minute)
+    path_limits = dict(rate_limit_settings.path_limits)
+    concurrency_limits = dict(getattr(rate_limit_settings, 'concurrency_limits', None) or {})
     protected_paths = (
-        resource_config.get('protected_paths', {}) or {}
-        if resource_config.get('enabled', True)
+        {
+            path: entry.model_dump()
+            for path, entry in resource_settings.protected_paths.items()
+        }
+        if resource_settings.enabled
         else {}
     )
 

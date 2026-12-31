@@ -116,39 +116,23 @@ class QuoteSystem:
             scheduler_logger.error(f"[Main] Failed to initialize system: {e}")
             raise
 
-    async def initialize_lightweight(
-        self,
-        *,
-        company_profile_only: bool = False,
-        mode=None,
-    ):
-        """轻量级初始化，只初始化数据管理器（用于不需要调度器的命令）"""
+    async def initialize_lightweight(self, *, capabilities=None, mode=None):
+        """轻量级初始化，只初始化指定能力或数据管理器（用于不需要调度器的命令）"""
         scheduler_logger = _get_export("scheduler_logger")
         try:
             scheduler_logger.info("[Main] Initializing Quote System (lightweight mode)...")
-
-            from runtime.bootstrap import RuntimeCapabilities, RuntimeMode
-
+            from runtime.bootstrap import RuntimeMode
             runtime = _get_runtime()
             dm = _get_export("data_manager")
-
-            if company_profile_only:
-                caps = RuntimeCapabilities(
-                    domains=frozenset({"company_profile"}),
-                    include_data_sources=False,
-                    seed_master_data=False,
-                    load_progress=False,
-                    read_only_storage=False,
-                )
-                await runtime.initialize(mode=RuntimeMode.CLI, capabilities=caps, data_manager=dm)
+            target_mode = mode if mode is not None else RuntimeMode.CLI
+            if isinstance(target_mode, str):
+                target_mode = RuntimeMode(target_mode)
+            if capabilities is not None:
+                await runtime.initialize(mode=target_mode, capabilities=capabilities, data_manager=dm)
             else:
-                target_mode = mode if mode is not None else RuntimeMode.CLI
-                if isinstance(target_mode, str):
-                    target_mode = RuntimeMode(target_mode)
                 if target_mode != RuntimeMode.API_READONLY:
                     _install_proxy_patch_if_needed()
                 await runtime.initialize(mode=target_mode, data_manager=dm)
-
             scheduler_logger.info("[Main] Quote System initialized successfully (lightweight mode)")
 
         except Exception as e:
@@ -291,7 +275,7 @@ class QuoteSystem:
                 exchanges = self._get_preset_exchanges(preset)
                 dm_logger.info(f"[Main] Using preset '{preset}': {exchanges}")
             elif exchanges is None:
-                exchanges = ['SSE', 'SZSE', 'BSE']
+                exchanges = list(self.config.get_exchange_rules().a_share_exchanges)
 
             # 刷新股票列表以获取最新的上市日期信息
             dm_logger.info("[Main] Using precise download mode (based on listed dates)")
@@ -392,7 +376,7 @@ class QuoteSystem:
                 dm_logger.info("[Main] Starting daily data update...")
 
             if exchanges is None:
-                exchanges = ['SSE', 'SZSE', 'BSE']
+                exchanges = list(self.config.get_exchange_rules().a_share_exchanges)
 
             from datetime import date
             if target_date is None:
@@ -555,13 +539,13 @@ class QuoteSystem:
             from scheduler.tasks import scheduled_tasks
 
             if job_id == 'trading_calendar_update':
-                # 从配置获取参数
-                job_config = self.config.get_nested(f'scheduler_config.jobs.{job_id}', {})
-                if not job_config:
+                # 从强类型配置获取参数
+                sched_job = self.config.get_settings().scheduler.jobs.get(job_id)
+                if not sched_job:
                     scheduler_logger.error(f"[Main] Job {job_id} configuration not found")
                     return False
 
-                params = job_config.get('parameters', {})
+                params = sched_job.parameters
                 success = await scheduled_tasks.trading_calendar_update(
                     exchanges=params.get('exchanges'),
                     update_future_months=params.get('update_future_months', 6),
@@ -581,13 +565,13 @@ class QuoteSystem:
                 return await scheduled_tasks.company_profile_common_core(**dict(parameters))
 
             elif job_id == 'daily_data_update':
-                # 从配置获取参数
-                job_config = self.config.get_nested(f'scheduler_config.jobs.{job_id}', {})
-                if not job_config:
+                # 从强类型配置获取参数
+                sched_job = self.config.get_settings().scheduler.jobs.get(job_id)
+                if not sched_job:
                     scheduler_logger.error(f"[Main] Job {job_id} configuration not found")
                     return False
 
-                params = job_config.get('parameters', {})
+                params = sched_job.parameters
                 success = await scheduled_tasks.daily_data_update(
                     exchanges=params.get('exchanges'),
                     wait_for_market_close=params.get('wait_for_market_close', True),
@@ -700,9 +684,8 @@ class QuoteSystem:
         try:
             tgbot_logger.info("[Main] Initialization of TelegramBot...")
 
-            # 检查Telegram配置
-            telegram_config = self.config.get_nested('telegram_config', {})
-            if not telegram_config.get('enabled', False):
+            # 检查Telegram强类型配置
+            if not self.config.get_settings().telegram.enabled:
                 tgbot_logger.info("[Main] Telegram disabled, skipping early bot initialization")
                 return
 
@@ -793,7 +776,7 @@ class QuoteSystem:
         """获取预设组合对应的交易所列表"""
         dm_logger = _get_export("dm_logger")
         try:
-            presets = self.config.get_nested('data_config.market_presets', {})
+            presets = self.config.get_settings().data.market_presets
             if preset not in presets:
                 dm_logger.error(f"[Main] Unknown preset '{preset}'. Available presets: {list(presets.keys())}")
                 raise ValueError(f"Unknown preset: {preset}")
@@ -810,7 +793,7 @@ class QuoteSystem:
         """显示所有可用的市场预设"""
         dm_logger = _get_export("dm_logger")
         try:
-            presets = self.config.get_nested('data_config.market_presets', {})
+            presets = self.config.get_settings().data.market_presets
 
             print("\n" + "="*60)
             print("         可用市场预设组合")
@@ -1019,7 +1002,7 @@ class QuoteSystem:
 
             # 设置默认交易所
             if exchanges is None:
-                exchanges = ['SSE', 'SZSE', 'BSE']
+                exchanges = list(self.config.get_exchange_rules().a_share_exchanges)
 
             # 设置默认日期范围
             if start_date_obj is None:
@@ -1330,6 +1313,11 @@ def create_parser():
     gap_parser.add_argument('--output', type=str, help='输出报告文件路径')
     gap_parser.add_argument('--detailed', action='store_true', help='显示详细的股票级别缺口信息')
 
+    # 配置校验
+    config_check_parser = subparsers.add_parser('config-check', help='校验配置文件 schema 与完整性')
+    config_check_parser.add_argument('--config-dir', default='config', help='配置目录路径 (默认: config)')
+    config_check_parser.add_argument('--json', action='store_true', help='以 JSON 格式输出校验结果')
+
     return parser
 
 
@@ -1353,6 +1341,10 @@ async def main():
         parser.print_help()
         return
 
+    if args.command == 'config-check':
+        from runtime.bootstrap import run_config_check
+        sys.exit(run_config_check(config_dir=args.config_dir, as_json=args.json))
+
     try:
         # 创建系统实例
         system = QuoteSystem()
@@ -1368,7 +1360,9 @@ async def main():
         if args.command in ['gap', 'api', 'download', 'update', 'status', 'interactive', 'job']:
             # 轻量级初始化，不需要调度器
             if args.command == 'job' and args.job_id == 'company_profile_common_core' and args.execution_plan_file:
-                await system.initialize_lightweight(company_profile_only=True)
+                from runtime.bootstrap import RuntimeCapabilities
+                caps = RuntimeCapabilities.for_domains(("company_profile",))
+                await system.initialize_lightweight(capabilities=caps)
             elif args.command == 'api':
                 from runtime.bootstrap import RuntimeMode
 

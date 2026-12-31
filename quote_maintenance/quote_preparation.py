@@ -430,9 +430,11 @@ class QuotePreparationService:
 
     def get_daily_update_catchup_config(self) -> Dict[str, Any]:
         """Return bounded catch-up settings for normal daily quote updates."""
+        from utils.config_manager import config_manager
+
         defaults: Dict[str, Any] = {
             "enabled": True,
-            "exchanges": ["SSE", "SZSE", "BSE"],
+            "exchanges": list(config_manager.get_exchange_rules().a_share_exchanges),
             "new_instrument_catchup_days": 10,
             "short_gap_catchup_days": 5,
             "sample_limit": 10,
@@ -456,11 +458,13 @@ class QuotePreparationService:
 
     def get_daily_update_unresolved_retry_config(self) -> Dict[str, Any]:
         """Return end-of-run unresolved quote retry settings."""
+        from utils.config_manager import config_manager
+
         defaults: Dict[str, Any] = {
             "enabled": True,
             "max_instruments": 50,
             "sources": ["primary"],
-            "exchanges": ["SSE", "SZSE", "BSE"],
+            "exchanges": list(config_manager.get_exchange_rules().a_share_exchanges),
             "ignore_coverage_breaker": True,
         }
         raw = self.data_config.get("daily_update_unresolved_retry")
@@ -529,8 +533,10 @@ class QuotePreparationService:
         previous_trading_day: Optional[date] = None,
     ) -> Dict[str, Any]:
         """Resolve per-instrument daily quote fetch window and catch-up reason."""
+        from utils.config_manager import config_manager
+
         exchange_code = str(exchange or "").upper()
-        is_a_stock = exchange_code in ("SSE", "SZSE", "BSE")
+        is_a_stock = exchange_code in config_manager.get_exchange_rules().a_share_exchanges
         is_stock = str(instrument_type or "").lower() == "stock"
 
         normal_start = target_date - timedelta(days=1)

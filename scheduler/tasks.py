@@ -57,8 +57,7 @@ from research.backtest_data.rollout import BacktestRolloutPolicy
 def _quote_database_path() -> str:
     db = getattr(getattr(data_manager, "db_ops", None), "db", None)
     return str(
-        getattr(db, "db_path", None)
-        or config_manager.get_nested("database_config.db_path", "data/quotes.db")
+        getattr(db, "db_path", None) or config_manager.get_database_path("quotes")
     )
 def _domain_task_target(service_prop: str, method_name: str):
     inst = getattr(data_manager, "__dict__", {})
@@ -11786,7 +11785,7 @@ class ScheduledTasks:
         rolling_quarters: int = 10,
         baseline_report_period: str = "2024Q1",
         latest_report_period: Optional[str] = None,
-        db_path: str = "data/financials.db",
+        db_path: Optional[str] = None,
         log_dir: Optional[str] = None,
         limit_per_exchange: Optional[int] = None,
         batch_size: int = 20,
@@ -12050,7 +12049,7 @@ class ScheduledTasks:
             ] = await _run_backtest_stage(
                 'financial_filing_vintages',
                 _financial_vintage_stage_report,
-                str(result.get('db_path') or db_path or 'data/financials.db'),
+                str(result.get('db_path') or db_path or config_manager.get_database_path('financials')),
                 inherited_scope={
                     'exchanges': list(exchanges or result.get('exchanges') or []),
                     'instrument_ids': list(target_instrument_ids or []),
@@ -12148,7 +12147,7 @@ class ScheduledTasks:
             ] = await _run_backtest_stage(
                 'financial_filing_vintages',
                 _financial_vintage_stage_report,
-                str(result.get('db_path') or db_path or 'data/financials.db'),
+                str(result.get('db_path') or db_path or config_manager.get_database_path('financials')),
                 inherited_scope={
                     'exchanges': list(exchanges or result.get('exchanges') or []),
                     'instrument_ids': list(target_instrument_ids or []),
@@ -13793,12 +13792,8 @@ class ScheduledTasks:
     async def _warm_up_market_indices(self, recent_data_days: int):
         """预热市场指数缓存"""
         try:
-            # 获取主要市场指数
-            market_indices = [
-                '000001.SH',  # 上证指数
-                '399001.SZ',  # 深证成指
-                '399006.SZ',  # 创业板指
-            ]
+            benchmarks = config_manager.get_settings().policies.market_benchmarks
+            market_indices = list(benchmarks.default_a_share_market_indices) if benchmarks else []
 
             end_date = datetime.now()
             start_date = end_date - timedelta(days=recent_data_days)

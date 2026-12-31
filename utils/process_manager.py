@@ -235,5 +235,5 @@ def get_process_manager(config: Optional[Dict[str, Any]] = None) -> ProcessManag
     global _process_manager
     if _process_manager is None:
         from utils import config_manager
-        _process_manager = ProcessManager(config or config_manager.get_nested('sys_config', {}))
+        _process_manager = ProcessManager(config or config_manager.get_settings().system.model_dump())
     return _process_manager
