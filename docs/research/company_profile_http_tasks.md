@@ -43,7 +43,7 @@ v1 两者为 null、selection 为 legacy_v1，不推断历史指南；v2 省略�
 GET 只读当前账本/安装标记，不安装策略、恢复任务、创建 worker/gateway 或全量读取画像；
 未配置/不可用为503，凭据错误为401。已有 task_id 的 status/result 契约保持。
 “99家公司可读”和“可提交新处理”相互独立；本接口不能续额或证明正式质量通过。
-2026-12-02 用户重启后，8000主服务该GET已实际返回200：原v1王府井窗口为exhausted、剩余0、无在途；supported_section_guides含v8仅表示代码支持，未安装新处理窗口。[实际核验](../../openspec/changes/restore-company-profile-llm-led-generalization/workpaper-live-research-status-20261202/after.json)同时确认99家公司原读取内容及555文件不变。
+2026-12-02 用户重启后，8000主服务该GET已实际返回200：原v1王府井窗口为exhausted、剩余0、无在途；supported_section_guides含v8仅表示代码支持，未安装新处理窗口。实际核验（../../openspec/changes/restore-company-profile-llm-led-generalization/workpaper-live-research-status-20261202/after.json，仓库未收录）同时确认99家公司原读取内容及555文件不变。
 
 ## 当前入口与策略选择（2026-12-02，6.GM）
 
@@ -57,7 +57,7 @@ CLI和HTTP复用原执行owner，实际版本/模型可由任务status/result及
 未替换8000主服务的已安装策略、未给旧窗口续额、未覆盖现有99家研究稿。
 本轮临时服务和调用窗口已经结束；不能把修改request_id当作新的执行授权。
 已保存画像继续可读，有未核/限用内容不表示正式质量通过。
-本轮结果、使用限制和实际资源见[6.GM交付](../../openspec/changes/restore-company-profile-llm-led-generalization/workpaper-unified-research-entry-20261202/result.md)。
+本轮结果、使用限制和实际资源见[6.GM交付](../../openspec/changes/archive/2026-12-28-restore-company-profile-llm-led-generalization/workpaper-unified-research-entry-20261202/result.md)。
 
 ## 历史39股研究读取快照（2026-11-27，6.FR）
 
@@ -417,14 +417,14 @@ v2 **CLI执行计划**还可显式选择`action="run"`，沿原TaskService在一
 
 同步provider与公共网关的共享异步协调器须具有一致的事件循环归属。本卡真实并发采用独立工作进程；不能把同进程多个同步TaskService/asyncio.run并发当作已支持路径。回执包装器现透传每次RPC的release_client钩子，避免跨loop保留/关闭HTTP客户端；这不等于公共协调器任意跨loop并发已修复。下一真实批次须先冻结支持的执行模式和整公司累计资源，5个正常模型请求加3次恢复不能按只够6次物理的小档保证完成。
 
-本轮交付为[两份有源研究稿及机器数据](../../openspec/changes/restore-company-profile-llm-led-generalization/workpaper-core-reading-and-review-20261203/profiles.md)：缺项随标准information_gaps和suggested_acquisitions呈现。原线上99股与耗尽窗口未变；本包没有覆盖既有更丰富的补读稿，也不代表正式质量通过或新策略已安装到8000主服务。
+本轮交付为[两份有源研究稿及机器数据](../../openspec/changes/archive/2026-12-28-restore-company-profile-llm-led-generalization/workpaper-core-reading-and-review-20261203/profiles.md)：缺项随标准information_gaps和suggested_acquisitions呈现。原线上99股与耗尽窗口未变；本包没有覆盖既有更丰富的补读稿，也不代表正式质量通过或新策略已安装到8000主服务。
 
 6.GP：v2单股`run`／`first_read`／`review_batch`计划可显式设置`source_gap_follow_up: true`，省略/false保旧序列化/hash。first_read仅存待核首稿及schema政策；run沿磁盘复核计划接续，显式review_batch也可将保存的最多6个有效问题（核心优先、允许特色/补充）合并为一次原enrich。同provider/公司预算，剩余不足3次物理、停止或失败保稿；原父work/hash请求及子记录/队列owner幂等，不递归或另付费判定。手动enrich保持原方式，仅原element/question完全匹配才绑定context；已有子稿可从已验证同报告链继承请求起源及其hash。FOLLOW不从保存身份继承；GET/查询/导出不发模型，HTTP动作边界保持，真实观察由A独立快照执行。
 
 B2 2026-12-03最终回执：A已修导出兼容及模型判定标签，B1已允许context起源≠直接base。`test_company_profile_6gp_follow_up.py -k saved_first`先3通过/1失败（进程导入旧B1校验，跨子稿review请求未带context）；修正后新进程单跑resolved分支1通过，四个完整分支收口，query/export/fresh一致。原登记/preview、本地PDF及首稿→初核→enrich→修订/自身final共8次离线传输，同provider/预算，run及saved review/enrich幂等通过；另显式手动enrich3次证明子稿base可继承祖先原请求、后续unresolved不抹已有有效resolved。复用此前14项直接边界及5项必要GO兼容；原导出/旧context失败概要保留在本段，不计正式语义成绩。Review无剩余阻塞，窄静态检查通过，2处既有F401保留；本次业务代码/测试hash未变，仅更新本回执。前轮本人根已清226文件/16031014逻辑字节，本轮`QuoteBak/company-profile-6gp-b2-recheck-7aOFOSLa`已清175文件/9269339逻辑字节，均可由测试重建；必要记录仅本段/测试。0业务联网/真实模型、主写、Git写操作、重启；A/B1及既有dirty未触碰。
 
-6.GP整合及真实结论见[同卡结果](../../openspec/changes/restore-company-profile-llm-led-generalization/workpaper-source-gap-follow-up-20261203/result.md)。84整合通过后，唯一真实G在完整抽取后的合法默认字段消费处停止，未执行源审/补源；2行修复及41必要复验通过，待核51/67仅保存包，不是线上/API已更新。CLI计划支持新flag，现有HTTP action/已安装窗口及余量不自动改变；不需为此重启主服务或重抽旧99家。
+6.GP整合及真实结论见[同卡结果](../../openspec/changes/archive/2026-12-28-restore-company-profile-llm-led-generalization/workpaper-source-gap-follow-up-20261203/result.md)。84整合通过后，唯一真实G在完整抽取后的合法默认字段消费处停止，未执行源审/补源；2行修复及41必要复验通过，待核51/67仅保存包，不是线上/API已更新。CLI计划支持新flag，现有HTTP action/已安装窗口及余量不自动改变；不需为此重启主服务或重抽旧99家。
 
-6.GQ新增显式本地`company_profile_local_task_plan.v1`模式`consumption_mode="local_complete_response"`，通过原配置任务把完整保存响应恢复为待核记录；`saved_draft`使用`source_descriptor`及原选章/抽取wire、ledger的路径/hash引用和原sequence。新descriptor标识`company_profile_saved_complete_source.v1`，含原report/PDF、native cache、author_workpaper与frozen_plan的hash引用；它是新派生来源说明，不是旧checkpoint。该模式不构造网关或供应商预算，不能继承自动补读权限；原失败、费用、作者及requested/reported model仍可见。随后另一个明确授权的原review_batch计划才能源审；设置`source_gap_follow_up: true`可按本轮预算至多一次模型问题enrich。旧本地格式恢复计划/hash、HTTP action、主服务安装窗口和额度保持。本轮国海真实结论见[6.GQ结果](../../openspec/changes/restore-company-profile-llm-led-generalization/workpaper-saved-draft-review-follow-up-20261203/result.md)，未部署或自动重抽其他股票。
+6.GQ新增显式本地`company_profile_local_task_plan.v1`模式`consumption_mode="local_complete_response"`，通过原配置任务把完整保存响应恢复为待核记录；`saved_draft`使用`source_descriptor`及原选章/抽取wire、ledger的路径/hash引用和原sequence。新descriptor标识`company_profile_saved_complete_source.v1`，含原report/PDF、native cache、author_workpaper与frozen_plan的hash引用；它是新派生来源说明，不是旧checkpoint。该模式不构造网关或供应商预算，不能继承自动补读权限；原失败、费用、作者及requested/reported model仍可见。随后另一个明确授权的原review_batch计划才能源审；设置`source_gap_follow_up: true`可按本轮预算至多一次模型问题enrich。旧本地格式恢复计划/hash、HTTP action、主服务安装窗口和额度保持。本轮国海真实结论见[6.GQ结果](../../openspec/changes/archive/2026-12-28-restore-company-profile-llm-led-generalization/workpaper-saved-draft-review-follow-up-20261203/result.md)，未部署或自动重抽其他股票。
 
 缺项API的当前状态看`information_gaps[].active`与`gap_resolution.status`：过滤`active !== false`得到仍待获取项，已解决项可保留为历史声明，原`status="not_acquired"`不追改。6.GQ实际三个模型问题中两个`active=false/resolved`、一个`active=true/partial`；后者保留`remaining_question(s)`。原指标`value=null`时读取`raw_value`及单位/限定，不把null当零、已标准化可计算值或准确率达标证据。本包新画像尚未写主99家目录，也未修改主服务任务窗口。
