@@ -308,6 +308,9 @@ async def _execute_single_company_default(
     ocr_fallback_enabled: bool,
     pdf_preparser: PdfPreparser | None = None,
     approval_reference: str = DEFAULT_APPROVAL_REFERENCE,
+    cross_year_strategy: Mapping[str, Any] | None = None,
+    update_metadata: Mapping[str, Any] | None = None,
+    company_budget: Mapping[str, Any] | None = None,
 ) -> CompanyBatchOutcome:
     """Execute one company in an isolated child subprocess and atomically publish v3 output."""
     del llm_config
@@ -371,6 +374,9 @@ async def _execute_single_company_default(
         review_snapshot=review_snapshot,
         knowledge_cutoff=knowledge_cutoff,
         approval_reference=approval_reference,
+        cross_year_strategy=cross_year_strategy,
+        update_metadata=update_metadata,
+        company_budget=company_budget,
     )
     plan_file = comp_dir / "authorized-plan.json"
     _write_json_atomic(plan_file, plan.model_dump(mode="json"))

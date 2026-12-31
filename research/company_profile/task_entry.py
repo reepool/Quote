@@ -242,6 +242,8 @@ class CompanyProfileTaskPlan(_PlanModel):
         "source_metric_unparsed_value_null.v5.exact-decimal-and-unit-spelling",
     ] | None = None
     focused_review_shard_size: int | None = Field(default=None, ge=1, le=30)
+    cross_year_strategy: dict[str, Any] | None = None
+    update_metadata: dict[str, Any] | None = None
 
     @model_serializer(mode="wrap")
     def preserve_legacy_shape(self, handler):
@@ -266,6 +268,10 @@ class CompanyProfileTaskPlan(_PlanModel):
             payload.pop("focused_review_shard_size", None)
         if self.saved_selection is None:
             payload.pop("saved_selection", None)
+        if self.cross_year_strategy is None:
+            payload.pop("cross_year_strategy", None)
+        if self.update_metadata is None:
+            payload.pop("update_metadata", None)
         return payload
 
     @model_validator(mode="after")
@@ -770,6 +776,17 @@ async def execute_configured_task(
             focused_review=focused_review, **role_options)
         if focused_review and plan.focused_review_shard_size is not None:
             identity["focused_review_shard_size"] = plan.focused_review_shard_size
+        if plan.cross_year_strategy:
+            identity["cross_year_strategy"] = dict(plan.cross_year_strategy)
+            cy_mode = plan.cross_year_strategy.get("mode")
+            if cy_mode:
+                identity["update_mode"] = str(cy_mode)
+            if plan.cross_year_strategy.get("regime"):
+                identity["regime"] = dict(plan.cross_year_strategy["regime"])
+        if plan.update_metadata:
+            identity["update_metadata"] = dict(plan.update_metadata)
+            if plan.update_metadata.get("change_tier"):
+                identity["change_tier"] = str(plan.update_metadata["change_tier"])
         extract_max_out = int(identity.get("workpaper_max_output_tokens", 12000))
         review_max_out = int(identity.get("review_max_output_tokens", 16384)) if plan.high_output_compact_mode else 16384
         provider = _PlanProvider(client=client, profile=plan.extract.name, max_output_tokens=extract_max_out,

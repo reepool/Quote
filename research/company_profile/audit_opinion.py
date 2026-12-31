@@ -102,62 +102,72 @@ def _is_negated_boilerplate_line(line: str, match_start: int, match_end: int) ->
     text = line.strip()
     if not text:
         return True
-    # Only evaluate the tail/clause immediately around the hit on the SAME line.
     tail = text[match_start : min(len(text), match_end + 36)]
     same_line_after = text[match_end : min(len(text), match_end + 36)]
     if _AFFIRM_BOX_RE.search(tail) or _AFFIRM_BOX_RE.search(text):
-        # An affirmative checked box like "☑适用 □不适用" MUST NOT be suppressed.
         if not _NEGATE_BOX_RE.search(same_line_after):
             return False
     if _NEGATE_BOX_RE.search(text):
         return True
     cleaned = _UNCHECKED_NOT_APP_RE.sub("", text)
     if _BOILERPLATE_PROMPT_RE.search(cleaned):
-        # Prompt line like "非标准审计报告的说明：不适用 / 无"
         after_prompt = _BOILERPLATE_PROMPT_RE.split(cleaned, maxsplit=1)[-1]
         if _EXPLICIT_NEG_PHRASE_RE.search(after_prompt) or after_prompt.strip("：: \t。") in {"无", "暂无", ""}:
             return True
     return False
 
 
+_INTERNAL_CONTROL_MARKERS = (
+    "内控审计报告", "内部控制审计报告", "内部控制情况",
+    "内部控制评价", "内控评价报告", "内部控制非标准审计意见",
+)
+_NON_FIN_AUDIT_PAGE_RE = re.compile(
+    r"(?:内部控制评价报告|内部控制审计报告|内控评价报告|内控审计报告"
+    r"|内部控制非标准审计意见|非标意见所涉事项|影响消除)"
+)
+_PRIOR_YEAR_ELIM_MARKERS = ("影响消除", "已消除", "非标意见所涉事项")
+_PRIOR_YEAR_RETRO_RE = re.compile(r"(?:上年度|往年)")
+_CURRENT_PERIOD_RE = re.compile(r"(?:本年度|本报告期|本期)")
+_STANDALONE_AUDIT_HEADING_RE = re.compile(r"^(?:[一二三四五六七八九十]+[、\.．\s]*)?审计报告$")
+_AUDIT_TYPE_TABLE_RE = re.compile(r"审计意见类型")
+
+
+def _compact_ws(text: str) -> str:
+    return re.sub(r"\s+", "", text or "")
+
+
+def _is_non_financial_audit_page(text: str) -> bool:
+    return bool(_NON_FIN_AUDIT_PAGE_RE.search(_compact_ws(text)))
+
+
 def _select_candidate_pages(
     pages: Sequence[Mapping[str, Any]],
     sections: Sequence[Any] | None = None,
 ) -> list[Mapping[str, Any]]:
-    """Prioritize first 15 pages (重要提示) plus opening pages of 审计报告 sections."""
-    by_no: dict[int, Mapping[str, Any]] = {}
-    ordered: list[int] = []
-    for p in pages:
-        pno = _page_no(p)
-        if pno > 0:
-            by_no[pno] = p
-    for pno in sorted(by_no):
-        if pno <= 15:
-            ordered.append(pno)
-    if sections:
+    """Select ONLY authoritative zones: financial ``一、审计报告`` & ``重要提示`` (p1-p5)."""
+    by_no = {_page_no(p): p for p in pages if _page_no(p) > 0}
+    ordered = [pno for pno in sorted(by_no) if pno <= 5]  # Zone B: 重要提示
+    if sections:  # Zone A via section index (skip 内部控制/内控)
         for sec in sections:
-            path = getattr(sec, "section_path", None) or (
-                sec.get("section_path") if isinstance(sec, Mapping) else ()
-            )
-            title = " / ".join(str(x) for x in path)
-            if _AUDIT_SECTION_TITLE_RE.search(title):
-                start = int(
-                    getattr(sec, "start_page", 0)
-                    or (sec.get("start_page", 0) if isinstance(sec, Mapping) else 0)
-                )
-                end = int(
-                    getattr(sec, "end_page", 0)
-                    or (sec.get("end_page", 0) if isinstance(sec, Mapping) else 0)
-                )
-                for pno in range(start, min(end, start + 5) + 1):
-                    if pno in by_no and pno not in ordered:
-                        ordered.append(pno)
-    # Fallback: include any page mentioning 审计报告 / 审计意见 in its text.
-    for pno in sorted(by_no):
+            get = (lambda k, d=None: sec.get(k, d)) if isinstance(sec, Mapping) else (lambda k, d=None: getattr(sec, k, d))
+            title = " / ".join(str(x) for x in (get("section_path") or ()))
+            if "内部控制" in title or "内控" in title or not _AUDIT_SECTION_TITLE_RE.search(title):
+                continue
+            start, end = int(get("start_page", 0) or 0), int(get("end_page", 0) or 0)
+            for pno in range(start, min(end, start + 3) + 1):
+                if pno in by_no and pno not in ordered and (
+                    pno <= 5 or not _is_non_financial_audit_page(str(by_no[pno].get("text") or ""))
+                ):
+                    ordered.append(pno)
+    for pno in sorted(by_no):  # Zone A via text markers
         if pno in ordered:
             continue
         txt = str(by_no[pno].get("text") or "")
-        if "审计报告" in txt or "审计意见" in txt:
+        if not txt or _is_non_financial_audit_page(txt):
+            continue
+        if _AUDIT_TYPE_TABLE_RE.search(_compact_ws(txt)) or any(
+            _STANDALONE_AUDIT_HEADING_RE.match(ln.strip()) for ln in txt.splitlines()
+        ):
             ordered.append(pno)
     return [by_no[pno] for pno in ordered]
 
@@ -165,6 +175,49 @@ def _select_candidate_pages(
 def _make_excerpt(line: str, max_len: int = 160) -> str:
     compact = re.sub(r"\s+", " ", line).strip()
     return compact[:max_len]
+
+
+_CHECKBOX_CHAR_RE = re.compile(r"[□☑√✓○■●☐]")
+_SENTENCE_END_RE = re.compile(r"[。！？；：]$")
+_ITEM_START_RE = re.compile(r"^(?:[一二三四五六七八九十]+[、\.．\s]|\d+[、\.．\s]|[（(][一二三四五六七八九十\d]+[）)]|[□☑√✓○■●☐])")
+_CLAUSE_SPLIT_RE = re.compile(r"(?<=[。！？；])")
+
+
+def _build_logical_clauses(text: str) -> list[str]:
+    """Merge PDF hard-wrapped Chinese lines into paragraphs, then split into independent clauses."""
+    paragraphs: list[str] = []
+    buf = ""
+    for raw_line in (text or "").splitlines():
+        line = raw_line.strip()
+        if not line:
+            if buf:
+                paragraphs.append(buf)
+                buf = ""
+            continue
+        if not buf:
+            buf = line
+            continue
+        # Do not merge across checkbox rows, sentence endings, or numbered/itemized starts.
+        if (
+            _CHECKBOX_CHAR_RE.search(buf)
+            or _SENTENCE_END_RE.search(buf)
+            or _ITEM_START_RE.match(line)
+        ):
+            paragraphs.append(buf)
+            buf = line
+        else:
+            # Join wrapped Chinese lines without inserting artificial spaces mid-word.
+            buf = f"{buf}{line}"
+    if buf:
+        paragraphs.append(buf)
+
+    clauses: list[str] = []
+    for para in paragraphs:
+        for part in _CLAUSE_SPLIT_RE.split(para):
+            cleaned = part.strip()
+            if cleaned:
+                clauses.append(cleaned)
+    return clauses
 
 
 def extract_audit_opinion_from_pages(
@@ -187,13 +240,15 @@ def extract_audit_opinion_from_pages(
         text = str(page.get("text") or "")
         if not text:
             continue
-        lines = text.splitlines()
-        for line in lines:
-            stripped = line.strip()
+        for stripped in _build_logical_clauses(text):
             if not stripped:
                 continue
-            # Never confuse internal-control audit opinions with financial-statement audit opinions.
-            if "内控审计报告" in stripped or "内部控制审计报告" in stripped:
+            # Never confuse internal-control audit opinions or prior-year elimination notes with current financial opinions.
+            if any(mk in stripped for mk in _INTERNAL_CONTROL_MARKERS):
+                continue
+            if any(mk in stripped for mk in _PRIOR_YEAR_ELIM_MARKERS):
+                continue
+            if _PRIOR_YEAR_RETRO_RE.search(stripped) and not _CURRENT_PERIOD_RE.search(stripped):
                 continue
             # Check non-standard categories first, applying boilerplate negation guard.
             for label, regex in (

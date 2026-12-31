@@ -1,0 +1,1489 @@
+{
+  "schema_version": "company_profile_m4_triage_106_baseline.v1",
+  "generated_at": "2026-12-31T16:53:34.569325+00:00",
+  "dual_year_total": 106,
+  "tier_distribution": {
+    "tier_1_routine": 75,
+    "tier_2_structural": 26,
+    "tier_3_regime_reset": 2,
+    "initial": 3
+  },
+  "mode_distribution": {
+    "I1": 75,
+    "F1": 26,
+    "F2": 5
+  },
+  "s3_codes": [
+    "600173.SH",
+    "601211.SH",
+    "601456.SH"
+  ],
+  "s3_misclassified_as_i1": [],
+  "s3_false_i1_rate": 0.0,
+  "st_and_control_audit_opinions": [
+    {
+      "instrument_id": "002109.SZ",
+      "name": "ST兴化",
+      "is_dual_st": true,
+      "opinion_type": "unqualified",
+      "source_reliability_warning": false,
+      "audit_disclaimer_caution": false,
+      "evidence_page": 82,
+      "excerpt": "一、审计报告审计意见类型 标准的无保留意见审计报告签署日期 2026 年04 月 28 日审计机构名称 华兴会计师事务所（特殊普通合伙）审计报告文号 华兴审字[2026]25017400019 号注册会计师姓名 杨晓荣、白燕萍",
+      "extraction_method": "pdf_text_audit_opinion.v1"
+    },
+    {
+      "instrument_id": "002717.SZ",
+      "name": "*ST岭南",
+      "is_dual_st": true,
+      "opinion_type": "disclaimer",
+      "source_reliability_warning": true,
+      "audit_disclaimer_caution": true,
+      "evidence_page": 3,
+      "excerpt": "尤尼泰振青会计师事务所（特殊普通合伙）为本公司出具了无法表示意见的审计报告，本公司董事会、审计委员会对相关事项已有详细说明，请投资者注意阅读。",
+      "extraction_method": "pdf_text_audit_opinion.v1"
+    },
+    {
+      "instrument_id": "002883.SZ",
+      "name": "*ST中设",
+      "is_dual_st": true,
+      "opinion_type": "unqualified_with_emphasis",
+      "source_reliability_warning": false,
+      "audit_disclaimer_caution": false,
+      "evidence_page": 2,
+      "excerpt": "北京德皓国际会计师事务所（特殊普通合伙）为本公司出具了带强调事项段的无保留意见的审计报告，本公司董事会对相关事项已有详细说明，请投资者注意阅读。",
+      "extraction_method": "pdf_text_audit_opinion.v1"
+    },
+    {
+      "instrument_id": "300068.SZ",
+      "name": "ST南都",
+      "is_dual_st": true,
+      "opinion_type": "qualified",
+      "source_reliability_warning": true,
+      "audit_disclaimer_caution": false,
+      "evidence_page": 2,
+      "excerpt": "信永中和会计师事务所(特殊普通合伙)对公司2025 年度财务报表出具了带持续经营重大不确定性段落的保留意见审计报告，本公司董事会对相关事项已有详细说明，请投资者注意阅读。",
+      "extraction_method": "pdf_text_audit_opinion.v1"
+    },
+    {
+      "instrument_id": "300472.SZ",
+      "name": "ST新元",
+      "is_dual_st": true,
+      "opinion_type": "unqualified_with_going_concern",
+      "source_reliability_warning": true,
+      "audit_disclaimer_caution": false,
+      "evidence_page": 83,
+      "excerpt": "一、审计报告审计意见类型 带持续经营重大不确定性段落的无保留意见审计报告签署日期 2026 年 04 月 24 日审计机构名称 北京德皓国际会计师事务所（特殊普通合伙）审计报告文号 德皓审字[2026]00001861注册会计师姓名 毛英莉、熊玉虎审计报告正文万向新元科技股份有限公司全体股东：",
+      "extraction_method": "pdf_text_audit_opinion.v1"
+    },
+    {
+      "instrument_id": "300500.SZ",
+      "name": "ST启设",
+      "is_dual_st": true,
+      "opinion_type": "qualified",
+      "source_reliability_warning": true,
+      "audit_disclaimer_caution": false,
+      "evidence_page": 2,
+      "excerpt": "立信会计师事务所（特殊普通合伙）为本公司出具了保留意见的审计报告，本公司董事会对保留意见涉及事项出具了专 项说明，请投资者注意阅读。",
+      "extraction_method": "pdf_text_audit_opinion.v1"
+    },
+    {
+      "instrument_id": "300831.SZ",
+      "name": "ST派瑞",
+      "is_dual_st": true,
+      "opinion_type": "unqualified_with_emphasis",
+      "source_reliability_warning": false,
+      "audit_disclaimer_caution": false,
+      "evidence_page": 71,
+      "excerpt": "一、审计报告审计意见类型 带强调事项段的无保留意见审计报告签署日期 2026 年 04 月 23 日审计机构名称 信永中和会计师事务所（特殊普通合伙）审计报告文号 XYZH/2026XAAA3B0127注册会计师姓名 卫婵 苏波审计报告正文审计报告XYZH/2026XAAA3B0127西安派瑞功率半导体变流技术股份有限",
+      "extraction_method": "pdf_text_audit_opinion.v1"
+    },
+    {
+      "instrument_id": "600238.SH",
+      "name": "ST椰岛",
+      "is_dual_st": true,
+      "opinion_type": "unqualified_with_going_concern",
+      "source_reliability_warning": true,
+      "audit_disclaimer_caution": false,
+      "evidence_page": 2,
+      "excerpt": "三、中审亚太会计师事务所（特殊普通合伙）为本公司出具了带有强调事项段、持续经营重大不确定性段落、其他信息段落中包含其他信息未更正重大错报说明的无保留意见的审计报告，本公司董事会对相关事项已有详细说明，请投资者注意阅读。",
+      "extraction_method": "pdf_text_audit_opinion.v1"
+    },
+    {
+      "instrument_id": "603398.SH",
+      "name": "ST沐邦",
+      "is_dual_st": true,
+      "opinion_type": "unqualified_with_going_concern",
+      "source_reliability_warning": true,
+      "audit_disclaimer_caution": false,
+      "evidence_page": 2,
+      "excerpt": "一、 大华会计师事务所 （特殊普通合伙）为本公司出具了带有强调事项段、 持续经营重大不确定性段落、 其他信息段落中包含其他信息未更正重大错报说明的无保留意见的审计报告， 本公司董事会对相关事项已有详细说明，请投资者注意阅读。",
+      "extraction_method": "pdf_text_audit_opinion.v1"
+    },
+    {
+      "instrument_id": "603843.SH",
+      "name": "*ST正平",
+      "is_dual_st": true,
+      "opinion_type": "unqualified_with_going_concern",
+      "source_reliability_warning": true,
+      "audit_disclaimer_caution": false,
+      "evidence_page": 73,
+      "excerpt": "三、与持续经营相关的重大不确定性我们提醒财务报表使用者关注，如财务报表附注二（二）所述，正平股份 2025 年发生净亏损 154,005,543.96 元，且于 2025 年 12 月 31 日，正平股份流动负债高于流动资产2,402,454,802.00 元。",
+      "extraction_method": "pdf_text_audit_opinion.v1"
+    },
+    {
+      "instrument_id": "000002.SZ",
+      "name": "万  科Ａ",
+      "is_dual_st": false,
+      "opinion_type": "unqualified_with_going_concern",
+      "source_reliability_warning": true,
+      "audit_disclaimer_caution": false,
+      "evidence_page": 2,
+      "excerpt": "本报告之财务报告已经德勤华永会计师事务所（特殊普通合伙）审计并出具了无保留意见（附持续经营重大不确定性段落）的审计报告，本公司董事会对相关事项已有详细说明，请投资者注意阅读。",
+      "extraction_method": "pdf_text_audit_opinion.v1"
+    },
+    {
+      "instrument_id": "000006.SZ",
+      "name": "深振业Ａ",
+      "is_dual_st": false,
+      "opinion_type": "unqualified",
+      "source_reliability_warning": false,
+      "audit_disclaimer_caution": false,
+      "evidence_page": 58,
+      "excerpt": "一、审计报告审计意见类型 标准的无保留意见审计报告签署日期 2026 年 4 月 1 日审计机构名称 信永中和会计师事务所（特殊普通合伙）审计报告文号 XYZH/2026SZAA8B0016注册会计师姓名 邓登峰、刘丽红审计报告XYZH/2026SZAA8B0016深圳市振业（集团）股份有限公司深圳市振业（集团）股份有",
+      "extraction_method": "pdf_text_audit_opinion.v1"
+    },
+    {
+      "instrument_id": "600180.SH",
+      "name": "*ST瑞茂",
+      "is_dual_st": false,
+      "opinion_type": "disclaimer",
+      "source_reliability_warning": true,
+      "audit_disclaimer_caution": true,
+      "evidence_page": 2,
+      "excerpt": "三、中审众环会计师事务所（特殊普通合伙）为本公司出具了无法表示意见的审计报告。",
+      "extraction_method": "pdf_text_audit_opinion.v1"
+    },
+    {
+      "instrument_id": "600107.SH",
+      "name": "*ST尔雅",
+      "is_dual_st": false,
+      "opinion_type": "unqualified_with_emphasis",
+      "source_reliability_warning": false,
+      "audit_disclaimer_caution": false,
+      "evidence_page": 2,
+      "excerpt": "三、中审众环会计师事务所（特殊普通合伙） 为本公司出具了带强调事项段的无保留意见的审计报告。",
+      "extraction_method": "pdf_text_audit_opinion.v1"
+    }
+  ],
+  "s5ab_overlay_check": {
+    "600050.SH": {
+      "freshness_status": "stale_overdue_missing_annual_report",
+      "expected_fiscal_year": 2025,
+      "latest_available_fiscal_year": 2024,
+      "is_stale": true,
+      "overdue_days": 93,
+      "late_filing": false,
+      "filed_after_deadline_days": 0,
+      "listing_risk_status": "unknown",
+      "listing_risk_basis": "historical_evidence_unavailable",
+      "profile_lifecycle_state": "active",
+      "listed_date": "2002-10-09",
+      "delisted_date": null,
+      "audit_opinion_type": "unknown",
+      "source_reliability_warning": false,
+      "pending_revision_update": false,
+      "update_blocked_reason": null,
+      "source_status": "local_valid",
+      "effective_report_availability": "local_valid",
+      "effective_report_decision_state": "current",
+      "coverage_status": null,
+      "associated_correction_notices": [],
+      "disclosure_anomaly_notices": [],
+      "as_of": "2026-08-01"
+    },
+    "601107.SH": {
+      "freshness_status": "stale_overdue_missing_annual_report",
+      "expected_fiscal_year": 2025,
+      "latest_available_fiscal_year": 2024,
+      "is_stale": true,
+      "overdue_days": 93,
+      "late_filing": false,
+      "filed_after_deadline_days": 0,
+      "listing_risk_status": "unknown",
+      "listing_risk_basis": "historical_evidence_unavailable",
+      "profile_lifecycle_state": "active",
+      "listed_date": "2009-07-27",
+      "delisted_date": null,
+      "audit_opinion_type": "unknown",
+      "source_reliability_warning": false,
+      "pending_revision_update": false,
+      "update_blocked_reason": null,
+      "source_status": "local_valid",
+      "effective_report_availability": "local_valid",
+      "effective_report_decision_state": "current",
+      "coverage_status": null,
+      "associated_correction_notices": [],
+      "disclosure_anomaly_notices": [],
+      "as_of": "2026-08-01"
+    }
+  },
+  "pit_delisted_check": {
+    "002717.SZ": {
+      "freshness_status": "stale_overdue_missing_annual_report",
+      "expected_fiscal_year": 2025,
+      "latest_available_fiscal_year": 2025,
+      "is_stale": true,
+      "overdue_days": 1,
+      "late_filing": false,
+      "filed_after_deadline_days": 0,
+      "listing_risk_status": "unknown",
+      "listing_risk_basis": "historical_evidence_unavailable",
+      "profile_lifecycle_state": "active",
+      "listed_date": "2014-02-19",
+      "delisted_date": null,
+      "audit_opinion_type": "unknown",
+      "source_reliability_warning": false,
+      "pending_revision_update": false,
+      "update_blocked_reason": null,
+      "source_status": "unknown",
+      "effective_report_availability": null,
+      "effective_report_decision_state": null,
+      "coverage_status": null,
+      "associated_correction_notices": [],
+      "disclosure_anomaly_notices": [],
+      "as_of": "2026-05-01"
+    }
+  },
+  "rows": [
+    {
+      "instrument_id": "000166.SZ",
+      "name": "申万宏源",
+      "is_st": false,
+      "change_tier": "tier_1_routine",
+      "planned_update_mode": "I1",
+      "reasons": [],
+      "degraded_dimensions": [
+        "pdf_structure_diff"
+      ]
+    },
+    {
+      "instrument_id": "000637.SZ",
+      "name": "茂化实华",
+      "is_st": false,
+      "change_tier": "tier_1_routine",
+      "planned_update_mode": "I1",
+      "reasons": [],
+      "degraded_dimensions": [
+        "pdf_structure_diff"
+      ]
+    },
+    {
+      "instrument_id": "000686.SZ",
+      "name": "东北证券",
+      "is_st": false,
+      "change_tier": "tier_1_routine",
+      "planned_update_mode": "I1",
+      "reasons": [],
+      "degraded_dimensions": [
+        "pdf_structure_diff"
+      ]
+    },
+    {
+      "instrument_id": "000717.SZ",
+      "name": "中南股份",
+      "is_st": false,
+      "change_tier": "tier_1_routine",
+      "planned_update_mode": "I1",
+      "reasons": [],
+      "degraded_dimensions": [
+        "pdf_structure_diff"
+      ]
+    },
+    {
+      "instrument_id": "000728.SZ",
+      "name": "国元证券",
+      "is_st": false,
+      "change_tier": "tier_1_routine",
+      "planned_update_mode": "I1",
+      "reasons": [],
+      "degraded_dimensions": [
+        "pdf_structure_diff"
+      ]
+    },
+    {
+      "instrument_id": "000750.SZ",
+      "name": "国海证券",
+      "is_st": false,
+      "change_tier": "tier_1_routine",
+      "planned_update_mode": "I1",
+      "reasons": [],
+      "degraded_dimensions": [
+        "pdf_structure_diff"
+      ]
+    },
+    {
+      "instrument_id": "000753.SZ",
+      "name": "漳州发展",
+      "is_st": false,
+      "change_tier": "tier_1_routine",
+      "planned_update_mode": "I1",
+      "reasons": [],
+      "degraded_dimensions": [
+        "pdf_structure_diff"
+      ]
+    },
+    {
+      "instrument_id": "000776.SZ",
+      "name": "广发证券",
+      "is_st": false,
+      "change_tier": "tier_1_routine",
+      "planned_update_mode": "I1",
+      "reasons": [],
+      "degraded_dimensions": [
+        "pdf_structure_diff"
+      ]
+    },
+    {
+      "instrument_id": "000783.SZ",
+      "name": "长江证券",
+      "is_st": false,
+      "change_tier": "tier_2_structural",
+      "planned_update_mode": "F1",
+      "reasons": [
+        "rev_yoy:59.86%"
+      ],
+      "degraded_dimensions": [
+        "pdf_structure_diff"
+      ]
+    },
+    {
+      "instrument_id": "000983.SZ",
+      "name": "山西焦煤",
+      "is_st": false,
+      "change_tier": "tier_1_routine",
+      "planned_update_mode": "I1",
+      "reasons": [],
+      "degraded_dimensions": [
+        "pdf_structure_diff"
+      ]
+    },
+    {
+      "instrument_id": "001266.SZ",
+      "name": "宏英智能",
+      "is_st": false,
+      "change_tier": "tier_1_routine",
+      "planned_update_mode": "I1",
+      "reasons": [],
+      "degraded_dimensions": [
+        "pdf_structure_diff"
+      ]
+    },
+    {
+      "instrument_id": "001331.SZ",
+      "name": "胜通能源",
+      "is_st": false,
+      "change_tier": "tier_1_routine",
+      "planned_update_mode": "I1",
+      "reasons": [],
+      "degraded_dimensions": [
+        "pdf_structure_diff"
+      ]
+    },
+    {
+      "instrument_id": "002109.SZ",
+      "name": "ST兴化",
+      "is_st": true,
+      "change_tier": "tier_1_routine",
+      "planned_update_mode": "I1",
+      "reasons": [],
+      "degraded_dimensions": [
+        "pdf_structure_diff"
+      ]
+    },
+    {
+      "instrument_id": "002195.SZ",
+      "name": "岩山科技",
+      "is_st": false,
+      "change_tier": "tier_1_routine",
+      "planned_update_mode": "I1",
+      "reasons": [],
+      "degraded_dimensions": [
+        "pdf_structure_diff"
+      ]
+    },
+    {
+      "instrument_id": "002215.SZ",
+      "name": "诺 普 信",
+      "is_st": false,
+      "change_tier": "tier_3_regime_reset",
+      "planned_update_mode": "F2",
+      "reasons": [
+        "sw_l1_changed:220803->110103"
+      ],
+      "degraded_dimensions": [
+        "pdf_structure_diff"
+      ]
+    },
+    {
+      "instrument_id": "002334.SZ",
+      "name": "英威腾",
+      "is_st": false,
+      "change_tier": "tier_1_routine",
+      "planned_update_mode": "I1",
+      "reasons": [],
+      "degraded_dimensions": [
+        "pdf_structure_diff"
+      ]
+    },
+    {
+      "instrument_id": "002403.SZ",
+      "name": "爱仕达",
+      "is_st": false,
+      "change_tier": "tier_1_routine",
+      "planned_update_mode": "I1",
+      "reasons": [],
+      "degraded_dimensions": [
+        "pdf_structure_diff"
+      ]
+    },
+    {
+      "instrument_id": "002500.SZ",
+      "name": "山西证券",
+      "is_st": false,
+      "change_tier": "tier_1_routine",
+      "planned_update_mode": "I1",
+      "reasons": [],
+      "degraded_dimensions": [
+        "pdf_structure_diff"
+      ]
+    },
+    {
+      "instrument_id": "002530.SZ",
+      "name": "金财互联",
+      "is_st": false,
+      "change_tier": "tier_1_routine",
+      "planned_update_mode": "I1",
+      "reasons": [],
+      "degraded_dimensions": [
+        "pdf_structure_diff"
+      ]
+    },
+    {
+      "instrument_id": "002670.SZ",
+      "name": "国盛证券",
+      "is_st": false,
+      "change_tier": "tier_1_routine",
+      "planned_update_mode": "I1",
+      "reasons": [],
+      "degraded_dimensions": [
+        "pdf_structure_diff"
+      ]
+    },
+    {
+      "instrument_id": "002673.SZ",
+      "name": "西部证券",
+      "is_st": false,
+      "change_tier": "tier_1_routine",
+      "planned_update_mode": "I1",
+      "reasons": [],
+      "degraded_dimensions": [
+        "pdf_structure_diff"
+      ]
+    },
+    {
+      "instrument_id": "002717.SZ",
+      "name": "*ST岭南",
+      "is_st": true,
+      "change_tier": "initial",
+      "planned_update_mode": "F2",
+      "reasons": [
+        "rev_yoy:-86.99%,gross_margin_shift_pp:-139.36",
+        "missing_prior_baseline"
+      ],
+      "degraded_dimensions": [
+        "pdf_structure_diff"
+      ]
+    },
+    {
+      "instrument_id": "002736.SZ",
+      "name": "国信证券",
+      "is_st": false,
+      "change_tier": "tier_1_routine",
+      "planned_update_mode": "I1",
+      "reasons": [],
+      "degraded_dimensions": [
+        "pdf_structure_diff"
+      ]
+    },
+    {
+      "instrument_id": "002797.SZ",
+      "name": "第一创业",
+      "is_st": false,
+      "change_tier": "tier_1_routine",
+      "planned_update_mode": "I1",
+      "reasons": [],
+      "degraded_dimensions": [
+        "pdf_structure_diff"
+      ]
+    },
+    {
+      "instrument_id": "002883.SZ",
+      "name": "*ST中设",
+      "is_st": true,
+      "change_tier": "tier_2_structural",
+      "planned_update_mode": "F1",
+      "reasons": [
+        "rev_yoy:-54.20%"
+      ],
+      "degraded_dimensions": [
+        "pdf_structure_diff"
+      ]
+    },
+    {
+      "instrument_id": "002926.SZ",
+      "name": "华西证券",
+      "is_st": false,
+      "change_tier": "tier_1_routine",
+      "planned_update_mode": "I1",
+      "reasons": [],
+      "degraded_dimensions": [
+        "pdf_structure_diff"
+      ]
+    },
+    {
+      "instrument_id": "002939.SZ",
+      "name": "长城证券",
+      "is_st": false,
+      "change_tier": "tier_1_routine",
+      "planned_update_mode": "I1",
+      "reasons": [],
+      "degraded_dimensions": [
+        "pdf_structure_diff"
+      ]
+    },
+    {
+      "instrument_id": "002945.SZ",
+      "name": "华林证券",
+      "is_st": false,
+      "change_tier": "tier_1_routine",
+      "planned_update_mode": "I1",
+      "reasons": [],
+      "degraded_dimensions": [
+        "pdf_structure_diff"
+      ]
+    },
+    {
+      "instrument_id": "300068.SZ",
+      "name": "ST南都",
+      "is_st": true,
+      "change_tier": "tier_1_routine",
+      "planned_update_mode": "I1",
+      "reasons": [],
+      "degraded_dimensions": [
+        "pdf_structure_diff"
+      ]
+    },
+    {
+      "instrument_id": "300122.SZ",
+      "name": "智飞生物",
+      "is_st": false,
+      "change_tier": "tier_2_structural",
+      "planned_update_mode": "F1",
+      "reasons": [
+        "rev_yoy:-65.61%,intangible_growth:65.92%,gross_margin_shift_pp:-19.52"
+      ],
+      "degraded_dimensions": [
+        "pdf_structure_diff"
+      ]
+    },
+    {
+      "instrument_id": "300237.SZ",
+      "name": "美晨科技",
+      "is_st": false,
+      "change_tier": "tier_1_routine",
+      "planned_update_mode": "I1",
+      "reasons": [],
+      "degraded_dimensions": [
+        "pdf_structure_diff"
+      ]
+    },
+    {
+      "instrument_id": "300285.SZ",
+      "name": "国瓷材料",
+      "is_st": false,
+      "change_tier": "tier_1_routine",
+      "planned_update_mode": "I1",
+      "reasons": [],
+      "degraded_dimensions": [
+        "pdf_structure_diff"
+      ]
+    },
+    {
+      "instrument_id": "300472.SZ",
+      "name": "ST新元",
+      "is_st": true,
+      "change_tier": "tier_2_structural",
+      "planned_update_mode": "F1",
+      "reasons": [
+        "gross_margin_shift_pp:-21.42"
+      ],
+      "degraded_dimensions": [
+        "pdf_structure_diff"
+      ]
+    },
+    {
+      "instrument_id": "300478.SZ",
+      "name": "杭州高新",
+      "is_st": false,
+      "change_tier": "tier_2_structural",
+      "planned_update_mode": "F1",
+      "reasons": [
+        "control_change_detected"
+      ],
+      "degraded_dimensions": [
+        "pdf_structure_diff"
+      ]
+    },
+    {
+      "instrument_id": "300500.SZ",
+      "name": "ST启设",
+      "is_st": true,
+      "change_tier": "tier_1_routine",
+      "planned_update_mode": "I1",
+      "reasons": [],
+      "degraded_dimensions": [
+        "pdf_structure_diff"
+      ]
+    },
+    {
+      "instrument_id": "300513.SZ",
+      "name": "恒实科技",
+      "is_st": false,
+      "change_tier": "tier_2_structural",
+      "planned_update_mode": "F1",
+      "reasons": [
+        "control_change_detected"
+      ],
+      "degraded_dimensions": [
+        "pdf_structure_diff"
+      ]
+    },
+    {
+      "instrument_id": "300631.SZ",
+      "name": "久吾高科",
+      "is_st": false,
+      "change_tier": "tier_1_routine",
+      "planned_update_mode": "I1",
+      "reasons": [],
+      "degraded_dimensions": [
+        "pdf_structure_diff"
+      ]
+    },
+    {
+      "instrument_id": "300746.SZ",
+      "name": "汉嘉数智",
+      "is_st": false,
+      "change_tier": "tier_2_structural",
+      "planned_update_mode": "F1",
+      "reasons": [
+        "rev_yoy:71.43%,gross_margin_shift_pp:+19.36"
+      ],
+      "degraded_dimensions": [
+        "pdf_structure_diff"
+      ]
+    },
+    {
+      "instrument_id": "300831.SZ",
+      "name": "ST派瑞",
+      "is_st": true,
+      "change_tier": "tier_1_routine",
+      "planned_update_mode": "I1",
+      "reasons": [],
+      "degraded_dimensions": [
+        "pdf_structure_diff"
+      ]
+    },
+    {
+      "instrument_id": "300890.SZ",
+      "name": "翔丰华",
+      "is_st": false,
+      "change_tier": "tier_1_routine",
+      "planned_update_mode": "I1",
+      "reasons": [],
+      "degraded_dimensions": [
+        "pdf_structure_diff"
+      ]
+    },
+    {
+      "instrument_id": "300937.SZ",
+      "name": "药易购",
+      "is_st": false,
+      "change_tier": "tier_1_routine",
+      "planned_update_mode": "I1",
+      "reasons": [],
+      "degraded_dimensions": [
+        "pdf_structure_diff"
+      ]
+    },
+    {
+      "instrument_id": "300958.SZ",
+      "name": "建工修复",
+      "is_st": false,
+      "change_tier": "tier_1_routine",
+      "planned_update_mode": "I1",
+      "reasons": [],
+      "degraded_dimensions": [
+        "pdf_structure_diff"
+      ]
+    },
+    {
+      "instrument_id": "301123.SZ",
+      "name": "奕东电子",
+      "is_st": false,
+      "change_tier": "tier_1_routine",
+      "planned_update_mode": "I1",
+      "reasons": [],
+      "degraded_dimensions": [
+        "pdf_structure_diff"
+      ]
+    },
+    {
+      "instrument_id": "301152.SZ",
+      "name": "天力锂能",
+      "is_st": false,
+      "change_tier": "tier_1_routine",
+      "planned_update_mode": "I1",
+      "reasons": [],
+      "degraded_dimensions": [
+        "pdf_structure_diff"
+      ]
+    },
+    {
+      "instrument_id": "301383.SZ",
+      "name": "天键股份",
+      "is_st": false,
+      "change_tier": "tier_2_structural",
+      "planned_update_mode": "F1",
+      "reasons": [
+        "intangible_growth:146.48%"
+      ],
+      "degraded_dimensions": [
+        "pdf_structure_diff"
+      ]
+    },
+    {
+      "instrument_id": "301396.SZ",
+      "name": "宏景科技",
+      "is_st": false,
+      "change_tier": "tier_2_structural",
+      "planned_update_mode": "F1",
+      "reasons": [
+        "rev_yoy:79.62%,asset_growth:84.85%"
+      ],
+      "degraded_dimensions": [
+        "pdf_structure_diff"
+      ]
+    },
+    {
+      "instrument_id": "600028.SH",
+      "name": "中国石化",
+      "is_st": false,
+      "change_tier": "tier_1_routine",
+      "planned_update_mode": "I1",
+      "reasons": [],
+      "degraded_dimensions": [
+        "pdf_structure_diff"
+      ]
+    },
+    {
+      "instrument_id": "600030.SH",
+      "name": "中信证券",
+      "is_st": false,
+      "change_tier": "tier_1_routine",
+      "planned_update_mode": "I1",
+      "reasons": [],
+      "degraded_dimensions": [
+        "pdf_structure_diff"
+      ]
+    },
+    {
+      "instrument_id": "600109.SH",
+      "name": "国金证券",
+      "is_st": false,
+      "change_tier": "tier_1_routine",
+      "planned_update_mode": "I1",
+      "reasons": [],
+      "degraded_dimensions": [
+        "pdf_structure_diff"
+      ]
+    },
+    {
+      "instrument_id": "600173.SH",
+      "name": "卧龙新能",
+      "is_st": false,
+      "change_tier": "tier_2_structural",
+      "planned_update_mode": "F1",
+      "reasons": [
+        "intangible_growth:113.61%"
+      ],
+      "degraded_dimensions": [
+        "pdf_structure_diff"
+      ]
+    },
+    {
+      "instrument_id": "600215.SH",
+      "name": "派斯林",
+      "is_st": false,
+      "change_tier": "tier_2_structural",
+      "planned_update_mode": "F1",
+      "reasons": [
+        "rev_yoy:-51.62%,gross_margin_shift_pp:-30.68"
+      ],
+      "degraded_dimensions": [
+        "pdf_structure_diff"
+      ]
+    },
+    {
+      "instrument_id": "600238.SH",
+      "name": "ST椰岛",
+      "is_st": true,
+      "change_tier": "tier_2_structural",
+      "planned_update_mode": "F1",
+      "reasons": [
+        "rev_yoy:111.87%"
+      ],
+      "degraded_dimensions": [
+        "pdf_structure_diff"
+      ]
+    },
+    {
+      "instrument_id": "600369.SH",
+      "name": "西南证券",
+      "is_st": false,
+      "change_tier": "tier_1_routine",
+      "planned_update_mode": "I1",
+      "reasons": [],
+      "degraded_dimensions": [
+        "pdf_structure_diff"
+      ]
+    },
+    {
+      "instrument_id": "600810.SH",
+      "name": "神马股份",
+      "is_st": false,
+      "change_tier": "tier_1_routine",
+      "planned_update_mode": "I1",
+      "reasons": [],
+      "degraded_dimensions": [
+        "pdf_structure_diff"
+      ]
+    },
+    {
+      "instrument_id": "600906.SH",
+      "name": "财达证券",
+      "is_st": false,
+      "change_tier": "tier_1_routine",
+      "planned_update_mode": "I1",
+      "reasons": [],
+      "degraded_dimensions": [
+        "pdf_structure_diff"
+      ]
+    },
+    {
+      "instrument_id": "600909.SH",
+      "name": "华安证券",
+      "is_st": false,
+      "change_tier": "tier_1_routine",
+      "planned_update_mode": "I1",
+      "reasons": [],
+      "degraded_dimensions": [
+        "pdf_structure_diff"
+      ]
+    },
+    {
+      "instrument_id": "600918.SH",
+      "name": "中泰证券",
+      "is_st": false,
+      "change_tier": "tier_1_routine",
+      "planned_update_mode": "I1",
+      "reasons": [],
+      "degraded_dimensions": [
+        "pdf_structure_diff"
+      ]
+    },
+    {
+      "instrument_id": "600958.SH",
+      "name": "东方证券",
+      "is_st": false,
+      "change_tier": "tier_1_routine",
+      "planned_update_mode": "I1",
+      "reasons": [],
+      "degraded_dimensions": [
+        "pdf_structure_diff"
+      ]
+    },
+    {
+      "instrument_id": "600999.SH",
+      "name": "招商证券",
+      "is_st": false,
+      "change_tier": "tier_1_routine",
+      "planned_update_mode": "I1",
+      "reasons": [],
+      "degraded_dimensions": [
+        "pdf_structure_diff"
+      ]
+    },
+    {
+      "instrument_id": "601011.SH",
+      "name": "宝泰隆",
+      "is_st": false,
+      "change_tier": "tier_2_structural",
+      "planned_update_mode": "F1",
+      "reasons": [
+        "gross_margin_shift_pp:+16.89"
+      ],
+      "degraded_dimensions": [
+        "pdf_structure_diff"
+      ]
+    },
+    {
+      "instrument_id": "601059.SH",
+      "name": "信达证券",
+      "is_st": false,
+      "change_tier": "initial",
+      "planned_update_mode": "F2",
+      "reasons": [
+        "missing_prior_baseline"
+      ],
+      "degraded_dimensions": [
+        "pdf_structure_diff"
+      ]
+    },
+    {
+      "instrument_id": "601066.SH",
+      "name": "中信建投",
+      "is_st": false,
+      "change_tier": "tier_1_routine",
+      "planned_update_mode": "I1",
+      "reasons": [],
+      "degraded_dimensions": [
+        "pdf_structure_diff"
+      ]
+    },
+    {
+      "instrument_id": "601099.SH",
+      "name": "太平洋",
+      "is_st": false,
+      "change_tier": "tier_1_routine",
+      "planned_update_mode": "I1",
+      "reasons": [],
+      "degraded_dimensions": [
+        "pdf_structure_diff"
+      ]
+    },
+    {
+      "instrument_id": "601108.SH",
+      "name": "财通证券",
+      "is_st": false,
+      "change_tier": "tier_1_routine",
+      "planned_update_mode": "I1",
+      "reasons": [],
+      "degraded_dimensions": [
+        "pdf_structure_diff"
+      ]
+    },
+    {
+      "instrument_id": "601136.SH",
+      "name": "首创证券",
+      "is_st": false,
+      "change_tier": "tier_1_routine",
+      "planned_update_mode": "I1",
+      "reasons": [],
+      "degraded_dimensions": [
+        "pdf_structure_diff"
+      ]
+    },
+    {
+      "instrument_id": "601155.SH",
+      "name": "新城控股",
+      "is_st": false,
+      "change_tier": "tier_1_routine",
+      "planned_update_mode": "I1",
+      "reasons": [],
+      "degraded_dimensions": [
+        "pdf_structure_diff"
+      ]
+    },
+    {
+      "instrument_id": "601162.SH",
+      "name": "天风证券",
+      "is_st": false,
+      "change_tier": "tier_1_routine",
+      "planned_update_mode": "I1",
+      "reasons": [],
+      "degraded_dimensions": [
+        "pdf_structure_diff"
+      ]
+    },
+    {
+      "instrument_id": "601198.SH",
+      "name": "东兴证券",
+      "is_st": false,
+      "change_tier": "initial",
+      "planned_update_mode": "F2",
+      "reasons": [
+        "missing_prior_baseline"
+      ],
+      "degraded_dimensions": [
+        "pdf_structure_diff"
+      ]
+    },
+    {
+      "instrument_id": "601211.SH",
+      "name": "国泰海通",
+      "is_st": false,
+      "change_tier": "tier_2_structural",
+      "planned_update_mode": "F1",
+      "reasons": [
+        "rev_yoy:87.40%,asset_growth:101.80%,intangible_growth:85.45%"
+      ],
+      "degraded_dimensions": [
+        "pdf_structure_diff"
+      ]
+    },
+    {
+      "instrument_id": "601236.SH",
+      "name": "红塔证券",
+      "is_st": false,
+      "change_tier": "tier_1_routine",
+      "planned_update_mode": "I1",
+      "reasons": [],
+      "degraded_dimensions": [
+        "pdf_structure_diff"
+      ]
+    },
+    {
+      "instrument_id": "601375.SH",
+      "name": "中原证券",
+      "is_st": false,
+      "change_tier": "tier_1_routine",
+      "planned_update_mode": "I1",
+      "reasons": [],
+      "degraded_dimensions": [
+        "pdf_structure_diff"
+      ]
+    },
+    {
+      "instrument_id": "601377.SH",
+      "name": "兴业证券",
+      "is_st": false,
+      "change_tier": "tier_1_routine",
+      "planned_update_mode": "I1",
+      "reasons": [],
+      "degraded_dimensions": [
+        "pdf_structure_diff"
+      ]
+    },
+    {
+      "instrument_id": "601456.SH",
+      "name": "国联民生",
+      "is_st": false,
+      "change_tier": "tier_3_regime_reset",
+      "planned_update_mode": "F2",
+      "reasons": [
+        "extreme_rev_and_asset_reset:rev_yoy=185.99%,asset_ratio=2.09"
+      ],
+      "degraded_dimensions": [
+        "pdf_structure_diff"
+      ]
+    },
+    {
+      "instrument_id": "601555.SH",
+      "name": "东吴证券",
+      "is_st": false,
+      "change_tier": "tier_1_routine",
+      "planned_update_mode": "I1",
+      "reasons": [],
+      "degraded_dimensions": [
+        "pdf_structure_diff"
+      ]
+    },
+    {
+      "instrument_id": "601688.SH",
+      "name": "华泰证券",
+      "is_st": false,
+      "change_tier": "tier_1_routine",
+      "planned_update_mode": "I1",
+      "reasons": [],
+      "degraded_dimensions": [
+        "pdf_structure_diff"
+      ]
+    },
+    {
+      "instrument_id": "601696.SH",
+      "name": "中银证券",
+      "is_st": false,
+      "change_tier": "tier_1_routine",
+      "planned_update_mode": "I1",
+      "reasons": [],
+      "degraded_dimensions": [
+        "pdf_structure_diff"
+      ]
+    },
+    {
+      "instrument_id": "601788.SH",
+      "name": "光大证券",
+      "is_st": false,
+      "change_tier": "tier_1_routine",
+      "planned_update_mode": "I1",
+      "reasons": [],
+      "degraded_dimensions": [
+        "pdf_structure_diff"
+      ]
+    },
+    {
+      "instrument_id": "601878.SH",
+      "name": "浙商证券",
+      "is_st": false,
+      "change_tier": "tier_2_structural",
+      "planned_update_mode": "F1",
+      "reasons": [
+        "asset_growth:45.90%,intangible_growth:117.55%"
+      ],
+      "degraded_dimensions": [
+        "pdf_structure_diff"
+      ]
+    },
+    {
+      "instrument_id": "601881.SH",
+      "name": "中国银河",
+      "is_st": false,
+      "change_tier": "tier_1_routine",
+      "planned_update_mode": "I1",
+      "reasons": [],
+      "degraded_dimensions": [
+        "pdf_structure_diff"
+      ]
+    },
+    {
+      "instrument_id": "601901.SH",
+      "name": "方正证券",
+      "is_st": false,
+      "change_tier": "tier_1_routine",
+      "planned_update_mode": "I1",
+      "reasons": [],
+      "degraded_dimensions": [
+        "pdf_structure_diff"
+      ]
+    },
+    {
+      "instrument_id": "601990.SH",
+      "name": "南京证券",
+      "is_st": false,
+      "change_tier": "tier_1_routine",
+      "planned_update_mode": "I1",
+      "reasons": [],
+      "degraded_dimensions": [
+        "pdf_structure_diff"
+      ]
+    },
+    {
+      "instrument_id": "601991.SH",
+      "name": "大唐发电",
+      "is_st": false,
+      "change_tier": "tier_1_routine",
+      "planned_update_mode": "I1",
+      "reasons": [],
+      "degraded_dimensions": [
+        "pdf_structure_diff"
+      ]
+    },
+    {
+      "instrument_id": "601995.SH",
+      "name": "中金公司",
+      "is_st": false,
+      "change_tier": "tier_1_routine",
+      "planned_update_mode": "I1",
+      "reasons": [],
+      "degraded_dimensions": [
+        "pdf_structure_diff"
+      ]
+    },
+    {
+      "instrument_id": "603167.SH",
+      "name": "渤海轮渡",
+      "is_st": false,
+      "change_tier": "tier_1_routine",
+      "planned_update_mode": "I1",
+      "reasons": [],
+      "degraded_dimensions": [
+        "pdf_structure_diff"
+      ]
+    },
+    {
+      "instrument_id": "603366.SH",
+      "name": "日出东方",
+      "is_st": false,
+      "change_tier": "tier_1_routine",
+      "planned_update_mode": "I1",
+      "reasons": [],
+      "degraded_dimensions": [
+        "pdf_structure_diff"
+      ]
+    },
+    {
+      "instrument_id": "603398.SH",
+      "name": "ST沐邦",
+      "is_st": true,
+      "change_tier": "tier_2_structural",
+      "planned_update_mode": "F1",
+      "reasons": [
+        "gross_margin_shift_pp:+18.92"
+      ],
+      "degraded_dimensions": [
+        "pdf_structure_diff"
+      ]
+    },
+    {
+      "instrument_id": "603843.SH",
+      "name": "*ST正平",
+      "is_st": true,
+      "change_tier": "tier_2_structural",
+      "planned_update_mode": "F1",
+      "reasons": [
+        "gross_margin_shift_pp:+18.62"
+      ],
+      "degraded_dimensions": [
+        "pdf_structure_diff"
+      ]
+    },
+    {
+      "instrument_id": "603863.SH",
+      "name": "松炀资源",
+      "is_st": false,
+      "change_tier": "tier_1_routine",
+      "planned_update_mode": "I1",
+      "reasons": [],
+      "degraded_dimensions": [
+        "pdf_structure_diff"
+      ]
+    },
+    {
+      "instrument_id": "603887.SH",
+      "name": "城地香江",
+      "is_st": false,
+      "change_tier": "tier_2_structural",
+      "planned_update_mode": "F1",
+      "reasons": [
+        "rev_yoy:138.02%,asset_growth:51.13%"
+      ],
+      "degraded_dimensions": [
+        "pdf_structure_diff"
+      ]
+    },
+    {
+      "instrument_id": "688132.SH",
+      "name": "邦彦技术",
+      "is_st": false,
+      "change_tier": "tier_2_structural",
+      "planned_update_mode": "F1",
+      "reasons": [
+        "rev_yoy:-57.01%,gross_margin_shift_pp:-18.33"
+      ],
+      "degraded_dimensions": [
+        "pdf_structure_diff"
+      ]
+    },
+    {
+      "instrument_id": "688309.SH",
+      "name": "恒誉科技",
+      "is_st": false,
+      "change_tier": "tier_2_structural",
+      "planned_update_mode": "F1",
+      "reasons": [
+        "rev_yoy:90.67%,intangible_growth:54.41%"
+      ],
+      "degraded_dimensions": [
+        "pdf_structure_diff"
+      ]
+    },
+    {
+      "instrument_id": "688439.SH",
+      "name": "振华风光",
+      "is_st": false,
+      "change_tier": "tier_1_routine",
+      "planned_update_mode": "I1",
+      "reasons": [],
+      "degraded_dimensions": [
+        "pdf_structure_diff"
+      ]
+    },
+    {
+      "instrument_id": "688511.SH",
+      "name": "天微电子",
+      "is_st": false,
+      "change_tier": "tier_2_structural",
+      "planned_update_mode": "F1",
+      "reasons": [
+        "rev_yoy:93.16%"
+      ],
+      "degraded_dimensions": [
+        "pdf_structure_diff"
+      ]
+    },
+    {
+      "instrument_id": "688646.SH",
+      "name": "逸飞激光",
+      "is_st": false,
+      "change_tier": "tier_1_routine",
+      "planned_update_mode": "I1",
+      "reasons": [],
+      "degraded_dimensions": [
+        "pdf_structure_diff"
+      ]
+    },
+    {
+      "instrument_id": "688719.SH",
+      "name": "爱科赛博",
+      "is_st": false,
+      "change_tier": "tier_1_routine",
+      "planned_update_mode": "I1",
+      "reasons": [],
+      "degraded_dimensions": [
+        "pdf_structure_diff"
+      ]
+    },
+    {
+      "instrument_id": "920030.BJ",
+      "name": "德众汽车",
+      "is_st": false,
+      "change_tier": "tier_1_routine",
+      "planned_update_mode": "I1",
+      "reasons": [],
+      "degraded_dimensions": [
+        "pdf_structure_diff"
+      ]
+    },
+    {
+      "instrument_id": "920039.BJ",
+      "name": "国义招标",
+      "is_st": false,
+      "change_tier": "tier_1_routine",
+      "planned_update_mode": "I1",
+      "reasons": [],
+      "degraded_dimensions": [
+        "pdf_structure_diff"
+      ]
+    },
+    {
+      "instrument_id": "920152.BJ",
+      "name": "昆工科技",
+      "is_st": false,
+      "change_tier": "tier_2_structural",
+      "planned_update_mode": "F1",
+      "reasons": [
+        "gross_margin_shift_pp:-11.88"
+      ],
+      "degraded_dimensions": [
+        "pdf_structure_diff"
+      ]
+    },
+    {
+      "instrument_id": "920249.BJ",
+      "name": "利尔达",
+      "is_st": false,
+      "change_tier": "tier_1_routine",
+      "planned_update_mode": "I1",
+      "reasons": [],
+      "degraded_dimensions": [
+        "pdf_structure_diff"
+      ]
+    },
+    {
+      "instrument_id": "920405.BJ",
+      "name": "海希通讯",
+      "is_st": false,
+      "change_tier": "tier_1_routine",
+      "planned_update_mode": "I1",
+      "reasons": [],
+      "degraded_dimensions": [
+        "pdf_structure_diff"
+      ]
+    },
+    {
+      "instrument_id": "920469.BJ",
+      "name": "富恒新材",
+      "is_st": false,
+      "change_tier": "tier_2_structural",
+      "planned_update_mode": "F1",
+      "reasons": [
+        "gross_margin_shift_pp:-17.07"
+      ],
+      "degraded_dimensions": [
+        "pdf_structure_diff"
+      ]
+    },
+    {
+      "instrument_id": "920489.BJ",
+      "name": "佳先股份",
+      "is_st": false,
+      "change_tier": "tier_1_routine",
+      "planned_update_mode": "I1",
+      "reasons": [],
+      "degraded_dimensions": [
+        "pdf_structure_diff"
+      ]
+    },
+    {
+      "instrument_id": "920670.BJ",
+      "name": "数字人",
+      "is_st": false,
+      "change_tier": "tier_2_structural",
+      "planned_update_mode": "F1",
+      "reasons": [
+        "rev_yoy:50.22%"
+      ],
+      "degraded_dimensions": [
+        "pdf_structure_diff"
+      ]
+    },
+    {
+      "instrument_id": "920748.BJ",
+      "name": "路桥信息",
+      "is_st": false,
+      "change_tier": "tier_2_structural",
+      "planned_update_mode": "F1",
+      "reasons": [
+        "rev_yoy:-58.56%,gross_margin_shift_pp:-23.75"
+      ],
+      "degraded_dimensions": [
+        "pdf_structure_diff"
+      ]
+    },
+    {
+      "instrument_id": "920819.BJ",
+      "name": "颖泰生物",
+      "is_st": false,
+      "change_tier": "tier_1_routine",
+      "planned_update_mode": "I1",
+      "reasons": [],
+      "degraded_dimensions": [
+        "pdf_structure_diff"
+      ]
+    },
+    {
+      "instrument_id": "920985.BJ",
+      "name": "海泰新能",
+      "is_st": false,
+      "change_tier": "tier_2_structural",
+      "planned_update_mode": "F1",
+      "reasons": [
+        "rev_yoy:-55.59%,gross_margin_shift_pp:-24.67"
+      ],
+      "degraded_dimensions": [
+        "pdf_structure_diff"
+      ]
+    }
+  ]
+}

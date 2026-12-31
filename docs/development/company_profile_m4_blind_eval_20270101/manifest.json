@@ -1,0 +1,1422 @@
+{
+  "schema_version": "company_profile_m4_blind_eval_manifest.v1",
+  "frozen_at": "2026-12-31T16:52:20.282073+00:00",
+  "isolated_output_root": "/home/python/Quote/data/research/company_profile_m4_blind_eval_20270101",
+  "plan": "Plan A (20 dual-year + S4/S5 = 26 cohort slots)",
+  "total_cohort_slots": 26,
+  "unique_instruments": 25,
+  "cohorts": {
+    "S1_routine_I1": [
+      "000717.SZ",
+      "002334.SZ",
+      "300937.SZ",
+      "603167.SH",
+      "920039.BJ",
+      "000728.SZ",
+      "600028.SH",
+      "000637.SZ"
+    ],
+    "S2_structural_F1": [
+      "000166.SZ",
+      "301396.SZ",
+      "603887.SH",
+      "600215.SH",
+      "920748.BJ"
+    ],
+    "S3_restructuring_F2": [
+      "601211.SH",
+      "601456.SH",
+      "600173.SH"
+    ],
+    "S5_st_nonstd_delisted": [
+      "002109.SZ",
+      "300068.SZ",
+      "600238.SH",
+      "002717.SZ"
+    ],
+    "S4_revisions": [
+      "002979.SZ",
+      "300285.SZ",
+      "920123.BJ",
+      "920039.BJ"
+    ],
+    "S5ab_missing_control_0llm": [
+      "600050.SH",
+      "601107.SH"
+    ]
+  },
+  "wave1": [
+    "000717.SZ",
+    "000166.SZ",
+    "601211.SH",
+    "002979.SZ"
+  ],
+  "budgets": {
+    "max_physical_requests": 900,
+    "max_conservative_tokens": 60000000,
+    "max_wall_clock_seconds": 21600,
+    "max_consecutive_failures": 5,
+    "per_company_budgets": {
+      "FY2024_baseline": {
+        "physical_requests": 35,
+        "tokens": 15000000,
+        "seconds": 18000,
+        "logical_seconds": 2700,
+        "recoveries": 8,
+        "max_per_logical_request": 2
+      },
+      "I1": {
+        "physical_requests": 20,
+        "tokens": 8000000,
+        "seconds": 18000,
+        "logical_seconds": 2700,
+        "recoveries": 8,
+        "max_per_logical_request": 2
+      },
+      "F1": {
+        "physical_requests": 35,
+        "tokens": 15000000,
+        "seconds": 18000,
+        "logical_seconds": 2700,
+        "recoveries": 8,
+        "max_per_logical_request": 2
+      },
+      "F2": {
+        "physical_requests": 35,
+        "tokens": 15000000,
+        "seconds": 18000,
+        "logical_seconds": 2700,
+        "recoveries": 8,
+        "max_per_logical_request": 2
+      },
+      "R1": {
+        "physical_requests": 10,
+        "tokens": 3000000,
+        "seconds": 7200,
+        "logical_seconds": 2700,
+        "recoveries": 6,
+        "max_per_logical_request": 2
+      },
+      "S4b": {
+        "physical_requests": 10,
+        "tokens": 3000000,
+        "seconds": 7200,
+        "logical_seconds": 2700,
+        "recoveries": 6,
+        "max_per_logical_request": 2
+      }
+    }
+  },
+  "prod_index_fingerprint_at_freeze": {
+    "size_bytes": 6823936,
+    "mtime_ns": 1798689411557494573
+  },
+  "companies": [
+    {
+      "instrument_id": "000717.SZ",
+      "name": "中南股份",
+      "exchange": "SZSE",
+      "is_st": false,
+      "status": "active",
+      "delisted_date": null,
+      "cohorts": [
+        "S1_routine_I1"
+      ],
+      "wave": "wave1",
+      "fy2024_asset": {
+        "asset_id": "asset_a093906d346ac8023fb4be5b552ac35d",
+        "announcement_id": "ann_fd80d3731ead3c680270ce3d2f45c769",
+        "attachment_id": "att_de3ecebcc99b48ffe35e0faf19441466",
+        "version_id": "ver_9fb303c40a2ccb7508cad24a3dd4ae1f",
+        "content_hash": "5057632640bbb70a10b52625c93e82838dd4956d00be006e525e9a02949bc98c",
+        "source": "cninfo",
+        "source_announcement_id": "1223235212",
+        "published_at": "2025-04-23T16:00:00+00:00",
+        "report_period": "2024-12-31",
+        "variant": "original",
+        "decision_state": "current",
+        "availability": "local_valid",
+        "canonical_path": "/home/python/Quote/data/filings/announcements/blobs/50/5057632640bbb70a10b52625c93e82838dd4956d00be006e525e9a02949bc98c.pdf",
+        "local_pdf_exists": true
+      },
+      "fy2025_asset": {
+        "asset_id": "asset_20ec934da902cd6d811e47d12a546de3",
+        "announcement_id": "ann_9918e86bc253992f40c3a947b83a3c93",
+        "attachment_id": "att_d839c30df21b98601277c53e1f9f9597",
+        "version_id": "ver_e63d598930af8532a69abff69f101a97",
+        "content_hash": "94388fcdf94cbd7f53188c95e3a8efd66348a3a0b2d337db904a88690eef5c55",
+        "source": "cninfo",
+        "source_announcement_id": "1225158456",
+        "published_at": "2026-04-23T16:00:00+00:00",
+        "report_period": "2025-12-31",
+        "variant": "original",
+        "decision_state": "current",
+        "availability": "local_valid",
+        "canonical_path": "/home/python/Quote/data/filings/announcements/blobs/94/94388fcdf94cbd7f53188c95e3a8efd66348a3a0b2d337db904a88690eef5c55.pdf",
+        "local_pdf_exists": true
+      },
+      "prod_fy2024_record": null,
+      "prod_fy2025_record": {
+        "work_id": "bp-work-0c2e05a2995bb0557a9f00b5",
+        "document_version": "94388fcdf94cbd7f53188c95e3a8efd66348a3a0b2d337db904a88690eef5c55",
+        "review_status": "completed_with_open_findings",
+        "filename": "bp-work-0c2e05a2995bb0557a9f00b5.json"
+      },
+      "fy2025_replacement_decision": null,
+      "prod_predecessor_record": null
+    },
+    {
+      "instrument_id": "002334.SZ",
+      "name": "英威腾",
+      "exchange": "SZSE",
+      "is_st": false,
+      "status": "active",
+      "delisted_date": null,
+      "cohorts": [
+        "S1_routine_I1"
+      ],
+      "wave": "wave2",
+      "fy2024_asset": {
+        "asset_id": "asset_9e2f8ebaf65b87b034a03405fd91635c",
+        "announcement_id": "ann_6103cec0b7ae3bbb2502f83f6a8ecc80",
+        "attachment_id": "att_7ce1bf6db58adfa1f18addbb2ff61f3e",
+        "version_id": "ver_78487205cd374cf615243065f8d07bbb",
+        "content_hash": "82e45d213a985efd1c66fa2b739d4045fb2e1eef51b38170333117f95f349443",
+        "source": "cninfo",
+        "source_announcement_id": "1225486023",
+        "published_at": "2026-08-20T16:00:00+00:00",
+        "report_period": "2024-12-31",
+        "variant": "correction",
+        "decision_state": "current",
+        "availability": "local_valid",
+        "canonical_path": "/home/python/Quote/data/filings/announcements/blobs/82/82e45d213a985efd1c66fa2b739d4045fb2e1eef51b38170333117f95f349443.pdf",
+        "local_pdf_exists": true
+      },
+      "fy2025_asset": {
+        "asset_id": "asset_01439c7865579fa1b512414a87a7cea3",
+        "announcement_id": "ann_0ca260f3c046e9ce4f509c505a1036f9",
+        "attachment_id": "att_d04492b0edde415a58548c15551622c1",
+        "version_id": "ver_fecae31d7dcfbbc75a65b69e42342621",
+        "content_hash": "d9a0ba3a9e4713a1afe8e8876db785f985680aca6bf7d63bdb7185573ed7e0d1",
+        "source": "cninfo",
+        "source_announcement_id": "1225486021",
+        "published_at": "2026-08-20T16:00:00+00:00",
+        "report_period": "2025-12-31",
+        "variant": "correction",
+        "decision_state": "current",
+        "availability": "local_valid",
+        "canonical_path": "/home/python/Quote/data/filings/announcements/blobs/d9/d9a0ba3a9e4713a1afe8e8876db785f985680aca6bf7d63bdb7185573ed7e0d1.pdf",
+        "local_pdf_exists": true
+      },
+      "prod_fy2024_record": null,
+      "prod_fy2025_record": {
+        "work_id": "bp-work-357b7f7d52402c8f3b39d2b9",
+        "document_version": "d9a0ba3a9e4713a1afe8e8876db785f985680aca6bf7d63bdb7185573ed7e0d1",
+        "review_status": "completed_with_open_findings",
+        "filename": "bp-work-357b7f7d52402c8f3b39d2b9.json"
+      },
+      "fy2025_replacement_decision": {
+        "decision_id": "decision_a761813fda5f4f2c735ab94dc6e6d95b",
+        "predecessor_content_hash": "d4d108ae7ad1907398e828048582429f4b7aafca8819295cbb412d4979630a0e",
+        "replacement_content_hash": "d9a0ba3a9e4713a1afe8e8876db785f985680aca6bf7d63bdb7185573ed7e0d1",
+        "decision_kind": "replacement"
+      },
+      "prod_predecessor_record": null
+    },
+    {
+      "instrument_id": "300937.SZ",
+      "name": "药易购",
+      "exchange": "SZSE",
+      "is_st": false,
+      "status": "active",
+      "delisted_date": null,
+      "cohorts": [
+        "S1_routine_I1"
+      ],
+      "wave": "wave2",
+      "fy2024_asset": {
+        "asset_id": "asset_6c1c30bba1a766f2bad468767fa6a545",
+        "announcement_id": "ann_61b4d92d2258c748773fcb116d6ee56e",
+        "attachment_id": "att_6674d17e609b76c2297f2756b51922d1",
+        "version_id": "ver_1f8d80b6e5df3d37f3d13d182c6e227f",
+        "content_hash": "a1561301ed74c2a0091b0e85ec79915f5ddc1a6e597e20d0925620334eabbc6c",
+        "source": "szse",
+        "source_announcement_id": "1225621578",
+        "published_at": "2026-10-23T12:56:26+00:00",
+        "report_period": "2024-12-31",
+        "variant": "correction",
+        "decision_state": "current",
+        "availability": "local_valid",
+        "canonical_path": "/home/python/Quote/data/filings/announcements/blobs/a1/a1561301ed74c2a0091b0e85ec79915f5ddc1a6e597e20d0925620334eabbc6c.pdf",
+        "local_pdf_exists": true
+      },
+      "fy2025_asset": {
+        "asset_id": "asset_1b64b3c482cf7464c9999677bb6f25cc",
+        "announcement_id": "ann_8d8667434a4c466b28d0165da8d96c76",
+        "attachment_id": "att_3acdc5c175061cf627b65a8ecbb03da6",
+        "version_id": "ver_5f33b1c2e6bbebd96c2b27acc7020f60",
+        "content_hash": "6827b04984403ff5cf336e8ad8c8d6abfdcaf9cc0b93e8f104086f91ab0e0250",
+        "source": "szse",
+        "source_announcement_id": "1225621577",
+        "published_at": "2026-10-23T12:56:27+00:00",
+        "report_period": "2025-12-31",
+        "variant": "correction",
+        "decision_state": "current",
+        "availability": "local_valid",
+        "canonical_path": "/home/python/Quote/data/filings/announcements/blobs/68/6827b04984403ff5cf336e8ad8c8d6abfdcaf9cc0b93e8f104086f91ab0e0250.pdf",
+        "local_pdf_exists": true
+      },
+      "prod_fy2024_record": null,
+      "prod_fy2025_record": {
+        "work_id": "bp-work-5542e2d105dda6ae25122f91",
+        "document_version": "6827b04984403ff5cf336e8ad8c8d6abfdcaf9cc0b93e8f104086f91ab0e0250",
+        "review_status": "completed_with_open_findings",
+        "filename": "bp-work-5542e2d105dda6ae25122f91.json"
+      },
+      "fy2025_replacement_decision": {
+        "decision_id": "decision_3a8adee85b79d4b68f2e12f8993c8730",
+        "predecessor_content_hash": "3c0ebfd48a781a6e4ecfe0f1c156f066c5d7793ce8b616461b9a26ec24e66e05",
+        "replacement_content_hash": "6827b04984403ff5cf336e8ad8c8d6abfdcaf9cc0b93e8f104086f91ab0e0250",
+        "decision_kind": "replacement"
+      },
+      "prod_predecessor_record": null
+    },
+    {
+      "instrument_id": "603167.SH",
+      "name": "渤海轮渡",
+      "exchange": "SSE",
+      "is_st": false,
+      "status": "active",
+      "delisted_date": null,
+      "cohorts": [
+        "S1_routine_I1"
+      ],
+      "wave": "wave2",
+      "fy2024_asset": {
+        "asset_id": "asset_fa275ab7c790133b5d53276ffb6658f0",
+        "announcement_id": "ann_b2e6414ab99c2dab2e87ce749ff4c28b",
+        "attachment_id": "att_c75771b276a9353f8cebb80c6417297a",
+        "version_id": "ver_7fbd07737be409d54a258f4c3edb5e21",
+        "content_hash": "30263a4f47ddf96a016ffc2701e6f822e5405ab5f5332d5fa37aa2a9c966cf16",
+        "source": "cninfo",
+        "source_announcement_id": "1224623894",
+        "published_at": "2025-08-29T16:00:00+00:00",
+        "report_period": "2024-12-31",
+        "variant": "correction",
+        "decision_state": "current",
+        "availability": "local_valid",
+        "canonical_path": "/home/python/Quote/data/filings/announcements/blobs/30/30263a4f47ddf96a016ffc2701e6f822e5405ab5f5332d5fa37aa2a9c966cf16.pdf",
+        "local_pdf_exists": true
+      },
+      "fy2025_asset": {
+        "asset_id": "asset_577fbcc1ba77917712144f617b3115a4",
+        "announcement_id": "ann_ec2ae89dcea16fa0211bbd5d74135eda",
+        "attachment_id": "att_6f4daf058989985104d635418866781f",
+        "version_id": "ver_dafc1ca4f6a404ced9d8e544f4fb447e",
+        "content_hash": "ae6b8edc52305bcb8b828a5e76b8e663f71bdf677edc5b1b49320dca5e917e73",
+        "source": "cninfo",
+        "source_announcement_id": "1225187232",
+        "published_at": "2026-04-24T16:00:00+00:00",
+        "report_period": "2025-12-31",
+        "variant": "original",
+        "decision_state": "current",
+        "availability": "local_valid",
+        "canonical_path": "/home/python/Quote/data/filings/announcements/blobs/ae/ae6b8edc52305bcb8b828a5e76b8e663f71bdf677edc5b1b49320dca5e917e73.pdf",
+        "local_pdf_exists": true
+      },
+      "prod_fy2024_record": null,
+      "prod_fy2025_record": {
+        "work_id": "bp-work-910d8cabb7124c6509312eda",
+        "document_version": "ae6b8edc52305bcb8b828a5e76b8e663f71bdf677edc5b1b49320dca5e917e73",
+        "review_status": "completed_with_open_findings",
+        "filename": "bp-work-910d8cabb7124c6509312eda.json"
+      },
+      "fy2025_replacement_decision": null,
+      "prod_predecessor_record": null
+    },
+    {
+      "instrument_id": "920039.BJ",
+      "name": "国义招标",
+      "exchange": "BSE",
+      "is_st": false,
+      "status": "active",
+      "delisted_date": null,
+      "cohorts": [
+        "S1_routine_I1",
+        "S4_revisions"
+      ],
+      "wave": "wave2",
+      "fy2024_asset": {
+        "asset_id": "asset_43f8ccf6ae1313d21faa3df94a89bfae",
+        "announcement_id": "ann_61422d2956cd483b5b7971148d4e812d",
+        "attachment_id": "att_c4f585e3d279f5d33d239ada96937400",
+        "version_id": "ver_633306fff5d4d080a0c981d3ec939144",
+        "content_hash": "91256a39eccb4df30a93233b38cd1b0b3161e6a6a5bdaf5300b7a9f8ff80a531",
+        "source": "cninfo",
+        "source_announcement_id": "1225267760",
+        "published_at": "2026-04-28T16:00:00+00:00",
+        "report_period": "2024-12-31",
+        "variant": "correction",
+        "decision_state": "current",
+        "availability": "local_valid",
+        "canonical_path": "/home/python/Quote/data/filings/announcements/blobs/91/91256a39eccb4df30a93233b38cd1b0b3161e6a6a5bdaf5300b7a9f8ff80a531.pdf",
+        "local_pdf_exists": true
+      },
+      "fy2025_asset": {
+        "asset_id": "asset_d5eae3eece6110589cf7facb4a5d89df",
+        "announcement_id": "ann_85a4820f9cd671a6178c3526cc4d9683",
+        "attachment_id": "att_4ae2b1154ab4835db2704935327c4bba",
+        "version_id": "ver_8355e580eb903c487ad896825bc42145",
+        "content_hash": "491fe4dba8d0234ac37697b0576b48d61f5867612cfa70fb72db49d5d16ce091",
+        "source": "cninfo",
+        "source_announcement_id": "1225267826",
+        "published_at": "2026-04-28T16:00:00+00:00",
+        "report_period": "2025-12-31",
+        "variant": "original",
+        "decision_state": "current",
+        "availability": "local_valid",
+        "canonical_path": "/home/python/Quote/data/filings/announcements/blobs/49/491fe4dba8d0234ac37697b0576b48d61f5867612cfa70fb72db49d5d16ce091.pdf",
+        "local_pdf_exists": true
+      },
+      "prod_fy2024_record": null,
+      "prod_fy2025_record": {
+        "work_id": "bp-work-634022e6f30fd941e0a5d7d7",
+        "document_version": "491fe4dba8d0234ac37697b0576b48d61f5867612cfa70fb72db49d5d16ce091",
+        "review_status": "completed_with_open_findings",
+        "filename": "bp-work-634022e6f30fd941e0a5d7d7.json"
+      },
+      "fy2025_replacement_decision": null,
+      "prod_predecessor_record": null
+    },
+    {
+      "instrument_id": "000728.SZ",
+      "name": "国元证券",
+      "exchange": "SZSE",
+      "is_st": false,
+      "status": "active",
+      "delisted_date": null,
+      "cohorts": [
+        "S1_routine_I1"
+      ],
+      "wave": "wave2",
+      "fy2024_asset": {
+        "asset_id": "asset_28f3dec2e29dbe629cade2700b1e49c1",
+        "announcement_id": "ann_b556d0c0d88cf41b61e1269ea6f2a555",
+        "attachment_id": "att_b91ca36660a50165e613822c8d681a9d",
+        "version_id": "ver_aee8528161e10f7549c7b431658cd1e7",
+        "content_hash": "f117d0364971e449b62f45de8df6423dc7973b7e77a35e92029550d03709f4aa",
+        "source": "cninfo",
+        "source_announcement_id": "1223096099",
+        "published_at": "2025-04-14T16:00:00+00:00",
+        "report_period": "2024-12-31",
+        "variant": "original",
+        "decision_state": "current",
+        "availability": "local_valid",
+        "canonical_path": "/home/python/Quote/data/filings/announcements/blobs/f1/f117d0364971e449b62f45de8df6423dc7973b7e77a35e92029550d03709f4aa.pdf",
+        "local_pdf_exists": true
+      },
+      "fy2025_asset": {
+        "asset_id": "asset_d3206d28d4f0a52aa2af71c24ad7cf5f",
+        "announcement_id": "ann_126f63e6f3ba76f259e63aa1cec14388",
+        "attachment_id": "att_678afeb2222498c5741625568cb6559d",
+        "version_id": "ver_715292a4232667df2e2fe67036123890",
+        "content_hash": "8518d296c5c19957d9ed13e149905876b98f532176f71ff8e0188741248aa017",
+        "source": "cninfo",
+        "source_announcement_id": "1225131651",
+        "published_at": "2026-04-20T16:00:00+00:00",
+        "report_period": "2025-12-31",
+        "variant": "original",
+        "decision_state": "current",
+        "availability": "local_valid",
+        "canonical_path": "/home/python/Quote/data/filings/announcements/blobs/85/8518d296c5c19957d9ed13e149905876b98f532176f71ff8e0188741248aa017.pdf",
+        "local_pdf_exists": true
+      },
+      "prod_fy2024_record": null,
+      "prod_fy2025_record": {
+        "work_id": "bp-work-f6637da384b9f7b13909781c",
+        "document_version": "8518d296c5c19957d9ed13e149905876b98f532176f71ff8e0188741248aa017",
+        "review_status": "completed_with_open_findings",
+        "filename": "bp-work-f6637da384b9f7b13909781c.json"
+      },
+      "fy2025_replacement_decision": null,
+      "prod_predecessor_record": null
+    },
+    {
+      "instrument_id": "600028.SH",
+      "name": "中国石化",
+      "exchange": "SSE",
+      "is_st": false,
+      "status": "active",
+      "delisted_date": null,
+      "cohorts": [
+        "S1_routine_I1"
+      ],
+      "wave": "wave2",
+      "fy2024_asset": {
+        "asset_id": "asset_7762778c6b9bc6d40d52bfecdaef4d95",
+        "announcement_id": "ann_b18e3aed5c22f15b8db503d05a6c3997",
+        "attachment_id": "att_5428203a812445e05bc93b83e67ddc58",
+        "version_id": "ver_737b198bc24edb7e5f3aa2ae351ab7e4",
+        "content_hash": "da8459d1dbd5d10cadc6ffe5d4f7d11f9935f148104d0de6165ef2d6cc3e50e0",
+        "source": "cninfo",
+        "source_announcement_id": "1222873281",
+        "published_at": "2025-03-23T16:00:00+00:00",
+        "report_period": "2024-12-31",
+        "variant": "original",
+        "decision_state": "current",
+        "availability": "local_valid",
+        "canonical_path": "/home/python/Quote/data/filings/announcements/blobs/da/da8459d1dbd5d10cadc6ffe5d4f7d11f9935f148104d0de6165ef2d6cc3e50e0.pdf",
+        "local_pdf_exists": true
+      },
+      "fy2025_asset": {
+        "asset_id": "asset_441be93997f4022c9f2c392e073417c6",
+        "announcement_id": "ann_01f9e8c5fc89c32a04d36bcf28b22371",
+        "attachment_id": "att_c4c219a2b8f7c2b985d5907c53fee205",
+        "version_id": "ver_7444ac2dbd1a8afd4cc436b31592b8fd",
+        "content_hash": "4b425d76e97f8c151d986a7f1e83ae2d4b22d43f89b950c352240a5aaffea329",
+        "source": "cninfo",
+        "source_announcement_id": "1225024063",
+        "published_at": "2026-03-22T16:00:00+00:00",
+        "report_period": "2025-12-31",
+        "variant": "original",
+        "decision_state": "current",
+        "availability": "local_valid",
+        "canonical_path": "/home/python/Quote/data/filings/announcements/blobs/4b/4b425d76e97f8c151d986a7f1e83ae2d4b22d43f89b950c352240a5aaffea329.pdf",
+        "local_pdf_exists": true
+      },
+      "prod_fy2024_record": null,
+      "prod_fy2025_record": {
+        "work_id": "bp-work-bd10658604de334e18429920",
+        "document_version": "4b425d76e97f8c151d986a7f1e83ae2d4b22d43f89b950c352240a5aaffea329",
+        "review_status": "completed_with_open_findings",
+        "filename": "bp-work-bd10658604de334e18429920.json"
+      },
+      "fy2025_replacement_decision": null,
+      "prod_predecessor_record": null
+    },
+    {
+      "instrument_id": "000637.SZ",
+      "name": "茂化实华",
+      "exchange": "SZSE",
+      "is_st": false,
+      "status": "active",
+      "delisted_date": null,
+      "cohorts": [
+        "S1_routine_I1"
+      ],
+      "wave": "wave2",
+      "fy2024_asset": {
+        "asset_id": "asset_8bcaecc728ccc74ec0362b376130a850",
+        "announcement_id": "ann_316f0ba7ec7012d83ca2f810fbeb49cf",
+        "attachment_id": "att_8f3d6b74df63f5e5b07eccf76f84b390",
+        "version_id": "ver_9547ebecc05031568a4e953bc024395d",
+        "content_hash": "e9295282fdf06579d3c4f4c4aa47189268def6dbaf458d8a082876ad26012a2e",
+        "source": "cninfo",
+        "source_announcement_id": "1225460241",
+        "published_at": "2026-08-05T16:00:00+00:00",
+        "report_period": "2024-12-31",
+        "variant": "correction",
+        "decision_state": "current",
+        "availability": "local_valid",
+        "canonical_path": "/home/python/Quote/data/filings/announcements/blobs/e9/e9295282fdf06579d3c4f4c4aa47189268def6dbaf458d8a082876ad26012a2e.pdf",
+        "local_pdf_exists": true
+      },
+      "fy2025_asset": {
+        "asset_id": "asset_34aea9d13762d0c794735c56338fc658",
+        "announcement_id": "ann_56fd9fb492cc9ea4756357ec8805d353",
+        "attachment_id": "att_14b8613e8a9f4d238fad3a25a5464312",
+        "version_id": "ver_ee646cefa2b131f87c2fdbca2b4dc8cd",
+        "content_hash": "1188d9bcac97cc67fa75424b8382acfbb387384b5e3dfeb71f545d1f90fb4791",
+        "source": "cninfo",
+        "source_announcement_id": "1225460240",
+        "published_at": "2026-08-05T16:00:00+00:00",
+        "report_period": "2025-12-31",
+        "variant": "correction",
+        "decision_state": "current",
+        "availability": "local_valid",
+        "canonical_path": "/home/python/Quote/data/filings/announcements/blobs/11/1188d9bcac97cc67fa75424b8382acfbb387384b5e3dfeb71f545d1f90fb4791.pdf",
+        "local_pdf_exists": true
+      },
+      "prod_fy2024_record": null,
+      "prod_fy2025_record": {
+        "work_id": "bp-work-86b275cadf7ecdbcd8d14aff",
+        "document_version": "1188d9bcac97cc67fa75424b8382acfbb387384b5e3dfeb71f545d1f90fb4791",
+        "review_status": "completed_with_open_findings",
+        "filename": "bp-work-86b275cadf7ecdbcd8d14aff.json"
+      },
+      "fy2025_replacement_decision": null,
+      "prod_predecessor_record": null
+    },
+    {
+      "instrument_id": "000166.SZ",
+      "name": "申万宏源",
+      "exchange": "SZSE",
+      "is_st": false,
+      "status": "active",
+      "delisted_date": null,
+      "cohorts": [
+        "S2_structural_F1"
+      ],
+      "wave": "wave1",
+      "fy2024_asset": {
+        "asset_id": "asset_dcb030f44edb9d68e6d3a9305309ff1d",
+        "announcement_id": "ann_410555dd21130751f82327532f96b972",
+        "attachment_id": "att_82feea7a42c7609bc28ab3a05c3b1da0",
+        "version_id": "ver_0414e93adf2c70bc2ca96a55747a78c7",
+        "content_hash": "9191dbad64fe3778c90425526913202ff245a2cf05f8e4d3d0a942ec23ddbc07",
+        "source": "cninfo",
+        "source_announcement_id": "1222948663",
+        "published_at": "2025-03-28T16:00:00+00:00",
+        "report_period": "2024-12-31",
+        "variant": "original",
+        "decision_state": "current",
+        "availability": "local_valid",
+        "canonical_path": "/home/python/Quote/data/filings/announcements/blobs/91/9191dbad64fe3778c90425526913202ff245a2cf05f8e4d3d0a942ec23ddbc07.pdf",
+        "local_pdf_exists": true
+      },
+      "fy2025_asset": {
+        "asset_id": "asset_0827bc6782c7d7b20757a614b4dfaf71",
+        "announcement_id": "ann_f78b8b6333cea98a97178e534d8cae9c",
+        "attachment_id": "att_881385d59ac753c3fbfcfc2e9eeeefc7",
+        "version_id": "ver_cca5bbb239ace06c726e97d9d68be4fb",
+        "content_hash": "6af80f88d108b19ffaad9340395f3512e6a654a2272f04cfc0cdc694d2d82471",
+        "source": "cninfo",
+        "source_announcement_id": "1225045474",
+        "published_at": "2026-03-27T16:00:00+00:00",
+        "report_period": "2025-12-31",
+        "variant": "original",
+        "decision_state": "current",
+        "availability": "local_valid",
+        "canonical_path": "/home/python/Quote/data/filings/announcements/blobs/6a/6af80f88d108b19ffaad9340395f3512e6a654a2272f04cfc0cdc694d2d82471.pdf",
+        "local_pdf_exists": true
+      },
+      "prod_fy2024_record": null,
+      "prod_fy2025_record": {
+        "work_id": "bp-work-cdb334f0fa663944dd9c351e",
+        "document_version": "6af80f88d108b19ffaad9340395f3512e6a654a2272f04cfc0cdc694d2d82471",
+        "review_status": "completed_with_open_findings",
+        "filename": "bp-work-cdb334f0fa663944dd9c351e.json"
+      },
+      "fy2025_replacement_decision": null,
+      "prod_predecessor_record": null
+    },
+    {
+      "instrument_id": "301396.SZ",
+      "name": "宏景科技",
+      "exchange": "SZSE",
+      "is_st": false,
+      "status": "active",
+      "delisted_date": null,
+      "cohorts": [
+        "S2_structural_F1"
+      ],
+      "wave": "wave2",
+      "fy2024_asset": {
+        "asset_id": "asset_81a0ac1e57c4dbfe2cfd5e0b3ec37bc5",
+        "announcement_id": "ann_bab918ff1925e33b439d83b3cdd97149",
+        "attachment_id": "att_10126e73ebfcad66a42d8ef3ca7f7b14",
+        "version_id": "ver_875c60b91315b7b98941b9bbcfc653e4",
+        "content_hash": "952ff0402156122e949686c033b82a15a296032affbe0071fdd47cf5e9dbbf7d",
+        "source": "cninfo",
+        "source_announcement_id": "1225764980",
+        "published_at": "2026-12-31T11:24:27+00:00",
+        "report_period": "2024-12-31",
+        "variant": "correction",
+        "decision_state": "current",
+        "availability": "local_valid",
+        "canonical_path": "/home/python/Quote/data/filings/announcements/blobs/95/952ff0402156122e949686c033b82a15a296032affbe0071fdd47cf5e9dbbf7d.pdf",
+        "local_pdf_exists": true
+      },
+      "fy2025_asset": {
+        "asset_id": "asset_fff7ff9eb4a3af4e9a1c2479e0bed10b",
+        "announcement_id": "ann_a3a7b9666dcac1025dfdcde2571cb429",
+        "attachment_id": "att_29b1bef07e9fff774027127ea72837fc",
+        "version_id": "ver_8d6848c35345a4970c616f40f75b0f32",
+        "content_hash": "e50eef430584b4d49639089820531218a25e1115c7d583f09b81bdca0165cefb",
+        "source": "cninfo",
+        "source_announcement_id": "1225248531",
+        "published_at": "2026-04-28T16:00:00+00:00",
+        "report_period": "2025-12-31",
+        "variant": "original",
+        "decision_state": "current",
+        "availability": "local_valid",
+        "canonical_path": "/home/python/Quote/data/filings/announcements/blobs/e5/e50eef430584b4d49639089820531218a25e1115c7d583f09b81bdca0165cefb.pdf",
+        "local_pdf_exists": true
+      },
+      "prod_fy2024_record": null,
+      "prod_fy2025_record": {
+        "work_id": "bp-work-c97713ecbfd6eadbafe1468e",
+        "document_version": "e50eef430584b4d49639089820531218a25e1115c7d583f09b81bdca0165cefb",
+        "review_status": "completed_with_open_findings",
+        "filename": "bp-work-c97713ecbfd6eadbafe1468e.json"
+      },
+      "fy2025_replacement_decision": null,
+      "prod_predecessor_record": null
+    },
+    {
+      "instrument_id": "603887.SH",
+      "name": "城地香江",
+      "exchange": "SSE",
+      "is_st": false,
+      "status": "active",
+      "delisted_date": null,
+      "cohorts": [
+        "S2_structural_F1"
+      ],
+      "wave": "wave2",
+      "fy2024_asset": {
+        "asset_id": "asset_a4ff72b6f5520e07a541e275f7a8910a",
+        "announcement_id": "ann_e200e71539786c129ab5fa799f950995",
+        "attachment_id": "att_0d11fb0d5c2eb6604fafbfda0c505787",
+        "version_id": "ver_9669f558070443ba0004d625383cff9a",
+        "content_hash": "81460c2e2865f708d3a0b5150b291a7ad2c1baa6fa7fe2766799e2e691e8848c",
+        "source": "cninfo",
+        "source_announcement_id": "1224164759",
+        "published_at": "2025-07-14T16:00:00+00:00",
+        "report_period": "2024-12-31",
+        "variant": "correction",
+        "decision_state": "current",
+        "availability": "local_valid",
+        "canonical_path": "/home/python/Quote/data/filings/announcements/blobs/81/81460c2e2865f708d3a0b5150b291a7ad2c1baa6fa7fe2766799e2e691e8848c.pdf",
+        "local_pdf_exists": true
+      },
+      "fy2025_asset": {
+        "asset_id": "asset_6aee9e54c57a88be73186ab61208bb13",
+        "announcement_id": "ann_ac1b0f818f9e5d3240e0f7add44052a4",
+        "attachment_id": "att_ba961eed74dcdda6cc1fe214f8b4cf41",
+        "version_id": "ver_b900e127ab19cb29c80386b990bc3396",
+        "content_hash": "1ea4bf2ee46dd017d6a7ab30c3ba571cb63a587543b331ab22c8405cbb3e0021",
+        "source": "cninfo",
+        "source_announcement_id": "1225133837",
+        "published_at": "2026-04-20T16:00:00+00:00",
+        "report_period": "2025-12-31",
+        "variant": "original",
+        "decision_state": "current",
+        "availability": "local_valid",
+        "canonical_path": "/home/python/Quote/data/filings/announcements/blobs/1e/1ea4bf2ee46dd017d6a7ab30c3ba571cb63a587543b331ab22c8405cbb3e0021.pdf",
+        "local_pdf_exists": true
+      },
+      "prod_fy2024_record": null,
+      "prod_fy2025_record": {
+        "work_id": "bp-work-ac5f5ef9c4bd66d700c23ddd",
+        "document_version": "1ea4bf2ee46dd017d6a7ab30c3ba571cb63a587543b331ab22c8405cbb3e0021",
+        "review_status": "completed_with_open_findings",
+        "filename": "bp-work-ac5f5ef9c4bd66d700c23ddd.json"
+      },
+      "fy2025_replacement_decision": null,
+      "prod_predecessor_record": null
+    },
+    {
+      "instrument_id": "600215.SH",
+      "name": "派斯林",
+      "exchange": "SSE",
+      "is_st": false,
+      "status": "active",
+      "delisted_date": null,
+      "cohorts": [
+        "S2_structural_F1"
+      ],
+      "wave": "wave2",
+      "fy2024_asset": {
+        "asset_id": "asset_3d999fed0cc87b13fdee36fc23dc6b1e",
+        "announcement_id": "ann_2dec9e2a28f560e62a5ec803005acf8c",
+        "attachment_id": "att_54baf4a36b54c9cfd10316a7571d0da2",
+        "version_id": "ver_00e2ee83285d77ba8a4e59c05dea08e1",
+        "content_hash": "9071bbd4d6a7340c1e6148dab54b97438d914252b055973c32f934c34d75134d",
+        "source": "cninfo",
+        "source_announcement_id": "1224215479",
+        "published_at": "2025-07-18T16:00:00+00:00",
+        "report_period": "2024-12-31",
+        "variant": "correction",
+        "decision_state": "current",
+        "availability": "local_valid",
+        "canonical_path": "/home/python/Quote/data/filings/announcements/blobs/90/9071bbd4d6a7340c1e6148dab54b97438d914252b055973c32f934c34d75134d.pdf",
+        "local_pdf_exists": true
+      },
+      "fy2025_asset": {
+        "asset_id": "asset_93c9eee173fff343c0af50f2a9b684c0",
+        "announcement_id": "ann_18b96496396dc5a7957151fbaa12c4cc",
+        "attachment_id": "att_7f7dbde72ed2eb810cd2c535b079a622",
+        "version_id": "ver_520e79feebee2805ae2605b10a2aadef",
+        "content_hash": "bfeff76aa2b7ac07f5dad5c284a091623b82073f45c0e0ca4e9c3110b77be119",
+        "source": "cninfo",
+        "source_announcement_id": "1225256037",
+        "published_at": "2026-04-29T16:00:00+00:00",
+        "report_period": "2025-12-31",
+        "variant": "original",
+        "decision_state": "current",
+        "availability": "local_valid",
+        "canonical_path": "/home/python/Quote/data/filings/announcements/blobs/bf/bfeff76aa2b7ac07f5dad5c284a091623b82073f45c0e0ca4e9c3110b77be119.pdf",
+        "local_pdf_exists": true
+      },
+      "prod_fy2024_record": null,
+      "prod_fy2025_record": {
+        "work_id": "bp-work-fcfd215e258dbaaecd4f2213",
+        "document_version": "bfeff76aa2b7ac07f5dad5c284a091623b82073f45c0e0ca4e9c3110b77be119",
+        "review_status": "completed_with_open_findings",
+        "filename": "bp-work-fcfd215e258dbaaecd4f2213.json"
+      },
+      "fy2025_replacement_decision": null,
+      "prod_predecessor_record": null
+    },
+    {
+      "instrument_id": "920748.BJ",
+      "name": "路桥信息",
+      "exchange": "BSE",
+      "is_st": false,
+      "status": "active",
+      "delisted_date": null,
+      "cohorts": [
+        "S2_structural_F1"
+      ],
+      "wave": "wave2",
+      "fy2024_asset": {
+        "asset_id": "asset_8de39ce1522221dafb67b00e74527dd1",
+        "announcement_id": "ann_9c657c7318db8b1dd14114c8d5f83d05",
+        "attachment_id": "att_d8395518cc81eca14f4bed6ed903e78a",
+        "version_id": "ver_58140e009101bedd7ff2d1fd402aad4a",
+        "content_hash": "dc1868e2eb6044342fe9a5ae445f4d373a923af924f0f756237a12ad0fc10ae1",
+        "source": "cninfo",
+        "source_announcement_id": "1224824266",
+        "published_at": "2025-11-23T16:00:00+00:00",
+        "report_period": "2024-12-31",
+        "variant": "correction",
+        "decision_state": "current",
+        "availability": "local_valid",
+        "canonical_path": "/home/python/Quote/data/filings/announcements/blobs/dc/dc1868e2eb6044342fe9a5ae445f4d373a923af924f0f756237a12ad0fc10ae1.pdf",
+        "local_pdf_exists": true
+      },
+      "fy2025_asset": {
+        "asset_id": "asset_7fc1e614bf752f0b8c453fa30a8e6380",
+        "announcement_id": "ann_40c9ee4fa97e81eebb9bcd150acd2d6d",
+        "attachment_id": "att_f660627fa1cb5713b281c4e27e32c13c",
+        "version_id": "ver_deba203a3f424b6415f457e5a922172e",
+        "content_hash": "52c92e286e4f66fc2eb384e10c16b0860ebcee27b28b23252971a6d066812ad1",
+        "source": "cninfo",
+        "source_announcement_id": "1225222054",
+        "published_at": "2026-04-26T16:00:00+00:00",
+        "report_period": "2025-12-31",
+        "variant": "original",
+        "decision_state": "current",
+        "availability": "local_valid",
+        "canonical_path": "/home/python/Quote/data/filings/announcements/blobs/52/52c92e286e4f66fc2eb384e10c16b0860ebcee27b28b23252971a6d066812ad1.pdf",
+        "local_pdf_exists": true
+      },
+      "prod_fy2024_record": null,
+      "prod_fy2025_record": {
+        "work_id": "bp-work-bc0a6bdc864cb9ece24041f6",
+        "document_version": "52c92e286e4f66fc2eb384e10c16b0860ebcee27b28b23252971a6d066812ad1",
+        "review_status": "completed_with_open_findings",
+        "filename": "bp-work-bc0a6bdc864cb9ece24041f6.json"
+      },
+      "fy2025_replacement_decision": null,
+      "prod_predecessor_record": null
+    },
+    {
+      "instrument_id": "601211.SH",
+      "name": "国泰海通",
+      "exchange": "SSE",
+      "is_st": false,
+      "status": "active",
+      "delisted_date": null,
+      "cohorts": [
+        "S3_restructuring_F2"
+      ],
+      "wave": "wave1",
+      "fy2024_asset": {
+        "asset_id": "asset_19644d602c0f2a79c9377aff72c1a383",
+        "announcement_id": "ann_b0b736fd2142ee2dd8bcd8deecb52735",
+        "attachment_id": "att_6bf01f91da80cd7826f0dd015975f11e",
+        "version_id": "ver_998fa35d523fcad6d144529f55a6fd74",
+        "content_hash": "f1665cb86a6740c89945a26871c3468510c628a18cf60715d14561945a485d37",
+        "source": "cninfo",
+        "source_announcement_id": "1222949883",
+        "published_at": "2025-03-28T16:00:00+00:00",
+        "report_period": "2024-12-31",
+        "variant": "original",
+        "decision_state": "current",
+        "availability": "local_valid",
+        "canonical_path": "/home/python/Quote/data/filings/announcements/blobs/f1/f1665cb86a6740c89945a26871c3468510c628a18cf60715d14561945a485d37.pdf",
+        "local_pdf_exists": true
+      },
+      "fy2025_asset": {
+        "asset_id": "asset_633525c97a1fa22d51e8100c0f515c27",
+        "announcement_id": "ann_bf53aab4ae862f99ec0e5708069ef7f6",
+        "attachment_id": "att_4f37b162c2b81c6cc478a0c7ee8314a8",
+        "version_id": "ver_2a7598cda09fbda0cc07ebeacfd0571e",
+        "content_hash": "32a2b8c0f1e845675e46bb8d7020e97825e854a5c129cedc9384ce56f8f1d6bc",
+        "source": "cninfo",
+        "source_announcement_id": "1225047952",
+        "published_at": "2026-03-27T16:00:00+00:00",
+        "report_period": "2025-12-31",
+        "variant": "original",
+        "decision_state": "current",
+        "availability": "local_valid",
+        "canonical_path": "/home/python/Quote/data/filings/announcements/blobs/32/32a2b8c0f1e845675e46bb8d7020e97825e854a5c129cedc9384ce56f8f1d6bc.pdf",
+        "local_pdf_exists": true
+      },
+      "prod_fy2024_record": null,
+      "prod_fy2025_record": {
+        "work_id": "bp-work-85f14e2647397bc639b6126e",
+        "document_version": "32a2b8c0f1e845675e46bb8d7020e97825e854a5c129cedc9384ce56f8f1d6bc",
+        "review_status": "completed_with_open_findings",
+        "filename": "bp-work-85f14e2647397bc639b6126e.json"
+      },
+      "fy2025_replacement_decision": null,
+      "prod_predecessor_record": null
+    },
+    {
+      "instrument_id": "601456.SH",
+      "name": "国联民生",
+      "exchange": "SSE",
+      "is_st": false,
+      "status": "active",
+      "delisted_date": null,
+      "cohorts": [
+        "S3_restructuring_F2"
+      ],
+      "wave": "wave2",
+      "fy2024_asset": {
+        "asset_id": "asset_c2f9bb9623b37a02b0b8264a4a06b214",
+        "announcement_id": "ann_a8f3d6241ec8bd58953d36b063d41a23",
+        "attachment_id": "att_a4bef4823f4ea6cdaf156965fa79695d",
+        "version_id": "ver_511e7ecbc7f6e0361a645d989e98d5db",
+        "content_hash": "1c97a34dcbd3b98e36fae630cdcb6c057ca0c226bf27e184428deb7fea1dd77a",
+        "source": "cninfo",
+        "source_announcement_id": "1222912089",
+        "published_at": "2025-03-26T16:00:00+00:00",
+        "report_period": "2024-12-31",
+        "variant": "original",
+        "decision_state": "current",
+        "availability": "local_valid",
+        "canonical_path": "/home/python/Quote/data/filings/announcements/blobs/1c/1c97a34dcbd3b98e36fae630cdcb6c057ca0c226bf27e184428deb7fea1dd77a.pdf",
+        "local_pdf_exists": true
+      },
+      "fy2025_asset": {
+        "asset_id": "asset_080500c58b5ec672812ab02800b52ba7",
+        "announcement_id": "ann_a4950b2b456c3f13080d5626467644f3",
+        "attachment_id": "att_de08baedb415104ac02a760a95e84634",
+        "version_id": "ver_7ec5de10ab7edb15b710bad3eb2f9188",
+        "content_hash": "fff2881a2c2ed8b4582bc023cc0b16730a5420d957663ad3bcb51f78d7e29a84",
+        "source": "cninfo",
+        "source_announcement_id": "1225046913",
+        "published_at": "2026-03-27T16:00:00+00:00",
+        "report_period": "2025-12-31",
+        "variant": "original",
+        "decision_state": "current",
+        "availability": "local_valid",
+        "canonical_path": "/home/python/Quote/data/filings/announcements/blobs/ff/fff2881a2c2ed8b4582bc023cc0b16730a5420d957663ad3bcb51f78d7e29a84.pdf",
+        "local_pdf_exists": true
+      },
+      "prod_fy2024_record": null,
+      "prod_fy2025_record": {
+        "work_id": "bp-work-6d155ecd355e61ea5c29d3ad",
+        "document_version": "fff2881a2c2ed8b4582bc023cc0b16730a5420d957663ad3bcb51f78d7e29a84",
+        "review_status": "completed_with_open_findings",
+        "filename": "bp-work-6d155ecd355e61ea5c29d3ad.json"
+      },
+      "fy2025_replacement_decision": null,
+      "prod_predecessor_record": null
+    },
+    {
+      "instrument_id": "600173.SH",
+      "name": "卧龙新能",
+      "exchange": "SSE",
+      "is_st": false,
+      "status": "active",
+      "delisted_date": null,
+      "cohorts": [
+        "S3_restructuring_F2"
+      ],
+      "wave": "wave2",
+      "fy2024_asset": {
+        "asset_id": "asset_ed043b6f9f0b0b57ed52648ef40d541d",
+        "announcement_id": "ann_a982f7f17be5c2f0405dde56fe6e6dfc",
+        "attachment_id": "att_f011769f80c0a045908795eee289c21f",
+        "version_id": "ver_031c78f489dec2979d1ca9e49c89f971",
+        "content_hash": "c3afcc9bf5fc15bb75923a59de5f8067571e294e83b53616ccedb17f00067531",
+        "source": "cninfo",
+        "source_announcement_id": "1224442661",
+        "published_at": "2025-08-08T16:00:00+00:00",
+        "report_period": "2024-12-31",
+        "variant": "correction",
+        "decision_state": "current",
+        "availability": "local_valid",
+        "canonical_path": "/home/python/Quote/data/filings/announcements/blobs/c3/c3afcc9bf5fc15bb75923a59de5f8067571e294e83b53616ccedb17f00067531.pdf",
+        "local_pdf_exists": true
+      },
+      "fy2025_asset": {
+        "asset_id": "asset_8447918901a06f376ba4ac1bde744a06",
+        "announcement_id": "ann_7babbf3eef01d985d47d29a3a4de996e",
+        "attachment_id": "att_a37cf289c41192e45a1238fa29bac0e0",
+        "version_id": "ver_a4b2185756d8d9c43d141c647fcdd131",
+        "content_hash": "318c1be3ad1a57915e39de2eee2158c683e82d3b97e17343d69698f5de718d78",
+        "source": "cninfo",
+        "source_announcement_id": "1225020155",
+        "published_at": "2026-03-19T16:00:00+00:00",
+        "report_period": "2025-12-31",
+        "variant": "original",
+        "decision_state": "current",
+        "availability": "local_valid",
+        "canonical_path": "/home/python/Quote/data/filings/announcements/blobs/31/318c1be3ad1a57915e39de2eee2158c683e82d3b97e17343d69698f5de718d78.pdf",
+        "local_pdf_exists": true
+      },
+      "prod_fy2024_record": null,
+      "prod_fy2025_record": {
+        "work_id": "bp-work-ab5380c26f183c9c4ca0a4f7",
+        "document_version": "318c1be3ad1a57915e39de2eee2158c683e82d3b97e17343d69698f5de718d78",
+        "review_status": "completed_with_open_findings",
+        "filename": "bp-work-ab5380c26f183c9c4ca0a4f7.json"
+      },
+      "fy2025_replacement_decision": null,
+      "prod_predecessor_record": null
+    },
+    {
+      "instrument_id": "002109.SZ",
+      "name": "ST兴化",
+      "exchange": "SZSE",
+      "is_st": true,
+      "status": "active",
+      "delisted_date": null,
+      "cohorts": [
+        "S5_st_nonstd_delisted"
+      ],
+      "wave": "wave2",
+      "fy2024_asset": {
+        "asset_id": "asset_dbf471e1d0037c0c9cc66427806004ac",
+        "announcement_id": "ann_5ded24311a1719a5aeeb851b82efc768",
+        "attachment_id": "att_f5913cedcbc689f4a7d2e8de2c12910c",
+        "version_id": "ver_c7f9947cc652a5f9f5c6de188babdea9",
+        "content_hash": "e0e8dbc34f28d4979da342ffaeb211e5a555f4b006a3bc5e139c3308b9ff1768",
+        "source": "cninfo",
+        "source_announcement_id": "1225265729",
+        "published_at": "2026-04-29T16:00:00+00:00",
+        "report_period": "2024-12-31",
+        "variant": "correction",
+        "decision_state": "current",
+        "availability": "local_valid",
+        "canonical_path": "/home/python/Quote/data/filings/announcements/blobs/e0/e0e8dbc34f28d4979da342ffaeb211e5a555f4b006a3bc5e139c3308b9ff1768.pdf",
+        "local_pdf_exists": true
+      },
+      "fy2025_asset": {
+        "asset_id": "asset_acef7dbc38ff43b3ba6a5996eb828d8d",
+        "announcement_id": "ann_7f7fc8284d2cc7c54847d97457a01e34",
+        "attachment_id": "att_b6ae2561d5ba999a07d321bcf989b0b2",
+        "version_id": "ver_b9f431a87cfadd036df37d3afe3ee95c",
+        "content_hash": "5782fa59466ba4e9d4bf04e163c802285f61530f16b744e2f07e6c3c15b234a5",
+        "source": "cninfo",
+        "source_announcement_id": "1225265689",
+        "published_at": "2026-04-29T16:00:00+00:00",
+        "report_period": "2025-12-31",
+        "variant": "original",
+        "decision_state": "current",
+        "availability": "local_valid",
+        "canonical_path": "/home/python/Quote/data/filings/announcements/blobs/57/5782fa59466ba4e9d4bf04e163c802285f61530f16b744e2f07e6c3c15b234a5.pdf",
+        "local_pdf_exists": true
+      },
+      "prod_fy2024_record": null,
+      "prod_fy2025_record": {
+        "work_id": "bp-work-972880befcd4ba74da225468",
+        "document_version": "5782fa59466ba4e9d4bf04e163c802285f61530f16b744e2f07e6c3c15b234a5",
+        "review_status": "completed_with_open_findings",
+        "filename": "bp-work-972880befcd4ba74da225468.json"
+      },
+      "fy2025_replacement_decision": null,
+      "prod_predecessor_record": null
+    },
+    {
+      "instrument_id": "300068.SZ",
+      "name": "ST南都",
+      "exchange": "SZSE",
+      "is_st": true,
+      "status": "active",
+      "delisted_date": null,
+      "cohorts": [
+        "S5_st_nonstd_delisted"
+      ],
+      "wave": "wave2",
+      "fy2024_asset": {
+        "asset_id": "asset_7dd33b56dd71e0f5bde737413244b978",
+        "announcement_id": "ann_767f061b222599b85b33b8dd4760007e",
+        "attachment_id": "att_0f18fe292398fc8ed31da085ed4fe4bf",
+        "version_id": "ver_e50dd17f2d3ae46017d2ecde6849f137",
+        "content_hash": "db45c99ad254d62ae94fbd1ad7e17143542a6f33763cdfeb4cf1312f8d8b93ff",
+        "source": "szse",
+        "source_announcement_id": "1225764725",
+        "published_at": "2026-12-31T11:20:27+00:00",
+        "report_period": "2024-12-31",
+        "variant": "correction",
+        "decision_state": "current",
+        "availability": "local_valid",
+        "canonical_path": "/home/python/Quote/data/filings/announcements/blobs/db/db45c99ad254d62ae94fbd1ad7e17143542a6f33763cdfeb4cf1312f8d8b93ff.pdf",
+        "local_pdf_exists": true
+      },
+      "fy2025_asset": {
+        "asset_id": "asset_496da96c238780366cde1693562e85e7",
+        "announcement_id": "ann_1d328c8efc39c5aeec65acf1ac1f9d7d",
+        "attachment_id": "att_24caac221db84059861ce2030f76d9ea",
+        "version_id": "ver_fc5c298a0d45fcfdbf3b80a9e890fd43",
+        "content_hash": "a1009bef0cc5cd69cc3576de7c2e5ebe31665ca9eea518ba4fbebaf2d47215d6",
+        "source": "szse",
+        "source_announcement_id": "1225764723",
+        "published_at": "2026-12-31T11:22:09+00:00",
+        "report_period": "2025-12-31",
+        "variant": "correction",
+        "decision_state": "current",
+        "availability": "local_valid",
+        "canonical_path": "/home/python/Quote/data/filings/announcements/blobs/a1/a1009bef0cc5cd69cc3576de7c2e5ebe31665ca9eea518ba4fbebaf2d47215d6.pdf",
+        "local_pdf_exists": true
+      },
+      "prod_fy2024_record": null,
+      "prod_fy2025_record": {
+        "work_id": "bp-work-43e5ebf3d2ceb1a150200263",
+        "document_version": "80ced799c5ac01b521228584a7caa4f2c43ed33ad08a4c35d6b1281e2146cded",
+        "review_status": "completed_with_open_findings",
+        "filename": "bp-work-43e5ebf3d2ceb1a150200263.json"
+      },
+      "fy2025_replacement_decision": {
+        "decision_id": "decision_9e17b36a52b8848d6d44aef87d9e0b49",
+        "predecessor_content_hash": "80ced799c5ac01b521228584a7caa4f2c43ed33ad08a4c35d6b1281e2146cded",
+        "replacement_content_hash": "a1009bef0cc5cd69cc3576de7c2e5ebe31665ca9eea518ba4fbebaf2d47215d6",
+        "decision_kind": "replacement"
+      },
+      "prod_predecessor_record": {
+        "work_id": "bp-work-43e5ebf3d2ceb1a150200263",
+        "document_version": "80ced799c5ac01b521228584a7caa4f2c43ed33ad08a4c35d6b1281e2146cded",
+        "review_status": "completed_with_open_findings",
+        "filename": "bp-work-43e5ebf3d2ceb1a150200263.json"
+      }
+    },
+    {
+      "instrument_id": "600238.SH",
+      "name": "ST椰岛",
+      "exchange": "SSE",
+      "is_st": true,
+      "status": "active",
+      "delisted_date": null,
+      "cohorts": [
+        "S5_st_nonstd_delisted"
+      ],
+      "wave": "wave2",
+      "fy2024_asset": {
+        "asset_id": "asset_9ce4425a8c35298b0befa786e3d09e23",
+        "announcement_id": "ann_1b6a687a3944355ede78cc3960edc3fc",
+        "attachment_id": "att_77ca279e68ccc69e0d4427368bf59eb4",
+        "version_id": "ver_5261ee96276a8dabde60ed43e08756f2",
+        "content_hash": "66e07367dece85cef68de0452effb4a56e008cb6ee0064d2cb13a87372e2bd0d",
+        "source": "cninfo",
+        "source_announcement_id": "1225268976",
+        "published_at": "2026-04-29T16:00:00+00:00",
+        "report_period": "2024-12-31",
+        "variant": "correction",
+        "decision_state": "current",
+        "availability": "local_valid",
+        "canonical_path": "/home/python/Quote/data/filings/announcements/blobs/66/66e07367dece85cef68de0452effb4a56e008cb6ee0064d2cb13a87372e2bd0d.pdf",
+        "local_pdf_exists": true
+      },
+      "fy2025_asset": {
+        "asset_id": "asset_e4db31478d3979385c597729005255b8",
+        "announcement_id": "ann_b80e35babc0edb5d773bf8d31432667d",
+        "attachment_id": "att_605498d1070b956f198582b7760dc5de",
+        "version_id": "ver_5a13f410035501a31f855c423d6ce193",
+        "content_hash": "f1b8d4d9cbd21e5636e10c3eb3cfb4694ea93c7a11d460691641c59fe7e79a12",
+        "source": "cninfo",
+        "source_announcement_id": "1225268983",
+        "published_at": "2026-04-29T16:00:00+00:00",
+        "report_period": "2025-12-31",
+        "variant": "original",
+        "decision_state": "current",
+        "availability": "local_valid",
+        "canonical_path": "/home/python/Quote/data/filings/announcements/blobs/f1/f1b8d4d9cbd21e5636e10c3eb3cfb4694ea93c7a11d460691641c59fe7e79a12.pdf",
+        "local_pdf_exists": true
+      },
+      "prod_fy2024_record": null,
+      "prod_fy2025_record": {
+        "work_id": "bp-work-bca67f6ee6cf7de88925d50b",
+        "document_version": "f1b8d4d9cbd21e5636e10c3eb3cfb4694ea93c7a11d460691641c59fe7e79a12",
+        "review_status": "completed_with_open_findings",
+        "filename": "bp-work-bca67f6ee6cf7de88925d50b.json"
+      },
+      "fy2025_replacement_decision": null,
+      "prod_predecessor_record": null
+    },
+    {
+      "instrument_id": "002717.SZ",
+      "name": "*ST岭南",
+      "exchange": "SZSE",
+      "is_st": true,
+      "status": "delisted",
+      "delisted_date": "2026-12-14 00:00:00.000000",
+      "cohorts": [
+        "S5_st_nonstd_delisted"
+      ],
+      "wave": "wave2",
+      "fy2024_asset": {
+        "asset_id": "asset_c18c0143a9a154af088937d5d5a0515f",
+        "announcement_id": "ann_bc1d3b65d586839b7e58e3d69cb2e5ab",
+        "attachment_id": "att_0f3b0458bcb5ce0153f62b0f19e3e3c3",
+        "version_id": "ver_c7a2d3aca245ef35d8922719cc6dd638",
+        "content_hash": "ff55451a23cbfa67577462bcad0edc571210fbc70026f2fb68f91a9c472f5580",
+        "source": "cninfo",
+        "source_announcement_id": "1225632588",
+        "published_at": "2026-10-27T16:00:00+00:00",
+        "report_period": "2024-12-31",
+        "variant": "correction",
+        "decision_state": "current",
+        "availability": "local_valid",
+        "canonical_path": "/home/python/Quote/data/filings/announcements/blobs/ff/ff55451a23cbfa67577462bcad0edc571210fbc70026f2fb68f91a9c472f5580.pdf",
+        "local_pdf_exists": true
+      },
+      "fy2025_asset": {
+        "asset_id": "asset_6fca29de1fb5f7242d64241efa8927c5",
+        "announcement_id": "ann_2b8bb92a9d96b6eeb0f45cafa54ba76d",
+        "attachment_id": "att_90e86fdf35a91eb2ccfb5400b3a9874e",
+        "version_id": "ver_fec0c924421c3a8fcf4d7f72cb81841e",
+        "content_hash": "6c5f7a0ce36c95bedc1a61dcc8ecd9c61a382e388c0add758d5a12c660926a74",
+        "source": "szse",
+        "source_announcement_id": "1225632587",
+        "published_at": "2026-10-27T16:00:00+00:00",
+        "report_period": "2025-12-31",
+        "variant": "correction",
+        "decision_state": "current",
+        "availability": "local_valid",
+        "canonical_path": "/home/python/Quote/data/filings/announcements/blobs/6c/6c5f7a0ce36c95bedc1a61dcc8ecd9c61a382e388c0add758d5a12c660926a74.pdf",
+        "local_pdf_exists": true
+      },
+      "prod_fy2024_record": null,
+      "prod_fy2025_record": null,
+      "fy2025_replacement_decision": {
+        "decision_id": "decision_0624ee286aa734038df67b0a6803e0d2",
+        "predecessor_content_hash": "f24d05ed694e2afb126daabedccdfc5b041673b7a0caf92e87dcb96243386d9d",
+        "replacement_content_hash": "6c5f7a0ce36c95bedc1a61dcc8ecd9c61a382e388c0add758d5a12c660926a74",
+        "decision_kind": "replacement"
+      },
+      "prod_predecessor_record": null
+    },
+    {
+      "instrument_id": "002979.SZ",
+      "name": "雷赛智能",
+      "exchange": "SZSE",
+      "is_st": false,
+      "status": "active",
+      "delisted_date": null,
+      "cohorts": [
+        "S4_revisions"
+      ],
+      "wave": "wave1",
+      "fy2024_asset": null,
+      "fy2025_asset": {
+        "asset_id": "asset_9851a74ffd4ebabf4908e312ec14ceb1",
+        "announcement_id": "ann_9d9b157dc98cf68a1c57e4c9a7cb6dac",
+        "attachment_id": "att_0c7cf13fd3c0b07a31e8b547e55c9f98",
+        "version_id": "ver_f85fad56fdf5bde07479898b7a65d164",
+        "content_hash": "6d155ce30384cdd2c9420b8a074eb8a3ba4c72a1c19f109d07a7d20e4d058f39",
+        "source": "cninfo",
+        "source_announcement_id": "1225761295",
+        "published_at": "2026-12-30T16:00:00+00:00",
+        "report_period": "2025-12-31",
+        "variant": "correction",
+        "decision_state": "current",
+        "availability": "local_valid",
+        "canonical_path": "/home/python/Quote/data/filings/announcements/blobs/6d/6d155ce30384cdd2c9420b8a074eb8a3ba4c72a1c19f109d07a7d20e4d058f39.pdf",
+        "local_pdf_exists": true
+      },
+      "prod_fy2024_record": null,
+      "prod_fy2025_record": {
+        "work_id": "bp-work-74142b9a708cb8722f80cb2e",
+        "document_version": "af137ea4113ad2b5e27755e3bb4d08e20dd8625f3f1076e0da4765485f860073",
+        "review_status": "completed_with_open_findings",
+        "filename": "bp-work-74142b9a708cb8722f80cb2e.json"
+      },
+      "fy2025_replacement_decision": {
+        "decision_id": "decision_24ab7e8835300834a3be14a2028e3a06",
+        "predecessor_content_hash": "af137ea4113ad2b5e27755e3bb4d08e20dd8625f3f1076e0da4765485f860073",
+        "replacement_content_hash": "6d155ce30384cdd2c9420b8a074eb8a3ba4c72a1c19f109d07a7d20e4d058f39",
+        "decision_kind": "replacement"
+      },
+      "prod_predecessor_record": {
+        "work_id": "bp-work-74142b9a708cb8722f80cb2e",
+        "document_version": "af137ea4113ad2b5e27755e3bb4d08e20dd8625f3f1076e0da4765485f860073",
+        "review_status": "completed_with_open_findings",
+        "filename": "bp-work-74142b9a708cb8722f80cb2e.json"
+      }
+    },
+    {
+      "instrument_id": "300285.SZ",
+      "name": "国瓷材料",
+      "exchange": "SZSE",
+      "is_st": false,
+      "status": "active",
+      "delisted_date": null,
+      "cohorts": [
+        "S4_revisions"
+      ],
+      "wave": "wave2",
+      "fy2024_asset": {
+        "asset_id": "asset_bdded2ef103c54774653a4f583e6fc25",
+        "announcement_id": "ann_3ef0007b5d2ed6d47151f39cb63b60a4",
+        "attachment_id": "att_6af3ad5481d08caf5d4639029c5ef4ac",
+        "version_id": "ver_d2d7b4892b9b1e249aefe96faaa492fc",
+        "content_hash": "2e3e19b6a07d8d39a3169d1f6f35700372c7a353cb1252ea46a47f938743bfa5",
+        "source": "szse",
+        "source_announcement_id": "1225764356",
+        "published_at": "2026-12-31T11:20:09+00:00",
+        "report_period": "2024-12-31",
+        "variant": "correction",
+        "decision_state": "current",
+        "availability": "local_valid",
+        "canonical_path": "/home/python/Quote/data/filings/announcements/blobs/2e/2e3e19b6a07d8d39a3169d1f6f35700372c7a353cb1252ea46a47f938743bfa5.pdf",
+        "local_pdf_exists": true
+      },
+      "fy2025_asset": {
+        "asset_id": "asset_0fd9effb6e2b47139da1fe3d906531e9",
+        "announcement_id": "ann_a3fb994f5896cd773a6adcb89181d761",
+        "attachment_id": "att_89f69ed2eec9189ec182d2ff43bbd996",
+        "version_id": "ver_a52f883b091d8135913971f9793a871a",
+        "content_hash": "2739cfef3ceb52d1fabb900f3979b1ee1f40c65e2e51b19338e0e32e8e0b5655",
+        "source": "szse",
+        "source_announcement_id": "1225764355",
+        "published_at": "2026-12-31T11:18:27+00:00",
+        "report_period": "2025-12-31",
+        "variant": "correction",
+        "decision_state": "current",
+        "availability": "local_valid",
+        "canonical_path": "/home/python/Quote/data/filings/announcements/blobs/27/2739cfef3ceb52d1fabb900f3979b1ee1f40c65e2e51b19338e0e32e8e0b5655.pdf",
+        "local_pdf_exists": true
+      },
+      "prod_fy2024_record": null,
+      "prod_fy2025_record": {
+        "work_id": "bp-work-2b1312f496d65da17a1ca488",
+        "document_version": "5c449fecb7787989c7cfe70bbb5df931769ef9e3021dbc8e98d201f5e62e30b6",
+        "review_status": "completed",
+        "filename": "bp-work-2b1312f496d65da17a1ca488.json"
+      },
+      "fy2025_replacement_decision": {
+        "decision_id": "decision_95ae9bd92263e4b87f1d289798d5b676",
+        "predecessor_content_hash": "5c449fecb7787989c7cfe70bbb5df931769ef9e3021dbc8e98d201f5e62e30b6",
+        "replacement_content_hash": "2739cfef3ceb52d1fabb900f3979b1ee1f40c65e2e51b19338e0e32e8e0b5655",
+        "decision_kind": "replacement"
+      },
+      "prod_predecessor_record": {
+        "work_id": "bp-work-2b1312f496d65da17a1ca488",
+        "document_version": "5c449fecb7787989c7cfe70bbb5df931769ef9e3021dbc8e98d201f5e62e30b6",
+        "review_status": "completed",
+        "filename": "bp-work-2b1312f496d65da17a1ca488.json"
+      }
+    },
+    {
+      "instrument_id": "920123.BJ",
+      "name": "芭薇股份",
+      "exchange": "BSE",
+      "is_st": false,
+      "status": "active",
+      "delisted_date": null,
+      "cohorts": [
+        "S4_revisions"
+      ],
+      "wave": "wave2",
+      "fy2024_asset": null,
+      "fy2025_asset": {
+        "asset_id": "asset_7c61a50a76417e744d74d5e932ec964e",
+        "announcement_id": "ann_38a8303f5f38953c479a28e0f10239d4",
+        "attachment_id": "att_824014953a2da0ea75d889c05d661253",
+        "version_id": "ver_2afef38f067b370b0e6e99ea79d90049",
+        "content_hash": "b1eebfcb2b4f3d913a57b3d9e388b6157ecbe2cc8077b3661d5b3abd18608ef3",
+        "source": "cninfo",
+        "source_announcement_id": "1225749387",
+        "published_at": "2026-12-27T16:00:00+00:00",
+        "report_period": "2025-12-31",
+        "variant": "correction",
+        "decision_state": "current",
+        "availability": "local_valid",
+        "canonical_path": "/home/python/Quote/data/filings/announcements/blobs/b1/b1eebfcb2b4f3d913a57b3d9e388b6157ecbe2cc8077b3661d5b3abd18608ef3.pdf",
+        "local_pdf_exists": true
+      },
+      "prod_fy2024_record": null,
+      "prod_fy2025_record": {
+        "work_id": "bp-work-c2e7639fc91d1fb01234a829",
+        "document_version": "e72f1bfd0d88c9a02ca78644127e0535b4f2520f04d705681a8ad428e6fa14c2",
+        "review_status": "completed_with_open_findings",
+        "filename": "bp-work-c2e7639fc91d1fb01234a829.json"
+      },
+      "fy2025_replacement_decision": {
+        "decision_id": "decision_d0f5ff1312d9a76cd73134cab1ba2166",
+        "predecessor_content_hash": "e72f1bfd0d88c9a02ca78644127e0535b4f2520f04d705681a8ad428e6fa14c2",
+        "replacement_content_hash": "b1eebfcb2b4f3d913a57b3d9e388b6157ecbe2cc8077b3661d5b3abd18608ef3",
+        "decision_kind": "replacement"
+      },
+      "prod_predecessor_record": {
+        "work_id": "bp-work-c2e7639fc91d1fb01234a829",
+        "document_version": "e72f1bfd0d88c9a02ca78644127e0535b4f2520f04d705681a8ad428e6fa14c2",
+        "review_status": "completed_with_open_findings",
+        "filename": "bp-work-c2e7639fc91d1fb01234a829.json"
+      }
+    },
+    {
+      "instrument_id": "600050.SH",
+      "name": "中国联通",
+      "exchange": "SSE",
+      "is_st": false,
+      "status": "active",
+      "delisted_date": null,
+      "cohorts": [
+        "S5ab_missing_control_0llm"
+      ],
+      "wave": "wave2",
+      "fy2024_asset": {
+        "asset_id": "asset_4b366497ffb0e433e7e8061133f25a94",
+        "announcement_id": "ann_1040e0f95aecb760245004951ac6bdb5",
+        "attachment_id": "att_49ca720a4e8cbf9451a3d1f852d8a0ea",
+        "version_id": "ver_bc70fca8a6b8afdcdfe11eb7f0f99814",
+        "content_hash": "7042aab8d1bd3b1583c216e7757d107c7db627d5284854eb18def52434c44d8b",
+        "source": "cninfo",
+        "source_announcement_id": "1222833552",
+        "published_at": "2025-03-18T16:00:00+00:00",
+        "report_period": "2024-12-31",
+        "variant": "original",
+        "decision_state": "current",
+        "availability": "local_valid",
+        "canonical_path": "/home/python/Quote/data/filings/announcements/blobs/70/7042aab8d1bd3b1583c216e7757d107c7db627d5284854eb18def52434c44d8b.pdf",
+        "local_pdf_exists": true
+      },
+      "fy2025_asset": null,
+      "prod_fy2024_record": null,
+      "prod_fy2025_record": null,
+      "fy2025_replacement_decision": null,
+      "prod_predecessor_record": null
+    },
+    {
+      "instrument_id": "601107.SH",
+      "name": "四川成渝",
+      "exchange": "SSE",
+      "is_st": false,
+      "status": "active",
+      "delisted_date": null,
+      "cohorts": [
+        "S5ab_missing_control_0llm"
+      ],
+      "wave": "wave2",
+      "fy2024_asset": {
+        "asset_id": "asset_de7173d6f866d50e0ac4f65d00ba890e",
+        "announcement_id": "ann_6d4a69339363c93501f18fe93f9c0d2d",
+        "attachment_id": "att_4670aa92a418ee24870d8386d6c04fda",
+        "version_id": "ver_7534e7edd9ad9e28cc63ede6e487e459",
+        "content_hash": "9b073f1a225db0ee5fd87f434925281c639efe271651823d52ecd67e28034bdf",
+        "source": "cninfo",
+        "source_announcement_id": "1222952136",
+        "published_at": "2025-03-28T16:00:00+00:00",
+        "report_period": "2024-12-31",
+        "variant": "original",
+        "decision_state": "current",
+        "availability": "local_valid",
+        "canonical_path": "/home/python/Quote/data/filings/announcements/blobs/9b/9b073f1a225db0ee5fd87f434925281c639efe271651823d52ecd67e28034bdf.pdf",
+        "local_pdf_exists": true
+      },
+      "fy2025_asset": null,
+      "prod_fy2024_record": null,
+      "prod_fy2025_record": null,
+      "fy2025_replacement_decision": null,
+      "prod_predecessor_record": null
+    }
+  ]
+}

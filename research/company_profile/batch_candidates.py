@@ -730,6 +730,9 @@ def build_company_task_plan(
     review_snapshot: Mapping[str, Any],
     knowledge_cutoff: date | str,
     approval_reference: str = DEFAULT_APPROVAL_REFERENCE,
+    cross_year_strategy: Mapping[str, Any] | None = None,
+    update_metadata: Mapping[str, Any] | None = None,
+    company_budget: Mapping[str, Any] | None = None,
 ) -> CompanyProfileTaskPlan:
     """Build an explicitly authorized v2 single-company task plan for task_entry."""
     safe_prefix = re.sub(r"[^A-Za-z0-9_.-]+", "-", batch_run_id).strip("._-") or "batch"
@@ -755,9 +758,13 @@ def build_company_task_plan(
         "checkpoint_root": str(company_checkpoint_root.resolve()),
         "extract": dict(extract_snapshot),
         "review": dict(review_snapshot),
-        "budget": dict(COMPANY_BUDGET),
+        "budget": dict(company_budget if company_budget is not None else COMPANY_BUDGET),
         **REQUIRED_BATCH_POLICIES,
     }
+    if cross_year_strategy is not None:
+        payload["cross_year_strategy"] = dict(cross_year_strategy)
+    if update_metadata is not None:
+        payload["update_metadata"] = dict(update_metadata)
     return CompanyProfileTaskPlan.model_validate_json(json.dumps(payload))
 
 class _SingleCandidateAssetAccess:

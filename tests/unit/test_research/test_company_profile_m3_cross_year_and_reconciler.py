@@ -777,3 +777,174 @@ async def test_round2_audit_regressions_r2_a1_a2_a3(tmp_path):
     )
     assert inc_res["target_count"] == 1
     assert full_res["target_count"] == 1
+
+
+def test_m4a_audit_opinion_wrapped_lines_and_task_plan_passthrough(tmp_path):
+    """M4-A regressions: cross-line Chinese audit opinion parsing & TaskPlan passthrough."""
+    import hashlib
+    from research.company_profile.batch_candidates import BatchCandidate, build_company_task_plan
+
+    # Wrapped internal-control adverse opinion MUST NOT trigger financial adverse.
+    wrapped_ic = [
+        {
+            "page": 2,
+            "text": "三、大华会计师事务所出具了否定意见的内部控\n制审计报告。\n四、本公司财务报告审计意见为标准无保留意见。\n",
+        }
+    ]
+    res_ic = extract_audit_opinion_from_pages(wrapped_ic)
+    assert res_ic.opinion_type == "unqualified"
+    assert res_ic.source_reliability_warning is False
+
+    # Wrapped going-concern uncertainty MUST upgrade to unqualified_with_going_concern with warning.
+    wrapped_gc = [
+        {
+            "page": 2,
+            "text": "三、会计师事务所出具了带有强调事项段、持续经营重大不\n确定性段落的无保留意见的审计报告。\n",
+        }
+    ]
+    res_gc = extract_audit_opinion_from_pages(wrapped_gc)
+    assert res_gc.opinion_type == "unqualified_with_going_concern"
+    assert res_gc.source_reliability_warning is True
+
+    # Financial disclaimer immediately followed by IC adverse on same paragraph stay separate.
+    dual_stmt = [
+        {
+            "page": 3,
+            "text": "一、会计师事务所出具了无法表示意见的审计报告。二、会计师事务所出具了否定意见的内部控制审计报告。",
+        }
+    ]
+    res_dual = extract_audit_opinion_from_pages(dual_stmt)
+    assert res_dual.opinion_type == "disclaimer"
+    assert res_dual.audit_disclaimer_caution is True
+
+    # CompanyProfileTaskPlan preserves legacy JSON shape when new optional fields are omitted.
+    ext_snap = {
+        "name": "semantic_extraction",
+        "pool": "shared_semantic",
+        "route_fingerprint": "a" * 64,
+        "config_fingerprint": "c" * 64,
+        "logical_seconds": 300.0,
+        "members": [{"name": "m1", "resource": "r1", "model": "test-model", "host": "example.invalid"}],
+    }
+    rev_snap = {
+        "name": "workpaper_review",
+        "pool": "workpaper_review",
+        "route_fingerprint": "d" * 64,
+        "config_fingerprint": "e" * 64,
+        "logical_seconds": 300.0,
+        "members": [{"name": "m2", "resource": "r2", "model": "test-model", "host": "example.invalid"}],
+    }
+    cand = BatchCandidate(
+        instrument_id="600799.SH",
+        name="透传测试",
+        exchange="SSE",
+        is_st=False,
+        fiscal_year=2025,
+        report_period="2025-12-31",
+        asset_id="asset-1",
+        announcement_id="ann-1",
+        attachment_id="att-1",
+        version_id="ver-1",
+        content_hash="b" * 64,
+        source="cninfo",
+        source_announcement_id="src-1",
+        published_at="2026-04-20T00:00:00+00:00",
+        variant="original",
+        canonical_path=str(tmp_path / "dummy.pdf"),
+        content_length=10,
+        integrity_status="valid",
+        signature_status="valid_pdf",
+        first_available_at="2026-04-20T00:00:00+00:00",
+    )
+    plain_plan = build_company_task_plan(
+        batch_run_id="m4a-plain",
+        candidate=cand,
+        output_root=tmp_path / "out",
+        company_checkpoint_root=tmp_path / "ckpt",
+        extract_snapshot=ext_snap,
+        review_snapshot=rev_snap,
+        knowledge_cutoff="2026-05-01",
+    )
+    plain_d = json.loads(plain_plan.model_dump_json())
+    assert "cross_year_strategy" not in plain_d
+    assert "update_metadata" not in plain_d
+    h_plain = hashlib.sha256(plain_plan.model_dump_json().encode()).hexdigest()
+    assert h_plain == hashlib.sha256(plain_plan.model_dump_json().encode()).hexdigest()
+
+    cy_plan = build_company_task_plan(
+        batch_run_id="m4a-cy",
+        candidate=cand,
+        output_root=tmp_path / "out",
+        company_checkpoint_root=tmp_path / "ckpt",
+        extract_snapshot=ext_snap,
+        review_snapshot=rev_snap,
+        knowledge_cutoff="2026-05-01",
+        cross_year_strategy={"mode": "I1", "prior_fact_texts": ["稳定业务"]},
+        update_metadata={"change_tier": "tier_1_incremental", "actual_update_mode": "I1"},
+        company_budget={
+            "seconds": 3600.0,
+            "tokens": 900_000,
+            "physical_requests": 20,
+            "recoveries": 4,
+            "logical_seconds": 600.0,
+            "priced_cost_cny": "5",
+            "billing_mode": "development_unpriced",
+            "max_per_logical_request": 2,
+        },
+    )
+    cy_d = json.loads(cy_plan.model_dump_json())
+    assert cy_d["cross_year_strategy"]["mode"] == "I1"
+    assert cy_d["update_metadata"]["change_tier"] == "tier_1_incremental"
+    assert cy_d["budget"]["physical_requests"] == 20
+
+
+def test_m4a2_audit_opinion_cross_page_ic_and_prior_year_elimination():
+    """M4-A2 regressions: cross-page IC adverse & prior-year disclaimer elimination notes."""
+    # Cross-page IC report (p50 title + p51 body) MUST NOT override p82 unqualified financial opinion.
+    pages_ic_cross = [
+        {"page": 2, "text": "华兴会计师事务所出具了否定意见的内部控\n制审计报告。\n"},
+        {"page": 50, "text": "十三、内部控制评价报告或内部控制审计报告\n华兴所出具否定意见。\n"},
+        {"page": 51, "text": "导致否定意见的事项：子公司存在收入确认暂估不准确情形。\n"},
+        {"page": 82, "text": "第八节 财务报告\n一、审计报告\n审计意见类型 标准的无保留意见\n"},
+    ]
+    res_ic = extract_audit_opinion_from_pages(pages_ic_cross)
+    assert res_ic.opinion_type == "unqualified"
+    assert res_ic.evidence_page == 82
+    assert res_ic.source_reliability_warning is False
+
+    # Prior-year non-standard opinion elimination note (p59) MUST NOT override p83 2025 opinion.
+    pages_elim = [
+        {
+            "page": 59,
+            "text": (
+                "本公司现就 2024 年度审计报告中非标意见所涉事项的影响消除说明如下："
+                "1.大华会计师事务所对公司 2024 年度财务报表出具了无法表示意见审计报告。"
+            ),
+        },
+        {
+            "page": 83,
+            "text": (
+                "第八节 财务报告\n一、审计报告\n"
+                "审计意见类型 带持续经营重大不确定性段落的无保留意见\n"
+            ),
+        },
+    ]
+    res_elim = extract_audit_opinion_from_pages(pages_elim)
+    assert res_elim.opinion_type == "unqualified_with_going_concern"
+    assert res_elim.evidence_page == 83
+    assert res_elim.source_reliability_warning is True
+    assert res_elim.audit_disclaimer_caution is False
+
+    # Direct clause guard when prior-year elimination appears inside pages 1-5.
+    pages_top_elim = [
+        {
+            "page": 2,
+            "text": "上年度审计报告中无法表示意见所涉事项的影响已消除。\n",
+        },
+        {
+            "page": 80,
+            "text": "一、审计报告\n审计意见类型 标准的无保留意见\n",
+        },
+    ]
+    res_top_elim = extract_audit_opinion_from_pages(pages_top_elim)
+    assert res_top_elim.opinion_type == "unqualified"
