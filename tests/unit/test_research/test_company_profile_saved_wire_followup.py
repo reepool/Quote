@@ -2,24 +2,76 @@
 from copy import deepcopy
 import io
 import json
+import os
 from pathlib import Path
+import subprocess
 import sys
 import tarfile
 import tempfile
 
 import pytest
 
+from research.company_profile import work_infra
+
 REPO = Path(__file__).resolve().parents[3]
 ENGINEERING = REPO / 'openspec/changes/archive/2026-12-28-restore-company-profile-llm-led-generalization/workpaper-hosted-saved-follow-up-20261207/engineering'
-sys.path.insert(0, str(ENGINEERING))
-import prepare_saved_followup as prep  # noqa: E402
+SOURCE_REPO = Path(work_infra.__file__).resolve().parents[2]
+EVIDENCE_COMMIT = '810de1a2511dd13106161304e801ae47800be021'
+EVIDENCE_PATH = (
+    'openspec/changes/restore-company-profile-llm-led-generalization/'
+    'workpaper-v19-prospective20-20261207/execution'
+)
+INDEX_SHA256 = '6b604c0e902fb3dca907eeaeac7896705e65c3cf93ae175c4cdaf0452e60feaf'
 
 
 @pytest.fixture(scope='module')
-def originals():
-    with tempfile.TemporaryDirectory(prefix='company-profile-6hb-b1-test-input-',dir=prep.BAK) as name:
-        prep.bootstrap(Path(name))
-        yield prep.load_originals()
+def prep():
+    with pytest.MonkeyPatch.context() as patch:
+        patch.syspath_prepend(str(ENGINEERING))
+        import prepare_saved_followup as prep
+
+        backup_root = SOURCE_REPO / 'data/QuoteBak'
+        patch.setattr(prep, 'REPO', SOURCE_REPO)
+        patch.setattr(prep, 'BAK', backup_root)
+        # The archived runner imports the former frontier path lazily.
+        patch.setitem(sys.modules, 'research.business_profile_production_operations', work_infra)
+        prep.check_environment()
+        with tempfile.TemporaryDirectory(
+            prefix='company-profile-6hb-b1-test-input-', dir=backup_root,
+        ) as name:
+            evidence_root = Path(name)
+            original_root = prep.INDEX.parent
+            for filename, expected_hash in (
+                ('original-evidence-index.json', INDEX_SHA256),
+                ('original-execution.tar.gz', prep.ARCHIVE_SHA256),
+            ):
+                original = original_root / filename
+                if original.is_file():
+                    raw = original.read_bytes()
+                else:
+                    object_name = f'{EVIDENCE_COMMIT}:{EVIDENCE_PATH}/{filename}'
+                    try:
+                        raw = subprocess.check_output(
+                            ['git', 'show', object_name],
+                            cwd=SOURCE_REPO,
+                            env={**os.environ, 'GIT_NO_LAZY_FETCH': '1', 'GIT_ALLOW_PROTOCOL': ''},
+                            stderr=subprocess.PIPE,
+                            timeout=15,
+                        )
+                    except (OSError, subprocess.SubprocessError) as exc:
+                        raise RuntimeError(
+                            f'Saved-wire tests require local Git object {object_name}. '
+                            'Provide a checkout containing that commit and its evidence blobs.'
+                        ) from exc
+                assert prep.sha(raw) == expected_hash, f'Frozen evidence changed: {filename}'
+                (evidence_root / filename).write_bytes(raw)
+            patch.setattr(prep, 'INDEX', evidence_root / 'original-evidence-index.json')
+            yield prep
+
+
+@pytest.fixture(scope='module')
+def originals(prep):
+    return prep.load_originals()
 
 
 @pytest.fixture(autouse=True)
@@ -36,7 +88,7 @@ def typed(bundle):
 
 
 @pytest.mark.parametrize('code,retained,remaining', [('002020.SZ',8,1),('603040.SH',4,5)])
-def test_owner_derives_exact_nonempty_prefix_and_remaining_without_quality(originals,code,retained,remaining):
+def test_owner_derives_exact_nonempty_prefix_and_remaining_without_quality(prep,originals,code,retained,remaining):
     from research.company_profile.workpaper_review import prepare_review_recovery, SAVED_WIRE_FOLLOWUP_POLICY, workpaper_hash
     bundle = originals[code]
     record = typed(bundle)
@@ -56,7 +108,7 @@ def test_owner_derives_exact_nonempty_prefix_and_remaining_without_quality(origi
     assert 'response' not in bundle['wires'][-1]
 
 
-def altered_archive(root,bundle,mutate):
+def altered_archive(prep,root,bundle,mutate):
     descriptor = prep.saved_wire_descriptor(bundle)
     references = [descriptor[k] for k in ('record','checkpoint','ledger','config')]+descriptor['wires']
     with tarfile.open(descriptor['archive']['path']) as source:
@@ -78,7 +130,7 @@ def altered_archive(root,bundle,mutate):
 
 @pytest.mark.parametrize('damage', ['duplicate','order','source','instructions','length','missing_response',
     'ledger','unknown_charge','unknown_as_success','seed','author','profile','source_label'])
-def test_owner_rejects_tamper_even_when_archive_and_member_hashes_are_recomputed(originals,damage):
+def test_owner_rejects_tamper_even_when_archive_and_member_hashes_are_recomputed(prep,originals,damage):
     from research.company_profile.workpaper_review import prepare_review_recovery, SAVED_WIRE_FOLLOWUP_POLICY
     bundle = originals['002020.SZ']
 
@@ -119,12 +171,12 @@ def test_owner_rejects_tamper_even_when_archive_and_member_hashes_are_recomputed
             ledger['attempts'][2]['source_label'] = 'forged-source'
 
     with tempfile.TemporaryDirectory(prefix='company-profile-6hb-b1-test-negative-',dir=prep.BAK) as name:
-        descriptor = altered_archive(Path(name),bundle,mutate)
+        descriptor = altered_archive(prep,Path(name),bundle,mutate)
         with pytest.raises(ValueError):
             prepare_review_recovery(typed(bundle),source_recheck_policy=SAVED_WIRE_FOLLOWUP_POLICY,saved_review_input=descriptor)
 
 
-def test_cross_report_stale_hash_and_wrong_policy_rejected(originals):
+def test_cross_report_stale_hash_and_wrong_policy_rejected(prep,originals):
     from research.company_profile.workpaper_review import prepare_review_recovery, SAVED_WIRE_FOLLOWUP_POLICY, SAVED_REVIEW_RESUME_POLICY
     record = typed(originals['002020.SZ'])
     descriptor = prep.saved_wire_descriptor(originals['603040.SH'])
@@ -140,7 +192,7 @@ def test_cross_report_stale_hash_and_wrong_policy_rejected(originals):
 
 
 @pytest.mark.parametrize('damage', ['caller_count','insufficient_physical'])
-def test_configured_preflight_derives_capacity_before_any_client_or_started_marker(originals,monkeypatch,damage):
+def test_configured_preflight_derives_capacity_before_any_client_or_started_marker(prep,originals,monkeypatch,damage):
     import asyncio
     from research.company_profile import task_entry
     from research.company_profile.reads import CompanyProfileReadService
@@ -172,7 +224,7 @@ def test_configured_preflight_derives_capacity_before_any_client_or_started_mark
 
 
 @pytest.mark.parametrize('code,accepted', [('002020.SZ',True),('603040.SH',True),('002020.SZ',False)])
-def test_nonempty_configured_entry_only_missing_stages_own_final_writer_and_three_reads(originals,code,accepted):
+def test_nonempty_configured_entry_only_missing_stages_own_final_writer_and_three_reads(prep,originals,code,accepted):
     import asyncio
     from controlled_verify import verify_one
     with tempfile.TemporaryDirectory(prefix='company-profile-6hb-b1-test-entry-',dir=prep.BAK) as name:
@@ -184,7 +236,7 @@ def test_nonempty_configured_entry_only_missing_stages_own_final_writer_and_thre
 
 
 @pytest.mark.parametrize('damage',['valid','seed','source','binding','resume_hash'])
-def test_runtime_saved_wire_seed_source_and_resume_binding(originals,damage):
+def test_runtime_saved_wire_seed_source_and_resume_binding(prep,originals,damage):
     from research.company_profile.runtime import CompanyProfileResearchWriter, CompanyProfileStageRuntime
     from research.company_profile.reads import _record_processing_identity
     from research.company_profile.workpaper_review import prepare_review_recovery, SAVED_WIRE_FOLLOWUP_POLICY, workpaper_hash

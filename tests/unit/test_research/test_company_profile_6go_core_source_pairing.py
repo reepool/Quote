@@ -87,7 +87,7 @@ def test_gm_saved_request_confirms_unread_conditional_and_available_income_sourc
     ]),
 ])
 def test_old_complete_provider_wires_remain_byte_identical(guide, expected):
-    _, result, calls = gl.exercise(guide)
+    _, result, calls = gl.exercise(guide, gateway_json_object=False)
     assert result.quality_review.status == "completed"
     # From pre-edit source/payloads, including all five schemas and source packets.
     assert [hashlib.sha256(json.dumps(c["payload"], ensure_ascii=False, sort_keys=True).encode()).hexdigest()

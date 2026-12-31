@@ -1432,7 +1432,7 @@ def test_hm3_scheduler_config_registration_and_thin_task_forwarding(monkeypatch)
 
     # Telegram help/docs expose the new command.
     for rel_path in (
-        "utils/task_manager/handlers.py",
+        "utils/task_manager/handler_modules/system_handlers.py",
         "utils/task_manager/task_manager.py",
         "docs/telegram_task_manager.md",
     ):

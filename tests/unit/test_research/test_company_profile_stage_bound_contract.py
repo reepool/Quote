@@ -29,6 +29,17 @@ ROOT = Path(__file__).resolve().parents[3]
 GH = ROOT / 'openspec/changes/archive/2026-12-28-restore-company-profile-llm-led-generalization/workpaper-compact-real-effect-20261130'
 
 
+def _protected_path(path):
+    value = ROOT / path
+    if value.exists():
+        return value
+    marker = 'openspec/changes/restore-company-profile-llm-led-generalization/'
+    text = str(path)
+    if marker in text:
+        return ROOT / 'openspec/changes/archive/2026-12-28-restore-company-profile-llm-led-generalization' / text.split(marker, 1)[1]
+    return value
+
+
 @pytest.fixture(autouse=True)
 def offline(monkeypatch):
     def denied(*args, **kwargs):
@@ -42,10 +53,10 @@ def protected():
     seal = json.loads((GH / 'b-original-run-seal.json').read_text())['manifest']
     baseline = json.loads((GH / 'b-protection-baseline.json').read_text())['research']
     for values in (seal, baseline):
-        assert all(hashlib.sha256((ROOT / p).read_bytes()).hexdigest() == h for p, h in values.items())
+        assert all(hashlib.sha256(_protected_path(p).read_bytes()).hexdigest() == h for p, h in values.items())
     yield
     for values in (seal, baseline):
-        assert all(hashlib.sha256((ROOT / p).read_bytes()).hexdigest() == h for p, h in values.items())
+        assert all(hashlib.sha256(_protected_path(p).read_bytes()).hexdigest() == h for p, h in values.items())
 
 
 def identity():

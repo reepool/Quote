@@ -377,4 +377,7 @@ def test_authoritative_requirements_match_connected_operator_entry():
     assert "入口名在接通并测试后发布" not in requirements
     assert "未勾选 tasks 是实施缺口的权威清单" not in requirements
     assert "company_profile_common_core" in requirements
-    assert "4.1—4.6" in index
+    assert "(development/company_profile_product_and_industry_semantic_requirements.md)" in index
+    usage = Path("docs/development/company_profile_task_usage.md")
+    assert f"(development/{usage.name})" in index
+    assert f"job --job-id {PUBLISHED_TASK_NAME}" in usage.read_text(encoding="utf-8")

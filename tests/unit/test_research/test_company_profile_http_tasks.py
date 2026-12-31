@@ -2,7 +2,6 @@
 import asyncio
 import importlib
 import json
-import sys
 import threading
 from dataclasses import replace
 from types import SimpleNamespace
@@ -320,21 +319,32 @@ async def test_api_lifespan_joins_research_task_before_storage_close(monkeypatch
     module = importlib.import_module("api.app")
     calls = []
 
-    async def initialize():
+    from runtime.bootstrap import AppRuntime
+
+    runtime = AppRuntime()
+    app = FastAPI()
+
+    async def initialize_storage(*, mode, include_data_sources, load_progress, seed_master_data):
+        assert mode == "readonly_api"
+        assert not (include_data_sources or load_progress or seed_master_data)
         calls.append("storage_initialized")
 
     async def close_storage():
         calls.append("storage_closed")
 
+    runtime._data_manager = SimpleNamespace(initialize=initialize_storage, close=close_storage)
+
     async def close_tasks(_):
         await asyncio.sleep(0)
         calls.append("tasks_joined")
 
-    monkeypatch.setitem(sys.modules, "data_manager", SimpleNamespace(data_manager=SimpleNamespace(
-        initialize=initialize, close=close_storage)))
+    monkeypatch.setattr(runtime, "_preload_backtest_stores", lambda: None)
+    monkeypatch.setattr("runtime.bootstrap.get_app_runtime", lambda: runtime)
+    monkeypatch.setattr("utils.llm.load_project_environment", lambda: None)
+    monkeypatch.setenv("QUOTE_CONFIG_CHECK", "0")
+    monkeypatch.setattr("api.company_profile_routes.close_annual_profile_tasks", close_tasks)
     monkeypatch.setattr(module, "load_project_environment", lambda: None)
     monkeypatch.setattr(module, "initialize_annual_profile_tasks", lambda _: calls.append("tasks_installed"))
-    monkeypatch.setattr(module, "close_annual_profile_tasks", close_tasks)
-    async with module.lifespan(FastAPI()):
+    async with module.lifespan(app):
         calls.append("serving")
     assert calls == ["storage_initialized", "tasks_installed", "serving", "tasks_joined", "storage_closed"]

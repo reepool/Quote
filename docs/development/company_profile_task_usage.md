@@ -176,7 +176,7 @@ Content-Type: application/json
 
 需要补缺时，从`information_gaps`或`suggested_acquisitions`选具体问题，调用下文`enrichment-plan`，再为明确授权的补读另建有界执行文件。不要直接重抽全部公司、改旧计划续额，或把当前缺项解释成业务不存在。
 
-本轮圆通源核实际文件位于`openspec/changes/restore-company-profile-llm-led-generalization/workpaper-daily-research-delivery-20261122/execution-plan.json`，原日常命令如下。该ID只对应本次已授权窗口，重复仅返回保存结果，不能用它新增额度：
+下列命令仅记录圆通源核当时的执行路径。仓库未收录这份 `execution-plan.json`，原 ID 只对应当次授权窗口。新任务请使用下文的首读文件示例和独立授权。
 
 ```bash
 /home/python/miniconda3/envs/Quote/bin/python main.py job --job-id company_profile_common_core --action review_batch --execution-plan-file /home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-daily-research-delivery-20261122/execution-plan.json
@@ -187,9 +187,13 @@ Content-Type: application/json
 
 显式执行文件的日常job只初始化已有研究存储，直接转原任务方法，不启动无关行情源或继承调度器的默认运行时限。该手动路径不传报告通知配置，因此不会外发任务报告；结果、预算及每次实际请求回执保存在本次检查点目录。回执保公开请求正文、供应商响应对象及其中未改写的正文字符串，不保认证头或URL查询参数；它不是原始HTTP字节。旧无文件job仍沿原调度行为。
 
-### 正常首读的自动纯格式恢复（6.EX）
+### 首读格式恢复与历史 6.EX 合同
 
-新建处理身份的`workpaper_format_recovery=local_shape_before_retry.v3`沿正常`first_read/run`自动启用，无需用户先另建local_format_only文件。抽取响应仅在公司画像适配器使用网关既有text模式，原schema仍随请求指令提供，由业务owner先严格解析；不改全局网关、配置或模型额度。
+当前新任务默认携带 `workpaper_gateway_json_contract=json_object_local_shape.v1`。网关只要求抽取结果为 JSON 对象，在同一公司预算内按原有策略处理解析失败和截断。业务层继续逐项检查字段、来源与指标，不补写截断的业务内容。网关接受 JSON 对象不代表研究结论已经通过复核。
+
+以下 6.EX 说明仅适用于未携带上述字段的历史处理身份。
+
+当时的 `workpaper_format_recovery=local_shape_before_retry.v3` 沿 `first_read/run` 自动启用，无需另建 `local_format_only` 文件。公司画像适配器使用网关的 text 模式，随请求指令提供原 schema，并在本地严格解析。
 
 合法响应照常消费。仅实际`finish_reason=stop`的拒绝正文可尝试已有严格归一化：补一个末尾对象brace，及无冲突的limitations/company_features/supply_chain字段归根。字符串/数组截断、缺要素、重复键、非有限数或不明确归位一律不猜补，length不作格式恢复。不可恢复时直接停止该股本次抽取，不为同一坏JSON再付费重试；批量其余已有可用内容保留。
 

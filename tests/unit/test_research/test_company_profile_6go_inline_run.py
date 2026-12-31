@@ -251,8 +251,15 @@ def test_legacy_first_read_hash_and_http_action_boundary_remain(version, expecte
         "allowed_actions": ["first_read", "review_batch", "enrich"], "max_submissions": 1, "template": raw}
     assert CompanyProfileHttpTaskPolicy.model_validate_json(json.dumps(policy)).allowed_actions == (
         "first_read", "review_batch", "enrich")
-    with pytest.raises(ValueError):
-        CompanyProfileHttpTaskPolicy.model_validate_json(json.dumps({**policy, "allowed_actions": ["run"]}))
+    run_policy = {**policy, "allowed_actions": ["run"]}
     if version == "v2":
+        assert CompanyProfileHttpTaskPolicy.model_validate_json(
+            json.dumps(run_policy)
+        ).allowed_actions == ("run",)
         with pytest.raises(ValueError, match="first_read template"):
-            CompanyProfileHttpTaskPolicy.model_validate_json(json.dumps({**policy, "template": {**raw, "action": "run"}}))
+            CompanyProfileHttpTaskPolicy.model_validate_json(json.dumps({
+                **run_policy, "template": {**raw, "action": "run"},
+            }))
+    else:
+        with pytest.raises(ValueError, match="run requires a v2 template"):
+            CompanyProfileHttpTaskPolicy.model_validate_json(json.dumps(run_policy))

@@ -74,10 +74,11 @@ def material():
     return pages, packet, replies
 
 
-def exercise(enabled):
+def exercise(enabled, *, gateway_json_object=True):
     pages, packet, replies = material()
     provider, _, transport, client, _ = gateway([_response(r) for r in replies])
     identity = workpaper_processing_identity(real=False, review=True, subject_scope_limits=True,
+        gateway_json_object=gateway_json_object,
         business_role_review_policy=BUSINESS_ROLE_REVIEW_POLICY if enabled else None)
     identity.update(quality_review_profile="review", repair_profile="test",
         previous_profile={"marker": "OLD_PROFILE_NOT_MODEL_INPUT"})
@@ -116,9 +117,9 @@ def test_actual_four_stage_messages_and_schemas_use_only_explicit_role_policy(en
         systems = [m["content"] for m in call["payload"]["messages"] if m["role"] == "system"]
         assert len(systems) == 1
         if index == 0:
-            # The actual shape-recovery extraction wire embeds its schema in
-            # the system message; the review/repair/final wires use response_format.
-            assert "response_format" not in call["payload"]
+            # Historical extraction keeps the full schema in the system
+            # message while the gateway advertises a generic JSON object.
+            assert call["payload"]["response_format"]["json_schema"]["schema"] == {"type": "object"}
             schema = workpaper_draft_wire_schema()
             prefix = compact_schema_instruction(schema) + "\n"
             assert systems[0].startswith(prefix)
@@ -161,7 +162,10 @@ def test_default_identity_hash_serialization_and_runtime_policy_do_not_mix():
     new = workpaper_processing_identity(real=False, review=True, subject_scope_limits=True,
         business_role_review_policy=BUSINESS_ROLE_REVIEW_POLICY)
     assert old == explicit_none and BUSINESS_ROLE_REVIEW_FLAG not in old
-    assert sha(old) == "e78699adad4b1661010c2ade7985190eaf35be5c320d6cb417739bc2bc94e9a4"
+    historical = workpaper_processing_identity(real=False, review=True, subject_scope_limits=True,
+        gateway_json_object=False)
+    assert old == {**historical, "workpaper_gateway_json_contract": "json_object_local_shape.v1"}
+    assert sha(historical) == "e78699adad4b1661010c2ade7985190eaf35be5c320d6cb417739bc2bc94e9a4"
     assert new == {**old, BUSINESS_ROLE_REVIEW_FLAG: BUSINESS_ROLE_REVIEW_POLICY}
     assert sha(new) != sha(old) and _reading_policy(new) != _reading_policy(old)
     assert _reading_policy(old) == _reading_policy(explicit_none)

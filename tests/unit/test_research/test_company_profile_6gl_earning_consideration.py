@@ -19,14 +19,16 @@ def offline(monkeypatch):
     monkeypatch.setattr("socket.create_connection", denied)
 
 
-def identity(guide=None):
+def identity(guide=None, *, gateway_json_object=True):
     current = gh.identity()
+    if not gateway_json_object:
+        current.pop(llm.GATEWAY_JSON_CONTRACT_FLAG, None)
     if guide is not None:
         current["section_guide_version"] = guide
     return current
 
 
-def exercise(guide=None, fault=None):
+def exercise(guide=None, fault=None, *, gateway_json_object=True):
     pages, packet, replies = gh.v3_material()
     replies[3] = {"repaired_facts": replies[3]["narrative_facts"]}
     if fault is not None:
@@ -48,7 +50,7 @@ def exercise(guide=None, fault=None):
         replies[3]["repaired_facts"] = [candidate]
     original = deepcopy(replies)
     provider, _, transport, client, _ = gh.gateway([gh._response(r) for r in replies])
-    current = identity(guide)
+    current = identity(guide, gateway_json_object=gateway_json_object)
     try:
         extracted = llm.run_workpaper(report=gh._report(), pages=pages,
             processing_identity=current, provider=provider, work_id="6gl-consideration-controlled")
@@ -79,7 +81,7 @@ def exercise(guide=None, fault=None):
     ]),
 ])
 def test_default_and_v6_provider_payloads_remain_byte_identical(guide, expected):
-    _, reviewed, calls = exercise(guide)
+    _, reviewed, calls = exercise(guide, gateway_json_object=False)
     assert reviewed.quality_review.status == "completed"
     assert [hashlib.sha256(json.dumps(call["payload"], ensure_ascii=False,
         sort_keys=True).encode()).hexdigest() for call in calls] == expected

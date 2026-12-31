@@ -28,7 +28,6 @@ from tests.unit.test_utils.test_llm_gateway import _response
 
 ROOT = Path(__file__).resolve().parents[3]
 CHANGE = ROOT / "openspec/changes/archive/2026-12-28-restore-company-profile-llm-led-generalization"
-EVIDENCE = CHANGE / "workpaper-qualitative-core-policy-20261129"
 GA = CHANGE / "workpaper-complete-auto-prospective20-20261129"
 
 
@@ -89,6 +88,10 @@ def test_saved_four_rejection_ids_causes_and_unchanged_source_check(code):
     # One real first-source failure per company is sufficient; no broad semantic replay.
     target = row["local_rejected_targets"][0]
     path = Path(target["saved_path"])
+    if not path.exists():
+        marker = "/openspec/changes/restore-company-profile-llm-led-generalization/"
+        _, suffix = str(path).split(marker, 1)
+        path = CHANGE / suffix
     before = hashlib.sha256(path.read_bytes()).hexdigest()
     raw = json.loads(path.read_text())
     paper = CompanyProfileWorkpaper.model_validate(raw["workpaper"])
@@ -292,8 +295,30 @@ def test_small_actual_four_stage_wire_and_only_program_rejections():
 
 @pytest.mark.parametrize("enabled,label", [(False, "none"), (True, "v1")])
 def test_legacy_full_wire_hashes_and_identity_are_exact(enabled, label):
-    baseline = json.loads((EVIDENCE / "b-baseline.json").read_text())["old_wire"][label]
-    calls, old_identity, _ = exercise(enabled)
+    # Frozen old_wire hashes from 6.GB b-baseline.json (Git blob 8416b3fe5c031313b7ce6bd695f91e724e88ddf4).
+    baseline = {
+        "none": {
+            "payload_sha256": [
+                "dbafa76647cbdec79396b63ff6517d5606ae3b79a70cfdc0508306137c74d017",
+                "88b996d5c4b058454421bf180b19efda02c731aaa2ce1c2d7810db027ccf1e06",
+                "b445abc214a8217cf0d356a05a45112f48d7f62e462946890cbfa848bde26a72",
+                "926a25de2d5f4747949e871301a6b63d92d7145e40b591e3f9503d6768b0c0b1",
+                "2c110877ae9b4bd49ac3e8cd19bb024cd981d2816777f512418e8ae0bab23557"
+            ],
+            "identity_sha256": "f4f9ba24f7c87e64fdb30ab4ab2111b5b8f5012516db5d8e7bf9185bf22a1c6f"
+        },
+        "v1": {
+            "payload_sha256": [
+                "dbafa76647cbdec79396b63ff6517d5606ae3b79a70cfdc0508306137c74d017",
+                "6bf8c9dfcfdd0d3b07ce41f564db2f1e4abc1fb56ab405d834a3a03ab01ee3c8",
+                "a2befb97812586d871b897c26271d42d5aa63d6389466d89ab8e1730b27be69a",
+                "2b1d6ee1556a2f6eaa7aed227e4d712ef2c2c6a3cb235ef0aa2f5b1040593cc2",
+                "e538145369c2aed98d34f2c563f8e1c206e27699cd2564d58e49e21422cbb0cf"
+            ],
+            "identity_sha256": "1a02ea0b149d67f60ddcb7120bad7f91abec7d71f35322dc0ff5625358b05915"
+        }
+    }[label]
+    calls, old_identity, _ = exercise(enabled, gateway_json_object=False)
     assert [sha(c["payload"]) for c in calls] == baseline["payload_sha256"]
     assert sha(old_identity) == baseline["identity_sha256"]
     assert all("source_validation_feedback" not in c["payload"]["messages"][-1]["content"] for c in calls)
