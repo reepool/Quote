@@ -5,6 +5,7 @@
 """
 
 import asyncio
+import threading
 import time
 from types import SimpleNamespace
 from unittest.mock import AsyncMock
@@ -12,6 +13,7 @@ from unittest.mock import AsyncMock
 import pytest
 
 import utils.tgbot as tgbot_module
+from utils import worker_context
 from utils.tgbot import _retry_on_failure
 
 
@@ -188,3 +190,150 @@ def test_ensure_connection_does_not_swallow_cancelled_error(monkeypatch):
 
     with pytest.raises(asyncio.CancelledError):
         asyncio.run(bot.ensure_connection())
+
+
+class _LoopBoundFakeClient:
+    """模拟 Telethon TelegramClient：严格绑定创建时所在的事件循环。"""
+
+    def __init__(self, session_name="test_session", api_id=1, api_hash="hash"):
+        self.session_name = session_name
+        self.api_id = api_id
+        self.api_hash = api_hash
+        self.bound_loop = asyncio.get_running_loop()
+        self.connected = True
+        self.calls = []
+
+    def _assert_same_loop(self, op_name: str):
+        current = asyncio.get_running_loop()
+        if current is not self.bound_loop:
+            raise RuntimeError(
+                "The asyncio event loop must not change after connection (see the FAQ for details)"
+            )
+        self.calls.append((op_name, current))
+
+    def is_connected(self) -> bool:
+        return self.connected
+
+    async def start(self, bot_token=None):
+        self._assert_same_loop("start")
+        self.connected = True
+        return self
+
+    async def get_me(self):
+        self._assert_same_loop("get_me")
+        return SimpleNamespace(username="quote_test_bot", id=1001)
+
+    async def send_message(self, chat_id, message, **kwargs):
+        self._assert_same_loop("send_message")
+        return {"chat_id": chat_id, "message": message}
+
+    async def disconnect(self):
+        self._assert_same_loop("disconnect")
+        self.connected = False
+
+
+def _start_main_loop_thread():
+    loop = asyncio.new_event_loop()
+    ready = threading.Event()
+
+    def _runner():
+        asyncio.set_event_loop(loop)
+        ready.set()
+        loop.run_forever()
+
+    thread = threading.Thread(target=_runner, daemon=True)
+    thread.start()
+    ready.wait(timeout=5)
+    return loop, thread
+
+
+def _stop_main_loop_thread(loop, thread):
+    loop.call_soon_threadsafe(loop.stop)
+    thread.join(timeout=5)
+    loop.close()
+
+
+def test_worker_loop_calls_marshal_to_main_loop_without_hijacking_client(monkeypatch):
+    """从 scheduler worker 线程事件循环调用 TelegramBot 时，所有 Telethon 操作必须封送回主循环。"""
+    main_loop, main_thread = _start_main_loop_thread()
+    previous_main_loop = worker_context.get_main_loop()
+    bot = tgbot_module.TelegramBot()
+
+    created_clients = []
+
+    def fake_client_factory(session_name, api_id, api_hash):
+        client = _LoopBoundFakeClient(session_name, api_id, api_hash)
+        created_clients.append(client)
+        return client
+
+    monkeypatch.setattr(tgbot_module, "TelegramClient", fake_client_factory)
+    monkeypatch.setattr(
+        tgbot_module,
+        "telegram_config",
+        {
+            "enabled": True,
+            "api_id": 12345,
+            "api_hash": "fake_hash",
+            "bot_token": "fake_token",
+            "session_name": "test_bot_session",
+            "chat_id": ["471105519"],
+        },
+    )
+    monkeypatch.setattr(bot, "bot_thon", None)
+
+    try:
+        worker_context.set_main_loop(main_loop)
+
+        # 1. 在主循环初始化客户端（模拟 QuoteSystem 主进程启动）
+        init_fut = asyncio.run_coroutine_threadsafe(bot.create_bot_instance(), main_loop)
+        init_fut.result(timeout=5)
+        initial_client = bot.bot_thon
+        assert isinstance(initial_client, _LoopBoundFakeClient)
+        assert initial_client.bound_loop is main_loop
+
+        # 2. 从独立 worker 事件循环调用健康检查、重连与通知发送
+        async def worker_scenario():
+            worker_loop = asyncio.get_running_loop()
+            assert worker_loop is not main_loop
+            assert worker_context.is_worker_loop() is True
+
+            # 健康检查应留在主循环上执行，不得触发跨循环异常
+            assert await bot.check_connection_health() is True
+            assert bot.bot_thon is initial_client
+
+            # 即使客户端主动掉线触发 ensure_connection 重连，新客户端也必须绑定主循环
+            initial_client.connected = False
+            assert await bot.ensure_connection() is True
+            reconnected_client = bot.bot_thon
+            assert reconnected_client is not initial_client
+            assert reconnected_client.bound_loop is main_loop
+
+            # worker 线程直接发通知与消息也应走主循环
+            assert await bot.send_scheduler_notification("repaired", "success") is True
+            sent = await bot.send_message_async(471105519, "worker direct message")
+            assert sent == {"chat_id": 471105519, "message": "worker direct message"}
+            return reconnected_client
+
+        reconnected_client = asyncio.run(worker_scenario())
+
+        # 3. worker 循环关闭后，主循环上的后续发送仍完全正常（复现 03:27 后 03:30 报告场景）
+        post_worker_fut = asyncio.run_coroutine_threadsafe(
+            bot.send_notification("03:30 daily report", prefix="[数据管理]", level="info"),
+            main_loop,
+        )
+        assert post_worker_fut.result(timeout=5) is True
+
+        # 4. 从另一个 worker 循环断开连接也应封送到主循环
+        asyncio.run(bot.disconnect())
+        assert bot.bot_thon is None
+
+        # 验证所有 Telethon 客户端及其操作均严格发生在 main_loop
+        assert len(created_clients) == 2
+        for client in created_clients:
+            assert client.bound_loop is main_loop
+            assert all(call_loop is main_loop for _, call_loop in client.calls)
+        assert ("disconnect", main_loop) in initial_client.calls
+        assert ("disconnect", main_loop) in reconnected_client.calls
+    finally:
+        worker_context.set_main_loop(previous_main_loop)
+        _stop_main_loop_thread(main_loop, main_thread)

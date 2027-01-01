@@ -8,7 +8,7 @@ import asyncio
 import io
 from typing import List
 from functools import wraps
-from utils import tgbot_logger, config_manager
+from utils import tgbot_logger, config_manager, worker_context
 from utils.singleton import singleton
 
 # 读取系统配置
@@ -21,6 +21,24 @@ intervals = (
     if isinstance(telegram_config, dict)
     else getattr(telegram_config, 'intervals', None)
 ) or {}
+
+
+def _run_on_main_loop(func):
+    """确保 Telethon 异步操作始终在进程主事件循环上执行。
+
+    Telethon 的 TelegramClient 严格绑定其创建/连接时所在的 asyncio 事件循环；
+    当调度器 worker 线程（独立临时事件循环）直接调用健康检查、重连或消息发送时，
+    先封送到主事件循环执行，避免触发跨事件循环异常或将全局单例客户端重连到
+    即将关闭的临时 worker 循环。
+    """
+    @wraps(func)
+    async def wrapper(*args, **kwargs):
+        if worker_context.is_worker_loop():
+            return await worker_context.run_on_main_loop(
+                lambda: func(*args, **kwargs)
+            )
+        return await func(*args, **kwargs)
+    return wrapper
 
 
 def _retry_on_failure(func):
@@ -74,11 +92,13 @@ class TelegramBot:
         self.tg_msg_attempt_timeout = intervals.get('tg_msg_attempt_timeout_seconds', 65)
 
 
+    @_run_on_main_loop
     async def __aenter__(self):
         if not hasattr(self, 'bot_thon') or self.bot_thon is None:
             await self.create_bot_instance()
         return self
 
+    @_run_on_main_loop
     async def __aexit__(self, exc_type, exc_val, exc_tb):
         if self.bot_thon:
             try:
@@ -92,6 +112,7 @@ class TelegramBot:
             finally:
                 self.bot_thon = None
 
+    @_run_on_main_loop
     async def create_bot_instance(self):
         try:
             tgbot_logger.info("[tgbot] Initializing Telegram-telethon bot with create_bot_instance() method...")
@@ -216,6 +237,7 @@ class TelegramBot:
 
         return callback_handler
 
+    @_run_on_main_loop
     async def send_message_with_keyboard(self, chat_id, message, keyboard=None, parse_mode=None):
         """发送带键盘的消息"""
         self._check_bot_thon()
@@ -254,6 +276,7 @@ class TelegramBot:
             raise
 
     # 这是自定义的时间控制函数，主要给tg反馈做限时用
+    @_run_on_main_loop
     async def wait_for(self, event_type, timeout=None, *args, **kwargs):
         future = asyncio.Future()
 
@@ -267,10 +290,12 @@ class TelegramBot:
         finally:
             self.bot_thon.remove_event_handler(handler)
 
+    @_run_on_main_loop
     async def start(self):
         self._check_bot_thon()
         return await self.bot_thon.start()
 
+    @_run_on_main_loop
     async def disconnect(self):
         """断开Telegram连接并清理资源"""
         if self.bot_thon:
@@ -285,6 +310,7 @@ class TelegramBot:
         else:
             tgbot_logger.debug("[tgbot] No active connection to disconnect")
 
+    @_run_on_main_loop
     async def check_connection_health(self) -> bool:
         """检查 TG bot 连接健康状态"""
         try:
@@ -309,6 +335,7 @@ class TelegramBot:
             tgbot_logger.error(f"[tgbot] Health check failed: {e}")
             return False
 
+    @_run_on_main_loop
     async def ensure_connection(self) -> bool:
         """确保 TG bot 连接正常，如果断开则尝试重连"""
         try:
@@ -341,10 +368,12 @@ class TelegramBot:
         """清理所有资源"""
         await self.disconnect()
 
+    @_run_on_main_loop
     async def run_until_disconnected(self):
         self._check_bot_thon()
         return await self.bot_thon.run_until_disconnected()
 
+    @_run_on_main_loop
     @_retry_on_failure
     async def send_message_async(self, chat_id, message):
         self._check_bot_thon()
@@ -374,6 +403,7 @@ class TelegramBot:
             tgbot_logger.error(f"[tgbot] Error sending message: {e}")
             raise
         
+    @_run_on_main_loop
     async def get_message_from_channel(self, channel_name, message_count):
         self._check_bot_thon()
         tgbot_logger.debug(f"[tgbot] Using get_message_from_channel method to Fetching message from channel: {channel_name}, the newest {message_count} messages")
@@ -390,6 +420,7 @@ class TelegramBot:
             tgbot_logger.error(f"[tgbot] Error fetching message from channel: {e}")
             return None
 
+    @_run_on_main_loop
     @_retry_on_failure
     async def respond_message_with_retry(self, event, text_to_send, username):
         self._check_bot_thon()
@@ -399,6 +430,7 @@ class TelegramBot:
             tgbot_logger.info(f"[tgbot] Message sent successfully to {username}")
         return message
 
+    @_run_on_main_loop
     @_retry_on_failure
     async def send_to_channel_with_retry(self, channel_dest_name, msg_media, message):
         self._check_bot_thon()
@@ -411,6 +443,7 @@ class TelegramBot:
         tgbot_logger.info(f"[tgbot] Message sent successfully to channel {channel_dest_name}")
         return True
 
+    @_run_on_main_loop
     @_retry_on_failure
     async def send_voice_message_with_retry(self, event, response_voice, username):
         self._check_bot_thon()
