@@ -513,8 +513,10 @@ def discover_batch_candidates(
 
     by_code: dict[str, BatchCandidate] = {}
     with _open_readonly_sqlite(research_db) as rconn:
+        rep_cols = {str(r[1]) for r in rconn.execute("PRAGMA table_info(effective_annual_reports)")}
+        dec_filter = "AND e.decision_state = 'current'" if "decision_state" in rep_cols else ""
         rows = rconn.execute(
-            """
+            f"""
             SELECT e.asset_id, e.instrument_id, e.fiscal_year, e.report_period,
                    e.announcement_id, e.attachment_id, e.version_id, e.content_hash,
                    e.source, e.source_announcement_id, e.published_at, e.variant,
@@ -527,6 +529,7 @@ def discover_batch_candidates(
               AND e.visibility_state = 'production'
               AND e.is_full_report = 1
               AND e.availability = 'local_valid'
+              {dec_filter}
               AND b.integrity_status = 'valid'
               AND b.signature_status = 'valid_pdf'
             ORDER BY e.instrument_id ASC, e.published_at DESC

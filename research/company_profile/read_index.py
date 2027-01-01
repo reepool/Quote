@@ -555,12 +555,15 @@ class _CompanyProfileReadIndex:
               AND content_hash <> ''
         """
         params: tuple[str, ...] = ()
-        if instrument_ids and len(instrument_ids) <= 900:
-            params = tuple(instrument_ids)
-            sql += " AND instrument_id IN (" + ", ".join("?" for _ in params) + ")"
         try:
             uri = f"{self.research_db.resolve().as_uri()}?mode=ro"
             with contextlib.closing(sqlite3.connect(uri, uri=True)) as conn:
+                rep_cols = {str(r[1]) for r in conn.execute("PRAGMA table_info(effective_annual_reports)")}
+                if "decision_state" in rep_cols:
+                    sql += " AND decision_state = 'current'"
+                if instrument_ids and len(instrument_ids) <= 900:
+                    params = tuple(instrument_ids)
+                    sql += " AND instrument_id IN (" + ", ".join("?" for _ in params) + ")"
                 return {
                     (stock, period): version
                     for stock, period, version in conn.execute(sql, params)

@@ -576,22 +576,20 @@ def _evaluate_periodic_asset_events(
             True,
             False,
         )
-    if target_report is None or target_report.get("availability") != "local_valid":
-        return (
-            TriageSignal(
-                dimension="periodic_asset_events",
-                status="evaluated",
-                observed={"local_valid_pdf": False},
-                triggered_tier="lifecycle_only",
-                reason="missing_local_valid_annual_report",
-                evidence=("missing_local_valid_pdf",),
-            ),
-            True,
-            False,
-        )
-    dec_states = {str(d.get("decision_state") or "") for d in decisions}
-    rep_state = str(target_report.get("decision_state") or "")
-    if "withdrawn_without_replacement" in dec_states or rep_state == "withdrawn_without_replacement":
+    latest_dec = decisions[0] if decisions else None
+    latest_state = str(latest_dec.get("decision_state") or "") if latest_dec else ""
+    latest_kind = str(latest_dec.get("decision_kind") or "") if latest_dec else ""
+    rep_state = str(target_report.get("decision_state") or "") if target_report else ""
+    has_current_valid_rep = bool(
+        target_report is not None
+        and target_report.get("availability") == "local_valid"
+        and rep_state == "current"
+    )
+    if (
+        latest_state in {"withdrawn", "withdrawn_without_replacement"}
+        or (latest_kind == "withdrawn_without_replacement" and latest_state != "current" and not has_current_valid_rep)
+        or rep_state in {"withdrawn", "withdrawn_without_replacement"}
+    ):
         return (
             TriageSignal(
                 dimension="periodic_asset_events",
@@ -604,7 +602,7 @@ def _evaluate_periodic_asset_events(
             True,
             False,
         )
-    if "ambiguous" in dec_states or rep_state == "ambiguous":
+    if latest_state == "ambiguous" or rep_state == "ambiguous":
         return (
             TriageSignal(
                 dimension="periodic_asset_events",
@@ -613,6 +611,19 @@ def _evaluate_periodic_asset_events(
                 triggered_tier="lifecycle_only",
                 reason="ambiguous_asset_conflict",
                 evidence=("ambiguous_asset_conflict",),
+            ),
+            True,
+            False,
+        )
+    if target_report is None or target_report.get("availability") != "local_valid":
+        return (
+            TriageSignal(
+                dimension="periodic_asset_events",
+                status="evaluated",
+                observed={"local_valid_pdf": False},
+                triggered_tier="lifecycle_only",
+                reason="missing_local_valid_annual_report",
+                evidence=("missing_local_valid_pdf",),
             ),
             True,
             False,
@@ -1194,10 +1205,19 @@ class ChangeTriageEngine:
                             if key not in reports:
                                 reports[key] = dict(row)
                     if _table_exists(conn, "official_annual_report_decisions"):
+                        dec_cols = {
+                            str(r[1]) for r in conn.execute("PRAGMA table_info(official_annual_report_decisions)")
+                        }
+                        dec_order = (
+                            "decision_sequence DESC, rowid DESC"
+                            if "decision_sequence" in dec_cols
+                            else "rowid DESC"
+                        )
                         sql = (
                             "SELECT instrument_id, fiscal_year, decision_kind, decision_state"
                             " FROM official_annual_report_decisions"
                             f" WHERE fiscal_year = ? AND instrument_id IN ({ph})"
+                            f" ORDER BY {dec_order}"
                         )
                         for row in conn.execute(sql, [fiscal_year, *chunk]):
                             decisions.setdefault(str(row["instrument_id"]).upper(), []).append(dict(row))

@@ -437,9 +437,14 @@ def _apply_patch_operations(
 
     # Withdrawals across elements, supply_chain, and company_features.
     withdraw_ids = {str(fid).strip() for fid in (ops_payload.get("withdraw_fact_ids") or ()) if str(fid).strip()}
+    withdrawn_buckets: list[dict[str, Any]] = []
     if withdraw_ids:
-        for _group, _name, elem_data in _iter_fact_buckets(paper_dict):
-            elem_data["facts"] = [f for f in elem_data.get("facts") or () if f["fact_id"] not in withdraw_ids]
+        for _g, _n, elem_data in _iter_fact_buckets(paper_dict):
+            before = elem_data.get("facts") or ()
+            kept = [f for f in before if f["fact_id"] not in withdraw_ids]
+            if len(kept) != len(before):
+                elem_data["facts"] = kept
+                withdrawn_buckets.append(elem_data)
         for wid in sorted(withdraw_ids):
             if wid in prior_use_decisions:
                 affected_use_notices.append(f"{wid}: {_USE_REVIEW_MODIFIED_NOTICE}（已撤回）")
@@ -486,6 +491,10 @@ def _apply_patch_operations(
         verified_candidates[fact_obj.fact_id] = fact_obj
         modified_or_added_fids.add(fact_obj.fact_id)
 
+    for bkt in withdrawn_buckets:
+        if not bkt.get("facts") and bkt.get("status") == "observed":
+            bkt["status"] = "unclear"
+            bkt["limitations"] = bkt.get("limitations") or ["修订版已撤回原事实，本要素暂无剩余有效事实。"]
     paper_dict["evidence"] = [e.model_dump(mode="json") for e in evidence_sources.values()]
     return modified_or_added_fids, affected_use_notices, verified_candidates
 
@@ -506,14 +515,7 @@ def execute_mode_r1_targeted_patch(
     old_paper = consolidated.paper
     total_facts = sum(len(e.facts) for e in workpaper_elements(old_paper).values())
     if total_facts > 0 and plan.affected_ratio > _MAX_R1_AFFECTED_RATIO:
-        return RevisionExecutionResult(
-            status="escalated_to_f1",
-            actual_mode="F1",
-            instrument_id=new_report.instrument_id,
-            fiscal_year=plan.fiscal_year,
-            escalated_from=escalated_from or "R1",
-            reason="affected_facts_exceed_30_percent",
-        )
+        return RevisionExecutionResult(status="escalated_to_f1", actual_mode="F1", instrument_id=new_report.instrument_id, fiscal_year=plan.fiscal_year, escalated_from=escalated_from or "R1", reason="affected_facts_exceed_30_percent")
 
     # Re-anchor unaffected evidence to replacement PDF when available.
     if plan.reanchored_evidence is not None:
@@ -539,7 +541,7 @@ def execute_mode_r1_targeted_patch(
     ]
     target_pgs: set[int] = set()
     priority_pgs: set[int] = set()
-    changed_sid_set = set(plan.changed_section_ids) | {plan.section_id_map[s] for s in plan.changed_section_ids if s in plan.section_id_map}
+    changed_sid_set = {plan.section_id_map.get(s, s) for s in plan.changed_section_ids} if plan.reanchored_sections else set(plan.changed_section_ids)
     for sec in (plan.reanchored_sections or old_paper.reading_scope.sections):
         if sec.section_id in changed_sid_set:
             target_pgs.update(range(int(sec.start_page), int(sec.end_page) + 1))
@@ -635,15 +637,7 @@ def execute_mode_r1_targeted_patch(
         )
 
     if total_facts > 0 and (len(modified_fids) / total_facts) > _MAX_R1_AFFECTED_RATIO:
-        return RevisionExecutionResult(
-            status="escalated_to_f1",
-            actual_mode="F1",
-            instrument_id=new_report.instrument_id,
-            fiscal_year=plan.fiscal_year,
-            escalated_from=escalated_from or "R1",
-            llm_calls=llm_calls,
-            reason="patched_facts_exceed_30_percent",
-        )
+        return RevisionExecutionResult(status="escalated_to_f1", actual_mode="F1", instrument_id=new_report.instrument_id, fiscal_year=plan.fiscal_year, escalated_from=escalated_from or "R1", llm_calls=llm_calls, reason="patched_facts_exceed_30_percent")
 
     # Preserve unaffected UseReview decisions verbatim; do NOT misbind modified facts.
     if old_paper.use_review is not None:

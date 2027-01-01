@@ -1019,6 +1019,8 @@ def run_workpaper(
     ):
         total_selected_chars = sum(by_id[sid].characters for sid in selection.selected_section_ids)
         if total_selected_chars > agg_cap:
+            if deterministic_selection_receipt is not None:
+                raise ValueError("deterministic I1 selection exceeds aggregate character budget")
             if mode == "selection_only":
                 raise ValueError(f"saved selected sections ({total_selected_chars} chars) exceed aggregate budget ({agg_cap} chars); no re-selection authorized")
             reselect_id = f"{selection_id}:compact"

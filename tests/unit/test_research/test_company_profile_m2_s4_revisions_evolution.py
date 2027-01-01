@@ -1265,3 +1265,124 @@ def test_audit_fix_1_a3_r1_s4b_context_and_quote_anchoring(tmp_path):
     assert s4b_res.status == "completed" and s4b_res.actual_mode == "R1", s4b_res.reason
     s4b_rep = next(p for s, p in s4b_calls if s == "repair")
     assert s4b_rep["existing_facts"] and s4b_rep["notice_pages"]
+
+
+def test_audit_fix_2_r2_a1_a4_section_remap_withdraw_and_i1_cap(tmp_path):
+    """Audit-Fix-2 R2-A1 (remapped section_ids), R2-A4a (withdraw last fact), R2-A4b (I1 cap ValueError)."""
+    from research.company_profile.revision_diff import RevisionPlan
+    from research.company_profile.revision_executor import execute_mode_r1_targeted_patch
+    from research.company_profile.workpaper_llm import run_workpaper
+    from research.company_profile.workpaper_schema import WorkpaperSection
+
+    out = tmp_path / "out_af2"
+    w = CompanyProfileResearchWriter(out)
+    base_rec = _make_base_record(w, work_id="w-af2-base")
+    ev0_id = base_rec.workpaper.evidence[0].evidence_id
+    wp_d = base_rec.workpaper.model_dump(mode="json")
+    wp_d["elements"]["business_structure"]["facts"].extend([
+        {"fact_id": "bs-e1", "text": "提供结算服务。", "subject_scope": "consolidated_group", "period": "2025", "evidence_ids": [ev0_id], "metrics": []},
+        {"fact_id": "bs-e2", "text": "经营受利率环境影响。", "subject_scope": "consolidated_group", "period": "2025", "evidence_ids": [ev0_id], "metrics": []},
+    ])
+    wp_d["quality_review"] = None
+    base_rec = base_rec.model_copy(update={"workpaper": CompanyProfileWorkpaper.model_validate(wp_d)})
+    w.persist(base_rec)
+    cons = consolidate_prior_snapshot_for_revision([base_rec], base_rec, record_identity_fn=_record_processing_identity)
+
+    # R2-A1: old sec-02 remapped to new sec-01; new PDF ALSO has an unrelated sec-02 on page 4.
+    new_pages = [
+        {"page": 1, "text": "MAPPED_SEC_01_TARGET 经营分析\n公司提供存贷款和结算服务。\n"},
+        {"page": 2, "text": "营业收入 100.00 90.00\n"},
+        {"page": 3, "text": "辅助页\n"},
+        {"page": 4, "text": "UNRELATED_NEW_SEC_02_MUST_NOT_LEAK\n"},
+    ]
+    new_rep = base_rec.report.model_copy(
+        update={"document_version": "h-af2-new", "document_type": "annual_report_correction", "published_at": "2026-07-03T00:00:00+00:00"}
+    )
+    reanchored_secs = (
+        WorkpaperSection(section_id="sec-01", section_path=("经营分析",), start_page=1, end_page=1, rationale="mapped"),
+        WorkpaperSection(section_id="sec-02", section_path=("无关新章",), start_page=4, end_page=4, rationale="unrelated"),
+    )
+    ev0_quote = "公司提供存贷款和结算服务。"
+    ev0_re = WorkpaperEvidence(
+        evidence_id=ev0_id,
+        document_version=new_rep.document_version,
+        section_path=("经营分析",),
+        physical_pages=(1,),
+        source_spans=(
+            WorkpaperSpan(
+                page=1,
+                start=new_pages[0]["text"].index(ev0_quote),
+                end=new_pages[0]["text"].index(ev0_quote) + len(ev0_quote),
+                quote=ev0_quote,
+            ),
+        ),
+    )
+    plan = RevisionPlan(
+        instrument_id=new_rep.instrument_id,
+        fiscal_year=2025,
+        recommended_mode="R1",
+        revision_diff_scope="targeted_sections",
+        changed_section_ids=("sec-02",),
+        affected_fact_ids=("revenue",),
+        affected_ratio=0.25,
+        reanchored_evidence=(ev0_re,),
+        reanchored_sections=reanchored_secs,
+        section_id_map={"sec-02": "sec-01"},
+    )
+    seen_pages: list[int] = []
+
+    class _WithdrawSpyProvider:
+        def repair(self, payload: dict[str, Any]) -> dict[str, Any]:
+            seen_pages.extend(int(p["page"]) for p in payload.get("source_pages") or ())
+            # R2-A4a: withdraw the sole fact in scale_and_mix -> must downgrade bucket to unclear + limitations.
+            return {"withdraw_fact_ids": ["revenue"]}
+
+        def verify(self, _payload: dict[str, Any]) -> dict[str, Any]:
+            return {"accepted_fact_ids": []}
+
+    r1_res = execute_mode_r1_targeted_patch(
+        cons, plan, new_report=new_rep, new_pages=new_pages, provider=_WithdrawSpyProvider(), writer=w,
+    )
+    assert r1_res.status == "completed" and r1_res.actual_mode == "R1", r1_res.reason
+    assert 1 in seen_pages and 4 not in seen_pages
+    saved = CompanyProfileRuntimeRecordV3.model_validate_json(Path(r1_res.snapshot_path).read_bytes())
+    assert saved.workpaper.elements.scale_and_mix.status == "unclear"
+    assert saved.workpaper.elements.scale_and_mix.facts == ()
+    assert saved.workpaper.elements.scale_and_mix.limitations
+
+    # R2-A4b: deterministic I1 selection exceeding aggregate budget raises clear ValueError (never UnboundLocalError).
+    from types import SimpleNamespace as _NS
+    from unittest.mock import patch as _patch
+    from research.company_profile.workpaper_sections import index_sections
+
+    big_pages = (
+        {"page": 1, "text": "第三节 经营分析\n" + "甲" * 120},
+        {"page": 2, "text": "第四节 财务报告\n" + "乙" * 120},
+    )
+    big_idx = index_sections(big_pages, legacy_numbered_only=False)
+    fake_plan = _NS(
+        reuse_accepted=True,
+        selected_section_ids=tuple(s.section_id for s in big_idx[:2]),
+        title_coverage=1.0,
+        appended_new_subsection_ids=(),
+        escalation_mode=None,
+    )
+    with (
+        _patch("research.company_profile.cross_year_strategy.plan_i1_navigation_reuse", return_value=fake_plan),
+        pytest.raises(ValueError, match="deterministic I1 selection exceeds aggregate character budget"),
+    ):
+        run_workpaper(
+            work_id="w-af2-i1-cap",
+            report=base_rec.report,
+            pages=big_pages,
+            provider=_Provider(),
+            processing_identity={
+                **workpaper_processing_identity(real=False),
+                "max_section_characters": 500,
+                "max_selected_total_characters": 50,
+                "cross_year_strategy": {
+                    "mode": "I1",
+                    "prior_sections": [{"section_id": "s1", "section_path": ["第三节 经营分析"]}],
+                },
+            },
+        )

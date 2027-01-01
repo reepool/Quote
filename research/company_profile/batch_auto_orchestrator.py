@@ -1169,10 +1169,16 @@ def format_orchestration_summary_lines(snapshot: Mapping[str, Any]) -> list[str]
         lines.append("模式分布: " + " | ".join(parts))
     rev_sum = snapshot.get("auto_revisions_summary")
     if isinstance(rev_sum, Mapping) and rev_sum:
-        lines.append(
-            f"S4预通道: R0 `{rev_sum.get('completed_r0', 0)}` | R1 `{rev_sum.get('completed_r1', 0)}` | "
-            f"S4b `{rev_sum.get('s4b_completed', 0)}` | 升F1 `{rev_sum.get('escalated_f1', 0)}`"
-        )
+        if rev_sum.get("dry_run_preview"):
+            lines.append(
+                f"S4预通道(预演): 待修全文 `{rev_sum.get('pending_full_revisions', 0)}` | "
+                f"独立更正 `{rev_sum.get('pending_standalone_notices', 0)}`"
+            )
+        elif not rev_sum.get("skipped_by_change_tiers"):
+            lines.append(
+                f"S4预通道: R0 `{rev_sum.get('completed_r0', 0)}` | R1 `{rev_sum.get('completed_r1', 0)}` | "
+                f"S4b `{rev_sum.get('s4b_completed', 0)}` | 升F1 `{rev_sum.get('escalated_f1', 0)}`"
+            )
     rv = snapshot.get("revisions_summary")
     if isinstance(rv, Mapping) and rv:
         if rv.get("dry_run"):

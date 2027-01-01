@@ -953,3 +953,27 @@ def test_audit_fix_1_a1_a2_a4_a5(tmp_path):
             dry_run=False, allow_live_provider=True,
         )
     assert rev_live["skipped_current"] == 3
+
+
+def test_audit_fix_2_r2_a5_auto_prepass_summary_lines():
+    """Audit-Fix-2 R2-A5: auto_revisions_summary renders dry-run preview and hides skipped_by_change_tiers."""
+    from research.company_profile.batch_auto_orchestrator import format_orchestration_summary_lines
+
+    preview_lines = format_orchestration_summary_lines({
+        "auto_revisions_summary": {
+            "dry_run_preview": True,
+            "pending_full_revisions": 2,
+            "pending_standalone_notices": 1,
+        }
+    })
+    assert preview_lines == ["S4预通道(预演): 待修全文 `2` | 独立更正 `1`"]
+
+    skipped_lines = format_orchestration_summary_lines({
+        "auto_revisions_summary": {"skipped_by_change_tiers": True}
+    })
+    assert skipped_lines == []
+
+    live_lines = format_orchestration_summary_lines({
+        "auto_revisions_summary": {"completed_r0": 1, "completed_r1": 2, "s4b_completed": 1, "escalated_f1": 0}
+    })
+    assert live_lines == ["S4预通道: R0 `1` | R1 `2` | S4b `1` | 升F1 `0`"]

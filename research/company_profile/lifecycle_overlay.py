@@ -324,6 +324,14 @@ def _load_research_batch(
                             }
 
             if _table_exists(conn, "official_annual_report_decisions"):
+                dec_cols = {
+                    str(r[1]) for r in conn.execute("PRAGMA table_info(official_annual_report_decisions)")
+                }
+                dec_order = (
+                    "decision_sequence DESC, rowid DESC"
+                    if "decision_sequence" in dec_cols
+                    else "rowid DESC"
+                )
                 for start in range(0, len(instrument_ids), _CHUNK_SIZE):
                     chunk = list(instrument_ids[start : start + _CHUNK_SIZE])
                     ph = ", ".join("?" for _ in chunk)
@@ -332,7 +340,7 @@ def _load_research_batch(
                         " decision_state, replacement_content_hash, activated_at"
                         " FROM official_annual_report_decisions"
                         f" WHERE instrument_id IN ({ph})"
-                        " ORDER BY decision_sequence DESC"
+                        f" ORDER BY {dec_order}"
                     )
                     for row in conn.execute(sql, chunk):
                         act_date = parse_shanghai_date(row["activated_at"])
@@ -521,21 +529,30 @@ def _compute_single_overlay(
         int(latest_effective_valid["fiscal_year"]) if latest_effective_valid is not None else profile_fy
     )
 
-    # Check withdrawn/ambiguous asset states for expected_fy or latest effective FY.
-    check_fy = expected_fy if (exp_effective_valid or not latest_effective_valid) else int(latest_effective_valid["fiscal_year"])
-    ambiguous_hit = any(
-        d.get("decision_state") == "ambiguous" and d.get("fiscal_year") == check_fy
-        for d in decisions
-    ) or any(
-        r.get("decision_state") == "ambiguous" and r.get("fiscal_year") == check_fy
-        for r in effective_reports
+    # Check withdrawn/ambiguous asset states for check_fy using latest decision only.
+    has_exp_dec_or_rep = any(d.get("fiscal_year") == expected_fy for d in decisions) or any(
+        r.get("fiscal_year") == expected_fy for r in effective_reports
     )
-    withdrawn_hit = any(
-        d.get("decision_state") == "withdrawn_without_replacement" and d.get("fiscal_year") == check_fy
-        for d in decisions
-    ) or any(
-        r.get("decision_state") == "withdrawn_without_replacement" and r.get("fiscal_year") == check_fy
-        for r in effective_reports
+    check_fy = (
+        expected_fy
+        if (exp_effective_valid or has_exp_dec_or_rep or not latest_effective_valid)
+        else int(latest_effective_valid["fiscal_year"])
+    )
+    fy_decs = [d for d in decisions if d.get("fiscal_year") == check_fy]
+    latest_dec = fy_decs[0] if fy_decs else None
+    latest_state = str(latest_dec.get("decision_state") or "") if latest_dec else ""
+    latest_kind = str(latest_dec.get("decision_kind") or "") if latest_dec else ""
+    fy_reps = [r for r in effective_reports if r.get("fiscal_year") == check_fy]
+    has_current_valid_rep = any(
+        r.get("decision_state") == "current" and r.get("availability") == "local_valid" for r in fy_reps
+    )
+    ambiguous_hit = (latest_state == "ambiguous") or any(
+        r.get("decision_state") == "ambiguous" for r in fy_reps
+    )
+    withdrawn_hit = (
+        latest_state in {"withdrawn", "withdrawn_without_replacement"}
+        or (latest_kind == "withdrawn_without_replacement" and latest_state != "current" and not has_current_valid_rep)
+        or any(r.get("decision_state") in {"withdrawn", "withdrawn_without_replacement"} for r in fy_reps)
     )
 
     # Pending revision check against caller's profile snapshot version.

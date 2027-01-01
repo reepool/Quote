@@ -1014,3 +1014,86 @@ def test_round2_audit_regressions_r2_a1_r2_a2(tmp_path, monkeypatch):
     monkeypatch.setattr(db_reader._read_index(), "sync_with_details", lambda **kwargs: (False, ()))
     direct_hist_db = db_reader.research_profile_history("600501.SH", as_of="2026-05-10")
     assert direct_hist_db == idx_hist_db
+
+
+def test_audit_fix_2_r2_a2_a3_decisions_and_current_filter(tmp_path):
+    """Audit-Fix-2 R2-A2 & R2-A3: decision contract + no historical lock-in + decision_state='current' filter."""
+    from research.company_profile.batch_candidates import discover_batch_candidates
+    from research.company_profile.change_triage import ChangeTriageEngine
+    from research.company_profile.lifecycle_overlay import compute_lifecycle_overlays
+    from research.company_profile.read_index import _CompanyProfileReadIndex
+
+    db_dir = tmp_path / "af2_db"
+    out = tmp_path / "af2_out"
+    out.mkdir(parents=True, exist_ok=True)
+    pdf = tmp_path / "af2.pdf"
+    pdf.write_bytes(b"%PDF-1.4\n")
+    qdb, rdb, _ = _init_mock_dbs(db_dir)
+
+    with sqlite3.connect(str(qdb)) as conn:
+        conn.executemany(
+            "INSERT INTO instruments VALUES (?,?,?,?,?,?,?,?,?)",
+            [
+                ("600901.SH", "撤回股", "SSE", "stock", "active", 1, 0, "2015-01-01", None),
+                ("600902.SH", "解歧股", "SSE", "stock", "active", 1, 0, "2015-01-01", None),
+                ("600903.SH", "未决股", "SSE", "stock", "active", 1, 0, "2015-01-01", None),
+            ],
+        )
+        conn.commit()
+
+    with sqlite3.connect(str(rdb)) as conn:
+        conn.executemany(
+            "INSERT INTO official_document_blobs VALUES (?,?,?,?,?,?)",
+            [
+                ("h-902", str(pdf), 100, "valid", "valid_pdf", "2026-04-20"),
+                ("h-903", str(pdf), 100, "valid", "valid_pdf", "2026-04-20"),
+            ],
+        )
+        # 600901.SH has NO row in effective_annual_reports (deleted on withdrawal tombstone).
+        # 600902.SH is recovered to decision_state='current'.
+        # 600903.SH is local_valid but decision_state='ambiguous' -> MUST NOT be candidate or effective version.
+        conn.executemany(
+            "INSERT INTO effective_annual_reports VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)",
+            [
+                ("a-902", "600902.SH", 2025, "2025-12-31", "n2", "t2", "v2", "h-902", "cninfo", "s2", "2026-04-20T00:00:00+00:00", "annual_report", "original", 1, "current", "local_valid", "production"),
+                ("a-903", "600903.SH", 2025, "2025-12-31", "n3", "t3", "v3", "h-903", "cninfo", "s3", "2026-04-20T00:00:00+00:00", "annual_report", "original", 1, "ambiguous", "local_valid", "production"),
+            ],
+        )
+        conn.executemany(
+            "INSERT INTO official_annual_report_decisions VALUES (?,?,?,?,?,?,?,?,?)",
+            [
+                # Production tombstone shape: decision_kind='withdrawn_without_replacement', decision_state='withdrawn'
+                (1, "d-901", "600901.SH", 2025, "withdrawn_without_replacement", "h-901", None, "withdrawn", "2026-05-05T00:00:00+00:00"),
+                # Historical ambiguous superseded by higher decision_sequence current decision
+                (2, "d-902-old", "600902.SH", 2025, "conflict", None, None, "ambiguous", "2026-04-25T00:00:00+00:00"),
+                (3, "d-902-new", "600902.SH", 2025, "replacement", None, "h-902", "current", "2026-04-28T00:00:00+00:00"),
+            ],
+        )
+        conn.commit()
+
+    overlays = compute_lifecycle_overlays(
+        ["600901.SH", "600902.SH"],
+        db_dir=db_dir,
+        output_root=out,
+        as_of="2026-06-01",
+        profile_versions={"600901.SH": (2025, "h-901"), "600902.SH": (2025, "h-902")},
+    )
+    assert overlays["600901.SH"]["freshness_status"] == "stale_withdrawn_without_replacement"
+    assert overlays["600902.SH"]["freshness_status"] != "stale_ambiguous_asset"
+
+    triage_rows = {
+        r.instrument_id: r
+        for r in ChangeTriageEngine(db_dir=db_dir, output_root=out).triage_batch(
+            ["600901.SH", "600902.SH"], fiscal_year=2025
+        )
+    }
+    assert triage_rows["600901.SH"].planned_update_mode == "L0"
+    assert "withdrawn_without_replacement" in triage_rows["600901.SH"].reasons
+    assert "ambiguous_asset_conflict" not in triage_rows["600902.SH"].reasons
+
+    # R2-A3: ambiguous/non-current row excluded from candidates and read_index.effective_versions()
+    cands = discover_batch_candidates(fiscal_year=2025, db_dir=db_dir, st_inclusion_policy="all_active_st")
+    assert [c.instrument_id for c in cands] == ["600902.SH"]
+    idx = _CompanyProfileReadIndex(out, research_db=rdb)
+    eff = idx.effective_versions({"600902.SH", "600903.SH"})
+    assert eff == {("600902.SH", "2025-12-31"): "h-902"}
