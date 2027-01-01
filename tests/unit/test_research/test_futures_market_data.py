@@ -1423,6 +1423,161 @@ def test_dce_browser_rotates_route_when_readiness_target_is_closed(monkeypatch):
     assert state == {"starts": 2, "leases": 1, "business_calls": 1}
 
 
+def test_dce_browser_retries_navigation_after_412_challenge_on_same_route(monkeypatch):
+    state = {"starts": 0, "leases": 0, "warmup_calls": 0, "business_calls": 0}
+
+    class FakePage:
+        async def sleep(self, seconds):
+            return None
+
+        async def evaluate(self, script, await_promise=False, return_by_value=False):
+            if "/dcereport/publicweb/maxTradeDate" in script:
+                state["warmup_calls"] += 1
+                if state["warmup_calls"] == 1:
+                    return json.dumps({
+                        "status": 412,
+                        "ok": False,
+                        "text": "<html><title>Precondition Failed</title></html>",
+                    })
+                if state["warmup_calls"] == 2:
+                    raise RuntimeError("Inspected target navigated or closed [code: -32000]")
+                return json.dumps({
+                    "status": 200,
+                    "ok": True,
+                    "text": json.dumps({"success": True}),
+                })
+            state["business_calls"] += 1
+            return json.dumps({
+                "status": 200,
+                "ok": True,
+                "text": json.dumps({"success": True, "data": []}),
+            })
+
+    class FakeBrowser:
+        async def get(self, url):
+            return FakePage()
+
+        def stop(self):
+            return None
+
+    async def fake_start(**kwargs):
+        state["starts"] += 1
+        return FakeBrowser()
+
+    def fake_lease(**kwargs):
+        state["leases"] += 1
+        raise AssertionError("should stay on the same route after post-412 navigation")
+
+    monkeypatch.setitem(sys.modules, "nodriver", types.SimpleNamespace(start=fake_start))
+    monkeypatch.setattr(DceOfficialBrowserClient, "_start_virtual_display_if_needed", lambda self: None)
+    monkeypatch.setattr("research.providers.official_futures.acquire_akshare_proxy_lease", fake_lease)
+
+    client = DceOfficialBrowserClient({
+        "settle_seconds": 0,
+        "readiness_timeout_seconds": 2,
+        "readiness_poll_seconds": 0.1,
+        "direct_attempts": 1,
+        "max_proxy_leases": 1,
+        "browser_executable_path": "/tmp/fake-chrome",
+    })
+    try:
+        payload = client.fetch_day_quotes_payload("2027-01-01")
+    finally:
+        client.close()
+
+    assert payload == {"success": True, "data": []}
+    assert state == {"starts": 1, "leases": 0, "warmup_calls": 3, "business_calls": 1}
+
+
+def test_dce_browser_rotates_route_after_repeated_navigation_errors_post_412(monkeypatch):
+    state = {"starts": 0, "leases": 0, "route1_warmups": 0, "business_calls": 0}
+
+    class FakePage:
+        def __init__(self, route_number):
+            self.route_number = route_number
+
+        async def sleep(self, seconds):
+            return None
+
+        async def evaluate(self, script, await_promise=False, return_by_value=False):
+            if "/dcereport/publicweb/maxTradeDate" in script:
+                if self.route_number == 1:
+                    state["route1_warmups"] += 1
+                    if state["route1_warmups"] == 1:
+                        return json.dumps({
+                            "status": 412,
+                            "ok": False,
+                            "text": "<html><title>Precondition Failed</title></html>",
+                        })
+                    raise RuntimeError("Inspected target navigated or closed [code: -32000]")
+                return json.dumps({
+                    "status": 200,
+                    "ok": True,
+                    "text": json.dumps({"success": True}),
+                })
+            state["business_calls"] += 1
+            return json.dumps({
+                "status": 200,
+                "ok": True,
+                "text": json.dumps({"success": True, "data": []}),
+            })
+
+    class FakeBrowser:
+        def __init__(self, route_number):
+            self.route_number = route_number
+
+        async def get(self, url):
+            return FakePage(self.route_number)
+
+        def stop(self):
+            return None
+
+    async def fake_start(**kwargs):
+        state["starts"] += 1
+        return FakeBrowser(state["starts"])
+
+    class FakeForwarder:
+        browser_proxy_url = "http://127.0.0.1:38123"
+
+        def __init__(self, proxy_url, **kwargs):
+            return None
+
+        def start(self):
+            return None
+
+        def stop(self):
+            return None
+
+    def fake_lease(**kwargs):
+        state["leases"] += 1
+        return AkshareProxyLease(
+            proxy_url="http://user:secret@proxy.example:8080",
+            user_agent="proxy-agent",
+        )
+
+    monkeypatch.setitem(sys.modules, "nodriver", types.SimpleNamespace(start=fake_start))
+    monkeypatch.setattr(DceOfficialBrowserClient, "_start_virtual_display_if_needed", lambda self: None)
+    monkeypatch.setattr("research.providers.official_futures.acquire_akshare_proxy_lease", fake_lease)
+    monkeypatch.setattr("research.providers.official_futures.DceBrowserProxyForwarder", FakeForwarder)
+
+    client = DceOfficialBrowserClient({
+        "settle_seconds": 0,
+        "readiness_timeout_seconds": 2,
+        "readiness_poll_seconds": 0.1,
+        "direct_attempts": 1,
+        "max_proxy_leases": 1,
+        "browser_executable_path": "/tmp/fake-chrome",
+    })
+    try:
+        payload = client.fetch_day_quotes_payload("2027-01-01")
+    finally:
+        client.close()
+
+    assert payload == {"success": True, "data": []}
+    # Route 1: 1st call returns 412, then 2 retries fail with nav error, 3rd nav error rotates route.
+    assert state == {"starts": 2, "leases": 1, "route1_warmups": 4, "business_calls": 1}
+
+
 def test_dce_browser_restarts_session_after_in_page_fetch_failure(monkeypatch):
     state = {"starts": 0, "requested_api_calls": 0}
 

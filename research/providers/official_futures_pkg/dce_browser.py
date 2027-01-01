@@ -355,6 +355,9 @@ class DceOfficialBrowserClient:
         started = time.monotonic()
         deadline = started + self.readiness_timeout_seconds
         attempt = 0
+        challenge_seen = False
+        post_challenge_nav_retries = 0
+        max_post_challenge_nav_retries = 2
         last_error = ""
         while True:
             attempt += 1
@@ -373,11 +376,37 @@ class DceOfficialBrowserClient:
                 return
             except Exception as exc:
                 last_error = str(exc)
+                last_error_lower = last_error.lower()
                 if self._requires_immediate_route_rotation(exc):
                     raise
-                if "target navigated or closed" in last_error.lower():
-                    raise
                 classification = classify_official_futures_failure(exc)
+                if "target navigated or closed" in last_error_lower:
+                    if (
+                        not challenge_seen
+                        or post_challenge_nav_retries >= max_post_challenge_nav_retries
+                    ):
+                        raise
+                    remaining = deadline - time.monotonic()
+                    if remaining <= 0:
+                        raise
+                    post_challenge_nav_retries += 1
+                    sleep_seconds = min(self.readiness_poll_seconds, remaining)
+                    logger.info(
+                        "[OfficialFutures] DCE browser readiness target navigated after challenge; "
+                        "retrying attempt=%s retry=%s/%s sleep_seconds=%.1f error=%s",
+                        attempt,
+                        post_challenge_nav_retries,
+                        max_post_challenge_nav_retries,
+                        sleep_seconds,
+                        last_error,
+                    )
+                    await asyncio.sleep(sleep_seconds)
+                    continue
+                if (
+                    classification.category == "dce_anti_bot_challenge"
+                    or "http 412" in last_error_lower
+                ):
+                    challenge_seen = True
                 challenge_pending = (
                     classification.category == "dce_anti_bot_challenge"
                     or classification.category == "timeout"

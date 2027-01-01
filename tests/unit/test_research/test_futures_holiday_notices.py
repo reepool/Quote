@@ -454,3 +454,145 @@ def test_holiday_page_body_is_used_without_following_links():
 
     assert selected["url"] == "https://www.shfe.com.cn/services/calenderandholidays/holiday/"
     assert selected["notice_year"] == 2026
+
+
+INLINE_HTML_NOTICE_2027 = """
+<!DOCTYPE html>
+<html>
+<head>
+  <title>休市安排</title>
+  <!-- 2025年注释干扰 -->
+  <style>.foo { content: "2024年1月1日休市"; }</style>
+  <script>var old = "2023年2月2日休市";</script>
+</head>
+<body>
+  <div class="TRS_Editor">
+    <p><span style="font-size:15pt"><font face="方正仿宋简体">上海期货交易所关于</font>2027<font face="方正仿宋简体">年休市安排的公告</font></span></p>
+    <p><span><font face="方正仿宋简体">一、元旦：</font>1<font face="方正仿宋简体">月</font><font face="Times New Roman">1</font><font face="方正仿宋简体">日（星期</font></span><span>五</span><span><font face="方正仿宋简体">）至</font>1<font face="方正仿宋简体">月</font>3<font face="方正仿宋简体">日（星期日）休市，</font>1月4日（星期一）起照常开市。&nbsp;2026年12月31日（星期四）晚上不进行夜盘交易。</span></p>
+    <p><span>二、春节：2月5日（星期五）至2月13日（星期六）休市，2月15日（星期一）起照常开市。1月31日（星期日）、2月14日（星期日）为周末休市。&ensp;2月4日（星期四）晚上不进行夜盘交易。</span></p>
+    <p><span>三、清明节：4月3日（星期六）至4月5日（星期一）休市，4月6日（星期二）起照常开市。4月2日（星期五）晚上不进行夜盘交易。</span></p>
+    <p><span>四、劳动节：5月1日（星期六）至5月5日（星期三）休市，5月6日（星期四）起照常开市。5月8日（星期六）为周末休市。4月30日（星期五）晚上不进行夜盘交易。</span></p>
+    <p><span><font face="方正仿宋简体">五、端午节：</font>2027年6<font face="方正仿宋简体">月</font><font face="Times New Roman">9</font><font face="方正仿宋简体">日（星期</font></span><span>三</span><span><font face="方正仿宋简体">）休市，</font>6月10日（星期四）起照常开市。6月8日（星期二）晚上不进行夜盘交易。</span></p>
+    <p><span><font face="方正仿宋简体">六、中秋节：</font>9<font face="方正仿宋简体">月</font></span><span><font face="Times New Roman">1</font></span><span>5<font face="方正仿宋简体">日（周三）休市，</font>9月16日（星期四）起照常开市。9月14日（星期二）晚上不进行夜盘交易。</span></p>
+    <p><span>七、国庆节：10月1日（星期五）至10月7日（星期四）休市，10月8日（星期五）起照常开市。9月26日（星期日）、10月9日（星期六）为周末休市。9月30日（星期四）晚上不进行夜盘交易。</span></p>
+  </div>
+</body>
+</html>
+"""
+
+
+def test_holiday_notice_parser_cleans_inline_html_and_parses_single_days_2027():
+    parsed = parse_holiday_notice_text(INLINE_HTML_NOTICE_2027)
+
+    assert parsed["confident"] is True
+    assert parsed["notice_year"] == 2027
+    assert len(parsed["closed_dates"]) == 29
+    assert "2027-01-01" in parsed["closed_dates"]
+    assert "2027-02-05" in parsed["closed_dates"]
+    assert "2027-02-13" in parsed["closed_dates"]
+    assert "2027-04-03" in parsed["closed_dates"]
+    assert "2027-05-01" in parsed["closed_dates"]
+    assert "2027-06-09" in parsed["closed_dates"]
+    assert "2027-09-15" in parsed["closed_dates"]
+    assert "2027-10-01" in parsed["closed_dates"]
+    assert "2027-10-07" in parsed["closed_dates"]
+    # Weekend-closed, open, night-suspension, and script/style noise must not be marked closed
+    for excluded in (
+        "2023-02-02",
+        "2024-01-01",
+        "2026-12-31",
+        "2027-01-04",
+        "2027-01-31",
+        "2027-02-14",
+        "2027-05-08",
+        "2027-06-08",
+        "2027-06-10",
+        "2027-09-14",
+        "2027-09-16",
+        "2027-09-26",
+        "2027-10-08",
+        "2027-10-09",
+    ):
+        assert excluded not in parsed["closed_dates"]
+    assert parsed["night_session_suspensions"] == [
+        "2026-12-31",
+        "2027-02-04",
+        "2027-04-02",
+        "2027-04-30",
+        "2027-06-08",
+        "2027-09-14",
+        "2027-09-30",
+    ]
+
+
+def test_select_holiday_notice_target_keeps_inline_html_body_page_2027():
+    url = "https://www.shfe.com.cn/services/calenderandholidays/holiday/"
+    selected = select_holiday_notice_target(INLINE_HTML_NOTICE_2027, url)
+
+    assert selected["url"] == url
+    assert selected["notice_year"] == 2027
+
+
+def test_dce_and_czce_adopt_2027_inline_html_shfe_notice_without_probing(monkeypatch, tmp_path):
+    config = _config(tmp_path)
+    governance = config.modules["commodity_market_data"]["trading_day_governance"]
+    governance["enabled_exchanges"] = ["SHFE", "DCE", "CZCE"]
+    governance["holiday_notices"] = {
+        "enabled": True,
+        "exchanges": {
+            "SHFE": {"notice_url": "https://example.test/shfe-2027"},
+            "DCE": {"adopt_notice_from": "SHFE"},
+            "CZCE": {"adopt_notice_from": "SHFE"},
+        },
+    }
+    for ex in ("DCE", "CZCE"):
+        governance["publication_policy"]["exchanges"][ex] = {
+            "timezone": "Asia/Shanghai",
+            "cutoff": "18:00",
+        }
+    config.modules["commodity_market_data"]["sources"]["exchange_official"]["enabled_exchanges"] = [
+        "SHFE",
+        "DCE",
+        "CZCE",
+    ]
+    storage = FuturesStorageManager(config)
+    storage.initialize()
+    FuturesTradingDayGovernanceService(
+        storage,
+        config.modules["commodity_market_data"],
+    ).apply_holiday_notice_text(
+        exchange="SHFE",
+        url="https://example.test/shfe-2027",
+        text=INLINE_HTML_NOTICE_2027,
+    )
+    probed = []
+
+    def _fetch(self, exchange):
+        raise AssertionError(f"{exchange} should adopt stored SHFE 2027 notice")
+
+    def _probe(self, exchange, trade_date):
+        probed.append((exchange, trade_date))
+        raise AssertionError(f"{exchange} {trade_date} should not be probed")
+
+    monkeypatch.setattr(
+        "research.providers.official_futures_calendar.OfficialFuturesCalendarProvider.fetch_holiday_notice_text",
+        _fetch,
+    )
+    monkeypatch.setattr(
+        "research.providers.official_futures.OfficialFuturesMarketDataProvider.probe_exchange_trading_day",
+        _probe,
+    )
+    result = FuturesOfficialCalendarBackfillService(
+        storage,
+        config,
+        config.modules["commodity_market_data"],
+        now_provider=lambda: datetime(2027, 1, 1, 21, 30, tzinfo=ZoneInfo("Asia/Shanghai")),
+    ).run(exchanges=["DCE", "CZCE"], start_date="2027-01-01", end_date="2027-01-01")
+
+    assert result["status"] == "success"
+    assert probed == []
+    for ex in ("DCE", "CZCE"):
+        stored = storage.list_calendar_days(exchange=ex, start_date="2027-01-01", end_date="2027-01-01")[0]
+        assert stored["is_trading_day"] is False
+        assert stored["metadata"]["adopted_from_exchange"] == "SHFE"
+        assert stored["evidence_url"] == "https://example.test/shfe-2027"

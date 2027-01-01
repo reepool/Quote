@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import asyncio
 import hashlib
+import html
 import re
 from dataclasses import dataclass, field
 from datetime import date, timedelta
@@ -244,13 +245,42 @@ def select_holiday_notice_target(html: str, page_url: str) -> Dict[str, Any]:
     return {"url": url, "notice_year": year or None}
 
 
+_HTML_BLOCK_TAG_PATTERN = re.compile(
+    r"</?(?:p|div|br|li|tr|h[1-6]|section|article)\b[^>]*>",
+    flags=re.IGNORECASE,
+)
+
+
+def _clean_holiday_notice_text(text: str) -> str:
+    """Strip HTML tags/entities while keeping inline dates intact."""
+    cleaned = str(text or "")
+    cleaned = re.sub(
+        r"<script\b[^>]*>.*?</script>",
+        "",
+        cleaned,
+        flags=re.IGNORECASE | re.DOTALL,
+    )
+    cleaned = re.sub(
+        r"<style\b[^>]*>.*?</style>",
+        "",
+        cleaned,
+        flags=re.IGNORECASE | re.DOTALL,
+    )
+    cleaned = re.sub(r"<!--.*?-->", "", cleaned, flags=re.DOTALL)
+    cleaned = _HTML_BLOCK_TAG_PATTERN.sub("\n", cleaned)
+    cleaned = re.sub(r"<[^>]+>", "", cleaned)
+    cleaned = html.unescape(cleaned)
+    cleaned = cleaned.replace("\r\n", "\n").replace("\r", "\n")
+    return re.sub(r"[^\S\n]+", " ", cleaned)
+
+
 def parse_holiday_notice_text(text: str, *, notice_year: Optional[int] = None) -> Dict[str, Any]:
     """Parse an official 休市安排 notice into closures, opens, and night suspensions.
 
     A bare month-day uses ``notice_year`` or the first year stated in the text.
     An explicit year on a date is kept. Night-session sentences are not closures.
     """
-    body = str(text or "")
+    body = _clean_holiday_notice_text(text)
     stated_years = [int(item) for item in re.findall(r"(20\d{2})年", body)]
     year = notice_year or (stated_years[0] if stated_years else None)
     if year is None:
@@ -280,6 +310,12 @@ def parse_holiday_notice_text(text: str, *, notice_year: Optional[int] = None) -
         while cursor <= end:
             closed.add(cursor.isoformat())
             cursor += timedelta(days=1)
+
+    single_pattern = re.compile(
+        r"(?:(20\d{2})年)?(\d{1,2})月(\d{1,2})日(?:（[^）]*）)?\s*休市"
+    )
+    for match in single_pattern.finditer(body):
+        closed.add(_resolve(match.group(1) or "", match.group(2), match.group(3)))
 
     open_dates: set[str] = set()
     open_pattern = re.compile(
