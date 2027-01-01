@@ -203,7 +203,9 @@ class CoreHandlerMixin:
         """解析 `/run <task_id> key=value` 的通用运行参数。"""
         list_keys = {
             'categories',
+            'change_tiers',
             'exchanges',
+            'fiscal_years',
             'instrument_ids',
             'target_instrument_ids',
             'target_symbols',

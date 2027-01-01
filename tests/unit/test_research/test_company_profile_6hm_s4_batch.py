@@ -1348,31 +1348,47 @@ def test_hm3_scheduler_config_registration_and_thin_task_forwarding(monkeypatch)
     job = raw["scheduler_config"]["jobs"]["company_profile_annual_batch_sync"]
 
     assert job["enabled"] is True
-    assert job["manual_only"] is True
-    assert "trigger" not in job
+    assert job["manual_only"] is False
+    assert job["category"] == "prod_daily"
+    assert job["trigger"] == {
+        "type": "cron",
+        "day_of_week": "mon-sun",
+        "hour": 1,
+        "minute": 30,
+        "second": 0,
+        "timezone": "Asia/Shanghai",
+    }
     assert job["report"] is True
     assert job["pre_run_notify"] is True
     assert job["max_instances"] == 1
+    assert job["coalesce"] is True
     params = job["parameters"]
     assert params["run_on_main_loop"] is False
-    assert params["fiscal_year"] == 2025
+    assert params["fiscal_year"] == "auto"
+    assert params["update_strategy"] == "auto"
+    assert params["change_tiers"] is None
     assert params["concurrency"] == 16
     assert params["pdf_workers"] == 4
     assert params["launch_stagger_seconds"] == 20.0
     assert params["st_inclusion_policy"] == "all_active_st"
+    assert params["include_delisted_backfill"] is False
+    assert params["include_correction_notices"] is True
+    assert params["include_prior_year_revisions"] is True
     assert params["skip_existing"] is True
     assert params["dry_run"] is False
     assert params["max_runtime_seconds"] == 864000
 
-    # JobConfigManager parses it as manual_only with trigger=None (never auto-scheduled).
+    # JobConfigManager parses it as an automatic daily cron job (01:30 Asia/Shanghai).
     from scheduler.job_config import JobConfigManager
     from utils.config_manager import UnifiedConfigManager
 
     mgr = JobConfigManager(UnifiedConfigManager("config"))
     loaded = mgr.load_job_configs()
     cfg = loaded["company_profile_annual_batch_sync"]
-    assert cfg.manual_only is True
-    assert cfg.trigger is None
+    assert cfg.manual_only is False
+    assert cfg.trigger is not None
+    trig_fields = {f.name: str(f) for f in cfg.trigger.fields}
+    assert trig_fields["hour"] == "1" and trig_fields["minute"] == "30"
     assert cfg.enabled is True
 
     # ScheduledTasks.company_profile_annual_batch_sync forwards cleanly.

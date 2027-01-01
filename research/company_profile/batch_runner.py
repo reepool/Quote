@@ -76,7 +76,6 @@ from .batch_candidates import (
     _resolve_path,
     _write_json_atomic,
     build_company_task_plan,
-    discover_batch_candidates,
     discover_triage_universe,
     find_existing_document_versions,
     resolve_default_output_root,
@@ -570,61 +569,42 @@ def format_batch_progress_message(snapshot: Mapping[str, Any]) -> str:
     tokens = int(snapshot.get("conservative_tokens", 0) or 0)
     recoveries = int(snapshot.get("recoveries", 0) or 0)
 
+    def _fmt(v: int | str | float) -> str:
+        return f"`{v}`"
+
     lines = [
-        f"{icon} *公司画像批量处理* (`{fiscal_year}` | `{phase}`)",
-        f"批次: `{run_id}`",
-        f"进度: `{completed}/{total}` (`{pct:.1f}%`) | 跳过已有: `{skipped}`",
-        (
-            f"明细: 成功 `{succeeded}` | 失败 `{failed}` | "
-            f"零文本跳过 `{ocr_skipped}` | 进行中 `{in_flight}`"
-        ),
-        (
-            f"速度: `{rate_cph:.1f}` 家/小时 | 已耗时 `{_format_duration(elapsed_sec)}` | "
-            f"预计剩余 `{eta_text}`"
-        ),
-        f"资源: 请求 `{req}` | 保守Token `{tokens:,}` | 恢复 `{recoveries}`",
+        f"{icon} *公司画像批量处理* ({_fmt(fiscal_year)} | {_fmt(phase)})",
+        f"批次: {_fmt(run_id)}",
+        f"进度: `{completed}/{total}` (`{pct:.1f}%`) | 跳过已有: {_fmt(skipped)}",
+        f"明细: 成功 {_fmt(succeeded)} | 失败 {_fmt(failed)} | 零文本跳过 {_fmt(ocr_skipped)} | 进行中 {_fmt(in_flight)}",
+        f"速度: `{rate_cph:.1f}` 家/小时 | 已耗时 `{_format_duration(elapsed_sec)}` | 预计剩余 `{eta_text}`",
+        f"资源: 请求 {_fmt(req)} | 保守Token `{tokens:,}` | 恢复 {_fmt(recoveries)}",
     ]
     st_policy = snapshot.get("st_inclusion_policy")
-    has_st_breakdown = any(
-        key in snapshot
-        for key in (
-            "non_st_candidates",
-            "st_candidates",
-            "non_st_target_count",
-            "st_target_count",
-        )
-    )
+    has_st_breakdown = any(k in snapshot for k in ("non_st_candidates", "st_candidates", "non_st_target_count", "st_target_count"))
     if has_st_breakdown:
-        non_st_cands = int(snapshot.get("non_st_candidates", 0) or 0)
-        st_cands = int(snapshot.get("st_candidates", 0) or 0)
-        non_st_target = int(snapshot.get("non_st_target_count", 0) or 0)
-        st_target = int(snapshot.get("st_target_count", 0) or 0)
-        policy_suffix = f" (`{st_policy}`)" if st_policy else ""
+        ps = f" (`{st_policy}`)" if st_policy else ""
         lines.append(
-            f"结构{policy_suffix}: 非ST 候选 `{non_st_cands}`/待办 `{non_st_target}` | "
-            f"`ST/*ST` 候选 `{st_cands}`/待办 `{st_target}`"
+            f"结构{ps}: 非ST 候选 `{int(snapshot.get('non_st_candidates', 0) or 0)}`/待办 `{int(snapshot.get('non_st_target_count', 0) or 0)}` | "
+            f"`ST/*ST` 候选 `{int(snapshot.get('st_candidates', 0) or 0)}`/待办 `{int(snapshot.get('st_target_count', 0) or 0)}`"
         )
     elif st_policy:
-        lines.append(f"ST策略: `{st_policy}`")
-    st_done_succ = int(snapshot.get("st_succeeded", 0) or 0)
-    st_done_fail = int(snapshot.get("st_failed", 0) or 0)
-    st_done_ocr = int(snapshot.get("st_ocr_skipped", 0) or 0)
-    if st_done_succ or st_done_fail or st_done_ocr:
-        lines.append(
-            f"`ST/*ST` 进度: 成功 `{st_done_succ}` | 失败 `{st_done_fail}` | "
-            f"零文本跳过 `{st_done_ocr}`"
-        )
+        lines.append(f"ST策略: {_fmt(st_policy)}")
+    st_s, st_f, st_o = int(snapshot.get("st_succeeded", 0) or 0), int(snapshot.get("st_failed", 0) or 0), int(snapshot.get("st_ocr_skipped", 0) or 0)
+    if st_s or st_f or st_o:
+        lines.append(f"`ST/*ST` 进度: 成功 {_fmt(st_s)} | 失败 {_fmt(st_f)} | 零文本跳过 {_fmt(st_o)}")
     if phase == "dry_run":
         est_hours = snapshot.get("estimated_hours")
         est_text = f"{float(est_hours):.1f}h" if est_hours is not None else "-"
-        lines.append(
-            f"预检: 有效候选 `{snapshot.get('total_candidates', 0)}` | "
-            f"待处理 `{total}` | 预计耗时 `{est_text}` (0 LLM调用)"
-        )
+        lines.append(f"预检: 有效候选 `{snapshot.get('total_candidates', 0)}` | 待处理 {_fmt(total)} | 预计耗时 `{est_text}` (0 LLM调用)")
     if snapshot.get("triage_summary"):
         from .change_triage import format_triage_summary_lines
 
         lines.extend(format_triage_summary_lines(snapshot))
+    if snapshot.get("fiscal_years") or snapshot.get("mode_counts") or snapshot.get("auto_revisions_summary"):
+        from .batch_auto_orchestrator import format_orchestration_summary_lines
+
+        lines.extend(format_orchestration_summary_lines(snapshot))
     stop_reason = snapshot.get("stop_reason")
     if stop_reason:
         lines.append(f"原因: `{stop_reason}`")
@@ -658,7 +638,9 @@ async def _emit_progress(
 
 async def run_company_profile_annual_batch(
     *,
-    fiscal_year: int | str = DEFAULT_FISCAL_YEAR,
+    fiscal_year: int | str | None = DEFAULT_FISCAL_YEAR,
+    fiscal_years: str | Sequence[int | str] | None = None,
+    change_tiers: str | Sequence[str] | None = None,
     concurrency: int | str = DEFAULT_CONCURRENCY,
     pdf_workers: int | str = DEFAULT_PDF_WORKERS,
     launch_stagger_seconds: float | str = DEFAULT_LAUNCH_STAGGER_SECONDS,
@@ -684,6 +666,8 @@ async def run_company_profile_annual_batch(
     llm_config: Any = None,
     company_executor: CompanyExecutor | None = None,
     pdf_preparser: PdfPreparser | None = None,
+    revision_provider: Any = None,
+    reconciler_provider: Any = None,
     progress_callback: ProgressCallback | None = None,
     notify_on_complete: bool = True,
     approval_reference: str = DEFAULT_APPROVAL_REFERENCE,
@@ -691,7 +675,19 @@ async def run_company_profile_annual_batch(
     base_dir: Path | None = None,
 ) -> dict[str, Any]:
     """Run the authoritative company-profile annual batch pipeline."""
-    fy = _coerce_int(fiscal_year, DEFAULT_FISCAL_YEAR, min_value=2000, max_value=2100)
+    from .batch_auto_orchestrator import (
+        AutoRevisionPrepassResult,
+        BatchRunFileLock, build_auto_company_execution_context, build_sequenced_fy_queues,
+        drain_skipped_after_failure, format_skipped_lock_message, has_queued_candidates,
+        normalize_change_tiers, pop_next_eligible_candidate, prepare_batch_worklist,
+        reconcile_published_cross_year_snapshot, resolve_target_fiscal_years,
+    )
+    target_fys = resolve_target_fiscal_years(
+        fiscal_year, fiscal_years, db_dir=db_dir,
+        output_root=_resolve_path(resolve_default_output_root(output_root), base_dir=base_dir),
+        base_dir=base_dir,
+    )
+    fy, tier_filter = target_fys[-1], normalize_change_tiers(change_tiers)
     conc = _coerce_int(
         concurrency,
         DEFAULT_CONCURRENCY,
@@ -747,96 +743,128 @@ async def run_company_profile_annual_batch(
     started_at_iso = now_sh.isoformat()
     started_mono = time.monotonic()
 
-    await worker_context.yield_checkpoint(phase="discovering", completed=0, total=0)
-
-    existing_versions = (
-        await asyncio.to_thread(find_existing_document_versions, resolved_output_root)
-        if (skip_exist or st_policy == "existing_profiled_st")
-        else {}
-    )
-    candidates = await asyncio.to_thread(
-        discover_batch_candidates,
-        fiscal_year=fy,
-        db_dir=db_dir,
-        exchanges=exchanges,
-        instrument_ids=instrument_ids,
-        st_inclusion_policy=st_policy,
-        include_delisted_backfill=delisted_backfill,
-        existing_profiled_instruments=(
-            existing_versions.keys()
-            if st_policy == "existing_profiled_st"
-            else None
-        ),
-        base_dir=base_dir,
-    )
-    st_candidates = sum(1 for cand in candidates if cand.is_st)
-    non_st_candidates = len(candidates) - st_candidates
-    pending: list[BatchCandidate] = []
-    skipped_existing = 0
-    st_skipped_existing = 0
-    for cand in candidates:
-        if skip_exist and cand.content_hash in existing_versions.get(
-            cand.instrument_id, set()
-        ):
-            skipped_existing += 1
-            if cand.is_st:
-                st_skipped_existing += 1
-            continue
-        pending.append(cand)
-    non_st_skipped_existing = skipped_existing - st_skipped_existing
-    if strategy in {"incremental_only", "full_only"} and pending:
-        from .cross_year_reconciler import filter_candidates_by_update_strategy
-
-        pending = await asyncio.to_thread(
-            filter_candidates_by_update_strategy,
-            pending,
-            strategy=strategy,
-            fiscal_year=fy,
-            db_dir=_resolve_path(db_dir, base_dir=base_dir),
-            output_root=resolved_output_root,
+    batch_lock: BatchRunFileLock | None = None
+    if not is_dry_run and strategy != "triage_only":
+        batch_lock = BatchRunFileLock(resolved_output_root)
+        acquired, holder = batch_lock.acquire(run_id=batch_run_id, fiscal_years=target_fys)
+        if not acquired:
+            msg = format_skipped_lock_message(holder, run_id=batch_run_id, fiscal_years=target_fys)
+            if progress_callback is not None:
+                with contextlib.suppress(Exception):
+                    maybe = progress_callback(msg)
+                    if asyncio.iscoroutine(maybe) or isinstance(maybe, Awaitable):
+                        await asyncio.wait_for(maybe, timeout=15.0)
+            return {
+                "schema_version": BATCH_PROGRESS_SCHEMA_VERSION, "run_id": batch_run_id,
+                "status": "skipped_already_running", "phase": "skipped_already_running",
+                "fiscal_year": fy, "fiscal_years": target_fys, "lock_holder": holder or {}, "summary": msg,
+            }
+    try:
+        await worker_context.yield_checkpoint(phase="discovering", completed=0, total=0)
+        existing_versions = (
+            await asyncio.to_thread(find_existing_document_versions, resolved_output_root)
+            if (skip_exist or st_policy == "existing_profiled_st") else {}
         )
-    if lim > 0:
-        pending = pending[:lim]
+        if strategy in {"triage_only", "reconcile_only", "revisions_only"}:
+            candidates, pending, prepass = [], [], AutoRevisionPrepassResult()
+            skipped_existing = st_skipped_existing = st_candidates = non_st_candidates = non_st_skipped_existing = 0
+        else:
+            wl = await asyncio.to_thread(
+                prepare_batch_worklist, target_fys=target_fys, db_dir=db_dir, exchanges=exchanges,
+                instrument_ids=instrument_ids, st_policy=st_policy, delisted_backfill=delisted_backfill,
+                existing_versions=existing_versions, skip_exist=skip_exist, strategy=strategy,
+                tier_filter=tier_filter, with_correction_notices=with_correction_notices,
+                with_prior_year_revisions=with_prior_year_revisions, is_dry_run=is_dry_run, lim=lim,
+                output_root=resolved_output_root, checkpoint_root=resolved_checkpoint_root,
+                revision_provider=revision_provider, allow_live_rev_provider=(company_executor is None),
+                llm_config=llm_config, base_dir=base_dir,
+            )
+            candidates, pending, prepass = wl["candidates"], wl["pending"], wl["prepass"]
+            skipped_existing, st_skipped_existing = int(wl["skipped_existing"]), int(wl["st_skipped_existing"])
+            st_candidates = sum(1 for cand in candidates if cand.is_st)
+            non_st_candidates = len(candidates) - st_candidates
+            non_st_skipped_existing = skipped_existing - st_skipped_existing
+    except BaseException:
+        if batch_lock is not None:
+            batch_lock.release()
+        raise
 
-    target_count = len(pending)
-    st_target_count = sum(1 for cand in pending if cand.is_st)
+    try:
+        return await _execute_batch_body(
+            locals(),
+            build_auto_company_execution_context=build_auto_company_execution_context,
+            build_sequenced_fy_queues=build_sequenced_fy_queues,
+            drain_skipped_after_failure=drain_skipped_after_failure,
+            has_queued_candidates=has_queued_candidates,
+            pop_next_eligible_candidate=pop_next_eligible_candidate,
+            reconcile_published_cross_year_snapshot=reconcile_published_cross_year_snapshot,
+        )
+    finally:
+        if batch_lock is not None:
+            batch_lock.release()
+
+
+async def _execute_batch_body(env: dict[str, Any], **ops: Any) -> dict[str, Any]:
+    """Run batch pool under held lock (when non-read-only)."""
+    globals_need = (
+        "batch_run_id", "started_at_iso", "started_mono", "now_sh", "fy", "target_fys", "tier_filter",
+        "conc", "pdf_w", "stagger", "lim", "exchanges", "instrument_ids", "st_policy", "strategy",
+        "delisted_backfill", "with_correction_notices", "with_prior_year_revisions", "skip_exist",
+        "is_dry_run", "prog_interval", "prog_every", "log_every", "log_interval", "max_consec_fail",
+        "ocr_enabled", "resolved_output_root", "resolved_checkpoint_root", "progress_file", "db_dir",
+        "llm_config", "company_executor", "pdf_preparser", "revision_provider", "reconciler_provider", "progress_callback",
+        "notify_on_complete", "approval_reference", "base_dir", "candidates", "pending", "prepass",
+        "existing_versions", "skipped_existing", "st_skipped_existing", "st_candidates",
+        "non_st_candidates", "non_st_skipped_existing",
+    )
+    (batch_run_id, started_at_iso, started_mono, now_sh, fy, target_fys, tier_filter,
+     conc, pdf_w, stagger, lim, exchanges, instrument_ids, st_policy, strategy,
+     delisted_backfill, with_correction_notices, with_prior_year_revisions, skip_exist,
+     is_dry_run, prog_interval, prog_every, log_every, log_interval, max_consec_fail,
+     ocr_enabled, resolved_output_root, resolved_checkpoint_root, progress_file, db_dir,
+     llm_config, company_executor, pdf_preparser, revision_provider, reconciler_provider, progress_callback,
+     notify_on_complete, approval_reference, base_dir, candidates, pending, prepass,
+     existing_versions, skipped_existing, st_skipped_existing, st_candidates,
+     non_st_candidates, non_st_skipped_existing) = (env[k] for k in globals_need)
+
+    target_count = len(pending) + len(prepass.outcomes)
+    st_pre = int(getattr(prepass, "st_succeeded_count", 0) or 0)
+    st_target_count = sum(1 for cand in pending if cand.is_st) + st_pre
     non_st_target_count = target_count - st_target_count
-    succeeded = 0
+    succeeded = len(prepass.outcomes)
     failed = 0
     ocr_skipped = 0
-    st_succeeded = 0
+    st_succeeded = st_pre
     st_failed = 0
     st_ocr_skipped = 0
     in_flight = 0
     consecutive_failures = 0
-    physical_requests = 0
-    conservative_tokens = 0
-    recoveries = 0
+    physical_requests = sum(o.physical_requests for o in prepass.outcomes)
+    conservative_tokens = sum(o.conservative_tokens for o in prepass.outcomes)
+    recoveries = sum(o.recoveries for o in prepass.outcomes)
+    mode_counts: dict[str, int] = {}
+    for po in prepass.outcomes:
+        if po.update_mode:
+            mode_counts[po.update_mode] = mode_counts.get(po.update_mode, 0) + 1
+    reconciliation_failed_count = 0
     recent_failures: list[dict[str, Any]] = []
     stop_reason: str | None = None
     phase = "running"
 
     sanitized_params = {
-        "fiscal_year": fy,
-        "concurrency": conc,
-        "pdf_workers": pdf_w,
-        "launch_stagger_seconds": stagger,
-        "limit": lim,
+        "fiscal_year": fy, "fiscal_years": list(target_fys), "concurrency": conc,
+        "pdf_workers": pdf_w, "launch_stagger_seconds": stagger, "limit": lim,
         "exchanges": sorted(_normalize_exchanges(exchanges) or ()),
         "instrument_ids_count": len(_coerce_str_list(instrument_ids, upper=True)),
-        "st_inclusion_policy": st_policy,
-        "update_strategy": strategy,
+        "st_inclusion_policy": st_policy, "update_strategy": strategy,
+        "change_tiers": sorted(tier_filter) if tier_filter else None,
         "include_delisted_backfill": delisted_backfill,
         "include_correction_notices": with_correction_notices,
         "include_prior_year_revisions": with_prior_year_revisions,
-        "skip_existing": skip_exist,
-        "dry_run": is_dry_run,
-        "progress_interval_seconds": prog_interval,
-        "progress_every_companies": prog_every,
-        "log_every_companies": log_every,
-        "max_consecutive_failures": max_consec_fail,
-        "ocr_fallback_enabled": ocr_enabled,
-        "output_root": str(resolved_output_root),
+        "skip_existing": skip_exist, "dry_run": is_dry_run,
+        "progress_interval_seconds": prog_interval, "progress_every_companies": prog_every,
+        "log_every_companies": log_every, "max_consecutive_failures": max_consec_fail,
+        "ocr_fallback_enabled": ocr_enabled, "output_root": str(resolved_output_root),
         "checkpoint_root": str(resolved_checkpoint_root),
     }
 
@@ -856,6 +884,12 @@ async def run_company_profile_annual_batch(
             "schema_version": BATCH_PROGRESS_SCHEMA_VERSION,
             "run_id": batch_run_id,
             "fiscal_year": fy,
+            "fiscal_years": list(target_fys),
+            "update_strategy": strategy,
+            "change_tiers": sorted(tier_filter) if tier_filter else None,
+            "mode_counts": dict(mode_counts),
+            "auto_revisions_summary": dict(prepass.summary) if prepass.summary else {},
+            "reconciliation_failed_count": reconciliation_failed_count,
             "phase": current_phase,
             "started_at": started_at_iso,
             "updated_at": get_shanghai_time().isoformat(),
@@ -896,22 +930,28 @@ async def run_company_profile_annual_batch(
     if strategy == "reconcile_only":
         from .cross_year_reconciler import run_batch_reconcile_only
 
-        rec_summary = await asyncio.to_thread(
-            run_batch_reconcile_only,
-            fiscal_year=fy,
-            output_root=resolved_output_root,
-            instrument_ids=_coerce_str_list(instrument_ids, upper=True),
-            dry_run=is_dry_run,
-        )
+        inst_arg = _coerce_str_list(instrument_ids, upper=True)
+        rec_items = [
+            await asyncio.to_thread(
+                run_batch_reconcile_only, fiscal_year=tfy, output_root=resolved_output_root,
+                instrument_ids=inst_arg, dry_run=is_dry_run, provider=reconciler_provider,
+            )
+            for tfy in target_fys
+        ]
+        rec_summary = {
+            **rec_items[-1],
+            "fiscal_years": list(target_fys),
+            "candidate_count": sum(int(r.get("candidate_count", 0)) for r in rec_items),
+            "reconciled_count": sum(int(r.get("reconciled_count", 0)) for r in rec_items),
+            "skipped_up_to_date": sum(int(r.get("skipped_up_to_date", 0)) for r in rec_items),
+            "failed_count": sum(int(r.get("failed_count", 0)) for r in rec_items),
+        }
         snap = _build_snapshot("dry_run" if is_dry_run else "completed", estimated_hours=0.0)
-        snap["update_strategy"] = strategy
-        snap["reconciliation_summary"] = rec_summary
+        snap["update_strategy"], snap["reconciliation_summary"] = strategy, rec_summary
         _write_json_atomic(progress_file, snap)
         await worker_context.yield_checkpoint(
-            phase=snap["phase"],
-            completed=int(rec_summary["reconciled_count"]),
-            total=int(rec_summary["candidate_count"]),
-            skipped=int(rec_summary["skipped_up_to_date"]),
+            phase=snap["phase"], completed=int(rec_summary["reconciled_count"]),
+            total=int(rec_summary["candidate_count"]), skipped=int(rec_summary["skipped_up_to_date"]),
         )
         summary_text = format_batch_progress_message(snap)
         if notify_on_complete:
@@ -919,27 +959,25 @@ async def run_company_profile_annual_batch(
         return {**snap, "status": "dry_run" if is_dry_run else "success", "summary": summary_text}
 
     if strategy == "revisions_only":
-        from .revision_executor import discover_and_run_revisions_batch
+        from .batch_auto_orchestrator import run_revisions_only_multi_fy
 
         rev_summary = await asyncio.to_thread(
-            discover_and_run_revisions_batch,
-            fiscal_year=fy,
-            db_dir=_resolve_path(db_dir, base_dir=base_dir),
-            output_root=resolved_output_root,
+            run_revisions_only_multi_fy, target_fys=target_fys,
+            db_dir=_resolve_path(db_dir, base_dir=base_dir), output_root=resolved_output_root,
+            checkpoint_root=resolved_checkpoint_root,
             instrument_ids=_coerce_str_list(instrument_ids, upper=True),
             include_correction_notices=with_correction_notices,
-            include_prior_year_revisions=with_prior_year_revisions,
-            dry_run=is_dry_run,
+            include_prior_year_revisions=with_prior_year_revisions, dry_run=is_dry_run,
+            exchanges=_normalize_exchanges(exchanges), max_items=lim,
+            revision_provider=revision_provider, allow_live_provider=(company_executor is None),
+            llm_config=llm_config,
         )
         snap = _build_snapshot("dry_run" if is_dry_run else "completed", estimated_hours=0.0)
-        snap["update_strategy"] = strategy
-        snap["revisions_summary"] = rev_summary
+        snap["update_strategy"], snap["revisions_summary"] = strategy, rev_summary
         _write_json_atomic(progress_file, snap)
         await worker_context.yield_checkpoint(
-            phase=snap["phase"],
-            completed=int(rev_summary["pending_full_revision_count"]),
-            total=int(rev_summary["pending_full_revision_count"]),
-            skipped=int(rev_summary["skipped_current"]),
+            phase=snap["phase"], completed=int(rev_summary["pending_full_revision_count"]),
+            total=int(rev_summary["pending_full_revision_count"]), skipped=int(rev_summary["skipped_current"]),
         )
         summary_text = format_batch_progress_message(snap)
         if notify_on_complete:
@@ -1030,29 +1068,17 @@ async def run_company_profile_annual_batch(
             await _emit_progress(progress_callback, snap)
         return {**snap, "status": "dry_run", "summary": summary_text}
 
-    if target_count == 0:
+    if not pending:
         snap = _build_snapshot("completed")
         _write_json_atomic(progress_file, snap)
         await worker_context.yield_checkpoint(
-            phase="completed",
-            completed=0,
-            total=0,
-            succeeded=0,
-            failed=0,
-            skipped=skipped_existing,
+            phase="completed", completed=succeeded, total=target_count,
+            succeeded=succeeded, failed=failed, skipped=skipped_existing,
         )
         summary_text = format_batch_progress_message(snap)
         logger.info(
-            "[CompanyProfileBatch] completed_empty run_id=%s st_policy=%s "
-            "total_candidates=%d (non_st=%d st=%d) skipped_existing=%d (non_st=%d st=%d)",
-            batch_run_id,
-            st_policy,
-            len(candidates),
-            non_st_candidates,
-            st_candidates,
-            skipped_existing,
-            non_st_skipped_existing,
-            st_skipped_existing,
+            "[CompanyProfileBatch] completed_empty run_id=%s st_policy=%s total_candidates=%d skipped=%d prepass_succeeded=%d",
+            batch_run_id, st_policy, len(candidates), skipped_existing, succeeded,
         )
         if notify_on_complete:
             await _emit_progress(progress_callback, snap)
@@ -1107,55 +1133,89 @@ async def run_company_profile_annual_batch(
                 raise
             except Exception as exc:  # noqa: BLE001
                 return CompanyBatchOutcome(
-                    instrument_id=cand.instrument_id,
-                    name=cand.name,
-                    outcome="failed",
+                    instrument_id=cand.instrument_id, name=cand.name, outcome="failed",
                     elapsed_seconds=round(time.monotonic() - t0, 3),
+                    fiscal_year=int(cand.fiscal_year),
                     error=f"{type(exc).__name__}: {str(exc)[:300]}",
                 )
-            return _coerce_outcome(cand, raw, time.monotonic() - t0)
-        return await _execute_single_company_default(
-            batch_run_id=batch_run_id,
-            candidate=cand,
-            output_root=resolved_output_root,
-            checkpoint_root=resolved_checkpoint_root,
-            extract_snapshot=extract_snap,
-            review_snapshot=review_snap,
-            llm_config=resolved_llm_config,
-            knowledge_cutoff=knowledge_cutoff_date,
-            pdf_semaphore=pdf_semaphore,
-            ocr_fallback_enabled=ocr_enabled,
-            pdf_preparser=pdf_preparser,
+            out = _coerce_outcome(cand, raw, time.monotonic() - t0)
+            recon: dict[str, Any] = {}
+            if strategy in {"auto", "incremental_only", "full_only"} and out.outcome == "succeeded" and out.update_mode in {"I1", "F1", "F2"}:
+                recon = await asyncio.to_thread(
+                    ops["reconcile_published_cross_year_snapshot"], cand,
+                    output_root=resolved_output_root,
+                    update_mode=(out.update_mode or "I1"),
+                    reconciler_provider=reconciler_provider,
+                )
+            return CompanyBatchOutcome(
+                instrument_id=out.instrument_id, name=out.name, outcome=out.outcome,
+                elapsed_seconds=out.elapsed_seconds, physical_requests=out.physical_requests,
+                conservative_tokens=out.conservative_tokens, recoveries=out.recoveries,
+                review_status=out.review_status, error=out.error, fiscal_year=int(cand.fiscal_year),
+                update_mode=out.update_mode, change_tier=out.change_tier,
+                evolution_id=recon.get("evolution_id"),
+                reconciliation_status=recon.get("reconciliation_status"),
+                reconciliation_error=recon.get("error"),
+            )
+        auto_ctx = None
+        if strategy in {"auto", "incremental_only", "full_only"}:
+            ov = prepass.escalated_overrides.get((cand.instrument_id, int(cand.fiscal_year)))
+            auto_ctx = await asyncio.to_thread(
+                ops["build_auto_company_execution_context"], cand,
+                output_root=resolved_output_root, db_dir=db_dir,
+                include_delisted_backfill=delisted_backfill,
+                forced_update_mode=ov[0] if ov else None,
+                forced_change_tier=ov[1] if ov else None, base_dir=base_dir,
+            )
+            if tier_filter is not None and auto_ctx.change_tier not in tier_filter:
+                return CompanyBatchOutcome(
+                    instrument_id=cand.instrument_id, name=cand.name, outcome="skipped_by_tier",
+                    elapsed_seconds=0.0, fiscal_year=int(cand.fiscal_year),
+                    update_mode=auto_ctx.update_mode, change_tier=auto_ctx.change_tier,
+                )
+        out = await _execute_single_company_default(
+            batch_run_id=(f"{batch_run_id}-fy{cand.fiscal_year}" if len(target_fys) > 1 else batch_run_id),
+            candidate=cand, output_root=resolved_output_root, checkpoint_root=resolved_checkpoint_root,
+            extract_snapshot=extract_snap, review_snapshot=review_snap, llm_config=resolved_llm_config,
+            knowledge_cutoff=knowledge_cutoff_date, pdf_semaphore=pdf_semaphore,
+            ocr_fallback_enabled=ocr_enabled, pdf_preparser=pdf_preparser,
             approval_reference=approval_reference,
+            cross_year_strategy=(auto_ctx.cross_year_strategy if auto_ctx else None),
+            update_metadata=(auto_ctx.update_metadata if auto_ctx else None),
+            company_budget=(auto_ctx.company_budget if auto_ctx else None),
+        )
+        recon: dict[str, Any] = {}
+        if strategy in {"auto", "incremental_only", "full_only"} and out.outcome == "succeeded" and (auto_ctx is None or auto_ctx.update_mode != "initial"):
+            recon = await asyncio.to_thread(
+                ops["reconcile_published_cross_year_snapshot"], cand,
+                output_root=resolved_output_root,
+                update_mode=(auto_ctx.update_mode if auto_ctx else "I1"),
+                regime_summary=(auto_ctx.regime_summary if auto_ctx else None),
+                reconciler_provider=reconciler_provider,
+            )
+        return CompanyBatchOutcome(
+            instrument_id=out.instrument_id, name=out.name, outcome=out.outcome,
+            elapsed_seconds=out.elapsed_seconds, physical_requests=out.physical_requests,
+            conservative_tokens=out.conservative_tokens, recoveries=out.recoveries,
+            review_status=out.review_status, error=out.error, fiscal_year=int(cand.fiscal_year),
+            update_mode=(auto_ctx.update_mode if auto_ctx else None),
+            change_tier=(auto_ctx.change_tier if auto_ctx else None),
+            evolution_id=recon.get("evolution_id"),
+            reconciliation_status=recon.get("reconciliation_status"),
+            reconciliation_error=recon.get("error"),
         )
 
     logger.info(
-        "[CompanyProfileBatch] start run_id=%s fiscal_year=%d st_policy=%s "
-        "total_candidates=%d (non_st=%d st=%d) skipped_existing=%d (non_st=%d st=%d) "
-        "target_count=%d (non_st=%d st=%d) concurrency=%d pdf_workers=%d stagger=%.1fs "
-        "output_root=%s",
-        batch_run_id,
-        fy,
-        st_policy,
-        len(candidates),
-        non_st_candidates,
-        st_candidates,
-        skipped_existing,
-        non_st_skipped_existing,
-        st_skipped_existing,
-        target_count,
-        non_st_target_count,
-        st_target_count,
-        conc,
-        pdf_w,
-        stagger,
-        resolved_output_root,
+        "[CompanyProfileBatch] start run_id=%s fiscal_year=%d st_policy=%s total=%d (non_st=%d st=%d) skipped=%d target=%d conc=%d pdf_w=%d stagger=%.1fs out=%s",
+        batch_run_id, fy, st_policy, len(candidates), non_st_candidates, st_candidates,
+        skipped_existing, target_count, conc, pdf_w, stagger, resolved_output_root,
     )
     init_snap = _build_snapshot("running")
     _write_json_atomic(progress_file, init_snap)
     await _emit_progress(progress_callback, init_snap)
 
-    queue = list(pending)
+    fy_queues, inst_order = ops["build_sequenced_fy_queues"](pending)
+    active_insts: set[str] = set()
     active: dict[asyncio.Task[CompanyBatchOutcome], BatchCandidate] = {}
     last_launch_mono: float | None = None
     last_push_mono = started_mono
@@ -1168,13 +1228,15 @@ async def run_company_profile_annual_batch(
         task: asyncio.Task[CompanyBatchOutcome],
         cand: BatchCandidate,
     ) -> None:
-        nonlocal succeeded, failed, ocr_skipped, in_flight
+        nonlocal succeeded, failed, ocr_skipped, in_flight, reconciliation_failed_count
+        nonlocal target_count, st_target_count, non_st_target_count
         nonlocal st_succeeded, st_failed, st_ocr_skipped
         nonlocal consecutive_failures, physical_requests, conservative_tokens, recoveries
         nonlocal last_push_mono, last_push_completed, last_log_mono, last_log_completed
         nonlocal circuit_broken, stop_reason, phase
 
         in_flight = max(0, in_flight - 1)
+        active_insts.discard(cand.instrument_id)
         if task.cancelled():
             return
         exc = task.exception()
@@ -1192,6 +1254,10 @@ async def run_company_profile_annual_batch(
         physical_requests += outcome.physical_requests
         conservative_tokens += outcome.conservative_tokens
         recoveries += outcome.recoveries
+        if outcome.update_mode and outcome.outcome != "skipped_by_tier":
+            mode_counts[outcome.update_mode] = mode_counts.get(outcome.update_mode, 0) + 1
+        if outcome.reconciliation_status == "failed_pending_retry":
+            reconciliation_failed_count += 1
 
         if outcome.outcome == "succeeded":
             succeeded += 1
@@ -1202,6 +1268,12 @@ async def run_company_profile_annual_batch(
             ocr_skipped += 1
             if cand.is_st:
                 st_ocr_skipped += 1
+        elif outcome.outcome == "skipped_by_tier":
+            target_count = max(0, target_count - 1)
+            if cand.is_st:
+                st_target_count = max(0, st_target_count - 1)
+            else:
+                non_st_target_count = max(0, non_st_target_count - 1)
         else:
             failed += 1
             if cand.is_st:
@@ -1217,24 +1289,23 @@ async def run_company_profile_annual_batch(
             )
             if len(recent_failures) > 20:
                 del recent_failures[:-20]
+            for skipped_out in ops["drain_skipped_after_failure"](
+                fy_queues, cand.instrument_id, int(cand.fiscal_year)
+            ):
+                failed += 1
+                if cand.is_st:
+                    st_failed += 1
+                recent_failures.append(
+                    {"instrument_id": skipped_out.instrument_id, "name": skipped_out.name,
+                     "reason": skipped_out.error or "prior_fy_failed", "at": get_shanghai_time().isoformat()}
+                )
 
         completed = succeeded + failed + ocr_skipped
         logger.info(
-            "[CompanyProfileBatch] company_done run_id=%s instrument_id=%s outcome=%s "
-            "elapsed=%.1fs completed=%d/%d succeeded=%d failed=%d ocr_skipped=%d "
-            "req=%d tokens=%d recoveries=%d%s",
-            batch_run_id,
-            outcome.instrument_id,
-            outcome.outcome,
-            outcome.elapsed_seconds,
-            completed,
-            target_count,
-            succeeded,
-            failed,
-            ocr_skipped,
-            outcome.physical_requests,
-            outcome.conservative_tokens,
-            outcome.recoveries,
+            "[CompanyProfileBatch] company_done run_id=%s inst=%s outcome=%s elapsed=%.1fs %d/%d succ=%d fail=%d ocr=%d req=%d tok=%d rec=%d%s",
+            batch_run_id, outcome.instrument_id, outcome.outcome, outcome.elapsed_seconds,
+            completed, target_count, succeeded, failed, ocr_skipped,
+            outcome.physical_requests, outcome.conservative_tokens, outcome.recoveries,
             f" error={outcome.error}" if outcome.error else "",
         )
 
@@ -1255,24 +1326,11 @@ async def run_company_profile_annual_batch(
             last_log_completed = completed
             last_log_mono = now_mono
             logger.info(
-                "[CompanyProfileBatch] summary run_id=%s phase=%s completed=%d/%d (%.1f%%) "
-                "succeeded=%d failed=%d ocr_skipped=%d in_flight=%d rate=%.1f/hr "
-                "elapsed=%.1fs eta=%s req=%d tokens=%d recoveries=%d",
-                batch_run_id,
-                snap["phase"],
-                completed,
-                target_count,
+                "[CompanyProfileBatch] summary run_id=%s phase=%s %d/%d (%.1f%%) succ=%d fail=%d ocr=%d inflight=%d rate=%.1f/hr elapsed=%.1fs eta=%s req=%d tok=%d rec=%d",
+                batch_run_id, snap["phase"], completed, target_count,
                 (completed / target_count * 100.0) if target_count else 100.0,
-                succeeded,
-                failed,
-                ocr_skipped,
-                in_flight,
-                snap["rate_cph"],
-                snap["elapsed_seconds"],
-                snap["eta_hours"],
-                physical_requests,
-                conservative_tokens,
-                recoveries,
+                succeeded, failed, ocr_skipped, in_flight, snap["rate_cph"],
+                snap["elapsed_seconds"], snap["eta_hours"], physical_requests, conservative_tokens, recoveries,
             )
 
         await worker_context.yield_checkpoint(
@@ -1297,16 +1355,14 @@ async def run_company_profile_annual_batch(
             await _emit_progress(progress_callback, snap)
 
     try:
-        while (queue and not circuit_broken) or active:
-            # Launch new tasks up to concurrency cap while respecting stagger.
-            while queue and not circuit_broken and len(active) < conc:
+        while (ops["has_queued_candidates"](fy_queues) and not circuit_broken) or active:
+            while ops["has_queued_candidates"](fy_queues) and not circuit_broken and len(active) < conc:
                 if stagger > 0 and last_launch_mono is not None:
                     wait_sec = stagger - (time.monotonic() - last_launch_mono)
                     if wait_sec > 0:
                         if active:
                             done, _ = await asyncio.wait(
-                                list(active.keys()),
-                                timeout=wait_sec,
+                                list(active.keys()), timeout=wait_sec,
                                 return_when=asyncio.FIRST_COMPLETED,
                             )
                             for finished in done:
@@ -1316,9 +1372,11 @@ async def run_company_profile_annual_batch(
                                 break
                             continue
                         await asyncio.sleep(wait_sec)
-                if circuit_broken or not queue:
+                if circuit_broken:
                     break
-                next_cand = queue.pop(0)
+                next_cand = ops["pop_next_eligible_candidate"](fy_queues, inst_order, active_insts)
+                if next_cand is None:
+                    break
                 task = asyncio.create_task(_run_one(next_cand))
                 active[task] = next_cand
                 in_flight += 1
@@ -1403,24 +1461,10 @@ async def run_company_profile_annual_batch(
     )
     summary_text = format_batch_progress_message(final_snap)
     logger.info(
-        "[CompanyProfileBatch] finished run_id=%s status=%s st_policy=%s completed=%d/%d "
-        "succeeded=%d (st=%d) failed=%d (st=%d) ocr_skipped=%d (st=%d) "
-        "elapsed=%.1fs req=%d tokens=%d recoveries=%d",
-        batch_run_id,
-        final_status,
-        st_policy,
-        final_snap["completed"],
-        target_count,
-        succeeded,
-        st_succeeded,
-        failed,
-        st_failed,
-        ocr_skipped,
-        st_ocr_skipped,
-        final_snap["elapsed_seconds"],
-        physical_requests,
-        conservative_tokens,
-        recoveries,
+        "[CompanyProfileBatch] finished run_id=%s status=%s st_policy=%s completed=%d/%d succ=%d(st=%d) fail=%d(st=%d) ocr=%d(st=%d) elapsed=%.1fs req=%d tok=%d rec=%d",
+        batch_run_id, final_status, st_policy, final_snap["completed"], target_count,
+        succeeded, st_succeeded, failed, st_failed, ocr_skipped, st_ocr_skipped,
+        final_snap["elapsed_seconds"], physical_requests, conservative_tokens, recoveries,
     )
     if circuit_broken or notify_on_complete:
         await _emit_progress(progress_callback, final_snap)

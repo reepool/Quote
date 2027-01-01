@@ -1,6 +1,6 @@
 # Worker-Loop Isolation 写冲突矩阵与回滚手册 (Stage 4B / ARCH-20)
 
-本文档记录 Quote 调度器 **全部 30 个已启用自动任务** (`enabled: true` 且 `manual_only: false`) 迁入独立 Worker 事件循环 (`parameters.run_on_main_loop: false`) 后的 **30 任务 × 7 SQLite 数据库** 写冲突矩阵、分批发布顺序、单写者串行化约束与单任务回滚 SOP。
+本文档记录 Quote 调度器 **全部 31 个已启用自动任务** (`enabled: true` 且 `manual_only: false`) 迁入独立 Worker 事件循环 (`parameters.run_on_main_loop: false`) 后的 **31 任务 × 7 SQLite 数据库** 写冲突矩阵、分批发布顺序、单写者串行化约束与单任务回滚 SOP。
 
 相关配置与代码入口：
 - 调度配置：`config/05_scheduler.json`（`worker_isolation.default_run_on_main_loop` 保持 `true`，用于未验证手工任务的安全默认值与单任务回退逃生舱）
@@ -29,7 +29,7 @@
 
 ---
 
-## 2. 30 自动任务 × 7 SQLite 数据库写冲突矩阵
+## 2. 31 自动任务 × 7 SQLite 数据库写冲突矩阵
 
 ### Batch 1：低风险运维、健康检查、备份、日历与利率（6 个任务）
 
@@ -53,6 +53,7 @@
 | 11 | `industry_standard_sync` | cron `* 19:15` | 7200 | R | W | - | - | - | - | - | `research.py`（同步前后） |
 | 12 | `industry_index_analysis_sync` | cron `mon-fri 10:45` | 3600 | - | W | - | - | - | - | - | `research.py`（同步前后） |
 | 13 | `annual_report_asset_daily_update` | cron `mon-sun 00:15` | default | R | W | - | - | - | - | - | 独立适配器 `research_company.py`（后续可下沉） |
+| 31 | `company_profile_annual_batch_sync` *(Phase 2 M5)* | cron `mon-sun 01:30` | 864000 | R | R | - | - | - | - | - | `batch_runner.py`（子进程隔离 + `yield_checkpoint` + 跨进程 Plan A `flock`） |
 | 14 | `valuation_input_sync` | cron `mon-fri 23:00` | 7200 | R | - | R | W | - | - | - | 独立适配器 `financials_disclosure.py`（后续可下沉） |
 | 15 | `valuation_history_rebuild` | cron `tue-sat 04:45` | 7200 | R | - | R | W | - | - | - | 独立适配器 `financials_disclosure.py`（后续可下沉） |
 | 16 | `valuation_history_weekly_reconcile` | cron `sat 05:45` | 14400 | R | - | R | W | - | - | - | 独立适配器 `financials_disclosure.py`（后续可下沉） |
@@ -78,14 +79,16 @@
 | 29 | `find_gap_and_repair` | cron `sun 15:00` | 14400 | W | - | - | - | - | - | - | `quotes.py`（修复服务调用前后） |
 | 30 | `monthly_data_integrity_check` | cron `day=2 11:00` | default | W | - | - | - | - | - | - | `quotes.py`（逐缺口修复循环边界） |
 
-> 总计：Batch 1 (6) + Batch 2 (17) + Batch 3 (7) = **30 个已启用自动任务**。
+> 总计：Batch 1 (6) + Batch 2 (18) + Batch 3 (7) = **31 个已启用自动任务**。
+
+> **说明（`#31 company_profile_annual_batch_sync`）**：对 `quotes.db` / `research.db` 严格只读（`?mode=ro` + `PRAGMA query_only=ON`），仅写入独立研究目录 `data/research/company_profile_research_v1_20261123`（及衍生只读索引 `company_profile_read_index.sqlite3`、`company_profile_evolution.v1`）；与 `00:15` `annual_report_asset_daily_update` 错峰 75 分钟、与周一 `01:15` `database_backup` 错峰 15 分钟。除 APScheduler `max_instances=1` 外，非只读运行（非 `dry_run` 且非 `triage_only`）强制持有操作系统级非阻塞排他文件锁 `output_root/.company_profile_batch.lock`（Plan A：跨进程或 `t+1` 重叠时立即返回 `skipped_already_running` 并发送 Telegram 提醒，绝不并发抢写或覆盖 `batch_progress.json`）。
 
 ---
 
 ## 3. 单写者串行化与并发重叠说明
 
 1. **按任务去重与实例上限**：
-   - 全部 30 个自动任务均配置 `max_instances: 1`。
+   - 全部 31 个自动任务均配置 `max_instances: 1`。
    - 通过 `TaskScheduler.submit_managed_job(job_id, ..., deduplicate=True)` 提交的任务，若在 `_managed_runs`、`_worker_runs` 或 `running_tasks` 中已存在活跃实例，会直接返回 `{"accepted": False, "status": "already_running", ...}`，避免并发双写。
 2. **同时刻跨库并发（无写冲突）**：
    - `17:30 mon-fri`：`hk_daily_data_update` (`W: quotes.db`) 与 `risk_free_rate_sync` (`W: interests.db`) **写不同库**，可安全并行。

@@ -150,7 +150,17 @@ python3 main.py api --host 0.0.0.0 --port 8000
 - `/run risk_free_rate_sync` - 手工执行无风险利率序列同步（中国 10Y 国债收益率，全量拉取+幂等 upsert，写入 `data/interests.db`）；也在周一至周五 `17:30` 自动运行
 - `/run a_share_stock_master_sync` - 手工执行 A 股股票主数据同步（官方源优先，回填 `lot_size=100`/`tick_size=0.01`，不下载日更行情）
 - `/run hkex_instrument_master_sync` - 手工执行港股主数据同步（`lifecycle_write`，从官方证券名单 board lot 回填 `lot_size`，`tick_size` 港股价位表暂为 null）
-- `/run company_profile_annual_batch_sync [dry_run=true] [limit=N] [concurrency=16]` - 手工触发公司画像全市场年报批量处理（`manual_only=true`，绝不自动定时调度；支持 `fiscal_year=2025`、`st_inclusion_policy=all_active_st|existing_profiled_st|exclude_st` [默认 `all_active_st`，在市且有本地有效年报的 `ST`/`*ST` 与非 ST 均纳入并在进度卡片中分列统计]、`exchanges=SH,SZ,BJ`、`instrument_ids=000420.SZ,300973.SZ` 子集补跑、`skip_existing=true` [经 SQLite 只读索引 ~200ms 跳过已有]、GPU 优先扫描版 PDF OCR `pdfium_paddleocr_gpu`、断点续跑、每 30 分钟 / 50 家 Telegram 进度推送、`/status` 实时进度与 `/stop company_profile_annual_batch_sync` 安全停止；2025 年报 Phase 1 已实现非 ST 5,275/5,275 全覆盖，Phase 2 Milestone 0 默认放开在市 ST/`*ST` 补齐）
+- `/run company_profile_annual_batch_sync [参数...]` - 公司画像全市场年报每日滚动增量批量处理（**每日 `01:30 Asia/Shanghai` 自动运行**，`manual_only=false`、`category="prod_daily"`、`run_on_main_loop=false`、`max_instances=1`、`coalesce=true`；支持手工 `/run` 覆盖参数与 Plan A 跨进程排他文件锁 `output_root/.company_profile_batch.lock`，若前一轮仍在跑则立即返回 `skipped_already_running` 并推送提醒，`dry_run=true` / `update_strategy=triage_only` 只读豁免锁）：
+  - `fiscal_year=auto|2025`（默认 `auto`，动态读取 `effective_annual_reports` 最新 `fiscal_year`）
+  - `fiscal_years=2025,2026`（多财年回补，单公司按财年升序串行、跨公司并发，若 FY `N` 失败则跳过 FY `N+1`）
+  - `update_strategy=auto|triage_only|revisions_only|reconcile_only|incremental_only|full_only`（默认 `auto`：新公司 `initial` 全量，老公司 0-LLM 分诊路由 `I1` [20req/8M tok] / `F1` [35req/15M tok] / `F2` [35req/15M tok + `BusinessRegime`]，先跑 S4 `R0 -> R1 -> F1` 与 S4b 更正公告预通道，发布后解耦执行跨期对账）
+  - `change_tiers=tier_1,tier_2,tier_3,tier_4,initial`（支持按变更分层分波执行，兼容全称 `tier_1_routine` 等）
+  - `st_inclusion_policy=all_active_st|existing_profiled_st|exclude_st`（默认 `all_active_st`）
+  - `include_delisted_backfill=false|true`（默认 `false`）
+  - `include_correction_notices=true|false`（默认 `true`，S4b 独立更正公告筛选/增补）
+  - `include_prior_year_revisions=true|false`（默认 `true`，往期修订回溯处理）
+  - `exchanges=SH,SZ,BJ`、`instrument_ids=000420.SZ,300973.SZ`、`skip_existing=true`、`dry_run=true|false`、`limit=N`、`concurrency=16`
+  - 断点续跑、每 30 分钟 / 50 家 Telegram 进度推送、`/status` 实时进度与 `/stop company_profile_annual_batch_sync` 安全停止。
 - `/backfill <日期> [交易所...]` - 补充指定日期的缺失数据
 - `/backfill <开始日期> <结束日期> [交易所...]` - 以区间模式补充日期范围内缺失数据
 - `/industry_standard_sync [force]` - 申万官方分类日更同步；默认使用 source manifest，官方文件未变化时短路
@@ -189,9 +199,13 @@ python3 main.py api --host 0.0.0.0 --port 8000
 /run financial_l1_full_import            # 手工触发财务 L1 全量导入/补处理
 /run financial_disclosure_incremental_sync  # 手工触发财务公告驱动增量检查
 /run financial_disclosure_reconciliation_sync # 手工触发财务周度对账修复
-/run company_profile_annual_batch_sync dry_run=true          # 预检公司画像待处理候选数与预计耗时（0 LLM调用）
+/run company_profile_annual_batch_sync dry_run=true          # 预检公司画像待处理候选数与预计耗时（0 LLM、不抢写锁）
+/run company_profile_annual_batch_sync update_strategy=triage_only fiscal_year=auto  # 0 LLM 全市场分诊分布（不抢写锁）
+/run company_profile_annual_batch_sync update_strategy=revisions_only dry_run=true   # 预检待处理 S4 修订与 S4b 更正公告
+/run company_profile_annual_batch_sync update_strategy=reconcile_only dry_run=true   # 预检待补跑跨期演进对账
+/run company_profile_annual_batch_sync fiscal_years=2025,2026 change_tiers=tier_1,tier_2  # 多财年按分层分波滚动（单公司升序串行）
 /run company_profile_annual_batch_sync limit=50 concurrency=16  # 试跑 50 家公司画像（自动跳过已有同版本）
-/run company_profile_annual_batch_sync                       # 全市场批量处理（默认 concurrency=16、skip_existing=true）
+/run company_profile_annual_batch_sync                       # 统一 auto 增量滚动处理（默认 fiscal_year=auto、concurrency=16、skip_existing=true）
 /stop company_profile_annual_batch_sync                      # 在检查点安全停止并落盘 batch_progress.json，重跑自动续接
 /backfill 2026-03-27                     # 补充 3/27 所有交易所数据
 /backfill 2026-03-27 SSE                 # 仅补充上交所 3/27 数据

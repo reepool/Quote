@@ -5,8 +5,8 @@
 当前主语料库为 `/home/python/Quote/data/research/company_profile_research_v1_20261123`（**5,278 家**已审公司、**12,070 份** V3 JSON，2025 有效 A 股年报 `5,275 / 5,275 = 100.00%` 覆盖），在 API 进程环境中设置 `QUOTE_COMPANY_PROFILE_RESEARCH_ROOT=/home/python/Quote/data/research/company_profile_research_v1_20261123` 即可提供毫秒级只读服务：
 
 - **衍生 SQLite WAL 只读索引**：`<output_root>/company_profile_read_index.sqlite3` 由 `CompanyProfileReadService` 自动维护，单公司写入（`runtime.py`）与批量写入（`batch_service.py`）均执行 write-through 同步；JSON 文件始终保持唯一事实源（索引缺失或损坏时自动从 JSON 无损重建）。
-- **目录发现与筛选分页**：`GET /api/v1/research/company/annual-profiles` 保持不传参时的原有全量返回兼容，新增可选参数：`instrument_id`、`exchange`、`review_status`、`fiscal_year`、`latest_only`（默认 `false`）、`limit`（`>= 1`）、`offset`（默认 `0`）。
-- **单股与批量查询**：`GET /api/v1/research/company/{instrument_id}/annual-profile` 与 `POST /api/v1/research/company/annual-profiles/query`（1–100 股）均直接走索引 O(1) 定位所需工作文件，不扫描全目录、不触发模型或写库。
+- **目录发现与筛选分页**：`GET /api/v1/research/company/annual-profiles` 保持不传参时的原有全量返回兼容，新增可选参数：`instrument_id`、`exchange`、`review_status`、`fiscal_year`、`latest_only`（默认 `false`）、`limit`（`>= 1`）、`offset`（默认 `0`），以及 Phase 2 生命周期与 PIT 筛选参数：`as_of`、`change_tier`、`freshness_status`、`listing_risk_status`、`audit_opinion_type`、`include_delisted`（默认 `true`；非法日期或枚举返回 HTTP 422）。
+- **单股、批量与历史/差异查询**：`GET /api/v1/research/company/{instrument_id}/annual-profile`（支持 `fiscal_year`、`as_of`、`work_id`、`include_evolution`）与 `POST /api/v1/research/company/annual-profiles/query`（1–100 股，支持 `fiscal_year`、`as_of`、`include_evolution`）均走索引 v2 O(1) 定位所需工作文件；新增只读端点 `GET /api/v1/research/company/{instrument_id}/annual-profile/history`（可选 `as_of`）与 `GET /api/v1/research/company/{instrument_id}/annual-profile/diff`（支持默认最新、`(from_fiscal_year, to_fiscal_year)` 或 `(from_work_id, to_work_id)`）。所有只读端点 0 LLM、不写库；历史 `as_of` 查询严格屏蔽未来财年/修订/退市信息，缺失当时 ST 证据时返回 `listing_risk_status="unknown"`。
 - 历史 39/99/139 家阶段快照说明保留在下方作为开发演进记录；总览见 [Phase 1 结项总结](../development/company_profile_phase1_summary.md)。
 
 ---

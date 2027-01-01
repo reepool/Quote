@@ -219,6 +219,12 @@ class CompanyBatchOutcome:
     recoveries: int = 0
     review_status: str | None = None
     error: str | None = None
+    fiscal_year: int | None = None
+    update_mode: str | None = None
+    change_tier: str | None = None
+    evolution_id: str | None = None
+    reconciliation_status: str | None = None
+    reconciliation_error: str | None = None
 
 CompanyExecutor = Callable[
     [BatchCandidate, Path, Path],

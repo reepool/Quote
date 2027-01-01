@@ -2738,8 +2738,17 @@
       },
       "company_profile_annual_batch_sync": {
         "enabled": true,
-        "manual_only": true,
-        "description": "公司画像全市场年报批量处理（仅手工 /run 触发，支持断点续跑、dry_run、进度推送与 /stop）",
+        "manual_only": false,
+        "category": "prod_daily",
+        "description": "公司画像全市场年报每日滚动增量批量处理（每日 01:30 自动运行；支持 update_strategy=auto 分级路由、S4 修订与 S4b 更正公告、Plan A 跨进程排他锁、断点续跑与 /stop）",
+        "trigger": {
+          "type": "cron",
+          "day_of_week": "mon-sun",
+          "hour": 1,
+          "minute": 30,
+          "second": 0,
+          "timezone": "Asia/Shanghai"
+        },
         "report": true,
         "pre_run_notify": true,
         "max_instances": 1,
@@ -2747,7 +2756,9 @@
         "coalesce": true,
         "parameters": {
           "run_on_main_loop": false,
-          "fiscal_year": 2025,
+          "fiscal_year": "auto",
+          "update_strategy": "auto",
+          "change_tiers": null,
           "concurrency": 16,
           "pdf_workers": 4,
           "launch_stagger_seconds": 20.0,
@@ -2755,6 +2766,9 @@
           "exchanges": null,
           "instrument_ids": null,
           "st_inclusion_policy": "all_active_st",
+          "include_delisted_backfill": false,
+          "include_correction_notices": true,
+          "include_prior_year_revisions": true,
           "skip_existing": true,
           "dry_run": false,
           "progress_interval_seconds": 1800.0,
@@ -2763,8 +2777,7 @@
           "max_consecutive_failures": 10,
           "ocr_fallback_enabled": true,
           "max_runtime_seconds": 864000
-        },
-        "category": "manual_ops"
+        }
       },
       "smart_fill_gaps": {
         "enabled": true,
