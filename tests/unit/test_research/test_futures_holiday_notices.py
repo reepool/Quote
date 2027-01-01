@@ -596,3 +596,161 @@ def test_dce_and_czce_adopt_2027_inline_html_shfe_notice_without_probing(monkeyp
         assert stored["is_trading_day"] is False
         assert stored["metadata"]["adopted_from_exchange"] == "SHFE"
         assert stored["evidence_url"] == "https://example.test/shfe-2027"
+
+
+WAF_SHELL_HTML = (
+    "<!DOCTYPE html><html><head><meta charset='utf-8'>"
+    "<title>WEB 应用防火墙</title>"
+    "<style>#captcha,#js-challenge,#slider{display:none}</style>"
+    "</head><body><div class='sliderContainer'></div></body></html>"
+)
+
+
+def test_read_holiday_page_rejects_waf_challenge_shell(monkeypatch, tmp_path):
+    import pytest
+    from research.providers.official_futures_calendar import (
+        OfficialFuturesCalendarProvider,
+        OfficialFuturesCalendarSourceUnavailable,
+    )
+
+    class FakeResponse:
+        text = WAF_SHELL_HTML
+        encoding = "utf-8"
+        apparent_encoding = "utf-8"
+
+        def raise_for_status(self):
+            return None
+
+    monkeypatch.setattr(
+        "research.providers.official_futures_calendar.create_requests_session",
+        lambda **kwargs: object(),
+    )
+    monkeypatch.setattr(
+        "research.providers.official_futures_calendar.request_get",
+        lambda url, **kwargs: FakeResponse(),
+    )
+    provider = OfficialFuturesCalendarProvider(_config(tmp_path))
+
+    with pytest.raises(OfficialFuturesCalendarSourceUnavailable, match="WAF challenge"):
+        provider._read_holiday_page("http://www.ine.cn/services/calenderandholidays/holiday/")
+
+
+def test_fetch_holiday_notice_text_falls_back_to_notice_url_when_listing_hits_waf(
+    monkeypatch,
+    tmp_path,
+):
+    from research.providers.official_futures_calendar import (
+        OfficialFuturesCalendarProvider,
+        OfficialFuturesCalendarSourceUnavailable,
+    )
+
+    config = _config(tmp_path)
+    config.modules["commodity_market_data"]["trading_day_governance"]["holiday_notices"] = {
+        "enabled": True,
+        "exchanges": {
+            "GFEX": {
+                "listing_url": "https://example.test/gfex-list",
+                "notice_url": "https://example.test/gfex-2027",
+            }
+        },
+    }
+    calls = []
+
+    def _fake_read(self, url):
+        calls.append(url)
+        if url == "https://example.test/gfex-list":
+            raise OfficialFuturesCalendarSourceUnavailable(
+                f"holiday notice page blocked by WAF challenge: {url}"
+            )
+        return INLINE_HTML_NOTICE_2027
+
+    monkeypatch.setattr(OfficialFuturesCalendarProvider, "_read_holiday_page", _fake_read)
+    fetched = OfficialFuturesCalendarProvider(config).fetch_holiday_notice_text("GFEX")
+
+    assert calls == ["https://example.test/gfex-list", "https://example.test/gfex-2027"]
+    assert fetched["exchange"] == "GFEX"
+    assert fetched["url"] == "https://example.test/gfex-2027"
+    assert fetched["text"] == INLINE_HTML_NOTICE_2027
+
+
+def test_ine_waf_challenge_falls_back_to_shfe_without_writing_review_required(monkeypatch, tmp_path):
+    config = _config(tmp_path)
+    governance = config.modules["commodity_market_data"]["trading_day_governance"]
+    governance["enabled_exchanges"] = ["SHFE", "INE"]
+    governance["holiday_notices"] = {
+        "enabled": True,
+        "exchanges": {
+            "SHFE": {"listing_url": "https://example.test/shfe-2027"},
+            "INE": {
+                "listing_url": "http://www.ine.cn/services/calenderandholidays/holiday/",
+                "adopt_notice_from": "SHFE",
+            },
+        },
+    }
+    governance["publication_policy"]["exchanges"]["INE"] = {
+        "timezone": "Asia/Shanghai",
+        "cutoff": "18:00",
+    }
+    config.modules["commodity_market_data"]["sources"]["exchange_official"]["enabled_exchanges"] = [
+        "SHFE",
+        "INE",
+    ]
+    storage = FuturesStorageManager(config)
+    storage.initialize()
+    FuturesTradingDayGovernanceService(
+        storage,
+        config.modules["commodity_market_data"],
+    ).apply_holiday_notice_text(
+        exchange="SHFE",
+        url="https://example.test/shfe-2027",
+        text=INLINE_HTML_NOTICE_2027,
+    )
+
+    class FakeResponse:
+        text = WAF_SHELL_HTML
+        encoding = "utf-8"
+        apparent_encoding = "utf-8"
+
+        def raise_for_status(self):
+            return None
+
+    probed = []
+
+    def _probe(self, exchange, trade_date):
+        probed.append((exchange, trade_date))
+        raise AssertionError(f"{exchange} {trade_date} should not be probed")
+
+    monkeypatch.setattr(
+        "research.providers.official_futures_calendar.create_requests_session",
+        lambda **kwargs: object(),
+    )
+    monkeypatch.setattr(
+        "research.providers.official_futures_calendar.request_get",
+        lambda url, **kwargs: FakeResponse(),
+    )
+    monkeypatch.setattr(
+        "research.providers.official_futures.OfficialFuturesMarketDataProvider.probe_exchange_trading_day",
+        _probe,
+    )
+
+    # Confirm the real provider raises WAF error on INE listing_url and backfill adopts SHFE cleanly.
+    result = FuturesOfficialCalendarBackfillService(
+        storage,
+        config,
+        config.modules["commodity_market_data"],
+        now_provider=lambda: datetime(2027, 1, 1, 21, 30, tzinfo=ZoneInfo("Asia/Shanghai")),
+    ).run(exchanges=["INE"], start_date="2027-01-01", end_date="2027-01-01")
+
+    assert result["status"] == "success"
+    assert probed == []
+    ine_notices = storage.list_calendar_notices(exchange="INE")
+    assert len(ine_notices) == 1
+    assert ine_notices[0]["parse_status"] == "parsed"
+    assert ine_notices[0]["url"] == "https://example.test/shfe-2027"
+    assert ine_notices[0]["metadata"]["adopted_from_exchange"] == "SHFE"
+    assert storage.list_manual_calendar_reviews(exchange="INE") == []
+    stored = storage.list_calendar_days(exchange="INE", start_date="2027-01-01", end_date="2027-01-01")[0]
+    assert stored["is_trading_day"] is False
+    assert stored["metadata"]["adopted_from_exchange"] == "SHFE"
+    assert stored["evidence_url"] == "https://example.test/shfe-2027"
+    assert "INE未发现新年度休市安排" in (result["exchanges"][0]["holiday_notice"]["warning"] or "")

@@ -671,7 +671,8 @@
             "listing_url": "https://www.shfe.com.cn/services/calenderandholidays/holiday/"
           },
           "INE": {
-            "listing_url": "http://www.ine.cn/services/calenderandholidays/holiday/"
+            "listing_url": "http://www.ine.cn/services/calenderandholidays/holiday/",
+            "adopt_notice_from": "SHFE"
           },
           "DCE": {
             "adopt_notice_from": "SHFE",

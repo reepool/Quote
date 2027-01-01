@@ -17,6 +17,9 @@ from research.futures_market_data import (
     FuturesTradingCalendarDay,
     _date_key,
 )
+from research.providers.official_futures_pkg.html_helpers import (
+    _looks_like_waf_challenge,
+)
 from utils.config_manager import ResearchConfig
 from utils.date_utils import get_shanghai_time
 from utils.http_transport import HttpTlsConfig, create_requests_session, request_get
@@ -164,13 +167,22 @@ class OfficialFuturesCalendarProvider:
             raise OfficialFuturesCalendarSourceUnavailable(
                 f"missing holiday notice URL for {exchange_key}"
             )
+        page_text = ""
         if page_url:
-            page_text = self._read_holiday_page(page_url)
-            selected = select_holiday_notice_target(page_text, page_url)
-            document_url = selected["url"]
-            document_text = page_text if document_url == page_url else self._read_holiday_page(document_url)
-            if parse_holiday_notice_text(document_text).get("confident"):
-                return {"exchange": exchange_key, "url": document_url, "text": document_text}
+            try:
+                page_text = self._read_holiday_page(page_url)
+                selected = select_holiday_notice_target(page_text, page_url)
+                document_url = selected["url"]
+                document_text = (
+                    page_text
+                    if document_url == page_url
+                    else self._read_holiday_page(document_url)
+                )
+                if parse_holiday_notice_text(document_text).get("confident"):
+                    return {"exchange": exchange_key, "url": document_url, "text": document_text}
+            except OfficialFuturesCalendarSourceUnavailable:
+                if not fallback_url:
+                    raise
         if fallback_url:
             fallback_text = self._read_holiday_page(fallback_url)
             return {"exchange": exchange_key, "url": fallback_url, "text": fallback_text}
@@ -186,7 +198,12 @@ class OfficialFuturesCalendarProvider:
         )
         response.raise_for_status()
         response.encoding = response.apparent_encoding or response.encoding or "utf-8"
-        return response.text
+        text = response.text
+        if _looks_like_waf_challenge(text):
+            raise OfficialFuturesCalendarSourceUnavailable(
+                f"holiday notice page blocked by WAF challenge: {url}"
+            )
+        return text
 
 
 def _extract_structured_calendar_rows(payload: Dict[str, Any]) -> List[Dict[str, Any]]:
