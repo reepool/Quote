@@ -1052,3 +1052,65 @@ def plan_same_year_revision(
         asset_decision_id=asset_decision_id,
         pre_reanchor_provenance=pre_provenance,
     )
+
+
+def anchor_new_evidence_dict(
+    raw_ev: Mapping[str, Any],
+    pages_by_num: Mapping[int, str],
+    *,
+    default_doc_version: str | None = None,
+) -> dict[str, Any]:
+    """Locally fill exact ``start``/``end`` offsets when LLM returns verbatim ``quote`` only."""
+    ev_dict = dict(raw_ev)
+    if not ev_dict.get("document_version") and default_doc_version:
+        ev_dict["document_version"] = default_doc_version
+    if not ev_dict.get("section_path"):
+        ev_dict["section_path"] = ["修订摘录"]
+    raw_spans = ev_dict.get("source_spans") or ()
+    anchored_spans: list[dict[str, Any]] = []
+    for sp in raw_spans:
+        sd = dict(sp)
+        pno, quote = sd.get("page"), sd.get("quote")
+        if isinstance(pno, int) and pno in pages_by_num and isinstance(quote, str) and quote:
+            ptxt = pages_by_num[pno]
+            st, en = sd.get("start"), sd.get("end")
+            if not (isinstance(st, int) and isinstance(en, int) and 0 <= st < en and ptxt[st:en] == quote):
+                idx = ptxt.find(quote)
+                if idx >= 0:
+                    sd["start"], sd["end"] = idx, idx + len(quote)
+        anchored_spans.append(sd)
+    if raw_spans:
+        ev_dict["source_spans"] = anchored_spans
+    if not ev_dict.get("physical_pages") and anchored_spans:
+        ev_dict["physical_pages"] = sorted({int(s["page"]) for s in anchored_spans if isinstance(s.get("page"), int)})
+    return ev_dict
+
+
+def bounded_source_pages(
+    pages: Sequence[Mapping[str, Any]],
+    target_pages: set[int],
+    *,
+    priority_pages: set[int] | None = None,
+    max_pages: int = 25,
+    max_chars: int = 80_000,
+) -> list[dict[str, Any]]:
+    """Select bounded ``[{page, text}]`` slice around ``target_pages`` (prioritizing failed/affected pages)."""
+    prio = priority_pages or set()
+    all_wanted = target_pages | prio
+    if all_wanted:
+        prio_picked = [p for p in pages if int(p.get("page", p.get("page_number", 0))) in prio]
+        rest_picked = [p for p in pages if int(p.get("page", p.get("page_number", 0))) in (target_pages - prio)]
+        picked = sorted((prio_picked + rest_picked)[:max_pages], key=lambda p: int(p.get("page", p.get("page_number", 0))))
+    else:
+        picked = list(pages[:10])
+    out: list[dict[str, Any]] = []
+    used = 0
+    for p in picked:
+        txt = str(p.get("text") or "")
+        rem = max_chars - used
+        if rem <= 0:
+            break
+        chunk = txt[:rem]
+        out.append({"page": int(p.get("page", p.get("page_number", 0))), "text": chunk})
+        used += len(chunk)
+    return out

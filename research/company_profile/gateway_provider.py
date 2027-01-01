@@ -285,11 +285,12 @@ class CommonGatewaySemanticProvider:
                 prompt_version=prompt_version,
             )
         elif purpose == "repair_profile_workpaper":
-            from .workpaper import workpaper_repair_wire_schema
+            from .workpaper import WorkpaperRepairResponse, workpaper_repair_wire_schema
 
-            wire_schema = workpaper_repair_wire_schema(
-                business_role_policy=role_policy, prompt_version=prompt_version
-            )
+            if isinstance(response_model, type) and issubclass(response_model, WorkpaperRepairResponse):
+                wire_schema = workpaper_repair_wire_schema(
+                    business_role_policy=role_policy, prompt_version=prompt_version
+                )
         from .workpaper_semantic_policy import (
             SEMANTIC_BOUNDARY_FLAG,
             resolve_semantic_boundary_policy,

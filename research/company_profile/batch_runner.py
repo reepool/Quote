@@ -601,7 +601,7 @@ def format_batch_progress_message(snapshot: Mapping[str, Any]) -> str:
         from .change_triage import format_triage_summary_lines
 
         lines.extend(format_triage_summary_lines(snapshot))
-    if snapshot.get("fiscal_years") or snapshot.get("mode_counts") or snapshot.get("auto_revisions_summary"):
+    if snapshot.get("fiscal_years") or snapshot.get("mode_counts") or snapshot.get("auto_revisions_summary") or snapshot.get("revisions_summary") or snapshot.get("reconciliation_summary"):
         from .batch_auto_orchestrator import format_orchestration_summary_lines
 
         lines.extend(format_orchestration_summary_lines(snapshot))
@@ -749,7 +749,7 @@ async def run_company_profile_annual_batch(
         acquired, holder = batch_lock.acquire(run_id=batch_run_id, fiscal_years=target_fys)
         if not acquired:
             msg = format_skipped_lock_message(holder, run_id=batch_run_id, fiscal_years=target_fys)
-            if progress_callback is not None:
+            if notify_on_complete and progress_callback is not None:
                 with contextlib.suppress(Exception):
                     maybe = progress_callback(msg)
                     if asyncio.iscoroutine(maybe) or isinstance(maybe, Awaitable):

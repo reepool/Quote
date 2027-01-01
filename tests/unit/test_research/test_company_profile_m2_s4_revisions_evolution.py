@@ -1137,3 +1137,131 @@ def test_r1_partial_reanchor_preserves_prior_pages_disambiguated_evidence(tmp_pa
     assert res.status == "completed"
     assert res.actual_mode == "R1"
     assert res.reason is None
+
+
+def test_audit_fix_1_a3_r1_s4b_context_and_quote_anchoring(tmp_path):
+    """Audit-Fix-1 A3: R1/S4b supply bounded source context, anchor verbatim quotes, reject forged quotes."""
+    from research.company_profile.revision_executor import execute_s4b_correction_addendum
+
+    out = tmp_path / "out_a3"
+    w = CompanyProfileResearchWriter(out)
+    base_rec = _make_base_record(w, work_id="w-a3-base")
+    orig_pages = list(PAGES)
+    # Add 2 unaffected facts so modifying 1 revenue fact stays <= 30% (Mode R1, not broad F1).
+    ev0_id = base_rec.workpaper.evidence[0].evidence_id
+    wp_d = base_rec.workpaper.model_dump(mode="json")
+    wp_d["elements"]["business_structure"]["facts"].extend([
+        {"fact_id": "bs-extra-1", "text": "提供结算服务。", "subject_scope": "consolidated_group", "period": "2025", "evidence_ids": [ev0_id], "metrics": []},
+        {"fact_id": "bs-extra-2", "text": "经营受利率环境影响。", "subject_scope": "consolidated_group", "period": "2025", "evidence_ids": [ev0_id], "metrics": []},
+    ])
+    wp_d["quality_review"] = None
+    base_rec = base_rec.model_copy(update={"workpaper": CompanyProfileWorkpaper.model_validate(wp_d)})
+    w.persist(base_rec)
+
+    # Modify page 3 so revenue quote fails reanchor and triggers Mode R1.
+    p3_new = orig_pages[2]["text"].replace("100.00", "118.00（更正）")
+    new_pages = [orig_pages[0], orig_pages[1], {"page": 3, "text": p3_new}, orig_pages[3]]
+    cons = consolidate_prior_snapshot_for_revision([base_rec], base_rec, record_identity_fn=_record_processing_identity)
+    new_rep = base_rec.report.model_copy(
+        update={"document_version": "h-a3-new", "document_type": "annual_report_correction", "published_at": "2026-07-02T00:00:00+00:00"}
+    )
+
+    seen_calls: list[tuple[str, dict[str, Any]]] = []
+    verbatim_quote = "营业收入    118.00（更正）    90.00"
+
+    class _ContextSpyProvider:
+        def __init__(self, quote_to_return: str) -> None:
+            self._quote = quote_to_return
+
+        def repair(self, payload: dict[str, Any]) -> dict[str, Any]:
+            seen_calls.append(("repair", payload))
+            return {
+                "new_evidence": [{
+                    "evidence_id": "ev-a3-new",
+                    "section_path": ["第三节 经营分析"],
+                    "source_spans": [{"page": 3, "quote": self._quote}],  # NO start/end!
+                }],
+                "updated_facts": [{
+                    "element": "scale_and_mix",
+                    "fact": {
+                        "fact_id": payload["affected_fact_ids"][0],
+                        "text": f"修订后：{self._quote}",
+                        "subject_scope": "consolidated_group",
+                        "period": "2025",
+                        "evidence_ids": ["ev-a3-new"],
+                        "metrics": [],
+                    },
+                }],
+            }
+
+        def verify(self, payload: dict[str, Any]) -> dict[str, Any]:
+            seen_calls.append(("verify", payload))
+            return {"accepted_fact_ids": [payload["patch_summary"][0]["fact"]["fact_id"]]}
+
+    # 1) Verbatim quote-only evidence anchors cleanly and R1 succeeds with full context.
+    good_res = run_same_year_revision(
+        cons, new_report=new_rep, prior_pages=orig_pages, new_pages=new_pages,
+        writer=w, provider=_ContextSpyProvider(verbatim_quote),
+    )
+    assert good_res.status == "completed" and good_res.actual_mode == "R1", good_res.reason
+    rep_p = next(p for s, p in seen_calls if s == "repair")
+    ver_p = next(p for s, p in seen_calls if s == "verify")
+    assert "affected_facts" in rep_p and rep_p["source_pages"] and "available_evidence_ids" in rep_p
+    assert ver_p["new_evidence"] and ver_p["source_pages"]
+
+    # 2) Forged non-verbatim quote MUST fail validation and escalate to F1.
+    forged_res = run_same_year_revision(
+        cons, new_report=new_rep, prior_pages=orig_pages, new_pages=new_pages,
+        writer=w, provider=_ContextSpyProvider("报告中不存在的伪造引文9999亿元"),
+    )
+    assert forged_res.status == "escalated_to_f1" and forged_res.actual_mode == "F1"
+
+    # 3) S4b sends existing_facts + notice_pages and auto-anchors verbatim addendum quote.
+    notice_pages = [{"page": 1, "text": "关于2025年年度报告更正公告：现将主营业务收入更正为120亿元，请投资者注意。"}]
+    s4b_calls: list[tuple[str, dict[str, Any]]] = []
+    from research.company_profile.workpaper_validation import workpaper_elements
+
+    target_fid = next(iter(f.fact_id for e in workpaper_elements(cons.paper).values() for f in e.facts))
+
+    class _S4bSpyProvider:
+        def repair(self, payload: dict[str, Any]) -> dict[str, Any]:
+            s4b_calls.append(("repair", payload))
+            return {
+                "new_evidence": [{
+                    "evidence_id": "ev-s4b-quote",
+                    "section_path": ["更正公告"],
+                    "source_spans": [{"page": 1, "quote": "主营业务收入更正为120亿元"}],
+                }],
+                "updated_facts": [{
+                    "element": "scale_and_mix",
+                    "fact": {
+                        "fact_id": target_fid,
+                        "text": "更正公告披露主营业务收入更正为120亿元。",
+                        "subject_scope": "consolidated_group",
+                        "period": "2025",
+                        "evidence_ids": ["ev-s4b-quote"],
+                        "metrics": [],
+                    },
+                }],
+            }
+
+        def verify(self, payload: dict[str, Any]) -> dict[str, Any]:
+            s4b_calls.append(("verify", payload))
+            return {"accepted_fact_ids": [target_fid]}
+
+    s4b_res = execute_s4b_correction_addendum(
+        cons,
+        notice={
+            "announcement_id": "ann-a3-1",
+            "content_hash": "hash-a3-notice-01",
+            "published_at": "2026-07-05T00:00:00+00:00",
+            "title": "2025年年度报告更正公告",
+        },
+        primary_pages=orig_pages,
+        notice_pages=notice_pages,
+        provider=_S4bSpyProvider(),
+        writer=w,
+    )
+    assert s4b_res.status == "completed" and s4b_res.actual_mode == "R1", s4b_res.reason
+    s4b_rep = next(p for s, p in s4b_calls if s == "repair")
+    assert s4b_rep["existing_facts"] and s4b_rep["notice_pages"]

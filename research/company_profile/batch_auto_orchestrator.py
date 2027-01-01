@@ -33,7 +33,7 @@ from decimal import Decimal
 from pathlib import Path
 from typing import Any
 
-from pydantic import BaseModel, ConfigDict
+from pydantic import BaseModel, ConfigDict, Field
 
 from utils.date_utils import get_shanghai_time
 from utils.llm.budget import (
@@ -326,105 +326,97 @@ def normalize_change_tiers(value: Any) -> frozenset[str] | None:
 
 class _RevisionPatchModel(BaseModel):
     model_config = ConfigDict(extra="allow")
-    new_evidence: list[dict[str, Any]] = []
-    updated_facts: list[dict[str, Any]] = []
-    added_facts: list[dict[str, Any]] = []
-    withdraw_fact_ids: list[str] = []
+    new_evidence: list[dict[str, Any]] = Field(default_factory=list, description="Verbatim quotes: [{evidence_id, section_path, source_spans: [{page, quote}]}]")
+    updated_facts: list[dict[str, Any]] = Field(default_factory=list, description="Updated facts: [{element, fact: {fact_id, text, period, subject_scope, evidence_ids, metrics}}]")
+    added_facts: list[dict[str, Any]] = Field(default_factory=list, description="Added facts: [{element, fact: {fact_id, text, period, subject_scope, evidence_ids, metrics}}]")
+    withdraw_fact_ids: list[str] = Field(default_factory=list, description="Fact IDs to withdraw")
 
 
 class _RevisionVerifyModel(BaseModel):
     model_config = ConfigDict(extra="allow")
-    accepted_fact_ids: list[str] = []
-    rejected_fact_ids: list[str] = []
-    notes: list[str] = []
+    accepted_fact_ids: list[str] = Field(default_factory=list, description="Fact IDs verified consistent with source_pages")
+    rejected_fact_ids: list[str] = Field(default_factory=list, description="Fact IDs failing source verification")
+    notes: list[str] = Field(default_factory=list, description="Verification notes")
 
 
 class RevisionAndReconcileProvider:
     """Bounded ``LlmClient`` + ``CommonGatewaySemanticProvider`` adapter for ``R1`` / S4b / reconcile."""
 
     def __init__(
-        self,
-        llm_config: Any,
-        *,
-        mode: str = "R1",
-        report: Any = None,
-        document_version: str = "",
-        ledger_path: Path,
-        approval_reference: str = "auto_batch:company_profile_annual_batch_sync",
-        extract_profile: str = _DEFAULT_EXTRACT_PROFILE,
-        review_profile: str = _DEFAULT_REVIEW_PROFILE,
+        self, llm_config: Any, *, mode: str = "R1", report: Any = None, document_version: str = "",
+        ledger_path: Path, approval_reference: str = "auto_batch:company_profile_annual_batch_sync",
+        extract_profile: str = _DEFAULT_EXTRACT_PROFILE, review_profile: str = _DEFAULT_REVIEW_PROFILE,
     ) -> None:
+        import asyncio
         from .gateway_provider import CommonGatewaySemanticProvider
         from .task_entry import _build_task_llm_client
 
         b = budget_for_mode(mode)
         ledger_path.parent.mkdir(parents=True, exist_ok=True)
         self._budget = LlmRunBudget(
-            deadline=time.monotonic() + float(b["seconds"]),
-            prices={},
-            max_tokens=int(b["tokens"]),
-            max_requests=int(b["physical_requests"]),
-            max_cost_cny=Decimal(str(b["priced_cost_cny"])),
-            ledger_path=ledger_path,
-            billing_mode=DEVELOPMENT_UNPRICED_BILLING,
-            recovery_policy=LogicalRecoveryPolicy(
-                int(b["recoveries"]), int(b["max_per_logical_request"])
-            ),
+            deadline=time.monotonic() + float(b["seconds"]), prices={}, max_tokens=int(b["tokens"]),
+            max_requests=int(b["physical_requests"]), max_cost_cny=Decimal(str(b["priced_cost_cny"])),
+            ledger_path=ledger_path, billing_mode=DEVELOPMENT_UNPRICED_BILLING,
+            recovery_policy=LogicalRecoveryPolicy(int(b["recoveries"]), int(b["max_per_logical_request"])),
             run_authorization=_RUN_AUTHORIZATION,
         )
+        self._runner: asyncio.Runner | None = asyncio.Runner()
         self._client = _build_task_llm_client(llm_config, physical_budget=self._budget)
         self._gw = CommonGatewaySemanticProvider(
-            client=self._client,
-            profile=extract_profile,
-            max_output_tokens=12000,
-            timeout_seconds=float(b["logical_seconds"]),
+            client=self._client, profile=extract_profile, max_output_tokens=12000,
+            timeout_seconds=float(b["logical_seconds"]), runner=self._runner,
             execution_authorization={
-                "status": "authorized",
-                "approval_reference": approval_reference,
-                "document_version": document_version,
+                "status": "authorized", "approval_reference": approval_reference, "document_version": document_version,
             },
         )
-        self._report = report
-        self._extract_profile = extract_profile
-        self._review_profile = review_profile
+        self._report, self._doc_ver = report, document_version
+        self._extract_profile, self._review_profile = extract_profile, review_profile
         self._logical_seconds = float(b["logical_seconds"])
+
+    def _req_tag(self, payload: Mapping[str, Any]) -> str:
+        ver_tag = str(self._doc_ver or "")[:12] or "nov"
+        nt = str(payload.get("announcement_id") or payload.get("notice_document_version") or "")[:12]
+        return f"{payload.get('instrument_id', 'unknown')}-{ver_tag}" + (f"-{nt}" if nt else "")
 
     def repair(self, payload: dict[str, Any]) -> dict[str, Any]:
         resp = self._gw.workpaper_request(
-            request_id=f"auto-s4-repair-{payload.get('instrument_id', 'unknown')}",
-            purpose="repair_profile_workpaper",
-            report=self._report,
-            payload=payload,
+            request_id=f"auto-s4-repair-{self._req_tag(payload)}", purpose="repair_profile_workpaper",
+            report=self._report, payload=payload,
             instructions=(
-                "Patch only affected facts using verbatim quotes from the supplied source. "
-                "Return JSON with keys new_evidence, updated_facts, added_facts, withdraw_fact_ids."
+                "Patch only affected facts using verbatim quotes from source_pages/notice_pages. Return JSON with: "
+                "new_evidence ([{evidence_id, section_path, source_spans: [{page, quote}]}] verbatim from source), "
+                "updated_facts/added_facts ([{element, fact: {fact_id, text, period, subject_scope, evidence_ids, metrics}}]), "
+                "withdraw_fact_ids (list of fact_id strings)."
             ),
-            response_model=_RevisionPatchModel,
-            max_output_tokens=12000,
-            timeout_seconds=self._logical_seconds,
-            profile_override=self._extract_profile,
+            response_model=_RevisionPatchModel, max_output_tokens=12000,
+            timeout_seconds=self._logical_seconds, profile_override=self._extract_profile,
         )
         return dict(resp.get("response_payload") or resp)
 
     def verify(self, payload: dict[str, Any]) -> dict[str, Any]:
         resp = self._gw.workpaper_request(
-            request_id=f"auto-s4-verify-{payload.get('instrument_id', 'unknown')}",
-            purpose="verify_profile_workpaper_repair",
-            report=self._report,
-            payload=payload,
+            request_id=f"auto-s4-verify-{self._req_tag(payload)}", purpose="verify_profile_workpaper_repair",
+            report=self._report, payload=payload,
             instructions=(
-                "Independently verify patched facts against supplied evidence. "
-                "Return JSON with keys accepted_fact_ids, rejected_fact_ids, notes."
+                "Independently verify updated_facts, added_facts and new_evidence against source_pages/notice_text "
+                "and return JSON with accepted_fact_ids, rejected_fact_ids, notes."
             ),
-            response_model=_RevisionVerifyModel,
-            max_output_tokens=8192,
-            timeout_seconds=self._logical_seconds,
-            profile_override=self._review_profile,
+            response_model=_RevisionVerifyModel, max_output_tokens=8192,
+            timeout_seconds=self._logical_seconds, profile_override=self._review_profile,
         )
         return dict(resp.get("response_payload") or resp)
 
     def usage_snapshot(self) -> dict[str, Any]:
         return dict(self._budget.snapshot())
+
+    def close(self) -> None:
+        runner, self._runner = self._runner, None
+        if runner is not None:
+            try:
+                runner.run(self._client.close())
+            finally:
+                with contextlib.suppress(Exception):
+                    runner.close()
 
     async def aclose(self) -> None:
         await self._client.close()
@@ -434,8 +426,7 @@ class _LazyRevisionProvider:
     """Defer ``LlmClient`` & ``budget.json`` creation until ``repair``/``verify`` actually runs."""
 
     def __init__(self, factory: Callable[[], RevisionAndReconcileProvider]) -> None:
-        self._factory = factory
-        self._inner: RevisionAndReconcileProvider | None = None
+        self._factory, self._inner = factory, None
 
     def _get(self) -> RevisionAndReconcileProvider:
         if self._inner is None:
@@ -450,6 +441,10 @@ class _LazyRevisionProvider:
 
     def usage_snapshot(self) -> dict[str, Any]:
         return self._inner.usage_snapshot() if self._inner is not None else {}
+
+    def close(self) -> None:
+        if self._inner is not None:
+            self._inner.close()
 
     async def aclose(self) -> None:
         if self._inner is not None:
@@ -844,6 +839,7 @@ def run_auto_revision_prepass(
             include_correction_notices=include_correction_notices,
             include_prior_year_revisions=include_prior_year_revisions,
         )
+        counts["skipped_current"] += int(disc.get("skipped_current") or 0)
         for item in disc.get("pending_full_revisions") or ():
             if max_items > 0 and executed_items >= max_items:
                 break
@@ -992,7 +988,7 @@ def run_auto_revision_prepass(
                     _get_cfg(),
                     mode="R1",
                     report=root.report,
-                    document_version=str(notice.get("content_hash") or ""),
+                    document_version=root.report.document_version,
                     ledger_path=checkpoint_root / "revisions" / f"{code}-{row_fy}-s4b" / "budget.json",
                 )
                 active_provider = owned_s4b
@@ -1083,9 +1079,11 @@ def _candidate_from_revision_item(
     )
 
 
-def _close_provider_sync(provider: RevisionAndReconcileProvider) -> None:
+def _close_provider_sync(provider: Any) -> None:
+    if hasattr(provider, "close") and callable(provider.close):
+        provider.close()
+        return
     import asyncio
-
     try:
         asyncio.run(provider.aclose())
     except RuntimeError:
@@ -1175,6 +1173,15 @@ def format_orchestration_summary_lines(snapshot: Mapping[str, Any]) -> list[str]
             f"S4预通道: R0 `{rev_sum.get('completed_r0', 0)}` | R1 `{rev_sum.get('completed_r1', 0)}` | "
             f"S4b `{rev_sum.get('s4b_completed', 0)}` | 升F1 `{rev_sum.get('escalated_f1', 0)}`"
         )
+    rv = snapshot.get("revisions_summary")
+    if isinstance(rv, Mapping) and rv:
+        if rv.get("dry_run"):
+            lines.append(f"修订扫描(预演): 待修全文 `{rv.get('pending_full_revision_count', 0)}` | 独立更正 `{rv.get('pending_standalone_notice_count', 0)}` | 已最新 `{rv.get('skipped_current', 0)}`")
+        else:
+            lines.append(f"修订执行: 待修全文 `{rv.get('pending_full_revision_count', 0)}` | R0 `{rv.get('executed_r0_count', 0)}` | R1 `{rv.get('executed_r1_count', 0)}` | S4b `{int((rv.get('summary') or {}).get('s4b_completed', 0))}` | 升F1 `{rv.get('escalated_f1_count', 0)}` | 已最新 `{rv.get('skipped_current', 0)}`")
+    rc = snapshot.get("reconciliation_summary")
+    if isinstance(rc, Mapping) and rc:
+        lines.append(f"跨期对账: 候选 `{rc.get('candidate_count', 0)}` | 已补跑 `{rc.get('reconciled_count', 0)}` | 已最新 `{rc.get('skipped_up_to_date', 0)}` | 失败 `{rc.get('failed_count', 0)}`")
     recon_fail = int(snapshot.get("reconciliation_failed_count", 0) or 0)
     if recon_fail:
         lines.append(f"跨期对账待补跑: `{recon_fail}` (`failed_pending_retry`)")
@@ -1280,7 +1287,7 @@ def run_revisions_only_multi_fy(
             "fiscal_years": list(target_fys), "dry_run": False,
             "pending_full_revision_count": len(pre.outcomes) + int(pre.summary.get("escalated_f1", 0)),
             "pending_standalone_notice_count": int(pre.summary.get("s4b_completed", 0)) + int(pre.summary.get("s4b_pending_escalation", 0)),
-            "skipped_current": 0, "executed_r0_count": int(pre.summary.get("completed_r0", 0)),
+            "skipped_current": int(pre.summary.get("skipped_current", 0)), "executed_r0_count": int(pre.summary.get("completed_r0", 0)),
             "executed_r1_count": int(pre.summary.get("completed_r1", 0)),
             "escalated_f1_count": int(pre.summary.get("escalated_f1", 0)), "summary": pre.summary,
         }

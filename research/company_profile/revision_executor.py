@@ -28,6 +28,8 @@ from .record_models import CompanyProfileRuntimeRecordV3
 from .revision_diff import (
     ConsolidatedPriorSnapshot,
     RevisionPlan,
+    anchor_new_evidence_dict,
+    bounded_source_pages,
     discover_correction_notices,
     extract_native_and_layout_pages_for_revision,
     load_applied_addendum_keys,
@@ -384,14 +386,22 @@ def _apply_patch_operations(
     prior_use_decisions: Mapping[str, WorkpaperUseDecision],
     addendum_announcement_id: str | None = None,
     addendum_doc_version: str | None = None,
+    source_pages: Sequence[Mapping[str, Any]] | None = None,
+    default_doc_version: str | None = None,
 ) -> tuple[set[str], list[str], dict[str, WorkpaperFact]]:
     """Apply ``updates``, ``additions``, ``withdrawals`` cleanly and check source numbers."""
     modified_or_added_fids: set[str] = set()
     affected_use_notices: list[str] = []
     verified_candidates: dict[str, WorkpaperFact] = {}
+    pages_by_num = (
+        {int(p.get("page", p.get("page_number", 0))): str(p.get("text") or "") for p in source_pages}
+        if source_pages else {}
+    )
 
     def _register_new_ev(raw_ev: Mapping[str, Any]) -> WorkpaperEvidence:
-        ev_dict = dict(raw_ev)
+        ev_dict = anchor_new_evidence_dict(
+            raw_ev, pages_by_num, default_doc_version=(addendum_doc_version or default_doc_version)
+        )
         if addendum_announcement_id and addendum_doc_version:
             ev_dict["evidence_source_kind"] = "correction_addendum"
             ev_dict["addendum_announcement_id"] = addendum_announcement_id
@@ -521,6 +531,26 @@ def execute_mode_r1_targeted_patch(
         base_ev_list = list(ev_re or ())
     ev_by_id = {e.evidence_id: e for e in base_ev_list}
 
+    affected_id_set = set(plan.affected_fact_ids)
+    affected_facts = [
+        {"element": ename, "fact": f.model_dump(mode="json")}
+        for ename, elem in workpaper_elements(old_paper).items()
+        for f in elem.facts if f.fact_id in affected_id_set
+    ]
+    target_pgs: set[int] = set()
+    priority_pgs: set[int] = set()
+    changed_sid_set = set(plan.changed_section_ids) | {plan.section_id_map[s] for s in plan.changed_section_ids if s in plan.section_id_map}
+    for sec in (plan.reanchored_sections or old_paper.reading_scope.sections):
+        if sec.section_id in changed_sid_set:
+            target_pgs.update(range(int(sec.start_page), int(sec.end_page) + 1))
+    old_ev_lookup = {e.evidence_id: e for e in old_paper.evidence}
+    for fail in plan.reanchor_failures:
+        fev = old_ev_lookup.get(str(fail.get("evidence_id") or ""))
+        if fev is not None:
+            for sp in fev.source_spans:
+                priority_pgs.update((sp.page - 1, sp.page, sp.page + 1))
+    repair_source_pages = bounded_source_pages(new_pages, target_pgs, priority_pages=priority_pgs)
+
     llm_calls = 0
     try:
         patch_resp = _invoke_revision_provider(
@@ -530,19 +560,38 @@ def execute_mode_r1_targeted_patch(
             payload={
                 "instrument_id": new_report.instrument_id,
                 "fiscal_year": plan.fiscal_year,
+                "new_document_version": new_report.document_version,
                 "affected_fact_ids": list(plan.affected_fact_ids),
+                "affected_facts": affected_facts,
+                "available_evidence_ids": sorted(ev_by_id),
                 "changed_section_ids": list(plan.changed_section_ids),
                 "companion_notices": list(plan.companion_notices_absorbed),
+                "source_pages": repair_source_pages,
             },
         )
         llm_calls += 1
+        verify_pgs: set[int] = set()
+        for raw_ev in patch_resp.get("new_evidence") or ():
+            for sp in (raw_ev.get("source_spans") or () if isinstance(raw_ev, Mapping) else ()):
+                if isinstance(sp, Mapping) and isinstance(sp.get("page"), int):
+                    verify_pgs.add(sp["page"])
+        for grp in (patch_resp.get("updated_facts") or (), patch_resp.get("added_facts") or ()):
+            for it in grp:
+                for eid in ((it.get("fact") or {}).get("evidence_ids") or () if isinstance(it, Mapping) else ()):
+                    ev_ref = ev_by_id.get(str(eid))
+                    if ev_ref is not None:
+                        verify_pgs.update(sp.page for sp in ev_ref.source_spans)
         verify_resp = _invoke_revision_provider(
             provider,
             stage="verify",
             purpose="verify_revision_patch",
             payload={
                 "instrument_id": new_report.instrument_id,
-                "patch_summary": list((patch_resp.get("updated_facts") or ())),
+                "patch_summary": list(patch_resp.get("updated_facts") or ()),
+                "new_evidence": list(patch_resp.get("new_evidence") or ()),
+                "added_facts": list(patch_resp.get("added_facts") or ()),
+                "withdraw_fact_ids": list(patch_resp.get("withdraw_fact_ids") or ()),
+                "source_pages": bounded_source_pages(new_pages, verify_pgs),
             },
         )
         llm_calls += 1
@@ -571,6 +620,8 @@ def execute_mode_r1_targeted_patch(
             ops_payload=patch_resp,
             evidence_sources=ev_by_id,
             prior_use_decisions=prior_use_decisions,
+            source_pages=new_pages,
+            default_doc_version=new_report.document_version,
         )
     except (ValueError, KeyError, TypeError) as exc:
         return RevisionExecutionResult(
@@ -809,20 +860,45 @@ def execute_s4b_correction_addendum(
     notice_pub = str(notice["published_at"])
     notice_title = str(notice.get("title") or "年报更正公告")
 
+    existing_facts = [
+        {"element": ename, "fact_id": f.fact_id, "text": f.text[:240], "period": f.period, "subject_scope": f.subject_scope}
+        for ename, elem in workpaper_elements(old_paper).items()
+        for f in elem.facts
+    ]
+    bounded_notice_pages = [
+        {"page": int(p.get("page", p.get("page_number", 0))), "text": str(p.get("text") or "")[:6000]}
+        for p in (notice_pages or ())[:25]
+    ]
     llm_calls = 0
     try:
         patch_resp = _invoke_revision_provider(
             provider,
             stage="repair",
             purpose="patch_s4b_correction_addendum",
-            payload={"instrument_id": inst, "fiscal_year": fy, "notice_title": notice_title, "notice_text": notice_text},
+            payload={
+                "instrument_id": inst,
+                "fiscal_year": fy,
+                "notice_title": notice_title,
+                "notice_document_version": notice_hash,
+                "notice_text": notice_text[:20_000],
+                "notice_pages": bounded_notice_pages,
+                "existing_facts": existing_facts,
+            },
         )
         llm_calls += 1
         verify_resp = _invoke_revision_provider(
             provider,
             stage="verify",
             purpose="verify_s4b_correction_addendum",
-            payload={"instrument_id": inst, "updated_facts": list(patch_resp.get("updated_facts") or ())},
+            payload={
+                "instrument_id": inst,
+                "notice_document_version": notice_hash,
+                "updated_facts": list(patch_resp.get("updated_facts") or ()),
+                "new_evidence": list(patch_resp.get("new_evidence") or ()),
+                "added_facts": list(patch_resp.get("added_facts") or ()),
+                "withdraw_fact_ids": list(patch_resp.get("withdraw_fact_ids") or ()),
+                "notice_text": notice_text[:20_000],
+            },
         )
         llm_calls += 1
     except Exception as exc:  # noqa: BLE001 - provider/contract failure escalates safely to F1
@@ -862,6 +938,8 @@ def execute_s4b_correction_addendum(
             prior_use_decisions=prior_use_decisions,
             addendum_announcement_id=ann_id,
             addendum_doc_version=notice_hash,
+            source_pages=notice_pages,
+            default_doc_version=notice_hash,
         )
     except (ValueError, KeyError, TypeError) as exc:
         return RevisionExecutionResult(

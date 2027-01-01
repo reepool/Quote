@@ -731,3 +731,225 @@ def test_round2_audit_regressions_r2_a1_a2_a3(tmp_path):
         )
     assert live_r0["executed_r0_count"] == 1
     assert cfg_calls == []  # Zero LLM config loads or LlmClient constructions for R0!
+
+
+def test_audit_fix_1_a1_a2_a4_a5(tmp_path):
+    """Audit-Fix-1 offline regressions: A1 wire schema, A2 S4b auth + runner reuse, A4 notify gate, A5 summaries."""
+    import asyncio as _asyncio
+
+    from research.company_profile.batch_auto_orchestrator import (
+        BatchRunFileLock,
+        RevisionAndReconcileProvider,
+        _RevisionPatchModel,
+        format_orchestration_summary_lines,
+        run_auto_revision_prepass,
+        run_revisions_only_multi_fy,
+    )
+    from research.company_profile.batch_runner import format_batch_progress_message
+    from research.company_profile.gateway_provider import CommonGatewaySemanticProvider
+    from research.company_profile.workpaper import WorkpaperRepairResponse
+
+    # A1: non-WorkpaperRepairResponse keeps its own JSON schema; WorkpaperRepairResponse still uses wire schema.
+    captured_schemas: list[dict[str, Any]] = []
+    fake_rep = SimpleNamespace(
+        instrument_id="300068.SZ",
+        report_period="2025-12-31",
+        document_version="doc-ver-a1",
+        document_type="annual_report_correction",
+        published_at="2026-06-01T00:00:00+00:00",
+        model_dump=lambda **kw: {"instrument_id": "300068.SZ", "document_version": "doc-ver-a1"},
+    )
+    gw = CommonGatewaySemanticProvider(
+        client=SimpleNamespace(config=None),
+        profile="fake-prof",
+        max_output_tokens=1024,
+        timeout_seconds=10.0,
+    )
+    gw.offline_only = True  # type: ignore[attr-defined]
+    gw._execute_workpaper = lambda **kw: (captured_schemas.append(dict(kw["model_schema"])) or {"response_payload": {}})  # type: ignore[method-assign]
+    gw.workpaper_request(
+        request_id="req-a1-patch",
+        purpose="repair_profile_workpaper",
+        report=fake_rep,
+        payload={"instrument_id": "300068.SZ"},
+        instructions="patch",
+        response_model=_RevisionPatchModel,
+        max_output_tokens=1024,
+        timeout_seconds=10.0,
+    )
+    gw.workpaper_request(
+        request_id="req-a1-phase1",
+        purpose="repair_profile_workpaper",
+        report=fake_rep,
+        payload={"instrument_id": "300068.SZ"},
+        instructions="repair",
+        response_model=WorkpaperRepairResponse,
+        max_output_tokens=1024,
+        timeout_seconds=10.0,
+    )
+    patch_props = captured_schemas[0].get("properties", {})
+    phase1_props = captured_schemas[1].get("properties", {})
+    assert "new_evidence" in patch_props and "updated_facts" in patch_props
+    assert "repaired_facts" not in patch_props
+    assert "repaired_facts" in phase1_props
+
+    # A2a: S4b constructs RevisionAndReconcileProvider with root.report.document_version (NOT notice content_hash).
+    class _FakeClient:
+        def __init__(self) -> None:
+            self.config = SimpleNamespace(profiles={}, routes={}, is_logical_profile_enabled=lambda _p: False)
+            self.closed = 0
+
+        async def close(self) -> None:
+            self.closed += 1
+
+    out = tmp_path / "out"
+    ckpt = tmp_path / "ckpt"
+    db_dir = tmp_path / "db"
+    pdf = tmp_path / "n.pdf"
+    pdf.write_bytes(b"%PDF-1.4\n")
+    _init_db(db_dir, rows=[])
+    _persist_reviewed_record(out, work_id="w-a2a", code="300285.SZ", fy=2025, doc_ver="root-doc-hash-2025")
+    seen_s4b_auth: list[str] = []
+
+    class _SpyProv:
+        def __init__(self, _cfg: Any, **kw: Any) -> None:
+            seen_s4b_auth.append(str(kw.get("document_version") or ""))
+
+        def repair(self, payload: dict[str, Any]) -> dict[str, Any]:
+            return {"new_evidence": [], "updated_facts": [], "added_facts": [], "withdraw_fact_ids": []}
+
+        def verify(self, payload: dict[str, Any]) -> dict[str, Any]:
+            return {"accepted_fact_ids": []}
+
+        def usage_snapshot(self) -> dict[str, Any]:
+            return {}
+
+        def close(self) -> None:
+            return None
+
+    disc_s4b = {
+        "pending_full_revisions": [],
+        "pending_standalone_notices": [{
+            "instrument_id": "300285.SZ",
+            "fiscal_year": 2025,
+            "announcement_id": "ann-s4b-1",
+            "content_hash": "notice-hash-different-999",
+            "published_at": "2026-07-01T00:00:00+00:00",
+            "title": "关于2025年年度报告更正公告",
+            "notice_pdf_path": str(pdf),
+            "primary_pdf_path": str(pdf),
+        }],
+        "skipped_current": 3,
+    }
+    fake_s4b_res = SimpleNamespace(status="completed", actual_mode="R1", llm_calls=2, evolution_id="e-s4b", reconciliation_status="completed")
+    with (
+        patch("research.company_profile.batch_auto_orchestrator.discover_pending_revisions", return_value=disc_s4b),
+        patch("research.company_profile.batch_auto_orchestrator.screen_correction_notice_impact", return_value={"disposition": "impact_confirmed"}),
+        patch("research.company_profile.batch_auto_orchestrator._extract_pages_safe", return_value=list(PAGES)),
+        patch("research.company_profile.batch_auto_orchestrator._ensure_live_llm_config", return_value=object()),
+        patch("research.company_profile.batch_auto_orchestrator.RevisionAndReconcileProvider", _SpyProv),
+        patch("research.company_profile.batch_auto_orchestrator.execute_s4b_correction_addendum", return_value=fake_s4b_res),
+    ):
+        pre_s4b = run_auto_revision_prepass(
+            target_fiscal_years=[2025], db_dir=db_dir, output_root=out, checkpoint_root=ckpt,
+            instrument_ids=(), include_correction_notices=True, include_prior_year_revisions=False,
+            allow_live_provider=True,
+        )
+    assert seen_s4b_auth == ["root-doc-hash-2025"]
+    assert pre_s4b.summary["s4b_completed"] == 1
+    assert pre_s4b.summary["skipped_current"] == 3
+
+    # A2b + A2c: RevisionAndReconcileProvider reuses one persistent Runner across repair()+verify() and closes cleanly.
+    fake_client = _FakeClient()
+    seen_req_ids: list[str] = []
+    seen_loops: list[int] = []
+
+    class _LoopSpyGw:
+        def __init__(self, *, client: Any, runner: Any, execution_authorization: dict[str, Any], **_kw: Any) -> None:
+            self._runner = runner
+            assert isinstance(runner, _asyncio.Runner)
+            assert execution_authorization["document_version"] == "abcdef1234567890"
+
+        def workpaper_request(self, **kw: Any) -> dict[str, Any]:
+            seen_req_ids.append(kw["request_id"])
+
+            async def _get_loop_id() -> int:
+                return id(_asyncio.get_running_loop())
+
+            seen_loops.append(self._runner.run(_get_loop_id()))
+            return {"response_payload": {"accepted_fact_ids": []}}
+
+    with (
+        patch("research.company_profile.task_entry._build_task_llm_client", return_value=fake_client),
+        patch("research.company_profile.gateway_provider.CommonGatewaySemanticProvider", _LoopSpyGw),
+    ):
+        rev_prov = RevisionAndReconcileProvider(
+            object(), mode="R1", report=fake_rep, document_version="abcdef1234567890",
+            ledger_path=ckpt / "a2_budget.json",
+        )
+        rev_prov.repair({"instrument_id": "300068.SZ", "announcement_id": "ann-01"})
+        rev_prov.verify({"instrument_id": "300068.SZ", "announcement_id": "ann-01"})
+        rev_prov.close()
+        rev_prov.close()  # idempotent
+    assert len(seen_loops) == 2 and seen_loops[0] == seen_loops[1]
+    assert fake_client.closed == 1
+    assert "abcdef123456" in seen_req_ids[0] and "ann-01" in seen_req_ids[0]
+
+    # A4: skipped_already_running respects notify_on_complete=False vs True.
+    lock = BatchRunFileLock(out)
+    ok, _ = lock.acquire(run_id="holder-1", fiscal_years=[2025])
+    assert ok is True
+    try:
+        cb_false: list[str] = []
+        r_false = asyncio.run(
+            run_company_profile_annual_batch(
+                fiscal_year=2025, output_root=out, checkpoint_root=ckpt, db_dir=db_dir,
+                notify_on_complete=False, progress_callback=lambda msg: cb_false.append(msg),
+            )
+        )
+        assert r_false["status"] == "skipped_already_running"
+        assert cb_false == []
+
+        cb_true: list[str] = []
+        r_true = asyncio.run(
+            run_company_profile_annual_batch(
+                fiscal_year=2025, output_root=out, checkpoint_root=ckpt, db_dir=db_dir,
+                notify_on_complete=True, progress_callback=lambda msg: cb_true.append(msg),
+            )
+        )
+        assert r_true["status"] == "skipped_already_running"
+        assert len(cb_true) == 1
+    finally:
+        lock.release()
+
+    # A5: Telegram formatter renders revisions_summary (dry-run & live with skipped_current) and reconciliation_summary.
+    dry_lines = format_orchestration_summary_lines({
+        "revisions_summary": {"dry_run": True, "pending_full_revision_count": 2, "pending_standalone_notice_count": 1, "skipped_current": 5},
+        "reconciliation_summary": {"candidate_count": 4, "reconciled_count": 2, "skipped_up_to_date": 2, "failed_count": 0},
+    })
+    assert any("修订扫描(预演)" in ln and "`2`" in ln and "`5`" in ln for ln in dry_lines)
+    assert any("跨期对账:" in ln and "`4`" in ln for ln in dry_lines)
+
+    live_msg = format_batch_progress_message({
+        "run_id": "run-a5",
+        "fiscal_year": 2025,
+        "phase": "completed",
+        "status": "success",
+        "completed": 0,
+        "target_count": 0,
+        "revisions_summary": {
+            "dry_run": False, "pending_full_revision_count": 2, "executed_r0_count": 1,
+            "executed_r1_count": 1, "escalated_f1_count": 0, "skipped_current": 7,
+            "summary": {"s4b_completed": 1},
+        },
+    })
+    assert "修订执行:" in live_msg and "S4b `1`" in live_msg and "已最新 `7`" in live_msg
+
+    # Verify live run_revisions_only_multi_fy propagates skipped_current instead of hardcoded 0.
+    with patch("research.company_profile.batch_auto_orchestrator.run_auto_revision_prepass", return_value=pre_s4b):
+        rev_live = run_revisions_only_multi_fy(
+            target_fys=[2025], db_dir=db_dir, output_root=out, checkpoint_root=ckpt,
+            instrument_ids=(), include_correction_notices=True, include_prior_year_revisions=False,
+            dry_run=False, allow_live_provider=True,
+        )
+    assert rev_live["skipped_current"] == 3
