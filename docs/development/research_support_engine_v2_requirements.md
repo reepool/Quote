@@ -2,7 +2,7 @@
 
 > **状态**：权威总纲（Active / Frozen for Phase 1–3）  
 > **生效日期**：2027-01-01  
-> **对应 OpenSpec Change**：`openspec/changes/establish-research-engine-v2-phase1/`（Phase 1）  
+> **对应 OpenSpec Change**：`openspec/changes/establish-research-engine-v2-phase1/`（Phase 1）、`openspec/changes/establish-research-engine-v2-phase2/`（Phase 2）  
 > **治理依据**：[`docs/development/project_development_governance.md`](project_development_governance.md)、[`AGENTS.md`](../../AGENTS.md)
 
 ---
@@ -25,8 +25,9 @@ Quote 投研支撑引擎 v2 遵循仓库五层架构红线，在 Layer 3 建立�
 - **L1 统一 PIT 数据视图与知识适配器层**：
   - `research/dcf_input_governance.py`（累计季报 YTD → TTM 桥接、真实 D&A / ΔNWC / 少数股东权益 / 研发 / 利息 / 所得税 / 投资性房地产提取、公司行为 PIT 现金分红率派生）；
   - `research/knowledge/company_profile_adapter.py`（`kb.company_profile_annual.v1`，只读对接 Phase 1 5,275 家 2025 年报画像 SQLite 索引 + V3 JSON，严格 `effective_knowledge_date <= valuation_date`）。
-- **L2 原子计算原语层**：`beta.multi_benchmark.v2`（多市场防错落路由、历史 PIT 申万行业 Beta、Blume/Vasicek 调整、下行 Beta、精确 Student-t 双尾 p 值、Hamada 无杠杆/重杠杆 Beta）。
-- **L3 专业领域估值引擎层**：`valuation.dcf.v1`（专业多模型 DCF，统一输入富集、`readiness` / `input-gaps` / `valuation` 同源、动态市值/有息债 WACC、有效税率与债务成本派生、券商 `net_capital` PIT 过滤）、`valuation.relative.v1`（相对估值与历史分位）。
+- **L2 原子计算原语层**：`beta.multi_benchmark.v2`（多市场防错落路由、历史 PIT 申万行业 Beta、Blume/Vasicek 调整、下行 Beta、精确 Student-t 双尾 p 值、Hamada 无杠杆/重杠杆 Beta）、`financial_quality.v1`（PIT 盈利质量、3/5 因子 DuPont、ROIC、CCC、偿债能力、Beneish M-Score、Altman Z-Score 与结构化红旗诊断）。
+- **L3 专业领域估值引擎层**：`valuation.dcf.v1`（专业多模型 DCF v1 向后兼容入口）、`valuation.dcf.v2`（`research/dcf/v2/` 投行级多阶段 DCF：2/3 阶段淡出、`mid_year`/`end_of_year` 折现、ROIC 再投资一致性校验、Gordon + Exit Multiple 双终值交叉验证、全部 12 行业模板实算化、Reverse DCF、固定种子 NumPy 蒙特卡洛、`openpyxl` 活公式 `.xlsx` 底稿）、`valuation.relative.v1`（相对估值、历史分位与 `EV/EBITDA` / `EV/EBIT` / `PCF` / `P/FCF` / 股息率 / `PEG` 扩展倍数）。
+- **L1 监管指标 PDF 抽取扩展**：`research/financial_regulatory_extractor.py`（纯本地解析银行/保险年报 PDF 监管指标并写入 `financial_numeric_facts`，严格按 `data_available_date <= valuation_date` 注入 DCF 上下文）。
 - **L4 决策与编排层（Phase 3 规划）**：条件概率与贝叶斯推理引擎（`research/probability/`）、仓位管理与组合风控引擎（`research/portfolio/`）、声明式工作流编排器（Research Pipeline DAG）。
 
 ### 2.2 模块协议与开放 API
@@ -36,12 +37,15 @@ Quote 投研支撑引擎 v2 遵循仓库五层架构红线，在 Layer 3 建立�
 | `/api/v1/research/engine/modules` | `GET` | 只读 | 列出已注册模块、`module_id`、版本、分类（`data_view` / `primitive` / `valuation_model` / `decision_logic`）与启用状态 |
 | `/api/v1/research/engine/modules/{module_id}/schema` | `GET` | 只读 | 返回指定模块的 input / config / output JSON Schema |
 | `/api/v1/research/engine/modules/{module_id}/run` | `POST` | `require_scopes("write")` | 按统一契约执行单个模块，返回 `ModuleExecutionResult`（含 `input_hash`、`parameter_hash`、`data_available_cutoff`、`lineage`）；未知 `module_id` 返回 404 + `quote_api_error.v1` |
+| `/api/v1/research/dcf/run` | `POST` | `require_scopes("write")` | 结构化执行投行级多阶段 DCF v2（`valuation.dcf.v2`），支持双终值、Reverse DCF、蒙特卡洛与可选活公式 `.xlsx` 底稿 |
 
-**Phase 1 内置注册的 4 个生产模块**：
+**Phase 2 内置注册的 6 个生产模块**：
 - `beta.multi_benchmark.v2`（`primitive`）
-- `valuation.dcf.v1`（`valuation_model`）
-- `valuation.relative.v1`（`valuation_model`）
+- `financial_quality.v1`（`primitive`）
 - `kb.company_profile_annual.v1`（`data_view`）
+- `valuation.dcf.v1`（`valuation_model`）
+- `valuation.dcf.v2`（`valuation_model`）
+- `valuation.relative.v1`（`valuation_model`）
 
 ---
 
@@ -49,8 +53,8 @@ Quote 投研支撑引擎 v2 遵循仓库五层架构红线，在 Layer 3 建立�
 
 | 阶段 | 核心目标 | 关键交付与验收门槛 |
 |---|---|---|
-| **Phase 1（当前）** | 底座止血、模块协议确立、Tier 0 本地数据释放 | `research/engine/` 注册表与 API；`kb.company_profile_annual.v1` 接入 DCF；全流量 TTM 桥接；D&A/ΔNWC/少数股东权益/分红率/研发/利息/税率提取；动态 WACC；readiness 同源；券商 PIT 过滤；废除 `SimpleGrowthDcfEngine`；Beta v2 统计与路由升级 |
-| **Phase 2** | 投行级 DCF v2 重构与财务质量诊断 | `research/dcf/v2/` 多阶段预测 + Exit Multiple/Gordon 双终值 + Reverse DCF + 蒙特卡洛；12 个行业模板实算化；`openpyxl` 活公式 XLSX 底稿；`POST /dcf/run` + `dcf_runs`；银行/保险年报监管指标与中债收益率曲线补齐；`financial_quality.v1` 与 `EV/EBITDA / PCF / 股息率 / PEG` |
+| **Phase 1（已完成）** | 底座止血、模块协议确立、Tier 0 本地数据释放 | `research/engine/` 注册表与 API；`kb.company_profile_annual.v1` 接入 DCF；全流量 TTM 桥接；D&A/ΔNWC/少数股东权益/分红率/研发/利息/税率提取；动态 WACC；readiness 同源；券商 PIT 过滤；废除 `SimpleGrowthDcfEngine`；Beta v2 统计与路由升级 |
+| **Phase 2（已完成核心能力）** | 投行级 DCF v2 重构与财务质量诊断 | `research/dcf/v2/` 多阶段预测 + Exit Multiple/Gordon 双终值 + ROIC 校验 + Reverse DCF + 固定种子蒙特卡洛；12 个行业模板全部实算化；`openpyxl` 活公式 XLSX 底稿；`POST /api/v1/research/dcf/run`；本地银行/保险年报 PDF 监管指标抽取（`financial_regulatory_extractor.py`）；`financial_quality.v1` 与 `EV/EBITDA / EV/EBIT / PCF / P/FCF / 股息率 / PEG` 扩展倍数 |
 | **Phase 3** | 高阶决策引擎与工作流 DAG | 宏观景气序列（带 `published_at`）与 ST/涨跌停历史区间；`research/probability/`（条件概率/Wilson CI/去重叠样本/贝叶斯更新）；`research/portfolio/`（Fractional Kelly/Risk Parity/Black-Litterman/风控约束）；声明式 Research Pipeline DAG |
 | **Phase 4** | 跨市场与外部预期生态扩展 | `HKD_CNY`、HKMA `HKD 10Y`、FRED `USD 10Y`、港股/美股财报（SEC EDGAR XBRL）；追加式 Vintage 一致预期；个人投研笔记与研报知识库插件 |
 

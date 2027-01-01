@@ -1025,6 +1025,7 @@ class ResearchValuationService:
         subject_row: Optional[Dict[str, Any]],
         industry_membership: Optional[Dict[str, Any]],
         peer_rows: List[Dict[str, Any]],
+        extended_multiples: Optional[Dict[str, Any]] = None,
     ) -> Dict[str, Any]:
         relative_config = self.parameters["relative"]
         require_authoritative = bool(relative_config.get("require_authoritative", True))
@@ -1118,12 +1119,207 @@ class ResearchValuationService:
             "peer_count": peer_count,
             "subject_valuation": self._compact_valuation_row(subject_row),
             "benchmark_summary": metrics,
+            "extended_multiples": extended_multiples or {},
             "metric_variants": metric_fields,
             "diagnostics": {
                 "metric_exclusions": metric_exclusions,
             },
             "peers": [self._compact_valuation_row(item) for item in peer_rows],
             "data_as_of": subject_row.get("data_as_of"),
+        }
+
+    def prepare_pit_relative_facts(
+        self,
+        financial_history: List[Dict[str, Any]],
+        *,
+        as_of_date: Optional[str],
+        exchange: Optional[str] = None,
+    ) -> Tuple[Dict[str, Any], List[Dict[str, Any]]]:
+        """PIT-filter financial history and bridge TTM flows, Capex, and balance-sheet debt/cash."""
+        from research.dcf_input_governance import (
+            derive_capital_expenditure,
+            derive_cash_and_debt,
+            derive_ttm_financial_flows,
+            resolve_financial_availability,
+            select_financial_bundle_as_of,
+        )
+
+        if not financial_history:
+            return {}, []
+        cutoff = str(as_of_date or "")[:10] or None
+        if cutoff:
+            pit_hist = [
+                item for item in financial_history
+                if isinstance(item, dict)
+                and (
+                    (avail := resolve_financial_availability(item, exchange=exchange).get("data_available_date"))
+                    and avail <= cutoff
+                )
+            ]
+        else:
+            pit_hist = [item for item in financial_history if isinstance(item, dict)]
+        if not pit_hist:
+            return {}, []
+        selected = (
+            select_financial_bundle_as_of(pit_hist, valuation_date=cutoff, exchange=exchange)
+            if cutoff
+            else deepcopy(pit_hist[0])
+        )
+        if selected is None:
+            selected = deepcopy(pit_hist[0])
+        merged = dict(selected)
+        if isinstance(selected.get("latest_facts"), dict):
+            merged.update(selected["latest_facts"])
+        rp = str(selected.get("report_period") or merged.get("report_period") or "")[:10]
+        if rp:
+            ttm = derive_ttm_financial_flows(pit_hist, selected_report_period=rp)
+            for k, v in (ttm.get("values") or {}).items():
+                if v is not None:
+                    merged[k] = v
+            capex = derive_capital_expenditure(pit_hist, selected_report_period=rp)
+            if capex.get("value") is not None:
+                merged["capital_expenditure"] = capex["value"]
+            da = (ttm.get("fields") or {}).get("depreciation_and_amortization")
+            if isinstance(da, dict) and da.get("value") is not None:
+                merged["depreciation_and_amortization"] = da["value"]
+        bs = derive_cash_and_debt(selected)
+        for k in ("cash_and_equivalents", "total_debt", "lease_liabilities", "minority_interest", "investment_property"):
+            if bs.get(k) is not None:
+                merged[k] = bs[k]
+        return merged, pit_hist
+
+    def compute_extended_relative_multiples(
+        self,
+        *,
+        market_cap: Optional[float],
+        latest_facts: Optional[Dict[str, Any]],
+        pe_ttm: Optional[float] = None,
+        financial_history: Optional[List[Dict[str, Any]]] = None,
+        corporate_action_rows: Optional[List[Dict[str, Any]]] = None,
+        as_of_date: Optional[str] = None,
+    ) -> Dict[str, Dict[str, Any]]:
+        """Compute PIT institutional multiples: EV/EBITDA, EV/EBIT, PCF, P/FCF, Div Yield, PEG."""
+        facts = latest_facts if isinstance(latest_facts, dict) else {}
+        mcap = self._safe_positive_float(market_cap)
+
+        def _val(key: str) -> Optional[float]:
+            v = self._safe_float(facts.get(key))
+            return v if (v is not None and math.isfinite(v)) else None
+
+        def _ratio(num: Optional[float], den: Optional[float], basis: str, neg_reason: str) -> Dict[str, Any]:
+            if num is None:
+                return {"value": None, "status": "unavailable", "basis": basis, "numerator": None, "denominator": den, "missing_reason": "numerator_missing"}
+            if den is None:
+                return {"value": None, "status": "unavailable", "basis": basis, "numerator": num, "denominator": None, "missing_reason": "denominator_missing"}
+            if den <= 0:
+                return {"value": None, "status": "unavailable", "basis": basis, "numerator": num, "denominator": den, "missing_reason": neg_reason}
+            return {"value": num / den, "status": "available", "basis": basis, "numerator": num, "denominator": den, "missing_reason": None}
+
+        total_debt = _val("total_debt") or 0.0
+        lease = _val("lease_liabilities") or 0.0
+        minority = _val("minority_interest") or 0.0
+        preferred = _val("preferred_equity") or 0.0
+        cash = _val("cash_and_equivalents") or 0.0
+        ev = (mcap + total_debt + lease + minority + preferred - cash) if mcap is not None else None
+
+        ebit = _val("operating_profit") if _val("operating_profit") is not None else _val("ebit")
+        da = _val("depreciation_and_amortization")
+        ebitda = (ebit + abs(da)) if (ebit is not None and da is not None) else None
+        ocf = _val("operating_cf")
+        capex = _val("capital_expenditure")
+        fcf = (ocf - abs(capex)) if (ocf is not None and capex is not None) else None
+
+        # Trailing 12-month cash dividends (PIT filtered when as_of_date given)
+        total_div: Optional[float] = None
+        if corporate_action_rows and as_of_date:
+            from datetime import date as _d, timedelta as _td
+            try:
+                cutoff_dt = _d.fromisoformat(str(as_of_date)[:10])
+                win_start = (cutoff_dt - _td(days=365)).isoformat()
+                cutoff = cutoff_dt.isoformat()
+                shares = self._safe_positive_float(facts.get("shares_outstanding"))
+                dps_sum = 0.0
+                for row in corporate_action_rows:
+                    if not isinstance(row, dict):
+                        continue
+                    act = str(row.get("action_type") or "").lower()
+                    if act not in {"dividend", "mixed_distribution"}:
+                        continue
+                    dps = self._safe_positive_float(row.get("cash_dividend_per_share"))
+                    pit = str(row.get("announcement_date") or row.get("effective_date") or "")[:10]
+                    if dps is not None and pit and win_start <= pit <= cutoff:
+                        dps_sum += dps
+                if dps_sum > 0 and shares is not None:
+                    total_div = dps_sum * shares
+            except ValueError:
+                total_div = None
+        elif _val("cash_dividends") is not None:
+            total_div = _val("cash_dividends")
+
+        div_yield = _ratio(total_div, mcap, "pit_ttm_cash_dividend_over_market_cap", "non_positive_market_cap")
+
+        # Historical 3-year net income CAGR for PEG
+        ni_cagr_3y: Optional[float] = None
+        peg_reason: Optional[str] = "insufficient_3y_net_income_history"
+        if financial_history:
+            cutoff_str = str(as_of_date)[:10] if as_of_date else None
+            annual_ni: Dict[int, float] = {}
+            for item in financial_history:
+                if not isinstance(item, dict):
+                    continue
+                rp = str(item.get("report_period") or "")[:10]
+                if not rp.endswith("-12-31"):
+                    continue
+                avail = str(item.get("data_available_date") or item.get("publish_date") or "")[:10]
+                if cutoff_str and avail and avail > cutoff_str:
+                    continue
+                ni_val = self._safe_float(item.get("net_income") or (item.get("latest_facts") or {}).get("net_income"))
+                if ni_val is not None:
+                    try:
+                        yr = int(rp[:4])
+                        annual_ni.setdefault(yr, ni_val)
+                    except ValueError:
+                        pass
+            if len(annual_ni) >= 2:
+                latest_yr = max(annual_ni.keys())
+                base_yr = latest_yr - 3
+                if base_yr in annual_ni:
+                    ni_end = annual_ni[latest_yr]
+                    ni_start = annual_ni[base_yr]
+                    if ni_start > 0 and ni_end > 0:
+                        ni_cagr_3y = (ni_end / ni_start) ** (1.0 / 3.0) - 1.0
+                        peg_reason = None
+                    else:
+                        peg_reason = "non_positive_net_income_for_cagr"
+
+        pe_val = self._safe_positive_float(pe_ttm)
+        if pe_val is not None and ni_cagr_3y is not None and ni_cagr_3y > 0:
+            peg_entry = {
+                "value": pe_val / (ni_cagr_3y * 100.0),
+                "status": "available",
+                "basis": "pe_ttm_over_3y_ni_cagr_pct",
+                "numerator": pe_val,
+                "denominator": ni_cagr_3y * 100.0,
+                "missing_reason": None,
+            }
+        else:
+            reason = "non_positive_pe_ttm" if pe_val is None else (peg_reason or "non_positive_3y_growth")
+            peg_entry = {
+                "value": None,
+                "status": "unavailable",
+                "basis": "pe_ttm_over_3y_ni_cagr_pct",
+                "numerator": pe_val,
+                "denominator": (ni_cagr_3y * 100.0) if ni_cagr_3y is not None else None,
+                "missing_reason": reason,
+            }
+
+        return {
+            "ev_to_ebitda": _ratio(ev, ebitda, "ev_over_ebitda_ttm", "non_positive_ebitda"),
+            "ev_to_ebit": _ratio(ev, ebit, "ev_over_ebit_ttm", "non_positive_ebit"),
+            "pcf_ttm": _ratio(mcap, ocf, "market_cap_over_ocf_ttm", "non_positive_ocf"),
+            "p_fcf_ttm": _ratio(mcap, fcf, "market_cap_over_fcf_ttm", "non_positive_fcf"),
+            "dividend_yield": div_yield,
+            "peg_historical_3y": peg_entry,
         }
 
     def run_dcf(

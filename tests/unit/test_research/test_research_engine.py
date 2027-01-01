@@ -18,19 +18,21 @@ from research.engine import (
 )
 
 
-def test_default_registry_contains_four_builtin_modules():
+def test_default_registry_contains_six_builtin_modules():
     registry = build_default_registry()
     ids = [spec.module_id for spec in registry.list_specs()]
     assert ids == [
         "beta.multi_benchmark.v2",
+        "financial_quality.v1",
         "kb.company_profile_annual.v1",
         "valuation.dcf.v1",
+        "valuation.dcf.v2",
         "valuation.relative.v1",
     ]
     valuation_ids = [
         spec.module_id for spec in registry.list_specs(category=ModuleCategory.VALUATION_MODEL)
     ]
-    assert valuation_ids == ["valuation.dcf.v1", "valuation.relative.v1"]
+    assert valuation_ids == ["valuation.dcf.v1", "valuation.dcf.v2", "valuation.relative.v1"]
 
     schema = registry.get_schema("valuation.dcf.v1")
     assert "input_schema" in schema
@@ -88,11 +90,49 @@ async def test_engine_service_executes_builtin_modules():
     assert kb_result.status == "success"
     assert kb_result.readiness.ready is True
 
+    fake_dcf_svc = SimpleNamespace(
+        get_research_dcf_v2_valuation=AsyncMock(
+            return_value={
+                "instrument_id": "600519.SH",
+                "status": "success",
+                "calc_version": "professional_dcf.v2",
+                "input_hash": "ih2",
+                "parameter_hash": "ph2",
+                "readiness": {"level": "production_ready", "blockers": []},
+                "warnings": [],
+            }
+        ),
+        get_research_financial_quality=AsyncMock(
+            return_value={
+                "instrument_id": "600519.SH",
+                "status": "success",
+                "data_available_cutoff": "2026-03-30",
+                "red_flags": [],
+            }
+        ),
+    )
+    dcf_v2_res = await service.run_module(
+        "valuation.dcf.v2",
+        inputs={"instrument_id": "600519.SH"},
+        as_of_date="2026-05-01",
+        services={"dcf_orchestration_service": fake_dcf_svc},
+    )
+    assert dcf_v2_res.status == "success"
+    assert dcf_v2_res.data["calc_version"] == "professional_dcf.v2"
+
+    fq_res = await service.run_module(
+        "financial_quality.v1",
+        inputs={"instrument_id": "600519.SH"},
+        as_of_date="2026-05-01",
+        services={"dcf_orchestration_service": fake_dcf_svc},
+    )
+    assert fq_res.status == "success"
+
 
 @pytest.mark.asyncio
 async def test_engine_api_routes_list_schema_and_404(monkeypatch):
     listing = await engine_router.list_research_engine_modules()
-    assert listing.count == 4
+    assert listing.count == 6
 
     schema = await engine_router.get_research_engine_module_schema("beta.multi_benchmark.v2")
     assert schema.module_id == "beta.multi_benchmark.v2"

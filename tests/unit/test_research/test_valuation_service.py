@@ -1996,3 +1996,44 @@ def test_valuation_service_dcf_adapter_records_audit_fields_and_warnings():
     assert "fcfe" in selection["rejected_models"]
     assert "operating_cf" in selection["input_gap_by_model"]["fcfe"]
     assert "high_leverage_fcfe_not_default" in selection["warnings"]
+
+
+def test_valuation_service_computes_extended_relative_multiples():
+    service = ResearchValuationService()
+    multiples = service.compute_extended_relative_multiples(
+        market_cap=2000.0,
+        pe_ttm=20.0,
+        latest_facts={
+            "total_debt": 300.0,
+            "cash_and_equivalents": 100.0,
+            "operating_profit": 150.0,
+            "depreciation_and_amortization": 50.0,
+            "operating_cf": 200.0,
+            "capital_expenditure": 80.0,
+            "shares_outstanding": 100.0,
+        },
+        financial_history=[
+            {"report_period": "2022-12-31", "data_available_date": "2023-04-01", "net_income": 100.0},
+            {"report_period": "2025-12-31", "data_available_date": "2026-03-30", "net_income": 133.1},
+        ],
+        corporate_action_rows=[
+            {"action_type": "dividend", "announcement_date": "2026-01-10", "cash_dividend_per_share": 0.5},
+        ],
+        as_of_date="2026-04-18",
+    )
+    assert multiples["ev_to_ebitda"]["value"] == pytest.approx(2200.0 / 200.0)
+    assert multiples["ev_to_ebit"]["value"] == pytest.approx(2200.0 / 150.0)
+    assert multiples["pcf_ttm"]["value"] == pytest.approx(2000.0 / 200.0)
+    assert multiples["p_fcf_ttm"]["value"] == pytest.approx(2000.0 / 120.0)
+    assert multiples["dividend_yield"]["value"] == pytest.approx(50.0 / 2000.0)
+    # 133.1 / 100 == 1.1^3 -> 10% CAGR -> PEG = 20 / 10 = 2.0
+    assert multiples["peg_historical_3y"]["value"] == pytest.approx(2.0, rel=1e-4)
+
+    neg = service.compute_extended_relative_multiples(
+        market_cap=1000.0,
+        pe_ttm=-5.0,
+        latest_facts={"operating_profit": -10.0, "depreciation_and_amortization": 5.0, "operating_cf": -20.0},
+    )
+    assert neg["ev_to_ebitda"]["status"] == "unavailable"
+    assert neg["pcf_ttm"]["status"] == "unavailable"
+    assert neg["peg_historical_3y"]["status"] == "unavailable"

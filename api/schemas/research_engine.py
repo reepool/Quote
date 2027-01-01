@@ -53,3 +53,67 @@ class ResearchEngineModuleRunResponse(BaseModel):
     data_available_cutoff: Optional[str] = None
     lineage: Dict[str, Any] = Field(default_factory=dict)
     elapsed_ms: float = 0.0
+
+
+class ResearchDcfV2RunRequest(BaseModel):
+    """Structured POST body for /api/v1/research/dcf/run."""
+
+    model_config = ConfigDict(extra="forbid")
+
+    instrument_id: str = Field(min_length=1)
+    valuation_date: Optional[str] = None
+    model_profile: Optional[str] = None
+    model_strategy: str = "auto"
+    scenario_set: str = "standard"
+    discount_rate: Optional[float] = None
+    risk_free_rate: Optional[float] = None
+    beta: Optional[float] = None
+    equity_risk_premium: Optional[float] = None
+    cost_of_debt: Optional[float] = None
+    debt_weight: Optional[float] = None
+    assumptions: Dict[str, Any] = Field(default_factory=dict)
+    terminal_value: Dict[str, Any] = Field(default_factory=dict)
+    reverse_dcf: Dict[str, Any] = Field(default_factory=dict)
+    monte_carlo: Dict[str, Any] = Field(default_factory=dict)
+    sector_overrides: Dict[str, Any] = Field(default_factory=dict)
+    include_forecast_rows: bool = True
+    include_sensitivity: bool = True
+    include_lineage: bool = True
+    include_model_comparison: bool = False
+    include_workbook: bool = False
+    workbook_style: Optional[str] = None
+    research_mode: bool = False
+    force_model: bool = False
+
+
+class ResearchDcfV2RunResponse(BaseModel):
+    """Structured response envelope for /api/v1/research/dcf/run."""
+
+    model_config = ConfigDict(extra="allow")
+
+    instrument_id: Optional[str] = None
+    calc_method: str = "institutional_dcf_v2"
+    calc_version: str = "professional_dcf.v2"
+    status: str = "success"
+    model_profile: Optional[str] = None
+    valuation_date: Optional[str] = None
+    data_available_cutoff: Optional[str] = None
+    enterprise_value: Optional[float] = None
+    equity_value: Optional[float] = None
+    terminal_value: Optional[float] = None
+    terminal_value_pct: Optional[float] = None
+    terminal_value_detail: Optional[Dict[str, Any]] = None
+    roic_consistency: Optional[Dict[str, Any]] = None
+    reverse_dcf: Optional[Dict[str, Any]] = None
+    monte_carlo: Optional[Dict[str, Any]] = None
+    forecast_rows: List[Dict[str, Any]] = Field(default_factory=list)
+    scenarios: List[Dict[str, Any]] = Field(default_factory=list)
+    sensitivity: List[Dict[str, Any]] = Field(default_factory=list)
+    sensitivity_exit_multiple: List[Dict[str, Any]] = Field(default_factory=list)
+    readiness: Dict[str, Any] = Field(default_factory=dict)
+    diagnostics: Dict[str, Any] = Field(default_factory=dict)
+    warnings: List[str] = Field(default_factory=list)
+    lineage: Optional[Dict[str, Any]] = None
+    workbook: Optional[Dict[str, Any]] = None
+    input_hash: str = ""
+    parameter_hash: str = ""

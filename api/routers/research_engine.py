@@ -11,6 +11,8 @@ from research.engine import ResearchEngineService, UnknownResearchModuleError
 
 from ..data_query_contract import DataQueryRoute
 from ..schemas.research_engine import (
+    ResearchDcfV2RunRequest,
+    ResearchDcfV2RunResponse,
     ResearchEngineModuleListResponse,
     ResearchEngineModuleRunRequest,
     ResearchEngineModuleRunResponse,
@@ -105,3 +107,33 @@ async def run_research_engine_module(
     except ValueError as exc:
         raise HTTPException(status_code=400, detail=str(exc)) from exc
     return ResearchEngineModuleRunResponse(**result.model_dump(mode="json"))
+
+
+@router.post(
+    "/research/dcf/run",
+    response_model=ResearchDcfV2RunResponse,
+    dependencies=[Depends(require_scopes("write"))],
+    tags=["Research Engine"],
+)
+async def run_research_dcf_v2(request: ResearchDcfV2RunRequest):
+    """执行投行级多阶段 DCF v2 估值（含双终值、Reverse DCF、蒙特卡洛与可选活公式底稿）。"""
+    dm = get_data_manager()
+    dcf_svc = getattr(dm, "dcf_orchestration_service", dm)
+    try:
+        result = await dcf_svc.get_research_dcf_v2_valuation(
+            request.instrument_id,
+            valuation_date=request.valuation_date,
+            request_payload=request.model_dump(mode="json"),
+        )
+    except ValidationError as exc:
+        raise HTTPException(status_code=422, detail=exc.errors()) from exc
+    except RuntimeError as exc:
+        raise HTTPException(status_code=503, detail=str(exc)) from exc
+    except ValueError as exc:
+        raise HTTPException(status_code=400, detail=str(exc)) from exc
+    if result is None:
+        raise HTTPException(
+            status_code=404,
+            detail=f"DCF v2 inputs not found for instrument: {request.instrument_id}",
+        )
+    return ResearchDcfV2RunResponse(**result)

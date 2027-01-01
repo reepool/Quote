@@ -276,11 +276,34 @@ class DcfOrchestrationService:
                 parameter_hashes=identity.get("compatible_parameter_hashes"),
             )
 
+        extended_multiples: Dict[str, Any] = {}
+        if subject_row is not None and hasattr(storage, "get_financial_statement_bundles"):
+            try:
+                fin_hist = await self._to_thread(self._run_financial_storage_call, storage, "get_financial_statement_bundles", normalized_id, include_statements=True, limit=20)
+                if isinstance(fin_hist, list) and fin_hist:
+                    as_of_str = str(subject_row.get("as_of_date") or subject_row.get("data_as_of") or "")[:10]
+                    merged_facts, pit_hist = valuation_service.prepare_pit_relative_facts(fin_hist, as_of_date=as_of_str or None, exchange=instrument.get("exchange"))
+                    if hasattr(storage, "get_canonical_corporate_actions"):
+                        loaded = await self._to_thread(storage.get_canonical_corporate_actions, normalized_id)
+                        corp_rows = loaded if isinstance(loaded, list) else []
+                    else:
+                        from research.dcf_input_governance import load_canonical_dividend_rows
+                        qdb = getattr(self.db_ops, "db_path", None) or getattr(getattr(self.db_ops, "db", None), "db_path", None)
+                        corp_rows = await self._to_thread(load_canonical_dividend_rows, str(qdb) if qdb else None, normalized_id)
+                    extended_multiples = valuation_service.compute_extended_relative_multiples(
+                        market_cap=subject_row.get("market_cap"), latest_facts=merged_facts,
+                        pe_ttm=subject_row.get("pe_ttm") or subject_row.get("pe_ratio"),
+                        financial_history=pit_hist, corporate_action_rows=corp_rows, as_of_date=as_of_str or None,
+                    )
+            except Exception:
+                extended_multiples = {}
+
         result = valuation_service.build_relative_valuation(
             instrument=instrument,
             subject_row=subject_row,
             industry_membership=industry_membership,
             peer_rows=peer_rows,
+            extended_multiples=extended_multiples,
         )
         benchmark_hook = self._hooks.get(
             "get_research_industry_index_benchmark_for_membership"
@@ -536,6 +559,17 @@ class DcfOrchestrationService:
         )
         financial_bundle = await self._to_thread(
             enrich_dividends,
+            storage,
+            normalized_id,
+            financial_bundle,
+            valuation_date=target_valuation_date,
+        )
+        enrich_regulatory = self._hook(
+            "_enrich_dcf_bundle_with_regulatory_facts",
+            self.context_assembler._enrich_dcf_bundle_with_regulatory_facts,
+        )
+        financial_bundle = await self._to_thread(
+            enrich_regulatory,
             storage,
             normalized_id,
             financial_bundle,
@@ -1172,3 +1206,66 @@ class DcfOrchestrationService:
                 "ready_profile_count": sum(1 for item in profile_rows if item["ready"]),
             },
         }
+
+    async def get_research_dcf_v2_valuation(
+        self, instrument_id: str, *, valuation_date: Optional[str] = None,
+        request_payload: Optional[Dict[str, Any]] = None, overrides: Optional[Dict[str, Any]] = None,
+    ) -> Optional[Dict[str, Any]]:
+        """Execute Institutional DCF v2 through the unified PIT enrichment pipeline."""
+        storage = self._require_research_storage()
+        module_cfg = self.research_config.modules.get("valuation", {})
+        if not module_cfg.get("enabled", False):
+            raise RuntimeError("research valuation module is disabled")
+        normalized_id = convert_to_database_format(instrument_id)
+        instrument = await self.db_ops.get_instrument_by_id(normalized_id)
+        if not instrument:
+            return None
+        target_valuation_date = str(
+            valuation_date or (request_payload or {}).get("valuation_date") or get_shanghai_time().date().isoformat()
+        )[:10]
+        is_hist = valuation_date is not None or bool((request_payload or {}).get("valuation_date"))
+        prepared = await self._prepare_dcf_context(
+            storage, instrument, normalized_id, target_valuation_date=target_valuation_date,
+            historical_request=is_hist, allow_empty_bundle=False,
+        )
+        if prepared is None:
+            return None
+        instrument, financial_bundle, _membership, business_profile_context = prepared
+        latest_quotes = await self.db_ops.get_daily_data(
+            instrument_id=normalized_id,
+            end_date=datetime.fromisoformat(target_valuation_date) + timedelta(days=1) - timedelta(microseconds=1),
+            limit=1, return_format="pandas",
+        )
+        latest_close = float(latest_quotes.iloc[0]["close"]) if (latest_quotes is not None and not latest_quotes.empty) else None
+        from research.dcf.v2 import DcfV2Request, InstitutionalDcfV2Engine
+        dcf_cfg = module_cfg.get("dcf", {}).get("professional") or module_cfg.get("professional_dcf") or module_cfg.get("dcf")
+        engine = InstitutionalDcfV2Engine(dcf_cfg)
+        extra_ov: Dict[str, Any] = {**dict(overrides or {}), "valuation_date": target_valuation_date, "business_profile_context": business_profile_context}
+        if request_payload is not None:
+            req_data = {**dict(request_payload), "instrument_id": normalized_id}
+            req_data.setdefault("valuation_date", target_valuation_date)
+            result = engine.run_request(DcfV2Request.model_validate(req_data), instrument=instrument, financial_bundle=financial_bundle, latest_close=latest_close, extra_overrides=extra_ov)
+        else:
+            result = engine.run(instrument=instrument, financial_bundle=financial_bundle, latest_close=latest_close, overrides=extra_ov)
+        result["business_profile_context"] = business_profile_context
+        return result
+
+    async def get_research_financial_quality(
+        self, instrument_id: str, *, as_of_date: Optional[str] = None, is_financial: Optional[bool] = None,
+    ) -> Optional[Dict[str, Any]]:
+        """Run strict PIT financial_quality.v1 diagnostics for one instrument."""
+        storage = self._require_research_storage()
+        normalized_id = convert_to_database_format(instrument_id)
+        instrument = await self.db_ops.get_instrument_by_id(normalized_id)
+        if not instrument:
+            return None
+        target_date = str(as_of_date or get_shanghai_time().date().isoformat())[:10]
+        history: List[Dict[str, Any]] = []
+        if hasattr(storage, "get_financial_statement_bundles"):
+            loaded = await self._to_thread(self._run_financial_storage_call, storage, "get_financial_statement_bundles", normalized_id, include_statements=True, limit=20)
+            history = loaded if isinstance(loaded, list) else []
+        elif hasattr(storage, "get_financial_statement_bundle"):
+            single = await self._to_thread(self._run_financial_storage_call, storage, "get_financial_statement_bundle", normalized_id, include_statements=True)
+            history = [single] if isinstance(single, dict) else []
+        from research.financial_quality import analyze_financial_quality
+        return analyze_financial_quality(instrument, history, as_of_date=target_date, is_financial=is_financial)

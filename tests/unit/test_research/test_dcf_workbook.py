@@ -68,6 +68,18 @@ def test_dcf_workbook_builder_creates_required_xlsx_sheets_and_metadata(tmp_path
     assert "Professional DCF Model" in cover_xml
     assert "Formula Mode" in cover_xml
 
+    import openpyxl
+
+    wb = openpyxl.load_workbook(artifact_path, data_only=False)
+    assert list(wb.sheetnames) == list(REQUIRED_SHEETS)
+    assert str(wb["WACC"]["B5"].value).startswith("=")
+    assert str(wb["WACC"]["B11"].value).startswith("=")
+    assert str(wb["Forecast"]["D2"].value).startswith("=")
+    assert str(wb["Forecast"]["L2"].value).startswith("=")
+    assert str(wb["Valuation"]["B2"].value).startswith("=")
+    assert str(wb["Valuation"]["B12"].value).startswith("=")
+    assert str(wb["Sensitivity"]["B3"].value).startswith("=")
+
 
 def test_dcf_workbook_contains_diagnostics_for_unavailable_result(tmp_path):
     service = ResearchValuationService(

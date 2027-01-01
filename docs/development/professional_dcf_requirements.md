@@ -8,7 +8,7 @@
 > 2. **Tier 0 本地数据释放**：提取真实 `D&A`（含 A 股 Q1/Q3 回退最近年报并留痕）、连续两期 `ΔNWC`、`minority_equity`、`research_and_development_expenses`、`financial_interest_expenses` / `interest_expenses`、`income_tax_expense`、`investment_property` 及 `canonical_corporate_action_current` PIT 现金分红率；
 > 3. **动态 WACC 与口径一致**：按真实市值/有息债动态计算资本结构权重（净现金保护与上限夹断），派生有效税率与债务成本并保留血统；`readiness`、`input-gaps` 与 `valuation` 共享统一富集管线；券商 `net_capital` 严格按 `valuation_date` 做 PIT 过滤；
 > 4. **Phase 1 公司画像直连**：DCF `business_profile_context` 切离已退役旧空壳，接入 `kb.company_profile_annual.v1`（`company_profile_read_index.sqlite3` + V3 JSON）。
-> 5. **Phase 2 规划**：重写为模块化 `research/dcf/v2/`（多阶段预测、双终值交叉验证、Reverse DCF、蒙特卡洛、12 行业实算模板及基于 `openpyxl` 的活公式 `.xlsx` 底稿）。
+> 5. **Phase 2 已交付能力**：模块化 `research/dcf/v2/`（`valuation.dcf.v2`）提供 2/3 阶段显式+淡出预测、`mid_year`/`end_of_year` 折现、ROIC 再投资一致性校验、Gordon + Exit Multiple 双终值交叉验证、Reverse DCF 二分求解、固定种子 NumPy 蒙特卡洛及全部 12 个行业/特性模型实算化（`asset_light_fcff.v1`、`high_growth_staged_fcff.v1`、`insurance_embedded_value_or_ddm.v1`、`real_estate_nav_dcf.v1`、`holdco_sotp.v1` 均已脱离 guardrail stub 并在缺核心输入时 fail-closed）；`research/dcf_workbook.py` 已升级为基于 `openpyxl` 的 10 表活公式 `.xlsx` 底稿；`research/financial_regulatory_extractor.py` 提供银行/保险本地年报 PDF 监管指标抽取与 PIT 注入；`POST /api/v1/research/dcf/run` 提供结构化执行入口；`valuation.dcf.v1` 保持 100% 向后兼容。
 > 使用边界：系统只输出结构化估值结果、模型假设、敏感性、诊断和 lineage，不输出买卖建议，不替代人工投资决策。
 > 关联文档：周期行业 DCF 所需商品期货数据见 `docs/development/commodity_futures_market_data_requirements.md`；动力煤现货/长协价、LME 铜铝、Brent/WTI、化工现货指数等特殊商品数据见 `docs/development/special_commodity_market_data_requirements.md`；外汇汇率、美元指数和跨币种换算见 `docs/development/fx_market_data_requirements.md`。
 

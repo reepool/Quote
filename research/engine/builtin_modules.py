@@ -428,20 +428,232 @@ class CompanyProfileAnnualKnowledgeModule(ResearchModule):
         )
 
 
+# ---------------------------------------------------------------------------
+# 5. valuation.dcf.v2
+# ---------------------------------------------------------------------------
+
+
+class DcfV2ModuleInput(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    instrument_id: str = Field(min_length=1)
+
+
+class DcfV2ModuleConfig(BaseModel):
+    model_config = ConfigDict(extra="allow")
+    model_profile: Optional[str] = None
+    model_strategy: str = "auto"
+    scenario_set: str = "standard"
+    discount_rate: Optional[float] = None
+    assumptions: Dict[str, Any] = Field(default_factory=dict)
+    terminal_value: Dict[str, Any] = Field(default_factory=dict)
+    reverse_dcf: Dict[str, Any] = Field(default_factory=dict)
+    monte_carlo: Dict[str, Any] = Field(default_factory=dict)
+    sector_overrides: Dict[str, Any] = Field(default_factory=dict)
+    include_forecast_rows: bool = True
+    include_sensitivity: bool = True
+    include_lineage: bool = True
+    include_workbook: bool = False
+    research_mode: bool = False
+
+
+class DcfV2ValuationModule(ResearchModule):
+    module_id = "valuation.dcf.v2"
+    version = "2.0.0"
+    category = ModuleCategory.VALUATION_MODEL
+    display_name = "Institutional DCF Valuation Engine v2"
+    description = (
+        "Multi-stage fade DCF engine with mid-year/end-of-year discounting, dual terminal "
+        "value cross-checks, all 12 sector models, Reverse DCF, and seeded Monte Carlo."
+    )
+    requires_storage = True
+    tags = ("valuation", "dcf", "v2", "multistage", "monte_carlo", "pit")
+    input_model = DcfV2ModuleInput
+    config_model = DcfV2ModuleConfig
+    output_model = GenericModuleOutput
+
+    async def execute(
+        self,
+        context: ResearchExecutionContext,
+        inputs: BaseModel,
+        config: BaseModel,
+        *,
+        services: Optional[Dict[str, Any]] = None,
+    ) -> ModuleExecutionResult:
+        assert isinstance(inputs, DcfV2ModuleInput) and isinstance(config, DcfV2ModuleConfig)
+        svc = (services or {}).get("dcf_orchestration_service")
+        if svc is None:
+            return ModuleExecutionResult(
+                module_id=self.module_id,
+                version=self.version,
+                status="unavailable",
+                readiness=ModuleReadiness(
+                    status="unavailable",
+                    ready=False,
+                    blockers=["dcf_orchestration_service_unavailable"],
+                ),
+                blockers=["dcf_orchestration_service_unavailable"],
+                input_hash=stable_payload_hash(inputs.model_dump(mode="json")),
+                parameter_hash=stable_payload_hash(config.model_dump(mode="json")),
+                data_available_cutoff=context.as_of_date,
+                lineage={"service": "dcf_orchestration_service"},
+            )
+        req_payload = {
+            "instrument_id": inputs.instrument_id,
+            "valuation_date": context.as_of_date[:10],
+            **config.model_dump(mode="json"),
+        }
+        req_payload["research_mode"] = bool(config.research_mode or context.research_mode)
+        payload = await svc.get_research_dcf_v2_valuation(
+            inputs.instrument_id,
+            valuation_date=context.as_of_date[:10],
+            request_payload=req_payload,
+        )
+        if payload is None:
+            return ModuleExecutionResult(
+                module_id=self.module_id,
+                version=self.version,
+                status="not_found",
+                readiness=ModuleReadiness(status="not_ready", ready=False, blockers=["dcf_inputs_not_found"]),
+                blockers=["dcf_inputs_not_found"],
+                input_hash=stable_payload_hash(inputs.model_dump(mode="json")),
+                parameter_hash=stable_payload_hash(config.model_dump(mode="json")),
+                data_available_cutoff=context.as_of_date,
+                lineage={"service": "dcf_orchestration_service.get_research_dcf_v2_valuation"},
+            )
+        readiness_raw = payload.get("readiness") if isinstance(payload.get("readiness"), dict) else {}
+        blockers = list(readiness_raw.get("blockers") or (payload.get("diagnostics") or {}).get("blockers") or [])
+        warnings = list(payload.get("warnings") or [])
+        return ModuleExecutionResult(
+            module_id=self.module_id,
+            version=self.version,
+            status=str(payload.get("status") or "success"),
+            data=payload,
+            readiness=ModuleReadiness(
+                status=str(readiness_raw.get("level") or payload.get("status") or "research_ready"),
+                ready=str(payload.get("status")) in {"success", "partial"},
+                blockers=blockers,
+                warnings=warnings,
+            ),
+            assumptions=payload.get("assumptions") if isinstance(payload.get("assumptions"), dict) else {},
+            warnings=warnings,
+            blockers=blockers,
+            input_hash=str(payload.get("input_hash") or stable_payload_hash(inputs.model_dump(mode="json"))),
+            parameter_hash=str(payload.get("parameter_hash") or stable_payload_hash(config.model_dump(mode="json"))),
+            data_available_cutoff=payload.get("data_available_cutoff") or context.as_of_date,
+            lineage=payload.get("lineage") if isinstance(payload.get("lineage"), dict) else {},
+        )
+
+
+# ---------------------------------------------------------------------------
+# 6. financial_quality.v1
+# ---------------------------------------------------------------------------
+
+
+class FinancialQualityInput(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    instrument_id: str = Field(min_length=1)
+
+
+class FinancialQualityConfig(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    is_financial: Optional[bool] = None
+
+
+class FinancialQualityModule(ResearchModule):
+    module_id = "financial_quality.v1"
+    version = "1.0.0"
+    category = ModuleCategory.PRIMITIVE
+    display_name = "Financial Quality Diagnostics"
+    description = (
+        "PIT earnings quality, 3/5-factor DuPont decomposition, ROIC, working capital cycle "
+        "(DSO/DIO/DPO/CCC), solvency, Beneish M-Score, Altman Z-Score, and red flags."
+    )
+    requires_storage = True
+    tags = ("financials", "quality", "primitive", "pit")
+    input_model = FinancialQualityInput
+    config_model = FinancialQualityConfig
+    output_model = GenericModuleOutput
+
+    async def execute(
+        self,
+        context: ResearchExecutionContext,
+        inputs: BaseModel,
+        config: BaseModel,
+        *,
+        services: Optional[Dict[str, Any]] = None,
+    ) -> ModuleExecutionResult:
+        assert isinstance(inputs, FinancialQualityInput) and isinstance(config, FinancialQualityConfig)
+        svc = (services or {}).get("dcf_orchestration_service")
+        if svc is None:
+            return ModuleExecutionResult(
+                module_id=self.module_id,
+                version=self.version,
+                status="unavailable",
+                readiness=ModuleReadiness(
+                    status="unavailable",
+                    ready=False,
+                    blockers=["dcf_orchestration_service_unavailable"],
+                ),
+                blockers=["dcf_orchestration_service_unavailable"],
+                input_hash=stable_payload_hash(inputs.model_dump(mode="json")),
+                parameter_hash=stable_payload_hash(config.model_dump(mode="json")),
+                data_available_cutoff=context.as_of_date,
+                lineage={"service": "dcf_orchestration_service"},
+            )
+        payload = await svc.get_research_financial_quality(
+            inputs.instrument_id,
+            as_of_date=context.as_of_date[:10],
+            is_financial=config.is_financial,
+        )
+        if payload is None:
+            return ModuleExecutionResult(
+                module_id=self.module_id,
+                version=self.version,
+                status="not_found",
+                readiness=ModuleReadiness(status="not_ready", ready=False, blockers=["instrument_not_found"]),
+                blockers=["instrument_not_found"],
+                input_hash=stable_payload_hash(inputs.model_dump(mode="json")),
+                parameter_hash=stable_payload_hash(config.model_dump(mode="json")),
+                data_available_cutoff=context.as_of_date,
+                lineage={"service": "dcf_orchestration_service.get_research_financial_quality"},
+            )
+        status = str(payload.get("status") or "success")
+        ready = status == "success"
+        return ModuleExecutionResult(
+            module_id=self.module_id,
+            version=self.version,
+            status=status,
+            data=payload,
+            readiness=ModuleReadiness(
+                status="production_ready" if ready else "unavailable",
+                ready=ready,
+                blockers=[] if ready else [str(payload.get("missing_reason") or "financial_quality_unavailable")],
+            ),
+            input_hash=stable_payload_hash({"as_of_date": context.as_of_date, **inputs.model_dump(mode="json")}),
+            parameter_hash=stable_payload_hash(config.model_dump(mode="json")),
+            data_available_cutoff=payload.get("data_available_cutoff") or context.as_of_date,
+            lineage={"service": "dcf_orchestration_service.get_research_financial_quality"},
+        )
+
+
 def build_default_registry() -> ResearchModuleRegistry:
-    """Create the default registry populated with Phase 1 built-in modules."""
+    """Create the default registry populated with Phase 2 built-in modules."""
     registry = ResearchModuleRegistry()
     registry.register(BetaMultiBenchmarkModule())
-    registry.register(DcfValuationModule())
-    registry.register(RelativeValuationModule())
+    registry.register(FinancialQualityModule())
     registry.register(CompanyProfileAnnualKnowledgeModule())
+    registry.register(DcfValuationModule())
+    registry.register(DcfV2ValuationModule())
+    registry.register(RelativeValuationModule())
     return registry
 
 
 __all__ = [
     "BetaMultiBenchmarkModule",
     "CompanyProfileAnnualKnowledgeModule",
+    "DcfV2ValuationModule",
     "DcfValuationModule",
+    "FinancialQualityModule",
     "RelativeValuationModule",
     "build_default_registry",
 ]

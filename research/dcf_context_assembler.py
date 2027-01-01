@@ -1318,3 +1318,10 @@ class DcfContextAssembler:
             if manifest.get("source_file_id") == source_file_id:
                 return manifest
         return manifests[0] if manifests else None
+
+    def _enrich_dcf_bundle_with_regulatory_facts(
+        self, storage: Any, instrument_id: str, financial_bundle: Dict[str, Any], *, valuation_date: Optional[str] = None,
+    ) -> Dict[str, Any]:
+        """Delegate PIT bank/insurance regulatory enrichment to financial_regulatory_extractor."""
+        from research.financial_regulatory_extractor import enrich_dcf_bundle_with_regulatory_facts
+        return enrich_dcf_bundle_with_regulatory_facts(storage, instrument_id, financial_bundle, valuation_date=valuation_date)

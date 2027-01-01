@@ -2644,3 +2644,35 @@ The Research Data Engine SHALL isolate the active physical database route for ea
 - **WHEN** the routing implementation is upgraded
 - **THEN** public storage method signatures, REST request and response schemas, configured database paths, and existing SQLite data formats SHALL remain unchanged
 - **AND** the upgrade SHALL NOT require a schema migration or data rewrite
+
+### Requirement: Beta Benchmark Routing Must Enforce Market Boundaries
+The on-demand Beta service SHALL select default benchmarks strictly within the target instrument's market/exchange and SHALL NOT silently fall back non-A-share instruments to A-share broad indices such as `000300.SH`.
+
+#### Scenario: Non-A-share symbol maps to its own market benchmark rule
+- **WHEN** Beta is requested with `benchmark_family=market_default` for an `HKEX` or `US` instrument
+- **THEN** the resolver SHALL apply configured HKEX/US benchmark rules and, if local benchmark quotes are absent, return `status="unavailable"` with `missing_reason="benchmark_quotes_not_available"` instead of computing Beta against `000300.SH`
+
+### Requirement: Industry Beta Must Honor Historical Point-In-Time Membership
+When calculating `industry_sw_l2` Beta for an explicit historical `as_of_date`, the system SHALL resolve the stock's Shenwan L2 membership as of that historical date rather than using current membership.
+
+#### Scenario: Historical as_of_date uses as-of Shenwan classification
+- **WHEN** `get_research_beta` is invoked with `benchmark_family=industry_sw_l2` and a historical `as_of_date`
+- **THEN** benchmark resolution SHALL query `get_industry_membership_as_of` for `as_of_date` and use that historical Shenwan L2 index code
+
+### Requirement: Beta Service Must Support Shrinkage, Downside Beta, Exact Student-t Significance, And Unlevered Helpers
+`ResearchBetaService` SHALL support configurable Beta adjustment methods (`raw`, `blume`, `vasicek`), `downside_beta`, exact two-tailed Student-t `p_value_beta`, and Hamada unlevered/relevered Beta calculation helpers.
+
+#### Scenario: Adjusted and downside Beta metrics are computed
+- **WHEN** `ResearchBetaService.build_result` succeeds with sufficient aligned return observations
+- **THEN** the result SHALL report `beta` (honoring configured adjustment method while preserving `raw_beta`), `downside_beta`, and Student-t `p_value_beta` with `p_value_method="student_t"`
+
+#### Scenario: Unlevered and relevered Beta follow Hamada formula
+- **WHEN** `compute_unlevered_beta` and `compute_relevered_beta` are called with `levered_beta`, `debt_to_equity`, and `tax_rate`
+- **THEN** the functions SHALL apply `beta_u = beta_l / (1 + (1 - tax_rate) * debt_to_equity)` and its exact inverse
+
+### Requirement: Authoritative Research Engine v2 Documentation Must Be Consolidated
+The project SHALL maintain `docs/development/research_support_engine_v2_requirements.md` as the authoritative v2 requirements and phased roadmap, with `docs/development/professional_dcf_requirements.md`, `docs/development/research_data_engine_execution.md`, and `docs/README.md` aligned to current code and database reality.
+
+#### Scenario: Documentation index reflects v2 authority
+- **WHEN** a maintainer consults `docs/README.md`
+- **THEN** it SHALL index `docs/development/research_support_engine_v2_requirements.md` and present accurate current status for Research Data Engine and Professional DCF v2
