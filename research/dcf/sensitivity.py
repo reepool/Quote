@@ -15,16 +15,99 @@ class _DcfSensitivityMixin:
         bundle: DcfInputBundle,
         overrides: Dict[str, Any],
     ) -> Dict[str, Any]:
+        facts = bundle.financial_facts or {}
         risk_free = float(bundle.assumptions["risk_free_rate"]["value"])
         erp = float(bundle.assumptions["equity_risk_premium"]["value"])
         beta = bundle.beta_context.get("beta")
         beta_value = float(beta if beta is not None else self.parameters.get("default_beta", 1.0))
         cost_of_equity = risk_free + beta_value * erp
-        cost_of_debt = float(overrides.get("cost_of_debt", bundle.assumptions["cost_of_debt"]["value"]))
-        tax_rate = float(overrides.get("tax_rate", self.parameters.get("tax_rate", 0.25)))
-        debt_weight = float(overrides.get("debt_weight", self.parameters.get("target_debt_weight", 0.2)))
-        equity_weight = 1 - debt_weight
-        wacc = equity_weight * cost_of_equity + debt_weight * cost_of_debt * (1 - tax_rate)
+        warnings: List[str] = []
+
+        # 1. Effective tax rate (bounded derived or override/default)
+        if overrides.get("tax_rate") is not None:
+            tax_rate = float(overrides["tax_rate"])
+            tax_rate_source = "explicit_override"
+        else:
+            tax_expense = self._safe_float(facts.get("income_tax_expense"))
+            pre_tax = self._safe_float(
+                facts.get("pre_tax_profit") if facts.get("pre_tax_profit") is not None else facts.get("profit_total")
+            )
+            if tax_expense is not None and pre_tax is not None and pre_tax > 0:
+                raw_etr = tax_expense / pre_tax
+                tax_rate = min(max(raw_etr, 0.0), 0.30)
+                tax_rate_source = "derived_income_tax_over_pretax_profit"
+                if raw_etr != tax_rate:
+                    warnings.append("effective_tax_rate_clamped")
+            else:
+                tax_rate = float(self.parameters.get("tax_rate", 0.25))
+                tax_rate_source = "configured_default"
+                warnings.append("wacc_tax_rate_fallback_used")
+
+        # 2. Total debt & cost of debt (bounded derived or override/default)
+        debt_principal = self._safe_float(facts.get("total_debt"))
+        lease_debt = self._safe_float(facts.get("lease_liabilities")) or 0.0
+        total_debt_val = (
+            max(0.0, debt_principal) + max(0.0, lease_debt)
+            if debt_principal is not None
+            else None
+        )
+        if overrides.get("cost_of_debt") is not None:
+            cost_of_debt = float(overrides["cost_of_debt"])
+            cost_of_debt_source = "explicit_override"
+        else:
+            interest_expense = self._safe_float(facts.get("interest_expense"))
+            if (
+                interest_expense is not None
+                and interest_expense > 0
+                and total_debt_val is not None
+                and total_debt_val >= 1.0
+            ):
+                annualization_factor = 1.0
+                rp_text = str(facts.get("report_period") or "")[:10]
+                if len(rp_text) == 10 and rp_text[4] == "-" and rp_text[7] == "-":
+                    try:
+                        rp_month = int(rp_text[5:7])
+                        if rp_month in {3, 6, 9}:
+                            annualization_factor = 12.0 / float(rp_month)
+                            warnings.append("cost_of_debt_annualized_from_interim")
+                    except ValueError:
+                        annualization_factor = 1.0
+                raw_kd = (abs(interest_expense) * annualization_factor) / total_debt_val
+                cost_of_debt = min(max(raw_kd, 0.015), 0.15)
+                cost_of_debt_source = (
+                    "derived_annualized_interest_over_total_debt"
+                    if annualization_factor > 1.0
+                    else "derived_interest_over_total_debt"
+                )
+                if raw_kd != cost_of_debt:
+                    warnings.append("cost_of_debt_clamped")
+            else:
+                cost_of_debt = float(bundle.assumptions["cost_of_debt"]["value"])
+                cost_of_debt_source = "configured_default"
+                warnings.append("wacc_cost_of_debt_fallback_used")
+
+        # 3. Dynamic capital structure weights (market_cap vs total_debt with net-cash & cap guards)
+        market_cap = self._safe_positive_float(facts.get("market_cap"))
+        shares = self._safe_positive_float(facts.get("shares_outstanding"))
+        if market_cap is None and bundle.latest_close is not None and bundle.latest_close > 0 and shares is not None:
+            market_cap = float(bundle.latest_close) * float(shares)
+
+        if overrides.get("debt_weight") is not None:
+            debt_weight = min(max(float(overrides["debt_weight"]), 0.0), 0.95)
+            capital_structure_source = "explicit_override"
+        elif market_cap is not None and market_cap > 0 and total_debt_val is not None and total_debt_val >= 0:
+            raw_debt_weight = total_debt_val / (market_cap + total_debt_val)
+            debt_weight = min(max(raw_debt_weight, 0.0), 0.85)
+            capital_structure_source = "market_cap_and_local_debt"
+            if raw_debt_weight > 0.85:
+                warnings.append("wacc_debt_weight_clamped_upper")
+        else:
+            debt_weight = float(self.parameters.get("target_debt_weight", 0.2))
+            capital_structure_source = "configured_default"
+            warnings.append("wacc_debt_weight_fallback_used")
+
+        equity_weight = 1.0 - debt_weight
+        wacc = equity_weight * cost_of_equity + debt_weight * cost_of_debt * (1.0 - tax_rate)
         discount_rate_override = overrides.get("discount_rate")
         if discount_rate_override is not None:
             wacc = float(discount_rate_override)
@@ -35,11 +118,18 @@ class _DcfSensitivityMixin:
             "beta_source": bundle.beta_context.get("beta_source"),
             "cost_of_equity": cost_of_equity,
             "cost_of_debt": cost_of_debt,
+            "cost_of_debt_source": cost_of_debt_source,
             "tax_rate": tax_rate,
+            "effective_tax_rate": tax_rate,
+            "tax_rate_source": tax_rate_source,
             "debt_weight": debt_weight,
             "equity_weight": equity_weight,
+            "market_cap": market_cap,
+            "total_debt": total_debt_val,
+            "capital_structure_source": capital_structure_source,
             "wacc": wacc,
             "discount_rate_override": discount_rate_override,
+            "warnings": warnings,
             "assumption_lineage": {
                 "risk_free_rate": bundle.assumptions["risk_free_rate"],
                 "equity_risk_premium": bundle.assumptions["equity_risk_premium"],

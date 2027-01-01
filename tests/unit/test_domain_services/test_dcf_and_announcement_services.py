@@ -149,8 +149,12 @@ def test_importing_extracted_services_does_not_import_data_manager():
 
 
 @pytest.mark.asyncio
-async def test_resolve_business_profile_context_returns_retired_fallback():
-    assembler = DcfContextAssembler()
+async def test_resolve_business_profile_context_uses_phase1_adapter(tmp_path):
+    assembler = DcfContextAssembler(
+        research_config=SimpleNamespace(
+            modules={"company_profile": {"corpus_root": str(tmp_path)}}
+        )
+    )
     ctx = await assembler._resolve_business_profile_context(
         storage=None,
         instrument_id="600519.SH",
@@ -160,7 +164,9 @@ async def test_resolve_business_profile_context_returns_retired_fallback():
     )
     assert ctx["instrument_id"] == "600519.SH"
     assert ctx["data_available_cutoff"] == "2025-05-01"
-    assert "legacy_business_profile_retired" in ctx["warnings"]
+    assert ctx["knowledge_module_id"] == "kb.company_profile_annual.v1"
+    assert "legacy_business_profile_retired" not in ctx["warnings"]
+    assert "company_profile_index_not_found" in ctx["warnings"]
 
 
 @pytest.mark.asyncio
@@ -527,7 +533,8 @@ async def test_get_research_dcf_valuation_uses_hooks_and_cache(monkeypatch, tmp_
     assert second["cache_info"]["cache_hit"] is True
     assert "special_commodity_market_data_missing_spread" in first["warnings"]
     assert "fx_market_data_fx_market_data_disabled" in first["warnings"]
-    assert first["business_profile_context"]["warnings"] == ["legacy_business_profile_retired"]
+    assert "legacy_business_profile_retired" not in first["business_profile_context"]["warnings"]
+    assert first["business_profile_context"]["knowledge_module_id"] == "kb.company_profile_annual.v1"
 
     # Workbook artifact validation
     good = tmp_path / "dcf_abc123.xlsx"

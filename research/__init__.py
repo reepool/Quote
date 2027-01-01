@@ -31,7 +31,6 @@ _LAZY_EXPORTS: dict[str, tuple[str, str]] = {
     "ValuationHistoryRebuildService": (".valuation_history_sync", "ValuationHistoryRebuildService"),
     "ValuationInputSyncService": (".valuation_input_sync", "ValuationInputSyncService"),
     "BaseDcfEngine": (".valuation_service", "BaseDcfEngine"),
-    "SimpleGrowthDcfEngine": (".valuation_service", "SimpleGrowthDcfEngine"),
     "ResearchValuationService": (".valuation_service", "ResearchValuationService"),
 }
 

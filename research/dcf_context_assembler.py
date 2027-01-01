@@ -310,16 +310,25 @@ class DcfContextAssembler:
         industry_membership: Optional[Dict[str, Any]],
         include_candidates: bool,
     ) -> Dict[str, Any]:
-        """Return schema-compatible fallback context after legacy BP retirement."""
-        from research.company_profile.legacy_context_fallback import (
-            build_empty_business_profile_context,
+        """Resolve Phase 1 annual company profile context via read-only PIT adapter."""
+        from research.knowledge.company_profile_adapter import (
+            CompanyProfileKnowledgeAdapter,
         )
 
-        del storage, industry_membership, include_candidates
-        return build_empty_business_profile_context(
+        del storage
+        corpus_root = None
+        modules = getattr(self.research_config, "modules", None)
+        if isinstance(modules, Mapping):
+            cp_cfg = modules.get("company_profile") or {}
+            if isinstance(cp_cfg, Mapping):
+                corpus_root = cp_cfg.get("research_corpus_root") or cp_cfg.get("corpus_root")
+        adapter = CompanyProfileKnowledgeAdapter(corpus_root=corpus_root)
+        return await self._to_thread(
+            adapter.get_profile_context,
             instrument_id,
             as_of_date=valuation_date,
-            warning="legacy_business_profile_retired",
+            industry_membership=industry_membership,
+            include_evidence=bool(include_candidates) or True,
         )
 
     async def _normalize_dcf_historical_industry_membership(
@@ -1009,18 +1018,81 @@ class DcfContextAssembler:
         except (TypeError, ValueError):
             return 0.0
 
+    def _resolve_quotes_db_path(self, storage: Any) -> Optional[str]:
+        """Resolve quotes SQLite path from config, storage, or db_ops without hardcoding."""
+        storage_cfg = getattr(self.research_config, "storage", None)
+        for candidate in (
+            getattr(storage_cfg, "quotes_db_path", None),
+            getattr(storage, "quotes_db_path", None),
+            getattr(getattr(getattr(self.db_ops, "db", None), "db_path", None), "as_posix", lambda: None)(),
+            getattr(getattr(self.db_ops, "db", None), "db_path", None),
+        ):
+            if candidate:
+                return str(candidate)
+        return None
+
+    def _enrich_dcf_bundle_with_corporate_action_dividends(
+        self,
+        storage: Any,
+        instrument_id: str,
+        financial_bundle: Dict[str, Any],
+        *,
+        valuation_date: str,
+    ) -> Dict[str, Any]:
+        """Derive PIT dividend_payout_ratio from canonical corporate action cash dividends."""
+        from research.dcf_input_governance import (
+            derive_dividend_payout_ratio,
+            load_canonical_dividend_rows,
+        )
+
+        latest_facts = financial_bundle.get("latest_facts") if isinstance(financial_bundle.get("latest_facts"), dict) else {}
+        if financial_bundle.get("dividend_payout_ratio") is not None or latest_facts.get("dividend_payout_ratio") is not None:
+            return financial_bundle
+        rows: List[Dict[str, Any]] = []
+        if hasattr(storage, "get_canonical_corporate_actions"):
+            try:
+                loaded = storage.get_canonical_corporate_actions(instrument_id)
+                rows = loaded if isinstance(loaded, list) else []
+            except Exception:
+                rows = []
+        else:
+            rows = load_canonical_dividend_rows(self._resolve_quotes_db_path(storage), instrument_id)
+        if not rows:
+            return financial_bundle
+        net_income = (
+            financial_bundle.get("net_income_parent")
+            or latest_facts.get("net_income_parent")
+            or financial_bundle.get("net_income")
+            or latest_facts.get("net_income")
+        )
+        shares = financial_bundle.get("shares_outstanding") or latest_facts.get("shares_outstanding")
+        payout = derive_dividend_payout_ratio(rows, valuation_date=valuation_date, net_income=net_income, shares_outstanding=shares)
+        enriched = deepcopy(financial_bundle)
+        lineage = enriched.setdefault("lineage", {})
+        if isinstance(lineage, dict):
+            lineage["dividend_payout_ratio"] = payout
+        if payout.get("status") == "success" and payout.get("value") is not None:
+            enriched["dividend_payout_ratio"] = payout["value"]
+            ef = enriched.setdefault("latest_facts", {})
+            if isinstance(ef, dict):
+                ef["dividend_payout_ratio"] = payout["value"]
+        return enriched
+
     def _enrich_dcf_bundle_with_broker_risk_control_facts(
         self,
         storage: Any,
         instrument_id: str,
         financial_bundle: Dict[str, Any],
+        *,
+        valuation_date: Optional[str] = None,
     ) -> Dict[str, Any]:
-        """Merge local broker risk-control canonical facts into the DCF input bundle."""
+        """Merge local broker risk-control canonical facts into the DCF input bundle with PIT cutoff."""
         from research.broker_risk_control import (
             BROKER_ANNUAL_REPORT_RISK_CONTROL_SOURCE_PROFILE,
             BROKER_RISK_CONTROL_CANONICAL_FACTS,
             BROKER_RISK_CONTROL_SOURCE_PROFILE,
         )
+        from research.dcf_input_governance import estimate_a_share_filing_deadline
 
         if not hasattr(storage, "get_financial_numeric_facts"):
             return financial_bundle
@@ -1033,45 +1105,44 @@ class DcfContextAssembler:
         if not isinstance(lineage, dict):
             lineage = {}
             enriched["lineage"] = lineage
-        run_fin_call = self._hook(
-            "run_financial_storage_call",
-            self._run_financial_storage_call,
-        )
-        eligible_fn = self._hook(
-            "_broker_risk_control_fact_is_current_eligible",
-            self._broker_risk_control_fact_is_current_eligible,
-        )
-        select_fn = self._hook(
-            "_select_latest_broker_risk_control_fact",
-            self._select_latest_broker_risk_control_fact,
-        )
-        find_manifest_fn = self._hook(
-            "_find_financial_source_manifest",
-            self._find_financial_source_manifest,
-        )
+        run_fin_call = self._hook("run_financial_storage_call", self._run_financial_storage_call)
+        eligible_fn = self._hook("_broker_risk_control_fact_is_current_eligible", self._broker_risk_control_fact_is_current_eligible)
+        select_fn = self._hook("_select_latest_broker_risk_control_fact", self._select_latest_broker_risk_control_fact)
+        find_manifest_fn = self._hook("_find_financial_source_manifest", self._find_financial_source_manifest)
+        cutoff = str(valuation_date or "").strip()[:10] or None
+
+        def _row_available_date(row: Dict[str, Any]) -> Optional[str]:
+            direct = str(row.get("data_available_date") or "").strip()[:10]
+            if direct:
+                return direct
+            manifest = find_manifest_fn(storage, instrument_id=instrument_id, report_period=row.get("report_period"), source=row.get("source"), source_file_id=row.get("source_file_id"))
+            manifest_date = str((manifest or {}).get("published_at") or (manifest or {}).get("downloaded_at") or "").strip()[:10]
+            if manifest_date:
+                return manifest_date
+            report_period = str(row.get("report_period") or "").strip()[:10]
+            return estimate_a_share_filing_deadline(report_period) if report_period else None
+
         selected_rows: Dict[str, Dict[str, Any]] = {}
+        excluded_future_facts: Dict[str, int] = {}
         for canonical_name in BROKER_RISK_CONTROL_CANONICAL_FACTS:
-            if (
-                latest_facts.get(canonical_name) is not None
-                or enriched.get(canonical_name) is not None
-            ):
-                # Canonical structured facts are authoritative. PDF-derived
-                # broker facts are only a fallback and must not add lineage.
+            if latest_facts.get(canonical_name) is not None or enriched.get(canonical_name) is not None:
                 continue
             try:
-                rows = run_fin_call(
-                    storage,
-                    "get_financial_numeric_facts",
-                    instrument_id,
-                    include_history=True,
-                    canonical_fact_name=canonical_name,
-                    limit=8,
-                )
+                rows = run_fin_call(storage, "get_financial_numeric_facts", instrument_id, include_history=True, canonical_fact_name=canonical_name, limit=16)
             except Exception:
                 continue
             if not isinstance(rows, list):
                 continue
-            eligible_rows = [row for row in rows if eligible_fn(instrument_id, row)]
+            eligible_rows: List[Dict[str, Any]] = []
+            for row in rows:
+                if not eligible_fn(instrument_id, row):
+                    continue
+                if cutoff is not None:
+                    avail_date = _row_available_date(row)
+                    if not avail_date or avail_date > cutoff:
+                        excluded_future_facts[canonical_name] = excluded_future_facts.get(canonical_name, 0) + 1
+                        continue
+                eligible_rows.append(row)
             row = select_fn(eligible_rows)
             if row is None:
                 continue
@@ -1080,6 +1151,8 @@ class DcfContextAssembler:
             enriched.setdefault(canonical_name, row.get("fact_value"))
 
         if not selected_rows:
+            if excluded_future_facts:
+                lineage["broker_risk_control_pit_excluded"] = {"valuation_date": cutoff, "excluded_future_counts": excluded_future_facts}
             return enriched
 
         facts_lineage = {}
@@ -1087,13 +1160,7 @@ class DcfContextAssembler:
             raw_fact = row.get("raw_fact") or {}
             dimensions = row.get("dimensions") or {}
             source_file_id = row.get("source_file_id")
-            manifest = find_manifest_fn(
-                storage,
-                instrument_id=instrument_id,
-                report_period=row.get("report_period"),
-                source=row.get("source"),
-                source_file_id=source_file_id,
-            )
+            manifest = find_manifest_fn(storage, instrument_id=instrument_id, report_period=row.get("report_period"), source=row.get("source"), source_file_id=source_file_id)
             facts_lineage[canonical_name] = {
                 "canonical_fact_name": canonical_name,
                 "report_period": row.get("report_period"),
@@ -1103,11 +1170,7 @@ class DcfContextAssembler:
                 "source_file_id": source_file_id,
                 "unit": row.get("unit"),
                 "canonical_unit": row.get("canonical_unit"),
-                "data_available_date": (
-                    row.get("data_available_date")
-                    or (manifest or {}).get("published_at")
-                    or (manifest or {}).get("downloaded_at")
-                ),
+                "data_available_date": row.get("data_available_date") or (manifest or {}).get("published_at") or (manifest or {}).get("downloaded_at"),
                 "parser_version": row.get("parser_version"),
                 "report_scope": dimensions.get("report_scope") or raw_fact.get("report_scope"),
                 "physical_table": row.get("physical_table"),
@@ -1116,19 +1179,15 @@ class DcfContextAssembler:
             "source_profile": "broker_regulatory_financial_facts",
             "primary_source_profile": BROKER_ANNUAL_REPORT_RISK_CONTROL_SOURCE_PROFILE,
             "supplementary_source_profile": BROKER_RISK_CONTROL_SOURCE_PROFILE,
+            "valuation_date_cutoff": cutoff,
+            "excluded_future_counts": excluded_future_facts,
             "facts": facts_lineage,
         }
         net_capital_lineage = facts_lineage.get("net_capital") or {}
         if net_capital_lineage:
-            latest_facts.setdefault(
-                "net_capital_report_scope",
-                net_capital_lineage.get("report_scope"),
-            )
+            latest_facts.setdefault("net_capital_report_scope", net_capital_lineage.get("report_scope"))
             enriched.setdefault("net_capital_report_scope", net_capital_lineage.get("report_scope"))
-            latest_facts.setdefault(
-                "net_capital_data_available_date",
-                net_capital_lineage.get("data_available_date"),
-            )
+            latest_facts.setdefault("net_capital_data_available_date", net_capital_lineage.get("data_available_date"))
         return enriched
 
     def _broker_risk_control_fact_is_current_eligible(

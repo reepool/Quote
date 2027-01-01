@@ -1,5 +1,5 @@
 """
-Benchmark-aware on-demand beta calculation helpers for research APIs.
+Benchmark-aware on-demand beta calculation helpers for research APIs (v2).
 """
 
 from __future__ import annotations
@@ -23,14 +23,135 @@ DEFAULT_BETA_PARAMETERS: Dict[str, Any] = {
     "stock_adjustment": "qfq",
     "benchmark_adjustment": "none",
     "annualization_days": 252,
+    "adjustment_method": "raw",
+    "vasicek_prior_beta": 1.0,
+    "vasicek_prior_variance": 0.25,
+    "min_downside_observations": 5,
 }
+
+VALID_ADJUSTMENT_METHODS = frozenset({"raw", "blume", "vasicek"})
+
+
+def compute_unlevered_beta(
+    levered_beta: float,
+    debt_to_equity: float,
+    tax_rate: float = 0.25,
+) -> float:
+    """Compute Hamada unlevered (asset) beta: ``beta_u = beta_l / (1 + (1 - T) * D/E)``."""
+    beta_l = float(levered_beta)
+    d_e = float(debt_to_equity)
+    t = float(tax_rate)
+    if not (math.isfinite(beta_l) and math.isfinite(d_e) and math.isfinite(t)):
+        raise ValueError("Hamada beta inputs must be finite")
+    if d_e < 0:
+        raise ValueError("debt_to_equity must be non-negative")
+    if t < 0 or t >= 1:
+        raise ValueError("tax_rate must be in [0, 1)")
+    denom = 1.0 + (1.0 - t) * d_e
+    if denom <= 0:
+        raise ValueError("Hamada denominator must be positive")
+    return float(beta_l / denom)
+
+
+def compute_relevered_beta(
+    unlevered_beta: float,
+    debt_to_equity: float,
+    tax_rate: float = 0.25,
+) -> float:
+    """Compute Hamada relevered (equity) beta: ``beta_l = beta_u * (1 + (1 - T) * D/E)``."""
+    beta_u = float(unlevered_beta)
+    d_e = float(debt_to_equity)
+    t = float(tax_rate)
+    if not (math.isfinite(beta_u) and math.isfinite(d_e) and math.isfinite(t)):
+        raise ValueError("Hamada beta inputs must be finite")
+    if d_e < 0:
+        raise ValueError("debt_to_equity must be non-negative")
+    if t < 0 or t >= 1:
+        raise ValueError("tax_rate must be in [0, 1)")
+    return float(beta_u * (1.0 + (1.0 - t) * d_e))
+
+
+def _betacf(a: float, b: float, x: float) -> float:
+    """Evaluate continued fraction for regularized incomplete beta (Lentz's algorithm)."""
+    max_iter = 200
+    eps = 3.0e-12
+    fpmin = 1.0e-30
+    qab = a + b
+    qap = a + 1.0
+    qam = a - 1.0
+    c = 1.0
+    d = 1.0 - qab * x / qap
+    if abs(d) < fpmin:
+        d = fpmin
+    d = 1.0 / d
+    h = d
+    for m in range(1, max_iter + 1):
+        m2 = 2 * m
+        aa = m * (b - m) * x / ((qam + m2) * (a + m2))
+        d = 1.0 + aa * d
+        if abs(d) < fpmin:
+            d = fpmin
+        c = 1.0 + aa / c
+        if abs(c) < fpmin:
+            c = fpmin
+        d = 1.0 / d
+        h *= d * c
+        aa = -(a + m) * (qab + m) * x / ((a + m2) * (qap + m2))
+        d = 1.0 + aa * d
+        if abs(d) < fpmin:
+            d = fpmin
+        c = 1.0 + aa / c
+        if abs(c) < fpmin:
+            c = fpmin
+        d = 1.0 / d
+        delta = d * c
+        h *= delta
+        if abs(delta - 1.0) < eps:
+            break
+    return h
+
+
+def _regularized_incomplete_beta(x: float, a: float, b: float) -> float:
+    """Compute regularized incomplete beta function ``I_x(a, b)`` for ``0 <= x <= 1``."""
+    if x <= 0.0:
+        return 0.0
+    if x >= 1.0:
+        return 1.0
+    ln_bt = (
+        math.lgamma(a + b)
+        - math.lgamma(a)
+        - math.lgamma(b)
+        + a * math.log(x)
+        + b * math.log(1.0 - x)
+    )
+    bt = math.exp(ln_bt)
+    if x < (a + 1.0) / (a + b + 2.0):
+        return bt * _betacf(a, b, x) / a
+    return 1.0 - bt * _betacf(b, a, 1.0 - x) / b
+
+
+def student_t_two_tailed_p_value(t_stat: float, df: int) -> Optional[float]:
+    """Compute exact two-tailed Student-t p-value without requiring scipy."""
+    if df <= 0 or not math.isfinite(float(t_stat)):
+        return None
+    t_abs = abs(float(t_stat))
+    if t_abs == 0.0:
+        return 1.0
+    try:
+        from scipy.stats import t as student_t  # type: ignore[import-not-found]
+
+        return float(2.0 * student_t.sf(t_abs, df))
+    except ImportError:
+        x = df / (df + t_abs * t_abs)
+        p_val = _regularized_incomplete_beta(x, 0.5 * df, 0.5)
+        return float(min(max(p_val, 0.0), 1.0))
 
 
 class ResearchBetaService:
     """Build benchmark-aware beta results from local return series."""
 
     calc_method = "beta_ols_daily_return"
-    calc_version = "beta_on_demand.v1"
+    calc_version = "beta_on_demand.v2"
 
     def __init__(self, parameters: Optional[Dict[str, Any]] = None):
         merged = deepcopy(DEFAULT_BETA_PARAMETERS)
@@ -47,6 +168,7 @@ class ResearchBetaService:
         windows: Optional[List[int]] = None,
         stock_adjustment: Optional[str] = None,
         benchmark_adjustment: Optional[str] = None,
+        adjustment_method: Optional[str] = None,
     ) -> List[BetaResult]:
         """Build beta results for all requested windows."""
         target_windows = windows or list(self.parameters.get("windows", [60, 120, 252]))
@@ -59,6 +181,7 @@ class ResearchBetaService:
                 window_days=int(window),
                 stock_adjustment=stock_adjustment,
                 benchmark_adjustment=benchmark_adjustment,
+                adjustment_method=adjustment_method,
             )
             for window in target_windows
         ]
@@ -73,6 +196,7 @@ class ResearchBetaService:
         window_days: int,
         stock_adjustment: Optional[str] = None,
         benchmark_adjustment: Optional[str] = None,
+        adjustment_method: Optional[str] = None,
     ) -> BetaResult:
         """Build one beta result for one benchmark/window."""
         stock_adjustment = stock_adjustment or str(
@@ -81,11 +205,19 @@ class ResearchBetaService:
         benchmark_adjustment = benchmark_adjustment or str(
             self.parameters.get("benchmark_adjustment", "none")
         )
+        resolved_adj_method = str(
+            adjustment_method or self.parameters.get("adjustment_method", "raw")
+        ).strip().lower()
+        if resolved_adj_method not in VALID_ADJUSTMENT_METHODS:
+            raise ValueError(
+                f"adjustment_method must be one of {sorted(VALID_ADJUSTMENT_METHODS)}"
+            )
         parameter_hash = self._build_parameter_hash(
             {
                 "window_days": int(window_days),
                 "stock_adjustment": stock_adjustment,
                 "benchmark_adjustment": benchmark_adjustment,
+                "adjustment_method": resolved_adj_method,
                 "calc_method": self.calc_method,
                 "calc_version": self.calc_version,
                 "min_observation_ratio": self.parameters.get("min_observation_ratio"),
@@ -215,8 +347,8 @@ class ResearchBetaService:
                 observation_count=int(len(sample)),
             )
 
-        beta = float(covariance / benchmark_var)
-        alpha = float(sample["ret_stock"].mean() - beta * sample["ret_benchmark"].mean())
+        raw_beta = float(covariance / benchmark_var)
+        alpha = float(sample["ret_stock"].mean() - raw_beta * sample["ret_benchmark"].mean())
         correlation = sample["ret_stock"].corr(sample["ret_benchmark"])
         correlation_value = None if pd.isna(correlation) else float(correlation)
         r_squared = None if correlation_value is None else float(correlation_value ** 2)
@@ -225,7 +357,7 @@ class ResearchBetaService:
         benchmark_volatility = float(
             sample["ret_benchmark"].std(ddof=1) * math.sqrt(annualization_days)
         )
-        fitted = alpha + beta * sample["ret_benchmark"]
+        fitted = alpha + raw_beta * sample["ret_benchmark"]
         residual = sample["ret_stock"] - fitted
         active_return = sample["ret_stock"] - sample["ret_benchmark"]
         residual_volatility = float(residual.std(ddof=1) * math.sqrt(annualization_days))
@@ -237,12 +369,34 @@ class ResearchBetaService:
         t_stat_beta = (
             None
             if standard_error_beta is None or standard_error_beta == 0
-            else float(beta / standard_error_beta)
+            else float(raw_beta / standard_error_beta)
         )
+        df = int(len(sample)) - 2
         p_value_beta = (
             None
             if t_stat_beta is None
-            else self._normal_two_tailed_p_value(t_stat_beta)
+            else student_t_two_tailed_p_value(t_stat_beta, df)
+        )
+        blume_beta = float(0.67 * raw_beta + 0.33 * 1.0)
+        vasicek_prior_beta = float(self.parameters.get("vasicek_prior_beta", 1.0))
+        vasicek_prior_var = max(float(self.parameters.get("vasicek_prior_variance", 0.25)), 1e-12)
+        if standard_error_beta is not None and math.isfinite(standard_error_beta):
+            sample_var = standard_error_beta * standard_error_beta
+            weight_prior = sample_var / (sample_var + vasicek_prior_var)
+            vasicek_beta = float(weight_prior * vasicek_prior_beta + (1.0 - weight_prior) * raw_beta)
+        else:
+            vasicek_beta = raw_beta
+
+        if resolved_adj_method == "blume":
+            effective_beta = blume_beta
+        elif resolved_adj_method == "vasicek":
+            effective_beta = vasicek_beta
+        else:
+            effective_beta = raw_beta
+
+        downside_beta, downside_count = self._compute_downside_beta(
+            sample,
+            min_downside_obs=int(self.parameters.get("min_downside_observations", 5)),
         )
         quality_flag, interpretation_flags = self._quality_assessment(
             r_squared=r_squared,
@@ -266,7 +420,7 @@ class ResearchBetaService:
             window_days=int(window_days),
             status="success",
             missing_reason=None,
-            beta=beta,
+            beta=effective_beta,
             alpha=alpha,
             correlation=correlation_value,
             r_squared=r_squared,
@@ -295,9 +449,34 @@ class ResearchBetaService:
                 "benchmark_return_count": int(len(benchmark_returns)),
                 "aligned_observation_count": int(len(merged)),
                 "benchmark_selection_rule": benchmark.get("selection_rule"),
-                "p_value_method": "normal_approximation",
+                "p_value_method": "student_t",
+                "degrees_of_freedom": df,
+                "raw_beta": raw_beta,
+                "blume_beta": blume_beta,
+                "vasicek_beta": vasicek_beta,
+                "adjustment_method": resolved_adj_method,
+                "downside_beta": downside_beta,
+                "downside_observation_count": downside_count,
             },
         )
+
+    @staticmethod
+    def _compute_downside_beta(
+        sample: pd.DataFrame,
+        *,
+        min_downside_obs: int = 5,
+    ) -> tuple[Optional[float], int]:
+        down = sample[sample["ret_benchmark"] < 0]
+        count = int(len(down))
+        if count < max(2, int(min_downside_obs)):
+            return None, count
+        down_var = down["ret_benchmark"].var(ddof=1)
+        if down_var is None or pd.isna(down_var) or down_var == 0:
+            return None, count
+        down_cov = down["ret_stock"].cov(down["ret_benchmark"])
+        if down_cov is None or pd.isna(down_cov):
+            return None, count
+        return float(down_cov / down_var), count
 
     def _min_observations(self, window_days: int) -> int:
         ratio = float(self.parameters.get("min_observation_ratio", 0.8))
@@ -419,3 +598,13 @@ class ResearchBetaService:
                 ResearchBetaService._deep_update(target[key], value)
             else:
                 target[key] = deepcopy(value)
+
+
+__all__ = [
+    "DEFAULT_BETA_PARAMETERS",
+    "ResearchBetaService",
+    "VALID_ADJUSTMENT_METHODS",
+    "compute_relevered_beta",
+    "compute_unlevered_beta",
+    "student_t_two_tailed_p_value",
+]

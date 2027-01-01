@@ -1,0 +1,118 @@
+"""Unit tests for pluggable research engine registry, built-in modules, and API routes."""
+
+from __future__ import annotations
+
+from types import SimpleNamespace
+from unittest.mock import AsyncMock
+
+import pytest
+from fastapi import HTTPException
+
+from api.routers import DOMAIN_ROUTERS, research_engine as engine_router
+from api.schemas.research_engine import ResearchEngineModuleRunRequest
+from research.engine import (
+    ModuleCategory,
+    ResearchEngineService,
+    UnknownResearchModuleError,
+    build_default_registry,
+)
+
+
+def test_default_registry_contains_four_builtin_modules():
+    registry = build_default_registry()
+    ids = [spec.module_id for spec in registry.list_specs()]
+    assert ids == [
+        "beta.multi_benchmark.v2",
+        "kb.company_profile_annual.v1",
+        "valuation.dcf.v1",
+        "valuation.relative.v1",
+    ]
+    valuation_ids = [
+        spec.module_id for spec in registry.list_specs(category=ModuleCategory.VALUATION_MODEL)
+    ]
+    assert valuation_ids == ["valuation.dcf.v1", "valuation.relative.v1"]
+
+    schema = registry.get_schema("valuation.dcf.v1")
+    assert "input_schema" in schema
+    assert "config_schema" in schema
+    assert "output_schema" in schema
+
+    with pytest.raises(UnknownResearchModuleError):
+        registry.get_schema("does.not.exist.v1")
+
+
+def test_research_engine_router_mounted_via_domain_routers():
+    assert engine_router.router in DOMAIN_ROUTERS
+
+
+@pytest.mark.asyncio
+async def test_engine_service_executes_builtin_modules():
+    service = ResearchEngineService()
+
+    fake_beta_svc = SimpleNamespace(
+        get_research_beta=AsyncMock(
+            return_value={
+                "instrument_id": "600519.SH",
+                "items": [{"status": "success", "beta": 0.85}],
+            }
+        )
+    )
+    beta_result = await service.run_module(
+        "beta.multi_benchmark.v2",
+        inputs={"instrument_id": "600519.SH"},
+        config={"benchmark_family": "market_default", "adjustment_method": "blume"},
+        as_of_date="2026-05-01",
+        services={"company_and_analytics_read_service": fake_beta_svc},
+    )
+    assert beta_result.status == "success"
+    assert beta_result.data["items"][0]["beta"] == pytest.approx(0.85)
+    assert beta_result.input_hash
+    assert beta_result.parameter_hash
+    assert beta_result.data_available_cutoff == "2026-05-01"
+
+    fake_adapter = SimpleNamespace(
+        get_profile_context=lambda instrument_id, as_of_date, include_evidence=True: {
+            "status": "ready",
+            "instrument_id": instrument_id,
+            "data_available_cutoff": as_of_date,
+            "warnings": [],
+            "source_lineage": {"work_id": "w1"},
+        }
+    )
+    kb_result = await service.run_module(
+        "kb.company_profile_annual.v1",
+        inputs={"instrument_id": "600519.SH"},
+        as_of_date="2026-05-01",
+        services={"company_profile_adapter": fake_adapter},
+    )
+    assert kb_result.status == "success"
+    assert kb_result.readiness.ready is True
+
+
+@pytest.mark.asyncio
+async def test_engine_api_routes_list_schema_and_404(monkeypatch):
+    listing = await engine_router.list_research_engine_modules()
+    assert listing.count == 4
+
+    schema = await engine_router.get_research_engine_module_schema("beta.multi_benchmark.v2")
+    assert schema.module_id == "beta.multi_benchmark.v2"
+
+    with pytest.raises(HTTPException) as exc_info:
+        await engine_router.get_research_engine_module_schema("unknown.module.v9")
+    assert exc_info.value.status_code == 404
+
+    called_dm = False
+
+    def _fail_dm():
+        nonlocal called_dm
+        called_dm = True
+        raise AssertionError("get_data_manager should not be called for unknown module_id")
+
+    monkeypatch.setattr(engine_router, "get_data_manager", _fail_dm)
+    with pytest.raises(HTTPException) as run_exc:
+        await engine_router.run_research_engine_module(
+            "unknown.module.v9",
+            ResearchEngineModuleRunRequest(inputs={"instrument_id": "600519.SH"}),
+        )
+    assert run_exc.value.status_code == 404
+    assert called_dm is False

@@ -1,6 +1,14 @@
 # 投研数据引擎实施主线与工程化推进文档
 
-> 更新日期：2026-12-28（补充 API 消费时点口径并清理过时路径引用）
+> 更新日期：2027-01-01（对齐 Research Support Engine v2 Phase 1 现状并纠正历史漂移）
+> **权威 v2 总纲**：[`docs/development/research_support_engine_v2_requirements.md`](research_support_engine_v2_requirements.md)（投研支撑引擎 v2 架构、可插拔模块协议、四阶段路线图与数据补齐唯一权威入口）
+> **2027-01-01 当前实库与引擎基线摘要**：
+> - `financials.db` 已入库全市场多期财报（`financial_facts`、`financial_numeric_facts` 含券商 `net_capital`）；
+> - `valuation.db` 估值历史/股本、`quotes.db` `canonical_corporate_action_current`（5.6 万+ 现金分红/公司行为）与 `index_composition_*`（HS300/ZZ500/SZ50 历史成分）、`interests.db` 中国 10Y 国债、`fx.db`、`futures.db` 均已就绪；
+> - `company_profile_read_index.sqlite3` 已覆盖 5,275/5,275 家 2025 年报 LLM 公司画像，并通过 `research/knowledge/company_profile_adapter.py`（`kb.company_profile_annual.v1`）只读接入 DCF；
+> - `research/engine/` 已建立可插拔研究模块注册表与 API（`GET /api/v1/research/engine/modules`、`GET .../schema`、`POST .../run`），首批注册 `beta.multi_benchmark.v2`、`valuation.dcf.v1`、`valuation.relative.v1`、`kb.company_profile_annual.v1`；
+> - `SimpleGrowthDcfEngine` 已废除，DCF 统一收口至 `ProfessionalDcfEngine`；Beta 服务已升级支持 Blume/Vasicek 调整、下行 Beta、Student-t 精确 p 值、Hamada 无杠杆/重杠杆及非 A 股防错落保护。
+> - 以下历史章节保留供溯源，若与上述 2027-01-01 基线或 v2 总纲冲突，以后者为准。
 > 配套架构与规范：[docs/architecture.md](/home/python/Quote/docs/architecture.md)、[openspec/specs/](/home/python/Quote/openspec/specs/)
 > 配套配置：[config/10_research.json](/home/python/Quote/config/10_research.json)
 > 财务数据专项文档：[financial_data_system.md](/home/python/Quote/docs/financial_data_system.md)

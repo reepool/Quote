@@ -74,6 +74,21 @@ class _DcfAssumptionsMixin:
             and not broker_scope.eligible
         ):
             blockers.append("broker_scope_unconfirmed")
+        incomplete_ttm_fields = [
+            str(item)
+            for item in (facts.get("ttm_bridge_incomplete_fields") or [])
+            if item
+        ]
+        if incomplete_ttm_fields:
+            for item in incomplete_ttm_fields:
+                warnings.append(f"ttm_bridge_incomplete:{item}")
+            core_ttm_missing = [
+                item
+                for item in incomplete_ttm_fields
+                if item in {"revenue", "operating_profit", "net_income", "operating_cf"}
+            ]
+            if core_ttm_missing and not research_mode:
+                blockers.append("ttm_bridge_incomplete")
         company_characteristics = self._detect_company_characteristics(
             instrument,
             facts,
@@ -673,6 +688,10 @@ class _DcfAssumptionsMixin:
         facts.setdefault("change_in_working_capital", facts.get("working_capital_change"))
         facts.setdefault("cash_and_equivalents", facts.get("cash"))
         facts.setdefault("total_debt", facts.get("interest_bearing_debt") or facts.get("debt"))
+        if facts.get("minority_interest") is None and facts.get("minority_equity") is not None:
+            facts["minority_interest"] = facts.get("minority_equity")
+        if facts.get("pre_tax_profit") is None and facts.get("profit_total") is not None:
+            facts["pre_tax_profit"] = facts.get("profit_total")
         if facts.get("shares_outstanding") is None:
             valuation_inputs = facts.get("valuation_inputs") or []
             if isinstance(valuation_inputs, list) and valuation_inputs:

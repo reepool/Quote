@@ -258,13 +258,25 @@ class ProfessionalDcfEngine(
         revenue = revenue or 0.0
         operating_profit = operating_profit or 0.0
         capex = abs(capex or 0.0)
-        depreciation = self._safe_float(facts.get("depreciation_and_amortization")) or float(
-            overrides.get("depreciation_and_amortization", capex * 0.7)
-        )
-        nwc_change = self._safe_float(facts.get("change_in_working_capital")) or float(
-            overrides.get("change_in_working_capital", 0.0)
-        )
-        tax_rate = float(overrides.get("tax_rate", self.parameters.get("tax_rate", 0.25)))
+        fcff_warnings = list(bundle.warnings)
+        fcff_warnings.extend(wacc_payload.get("warnings") or [])
+        real_da = self._safe_float(facts.get("depreciation_and_amortization"))
+        if real_da is not None:
+            depreciation = real_da
+        elif overrides.get("depreciation_and_amortization") is not None:
+            depreciation = float(overrides["depreciation_and_amortization"])
+        else:
+            depreciation = capex * 0.7
+            fcff_warnings.append("da_proxy_0_7_capex_used")
+        real_nwc = self._safe_float(facts.get("change_in_working_capital"))
+        if real_nwc is not None:
+            nwc_change = real_nwc
+        elif overrides.get("change_in_working_capital") is not None:
+            nwc_change = float(overrides["change_in_working_capital"])
+        else:
+            nwc_change = 0.0
+            fcff_warnings.append("nwc_change_default_zero_used")
+        tax_rate = float(wacc_payload["tax_rate"])
         revenue_growth = float(overrides.get("growth_rate", self.parameters.get("base_growth_rate", 0.08)))
         operating_margin = (
             operating_profit / revenue
@@ -328,7 +340,7 @@ class ProfessionalDcfEngine(
             base_growth=revenue_growth,
             base_wacc=wacc,
         )
-        warnings = list(bundle.warnings)
+        warnings = fcff_warnings
         warnings.extend(
             warning
             for candidate in selector.get("candidates", [])
@@ -500,13 +512,25 @@ class ProfessionalDcfEngine(
         revenue = revenue or 0.0
         operating_profit = operating_profit or 0.0
         capex = abs(capex or 0.0)
-        depreciation = self._safe_float(facts.get("depreciation_and_amortization")) or float(
-            overrides.get("depreciation_and_amortization", capex * 0.7)
-        )
-        nwc_change = self._safe_float(facts.get("change_in_working_capital")) or float(
-            overrides.get("change_in_working_capital", 0.0)
-        )
-        tax_rate = float(overrides.get("tax_rate", self.parameters.get("tax_rate", 0.25)))
+        cyc_warnings = list(bundle.warnings)
+        cyc_warnings.extend(wacc_payload.get("warnings") or [])
+        real_da = self._safe_float(facts.get("depreciation_and_amortization"))
+        if real_da is not None:
+            depreciation = real_da
+        elif overrides.get("depreciation_and_amortization") is not None:
+            depreciation = float(overrides["depreciation_and_amortization"])
+        else:
+            depreciation = capex * 0.7
+            cyc_warnings.append("da_proxy_0_7_capex_used")
+        real_nwc = self._safe_float(facts.get("change_in_working_capital"))
+        if real_nwc is not None:
+            nwc_change = real_nwc
+        elif overrides.get("change_in_working_capital") is not None:
+            nwc_change = float(overrides["change_in_working_capital"])
+        else:
+            nwc_change = 0.0
+            cyc_warnings.append("nwc_change_default_zero_used")
+        tax_rate = float(wacc_payload["tax_rate"])
         revenue_growth = float(overrides.get("growth_rate", self.parameters.get("cyclical_midcycle_growth_rate", self.parameters.get("base_growth_rate", 0.08))))
         reported_margin = operating_profit / revenue if revenue else None
         margin_payload = self._normalize_cyclical_operating_margin(
@@ -569,7 +593,7 @@ class ProfessionalDcfEngine(
             base_wacc=wacc,
         )
 
-        warnings = list(bundle.warnings)
+        warnings = cyc_warnings
         warnings.extend(
             warning
             for candidate in selector.get("candidates", [])
@@ -797,6 +821,7 @@ class ProfessionalDcfEngine(
             shares_outstanding=self._safe_positive_float(facts.get("shares_outstanding")),
         )
         warnings = list(bundle.warnings)
+        warnings.extend(wacc_payload.get("warnings") or [])
         warnings.extend(
             warning
             for candidate in selector.get("candidates", [])

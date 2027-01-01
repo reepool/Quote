@@ -539,7 +539,12 @@ class CompanyAndAnalyticsReadService:
         as_of_date: Optional[str] = None,
         include_candidates: bool = False,
     ) -> Dict[str, Any]:
-        """Read the governed local business profile for one company."""
+        """Legacy endpoint retired (ARCH-17); preserve deprecation contract independent of DCF."""
+        from research.company_profile.legacy_context_fallback import (
+            build_empty_business_profile_context,
+        )
+
+        del include_candidates
         storage = self._require_research_storage()
         normalized_id = convert_to_database_format(instrument_id)
         cutoff = str(as_of_date or get_shanghai_time().date().isoformat())[:10]
@@ -552,16 +557,13 @@ class CompanyAndAnalyticsReadService:
             valuation_date=cutoff,
             historical_request=as_of_date is not None,
         )
-        context_hook = self._hook("resolve_business_profile_context")
-        if context_hook is None:
-            raise RuntimeError("resolve_business_profile_context hook is not configured")
-        payload = await context_hook(
-            storage,
+        payload = build_empty_business_profile_context(
             normalized_id,
-            valuation_date=cutoff,
-            industry_membership=membership,
-            include_candidates=include_candidates,
+            as_of_date=cutoff,
+            warning="legacy_business_profile_retired",
         )
+        if isinstance(membership, dict):
+            payload["industry_default_profile"] = deepcopy(membership)
         payload["source_assets"] = {"annual_report_asset": None}
         payload["consumer_processing_status"] = None
         asset_access_hook = self._hook("get_announcement_asset_access")
@@ -824,6 +826,7 @@ class CompanyAndAnalyticsReadService:
         window_days: Optional[int] = None,
         as_of_date: Optional[date] = None,
         include_details: bool = True,
+        adjustment_method: Optional[str] = None,
     ) -> Optional[Dict[str, Any]]:
         """Compute benchmark-aware beta on demand."""
         module_cfg = self.research_config.modules.get("beta", {})
@@ -867,11 +870,19 @@ class CompanyAndAnalyticsReadService:
         resolve_fn = (
             self._hook("resolve_research_beta_benchmarks") or self._resolve_research_beta_benchmarks
         )
-        benchmarks = await resolve_fn(
-            instrument,
-            benchmark_family=benchmark_family,
-            benchmark_instrument_id=benchmark_instrument_id,
-        )
+        try:
+            benchmarks = await resolve_fn(
+                instrument,
+                benchmark_family=benchmark_family,
+                benchmark_instrument_id=benchmark_instrument_id,
+                as_of_date=as_of_date,
+            )
+        except TypeError:
+            benchmarks = await resolve_fn(
+                instrument,
+                benchmark_family=benchmark_family,
+                benchmark_instrument_id=benchmark_instrument_id,
+            )
         if not benchmarks:
             benchmarks = [
                 {
@@ -910,6 +921,7 @@ class CompanyAndAnalyticsReadService:
                 windows=windows,
                 stock_adjustment=applied_stock_adjustment,
                 benchmark_adjustment=benchmark_adjustment,
+                adjustment_method=adjustment_method,
             ):
                 items.append(to_dict_fn(result, include_details=include_details))
         flags_fn = (
@@ -936,6 +948,7 @@ class CompanyAndAnalyticsReadService:
         *,
         benchmark_family: str,
         benchmark_instrument_id: Optional[str],
+        as_of_date: Optional[date] = None,
     ) -> List[Dict[str, Any]]:
         family = (benchmark_family or "market_default").strip()
         if benchmark_instrument_id:
@@ -952,6 +965,8 @@ class CompanyAndAnalyticsReadService:
             self._hook("resolve_research_beta_board_benchmark")
             or self._resolve_research_beta_board_benchmark
         )
+        exchange = str(instrument.get("exchange") or "").upper()
+        a_share_exchanges = {"SSE", "SZSE", "BSE"}
         if family == "market_default":
             board = board_fn(instrument)
             if board:
@@ -960,6 +975,16 @@ class CompanyAndAnalyticsReadService:
                         **board,
                         "benchmark_family": "market_default",
                         "selection_rule": f"market_default_from_{board.get('selection_rule')}",
+                    }
+                ]
+            if exchange and exchange not in a_share_exchanges:
+                return [
+                    {
+                        "benchmark_family": "market_default",
+                        "benchmark_instrument_id": "",
+                        "benchmark_name": None,
+                        "selection_rule": f"no_configured_benchmark_for_exchange_{exchange}",
+                        "as_of_date": None if as_of_date is None else as_of_date.isoformat(),
                     }
                 ]
             broad = beta_cfg.get("benchmarks", {}).get("market_broad", [])
@@ -992,13 +1017,19 @@ class CompanyAndAnalyticsReadService:
                 self._hook("resolve_research_beta_industry_benchmark")
                 or self._resolve_research_beta_industry_benchmark
             )
-            return [await industry_fn(instrument)]
+            try:
+                return [await industry_fn(instrument, as_of_date=as_of_date)]
+            except TypeError:
+                return [await industry_fn(instrument)]
         if family == "all":
             candidates: List[Dict[str, Any]] = []
             for target_family in ["market_default", "board", "market_broad", "industry_sw_l2"]:
                 candidates.extend(
                     await self._resolve_research_beta_benchmarks(
-                        instrument, benchmark_family=target_family, benchmark_instrument_id=None
+                        instrument,
+                        benchmark_family=target_family,
+                        benchmark_instrument_id=None,
+                        as_of_date=as_of_date,
                     )
                 )
             return self._dedupe_research_beta_benchmarks(candidates)
@@ -1045,7 +1076,10 @@ class CompanyAndAnalyticsReadService:
         return None
 
     async def _resolve_research_beta_industry_benchmark(
-        self, instrument: Dict[str, Any]
+        self,
+        instrument: Dict[str, Any],
+        *,
+        as_of_date: Optional[date] = None,
     ) -> Dict[str, Any]:
         storage = self._optional_research_storage()
         if storage is None:
@@ -1055,18 +1089,55 @@ class CompanyAndAnalyticsReadService:
                 "benchmark_name": None,
                 "selection_rule": "research_storage_required_for_industry_beta",
             }
-        membership = await asyncio.to_thread(
-            storage.get_industry_membership, instrument["instrument_id"], include_snapshot=False
-        )
-        if not membership or membership.get("mapping_status") != "authoritative":
+        membership_source = "current"
+        if as_of_date is not None and hasattr(storage, "get_industry_membership_as_of"):
+            membership = await asyncio.to_thread(
+                storage.get_industry_membership_as_of,
+                instrument["instrument_id"],
+                as_of_date.isoformat(),
+                taxonomy_system="sw",
+                include_snapshot=True,
+            )
+            membership_source = "as_of_date"
+        else:
+            membership = await asyncio.to_thread(
+                storage.get_industry_membership, instrument["instrument_id"], include_snapshot=False
+            )
+        if not membership or (
+            membership_source == "current" and membership.get("mapping_status") != "authoritative"
+        ):
             return {
                 "benchmark_family": "industry_sw_l2",
                 "benchmark_instrument_id": "",
                 "benchmark_name": None,
-                "selection_rule": "authoritative_sw_l2_membership_required",
+                "selection_rule": (
+                    "historical_sw_l2_membership_not_available"
+                    if membership_source == "as_of_date"
+                    else "authoritative_sw_l2_membership_required"
+                ),
             }
         sw_index_code = membership.get("sw_l2_index_code")
         sw_l2_name = membership.get("sw_l2_name")
+        if not sw_index_code and not sw_l2_name and membership.get("mapped_industry_code") and hasattr(storage, "list_industry_taxonomy_records"):
+            current_code = str(membership.get("mapped_industry_code") or "")
+            taxonomy_system = str(membership.get("taxonomy_system") or "sw")
+            taxonomy_version = str(membership.get("taxonomy_version") or "")
+            while current_code:
+                rows = await asyncio.to_thread(
+                    storage.list_industry_taxonomy_records,
+                    taxonomy_system=taxonomy_system,
+                    taxonomy_version=taxonomy_version,
+                    industry_code=current_code,
+                    active_only=False,
+                    limit=1,
+                )
+                if not rows:
+                    break
+                node = rows[0]
+                if int(node.get("industry_level") or 0) == 2:
+                    sw_l2_name = node.get("industry_name")
+                    break
+                current_code = str(node.get("parent_code") or "")
         if not sw_index_code and sw_l2_name:
             lookup_fn = (
                 self._hook("lookup_research_beta_industry_index_code_by_name")
@@ -1084,9 +1155,14 @@ class CompanyAndAnalyticsReadService:
             "benchmark_family": "industry_sw_l2",
             "benchmark_instrument_id": str(sw_index_code),
             "benchmark_name": sw_l2_name,
-            "selection_rule": "authoritative_sw_l2_membership",
+            "selection_rule": (
+                "historical_pit_sw_l2_membership"
+                if membership_source == "as_of_date"
+                else "authoritative_sw_l2_membership"
+            ),
             "taxonomy_system": membership.get("taxonomy_system", "sw"),
             "taxonomy_version": membership.get("taxonomy_version", "sw_2021"),
+            "as_of_date": None if as_of_date is None else as_of_date.isoformat(),
         }
 
     def _lookup_research_beta_industry_index_code_by_name(self, sw_l2_name: str) -> Optional[str]:

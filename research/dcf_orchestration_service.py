@@ -297,6 +297,252 @@ class DcfOrchestrationService:
         )
         return result
 
+    async def _prepare_dcf_context(
+        self,
+        storage: Any,
+        instrument: Dict[str, Any],
+        normalized_id: str,
+        *,
+        target_valuation_date: str,
+        historical_request: bool,
+        allow_empty_bundle: bool = False,
+    ) -> Optional[tuple[Dict[str, Any], Dict[str, Any], Optional[Dict[str, Any]], Dict[str, Any]]]:
+        """Shared PIT financial normalization and local enrichment pipeline for DCF & readiness."""
+        financial_history: List[Dict[str, Any]] = []
+        if hasattr(storage, "get_financial_statement_bundles"):
+            financial_history = await self._to_thread(
+                self._run_financial_storage_call,
+                storage,
+                "get_financial_statement_bundles",
+                normalized_id,
+                include_statements=False,
+                limit=80 if historical_request else 16,
+            )
+            if not isinstance(financial_history, list):
+                financial_history = []
+        if not financial_history and hasattr(storage, "get_financial_statement_bundle"):
+            latest_bundle = await self._to_thread(
+                self._run_financial_storage_call,
+                storage,
+                "get_financial_statement_bundle",
+                normalized_id,
+                include_statements=False,
+            )
+            if isinstance(latest_bundle, dict):
+                financial_history = [latest_bundle]
+        if not financial_history:
+            if not allow_empty_bundle:
+                return None
+            financial_history = [{"instrument_id": normalized_id}]
+
+        from research.dcf_input_governance import (
+            derive_capital_expenditure,
+            derive_cash_and_debt,
+            derive_tier0_financial_fields,
+            derive_ttm_financial_flows,
+            derive_working_capital_change,
+            enrich_instrument_with_industry,
+            resolve_financial_availability,
+            select_financial_bundle_as_of,
+        )
+
+        exchange = instrument.get("exchange")
+        any_resolvable_date = any(
+            resolve_financial_availability(item, exchange=exchange).get("data_available_date")
+            for item in financial_history
+            if isinstance(item, dict)
+        )
+        if any_resolvable_date:
+            pit_financial_history = [
+                item
+                for item in financial_history
+                if isinstance(item, dict)
+                and (
+                    (avail_date := resolve_financial_availability(item, exchange=exchange).get("data_available_date"))
+                    and avail_date <= target_valuation_date
+                )
+            ]
+        else:
+            pit_financial_history = list(financial_history)
+
+        financial_bundle = select_financial_bundle_as_of(
+            pit_financial_history,
+            valuation_date=target_valuation_date,
+            exchange=exchange,
+        )
+        if financial_bundle is None:
+            # Compatibility for synthetic/test bundles without top-level period metadata.
+            financial_bundle = deepcopy(financial_history[0])
+
+        get_membership = self._hook(
+            "_get_dcf_industry_membership",
+            self.context_assembler._get_dcf_industry_membership,
+        )
+        industry_membership = await get_membership(
+            storage,
+            normalized_id,
+            valuation_date=target_valuation_date,
+            historical_request=historical_request,
+        )
+        instrument = enrich_instrument_with_industry(instrument, industry_membership)
+        lineage = financial_bundle.get("lineage")
+        if not isinstance(lineage, dict):
+            lineage = {}
+            financial_bundle["lineage"] = lineage
+        if industry_membership:
+            financial_bundle["dcf_industry_membership"] = deepcopy(industry_membership)
+            lineage["industry_membership"] = {
+                "taxonomy_system": industry_membership.get("taxonomy_system"),
+                "taxonomy_version": industry_membership.get("taxonomy_version"),
+                "industry_code": industry_membership.get("industry_code"),
+                "sw_l1_code": industry_membership.get("sw_l1_code"),
+                "sw_l2_code": industry_membership.get("sw_l2_code"),
+                "sw_l3_code": industry_membership.get("sw_l3_code"),
+                "mapping_status": industry_membership.get("mapping_status"),
+                "effective_date": industry_membership.get("effective_date"),
+                "source": industry_membership.get("source"),
+                "source_mode": industry_membership.get("source_mode"),
+                "data_as_of": industry_membership.get("data_as_of"),
+            }
+
+        resolve_profile = self._hook(
+            "_resolve_business_profile_context",
+            self.context_assembler._resolve_business_profile_context,
+        )
+        business_profile_context = await resolve_profile(
+            storage,
+            normalized_id,
+            valuation_date=target_valuation_date,
+            industry_membership=industry_membership,
+            include_candidates=False,
+        )
+        financial_bundle["business_profile_context"] = business_profile_context
+        lineage["business_profile_context"] = {
+            "profile_version": business_profile_context.get("profile_version"),
+            "lineage_hash": business_profile_context.get("lineage_hash"),
+            "data_available_cutoff": business_profile_context.get("data_available_cutoff"),
+            "status": business_profile_context.get("status"),
+            "knowledge_module_id": business_profile_context.get("knowledge_module_id"),
+        }
+
+        report_period = str(
+            financial_bundle.get("report_period")
+            or (financial_bundle.get("latest_facts") or {}).get("report_period")
+            or ""
+        )[:10]
+        latest_facts = financial_bundle.get("latest_facts")
+        if not isinstance(latest_facts, dict):
+            latest_facts = {}
+            financial_bundle["latest_facts"] = latest_facts
+
+        if report_period:
+            ttm_context = derive_ttm_financial_flows(
+                pit_financial_history,
+                selected_report_period=report_period,
+            )
+            financial_bundle["ttm_financial_flows_context"] = ttm_context
+            financial_bundle["ttm_bridge_status"] = ttm_context.get("status")
+            financial_bundle["ttm_bridge_incomplete_fields"] = list(
+                ttm_context.get("incomplete_fields") or []
+            )
+            for field_name, ttm_value in (ttm_context.get("values") or {}).items():
+                financial_bundle[field_name] = ttm_value
+                latest_facts[field_name] = ttm_value
+            lineage["ttm_financial_flows"] = ttm_context
+
+            capex_context = derive_capital_expenditure(
+                pit_financial_history,
+                selected_report_period=report_period,
+            )
+            financial_bundle["capital_expenditure_context"] = capex_context
+            if capex_context.get("value") is not None:
+                financial_bundle["capital_expenditure"] = capex_context["value"]
+                latest_facts["capital_expenditure"] = capex_context["value"]
+                lineage["capital_expenditure"] = capex_context
+
+            da_context = (ttm_context.get("fields") or {}).get("depreciation_and_amortization")
+            if isinstance(da_context, dict):
+                financial_bundle["depreciation_and_amortization_context"] = da_context
+                if da_context.get("value") is not None:
+                    financial_bundle["depreciation_and_amortization"] = da_context["value"]
+                    latest_facts["depreciation_and_amortization"] = da_context["value"]
+                    lineage["depreciation_and_amortization"] = da_context
+
+            nwc_context = derive_working_capital_change(
+                pit_financial_history,
+                selected_report_period=report_period,
+            )
+            financial_bundle["working_capital_change_context"] = nwc_context
+            if nwc_context.get("value") is not None:
+                financial_bundle["change_in_working_capital"] = nwc_context["value"]
+                latest_facts["change_in_working_capital"] = nwc_context["value"]
+                lineage["change_in_working_capital"] = nwc_context
+
+        balance_sheet_context = derive_cash_and_debt(financial_bundle)
+        financial_bundle["cash_and_debt_context"] = balance_sheet_context
+        for field_name in (
+            "cash_and_equivalents",
+            "total_debt",
+            "lease_liabilities",
+            "minority_interest",
+            "investment_property",
+        ):
+            if balance_sheet_context.get(field_name) is not None:
+                financial_bundle[field_name] = balance_sheet_context[field_name]
+                latest_facts[field_name] = balance_sheet_context[field_name]
+        lineage["cash_and_debt"] = balance_sheet_context
+
+        tier0_context = derive_tier0_financial_fields(financial_bundle)
+        for field_name, value in (tier0_context.get("values") or {}).items():
+            if financial_bundle.get(field_name) is None:
+                financial_bundle[field_name] = value
+            latest_facts.setdefault(field_name, value)
+        if tier0_context.get("values"):
+            lineage["tier0_financial_fields"] = tier0_context
+
+        enrich_shares = self._hook(
+            "_enrich_dcf_bundle_with_local_shares",
+            self.context_assembler._enrich_dcf_bundle_with_local_shares,
+        )
+        financial_bundle = await enrich_shares(
+            storage,
+            normalized_id,
+            financial_bundle,
+            valuation_date=target_valuation_date,
+        )
+        enrich_broker = self._hook(
+            "_enrich_dcf_bundle_with_broker_risk_control_facts",
+            self.context_assembler._enrich_dcf_bundle_with_broker_risk_control_facts,
+        )
+        try:
+            financial_bundle = await self._to_thread(
+                enrich_broker,
+                storage,
+                normalized_id,
+                financial_bundle,
+                valuation_date=target_valuation_date,
+            )
+        except TypeError:
+            financial_bundle = await self._to_thread(
+                enrich_broker,
+                storage,
+                normalized_id,
+                financial_bundle,
+            )
+
+        enrich_dividends = self._hook(
+            "_enrich_dcf_bundle_with_corporate_action_dividends",
+            self.context_assembler._enrich_dcf_bundle_with_corporate_action_dividends,
+        )
+        financial_bundle = await self._to_thread(
+            enrich_dividends,
+            storage,
+            normalized_id,
+            financial_bundle,
+            valuation_date=target_valuation_date,
+        )
+        return instrument, financial_bundle, industry_membership, business_profile_context
+
     async def get_research_dcf_valuation(
         self,
         instrument_id: str,
@@ -334,161 +580,17 @@ class DcfOrchestrationService:
             valuation_date or get_shanghai_time().date().isoformat()
         )[:10]
 
-        financial_history: List[Dict[str, Any]] = []
-        if hasattr(storage, "get_financial_statement_bundles"):
-            financial_history = await self._to_thread(
-                self._run_financial_storage_call,
-                storage,
-                "get_financial_statement_bundles",
-                normalized_id,
-                include_statements=False,
-                limit=80 if valuation_date is not None else 16,
-            )
-            if not isinstance(financial_history, list):
-                financial_history = []
-        if not financial_history:
-            latest_bundle = await self._to_thread(
-                self._run_financial_storage_call,
-                storage,
-                "get_financial_statement_bundle",
-                normalized_id,
-                include_statements=False,
-            )
-            if isinstance(latest_bundle, dict):
-                financial_history = [latest_bundle]
-        if not financial_history:
-            return None
-
-        from research.dcf_input_governance import (
-            derive_capital_expenditure,
-            derive_cash_and_debt,
-            enrich_instrument_with_industry,
-            select_financial_bundle_as_of,
-        )
-
-        financial_bundle = select_financial_bundle_as_of(
-            financial_history,
-            valuation_date=target_valuation_date,
-            exchange=instrument.get("exchange"),
-        )
-        if financial_bundle is None:
-            # Compatibility for synthetic/test bundles without top-level period metadata.
-            financial_bundle = deepcopy(financial_history[0])
-
-        get_membership = self._hook(
-            "_get_dcf_industry_membership",
-            self.context_assembler._get_dcf_industry_membership,
-        )
-        industry_membership = await get_membership(
+        prepared = await self._prepare_dcf_context(
             storage,
+            instrument,
             normalized_id,
-            valuation_date=target_valuation_date,
+            target_valuation_date=target_valuation_date,
             historical_request=valuation_date is not None,
+            allow_empty_bundle=False,
         )
-        instrument = enrich_instrument_with_industry(instrument, industry_membership)
-        if industry_membership:
-            financial_bundle["dcf_industry_membership"] = deepcopy(industry_membership)
-            lineage = financial_bundle.get("lineage")
-            if not isinstance(lineage, dict):
-                lineage = {}
-                financial_bundle["lineage"] = lineage
-            lineage["industry_membership"] = {
-                "taxonomy_system": industry_membership.get("taxonomy_system"),
-                "taxonomy_version": industry_membership.get("taxonomy_version"),
-                "industry_code": industry_membership.get("industry_code"),
-                "sw_l1_code": industry_membership.get("sw_l1_code"),
-                "sw_l2_code": industry_membership.get("sw_l2_code"),
-                "sw_l3_code": industry_membership.get("sw_l3_code"),
-                "mapping_status": industry_membership.get("mapping_status"),
-                "effective_date": industry_membership.get("effective_date"),
-                "source": industry_membership.get("source"),
-                "source_mode": industry_membership.get("source_mode"),
-                "data_as_of": industry_membership.get("data_as_of"),
-            }
-
-        resolve_profile = self._hook(
-            "_resolve_business_profile_context",
-            self.context_assembler._resolve_business_profile_context,
-        )
-        business_profile_context = await resolve_profile(
-            storage,
-            normalized_id,
-            valuation_date=target_valuation_date,
-            industry_membership=industry_membership,
-            include_candidates=False,
-        )
-        financial_bundle["business_profile_context"] = business_profile_context
-        profile_lineage = financial_bundle.get("lineage")
-        if not isinstance(profile_lineage, dict):
-            profile_lineage = {}
-            financial_bundle["lineage"] = profile_lineage
-        profile_lineage["business_profile_context"] = {
-            "profile_version": business_profile_context.get("profile_version"),
-            "lineage_hash": business_profile_context.get("lineage_hash"),
-            "data_available_cutoff": business_profile_context.get("data_available_cutoff"),
-            "status": business_profile_context.get("status"),
-        }
-
-        report_period = str(
-            financial_bundle.get("report_period")
-            or (financial_bundle.get("latest_facts") or {}).get("report_period")
-            or ""
-        )[:10]
-        if report_period:
-            capex_context = derive_capital_expenditure(
-                financial_history,
-                selected_report_period=report_period,
-            )
-            financial_bundle["capital_expenditure_context"] = capex_context
-            if capex_context.get("value") is not None:
-                financial_bundle["capital_expenditure"] = capex_context["value"]
-                latest_facts = financial_bundle.get("latest_facts")
-                if not isinstance(latest_facts, dict):
-                    latest_facts = {}
-                    financial_bundle["latest_facts"] = latest_facts
-                latest_facts.setdefault("capital_expenditure", capex_context["value"])
-                capex_lineage = financial_bundle.get("lineage")
-                if not isinstance(capex_lineage, dict):
-                    capex_lineage = {}
-                    financial_bundle["lineage"] = capex_lineage
-                capex_lineage["capital_expenditure"] = capex_context
-
-        balance_sheet_context = derive_cash_and_debt(financial_bundle)
-        financial_bundle["cash_and_debt_context"] = balance_sheet_context
-        for field_name in ("cash_and_equivalents", "total_debt", "lease_liabilities"):
-            if balance_sheet_context.get(field_name) is not None:
-                financial_bundle[field_name] = balance_sheet_context[field_name]
-                latest_facts = financial_bundle.get("latest_facts")
-                if not isinstance(latest_facts, dict):
-                    latest_facts = {}
-                    financial_bundle["latest_facts"] = latest_facts
-                latest_facts[field_name] = balance_sheet_context[field_name]
-        balance_lineage = financial_bundle.get("lineage")
-        if not isinstance(balance_lineage, dict):
-            balance_lineage = {}
-            financial_bundle["lineage"] = balance_lineage
-        balance_lineage["cash_and_debt"] = balance_sheet_context
-
-        enrich_shares = self._hook(
-            "_enrich_dcf_bundle_with_local_shares",
-            self.context_assembler._enrich_dcf_bundle_with_local_shares,
-        )
-        financial_bundle = await enrich_shares(
-            storage,
-            normalized_id,
-            financial_bundle,
-            valuation_date=target_valuation_date,
-        )
-        enrich_broker = self._hook(
-            "_enrich_dcf_bundle_with_broker_risk_control_facts",
-            self.context_assembler._enrich_dcf_bundle_with_broker_risk_control_facts,
-        )
-        financial_bundle = await self._to_thread(
-            enrich_broker,
-            storage,
-            normalized_id,
-            financial_bundle,
-        )
+        if prepared is None:
+            return None
+        instrument, financial_bundle, industry_membership, business_profile_context = prepared
 
         latest_quotes = await self.db_ops.get_daily_data(
             instrument_id=normalized_id,
@@ -956,8 +1058,9 @@ class DcfOrchestrationService:
         instrument_id: str,
         *,
         model_profile: str = "nonfinancial_fcff.v1",
+        valuation_date: Optional[str] = None,
     ) -> Optional[Dict[str, Any]]:
-        """读取专业 DCF 输入缺口。"""
+        """读取专业 DCF 输入缺口（与 DCF 估值共享统一富集管线）。"""
         storage = self._require_research_storage()
         module_cfg = self.research_config.modules.get("valuation", {})
         if not module_cfg.get("enabled", False):
@@ -967,15 +1070,19 @@ class DcfOrchestrationService:
         instrument = await self.db_ops.get_instrument_by_id(normalized_id)
         if not instrument:
             return None
-        financial_bundle = await self._to_thread(
-            self._run_financial_storage_call,
+        target_valuation_date = str(
+            valuation_date or get_shanghai_time().date().isoformat()
+        )[:10]
+        prepared = await self._prepare_dcf_context(
             storage,
-            "get_financial_statement_bundle",
+            instrument,
             normalized_id,
-            include_statements=False,
+            target_valuation_date=target_valuation_date,
+            historical_request=valuation_date is not None,
+            allow_empty_bundle=True,
         )
-        if financial_bundle is None:
-            financial_bundle = {"instrument_id": normalized_id}
+        assert prepared is not None
+        instrument, financial_bundle, _, _ = prepared
 
         from research.professional_dcf import ProfessionalDcfEngine
 
@@ -993,8 +1100,10 @@ class DcfOrchestrationService:
     async def get_research_dcf_readiness(
         self,
         instrument_id: str,
+        *,
+        valuation_date: Optional[str] = None,
     ) -> Optional[Dict[str, Any]]:
-        """读取单公司专业 DCF profile readiness。"""
+        """读取单公司专业 DCF profile readiness（与 DCF 估值共享统一富集管线）。"""
         storage = self._require_research_storage()
         module_cfg = self.research_config.modules.get("valuation", {})
         if not module_cfg.get("enabled", False):
@@ -1004,15 +1113,19 @@ class DcfOrchestrationService:
         instrument = await self.db_ops.get_instrument_by_id(normalized_id)
         if not instrument:
             return None
-        financial_bundle = await self._to_thread(
-            self._run_financial_storage_call,
+        target_valuation_date = str(
+            valuation_date or get_shanghai_time().date().isoformat()
+        )[:10]
+        prepared = await self._prepare_dcf_context(
             storage,
-            "get_financial_statement_bundle",
+            instrument,
             normalized_id,
-            include_statements=False,
+            target_valuation_date=target_valuation_date,
+            historical_request=valuation_date is not None,
+            allow_empty_bundle=True,
         )
-        if financial_bundle is None:
-            financial_bundle = {"instrument_id": normalized_id}
+        assert prepared is not None
+        instrument, financial_bundle, _, _ = prepared
 
         from research.professional_dcf import ProfessionalDcfEngine
 

@@ -1,8 +1,14 @@
 # 专业 DCF 估值引擎专项需求报告
 
-> 更新日期：2026-06-10
+> 更新日期：2027-01-01（升级衔接 Research Support Engine v2 Phase 1）
+> 权威总纲：[`docs/development/research_support_engine_v2_requirements.md`](research_support_engine_v2_requirements.md)（v2 总体架构、模块协议、数据补齐与四阶段路线图唯一权威入口）
 > 适用项目：Quote System / Research Data Engine
-> 文档定位：本报告用于定义后续专业 DCF 专项 OpenSpec、实现设计、测试验收和生产 readiness 标准。当前仓库已有 `SimpleGrowthDcfEngine` 轻量基线；本报告目标是升级为专业、分行业、分类型、可审计、可替换的投行级 DCF 估值框架。
+> 文档定位：保留专业 DCF 领域需求与模型口径参考；自 2027-01-01 起，`SimpleGrowthDcfEngine` 已获授权废除，专业 DCF 统一收口至 `ProfessionalDcfEngine`（`valuation.dcf.v1`），并完成以下 Phase 1 修复与升级：
+> 1. **季报累计流量 TTM 桥接**：`revenue / operating_profit / net_income / operating_cf / depreciation_and_amortization / capital_expenditure` 全部按 `TTM = current_ytd + prior_annual - prior_same_period_ytd` 对齐（缺桥接期时显式 fail-closed `ttm_bridge_incomplete`）；
+> 2. **Tier 0 本地数据释放**：提取真实 `D&A`（含 A 股 Q1/Q3 回退最近年报并留痕）、连续两期 `ΔNWC`、`minority_equity`、`research_and_development_expenses`、`financial_interest_expenses` / `interest_expenses`、`income_tax_expense`、`investment_property` 及 `canonical_corporate_action_current` PIT 现金分红率；
+> 3. **动态 WACC 与口径一致**：按真实市值/有息债动态计算资本结构权重（净现金保护与上限夹断），派生有效税率与债务成本并保留血统；`readiness`、`input-gaps` 与 `valuation` 共享统一富集管线；券商 `net_capital` 严格按 `valuation_date` 做 PIT 过滤；
+> 4. **Phase 1 公司画像直连**：DCF `business_profile_context` 切离已退役旧空壳，接入 `kb.company_profile_annual.v1`（`company_profile_read_index.sqlite3` + V3 JSON）。
+> 5. **Phase 2 规划**：重写为模块化 `research/dcf/v2/`（多阶段预测、双终值交叉验证、Reverse DCF、蒙特卡洛、12 行业实算模板及基于 `openpyxl` 的活公式 `.xlsx` 底稿）。
 > 使用边界：系统只输出结构化估值结果、模型假设、敏感性、诊断和 lineage，不输出买卖建议，不替代人工投资决策。
 > 关联文档：周期行业 DCF 所需商品期货数据见 `docs/development/commodity_futures_market_data_requirements.md`；动力煤现货/长协价、LME 铜铝、Brent/WTI、化工现货指数等特殊商品数据见 `docs/development/special_commodity_market_data_requirements.md`；外汇汇率、美元指数和跨币种换算见 `docs/development/fx_market_data_requirements.md`。
 
