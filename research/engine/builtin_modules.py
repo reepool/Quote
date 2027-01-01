@@ -637,14 +637,25 @@ class FinancialQualityModule(ResearchModule):
 
 
 def build_default_registry() -> ResearchModuleRegistry:
-    """Create the default registry populated with Phase 2 built-in modules."""
+    """Create the default registry populated with Phase 1–3 built-in modules."""
+    from .decision_modules import (
+        BayesianUpdateModule,
+        ConditionalEventProbabilityModule,
+        MacroAndMarketRegimeModule,
+        PositionSizingModule,
+    )
+
     registry = ResearchModuleRegistry()
     registry.register(BetaMultiBenchmarkModule())
     registry.register(FinancialQualityModule())
     registry.register(CompanyProfileAnnualKnowledgeModule())
+    registry.register(MacroAndMarketRegimeModule())
     registry.register(DcfValuationModule())
     registry.register(DcfV2ValuationModule())
     registry.register(RelativeValuationModule())
+    registry.register(ConditionalEventProbabilityModule())
+    registry.register(BayesianUpdateModule())
+    registry.register(PositionSizingModule())
     return registry
 
 

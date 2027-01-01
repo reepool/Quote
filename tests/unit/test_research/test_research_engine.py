@@ -9,7 +9,11 @@ import pytest
 from fastapi import HTTPException
 
 from api.routers import DOMAIN_ROUTERS, research_engine as engine_router
-from api.schemas.research_engine import ResearchEngineModuleRunRequest
+from api.schemas.research_engine import (
+    ResearchEngineModuleRunRequest,
+    ResearchPipelineRunRequest,
+    ResearchPipelineStepRequest,
+)
 from research.engine import (
     ModuleCategory,
     ResearchEngineService,
@@ -18,16 +22,28 @@ from research.engine import (
 )
 
 
-def test_default_registry_contains_six_builtin_modules():
+def test_default_registry_contains_ten_builtin_modules():
     registry = build_default_registry()
     ids = [spec.module_id for spec in registry.list_specs()]
     assert ids == [
         "beta.multi_benchmark.v2",
         "financial_quality.v1",
         "kb.company_profile_annual.v1",
+        "market_regime.macro_st_limit.v1",
+        "portfolio.position_sizing.v1",
+        "prob.bayesian_update.v1",
+        "prob.conditional_event.v1",
         "valuation.dcf.v1",
         "valuation.dcf.v2",
         "valuation.relative.v1",
+    ]
+    decision_ids = [
+        spec.module_id for spec in registry.list_specs(category=ModuleCategory.DECISION_LOGIC)
+    ]
+    assert decision_ids == [
+        "portfolio.position_sizing.v1",
+        "prob.bayesian_update.v1",
+        "prob.conditional_event.v1",
     ]
     valuation_ids = [
         spec.module_id for spec in registry.list_specs(category=ModuleCategory.VALUATION_MODEL)
@@ -132,7 +148,7 @@ async def test_engine_service_executes_builtin_modules():
 @pytest.mark.asyncio
 async def test_engine_api_routes_list_schema_and_404(monkeypatch):
     listing = await engine_router.list_research_engine_modules()
-    assert listing.count == 6
+    assert listing.count == 10
 
     schema = await engine_router.get_research_engine_module_schema("beta.multi_benchmark.v2")
     assert schema.module_id == "beta.multi_benchmark.v2"
@@ -156,3 +172,39 @@ async def test_engine_api_routes_list_schema_and_404(monkeypatch):
         )
     assert run_exc.value.status_code == 404
     assert called_dm is False
+
+    with pytest.raises(HTTPException) as pipe_404:
+        await engine_router.run_research_engine_pipeline(
+            ResearchPipelineRunRequest(
+                steps=[
+                    ResearchPipelineStepRequest(
+                        step_id="bad", module_id="unknown.module.v9"
+                    )
+                ]
+            )
+        )
+    assert pipe_404.value.status_code == 404
+    assert called_dm is False
+
+    monkeypatch.setattr(engine_router, "get_data_manager", lambda: SimpleNamespace())
+    pipe_ok = await engine_router.run_research_engine_pipeline(
+        ResearchPipelineRunRequest(
+            pipeline_id="api_smoke",
+            as_of_date="2026-05-01",
+            steps=[
+                ResearchPipelineStepRequest(
+                    step_id="bayes",
+                    module_id="prob.bayesian_update.v1",
+                    inputs={
+                        "prior": 0.4,
+                        "evidence": [{"name": "signal", "likelihood_ratio": 2.5}],
+                    },
+                )
+            ],
+        )
+    )
+    assert pipe_ok.status == "success"
+    assert pipe_ok.execution_order == ["bayes"]
+    assert pipe_ok.steps["bayes"]["result"]["data"]["posterior"] == pytest.approx(
+        (0.4 * 2.5) / (0.4 * 2.5 + 0.6), abs=1e-6
+    )

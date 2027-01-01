@@ -12,6 +12,11 @@ from .contracts import (
     ResearchExecutionContext,
     ResearchModuleSpec,
 )
+from .pipeline import (
+    PipelineExecutionResult,
+    ResearchPipelineRunner,
+    ResearchPipelineSpec,
+)
 from .registry import ResearchModuleRegistry
 
 
@@ -20,6 +25,7 @@ class ResearchEngineService:
 
     def __init__(self, registry: Optional[ResearchModuleRegistry] = None) -> None:
         self.registry = registry if registry is not None else build_default_registry()
+        self.pipeline_runner = ResearchPipelineRunner(self.registry)
 
     def list_modules(
         self,
@@ -58,6 +64,24 @@ class ResearchEngineService:
             inputs=inputs,
             config=config,
             services=services,
+        )
+
+    async def run_pipeline(
+        self,
+        spec: ResearchPipelineSpec | Dict[str, Any],
+        *,
+        services: Optional[Dict[str, Any]] = None,
+        caller: str = "api",
+    ) -> PipelineExecutionResult:
+        validated = (
+            spec
+            if isinstance(spec, ResearchPipelineSpec)
+            else ResearchPipelineSpec.model_validate(spec)
+        )
+        return await self.pipeline_runner.run(
+            validated,
+            services=services,
+            caller=caller,
         )
 
 

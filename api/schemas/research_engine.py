@@ -117,3 +117,48 @@ class ResearchDcfV2RunResponse(BaseModel):
     workbook: Optional[Dict[str, Any]] = None
     input_hash: str = ""
     parameter_hash: str = ""
+
+
+class ResearchPipelineStepRequest(BaseModel):
+    """One declarative step inside POST /api/v1/research/engine/pipelines/run."""
+
+    model_config = ConfigDict(extra="forbid")
+
+    step_id: str = Field(min_length=1)
+    module_id: str = Field(min_length=1)
+    depends_on: List[str] = Field(default_factory=list)
+    inputs: Dict[str, Any] = Field(default_factory=dict)
+    config: Dict[str, Any] = Field(default_factory=dict)
+    input_bindings: Dict[str, str] = Field(default_factory=dict)
+    optional: bool = False
+
+
+class ResearchPipelineRunRequest(BaseModel):
+    """Structured POST body for /api/v1/research/engine/pipelines/run."""
+
+    model_config = ConfigDict(extra="forbid")
+
+    pipeline_id: str = Field(default="research_pipeline", min_length=1)
+    name: str = ""
+    as_of_date: Optional[str] = None
+    instrument_id: Optional[str] = None
+    research_mode: bool = False
+    fail_fast: bool = True
+    steps: List[ResearchPipelineStepRequest] = Field(min_length=1)
+
+
+class ResearchPipelineRunResponse(BaseModel):
+    """Structured response envelope for /api/v1/research/engine/pipelines/run."""
+
+    model_config = ConfigDict(extra="allow")
+
+    pipeline_id: str
+    status: str
+    as_of_date: str
+    execution_order: List[str] = Field(default_factory=list)
+    steps: Dict[str, Dict[str, Any]] = Field(default_factory=dict)
+    pipeline_hash: str
+    data_available_cutoff: Optional[str] = None
+    warnings: List[str] = Field(default_factory=list)
+    blockers: List[str] = Field(default_factory=list)
+    elapsed_ms: float = 0.0
