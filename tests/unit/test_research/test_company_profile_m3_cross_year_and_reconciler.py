@@ -1030,3 +1030,55 @@ def test_wave1_fix_runtime_audit_opinion_and_reconciler_cross_bucket(tmp_path):
     assert by_id["BS-MISS"]["verdict"] == "extraction_omission_detected"
     assert len(omissions) == 1 and omissions[0]["prior_fact_id"] == "BS-MISS"
     assert alerts == []
+
+
+def test_bse_audit_opinion_unchecked_checkbox_filter():
+    """BSE summary table unchecked options (□/○/☐) MUST NOT trigger non-standard opinions."""
+    # 920039.BJ p74: √无 □强调事项段 □持续经营重大不确定性段落 -> unqualified
+    bse_unq = [
+        {
+            "page": 74,
+            "text": (
+                "一、审计报告\n"
+                "审计意见 无保留意见\n"
+                "√无 □强调事项段\n"
+                "□持续经营重大不确定性段落\n"
+            ),
+        }
+    ]
+    res_unq = extract_audit_opinion_from_pages(bse_unq)
+    assert res_unq.opinion_type == "unqualified"
+    assert res_unq.source_reliability_warning is False
+
+    # 920748.BJ p78: □无 √强调事项段 □持续经营重大不确定性段落 -> unqualified_with_emphasis
+    bse_emp = [
+        {
+            "page": 78,
+            "text": (
+                "一、审计报告\n"
+                "审计意见 无保留意见\n"
+                "□无 √强调事项段\n"
+                "□持续经营重大不确定性段落\n"
+                "三、强调事项\n"
+            ),
+        }
+    ]
+    res_emp = extract_audit_opinion_from_pages(bse_emp)
+    assert res_emp.opinion_type == "unqualified_with_emphasis"
+    assert res_emp.source_reliability_warning is False
+
+    # Checked going-concern box: √持续经营重大不确定性段落 -> unqualified_with_going_concern
+    bse_gc = [
+        {
+            "page": 75,
+            "text": (
+                "一、审计报告\n"
+                "审计意见 无保留意见\n"
+                "□无 □强调事项段\n"
+                "√持续经营重大不确定性段落\n"
+            ),
+        }
+    ]
+    res_gc = extract_audit_opinion_from_pages(bse_gc)
+    assert res_gc.opinion_type == "unqualified_with_going_concern"
+    assert res_gc.source_reliability_warning is True

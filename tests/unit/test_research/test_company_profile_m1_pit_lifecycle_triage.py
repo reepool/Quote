@@ -888,9 +888,13 @@ def test_round1_audit_regressions_a1_a2_a3_a4_a5_a7(tmp_path):
         )
         conn.commit()
     pend_reader = CompanyProfileReadService(rel_out, db_dir=db_dir)
-    pend_cat = pend_reader.research_profile_index(freshness_status="pending_revision_update", latest_only=True)
+    pend_cat = pend_reader.research_profile_index(
+        freshness_status="pending_revision_update",
+        as_of="2026-07-01",
+        latest_only=True,
+    )
     assert pend_cat["total"] == 1
-    assert pend_reader.research_profile_history("600406.SH")["freshness_and_lifecycle"]["pending_revision_update"] is True
+    assert pend_reader.research_profile_history("600406.SH", as_of="2026-07-01")["freshness_and_lifecycle"]["pending_revision_update"] is True
 
     # A7: /history direct-scan fallback preserves evolution_records identically.
     evo_dir = rel_out / EVOLUTION_STORAGE_NAMESPACE

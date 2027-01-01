@@ -986,3 +986,154 @@ def test_round2_audit_regressions_r2_a1_r2_a2_r2_a3(tmp_path, monkeypatch):
     )
     assert saved_r3.workpaper.quality_review is not None
     assert saved_r3.workpaper.use_review is not None
+
+
+def test_r1_partial_reanchor_preserves_prior_pages_disambiguated_evidence(tmp_path):
+    """M4 post-eval fix: R1 keeps partial_reanchored_evidence instead of dropping all spans."""
+    out = tmp_path / "out_partial"
+    w = CompanyProfileResearchWriter(out)
+    base_rec = _make_base_record(w, work_id="w-part-base", document_version="h-part-old", with_use_review=False)
+    wp = base_rec.workpaper
+    orig_ev = wp.evidence[0]
+    orig_span = orig_ev.source_spans[0]
+    # Add 3 unaffected facts (total 4 facts -> 1 failed fact = 25% <= 30% -> stays R1!)
+    # citing a repeated quote that appears TWICE in new_pages and requires prior_pages context to disambiguate.
+    dup_quote = "公司主营工业自动化控制产品研发与销售"
+    p_dup_text = f"第三节 经营分析\n【背景甲】{dup_quote}【说明甲】\n"
+    p_fail_old_text = "第四节 财务补充\n旧版应收账款周转天数123天。\n"
+    p_fail_new_text = "第四节 财务补充\n新版应收账款周转天数145天（已修订）。\n"
+    prior_pages = [
+        {"page": 1, "text": p_dup_text},
+        {"page": 2, "text": p_fail_old_text},
+    ]
+    new_pages = [
+        {"page": 1, "text": f"第三节 经营分析\n【背景甲】{dup_quote}【说明甲】\n"},
+        {"page": 2, "text": p_fail_new_text},
+        {"page": 3, "text": f"附录重复\n【背景乙】{dup_quote}【说明乙】\n"},
+    ]
+    from research.company_profile.workpaper_sections import index_sections
+
+    new_secs = index_sections(prior_pages)
+    ev_dup = WorkpaperEvidence(
+        evidence_id="ev-dup-ctx",
+        document_version="h-part-old",
+        section_path=("第三节 经营分析",),
+        physical_pages=(1,),
+        source_spans=(
+            WorkpaperSpan(
+                page=1,
+                start=p_dup_text.index(dup_quote),
+                end=p_dup_text.index(dup_quote) + len(dup_quote),
+                quote=dup_quote,
+            ),
+        ),
+    )
+    ev_fail = WorkpaperEvidence(
+        evidence_id="ev-fail-old",
+        document_version="h-part-old",
+        section_path=("第四节 财务补充",),
+        physical_pages=(2,),
+        source_spans=(
+            WorkpaperSpan(
+                page=2,
+                start=p_fail_old_text.index("旧版应收账款周转天数123天。"),
+                end=p_fail_old_text.index("旧版应收账款周转天数123天。") + len("旧版应收账款周转天数123天。"),
+                quote="旧版应收账款周转天数123天。",
+            ),
+        ),
+    )
+    del orig_span
+    wp_payload = wp.model_dump(mode="json")
+    wp_payload["reading_scope"]["sections"] = [
+        {
+            "section_id": s.section_id,
+            "section_path": list(s.section_path),
+            "start_page": s.start_page,
+            "end_page": s.end_page,
+            "rationale": "core section",
+        }
+        for s in new_secs[:2]
+    ]
+    wp_payload["evidence"] = [ev_dup.model_dump(mode="json"), ev_fail.model_dump(mode="json")]
+    wp_payload["elements"]["business_structure"]["facts"] = [
+        {"fact_id": "BS-1", "text": dup_quote, "subject_scope": "consolidated_group", "period": "2025", "evidence_ids": ["ev-dup-ctx"], "metrics": []},
+        {"fact_id": "BS-2", "text": "核心客户覆盖新能源装备领域", "subject_scope": "consolidated_group", "period": "2025", "evidence_ids": ["ev-dup-ctx"], "metrics": []},
+        {"fact_id": "BS-3", "text": "保持直营与经销双渠道模式", "subject_scope": "consolidated_group", "period": "2025", "evidence_ids": ["ev-dup-ctx"], "metrics": []},
+    ]
+    wp_payload["elements"]["scale_and_mix"]["facts"] = [
+        {"fact_id": "SM-FAIL", "text": "旧版应收账款周转天数123天。", "subject_scope": "consolidated_group", "period": "2025", "evidence_ids": ["ev-fail-old"], "metrics": []},
+    ]
+    wp_payload["generation"] = None
+    wp_payload["quality_review"] = None
+    rec = base_rec.model_copy(update={"workpaper": CompanyProfileWorkpaper.model_validate(wp_payload)})
+    cons = consolidate_prior_snapshot_for_revision([rec], rec, record_identity_fn=_record_processing_identity)
+
+    plan = plan_same_year_revision(
+        cons,
+        prior_pages=prior_pages,
+        new_pages=new_pages,
+        new_document_version="h-part-new",
+        fiscal_year=2025,
+    )
+    assert plan.recommended_mode == "R1"
+    assert plan.reanchored_evidence is None
+    assert len(plan.partial_reanchored_evidence) == 1
+    assert plan.partial_reanchored_evidence[0].evidence_id == "ev-dup-ctx"
+
+    # Without prior_pages, calling reanchor_evidence_spans directly fails with ambiguous_multi_match.
+    from research.company_profile.revision_diff import reanchor_evidence_spans
+
+    direct_fail, direct_errs = reanchor_evidence_spans(
+        [ev_dup], new_pages, new_document_version="h-part-new", return_partial=True
+    )
+    assert direct_fail == ()
+    assert direct_errs[0]["reason"] == "ambiguous_multi_match"
+
+    # With partial_reanchored_evidence + prior_pages forwarded by run_same_year_revision, R1 succeeds!
+    new_ev_fix = WorkpaperEvidence(
+        evidence_id="ev-fail-new",
+        document_version="h-part-new",
+        section_path=("第四节 财务补充",),
+        physical_pages=(2,),
+        source_spans=(
+            WorkpaperSpan(
+                page=2,
+                start=p_fail_new_text.index("新版应收账款周转天数145天（已修订）。"),
+                end=p_fail_new_text.index("新版应收账款周转天数145天（已修订）。") + len("新版应收账款周转天数145天（已修订）。"),
+                quote="新版应收账款周转天数145天（已修订）。",
+            ),
+        ),
+    )
+    prov = _FakeRevisionProvider(
+        repair_resp={
+            "new_evidence": [new_ev_fix.model_dump(mode="json")],
+            "updated_facts": [
+                {
+                    "element": "scale_and_mix",
+                    "fact": {
+                        "fact_id": "SM-FAIL",
+                        "text": "新版应收账款周转天数145天（已修订）。",
+                        "subject_scope": "consolidated_group",
+                        "period": "2025",
+                        "evidence_ids": ["ev-fail-new"],
+                        "metrics": [],
+                    },
+                }
+            ],
+        },
+        verify_resp={"accepted_fact_ids": ["SM-FAIL"]},
+    )
+    new_rep = base_rec.report.model_copy(
+        update={"document_version": "h-part-new", "document_type": "annual_report_correction", "published_at": "2026-07-01T00:00:00+00:00"}
+    )
+    res = run_same_year_revision(
+        cons,
+        new_report=new_rep,
+        prior_pages=prior_pages,
+        new_pages=new_pages,
+        writer=w,
+        provider=prov,
+    )
+    assert res.status == "completed"
+    assert res.actual_mode == "R1"
+    assert res.reason is None

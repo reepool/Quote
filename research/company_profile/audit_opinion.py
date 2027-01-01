@@ -125,6 +125,7 @@ _NON_FIN_AUDIT_PAGE_RE = re.compile(
     r"(?:内部控制评价报告|内部控制审计报告|内控评价报告|内控审计报告"
     r"|内部控制非标准审计意见|非标意见所涉事项|影响消除)"
 )
+_UNCHECKED_OPTION_PREFIX_RE = re.compile(r"[□○☐]\s*(?:带有?|含|与)?$")
 _PRIOR_YEAR_ELIM_MARKERS = ("影响消除", "已消除", "非标意见所涉事项")
 _PRIOR_YEAR_RETRO_RE = re.compile(r"(?:上年度|往年)")
 _CURRENT_PERIOD_RE = re.compile(r"(?:本年度|本报告期|本期)")
@@ -261,6 +262,8 @@ def extract_audit_opinion_from_pages(
                     continue
                 if _is_negated_boilerplate_line(stripped, m.start(), m.end()):
                     continue
+                if _UNCHECKED_OPTION_PREFIX_RE.search(stripped[: m.start()]):
+                    continue
                 # Guard against generic prompt lines listing all possible opinion types.
                 if "意见类型" in stripped and stripped.count("、") >= 2:
                     continue
@@ -269,16 +272,24 @@ def extract_audit_opinion_from_pages(
                 hits.setdefault(label, (pno, _make_excerpt(stripped)))
 
             m_gc = _GOING_CONCERN_RE.search(stripped)
-            if m_gc and not _is_negated_boilerplate_line(stripped, m_gc.start(), m_gc.end()):
+            if (
+                m_gc
+                and not _is_negated_boilerplate_line(stripped, m_gc.start(), m_gc.end())
+                and not _UNCHECKED_OPTION_PREFIX_RE.search(stripped[: m_gc.start()])
+            ):
                 hits.setdefault("going_concern", (pno, _make_excerpt(stripped)))
 
             m_emp = _EMPHASIS_RE.search(stripped)
-            if m_emp and not _is_negated_boilerplate_line(stripped, m_emp.start(), m_emp.end()):
+            if (
+                m_emp
+                and not _is_negated_boilerplate_line(stripped, m_emp.start(), m_emp.end())
+                and not _UNCHECKED_OPTION_PREFIX_RE.search(stripped[: m_emp.start()])
+            ):
                 if not ("不适用" in stripped and not _AFFIRM_BOX_RE.search(stripped)):
                     hits.setdefault("emphasis", (pno, _make_excerpt(stripped)))
 
             m_unq = _STD_UNQUALIFIED_RE.search(stripped)
-            if m_unq:
+            if m_unq and not _UNCHECKED_OPTION_PREFIX_RE.search(stripped[: m_unq.start()]):
                 hits.setdefault("unqualified", (pno, _make_excerpt(stripped)))
 
     if "disclaimer" in hits:

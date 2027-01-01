@@ -68,6 +68,7 @@ class RevisionPlan:
     affected_ratio: float = 0.0
     unread_restatement_headings: tuple[str, ...] = ()
     reanchored_evidence: tuple[WorkpaperEvidence, ...] | None = None
+    partial_reanchored_evidence: tuple[WorkpaperEvidence, ...] = ()
     reanchored_sections: tuple[WorkpaperSection, ...] | None = None
     reanchor_failures: tuple[dict[str, Any], ...] = ()
     section_id_map: dict[str, str] = field(default_factory=dict)
@@ -171,6 +172,7 @@ def reanchor_evidence_spans(
     *,
     new_document_version: str,
     prior_pages: Sequence[Mapping[str, Any]] | None = None,
+    return_partial: bool = False,
 ) -> tuple[tuple[WorkpaperEvidence, ...] | None, list[dict[str, Any]]]:
     """Re-anchor every ``WorkpaperEvidence`` span onto ``new_pages`` with byte-level checks."""
     new_by_page = _page_text_map(new_pages)
@@ -262,9 +264,9 @@ def reanchor_evidence_spans(
             )
         )
 
-    if failures:
+    if failures and not return_partial:
         return None, failures
-    return tuple(reanchored), []
+    return tuple(reanchored), failures
 
 
 def consolidate_prior_snapshot_for_revision(
@@ -927,11 +929,15 @@ def plan_same_year_revision(
         if old_norm != new_norm:
             changed_sids.append(old_sec.section_id)
 
-    reanchored_ev, reanchor_failures = reanchor_evidence_spans(
-        paper.evidence, new_pages, new_document_version=new_document_version, prior_pages=prior_pages
+    partial_ev, reanchor_failures = reanchor_evidence_spans(
+        paper.evidence,
+        new_pages,
+        new_document_version=new_document_version,
+        prior_pages=prior_pages,
+        return_partial=True,
     )
-
-    reanchored_by_id = {e.evidence_id: e for e in (reanchored_ev or ())}
+    reanchored_ev = None if reanchor_failures else partial_ev
+    reanchored_by_id = {e.evidence_id: e for e in (partial_ev or ())}
 
     failed_eids = {f["evidence_id"] for f in reanchor_failures}
     changed_paths = {
@@ -984,6 +990,7 @@ def plan_same_year_revision(
             unaffected_fact_ids=all_fids,
             affected_ratio=0.0,
             reanchored_evidence=reanchored_ev,
+            partial_reanchored_evidence=tuple(partial_ev or ()),
             reanchored_sections=tuple(reanchored_secs),
             section_id_map=sec_id_map,
             companion_notices_absorbed=tuple(dict(n) for n in companion_notices_absorbed),
@@ -1014,6 +1021,7 @@ def plan_same_year_revision(
             affected_ratio=round(affected_ratio, 4),
             unread_restatement_headings=tuple(unread_restatement),
             reanchored_evidence=reanchored_ev,
+            partial_reanchored_evidence=tuple(partial_ev or ()),
             reanchored_sections=tuple(reanchored_secs),
             reanchor_failures=tuple(reanchor_failures),
             section_id_map=sec_id_map,
@@ -1035,6 +1043,7 @@ def plan_same_year_revision(
         affected_ratio=round(affected_ratio, 4),
         unread_restatement_headings=tuple(unread_restatement),
         reanchored_evidence=reanchored_ev,
+        partial_reanchored_evidence=tuple(partial_ev or ()),
         reanchored_sections=tuple(reanchored_secs),
         reanchor_failures=tuple(reanchor_failures),
         section_id_map=sec_id_map,

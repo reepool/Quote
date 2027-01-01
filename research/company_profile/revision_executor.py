@@ -488,6 +488,7 @@ def execute_mode_r1_targeted_patch(
     new_pages: Sequence[Mapping[str, Any]],
     provider: SemanticProvider,
     writer: CompanyProfileResearchWriter,
+    prior_pages: Sequence[Mapping[str, Any]] | None = None,
     escalated_from: str | None = None,
     is_retroactive_prior_year: bool = False,
 ) -> RevisionExecutionResult:
@@ -507,11 +508,15 @@ def execute_mode_r1_targeted_patch(
     # Re-anchor unaffected evidence to replacement PDF when available.
     if plan.reanchored_evidence is not None:
         base_ev_list = list(plan.reanchored_evidence)
+    elif plan.partial_reanchored_evidence:
+        base_ev_list = list(plan.partial_reanchored_evidence)
     else:
         ev_re, _ = reanchor_evidence_spans(
             [e for e in old_paper.evidence if e.evidence_id not in {f["evidence_id"] for f in plan.reanchor_failures}],
             new_pages,
             new_document_version=new_report.document_version,
+            prior_pages=prior_pages,
+            return_partial=True,
         )
         base_ev_list = list(ev_re or ())
     ev_by_id = {e.evidence_id: e for e in base_ev_list}
@@ -1047,6 +1052,7 @@ def run_same_year_revision(
                 new_pages=new_pages,
                 provider=provider,
                 writer=writer,
+                prior_pages=prior_pages,
                 escalated_from="R0",
                 is_retroactive_prior_year=is_retroactive_prior_year,
             )
@@ -1067,6 +1073,7 @@ def run_same_year_revision(
             new_pages=new_pages,
             provider=provider,
             writer=writer,
+            prior_pages=prior_pages,
             is_retroactive_prior_year=is_retroactive_prior_year,
         )
     return RevisionExecutionResult(
