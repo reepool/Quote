@@ -89,6 +89,7 @@ class QuoteTasksAdapterMixin:
                             instrument_types: Optional[List[str]] = None,
                             target_date: Optional[date] = None,
                             run_factor_audit: bool = True,
+                            sync_derived_price_limits: bool = False,
                             master_governance_job_name: str = 'daily_data_update',
                             job_config: Optional[JobConfig] = None) -> bool:
         """每日数据更新任务
@@ -320,6 +321,34 @@ class QuoteTasksAdapterMixin:
                 dry_run=False,
                 max_rows=stage_policy.max_rows,
             )
+            if sync_derived_price_limits:
+                await worker_context.yield_checkpoint(
+                    phase="derived_price_limits_sync_start", completed=0, total=1
+                )
+                try:
+                    from research.backtest_data.regime_backfill import (
+                        sync_derived_price_limit_revisions,
+                    )
+
+                    update_results["derived_price_limits_sync"] = await get_asyncio().to_thread(
+                        sync_derived_price_limit_revisions,
+                        get_quote_database_path(),
+                        start_date=today.isoformat(),
+                        end_date=today.isoformat(),
+                        exchanges=tuple(trading_exchanges or exchanges),
+                    )
+                except Exception as lim_exc:
+                    get_scheduler_logger().warning(
+                        "[Scheduler] Non-fatal derived price-limit sync failed: %s",
+                        lim_exc,
+                    )
+                    update_results["derived_price_limits_sync"] = {
+                        "status": "failed",
+                        "error": str(lim_exc),
+                    }
+                await worker_context.yield_checkpoint(
+                    phase="derived_price_limits_sync_done", completed=1, total=1
+                )
             await worker_context.yield_checkpoint(
                 phase="daily_quote_update_done",
                 completed=len(trading_exchanges),
@@ -618,6 +647,7 @@ class QuoteTasksAdapterMixin:
                                   sync_adjustment_factors: bool = True,
                                   factor_sync_exchanges: Optional[List[str]] = None,
                                   factor_sync_days_back: int = 7,
+                                  sync_security_state_intervals: bool = False,
                                   job_config: Optional[JobConfig] = None) -> bool:
         """每周数据维护任务"""
         try:
@@ -667,6 +697,36 @@ class QuoteTasksAdapterMixin:
                 factor_sync_status = '跳过'
                 get_scheduler_logger().info("[Scheduler] Weekly factor sync skipped by config")
 
+            security_state_status = '跳过'
+            if sync_security_state_intervals:
+                await worker_context.yield_checkpoint(
+                    phase="weekly_security_state_intervals_start", completed=0, total=1
+                )
+                try:
+                    from research.backtest_data.regime_backfill import (
+                        sync_security_state_intervals as _sync_intervals,
+                    )
+
+                    interval_res = await get_asyncio().to_thread(
+                        _sync_intervals,
+                        get_quote_database_path(),
+                        research_db_path=get_config_manager().get_database_path('research'),
+                    )
+                    security_state_status = (
+                        f"{interval_res.get('status', 'success')} "
+                        f"(events={interval_res.get('events_inserted', 0)}, "
+                        f"intervals={interval_res.get('intervals_inserted', 0)})"
+                    )
+                except Exception as sec_exc:
+                    security_state_status = f"失败: {sec_exc}"
+                    get_scheduler_logger().warning(
+                        "[Scheduler] Non-fatal security state interval sync failed: %s",
+                        sec_exc,
+                    )
+                await worker_context.yield_checkpoint(
+                    phase="weekly_security_state_intervals_done", completed=1, total=1
+                )
+
             # 数据完整性验证应覆盖本轮清理与因子同步后的最终状态
             await worker_context.yield_checkpoint(phase="weekly_integrity_check", completed=3, total=5)
             if validate_data_integrity:
@@ -697,6 +757,7 @@ class QuoteTasksAdapterMixin:
                     {'task_name': '日志清理', 'status': '成功' if cleanup_old_logs else '跳过'},
                     {'task_name': '幽灵/僵尸标的清理', 'status': '已废弃，跳过'},
                     {'task_name': '复权因子周度同步', 'status': factor_summary},
+                    {'task_name': 'ST状态与停复牌区间同步', 'status': security_state_status},
                     {'task_name': '数据完整性验证', 'status': '成功' if validate_data_integrity else '跳过'},
                     {'task_name': '数据库优化', 'status': '成功' if optimize_database else '跳过'},
                 ],

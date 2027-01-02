@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import io
 import logging
 import math
 import re
@@ -73,34 +74,78 @@ _UNIT_MULTIPLIERS: Dict[str, float] = {
     "元": 1.0,
 }
 
-# (canonical_name, regex_pattern, kind: 'ratio'|'monetary', min_bound, max_bound)
-_BANK_PATTERNS: Tuple[Tuple[str, str, str, float, float], ...] = (
-    ("cet1_ratio", r"核心一级资本充足率[^0-9\-\n]{0,20}([\d,]+\.?\d*)\s*(%)", "ratio", 0.03, 0.40),
-    ("tier1_capital_ratio", r"(?<!核心)一级资本充足率[^0-9\-\n]{0,20}([\d,]+\.?\d*)\s*(%)", "ratio", 0.04, 0.45),
-    ("capital_adequacy_ratio", r"(?<!核心)(?<!一级)资本充足率[^0-9\-\n]{0,20}([\d,]+\.?\d*)\s*(%)", "ratio", 0.05, 0.50),
-    ("npl_ratio", r"不良贷款率[^0-9\-\n]{0,20}([\d,]+\.?\d*)\s*(%)", "ratio", 0.0, 0.25),
-    ("provision_coverage_ratio", r"拨备覆盖率[^0-9\-\n]{0,20}([\d,]+\.?\d*)\s*(%)", "ratio", 0.50, 15.0),
-    ("net_interest_margin", r"(?:净息差|净利息收益率)[^0-9\-\n]{0,20}([\d,]+\.?\d*)\s*(%)", "ratio", 0.0, 0.15),
-    ("cost_to_income_ratio", r"成本收入比[^0-9\-\n]{0,20}([\d,]+\.?\d*)\s*(%)", "ratio", 0.05, 1.20),
+# (canonical_name, label_regex, kind: 'ratio'|'monetary', min_bound, max_bound)
+_BANK_SPECS: Tuple[Tuple[str, str, str, float, float], ...] = (
+    ("cet1_ratio", r"核心一级资本充足率", "ratio", 0.03, 0.40),
+    ("tier1_capital_ratio", r"(?<!核心)一级资本充足率", "ratio", 0.04, 0.45),
+    ("capital_adequacy_ratio", r"(?<!核心)(?<!一级)资本充足率", "ratio", 0.05, 0.50),
+    ("npl_ratio", r"不良贷款率", "ratio", 0.0, 0.25),
+    ("provision_coverage_ratio", r"拨备覆盖率", "ratio", 0.50, 15.0),
+    ("net_interest_margin", r"(?:净息差|净利息收益率)", "ratio", 0.0, 0.15),
+    ("cost_to_income_ratio", r"成本收入比", "ratio", 0.05, 1.20),
 )
 
-_INSURANCE_PATTERNS: Tuple[Tuple[str, str, str, float, float], ...] = (
-    ("embedded_value", r"内含价值[^0-9\-\n]{0,20}([\d,]+\.?\d*)\s*(万亿元|亿元|百万元|万元|元|亿|万)", "monetary", 1e6, 1e14),
-    ("new_business_value", r"(?:一年)?新业务价值(?!率)[^0-9\-\n]{0,20}([\d,]+\.?\d*)\s*(万亿元|亿元|百万元|万元|元|亿|万)", "monetary", 0.0, 1e13),
-    ("nbv_margin", r"新业务价值率[^0-9\-\n]{0,20}([\d,]+\.?\d*)\s*(%)", "ratio", 0.0, 1.50),
-    ("comprehensive_solvency_ratio", r"综合偿付能力充足率[^0-9\-\n]{0,20}([\d,]+\.?\d*)\s*(%)", "ratio", 0.50, 10.0),
-    ("core_solvency_ratio", r"核心偿付能力充足率[^0-9\-\n]{0,20}([\d,]+\.?\d*)\s*(%)", "ratio", 0.30, 10.0),
-    ("combined_ratio", r"综合成本率[^0-9\-\n]{0,20}([\d,]+\.?\d*)\s*(%)", "ratio", 0.40, 1.80),
+_INSURANCE_SPECS: Tuple[Tuple[str, str, str, float, float], ...] = (
+    ("embedded_value", r"内含价值", "monetary", 1e6, 1e14),
+    ("new_business_value", r"(?:一年)?新业务价值(?!率)", "monetary", 0.0, 1e13),
+    ("nbv_margin", r"新业务价值率", "ratio", 0.0, 1.50),
+    ("comprehensive_solvency_ratio", r"综合偿付能力充足率", "ratio", 0.50, 10.0),
+    ("core_solvency_ratio", r"核心偿付能力充足率", "ratio", 0.30, 10.0),
+    ("combined_ratio", r"综合成本率", "ratio", 0.40, 1.80),
 )
+
+
+def _extract_pages_with_pypdfium2(
+    source: str | bytes,
+    *,
+    source_label: str,
+) -> List[Tuple[int, str]]:
+    """Extract (1-based page_number, text) tuples via lazy pypdfium2."""
+    import pypdfium2 as pdfium
+
+    doc = pdfium.PdfDocument(source)
+    pages: List[Tuple[int, str]] = []
+    try:
+        for idx in range(len(doc)):
+            page = None
+            textpage = None
+            try:
+                page = doc[idx]
+                textpage = page.get_textpage()
+                text = textpage.get_text_range() or ""
+            except Exception as exc:  # pragma: no cover - defensive PDF page decode
+                LOGGER.warning(
+                    "Skipping unreadable PDF page %s in %s (pypdfium2): %s",
+                    idx + 1,
+                    source_label,
+                    exc,
+                )
+                text = ""
+            finally:
+                if textpage is not None:
+                    textpage.close()
+                if page is not None:
+                    page.close()
+            pages.append((idx + 1, text))
+    finally:
+        doc.close()
+    return pages
 
 
 def extract_pages_from_pdf(pdf_path: Path | str) -> List[Tuple[int, str]]:
-    """Extract (1-based page_number, text) tuples from a local PDF via lazy pypdf."""
-    from pypdf import PdfReader
-
+    """Extract (1-based page_number, text) tuples from a local PDF (pypdfium2 first, pypdf fallback)."""
     path = Path(pdf_path)
     if not path.is_file():
         raise FileNotFoundError(f"PDF file not found: {path}")
+    try:
+        return _extract_pages_with_pypdfium2(str(path), source_label=str(path))
+    except ImportError:
+        pass
+    except Exception as exc:
+        LOGGER.warning("pypdfium2 failed for %s (%s); falling back to pypdf", path, exc)
+
+    from pypdf import PdfReader
+
     reader = PdfReader(str(path))
     pages: List[Tuple[int, str]] = []
     for idx, page in enumerate(reader.pages, start=1):
@@ -108,6 +153,37 @@ def extract_pages_from_pdf(pdf_path: Path | str) -> List[Tuple[int, str]]:
             text = page.extract_text() or ""
         except Exception as exc:  # pragma: no cover - defensive PDF page decode
             LOGGER.warning("Skipping unreadable PDF page %s in %s: %s", idx, path, exc)
+            text = ""
+        pages.append((idx, text))
+    return pages
+
+
+def extract_pages_from_pdf_bytes(
+    pdf_bytes: bytes,
+    *,
+    source_label: str = "memory.pdf",
+) -> List[Tuple[int, str]]:
+    """Extract (1-based page_number, text) tuples from in-memory PDF bytes (pypdfium2 first, pypdf fallback)."""
+    if not pdf_bytes:
+        return []
+    try:
+        return _extract_pages_with_pypdfium2(pdf_bytes, source_label=source_label)
+    except ImportError:
+        pass
+    except Exception as exc:
+        LOGGER.warning("pypdfium2 failed for %s (%s); falling back to pypdf", source_label, exc)
+
+    from pypdf import PdfReader
+
+    reader = PdfReader(io.BytesIO(pdf_bytes))
+    pages: List[Tuple[int, str]] = []
+    for idx, page in enumerate(reader.pages, start=1):
+        try:
+            text = page.extract_text() or ""
+        except Exception as exc:  # pragma: no cover - defensive PDF page decode
+            LOGGER.warning(
+                "Skipping unreadable PDF page %s in %s: %s", idx, source_label, exc
+            )
             text = ""
         pages.append((idx, text))
     return pages
@@ -124,9 +200,122 @@ def _parse_number(raw: str) -> Optional[float]:
     return val if math.isfinite(val) else None
 
 
+_REGULATORY_BOILERPLATE: Tuple[str, ...] = (
+    "最低监管要求",
+    "监管要求",
+    "监管标准",
+    "监管底线",
+    "不得低于",
+    "不低于",
+    "最低要求",
+)
+
+_INLINE_CONNECTOR = r"([^0-9\-\n。；;]{0,25}(?:\n[ \t]*[^0-9\-\n。；;]{0,10})?)"
+_MONETARY_INLINE_UNITS = r"(万亿元|亿元|百万元|万元|元|亿|万)"
+_FROM_TO_RATIO_TAIL = re.compile(
+    r"\s*(?:下降|上升|降低|提高|减少|增加|回落|回升|变动|收窄|扩大|下降了|上升了)?\s*(?:至|到)\s*([\d,]+\.?\d*)\s*(%)"
+)
+_FROM_TO_MONETARY_TAIL = re.compile(
+    r"\s*(?:下降|上升|降低|提高|减少|增加|回落|回升|变动|增长)?\s*(?:至|到)\s*([\d,]+\.?\d*)\s*(万亿元|亿元|百万元|万元|元|亿|万)"
+)
+
+
+def _normalize_page_text(text: str) -> str:
+    """Normalize line endings, full-width spaces, and intra-number spaces."""
+    normalized = text.replace("\r\n", "\n").replace("\r", "\n").replace("\u3000", " ")
+    normalized = re.sub(r"(\d)\s*([.,])\s*(\d)", r"\1\2\3", normalized)
+    normalized = re.sub(r"(\d)\s*([.,])\s*(\d)", r"\1\2\3", normalized)
+    return normalized
+
+
+def _detect_page_percentage_unit(normalized_text: str) -> bool:
+    """Return True when a page declares percentage units for table rows."""
+    return bool(
+        re.search(r"单位\s*[：:\s]*%|百分比|[（(]\s*%\s*[）)]", normalized_text)
+    )
+
+
+def _is_boilerplate_match(normalized_text: str, gap: str, span: Tuple[int, int]) -> bool:
+    if any(tok in gap for tok in _REGULATORY_BOILERPLATE):
+        return True
+    ctx_start = max(0, span[0] - 12)
+    ctx_end = min(len(normalized_text), span[1] + 16)
+    window = normalized_text[ctx_start:ctx_end]
+    return any(tok in window for tok in _REGULATORY_BOILERPLATE)
+
+
+def _is_paired_respectively(normalized_text: str, gap: str, start: int) -> bool:
+    if "分别为" not in gap:
+        return False
+    pre_label = normalized_text[max(0, start - 16) : start]
+    return bool(re.search(r"[和及]\s*$", pre_label))
+
+
+def _is_inverted_kpi_tile(normalized_text: str, gap: str, start: int) -> bool:
+    """Reject value-above-label KPI cards such as '1,467,876\\n百万元\\n内含价值\\n387,694\\n百万元'."""
+    if "\n" not in gap or gap.strip():
+        return False
+    prefix = normalized_text[max(0, start - 20) : start]
+    return bool(re.search(r"(?:万亿元|亿元|百万元|万元|元|亿|万|%)\s*\n\s*$", prefix))
+
+
+def _detect_page_monetary_unit(normalized_text: str) -> Optional[str]:
+    """Detect declared table/page monetary unit such as '单位：百万元' or '（人民币百万元）'."""
+    for pat in (
+        r"单位\s*[：:\s]*(?:人民币)?\s*(万亿元|亿元|百万元|万元)",
+        r"[（(]\s*(?:人民币\s*)?(万亿元|亿元|百万元|万元)\s*[）)]",
+    ):
+        match = re.search(pat, normalized_text)
+        if match:
+            return match.group(1).strip()
+    return None
+
+
+def _build_hit(
+    *,
+    name: str,
+    raw_num: float,
+    raw_unit: str,
+    kind: str,
+    lo: float,
+    hi: float,
+    page_num: int,
+    normalized_text: str,
+    span: Tuple[int, int],
+    statement_family: str,
+    source_profile: str,
+) -> Optional[RegulatoryMetricHit]:
+    if kind == "ratio":
+        norm_val = raw_num / 100.0
+        canonical_unit = "ratio"
+    else:
+        mult = _UNIT_MULTIPLIERS.get(raw_unit)
+        if mult is None:
+            return None
+        norm_val = raw_num * mult
+        canonical_unit = "CNY"
+    if not (lo <= norm_val <= hi):
+        return None
+    start = max(0, span[0] - 25)
+    end = min(len(normalized_text), span[1] + 25)
+    snippet = " ".join(normalized_text[start:end].split())
+    return RegulatoryMetricHit(
+        canonical_fact_name=name,
+        value=norm_val,
+        raw_value=raw_num,
+        raw_unit=raw_unit,
+        canonical_unit=canonical_unit,
+        page_number=int(page_num),
+        snippet=snippet,
+        statement_family=statement_family,
+        source_profile=source_profile,
+        plausibility_ok=True,
+    )
+
+
 def _extract_from_pages(
     pages: Sequence[Tuple[int, str]],
-    patterns: Sequence[Tuple[str, str, str, float, float]],
+    specs: Sequence[Tuple[str, str, str, float, float]],
     *,
     statement_family: str,
     source_profile: str,
@@ -135,42 +324,191 @@ def _extract_from_pages(
     for page_num, text in pages:
         if not text:
             continue
-        normalized_text = text.replace("\u3000", " ")
-        for name, pattern, kind, lo, hi in patterns:
+        normalized_text = _normalize_page_text(text)
+        is_toc = "目录" in normalized_text
+        has_pct_header = (not is_toc) and _detect_page_percentage_unit(normalized_text)
+        page_money_unit = None if is_toc else _detect_page_monetary_unit(normalized_text)
+
+        for name, label_re, kind, lo, hi in specs:
             if name in hits:
                 continue
-            for match in re.finditer(pattern, normalized_text):
-                raw_num = _parse_number(match.group(1))
-                raw_unit = match.group(2).strip()
-                if raw_num is None:
-                    continue
-                if kind == "ratio":
-                    norm_val = raw_num / 100.0
-                    canonical_unit = "ratio"
-                else:
-                    mult = _UNIT_MULTIPLIERS.get(raw_unit)
-                    if mult is None:
+            candidates: List[Tuple[int, RegulatoryMetricHit]] = []
+
+            if kind == "ratio":
+                # 1) Explicit inline '%' (allows at most one newline inside short connector).
+                inline_pat = label_re + _INLINE_CONNECTOR + r"([\d,]+\.?\d*)\s*(%)"
+                for match in re.finditer(inline_pat, normalized_text):
+                    gap = match.group(1)
+                    if _is_paired_respectively(normalized_text, gap, match.start()):
                         continue
-                    norm_val = raw_num * mult
-                    canonical_unit = "CNY"
-                if not (lo <= norm_val <= hi):
-                    continue
-                start = max(0, match.start() - 25)
-                end = min(len(normalized_text), match.end() + 25)
-                snippet = " ".join(normalized_text[start:end].split())
-                hits[name] = RegulatoryMetricHit(
-                    canonical_fact_name=name,
-                    value=norm_val,
-                    raw_value=raw_num,
-                    raw_unit=raw_unit,
-                    canonical_unit=canonical_unit,
-                    page_number=int(page_num),
-                    snippet=snippet,
-                    statement_family=statement_family,
-                    source_profile=source_profile,
-                    plausibility_ok=True,
-                )
-                break
+                    if _is_inverted_kpi_tile(normalized_text, gap, match.start()):
+                        continue
+                    num_str = match.group(2)
+                    unit_str = match.group(3).strip()
+                    span = (match.start(), match.end())
+                    if re.search(r"[从由]\s*$", gap):
+                        tail = normalized_text[match.end() : match.end() + 40]
+                        target = _FROM_TO_RATIO_TAIL.match(tail)
+                        if not target:
+                            continue
+                        num_str = target.group(1)
+                        unit_str = target.group(2)
+                        span = (match.start(), match.end() + target.end())
+                    if _is_boilerplate_match(normalized_text, gap, span):
+                        continue
+                    raw_num = _parse_number(num_str)
+                    if raw_num is None:
+                        continue
+                    hit = _build_hit(
+                        name=name,
+                        raw_num=raw_num,
+                        raw_unit=unit_str,
+                        kind=kind,
+                        lo=lo,
+                        hi=hi,
+                        page_num=page_num,
+                        normalized_text=normalized_text,
+                        span=span,
+                        statement_family=statement_family,
+                        source_profile=source_profile,
+                    )
+                    if hit is not None:
+                        candidates.append((match.start(), hit))
+                        break
+
+                # 2) Explicit table-row parenthetical unit header '(%)'.
+                tbl_pct_pat = label_re + r"\s*[（(][^）)\n]{0,18}%[^）)\n]{0,4}[）)]\s*([\d,]+\.?\d*)"
+                for match in re.finditer(tbl_pct_pat, normalized_text):
+                    span = (match.start(), match.end())
+                    if _is_boilerplate_match(normalized_text, "", span):
+                        continue
+                    raw_num = _parse_number(match.group(1))
+                    if raw_num is None:
+                        continue
+                    hit = _build_hit(
+                        name=name,
+                        raw_num=raw_num,
+                        raw_unit="%",
+                        kind=kind,
+                        lo=lo,
+                        hi=hi,
+                        page_num=page_num,
+                        normalized_text=normalized_text,
+                        span=span,
+                        statement_family=statement_family,
+                        source_profile=source_profile,
+                    )
+                    if hit is not None:
+                        candidates.append((match.start(), hit))
+                        break
+
+                # 3) Unitless table row when page header declares percentage unit (skip TOC).
+                if has_pct_header:
+                    hdr_pct_pat = (
+                        label_re
+                        + r"(?:\s*[（(]\d{1,2}[）)])?(?:[ \t]+|[ \t]*\n[ \t]*)([\d,]+\.?\d*)"
+                        + r"(?!\s*(?:%|个百分点|基点|bp|BP|年|月|日))"
+                    )
+                    for match in re.finditer(hdr_pct_pat, normalized_text):
+                        span = (match.start(), match.end())
+                        if _is_boilerplate_match(normalized_text, "", span):
+                            continue
+                        raw_num = _parse_number(match.group(1))
+                        if raw_num is None:
+                            continue
+                        hit = _build_hit(
+                            name=name,
+                            raw_num=raw_num,
+                            raw_unit="%",
+                            kind=kind,
+                            lo=lo,
+                            hi=hi,
+                            page_num=page_num,
+                            normalized_text=normalized_text,
+                            span=span,
+                            statement_family=statement_family,
+                            source_profile=source_profile,
+                        )
+                        if hit is not None:
+                            candidates.append((match.start(), hit))
+                            break
+            else:
+                # 1) Explicit inline monetary unit.
+                inline_pat = label_re + _INLINE_CONNECTOR + r"([\d,]+\.?\d*)\s*" + _MONETARY_INLINE_UNITS
+                for match in re.finditer(inline_pat, normalized_text):
+                    gap = match.group(1)
+                    if _is_paired_respectively(normalized_text, gap, match.start()):
+                        continue
+                    if _is_inverted_kpi_tile(normalized_text, gap, match.start()):
+                        continue
+                    num_str = match.group(2)
+                    unit_str = match.group(3).strip()
+                    span = (match.start(), match.end())
+                    if re.search(r"[从由]\s*$", gap):
+                        tail = normalized_text[match.end() : match.end() + 40]
+                        target = _FROM_TO_MONETARY_TAIL.match(tail)
+                        if not target:
+                            continue
+                        num_str = target.group(1)
+                        unit_str = target.group(2)
+                        span = (match.start(), match.end() + target.end())
+                    if _is_boilerplate_match(normalized_text, gap, span):
+                        continue
+                    raw_num = _parse_number(num_str)
+                    if raw_num is None:
+                        continue
+                    hit = _build_hit(
+                        name=name,
+                        raw_num=raw_num,
+                        raw_unit=unit_str,
+                        kind=kind,
+                        lo=lo,
+                        hi=hi,
+                        page_num=page_num,
+                        normalized_text=normalized_text,
+                        span=span,
+                        statement_family=statement_family,
+                        source_profile=source_profile,
+                    )
+                    if hit is not None:
+                        candidates.append((match.start(), hit))
+                        break
+
+                # 2) Unitless monetary table row scaled by declared page unit (skip TOC).
+                if page_money_unit:
+                    hdr_money_pat = (
+                        label_re
+                        + r"(?:\s*[（(][^）)\n]{0,20}[）)])?(?:[ \t]+|[ \t]*\n[ \t]*)([\d,]+\.?\d*)"
+                        + r"(?!\s*(?:%|个百分点|基点|年|月|日))"
+                    )
+                    for match in re.finditer(hdr_money_pat, normalized_text):
+                        span = (match.start(), match.end())
+                        if _is_boilerplate_match(normalized_text, "", span):
+                            continue
+                        raw_num = _parse_number(match.group(1))
+                        if raw_num is None:
+                            continue
+                        hit = _build_hit(
+                            name=name,
+                            raw_num=raw_num,
+                            raw_unit=page_money_unit,
+                            kind=kind,
+                            lo=lo,
+                            hi=hi,
+                            page_num=page_num,
+                            normalized_text=normalized_text,
+                            span=span,
+                            statement_family=statement_family,
+                            source_profile=source_profile,
+                        )
+                        if hit is not None:
+                            candidates.append((match.start(), hit))
+                            break
+
+            if candidates:
+                candidates.sort(key=lambda item: item[0])
+                hits[name] = candidates[0][1]
+
     return list(hits.values())
 
 
@@ -178,7 +516,7 @@ def extract_bank_regulatory_metrics(pages: Sequence[Tuple[int, str]]) -> List[Re
     """Extract normalized bank capital adequacy and asset quality disclosures."""
     return _extract_from_pages(
         pages,
-        _BANK_PATTERNS,
+        _BANK_SPECS,
         statement_family=BANK_REGULATORY_STATEMENT_FAMILY,
         source_profile=BANK_REGULATORY_SOURCE_PROFILE,
     )
@@ -188,7 +526,7 @@ def extract_insurance_regulatory_metrics(pages: Sequence[Tuple[int, str]]) -> Li
     """Extract normalized insurance embedded value and solvency disclosures."""
     return _extract_from_pages(
         pages,
-        _INSURANCE_PATTERNS,
+        _INSURANCE_SPECS,
         statement_family=INSURANCE_REGULATORY_STATEMENT_FAMILY,
         source_profile=INSURANCE_REGULATORY_SOURCE_PROFILE,
     )
@@ -201,6 +539,25 @@ def extract_regulatory_metrics_from_pdf(
 ) -> List[RegulatoryMetricHit]:
     """Extract bank or insurance regulatory disclosures from a local annual-report PDF."""
     pages = extract_pages_from_pdf(pdf_path)
+    return _dispatch_regulatory_sector(pages, sector=sector)
+
+
+def extract_regulatory_metrics_from_pdf_bytes(
+    pdf_bytes: bytes,
+    *,
+    sector: str,
+    source_label: str = "memory.pdf",
+) -> List[RegulatoryMetricHit]:
+    """Extract bank or insurance regulatory disclosures from in-memory PDF bytes."""
+    pages = extract_pages_from_pdf_bytes(pdf_bytes, source_label=source_label)
+    return _dispatch_regulatory_sector(pages, sector=sector)
+
+
+def _dispatch_regulatory_sector(
+    pages: Sequence[Tuple[int, str]],
+    *,
+    sector: str,
+) -> List[RegulatoryMetricHit]:
     normalized_sector = str(sector or "").strip().lower()
     if normalized_sector == "bank":
         return extract_bank_regulatory_metrics(pages)
@@ -393,6 +750,8 @@ __all__ = [
     "extract_bank_regulatory_metrics",
     "extract_insurance_regulatory_metrics",
     "extract_pages_from_pdf",
+    "extract_pages_from_pdf_bytes",
     "extract_regulatory_metrics_from_pdf",
+    "extract_regulatory_metrics_from_pdf_bytes",
     "persist_regulatory_fact_snapshots",
 ]

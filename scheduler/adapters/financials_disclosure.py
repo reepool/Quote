@@ -7,6 +7,7 @@ from typing import Any, Dict, List, Optional
 
 from scheduler.adapters.base import (
     _domain_task_target,
+    get_asyncio,
     get_config_manager,
     get_scheduler_logger,
 )
@@ -283,6 +284,8 @@ class FinancialsDisclosureAdapterMixin:
         request_interval_seconds: float = 0.2,
         request_timeout_seconds: float = 20.0,
         dry_run: bool = False,
+        sync_regulatory_pdfs: bool = False,
+        regulatory_fiscal_years: Optional[List[int]] = None,
         job_config: Optional[JobConfig] = None,
     ) -> bool:
         """财务本地核心层周度有界对账任务。"""
@@ -320,6 +323,35 @@ class FinancialsDisclosureAdapterMixin:
                 },
                 dry_run=bool(dry_run),
             )
+            if sync_regulatory_pdfs:
+                await worker_context.yield_checkpoint(
+                    phase="financial_regulatory_pdf_sync_start", completed=0, total=1
+                )
+                try:
+                    from research.financial_regulatory_backfill import (
+                        run_financial_regulatory_local_sync,
+                    )
+
+                    result['regulatory_pdf_sync'] = await get_asyncio().to_thread(
+                        run_financial_regulatory_local_sync,
+                        fiscal_years=regulatory_fiscal_years,
+                        exchanges=tuple(exchanges or ('SSE', 'SZSE', 'BSE')),
+                        instrument_ids=target_instrument_ids,
+                        write=not bool(dry_run),
+                        include_brokers=True,
+                    )
+                except Exception as reg_exc:
+                    get_scheduler_logger().warning(
+                        "[Scheduler] Non-fatal regulatory PDF sync failed: %s",
+                        reg_exc,
+                    )
+                    result['regulatory_pdf_sync'] = {
+                        'status': 'failed',
+                        'error': str(reg_exc),
+                    }
+                await worker_context.yield_checkpoint(
+                    phase="financial_regulatory_pdf_sync_done", completed=1, total=1
+                )
             status = result.get('status', 'failed')
             success = status in {'success', 'degraded'}
             report_data = {

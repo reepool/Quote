@@ -7,6 +7,7 @@ from typing import List, Optional
 
 from scheduler.adapters.base import (
     _domain_task_target,
+    get_asyncio,
     get_data_manager,
     get_scheduler_logger,
 )
@@ -101,6 +102,7 @@ class ResearchTasksAdapterMixin:
         budget_mode: Optional[str] = None,
         allow_paid_proxy: Optional[bool] = None,
         force_component_refresh: bool = False,
+        sync_commodity_exposures: bool = False,
         job_config: Optional[JobConfig] = None,
     ) -> bool:
         """研究域 strict Shenwan 行业标准层日更同步任务。"""
@@ -117,6 +119,32 @@ class ResearchTasksAdapterMixin:
                 force_component_refresh=force_component_refresh,
             )
             await worker_context.yield_checkpoint(phase="industry_standard_sync_done", completed=1, total=1)
+
+            if sync_commodity_exposures:
+                await worker_context.yield_checkpoint(
+                    phase="commodity_exposure_bridge_start", completed=0, total=1
+                )
+                try:
+                    from research.commodity_exposure_bridge import (
+                        sync_company_commodity_exposures_from_v3,
+                    )
+
+                    result['commodity_exposure_sync'] = await get_asyncio().to_thread(
+                        sync_company_commodity_exposures_from_v3,
+                        skip_if_unchanged=True,
+                    )
+                except Exception as bridge_exc:
+                    get_scheduler_logger().warning(
+                        "[Scheduler] Non-fatal V3 commodity exposure bridge failed: %s",
+                        bridge_exc,
+                    )
+                    result['commodity_exposure_sync'] = {
+                        'status': 'failed',
+                        'error': str(bridge_exc),
+                    }
+                await worker_context.yield_checkpoint(
+                    phase="commodity_exposure_bridge_done", completed=1, total=1
+                )
 
             status = result.get('status', 'failed')
             success = status in {'success', 'degraded'}

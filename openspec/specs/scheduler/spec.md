@@ -328,3 +328,18 @@ Scheduled and manual futures jobs running at or after an exchange publication cu
 - **THEN** the scheduler SHALL preserve a partial or blocked task status
 - **AND** the report SHALL identify the exchange, stale dates, attempted sources, and blockers
 - **AND** notification delivery or the presence of old rows SHALL NOT convert the task to success
+
+### Requirement: Wave 1 Local Data Upkeep Consolidated Into Existing Single-Writer Jobs
+Ongoing Wave 1 local data refresh sub-stages SHALL be consolidated into existing daily and weekly scheduler jobs that already own write access to each target SQLite database, using opt-in job parameters and cooperative `worker_context.yield_checkpoint` hooks without introducing new standalone cron jobs or database write conflicts.
+
+#### Scenario: Weekly financial reconciliation consolidates local regulatory PDF extraction
+- **WHEN** `financial_disclosure_reconciliation_sync` runs with `sync_regulatory_pdfs=True`
+- **THEN** it SHALL execute bounded idempotent local bank/insurance/broker regulatory PDF extraction writing only to `financials.db` and record summary counters in the task result
+
+#### Scenario: Daily industry sync consolidates V3 commodity exposure bridge
+- **WHEN** `industry_standard_sync` runs with `sync_commodity_exposures=True`
+- **THEN** it SHALL refresh `company_commodity_exposures` in `research.db` when the local Phase 1 V3 read index has changed, skipping quickly when unchanged
+
+#### Scenario: Daily quote update and weekly maintenance consolidate price limits and ST intervals
+- **WHEN** `daily_data_update` runs with `sync_derived_price_limits=True` or `weekly_data_maintenance` runs with `sync_security_state_intervals=True`
+- **THEN** each job SHALL execute its respective `quotes.db` upkeep stage with `worker_context.yield_checkpoint` while keeping `config/backtest_data_rollout.json` legacy defaults intact

@@ -106,3 +106,89 @@ def test_snapshots_and_pit_dcf_bundle_enrichment():
         _FakeStorage(), "600036.SH", {}, valuation_date="2026-04-01"
     )
     assert pit_new["cet1_ratio"] == pytest.approx(0.129)
+
+
+def test_extract_table_row_units_spaced_decimals_and_qualifiers():
+    bank_pages = [
+        (
+            10,
+            "主要财务指标\n核心一级资本充足率（%） 14. 86\n净息差(%) 1. 78\n"
+            "不良贷款率 0. 94%\n拨备覆盖率（%） 391. 79\n",
+        ),
+    ]
+    bank_hits = {h.canonical_fact_name: h for h in extract_bank_regulatory_metrics(bank_pages)}
+    assert bank_hits["cet1_ratio"].value == pytest.approx(0.1486)
+    assert bank_hits["net_interest_margin"].value == pytest.approx(0.0178)
+    assert bank_hits["npl_ratio"].value == pytest.approx(0.0094)
+    assert bank_hits["provision_coverage_ratio"].value == pytest.approx(3.9179)
+
+    ins_pages = [
+        (
+            2,
+            "目录\n（人民币百万元）\n新业务价值 99,999\n",
+        ),
+        (
+            15,
+            "关键业绩指标 （人民币百万元）\n"
+            "集团综合偿付能力充足率 (%) 193. 3\n"
+            "新业务价值率 （按标准保费） 28.5%\n"
+            "新业务价值 36, 897\n"
+            "集团内含价值 1,000, 419\n",
+        ),
+    ]
+    ins_hits = {h.canonical_fact_name: h for h in extract_insurance_regulatory_metrics(ins_pages)}
+    assert ins_hits["comprehensive_solvency_ratio"].value == pytest.approx(1.933)
+    assert ins_hits["nbv_margin"].value == pytest.approx(0.285)
+    assert ins_hits["new_business_value"].value == pytest.approx(36897 * 1e6)
+    assert ins_hits["new_business_value"].page_number == 15
+    assert ins_hits["embedded_value"].value == pytest.approx(1000419 * 1e6)
+    assert ins_hits["embedded_value"].page_number == 15
+
+
+def test_extract_rejects_boilerplate_fixes_from_to_and_prefers_table_order():
+    bank_pages = [
+        (
+            5,
+            "报告期内，不良贷款率从1.07%下降至0.94%。"
+            "期末核心一级资本充足率达\r\n14.16%。",
+        ),
+        (
+            16,
+            "单位：百分比\n"
+            "净利息收益率（4）\n1.28 1.42 1.61\n"
+            "净利息差和净利息收益率分别为\n1.15%和1.28%\n"
+            "一级资本充足率 16.51 17.48\n"
+            "注：按权重法计算的一级资本充足率13.90%\n",
+        ),
+    ]
+    bank_hits = {h.canonical_fact_name: h for h in extract_bank_regulatory_metrics(bank_pages)}
+    assert bank_hits["npl_ratio"].value == pytest.approx(0.0094)
+    assert bank_hits["cet1_ratio"].value == pytest.approx(0.1416)
+    assert bank_hits["net_interest_margin"].value == pytest.approx(0.0128)
+    assert bank_hits["tier1_capital_ratio"].value == pytest.approx(0.1651)
+
+    paired_only = [(1, "净利息差和净利息收益率分别为\n1.15%和1.28%")]
+    assert "net_interest_margin" not in {
+        h.canonical_fact_name for h in extract_bank_regulatory_metrics(paired_only)
+    }
+
+    ins_pages = [
+        (
+            7,
+            "1,467,876\n百万元\n内含价值\n387,694\n百万元\n总投资收益\n",
+        ),
+        (
+            11,
+            "报告期内，内含价值为1.47万亿元，稳居行业首位。\n",
+        ),
+        (
+            51,
+            "核心偿付能力充足率(%) 123.3 119.5\n"
+            "(2) 上表中核心偿付能力充足率和综合偿付能力充足率的最低监管要求分别为50%、100%。\n",
+        ),
+    ]
+    ins_hits = {h.canonical_fact_name: h for h in extract_insurance_regulatory_metrics(ins_pages)}
+    assert ins_hits["embedded_value"].value == pytest.approx(1.47 * 1e12)
+    assert ins_hits["embedded_value"].page_number == 11
+    assert ins_hits["core_solvency_ratio"].value == pytest.approx(1.233)
+    assert "comprehensive_solvency_ratio" not in ins_hits

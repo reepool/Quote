@@ -49,8 +49,8 @@
 | 7 | `shareholder_incremental_sync` *(Stage 4A)* | cron `* 06:30` | 7200 | R | - | W | - | - | - | - | `research/shareholder_sync.py`（既有） |
 | 8 | `shareholder_reconciliation_sync` *(Stage 4A)* | cron `sat 12:30` | 18000 | R | - | W | - | - | - | - | `research/shareholder_sync.py`（既有） |
 | 9 | `financial_disclosure_incremental_sync` *(Stage 4A)* | cron `* 21:45` | 14400 | R | - | W | - | - | - | - | `research/financial_disclosure_incremental_sync.py`（既有） |
-| 10 | `financial_disclosure_reconciliation_sync` *(Stage 4A)* | cron `sun 09:30` | 18000 | R | - | W | - | - | - | - | `research/financial_disclosure_incremental_sync.py`（既有） |
-| 11 | `industry_standard_sync` | cron `* 19:15` | 7200 | R | W | - | - | - | - | - | `research.py`（同步前后） |
+| 10 | `financial_disclosure_reconciliation_sync` *(Stage 4A + Wave 1)* | cron `sun 09:30` | 18000 | R | R | W | - | - | - | - | `financial_disclosure_incremental_sync.py` + `financials_disclosure.py`（监管 PDF 补齐 `sync_regulatory_pdfs`） |
+| 11 | `industry_standard_sync` *(+ Wave 1)* | cron `* 19:15` | 7200 | R | W | - | - | - | R | - | `research.py`（同步前后 + V3 商品敞口桥接 `sync_commodity_exposures`） |
 | 12 | `industry_index_analysis_sync` | cron `mon-fri 10:45` | 3600 | - | W | - | - | - | - | - | `research.py`（同步前后） |
 | 13 | `annual_report_asset_daily_update` | cron `mon-sun 00:15` | default | R | W | - | - | - | - | - | 独立适配器 `research_company.py`（后续可下沉） |
 | 31 | `company_profile_annual_batch_sync` *(Phase 2 M5)* | cron `mon-sun 01:30` | 864000 | R | R | - | - | - | - | - | `batch_runner.py`（子进程隔离 + `yield_checkpoint` + 跨进程 Plan A `flock`） |
@@ -72,14 +72,20 @@
 | # | `job_id` | Trigger (Asia/Shanghai) | `max_runtime_s` | `quotes` | `research` | `financials` | `valuation` | `interests` | `futures` | `fx` | `yield_checkpoint` 覆盖 |
 |---:|---|---|---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|---|
 | 24 | `hk_daily_data_update` | cron `mon-fri 17:30` | 7200 | W | - | - | - | - | - | - | `quotes.py`（入口 + 委托 `daily_data_update`） |
-| 25 | `daily_data_update` | cron `mon-fri 20:00` | 21600 | W | - | - | - | - | - | - | `quotes.py`（逐交易所日历/更新前后） |
+| 25 | `daily_data_update` *(+ Wave 1)* | cron `mon-fri 20:00` | 21600 | W | - | - | - | - | - | - | `quotes.py`（逐交易所日历/更新前后 + 派生涨跌停 `sync_derived_price_limits`） |
 | 26 | `a_share_cninfo_corporate_action_daily_sync` | cron `tue-sat 03:30` | 21600 | W | - | - | - | - | - | - | 独立适配器 `corporate_actions_cninfo.py`（后续可下沉） |
 | 27 | `a_share_tdx_corporate_action_weekly_full_refresh` | cron `sun 07:15` | 21600 | W | - | - | - | - | - | - | `corporate_actions.py`（回补前后及投影前） |
-| 28 | `weekly_data_maintenance` | cron `sun 02:00` | 18000 | W | - | - | - | - | - | - | `quotes.py`（缓存/日志/因子/校验/优化阶段间） |
+| 28 | `weekly_data_maintenance` *(+ Wave 1)* | cron `sun 02:00` | 18000 | W | R | - | - | - | - | - | `quotes.py`（缓存/日志/因子/ST区间 `sync_security_state_intervals`/校验/优化阶段间） |
 | 29 | `find_gap_and_repair` | cron `sun 15:00` | 14400 | W | - | - | - | - | - | - | `quotes.py`（修复服务调用前后） |
 | 30 | `monthly_data_integrity_check` | cron `day=2 11:00` | default | W | - | - | - | - | - | - | `quotes.py`（逐缺口修复循环边界） |
 
 > 总计：Batch 1 (6) + Batch 2 (18) + Batch 3 (7) = **31 个已启用自动任务**。
+
+> **说明（Wave 1 本地研究数据并轨，无新增独立定时任务、无新增写冲突）**：
+> - `#10 financial_disclosure_reconciliation_sync` (`sync_regulatory_pdfs: true`)：只读 `research.db::industry_memberships` 与本地年报资产，仅写入已持有的 `financials.db::financial_numeric_facts`（银行/保险/券商监管指标离线提取，幂等跳过已落库记录）。
+> - `#11 industry_standard_sync` (`sync_commodity_exposures: true`)：只读本地 Phase 1 V3 `company_profile_read_index.sqlite3` 与 `futures.db` 目录，仅写入已持有的 `research.db::company_commodity_exposures`（不覆盖 `review_status='approved'` 行，索引未变时通过 `data_change_log` 水位快速跳过）。
+> - `#25 daily_data_update` (`sync_derived_price_limits: true`)：仅写入已持有的 `quotes.db::daily_price_limit_revisions`（按当日行情派生 A 股板制涨跌停，`availability_quality='rule_derived_from_local_quotes'`，保持 `config/backtest_data_rollout.json` 旧门控 `enabled: false` 不变）。
+> - `#28 weekly_data_maintenance` (`sync_security_state_intervals: true`)：只读 `research.db::{announcement_audit, official_announcements}`，仅写入已持有的 `quotes.db::{security_state_current_observations, security_state_events, security_state_interval_revisions}`。
 
 > **说明（`#31 company_profile_annual_batch_sync`）**：对 `quotes.db` / `research.db` 严格只读（`?mode=ro` + `PRAGMA query_only=ON`），仅写入独立研究目录 `data/research/company_profile_research_v1_20261123`（及衍生只读索引 `company_profile_read_index.sqlite3`、`company_profile_evolution.v1`）；与 `00:15` `annual_report_asset_daily_update` 错峰 75 分钟、与周一 `01:15` `database_backup` 错峰 15 分钟。除 APScheduler `max_instances=1` 外，非只读运行（非 `dry_run` 且非 `triage_only`）强制持有操作系统级非阻塞排他文件锁 `output_root/.company_profile_batch.lock`（Plan A：跨进程或 `t+1` 重叠时立即返回 `skipped_already_running` 并发送 Telegram 提醒，绝不并发抢写或覆盖 `batch_progress.json`）。
 

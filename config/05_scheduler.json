@@ -66,6 +66,7 @@
             "stock",
             "index"
           ],
+          "sync_derived_price_limits": true,
           "run_on_main_loop": false
         },
         "category": "prod_daily"
@@ -935,6 +936,7 @@
             "HKEX"
           ],
           "factor_sync_days_back": 7,
+          "sync_security_state_intervals": true,
           "validate_data_integrity": true,
           "optimize_database": true,
           "max_runtime_seconds": 18000,
@@ -1161,6 +1163,7 @@
           "budget_mode": "availability_first",
           "allow_paid_proxy": true,
           "force_component_refresh": false,
+          "sync_commodity_exposures": true,
           "max_runtime_seconds": 7200,
           "run_on_main_loop": false
         },
@@ -2325,6 +2328,7 @@
           "request_interval_seconds": 0.2,
           "request_timeout_seconds": 20.0,
           "dry_run": false,
+          "sync_regulatory_pdfs": true,
           "max_runtime_seconds": 18000
         },
         "category": "prod_weekly"
