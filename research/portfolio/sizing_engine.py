@@ -77,7 +77,7 @@ def _solve_fractional_kelly(
     request: PositionSizingRequest,
     cov: Optional[Any],
     warnings: List[str],
-) -> Tuple[Any, Dict[str, float]]:
+) -> Tuple[Any, Dict[str, float], str]:
     assets = request.assets
     n = len(assets)
     full_w = np.zeros(n, dtype=float)
@@ -90,17 +90,30 @@ def _solve_fractional_kelly(
     if cov is not None and has_all_mu and not has_any_binary:
         mu = np.asarray([float(a.expected_return) for a in assets], dtype=float)
         full_w = np.linalg.solve(cov, mu)
+        signal_mode = "mean_variance_kelly"
     else:
+        used_binary = False
+        used_mv = False
         for i, asset in enumerate(assets):
             if asset.win_probability is not None and asset.win_loss_ratio is not None:
                 p = float(asset.win_probability)
                 b = float(asset.win_loss_ratio)
                 full_w[i] = (p * b - (1.0 - p)) / b
+                used_binary = True
+                if asset.expected_return is not None:
+                    warnings.append(f"kelly_expected_return_ignored_in_binary_mode:{asset.asset_id}")
             elif asset.expected_return is not None and asset.volatility is not None:
                 full_w[i] = float(asset.expected_return) / (float(asset.volatility) ** 2)
+                used_mv = True
             else:
                 warnings.append(f"kelly_missing_signal_zeroed:{asset.asset_id}")
                 full_w[i] = 0.0
+        if used_binary and used_mv:
+            signal_mode = "mixed_kelly"
+        elif used_binary:
+            signal_mode = "binary_kelly"
+        else:
+            signal_mode = "mean_variance_kelly"
 
     scaled = full_w * float(request.kelly_fraction)
     for i, asset in enumerate(assets):
@@ -113,7 +126,7 @@ def _solve_fractional_kelly(
             shrinkage[asset.asset_id] = round(factor, 6)
         if request.constraints.long_only and scaled[i] < 0.0:
             scaled[i] = 0.0
-    return scaled, shrinkage
+    return scaled, shrinkage, signal_mode
 
 
 def _solve_volatility_target(
@@ -422,9 +435,10 @@ def size_portfolio(request: PositionSizingRequest) -> PositionSizingResult:
     eq_returns: Dict[str, float] = {}
     post_returns: Dict[str, float] = {}
     shrinkage: Dict[str, float] = {}
+    signal_mode: Optional[str] = None
 
     if request.method == "fractional_kelly":
-        raw_arr, shrinkage = _solve_fractional_kelly(np, request, cov, warnings)
+        raw_arr, shrinkage, signal_mode = _solve_fractional_kelly(np, request, cov, warnings)
     elif request.method == "volatility_target":
         raw_arr = _solve_volatility_target(np, request, cov, warnings)
     elif request.method == "risk_parity":
@@ -455,6 +469,7 @@ def size_portfolio(request: PositionSizingRequest) -> PositionSizingResult:
 
     return PositionSizingResult(
         method=request.method,
+        signal_mode=signal_mode,
         target_weights={ids[i]: round(final_list[i], 8) for i in range(len(ids))},
         raw_weights={ids[i]: round(raw_list[i], 8) for i in range(len(ids))},
         cash_weight=round(cash_weight, 8),

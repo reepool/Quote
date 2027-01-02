@@ -128,16 +128,18 @@ class CompanyProfileKnowledgeAdapter:
                            knowledge_from, knowledge_to, fact_ids_json, metadata_json
                     FROM company_commodity_exposures
                     WHERE UPPER(instrument_id) = ?
-                      AND COALESCE(NULLIF(data_available_date, ''), NULLIF(knowledge_from, '')) IS NOT NULL
-                      AND COALESCE(NULLIF(data_available_date, ''), NULLIF(knowledge_from, '')) <= ?
-                      AND (effective_to IS NULL OR effective_to = '' OR effective_to >= ?)
-                      AND (knowledge_to IS NULL OR knowledge_to = '' OR knowledge_to >= ?)
+                      AND data_available_date IS NOT NULL AND TRIM(data_available_date) != ''
+                      AND substr(data_available_date, 1, 10) <= ?
+                      AND (knowledge_from IS NULL OR TRIM(knowledge_from) = '' OR substr(knowledge_from, 1, 10) <= ?)
+                      AND (effective_from IS NULL OR TRIM(effective_from) = '' OR substr(effective_from, 1, 10) <= ?)
+                      AND (effective_to IS NULL OR TRIM(effective_to) = '' OR substr(effective_to, 1, 10) > ?)
+                      AND (knowledge_to IS NULL OR TRIM(knowledge_to) = '' OR substr(knowledge_to, 1, 10) > ?)
                     ORDER BY
                         CASE WHEN review_status = 'approved' THEN 0 ELSE 1 END,
                         COALESCE(confidence, 0) DESC,
                         exposure_id ASC
                     """,
-                    (instrument_id, cutoff, cutoff, cutoff),
+                    (instrument_id, cutoff, cutoff, cutoff, cutoff, cutoff),
                 ).fetchall()
         except sqlite3.Error:
             return [], [], []
@@ -182,26 +184,16 @@ class CompanyProfileKnowledgeAdapter:
                         }
                     )
             elif review_status == "derived_from_v3_profile":
-                candidates.append(item)
-                if series_id and evidence_id:
-                    executable.append(
-                        {
-                            "exposure_id": item.get("exposure_id"),
-                            "commodity_id": item.get("commodity_id"),
-                            "exposure_role": item.get("exposure_role"),
-                            "direction": item.get("direction") or "positive",
-                            "price_series_id": series_id,
-                            "revenue_series_id": series_id if item.get("exposure_role") == "revenue" else None,
-                            "confidence": item.get("confidence"),
-                            "evidence_id": evidence_id,
-                            "data_available_date": item.get("data_available_date"),
-                            "review_status": "derived_from_v3_profile",
-                            "governance_tier": "v3_profile_derived_evidence_backed",
-                            "source": "v3_profile_commodity_bridge",
-                            "market_data_family": "special_commodity",
-                            "mention_count": int(meta.get("mention_count") or 0),
-                        }
-                    )
+                enriched = dict(item)
+                enriched["price_series_id"] = series_id
+                enriched["revenue_series_id"] = (
+                    series_id if item.get("exposure_role") == "revenue" else None
+                )
+                enriched["governance_tier"] = "v3_profile_derived_evidence_backed"
+                enriched["source"] = "v3_profile_commodity_bridge"
+                enriched["market_data_family"] = "special_commodity"
+                enriched["mention_count"] = int(meta.get("mention_count") or 0)
+                candidates.append(enriched)
         return approved, candidates, executable
 
     @property

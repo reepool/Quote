@@ -275,9 +275,19 @@ class DcfWorkbookBuilder:
             ["Debt Weight (Wd)", "=1-B9", "1 - We"],
             ["WACC", "=B9*B5+B10*B8", "Weighted Average Cost of Capital"],
         ]
+        ke_cell = "WACC!$B$5"
+        extra_pct_rows: List[int] = []
+        if wacc.get("cost_of_equity_override") is not None:
+            rows.append(["Cost of Equity Override", float(wacc["cost_of_equity_override"]), "Explicit Ke override"])
+            ke_row = len(rows)
+            ke_cell = f"WACC!$B${ke_row}"
+            rows[10][1] = f"=B9*B{ke_row}+B10*B8"
+            extra_pct_rows.append(ke_row)
         if wacc.get("discount_rate_override") is not None:
             rows.append(["Discount Rate Override", float(wacc["discount_rate_override"]), "Explicit override"])
-            wacc_cell = "WACC!$B$12"
+            wacc_row = len(rows)
+            wacc_cell = f"WACC!$B${wacc_row}"
+            extra_pct_rows.append(wacc_row)
         else:
             wacc_cell = "WACC!$B$11"
 
@@ -288,9 +298,12 @@ class DcfWorkbookBuilder:
         for coord in ("B5", "B8", "B10", "B11"):
             ws[coord].fill = styles["calc_fill"]
             ws[coord].number_format = "0.00%"
+        for extra_r in extra_pct_rows:
+            ws[f"B{extra_r}"].fill = styles["highlight_fill"]
+            ws[f"B{extra_r}"].number_format = "0.00%"
         ws["B11"].fill = styles["highlight_fill"]
         ws["B11"].font = styles["label_font"]
-        return {"ke": "WACC!$B$5", "wacc": wacc_cell, "tax_rate": "WACC!$B$7"}
+        return {"ke": ke_cell, "wacc": wacc_cell, "tax_rate": "WACC!$B$7"}
 
     def _write_forecast(
         self,
@@ -564,20 +577,20 @@ class DcfWorkbookBuilder:
             ev_val = self._num(result.get("enterprise_value")) or 0.0
             rows = [
                 ["Metric", "Value", "Formula Notes"],
-                ["PV of Explicit Cash Flows", 0.0, "Direct bridge profile"],
-                ["Terminal Year Cash Flow", self._num(result.get("base_cash_flow")) or 0.0, "Base driver"],
+                ["PV of Explicit Cash Flows", 0.0, "Static Profile Bridge (Python Engine)"],
+                ["Terminal Year Cash Flow", self._num(result.get("base_cash_flow")) or 0.0, "Static Profile Bridge (Python Engine)"],
                 ["Terminal Growth Rate (g)", f"={tg_cell}", "Reference growth"],
                 ["Discount Rate (WACC/Ke)", f"={wacc_refs.get('wacc', 'WACC!$B$11')}", "Reference rate"],
-                ["Gordon Terminal Value", self._num(result.get("terminal_value")) or 0.0, "Profile bridge component"],
-                ["PV of Terminal Value", self._num(result.get("terminal_value")) or 0.0, "Profile bridge component"],
-                ["Enterprise Value", ev_val, "Gross asset / SOTP value"],
-                ["Net Debt", f"={nd_cell}", "Net debt bridge"],
-                ["Equity Value", eq_val, "Profile-specific equity value"],
-                ["Shares Outstanding", f"={sh_cell}", "Diluted shares"],
-                ["Intrinsic Value / Share", "=IF(B11>0,B10/B11,0)", "Equity Value / Shares"],
-                ["Latest Close", f"={px_cell}", "Market reference price"],
-                ["Upside / (Downside)", "=IF(B13>0,B12/B13-1,0)", "Intrinsic / Close - 1"],
-                ["Terminal Value % of EV", "=IF(B8<>0,B7/B8,0)", "PV TV / EV"],
+                ["Gordon Terminal Value", self._num(result.get("terminal_value")) or 0.0, "Static Profile Bridge (Python Engine)"],
+                ["PV of Terminal Value", self._num(result.get("terminal_value")) or 0.0, "Static Profile Bridge (Python Engine)"],
+                ["Enterprise Value", ev_val, "Static Profile Bridge (Python Engine)"],
+                ["Net Debt", f"={nd_cell}", "Dynamic Formula"],
+                ["Equity Value", eq_val, "Static Profile Bridge (Python Engine)"],
+                ["Shares Outstanding", f"={sh_cell}", "Dynamic Formula"],
+                ["Intrinsic Value / Share", "=IF(B11>0,B10/B11,0)", "Dynamic Formula"],
+                ["Latest Close", f"={px_cell}", "Dynamic Formula"],
+                ["Upside / (Downside)", "=IF(B13>0,B12/B13-1,0)", "Dynamic Formula"],
+                ["Terminal Value % of EV", "=IF(B8<>0,B7/B8,0)", "Dynamic Formula"],
             ]
 
         rows.append(["", "", ""])
@@ -612,6 +625,7 @@ class DcfWorkbookBuilder:
             "terminal_cf": "Valuation!$B$3",
             "net_debt": "Valuation!$B$9",
             "shares": "Valuation!$B$11",
+            "gordon_weight": gw_cell,
             "disc_years": str(disc_years),
             "mode": str(mode or "static"),
         }
@@ -649,8 +663,29 @@ class DcfWorkbookBuilder:
         disc_years = val_refs["disc_years"]
         mode = val_refs["mode"]
 
-        r_vals = [round(base_r + d, 4) for d in (-0.01, -0.005, 0.0, 0.005, 0.01) if base_r + d > 0.005]
-        g_vals = [round(base_g + d, 4) for d in (-0.01, -0.005, 0.0, 0.005, 0.01)]
+        r_vals = [round(base_r + d, 6) for d in (-0.01, -0.005, 0.0, 0.005, 0.01) if base_r + d > 0.005]
+        g_vals = [round(base_g + d, 6) for d in (-0.01, -0.005, 0.0, 0.005, 0.01)]
+        last_data = int(forecast_meta.get("last_data_row") or (1 + int(forecast_meta.get("count") or 0)))
+
+        def _explicit_pv_expr(r_cell: str) -> str:
+            if last_data < 2:
+                return "Valuation!$B$2"
+            if mode == "fcff":
+                return "+".join(
+                    f"(Forecast!$L${r}/((1+{r_cell})^Forecast!$M${r}))"
+                    for r in range(2, last_data + 1)
+                )
+            if mode == "residual_income":
+                return "+".join(
+                    f"(Forecast!$J${r}/((1+{r_cell})^Forecast!$K${r}))"
+                    for r in range(2, last_data + 1)
+                )
+            if mode in {"fcfe", "distribution"}:
+                return "+".join(
+                    f"(Forecast!$D${r}/((1+{r_cell})^Forecast!$E${r}))"
+                    for r in range(2, last_data + 1)
+                )
+            return "Valuation!$B$2"
 
         rows: List[List[Any]] = [
             ["Intrinsic Value / Share: Discount Rate (rows) vs Terminal Growth (cols)"],
@@ -658,12 +693,13 @@ class DcfWorkbookBuilder:
         ]
         for r_idx, r_val in enumerate(r_vals, start=3):
             row: List[Any] = [r_val]
+            pv_expr = _explicit_pv_expr(f"$A{r_idx}")
             for c_idx in range(2, 2 + len(g_vals)):
                 col_let = self._col_letter(c_idx)
                 if mode == "fcff":
                     formula = (
                         f"=IF(AND($A{r_idx}>{col_let}$2,Valuation!$B$11>0),"
-                        f"(Valuation!$B$2+(Valuation!$B$3*(1+{col_let}$2)/($A{r_idx}-{col_let}$2))/((1+$A{r_idx})^{disc_years})"
+                        f"(({pv_expr})+(Valuation!$B$3*(1+{col_let}$2)/($A{r_idx}-{col_let}$2))/((1+$A{r_idx})^{disc_years})"
                         f"-Valuation!$B$9)/Valuation!$B$11,0)"
                     )
                 elif mode == "residual_income":
@@ -671,17 +707,65 @@ class DcfWorkbookBuilder:
                     extra_cap = "+Valuation!$B$9" if str(result.get("model_profile") or "") == "broker_excess_capital.v1" else ""
                     formula = (
                         f"=IF(AND($A{r_idx}>{col_let}$2,Valuation!$B$11>0),"
-                        f"({start_eq}+Valuation!$B$2{extra_cap}+(Valuation!$B$3*(1+{col_let}$2)/($A{r_idx}-{col_let}$2))/((1+$A{r_idx})^{disc_years}))"
+                        f"({start_eq}+({pv_expr}){extra_cap}+(Valuation!$B$3*(1+{col_let}$2)/($A{r_idx}-{col_let}$2))/((1+$A{r_idx})^{disc_years}))"
                         f"/Valuation!$B$11,0)"
                     )
                 else:
                     formula = (
                         f"=IF(AND($A{r_idx}>{col_let}$2,Valuation!$B$11>0),"
-                        f"(Valuation!$B$2+(Valuation!$B$3*(1+{col_let}$2)/($A{r_idx}-{col_let}$2))/((1+$A{r_idx})^{disc_years}))"
+                        f"(({pv_expr})+(Valuation!$B$3*(1+{col_let}$2)/($A{r_idx}-{col_let}$2))/((1+$A{r_idx})^{disc_years}))"
                         f"/Valuation!$B$11,0)"
                     )
                 row.append(formula)
             rows.append(row)
+
+        tv_detail = result.get("terminal_value_detail") or {}
+        tv_method = str(tv_detail.get("method_selected") or tv_detail.get("method_requested") or "gordon_growth")
+        exit_basis = str(tv_detail.get("exit_basis") or "ev_ebitda")
+        exit_mult = self._num(tv_detail.get("exit_multiple_used")) or 0.0
+        exit_metric_ref = (
+            forecast_meta.get("terminal_ebit_cell")
+            if exit_basis == "ev_ebit"
+            else forecast_meta.get("terminal_ebitda_cell")
+        )
+        exit_disc_years = float(forecast_meta.get("exit_discount_years") or disc_years)
+        mult_vals: List[float] = []
+        mult_title_row = 0
+        mult_hdr_row = 0
+        mult_data_start = 0
+        if (
+            mode == "fcff"
+            and tv_method in {"exit_multiple", "blended_dual_tv", "both"}
+            and exit_metric_ref is not None
+            and exit_mult > 0
+        ):
+            mult_vals = [round(exit_mult + d, 4) for d in (-2.0, -1.0, 0.0, 1.0, 2.0) if exit_mult + d > 0]
+            if mult_vals:
+                rows.append([""])
+                mult_title_row = len(rows) + 1
+                rows.append([f"Intrinsic Value / Share: Discount Rate (rows) vs Exit Multiple (cols) ({exit_basis.upper()})"])
+                mult_hdr_row = len(rows) + 1
+                rows.append(["r \\ Mult"] + mult_vals)
+                mult_data_start = len(rows) + 1
+                for offset, r_val in enumerate(r_vals):
+                    mr_idx = mult_data_start + offset
+                    pv_expr_m = _explicit_pv_expr(f"$A{mr_idx}")
+                    mrow: List[Any] = [r_val]
+                    for c_idx in range(2, 2 + len(mult_vals)):
+                        col_let = self._col_letter(c_idx)
+                        exit_pv_expr = f"(({exit_metric_ref}*{col_let}${mult_hdr_row})/((1+$A{mr_idx})^{exit_disc_years}))"
+                        if tv_method in {"blended_dual_tv", "both"}:
+                            gw_expr = val_refs.get("gordon_weight", "Assumptions!$B$10")
+                            gordon_pv_expr = f"((Valuation!$B$3*(1+Valuation!$B$4)/($A{mr_idx}-Valuation!$B$4))/((1+$A{mr_idx})^{disc_years}))"
+                            tv_expr = f"({gw_expr}*{gordon_pv_expr}+(1-{gw_expr})*{exit_pv_expr})"
+                            cond_expr = f"AND($A{mr_idx}>Valuation!$B$4,Valuation!$B$11>0)"
+                        else:
+                            tv_expr = exit_pv_expr
+                            cond_expr = "Valuation!$B$11>0"
+                        mrow.append(
+                            f"=IF({cond_expr},(({pv_expr_m})+{tv_expr}-Valuation!$B$9)/Valuation!$B$11,0)"
+                        )
+                    rows.append(mrow)
 
         self._write_rows(ws, rows, styles, header_title=True)
         for r_idx in range(3, 3 + len(r_vals)):
@@ -694,6 +778,25 @@ class DcfWorkbookBuilder:
         for c_idx in range(2, 2 + len(g_vals)):
             ws.cell(row=2, column=c_idx).number_format = "0.00%"
             ws.cell(row=2, column=c_idx).fill = styles["label_fill"]
+        if mult_title_row:
+            for c_idx in range(1, 2 + len(mult_vals)):
+                tcell = ws.cell(row=mult_title_row, column=c_idx)
+                tcell.fill = styles["header_fill"]
+                tcell.font = styles["title_font"]
+            ws.cell(row=mult_hdr_row, column=1).fill = styles["label_fill"]
+            ws.cell(row=mult_hdr_row, column=1).font = styles["label_font"]
+            for c_idx in range(2, 2 + len(mult_vals)):
+                hcell = ws.cell(row=mult_hdr_row, column=c_idx)
+                hcell.number_format = '0.0"x"'
+                hcell.fill = styles["label_fill"]
+            for offset in range(len(r_vals)):
+                mr_idx = mult_data_start + offset
+                ws[f"A{mr_idx}"].number_format = "0.00%"
+                ws[f"A{mr_idx}"].fill = styles["label_fill"]
+                for c_idx in range(2, 2 + len(mult_vals)):
+                    mcell = ws.cell(row=mr_idx, column=c_idx)
+                    mcell.fill = styles["calc_fill"]
+                    mcell.number_format = "0.00"
 
     def _write_diagnostics(self, ws: Any, result: Dict[str, Any], is_live: bool, styles: Dict[str, Any]) -> None:
         diagnostics = result.get("diagnostics") or {}

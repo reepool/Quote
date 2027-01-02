@@ -88,6 +88,7 @@ class InstitutionalDcfV2Engine:
             "model_strategy",
             "scenario_set",
             "discount_rate",
+            "cost_of_equity",
             "risk_free_rate",
             "beta",
             "equity_risk_premium",
@@ -212,11 +213,38 @@ class InstitutionalDcfV2Engine:
 
         wacc_payload = self._v1._build_wacc(bundle, ov)
         wacc = float(wacc_payload["wacc"])
-        ke = float(ov.get("cost_of_equity") or wacc_payload["cost_of_equity"])
         tax_rate = float(ms_cfg.tax_rate if ms_cfg.tax_rate is not None else wacc_payload["tax_rate"])
         net_debt_bridge = self._v1._net_debt_bridge(bundle.financial_facts)
         shares = _spf(bundle.financial_facts.get("shares_outstanding"))
         warnings = list(bundle.warnings) + list(wacc_payload.get("warnings") or [])
+        _equity_discounted_profiles = {
+            "bank_residual_income.v1",
+            "broker_excess_capital.v1",
+            "nonfinancial_fcfe.v1",
+            "utility_fcfe_or_ddm.v1",
+            "reit_ffo_affo_ddm.v1",
+            "insurance_embedded_value_or_ddm.v1",
+        }
+        capm_ke = float(wacc_payload["cost_of_equity"])
+        wacc_payload["cost_of_equity_capm"] = capm_ke
+        if ov.get("cost_of_equity") is not None:
+            ke = float(ov["cost_of_equity"])
+            wacc_payload["cost_of_equity"] = ke
+            wacc_payload["cost_of_equity_override"] = ke
+            if ov.get("discount_rate") is None:
+                eq_w = float(wacc_payload.get("equity_weight", 0.8))
+                kd_after = float(wacc_payload.get("cost_of_debt", 0.045)) * (
+                    1.0 - float(wacc_payload.get("tax_rate", 0.25))
+                )
+                wacc = eq_w * ke + (1.0 - eq_w) * kd_after
+                wacc_payload["wacc"] = wacc
+        elif model_profile in _equity_discounted_profiles and ov.get("discount_rate") is not None:
+            ke = float(ov["discount_rate"])
+            wacc_payload["cost_of_equity"] = ke
+            wacc_payload["cost_of_equity_override"] = ke
+            warnings.append("discount_rate_applied_as_cost_of_equity")
+        else:
+            ke = capm_ke
 
         if model_profile in {
             "nonfinancial_fcff.v1",
@@ -404,41 +432,54 @@ class InstitutionalDcfV2Engine:
                 if sec_cfg.midcycle_operating_margin is not None
                 else (_sf(facts.get("midcycle_operating_margin") or ov.get("midcycle_operating_margin")))
             )
+            pass_through = float(sec_cfg.commodity_margin_pass_through)
+            reversion_strength = float(sec_cfg.cycle_reversion_strength)
             cyc_ctx = ov.get("commodity_cycle_context") if isinstance(ov.get("commodity_cycle_context"), dict) else None
+            is_ambiguous_dual_leg = bool(cyc_ctx and cyc_ctx.get("status") == "ambiguous_dual_leg_exposure")
             base_margin_for_shock: float
             if ms_cfg.target_operating_margin is not None:
                 base_margin_for_shock = float(ms_cfg.target_operating_margin)
             elif midcycle_m is not None:
                 base_margin_for_shock = float(midcycle_m)
+            elif is_ambiguous_dual_leg:
+                base_margin_for_shock = init_margin
+                warnings.append("cyclical_commodity_dual_leg_ambiguous")
             elif cyc_ctx and _sf(cyc_ctx.get("price_percentile")) is not None:
                 pct = float(cyc_ctx["price_percentile"])
                 dir_sign = -1.0 if str(cyc_ctx.get("direction") or "positive") == "negative" else 1.0
-                cycle_margin_adj = max(-0.10, min(0.10, -dir_sign * (pct - 0.50) * 0.16))
+                cycle_margin_adj = max(-0.10, min(0.10, -dir_sign * (pct - 0.50) * reversion_strength))
                 base_margin_for_shock = max(0.02, min(0.60, init_margin + cycle_margin_adj)) if init_margin >= 0 else init_margin + cycle_margin_adj
             else:
                 base_margin_for_shock = init_margin
             price_shock = _sf(sec_cfg.commodity_price_change_pct if sec_cfg.commodity_price_change_pct is not None else ov.get("commodity_price_change_pct")) or 0.0
             dir_sign = (-1.0 if (cyc_ctx and str(cyc_ctx.get("direction") or "positive") == "negative") else 1.0)
-            target_margin = max(-0.50, min(0.85, base_margin_for_shock + dir_sign * 0.35 * price_shock))
+            target_margin = (
+                base_margin_for_shock
+                if (is_ambiguous_dual_leg and sec_cfg.commodity_price_change_pct is None)
+                else max(-0.50, min(0.85, base_margin_for_shock + dir_sign * pass_through * price_shock))
+            )
             cyc_diag: Dict[str, Any] = {
                 "current_operating_margin": init_margin,
                 "target_midcycle_margin": target_margin,
                 "base_midcycle_margin": base_margin_for_shock,
                 "commodity_price_change_pct": price_shock,
+                "commodity_margin_pass_through": pass_through,
+                "cycle_reversion_strength": reversion_strength,
             }
             if cyc_ctx:
                 cyc_diag.update(
                     {
                         k: cyc_ctx.get(k)
                         for k in (
-                            "series_id", "commodity_id", "exposure_role", "direction",
-                            "review_status", "governance_tier", "evidence_id",
+                            "status", "series_id", "commodity_id", "exposure_role", "direction",
+                            "conflicting_roles", "review_status", "governance_tier", "evidence_id",
                             "data_available_date", "latest_observation_date",
                             "latest_price", "median_price", "price_percentile", "cycle_state",
                         )
+                        if cyc_ctx.get(k) is not None
                     }
                 )
-                if cyc_ctx.get("review_status") != "approved":
+                if not is_ambiguous_dual_leg and cyc_ctx.get("review_status") != "approved":
                     warnings.append("cyclical_commodity_mapping_derived_unapproved")
             sector_diagnostics["cyclical_normalization"] = cyc_diag
             sector_diagnostics["cyclical_model_diagnostics"] = cyc_diag
@@ -498,35 +539,52 @@ class InstitutionalDcfV2Engine:
 
         if model_profile == "cyclical_fcff_midcycle.v1" and "cyclical_model_diagnostics" in sector_diagnostics:
             cyc_diag = sector_diagnostics["cyclical_model_diagnostics"]
-            latest_px_c = _sf(cyc_diag.get("latest_price"))
-            dir_s = -1.0 if str(cyc_diag.get("direction") or "positive") == "negative" else 1.0
-            base_iv_c = _sf(base.get("intrinsic_value_per_share"))
-            base_m_c = float(cyc_diag.get("base_midcycle_margin") or target_margin)
-            sens_rows: List[Dict[str, Any]] = []
-            for shock in (-0.15, 0.0, 0.15):
-                shocked_m = max(-0.50, min(0.85, base_m_c + dir_s * 0.35 * shock))
-                sr = _eval_fcff(init_growth, shocked_m, wacc, ms_cfg.terminal_growth, tv_cfg, scen_name=f"commodity_{int(shock * 100):+d}pct")
-                s_iv = _sf(sr.get("intrinsic_value_per_share"))
-                delta_pct = ((s_iv / base_iv_c) - 1.0) if (s_iv is not None and base_iv_c not in (None, 0.0)) else None
-                sens_rows.append(
-                    {
-                        "price_change_pct": shock,
-                        "shocked_price": (latest_px_c * (1.0 + shock)) if latest_px_c is not None else None,
-                        "target_operating_margin": shocked_m,
-                        "equity_value": sr.get("equity_value"),
-                        "intrinsic_value_per_share": s_iv,
-                        "delta_vs_base_pct": delta_pct,
-                    }
-                )
-            cyc_diag["commodity_price_sensitivity"] = sens_rows
+            if cyc_diag.get("status") != "ambiguous_dual_leg_exposure":
+                latest_px_c = _sf(cyc_diag.get("latest_price"))
+                dir_s = -1.0 if str(cyc_diag.get("direction") or "positive") == "negative" else 1.0
+                base_iv_c = _sf(base.get("intrinsic_value_per_share"))
+                base_m_c = float(cyc_diag.get("base_midcycle_margin") or target_margin)
+                pt_c = float(cyc_diag.get("commodity_margin_pass_through") or sec_cfg.commodity_margin_pass_through)
+                sens_rows: List[Dict[str, Any]] = []
+                for shock in (-0.15, 0.0, 0.15):
+                    shocked_m = max(-0.50, min(0.85, base_m_c + dir_s * pt_c * shock))
+                    sr = _eval_fcff(init_growth, shocked_m, wacc, ms_cfg.terminal_growth, tv_cfg, scen_name=f"commodity_{int(shock * 100):+d}pct")
+                    s_iv = _sf(sr.get("intrinsic_value_per_share"))
+                    delta_pct = ((s_iv / base_iv_c) - 1.0) if (s_iv is not None and base_iv_c not in (None, 0.0)) else None
+                    sens_rows.append(
+                        {
+                            "price_change_pct": shock,
+                            "shocked_price": (latest_px_c * (1.0 + shock)) if latest_px_c is not None else None,
+                            "target_operating_margin": shocked_m,
+                            "equity_value": sr.get("equity_value"),
+                            "intrinsic_value_per_share": s_iv,
+                            "delta_vs_base_pct": delta_pct,
+                        }
+                    )
+                cyc_diag["commodity_price_sensitivity"] = sens_rows
 
         sensitivity_wg: List[Dict[str, Any]] = []
         sensitivity_wm: List[Dict[str, Any]] = []
         if bool(ov.get("include_sensitivity", True)):
+            base_rows = list(base.get("forecast_rows") or [])
+            tv_disc_t = float(len(base_rows)) - (0.5 if ms_cfg.discounting_convention == "mid_year" else 0.0)
+            net_debt_val = float(net_debt_bridge.get("net_debt") or 0.0)
+
+            def _eval_fixed_schedule_wg(w: float, g: float) -> Optional[float]:
+                if not base_rows or not shares or shares <= 0.0 or w <= g:
+                    return None
+                pv_exp = sum(
+                    float(r["fcff"]) / ((1.0 + w) ** float(r["discount_period"]))
+                    for r in base_rows
+                )
+                term_fcff = float(base_rows[-1]["fcff"])
+                pv_tv = (term_fcff * (1.0 + g) / (w - g)) / ((1.0 + w) ** tv_disc_t)
+                return (pv_exp + pv_tv - net_debt_val) / float(shares)
+
             sensitivity_wg = build_sensitivity_wacc_g(
                 base_wacc=wacc,
                 base_terminal_growth=ms_cfg.terminal_growth,
-                evaluator=lambda w, g: _eval_fcff(init_growth, target_margin, w, g, tv_cfg.model_copy(update={"method": "gordon_growth"}))["intrinsic_value_per_share"],
+                evaluator=_eval_fixed_schedule_wg,
             )
             exit_base = tv_cfg.exit_ev_ebitda or tv_cfg.exit_ev_ebit
             exit_basis = "ev_ebitda" if tv_cfg.exit_ev_ebitda is not None else "ev_ebit"
@@ -565,13 +623,33 @@ class InstitutionalDcfV2Engine:
         if mc_cfg.enabled:
             base_d = {"growth": init_growth, "margin": target_margin, "discount_rate": wacc, "terminal_growth": ms_cfg.terminal_growth}
             stds = {"growth": mc_cfg.growth_std, "margin": mc_cfg.margin_std, "discount_rate": mc_cfg.wacc_std, "terminal_growth": mc_cfg.terminal_growth_std}
+            exit_base_mc = tv_cfg.exit_ev_ebitda or tv_cfg.exit_ev_ebit
+            exit_basis_mc = "ev_ebitda" if tv_cfg.exit_ev_ebitda is not None else "ev_ebit"
+            use_exit_mc = (
+                tv_cfg.method in {"exit_multiple", "both"}
+                and exit_base_mc is not None
+                and float(mc_cfg.exit_multiple_std) > 0.0
+            )
+            if use_exit_mc:
+                base_d["exit_multiple"] = float(exit_base_mc)
+                stds["exit_multiple"] = float(mc_cfg.exit_multiple_std)
+            elif tv_cfg.method == "gordon_growth" and float(mc_cfg.exit_multiple_std) > 0.0 and float(mc_cfg.exit_multiple_std) != 1.0:
+                warnings.append("exit_multiple_std_unused_in_gordon_mode")
             mc_result = run_monte_carlo(
                 mc_config=mc_cfg,
                 latest_close=bundle.latest_close,
                 base_drivers=base_d,
                 driver_stds=stds,
                 min_spread_check=("discount_rate", "terminal_growth"),
-                evaluator=lambda s: _eval_fcff(s["growth"], s["margin"], s["discount_rate"], s["terminal_growth"], tv_cfg)["intrinsic_value_per_share"],
+                evaluator=lambda s: _eval_fcff(
+                    s["growth"],
+                    s["margin"],
+                    s["discount_rate"],
+                    s["terminal_growth"],
+                    tv_cfg.model_copy(update={f"exit_{exit_basis_mc}": max(1.0, s["exit_multiple"])})
+                    if use_exit_mc
+                    else tv_cfg,
+                )["intrinsic_value_per_share"],
             )
 
         return self._assemble_result(
@@ -646,6 +724,8 @@ class InstitutionalDcfV2Engine:
             base_cash_flow=starting_fcfe, base_cash_flow_source="multistage_fcfe",
             forecast_rows=base["forecast_rows"] if bool(ov.get("include_forecast_rows", True)) else [],
             scenarios=scenarios, sensitivity=sens,
+            terminal_growth_used=ms_cfg.terminal_growth,
+            discount_rate_used=ke,
         )
 
     def _run_distribution(
@@ -704,6 +784,8 @@ class InstitutionalDcfV2Engine:
             base_cash_flow=dist0, base_cash_flow_source="multistage_distribution",
             forecast_rows=base["forecast_rows"] if bool(ov.get("include_forecast_rows", True)) else [],
             scenarios=scenarios, sensitivity=sens,
+            terminal_growth_used=ms_cfg.terminal_growth,
+            discount_rate_used=ke,
         )
 
     def _run_bank_or_broker(
@@ -740,7 +822,8 @@ class InstitutionalDcfV2Engine:
         roe = _sf(facts.get("roe") or ov.get("roe"))
         if roe is None:
             roe = ni / equity if equity > 0 else 0.0
-        target_roe = float(sec_cfg.target_roe if sec_cfg.target_roe is not None else min(max(roe, 0.07), ke + 0.02))
+        capm_ke = float(wacc_payload.get("cost_of_equity_capm") or ke)
+        target_roe = float(sec_cfg.target_roe if sec_cfg.target_roe is not None else min(max(roe, 0.07), capm_ke + 0.02))
         payout = float(sec_cfg.dividend_payout_ratio if sec_cfg.dividend_payout_ratio is not None else (_sf(facts.get("dividend_payout_ratio")) or 0.30))
         cet1 = sec_cfg.cet1_ratio if sec_cfg.cet1_ratio is not None else _sf(facts.get("cet1_ratio"))
         car = sec_cfg.capital_adequacy_ratio if sec_cfg.capital_adequacy_ratio is not None else _sf(facts.get("capital_adequacy_ratio"))
@@ -836,6 +919,8 @@ class InstitutionalDcfV2Engine:
             forecast_rows=base["forecast_rows"] if bool(ov.get("include_forecast_rows", True)) else [],
             scenarios=scenarios, sensitivity=sens, reverse_dcf=rev_result, monte_carlo=mc_result,
             sector_diagnostics={"financial_model_diagnostics": diag, "implied_pb": base.get("implied_pb")},
+            terminal_growth_used=ms_cfg.terminal_growth,
+            discount_rate_used=ke,
         )
 
     def _run_insurance(
@@ -1075,7 +1160,20 @@ class InstitutionalDcfV2Engine:
             "model_suitability_candidates": selector.get("candidates", []),
             "discounting_convention": discounting_convention,
             "readiness": readiness,
-            "assumptions": {"wacc": wacc_payload, **bundle.assumptions},
+            "assumptions": {
+                "wacc": wacc_payload,
+                **(
+                    {
+                        "cyclical_transmission": {
+                            "commodity_margin_pass_through": sector_diagnostics["cyclical_model_diagnostics"].get("commodity_margin_pass_through"),
+                            "cycle_reversion_strength": sector_diagnostics["cyclical_model_diagnostics"].get("cycle_reversion_strength"),
+                        }
+                    }
+                    if isinstance(sector_diagnostics, dict) and "cyclical_model_diagnostics" in sector_diagnostics
+                    else {}
+                ),
+                **bundle.assumptions,
+            },
             "valuation_date": bundle.valuation_date,
             "data_available_cutoff": bundle.data_available_cutoff,
             "base_cash_flow": base_cash_flow,

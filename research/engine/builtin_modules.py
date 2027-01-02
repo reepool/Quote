@@ -158,10 +158,19 @@ def _build_dcf_module_readiness(
     readiness_raw = payload.get("readiness") if isinstance(payload.get("readiness"), dict) else {}
     blockers = list(readiness_raw.get("blockers") or (payload.get("diagnostics") or {}).get("blockers") or [])
     warnings = list(payload.get("warnings") or [])
+    anomaly_flags = list(payload.get("anomaly_flags") or [])
+    for flag in anomaly_flags:
+        if flag not in warnings:
+            warnings.append(flag)
+    val_conf = str(payload.get("valuation_confidence") or "").strip().lower()
     readiness_level = str(readiness_raw.get("level") or readiness_raw.get("status") or status or "unavailable")
+    if val_conf == "anomalous" and readiness_level not in {"unavailable", "not_ready", "anomalous"}:
+        readiness_level = "anomalous"
     has_pit_blocker = any(b in _UNBYPASSABLE_PIT_BLOCKERS for b in blockers)
     is_ready = (
         status == "success"
+        and val_conf != "anomalous"
+        and readiness_raw.get("ready") is not False
         and readiness_level not in {"unavailable", "not_ready", "anomalous", "low_confidence"}
         and not has_pit_blocker
         and not blockers
@@ -231,6 +240,28 @@ class DcfValuationModule(ResearchModule):
         services: Optional[Dict[str, Any]] = None,
     ) -> ModuleExecutionResult:
         assert isinstance(inputs, DcfModuleInput) and isinstance(config, DcfModuleConfig)
+        ctx_as_of = str(context.as_of_date)[:10]
+        config_dump = config.model_dump(mode="json")
+        if config_dump.get("valuation_date") is not None:
+            cfg_vdate = str(config_dump["valuation_date"])[:10]
+            if cfg_vdate != ctx_as_of:
+                return ModuleExecutionResult(
+                    module_id=self.module_id,
+                    version=self.version,
+                    status="invalid_parameters",
+                    readiness=ModuleReadiness(
+                        status="not_ready",
+                        ready=False,
+                        blockers=["conflicting_valuation_date"],
+                        warnings=[f"config_valuation_date({cfg_vdate})!=context_as_of_date({ctx_as_of})"],
+                    ),
+                    blockers=["conflicting_valuation_date"],
+                    warnings=[f"config_valuation_date({cfg_vdate})!=context_as_of_date({ctx_as_of})"],
+                    input_hash=stable_payload_hash(inputs.model_dump(mode="json")),
+                    parameter_hash=stable_payload_hash(config_dump),
+                    data_available_cutoff=ctx_as_of,
+                    lineage={"service": "dcf_orchestration_service"},
+                )
         svc = (services or {}).get("dcf_orchestration_service")
         if svc is None:
             return ModuleExecutionResult(
@@ -244,13 +275,13 @@ class DcfValuationModule(ResearchModule):
                 ),
                 blockers=["dcf_orchestration_service_unavailable"],
                 input_hash=stable_payload_hash(inputs.model_dump(mode="json")),
-                parameter_hash=stable_payload_hash(config.model_dump(mode="json")),
-                data_available_cutoff=context.as_of_date,
+                parameter_hash=stable_payload_hash(config_dump),
+                data_available_cutoff=ctx_as_of,
                 lineage={"service": "dcf_orchestration_service"},
             )
         payload = await svc.get_research_dcf_valuation(
             inputs.instrument_id,
-            valuation_date=context.as_of_date[:10],
+            valuation_date=ctx_as_of,
             model_profile=config.model_profile,
             model_strategy=config.model_strategy,
             growth_rate=config.growth_rate,
@@ -482,6 +513,7 @@ class DcfV2ModuleConfig(BaseModel):
     model_strategy: str = "auto"
     scenario_set: str = "standard"
     discount_rate: Optional[float] = None
+    cost_of_equity: Optional[float] = Field(default=None, gt=0.0, lt=0.5)
     assumptions: Dict[str, Any] = Field(default_factory=dict)
     terminal_value: Dict[str, Any] = Field(default_factory=dict)
     reverse_dcf: Dict[str, Any] = Field(default_factory=dict)
@@ -518,6 +550,28 @@ class DcfV2ValuationModule(ResearchModule):
         services: Optional[Dict[str, Any]] = None,
     ) -> ModuleExecutionResult:
         assert isinstance(inputs, DcfV2ModuleInput) and isinstance(config, DcfV2ModuleConfig)
+        ctx_as_of = str(context.as_of_date)[:10]
+        config_dump = config.model_dump(mode="json")
+        if config_dump.get("valuation_date") is not None:
+            cfg_vdate = str(config_dump["valuation_date"])[:10]
+            if cfg_vdate != ctx_as_of:
+                return ModuleExecutionResult(
+                    module_id=self.module_id,
+                    version=self.version,
+                    status="invalid_parameters",
+                    readiness=ModuleReadiness(
+                        status="not_ready",
+                        ready=False,
+                        blockers=["conflicting_valuation_date"],
+                        warnings=[f"config_valuation_date({cfg_vdate})!=context_as_of_date({ctx_as_of})"],
+                    ),
+                    blockers=["conflicting_valuation_date"],
+                    warnings=[f"config_valuation_date({cfg_vdate})!=context_as_of_date({ctx_as_of})"],
+                    input_hash=stable_payload_hash(inputs.model_dump(mode="json")),
+                    parameter_hash=stable_payload_hash(config_dump),
+                    data_available_cutoff=ctx_as_of,
+                    lineage={"service": "dcf_orchestration_service"},
+                )
         svc = (services or {}).get("dcf_orchestration_service")
         if svc is None:
             return ModuleExecutionResult(
@@ -531,19 +585,19 @@ class DcfV2ValuationModule(ResearchModule):
                 ),
                 blockers=["dcf_orchestration_service_unavailable"],
                 input_hash=stable_payload_hash(inputs.model_dump(mode="json")),
-                parameter_hash=stable_payload_hash(config.model_dump(mode="json")),
-                data_available_cutoff=context.as_of_date,
+                parameter_hash=stable_payload_hash(config_dump),
+                data_available_cutoff=ctx_as_of,
                 lineage={"service": "dcf_orchestration_service"},
             )
         req_payload = {
             "instrument_id": inputs.instrument_id,
-            "valuation_date": context.as_of_date[:10],
-            **config.model_dump(mode="json"),
+            **config_dump,
         }
+        req_payload["valuation_date"] = ctx_as_of
         req_payload["research_mode"] = bool(config.research_mode or context.research_mode)
         payload = await svc.get_research_dcf_v2_valuation(
             inputs.instrument_id,
-            valuation_date=context.as_of_date[:10],
+            valuation_date=ctx_as_of,
             request_payload=req_payload,
         )
         if payload is None:

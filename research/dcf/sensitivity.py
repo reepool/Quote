@@ -461,6 +461,8 @@ class _DcfSensitivityMixin:
     ) -> Dict[str, Any]:
         blockers = list(bundle.blockers)
         blockers.extend(extra_blockers or [])
+        if status != "success" and missing_reason and missing_reason not in blockers:
+            blockers.append(missing_reason)
         warnings = list(bundle.warnings)
         result = {
             "instrument_id": instrument.get("instrument_id"),

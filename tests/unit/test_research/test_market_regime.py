@@ -274,3 +274,47 @@ def test_macro_regime_auto_loads_pit_macro_and_yield_curve_readonly(tmp_path: Pa
     assert res.yield_curve["term_spread_10y_1y"] == pytest.approx(0.60)
     assert res.yield_curve["credit_spread_aaa_5y"] == pytest.approx(0.65)
 
+
+def test_resolve_st_refuses_current_master_on_historical_date_and_flags_ohlc_violation(tmp_path: Path):
+    db_path = tmp_path / "quotes_hist.db"
+    store = BacktestQuoteStore(db_path)
+    store.initialize()
+    with sqlite3.connect(db_path) as conn:
+        conn.execute(
+            "CREATE TABLE instruments (instrument_id TEXT PRIMARY KEY, name TEXT, exchange TEXT, market TEXT, is_st INTEGER, status TEXT, updated_at TEXT)"
+        )
+        conn.execute(
+            "CREATE TABLE daily_quotes (time TEXT, instrument_id TEXT, open REAL, high REAL, low REAL, close REAL, pre_close REAL)"
+        )
+        conn.execute(
+            "INSERT INTO instruments VALUES ('600079.SH', '*ST示例', 'SSE', 'MAIN', 1, 'active', '2027-01-02 00:00:00')"
+        )
+        conn.execute(
+            "INSERT INTO daily_quotes VALUES ('2020-04-03 00:00:00', '600079.SH', 14.96, 14.96, 14.96, 14.96, 13.60)"
+        )
+        conn.commit()
+
+    # Historical date must NOT assume current *ST status
+    hist = resolve_st_and_price_limits(
+        "600079.SH",
+        trade_date="2020-04-03",
+        as_of_date="2020-04-03",
+        quotes_db_path=db_path,
+    )
+    assert hist.status == "unavailable"
+    assert hist.is_st is None
+    assert hist.availability_quality == "historical_st_unknown"
+    assert "historical_st_state_unavailable" in hist.warnings
+    assert "current_master_st_not_used_for_historical_date" in hist.warnings
+
+    # Explicit is_st=True against +10% close triggers OHLC inconsistency flag
+    viol = resolve_st_and_price_limits(
+        "600079.SH",
+        trade_date="2020-04-03",
+        as_of_date="2020-04-03",
+        quotes_db_path=db_path,
+        is_st=True,
+    )
+    assert viol.availability_quality == "inconsistent_with_ohlc"
+    assert "ohlc_violates_computed_price_limit" in viol.warnings
+

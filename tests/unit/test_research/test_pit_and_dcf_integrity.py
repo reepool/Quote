@@ -519,7 +519,8 @@ def test_task_1_4_st_limit_and_conditional_probability_pit_guards():
     assert lim.status == "unavailable"
     assert "trade_date_after_as_of_date" in lim.warnings
 
-    prob_res = estimate_conditional_probability(
+    # Trading-day mode without calendar fails closed (excludes missing outcome_date)
+    prob_no_cal = estimate_conditional_probability(
         ConditionalEventRequest(
             as_of_date="2026-12-31",
             horizon_days=20,
@@ -530,8 +531,28 @@ def test_task_1_4_st_limit_and_conditional_probability_pit_guards():
                     condition_met=True,
                     target_occurred=True,
                 ),
+            ],
+        )
+    )
+    assert prob_no_cal.excluded_missing_outcome_date == 1
+    assert prob_no_cal.total_observations == 0
+    assert "missing_outcome_date_excluded_unresolved_trading_horizon" in prob_no_cal.warnings
+
+    # Explicit calendar_days mode infers calendar days conservatively
+    prob_cal_days = estimate_conditional_probability(
+        ConditionalEventRequest(
+            as_of_date="2026-12-31",
+            horizon_days=20,
+            horizon_unit="calendar_days",
+            observations=[
                 EventObservation(
-                    event_date="2026-12-31",
+                    event_date="2026-01-10",
+                    outcome_date=None,
+                    condition_met=True,
+                    target_occurred=True,
+                ),
+                EventObservation(
+                    event_date="2026-12-20",
                     outcome_date=None,
                     condition_met=True,
                     target_occurred=True,
@@ -539,9 +560,38 @@ def test_task_1_4_st_limit_and_conditional_probability_pit_guards():
             ],
         )
     )
-    assert prob_res.excluded_future_events == 1
-    assert prob_res.total_observations == 1
-    assert "outcome_date_inferred_conservatively" in prob_res.warnings
+    assert prob_cal_days.excluded_future_events == 1
+    assert prob_cal_days.total_observations == 1
+    assert "outcome_date_inferred_calendar_days" in prob_cal_days.warnings
+
+    # National Day long holiday: 2025-09-25 + 20 trading days = 2025-10-31 > 2025-10-27 -> EXCLUDED!
+    trading_cal = [
+        "2025-09-25", "2025-09-26", "2025-09-29", "2025-09-30",
+        "2025-10-09", "2025-10-10", "2025-10-13", "2025-10-14",
+        "2025-10-15", "2025-10-16", "2025-10-17", "2025-10-20",
+        "2025-10-21", "2025-10-22", "2025-10-23", "2025-10-24",
+        "2025-10-27", "2025-10-28", "2025-10-29", "2025-10-30",
+        "2025-10-31",
+    ]
+    prob_holiday = estimate_conditional_probability(
+        ConditionalEventRequest(
+            as_of_date="2025-10-27",
+            horizon_days=20,
+            horizon_unit="trading_days",
+            trading_dates=trading_cal,
+            observations=[
+                EventObservation(
+                    event_date="2025-09-25",
+                    outcome_date=None,
+                    condition_met=True,
+                    target_occurred=True,
+                ),
+            ],
+        )
+    )
+    assert prob_holiday.excluded_future_events == 1
+    assert prob_holiday.total_observations == 0
+    assert "outcome_date_inferred_trading_calendar" in prob_holiday.warnings
 
 
 def test_task_1_5_dcf_v2_inherits_shared_local_market_inputs_from_v1():
@@ -873,10 +923,14 @@ def test_task_2_5_commodity_exposure_bridge_and_cyclical_dcf_sensitivity(tmp_pat
     assert ctx["approved_exposures"][0]["exposure_id"] == "e_app"
     assert len(ctx["candidate_exposures"]) == 1
     assert ctx["candidate_exposures"][0]["exposure_id"] == "e_coal"
-    assert len(ctx["executable_exposure_mappings"]) == 1
-    assert ctx["executable_exposure_mappings"][0]["review_status"] == "derived_from_v3_profile"
+    assert ctx["candidate_exposures"][0]["governance_tier"] == "v3_profile_derived_evidence_backed"
+    assert ctx["candidate_exposures"][0]["price_series_id"] == "CMD.COAL.TEST"
+    # Default executable_exposure_mappings MUST stay strictly approved-only (zero derived rows)
+    assert ctx["executable_exposure_mappings"] == []
+    assert ctx["market_link_status"] == "not_linked"
     assert ctx["readiness"]["approved_company_exposure_count"] == 1
     assert ctx["readiness"]["derived_v3_exposure_count"] == 1
+    assert ctx["readiness"]["executable_mapping_count"] == 0
 
     # Futures DB with strictly PIT observations (post-cutoff ignored)
     fut_db = tmp_path / "futures.db"
@@ -896,7 +950,8 @@ def test_task_2_5_commodity_exposure_bridge_and_cyclical_dcf_sensitivity(tmp_pat
         )
 
     assembler = DcfContextAssembler()
-    cyc = _run(
+    # Default (allow_derived=False): derived mapping MUST NOT alter automatic DCF
+    cyc_default = _run(
         assembler.resolve_cyclical_commodity_context(
             "601088.SH",
             valuation_date="2026-04-20",
@@ -904,14 +959,53 @@ def test_task_2_5_commodity_exposure_bridge_and_cyclical_dcf_sensitivity(tmp_pat
             futures_db_path=str(fut_db),
         )
     )
+    assert cyc_default is None
+
+    # Explicit opt-in (allow_derived=True): derived mapping drives mid-cycle normalization
+    cyc = _run(
+        assembler.resolve_cyclical_commodity_context(
+            "601088.SH",
+            valuation_date="2026-04-20",
+            business_profile_context=ctx,
+            futures_db_path=str(fut_db),
+            allow_derived=True,
+        )
+    )
     assert cyc is not None
+    assert cyc["review_status"] == "derived_from_v3_profile"
     assert cyc["latest_price"] == pytest.approx(950.0)
     assert cyc["latest_observation_date"] == "2026-04-10"
     assert cyc["price_percentile"] == pytest.approx(1.0)
     assert cyc["cycle_state"] == "peak"
 
-    # Cyclical DCF v2 uses price_percentile to normalize margin & emits sensitivity
+    # Cyclical DCF v2 uses price_percentile to normalize margin & emits sensitivity & disclosed params
     engine = InstitutionalDcfV2Engine()
+    res_default = engine.run(
+        instrument={"instrument_id": "601088.SH", "symbol": "601088", "exchange": "SSE", "sw_l1_name": "煤炭"},
+        financial_bundle={
+            "report_period": "2025-12-31",
+            "data_available_date": "2026-03-31",
+            "revenue": 1000.0,
+            "operating_profit": 300.0,
+            "capital_expenditure": 80.0,
+            "depreciation_and_amortization": 50.0,
+            "change_in_working_capital": 5.0,
+            "cash_and_equivalents": 100.0,
+            "total_debt": 100.0,
+            "shares_outstanding": 10.0,
+        },
+        latest_close=30.0,
+        overrides={
+            "valuation_date": "2026-04-20",
+            "discount_rate": 0.10,
+        },
+    )
+    assert res_default["cyclical_model_diagnostics"]["target_midcycle_margin"] == pytest.approx(
+        res_default["cyclical_model_diagnostics"]["current_operating_margin"]
+    )
+    assert res_default["cyclical_model_diagnostics"]["commodity_margin_pass_through"] == pytest.approx(0.35)
+    assert res_default["cyclical_model_diagnostics"]["cycle_reversion_strength"] == pytest.approx(0.16)
+
     res = engine.run(
         instrument={"instrument_id": "601088.SH", "symbol": "601088", "exchange": "SSE", "sw_l1_name": "煤炭"},
         financial_bundle={
@@ -931,6 +1025,7 @@ def test_task_2_5_commodity_exposure_bridge_and_cyclical_dcf_sensitivity(tmp_pat
             "valuation_date": "2026-04-20",
             "discount_rate": 0.10,
             "commodity_cycle_context": cyc,
+            "sector_overrides": {"allow_derived_commodity_exposures": True},
         },
     )
     assert res["status"] == "success"
@@ -938,6 +1033,7 @@ def test_task_2_5_commodity_exposure_bridge_and_cyclical_dcf_sensitivity(tmp_pat
     assert "cyclical_commodity_mapping_derived_unapproved" in res["warnings"]
     diag = res["cyclical_model_diagnostics"]
     assert diag["target_midcycle_margin"] < diag["current_operating_margin"]
+    assert res["assumptions"]["cyclical_transmission"]["commodity_margin_pass_through"] == pytest.approx(0.35)
     sens = diag["commodity_price_sensitivity"]
     assert len(sens) == 3
     assert sens[0]["intrinsic_value_per_share"] < sens[1]["intrinsic_value_per_share"] < sens[2]["intrinsic_value_per_share"]
@@ -971,12 +1067,13 @@ def test_round1_fixes_futures_fallback_sw_name_lookup_and_macro_pit_blocker(tmp_
             "601899.SH",
             valuation_date="2026-04-20",
             business_profile_context={
-                "executable_exposure_mappings": [
-                    {"exposure_id": "e1", "price_series_id": "CNF.LC.GFEX", "exposure_role": "revenue", "review_status": "derived_from_v3_profile", "confidence": 0.95},
-                    {"exposure_id": "e2", "price_series_id": "CNF.AU.SHFE", "exposure_role": "revenue", "review_status": "derived_from_v3_profile", "confidence": 0.85},
+                "candidate_exposures": [
+                    {"exposure_id": "e1", "price_series_id": "CNF.LC.GFEX", "evidence_id": "ev1", "exposure_role": "revenue", "review_status": "derived_from_v3_profile", "confidence": 0.95},
+                    {"exposure_id": "e2", "price_series_id": "CNF.AU.SHFE", "evidence_id": "ev2", "exposure_role": "revenue", "review_status": "derived_from_v3_profile", "confidence": 0.85},
                 ]
             },
             futures_db_path=str(fut_db),
+            allow_derived=True,
         )
     )
     assert cyc is not None
@@ -1050,5 +1147,475 @@ def test_round1_fixes_futures_fallback_sw_name_lookup_and_macro_pit_blocker(tmp_
         )
     )
     assert resolved_code == "801125"
+
+
+@pytest.mark.parametrize("discount_rate", [0.026, 0.030])
+def test_round3_a1_anomalous_dcf_v2_blocked_from_position_sizing(discount_rate: float):
+    """A1: Real DCF v2 with narrow WACC-g spread must be blocked from Kelly sizing."""
+    from research.engine.builtin_modules import DcfV2ValuationModule
+    from research.engine.decision_modules import PositionSizingModule
+
+    engine = InstitutionalDcfV2Engine()
+    dcf_payload = engine.run(
+        instrument={"instrument_id": "600519.SH", "symbol": "600519", "exchange": "SSE", "sw_l1_name": "食品饮料"},
+        financial_bundle={
+            "report_period": "2025-12-31",
+            "data_available_date": "2026-03-31",
+            "revenue": 1500.0,
+            "operating_profit": 800.0,
+            "capital_expenditure": 50.0,
+            "depreciation_and_amortization": 40.0,
+            "change_in_working_capital": 10.0,
+            "cash_and_equivalents": 500.0,
+            "total_debt": 0.0,
+            "shares_outstanding": 12.5,
+        },
+        latest_close=150.0,
+        overrides={
+            "valuation_date": "2026-04-20",
+            "discount_rate": discount_rate,
+            "assumptions": {"terminal_growth": 0.025, "initial_growth_rate": 0.08},
+            "terminal_value": {"method": "gordon_growth"},
+        },
+    )
+    assert dcf_payload["status"] == "success"
+    assert dcf_payload["valuation_confidence"] == "anomalous"
+    assert dcf_payload["readiness"]["ready"] is False
+    assert dcf_payload["readiness"]["level"] == "anomalous"
+
+    mock_svc = SimpleNamespace(get_research_dcf_v2_valuation=AsyncMock(return_value=dcf_payload))
+    reg = ResearchModuleRegistry()
+    reg.register(DcfV2ValuationModule())
+    reg.register(PositionSizingModule())
+
+    spec = ResearchPipelineSpec(
+        pipeline_id="anomalous_dcf_block_test",
+        as_of_date="2026-04-20",
+        fail_fast=True,
+        steps=[
+            PipelineStepSpec(
+                step_id="dcf",
+                module_id="valuation.dcf.v2",
+                inputs={"instrument_id": "600519.SH"},
+                config={"discount_rate": discount_rate},
+            ),
+            PipelineStepSpec(
+                step_id="size",
+                module_id="portfolio.position_sizing.v1",
+                depends_on=["dcf"],
+                inputs={"assets": [{"asset_id": "600519.SH", "win_probability": 0.8, "win_loss_ratio": 2.0}]},
+                input_bindings={"assets.0.expected_return": "steps.dcf.data.scenarios.1.upside_to_last_close"},
+                config={"method": "fractional_kelly", "constraints": {"max_single_weight": 0.20}},
+            ),
+        ],
+    )
+    pipe_res = _run(ResearchPipelineRunner(reg).run(spec, services={"dcf_orchestration_service": mock_svc}))
+    assert pipe_res.status == "failed"
+    assert pipe_res.steps["dcf"].result is not None
+    assert pipe_res.steps["dcf"].result.data["valuation_confidence"] == "anomalous"
+    assert pipe_res.steps["dcf"].result.readiness.ready is False
+    assert "anomalies=" in (pipe_res.steps["dcf"].error or "")
+    assert pipe_res.steps["size"].status == "skipped"
+    assert pipe_res.steps["size"].result is None
+
+
+def test_round3_a2_historical_st_zero_contamination_and_ohlc_violation(tmp_path):
+    """A2: Historical dates must never use current ST master or unverified IPO backfills."""
+    from research.backtest_data.quote_store import BacktestQuoteStore
+    from research.engine.decision_modules import MacroAndMarketRegimeModule
+
+    db_path = tmp_path / "quotes_st.db"
+    store = BacktestQuoteStore(db_path)
+    store.initialize()
+    with sqlite3.connect(str(db_path)) as conn:
+        conn.executescript(
+            """
+            CREATE TABLE instruments (
+                instrument_id TEXT PRIMARY KEY, name TEXT, exchange TEXT,
+                market TEXT, is_st INTEGER, status TEXT, updated_at TEXT
+            );
+            CREATE TABLE daily_quotes (
+                time TEXT, instrument_id TEXT, open REAL, high REAL,
+                low REAL, close REAL, pre_close REAL
+            );
+            INSERT INTO instruments VALUES ('600079.SH', 'ST人福', 'SSE', 'MAIN', 1, 'active', '2027-01-02 00:15:42');
+            INSERT INTO daily_quotes VALUES ('2020-02-05 00:00:00', '600079.SH', 15.97, 15.97, 15.57, 15.97, 14.52);
+            """
+        )
+        conn.execute(
+            "INSERT INTO security_state_interval_revisions ("
+            "interval_revision_id, interval_key, instrument_id, state, "
+            "valid_from, valid_to_exclusive, decision_available_at, "
+            "availability_quality, confidence, status, input_event_ids_json, "
+            "evidence_json, semantic_hash, created_at"
+            ") VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?)",
+            (
+                "ssi_bad_st",
+                "600079.SH:1997-06-06",
+                "600079.SH",
+                "st",
+                "1997-06-06",
+                None,
+                "2027-01-02T00:15:42+08:00",
+                "local_master_backfilled_not_pit_verified",
+                "medium_master_baseline",
+                "confirmed",
+                "[]",
+                "{}",
+                "hash_bad",
+                "2027-01-02T12:00:00+08:00",
+            ),
+        )
+        conn.commit()
+
+    # Querying historical date with known_at after backfill timestamp must still reject unverified ST backfill
+    lim = resolve_st_and_price_limits(
+        "600079.SH",
+        trade_date="2020-02-05",
+        as_of_date="2027-01-02",
+        quotes_db_path=db_path,
+    )
+    assert lim.status == "unavailable"
+    assert lim.is_st is None
+    assert lim.security_state == "unknown"
+    assert lim.availability_quality == "historical_st_unknown"
+    assert "unverified_backfilled_st_rejected" in lim.warnings
+    assert "historical_st_state_unavailable" in lim.warnings
+    assert lim.limit_up is None
+
+    # Explicit ST flag on a +10% day triggers OHLC consistency violation and blocks production_ready
+    bad_ohlc = resolve_st_and_price_limits(
+        "600079.SH",
+        trade_date="2020-02-05",
+        as_of_date="2020-02-05",
+        quotes_db_path=db_path,
+        is_st=True,
+    )
+    assert bad_ohlc.availability_quality == "inconsistent_with_ohlc"
+    assert "ohlc_violates_computed_price_limit" in bad_ohlc.warnings
+    assert bad_ohlc.evidence["ohlc_limit_violation"]["violations"]
+
+    macro_mod = MacroAndMarketRegimeModule()
+    mod_res = _run(
+        macro_mod.execute(
+            ResearchExecutionContext(as_of_date="2027-01-02"),
+            macro_mod.input_model(instrument_id="600079.SH", trade_date="2020-02-05"),
+            macro_mod.config_model(include_macro_regime=False, include_price_limits=True, quotes_db_path=str(db_path)),
+        )
+    )
+    assert mod_res.readiness.ready is False
+    assert mod_res.readiness.status != "production_ready"
+    assert "historical_st_state_unavailable" in mod_res.blockers
+
+
+def test_round3_a3_five_state_pit_validity_matrix_and_dual_leg_ambiguity(tmp_path):
+    """A3: Enforce all 5 strict half-open PIT validity rules and fail closed on dual-leg conflicts."""
+    import json
+    from research.dcf_context_assembler import DcfContextAssembler
+    from research.knowledge.company_profile_adapter import CompanyProfileKnowledgeAdapter
+
+    corpus = tmp_path / "corpus_5state"
+    corpus.mkdir()
+    (corpus / "p.json").write_text(json.dumps({"work_id": "w5", "workpaper": {"elements": {}, "evidence": []}}), encoding="utf-8")
+    idx_db = corpus / "company_profile_read_index.sqlite3"
+    with sqlite3.connect(str(idx_db)) as conn:
+        conn.executescript(
+            """
+            CREATE TABLE record_files (
+                filename TEXT, source_sha256 TEXT, parse_status TEXT, schema_version TEXT,
+                work_id TEXT, instrument_id TEXT, exchange TEXT, report_period TEXT,
+                fiscal_year INTEGER, document_type TEXT, document_version TEXT,
+                review_status TEXT, is_enrichment INTEGER, is_review_recovery INTEGER,
+                has_independent_release INTEGER, fact_count INTEGER, metric_count INTEGER,
+                non_null_metric_count INTEGER, published_at TEXT,
+                effective_knowledge_date TEXT, audit_opinion_type TEXT
+            );
+            INSERT INTO record_files VALUES (
+                'p.json', 'sha5', 'ok', 'v3', 'w5', '601088.SH', 'SSE',
+                '2025-12-31', 2025, 'annual_report', 'v1', 'completed', 0, 0, 0,
+                5, 2, 2, '2026-03-31', '2026-03-31', 'unqualified'
+            );
+            """
+        )
+
+    res_db = tmp_path / "res_5state.db"
+    cutoff = "2026-04-20"
+    with sqlite3.connect(str(res_db)) as conn:
+        conn.executescript(
+            """
+            CREATE TABLE company_commodity_exposures (
+                exposure_id TEXT, instrument_id TEXT, report_period TEXT, commodity_id TEXT,
+                exposure_role TEXT, direction TEXT, materiality TEXT, mapping_basis TEXT,
+                price_series_id TEXT, evidence_id TEXT, data_available_date TEXT,
+                confidence REAL, review_status TEXT, effective_from TEXT, effective_to TEXT,
+                knowledge_from TEXT, knowledge_to TEXT, fact_ids_json TEXT, metadata_json TEXT
+            );
+            INSERT INTO company_commodity_exposures VALUES
+                ('1_active',      '601088.SH', '2025-12-31', 'CMD.A', 'revenue', 'positive', 'high', 'direct', 'S.A', 'ev1', '2026-03-31', 0.9, 'approved', '2026-01-01', '2026-04-21', '2026-03-31', '2026-04-21', '[]', '{}'),
+                ('2_future_eff',  '601088.SH', '2025-12-31', 'CMD.B', 'revenue', 'positive', 'high', 'direct', 'S.B', 'ev2', '2026-03-31', 0.9, 'approved', '2026-04-21', NULL,         '2026-03-31', NULL,         '[]', '{}'),
+                ('3_future_know', '601088.SH', '2025-12-31', 'CMD.C', 'revenue', 'positive', 'high', 'direct', 'S.C', 'ev3', '2026-03-31', 0.9, 'approved', '2026-01-01', NULL,         '2026-04-21', NULL,         '[]', '{}'),
+                ('4_eff_end_eq',  '601088.SH', '2025-12-31', 'CMD.D', 'revenue', 'positive', 'high', 'direct', 'S.D', 'ev4', '2026-03-31', 0.9, 'approved', '2026-01-01', '2026-04-20', '2026-03-31', NULL,         '[]', '{}'),
+                ('5_know_end_eq', '601088.SH', '2025-12-31', 'CMD.E', 'revenue', 'positive', 'high', 'direct', 'S.E', 'ev5', '2026-03-31', 0.9, 'approved', '2026-01-01', NULL,         '2026-03-31', '2026-04-20', '[]', '{}');
+            """
+        )
+
+    adapter = CompanyProfileKnowledgeAdapter(corpus_root=corpus, research_db_path=res_db)
+    ctx = adapter.get_profile_context("601088.SH", as_of_date=cutoff)
+    ids = [m["exposure_id"] for m in ctx["executable_exposure_mappings"]]
+    assert ids == ["1_active"]
+
+    # Dual-leg ambiguity: same commodity with both revenue (+) and cost (-) legs fails closed
+    assembler = DcfContextAssembler()
+    dual_ctx = {
+        "executable_exposure_mappings": [
+            {"exposure_id": "rev", "commodity_id": "CMD.COAL", "exposure_role": "revenue", "direction": "positive", "price_series_id": "S.COAL", "review_status": "approved", "confidence": 0.9},
+            {"exposure_id": "cost", "commodity_id": "CMD.COAL", "exposure_role": "feedstock_cost", "direction": "negative", "price_series_id": "S.COAL", "review_status": "approved", "confidence": 0.8},
+        ]
+    }
+    cyc = _run(assembler.resolve_cyclical_commodity_context("601088.SH", valuation_date=cutoff, business_profile_context=dual_ctx))
+    assert cyc is not None
+    assert cyc["status"] == "ambiguous_dual_leg_exposure"
+    assert cyc["commodity_id"] == "CMD.COAL"
+    assert cyc["price_percentile"] is None
+
+    engine = InstitutionalDcfV2Engine()
+    res = engine.run(
+        instrument={"instrument_id": "601088.SH", "symbol": "601088", "exchange": "SSE", "sw_l1_name": "煤炭"},
+        financial_bundle={
+            "report_period": "2025-12-31",
+            "data_available_date": "2026-03-31",
+            "revenue": 1000.0,
+            "operating_profit": 250.0,
+            "capital_expenditure": 50.0,
+            "depreciation_and_amortization": 40.0,
+            "change_in_working_capital": 5.0,
+            "cash_and_equivalents": 100.0,
+            "total_debt": 100.0,
+            "shares_outstanding": 10.0,
+        },
+        latest_close=25.0,
+        overrides={"valuation_date": cutoff, "discount_rate": 0.10, "commodity_cycle_context": cyc},
+    )
+    assert "cyclical_commodity_dual_leg_ambiguous" in res["warnings"]
+    assert res["cyclical_model_diagnostics"]["target_midcycle_margin"] == pytest.approx(0.25)
+    assert "commodity_price_sensitivity" not in res["cyclical_model_diagnostics"]
+
+
+@pytest.mark.parametrize("bad_vdate", ["2025-05-01", "2026-12-31"])
+def test_round3_a4_conflicting_valuation_date_rejected(bad_vdate: str):
+    """A4: DcfV2ValuationModule rejects conflicting config valuation_date overrides."""
+    from research.engine.builtin_modules import DcfV2ValuationModule
+
+    mod = DcfV2ValuationModule()
+    mock_svc = SimpleNamespace(get_research_dcf_v2_valuation=AsyncMock())
+    res = _run(
+        mod.execute(
+            ResearchExecutionContext(as_of_date="2025-06-30"),
+            mod.input_model(instrument_id="600519.SH"),
+            mod.config_model(valuation_date=bad_vdate),
+            services={"dcf_orchestration_service": mock_svc},
+        )
+    )
+    assert res.status == "invalid_parameters"
+    assert res.readiness.ready is False
+    assert "conflicting_valuation_date" in res.blockers
+    mock_svc.get_research_dcf_v2_valuation.assert_not_called()
+
+
+def test_round3_a5_sw_l2_index_filters_level_and_date_and_fails_closed_on_ambiguity(tmp_path):
+    """A5: resolve_sw_index_code must pick L2 801193 (证券Ⅱ), never L3 851931 (证券Ⅲ)."""
+    from contextlib import contextmanager
+    from research.dcf_cyclical_context import lookup_sw_index_code_by_name, resolve_sw_index_code
+
+    db_path = tmp_path / "sw_idx.db"
+    with sqlite3.connect(str(db_path)) as conn:
+        conn.executescript(
+            """
+            CREATE TABLE industry_index_analysis_daily (
+                sw_index_code TEXT, sw_index_name TEXT, index_type TEXT, trade_date TEXT
+            );
+            INSERT INTO industry_index_analysis_daily VALUES
+                ('851931', '证券Ⅲ', '三级行业', '2025-06-27'),
+                ('851931', '证券Ⅲ', '三级行业', '2025-06-26'),
+                ('851931', '证券Ⅲ', '三级行业', '2025-06-25'),
+                ('801193', '证券Ⅱ', '二级行业', '2025-06-27'),
+                ('999001', '歧义Ⅱ', '二级行业', '2025-06-27'),
+                ('999002', '歧义Ⅱ', '二级行业', '2025-06-27'),
+                ('801999', '未来Ⅱ', '二级行业', '2026-12-31');
+            """
+        )
+
+    class _SwStorage:
+        def list_industry_taxonomy_records(self, **_kw):
+            return [{"industry_code": "490100", "industry_name": "证券Ⅱ", "industry_level": 2, "sw_index_code": None}]
+
+        @contextmanager
+        def get_connection(self):
+            c = sqlite3.connect(str(db_path))
+            try:
+                yield c
+            finally:
+                c.close()
+
+    st = _SwStorage()
+    code = _run(
+        resolve_sw_index_code(
+            st,
+            {"taxonomy_system": "sw", "taxonomy_version": "sw_2021", "sw_l2_code": "490100", "sw_l2_name": "证券Ⅱ"},
+            benchmark_field="sw_l2_code",
+            as_of_date="2025-06-30",
+        )
+    )
+    assert code == "801193"
+    # Ambiguous tie at same level fails closed
+    assert lookup_sw_index_code_by_name(st, "歧义Ⅱ", target_level=2, as_of_date="2025-06-30") is None
+    # Future index row after as_of_date excluded
+    assert lookup_sw_index_code_by_name(st, "未来Ⅱ", target_level=2, as_of_date="2025-06-30") is None
+
+
+def test_round3_a8_b53_b51_mc_exit_multiple_equity_ke_and_kelly_signal_mode():
+    """A8: exit_multiple_std drives MC spread; B5.3: bank/broker honor ke/discount_rate; B5.1: Kelly signal_mode."""
+    from research.dcf.v2 import (
+        DcfV2Request,
+        MonteCarloConfig,
+        MultiStageAssumptions,
+        TerminalValueConfig,
+    )
+    from research.portfolio import AssetSignalInput, PositionSizingRequest, size_portfolio
+
+    engine = InstitutionalDcfV2Engine()
+    fin = {
+        "report_period": "2025-12-31",
+        "data_available_date": "2026-03-31",
+        "revenue": 1000.0,
+        "operating_profit": 250.0,
+        "net_income": 180.0,
+        "equity": 1000.0,
+        "capital_expenditure": 60.0,
+        "depreciation_and_amortization": 40.0,
+        "change_in_working_capital": 10.0,
+        "cash_and_equivalents": 150.0,
+        "total_debt": 200.0,
+        "shares_outstanding": 10.0,
+    }
+    mc_low = engine.run_request(
+        DcfV2Request(
+            instrument_id="600519.SH", valuation_date="2026-04-20",
+            model_profile="nonfinancial_fcff.v1", discount_rate=0.10,
+            assumptions=MultiStageAssumptions(explicit_years=5, fade_years=0, terminal_growth=0.025),
+            terminal_value=TerminalValueConfig(method="exit_multiple", exit_ev_ebitda=12.0),
+            monte_carlo=MonteCarloConfig(enabled=True, num_trials=400, seed=7, growth_std=0.0, margin_std=0.0, wacc_std=0.0, terminal_growth_std=0.0, exit_multiple_std=0.0),
+        ),
+        instrument={"instrument_id": "600519.SH", "symbol": "600519", "exchange": "SSE"},
+        financial_bundle=fin, latest_close=150.0,
+    )
+    mc_wide = engine.run_request(
+        DcfV2Request(
+            instrument_id="600519.SH", valuation_date="2026-04-20",
+            model_profile="nonfinancial_fcff.v1", discount_rate=0.10,
+            assumptions=MultiStageAssumptions(explicit_years=5, fade_years=0, terminal_growth=0.025),
+            terminal_value=TerminalValueConfig(method="exit_multiple", exit_ev_ebitda=12.0),
+            monte_carlo=MonteCarloConfig(enabled=True, num_trials=400, seed=7, growth_std=0.0, margin_std=0.0, wacc_std=0.0, terminal_growth_std=0.0, exit_multiple_std=5.0),
+        ),
+        instrument={"instrument_id": "600519.SH", "symbol": "600519", "exchange": "SSE"},
+        financial_bundle=fin, latest_close=150.0,
+    )
+    assert mc_low["monte_carlo"]["std"] == pytest.approx(0.0, abs=1e-6)
+    assert mc_wide["monte_carlo"]["p10"] < mc_wide["monte_carlo"]["p50"] < mc_wide["monte_carlo"]["p90"]
+    assert "exit_multiple" in mc_wide["monte_carlo"]["sampled_drivers"]
+
+    # Gordon mode warns on non-default exit_multiple_std
+    mc_gordon = engine.run_request(
+        DcfV2Request(
+            instrument_id="600519.SH", valuation_date="2026-04-20",
+            model_profile="nonfinancial_fcff.v1", discount_rate=0.10,
+            terminal_value=TerminalValueConfig(method="gordon_growth"),
+            monte_carlo=MonteCarloConfig(enabled=True, num_trials=100, seed=7, exit_multiple_std=3.0),
+        ),
+        instrument={"instrument_id": "600519.SH", "symbol": "600519", "exchange": "SSE"},
+        financial_bundle=fin, latest_close=150.0,
+    )
+    assert "exit_multiple_std_unused_in_gordon_mode" in mc_gordon["warnings"]
+
+    # B5.3: Bank model respects cost_of_equity & discount_rate overrides
+    bank_inst = {"instrument_id": "600036.SH", "symbol": "600036", "exchange": "SSE", "name": "招商银行", "sw_l1_name": "银行"}
+    b1 = engine.run_request(
+        DcfV2Request(instrument_id="600036.SH", valuation_date="2026-04-20", model_profile="bank_residual_income.v1", discount_rate=0.09),
+        instrument=bank_inst, financial_bundle=fin, latest_close=35.0,
+    )
+    b2 = engine.run_request(
+        DcfV2Request(instrument_id="600036.SH", valuation_date="2026-04-20", model_profile="bank_residual_income.v1", cost_of_equity=0.12),
+        instrument=bank_inst, financial_bundle=fin, latest_close=35.0,
+    )
+    assert "discount_rate_applied_as_cost_of_equity" in b1["warnings"]
+    assert b2["scenarios"][1]["intrinsic_value_per_share"] < b1["scenarios"][1]["intrinsic_value_per_share"]
+
+    # B5.1: Binary Kelly warns when expected_return is ignored
+    sized = size_portfolio(
+        PositionSizingRequest(
+            method="fractional_kelly",
+            assets=[AssetSignalInput(asset_id="600519.SH", win_probability=0.65, win_loss_ratio=2.0, expected_return=0.25)],
+        )
+    )
+    assert sized.signal_mode == "binary_kelly"
+    assert "kelly_expected_return_ignored_in_binary_mode:600519.SH" in sized.warnings
+
+
+def test_round3_a9_four_layer_readiness_and_unavailable_blocker():
+    """A9: Four-layer readiness anchors to recommended model & unavailable never says research_ready."""
+    from research.dcf_readiness_service import build_dcf_readiness_payload
+    from research.professional_dcf import ProfessionalDcfEngine
+
+    engine = ProfessionalDcfEngine({})
+    # Insurer missing embedded value/NBV must NOT report ready=True even if generic FCFF inputs exist
+    ins_payload = build_dcf_readiness_payload(
+        engine,
+        instrument={"instrument_id": "601318.SH", "symbol": "601318", "exchange": "SSE", "name": "中国平安", "sw_l1_name": "非银金融", "sw_l2_name": "保险"},
+        normalized_id="601318.SH",
+        financial_bundle={
+            "report_period": "2025-12-31", "data_available_date": "2026-03-31",
+            "revenue": 1000.0, "operating_profit": 200.0, "capital_expenditure": 20.0,
+            "depreciation_and_amortization": 10.0, "cash_and_equivalents": 100.0,
+            "total_debt": 50.0, "shares_outstanding": 18.0,
+        },
+        valuation_date="2026-04-20",
+    )
+    assert ins_payload["recommended_model"] == "insurance_embedded_value_or_ddm.v1"
+    assert ins_payload["hard_model_constraint"] == "insurance_embedded_value_or_ddm.v1"
+    assert ins_payload["ready"] is False
+    ins_row = next(p for p in ins_payload["profiles"] if p["model_profile"] == "insurance_embedded_value_or_ddm.v1")
+    assert ins_row["applicable"] is True
+    assert ins_row["implemented_v2"] is True
+    assert ins_row["downstream_usable"] is False
+    fcff_row = next(p for p in ins_payload["profiles"] if p["model_profile"] == "nonfinancial_fcff.v1")
+    assert fcff_row["applicable"] is False
+
+    # _unavailable_result must include missing_reason in blockers so level != research_ready
+    v2 = InstitutionalDcfV2Engine()
+    unavail = v2.run(
+        instrument={"instrument_id": "600519.SH", "symbol": "600519", "exchange": "SSE"},
+        financial_bundle={"report_period": "2025-12-31", "data_available_date": "2026-03-31", "revenue": 100.0, "operating_profit": 20.0, "capital_expenditure": 5.0, "depreciation_and_amortization": 5.0, "shares_outstanding": 10.0},
+        latest_close=10.0,
+        overrides={"valuation_date": "2026-04-20", "model_profile": "unknown_profile.v9"},
+    )
+    assert unavail["status"] == "unavailable"
+    assert unavail["readiness"]["level"] != "research_ready"
+    assert "model_profile_not_implemented" in unavail["readiness"]["blockers"]
+
+    # Real estate NAV v2 parity: inventory + total_debt (without contract_liabilities) -> ready_v1=False, ready_v2=True, ready=True
+    re_payload = build_dcf_readiness_payload(
+        engine,
+        instrument={"instrument_id": "000002.SZ", "symbol": "000002", "exchange": "SZSE", "name": "万科A", "sw_l1_name": "房地产"},
+        normalized_id="000002.SZ",
+        financial_bundle={
+            "report_period": "2025-12-31", "data_available_date": "2026-03-31",
+            "inventory": 5000.0, "total_debt": 3000.0, "shares_outstanding": 11.9,
+        },
+        valuation_date="2026-04-20",
+    )
+    assert re_payload["recommended_model"] == "real_estate_nav_dcf.v1"
+    assert re_payload["ready_v1"] is False
+    assert re_payload["ready_v2"] is True
+    assert re_payload["ready"] is True
 
 

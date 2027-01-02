@@ -112,7 +112,6 @@ def test_dcf_workbook_contains_diagnostics_for_unavailable_result(tmp_path):
 def _eval_xlsx_sheet_formulas(wb):
     """Independent Excel formula evaluator for DCF workbook parity verification."""
     import re
-    import openpyxl
 
     cache = {}
 
@@ -164,6 +163,10 @@ def _eval_xlsx_sheet_formulas(wb):
             cond_s = cond_s.replace("<>", "!=")
             cond = bool(_eval_expr(sheet_name, cond_s))
             return _eval_expr(sheet_name, parts[1] if cond else parts[2])
+        # Handle AND(a, b, ...)
+        if s.upper().startswith("AND(") and s.endswith(")"):
+            parts = _split_top_level_args(s[4:-1])
+            return all(bool(_eval_expr(sheet_name, p)) for p in parts)
         # Handle SUM(...)
         s = re.sub(
             r"SUM\(([^)]+)\)",
@@ -193,6 +196,7 @@ def _eval_xlsx_sheet_formulas(wb):
         "equity_value": _ref_val("Valuation", "B10"),
         "pv_tv": _ref_val("Valuation", "B7"),
         "intrinsic_value_per_share": _ref_val("Valuation", "B12"),
+        "_eval_cell": _ref_val,
     }
 
 
@@ -327,31 +331,50 @@ def test_dcf_workbook_live_formula_parity_across_tv_methods_and_financial_models
         assert ev_vals["intrinsic_value_per_share"] == pytest.approx(base_iv, rel=1e-4), f"{label} IV/sh mismatch"
         if res.get("enterprise_value") is not None:
             assert ev_vals["enterprise_value"] == pytest.approx(res["enterprise_value"], rel=1e-4), f"{label} EV mismatch"
+        eval_cell = ev_vals["_eval_cell"]
+        ws_sens = wb["Sensitivity"]
+        # Verify ALL 25 cells of WACC x Terminal Growth matrix match Python engine < 1e-4
+        sens_wg_map = {}
+        for pt in res.get("sensitivity") or []:
+            rk = pt.get("discount_rate") if pt.get("discount_rate") is not None else pt.get("wacc")
+            gk = pt.get("terminal_growth")
+            if rk is None:
+                rk = pt.get("cost_of_equity")
+            if rk is not None and gk is not None and pt.get("intrinsic_value_per_share") is not None:
+                sens_wg_map[(round(float(rk), 4), round(float(gk), 4))] = float(pt["intrinsic_value_per_share"])
+        if label in {"fcff_gordon_eoy", "fcff_gordon_midyear"}:
+            assert len(sens_wg_map) == 25
+            for r_idx in range(3, 8):
+                r_val = round(float(ws_sens.cell(row=r_idx, column=1).value), 4)
+                for c_idx in range(2, 7):
+                    g_val = round(float(ws_sens.cell(row=2, column=c_idx).value), 4)
+                    coord = f"{chr(64 + c_idx)}{r_idx}"
+                    got = float(eval_cell("Sensitivity", coord))
+                    exp = sens_wg_map[(r_val, g_val)]
+                    assert got == pytest.approx(exp, rel=1e-4), f"{label} WACCxG {coord} ({r_val},{g_val}) mismatch: {got} vs {exp}"
+        if label in {"fcff_exit_ev_ebitda", "fcff_exit_ev_ebit"}:
+            # Verify ALL 25 cells of second live matrix (WACC x Exit Multiple) match Python engine < 1e-4
+            assert "Exit Multiple" in str(ws_sens.cell(row=9, column=1).value)
+            sens_wm_map = {
+                (round(float(pt["discount_rate"]), 4), round(float(pt["exit_multiple"]), 4)): float(pt["intrinsic_value_per_share"])
+                for pt in (res.get("sensitivity_exit_multiple") or [])
+                if pt.get("discount_rate") is not None and pt.get("exit_multiple") is not None and pt.get("intrinsic_value_per_share") is not None
+            }
+            assert len(sens_wm_map) == 25
+            for r_idx in range(11, 16):
+                r_val = round(float(ws_sens.cell(row=r_idx, column=1).value), 4)
+                for c_idx in range(2, 7):
+                    m_val = round(float(ws_sens.cell(row=10, column=c_idx).value), 4)
+                    coord = f"{chr(64 + c_idx)}{r_idx}"
+                    got = float(eval_cell("Sensitivity", coord))
+                    exp = sens_wm_map[(r_val, m_val)]
+                    assert got == pytest.approx(exp, rel=1e-4), f"{label} WACCxMult {coord} ({r_val},{m_val}) mismatch: {got} vs {exp}"
+        if label == "fcff_blended":
+            # Verify blended exit-multiple center cell matches Valuation!B12
+            assert "Exit Multiple" in str(ws_sens.cell(row=9, column=1).value)
+            center_val = float(eval_cell("Sensitivity", "D13"))
+            assert center_val == pytest.approx(base_iv, rel=1e-4)
         if label == "broker_excess_cap":
             # Verify Sensitivity center cell (D5: base Ke, base g) matches Valuation!B12 (including excess capital)
-            sens_raw = wb["Sensitivity"]["D5"].value
-            assert "+Valuation!$B$9" in str(sens_raw)
-            def _eval_sens_center():
-                import re as _re
-                s = str(sens_raw)[1:].strip()
-                parts = _re.fullmatch(r"IF\(AND\(([^,]+),([^)]+)\),(.+),0\)", s)
-                assert parts is not None
-                expr = parts.group(3)
-                def _lookup(m):
-                    sh = m.group(1) or "Sensitivity"
-                    coord = f"{m.group(2)}{m.group(3)}"
-                    v = wb[sh][coord].value
-                    if isinstance(v, str) and v.startswith("="):
-                        return repr(float(ev_vals[{"B2": "pv_explicit", "B3": "term_cf", "B9": "excess_cap", "B11": "shares"}.get(coord, "intrinsic_value_per_share")]))
-                    return repr(float(v))
-                # Evaluate directly using wb values + ev_vals
-                expr = expr.replace("Forecast!C2", repr(float(wb["Forecast"]["C2"].value)))
-                expr = expr.replace("Valuation!$B$2", repr(float(res["equity_value"] - float(wb["Forecast"]["C2"].value) - res["terminal_value"] - float(res["financial_model_diagnostics"]["excess_capital"]))))
-                expr = expr.replace("Valuation!$B$9", repr(float(res["financial_model_diagnostics"]["excess_capital"])))
-                expr = expr.replace("Valuation!$B$3", repr(float(res["base_cash_flow"])))
-                expr = expr.replace("Valuation!$B$11", repr(float(res["shares_outstanding"])))
-                expr = expr.replace("$A5", repr(float(wb["Sensitivity"]["A5"].value)))
-                expr = expr.replace("D$2", repr(float(wb["Sensitivity"]["D2"].value)))
-                expr = expr.replace("^", "**")
-                return float(eval(expr, {"__builtins__": {}}, {}))
-            assert _eval_sens_center() == pytest.approx(base_iv, rel=1e-4)
+            assert "+Valuation!$B$9" in str(ws_sens["D5"].value)
+            assert float(eval_cell("Sensitivity", "D5")) == pytest.approx(base_iv, rel=1e-4)

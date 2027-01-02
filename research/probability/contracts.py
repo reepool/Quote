@@ -29,6 +29,10 @@ class ConditionalEventRequest(BaseModel):
     as_of_date: str = Field(min_length=8)
     observations: List[EventObservation] = Field(default_factory=list)
     horizon_days: int = Field(default=20, ge=1)
+    horizon_unit: Literal["trading_days", "calendar_days"] = "trading_days"
+    trading_dates: Optional[List[str]] = None
+    quotes_db_path: Optional[str] = None
+    exchange: str = "SSE"
     min_separation_days: Optional[int] = Field(default=None, ge=0)
     confidence_level: float = Field(default=0.95, gt=0.5, lt=0.99999)
     min_samples: int = Field(default=20, ge=1)
@@ -69,6 +73,7 @@ class ConditionalEventResult(ConditionalStatsSummary):
     min_samples: int
     z_critical: float
     excluded_future_events: int = 0
+    excluded_missing_outcome_date: int = 0
     data_available_cutoff: Optional[str] = None
     by_regime: Dict[str, ConditionalStatsSummary] = Field(default_factory=dict)
     warnings: List[str] = Field(default_factory=list)

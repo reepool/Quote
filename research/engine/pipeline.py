@@ -239,9 +239,9 @@ def validate_and_sort_pipeline(
 def _is_step_failure(result: ModuleExecutionResult) -> bool:
     if result.status not in {"success", "partial"}:
         return True
-    if result.readiness.status in {"unavailable", "not_ready"}:
+    if result.readiness.status in {"unavailable", "not_ready", "anomalous"}:
         return True
-    if not result.readiness.ready and result.status == "partial" and bool(result.blockers):
+    if not result.readiness.ready:
         return True
     return False
 
@@ -379,12 +379,41 @@ class ResearchPipelineRunner:
                 if strictest_cutoff is None or step_cutoff < strictest_cutoff:
                     strictest_cutoff = step_cutoff
 
+            if isinstance(mod_result.data, dict) and mod_result.data.get("valuation_date"):
+                vdate = str(mod_result.data["valuation_date"])[:10]
+                if vdate > as_of:
+                    vdate_err = f"{step.step_id}:pit_valuation_date_exceeded:{vdate}>{as_of}"
+                    failed_steps.add(step.step_id)
+                    step_outputs[step.step_id] = PipelineStepResult(
+                        step_id=step.step_id,
+                        module_id=step.module_id,
+                        status="failed",
+                        result=mod_result,
+                        resolved_bindings=resolved_bindings,
+                        error=vdate_err,
+                        elapsed_ms=round((time.perf_counter() - step_started) * 1000.0, 3),
+                    )
+                    if not step.optional:
+                        blockers.append(vdate_err)
+                        if spec.fail_fast:
+                            halted = True
+                    else:
+                        warnings.append(f"optional_step_pit_violation:{vdate_err}")
+                    continue
+
             module_results[step.step_id] = mod_result
             step_failed = _is_step_failure(mod_result)
             step_error: Optional[str] = None
             if step_failed:
                 failed_steps.add(step.step_id)
                 step_error = f"status={mod_result.status};readiness={mod_result.readiness.status}"
+                anomaly_flags = (
+                    mod_result.data.get("anomaly_flags")
+                    if isinstance(mod_result.data, dict)
+                    else None
+                )
+                if anomaly_flags:
+                    step_error += f";anomalies={','.join(str(a) for a in anomaly_flags)}"
                 if mod_result.blockers:
                     step_error += f";blockers={','.join(str(b) for b in mod_result.blockers)}"
                 if not step.optional:
@@ -419,6 +448,7 @@ class ResearchPipelineRunner:
         ]
         any_success = any(
             step_outputs[s.step_id].status in {"success", "partial"}
+            and s.step_id not in failed_steps
             for s in ordered_steps
         )
         if not required_failures:

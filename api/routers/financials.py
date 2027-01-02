@@ -785,10 +785,15 @@ async def download_research_dcf_workbook(artifact_id: str):
     response_model=Dict[str, Any],
     tags=["Research"],
 )
-async def get_research_dcf_readiness(instrument_id: str):
+async def get_research_dcf_readiness(
+    instrument_id: str,
+    valuation_date: Optional[str] = Query(None, description="估值日期 YYYY-MM-DD"),
+):
     """获取专业 DCF profile readiness。"""
     try:
-        result = await _research_service_target("dcf_orchestration_service", "get_research_dcf_readiness")(instrument_id)
+        vdate = _normalize_optional_query(valuation_date)
+        target = _research_service_target("dcf_orchestration_service", "get_research_dcf_readiness")
+        result = await (target(instrument_id, valuation_date=vdate) if vdate is not None else target(instrument_id))
         if not result:
             raise HTTPException(status_code=404, detail="Research DCF readiness not found")
         return result

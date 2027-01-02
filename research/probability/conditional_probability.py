@@ -3,8 +3,49 @@
 from __future__ import annotations
 
 import math
+import sqlite3
+from bisect import bisect_right
 from datetime import date, timedelta
+from pathlib import Path
 from typing import Dict, List, Optional, Tuple
+
+
+def _load_trading_dates(quotes_db_path: Optional[str], exchange: str = "SSE") -> List[str]:
+    """Load sorted ISO trading dates from ``quotes.db::trading_calendar`` in read-only mode."""
+    if not quotes_db_path:
+        return []
+    path = Path(quotes_db_path)
+    if not path.is_file():
+        return []
+    try:
+        with sqlite3.connect(f"file:{path.resolve()}?mode=ro", uri=True) as conn:
+            has_tbl = conn.execute(
+                "SELECT 1 FROM sqlite_master WHERE type='table' AND name='trading_calendar'"
+            ).fetchone()
+            if not has_tbl:
+                return []
+            cols = {
+                str(r[1])
+                for r in conn.execute("PRAGMA table_info(trading_calendar)").fetchall()
+            }
+            if "date" not in cols or "is_trading_day" not in cols:
+                return []
+            if "exchange" in cols:
+                rows = conn.execute(
+                    "SELECT DISTINCT substr(date, 1, 10) FROM trading_calendar "
+                    "WHERE UPPER(exchange) = ? AND is_trading_day = 1 "
+                    "ORDER BY substr(date, 1, 10) ASC",
+                    (str(exchange or "SSE").upper(),),
+                ).fetchall()
+            else:
+                rows = conn.execute(
+                    "SELECT DISTINCT substr(date, 1, 10) FROM trading_calendar "
+                    "WHERE is_trading_day = 1 "
+                    "ORDER BY substr(date, 1, 10) ASC"
+                ).fetchall()
+            return [str(r[0])[:10] for r in rows if r and r[0]]
+    except sqlite3.Error:
+        return []
 
 from .contracts import (
     ConditionalEventRequest,
@@ -187,25 +228,47 @@ def estimate_conditional_probability(
 
     pit_rows: List[Tuple[str, str, int, EventObservation]] = []
     excluded_future = 0
-    inferred_outcome_used = False
+    excluded_missing_outcome = 0
+    inferred_calendar_used = False
+    inferred_trading_used = False
+    unresolved_trading_horizon = False
     max_cutoff: Optional[str] = None
+    trading_dates_cache: Optional[List[str]] = None
+
+    def _get_trading_dates() -> List[str]:
+        nonlocal trading_dates_cache
+        if trading_dates_cache is None:
+            if request.trading_dates is not None:
+                trading_dates_cache = sorted({str(d)[:10] for d in request.trading_dates if d})
+            else:
+                trading_dates_cache = _load_trading_dates(request.quotes_db_path, request.exchange)
+        return trading_dates_cache
+
     for idx, obs in enumerate(request.observations):
         ev_str = str(obs.event_date)[:10]
         ev_date = _parse_iso_date(ev_str)
         if obs.outcome_date:
             out_str = str(obs.outcome_date)[:10]
             out_date = _parse_iso_date(out_str)
-        elif request.horizon_days > 0:
-            inferred_days = max(
-                int(request.horizon_days),
-                math.ceil(int(request.horizon_days) * 1.5),
-            )
-            out_date = ev_date + timedelta(days=inferred_days)
-            out_str = out_date.isoformat()
-            inferred_outcome_used = True
-        else:
+        elif request.horizon_days == 0:
             out_str = ev_str
             out_date = ev_date
+        elif request.horizon_unit == "calendar_days":
+            out_date = ev_date + timedelta(days=int(request.horizon_days))
+            out_str = out_date.isoformat()
+            inferred_calendar_used = True
+        else:
+            cal = _get_trading_dates()
+            target_idx = bisect_right(cal, ev_str) + int(request.horizon_days) - 1
+            if cal and 0 <= target_idx < len(cal):
+                out_str = cal[target_idx]
+                out_date = _parse_iso_date(out_str)
+                inferred_trading_used = True
+            else:
+                excluded_future += 1
+                excluded_missing_outcome += 1
+                unresolved_trading_horizon = True
+                continue
         if ev_date > as_of or out_date > as_of:
             excluded_future += 1
             continue
@@ -224,8 +287,12 @@ def estimate_conditional_probability(
     )
 
     warnings: List[str] = []
-    if inferred_outcome_used:
-        warnings.append("outcome_date_inferred_conservatively")
+    if inferred_calendar_used:
+        warnings.append("outcome_date_inferred_calendar_days")
+    if inferred_trading_used:
+        warnings.append("outcome_date_inferred_trading_calendar")
+    if unresolved_trading_horizon:
+        warnings.append("missing_outcome_date_excluded_unresolved_trading_horizon")
     if summary.effective_sample_size < request.min_samples:
         warnings.append("insufficient_sample_size")
     if excluded_future > 0:
@@ -254,6 +321,7 @@ def estimate_conditional_probability(
         min_samples=request.min_samples,
         z_critical=round(z_crit, 6),
         excluded_future_events=excluded_future,
+        excluded_missing_outcome_date=excluded_missing_outcome,
         data_available_cutoff=max_cutoff or as_of_str,
         by_regime=by_regime,
         warnings=warnings,

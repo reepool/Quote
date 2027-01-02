@@ -511,11 +511,48 @@ def _evaluate_limit_hits(
     return up_hit, down_hit, locked
 
 
+def _check_ohlc_price_limit_consistency(
+    limit_up: Optional[float],
+    limit_down: Optional[float],
+    ohlc: Optional[Dict[str, Any]],
+    *,
+    tolerance: float = 0.005,
+) -> Optional[Dict[str, Any]]:
+    """Detect realized OHLC bars that violate computed or stored price limits beyond tolerance."""
+    if not ohlc or limit_up is None or limit_down is None:
+        return None
+    lim_up_f = float(limit_up)
+    lim_down_f = float(limit_down)
+    high = ohlc.get("high")
+    low = ohlc.get("low")
+    close = ohlc.get("close")
+    violations: List[str] = []
+    if high is not None and float(high) > lim_up_f * (1.0 + tolerance):
+        violations.append(f"high({float(high):.4f})>limit_up({lim_up_f:.4f})")
+    if close is not None and float(close) > lim_up_f * (1.0 + tolerance):
+        violations.append(f"close({float(close):.4f})>limit_up({lim_up_f:.4f})")
+    if low is not None and float(low) > 0 and float(low) < lim_down_f * (1.0 - tolerance):
+        violations.append(f"low({float(low):.4f})<limit_down({lim_down_f:.4f})")
+    if close is not None and float(close) > 0 and float(close) < lim_down_f * (1.0 - tolerance):
+        violations.append(f"close({float(close):.4f})<limit_down({lim_down_f:.4f})")
+    if not violations:
+        return None
+    return {
+        "violations": violations,
+        "limit_up": lim_up_f,
+        "limit_down": lim_down_f,
+        "high": float(high) if high is not None else None,
+        "low": float(low) if low is not None else None,
+        "close": float(close) if close is not None else None,
+        "tolerance": tolerance,
+    }
+
+
 def _read_quote_store_tables_and_local_meta(
     quotes_db_path: Path,
     instrument_id: str,
     trade_date: str,
-) -> Tuple[set[str], Optional[Dict[str, Any]], Optional[Dict[str, Any]], Optional[float]]:
+) -> Tuple[set[str], Optional[Dict[str, Any]], Optional[Dict[str, Any]], Optional[float], bool]:
     conn = sqlite3.connect(f"file:{quotes_db_path}?mode=ro", uri=True)
     conn.row_factory = sqlite3.Row
     try:
@@ -527,12 +564,26 @@ def _read_quote_store_tables_and_local_meta(
         }
         inst_row = None
         if "instruments" in tables:
+            inst_cols = {
+                str(r["name"])
+                for r in conn.execute("PRAGMA table_info(instruments)").fetchall()
+            }
+            select_cols = ["instrument_id", "name", "exchange", "market", "is_st", "status"]
+            for optional_col in ("updated_at", "listed_date"):
+                if optional_col in inst_cols:
+                    select_cols.append(optional_col)
             row = conn.execute(
-                "SELECT instrument_id, name, exchange, market, is_st, status "
-                "FROM instruments WHERE instrument_id = ? LIMIT 1",
+                f"SELECT {', '.join(select_cols)} FROM instruments WHERE instrument_id = ? LIMIT 1",
                 (instrument_id,),
             ).fetchone()
             inst_row = dict(row) if row is not None else None
+        has_inst_state_intervals = False
+        if "security_state_interval_revisions" in tables:
+            hit = conn.execute(
+                "SELECT 1 FROM security_state_interval_revisions WHERE instrument_id = ? LIMIT 1",
+                (instrument_id,),
+            ).fetchone()
+            has_inst_state_intervals = hit is not None
         ohlc_row = None
         pre_close_val: Optional[float] = None
         if "daily_quotes" in tables:
@@ -554,7 +605,7 @@ def _read_quote_store_tables_and_local_meta(
                 ).fetchone()
                 if prev is not None and prev["close"] is not None:
                     pre_close_val = float(prev["close"])
-        return tables, inst_row, ohlc_row, pre_close_val
+        return tables, inst_row, ohlc_row, pre_close_val, has_inst_state_intervals
     finally:
         conn.close()
 
@@ -600,12 +651,15 @@ def resolve_st_and_price_limits(
     resolved_ohlc: Optional[Dict[str, Any]] = ohlc
     auth_limit: Optional[Dict[str, Any]] = None
     auth_state_hit = False
+    rejected_unverified_st = False
     st_from_current_master = False
+    historical_st_unknown = False
+    historical_st_unverified = False
 
     if quotes_db_path is not None:
         db_path = Path(quotes_db_path)
         if db_path.exists():
-            tables, inst_row, local_ohlc, local_pre_close = (
+            tables, inst_row, local_ohlc, local_pre_close, has_inst_state_intervals = (
                 _read_quote_store_tables_and_local_meta(db_path, instrument_id, tdate)
             )
             store = BacktestQuoteStore(db_path)
@@ -615,10 +669,23 @@ def resolve_st_and_price_limits(
                 )
                 evidence["security_state_lookup"] = st_res
                 if st_res.get("status") == "success":
-                    auth_state_hit = True
-                    resolved_state = str(st_res.get("state") or "")
-                    if resolved_st is None:
-                        resolved_st = "ST" in resolved_state.upper()
+                    st_state = str(st_res.get("state") or "")
+                    st_ev = st_res.get("evidence") if isinstance(st_res.get("evidence"), dict) else {}
+                    st_aq = str(st_ev.get("availability_quality") or st_res.get("availability_quality") or "")
+                    st_avail = str(st_ev.get("decision_available_at") or st_res.get("decision_available_at") or "")[:10]
+                    if (
+                        "ST" in st_state.upper()
+                        and st_aq in {"local_master_backfilled_not_pit_verified", "current_master_snapshot_only"}
+                        and (not st_avail or tdate < st_avail)
+                    ):
+                        auth_state_hit = False
+                        rejected_unverified_st = True
+                        warnings.append("unverified_backfilled_st_rejected")
+                    else:
+                        auth_state_hit = True
+                        resolved_state = st_state
+                        if resolved_st is None:
+                            resolved_st = "ST" in resolved_state.upper()
             if "daily_price_limit_revisions" in tables:
                 lim_res = store.resolve_price_limit(
                     instrument_id, trade_date=tdate, known_at=known_at, strict=True
@@ -634,8 +701,26 @@ def resolve_st_and_price_limits(
                     resolved_board = inst_row.get("market")
                 if resolved_st is None:
                     name_upper = str(inst_row.get("name") or "").upper()
-                    resolved_st = bool(inst_row.get("is_st")) or ("ST" in name_upper)
-                    st_from_current_master = True
+                    master_is_st = bool(inst_row.get("is_st")) or ("ST" in name_upper)
+                    inst_updated = str(inst_row.get("updated_at") or "")[:10]
+                    is_historical_lookup = (
+                        tdate < cutoff_date
+                        or (bool(inst_updated) and inst_updated > tdate)
+                        or has_inst_state_intervals
+                        or rejected_unverified_st
+                    )
+                    if is_historical_lookup:
+                        if master_is_st:
+                            historical_st_unknown = True
+                            warnings.append("historical_st_state_unavailable")
+                            warnings.append("current_master_st_not_used_for_historical_date")
+                        else:
+                            resolved_st = False
+                            historical_st_unverified = True
+                            warnings.append("historical_st_unverified")
+                    else:
+                        resolved_st = master_is_st
+                        st_from_current_master = True
             if resolved_pre_close is None and local_pre_close is not None:
                 resolved_pre_close = local_pre_close
             if resolved_ohlc is None and local_ohlc is not None:
@@ -669,6 +754,12 @@ def resolve_st_and_price_limits(
             or "authoritative_revision"
         )
         up_hit, down_hit, locked = _evaluate_limit_hits(lim_up, lim_down, resolved_ohlc)
+        availability_quality = "authoritative_revision"
+        violation = _check_ohlc_price_limit_consistency(lim_up, lim_down, resolved_ohlc)
+        if violation is not None:
+            warnings.append("ohlc_violates_computed_price_limit")
+            availability_quality = "inconsistent_with_ohlc"
+            evidence["ohlc_limit_violation"] = violation
         return PriceLimitResolutionResult(
             instrument_id=instrument_id,
             trade_date=tdate,
@@ -681,7 +772,7 @@ def resolve_st_and_price_limits(
                 instrument_id,
             ),
             is_st=resolved_st,
-            security_state=resolved_state or ("ST" if resolved_st else "normal"),
+            security_state=resolved_state or ("unknown" if historical_st_unknown else ("ST" if resolved_st else "normal")),
             pre_close=resolved_pre_close,
             limit_ratio=float(lim_ratio) if lim_ratio is not None else None,
             limit_up=float(lim_up) if lim_up is not None else None,
@@ -690,8 +781,25 @@ def resolve_st_and_price_limits(
             limit_down_hit=down_hit,
             limit_locked=locked,
             rule_id=rule_id,
-            availability_quality="authoritative_revision",
-            warnings=warnings,
+            availability_quality=availability_quality,
+            warnings=list(dict.fromkeys(warnings)),
+            evidence=evidence,
+        )
+
+    if historical_st_unknown:
+        ex_norm = _normalize_exchange(resolved_ex, instrument_id)
+        return PriceLimitResolutionResult(
+            instrument_id=instrument_id,
+            trade_date=tdate,
+            as_of_date=cutoff_date,
+            status="unavailable",
+            exchange=ex_norm,
+            board=_infer_board(ex_norm, resolved_board, instrument_id),
+            is_st=None,
+            security_state="unknown",
+            pre_close=resolved_pre_close,
+            availability_quality="historical_st_unknown",
+            warnings=list(dict.fromkeys(warnings)),
             evidence=evidence,
         )
 
@@ -711,7 +819,7 @@ def resolve_st_and_price_limits(
             is_st=resolved_st,
             security_state=resolved_state,
             availability_quality="unavailable",
-            warnings=warnings,
+            warnings=list(dict.fromkeys(warnings)),
             evidence=evidence,
         )
 
@@ -728,6 +836,18 @@ def resolve_st_and_price_limits(
     up_hit, down_hit, locked = _evaluate_limit_hits(
         computed["limit_up"], computed["limit_down"], resolved_ohlc
     )
+    availability_quality = (
+        "rule_fallback_unverified_st"
+        if historical_st_unverified
+        else "rule_derived_from_local_quotes"
+    )
+    violation = _check_ohlc_price_limit_consistency(
+        computed["limit_up"], computed["limit_down"], resolved_ohlc
+    )
+    if violation is not None:
+        warnings.append("ohlc_violates_computed_price_limit")
+        availability_quality = "inconsistent_with_ohlc"
+        evidence["ohlc_limit_violation"] = violation
     return PriceLimitResolutionResult(
         instrument_id=instrument_id,
         trade_date=tdate,
@@ -745,8 +865,8 @@ def resolve_st_and_price_limits(
         limit_down_hit=down_hit,
         limit_locked=locked,
         rule_id=computed["rule_id"],
-        availability_quality="rule_derived_from_local_quotes",
-        warnings=warnings,
+        availability_quality=availability_quality,
+        warnings=list(dict.fromkeys(warnings)),
         evidence=evidence,
     )
 

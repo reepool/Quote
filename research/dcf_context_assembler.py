@@ -1251,82 +1251,19 @@ class DcfContextAssembler:
             report.content_hash or ""
         ).lower()
 
-    def _select_latest_broker_risk_control_fact(
-        self,
-        rows: List[Dict[str, Any]],
-    ) -> Optional[Dict[str, Any]]:
-        from research.broker_risk_control import (
-            BROKER_ANNUAL_REPORT_RISK_CONTROL_SOURCE_PROFILE,
-            BROKER_RISK_CONTROL_SOURCE_PROFILE,
-        )
-
-        research_config = getattr(self, "research_config", None)
-        modules = getattr(research_config, "modules", {}) or {}
-        financial_cfg = modules.get("financial_statements", {})
-        broker_cfg = modules.get(
-            "broker_risk_control_reports",
-            financial_cfg.get("broker_risk_control_reports", {}),
-        )
-        source_priority = tuple(
-            str(item)
-            for item in broker_cfg.get(
-                "source_priority",
-                (
-                    BROKER_ANNUAL_REPORT_RISK_CONTROL_SOURCE_PROFILE,
-                    BROKER_RISK_CONTROL_SOURCE_PROFILE,
-                ),
-            )
-        )
-        priority_by_profile = {
-            profile: len(source_priority) - index
-            for index, profile in enumerate(source_priority)
-        }
-
-        def _source_priority(row: Dict[str, Any]) -> int:
-            raw_fact = row.get("raw_fact") or {}
-            return priority_by_profile.get(str(raw_fact.get("source_profile") or ""), 0)
-
-        candidates = [
-            row for row in rows if row.get("fact_value") is not None and row.get("report_period")
-        ]
-        if not candidates:
-            return None
-        return max(
-            candidates,
-            key=lambda row: (
-                str(row.get("report_period") or ""),
-                _source_priority(row),
-                str(row.get("updated_at") or ""),
-            ),
-        )
+    def _select_latest_broker_risk_control_fact(self, rows: List[Dict[str, Any]]) -> Optional[Dict[str, Any]]:
+        from research.dcf_cyclical_context import select_latest_broker_risk_control_fact
+        return select_latest_broker_risk_control_fact(rows, getattr(self, "research_config", None))
 
     @staticmethod
     def _find_financial_source_manifest(
-        storage: Any,
-        *,
-        instrument_id: str,
-        report_period: Optional[str],
-        source: Optional[str],
-        source_file_id: Optional[str],
+        storage: Any, *, instrument_id: str, report_period: Optional[str], source: Optional[str], source_file_id: Optional[str],
     ) -> Optional[Dict[str, Any]]:
-        if not hasattr(storage, "get_financial_source_file_manifests"):
-            return None
-        try:
-            manifests = DcfContextAssembler._run_financial_storage_call(
-                storage,
-                "get_financial_source_file_manifests",
-                instrument_id=instrument_id,
-                report_period=report_period,
-                source=source,
-            )
-        except Exception:
-            return None
-        if not isinstance(manifests, list):
-            return None
-        for manifest in manifests:
-            if manifest.get("source_file_id") == source_file_id:
-                return manifest
-        return manifests[0] if manifests else None
+        from research.dcf_cyclical_context import find_financial_source_manifest
+        return find_financial_source_manifest(
+            storage, DcfContextAssembler._run_financial_storage_call,
+            instrument_id=instrument_id, report_period=report_period, source=source, source_file_id=source_file_id,
+        )
 
     def _enrich_dcf_bundle_with_regulatory_facts(
         self, storage: Any, instrument_id: str, financial_bundle: Dict[str, Any], *, valuation_date: Optional[str] = None,
@@ -1336,126 +1273,24 @@ class DcfContextAssembler:
         return enrich_dcf_bundle_with_regulatory_facts(storage, instrument_id, financial_bundle, valuation_date=valuation_date)
 
     async def resolve_historical_sw_index_code(
-        self, storage: Any, industry_membership: Optional[Dict[str, Any]], benchmark_field: Optional[str]
+        self, storage: Any, industry_membership: Optional[Dict[str, Any]], benchmark_field: Optional[str], *, as_of_date: Optional[str] = None,
     ) -> Optional[str]:
-        """Resolve sw_index_code from taxonomy records or index-analysis name lookup."""
-        if not isinstance(industry_membership, dict):
-            return None
-        node_name: Optional[str] = None
-        code = str(industry_membership.get(str(benchmark_field or "")) or industry_membership.get("official_industry_code") or "").strip()
-        if code and hasattr(storage, "list_industry_taxonomy_records"):
-            rows = await self._to_thread(
-                storage.list_industry_taxonomy_records,
-                taxonomy_system=str(industry_membership.get("taxonomy_system") or "sw"),
-                taxonomy_version=str(industry_membership.get("taxonomy_version") or ""),
-                industry_code=code, active_only=False, limit=1,
-            )
-            if rows:
-                alias = str((rows[0] or {}).get("sw_index_code") or "").strip()
-                if alias:
-                    return alias
-                node_name = str((rows[0] or {}).get("industry_name") or "").strip() or None
-        names = [n for n in dict.fromkeys([
-            node_name, industry_membership.get("sw_l2_name"),
-            industry_membership.get("sw_l1_name"), industry_membership.get("sw_l3_name"),
-        ]) if n]
-        if not names or not hasattr(storage, "get_connection"):
-            return None
-        def _lookup_by_name() -> Optional[str]:
-            with storage.get_connection() as conn:
-                if not conn.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name='industry_index_analysis_daily'").fetchone():
-                    return None
-                for nm in names:
-                    norm = str(nm).replace("Ⅱ", "").replace("II", "").strip()
-                    hit = conn.execute(
-                        "SELECT sw_index_code FROM industry_index_analysis_daily "
-                        "WHERE sw_index_name = ? OR REPLACE(REPLACE(sw_index_name, 'Ⅱ', ''), 'II', '') = ? "
-                        "GROUP BY sw_index_code ORDER BY COUNT(*) DESC LIMIT 1",
-                        (str(nm), norm),
-                    ).fetchone()
-                    if hit and hit[0]:
-                        return str(hit[0])
-            return None
-        return await self._to_thread(_lookup_by_name)
+        """Delegate PIT-safe Shenwan index resolution to ``research.dcf_cyclical_context``."""
+        from research.dcf_cyclical_context import resolve_sw_index_code
+        return await resolve_sw_index_code(storage, industry_membership, benchmark_field=benchmark_field, as_of_date=as_of_date, to_thread=self._to_thread)
 
     async def resolve_cyclical_commodity_context(
         self, instrument_id: str, *, valuation_date: str, business_profile_context: Optional[Dict[str, Any]],
-        futures_db_path: Optional[str] = None, lookback_years: int = 5,
+        futures_db_path: Optional[str] = None, lookback_years: int = 5, allow_derived: bool = False,
     ) -> Optional[Dict[str, Any]]:
-        """Compute PIT commodity price percentile context for cyclical_fcff_midcycle.v1."""
-        import sqlite3
-        if not isinstance(business_profile_context, dict):
-            return None
-        raw_maps = [m for m in (business_profile_context.get("executable_exposure_mappings") or []) if isinstance(m, dict) and m.get("price_series_id")]
-        if not raw_maps:
-            return None
-        ranked_maps = sorted(
-            raw_maps,
-            key=lambda m: (
-                0 if m.get("review_status") == "approved" else 1,
-                0 if str(m.get("exposure_role") or "") == "revenue" else 1,
-                -(float(m.get("confidence") or 0.0)),
-                -(int(m.get("mention_count") or 0)),
-                str(m.get("exposure_id") or ""),
-            ),
-        )
-        cutoff = str(valuation_date)[:10]
-        start = (date.fromisoformat(cutoff) - timedelta(days=int(365.25 * lookback_years))).isoformat()
-        candidate_paths: List[Path] = [Path(futures_db_path)] if futures_db_path else []
+        """Delegate cyclical commodity percentile context to ``research.dcf_cyclical_context``."""
+        from research.dcf_cyclical_context import resolve_cyclical_commodity_context as _resolve
+        paths: List[Path] = []
         for getter in (self._require_special_commodity_storage, self._require_futures_storage):
             try:
                 p = getattr(getter(), "db_path", None)
                 if isinstance(p, (str, Path)) and str(p):
-                    candidate_paths.append(Path(p))
+                    paths.append(Path(p))
             except Exception:
                 continue
-        candidate_paths = [p for p in dict.fromkeys(candidate_paths) if p.is_file()]
-        if not candidate_paths:
-            return None
-
-        def _query() -> Optional[tuple[Dict[str, Any], str, List[tuple[str, float]]]]:
-            for mapping in ranked_maps:
-                sid = str(mapping["price_series_id"])
-                for db_path in candidate_paths:
-                    with sqlite3.connect(f"file:{db_path.resolve()}?mode=ro", uri=True) as conn:
-                        tables = {r[0] for r in conn.execute("SELECT name FROM sqlite_master WHERE type='table'").fetchall()}
-                        if "commodity_price_observations" in tables:
-                            fetched = conn.execute(
-                                "SELECT observation_date, value FROM commodity_price_observations "
-                                "WHERE series_id = ? AND observation_date >= ? AND observation_date <= ? AND value IS NOT NULL "
-                                "ORDER BY observation_date ASC", (sid, start, cutoff),
-                            ).fetchall()
-                            if fetched:
-                                return mapping, sid, [(str(r[0])[:10], float(r[1])) for r in fetched if r[1] is not None]
-                        if "futures_price_bars" in tables:
-                            fetched = conn.execute(
-                                "SELECT series_id, trade_date, COALESCE(settlement, close) FROM futures_price_bars "
-                                "WHERE (series_id = ? OR series_id = ?) AND trade_date >= ? AND trade_date <= ? "
-                                "AND COALESCE(settlement, close) IS NOT NULL ORDER BY trade_date ASC",
-                                (sid, f"{sid}.main", start, cutoff),
-                            ).fetchall()
-                            if fetched:
-                                matched = str(fetched[-1][0])
-                                return mapping, matched, [(str(r[1])[:10], float(r[2])) for r in fetched if r[2] is not None]
-            return None
-
-        found = await self._to_thread(_query)
-        if not found:
-            return None
-        chosen, matched_series_id, obs_rows = found
-        vals = sorted(v for _, v in obs_rows)
-        n = len(vals)
-        latest_date, latest_price = obs_rows[-1]
-        median_price = vals[n // 2] if (n % 2 == 1) else 0.5 * (vals[n // 2 - 1] + vals[n // 2])
-        mean_price = sum(vals) / n
-        percentile = sum(1 for v in vals if v <= latest_price) / n
-        cycle_state = "peak" if percentile >= 0.75 else ("trough" if percentile <= 0.25 else "midcycle")
-        return {
-            "instrument_id": instrument_id, "series_id": matched_series_id,
-            "commodity_id": chosen.get("commodity_id"), "exposure_role": chosen.get("exposure_role"),
-            "direction": chosen.get("direction") or "positive", "review_status": chosen.get("review_status"),
-            "governance_tier": chosen.get("governance_tier"), "evidence_id": chosen.get("evidence_id"),
-            "data_available_date": chosen.get("data_available_date"), "latest_observation_date": latest_date,
-            "latest_price": latest_price, "median_price": median_price, "mean_price": mean_price,
-            "price_percentile": round(percentile, 4), "cycle_state": cycle_state, "observation_count": n,
-        }
+        return await _resolve(instrument_id, valuation_date=valuation_date, business_profile_context=business_profile_context, futures_db_path=futures_db_path, candidate_db_paths=paths, lookback_years=lookback_years, allow_derived=allow_derived, to_thread=self._to_thread)

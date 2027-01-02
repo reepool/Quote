@@ -240,3 +240,80 @@ def test_sync_security_state_intervals_projects_events_and_resolves_strict(tmp_p
     res2 = sync_security_state_intervals(quotes_db, research_db_path=research_db)
     assert res2["events_inserted"] == 0
     assert res2["intervals_inserted"] == 0
+
+
+def test_unverified_st_not_backfilled_and_repair_clamps_polluted_rows(tmp_path: Path) -> None:
+    from research.backtest_data.regime_backfill import repair_unverified_historical_st_intervals
+
+    quotes_db = tmp_path / "quotes_polluted.db"
+    _seed_quotes_db(quotes_db)
+
+    # Fresh backfill without events must NOT project current ST back to listed_date
+    res = sync_security_state_intervals(quotes_db)
+    assert res["status"] == "success"
+    with sqlite3.connect(str(quotes_db)) as conn:
+        conn.row_factory = sqlite3.Row
+        row = dict(
+            conn.execute(
+                "SELECT valid_from, availability_quality, confidence FROM security_state_interval_revisions "
+                "WHERE instrument_id = 'BBB_ST.SZ'"
+            ).fetchone()
+        )
+    assert row["valid_from"] == "2026-01-05"
+    assert row["valid_from"] != "2015-03-02"
+    assert row["availability_quality"] == "current_master_snapshot_only"
+
+    # Inject a legacy IPO-backfilled ST row and verify repair clamps it idempotently
+    with sqlite3.connect(str(quotes_db)) as conn:
+        conn.execute(
+            "INSERT INTO security_state_interval_revisions ("
+            "interval_revision_id, interval_key, instrument_id, state, "
+            "valid_from, valid_to_exclusive, decision_available_at, "
+            "availability_quality, confidence, status, input_event_ids_json, "
+            "evidence_json, semantic_hash, created_at"
+            ") VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?)",
+            (
+                "ssi_legacy_polluted",
+                "ZZZ_ST.SH:1997-06-06",
+                "ZZZ_ST.SH",
+                "st",
+                "1997-06-06",
+                None,
+                "2027-01-02T00:15:42+08:00",
+                "local_master_backfilled_not_pit_verified",
+                "medium_master_baseline",
+                "confirmed",
+                "[]",
+                '{"source":"regime_backfill.v1"}',
+                "old_hash",
+                "2027-01-02T12:00:00+08:00",
+            ),
+        )
+        conn.commit()
+
+    dry = repair_unverified_historical_st_intervals(quotes_db, dry_run=True)
+    assert dry["matched"] == 1
+    assert dry["updated"] == 1
+    assert dry["remaining_polluted"] == 1
+
+    applied = repair_unverified_historical_st_intervals(quotes_db, dry_run=False)
+    assert applied["matched"] == 1
+    assert applied["updated"] == 1
+    assert applied["remaining_polluted"] == 0
+
+    with sqlite3.connect(str(quotes_db)) as conn:
+        conn.row_factory = sqlite3.Row
+        repaired = dict(
+            conn.execute(
+                "SELECT valid_from, interval_key, availability_quality FROM security_state_interval_revisions "
+                "WHERE interval_revision_id = 'ssi_legacy_polluted'"
+            ).fetchone()
+        )
+    assert repaired["valid_from"] == "2027-01-02"
+    assert repaired["interval_key"] == "ZZZ_ST.SH:2027-01-02"
+    assert repaired["availability_quality"] == "current_master_snapshot_only"
+
+    # Re-running is idempotent
+    rerun = repair_unverified_historical_st_intervals(quotes_db, dry_run=False)
+    assert rerun["matched"] == 0
+    assert rerun["updated"] == 0

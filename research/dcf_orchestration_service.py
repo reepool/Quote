@@ -10,6 +10,7 @@ from __future__ import annotations
 import asyncio
 import hashlib
 import json
+import logging
 import math
 from copy import deepcopy
 from datetime import date, datetime, timedelta, timezone
@@ -20,6 +21,8 @@ from research.dcf_context_assembler import DcfContextAssembler
 from utils.bounded_cache import BoundedTTLCache
 from utils.code_utils import convert_to_database_format
 from utils.date_utils import get_shanghai_time
+
+logger = logging.getLogger(__name__)
 
 
 class DcfOrchestrationService:
@@ -329,6 +332,7 @@ class DcfOrchestrationService:
             )
 
         extended_multiples: Dict[str, Any] = {}
+        extended_multiples_error: Optional[str] = None
         if subject_row is not None and hasattr(storage, "get_financial_statement_bundles"):
             try:
                 fin_hist = await self._to_thread(self._run_financial_storage_call, storage, "get_financial_statement_bundles", normalized_id, include_statements=True, limit=24)
@@ -351,8 +355,10 @@ class DcfOrchestrationService:
                         pe_ttm=subject_row.get("pe_ttm") or subject_row.get("pe_ratio"),
                         financial_history=pit_hist, corporate_action_rows=corp_rows, as_of_date=rel_cutoff,
                     )
-            except Exception:
+            except Exception as exc:
                 extended_multiples = {}
+                extended_multiples_error = f"{exc.__class__.__name__}: {exc}"
+                logger.warning("extended relative multiples failed for %s: %s", normalized_id, extended_multiples_error)
 
         result = valuation_service.build_relative_valuation(
             instrument=instrument,
@@ -361,6 +367,10 @@ class DcfOrchestrationService:
             peer_rows=peer_rows,
             extended_multiples=extended_multiples,
         )
+        if extended_multiples_error is not None:
+            diag = result.setdefault("diagnostics", {})
+            if isinstance(diag, dict):
+                diag["extended_multiples_error"] = extended_multiples_error
         result["as_of_date"] = target_as_of or subject_val_date
         result["valuation_date"] = subject_val_date
         peer_dates = [
@@ -395,7 +405,7 @@ class DcfOrchestrationService:
             )
             if not sw_idx and bm_field and alias_field:
                 sw_idx = await self.context_assembler.resolve_historical_sw_index_code(
-                    storage, industry_membership, bm_field
+                    storage, industry_membership, bm_field, as_of_date=target_as_of
                 ) or ""
             if sw_idx and hasattr(storage, "list_industry_index_analysis_daily"):
                 rows = await self._to_thread(
@@ -1153,135 +1163,61 @@ class DcfOrchestrationService:
         module_cfg = self.research_config.modules.get("valuation", {})
         if not module_cfg.get("enabled", False):
             raise RuntimeError("research valuation module is disabled")
-
-        from research.professional_dcf import ProfessionalDcfEngine
-
-        engine = ProfessionalDcfEngine(
-            module_cfg.get("dcf", {}).get("professional")
-            or module_cfg.get("professional_dcf")
-            or module_cfg.get("dcf")
-        )
-        return {"model_profiles": engine.list_model_profiles()}
+        from research.dcf_readiness_service import build_dcf_model_profiles_payload
+        return build_dcf_model_profiles_payload(module_cfg)
 
     async def get_research_dcf_input_gaps(
-        self,
-        instrument_id: str,
-        *,
-        model_profile: str = "nonfinancial_fcff.v1",
-        valuation_date: Optional[str] = None,
+        self, instrument_id: str, *, model_profile: str = "nonfinancial_fcff.v1", valuation_date: Optional[str] = None,
     ) -> Optional[Dict[str, Any]]:
         """读取专业 DCF 输入缺口（与 DCF 估值共享统一富集管线）。"""
         storage = self._require_research_storage()
         module_cfg = self.research_config.modules.get("valuation", {})
         if not module_cfg.get("enabled", False):
             raise RuntimeError("research valuation module is disabled")
-
         normalized_id = convert_to_database_format(instrument_id)
         instrument = await self.db_ops.get_instrument_by_id(normalized_id)
         if not instrument:
             return None
-        target_valuation_date = str(
-            valuation_date or get_shanghai_time().date().isoformat()
-        )[:10]
+        target_valuation_date = str(valuation_date or get_shanghai_time().date().isoformat())[:10]
         prepared = await self._prepare_dcf_context(
-            storage,
-            instrument,
-            normalized_id,
-            target_valuation_date=target_valuation_date,
-            historical_request=valuation_date is not None,
-            allow_empty_bundle=True,
+            storage, instrument, normalized_id, target_valuation_date=target_valuation_date,
+            historical_request=valuation_date is not None, allow_empty_bundle=True,
         )
         assert prepared is not None
         instrument, financial_bundle, _, _ = prepared
-
-        from research.professional_dcf import ProfessionalDcfEngine
-
-        engine = ProfessionalDcfEngine(
-            module_cfg.get("dcf", {}).get("professional")
-            or module_cfg.get("professional_dcf")
-            or module_cfg.get("dcf")
-        )
-        return engine.build_input_gaps(
-            instrument=instrument,
-            financial_bundle=financial_bundle,
-            model_profile=model_profile,
+        from research.dcf_readiness_service import build_dcf_input_gaps_payload
+        return build_dcf_input_gaps_payload(
+            module_cfg, instrument=instrument, financial_bundle=financial_bundle, model_profile=model_profile,
         )
 
     async def get_research_dcf_readiness(
-        self,
-        instrument_id: str,
-        *,
-        valuation_date: Optional[str] = None,
+        self, instrument_id: str, *, valuation_date: Optional[str] = None,
     ) -> Optional[Dict[str, Any]]:
-        """读取单公司专业 DCF profile readiness（与 DCF 估值共享统一富集管线）。"""
+        """读取单公司专业 DCF 四层 profile readiness（与 DCF 估值共享统一富集管线）。"""
         storage = self._require_research_storage()
         module_cfg = self.research_config.modules.get("valuation", {})
         if not module_cfg.get("enabled", False):
             raise RuntimeError("research valuation module is disabled")
-
         normalized_id = convert_to_database_format(instrument_id)
         instrument = await self.db_ops.get_instrument_by_id(normalized_id)
         if not instrument:
             return None
-        target_valuation_date = str(
-            valuation_date or get_shanghai_time().date().isoformat()
-        )[:10]
+        target_valuation_date = str(valuation_date or get_shanghai_time().date().isoformat())[:10]
         prepared = await self._prepare_dcf_context(
-            storage,
-            instrument,
-            normalized_id,
-            target_valuation_date=target_valuation_date,
-            historical_request=valuation_date is not None,
-            allow_empty_bundle=True,
+            storage, instrument, normalized_id, target_valuation_date=target_valuation_date,
+            historical_request=valuation_date is not None, allow_empty_bundle=True,
         )
         assert prepared is not None
         instrument, financial_bundle, _, _ = prepared
-
+        from research.dcf_readiness_service import build_dcf_readiness_payload
         from research.professional_dcf import ProfessionalDcfEngine
-
         engine = ProfessionalDcfEngine(
-            module_cfg.get("dcf", {}).get("professional")
-            or module_cfg.get("professional_dcf")
-            or module_cfg.get("dcf")
+            module_cfg.get("dcf", {}).get("professional") or module_cfg.get("professional_dcf") or module_cfg.get("dcf")
         )
-        profile_rows = []
-        for profile in engine.list_model_profiles():
-            profile_name = profile["model_profile"]
-            gaps = engine.build_input_gaps(
-                instrument=instrument,
-                financial_bundle=financial_bundle,
-                model_profile=profile_name,
-            )
-            implementation_status = profile.get("implementation_status", "unknown")
-            blockers = [f"missing_{item['field']}" for item in gaps["missing_fields"]]
-            if implementation_status != "implemented":
-                blockers.append("model_profile_not_implemented")
-            profile_rows.append(
-                {
-                    "model_profile": profile_name,
-                    "implementation_status": implementation_status,
-                    "supported_company_types": profile.get("supported_company_types", []),
-                    "ready": gaps["ready"] and implementation_status == "implemented",
-                    "missing_fields": gaps["missing_fields"],
-                    "blockers": blockers,
-                    "warnings": [] if implementation_status == "implemented" else ["guardrail_only"],
-                }
-            )
-
-        return {
-            "instrument_id": instrument.get("instrument_id", normalized_id),
-            "symbol": instrument.get("symbol"),
-            "exchange": instrument.get("exchange"),
-            "ready": any(item["ready"] for item in profile_rows),
-            "profiles": profile_rows,
-            "coverage_diagnostics": {
-                "profile_count": len(profile_rows),
-                "implemented_profile_count": sum(
-                    1 for item in profile_rows if item["implementation_status"] == "implemented"
-                ),
-                "ready_profile_count": sum(1 for item in profile_rows if item["ready"]),
-            },
-        }
+        return build_dcf_readiness_payload(
+            engine, instrument=instrument, normalized_id=normalized_id,
+            financial_bundle=financial_bundle, valuation_date=target_valuation_date,
+        )
 
     async def get_research_dcf_v2_valuation(
         self, instrument_id: str, *, valuation_date: Optional[str] = None,
@@ -1318,7 +1254,7 @@ class DcfOrchestrationService:
         engine = InstitutionalDcfV2Engine(dcf_cfg)
         extra_ov: Dict[str, Any] = {**dict(overrides or {}), "valuation_date": target_valuation_date, "business_profile_context": business_profile_context}
         if request_payload is not None:
-            for exp_key in ("risk_free_rate", "beta"):
+            for exp_key in ("risk_free_rate", "beta", "cost_of_equity"):
                 if request_payload.get(exp_key) is not None and exp_key not in extra_ov:
                     extra_ov[exp_key] = request_payload[exp_key]
         await self._attach_dcf_market_inputs(
@@ -1331,10 +1267,9 @@ class DcfOrchestrationService:
             extra_ov,
         )
         if extra_ov.get("commodity_cycle_context") is None:
+            allow_derived = bool(((request_payload or {}).get("sector_overrides") or {}).get("allow_derived_commodity_exposures", False))
             cyc_ctx = await self.context_assembler.resolve_cyclical_commodity_context(
-                normalized_id,
-                valuation_date=target_valuation_date,
-                business_profile_context=business_profile_context,
+                normalized_id, valuation_date=target_valuation_date, business_profile_context=business_profile_context, allow_derived=allow_derived,
             )
             if cyc_ctx is not None:
                 extra_ov["commodity_cycle_context"] = cyc_ctx
@@ -1348,85 +1283,19 @@ class DcfOrchestrationService:
         return result
 
     async def _attach_dcf_market_inputs(
-        self,
-        storage: Any,
-        module_cfg: Dict[str, Any],
-        normalized_id: str,
-        instrument: Dict[str, Any],
-        financial_bundle: Dict[str, Any],
-        target_valuation_date: str,
-        overrides: Dict[str, Any],
+        self, storage: Any, module_cfg: Dict[str, Any], normalized_id: str,
+        instrument: Dict[str, Any], financial_bundle: Dict[str, Any],
+        target_valuation_date: str, overrides: Dict[str, Any],
     ) -> None:
-        """Attach PIT local Treasury risk-free rate and quality-gated Beta shared by DCF v1 & v2."""
-        if overrides.get("risk_free_rate") is None:
-            get_rf_ctx = self._hook(
-                "_get_dcf_risk_free_rate_context",
-                self.context_assembler._get_dcf_risk_free_rate_context,
-            )
-            risk_free_rate_context = await get_rf_ctx(
-                storage,
-                valuation_date=target_valuation_date,
-                exchange=instrument.get("exchange"),
-                currency=str(financial_bundle.get("currency") or "CNY"),
-            )
-            if risk_free_rate_context and risk_free_rate_context.get("value") is not None:
-                overrides["risk_free_rate"] = risk_free_rate_context["value"]
-                overrides["risk_free_rate_source"] = risk_free_rate_context.get("source")
-                overrides["risk_free_rate_source_profile"] = risk_free_rate_context.get(
-                    "source_profile"
-                )
-                overrides["risk_free_rate_quality_flag"] = risk_free_rate_context.get(
-                    "quality_flag"
-                )
-                overrides["risk_free_rate_as_of_date"] = risk_free_rate_context.get("as_of_date")
-                overrides["risk_free_rate_last_updated_at"] = risk_free_rate_context.get(
-                    "last_updated_at"
-                )
-                overrides["risk_free_rate_lineage_hash"] = risk_free_rate_context.get(
-                    "lineage_hash"
-                )
-                overrides["risk_free_rate_metadata"] = risk_free_rate_context
-        dcf_beta_cfg = module_cfg.get("dcf", {}).get("beta", {})
-        if overrides.get("beta") is None and dcf_beta_cfg.get("enabled", True):
-            beta_hook = self._hooks.get("get_research_beta")
-            beta_payload = None
-            if callable(beta_hook):
-                try:
-                    beta_payload = await beta_hook(
-                        normalized_id,
-                        benchmark_family=dcf_beta_cfg.get("benchmark_family", "market_default"),
-                        benchmark_instrument_id=dcf_beta_cfg.get("benchmark_instrument_id"),
-                        window_days=int(dcf_beta_cfg.get("window_days", 252)),
-                        as_of_date=date.fromisoformat(target_valuation_date),
-                        include_details=False,
-                    )
-                except RuntimeError:
-                    beta_payload = None
-            if beta_payload:
-                beta_result = next(
-                    (
-                        item
-                        for item in beta_payload.get("items", [])
-                        if item.get("status") == "success" and item.get("beta") is not None
-                    ),
-                    None,
-                )
-                if beta_result:
-                    overrides["beta"] = float(beta_result["beta"])
-                    overrides["beta_source"] = "beta_on_demand"
-                    overrides["beta_quality_flag"] = beta_result.get("quality_flag")
-                    overrides["beta_interpretation_flags"] = (
-                        beta_result.get("interpretation_flags") or []
-                    )
-                    overrides["beta_r_squared"] = beta_result.get("r_squared")
-                    overrides["beta_p_value"] = beta_result.get("p_value_beta")
-                    overrides["beta_benchmark"] = {
-                        "benchmark_family": beta_result.get("benchmark_family"),
-                        "benchmark_instrument_id": beta_result.get("benchmark_instrument_id"),
-                        "benchmark_name": beta_result.get("benchmark_name"),
-                        "window_days": beta_result.get("window_days"),
-                        "as_of_date": beta_result.get("as_of_date"),
-                    }
+        """Delegate shared PIT risk-free rate and Beta attachment to ``research.dcf_readiness_service``."""
+        from research.dcf_readiness_service import attach_dcf_market_inputs
+        await attach_dcf_market_inputs(
+            storage=storage, module_cfg=module_cfg, normalized_id=normalized_id,
+            instrument=instrument, financial_bundle=financial_bundle,
+            target_valuation_date=target_valuation_date, overrides=overrides,
+            get_rf_ctx=self._hook("_get_dcf_risk_free_rate_context", self.context_assembler._get_dcf_risk_free_rate_context),
+            beta_hook=self._hooks.get("get_research_beta"),
+        )
 
     async def get_research_financial_quality(
         self, instrument_id: str, *, as_of_date: Optional[str] = None, is_financial: Optional[bool] = None,

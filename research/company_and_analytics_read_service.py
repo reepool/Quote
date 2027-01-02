@@ -1149,11 +1149,19 @@ class CompanyAndAnalyticsReadService:
                     break
                 current_code = str(node.get("parent_code") or "")
         if not sw_index_code and sw_l2_name:
-            lookup_fn = (
-                self._hook("lookup_research_beta_industry_index_code_by_name")
-                or self._lookup_research_beta_industry_index_code_by_name
-            )
-            sw_index_code = await asyncio.to_thread(lookup_fn, sw_l2_name)
+            custom_lookup = self._hook("lookup_research_beta_industry_index_code_by_name")
+            if callable(custom_lookup):
+                sw_index_code = await asyncio.to_thread(custom_lookup, sw_l2_name)
+            else:
+                from research.dcf_cyclical_context import lookup_sw_index_code_by_name
+
+                sw_index_code = await asyncio.to_thread(
+                    lookup_sw_index_code_by_name,
+                    storage,
+                    sw_l2_name,
+                    target_level=2,
+                    as_of_date=None if as_of_date is None else as_of_date.isoformat(),
+                )
         if not sw_index_code:
             return {
                 "benchmark_family": "industry_sw_l2",
@@ -1175,28 +1183,17 @@ class CompanyAndAnalyticsReadService:
             "as_of_date": None if as_of_date is None else as_of_date.isoformat(),
         }
 
-    def _lookup_research_beta_industry_index_code_by_name(self, sw_l2_name: str) -> Optional[str]:
-        storage = self._optional_research_storage()
-        if storage is None:
-            return None
-        normalized = str(sw_l2_name or "").replace("Ⅱ", "").replace("II", "").strip()
-        if not normalized:
-            return None
-        with storage.get_connection() as conn:
-            storage._apply_pragmas(conn)
-            row = conn.execute(
-                """
-                SELECT sw_index_code
-                FROM industry_index_analysis_daily
-                WHERE sw_index_name = ?
-                   OR REPLACE(REPLACE(sw_index_name, 'Ⅱ', ''), 'II', '') = ?
-                GROUP BY sw_index_code
-                ORDER BY COUNT(*) DESC
-                LIMIT 1
-                """,
-                (sw_l2_name, normalized),
-            ).fetchone()
-        return None if row is None else str(row["sw_index_code"])
+    def _lookup_research_beta_industry_index_code_by_name(
+        self, sw_l2_name: str, *, as_of_date: Optional[str] = None
+    ) -> Optional[str]:
+        from research.dcf_cyclical_context import lookup_sw_index_code_by_name
+
+        return lookup_sw_index_code_by_name(
+            self._optional_research_storage(),
+            sw_l2_name,
+            target_level=2,
+            as_of_date=as_of_date,
+        )
 
     async def _get_research_beta_benchmark_quotes(
         self,

@@ -45,7 +45,7 @@ def _iso_date_prefix(value: Any) -> Optional[str]:
 
 def _load_st_intervals_map(
     conn: sqlite3.Connection,
-) -> Dict[str, Tuple[List[str], List[Tuple[str, Optional[str], str]]]]:
+) -> Dict[str, Tuple[List[str], List[Tuple[str, Optional[str], str, str, Optional[str]]]]]:
     """Load latest confirmed security-state intervals keyed by instrument_id."""
     if not _table_exists(conn, "security_state_interval_revisions"):
         return {}
@@ -57,6 +57,8 @@ def _load_st_intervals_map(
                 state,
                 valid_from,
                 valid_to_exclusive,
+                availability_quality,
+                decision_available_at,
                 status,
                 ROW_NUMBER() OVER (
                     PARTITION BY interval_key
@@ -65,19 +67,22 @@ def _load_st_intervals_map(
             FROM security_state_interval_revisions
             WHERE status = 'confirmed'
         )
-        SELECT instrument_id, valid_from, valid_to_exclusive, state
+        SELECT instrument_id, valid_from, valid_to_exclusive, state,
+               availability_quality, decision_available_at
         FROM ranked
         WHERE revision_rank = 1
         ORDER BY instrument_id, valid_from ASC
         """
     ).fetchall()
-    grouped: Dict[str, List[Tuple[str, Optional[str], str]]] = {}
+    grouped: Dict[str, List[Tuple[str, Optional[str], str, str, Optional[str]]]] = {}
     for row in rows:
         grouped.setdefault(str(row["instrument_id"]), []).append(
             (
                 str(row["valid_from"]),
                 str(row["valid_to_exclusive"]) if row["valid_to_exclusive"] else None,
                 str(row["state"]),
+                str(row["availability_quality"] or ""),
+                str(row["decision_available_at"])[:10] if row["decision_available_at"] else None,
             )
         )
     return {
@@ -86,11 +91,16 @@ def _load_st_intervals_map(
     }
 
 
+_UNVERIFIED_ST_QUALITIES = frozenset(
+    {"local_master_backfilled_not_pit_verified", "current_master_snapshot_only"}
+)
+
+
 def _resolve_is_st_for_date(
     instrument_id: str,
     trade_date: str,
     *,
-    intervals_map: Mapping[str, Tuple[List[str], List[Tuple[str, Optional[str], str]]]],
+    intervals_map: Mapping[str, Tuple[List[str], List[Tuple[str, Optional[str], str, str, Optional[str]]]]],
     current_obs: Mapping[str, str],
     inst_meta: Mapping[str, Any],
 ) -> Tuple[bool, str]:
@@ -99,8 +109,14 @@ def _resolve_is_st_for_date(
         starts, items = entry
         idx = bisect_right(starts, trade_date) - 1
         if idx >= 0:
-            valid_from, valid_to_excl, state = items[idx]
+            valid_from, valid_to_excl, state, aq, avail_date = items[idx]
             if valid_from <= trade_date and (valid_to_excl is None or valid_to_excl > trade_date):
+                if (
+                    "ST" in state.upper()
+                    and aq in _UNVERIFIED_ST_QUALITIES
+                    and (not avail_date or trade_date < avail_date)
+                ):
+                    return False, "unverified_st_interval_rejected"
                 return ("ST" in state.upper()), "security_state_interval"
     if instrument_id in current_obs:
         return ("ST" in current_obs[instrument_id].upper()), "current_observation"
@@ -533,19 +549,25 @@ def _build_intervals_for_instrument(
                 )
             )
     else:
-        anchor = listed_date or obs_at[:10]
-        if delisted_date and delisted_date > anchor:
-            pre_state = "st" if current_state == "st" else "normal"
+        obs_date = obs_at[:10]
+        if current_state == "st":
+            # Never project an unverified current ST snapshot backward to listed_date.
             segments.append(
-                (anchor, delisted_date, pre_state, obs_at, "local_master_backfilled_not_pit_verified", "medium_master_baseline", [])
-            )
-            segments.append(
-                (delisted_date, None, "delisted", f"{delisted_date}T09:00:00+08:00", "local_instrument_delisted_date", "high_exchange_master", [])
+                (obs_date, None, "st", obs_at, "current_master_snapshot_only", "current_snapshot_only", [])
             )
         else:
-            segments.append(
-                (anchor, None, current_state, obs_at, "local_master_backfilled_not_pit_verified", "medium_master_baseline", [])
-            )
+            anchor = listed_date or obs_date
+            if delisted_date and delisted_date > anchor:
+                segments.append(
+                    (anchor, delisted_date, "normal", obs_at, "local_master_backfilled_not_pit_verified", "medium_master_baseline", [])
+                )
+                segments.append(
+                    (delisted_date, None, "delisted", f"{delisted_date}T09:00:00+08:00", "local_instrument_delisted_date", "high_exchange_master", [])
+                )
+            else:
+                segments.append(
+                    (anchor, None, current_state, obs_at, "local_master_backfilled_not_pit_verified", "medium_master_baseline", [])
+                )
 
     if delisted_date and segments and segments[-1][2] != "delisted" and segments[-1][0] < delisted_date:
         last_start, _last_end, last_state, last_avail, last_aq, last_conf, last_eids = segments[-1]
@@ -737,11 +759,161 @@ def sync_security_state_intervals(
     }
 
 
+def repair_unverified_historical_st_intervals(
+    quotes_db_path: str | Path,
+    *,
+    dry_run: bool = False,
+) -> Dict[str, Any]:
+    """Clamp unverified IPO-backfilled ST intervals forward to their observation date."""
+    qpath = Path(quotes_db_path)
+    if not qpath.is_file():
+        return {
+            "stage": "repair_unverified_historical_st_intervals",
+            "status": "unavailable",
+            "blockers": ["quotes_database_missing"],
+            "matched": 0,
+            "updated": 0,
+            "skipped_collisions": 0,
+        }
+    conn = sqlite3.connect(str(qpath), timeout=60.0)
+    conn.row_factory = sqlite3.Row
+    try:
+        if not _table_exists(conn, "security_state_interval_revisions"):
+            return {
+                "stage": "repair_unverified_historical_st_intervals",
+                "status": "unavailable",
+                "blockers": ["security_state_interval_revisions_missing"],
+                "matched": 0,
+                "updated": 0,
+                "skipped_collisions": 0,
+            }
+        rows = conn.execute(
+            """
+            SELECT interval_revision_id, interval_key, instrument_id, state,
+                   valid_from, valid_to_exclusive, decision_available_at,
+                   availability_quality, confidence, status,
+                   input_event_ids_json, evidence_json
+            FROM security_state_interval_revisions
+            WHERE state = 'st'
+              AND availability_quality = 'local_master_backfilled_not_pit_verified'
+              AND decision_available_at IS NOT NULL
+              AND length(decision_available_at) >= 10
+              AND valid_from < substr(decision_available_at, 1, 10)
+            ORDER BY instrument_id ASC, valid_from ASC
+            """
+        ).fetchall()
+        matched = len(rows)
+        updated = 0
+        skipped_collisions = 0
+        sample_changes: List[Dict[str, Any]] = []
+        for srow in rows:
+            row = dict(srow)
+            inst_id = str(row["instrument_id"])
+            old_from = str(row["valid_from"])
+            new_from = str(row["decision_available_at"])[:10]
+            new_key = f"{inst_id}:{new_from}"
+            collision = conn.execute(
+                """
+                SELECT 1 FROM security_state_interval_revisions
+                WHERE instrument_id = ?
+                  AND valid_from = ?
+                  AND interval_revision_id != ?
+                LIMIT 1
+                """,
+                (inst_id, new_from, row["interval_revision_id"]),
+            ).fetchone()
+            if collision is not None:
+                skipped_collisions += 1
+                continue
+            try:
+                input_eids = json.loads(row["input_event_ids_json"] or "[]")
+            except json.JSONDecodeError:
+                input_eids = []
+            try:
+                evidence = json.loads(row["evidence_json"] or "{}")
+            except json.JSONDecodeError:
+                evidence = {}
+            if isinstance(evidence, dict):
+                evidence["repaired_from_valid_from"] = old_from
+                evidence["repaired_from_quality"] = row["availability_quality"]
+                evidence["repair_rule"] = "clamp_unverified_st_to_decision_available_at"
+            full_payload = {
+                "interval_revision_id": row["interval_revision_id"],
+                "interval_key": new_key,
+                "instrument_id": inst_id,
+                "state": row["state"],
+                "valid_from": new_from,
+                "valid_to_exclusive": row["valid_to_exclusive"],
+                "decision_available_at": row["decision_available_at"],
+                "availability_quality": "current_master_snapshot_only",
+                "confidence": "current_snapshot_only",
+                "status": row["status"],
+                "input_event_ids": input_eids,
+                "evidence": evidence,
+            }
+            new_hash = semantic_hash(full_payload)
+            if len(sample_changes) < 5:
+                sample_changes.append(
+                    {
+                        "instrument_id": inst_id,
+                        "old_valid_from": old_from,
+                        "new_valid_from": new_from,
+                        "old_key": row["interval_key"],
+                        "new_key": new_key,
+                    }
+                )
+            if not dry_run:
+                conn.execute(
+                    """
+                    UPDATE security_state_interval_revisions
+                    SET valid_from = ?,
+                        interval_key = ?,
+                        availability_quality = 'current_master_snapshot_only',
+                        confidence = 'current_snapshot_only',
+                        evidence_json = ?,
+                        semantic_hash = ?
+                    WHERE interval_revision_id = ?
+                    """,
+                    (
+                        new_from,
+                        new_key,
+                        _json(evidence),
+                        new_hash,
+                        row["interval_revision_id"],
+                    ),
+                )
+            updated += 1
+        if not dry_run and updated:
+            conn.commit()
+        remaining = conn.execute(
+            """
+            SELECT COUNT(*) FROM security_state_interval_revisions
+            WHERE state = 'st'
+              AND availability_quality = 'local_master_backfilled_not_pit_verified'
+              AND decision_available_at IS NOT NULL
+              AND length(decision_available_at) >= 10
+              AND valid_from < substr(decision_available_at, 1, 10)
+            """
+        ).fetchone()[0]
+        return {
+            "stage": "repair_unverified_historical_st_intervals",
+            "status": "dry_run" if dry_run else "success",
+            "matched": matched,
+            "updated": updated,
+            "skipped_collisions": skipped_collisions,
+            "remaining_polluted": int(remaining),
+            "sample_changes": sample_changes,
+        }
+    finally:
+        conn.close()
+
+
 __all__ = [
     "DERIVED_PRICE_LIMIT_AVAILABILITY_QUALITY",
     "DERIVED_PRICE_LIMIT_SOURCE",
     "DERIVED_PRICE_LIMIT_SOURCE_PROFILE",
     "SECURITY_INTERVAL_AVAILABILITY_QUALITY",
+    "repair_unverified_historical_st_intervals",
     "sync_derived_price_limit_revisions",
     "sync_security_state_intervals",
 ]

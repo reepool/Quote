@@ -84,6 +84,7 @@ class PositionSizingResult(BaseModel):
     model_config = ConfigDict(extra="allow")
 
     method: str
+    signal_mode: Optional[str] = None
     target_weights: Dict[str, float]
     raw_weights: Dict[str, float]
     cash_weight: float

@@ -108,6 +108,9 @@ class SectorOverrides(BaseModel):
     contract_liabilities: Optional[float] = Field(default=None, ge=0.0)
     midcycle_operating_margin: Optional[float] = Field(default=None, ge=-0.5, le=0.9)
     commodity_price_change_pct: Optional[float] = Field(default=None, ge=-0.9, le=5.0)
+    allow_derived_commodity_exposures: bool = False
+    commodity_margin_pass_through: float = Field(default=0.35, ge=0.0, le=1.0)
+    cycle_reversion_strength: float = Field(default=0.16, ge=0.0, le=0.5)
     dividend_payout_ratio: Optional[float] = Field(default=None, ge=0.0, le=1.5)
     segments: Optional[List[HoldcoSegmentInput]] = None
     corporate_overhead_annual: Optional[float] = Field(default=None, ge=0.0)
@@ -126,6 +129,7 @@ class DcfV2Request(BaseModel):
     model_strategy: str = "auto"
     scenario_set: Literal["standard", "downside_only"] = "standard"
     discount_rate: Optional[float] = Field(default=None, gt=0.0, lt=1.0)
+    cost_of_equity: Optional[float] = Field(default=None, gt=0.0, lt=0.5)
     risk_free_rate: Optional[float] = Field(default=None, ge=-0.05, lt=0.5)
     beta: Optional[float] = Field(default=None, gt=-5.0, lt=10.0)
     equity_risk_premium: Optional[float] = Field(default=None, gt=0.0, lt=0.5)

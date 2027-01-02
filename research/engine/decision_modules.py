@@ -56,6 +56,9 @@ class ConditionalEventModuleInput(BaseModel):
 class ConditionalEventModuleConfig(BaseModel):
     model_config = ConfigDict(extra="forbid")
     horizon_days: int = Field(default=20, ge=1)
+    horizon_unit: Literal["trading_days", "calendar_days"] = "trading_days"
+    trading_dates: Optional[List[str]] = None
+    exchange: str = "SSE"
     min_separation_days: Optional[int] = Field(default=None, ge=0)
     confidence_level: float = Field(default=0.95, gt=0.5, lt=0.99999)
     min_samples: int = Field(default=20, ge=1)
@@ -85,13 +88,17 @@ class ConditionalEventProbabilityModule(ResearchModule):
         *,
         services: Optional[Dict[str, Any]] = None,
     ) -> ModuleExecutionResult:
-        del services
         assert isinstance(inputs, ConditionalEventModuleInput)
         assert isinstance(config, ConditionalEventModuleConfig)
+        quotes_db_path = (services or {}).get("quotes_db_path")
         req = ConditionalEventRequest(
             as_of_date=context.as_of_date[:10],
             observations=inputs.observations,
             horizon_days=config.horizon_days,
+            horizon_unit=config.horizon_unit,
+            trading_dates=config.trading_dates,
+            quotes_db_path=str(quotes_db_path) if quotes_db_path else None,
+            exchange=config.exchange,
             min_separation_days=config.min_separation_days,
             confidence_level=config.confidence_level,
             min_samples=config.min_samples,
@@ -372,17 +379,39 @@ class MacroAndMarketRegimeModule(ResearchModule):
         readiness_status = "production_ready"
         is_ready = True
         if limit_res is not None:
+            has_macro = bool((payload.get("macro_regime") or {}).get("snapshots"))
             if "trade_date_after_as_of_date" in limit_res.warnings:
                 status = "unavailable"
                 blockers.append("trade_date_after_as_of_date")
                 readiness_status = "unavailable"
                 is_ready = False
-            elif limit_res.status == "unavailable":
-                blockers.append("price_limit_unavailable")
-                has_macro = bool((payload.get("macro_regime") or {}).get("snapshots"))
+            elif "ohlc_violates_computed_price_limit" in limit_res.warnings:
+                blockers.append("ohlc_violates_computed_price_limit")
                 status = "partial" if has_macro else "unavailable"
                 readiness_status = "research_ready" if status == "partial" else "unavailable"
                 is_ready = False
+            elif "historical_st_state_unavailable" in limit_res.warnings:
+                blockers.append("historical_st_state_unavailable")
+                status = "partial" if has_macro else "unavailable"
+                readiness_status = "research_ready" if status == "partial" else "unavailable"
+                is_ready = False
+            elif limit_res.status == "unavailable":
+                blockers.append("price_limit_unavailable")
+                status = "partial" if has_macro else "unavailable"
+                readiness_status = "research_ready" if status == "partial" else "unavailable"
+                is_ready = False
+            elif (
+                limit_res.availability_quality != "authoritative_revision"
+                and any(
+                    w in limit_res.warnings
+                    for w in (
+                        "st_status_from_current_instrument_master",
+                        "historical_st_unverified",
+                        "security_state_revision_missing_fallback_used",
+                    )
+                )
+            ):
+                readiness_status = "research_ready"
 
         return ModuleExecutionResult(
             module_id=self.module_id,

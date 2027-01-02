@@ -345,6 +345,7 @@ def run_monte_carlo(
             "edges": [float(x) for x in edges],
             "counts": [int(x) for x in counts],
         },
+        "sampled_drivers": list(base_drivers.keys()),
     }
 
 
