@@ -690,6 +690,30 @@ def test_nodriver_start_failure_raises_after_retries_exhausted(monkeypatch):
     assert len(state["kill_calls"]) == 2
 
 
+def test_nodriver_async_start_passes_background_and_component_update_disable_flags(monkeypatch):
+    captured_kwargs = {}
+
+    async def fake_start_with_reclaim(**kwargs):
+        captured_kwargs.update(kwargs)
+        return _FakeStartBrowser(), None
+
+    monkeypatch.setitem(sys.modules, "nodriver", types.SimpleNamespace(start=lambda **kw: None))
+    monkeypatch.setattr(
+        "research.providers.cninfo_headed_chrome.start_nodriver_with_reclaim",
+        fake_start_with_reclaim,
+    )
+
+    session = _NodriverPageSession(start_retry_attempts=0, start_retry_backoff_seconds=0)
+    try:
+        session.start(HOMEPAGE)
+    finally:
+        session.close()
+
+    args = captured_kwargs.get("browser_args") or []
+    assert "--disable-component-update" in args
+    assert "--disable-background-networking" in args
+
+
 class _FakeStartPage:
     async def evaluate(self, script):
         return "CNInfo"

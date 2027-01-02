@@ -374,3 +374,122 @@ def test_run_storage_lifecycle_check_invokes_alert_callback_and_serializes(tmp_p
     json.dumps(payload)  # Must be JSON-serializable
     assert payload["ok"] is False
     assert payload["disk_headroom"]["ok"] is False
+
+
+@pytest.mark.unit
+def test_prune_skips_nfs_placeholders_and_active_browser_profiles(tmp_path: Path) -> None:
+    data_root = tmp_path / "data"
+    bak_root = data_root / "QuoteBak"
+    now = 1_800_000_000.0
+    old_mtime = now - 30 * 86400.0
+
+    def touch_old(path: Path, content: bytes = b"x") -> Path:
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_bytes(content)
+        os.utime(path, (old_mtime, old_mtime))
+        return path
+
+    # NFS silly-rename placeholder inside an otherwise expired scratch dir
+    nfs_dir = bak_root / "nfs_holder"
+    nfs_file = touch_old(nfs_dir / ".nfs000000000000abcd00000001")
+    expired_sibling = touch_old(nfs_dir / "old.tmp")
+    os.utime(nfs_dir, (old_mtime, old_mtime))
+
+    # Active Chrome profile dir referenced via symlink alias
+    active_profile = bak_root / "uc_cninfo_live"
+    profile_nested = touch_old(active_profile / "Default" / "Cache" / "blob")
+    os.utime(active_profile / "Default" / "Cache", (old_mtime, old_mtime))
+    os.utime(active_profile / "Default", (old_mtime, old_mtime))
+    os.utime(active_profile, (old_mtime, old_mtime))
+    profile_alias = tmp_path / "uc_cninfo_alias"
+    profile_alias.symlink_to(active_profile)
+
+    # Inactive expired profile dir (MUST be removed)
+    stale_profile = bak_root / "uc_cninfo_stale"
+    stale_file = touch_old(stale_profile / "old.bin")
+    os.utime(stale_profile, (old_mtime, old_mtime))
+
+    report = prune_expired_transient_artifacts(
+        data_root,
+        quotebak_root=bak_root,
+        quotebak_scratch_ttl_days=7,
+        dry_run=False,
+        now=now,
+        active_profile_dirs=[profile_alias],
+    )
+
+    assert not report.errors
+    assert nfs_file.exists()
+    assert nfs_dir.exists()
+    assert not expired_sibling.exists()
+    assert profile_nested.exists()
+    assert active_profile.exists()
+    assert not stale_file.exists()
+    assert not stale_profile.exists()
+    assert str(nfs_file) in report.skipped_protected
+    assert str(active_profile) in report.skipped_protected
+
+
+@pytest.mark.unit
+def test_prune_respect_ctime_protects_backdated_mtime_and_ignores_enoent(tmp_path: Path) -> None:
+    import time as time_mod
+
+    data_root = tmp_path / "data"
+    bak_root = data_root / "QuoteBak"
+    old_mtime = time_mod.time() - 30 * 86400.0
+
+    # Newly written file whose mtime is backdated (like ZIP/CRX extraction):
+    # ctime is "now", so respect_ctime=True must retain it while False deletes it.
+    extracted = bak_root / "crx_extract" / "manifest.json"
+    extracted.parent.mkdir(parents=True, exist_ok=True)
+    extracted.write_bytes(b"{}")
+    os.utime(extracted, (old_mtime, old_mtime))
+
+    kept_report = prune_expired_transient_artifacts(
+        data_root,
+        quotebak_root=bak_root,
+        quotebak_scratch_ttl_days=7,
+        dry_run=False,
+        now=None,
+        respect_ctime=True,
+        active_profile_dirs=[],
+    )
+    assert not kept_report.errors
+    assert extracted.exists()
+
+    removed_report = prune_expired_transient_artifacts(
+        data_root,
+        quotebak_root=bak_root,
+        quotebak_scratch_ttl_days=7,
+        dry_run=False,
+        now=None,
+        respect_ctime=False,
+        active_profile_dirs=[],
+    )
+    assert not removed_report.errors
+    assert not extracted.exists()
+
+    # Concurrent FileNotFoundError during unlink must not surface as an alert error.
+    race_file = bak_root / "race.tmp"
+    race_file.parent.mkdir(parents=True, exist_ok=True)
+    race_file.write_bytes(b"tmp")
+    os.utime(race_file, (old_mtime, old_mtime))
+    real_unlink = Path.unlink
+
+    def vanished_unlink(self: Path, missing_ok: bool = False) -> None:
+        if self == race_file:
+            raise FileNotFoundError(str(self))
+        real_unlink(self, missing_ok=missing_ok)
+
+    with patch.object(Path, "unlink", vanished_unlink):
+        race_report = prune_expired_transient_artifacts(
+            data_root,
+            quotebak_root=bak_root,
+            quotebak_scratch_ttl_days=7,
+            dry_run=False,
+            now=None,
+            respect_ctime=False,
+            active_profile_dirs=[],
+        )
+    assert not race_report.errors
+    assert str(race_file) not in race_report.deleted_paths

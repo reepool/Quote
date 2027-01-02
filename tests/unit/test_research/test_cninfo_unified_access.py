@@ -17,8 +17,12 @@ from research.providers.cninfo_headed_chrome import (
     create_cninfo_headed_chrome_access,
 )
 from research.providers.cninfo_http import (
+    _UNSET,
+    _CninfoAccessRuntime,
+    _atexit_close_cninfo_runtime,
     attach_cninfo_access,
     begin_cninfo_access_observation,
+    close_idle_cninfo_headed_chrome,
     reset_cninfo_access_runtime,
     resolve_cninfo_access_mode,
     snapshot_cninfo_access_runtime,
@@ -1096,3 +1100,89 @@ def test_mux_www_still_headed_after_static_document_read():
     assert www.json()["code"] == 200
     assert page.homepage_url == "https://www.cninfo.com.cn/"
     assert snapshot_cninfo_access_runtime()["www_sticky"] is None
+
+
+def test_idle_close_resets_headed_to_unset_preserves_sticky_and_skips_in_flight(monkeypatch):
+    from research.providers import cninfo_http
+
+    reset_cninfo_access_runtime()
+    try:
+        created = []
+
+        def fake_factory():
+            hop = _HeadedHop(outcomes=[_headed_success({"n": len(created) + 1})])
+            created.append(hop)
+            return hop
+
+        monkeypatch.setattr(
+            "research.providers.cninfo_headed_chrome.create_cninfo_headed_chrome_access",
+            fake_factory,
+        )
+        session = _attach(
+            impersonated_request=_CallableHop(),
+            proxy_request=_CallableHop(),
+        )
+        assert session.get(DATA20_URL).json()["n"] == 1
+        assert len(created) == 1
+
+        runtime = cninfo_http._runtime()
+        runtime.static_sticky = "proxy"
+
+        # Must not close while a request is in flight.
+        runtime.in_flight = 1
+        assert close_idle_cninfo_headed_chrome(max_idle_seconds=0.0) is False
+        assert created[0].closed == 0
+        runtime.in_flight = 0
+
+        # Idle close releases Chrome, resets headed to _UNSET (NOT None), and keeps sticky.
+        assert close_idle_cninfo_headed_chrome(max_idle_seconds=0.0) is True
+        assert created[0].closed == 1
+        assert runtime.headed is _UNSET
+        assert runtime.static_sticky == "proxy"
+
+        # Subsequent request recreates headed Chrome cleanly instead of chrome_unavailable.
+        assert session.get(DATA20_URL).json()["n"] == 2
+        assert len(created) == 2
+        assert runtime.headed is created[1]
+    finally:
+        reset_cninfo_access_runtime()
+
+
+def test_idle_timer_fires_and_stop_or_reset_cancels_timer():
+    runtime = _CninfoAccessRuntime(idle_timeout_seconds=0.05)
+    hop = _HeadedHop(outcomes=[])
+    runtime.install_headed(hop)
+    runtime.begin_headed_call()
+    runtime.end_headed_call()
+
+    deadline = time.monotonic() + 1.0
+    while hop.closed == 0 and time.monotonic() < deadline:
+        time.sleep(0.01)
+    assert hop.closed == 1
+    assert runtime.headed is _UNSET
+
+    # stop_headed cancels pending timer cleanly.
+    long_runtime = _CninfoAccessRuntime(idle_timeout_seconds=60.0)
+    long_hop = _HeadedHop(outcomes=[])
+    long_runtime.install_headed(long_hop)
+    long_runtime.begin_headed_call()
+    long_runtime.end_headed_call()
+    assert long_runtime._idle_timer is not None
+    long_runtime.stop_headed()
+    assert long_runtime._idle_timer is None
+    assert long_hop.closed == 1
+
+
+def test_atexit_hook_handles_none_and_closes_active_runtime(monkeypatch):
+    from research.providers import cninfo_http
+
+    reset_cninfo_access_runtime()
+    with cninfo_http._RUNTIME_GUARD:
+        cninfo_http._RUNTIME = None
+    _atexit_close_cninfo_runtime()  # safe no-op when _RUNTIME is None
+
+    hop = _HeadedHop(outcomes=[])
+    cninfo_http._runtime().install_headed(hop)
+    _atexit_close_cninfo_runtime()
+    assert hop.closed == 1
+    reset_cninfo_access_runtime()

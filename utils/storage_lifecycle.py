@@ -7,6 +7,7 @@ import logging
 import os
 import shutil
 import sqlite3
+import stat
 import time
 from dataclasses import asdict, dataclass, field
 from datetime import datetime, timezone
@@ -224,12 +225,32 @@ def _is_within(path: Path, root: Path) -> bool:
         return False
 
 
-def _remove_entry(path: Path, *, is_dir: bool, dry_run: bool, errors: List[str]) -> bool:
+def _effective_timestamp(st: os.stat_result, *, respect_ctime: bool) -> float:
+    return max(st.st_mtime, st.st_ctime) if respect_ctime else st.st_mtime
+
+
+def _normalize_real_paths(paths: Iterable[str | Path]) -> Tuple[Path, ...]:
+    normalized: List[Path] = []
+    seen: set[Path] = set()
+    for raw in paths:
+        try:
+            real = Path(os.path.realpath(raw))
+        except (FileNotFoundError, OSError):
+            continue
+        if real not in seen:
+            seen.add(real)
+            normalized.append(real)
+    return tuple(normalized)
+
+
+def _remove_entry(path: Path, *, is_dir: bool, dry_run: bool, errors: List[str]) -> Optional[bool]:
     if dry_run:
         return True
     try:
         path.rmdir() if is_dir else path.unlink()
         return True
+    except FileNotFoundError:
+        return None
     except OSError as exc:
         errors.append(f"Failed to delete {path}: {exc}")
         return False
@@ -240,8 +261,10 @@ def _prune_directory(
     *,
     allow_root_real: Path,
     protected_roots: Sequence[Path],
+    active_profile_real_dirs: Sequence[Path],
     protected_child_names: frozenset[str],
     cutoff_ts: float,
+    respect_ctime: bool,
     dry_run: bool,
     deleted_paths: List[str],
     skipped_protected: List[str],
@@ -251,26 +274,39 @@ def _prune_directory(
     has_retained = False
     try:
         entries = list(os.scandir(directory))
+    except FileNotFoundError:
+        return 0, False
     except OSError as exc:
         errors.append(f"Failed to scan {directory}: {exc}")
         return 0, True
 
     for entry in entries:
         entry_path = Path(entry.path)
+        if entry.name.startswith(".nfs"):
+            # NFS silly-rename placeholders belong to live open file descriptors.
+            skipped_protected.append(str(entry_path))
+            has_retained = True
+            continue
         if protected_child_names and entry.name in protected_child_names:
             skipped_protected.append(str(entry_path))
             has_retained = True
             continue
         try:
             st = entry.stat(follow_symlinks=False)
+        except FileNotFoundError:
+            continue
         except OSError as exc:
             errors.append(f"Failed to stat {entry_path}: {exc}")
             has_retained = True
             continue
 
-        if entry.is_symlink():
+        entry_ts = _effective_timestamp(st, respect_ctime=respect_ctime)
+
+        if stat.S_ISLNK(st.st_mode):
             try:
                 resolved = Path(os.path.realpath(entry_path))
+            except FileNotFoundError:
+                continue
             except OSError as exc:
                 errors.append(f"Failed to resolve symlink {entry_path}: {exc}")
                 has_retained = True
@@ -282,26 +318,48 @@ def _prune_directory(
             if escapes or protected or _is_protected_db_file(entry_path):
                 skipped_protected.append(str(entry_path))
                 has_retained = True
-            elif st.st_mtime < cutoff_ts and _remove_entry(entry_path, is_dir=False, dry_run=dry_run, errors=errors):
-                deleted_paths.append(str(entry_path))
+            elif entry_ts < cutoff_ts:
+                removed = _remove_entry(entry_path, is_dir=False, dry_run=dry_run, errors=errors)
+                if removed is True:
+                    deleted_paths.append(str(entry_path))
+                elif removed is False:
+                    has_retained = True
             else:
                 has_retained = True
             continue
 
-        if entry.is_dir(follow_symlinks=False):
-            # Capture mtime before child removal updates parent directory mtime.
-            dir_mtime = st.st_mtime
+        if stat.S_ISDIR(st.st_mode):
+            if active_profile_real_dirs:
+                try:
+                    entry_real = Path(os.path.realpath(entry_path))
+                except FileNotFoundError:
+                    continue
+                except OSError as exc:
+                    errors.append(f"Failed to resolve directory {entry_path}: {exc}")
+                    has_retained = True
+                    continue
+                if any(_is_within(entry_real, ap) for ap in active_profile_real_dirs):
+                    skipped_protected.append(str(entry_path))
+                    has_retained = True
+                    continue
+            # Capture effective timestamp before child removal updates parent mtime/ctime.
+            dir_ts = entry_ts
             child_bytes, child_retained = _prune_directory(
                 entry_path, allow_root_real=allow_root_real,
-                protected_roots=protected_roots, protected_child_names=frozenset(),
-                cutoff_ts=cutoff_ts, dry_run=dry_run, deleted_paths=deleted_paths,
+                protected_roots=protected_roots,
+                active_profile_real_dirs=active_profile_real_dirs,
+                protected_child_names=frozenset(),
+                cutoff_ts=cutoff_ts, respect_ctime=respect_ctime,
+                dry_run=dry_run, deleted_paths=deleted_paths,
                 skipped_protected=skipped_protected, errors=errors,
             )
             deleted_bytes += child_bytes
-            if not child_retained and dir_mtime < cutoff_ts and _remove_entry(
-                entry_path, is_dir=True, dry_run=dry_run, errors=errors
-            ):
-                deleted_paths.append(str(entry_path))
+            if not child_retained and dir_ts < cutoff_ts:
+                removed = _remove_entry(entry_path, is_dir=True, dry_run=dry_run, errors=errors)
+                if removed is True:
+                    deleted_paths.append(str(entry_path))
+                elif removed is False:
+                    has_retained = True
             else:
                 has_retained = True
             continue
@@ -309,9 +367,13 @@ def _prune_directory(
         if _is_protected_db_file(entry_path):
             skipped_protected.append(str(entry_path))
             has_retained = True
-        elif st.st_mtime < cutoff_ts and _remove_entry(entry_path, is_dir=False, dry_run=dry_run, errors=errors):
-            deleted_paths.append(str(entry_path))
-            deleted_bytes += int(st.st_size)
+        elif entry_ts < cutoff_ts:
+            removed = _remove_entry(entry_path, is_dir=False, dry_run=dry_run, errors=errors)
+            if removed is True:
+                deleted_paths.append(str(entry_path))
+                deleted_bytes += int(st.st_size)
+            elif removed is False:
+                has_retained = True
         else:
             has_retained = True
 
@@ -327,16 +389,28 @@ def prune_expired_transient_artifacts(
     quotebak_scratch_ttl_days: int = 7,
     dry_run: bool = False,
     now: float | None = None,
+    respect_ctime: bool | None = None,
+    active_profile_dirs: Iterable[str | Path] | None = None,
 ) -> TransientCleanupReport:
     """Prune expired artifacts strictly inside checkpoints/, runtime/, and QuoteBak/ scratch."""
     data_path = Path(data_root)
     bak_path = Path(quotebak_root) if quotebak_root is not None else data_path / "QuoteBak"
     now_ts = float(now) if now is not None else time.time()
+    use_ctime = (now is None) if respect_ctime is None else bool(respect_ctime)
+
+    if active_profile_dirs is None:
+        from utils.process_hygiene import collect_active_browser_profile_dirs
+
+        raw_active_profiles: Iterable[str | Path] = collect_active_browser_profile_dirs()
+    else:
+        raw_active_profiles = active_profile_dirs
+    active_profile_real_dirs = _normalize_real_paths(raw_active_profiles)
 
     protected_data_roots = [(data_path / name).resolve() for name in PROTECTED_DATA_SUBDIRS]
     protected_roots = [
         *protected_data_roots,
         *((bak_path / name).resolve() for name in PROTECTED_QUOTEBAK_SUBDIRS),
+        *active_profile_real_dirs,
     ]
     allowlist = (
         (data_path / "checkpoints", checkpoints_ttl_days, frozenset()),
@@ -356,14 +430,21 @@ def prune_expired_transient_artifacts(
             continue
         if not root.is_dir():
             continue
-        root_real = root.resolve()
-        if any(_is_within(root_real, pr) for pr in protected_data_roots):
+        try:
+            root_real = Path(os.path.realpath(root))
+        except FileNotFoundError:
+            continue
+        if any(_is_within(root_real, pr) for pr in protected_data_roots) or any(
+            _is_within(root_real, ap) for ap in active_profile_real_dirs
+        ):
             skipped_protected.append(str(root))
             continue
         removed_bytes, _ = _prune_directory(
             root, allow_root_real=root_real, protected_roots=protected_roots,
+            active_profile_real_dirs=active_profile_real_dirs,
             protected_child_names=protected_children,
             cutoff_ts=now_ts - float(ttl_days) * _SECONDS_PER_DAY,
+            respect_ctime=use_ctime,
             dry_run=dry_run, deleted_paths=deleted_paths,
             skipped_protected=skipped_protected, errors=errors,
         )

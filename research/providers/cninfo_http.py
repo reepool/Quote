@@ -14,10 +14,12 @@ the hop. ``static_sticky=proxy`` is set only after that hop reports
 from __future__ import annotations
 
 import asyncio
+import atexit
 import concurrent.futures
 import logging
 import os
 import threading
+import time
 from typing import Any, Callable, Dict, Mapping, Optional
 from urllib.parse import urlparse
 
@@ -34,6 +36,7 @@ _ALLOWED_MODES = frozenset({"headed_chrome", "chrome_tls"})
 _FIRST_PARTY_WWW_HOSTS = frozenset({"www.cninfo.com.cn", "cninfo.com.cn"})
 _RUNTIME_GUARD = threading.Lock()
 _RUNTIME: Optional["_CninfoAccessRuntime"] = None
+_DEFAULT_HEADED_IDLE_TIMEOUT_SECONDS = 1800.0
 
 
 def is_cninfo_url(url: str) -> bool:
@@ -215,16 +218,102 @@ def resolve_cninfo_access_mode(
 class _CninfoAccessRuntime:
     """Process-scoped headed Chrome and host-class sticky fallback."""
 
-    def __init__(self) -> None:
+    def __init__(
+        self,
+        *,
+        idle_timeout_seconds: Optional[float] = _DEFAULT_HEADED_IDLE_TIMEOUT_SECONDS,
+    ) -> None:
         self.lock = threading.RLock()
         self.www_sticky: Optional[str] = None
         self.static_sticky: Optional[str] = None
         self.headed: Any = _UNSET
         self._injected_headed = False
         self._headed_factory: Any = _UNSET
+        self._idle_timeout_seconds = idle_timeout_seconds
+        self._idle_timer: Optional[threading.Timer] = None
+        self._last_used_monotonic: Optional[float] = None
+        self.in_flight = 0
         self.access_mode_counts: Dict[str, int] = {}
         self.last_access_mode: Optional[str] = None
         self.www_request_count = 0
+
+    def _cancel_idle_timer_locked(self) -> None:
+        timer = self._idle_timer
+        self._idle_timer = None
+        if timer is not None:
+            timer.cancel()
+
+    def _schedule_idle_timer_locked(self) -> None:
+        self._cancel_idle_timer_locked()
+        timeout = self._idle_timeout_seconds
+        if timeout is None or timeout <= 0:
+            return
+        if self.headed is _UNSET or self.headed is None:
+            return
+        timer = threading.Timer(timeout, self._on_idle_timer)
+        timer.daemon = True
+        self._idle_timer = timer
+        timer.start()
+
+    def _on_idle_timer(self) -> None:
+        self.close_if_idle(self._idle_timeout_seconds)
+
+    def begin_headed_call(self) -> None:
+        with self.lock:
+            self.in_flight += 1
+            self._last_used_monotonic = time.monotonic()
+            self._cancel_idle_timer_locked()
+
+    def end_headed_call(self) -> None:
+        with self.lock:
+            self.in_flight = max(0, self.in_flight - 1)
+            self._last_used_monotonic = time.monotonic()
+            if self.in_flight == 0:
+                self._schedule_idle_timer_locked()
+
+    def close_if_idle(self, max_idle_seconds: Optional[float] = None) -> bool:
+        timeout = (
+            self._idle_timeout_seconds
+            if max_idle_seconds is None
+            else float(max_idle_seconds)
+        )
+        hop_to_close = None
+        with self.lock:
+            self._cancel_idle_timer_locked()
+            if self.headed is _UNSET or self.headed is None:
+                return False
+            if self.in_flight > 0:
+                self._schedule_idle_timer_locked()
+                return False
+            last_used = self._last_used_monotonic
+            now = time.monotonic()
+            if timeout is not None and timeout > 0 and last_used is not None and (now - last_used) < timeout:
+                remaining = max(timeout - (now - last_used), 0.05)
+                timer = threading.Timer(remaining, self._on_idle_timer)
+                timer.daemon = True
+                self._idle_timer = timer
+                timer.start()
+                return False
+            hop_to_close = self.headed
+            # Reset to _UNSET (never None) so future requests can recreate headed Chrome
+            # instead of being permanently stuck on chrome_unavailable.
+            self.headed = _UNSET
+            self._last_used_monotonic = None
+        if hop_to_close is not None:
+            closer = getattr(hop_to_close, "close", None)
+            if callable(closer):
+                try:
+                    closer()
+                except Exception:
+                    LOGGER.debug(
+                        "[CninfoHttp] idle headed Chrome close failed", exc_info=True
+                    )
+            LOGGER.info(
+                "[CninfoHttp] closed idle headed Chrome after %.1fs inactivity",
+                0.0 if timeout is None else timeout,
+            )
+            return True
+        return False
 
     def record_access_mode(self, mode: str) -> None:
         normalized = str(mode or "").strip()
@@ -244,9 +333,12 @@ class _CninfoAccessRuntime:
             self.www_request_count = 0
 
     def install_headed(self, hop: Any) -> None:
-        self.headed = hop
-        self._injected_headed = True
-        self._headed_factory = hop
+        with self.lock:
+            self._cancel_idle_timer_locked()
+            self.headed = hop
+            self._injected_headed = True
+            self._headed_factory = hop
+            self._last_used_monotonic = time.monotonic() if hop is not None else None
 
     def get_or_create_headed(self) -> Any:
         if self.headed is None:
@@ -267,6 +359,8 @@ class _CninfoAccessRuntime:
     def _construct_headed(self) -> Any:
         if self._injected_headed:
             self.headed = self._headed_factory
+            if self.headed is not None:
+                self._last_used_monotonic = time.monotonic()
             return self.headed
         from research.providers.cninfo_headed_chrome import (
             CninfoHeadedChromeConfigError,
@@ -284,11 +378,15 @@ class _CninfoAccessRuntime:
             )
             self.headed = None
             return None
+        self._last_used_monotonic = time.monotonic()
         return self.headed
 
     def stop_headed(self) -> None:
-        hop = None if self.headed is _UNSET else self.headed
-        self.headed = None
+        with self.lock:
+            self._cancel_idle_timer_locked()
+            self._last_used_monotonic = None
+            hop = None if self.headed is _UNSET else self.headed
+            self.headed = None
         if hop is None:
             return
         closer = getattr(hop, "close", None)
@@ -305,12 +403,33 @@ class _CninfoAccessRuntime:
             LOGGER.debug("[CninfoHttp] runtime close failed", exc_info=True)
 
 
+def _atexit_close_cninfo_runtime() -> None:
+    with _RUNTIME_GUARD:
+        runtime = _RUNTIME
+    if runtime is not None:
+        runtime.close_quietly()
+
+
+atexit.register(_atexit_close_cninfo_runtime)
+
+
 def _runtime() -> _CninfoAccessRuntime:
     global _RUNTIME
     with _RUNTIME_GUARD:
         if _RUNTIME is None:
             _RUNTIME = _CninfoAccessRuntime()
         return _RUNTIME
+
+
+def close_idle_cninfo_headed_chrome(
+    max_idle_seconds: Optional[float] = None,
+) -> bool:
+    """Close the shared headed Chrome hop if it has been idle long enough."""
+    with _RUNTIME_GUARD:
+        runtime = _RUNTIME
+    if runtime is None:
+        return False
+    return runtime.close_if_idle(max_idle_seconds=max_idle_seconds)
 
 
 def begin_cninfo_access_observation() -> None:
@@ -595,10 +714,13 @@ class CninfoAccessMux:
                 if hop is None:
                     runtime.www_sticky = "chrome_tls"
                     return None
+                runtime.begin_headed_call()
                 try:
                     outcome = hop.fetch_allowlisted(method, url, **kwargs)
                 except CninfoHeadedChromeConfigError:
                     raise
+                finally:
+                    runtime.end_headed_call()
                 if outcome.status == "chrome_blocked":
                     runtime.www_sticky = "proxy"
                     runtime.stop_headed()
@@ -670,10 +792,13 @@ class CninfoAccessMux:
                 if hop is None:
                     runtime.www_sticky = "chrome_tls"
                     return None
+                runtime.begin_headed_call()
                 try:
                     outcome = hop.fetch_allowlisted(method, url, **kwargs)
                 except CninfoHeadedChromeConfigError:
                     raise
+                finally:
+                    runtime.end_headed_call()
                 if outcome.status == "chrome_blocked":
                     runtime.static_sticky = "proxy"
                     LOGGER.info(

@@ -309,9 +309,54 @@ class OperationsTasksAdapterMixin:
                         )
                         lifecycle_icon = "✅"
                     else:
+                        disk_alerts = (
+                            (storage_lifecycle_summary.get("disk_headroom") or {}).get("alerts")
+                            or []
+                        )
+                        disk_alert_count = len(disk_alerts)
+                        wal_alert_count = sum(
+                            len((item or {}).get("alerts") or []) for item in wal_reports
+                        )
+                        cleanup_error_count = len(cleanup_summary.get("errors") or [])
+                        if (
+                            disk_alert_count == 0
+                            and wal_alert_count == 0
+                            and cleanup_error_count == 0
+                            and lifecycle_alerts
+                        ):
+                            for alert_msg in lifecycle_alerts:
+                                alert_lower = str(alert_msg).lower()
+                                if "disk" in alert_lower:
+                                    disk_alert_count += 1
+                                elif (
+                                    "wal" in alert_lower
+                                    or "sqlite" in alert_lower
+                                    or "freelist" in alert_lower
+                                ):
+                                    wal_alert_count += 1
+                                elif "failed to" in alert_lower:
+                                    cleanup_error_count += 1
+                        breakdown_parts: List[str] = []
+                        if disk_alert_count:
+                            breakdown_parts.append(f"磁盘 {disk_alert_count}")
+                        if wal_alert_count:
+                            breakdown_parts.append(f"WAL {wal_alert_count}")
+                        if cleanup_error_count:
+                            breakdown_parts.append(f"清理失败 {cleanup_error_count}")
+                        breakdown_suffix = (
+                            f" [{', '.join(breakdown_parts)}]" if breakdown_parts else ""
+                        )
+                        first_alert_suffix = ""
+                        if lifecycle_alerts:
+                            first_alert = (
+                                str(lifecycle_alerts[0]).strip().replace("\n", " ")
+                            )
+                            if len(first_alert) > 120:
+                                first_alert = first_alert[:117] + "..."
+                            first_alert_suffix = f"; 首条: {first_alert}"
                         lifecycle_result_text = (
                             f"存在告警(已检DB {checked_db_count} 个, 告警 {alerts_count} 条, "
-                            f"清理临时产物 {pruned_count} 个)"
+                            f"清理临时产物 {pruned_count} 个){breakdown_suffix}{first_alert_suffix}"
                         )
                         lifecycle_icon = "⚠️"
                     check_results.append({

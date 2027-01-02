@@ -591,10 +591,9 @@ class _NodriverPageSession:
         kwargs: dict[str, Any] = {
             "headless": False,
             "browser_args": [
-                "--no-sandbox",
-                "--disable-dev-shm-usage",
-                "--disable-gpu",
+                "--no-sandbox", "--disable-dev-shm-usage", "--disable-gpu",
                 "--window-size=1920,1080",
+                "--disable-component-update", "--disable-background-networking",
             ],
             "sandbox": False,
             "no_sandbox": True,

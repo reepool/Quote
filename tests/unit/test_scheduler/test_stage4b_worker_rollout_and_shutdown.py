@@ -453,6 +453,82 @@ async def test_system_health_check_runs_storage_lifecycle_governance(monkeypatch
     assert "2" in lifecycle_rows[0]["result"]
     assert "1" in lifecycle_rows[0]["result"]
     assert "3" in lifecycle_rows[0]["result"]
+    assert "磁盘 1" in lifecycle_rows[0]["result"]
+    assert "Low disk free space at test volume" in lifecycle_rows[0]["result"]
+
+
+@pytest.mark.asyncio
+async def test_system_health_check_formats_storage_lifecycle_breakdown_and_truncates(
+    monkeypatch, tmp_path: Path
+):
+    """Non-zero category breakdown and truncated first alert appear in warning report."""
+    long_error = "Failed to delete " + ("/very/long/path/" * 15) + "artifact.tmp: [Errno 16] Device or resource busy"
+
+    class _FakeReport:
+        def to_dict(self):
+            return {
+                "ok": False,
+                "alerts": [long_error, "SQLite WAL file too large", "second cleanup error"],
+                "disk_headroom": {"alerts": []},
+                "wal_reports": [
+                    {"db_path": "a.db", "alerts": ["SQLite WAL file too large"]},
+                    {"db_path": "b.db", "alerts": []},
+                ],
+                "cleanup": {"deleted_count": 4, "errors": [long_error, "second cleanup error"]},
+            }
+
+    class _FakeConfigManager:
+        def get_settings(self):
+            return SimpleNamespace(
+                data=SimpleNamespace(data_dir=str(tmp_path)),
+                database=SimpleNamespace(
+                    quotes_db_path="", research_db_path="", financials_db_path="",
+                    valuation_db_path="", interests_db_path="", futures_db_path="", fx_db_path="",
+                ),
+                system=SimpleNamespace(storage_lifecycle=SimpleNamespace(enable_auto_prune=True)),
+            )
+
+    class _FakeDataManager:
+        async def get_system_status(self):
+            return {"data_sources": {}, "database": True}
+
+    monkeypatch.setattr(operations_adapter, "get_config_manager", lambda: _FakeConfigManager())
+    monkeypatch.setattr(operations_adapter, "get_data_manager", lambda: _FakeDataManager())
+    monkeypatch.setattr(
+        storage_lifecycle_module,
+        "run_storage_lifecycle_check",
+        lambda *args, **kwargs: _FakeReport(),
+    )
+
+    class _Harness(operations_adapter.OperationsTasksAdapterMixin):
+        def __init__(self):
+            self._active_tasks = set()
+            self.telegram_enabled = False
+            self.bot = None
+            self.reports = []
+
+        async def _send_task_report(self, report_data, report_type, task_name, job_config=None):
+            self.reports.append(report_data)
+
+    harness = _Harness()
+    assert await harness.system_health_check(
+        check_data_sources=False,
+        check_database=False,
+        check_disk_space=False,
+        check_memory_usage=False,
+        check_telegram=False,
+        check_orphan_processes=False,
+        check_storage_lifecycle=True,
+    ) is True
+    row = next(r for r in harness.reports[0]["check_results"] if r["check_name"] == "存储与WAL生命周期")
+    text = row["result"]
+    assert row["status_icon"] == "⚠️"
+    assert "已检DB 2 个, 告警 3 条, 清理临时产物 4 个" in text
+    assert "WAL 1, 清理失败 2" in text
+    assert "磁盘" not in text
+    summary_part = text.split("; 首条: ", 1)[1]
+    assert len(summary_part) <= 120
+    assert summary_part.endswith("...")
 
 
 def test_all_nine_automatic_job_adapters_have_yield_checkpoints():

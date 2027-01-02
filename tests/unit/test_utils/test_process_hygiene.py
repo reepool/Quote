@@ -5,6 +5,7 @@ import types
 from utils.process_hygiene import (
     PROFILE_DIR_PREFIX,
     classify_orphan_processes,
+    collect_active_browser_profile_dirs,
     stale_profile_dirs,
     sweep_orphan_browser_artifacts,
 )
@@ -105,6 +106,10 @@ def test_sweep_kills_orphans_and_removes_stale_dirs(monkeypatch, tmp_path):
     monkeypatch.setattr("utils.process_hygiene.psutil.process_iter", fake_process_iter)
     monkeypatch.setattr("utils.process_hygiene.psutil.wait_procs", fake_wait_procs)
     monkeypatch.setattr("utils.process_hygiene.tempfile.gettempdir", lambda: str(tmp_path))
+    monkeypatch.setattr(
+        "utils.native_runtime_supervisor._resolve_quote_bak_dir",
+        lambda: tmp_path / "isolated_quotebak_absent",
+    )
 
     result = sweep_orphan_browser_artifacts()
 
@@ -115,3 +120,80 @@ def test_sweep_kills_orphans_and_removes_stale_dirs(monkeypatch, tmp_path):
     assert not stale_dir.exists()
     assert orphan.terminated
     assert not live.terminated
+
+
+def test_collect_active_browser_profile_dirs_handles_both_forms_and_symlinks(tmp_path):
+    real_dir = tmp_path / f"{PROFILE_DIR_PREFIX}real_a"
+    real_dir.mkdir()
+    alias_dir = tmp_path / f"{PROFILE_DIR_PREFIX}alias_a"
+    alias_dir.symlink_to(real_dir)
+    space_dir = tmp_path / f"{PROFILE_DIR_PREFIX}space_b"
+    space_dir.mkdir()
+
+    active = collect_active_browser_profile_dirs(
+        [
+            ["chrome", f"--user-data-dir={alias_dir}", "--no-sandbox"],
+            ["chrome", "--user-data-dir", str(space_dir), "--disable-gpu"],
+        ]
+    )
+    assert real_dir.resolve() in active
+    assert space_dir.resolve() in active
+
+
+def test_sweep_scans_tempdir_and_quotebak_dedupes_and_protects_space_arg(monkeypatch, tmp_path):
+    temp_root = tmp_path / "temp_root"
+    bak_root = tmp_path / "quotebak_root"
+    temp_root.mkdir()
+    bak_root.mkdir()
+    bak_alias = tmp_path / "quotebak_alias"
+    bak_alias.symlink_to(bak_root)
+
+    stale_in_temp = temp_root / f"{PROFILE_DIR_PREFIX}stale_temp"
+    stale_in_bak = bak_root / f"{PROFILE_DIR_PREFIX}stale_bak"
+    active_space_bak = bak_root / f"{PROFILE_DIR_PREFIX}active_space"
+    active_alias_bak = bak_root / f"{PROFILE_DIR_PREFIX}active_alias"
+    for d in (stale_in_temp, stale_in_bak, active_space_bak, active_alias_bak):
+        d.mkdir()
+    alias_profile = tmp_path / f"{PROFILE_DIR_PREFIX}alias_ptr"
+    alias_profile.symlink_to(active_alias_bak)
+
+    class FakeProc:
+        def __init__(self, pid, cmdline):
+            self.pid = pid
+            self.info = {
+                "pid": pid,
+                "ppid": 900,
+                "name": "chrome",
+                "status": "sleeping",
+                "memory_info": types.SimpleNamespace(rss=10 * 1024 * 1024),
+                "cmdline": cmdline,
+            }
+
+    def fake_process_iter(attrs=None):
+        return [
+            FakeProc(41, ["chrome", "--user-data-dir", str(active_space_bak)]),
+            FakeProc(42, ["chrome", f"--user-data-dir={alias_profile}"]),
+        ]
+
+    monkeypatch.setattr("utils.process_hygiene.psutil.process_iter", fake_process_iter)
+    monkeypatch.setattr("utils.process_hygiene.psutil.wait_procs", lambda procs, timeout=None: ([], []))
+    monkeypatch.setattr("utils.process_hygiene.tempfile.gettempdir", lambda: str(temp_root))
+    monkeypatch.setattr(
+        "utils.native_runtime_supervisor._resolve_quote_bak_dir",
+        lambda: bak_root,
+    )
+
+    result = sweep_orphan_browser_artifacts()
+
+    assert result["stale_profile_dirs_removed"] == 2
+    assert not stale_in_temp.exists()
+    assert not stale_in_bak.exists()
+    assert active_space_bak.exists()
+    assert active_alias_bak.exists()
+
+    # Passing duplicate roots (real + symlink) must not double-count or fail.
+    second_stale = bak_root / f"{PROFILE_DIR_PREFIX}stale_once"
+    second_stale.mkdir()
+    dedup_result = sweep_orphan_browser_artifacts(profile_roots=[bak_root, bak_alias])
+    assert dedup_result["stale_profile_dirs_removed"] == 1
+    assert not second_stale.exists()

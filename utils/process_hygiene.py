@@ -11,10 +11,11 @@ still have a live parent.
 from __future__ import annotations
 
 import logging
+import os
 import shutil
 import tempfile
 from pathlib import Path
-from typing import Any, Dict, Iterable, List, Set
+from typing import Any, Dict, Iterable, List, Optional, Sequence, Set
 
 import psutil
 
@@ -75,6 +76,67 @@ def classify_orphan_processes(rows: Iterable[Dict[str, Any]]) -> Dict[str, Any]:
     }
 
 
+def _parse_user_data_dirs_from_cmdline(tokens: Iterable[str]) -> Set[Path]:
+    """Extract normalized --user-data-dir paths from a process argv sequence."""
+    result: Set[Path] = set()
+    is_ordered = isinstance(tokens, Sequence) and not isinstance(tokens, (str, bytes))
+    items = list(tokens)
+    idx = 0
+    while idx < len(items):
+        token = items[idx]
+        raw = ""
+        if isinstance(token, str):
+            if token.startswith("--user-data-dir="):
+                raw = token.split("=", 1)[1].strip()
+            elif is_ordered and token == "--user-data-dir" and idx + 1 < len(items):
+                nxt = items[idx + 1]
+                if isinstance(nxt, str) and not nxt.startswith("-"):
+                    raw = nxt.strip()
+                    idx += 1
+        if raw:
+            try:
+                result.add(Path(os.path.realpath(raw)))
+            except OSError:
+                pass
+        idx += 1
+    return result
+
+
+def collect_active_browser_profile_dirs(
+    cmdline_tokens: Optional[Iterable[Any]] = None,
+) -> Set[Path]:
+    """Collect realpath-normalized --user-data-dir paths owned by running processes.
+
+    Accepts either a collection of per-process argv sequences, a flat iterable of
+    argv tokens, or ``None`` to inspect live processes via psutil.
+    """
+    active_dirs: Set[Path] = set()
+    if cmdline_tokens is None:
+        for proc in psutil.process_iter(["cmdline"]):
+            info = getattr(proc, "info", None) or {}
+            try:
+                cmdline = info.get("cmdline") or []
+            except (psutil.NoSuchProcess, psutil.AccessDenied, OSError):
+                continue
+            if cmdline:
+                active_dirs.update(_parse_user_data_dirs_from_cmdline(cmdline))
+        return active_dirs
+
+    flat_tokens: List[str] = []
+    for item in cmdline_tokens:
+        if isinstance(item, str):
+            flat_tokens.append(item)
+        elif isinstance(item, Iterable):
+            active_dirs.update(_parse_user_data_dirs_from_cmdline(item))
+    if flat_tokens:
+        is_ordered_flat = isinstance(cmdline_tokens, Sequence) and not isinstance(
+            cmdline_tokens, (str, bytes)
+        )
+        source: Iterable[str] = flat_tokens if is_ordered_flat else set(flat_tokens)
+        active_dirs.update(_parse_user_data_dirs_from_cmdline(source))
+    return active_dirs
+
+
 def stale_profile_dirs(
     profile_dirs: Iterable[str],
     referenced_tokens: Set[str],
@@ -94,10 +156,44 @@ def stale_profile_dirs(
     return stale
 
 
-def sweep_orphan_browser_artifacts() -> Dict[str, Any]:
+def _default_profile_roots() -> List[Path]:
+    """Return existing default browser-profile root directories without creating any."""
+    raw_roots: List[Path] = [Path(tempfile.gettempdir())]
+    try:
+        from utils.native_runtime_supervisor import _resolve_quote_bak_dir
+
+        quote_bak_dir = _resolve_quote_bak_dir()
+        raw_roots.append(quote_bak_dir)
+    except Exception:
+        logger.debug("[ProcessHygiene] failed to resolve QuoteBak dir", exc_info=True)
+    return raw_roots
+
+
+def _dedupe_existing_dir_roots(roots: Iterable[str | Path]) -> List[Path]:
+    deduped: List[Path] = []
+    seen: Set[Path] = set()
+    for root in roots:
+        try:
+            path = Path(root)
+            if not path.exists() or not path.is_dir():
+                continue
+            real = Path(os.path.realpath(path))
+        except OSError:
+            continue
+        if real in seen:
+            continue
+        seen.add(real)
+        deduped.append(path)
+    return deduped
+
+
+def sweep_orphan_browser_artifacts(
+    profile_roots: Optional[Iterable[str | Path]] = None,
+) -> Dict[str, Any]:
     """Reclaim orphaned browser processes and unreferenced nodriver profiles."""
     rows: List[Dict[str, Any]] = []
     cmdline_tokens: Set[str] = set()
+    proc_cmdlines: List[List[str]] = []
     for proc in psutil.process_iter(
         ["pid", "ppid", "name", "status", "memory_info", "cmdline"]
     ):
@@ -106,9 +202,10 @@ def sweep_orphan_browser_artifacts() -> Dict[str, Any]:
             cmdline = info.get("cmdline") or []
         except (psutil.NoSuchProcess, psutil.AccessDenied):
             cmdline = []
-        for token in cmdline:
-            if isinstance(token, str):
-                cmdline_tokens.add(token)
+        str_cmdline = [token for token in cmdline if isinstance(token, str)]
+        if str_cmdline:
+            proc_cmdlines.append(str_cmdline)
+            cmdline_tokens.update(str_cmdline)
         memory = info.get("memory_info")
         rows.append(
             {
@@ -143,16 +240,39 @@ def sweep_orphan_browser_artifacts() -> Dict[str, Any]:
             except (psutil.NoSuchProcess, psutil.AccessDenied):
                 continue
 
-    temp_root = Path(tempfile.gettempdir())
-    try:
-        candidates = [
-            str(entry)
-            for entry in temp_root.glob(f"{PROFILE_DIR_PREFIX}*")
-            if entry.is_dir()
-        ]
-    except OSError:
-        candidates = []
-    stale = stale_profile_dirs(candidates, cmdline_tokens)
+    active_profile_real_dirs = collect_active_browser_profile_dirs(proc_cmdlines)
+    scan_roots = _dedupe_existing_dir_roots(
+        _default_profile_roots() if profile_roots is None else profile_roots
+    )
+    candidates: List[str] = []
+    seen_candidates: Set[Path] = set()
+    for root in scan_roots:
+        try:
+            entries = list(root.glob(f"{PROFILE_DIR_PREFIX}*"))
+        except OSError:
+            continue
+        for entry in entries:
+            try:
+                if not entry.is_dir():
+                    continue
+                entry_real = Path(os.path.realpath(entry))
+            except OSError:
+                continue
+            if entry_real in seen_candidates:
+                continue
+            seen_candidates.add(entry_real)
+            candidates.append(str(entry))
+
+    stale_raw = stale_profile_dirs(candidates, cmdline_tokens)
+    stale: List[str] = []
+    for profile_dir in stale_raw:
+        try:
+            real_candidate = Path(os.path.realpath(profile_dir))
+        except OSError:
+            continue
+        if real_candidate in active_profile_real_dirs:
+            continue
+        stale.append(profile_dir)
     for profile_dir in stale:
         shutil.rmtree(profile_dir, ignore_errors=True)
 
