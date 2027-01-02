@@ -142,6 +142,43 @@ class BetaMultiBenchmarkModule(ResearchModule):
         )
 
 
+_UNBYPASSABLE_PIT_BLOCKERS = frozenset(
+    {
+        "financial_fact_after_valuation_date",
+        "no_pit_financial_data_before_valuation_date",
+        "future_data_leakage",
+    }
+)
+
+
+def _build_dcf_module_readiness(
+    payload: Dict[str, Any],
+) -> tuple[str, ModuleReadiness, List[str], List[str]]:
+    status = str(payload.get("status") or "success")
+    readiness_raw = payload.get("readiness") if isinstance(payload.get("readiness"), dict) else {}
+    blockers = list(readiness_raw.get("blockers") or (payload.get("diagnostics") or {}).get("blockers") or [])
+    warnings = list(payload.get("warnings") or [])
+    readiness_level = str(readiness_raw.get("level") or readiness_raw.get("status") or status or "unavailable")
+    has_pit_blocker = any(b in _UNBYPASSABLE_PIT_BLOCKERS for b in blockers)
+    is_ready = (
+        status == "success"
+        and readiness_level not in {"unavailable", "not_ready", "anomalous", "low_confidence"}
+        and not has_pit_blocker
+        and not blockers
+    )
+    return (
+        status,
+        ModuleReadiness(
+            status=readiness_level,
+            ready=is_ready,
+            blockers=blockers,
+            warnings=warnings,
+        ),
+        blockers,
+        warnings,
+    )
+
+
 # ---------------------------------------------------------------------------
 # 2. valuation.dcf.v1
 # ---------------------------------------------------------------------------
@@ -241,20 +278,13 @@ class DcfValuationModule(ResearchModule):
                 data_available_cutoff=context.as_of_date,
                 lineage={"service": "dcf_orchestration_service.get_research_dcf_valuation"},
             )
-        readiness_raw = payload.get("readiness") if isinstance(payload.get("readiness"), dict) else {}
-        blockers = list(readiness_raw.get("blockers") or (payload.get("diagnostics") or {}).get("blockers") or [])
-        warnings = list(payload.get("warnings") or [])
+        status, readiness, blockers, warnings = _build_dcf_module_readiness(payload)
         return ModuleExecutionResult(
             module_id=self.module_id,
             version=self.version,
-            status=str(payload.get("status") or "success"),
+            status=status,
             data=payload,
-            readiness=ModuleReadiness(
-                status=str(readiness_raw.get("level") or payload.get("status") or "research_ready"),
-                ready=str(payload.get("status")) in {"success", "partial"},
-                blockers=blockers,
-                warnings=warnings,
-            ),
+            readiness=readiness,
             assumptions=payload.get("assumptions") if isinstance(payload.get("assumptions"), dict) else {},
             warnings=warnings,
             blockers=blockers,
@@ -323,6 +353,7 @@ class RelativeValuationModule(ResearchModule):
             inputs.instrument_id,
             max_pe=config.max_pe,
             max_pb=config.max_pb,
+            as_of_date=context.as_of_date[:10] if context.as_of_date else None,
         )
         if payload is None:
             return ModuleExecutionResult(
@@ -338,6 +369,12 @@ class RelativeValuationModule(ResearchModule):
             )
         status = str(payload.get("status") or "success")
         ready = status == "success"
+        cutoff = (
+            payload.get("data_available_cutoff")
+            or payload.get("valuation_date")
+            or (payload.get("subject_valuation") or {}).get("as_of_date")
+            or context.as_of_date
+        )
         return ModuleExecutionResult(
             module_id=self.module_id,
             version=self.version,
@@ -348,9 +385,10 @@ class RelativeValuationModule(ResearchModule):
                 ready=ready,
                 blockers=[] if ready else [str(payload.get("missing_reason") or "benchmark_unavailable")],
             ),
+            blockers=[] if ready else [str(payload.get("missing_reason") or "benchmark_unavailable")],
             input_hash=stable_payload_hash({"as_of_date": context.as_of_date, **inputs.model_dump(mode="json")}),
             parameter_hash=str(payload.get("parameter_hash") or stable_payload_hash(config.model_dump(mode="json"))),
-            data_available_cutoff=payload.get("data_as_of") or context.as_of_date,
+            data_available_cutoff=cutoff,
             lineage={"service": "dcf_orchestration_service.get_research_relative_valuation"},
         )
 
@@ -520,20 +558,13 @@ class DcfV2ValuationModule(ResearchModule):
                 data_available_cutoff=context.as_of_date,
                 lineage={"service": "dcf_orchestration_service.get_research_dcf_v2_valuation"},
             )
-        readiness_raw = payload.get("readiness") if isinstance(payload.get("readiness"), dict) else {}
-        blockers = list(readiness_raw.get("blockers") or (payload.get("diagnostics") or {}).get("blockers") or [])
-        warnings = list(payload.get("warnings") or [])
+        status, readiness, blockers, warnings = _build_dcf_module_readiness(payload)
         return ModuleExecutionResult(
             module_id=self.module_id,
             version=self.version,
-            status=str(payload.get("status") or "success"),
+            status=status,
             data=payload,
-            readiness=ModuleReadiness(
-                status=str(readiness_raw.get("level") or payload.get("status") or "research_ready"),
-                ready=str(payload.get("status")) in {"success", "partial"},
-                blockers=blockers,
-                warnings=warnings,
-            ),
+            readiness=readiness,
             assumptions=payload.get("assumptions") if isinstance(payload.get("assumptions"), dict) else {},
             warnings=warnings,
             blockers=blockers,

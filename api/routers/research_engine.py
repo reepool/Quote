@@ -44,7 +44,9 @@ def _build_services(dm: Any) -> Dict[str, Any]:
         ),
         "dcf_orchestration_service": getattr(dm, "dcf_orchestration_service", dm),
     }
-    cfg = getattr(dm, "config_manager", None)
+    cfg = getattr(dm, "config", None) or getattr(dm, "config_manager", None)
+    if cfg is None:
+        from utils.config_manager import config_manager as cfg  # type: ignore[assignment]
     if cfg is not None and callable(getattr(cfg, "get_database_path", None)):
         try:
             services["quotes_db_path"] = cfg.get_database_path("quotes")

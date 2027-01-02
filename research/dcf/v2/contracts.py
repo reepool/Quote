@@ -107,6 +107,7 @@ class SectorOverrides(BaseModel):
     ip_reval_factor: float = Field(default=1.0, ge=0.1, le=3.0)
     contract_liabilities: Optional[float] = Field(default=None, ge=0.0)
     midcycle_operating_margin: Optional[float] = Field(default=None, ge=-0.5, le=0.9)
+    commodity_price_change_pct: Optional[float] = Field(default=None, ge=-0.9, le=5.0)
     dividend_payout_ratio: Optional[float] = Field(default=None, ge=0.0, le=1.5)
     segments: Optional[List[HoldcoSegmentInput]] = None
     corporate_overhead_annual: Optional[float] = Field(default=None, ge=0.0)

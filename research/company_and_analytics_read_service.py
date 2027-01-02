@@ -1118,11 +1118,20 @@ class CompanyAndAnalyticsReadService:
             }
         sw_index_code = membership.get("sw_l2_index_code")
         sw_l2_name = membership.get("sw_l2_name")
-        if not sw_index_code and not sw_l2_name and membership.get("mapped_industry_code") and hasattr(storage, "list_industry_taxonomy_records"):
-            current_code = str(membership.get("mapped_industry_code") or "")
+        start_code = str(
+            membership.get("mapped_industry_code")
+            or membership.get("official_industry_code")
+            or membership.get("sw_l3_code")
+            or membership.get("sw_l2_code")
+            or ""
+        )
+        if not sw_index_code and not sw_l2_name and start_code and hasattr(storage, "list_industry_taxonomy_records"):
+            current_code = start_code
             taxonomy_system = str(membership.get("taxonomy_system") or "sw")
             taxonomy_version = str(membership.get("taxonomy_version") or "")
-            while current_code:
+            seen_codes: set[str] = set()
+            while current_code and current_code not in seen_codes:
+                seen_codes.add(current_code)
                 rows = await asyncio.to_thread(
                     storage.list_industry_taxonomy_records,
                     taxonomy_system=taxonomy_system,
@@ -1136,6 +1145,7 @@ class CompanyAndAnalyticsReadService:
                 node = rows[0]
                 if int(node.get("industry_level") or 0) == 2:
                     sw_l2_name = node.get("industry_name")
+                    sw_index_code = node.get("sw_index_code") or sw_index_code
                     break
                 current_code = str(node.get("parent_code") or "")
         if not sw_index_code and sw_l2_name:

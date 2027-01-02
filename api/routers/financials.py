@@ -26,7 +26,7 @@ from ..schemas import (
     ResearchValuationPercentileResponse,
     ResearchValuationReadinessResponse,
 )
-from .common import _query_default, _research_service_target, resolve_pit_panel_store
+from .common import _normalize_optional_query, _query_default, _research_service_target, resolve_pit_panel_store
 
 router = APIRouter(route_class=DataQueryRoute)
 
@@ -537,10 +537,19 @@ async def get_research_relative_valuation(
     instrument_id: str,
     max_pe: Optional[float] = Query(None, gt=0, allow_inf_nan=False),
     max_pb: Optional[float] = Query(None, gt=0, allow_inf_nan=False),
+    as_of_date: Optional[str] = Query(None, description="PIT 截止日期 YYYY-MM-DD"),
 ):
     """获取研究域相对估值。"""
     try:
-        policy = {key: value for key, value in (("max_pe", _query_default(max_pe)), ("max_pb", _query_default(max_pb))) if value is not None}
+        policy = {
+            key: value
+            for key, value in (
+                ("max_pe", _query_default(max_pe)),
+                ("max_pb", _query_default(max_pb)),
+                ("as_of_date", _normalize_optional_query(as_of_date)),
+            )
+            if value is not None
+        }
         valuation = await _research_service_target("dcf_orchestration_service", "get_research_relative_valuation")(instrument_id, **policy)
         if not valuation:
             raise HTTPException(status_code=404, detail="Research relative valuation not found")

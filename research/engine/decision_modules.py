@@ -333,8 +333,10 @@ class MacroAndMarketRegimeModule(ResearchModule):
         as_of = context.as_of_date[:10]
 
         warnings: List[str] = []
+        blockers: List[str] = []
         payload: Dict[str, Any] = {}
         cutoff: Optional[str] = None
+        limit_res = None
 
         if config.include_macro_regime:
             macro_res = await asyncio.to_thread(
@@ -366,18 +368,36 @@ class MacroAndMarketRegimeModule(ResearchModule):
             payload["price_limit"] = limit_res.model_dump(mode="json")
             warnings.extend(limit_res.warnings)
 
+        status = "success"
+        readiness_status = "production_ready"
+        is_ready = True
+        if limit_res is not None:
+            if "trade_date_after_as_of_date" in limit_res.warnings:
+                status = "unavailable"
+                blockers.append("trade_date_after_as_of_date")
+                readiness_status = "unavailable"
+                is_ready = False
+            elif limit_res.status == "unavailable":
+                blockers.append("price_limit_unavailable")
+                has_macro = bool((payload.get("macro_regime") or {}).get("snapshots"))
+                status = "partial" if has_macro else "unavailable"
+                readiness_status = "research_ready" if status == "partial" else "unavailable"
+                is_ready = False
+
         return ModuleExecutionResult(
             module_id=self.module_id,
             version=self.version,
-            status="success",
+            status=status,
             data=payload,
             readiness=ModuleReadiness(
-                status="production_ready",
-                ready=True,
+                status=readiness_status,
+                ready=is_ready,
+                blockers=blockers,
                 warnings=warnings,
             ),
             assumptions=config.model_dump(mode="json"),
             warnings=warnings,
+            blockers=blockers,
             input_hash=stable_payload_hash(inputs.model_dump(mode="json")),
             parameter_hash=stable_payload_hash(config.model_dump(mode="json")),
             data_available_cutoff=cutoff or as_of,

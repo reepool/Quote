@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 import math
-from datetime import date
+from datetime import date, timedelta
 from typing import Dict, List, Optional, Tuple
 
 from .contracts import (
@@ -187,12 +187,25 @@ def estimate_conditional_probability(
 
     pit_rows: List[Tuple[str, str, int, EventObservation]] = []
     excluded_future = 0
+    inferred_outcome_used = False
     max_cutoff: Optional[str] = None
     for idx, obs in enumerate(request.observations):
         ev_str = str(obs.event_date)[:10]
-        out_str = str(obs.outcome_date)[:10] if obs.outcome_date else ev_str
         ev_date = _parse_iso_date(ev_str)
-        out_date = _parse_iso_date(out_str)
+        if obs.outcome_date:
+            out_str = str(obs.outcome_date)[:10]
+            out_date = _parse_iso_date(out_str)
+        elif request.horizon_days > 0:
+            inferred_days = max(
+                int(request.horizon_days),
+                math.ceil(int(request.horizon_days) * 1.5),
+            )
+            out_date = ev_date + timedelta(days=inferred_days)
+            out_str = out_date.isoformat()
+            inferred_outcome_used = True
+        else:
+            out_str = ev_str
+            out_date = ev_date
         if ev_date > as_of or out_date > as_of:
             excluded_future += 1
             continue
@@ -211,6 +224,8 @@ def estimate_conditional_probability(
     )
 
     warnings: List[str] = []
+    if inferred_outcome_used:
+        warnings.append("outcome_date_inferred_conservatively")
     if summary.effective_sample_size < request.min_samples:
         warnings.append("insufficient_sample_size")
     if excluded_future > 0:

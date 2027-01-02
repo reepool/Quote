@@ -94,8 +94,115 @@ class CompanyProfileKnowledgeAdapter:
 
     module_id = KNOWLEDGE_MODULE_ID
 
-    def __init__(self, corpus_root: Optional[Path | str] = None) -> None:
+    def __init__(
+        self,
+        corpus_root: Optional[Path | str] = None,
+        research_db_path: Optional[Path | str] = None,
+    ) -> None:
         self.corpus_root = Path(corpus_root) if corpus_root is not None else DEFAULT_PHASE1_CORPUS_ROOT
+        self.research_db_path = Path(research_db_path) if research_db_path is not None else None
+
+    def _load_pit_commodity_exposures(
+        self,
+        instrument_id: str,
+        cutoff: str,
+    ) -> Tuple[List[Dict[str, Any]], List[Dict[str, Any]], List[Dict[str, Any]]]:
+        """Read PIT company_commodity_exposures rows in strict read-only mode."""
+        if self.research_db_path is None or not self.research_db_path.is_file():
+            return [], [], []
+        resolved = self.research_db_path.resolve()
+        try:
+            with sqlite3.connect(f"file:{resolved}?mode=ro", uri=True) as conn:
+                conn.row_factory = sqlite3.Row
+                has_tbl = conn.execute(
+                    "SELECT 1 FROM sqlite_master WHERE type='table' AND name='company_commodity_exposures'"
+                ).fetchone()
+                if not has_tbl:
+                    return [], [], []
+                rows = conn.execute(
+                    """
+                    SELECT exposure_id, instrument_id, report_period, commodity_id,
+                           exposure_role, direction, materiality, mapping_basis,
+                           price_series_id, evidence_id, data_available_date,
+                           confidence, review_status, effective_from, effective_to,
+                           knowledge_from, knowledge_to, fact_ids_json, metadata_json
+                    FROM company_commodity_exposures
+                    WHERE UPPER(instrument_id) = ?
+                      AND COALESCE(NULLIF(data_available_date, ''), NULLIF(knowledge_from, '')) IS NOT NULL
+                      AND COALESCE(NULLIF(data_available_date, ''), NULLIF(knowledge_from, '')) <= ?
+                      AND (effective_to IS NULL OR effective_to = '' OR effective_to >= ?)
+                      AND (knowledge_to IS NULL OR knowledge_to = '' OR knowledge_to >= ?)
+                    ORDER BY
+                        CASE WHEN review_status = 'approved' THEN 0 ELSE 1 END,
+                        COALESCE(confidence, 0) DESC,
+                        exposure_id ASC
+                    """,
+                    (instrument_id, cutoff, cutoff, cutoff),
+                ).fetchall()
+        except sqlite3.Error:
+            return [], [], []
+
+        approved: List[Dict[str, Any]] = []
+        candidates: List[Dict[str, Any]] = []
+        executable: List[Dict[str, Any]] = []
+        for row in rows:
+            item = dict(row)
+            meta_raw = item.get("metadata_json")
+            meta: Dict[str, Any] = {}
+            if isinstance(meta_raw, str) and meta_raw:
+                try:
+                    parsed = json.loads(meta_raw)
+                    if isinstance(parsed, dict):
+                        meta = parsed
+                except json.JSONDecodeError:
+                    meta = {}
+            item["metadata"] = meta
+            review_status = str(item.get("review_status") or "")
+            series_id = str(item.get("price_series_id") or "").strip() or None
+            evidence_id = str(item.get("evidence_id") or "").strip() or None
+            if review_status == "approved":
+                approved.append(item)
+                if series_id:
+                    executable.append(
+                        {
+                            "exposure_id": item.get("exposure_id"),
+                            "commodity_id": item.get("commodity_id"),
+                            "exposure_role": item.get("exposure_role"),
+                            "direction": item.get("direction") or "positive",
+                            "price_series_id": series_id,
+                            "revenue_series_id": series_id if item.get("exposure_role") == "revenue" else None,
+                            "confidence": item.get("confidence"),
+                            "evidence_id": evidence_id,
+                            "data_available_date": item.get("data_available_date"),
+                            "review_status": "approved",
+                            "governance_tier": "approved",
+                            "source": "approved_company_business_profile",
+                            "market_data_family": "special_commodity",
+                            "mention_count": int(meta.get("mention_count") or 0),
+                        }
+                    )
+            elif review_status == "derived_from_v3_profile":
+                candidates.append(item)
+                if series_id and evidence_id:
+                    executable.append(
+                        {
+                            "exposure_id": item.get("exposure_id"),
+                            "commodity_id": item.get("commodity_id"),
+                            "exposure_role": item.get("exposure_role"),
+                            "direction": item.get("direction") or "positive",
+                            "price_series_id": series_id,
+                            "revenue_series_id": series_id if item.get("exposure_role") == "revenue" else None,
+                            "confidence": item.get("confidence"),
+                            "evidence_id": evidence_id,
+                            "data_available_date": item.get("data_available_date"),
+                            "review_status": "derived_from_v3_profile",
+                            "governance_tier": "v3_profile_derived_evidence_backed",
+                            "source": "v3_profile_commodity_bridge",
+                            "market_data_family": "special_commodity",
+                            "mention_count": int(meta.get("mention_count") or 0),
+                        }
+                    )
+        return approved, candidates, executable
 
     @property
     def index_path(self) -> Path:
@@ -328,12 +435,16 @@ class CompanyProfileKnowledgeAdapter:
             }
         )
 
+        approved_exp, candidate_exp, exec_mappings = self._load_pit_commodity_exposures(
+            instrument_id, cutoff
+        )
+        all_exposures = [*approved_exp, *candidate_exp]
         return {
             "schema_version": BUSINESS_PROFILE_COMPAT_SCHEMA_VERSION,
             "knowledge_schema_version": KNOWLEDGE_SCHEMA_VERSION,
             "knowledge_module_id": KNOWLEDGE_MODULE_ID,
             "status": "ready",
-            "market_link_status": "not_linked",
+            "market_link_status": "linked" if exec_mappings else "not_linked",
             "instrument_id": instrument_id,
             "data_available_cutoff": knowledge_date,
             "requested_as_of_date": cutoff,
@@ -366,12 +477,12 @@ class CompanyProfileKnowledgeAdapter:
                     if isinstance(workpaper.get("supply_chain"), list)
                     else []
                 ),
-                "commodity_exposure_facts": [],
-                "commodity_exposures": [],
+                "commodity_exposure_facts": all_exposures,
+                "commodity_exposures": all_exposures,
             },
             "segment_profiles": segment_profiles,
-            "approved_exposures": [],
-            "candidate_exposures": [],
+            "approved_exposures": approved_exp,
+            "candidate_exposures": candidate_exp,
             "candidate_facts": {},
             "exceptions": [],
             "profile_lifecycle": {
@@ -381,7 +492,7 @@ class CompanyProfileKnowledgeAdapter:
                 "candidate_regimes": [],
                 "candidate_events": [],
             },
-            "executable_exposure_mappings": [],
+            "executable_exposure_mappings": exec_mappings,
             "source_evidence": source_evidence,
             "source_lineage": {
                 "corpus_root": str(self.corpus_root),
@@ -414,11 +525,12 @@ class CompanyProfileKnowledgeAdapter:
                 "status": "ready",
                 "approved_company_fact_count": fact_count,
                 "approved_company_metric_count": metric_count,
-                "approved_company_exposure_count": 0,
+                "approved_company_exposure_count": len(approved_exp),
+                "derived_v3_exposure_count": len(candidate_exp),
                 "active_business_regime_id": None,
                 "approved_profile_event_count": len(material_changes),
                 "industry_mapping_count": 1 if isinstance(industry_membership, dict) and industry_membership else 0,
-                "executable_mapping_count": 0,
+                "executable_mapping_count": len(exec_mappings),
                 "input_gaps": [],
             },
         }

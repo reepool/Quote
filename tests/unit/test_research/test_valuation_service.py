@@ -1951,8 +1951,31 @@ def test_valuation_service_dcf_forced_financial_fcff_records_warning():
 def test_valuation_service_dcf_special_company_guardrail_fails_closed():
     service = ResearchValuationService()
 
+    # Genuine high-growth / high-R&D profile routes to high_growth_staged_fcff.v1 (not implemented in v1)
     result = service.run_dcf(
         instrument={"instrument_id": "688001.SH", "symbol": "688001", "exchange": "SSE"},
+        financial_bundle={
+            "report_period": "2025-12-31",
+            "data_available_date": "2026-03-30",
+            "revenue": 1000.0,
+            "operating_profit": -50.0,
+            "capital_expenditure": 60.0,
+            "net_income": -100.0,
+            "research_and_development": 250.0,
+            "revenue_growth": 0.35,
+            "shares_outstanding": 10.0,
+        },
+        latest_close=12.0,
+        overrides={"valuation_date": "2026-04-18"},
+    )
+
+    assert result["status"] == "unavailable"
+    assert result["model_profile"] == "high_growth_staged_fcff.v1"
+    assert result["missing_reason"] == "model_profile_not_implemented"
+
+    # Bare loss-making non-sector issuer without growth traits stays in nonfinancial_fcff.v1
+    distressed = service.run_dcf(
+        instrument={"instrument_id": "688002.SH", "symbol": "688002", "exchange": "SSE"},
         financial_bundle={
             "report_period": "2025-12-31",
             "data_available_date": "2026-03-30",
@@ -1965,10 +1988,8 @@ def test_valuation_service_dcf_special_company_guardrail_fails_closed():
         latest_close=12.0,
         overrides={"valuation_date": "2026-04-18"},
     )
-
-    assert result["status"] == "unavailable"
-    assert result["model_profile"] == "high_growth_staged_fcff.v1"
-    assert result["missing_reason"] == "model_profile_not_implemented"
+    assert distressed["model_profile"] == "nonfinancial_fcff.v1"
+    assert "distressed_or_loss_making" in distressed["warnings"]
 
 
 def test_valuation_service_dcf_adapter_records_audit_fields_and_warnings():

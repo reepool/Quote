@@ -14,6 +14,7 @@ import json
 import math
 from copy import deepcopy
 from datetime import date, datetime, timedelta
+from pathlib import Path
 from typing import Any, Callable, Dict, List, Mapping, Optional, Set
 
 from utils.code_utils import convert_to_database_format
@@ -315,14 +316,22 @@ class DcfContextAssembler:
             CompanyProfileKnowledgeAdapter,
         )
 
-        del storage
         corpus_root = None
         modules = getattr(self.research_config, "modules", None)
         if isinstance(modules, Mapping):
             cp_cfg = modules.get("company_profile") or {}
             if isinstance(cp_cfg, Mapping):
                 corpus_root = cp_cfg.get("research_corpus_root") or cp_cfg.get("corpus_root")
-        adapter = CompanyProfileKnowledgeAdapter(corpus_root=corpus_root)
+        db_candidate = getattr(storage, "db_path", None)
+        research_db_path = (
+            db_candidate
+            if isinstance(db_candidate, (str, Path)) and str(db_candidate)
+            else None
+        )
+        adapter = CompanyProfileKnowledgeAdapter(
+            corpus_root=corpus_root,
+            research_db_path=research_db_path,
+        )
         return await self._to_thread(
             adapter.get_profile_context,
             instrument_id,
@@ -1325,3 +1334,128 @@ class DcfContextAssembler:
         """Delegate PIT bank/insurance regulatory enrichment to financial_regulatory_extractor."""
         from research.financial_regulatory_extractor import enrich_dcf_bundle_with_regulatory_facts
         return enrich_dcf_bundle_with_regulatory_facts(storage, instrument_id, financial_bundle, valuation_date=valuation_date)
+
+    async def resolve_historical_sw_index_code(
+        self, storage: Any, industry_membership: Optional[Dict[str, Any]], benchmark_field: Optional[str]
+    ) -> Optional[str]:
+        """Resolve sw_index_code from taxonomy records or index-analysis name lookup."""
+        if not isinstance(industry_membership, dict):
+            return None
+        node_name: Optional[str] = None
+        code = str(industry_membership.get(str(benchmark_field or "")) or industry_membership.get("official_industry_code") or "").strip()
+        if code and hasattr(storage, "list_industry_taxonomy_records"):
+            rows = await self._to_thread(
+                storage.list_industry_taxonomy_records,
+                taxonomy_system=str(industry_membership.get("taxonomy_system") or "sw"),
+                taxonomy_version=str(industry_membership.get("taxonomy_version") or ""),
+                industry_code=code, active_only=False, limit=1,
+            )
+            if rows:
+                alias = str((rows[0] or {}).get("sw_index_code") or "").strip()
+                if alias:
+                    return alias
+                node_name = str((rows[0] or {}).get("industry_name") or "").strip() or None
+        names = [n for n in dict.fromkeys([
+            node_name, industry_membership.get("sw_l2_name"),
+            industry_membership.get("sw_l1_name"), industry_membership.get("sw_l3_name"),
+        ]) if n]
+        if not names or not hasattr(storage, "get_connection"):
+            return None
+        def _lookup_by_name() -> Optional[str]:
+            with storage.get_connection() as conn:
+                if not conn.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name='industry_index_analysis_daily'").fetchone():
+                    return None
+                for nm in names:
+                    norm = str(nm).replace("Ⅱ", "").replace("II", "").strip()
+                    hit = conn.execute(
+                        "SELECT sw_index_code FROM industry_index_analysis_daily "
+                        "WHERE sw_index_name = ? OR REPLACE(REPLACE(sw_index_name, 'Ⅱ', ''), 'II', '') = ? "
+                        "GROUP BY sw_index_code ORDER BY COUNT(*) DESC LIMIT 1",
+                        (str(nm), norm),
+                    ).fetchone()
+                    if hit and hit[0]:
+                        return str(hit[0])
+            return None
+        return await self._to_thread(_lookup_by_name)
+
+    async def resolve_cyclical_commodity_context(
+        self, instrument_id: str, *, valuation_date: str, business_profile_context: Optional[Dict[str, Any]],
+        futures_db_path: Optional[str] = None, lookback_years: int = 5,
+    ) -> Optional[Dict[str, Any]]:
+        """Compute PIT commodity price percentile context for cyclical_fcff_midcycle.v1."""
+        import sqlite3
+        if not isinstance(business_profile_context, dict):
+            return None
+        raw_maps = [m for m in (business_profile_context.get("executable_exposure_mappings") or []) if isinstance(m, dict) and m.get("price_series_id")]
+        if not raw_maps:
+            return None
+        ranked_maps = sorted(
+            raw_maps,
+            key=lambda m: (
+                0 if m.get("review_status") == "approved" else 1,
+                0 if str(m.get("exposure_role") or "") == "revenue" else 1,
+                -(float(m.get("confidence") or 0.0)),
+                -(int(m.get("mention_count") or 0)),
+                str(m.get("exposure_id") or ""),
+            ),
+        )
+        cutoff = str(valuation_date)[:10]
+        start = (date.fromisoformat(cutoff) - timedelta(days=int(365.25 * lookback_years))).isoformat()
+        candidate_paths: List[Path] = [Path(futures_db_path)] if futures_db_path else []
+        for getter in (self._require_special_commodity_storage, self._require_futures_storage):
+            try:
+                p = getattr(getter(), "db_path", None)
+                if isinstance(p, (str, Path)) and str(p):
+                    candidate_paths.append(Path(p))
+            except Exception:
+                continue
+        candidate_paths = [p for p in dict.fromkeys(candidate_paths) if p.is_file()]
+        if not candidate_paths:
+            return None
+
+        def _query() -> Optional[tuple[Dict[str, Any], str, List[tuple[str, float]]]]:
+            for mapping in ranked_maps:
+                sid = str(mapping["price_series_id"])
+                for db_path in candidate_paths:
+                    with sqlite3.connect(f"file:{db_path.resolve()}?mode=ro", uri=True) as conn:
+                        tables = {r[0] for r in conn.execute("SELECT name FROM sqlite_master WHERE type='table'").fetchall()}
+                        if "commodity_price_observations" in tables:
+                            fetched = conn.execute(
+                                "SELECT observation_date, value FROM commodity_price_observations "
+                                "WHERE series_id = ? AND observation_date >= ? AND observation_date <= ? AND value IS NOT NULL "
+                                "ORDER BY observation_date ASC", (sid, start, cutoff),
+                            ).fetchall()
+                            if fetched:
+                                return mapping, sid, [(str(r[0])[:10], float(r[1])) for r in fetched if r[1] is not None]
+                        if "futures_price_bars" in tables:
+                            fetched = conn.execute(
+                                "SELECT series_id, trade_date, COALESCE(settlement, close) FROM futures_price_bars "
+                                "WHERE (series_id = ? OR series_id = ?) AND trade_date >= ? AND trade_date <= ? "
+                                "AND COALESCE(settlement, close) IS NOT NULL ORDER BY trade_date ASC",
+                                (sid, f"{sid}.main", start, cutoff),
+                            ).fetchall()
+                            if fetched:
+                                matched = str(fetched[-1][0])
+                                return mapping, matched, [(str(r[1])[:10], float(r[2])) for r in fetched if r[2] is not None]
+            return None
+
+        found = await self._to_thread(_query)
+        if not found:
+            return None
+        chosen, matched_series_id, obs_rows = found
+        vals = sorted(v for _, v in obs_rows)
+        n = len(vals)
+        latest_date, latest_price = obs_rows[-1]
+        median_price = vals[n // 2] if (n % 2 == 1) else 0.5 * (vals[n // 2 - 1] + vals[n // 2])
+        mean_price = sum(vals) / n
+        percentile = sum(1 for v in vals if v <= latest_price) / n
+        cycle_state = "peak" if percentile >= 0.75 else ("trough" if percentile <= 0.25 else "midcycle")
+        return {
+            "instrument_id": instrument_id, "series_id": matched_series_id,
+            "commodity_id": chosen.get("commodity_id"), "exposure_role": chosen.get("exposure_role"),
+            "direction": chosen.get("direction") or "positive", "review_status": chosen.get("review_status"),
+            "governance_tier": chosen.get("governance_tier"), "evidence_id": chosen.get("evidence_id"),
+            "data_available_date": chosen.get("data_available_date"), "latest_observation_date": latest_date,
+            "latest_price": latest_price, "median_price": median_price, "mean_price": mean_price,
+            "price_percentile": round(percentile, 4), "cycle_state": cycle_state, "observation_count": n,
+        }

@@ -574,6 +574,20 @@ def resolve_st_and_price_limits(
     """Resolve ST state and daily price limits reusing BacktestQuoteStore with rule fallback."""
     tdate = str(trade_date)[:10]
     cutoff_date = str(as_of_date or tdate)[:10]
+    if tdate > cutoff_date:
+        ex_norm = _normalize_exchange(exchange, instrument_id)
+        return PriceLimitResolutionResult(
+            instrument_id=instrument_id,
+            trade_date=tdate,
+            as_of_date=cutoff_date,
+            status="unavailable",
+            exchange=ex_norm,
+            board=_infer_board(ex_norm, board, instrument_id),
+            is_st=is_st,
+            availability_quality="unavailable",
+            warnings=["trade_date_after_as_of_date"],
+            evidence={"reason": "trade_date_exceeds_as_of_date"},
+        )
     known_at = f"{cutoff_date}T23:59:59+08:00"
     warnings: List[str] = []
     evidence: Dict[str, Any] = {}

@@ -259,12 +259,23 @@ class ResearchQueryService:
         self,
         instrument_id: str,
         *,
+        as_of_date: Optional[str] = None,
         include_details: bool = True,
         calc_method: Optional[str] = None,
         calc_version: Optional[str] = None,
         parameter_hash: Optional[str] = None,
         parameter_hashes: Optional[List[str]] = None,
     ) -> Optional[Dict[str, Any]]:
+        if as_of_date is not None:
+            return self.storage.get_latest_valuation_history_row(
+                instrument_id,
+                as_of_date=as_of_date,
+                include_details=include_details,
+                calc_method=calc_method,
+                calc_version=calc_version,
+                parameter_hash=parameter_hash,
+                parameter_hashes=parameter_hashes,
+            )
         return self.storage.get_latest_valuation_history_row(
             instrument_id,
             include_details=include_details,

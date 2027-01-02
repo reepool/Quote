@@ -307,6 +307,7 @@ def project_multistage_fcff(
     pv_explicit = 0.0
     revenue = float(starting_revenue)
     last_row: Dict[str, Any] = {}
+    total_years = len(schedule)
 
     for idx, (year, stage, growth, margin) in enumerate(schedule):
         revenue *= 1.0 + growth
@@ -329,7 +330,20 @@ def project_multistage_fcff(
         nopat = ebit * (1.0 - tax_rate)
         da = revenue * depreciation_to_sales + extra_da
         capex = revenue * capex_to_sales + extra_capex
-        nwc_change = revenue * working_capital_to_sales
+        if working_capital_to_sales < 0.0:
+            if year == total_years:
+                year_nwc_sales = 0.0
+            elif fade_years > 0:
+                if stage == "fade":
+                    fade_step = year - explicit_years
+                    year_nwc_sales = working_capital_to_sales * max(0.0, 1.0 - fade_step / float(fade_years))
+                else:
+                    year_nwc_sales = working_capital_to_sales
+            else:
+                year_nwc_sales = working_capital_to_sales * max(0.0, 1.0 - year / float(max(1, total_years)))
+        else:
+            year_nwc_sales = working_capital_to_sales
+        nwc_change = revenue * year_nwc_sales
         ebitda = ebit + da
         fcff = nopat + da - capex - nwc_change
         disc_t = discount_period(year, discounting_convention)
@@ -349,6 +363,7 @@ def project_multistage_fcff(
             "nopat": nopat,
             "depreciation_and_amortization": da,
             "capital_expenditure": capex,
+            "working_capital_to_sales": year_nwc_sales,
             "change_in_working_capital": nwc_change,
             "fcff": fcff,
             "discount_period": disc_t,
@@ -358,7 +373,6 @@ def project_multistage_fcff(
         forecast_rows.append(row)
         last_row = row
 
-    total_years = len(schedule)
     terminal_fcff = float(last_row["fcff"])
     terminal_ebit = float(last_row["ebit"])
     terminal_ebitda = float(last_row["ebitda"])

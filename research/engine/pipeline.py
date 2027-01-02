@@ -237,7 +237,13 @@ def validate_and_sort_pipeline(
 
 
 def _is_step_failure(result: ModuleExecutionResult) -> bool:
-    return result.status not in {"success", "partial"}
+    if result.status not in {"success", "partial"}:
+        return True
+    if result.readiness.status in {"unavailable", "not_ready"}:
+        return True
+    if not result.readiness.ready and result.status == "partial" and bool(result.blockers):
+        return True
+    return False
 
 
 class ResearchPipelineRunner:
@@ -349,18 +355,41 @@ class ResearchPipelineRunner:
                     warnings.append(f"optional_step_failed:{step.step_id}:{err_msg}")
                 continue
 
-            module_results[step.step_id] = mod_result
             if mod_result.data_available_cutoff:
                 step_cutoff = str(mod_result.data_available_cutoff)[:10]
+                if step_cutoff > as_of:
+                    pit_err = f"{step.step_id}:pit_cutoff_exceeded:{step_cutoff}>{as_of}"
+                    failed_steps.add(step.step_id)
+                    step_outputs[step.step_id] = PipelineStepResult(
+                        step_id=step.step_id,
+                        module_id=step.module_id,
+                        status="failed",
+                        result=mod_result,
+                        resolved_bindings=resolved_bindings,
+                        error=pit_err,
+                        elapsed_ms=round((time.perf_counter() - step_started) * 1000.0, 3),
+                    )
+                    if not step.optional:
+                        blockers.append(pit_err)
+                        if spec.fail_fast:
+                            halted = True
+                    else:
+                        warnings.append(f"optional_step_pit_violation:{pit_err}")
+                    continue
                 if strictest_cutoff is None or step_cutoff < strictest_cutoff:
                     strictest_cutoff = step_cutoff
 
+            module_results[step.step_id] = mod_result
             step_failed = _is_step_failure(mod_result)
+            step_error: Optional[str] = None
             if step_failed:
                 failed_steps.add(step.step_id)
+                step_error = f"status={mod_result.status};readiness={mod_result.readiness.status}"
+                if mod_result.blockers:
+                    step_error += f";blockers={','.join(str(b) for b in mod_result.blockers)}"
                 if not step.optional:
                     blockers.append(
-                        f"{step.step_id}:status={mod_result.status}"
+                        f"{step.step_id}:{step_error}"
                     )
                     if spec.fail_fast:
                         halted = True
@@ -375,13 +404,18 @@ class ResearchPipelineRunner:
                 status=mod_result.status,
                 result=mod_result,
                 resolved_bindings=resolved_bindings,
+                error=step_error,
                 elapsed_ms=round((time.perf_counter() - step_started) * 1000.0, 3),
             )
 
         required_failures = [
             s.step_id
             for s in ordered_steps
-            if not s.optional and step_outputs[s.step_id].status not in {"success", "partial"}
+            if not s.optional
+            and (
+                step_outputs[s.step_id].status not in {"success", "partial"}
+                or s.step_id in failed_steps
+            )
         ]
         any_success = any(
             step_outputs[s.step_id].status in {"success", "partial"}

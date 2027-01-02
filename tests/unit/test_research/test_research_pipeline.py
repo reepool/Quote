@@ -74,24 +74,41 @@ def test_pipeline_validation_rejects_cycles_duplicates_and_unknown_refs():
 
 
 @pytest.mark.asyncio
-async def test_end_to_end_three_step_pipeline_dcf_to_bayesian_to_sizing():
+async def test_end_to_end_four_step_pipeline_dcf_cond_bayesian_to_sizing():
     service = ResearchEngineService()
     fake_dcf = SimpleNamespace(
         get_research_dcf_v2_valuation=AsyncMock(
             return_value={
                 "instrument_id": "600519.SH",
                 "status": "success",
+                "readiness": {"level": "production_ready", "blockers": []},
                 "data_available_cutoff": "2026-03-30",
                 "scenarios": [
-                    {"name": "bear", "upside_to_last_close": -0.10},
-                    {"name": "base", "upside_to_last_close": 0.25},
+                    {"scenario": "bear", "upside_to_last_close": -0.10},
+                    {"scenario": "base", "upside_to_last_close": 0.25},
                 ],
-                "implied_win_prob": 0.55,
             }
         )
     )
+    observations = [
+        {
+            "event_date": f"2025-{m:02d}-01",
+            "outcome_date": f"2025-{m:02d}-25",
+            "condition_met": True,
+            "target_occurred": m <= 7,
+        }
+        for m in range(1, 11)
+    ] + [
+        {
+            "event_date": f"2024-{m:02d}-01",
+            "outcome_date": f"2024-{m:02d}-25",
+            "condition_met": False,
+            "target_occurred": m <= 3,
+        }
+        for m in range(1, 11)
+    ]
     spec = ResearchPipelineSpec(
-        pipeline_id="dcf_bayes_sizing",
+        pipeline_id="dcf_cond_bayes_sizing",
         as_of_date="2026-05-01",
         instrument_id="600519.SH",
         steps=[
@@ -101,15 +118,21 @@ async def test_end_to_end_three_step_pipeline_dcf_to_bayesian_to_sizing():
                 inputs={"instrument_id": "600519.SH"},
             ),
             PipelineStepSpec(
+                step_id="cond",
+                module_id="prob.conditional_event.v1",
+                inputs={"observations": observations},
+                config={"horizon_days": 20, "min_samples": 5},
+            ),
+            PipelineStepSpec(
                 step_id="bayes",
                 module_id="prob.bayesian_update.v1",
-                depends_on=["dcf"],
+                depends_on=["cond"],
                 inputs={
                     "evidence": [
-                        {"name": "dcf_margin_of_safety", "likelihood_ratio": 2.0, "weight": 1.0}
+                        {"name": "fundamental_momentum", "likelihood_ratio": 2.0, "weight": 1.0}
                     ]
                 },
-                input_bindings={"prior": "steps.dcf.data.implied_win_prob"},
+                input_bindings={"prior": "steps.cond.data.conditional_probability"},
             ),
             PipelineStepSpec(
                 step_id="size",
@@ -140,11 +163,15 @@ async def test_end_to_end_three_step_pipeline_dcf_to_bayesian_to_sizing():
         spec, services={"dcf_orchestration_service": fake_dcf}
     )
     assert res.status == "success"
-    assert res.execution_order == ["dcf", "bayes", "size"]
-    assert res.data_available_cutoff == "2026-03-30"
+    assert res.execution_order == ["dcf", "cond", "bayes", "size"]
+    assert res.data_available_cutoff == "2025-10-25"
     assert res.pipeline_hash
+    # Verify DCF upside is not conflated with Bayesian prior win probability
+    assert "implied_win_prob" not in res.steps["dcf"].result.data
+    prior = res.steps["cond"].result.data["conditional_probability"]
+    assert prior == pytest.approx(0.70)
     posterior = res.steps["bayes"].result.data["posterior"]
-    assert posterior > 0.55
+    assert posterior > prior
     target_w = res.steps["size"].result.data["target_weights"]["600519.SH"]
     assert 0.0 < target_w <= 0.20
 

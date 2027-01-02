@@ -202,6 +202,7 @@ class DcfOrchestrationService:
         *,
         max_pe: Optional[float] = None,
         max_pb: Optional[float] = None,
+        as_of_date: Optional[str] = None,
     ) -> Optional[Dict[str, Any]]:
         """读取研究域相对估值。"""
         storage = self._require_research_storage()
@@ -213,6 +214,8 @@ class DcfOrchestrationService:
         instrument = await self.db_ops.get_instrument_by_id(normalized_id)
         if not instrument:
             return None
+
+        target_as_of = str(as_of_date)[:10] if as_of_date else None
 
         from research.query_service import ResearchQueryService
         from research.valuation_service import ResearchValuationService
@@ -226,20 +229,50 @@ class DcfOrchestrationService:
                 module_cfg.setdefault("relative", {})[key] = value
         valuation_service = ResearchValuationService(module_cfg)
         identity = valuation_service.history_identity()
+        subject_kwargs: Dict[str, Any] = {
+            "include_details": True,
+            "calc_method": identity["calc_method"],
+            "calc_version": identity["calc_version"],
+            "parameter_hash": identity["parameter_hash"],
+            "parameter_hashes": identity.get("compatible_parameter_hashes"),
+        }
+        if target_as_of is not None:
+            subject_kwargs["as_of_date"] = target_as_of
         subject_row = await self._to_thread(
             query_service.get_latest_valuation_history_row,
             normalized_id,
-            include_details=True,
-            calc_method=identity["calc_method"],
-            calc_version=identity["calc_version"],
-            parameter_hash=identity["parameter_hash"],
-            parameter_hashes=identity.get("compatible_parameter_hashes"),
+            **subject_kwargs,
         )
-        industry_membership = await self._to_thread(
-            query_service.get_industry_membership,
-            normalized_id,
-            include_snapshot=True,
-        )
+        if target_as_of is not None and subject_row is None:
+            unavail = valuation_service._relative_unavailable(
+                instrument,
+                missing_reason="no_valuation_on_or_before_as_of_date",
+            )
+            unavail["status"] = "unavailable"
+            unavail["as_of_date"] = target_as_of
+            unavail["valuation_date"] = None
+            unavail["data_available_cutoff"] = None
+            unavail["extended_multiples"] = {}
+            unavail["industry_index_benchmark"] = None
+            return unavail
+
+        if target_as_of is not None:
+            get_membership = self._hook(
+                "_get_dcf_industry_membership",
+                self.context_assembler._get_dcf_industry_membership,
+            )
+            industry_membership = await get_membership(
+                storage,
+                normalized_id,
+                valuation_date=target_as_of,
+                historical_request=True,
+            )
+        else:
+            industry_membership = await self._to_thread(
+                query_service.get_industry_membership,
+                normalized_id,
+                include_snapshot=True,
+            )
 
         peer_rows: list[Dict[str, Any]] = []
         relative_cfg = module_cfg.get("relative", {})
@@ -261,39 +294,62 @@ class DcfOrchestrationService:
             and benchmark_context.get("supported")
             and benchmark_context.get("benchmark_code")
         ):
+            peer_kwargs: Dict[str, Any] = {
+                "exclude_instrument_id": normalized_id,
+                "taxonomy_system": industry_membership.get("taxonomy_system", "sw"),
+                "taxonomy_version": industry_membership.get("taxonomy_version"),
+                "benchmark_field": benchmark_context["benchmark_field"],
+                "limit": int(relative_cfg.get("max_peer_rows", 20)),
+                "include_details": True,
+                "calc_method": identity["calc_method"],
+                "calc_version": identity["calc_version"],
+                "parameter_hash": identity["parameter_hash"],
+                "parameter_hashes": identity.get("compatible_parameter_hashes"),
+            }
+            if target_as_of is not None:
+                peer_kwargs["as_of_date"] = target_as_of
             peer_rows = await self._to_thread(
                 storage.get_latest_peer_valuation_rows,
                 benchmark_context["benchmark_code"],
-                exclude_instrument_id=normalized_id,
-                taxonomy_system=industry_membership.get("taxonomy_system", "sw"),
-                taxonomy_version=industry_membership.get("taxonomy_version"),
-                benchmark_field=benchmark_context["benchmark_field"],
-                limit=int(relative_cfg.get("max_peer_rows", 20)),
-                include_details=True,
-                calc_method=identity["calc_method"],
-                calc_version=identity["calc_version"],
-                parameter_hash=identity["parameter_hash"],
-                parameter_hashes=identity.get("compatible_parameter_hashes"),
+                **peer_kwargs,
+            )
+
+        subject_val_date = (
+            str(subject_row.get("as_of_date") or "")[:10] or None
+            if subject_row is not None
+            else None
+        )
+        if target_as_of and subject_val_date:
+            rel_cutoff: Optional[str] = min(subject_val_date, target_as_of)
+        else:
+            rel_cutoff = target_as_of or subject_val_date or (
+                str(subject_row.get("data_as_of") or "")[:10] or None
+                if subject_row is not None
+                else None
             )
 
         extended_multiples: Dict[str, Any] = {}
         if subject_row is not None and hasattr(storage, "get_financial_statement_bundles"):
             try:
-                fin_hist = await self._to_thread(self._run_financial_storage_call, storage, "get_financial_statement_bundles", normalized_id, include_statements=True, limit=20)
+                fin_hist = await self._to_thread(self._run_financial_storage_call, storage, "get_financial_statement_bundles", normalized_id, include_statements=True, limit=24)
                 if isinstance(fin_hist, list) and fin_hist:
-                    as_of_str = str(subject_row.get("as_of_date") or subject_row.get("data_as_of") or "")[:10]
-                    merged_facts, pit_hist = valuation_service.prepare_pit_relative_facts(fin_hist, as_of_date=as_of_str or None, exchange=instrument.get("exchange"))
+                    merged_facts, pit_hist = valuation_service.prepare_pit_relative_facts(fin_hist, as_of_date=rel_cutoff, exchange=instrument.get("exchange"))
+                    if merged_facts.get("shares_outstanding") is None and hasattr(storage, "get_latest_valuation_input") and rel_cutoff:
+                        vi = await self._to_thread(storage.get_latest_valuation_input, normalized_id, as_of_date=rel_cutoff, include_diagnostics=False)
+                        if isinstance(vi, dict) and vi.get("shares_outstanding"):
+                            merged_facts["shares_outstanding"] = vi["shares_outstanding"]
+                    corp_rows: List[Dict[str, Any]] = []
                     if hasattr(storage, "get_canonical_corporate_actions"):
                         loaded = await self._to_thread(storage.get_canonical_corporate_actions, normalized_id)
                         corp_rows = loaded if isinstance(loaded, list) else []
-                    else:
+                    if not corp_rows:
                         from research.dcf_input_governance import load_canonical_dividend_rows
                         qdb = getattr(self.db_ops, "db_path", None) or getattr(getattr(self.db_ops, "db", None), "db_path", None)
                         corp_rows = await self._to_thread(load_canonical_dividend_rows, str(qdb) if qdb else None, normalized_id)
                     extended_multiples = valuation_service.compute_extended_relative_multiples(
                         market_cap=subject_row.get("market_cap"), latest_facts=merged_facts,
                         pe_ttm=subject_row.get("pe_ttm") or subject_row.get("pe_ratio"),
-                        financial_history=pit_hist, corporate_action_rows=corp_rows, as_of_date=as_of_str or None,
+                        financial_history=pit_hist, corporate_action_rows=corp_rows, as_of_date=rel_cutoff,
                     )
             except Exception:
                 extended_multiples = {}
@@ -305,19 +361,84 @@ class DcfOrchestrationService:
             peer_rows=peer_rows,
             extended_multiples=extended_multiples,
         )
-        benchmark_hook = self._hooks.get(
-            "get_research_industry_index_benchmark_for_membership"
-        )
-        if not callable(benchmark_hook):
-            raise RuntimeError(
-                "get_research_industry_index_benchmark_for_membership hook is unavailable"
+        result["as_of_date"] = target_as_of or subject_val_date
+        result["valuation_date"] = subject_val_date
+        peer_dates = [
+            str(r.get("as_of_date") or "")[:10]
+            for r in peer_rows
+            if r.get("as_of_date")
+        ]
+        cutoff_candidates = [d for d in (subject_val_date, *peer_dates) if d]
+        if target_as_of is not None:
+            bounded_candidates = [d for d in cutoff_candidates if d <= target_as_of]
+            result["data_available_cutoff"] = (
+                max(bounded_candidates) if bounded_candidates else target_as_of
             )
-        result["industry_index_benchmark"] = await benchmark_hook(
-            storage,
-            industry_membership,
-            benchmark_context.get("benchmark_field"),
-            include_payload=False,
-        )
+            result["data_as_of"] = result["data_available_cutoff"]
+        else:
+            result["data_available_cutoff"] = (
+                max(cutoff_candidates) if cutoff_candidates else subject_val_date
+            )
+
+        if target_as_of is not None:
+            alias_map = {
+                "sw_l1_code": "sw_l1_index_code",
+                "sw_l2_code": "sw_l2_index_code",
+                "sw_l3_code": "sw_l3_index_code",
+            }
+            bm_field = benchmark_context.get("benchmark_field")
+            alias_field = alias_map.get(str(bm_field or ""))
+            sw_idx = (
+                str((industry_membership or {}).get(alias_field) or "").strip()
+                if alias_field
+                else ""
+            )
+            if not sw_idx and bm_field and alias_field:
+                sw_idx = await self.context_assembler.resolve_historical_sw_index_code(
+                    storage, industry_membership, bm_field
+                ) or ""
+            if sw_idx and hasattr(storage, "list_industry_index_analysis_daily"):
+                rows = await self._to_thread(
+                    storage.list_industry_index_analysis_daily,
+                    taxonomy_system=(industry_membership or {}).get("taxonomy_system", "sw"),
+                    taxonomy_version=(industry_membership or {}).get("taxonomy_version"),
+                    sw_index_code=sw_idx,
+                    end_date=target_as_of,
+                    limit=1,
+                    include_payload=False,
+                )
+                latest_bm = rows[0] if rows else None
+                result["industry_index_benchmark"] = {
+                    "benchmark_field": bm_field,
+                    "alias_field": alias_field,
+                    "sw_index_code": sw_idx,
+                    "missing_reason": None if latest_bm else "index_analysis_not_found",
+                    "index_analysis": latest_bm,
+                }
+            elif bm_field and alias_field:
+                result["industry_index_benchmark"] = {
+                    "benchmark_field": bm_field,
+                    "alias_field": alias_field,
+                    "sw_index_code": sw_idx or None,
+                    "missing_reason": "membership_has_no_sw_index_alias" if not sw_idx else "index_analysis_not_found",
+                    "index_analysis": None,
+                }
+            else:
+                result["industry_index_benchmark"] = None
+        else:
+            benchmark_hook = self._hooks.get(
+                "get_research_industry_index_benchmark_for_membership"
+            )
+            if not callable(benchmark_hook):
+                raise RuntimeError(
+                    "get_research_industry_index_benchmark_for_membership hook is unavailable"
+                )
+            result["industry_index_benchmark"] = await benchmark_hook(
+                storage,
+                industry_membership,
+                benchmark_context.get("benchmark_field"),
+                include_payload=False,
+            )
         return result
 
     async def _prepare_dcf_context(
@@ -394,8 +515,22 @@ class DcfOrchestrationService:
             exchange=exchange,
         )
         if financial_bundle is None:
-            # Compatibility for synthetic/test bundles without top-level period metadata.
-            financial_bundle = deepcopy(financial_history[0])
+            if historical_request or any_resolvable_date:
+                financial_bundle = {
+                    "instrument_id": normalized_id,
+                    "latest_facts": {},
+                    "blockers": ["no_pit_financial_data_before_valuation_date"],
+                    "warnings": ["all_local_financial_statements_after_valuation_date"],
+                    "data_available_date": None,
+                    "report_period": None,
+                    "lineage": {
+                        "pit_filtered_out_count": len(financial_history),
+                        "valuation_date": target_valuation_date,
+                    },
+                }
+            else:
+                # Compatibility strictly for synthetic/test bundles without top-level period metadata.
+                financial_bundle = deepcopy(financial_history[0])
 
         get_membership = self._hook(
             "_get_dcf_industry_membership",
@@ -665,74 +800,15 @@ class DcfOrchestrationService:
             if value is not None
         }
         overrides["business_profile_context"] = business_profile_context
-        get_rf_ctx = self._hook(
-            "_get_dcf_risk_free_rate_context",
-            self.context_assembler._get_dcf_risk_free_rate_context,
-        )
-        risk_free_rate_context = await get_rf_ctx(
+        await self._attach_dcf_market_inputs(
             storage,
-            valuation_date=target_valuation_date,
-            exchange=instrument.get("exchange"),
-            currency=str(financial_bundle.get("currency") or "CNY"),
+            module_cfg,
+            normalized_id,
+            instrument,
+            financial_bundle,
+            target_valuation_date,
+            overrides,
         )
-        if risk_free_rate_context and risk_free_rate_context.get("value") is not None:
-            overrides["risk_free_rate"] = risk_free_rate_context["value"]
-            overrides["risk_free_rate_source"] = risk_free_rate_context.get("source")
-            overrides["risk_free_rate_source_profile"] = risk_free_rate_context.get(
-                "source_profile"
-            )
-            overrides["risk_free_rate_quality_flag"] = risk_free_rate_context.get(
-                "quality_flag"
-            )
-            overrides["risk_free_rate_as_of_date"] = risk_free_rate_context.get("as_of_date")
-            overrides["risk_free_rate_last_updated_at"] = risk_free_rate_context.get(
-                "last_updated_at"
-            )
-            overrides["risk_free_rate_lineage_hash"] = risk_free_rate_context.get(
-                "lineage_hash"
-            )
-            overrides["risk_free_rate_metadata"] = risk_free_rate_context
-        dcf_beta_cfg = module_cfg.get("dcf", {}).get("beta", {})
-        if "beta" not in overrides and dcf_beta_cfg.get("enabled", True):
-            beta_hook = self._hooks.get("get_research_beta")
-            beta_payload = None
-            if callable(beta_hook):
-                try:
-                    beta_payload = await beta_hook(
-                        normalized_id,
-                        benchmark_family=dcf_beta_cfg.get("benchmark_family", "market_default"),
-                        benchmark_instrument_id=dcf_beta_cfg.get("benchmark_instrument_id"),
-                        window_days=int(dcf_beta_cfg.get("window_days", 252)),
-                        as_of_date=date.fromisoformat(target_valuation_date),
-                        include_details=False,
-                    )
-                except RuntimeError:
-                    beta_payload = None
-            if beta_payload:
-                beta_result = next(
-                    (
-                        item
-                        for item in beta_payload.get("items", [])
-                        if item.get("status") == "success" and item.get("beta") is not None
-                    ),
-                    None,
-                )
-                if beta_result:
-                    overrides["beta"] = float(beta_result["beta"])
-                    overrides["beta_source"] = "beta_on_demand"
-                    overrides["beta_quality_flag"] = beta_result.get("quality_flag")
-                    overrides["beta_interpretation_flags"] = (
-                        beta_result.get("interpretation_flags") or []
-                    )
-                    overrides["beta_r_squared"] = beta_result.get("r_squared")
-                    overrides["beta_p_value"] = beta_result.get("p_value_beta")
-                    overrides["beta_benchmark"] = {
-                        "benchmark_family": beta_result.get("benchmark_family"),
-                        "benchmark_instrument_id": beta_result.get("benchmark_instrument_id"),
-                        "benchmark_name": beta_result.get("benchmark_name"),
-                        "window_days": beta_result.get("window_days"),
-                        "as_of_date": beta_result.get("as_of_date"),
-                    }
 
         explicit_commodity_price_assumption = "commodity_price_assumption" in overrides
         explicit_cycle_index_level = "cycle_index_level" in overrides
@@ -1242,6 +1318,27 @@ class DcfOrchestrationService:
         engine = InstitutionalDcfV2Engine(dcf_cfg)
         extra_ov: Dict[str, Any] = {**dict(overrides or {}), "valuation_date": target_valuation_date, "business_profile_context": business_profile_context}
         if request_payload is not None:
+            for exp_key in ("risk_free_rate", "beta"):
+                if request_payload.get(exp_key) is not None and exp_key not in extra_ov:
+                    extra_ov[exp_key] = request_payload[exp_key]
+        await self._attach_dcf_market_inputs(
+            storage,
+            module_cfg,
+            normalized_id,
+            instrument,
+            financial_bundle,
+            target_valuation_date,
+            extra_ov,
+        )
+        if extra_ov.get("commodity_cycle_context") is None:
+            cyc_ctx = await self.context_assembler.resolve_cyclical_commodity_context(
+                normalized_id,
+                valuation_date=target_valuation_date,
+                business_profile_context=business_profile_context,
+            )
+            if cyc_ctx is not None:
+                extra_ov["commodity_cycle_context"] = cyc_ctx
+        if request_payload is not None:
             req_data = {**dict(request_payload), "instrument_id": normalized_id}
             req_data.setdefault("valuation_date", target_valuation_date)
             result = engine.run_request(DcfV2Request.model_validate(req_data), instrument=instrument, financial_bundle=financial_bundle, latest_close=latest_close, extra_overrides=extra_ov)
@@ -1249,6 +1346,87 @@ class DcfOrchestrationService:
             result = engine.run(instrument=instrument, financial_bundle=financial_bundle, latest_close=latest_close, overrides=extra_ov)
         result["business_profile_context"] = business_profile_context
         return result
+
+    async def _attach_dcf_market_inputs(
+        self,
+        storage: Any,
+        module_cfg: Dict[str, Any],
+        normalized_id: str,
+        instrument: Dict[str, Any],
+        financial_bundle: Dict[str, Any],
+        target_valuation_date: str,
+        overrides: Dict[str, Any],
+    ) -> None:
+        """Attach PIT local Treasury risk-free rate and quality-gated Beta shared by DCF v1 & v2."""
+        if overrides.get("risk_free_rate") is None:
+            get_rf_ctx = self._hook(
+                "_get_dcf_risk_free_rate_context",
+                self.context_assembler._get_dcf_risk_free_rate_context,
+            )
+            risk_free_rate_context = await get_rf_ctx(
+                storage,
+                valuation_date=target_valuation_date,
+                exchange=instrument.get("exchange"),
+                currency=str(financial_bundle.get("currency") or "CNY"),
+            )
+            if risk_free_rate_context and risk_free_rate_context.get("value") is not None:
+                overrides["risk_free_rate"] = risk_free_rate_context["value"]
+                overrides["risk_free_rate_source"] = risk_free_rate_context.get("source")
+                overrides["risk_free_rate_source_profile"] = risk_free_rate_context.get(
+                    "source_profile"
+                )
+                overrides["risk_free_rate_quality_flag"] = risk_free_rate_context.get(
+                    "quality_flag"
+                )
+                overrides["risk_free_rate_as_of_date"] = risk_free_rate_context.get("as_of_date")
+                overrides["risk_free_rate_last_updated_at"] = risk_free_rate_context.get(
+                    "last_updated_at"
+                )
+                overrides["risk_free_rate_lineage_hash"] = risk_free_rate_context.get(
+                    "lineage_hash"
+                )
+                overrides["risk_free_rate_metadata"] = risk_free_rate_context
+        dcf_beta_cfg = module_cfg.get("dcf", {}).get("beta", {})
+        if overrides.get("beta") is None and dcf_beta_cfg.get("enabled", True):
+            beta_hook = self._hooks.get("get_research_beta")
+            beta_payload = None
+            if callable(beta_hook):
+                try:
+                    beta_payload = await beta_hook(
+                        normalized_id,
+                        benchmark_family=dcf_beta_cfg.get("benchmark_family", "market_default"),
+                        benchmark_instrument_id=dcf_beta_cfg.get("benchmark_instrument_id"),
+                        window_days=int(dcf_beta_cfg.get("window_days", 252)),
+                        as_of_date=date.fromisoformat(target_valuation_date),
+                        include_details=False,
+                    )
+                except RuntimeError:
+                    beta_payload = None
+            if beta_payload:
+                beta_result = next(
+                    (
+                        item
+                        for item in beta_payload.get("items", [])
+                        if item.get("status") == "success" and item.get("beta") is not None
+                    ),
+                    None,
+                )
+                if beta_result:
+                    overrides["beta"] = float(beta_result["beta"])
+                    overrides["beta_source"] = "beta_on_demand"
+                    overrides["beta_quality_flag"] = beta_result.get("quality_flag")
+                    overrides["beta_interpretation_flags"] = (
+                        beta_result.get("interpretation_flags") or []
+                    )
+                    overrides["beta_r_squared"] = beta_result.get("r_squared")
+                    overrides["beta_p_value"] = beta_result.get("p_value_beta")
+                    overrides["beta_benchmark"] = {
+                        "benchmark_family": beta_result.get("benchmark_family"),
+                        "benchmark_instrument_id": beta_result.get("benchmark_instrument_id"),
+                        "benchmark_name": beta_result.get("benchmark_name"),
+                        "window_days": beta_result.get("window_days"),
+                        "as_of_date": beta_result.get("as_of_date"),
+                    }
 
     async def get_research_financial_quality(
         self, instrument_id: str, *, as_of_date: Optional[str] = None, is_financial: Optional[bool] = None,

@@ -503,6 +503,13 @@ class ResearchRelativeValuationResponse(BaseModel):
         default_factory=list,
         description="同行样本",
     )
+    as_of_date: Optional[str] = Field(None, description="请求估值时点")
+    valuation_date: Optional[str] = Field(None, description="实际估值日期")
+    data_available_cutoff: Optional[str] = Field(None, description="数据可得截止日")
+    extended_multiples: Dict[str, Any] = Field(
+        default_factory=dict,
+        description="扩展相对估值指标（EV/EBITDA、EV/EBIT、PCF、P/FCF、股息率、3Y PEG）",
+    )
     data_as_of: Optional[datetime] = Field(None, description="数据快照时间")
 
 
@@ -622,11 +629,18 @@ class ResearchFinancialStatementsReadinessResponse(BaseModel):
 class ResearchDcfScenarioResponse(BaseModel):
     """研究域 DCF 场景响应模型。"""
 
+    model_config = ConfigDict(extra="allow")
+
     scenario: str = Field(..., description="场景名称")
-    growth_rate: float = Field(..., description="增长率")
-    discount_rate: float = Field(..., description="折现率")
-    terminal_growth: float = Field(..., description="永续增长率")
-    equity_value: float = Field(..., description="股权价值")
+    growth_rate: Optional[float] = Field(None, description="增长率")
+    discount_rate: Optional[float] = Field(None, description="折现率")
+    terminal_growth: Optional[float] = Field(None, description="永续增长率")
+    equity_value: Optional[float] = Field(None, description="股权价值")
+    roe: Optional[float] = Field(None, description="净资产收益率（银行/券商场景）")
+    cost_of_equity: Optional[float] = Field(None, description="股权成本（金融场景）")
+    implied_pb: Optional[float] = Field(None, description="隐含市净率（金融场景）")
+    excess_capital: Optional[float] = Field(None, description="超额资本（券商场景）")
+    model_profile: Optional[str] = Field(None, description="场景模型 Profile")
     intrinsic_value_per_share: Optional[float] = Field(None, description="每股内在价值")
     upside_to_last_close: Optional[float] = Field(None, description="相对现价空间")
     projected_cash_flows: List[Dict[str, Any]] = Field(
@@ -638,8 +652,12 @@ class ResearchDcfScenarioResponse(BaseModel):
 class ResearchDcfSensitivityPointResponse(BaseModel):
     """研究域 DCF 敏感性点响应模型。"""
 
-    growth_rate: float = Field(..., description="增长率")
-    discount_rate: float = Field(..., description="折现率")
+    model_config = ConfigDict(extra="allow")
+
+    growth_rate: Optional[float] = Field(None, description="增长率")
+    discount_rate: Optional[float] = Field(None, description="折现率")
+    roe: Optional[float] = Field(None, description="净资产收益率（金融场景）")
+    cost_of_equity: Optional[float] = Field(None, description="股权成本（金融场景）")
     intrinsic_value_per_share: Optional[float] = Field(None, description="每股内在价值")
 
 

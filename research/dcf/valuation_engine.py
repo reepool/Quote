@@ -5,7 +5,7 @@ from __future__ import annotations
 from copy import deepcopy
 from typing import Any, Dict, List, Optional
 
-from .assumptions import _DcfAssumptionsMixin
+from .assumptions import UNBYPASSABLE_PIT_BLOCKERS, _DcfAssumptionsMixin
 from .financial_sector_models import _DcfFinancialSectorModelsMixin
 from .models import DEFAULT_PROFESSIONAL_DCF_CONFIG, DcfInputBundle
 from .projection import _DcfProjectionMixin
@@ -68,6 +68,19 @@ class ProfessionalDcfEngine(
             include_comparison=include_comparison,
         )
         model_profile = selector["recommended_model"]
+
+        pit_blockers = [b for b in bundle.blockers if b in UNBYPASSABLE_PIT_BLOCKERS]
+        if pit_blockers:
+            return self._unavailable_result(
+                instrument=instrument,
+                bundle=bundle,
+                overrides=overrides,
+                selector=selector,
+                status="unavailable",
+                missing_reason=pit_blockers[0],
+                research_mode=research_mode,
+                extra_blockers=pit_blockers,
+            )
 
         if bundle.blockers and not research_mode:
             return self._unavailable_result(

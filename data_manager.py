@@ -2414,10 +2414,10 @@ class DataManager:
         return await DataManager._resolve_dm_service(self, "dcf_orchestration_service").get_research_valuation_percentile(instrument_id, as_of_date=as_of_date, quarters=quarters, metrics=metrics, min_points=min_points, negative_policy=negative_policy, include_series=include_series)
 
     async def get_research_relative_valuation(
-        self, instrument_id: str, *, max_pe: Optional[float]=None, max_pb: Optional[float]=None
+        self, instrument_id: str, *, max_pe: Optional[float]=None, max_pb: Optional[float]=None, as_of_date: Optional[str]=None
     ) -> Optional[Dict[str, Any]]:
         """Thin forwarder -> ``dcf_orchestration_service.get_research_relative_valuation`` (Stage 4B sunset)."""
-        return await DataManager._resolve_dm_service(self, "dcf_orchestration_service").get_research_relative_valuation(instrument_id, max_pe=max_pe, max_pb=max_pb)
+        return await DataManager._resolve_dm_service(self, "dcf_orchestration_service").get_research_relative_valuation(instrument_id, max_pe=max_pe, max_pb=max_pb, as_of_date=as_of_date)
 
     async def get_research_dcf_valuation(
         self, instrument_id: str, *, growth_rate: Optional[float]=None,

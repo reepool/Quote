@@ -628,6 +628,7 @@ class ValuationRepository:
         self,
         instrument_id: str,
         *,
+        as_of_date: Optional[str] = None,
         include_details: bool = True,
         calc_method: Optional[str] = None,
         calc_version: Optional[str] = None,
@@ -635,8 +636,9 @@ class ValuationRepository:
         parameter_hashes: Optional[List[str]] = None,
     ) -> Optional[Dict[str, Any]]:
         """Fetch the latest valuation history row for one instrument."""
+        end_date = None if as_of_date is None else str(as_of_date)[:10]
         rows = self.get_valuation_history_rows(
-            instrument_id, limit=1, include_details=include_details,
+            instrument_id, end_date=end_date, limit=1, include_details=include_details,
             calc_method=calc_method, calc_version=calc_version,
             parameter_hash=parameter_hash, parameter_hashes=parameter_hashes,
         )
@@ -973,6 +975,7 @@ class ValuationRepository:
         taxonomy_system: str = "sw",
         taxonomy_version: Optional[str] = None,
         benchmark_field: str = "sw_l2_code",
+        as_of_date: Optional[str] = None,
         limit: Optional[int] = None,
         include_details: bool = False,
         calc_method: Optional[str] = None,
@@ -984,6 +987,7 @@ class ValuationRepository:
         if benchmark_field not in {"sw_l1_code", "sw_l2_code", "sw_l3_code"}:
             return []
 
+        cutoff = str(as_of_date)[:10] if as_of_date else None
         membership_query = f"""
             SELECT instrument_id FROM industry_memberships
             WHERE taxonomy_system = ? AND mapping_status = 'authoritative'
@@ -1006,12 +1010,83 @@ class ValuationRepository:
         try:
             with self._storage.get_connection() as conn:
                 _apply_pragmas(conn)
-                peer_ids = [
-                    row["instrument_id"]
-                    for row in conn.execute(
-                        membership_query, tuple(membership_parameters)
+                tables = {
+                    str(r["name"])
+                    for r in conn.execute(
+                        "SELECT name FROM sqlite_master WHERE type='table'"
                     ).fetchall()
-                ]
+                }
+                if cutoff and "industry_classification_history" in tables:
+                    target_codes: set[str] = {str(benchmark_code)}
+                    if "industry_taxonomy" in tables:
+                        frontier: List[str] = [str(benchmark_code)]
+                        for _ in range(2):
+                            if not frontier:
+                                break
+                            ph = ", ".join("?" for _ in frontier)
+                            tax_params: List[Any] = [taxonomy_system, *frontier]
+                            tax_sql = (
+                                f"SELECT industry_code FROM industry_taxonomy "
+                                f"WHERE taxonomy_system = ? AND parent_code IN ({ph})"
+                            )
+                            if taxonomy_version is not None:
+                                tax_sql += " AND taxonomy_version = ?"
+                                tax_params.append(taxonomy_version)
+                            children = [
+                                str(r["industry_code"])
+                                for r in conn.execute(tax_sql, tuple(tax_params)).fetchall()
+                                if r["industry_code"] is not None
+                            ]
+                            frontier = [c for c in children if c not in target_codes]
+                            target_codes.update(frontier)
+                    hist_sql = """
+                        SELECT instrument_id, official_industry_code,
+                               substr(COALESCE(official_start_date, official_update_time, ''), 1, 10) AS eff_date
+                        FROM industry_classification_history
+                        WHERE taxonomy_system = ?
+                    """
+                    hist_params: List[Any] = [taxonomy_system]
+                    if taxonomy_version is not None:
+                        hist_sql += " AND taxonomy_version = ?"
+                        hist_params.append(taxonomy_version)
+                    if exclude_instrument_id is not None:
+                        hist_sql += " AND instrument_id != ?"
+                        hist_params.append(exclude_instrument_id)
+                    hist_sql += (
+                        " ORDER BY COALESCE(official_start_date, official_update_time, created_at) ASC,"
+                        " COALESCE(official_update_time, updated_at) ASC"
+                    )
+                    hist_rows = conn.execute(hist_sql, tuple(hist_params)).fetchall()
+                    instruments_with_history: set[str] = set()
+                    latest_eligible: Dict[str, str] = {}
+                    for hrow in hist_rows:
+                        iid = str(hrow["instrument_id"])
+                        instruments_with_history.add(iid)
+                        eff = str(hrow["eff_date"] or "")
+                        if eff and eff <= cutoff:
+                            latest_eligible[iid] = str(hrow["official_industry_code"] or "")
+                    peer_ids = [
+                        iid for iid, code in latest_eligible.items() if code in target_codes
+                    ]
+                    if "industry_memberships" in tables:
+                        fallback_sql = (
+                            membership_query
+                            + " AND (effective_date IS NULL OR substr(effective_date, 1, 10) <= ?)"
+                        )
+                        fallback_rows = conn.execute(
+                            fallback_sql, tuple([*membership_parameters, cutoff])
+                        ).fetchall()
+                        for frow in fallback_rows:
+                            iid = str(frow["instrument_id"])
+                            if iid not in instruments_with_history and iid not in peer_ids:
+                                peer_ids.append(iid)
+                else:
+                    peer_ids = [
+                        row["instrument_id"]
+                        for row in conn.execute(
+                            membership_query, tuple(membership_parameters)
+                        ).fetchall()
+                    ]
         finally:
             if has_active_route:
                 self._storage._active_db_path = previous_db_path
@@ -1024,6 +1099,11 @@ class ValuationRepository:
         latest_filters: list[str] = []
         valuation_params: list[Any] = []
         latest_params: list[Any] = []
+        if cutoff:
+            valuation_filters.append("vh.as_of_date <= ?")
+            valuation_params.append(cutoff)
+            latest_filters.append("vh2.as_of_date <= ?")
+            latest_params.append(cutoff)
         if calc_method:
             valuation_filters.append("vh.calc_method = ?")
             valuation_params.append(calc_method)

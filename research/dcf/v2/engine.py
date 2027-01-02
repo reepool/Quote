@@ -6,6 +6,7 @@ import math
 from copy import deepcopy
 from typing import Any, Callable, Dict, List, Optional, Tuple
 
+from ..assumptions import UNBYPASSABLE_PIT_BLOCKERS
 from ..models import DcfInputBundle
 from ..valuation_engine import ProfessionalDcfEngine
 from .analytics import (
@@ -169,6 +170,32 @@ class InstitutionalDcfV2Engine:
         )
         model_profile = str(ov.get("model_profile") or selector["recommended_model"])
 
+        pit_blockers = [b for b in bundle.blockers if b in UNBYPASSABLE_PIT_BLOCKERS]
+        if pit_blockers:
+            return self._v1._unavailable_result(
+                instrument=instrument,
+                bundle=bundle,
+                overrides=ov,
+                selector=selector,
+                status="unavailable",
+                missing_reason=pit_blockers[0],
+                research_mode=research_mode,
+                extra_blockers=pit_blockers,
+            )
+
+        hard_constraint = self._v1._hard_model_constraint(instrument, bundle)
+        if hard_constraint is not None and model_profile != hard_constraint and not bool(ov.get("force_model")):
+            return self._v1._unavailable_result(
+                instrument=instrument,
+                bundle=bundle,
+                overrides=ov,
+                selector=selector,
+                status="unavailable",
+                missing_reason="financial_model_constraint_violation",
+                research_mode=research_mode,
+                extra_blockers=["financial_model_constraint_violation"],
+            )
+
         if bundle.blockers and not research_mode:
             # Allow explicit domain overrides for sector profiles that might not fail on financial_fact_after_valuation_date
             critical = [b for b in bundle.blockers if b != "loss_making" and b != "high_r_and_d" and b != "early_growth" and b != "holding_company_structure" and b != "strong_cyclicality"]
@@ -305,11 +332,17 @@ class InstitutionalDcfV2Engine:
         da = abs(float(_sf(facts.get("depreciation_and_amortization") or ov.get("depreciation_and_amortization")) or 0.0))
         nwc_change = float(_sf(facts.get("change_in_working_capital") or ov.get("change_in_working_capital")) or 0.0)
 
-        init_growth = float(
-            ms_cfg.initial_growth_rate
-            if ms_cfg.initial_growth_rate is not None
-            else (_sf(facts.get("revenue_growth")) or (0.25 if model_profile == "high_growth_staged_fcff.v1" else 0.08))
-        )
+        rev_growth_obs = _sf(facts.get("revenue_growth"))
+        if ms_cfg.initial_growth_rate is not None:
+            init_growth = float(ms_cfg.initial_growth_rate)
+        elif rev_growth_obs is not None:
+            init_growth = max(-0.10, min(0.25, rev_growth_obs))
+        elif operating_profit < 0:
+            init_growth = 0.05
+        elif model_profile == "high_growth_staged_fcff.v1":
+            init_growth = 0.15
+        else:
+            init_growth = 0.08
         raw_margin = operating_profit / revenue if revenue > 0 else 0.0
         sector_diagnostics: Dict[str, Any] = {}
         extra_da = 0.0
@@ -351,13 +384,18 @@ class InstitutionalDcfV2Engine:
                 warnings.append("asset_light_sbc_missing_or_zero")
 
         init_margin = float(ms_cfg.initial_operating_margin if ms_cfg.initial_operating_margin is not None else raw_margin)
+        extra_anomaly_flags: List[str] = []
+        if init_margin < 0:
+            extra_anomaly_flags.append("negative_operating_margin_base")
         if model_profile == "high_growth_staged_fcff.v1":
             fade_shape = "s_curve"
-            target_margin = float(
-                ms_cfg.target_operating_margin
-                if ms_cfg.target_operating_margin is not None
-                else max(init_margin, 0.12)
-            )
+            if ms_cfg.target_operating_margin is not None:
+                target_margin = float(ms_cfg.target_operating_margin)
+            elif init_margin < -0.15:
+                target_margin = min(0.05, init_margin + 0.15)
+                warnings.append("unverified_margin_turnaround_assumed")
+            else:
+                target_margin = max(init_margin, 0.12)
             if init_margin < 0:
                 warnings.append("high_growth_negative_starting_margin_converging")
         elif model_profile == "cyclical_fcff_midcycle.v1":
@@ -366,15 +404,44 @@ class InstitutionalDcfV2Engine:
                 if sec_cfg.midcycle_operating_margin is not None
                 else (_sf(facts.get("midcycle_operating_margin") or ov.get("midcycle_operating_margin")))
             )
-            target_margin = float(
-                ms_cfg.target_operating_margin
-                if ms_cfg.target_operating_margin is not None
-                else (midcycle_m if midcycle_m is not None else init_margin)
-            )
-            sector_diagnostics["cyclical_normalization"] = {
+            cyc_ctx = ov.get("commodity_cycle_context") if isinstance(ov.get("commodity_cycle_context"), dict) else None
+            base_margin_for_shock: float
+            if ms_cfg.target_operating_margin is not None:
+                base_margin_for_shock = float(ms_cfg.target_operating_margin)
+            elif midcycle_m is not None:
+                base_margin_for_shock = float(midcycle_m)
+            elif cyc_ctx and _sf(cyc_ctx.get("price_percentile")) is not None:
+                pct = float(cyc_ctx["price_percentile"])
+                dir_sign = -1.0 if str(cyc_ctx.get("direction") or "positive") == "negative" else 1.0
+                cycle_margin_adj = max(-0.10, min(0.10, -dir_sign * (pct - 0.50) * 0.16))
+                base_margin_for_shock = max(0.02, min(0.60, init_margin + cycle_margin_adj)) if init_margin >= 0 else init_margin + cycle_margin_adj
+            else:
+                base_margin_for_shock = init_margin
+            price_shock = _sf(sec_cfg.commodity_price_change_pct if sec_cfg.commodity_price_change_pct is not None else ov.get("commodity_price_change_pct")) or 0.0
+            dir_sign = (-1.0 if (cyc_ctx and str(cyc_ctx.get("direction") or "positive") == "negative") else 1.0)
+            target_margin = max(-0.50, min(0.85, base_margin_for_shock + dir_sign * 0.35 * price_shock))
+            cyc_diag: Dict[str, Any] = {
                 "current_operating_margin": init_margin,
                 "target_midcycle_margin": target_margin,
+                "base_midcycle_margin": base_margin_for_shock,
+                "commodity_price_change_pct": price_shock,
             }
+            if cyc_ctx:
+                cyc_diag.update(
+                    {
+                        k: cyc_ctx.get(k)
+                        for k in (
+                            "series_id", "commodity_id", "exposure_role", "direction",
+                            "review_status", "governance_tier", "evidence_id",
+                            "data_available_date", "latest_observation_date",
+                            "latest_price", "median_price", "price_percentile", "cycle_state",
+                        )
+                    }
+                )
+                if cyc_ctx.get("review_status") != "approved":
+                    warnings.append("cyclical_commodity_mapping_derived_unapproved")
+            sector_diagnostics["cyclical_normalization"] = cyc_diag
+            sector_diagnostics["cyclical_model_diagnostics"] = cyc_diag
         else:
             target_margin = float(
                 ms_cfg.target_operating_margin
@@ -428,6 +495,30 @@ class InstitutionalDcfV2Engine:
         base = next(s for s in scenarios if s["scenario"] == "base")
         warnings.extend(base["terminal_value_detail"].get("warnings") or [])
         warnings.extend(base["roic_consistency"].get("warnings") or [])
+
+        if model_profile == "cyclical_fcff_midcycle.v1" and "cyclical_model_diagnostics" in sector_diagnostics:
+            cyc_diag = sector_diagnostics["cyclical_model_diagnostics"]
+            latest_px_c = _sf(cyc_diag.get("latest_price"))
+            dir_s = -1.0 if str(cyc_diag.get("direction") or "positive") == "negative" else 1.0
+            base_iv_c = _sf(base.get("intrinsic_value_per_share"))
+            base_m_c = float(cyc_diag.get("base_midcycle_margin") or target_margin)
+            sens_rows: List[Dict[str, Any]] = []
+            for shock in (-0.15, 0.0, 0.15):
+                shocked_m = max(-0.50, min(0.85, base_m_c + dir_s * 0.35 * shock))
+                sr = _eval_fcff(init_growth, shocked_m, wacc, ms_cfg.terminal_growth, tv_cfg, scen_name=f"commodity_{int(shock * 100):+d}pct")
+                s_iv = _sf(sr.get("intrinsic_value_per_share"))
+                delta_pct = ((s_iv / base_iv_c) - 1.0) if (s_iv is not None and base_iv_c not in (None, 0.0)) else None
+                sens_rows.append(
+                    {
+                        "price_change_pct": shock,
+                        "shocked_price": (latest_px_c * (1.0 + shock)) if latest_px_c is not None else None,
+                        "target_operating_margin": shocked_m,
+                        "equity_value": sr.get("equity_value"),
+                        "intrinsic_value_per_share": s_iv,
+                        "delta_vs_base_pct": delta_pct,
+                    }
+                )
+            cyc_diag["commodity_price_sensitivity"] = sens_rows
 
         sensitivity_wg: List[Dict[str, Any]] = []
         sensitivity_wm: List[Dict[str, Any]] = []
@@ -498,6 +589,9 @@ class InstitutionalDcfV2Engine:
             scenarios=scenarios, sensitivity=sensitivity_wg, sensitivity_exit_multiple=sensitivity_wm,
             reverse_dcf=rev_result, monte_carlo=mc_result,
             sector_diagnostics=sector_diagnostics,
+            terminal_growth_used=ms_cfg.terminal_growth,
+            discount_rate_used=wacc,
+            extra_anomaly_flags=extra_anomaly_flags,
         )
 
     def _run_fcfe(
@@ -899,8 +993,67 @@ class InstitutionalDcfV2Engine:
         reverse_dcf: Optional[Dict[str, Any]] = None,
         monte_carlo: Optional[Dict[str, Any]] = None,
         sector_diagnostics: Optional[Dict[str, Any]] = None,
+        terminal_growth_used: Optional[float] = None,
+        discount_rate_used: Optional[float] = None,
+        extra_anomaly_flags: Optional[List[str]] = None,
     ) -> Dict[str, Any]:
-        dedup_warnings = list(dict.fromkeys(warnings))
+        anomaly_flags: List[str] = list(extra_anomaly_flags or [])
+        base_scen = next(
+            (s for s in scenarios if isinstance(s, dict) and s.get("scenario") == "base"),
+            scenarios[0] if scenarios else {},
+        )
+        eff_disc = (
+            float(discount_rate_used)
+            if discount_rate_used is not None
+            else _sf(wacc_payload.get("wacc"))
+        )
+        eff_tg = (
+            float(terminal_growth_used)
+            if terminal_growth_used is not None
+            else _sf(base_scen.get("terminal_growth"))
+        )
+        if eff_disc is not None and eff_tg is not None and (eff_disc - eff_tg) < 0.015:
+            anomaly_flags.append("narrow_wacc_terminal_growth_spread")
+        if terminal_value_pct is not None and (terminal_value_pct > 0.95 or terminal_value_pct < 0.0):
+            anomaly_flags.append("extreme_terminal_value_share")
+        if enterprise_value is not None and enterprise_value <= 0:
+            anomaly_flags.append("negative_enterprise_value")
+        base_iv = _sf(base_scen.get("intrinsic_value_per_share"))
+        if bundle.latest_close is not None and bundle.latest_close > 0 and base_iv is not None:
+            if base_iv > 10.0 * bundle.latest_close or base_iv < 0.0:
+                anomaly_flags.append("extreme_price_divergence")
+        anomaly_flags = list(dict.fromkeys(anomaly_flags))
+        is_critical_anomaly = (
+            ("narrow_wacc_terminal_growth_spread" in anomaly_flags and "extreme_terminal_value_share" in anomaly_flags)
+            or ("extreme_price_divergence" in anomaly_flags)
+            or ("negative_enterprise_value" in anomaly_flags)
+        )
+        dedup_warnings = list(dict.fromkeys([*warnings, *anomaly_flags]))
+        readiness = self._v1._readiness_payload(blockers, dedup_warnings, selector)
+        if is_critical_anomaly:
+            valuation_confidence = "anomalous"
+            readiness["level"] = "anomalous"
+            readiness["ready"] = False
+            readiness["ready_for_production"] = False
+        elif status != "success" or blockers:
+            valuation_confidence = "low"
+            readiness["ready"] = False
+            readiness["ready_for_production"] = False
+        elif (
+            "negative_operating_margin_base" in anomaly_flags
+            or "unverified_margin_turnaround_assumed" in dedup_warnings
+            or "narrow_wacc_terminal_growth_spread" in anomaly_flags
+            or "extreme_terminal_value_share" in anomaly_flags
+        ):
+            valuation_confidence = "low"
+            readiness["ready"] = True
+        elif dedup_warnings:
+            valuation_confidence = "medium"
+            readiness["ready"] = True
+        else:
+            valuation_confidence = "high"
+            readiness["ready"] = True
+        rf_entry = bundle.assumptions.get("risk_free_rate") if isinstance(bundle.assumptions.get("risk_free_rate"), dict) else {}
         result: Dict[str, Any] = {
             "instrument_id": instrument.get("instrument_id"),
             "symbol": instrument.get("symbol"),
@@ -910,6 +1063,8 @@ class InstitutionalDcfV2Engine:
             "parameter_hash": self._v1._build_parameter_hash(ov),
             "input_hash": bundle.input_hash,
             "status": status,
+            "valuation_confidence": valuation_confidence,
+            "anomaly_flags": anomaly_flags,
             "missing_reason": missing_reason,
             "model_profile": model_profile,
             "model_strategy": selector.get("model_strategy"),
@@ -919,7 +1074,7 @@ class InstitutionalDcfV2Engine:
             "score_gap": selector.get("score_gap"),
             "model_suitability_candidates": selector.get("candidates", []),
             "discounting_convention": discounting_convention,
-            "readiness": self._v1._readiness_payload(blockers, dedup_warnings, selector),
+            "readiness": readiness,
             "assumptions": {"wacc": wacc_payload, **bundle.assumptions},
             "valuation_date": bundle.valuation_date,
             "data_available_cutoff": bundle.data_available_cutoff,
@@ -927,6 +1082,8 @@ class InstitutionalDcfV2Engine:
             "base_cash_flow_source": base_cash_flow_source,
             "shares_outstanding": shares,
             "latest_close": bundle.latest_close,
+            "risk_free_rate": wacc_payload.get("risk_free_rate"),
+            "risk_free_rate_source": rf_entry.get("source"),
             "beta": bundle.beta_context.get("beta"),
             "beta_source": bundle.beta_context.get("beta_source"),
             "beta_benchmark": bundle.beta_context.get("beta_benchmark"),
@@ -943,7 +1100,7 @@ class InstitutionalDcfV2Engine:
             "scenarios": scenarios,
             "sensitivity": sensitivity,
             "sensitivity_exit_multiple": sensitivity_exit_multiple or [],
-            "diagnostics": {"blockers": blockers, "warnings": dedup_warnings},
+            "diagnostics": {"blockers": blockers, "warnings": dedup_warnings, "anomaly_flags": anomaly_flags},
             "warnings": dedup_warnings,
             "lineage": bundle.lineage if bool(ov.get("include_lineage", True)) else None,
             "workbook": None,

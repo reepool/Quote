@@ -18,6 +18,15 @@ from .models import (
 )
 
 
+UNBYPASSABLE_PIT_BLOCKERS = frozenset(
+    {
+        "financial_fact_after_valuation_date",
+        "no_pit_financial_data_before_valuation_date",
+        "future_data_leakage",
+    }
+)
+
+
 class _DcfAssumptionsMixin:
     """Assumption governance, input bundling, model selection, and scalar helpers."""
 
@@ -54,6 +63,12 @@ class _DcfAssumptionsMixin:
         )
         blockers: List[str] = []
         warnings: List[str] = []
+        for incoming_blocker in (financial_bundle.get("blockers") or []):
+            if incoming_blocker and str(incoming_blocker) not in blockers:
+                blockers.append(str(incoming_blocker))
+        for incoming_warning in (financial_bundle.get("warnings") or []):
+            if incoming_warning and str(incoming_warning) not in warnings:
+                warnings.append(str(incoming_warning))
         if data_available_date and data_available_date > valuation_date:
             blockers.append("financial_fact_after_valuation_date")
         if not data_available_date:
@@ -454,23 +469,36 @@ class _DcfAssumptionsMixin:
         characteristic_profile = self._characteristic_profile(input_bundle)
         special_characteristic = characteristic_profile != "nonfinancial_fcff.v1"
         industry_profile = self._industry_profile(instrument, input_bundle)
+        has_specific_sector = industry_profile != "nonfinancial_fcff.v1"
         industry_candidate = self._score_candidate(
             industry_profile,
             "industry",
             input_bundle,
             business_fit=(
-                0.9 if industry_profile != "nonfinancial_fcff.v1"
+                0.95 if has_specific_sector
                 else 0.45 if special_characteristic
                 else 0.8
             ),
-            financial_behavior_fit=0.40 if special_characteristic else 0.75,
+            financial_behavior_fit=(
+                0.85 if has_specific_sector
+                else 0.40 if special_characteristic
+                else 0.75
+            ),
         )
         characteristic_candidate = self._score_candidate(
             characteristic_profile,
             "company_characteristic",
             input_bundle,
-            business_fit=0.82 if characteristic_profile != "nonfinancial_fcff.v1" else 0.7,
-            financial_behavior_fit=0.9 if characteristic_profile != "nonfinancial_fcff.v1" else 0.65,
+            business_fit=(
+                0.70 if has_specific_sector
+                else 0.82 if special_characteristic
+                else 0.7
+            ),
+            financial_behavior_fit=(
+                0.65 if has_specific_sector
+                else 0.90 if special_characteristic
+                else 0.65
+            ),
         )
         if model_strategy == "industry":
             candidates = [industry_candidate]
@@ -733,16 +761,90 @@ class _DcfAssumptionsMixin:
         instrument: Dict[str, Any],
         bundle: DcfInputBundle,
     ) -> str:
+        sw_l1 = str(instrument.get("sw_l1_name") or "").strip()
+        sw_l2 = str(instrument.get("sw_l2_name") or "").strip()
+        sw_l3 = str(instrument.get("sw_l3_name") or "").strip()
         text = self._company_text(instrument, bundle.financial_facts)
         if any(token in text for token in ("reit", "基础设施公募", "不动产投资信托")):
             return "reit_ffo_affo_ddm.v1"
-        if any(token in text for token in ("公用事业", "电力", "水务", "燃气", "高速", "utility", "infrastructure")):
-            return "utility_fcfe_or_ddm.v1"
-        if any(token in text for token in ("房地产", "地产", "物业开发", "real estate")):
+        if (
+            sw_l1 == "房地产"
+            or "房地产" in sw_l2
+            or "地产" in sw_l2
+            or any(token in text for token in ("房地产", "地产开发", "物业开发", "real estate"))
+        ):
             return "real_estate_nav_dcf.v1"
-        if any(token in text for token in ("煤炭", "有色", "钢铁", "石油", "化工", "资源", "cyclical", "commodity")):
+        is_power_equipment = (
+            sw_l1 == "电力设备"
+            or any(
+                token in text
+                for token in (
+                    "电力设备",
+                    "电池",
+                    "锂电池",
+                    "光伏设备",
+                    "风电设备",
+                    "电网设备",
+                    "储能设备",
+                    "电机",
+                )
+            )
+        )
+        if (
+            sw_l1 == "公用事业"
+            or (
+                not is_power_equipment
+                and sw_l2 in {"电力", "燃气Ⅱ", "燃气", "水务Ⅱ", "水务", "环保"}
+            )
+            or (
+                not is_power_equipment
+                and sw_l3 in {"火力发电", "水力发电", "核力发电", "风力发电", "光伏发电"}
+            )
+            or (
+                not is_power_equipment
+                and any(
+                    token in text
+                    for token in (
+                        "公用事业",
+                        "水务",
+                        "燃气",
+                        "火力发电",
+                        "水力发电",
+                        "核力发电",
+                        "风力发电",
+                        "光伏发电",
+                        "高速公路",
+                        "utility",
+                    )
+                )
+            )
+        ):
+            return "utility_fcfe_or_ddm.v1"
+        if (
+            sw_l1 in {"煤炭", "有色金属", "钢铁", "石油石化", "基础化工"}
+            or any(
+                token in text
+                for token in (
+                    "煤炭",
+                    "有色",
+                    "钢铁",
+                    "石油",
+                    "化工",
+                    "矿业",
+                    "资源",
+                    "cyclical",
+                    "commodity",
+                )
+            )
+        ):
             return "cyclical_fcff_midcycle.v1"
-        if any(token in text for token in ("软件", "互联网", "云", "平台", "software", "internet")):
+        if (
+            sw_l1 in {"计算机", "传媒", "通信"}
+            or any(
+                token in text
+                for token in ("软件", "互联网", "云", "平台", "software", "internet")
+            )
+        ):
             return "asset_light_fcff.v1"
         return "nonfinancial_fcff.v1"
 
@@ -752,7 +854,9 @@ class _DcfAssumptionsMixin:
             return "holdco_sotp.v1"
         if "strong_cyclicality" in codes:
             return "cyclical_fcff_midcycle.v1"
-        if {"loss_making", "high_r_and_d", "early_growth", "listing_history_short"} & codes:
+        rev_growth = self._safe_float(bundle.financial_facts.get("revenue_growth"))
+        revenue_declining = rev_growth is not None and rev_growth < 0.0
+        if "early_growth" in codes or ("high_r_and_d" in codes and not revenue_declining):
             return "high_growth_staged_fcff.v1"
         return "nonfinancial_fcff.v1"
 
@@ -807,6 +911,11 @@ class _DcfAssumptionsMixin:
             characteristics.append(
                 {"code": "loss_making", "severity": "guardrail", "evidence": ["negative_profit"]}
             )
+            rev_g_val = self._safe_float(facts.get("revenue_growth"))
+            if rev_g_val is None or rev_g_val <= 0.15:
+                characteristics.append(
+                    {"code": "distressed_or_loss_making", "severity": "warning", "evidence": ["negative_profit_without_high_growth"]}
+                )
         if rd is not None and revenue and rd / revenue > 0.15:
             characteristics.append(
                 {

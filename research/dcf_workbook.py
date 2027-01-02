@@ -210,6 +210,18 @@ class DcfWorkbookBuilder:
             _add_driver("shares", "Shares Outstanding", shares, "Diluted share count")
             _add_driver("latest_close", "Latest Close", latest_close, "Reference market price")
 
+            tv_detail = result.get("terminal_value_detail") or {}
+            tv_method_sel = str(tv_detail.get("method_selected") or tv_detail.get("method_requested") or "gordon_growth")
+            exit_mult = self._num(tv_detail.get("exit_multiple_used")) or 0.0
+            gordon_w = self._num(tv_detail.get("gordon_weight"))
+            if gordon_w is None:
+                gordon_w = 0.5
+            excess_cap = self._num((result.get("financial_model_diagnostics") or {}).get("excess_capital")) or 0.0
+            _add_driver("tv_method", "Terminal Value Method", tv_method_sel, "gordon_growth / exit_multiple / blended_dual_tv")
+            _add_driver("exit_multiple", "Exit Multiple", exit_mult, str(tv_detail.get("exit_basis") or "ev_ebitda"))
+            _add_driver("gordon_weight", "Gordon TV Weight", gordon_w, "Blend weight for Gordon TV")
+            _add_driver("excess_capital", "Broker Excess Capital", excess_cap, "Add-back for broker_excess_capital.v1")
+
         self._write_rows(ws, rows, styles)
         for ref in refs.values():
             cell_coord = ref.split("!")[-1]
@@ -306,7 +318,7 @@ class DcfWorkbookBuilder:
             headers = [
                 "Year", "Stage", "Revenue Growth", "Revenue", "Operating Margin",
                 "EBIT", "Tax Rate", "NOPAT", "D&A", "Capex",
-                "Delta NWC", "FCFF", "Discount Period", "Discount Factor", "PV of FCFF",
+                "Delta NWC", "FCFF", "Discount Period", "Discount Factor", "PV of FCFF", "EBITDA",
             ]
             rows: List[List[Any]] = [headers]
             for idx, item in enumerate(forecast_rows, start=2):
@@ -328,31 +340,36 @@ class DcfWorkbookBuilder:
                         f"=A{idx}-{offset_cell}",
                         f"=1/(1+{wacc_cell})^M{idx}",
                         f"=L{idx}*N{idx}",
+                        f"=F{idx}+I{idx}",
                     ]
                 )
             last_data = len(rows)
             rows.append(
                 [
                     "Total", "", "", "", "", "", "", "", "", "", "", "", "", "",
-                    f"=SUM(O2:O{last_data})",
+                    f"=SUM(O2:O{last_data})", "",
                 ]
             )
             self._write_rows(ws, rows, styles)
             for r in range(2, last_data + 1):
-                for col in ("D", "F", "H", "L", "M", "N", "O"):
+                for col in ("D", "F", "H", "L", "M", "N", "O", "P"):
                     ws[f"{col}{r}"].fill = styles["calc_fill"]
                 for col in ("C", "E", "G"):
                     ws[f"{col}{r}"].number_format = "0.00%"
             ws[f"O{last_data + 1}"].fill = styles["highlight_fill"]
             ws[f"O{last_data + 1}"].font = styles["label_font"]
+            total_yrs = float(len(forecast_rows))
             return {
                 "mode": "fcff",
                 "count": len(forecast_rows),
                 "last_data_row": last_data,
                 "pv_sum_cell": f"Forecast!O{last_data + 1}",
                 "terminal_cf_cell": f"Forecast!L{last_data}",
+                "terminal_ebit_cell": f"Forecast!F{last_data}",
+                "terminal_ebitda_cell": f"Forecast!P{last_data}",
                 "discount_rate_cell": wacc_cell,
-                "discount_years": len(forecast_rows) - (0.5 if result.get("discounting_convention") == "mid_year" else 0.0),
+                "discount_years": total_yrs - (0.5 if result.get("discounting_convention") == "mid_year" else 0.0),
+                "exit_discount_years": total_yrs,
             }
 
         # Bank / Broker Residual Income live formula schedule
@@ -463,20 +480,55 @@ class DcfWorkbookBuilder:
 
         mode = forecast_meta.get("mode")
         disc_years = float(forecast_meta.get("discount_years") or 5.0)
+        exit_disc_years = float(forecast_meta.get("exit_discount_years") or disc_years)
+        tv_detail = result.get("terminal_value_detail") or {}
+        tv_method = str(tv_detail.get("method_selected") or tv_detail.get("method_requested") or "gordon_growth")
+        exit_basis = str(tv_detail.get("exit_basis") or "ev_ebitda")
+        exit_mult_cell = assumption_refs.get("exit_multiple", "Assumptions!$B$9")
+        gw_cell = assumption_refs.get("gordon_weight", "Assumptions!$B$10")
+        exc_cap_cell = assumption_refs.get("excess_capital", "Assumptions!$B$11")
+        is_broker = str(result.get("model_profile") or "") == "broker_excess_capital.v1"
+
         if mode in {"fcff", "fcfe", "distribution", "residual_income"}:
             pv_sum_ref = forecast_meta["pv_sum_cell"]
             term_cf_ref = forecast_meta["terminal_cf_cell"]
             r_ref = forecast_meta["discount_rate_cell"]
 
+            exit_metric_ref = (
+                forecast_meta.get("terminal_ebit_cell")
+                if exit_basis == "ev_ebit"
+                else forecast_meta.get("terminal_ebitda_cell")
+            )
+            use_exit = mode == "fcff" and exit_metric_ref is not None and tv_method in {"exit_multiple", "blended_dual_tv", "both"}
+            if tv_method == "exit_multiple" and use_exit:
+                pv_tv_formula = f"=({exit_metric_ref}*{exit_mult_cell})/((1+B5)^{exit_disc_years})"
+                pv_tv_note = f"Exit Multiple ({exit_basis}) discounted at full year {exit_disc_years}"
+            elif tv_method in {"blended_dual_tv", "both"} and use_exit:
+                pv_tv_formula = (
+                    f"={gw_cell}*(B6/((1+B5)^{disc_years}))"
+                    f"+(1-{gw_cell})*(({exit_metric_ref}*{exit_mult_cell})/((1+B5)^{exit_disc_years}))"
+                )
+                pv_tv_note = f"Blended Gordon ({disc_years}) + Exit Multiple ({exit_disc_years})"
+            else:
+                pv_tv_formula = f"=B6/((1+B5)^{disc_years})"
+                pv_tv_note = f"Gordon TV discounted at {disc_years} yrs"
+
             if mode == "fcff":
                 ev_formula = "=B2+B7"
+                nd_formula = f"={nd_cell}"
                 eq_formula = "=B8-B9"
             elif mode == "residual_income":
                 start_eq = forecast_meta["starting_equity_cell"]
                 ev_formula = 0.0
-                eq_formula = f"={start_eq}+B2+B7"
+                if is_broker:
+                    nd_formula = f"={exc_cap_cell}"
+                    eq_formula = f"={start_eq}+B2+B7+{exc_cap_cell}"
+                else:
+                    nd_formula = f"={nd_cell}"
+                    eq_formula = f"={start_eq}+B2+B7"
             else:
                 ev_formula = 0.0
+                nd_formula = f"={nd_cell}"
                 eq_formula = "=B2+B7"
 
             rows = [
@@ -486,16 +538,26 @@ class DcfWorkbookBuilder:
                 ["Terminal Growth Rate (g)", f"={tg_cell}", "Steady-state perpetual growth"],
                 ["Discount Rate (WACC/Ke)", f"={r_ref}", "From WACC tab"],
                 ["Gordon Terminal Value", "=IF(B5>B4,B3*(1+B4)/(B5-B4),0)", "CF_n * (1 + g) / (r - g)"],
-                ["PV of Terminal Value", f"=B6/(1+B5)^{disc_years}", "Discounted terminal value"],
+                ["PV of Terminal Value", pv_tv_formula, pv_tv_note],
                 ["Enterprise Value", ev_formula, "PV Explicit + PV TV (EV models)"],
-                ["Net Debt", f"={nd_cell}", "Debt + Leases + Pref + MI - Cash"],
-                ["Equity Value", eq_formula, "EV - Net Debt (or Equity CF sum)"],
+                ["Excess Capital" if is_broker else "Net Debt", nd_formula, "Broker excess capital add-back" if is_broker else "Debt + Leases + Pref + MI - Cash"],
+                ["Equity Value", eq_formula, "EV - Net Debt (or Equity CF sum + excess capital)"],
                 ["Shares Outstanding", f"={sh_cell}", "Diluted shares"],
                 ["Intrinsic Value / Share", "=IF(B11>0,B10/B11,0)", "Equity Value / Shares"],
                 ["Latest Close", f"={px_cell}", "Market reference price"],
                 ["Upside / (Downside)", "=IF(B13>0,B12/B13-1,0)", "Intrinsic / Close - 1"],
                 ["Terminal Value % of EV", "=IF(B8<>0,B7/B8,0)", "PV TV / EV"],
             ]
+            if mode == "fcff" and exit_metric_ref is not None:
+                rows.append(["Terminal TV Method", tv_method, "Selected TV method"])
+                rows.append([f"Terminal {exit_basis.upper()} Metric", f"={exit_metric_ref}", "From Forecast tab"])
+                rows.append(["Exit Multiple", f"={exit_mult_cell}", exit_basis])
+                rows.append(["Exit Multiple TV (Undiscounted)", f"={exit_metric_ref}*{exit_mult_cell}", "Metric * Exit Multiple"])
+                rows.append(["PV of Exit Multiple TV", f"=({exit_metric_ref}*{exit_mult_cell})/((1+B5)^{exit_disc_years})", f"Discounted at {exit_disc_years} yrs"])
+                rows.append(["PV of Gordon TV", f"=B6/((1+B5)^{disc_years})", f"Discounted at {disc_years} yrs"])
+                rows.append(["Gordon Weight", f"={gw_cell}", "Weight applied in blended mode"])
+            if is_broker:
+                rows.append(["Broker Excess Capital", f"={exc_cap_cell}", "Net capital excess add-back"])
         else:
             # Profile-specific direct bridge (insurance EV+NBV, real estate RNAV, holdco SOTP)
             eq_val = self._num(result.get("equity_value")) or 0.0
@@ -606,9 +668,10 @@ class DcfWorkbookBuilder:
                     )
                 elif mode == "residual_income":
                     start_eq = forecast_meta.get("starting_equity_cell", "Forecast!C2")
+                    extra_cap = "+Valuation!$B$9" if str(result.get("model_profile") or "") == "broker_excess_capital.v1" else ""
                     formula = (
                         f"=IF(AND($A{r_idx}>{col_let}$2,Valuation!$B$11>0),"
-                        f"({start_eq}+Valuation!$B$2+(Valuation!$B$3*(1+{col_let}$2)/($A{r_idx}-{col_let}$2))/((1+$A{r_idx})^{disc_years}))"
+                        f"({start_eq}+Valuation!$B$2{extra_cap}+(Valuation!$B$3*(1+{col_let}$2)/($A{r_idx}-{col_let}$2))/((1+$A{r_idx})^{disc_years}))"
                         f"/Valuation!$B$11,0)"
                     )
                 else:

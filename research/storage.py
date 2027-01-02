@@ -1250,8 +1250,8 @@ class ResearchStorageManager:
     def get_latest_valuation_input(self, instrument_id: str, *, as_of_date: str, include_diagnostics: bool=True) -> Optional[Dict[str, Any]]:
         return _resolve_repo(self, "valuation_repo").get_latest_valuation_input(instrument_id, as_of_date=as_of_date, include_diagnostics=include_diagnostics)
 
-    def get_latest_valuation_history_row(self, instrument_id: str, *, include_details: bool=True, calc_method: Optional[str]=None, calc_version: Optional[str]=None, parameter_hash: Optional[str]=None, parameter_hashes: Optional[List[str]]=None) -> Optional[Dict[str, Any]]:
-        return _resolve_repo(self, "valuation_repo").get_latest_valuation_history_row(instrument_id, include_details=include_details, calc_method=calc_method, calc_version=calc_version, parameter_hash=parameter_hash, parameter_hashes=parameter_hashes)
+    def get_latest_valuation_history_row(self, instrument_id: str, *, as_of_date: Optional[str]=None, include_details: bool=True, calc_method: Optional[str]=None, calc_version: Optional[str]=None, parameter_hash: Optional[str]=None, parameter_hashes: Optional[List[str]]=None) -> Optional[Dict[str, Any]]:
+        return _resolve_repo(self, "valuation_repo").get_latest_valuation_history_row(instrument_id, as_of_date=as_of_date, include_details=include_details, calc_method=calc_method, calc_version=calc_version, parameter_hash=parameter_hash, parameter_hashes=parameter_hashes)
 
     def summarize_valuation_history(self, *, calc_method: Optional[str]=None, calc_version: Optional[str]=None, parameter_hash: Optional[str]=None, parameter_hashes: Optional[List[str]]=None) -> Dict[str, Any]:
         return _resolve_repo(self, "valuation_repo").summarize_valuation_history(calc_method=calc_method, calc_version=calc_version, parameter_hash=parameter_hash, parameter_hashes=parameter_hashes)
@@ -1271,8 +1271,8 @@ class ResearchStorageManager:
     def summarize_valuation_metric_coverage(self, *, metric_fields: Optional[List[str]]=None, instrument_ids: Optional[List[str]]=None, calc_method: Optional[str]=None, calc_version: Optional[str]=None, parameter_hash: Optional[str]=None, parameter_hashes: Optional[List[str]]=None) -> Dict[str, Any]:
         return _resolve_repo(self, "valuation_repo").summarize_valuation_metric_coverage(metric_fields=metric_fields, instrument_ids=instrument_ids, calc_method=calc_method, calc_version=calc_version, parameter_hash=parameter_hash, parameter_hashes=parameter_hashes)
 
-    def get_latest_peer_valuation_rows(self, benchmark_code: str, *, exclude_instrument_id: Optional[str]=None, taxonomy_system: str='sw', taxonomy_version: Optional[str]=None, benchmark_field: str='sw_l2_code', limit: Optional[int]=None, include_details: bool=False, calc_method: Optional[str]=None, calc_version: Optional[str]=None, parameter_hash: Optional[str]=None, parameter_hashes: Optional[List[str]]=None) -> list[Dict[str, Any]]:
-        return _resolve_repo(self, "valuation_repo").get_latest_peer_valuation_rows(benchmark_code, exclude_instrument_id=exclude_instrument_id, taxonomy_system=taxonomy_system, taxonomy_version=taxonomy_version, benchmark_field=benchmark_field, limit=limit, include_details=include_details, calc_method=calc_method, calc_version=calc_version, parameter_hash=parameter_hash, parameter_hashes=parameter_hashes)
+    def get_latest_peer_valuation_rows(self, benchmark_code: str, *, exclude_instrument_id: Optional[str]=None, taxonomy_system: str='sw', taxonomy_version: Optional[str]=None, benchmark_field: str='sw_l2_code', as_of_date: Optional[str]=None, limit: Optional[int]=None, include_details: bool=False, calc_method: Optional[str]=None, calc_version: Optional[str]=None, parameter_hash: Optional[str]=None, parameter_hashes: Optional[List[str]]=None) -> list[Dict[str, Any]]:
+        return _resolve_repo(self, "valuation_repo").get_latest_peer_valuation_rows(benchmark_code, exclude_instrument_id=exclude_instrument_id, taxonomy_system=taxonomy_system, taxonomy_version=taxonomy_version, benchmark_field=benchmark_field, as_of_date=as_of_date, limit=limit, include_details=include_details, calc_method=calc_method, calc_version=calc_version, parameter_hash=parameter_hash, parameter_hashes=parameter_hashes)
 
     @staticmethod
     def _valuation_history_details_json(value: Dict[str, Any]) -> str:
