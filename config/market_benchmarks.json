@@ -79,7 +79,10 @@
       "name": "中证1000",
       "exchange": "SSE",
       "market": "a_stock",
-      "history_start": "2014-10-17"
+      "csindex_constituent_enabled": true,
+      "history_start": "2014-10-17",
+      "minimum_members": 950,
+      "maximum_members": 1050
     },
     "899050.BJ": {
       "instrument_id": "899050.BJ",

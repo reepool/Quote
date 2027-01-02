@@ -193,3 +193,84 @@ def test_resolve_st_and_price_limits_prefers_authoritative_revisions_and_falls_b
     assert auth.limit_ratio == pytest.approx(0.048)
     assert auth.rule_id == "sse_special_notice"
     assert "st_status_from_current_instrument_master" in auth.warnings
+
+
+def test_macro_regime_auto_loads_pit_macro_and_yield_curve_readonly(tmp_path: Path):
+    from research.repositories.schemas.interests_schema import create_interests_schema
+
+    db_path = tmp_path / "interests.db"
+    with sqlite3.connect(db_path) as conn:
+        conn.execute("CREATE TABLE ingestion_runs (id INTEGER PRIMARY KEY AUTOINCREMENT)")
+        create_interests_schema(conn)
+        now = "2026-04-20T10:00:00+08:00"
+        # Populate yield curve tenors (including a future row that must be excluded)
+        for sid in (
+            "china_treasury_1y",
+            "china_treasury_2y",
+            "china_treasury_5y",
+            "china_treasury_10y",
+            "china_aaa_mtn_5y",
+        ):
+            conn.execute(
+                "INSERT INTO risk_free_rate_series (series_id, name, rate_type, created_at, updated_at) "
+                "VALUES (?, ?, 'test', ?, ?)",
+                (sid, sid, now, now),
+            )
+        curve_rows = [
+            ("china_treasury_1y", "2026-04-10", 1.30),
+            ("china_treasury_2y", "2026-04-10", 1.45),
+            ("china_treasury_5y", "2026-04-10", 1.60),
+            ("china_treasury_10y", "2026-04-10", 1.90),
+            ("china_aaa_mtn_5y", "2026-04-10", 2.25),
+            # Future observation MUST be excluded at as_of_date=2026-04-15
+            ("china_treasury_10y", "2026-05-01", 9.99),
+        ]
+        for sid, obs_date, val in curve_rows:
+            conn.execute(
+                "INSERT INTO risk_free_rate_observations "
+                "(series_id, observation_date, source_profile, value, revision_id, created_at, updated_at) "
+                "VALUES (?, ?, 'default', ?, 'latest', ?, ?)",
+                (sid, obs_date, val, now, now),
+            )
+
+        # Populate macro prosperity series (including future release published after cutoff)
+        conn.execute(
+            "INSERT INTO macro_prosperity_series "
+            "(series_id, name, indicator_type, frequency, unit, release_lag_policy, source, source_profile, created_at, updated_at) "
+            "VALUES ('cn_pmi_manufacturing', 'PMI', 'growth', 'monthly', 'index_50', 'month_end', 'akshare', 'p', ?, ?)",
+            (now, now),
+        )
+        conn.execute(
+            "INSERT INTO macro_prosperity_series "
+            "(series_id, name, indicator_type, frequency, unit, release_lag_policy, source, source_profile, created_at, updated_at) "
+            "VALUES ('cn_cpi_yoy', 'CPI', 'inflation', 'monthly', 'percent_yoy', 'next_month_day_15', 'akshare', 'p', ?, ?)",
+            (now, now),
+        )
+        macro_rows = [
+            ("cn_pmi_manufacturing", "2026-02", 49.5, "2026-02-28"),
+            ("cn_pmi_manufacturing", "2026-03", 51.0, "2026-03-31"),
+            # Future release: published_at 2026-04-30 > cutoff 2026-04-15
+            ("cn_pmi_manufacturing", "2026-04", 44.0, "2026-04-30"),
+            ("cn_cpi_yoy", "2026-02", 0.6, "2026-03-15"),
+            ("cn_cpi_yoy", "2026-03", 0.3, "2026-04-15"),
+        ]
+        for sid, period, val, pub_at in macro_rows:
+            conn.execute(
+                "INSERT INTO macro_prosperity_observations "
+                "(series_id, period, source_profile, revision_id, value, published_at, published_at_basis, source, created_at, updated_at) "
+                "VALUES (?, ?, 'p', 'latest', ?, ?, 'conservative', 'akshare', ?, ?)",
+                (sid, period, val, pub_at, now, now),
+            )
+        conn.commit()
+
+    res = evaluate_macro_regime([], as_of_date="2026-04-15", interests_db_path=db_path)
+    assert res.excluded_future_observations == 1
+    assert res.snapshots["cn_pmi_manufacturing"].latest_value == pytest.approx(51.0)
+    assert res.snapshots["cn_cpi_yoy"].latest_value == pytest.approx(0.3)
+    assert res.regime == "expansion"
+    assert res.yield_curve is not None
+    assert res.yield_curve["tenors"]["treasury_10y"] == pytest.approx(1.90)
+    assert res.yield_curve["term_spread_10y_2y"] == pytest.approx(0.45)
+    assert res.yield_curve["term_spread_10y_1y"] == pytest.approx(0.60)
+    assert res.yield_curve["credit_spread_aaa_5y"] == pytest.approx(0.65)
+

@@ -78,8 +78,8 @@ def isolated_scheduler(monkeypatch):
         instance._background_tasks.clear()
 
 
-def test_all_31_automatic_jobs_opted_into_worker_loop_with_safe_global_default():
-    """All 31 enabled non-manual automatic jobs must set run_on_main_loop=false."""
+def test_all_32_automatic_jobs_opted_into_worker_loop_with_safe_global_default():
+    """All 32 enabled non-manual automatic jobs must set run_on_main_loop=false."""
     payload = json.loads(_SCHEDULER_CONFIG_PATH.read_text(encoding="utf-8"))
     scheduler_cfg = payload["scheduler_config"]
     assert scheduler_cfg["worker_isolation"]["default_run_on_main_loop"] is True
@@ -89,7 +89,7 @@ def test_all_31_automatic_jobs_opted_into_worker_loop_with_safe_global_default()
         for job_id, cfg in scheduler_cfg["jobs"].items()
         if cfg.get("enabled") is True and cfg.get("manual_only", False) is False
     }
-    assert len(auto_jobs) == 31, f"expected 31 enabled automatic jobs, got {len(auto_jobs)}"
+    assert len(auto_jobs) == 32, f"expected 32 enabled automatic jobs, got {len(auto_jobs)}"
 
     not_migrated = [
         job_id

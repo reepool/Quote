@@ -62,6 +62,7 @@ class MacroRegimeResult(BaseModel):
     data_available_cutoff: Optional[str] = None
     snapshots: Dict[str, MacroSeriesSnapshot] = Field(default_factory=dict)
     treasury_yield_10y: Optional[Dict[str, Any]] = None
+    yield_curve: Optional[Dict[str, Any]] = None
     warnings: List[str] = Field(default_factory=list)
 
 
@@ -139,6 +140,128 @@ def _read_latest_treasury_yield_ro(
         conn.close()
 
 
+_YIELD_CURVE_SERIES_KEYS: Tuple[Tuple[str, str], ...] = (
+    ("treasury_1y", "china_treasury_1y"),
+    ("treasury_2y", "china_treasury_2y"),
+    ("treasury_3y", "china_treasury_3y"),
+    ("treasury_5y", "china_treasury_5y"),
+    ("treasury_10y", "china_treasury_10y"),
+    ("treasury_30y", "china_treasury_30y"),
+    ("aaa_mtn_3y", "china_aaa_mtn_3y"),
+    ("aaa_mtn_5y", "china_aaa_mtn_5y"),
+)
+
+
+def _read_yield_curve_ro(
+    interests_db_path: str | Path,
+    as_of_date: str,
+) -> Optional[Dict[str, Any]]:
+    path = Path(interests_db_path)
+    if not path.exists():
+        return None
+    cutoff = str(as_of_date)[:10]
+    conn = sqlite3.connect(f"file:{path}?mode=ro", uri=True)
+    conn.row_factory = sqlite3.Row
+    try:
+        has_table = conn.execute(
+            "SELECT 1 FROM sqlite_master WHERE type='table' AND name='risk_free_rate_observations'"
+        ).fetchone()
+        if not has_table:
+            return None
+        tenors: Dict[str, float] = {}
+        latest_dates: Dict[str, str] = {}
+        for label, series_id in _YIELD_CURVE_SERIES_KEYS:
+            row = conn.execute(
+                """
+                SELECT observation_date, value
+                FROM risk_free_rate_observations
+                WHERE series_id = ?
+                  AND observation_date <= ?
+                  AND revision_id = 'latest'
+                  AND value IS NOT NULL
+                ORDER BY observation_date DESC
+                LIMIT 1
+                """,
+                (series_id, cutoff),
+            ).fetchone()
+            if row is not None and row["value"] is not None:
+                tenors[label] = float(row["value"])
+                latest_dates[label] = str(row["observation_date"])[:10]
+        if not tenors:
+            return None
+        spread_10_2 = (
+            round(tenors["treasury_10y"] - tenors["treasury_2y"], 4)
+            if "treasury_10y" in tenors and "treasury_2y" in tenors
+            else None
+        )
+        spread_10_1 = (
+            round(tenors["treasury_10y"] - tenors["treasury_1y"], 4)
+            if "treasury_10y" in tenors and "treasury_1y" in tenors
+            else None
+        )
+        credit_spread_5y = (
+            round(tenors["aaa_mtn_5y"] - tenors["treasury_5y"], 4)
+            if "aaa_mtn_5y" in tenors and "treasury_5y" in tenors
+            else None
+        )
+        return {
+            "as_of_date": cutoff,
+            "tenors": tenors,
+            "observation_dates": latest_dates,
+            "term_spread_10y_2y": spread_10_2,
+            "term_spread_10y_1y": spread_10_1,
+            "credit_spread_aaa_5y": credit_spread_5y,
+        }
+    finally:
+        conn.close()
+
+
+def _read_macro_observations_ro(
+    interests_db_path: str | Path,
+    as_of_date: str,
+) -> List[MacroObservation]:
+    del as_of_date  # Cutoff filtering runs uniformly inside evaluate_macro_regime.
+    path = Path(interests_db_path)
+    if not path.exists():
+        return []
+    conn = sqlite3.connect(f"file:{path}?mode=ro", uri=True)
+    conn.row_factory = sqlite3.Row
+    try:
+        has_obs = conn.execute(
+            "SELECT 1 FROM sqlite_master WHERE type='table' AND name='macro_prosperity_observations'"
+        ).fetchone()
+        has_series = conn.execute(
+            "SELECT 1 FROM sqlite_master WHERE type='table' AND name='macro_prosperity_series'"
+        ).fetchone()
+        if not has_obs or not has_series:
+            return []
+        rows = conn.execute(
+            """
+            SELECT o.series_id, o.period, o.value, o.published_at, o.source,
+                   s.unit, s.indicator_type
+            FROM macro_prosperity_observations o
+            JOIN macro_prosperity_series s ON o.series_id = s.series_id
+            WHERE o.revision_id = 'latest'
+            ORDER BY o.series_id ASC, o.period ASC
+            """
+        ).fetchall()
+        return [
+            MacroObservation(
+                series_id=str(row["series_id"]),
+                period=str(row["period"]),
+                value=float(row["value"]),
+                published_at=str(row["published_at"])[:10] if row["published_at"] else None,
+                source=str(row["source"]) if row["source"] else None,
+                unit=str(row["unit"]) if row["unit"] else None,
+                indicator_type=row["indicator_type"],
+            )
+            for row in rows
+            if row["value"] is not None
+        ]
+    finally:
+        conn.close()
+
+
 def evaluate_macro_regime(
     observations: List[MacroObservation],
     *,
@@ -149,12 +272,19 @@ def evaluate_macro_regime(
     """Evaluate PIT macro prosperity series and classify growth/inflation quadrant."""
     cutoff = str(as_of_date)[:10]
     warnings: List[str] = []
+    source_observations = list(observations or [])
+    if not source_observations and interests_db_path is not None:
+        try:
+            source_observations = _read_macro_observations_ro(interests_db_path, cutoff)
+        except sqlite3.Error as exc:
+            warnings.append(f"macro_db_read_error:{exc}")
+
     excluded_future = 0
     excluded_missing_pub = 0
     max_pub_date: Optional[str] = None
     grouped: Dict[str, List[MacroObservation]] = {}
 
-    for obs in observations:
+    for obs in source_observations:
         if not obs.published_at:
             if research_mode:
                 warnings.append(f"macro_observation_missing_published_at:{obs.series_id}")
@@ -246,9 +376,11 @@ def evaluate_macro_regime(
         regime = "neutral"
 
     treasury_yield = None
+    yield_curve = None
     if interests_db_path is not None:
         try:
             treasury_yield = _read_latest_treasury_yield_ro(interests_db_path, cutoff)
+            yield_curve = _read_yield_curve_ro(interests_db_path, cutoff)
         except sqlite3.Error as exc:
             warnings.append(f"interests_db_read_error:{exc}")
 
@@ -262,6 +394,7 @@ def evaluate_macro_regime(
         data_available_cutoff=max_pub_date or cutoff,
         snapshots=snapshots,
         treasury_yield_10y=treasury_yield,
+        yield_curve=yield_curve,
         warnings=warnings,
     )
 

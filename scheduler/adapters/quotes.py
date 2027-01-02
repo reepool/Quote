@@ -648,6 +648,7 @@ class QuoteTasksAdapterMixin:
                                   factor_sync_exchanges: Optional[List[str]] = None,
                                   factor_sync_days_back: int = 7,
                                   sync_security_state_intervals: bool = False,
+                                  sync_csindex_constituents: bool = False,
                                   job_config: Optional[JobConfig] = None) -> bool:
         """每周数据维护任务"""
         try:
@@ -727,6 +728,36 @@ class QuoteTasksAdapterMixin:
                     phase="weekly_security_state_intervals_done", completed=1, total=1
                 )
 
+            csindex_status = '跳过'
+            if sync_csindex_constituents:
+                await worker_context.yield_checkpoint(
+                    phase="weekly_csindex_constituents_start", completed=0, total=1
+                )
+                try:
+                    from research.backtest_data.csindex_constituent_sync import (
+                        sync_csindex_constituents as _sync_csindex,
+                    )
+
+                    cs_res = await get_asyncio().to_thread(
+                        _sync_csindex,
+                        get_quote_database_path(),
+                    )
+                    csindex_status = (
+                        f"{cs_res.get('status', 'success')} "
+                        f"(indexes={cs_res.get('indexes_processed', 0)}, "
+                        f"inserted={cs_res.get('snapshots_inserted', 0)}, "
+                        f"unchanged={cs_res.get('snapshots_unchanged', 0)})"
+                    )
+                except Exception as cs_exc:
+                    csindex_status = f"失败: {cs_exc}"
+                    get_scheduler_logger().warning(
+                        "[Scheduler] Non-fatal CSIndex constituent sync failed: %s",
+                        cs_exc,
+                    )
+                await worker_context.yield_checkpoint(
+                    phase="weekly_csindex_constituents_done", completed=1, total=1
+                )
+
             # 数据完整性验证应覆盖本轮清理与因子同步后的最终状态
             await worker_context.yield_checkpoint(phase="weekly_integrity_check", completed=3, total=5)
             if validate_data_integrity:
@@ -758,6 +789,7 @@ class QuoteTasksAdapterMixin:
                     {'task_name': '幽灵/僵尸标的清理', 'status': '已废弃，跳过'},
                     {'task_name': '复权因子周度同步', 'status': factor_summary},
                     {'task_name': 'ST状态与停复牌区间同步', 'status': security_state_status},
+                    {'task_name': 'CSIndex官方成分股与权重同步', 'status': csindex_status},
                     {'task_name': '数据完整性验证', 'status': '成功' if validate_data_integrity else '跳过'},
                     {'task_name': '数据库优化', 'status': '成功' if optimize_database else '跳过'},
                 ],

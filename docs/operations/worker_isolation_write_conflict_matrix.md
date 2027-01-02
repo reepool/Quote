@@ -1,6 +1,6 @@
 # Worker-Loop Isolation 写冲突矩阵与回滚手册 (Stage 4B / ARCH-20)
 
-本文档记录 Quote 调度器 **全部 31 个已启用自动任务** (`enabled: true` 且 `manual_only: false`) 迁入独立 Worker 事件循环 (`parameters.run_on_main_loop: false`) 后的 **31 任务 × 7 SQLite 数据库** 写冲突矩阵、分批发布顺序、单写者串行化约束与单任务回滚 SOP。
+本文档记录 Quote 调度器 **全部 32 个已启用自动任务** (`enabled: true` 且 `manual_only: false`) 迁入独立 Worker 事件循环 (`parameters.run_on_main_loop: false`) 后的 **32 任务 × 7 SQLite 数据库** 写冲突矩阵、分批发布顺序、单写者串行化约束与单任务回滚 SOP。
 
 相关配置与代码入口：
 - 调度配置：`config/05_scheduler.json`（`worker_isolation.default_run_on_main_loop` 保持 `true`，用于未验证手工任务的安全默认值与单任务回退逃生舱）
@@ -23,15 +23,15 @@
 2. `research.db`：行业分类/指数分析、年报资产元数据、研究快照
 3. `financials.db`：财务公告披露、股东摘要与行业财务补充
 4. `valuation.db`：估值输入（股本/市值）与估值历史序列
-5. `interests.db`：无风险利率序列（中国 10Y 国债到期收益率等）
+5. `interests.db`：无风险利率及多期限国债/AAA中短票收益率曲线、PIT 中国宏观景气度序列
 6. `futures.db`：商品期货日线/连续序列及特殊商品价格、产业指标与政策治理
 7. `fx.db`：外汇主数据、交易日历、汇率观测与衍生序列
 
 ---
 
-## 2. 31 自动任务 × 7 SQLite 数据库写冲突矩阵
+## 2. 32 自动任务 × 7 SQLite 数据库写冲突矩阵
 
-### Batch 1：低风险运维、健康检查、备份、日历与利率（6 个任务）
+### Batch 1：低风险运维、健康检查、备份、日历、利率与宏观（7 个任务）
 
 | # | `job_id` | Trigger (Asia/Shanghai) | `max_runtime_s` | `quotes` | `research` | `financials` | `valuation` | `interests` | `futures` | `fx` | `yield_checkpoint` 覆盖 |
 |---:|---|---|---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|---|
@@ -40,7 +40,8 @@
 | 3 | `cache_warm_up` | cron `* 08:20` | default | R | - | - | - | - | - | - | 短任务（缓存预热，无写库） |
 | 4 | `database_backup` | cron `mon 01:15` | default | S | S | S | S | S | S | S | `operations.py`（启动/单库完成回调/结束） |
 | 5 | `trading_calendar_update` | cron `day=1 01:00` | default | W | - | - | - | - | - | - | 短任务（月度交易日历增量更新） |
-| 6 | `risk_free_rate_sync` | cron `mon-fri 17:30` | default | - | - | - | - | W | - | - | `market_data.py`（同步前后） |
+| 6 | `risk_free_rate_sync` *(+ Wave 2)* | cron `mon-fri 17:30` | default | - | - | - | - | W | - | - | `market_data.py`（同步前后，含 `include_multi_tenor: true` 多期限国债/AAA曲线） |
+| 32 | `macro_prosperity_sync` *(Wave 2)* | cron `sat 10:30` | 1800 | - | - | - | - | W | - | - | `market_data.py`（同步前后，NBS/PBoC 8 项 PIT 宏观景气度序列） |
 
 ### Batch 2：研究、财务披露、估值与垂直市场（17 个任务）
 
@@ -72,14 +73,20 @@
 | # | `job_id` | Trigger (Asia/Shanghai) | `max_runtime_s` | `quotes` | `research` | `financials` | `valuation` | `interests` | `futures` | `fx` | `yield_checkpoint` 覆盖 |
 |---:|---|---|---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|---|
 | 24 | `hk_daily_data_update` | cron `mon-fri 17:30` | 7200 | W | - | - | - | - | - | - | `quotes.py`（入口 + 委托 `daily_data_update`） |
-| 25 | `daily_data_update` *(+ Wave 1)* | cron `mon-fri 20:00` | 21600 | W | - | - | - | - | - | - | `quotes.py`（逐交易所日历/更新前后 + 派生涨跌停 `sync_derived_price_limits`） |
+| 25 | `daily_data_update` *(+ Wave 1/2)* | cron `mon-fri 20:00` | 21600 | W | - | - | - | - | - | - | `quotes.py`（逐交易所日历/更新前后 + 派生涨跌停 `sync_derived_price_limits`；BSE 指数路由 `tencent -> akshare`） |
 | 26 | `a_share_cninfo_corporate_action_daily_sync` | cron `tue-sat 03:30` | 21600 | W | - | - | - | - | - | - | 独立适配器 `corporate_actions_cninfo.py`（后续可下沉） |
 | 27 | `a_share_tdx_corporate_action_weekly_full_refresh` | cron `sun 07:15` | 21600 | W | - | - | - | - | - | - | `corporate_actions.py`（回补前后及投影前） |
-| 28 | `weekly_data_maintenance` *(+ Wave 1)* | cron `sun 02:00` | 18000 | W | R | - | - | - | - | - | `quotes.py`（缓存/日志/因子/ST区间 `sync_security_state_intervals`/校验/优化阶段间） |
+| 28 | `weekly_data_maintenance` *(+ Wave 1/2)* | cron `sun 02:00` | 18000 | W | R | - | - | - | - | - | `quotes.py`（缓存/日志/因子/ST区间/CSIndex成分股权重 `sync_csindex_constituents`/校验/优化阶段间） |
 | 29 | `find_gap_and_repair` | cron `sun 15:00` | 14400 | W | - | - | - | - | - | - | `quotes.py`（修复服务调用前后） |
 | 30 | `monthly_data_integrity_check` | cron `day=2 11:00` | default | W | - | - | - | - | - | - | `quotes.py`（逐缺口修复循环边界） |
 
-> 总计：Batch 1 (6) + Batch 2 (18) + Batch 3 (7) = **31 个已启用自动任务**。
+> 总计：Batch 1 (7) + Batch 2 (18) + Batch 3 (7) = **32 个已启用自动任务**。
+
+> **说明（Wave 2 公开/官方网络研究数据并轨与零冲突调度）**：
+> - `#6 risk_free_rate_sync` (`include_multi_tenor: true`, `lookback_days: 30`)：单次 `bond_zh_us_yield_em` 拉取 `2Y`/`5Y`/`10Y`/`30Y` 国债，并分片调用 `bond_china_yield` 拉取 `1Y`/`3Y` 国债与 `3Y`/`5Y` AAA 中短票，仅写入已持有的 `interests.db::risk_free_rate_*`。
+> - `#25 daily_data_update`：通过 `config/03_data.json` 将 `routing.daily.BSE.index` 调整为 `["tencent", "akshare"]`，复用既有工作日日更链路持续刷新 `899050.BJ`，无新增定时任务。
+> - `#28 weekly_data_maintenance` (`sync_csindex_constituents: true`)：按 `config/market_benchmarks.json` 刷新 `000852.SH` 官方 CSIndex 成分股与权重快照，仅写入已持有的 `quotes.db::index_composition_*`，失败隔离不影响核心维护。
+> - `#32 macro_prosperity_sync` (`cron sat 10:30`, `run_on_main_loop: false`)：唯一新增自动任务，仅写入 `interests.db::{macro_prosperity_series, macro_prosperity_observations}`，与 `#6 risk_free_rate_sync` (`mon-fri 17:30`) 时间窗口完全错开，**零 `interests.db` 写冲突**。
 
 > **说明（Wave 1 本地研究数据并轨，无新增独立定时任务、无新增写冲突）**：
 > - `#10 financial_disclosure_reconciliation_sync` (`sync_regulatory_pdfs: true`)：只读 `research.db::industry_memberships` 与本地年报资产，仅写入已持有的 `financials.db::financial_numeric_facts`（银行/保险/券商监管指标离线提取，幂等跳过已落库记录）。
@@ -94,13 +101,14 @@
 ## 3. 单写者串行化与并发重叠说明
 
 1. **按任务去重与实例上限**：
-   - 全部 31 个自动任务均配置 `max_instances: 1`。
+   - 全部 32 个自动任务均配置 `max_instances: 1`。
    - 通过 `TaskScheduler.submit_managed_job(job_id, ..., deduplicate=True)` 提交的任务，若在 `_managed_runs`、`_worker_runs` 或 `running_tasks` 中已存在活跃实例，会直接返回 `{"accepted": False, "status": "already_running", ...}`，避免并发双写。
 2. **同时刻跨库并发（无写冲突）**：
    - `17:30 mon-fri`：`hk_daily_data_update` (`W: quotes.db`) 与 `risk_free_rate_sync` (`W: interests.db`) **写不同库**，可安全并行。
    - `10:45 mon-fri`：`industry_index_analysis_sync` (`W: research.db`) 与 `fx_rate_sync` (`W: fx.db`) **写不同库**，可安全并行。
 3. **同库错峰与潜在尾部重叠**：
    - `quotes.db`：工作日 `17:30` (HK) / `20:00` (A股) / `03:30` (CnInfo CA)；周日 `02:00` (周维护) / `07:15` (TDX 全量) / `15:00` (缺口修复)。若 `weekly_data_maintenance` 或 `a_share_cninfo_corporate_action_daily_sync` 超时拖尾，应优先关注锁等待日志。
+   - `interests.db`：工作日 `17:30` (`risk_free_rate_sync`) 与周六 `10:30` (`macro_prosperity_sync`) 完全错开，零写冲突。
    - `financials.db`：日常 `21:45` 与 `06:30` 错开；周末周六 `12:30` 与周日 `09:30` 错开。
    - `valuation.db`：工作日 `23:00` 输入同步、`tue-sat 04:45` 重建、`sat 05:45` 周校验，均按写入先后错峰。
    - `futures.db`：`futures_market_data_sync` (`mon-fri 21:30`, `max_runtime=7200s`) 与 `special_commodity_domestic_spot_price_sync` (`mon-fri 22:30`, `max_runtime=3600s`) 存在 1 小时窗口重叠；两者写入独立表族且 `futures.db` 开启 WAL + `busy_timeout_ms=30000` 串行化短事务。若持续观察到 `database is locked`，可将 `special_commodity_domestic_spot_price_sync` 后移至 `23:45`。

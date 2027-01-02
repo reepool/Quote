@@ -16,7 +16,7 @@
       "risk_free_rate_sync": {
         "enabled": true,
         "manual_only": false,
-        "description": "无风险利率序列日更（中国10Y国债到期收益率，akshare 全量拉取+幂等 upsert，17:30 mon-fri，写入 research 存储）",
+        "description": "无风险利率序列日更（中国10Y国债到期收益率及多期限国债/AAA中短票曲线，17:30 mon-fri，写入 interests.db）",
         "report": true,
         "pre_run_notify": false,
         "max_instances": 1,
@@ -30,9 +30,33 @@
           "second": 0
         },
         "parameters": {
+          "include_multi_tenor": true,
+          "lookback_days": 30,
           "run_on_main_loop": false
         },
         "category": "prod_daily"
+      },
+      "macro_prosperity_sync": {
+        "enabled": true,
+        "manual_only": false,
+        "description": "宏观景气度 PIT 序列周更（NBS/PBoC PMI、CPI、PPI、工业增加值、M1/M2、社融增量，周六 10:30，写入 interests.db）",
+        "report": true,
+        "pre_run_notify": false,
+        "max_instances": 1,
+        "misfire_grace_time": 600,
+        "coalesce": true,
+        "trigger": {
+          "type": "cron",
+          "day_of_week": "sat",
+          "hour": 10,
+          "minute": 30,
+          "second": 0
+        },
+        "parameters": {
+          "max_runtime_seconds": 1800,
+          "run_on_main_loop": false
+        },
+        "category": "prod_weekly"
       },
       "daily_data_update": {
         "enabled": true,
@@ -937,6 +961,7 @@
           ],
           "factor_sync_days_back": 7,
           "sync_security_state_intervals": true,
+          "sync_csindex_constituents": true,
           "validate_data_integrity": true,
           "optimize_database": true,
           "max_runtime_seconds": 18000,

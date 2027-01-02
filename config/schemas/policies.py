@@ -172,6 +172,7 @@ class MarketBenchmarkEntry(_PolicyModel):
     exchange: str = Field(min_length=1)
     market: str = Field(min_length=1)
     baostock_constituent_query: Optional[str] = None
+    csindex_constituent_enabled: bool = False
     history_start: Optional[str] = None
     minimum_members: Optional[int] = Field(default=None, ge=1)
     maximum_members: Optional[int] = Field(default=None, ge=1)
@@ -206,6 +207,21 @@ class MarketBenchmarksPolicy(_PolicyModel):
             and entry.history_start
             and entry.minimum_members is not None
             and entry.maximum_members is not None
+        }
+
+    def csindex_constituent_indexes(self) -> Dict[str, Dict[str, Any]]:
+        """Return guardrail metadata for CSIndex official constituent-enabled indexes."""
+        return {
+            entry.instrument_id: {
+                "label": entry.label,
+                "name": entry.name,
+                "exchange": entry.exchange,
+                "history_start": entry.history_start,
+                "minimum_members": entry.minimum_members,
+                "maximum_members": entry.maximum_members,
+            }
+            for entry in self.benchmarks.values()
+            if entry.csindex_constituent_enabled
         }
 
 

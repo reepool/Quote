@@ -13,6 +13,7 @@ from scheduler.adapters.base import (
 from scheduler.job_config import JobConfig
 from scheduler.report_formatters_market import (
     _format_fx_market_data_scheduler_report,
+    _format_macro_prosperity_sync_report,
     _format_risk_free_rate_sync_report,
     _format_special_commodity_scheduler_report,
 )
@@ -347,17 +348,26 @@ class MarketDataAdapterMixin:
     async def risk_free_rate_sync(
         self,
         data_as_of: Optional[str] = None,
+        include_multi_tenor: bool = False,
+        lookback_days: int = 30,
         job_config: Optional[JobConfig] = None,
     ) -> bool:
-        """无风险利率序列日更任务 (REQ-13)。
+        """无风险利率序列（及可选多期限国债/AAA信用曲线）日更任务 (REQ-13 / Wave 2)。
 
         采集失败降级为空写入, 不抛出; 只写 risk_free_rate_* 表, 消费端只读。
-        注: 需在 config/05_scheduler.json 注册调度条目后才会周期运行。
         """
         self._active_tasks.add('risk_free_rate_sync')
         try:
             await worker_context.yield_checkpoint(phase="risk_free_rate_sync_start", completed=0, total=1)
-            result = await _domain_task_target("industry_orchestration_service", "sync_risk_free_rate")(data_as_of=data_as_of)
+            target = _domain_task_target("industry_orchestration_service", "sync_risk_free_rate")
+            if include_multi_tenor:
+                result = await target(
+                    data_as_of=data_as_of,
+                    include_multi_tenor=True,
+                    lookback_days=lookback_days,
+                )
+            else:
+                result = await target(data_as_of=data_as_of)
             success = result.get("status") in ("ok", "empty")
             await worker_context.yield_checkpoint(phase="risk_free_rate_sync_done", completed=1, total=1)
             get_scheduler_logger().info(f"[Scheduler] risk_free_rate_sync: {result}")
@@ -389,6 +399,51 @@ class MarketDataAdapterMixin:
             return False
         finally:
             self._active_tasks.discard('risk_free_rate_sync')
+
+
+    async def macro_prosperity_sync(
+        self,
+        data_as_of: Optional[str] = None,
+        series_ids: Optional[List[str]] = None,
+        job_config: Optional[JobConfig] = None,
+    ) -> bool:
+        """宏观景气度 PIT 序列周更任务 (Wave 2, 写入 interests.db)。"""
+        self._active_tasks.add('macro_prosperity_sync')
+        try:
+            await worker_context.yield_checkpoint(phase="macro_prosperity_sync_start", completed=0, total=1)
+            target = _domain_task_target("industry_orchestration_service", "sync_macro_prosperity")
+            result = await target(data_as_of=data_as_of, series_ids=series_ids)
+            success = result.get("status") in ("ok", "empty", "partial")
+            await worker_context.yield_checkpoint(phase="macro_prosperity_sync_done", completed=1, total=1)
+            get_scheduler_logger().info(f"[Scheduler] macro_prosperity_sync: {result}")
+            await self._send_task_report(
+                report_data={
+                    'name': '宏观景气度 PIT 序列同步报告',
+                    'status': 'success' if result.get("status") in ("ok", "empty") else ('warning' if result.get("status") == "partial" else 'error'),
+                    'content': _format_macro_prosperity_sync_report(result),
+                },
+                report_type='maintenance_report',
+                task_name='宏观景气度 PIT 序列同步',
+                job_config=job_config,
+            )
+            return success
+        except Exception as e:
+            get_scheduler_logger().error(f"[Scheduler] macro_prosperity_sync failed: {e}")
+            await self._send_task_report(
+                report_data={
+                    'name': '宏观景气度 PIT 序列同步报告',
+                    'status': 'error',
+                    'content': _format_macro_prosperity_sync_report(
+                        {'status': 'error', 'reason': str(e)}
+                    ),
+                },
+                report_type='maintenance_report',
+                task_name='宏观景气度 PIT 序列同步',
+                job_config=job_config,
+            )
+            return False
+        finally:
+            self._active_tasks.discard('macro_prosperity_sync')
 
 
     async def fx_rate_backfill(

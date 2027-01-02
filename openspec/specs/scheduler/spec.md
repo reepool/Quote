@@ -343,3 +343,18 @@ Ongoing Wave 1 local data refresh sub-stages SHALL be consolidated into existing
 #### Scenario: Daily quote update and weekly maintenance consolidate price limits and ST intervals
 - **WHEN** `daily_data_update` runs with `sync_derived_price_limits=True` or `weekly_data_maintenance` runs with `sync_security_state_intervals=True`
 - **THEN** each job SHALL execute its respective `quotes.db` upkeep stage with `worker_context.yield_checkpoint` while keeping `config/backtest_data_rollout.json` legacy defaults intact
+
+### Requirement: Wave 2 Network Data Upkeep Consolidated With Single-Writer Discipline
+Wave 2 ongoing refresh pipelines SHALL consolidate into existing single-writer daily/weekly jobs wherever an existing job already owns the target database and cadence, and SHALL introduce only a non-overlapping weekly worker-isolated job for monthly macro prosperity releases.
+
+#### Scenario: Daily risk-free rate job refreshes multi-tenor yield curve and credit spreads
+- **WHEN** `risk_free_rate_sync` runs with `include_multi_tenor=True` (`mon-fri 17:30`, `run_on_main_loop: false`)
+- **THEN** it SHALL synchronize `china_treasury_10y` plus configured multi-tenor Treasury and AAA MTN series into `interests.db` with `worker_context.yield_checkpoint`
+
+#### Scenario: Weekly macro prosperity job runs without write conflict on interests.db
+- **WHEN** `macro_prosperity_sync` runs on its weekly Saturday schedule (`sat 10:30`, `run_on_main_loop: false`)
+- **THEN** it SHALL execute `MacroProsperitySyncService.sync` via `industry_orchestration_service` with `worker_context.yield_checkpoint`, writing exclusively to `interests.db` outside the `mon-fri 17:30` `risk_free_rate_sync` window
+
+#### Scenario: Weekly data maintenance refreshes CSIndex constituents on quotes.db
+- **WHEN** `weekly_data_maintenance` runs with `sync_csindex_constituents=True` (`sun 02:00`, `run_on_main_loop: false`)
+- **THEN** it SHALL refresh configured CSIndex constituent and weight snapshots in `quotes.db` with `worker_context.yield_checkpoint` while keeping `config/backtest_data_rollout.json` legacy flags unchanged

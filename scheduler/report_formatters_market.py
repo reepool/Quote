@@ -420,12 +420,45 @@ def _format_risk_free_rate_sync_report(result: Dict[str, Any]) -> str:
         "写入统计: "
         f"拉取 `{result.get('fetched', 0)}`｜写入 `{result.get('written', 0)}`"
     )
+    multi = result.get("multi_tenor_series")
+    if isinstance(multi, dict) and multi:
+        lines.append(
+            "多期限曲线: "
+            f"同步序列 `{len(multi)}`｜累计写入 `{result.get('total_written', 0)}`"
+        )
     if result.get("earliest_date") or result.get("latest_date"):
         lines.append(
             f"覆盖区间: `{result.get('earliest_date') or 'N/A'}` 至 `{result.get('latest_date') or 'N/A'}`"
         )
     if result.get("latest_value") is not None:
         lines.append(f"最新值: `{result.get('latest_value')}`")
+    if result.get("elapsed_seconds") is not None:
+        lines.append(f"耗时: `{result.get('elapsed_seconds')}s`")
+    if result.get("reason"):
+        lines.extend(["", f"原因: `{result.get('reason')}`"])
+    return "\n".join(lines)
+
+
+def _format_macro_prosperity_sync_report(result: Dict[str, Any]) -> str:
+    """Return a compact operator report for the weekly macro prosperity sync task."""
+    status = result.get("status", "unknown")
+    icon, label = _format_scheduler_status("success" if status == "ok" else status)
+    lines = [
+        f"{icon} *宏观景气度 PIT 序列同步*",
+        "",
+        f"状态: `{status}` ({label})",
+        f"序列数: `{result.get('series_synced', 0)}`",
+        (
+            "写入统计: "
+            f"拉取 `{result.get('total_fetched', 0)}`｜"
+            f"新增 `{result.get('total_inserted', 0)}`｜"
+            f"更新 `{result.get('total_updated', 0)}`｜"
+            f"不变 `{result.get('total_unchanged', 0)}`"
+        ),
+    ]
+    failed = result.get("failed_series") or []
+    if failed:
+        lines.append(f"失败序列: `{', '.join(str(x) for x in failed)}`")
     if result.get("elapsed_seconds") is not None:
         lines.append(f"耗时: `{result.get('elapsed_seconds')}s`")
     if result.get("reason"):

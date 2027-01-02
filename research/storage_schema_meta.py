@@ -61,8 +61,10 @@ VALUATION_TABLE_NAMES = frozenset(
 
 INTERESTS_TABLE_NAMES = frozenset(
     {
-        "risk_free_rate_series",
+        "macro_prosperity_observations",
+        "macro_prosperity_series",
         "risk_free_rate_observations",
+        "risk_free_rate_series",
     }
 )
 

@@ -1655,9 +1655,9 @@ class DataManager:
         """Thin forwarder -> ``industry_read_service.list_research_risk_free_rate_series`` (Stage 4B sunset)."""
         return await DataManager._resolve_dm_service(self, "industry_read_service").list_research_risk_free_rate_series()
 
-    async def sync_risk_free_rate(self, *, data_as_of: Optional[str]=None) -> Dict[str, Any]:
+    async def sync_risk_free_rate(self, *, data_as_of: Optional[str]=None, include_multi_tenor: bool=False, lookback_days: int=30) -> Dict[str, Any]:
         """Thin forwarder -> ``industry_orchestration_service.sync_risk_free_rate`` (Stage 4B sunset)."""
-        return await DataManager._resolve_dm_service(self, "industry_orchestration_service").sync_risk_free_rate(data_as_of=data_as_of)
+        return await DataManager._resolve_dm_service(self, "industry_orchestration_service").sync_risk_free_rate(data_as_of=data_as_of, include_multi_tenor=include_multi_tenor, lookback_days=lookback_days)
 
     async def list_research_industry_taxonomy(
         self, *, taxonomy_system: Optional[str]=None, taxonomy_version: Optional[str]=None,

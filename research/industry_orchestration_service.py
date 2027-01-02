@@ -724,11 +724,39 @@ class IndustryOrchestrationService:
         }
 
     async def sync_risk_free_rate(
-        self, *, data_as_of: Optional[str] = None
+        self,
+        *,
+        data_as_of: Optional[str] = None,
+        include_multi_tenor: bool = False,
+        lookback_days: int = 30,
     ) -> Dict[str, Any]:
-        """采集无风险利率序列写入研究存储 (REQ-13, 写入侧)。"""
+        """采集无风险利率序列（及可选多期限国债/AAA信用曲线）写入研究存储 (REQ-13 / Wave 2)。"""
         from research.risk_free_rate_sync import RiskFreeRateSyncService
 
         storage = self._require_research_storage()
         service = RiskFreeRateSyncService(storage)
+        if include_multi_tenor:
+            return await asyncio.to_thread(
+                service.sync_yield_curve,
+                data_as_of=data_as_of,
+                include_multi_tenor=True,
+                lookback_days=lookback_days,
+            )
         return await asyncio.to_thread(service.sync, data_as_of=data_as_of)
+
+    async def sync_macro_prosperity(
+        self,
+        *,
+        data_as_of: Optional[str] = None,
+        series_ids: Optional[List[str]] = None,
+    ) -> Dict[str, Any]:
+        """采集 8 项中国宏观景气度 PIT 序列写入 interests.db (Wave 2)。"""
+        from research.macro_prosperity_sync import MacroProsperitySyncService
+
+        storage = self._require_research_storage()
+        service = MacroProsperitySyncService(storage)
+        return await asyncio.to_thread(
+            service.sync,
+            data_as_of=data_as_of,
+            series_ids=series_ids,
+        )

@@ -52,6 +52,7 @@ from scheduler.report_formatters_market import (
     _format_database_backup_notification,
     _format_fx_market_data_scheduler_report,
     _format_instrument_master_governance_summary,
+    _format_macro_prosperity_sync_report,
     _format_repair_universe_summary,
     _format_risk_free_rate_sync_report,
     _format_scheduler_status,
@@ -107,6 +108,7 @@ _DOMAIN_TEXT_FORMATTERS: Dict[str, Callable[[Dict[str, Any]], str]] = {
     "futures_market_data": _format_futures_market_data_scheduler_report,
     "fx_market_data": _format_fx_market_data_scheduler_report,
     "risk_free_rate_sync": _format_risk_free_rate_sync_report,
+    "macro_prosperity_sync": _format_macro_prosperity_sync_report,
     "special_commodity": _format_special_commodity_scheduler_report,
 }
 
@@ -234,6 +236,7 @@ __all__ = [
     "_format_industry_standard_scheduler_report",
     "_format_instrument_master_governance_summary",
     "_format_llm_rpm",
+    "_format_macro_prosperity_sync_report",
     "_format_repair_universe_summary",
     "_format_risk_free_rate_sync_report",
     "_format_scheduler_status",
